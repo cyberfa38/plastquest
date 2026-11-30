@@ -50,3 +50,5 @@ Run `npm run build` then `npm run dev:worker`. Worker routes API calls and sends
 4. Apply migrations to the production D1 database: `npx wrangler d1 migrations apply plastquest-db --remote`.
 5. Deploy the Worker and verify authenticated `POST /api/ai/evaluate` and `GET /api/ai/summary`.
 6. Until the secret and migrations are applied, the UI remains present but evaluation returns a configuration response; historical summary will be unavailable.
+
+- `POST /api/ai/oral-exam` — authenticated stateless live oral exam endpoint. `stage=start` returns the opening question; `stage=continue` receives bounded transcript history and returns one follow-up or a final report after five answers. Uses server-side OpenAI key; no transcript is persisted by this endpoint.

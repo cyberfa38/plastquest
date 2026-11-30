@@ -6,7 +6,7 @@ const detailed = fs.readFileSync('src/DetailedTraumaCase.tsx', 'utf8');
 
 const caseIds = [...catalog.matchAll(/id:'([^']+)'/g)].map((m) => m[1]);
 const dedicated = new Set(['trauma-humerus', 'trauma-ankle-3c']);
-const routed = new Set([...arena.matchAll(/'([^']+)'/g)].map((m) => m[1]));
+// Route IDs are explicit selected.id dispatches and .includes() route arrays.\nconst routed = new Set([...arena.matchAll(/'([^']+)'/g)].map((m) => m[1]));\nfor (const match of arena.matchAll(/\\[([^\\]]+)\\]\\.includes\\(selected\\?\\.id/g)) {\n  for (const id of match[1].matchAll(/'([^']+)'/g)) routed.add(id[1]);\n}\n// Dedicated Boss Exam route handlers count as valid routes even if case details are handled separately.
 const missingRoutes = caseIds.filter((id) => !dedicated.has(id) && !routed.has(id));
 
 const dataFiles = [

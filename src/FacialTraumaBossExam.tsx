@@ -2,7 +2,8 @@ import {useState} from 'react';
 import {ShieldAlert, ChevronRight, RotateCcw, Trophy} from 'lucide-react';
 
 type Step={title:string;question:string;options:string[];correct:number;feedback:string;source:string};
-type ExamResult={score:number;maxScore:number;missed:{title:string;question:string}[]};
+type RematchQuestion={title:string;question:string;options:string[];correct:number;feedback:string;source:string};
+type ExamResult={score:number;maxScore:number;missed:RematchQuestion[]};
 type Props={onComplete?:(result:ExamResult)=>void};
 const steps:Step[]=[
  {title:'1 · Initial assessment',question:'A patient with high-energy facial trauma arrives. What is your first priority?',options:['Classify the facial fractures','ATLS ABCDE, airway and haemorrhage; protect the cervical spine and identify time-critical threats','Obtain 3D CT before examination','Proceed directly to ORIF'],correct:1,feedback:'The UEMS curriculum requires trauma-team assessment using ATLS, airway management and immediate priorities. Facial injuries can threaten airway and vision.',source:'UEMS 2024 · Craniomaxillofacial Trauma'},
@@ -16,9 +17,9 @@ const steps:Step[]=[
  {title:'9 · Final safety check',question:'Which final assessment is essential after facial trauma reconstruction?',options:['Only wound closure','Occlusion, vision and ocular motility, globe position, facial symmetry, cranial nerve function, soft tissues and complications','Only postoperative CT','Only hardware count'],correct:1,feedback:'The final check must assess function and facial geometry. The UEMS curriculum expects appropriate examination, prioritisation, interdisciplinary care and complication awareness.',source:'UEMS 2024 · Synthesis of core source texts'}
 ];
 export default function FacialTraumaBossExam({onComplete}:Props){
- const [step,setStep]=useState(0);const [choice,setChoice]=useState<number|null>(null);const [answered,setAnswered]=useState(false);const [score,setScore]=useState(0);const [finished,setFinished]=useState(false);const [missed,setMissed]=useState<{title:string;question:string}[]>([]);
+ const [step,setStep]=useState(0);const [choice,setChoice]=useState<number|null>(null);const [answered,setAnswered]=useState(false);const [score,setScore]=useState(0);const [finished,setFinished]=useState(false);const [missed,setMissed]=useState<RematchQuestion[]>([]);
  const current=steps[step];
- const submit=()=>{if(choice===null||answered)return;setAnswered(true);if(choice===current.correct)setScore(s=>s+1);else setMissed(m=>[...m,{title:current.title,question:current.question}])};
+ const submit=()=>{if(choice===null||answered)return;setAnswered(true);if(choice===current.correct)setScore(s=>s+1);else setMissed(m=>[...m,current])};
  const next=()=>{if(step===steps.length-1){setFinished(true);onComplete?.({score,maxScore:steps.length,missed});return;}setStep(s=>s+1);setChoice(null);setAnswered(false)};
  const reset=()=>{setStep(0);setChoice(null);setAnswered(false);setScore(0);setFinished(false);setMissed([])};
  if(finished)return <article className="module-content"><div className="eyebrow">FACIAL TRAUMA BOSS COMPLETE</div><Trophy size={32}/><h2>Score: {score}/{steps.length}</h2><p>{score>=8?'Excellent. You prioritised emergencies and restored facial function.':score>=6?'Good performance. Review missed decisions.':'Review the core facial-trauma sequence and repeat.'}</p><div className="decision-note"><b>Core recall</b><p>ATLS → identify airway/bleeding/vision threats → CT pattern → reconstruct facial framework and occlusion → check function and complications.</p></div><button className="complete-topic" onClick={reset}><RotateCcw size={16}/> Restart Boss Exam</button></article>;

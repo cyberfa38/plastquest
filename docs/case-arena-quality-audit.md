@@ -92,3 +92,5 @@ The current app's presence of content is not evidence of clinical completeness. 
 | `brachial-plexus-trauma` | REWORKED / SOURCE AUDIT IN PROGRESS | Root avulsion vs rupture, exam, imaging, EMG timing, nerve graft/transfer, functional priorities and late reconstruction. Build verification pending. |
 
 | `obstetric-brachial-plexus-palsy` | REWORKED / SOURCE AUDIT IN PROGRESS | Birth palsy classification, clinical scales, EMG limitations, primary surgery threshold, secondary shoulder deformity and late reconstruction. Build validation pending. |
+
+| `facial-palsy` | REWORKED / SOURCE AUDIT IN PROGRESS | House–Brackmann, branch exam, corneal protection, acute repair/graft, XII–VII/cross-face/masseteric, static sling, regional/free muscle transfer, synkinesis. Source timing differences preserved. |

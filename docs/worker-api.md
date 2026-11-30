@@ -38,7 +38,15 @@ Run `npm run build` then `npm run dev:worker`. Worker routes API calls and sends
 - `POST /api/ai/evaluate` — requires a valid Better Auth session and server-side `OPENAI_API_KEY`. Accepts topic, question, learner answer, rubric, optional reference answer and source context. Returns a structured examiner evaluation with score, strengths, critical omissions, missing points, clinical reasoning, communication, improved answer, next drill and weak-point tags.
 - Server validates and bounds input lengths. The API key is never sent to the browser.
 - Daily quota defaults to 10 evaluations/user/day; override with `AI_EVALUATIONS_PER_DAY` (1–100). Usage is stored in D1. The quota currently applies only after the D1 schema migration is deployed.
-- Model is configured with `OPENAI_MODEL`; default is `gpt-6-sol`.
+- Model is configured with `OPENAI_MODEL`; default is `gpt-6-luna` (configurable).
 - Configure secrets/vars using Wrangler: `wrangler secret put OPENAI_API_KEY`, and set `OPENAI_MODEL` / `AI_EVALUATIONS_PER_DAY` in Worker variables.
 - Apply D1 migration `0004_ai_evaluation_usage.sql` before enabling the endpoint.
 - AI feedback is educational; it must be checked against the verified source and curriculum. The evaluator is not a clinical decision-making service.
+
+### Enable AI Examiner in production
+1. Create an OpenAI API key in the OpenAI Platform and ensure API billing is enabled.
+2. Store it as a Worker secret (never in frontend source): `npx wrangler secret put OPENAI_API_KEY`.
+3. Optional model variable: `npx wrangler deploy --var OPENAI_MODEL:gpt-6-luna --var AI_EVALUATIONS_PER_DAY:10` (prefer dashboard Worker variables or wrangler config for persistent settings).
+4. Apply migrations to the production D1 database: `npx wrangler d1 migrations apply plastquest-db --remote`.
+5. Deploy the Worker and verify authenticated `POST /api/ai/evaluate` and `GET /api/ai/summary`.
+6. Until the secret and migrations are applied, the UI remains present but evaluation returns a configuration response; historical summary will be unavailable.

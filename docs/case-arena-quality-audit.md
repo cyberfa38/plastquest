@@ -90,3 +90,5 @@ The current app's presence of content is not evidence of clinical completeness. 
 | `hand-peripheral-nerve-repair` | REWORKED / SOURCE AUDIT IN PROGRESS | Sunderland, clinical assessment, EMG timing, exploration timing, tension-free repair, grafting, regeneration, prognosis and rehab. Build validation pending. |
 
 | `brachial-plexus-trauma` | REWORKED / SOURCE AUDIT IN PROGRESS | Root avulsion vs rupture, exam, imaging, EMG timing, nerve graft/transfer, functional priorities and late reconstruction. Build verification pending. |
+
+| `obstetric-brachial-plexus-palsy` | REWORKED / SOURCE AUDIT IN PROGRESS | Birth palsy classification, clinical scales, EMG limitations, primary surgery threshold, secondary shoulder deformity and late reconstruction. Build validation pending. |

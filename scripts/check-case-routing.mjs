@@ -20,6 +20,8 @@ const dataFiles = [
   'src/data/aestheticCases.ts',
   'src/data/handDegloving2.ts',
   'src/data/facialPalsyCase.ts',
+  'src/data/caseContent.ts',
+  'src/data/caseReviewLipCancer.ts',
 ];
 const allCaseData = dataFiles.map((path) => fs.readFileSync(path, 'utf8')).join('\n');
 const dataKeys = new Set([...allCaseData.matchAll(/(?:'([^']+)'\s*:\s*\{|id:\s*'([^']+)'[\s,])/g)].map((m) => m[1] || m[2]));
@@ -36,11 +38,12 @@ const requiredResolvers = [
   'aestheticCases',
   'handDegloving2',
   'facialPalsyCase',
+  'caseReviewLipCancerCases',
 ];
 const missingResolvers = requiredResolvers.filter((name) => !detailed.includes(name));
 
-if (caseIds.length !== 36) {
-  console.error(\`Expected 36 catalog cases; found \${caseIds.length}.\`);
+if (caseIds.length !== 37) {
+  console.error(`Expected 37 catalog cases; found ${caseIds.length}.`);
   process.exitCode = 1;
 }
 if (missingRoutes.length) {
@@ -56,5 +59,5 @@ if (missingResolvers.length) {
   process.exitCode = 1;
 }
 if (!process.exitCode) {
-  console.log(\`Case integrity audit passed: \${caseIds.length} cases are routed and have dedicated content or components.\`);
+  console.log(`Case integrity audit passed: ${caseIds.length} cases are routed and have dedicated content or components.`);
 }

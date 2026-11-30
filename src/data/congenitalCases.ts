@@ -1,4 +1,5 @@
 import type {DetailedCase} from './detailedTraumaCases';
+import {cleftLipDeepCase} from './cleftLipDeep';
 export const congenitalCases:Record<string,DetailedCase>={
  'cleft-lip':{
  id:'cleft-lip',title:'Unilateral cleft lip and nasal deformity',subtitle:'Preoperative assessment, primary repair principles, symmetry and multidisciplinary pathway',
@@ -89,3 +90,5 @@ export const congenitalCases:Record<string,DetailedCase>={
  sourceNotes:['UEMS ETR 2024 Chest Wall: congenital chest-wall assessment, care pathway, counselling, MDT and reconstructive planning.','Janis, Essentials of Plastic Surgery (2022): chest wall and breast reconstruction principles synthesized.','PRS Board Review—Pearls of Wisdom: congenital chest wall reconstruction and flap options synthesized.','Plastic Surgery Case Review (2014): oral-board examination and reconstructive decision framework.']
  }
 };
+// Replace the original thin summary with the fully source-audited oral-board module.
+congenitalCases['cleft-lip']=cleftLipDeepCase;

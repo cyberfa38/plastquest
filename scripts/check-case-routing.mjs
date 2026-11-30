@@ -8,6 +8,21 @@ const caseIds = [...catalog.matchAll(/id:'([^']+)'/g)].map((m) => m[1]);
 const dedicated = new Set(['trauma-humerus', 'trauma-ankle-3c']);
 const routed = new Set([...arena.matchAll(/'([^']+)'/g)].map((m) => m[1]));
 const missingRoutes = caseIds.filter((id) => !dedicated.has(id) && !routed.has(id));
+const dataFiles = [
+  'src/data/detailedTraumaCases.ts',
+  'src/data/electricalBurnCase.ts',
+  'src/data/additionalBurnHandCases.ts',
+  'src/data/breastCases.ts',
+  'src/data/congenitalCases.ts',
+  'src/data/tumourCases.ts',
+  'src/data/reconstructionCases.ts',
+  'src/data/aestheticCases.ts',
+  'src/data/handDegloving2.ts',
+  'src/data/facialPalsyCase.ts',
+];
+const allCaseData = dataFiles.map((path) => fs.readFileSync(path, 'utf8')).join('\\n');
+const dataKeys = new Set([...allCaseData.matchAll(/(?:'([^']+)'\\s*:\\s*\\{|id:\\s*'([^']+)'[\\s,])/g)].map((m) => m[1] || m[2]));
+const missingData = caseIds.filter((id) => !dedicated.has(id) && !dataKeys.has(id));
 const requiredDataImports = [
   'reconstructionCases',
   'aestheticCases',

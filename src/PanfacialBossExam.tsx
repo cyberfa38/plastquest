@@ -2,7 +2,8 @@ import {useState} from 'react';
 import {ShieldAlert, CheckCircle2, XCircle, ChevronRight, RotateCcw, Trophy} from 'lucide-react';
 
 type Step={title:string;question:string;options:string[];correct:number;feedback:string;source:string};
-type ExamResult={score:number;maxScore:number;missed:{title:string;question:string}[]};
+type RematchQuestion={title:string;question:string;options:string[];correct:number;feedback:string;source:string};
+type ExamResult={score:number;maxScore:number;missed:RematchQuestion[]};
 type Props={onComplete?:(result:ExamResult)=>void};
 const steps:Step[]=[
  {title:'1 · Immediate priorities',question:'A high-energy panfacial injury arrives in the ED. What is your first approach?',options:['Start with fracture sequencing and plan ORIF','ATLS ABCDE; protect airway, control bleeding, assess C-spine and associated injuries; identify vision threats','Perform facial CT before examining the patient','Apply MMF immediately'],correct:1,feedback:'Start with ATLS and life-/vision-threatening problems. Definitive facial reconstruction comes after stabilisation.',source:'UEMS 2024 · Case Review, Le Fort chapter'},
@@ -15,9 +16,9 @@ const steps:Step[]=[
  {title:'8 · Final priorities',question:'What is your final intraoperative checklist?',options:['Plate count only','Occlusion, facial width/height/projection, symmetry, globe position/vision/motility, NOE/medial canthal position, sinus plan and soft tissues','Only the CT appearance','Only nasal alignment'],correct:1,feedback:'Reassess global facial geometry and function—not only fracture fixation. Check occlusion, orbital function/position, NOE and frontal sinus concerns, nerves and soft tissues.',source:'Synthesis of the four PLASTQUEST core sources'}
 ];
 export default function PanfacialBossExam({onComplete}:Props){
- const [step,setStep]=useState(0);const [choice,setChoice]=useState<number|null>(null);const [answered,setAnswered]=useState(false);const [score,setScore]=useState(0);const [finished,setFinished]=useState(false);const [missed,setMissed]=useState<{title:string;question:string}[]>([]);
+ const [step,setStep]=useState(0);const [choice,setChoice]=useState<number|null>(null);const [answered,setAnswered]=useState(false);const [score,setScore]=useState(0);const [finished,setFinished]=useState(false);const [missed,setMissed]=useState<RematchQuestion[]>([]);
  const current=steps[step];
- const submit=()=>{if(choice===null||answered)return;setAnswered(true);if(choice===current.correct)setScore(s=>s+1);else setMissed(m=>[...m,{title:current.title,question:current.question}])};
+ const submit=()=>{if(choice===null||answered)return;setAnswered(true);if(choice===current.correct)setScore(s=>s+1);else setMissed(m=>[...m,current])};
  const next=()=>{if(step===steps.length-1){setFinished(true);onComplete?.({score,maxScore:steps.length,missed});return;}setStep(s=>s+1);setChoice(null);setAnswered(false)};
  const reset=()=>{setStep(0);setChoice(null);setAnswered(false);setScore(0);setFinished(false);setMissed([])};
  if(finished)return <article className="module-content"><div className="eyebrow">BOSS EXAM COMPLETE</div><Trophy size={32}/><h2>Score: {score}/{steps.length}</h2><p>{score>=7?'Excellent sequencing and safety priorities.':score>=5?'Good foundation. Review the missed decision points.':'Repeat the module and focus on source-based sequencing and emergency priorities.'}</p><div className="decision-note"><b>Core recall</b><p>ATLS first → reliable reference/occlusion → mandible as stable base → restore zygoma projection and facial dimensions → midface sequence → Le Fort I last in the Janis described sequence → recheck occlusion → never delay vision-saving intervention.</p></div><button className="complete-topic" onClick={reset}><RotateCcw size={16}/> Restart Boss Exam</button></article>;

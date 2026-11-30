@@ -38,3 +38,19 @@ PLASTQUEST is a membership-based platform. Progress must belong to the authentic
 
 ## Current status
 Membership, authentication, billing, and cloud sync are **not implemented yet**. The present Rematch Quest and Boss Exam progress is stored in browser localStorage. This document records the architecture so new progression features can be migrated to per-member storage without redesigning their domain model.
+
+
+## Foundation implementation (prototype stage)
+- Membership/Profile navigation screen now exists in the SPA.
+- It clearly labels the current session as local / unauthenticated and does not offer fake login or payment forms.
+- Display name can be changed locally; this is only a profile-preview value.
+- Added D1 schema migration at `migrations/0001_member_progress.sql` for profiles, memberships, idempotent XP transactions, topic progress, case progress, Boss Exam attempts, and weak points.
+- The migration has not been applied to a Cloudflare D1 database. No account authentication or cloud sync is active.
+
+## Next implementation sequence
+1. Provision D1 database and bind it to the Worker.
+2. Add Better Auth with email/password, verification, reset, session cookies and secure settings.
+3. Implement authenticated API endpoints; every user-owned record must be scoped from server session identity, never a client-provided user_id.
+4. Add first-login local progress migration with XP transaction idempotency.
+5. Entitlement middleware and membership management; only then connect a payment provider.
+6. Founder/admin role seeding and admin tools with server-side authorization.

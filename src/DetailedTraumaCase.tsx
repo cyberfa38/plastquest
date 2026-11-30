@@ -11,6 +11,7 @@ import {flexorTendonCase} from './data/flexorTendonCase';
 import {digitalNerveCase} from './data/digitalNerveCase';
 import {handArterialInjuryCase} from './data/handArterialInjuryCase';
 import {extensorTendonCase} from './data/extensorTendonCase';
+import {tendonTransferCase} from './data/tendonTransferCase';
 import {facialPalsyCase} from './data/facialPalsyCase';
 import {reconstructionCases} from './data/reconstructionCases';
 import {aestheticCases} from './data/aestheticCases';
@@ -18,7 +19,7 @@ import {caseReviewLipCancerCases} from './data/caseReviewLipCancer';
 import {cleftLipDeepCase} from './data/cleftLipDeep';
 type Props={caseId:string;onBack:()=>void};
 export default function DetailedTraumaCase({caseId,onBack}:Props){
- const d=detailedTraumaCases[caseId]||(caseId==='burn-electrical'?electricalBurnCase:additionalBurnHandCases[caseId]||breastCases[caseId]||congenitalCases[caseId]||tumourCases[caseId]||reconstructionCases[caseId]||aestheticCases[caseId]||(caseId==='hand-degloving-2'?handDegloving2:caseId==='hand-flexor-tendon'?flexorTendonCase:caseId==='hand-digital-nerve'?digitalNerveCase:caseId==='hand-arterial-injury'?handArterialInjuryCase:caseId==='hand-extensor-tendon'?extensorTendonCase:caseId==='cleft-lip'?cleftLipDeepCase:caseId==='facial-palsy'?facialPalsyCase:undefined));const [tab,setTab]=useState('learn'),[section,setSection]=useState(0),[q,setQ]=useState(0),[show,setShow]=useState(false);
+ const d=detailedTraumaCases[caseId]||(caseId==='burn-electrical'?electricalBurnCase:additionalBurnHandCases[caseId]||breastCases[caseId]||congenitalCases[caseId]||tumourCases[caseId]||reconstructionCases[caseId]||aestheticCases[caseId]||(caseId==='hand-degloving-2'?handDegloving2:caseId==='hand-flexor-tendon'?flexorTendonCase:caseId==='hand-digital-nerve'?digitalNerveCase:caseId==='hand-arterial-injury'?handArterialInjuryCase:caseId==='hand-extensor-tendon'?extensorTendonCase:caseId==='hand-tendon-transfer'?tendonTransferCase:caseId==='cleft-lip'?cleftLipDeepCase:caseId==='facial-palsy'?facialPalsyCase:undefined));const [tab,setTab]=useState('learn'),[section,setSection]=useState(0),[q,setQ]=useState(0),[show,setShow]=useState(false);
  if(!d)return <div className="page case-arena"><button className="back-link" onClick={onBack}><ArrowLeft size={16}/> Case library</button><p>Detailed module unavailable.</p></div>;
  const s=d.sections[section];
  return <div className="page case-arena"><button className="back-link" onClick={onBack}><ArrowLeft size={16}/> Case library</button><section className="case-workspace">

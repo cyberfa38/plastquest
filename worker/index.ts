@@ -42,12 +42,14 @@ function validProgress(value: unknown): value is ProgressPayload {
     typeof p.updatedAt === "string" && !Number.isNaN(Date.parse(p.updatedAt)) &&
     !!p.progress && typeof p.progress === "object" && !Array.isArray(p.progress);
 }
-async function requireSession(request: Request, env: Env, origin: string) {
+type SessionUser = { id: string; name?: string | null };
+type SessionResult = { ok: false; response: Response } | { ok: true; user: SessionUser };
+async function requireSession(request: Request, env: Env, origin: string): Promise<SessionResult> {
   if (!env.DB || !env.BETTER_AUTH_SECRET) return { ok: false as const, response: json({ error: "auth_not_configured" }, 503) };
   const auth = createAuth(env, origin);
   const session = await auth.api.getSession({ headers: request.headers });
-  if (!session) return { ok: false as const, response: json({ error: "unauthorized" }, 401) };
-  return { ok: true as const, user: session.user };
+  if (!session?.user) return { ok: false, response: json({ error: "unauthorized" }, 401) };
+  return { ok: true, user: { id: session.user.id, name: session.user.name ?? null } };
 }
 async function ensureProfile(env: Env, user: { id: string; name?: string | null }) {
   await env.DB!.prepare(
@@ -82,7 +84,7 @@ export default {
       if (url.pathname === "/api/me" || url.pathname === "/api/profile") {
         if (request.method !== "GET" && request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
         const sessionResult = await requireSession(request, env, url.origin);
-        if (!sessionResult.ok) return sessionResult.response;
+        if (sessionResult.ok === false) return sessionResult.response;
         const user = sessionResult.user;
         if (url.pathname === "/api/profile" && request.method === "POST") {
           let body: unknown; try { body = await request.json(); } catch { return json({ error: "invalid_json" }, 400); }

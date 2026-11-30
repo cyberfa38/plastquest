@@ -6,7 +6,8 @@ import RadialHumerusCase from './RadialHumerusCase';
 import DetailedTraumaCase from './DetailedTraumaCase';
 
 import { cases, type CaseItem } from './data/caseCatalog';
-type ExamResult={score:number;maxScore:number;missed:{title:string;question:string}[]};
+type RematchQuestion={title:string;question:string;options:string[];correct:number;feedback:string;source:string};
+type ExamResult={score:number;maxScore:number;missed:RematchQuestion[]};
 type Props={onExamComplete?:(caseId:string,result:ExamResult)=>void};
 export default function CaseArena({onExamComplete}:Props){
  const [selected,setSelected]=useState<CaseItem|null>(null);const [filter,setFilter]=useState('All');

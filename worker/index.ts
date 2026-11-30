@@ -57,6 +57,12 @@ export default {
       return json({ error: "not_found" }, 404);
     }
 
-    return env.ASSETS.fetch(request);
+    const asset = await env.ASSETS.fetch(request);
+    const secured = new Response(asset.body, asset);
+    secured.headers.set('x-content-type-options', 'nosniff');
+    secured.headers.set('referrer-policy', 'strict-origin-when-cross-origin');
+    secured.headers.set('x-frame-options', 'DENY');
+    secured.headers.set('permissions-policy', 'camera=(), microphone=(), geolocation=()');
+    return secured;
   },
 };

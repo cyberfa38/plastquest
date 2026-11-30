@@ -76,3 +76,5 @@ The current app's presence of content is not evidence of clinical completeness. 
 | `hand-digital-nerve` | REWORKED / SOURCE AUDIT IN PROGRESS | New case based on Janis Ch.71 & Ch.94: sensory testing, open laceration exploration, tension-free epineurial repair, gap grafting, timing, rehab, neuroma and examiner traps. Renderer/build validation pending. |
 
 | `hand-arterial-injury` | REWORKED / SOURCE AUDIT IN PROGRESS | New source-based hand vascular injury module: clinical vascular signs, Allen/Doppler, imaging only when stable/equivocal, exploration, repair vs selected ligation, vein grafting, arch decisions, coverage and monitoring. Routing verified by content checks; build pending. |
+
+| `hand-extensor-tendon` | REWORKED / SOURCE AUDIT IN PROGRESS | Comprehensive Zones I–VIII module: mallet, central slip/Elson, fight bite, sagittal bands, zone-specific repair, splinting and rehabilitation. Routing verification and build pending. |

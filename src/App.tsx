@@ -1,7 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ComponentType } from 'react';
+import type { LucideProps } from 'lucide-react';
+type World = {name:string;emoji:string;color:string;description:string;topics:string[]};
+type Quest = {id:string;title:string;desc:string;xp:number;Icon:ComponentType<LucideProps>};
+type AppState = {done:string[];completedTopics:string[];xp:number;streak?:number};
 import { Activity, BookOpen, Brain, ChevronRight, Flame, House, Menu, Shield, Sparkles, Stethoscope, Target, Trophy, UserRound, Zap, ArrowLeft, CheckCircle2 } from 'lucide-react';
 
-const worlds = [
+const worlds: World[] = [
   {name:'Congenital',emoji:'🧬',color:'#8b7cf6',description:'Craniofacial, hand and genital anomalies',topics:['Cleft lip and palate','Craniosynostosis','Pierre Robin sequence','Microtia and ear reconstruction','Hypospadias','Vascular anomalies']},
   {name:'Trauma',emoji:'🩹',color:'#f59e0b',description:'Facial, extremity and soft-tissue trauma',topics:['ATLS and primary survey','Facial fractures','Nasal trauma','Soft-tissue injuries','Tendon and nerve injuries','Mangling hand and limb']},
   {name:'Burns',emoji:'🔥',color:'#ef6b52',description:'Acute burn care and reconstruction',topics:['Burn assessment and TBSA','Fluid resuscitation','Inhalation injury','Escharotomy','Burn wound excision and grafting','Scar management']},
@@ -11,17 +15,17 @@ const worlds = [
   {name:'Aesthetic',emoji:'✨',color:'#e78ab8',description:'Face, body and aesthetic principles',topics:['Facial anatomy','Rhinoplasty principles','Blepharoplasty','Facelift and neck lift','Body contouring','Aesthetic complications']},
   {name:'Breast',emoji:'🫶',color:'#ff8d9e',description:'Oncoplastic, reconstruction and aesthetics',topics:['Breast assessment','Breast cancer and MDT','Oncoplastic techniques','Implant reconstruction','Autologous reconstruction','Breast reduction and mastopexy']}
 ];
-const quests = [{id:'learn',title:'Study a topic',desc:'Complete a focused learning session',xp:25,Icon:BookOpen},{id:'recall',title:'Active recall',desc:'Test your memory without notes',xp:25,Icon:Brain},{id:'case',title:'Clinical case',desc:'Build a diagnosis and treatment plan',xp:50,Icon:Stethoscope}];
-function loadState(){try{return JSON.parse(localStorage.getItem('plastquest-state')||'{}')}catch{return {}}}
+const quests: Quest[] = [{id:'learn',title:'Study a topic',desc:'Complete a focused learning session',xp:25,Icon:BookOpen},{id:'recall',title:'Active recall',desc:'Test your memory without notes',xp:25,Icon:Brain},{id:'case',title:'Clinical case',desc:'Build a diagnosis and treatment plan',xp:50,Icon:Stethoscope}];
+function loadState(): AppState {try{return JSON.parse(localStorage.getItem('plastquest-state')||'{}')}catch{return {done:[],completedTopics:[],xp:0}}}
 export default function App(){
- const [state,setState]=useState(loadState);const [page,setPage]=useState('Dashboard');const [menu,setMenu]=useState(false);const [selectedWorld,setSelectedWorld]=useState(null);const [selectedTopic,setSelectedTopic]=useState(null);
+ const [state,setState]=useState<AppState>(loadState);const [page,setPage]=useState<string>('Dashboard');const [menu,setMenu]=useState(false);const [selectedWorld,setSelectedWorld]=useState<World|null>(null);const [selectedTopic,setSelectedTopic]=useState<string|null>(null);
  useEffect(()=>{localStorage.setItem('plastquest-state',JSON.stringify(state))},[state]);
  const done=state.done||[];const completedTopics=state.completedTopics||[];const xp=state.xp||0;const level=Math.floor(xp/500)+1;const levelXp=xp%500;
- const complete=(id,points)=>{if(done.includes(id))return;setState({...state,done:[...done,id],xp:xp+points})};
- const finishTopic=(key)=>{if(completedTopics.includes(key))return;setState({...state,completedTopics:[...completedTopics,key],xp:xp+20});setSelectedTopic(null)};
- const nav=[['Dashboard',House],['Curriculum',BookOpen],['Study Room',Brain],['Case Arena',Target],['Examiner Mode',Shield],['My Progress',Trophy]];
- const openWorld=(w)=>{setSelectedWorld(w);setSelectedTopic(null);setPage('Curriculum')};
- const worldProgress=(w)=>{const n=w.topics.filter(t=>completedTopics.includes(w.name+'::'+t)).length;return {n,p:Math.round(n/w.topics.length*100)}};
+ const complete=(id:string,points:number)=>{if(done.includes(id))return;setState({...state,done:[...done,id],xp:xp+points})};
+ const finishTopic=(key:string)=>{if(completedTopics.includes(key))return;setState({...state,completedTopics:[...completedTopics,key],xp:xp+20});setSelectedTopic(null)};
+ const nav: [string, ComponentType<LucideProps>][]=[['Dashboard',House],['Curriculum',BookOpen],['Study Room',Brain],['Case Arena',Target],['Examiner Mode',Shield],['My Progress',Trophy]];
+ const openWorld=(w:World)=>{setSelectedWorld(w);setSelectedTopic(null);setPage('Curriculum')};
+ const worldProgress=(w:World)=>{const n=w.topics.filter(t=>completedTopics.includes(w.name+'::'+t)).length;return {n,p:Math.round(n/w.topics.length*100)}};
  return <div className="app-shell"><aside className={menu?'sidebar open':'sidebar'}>
   <div className="brand"><div className="brand-mark"><Activity size={21}/></div><div><strong>PLASTQUEST</strong><small>PLASTIC SURGERY RPG</small></div></div><div className="nav-label">YOUR TRAINING</div>
   {nav.map(([name,Icon])=><button key={name} className={'nav-item '+(page===name?'active':'')} onClick={()=>{setPage(name);setSelectedWorld(null);setSelectedTopic(null);setMenu(false)}}><Icon size={18}/><span>{name}</span>{name==='Case Arena'&&<span className="nav-badge">NEW</span>}</button>)}

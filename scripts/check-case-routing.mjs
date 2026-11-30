@@ -31,6 +31,7 @@ const dataFiles = [
   'src/data/ulnarClawCase.ts',
   'src/data/opponensplastyCase.ts',
   'src/data/combinedMedianUlnarCase.ts',
+  'src/data/peripheralNerveRepairCase.ts',
 ];
 const allCaseData = dataFiles.map((path) => fs.readFileSync(path, 'utf8')).join('\n');
 const dataKeys = new Set([...allCaseData.matchAll(/(?:'([^']+)'\s*:\s*\{|id:\s*'([^']+)'[\s,])/g)].map((m) => m[1] || m[2]));
@@ -57,11 +58,12 @@ const requiredResolvers = [
   'ulnarClawCase',
   'opponensplastyCase',
   'combinedMedianUlnarCase',
+  'peripheralNerveRepairCase',
 ];
 const missingResolvers = requiredResolvers.filter((name) => !detailed.includes(name));
 
-if (caseIds.length !== 45) {
-  console.error(`Expected 45 catalog cases; found ${caseIds.length}.`);
+if (caseIds.length !== 46) {
+  console.error(`Expected 46 catalog cases; found ${caseIds.length}.`);
   process.exitCode = 1;
 }
 if (missingRoutes.length) {

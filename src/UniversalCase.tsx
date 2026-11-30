@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowLeft, ChevronLeft, ChevronRight, Eye, ShieldAlert, BookOpen, Brain, Mic } from 'lucide-react';
+import { ArrowLeft, ChevronLeft, ChevronRight, Eye, ShieldAlert } from 'lucide-react';
 import type { CaseItem } from './data/caseCatalog';
 import { traumaCaseContent } from './data/caseContent';
 

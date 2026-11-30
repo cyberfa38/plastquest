@@ -78,3 +78,5 @@ The current app's presence of content is not evidence of clinical completeness. 
 | `hand-arterial-injury` | REWORKED / SOURCE AUDIT IN PROGRESS | New source-based hand vascular injury module: clinical vascular signs, Allen/Doppler, imaging only when stable/equivocal, exploration, repair vs selected ligation, vein grafting, arch decisions, coverage and monitoring. Routing verified by content checks; build pending. |
 
 | `hand-extensor-tendon` | REWORKED / SOURCE AUDIT IN PROGRESS | Comprehensive Zones I–VIII module: mallet, central slip/Elson, fight bite, sagittal bands, zone-specific repair, splinting and rehabilitation. Routing verification and build pending. |
+
+| `hand-tendon-transfer` | REWORKED / SOURCE AUDIT IN PROGRESS | Radial palsy tendon transfer: principles, preop requirements, timing, Brand/Boyes/FCU options, routing, tension, rehab and complications. Build validation pending. |

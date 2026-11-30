@@ -20,6 +20,7 @@ const dataFiles = [
   'src/data/aestheticCases.ts',
   'src/data/handDegloving2.ts',
   'src/data/facialPalsyCase.ts',
+  'src/data/facialTraumaCase.ts',
   'src/data/caseContent.ts',
   'src/data/caseReviewLipCancer.ts',
   'src/data/cleftLipDeep.ts',
@@ -50,6 +51,7 @@ const requiredResolvers = [
   'aestheticCases',
   'handDegloving2',
   'facialPalsyCase',
+  'facialTraumaCase',
   'caseReviewLipCancerCases',
   'cleftLipDeepCase',
   'flexorTendonCase',
@@ -66,8 +68,8 @@ const requiredResolvers = [
 ];
 const missingResolvers = requiredResolvers.filter((name) => !detailed.includes(name));
 
-if (caseIds.length !== 48) {
-  console.error(`Expected 48 catalog cases; found ${caseIds.length}.`);
+if (caseIds.length !== 49) {
+  console.error(`Expected 49 catalog cases; found ${caseIds.length}.`);
   process.exitCode = 1;
 }
 if (missingRoutes.length) {

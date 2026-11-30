@@ -10,6 +10,7 @@ interface D1Statement {
   bind(...values: unknown[]): D1Statement;
   first<T = unknown>(): Promise<T | null>;
   run(): Promise<unknown>;
+  all<T = unknown>(): Promise<{ results: T[] }>;
 }
 interface D1Database { prepare(query: string): D1Statement; }
 type ProgressPayload = {
@@ -123,7 +124,17 @@ export default {
         if (!exists) await env.DB!.prepare(
           "INSERT INTO progress_sync_snapshots (id, user_id, schema_version, payload_json) VALUES (?, ?, ?, ?)"
         ).bind(p.snapshotId, user.id, p.schemaVersion, serialized).run();
-        await env.DB!.prepare(
+        const current = await env.DB!.prepare(
+          "SELECT s.payload_json FROM progress_sync_state st JOIN progress_sync_snapshots s ON s.id = st.latest_snapshot_id AND s.user_id = st.user_id WHERE st.user_id = ? LIMIT 1"
+        ).bind(user.id).first<{payload_json:string}>();
+        let shouldPromote = true;
+        if (current) {
+          try {
+            const currentPayload = JSON.parse(current.payload_json) as ProgressPayload;
+            shouldPromote = Date.parse(p.updatedAt) >= Date.parse(currentPayload.updatedAt);
+          } catch { shouldPromote = true; }
+        }
+        if (shouldPromote) await env.DB!.prepare(
           "INSERT INTO progress_sync_state (user_id, latest_snapshot_id, schema_version, updated_at) VALUES (?, ?, ?, CURRENT_TIMESTAMP) ON CONFLICT(user_id) DO UPDATE SET latest_snapshot_id = excluded.latest_snapshot_id, schema_version = excluded.schema_version, updated_at = CURRENT_TIMESTAMP"
         ).bind(user.id, p.snapshotId, p.schemaVersion).run();
         return json({ synced: true, snapshotId: p.snapshotId, duplicate: !!exists, updatedAt: p.updatedAt });
@@ -131,8 +142,8 @@ export default {
       if (url.pathname === "/api/progress/history" && request.method === "GET") {
         const sessionResult = await requireSession(request, env, url.origin);
         if ("error" in sessionResult) return sessionResult.error;
-        const rows = await env.DB!.prepare("SELECT id, schema_version, created_at FROM progress_sync_snapshots WHERE user_id = ? ORDER BY created_at DESC LIMIT 20").bind(sessionResult.user.id).first();
-        return json({ history: rows ? [rows] : [] });
+        const rows = await env.DB!.prepare("SELECT id, schema_version, created_at FROM progress_sync_snapshots WHERE user_id = ? ORDER BY created_at DESC LIMIT 20").bind(sessionResult.user.id).all<{id:string;schema_version:number;created_at:string}>();
+        return json({ history: rows.results || [] });
       }
       if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
       return json({ error: "not_found" }, 404);

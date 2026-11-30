@@ -166,7 +166,7 @@ export const traumaCaseContent: Record<string, UniversalCaseContent> = {
       { question: 'What is your sequence?', keyPoints: ['Resuscitation and haemorrhage control.', 'Antibiotics/tetanus and urgent debridement.', 'Vascular restoration and skeletal stabilisation coordinated.', 'Definitive soft-tissue coverage when the wound and patient are ready.'] },
       { question: 'When do you consider amputation?', keyPoints: ['Non-reconstructible vascular injury, overwhelming tissue destruction, severe contamination/infection, failed salvage, unacceptable expected function or patient preference.', 'Use multidisciplinary assessment and shared decision-making; avoid relying on a score alone.'] }
     ]
-  }
+  },
   ...caseReviewLipCancerCases,
 };
 

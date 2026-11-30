@@ -1,6 +1,10 @@
+import { betterAuth } from "better-auth";
+
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
   DB?: D1Database;
+  BETTER_AUTH_SECRET?: string;
+  BETTER_AUTH_URL?: string;
 }
 
 interface D1Database {
@@ -16,6 +20,12 @@ const json = (data: unknown, status = 200) =>
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+
+    if (url.pathname.startsWith("/api/auth/")) {
+      if (!env.DB || !env.BETTER_AUTH_SECRET) return json({ error: "auth_not_configured" }, 503);
+      const auth = betterAuth({ database: env.DB, secret: env.BETTER_AUTH_SECRET, baseURL: env.BETTER_AUTH_URL || url.origin, emailAndPassword: { enabled: true }, trustedOrigins: [url.origin] });
+      return auth.handler(request);
+    }
 
     if (url.pathname.startsWith("/api/")) {
       if (request.method === "OPTIONS") {
@@ -39,7 +49,7 @@ export default {
         return json({
           status: "ok",
           service: "plastquest-api",
-          auth: "not_configured",
+          auth: env.DB && env.BETTER_AUTH_SECRET ? "configured" : "not_configured",
           database: env.DB ? "bound" : "not_configured",
         });
       }

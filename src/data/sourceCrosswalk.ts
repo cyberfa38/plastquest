@@ -119,6 +119,26 @@ if (reconstructivePilot) {
   reconstructivePilot.contentChecklist = { ...emptyChecklist, coreKnowledge: true, principlesAndOptions: true, case: true, recall: true, oralPresentation: true, examinerDefence: true };
 }
 
+// Extensor tendon pilot: source content directly inspected in Janis Chapter 81.
+const extensorPilot = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Extensor tendon injuries');
+if (extensorPilot) {
+  extensorPilot.sourceStatus = 'reviewed';
+  extensorPilot.objectives = [
+    'Describe extensor compartments, extensor mechanism and tendon zones',
+    'Perform focused extensor tendon examination including Elson test and sagittal band assessment',
+    'Recognise zone-specific injuries including mallet, boutonniere and fight bite',
+    'Choose splinting, repair and rehabilitation according to zone and injury extent',
+    'Discuss complications and secondary reconstruction',
+  ];
+  extensorPilot.prerequisites = ['Hand anatomy and examination', 'Flexor tendon injuries', 'Tendon healing principles'];
+  extensorPilot.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 81: Extensor Tendon Injuries', pages: 'pp. 1142–1152', verified: true, note: 'Directly inspected in uploaded Markdown: anatomy, zones I–IX and thumb zones, examination, zone-specific treatment, mallet, central slip, sagittal band, fight bite, tendon transfer, complications and outcomes.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Hand Surgery / tendon injuries', pages: 'Hand Surgery syllabus, pp. 84–87', verified: true, note: 'Competency-level crosswalk, not chapter-specific mapping for every extensor technique.' },
+  ];
+  extensorPilot.uemsCompetencies = ['Hand surgery: clinical assessment, tendon injury treatment, associated injury management and rehabilitation (UEMS 2024 Hand Surgery syllabus, pp. 84–87).'];
+  extensorPilot.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, case: true, recall: true, oralPresentation: true, examinerDefence: true, spacedReview: true };
+}
+
 // Flexor tendon injury pilot: source content directly inspected in Janis Chapter 80.
 const flexorPilot = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Flexor tendon injuries');
 if (flexorPilot) {

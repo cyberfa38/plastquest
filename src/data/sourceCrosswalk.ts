@@ -119,6 +119,26 @@ if (reconstructivePilot) {
   reconstructivePilot.contentChecklist = { ...emptyChecklist, coreKnowledge: true, principlesAndOptions: true, case: true, recall: true, oralPresentation: true, examinerDefence: true };
 }
 
+// Flexor tendon injury pilot: source content directly inspected in Janis Chapter 80.
+const flexorPilot = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Flexor tendon injuries');
+if (flexorPilot) {
+  flexorPilot.sourceStatus = 'reviewed';
+  flexorPilot.objectives = [
+    'Describe flexor tendon anatomy, pulley system and Verdan zones',
+    'Assess tendon injury and associated neurovascular, skeletal and soft-tissue injuries',
+    'Choose repair timing and zone-specific treatment principles',
+    'Explain repair strength, rehabilitation and complications',
+    'Defend a structured flexor tendon injury plan in an oral examination',
+  ];
+  flexorPilot.prerequisites = ['Hand anatomy and examination', 'Tendon healing and basic suturing principles'];
+  flexorPilot.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 80: Flexor Tendon Injuries', pages: 'pp. 1125–1138', verified: true, note: 'Directly inspected in the uploaded Markdown: anatomy, pulley system, zones, evaluation, timing, repair strength, partial injuries, zone-specific management, rehabilitation, complications, reconstruction and pulley repair.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Hand Surgery / tendon injuries and rehabilitation', pages: 'Hand Surgery syllabus, pp. 84–87', verified: true, note: 'Competency crosswalk at hand-surgery level; this is not a chapter-level source mapping for every flexor tendon technique.' },
+  ];
+  flexorPilot.uemsCompetencies = ['Hand surgery: assessment and management of tendon injuries; operative principles and rehabilitation; associated nerve, vascular and skeletal injuries (UEMS 2024 Hand Surgery syllabus, pp. 84–87).'];
+  flexorPilot.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, case: true, recall: true, oralPresentation: true, examinerDefence: true, spacedReview: true };
+}
+
 // Hand Examination pilot: primary source content directly inspected in uploaded Janis 3rd ed.
 const handPilot = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Hand anatomy and examination');
 if (handPilot) {

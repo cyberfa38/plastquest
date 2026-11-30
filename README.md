@@ -2,31 +2,40 @@
 
 **Mission:** Learn plastic surgery. Think like a plastic surgeon. Present like a specialist.
 
-PLASTQUEST is a mobile-first learning platform for plastic surgery residents, designed around competency-based learning, clinical cases, oral examination practice, and spaced repetition.
+Mobile-first learning platform for plastic surgery residents, built around competency-based learning, clinical cases, oral examination practice, and spaced repetition.
 
-## Core learning loop
+## v0.1 Foundation
+- React + TypeScript + Vite
+- Responsive dark med-tech RPG dashboard
+- 8 curriculum worlds
+- XP, level progression, daily quest completion
+- Local browser persistence for prototype progress
+- PWA manifest foundation
 
+## Learning loop
 Learn → Recall → Apply → Present → Defend → Revisit
 
 ## Curriculum worlds
+Congenital · Trauma · Burns · Hand Surgery · Tumours · Reconstruction · Aesthetic · Breast
 
-- Congenital
-- Trauma
-- Burns
-- Hand Surgery
-- Tumours
-- Reconstruction
-- Aesthetic Surgery
-- Breast Surgery
+## Run locally
+```bash
+npm install
+npm run dev
+```
 
-## Planned features
+## Build
+```bash
+npm run build
+```
+Deploy the generated `dist` folder to a static hosting service such as Cloudflare Pages.
 
-- Competency map aligned with the UEMS curriculum
-- Case Arena and oral examiner simulation
-- Spaced repetition and weakness-driven revision
-- XP, levels, achievements, and mastery tracking
-- Mobile-first Progressive Web App
+## Roadmap
+1. Foundation and dashboard
+2. Study engine and curriculum topic pages
+3. Case Arena
+4. Oral Examiner mode
+5. Auth and cloud persistence
+6. Adaptive spaced repetition and analytics
 
-## Development
-
-The initial MVP will be built iteratively. Educational content will use original summaries, questions, and cases with references; copyrighted textbook content will not be reproduced wholesale.
+Educational material will be original, referenced learning content; copyrighted textbooks will not be reproduced wholesale.

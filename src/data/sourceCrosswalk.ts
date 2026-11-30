@@ -119,6 +119,26 @@ if (reconstructivePilot) {
   reconstructivePilot.contentChecklist = { ...emptyChecklist, coreKnowledge: true, principlesAndOptions: true, case: true, recall: true, oralPresentation: true, examinerDefence: true };
 }
 
+// Peripheral nerve pilot: source content directly inspected in Janis Chapter 94.
+const peripheralNervePilot = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Peripheral nerve injuries');
+if (peripheralNervePilot) {
+  peripheralNervePilot.sourceStatus = 'reviewed';
+  peripheralNervePilot.objectives = [
+    'Classify nerve injury using Seddon and Sunderland systems',
+    'Perform systematic sensory and motor examination and document baseline',
+    'Choose appropriate electrodiagnostic timing and interpret limitations',
+    'Select exploration, primary repair, graft, conduit or nerve transfer',
+    'Plan protection, rehabilitation and secondary functional reconstruction',
+  ];
+  peripheralNervePilot.prerequisites = ['Hand anatomy and examination', 'Tendon injury assessment'];
+  peripheralNervePilot.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 94: Nerve Injuries', pages: 'pp. 1305–1315', verified: true, note: 'Directly inspected in uploaded Markdown: nerve anatomy, injury classification, regeneration, sensory/motor tests, electrodiagnostic timing, exploration, repair, grafts, conduits, transfers, postoperative care and late reconstruction.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Hand Surgery / peripheral nerve injury competencies', pages: 'Hand Surgery syllabus, pp. 84–87', verified: true, note: 'Competency-level crosswalk; exact technique mapping not claimed.' },
+  ];
+  peripheralNervePilot.uemsCompetencies = ['Hand surgery: assessment, management and reconstruction of peripheral nerve injuries, including rehabilitation (UEMS 2024 Hand Surgery syllabus, pp. 84–87).'];
+  peripheralNervePilot.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, case: true, recall: true, oralPresentation: true, examinerDefence: true, spacedReview: true };
+}
+
 // Extensor tendon pilot: source content directly inspected in Janis Chapter 81.
 const extensorPilot = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Extensor tendon injuries');
 if (extensorPilot) {

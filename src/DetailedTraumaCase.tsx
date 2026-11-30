@@ -2,9 +2,10 @@ import {useState} from 'react';
 import {ArrowLeft,BookOpen,ChevronRight,Mic,Pencil,HelpCircle,ClipboardList,Layers} from 'lucide-react';
 import {detailedTraumaCases} from './data/detailedTraumaCases';
 import {electricalBurnCase} from './data/electricalBurnCase';
+import {additionalBurnHandCases} from './data/additionalBurnHandCases';
 type Props={caseId:string;onBack:()=>void};
 export default function DetailedTraumaCase({caseId,onBack}:Props){
- const d=detailedTraumaCases[caseId]||(caseId==='burn-electrical'?electricalBurnCase:undefined);const [tab,setTab]=useState('learn'),[section,setSection]=useState(0),[q,setQ]=useState(0),[show,setShow]=useState(false);
+ const d=detailedTraumaCases[caseId]||(caseId==='burn-electrical'?electricalBurnCase:additionalBurnHandCases[caseId]);const [tab,setTab]=useState('learn'),[section,setSection]=useState(0),[q,setQ]=useState(0),[show,setShow]=useState(false);
  if(!d)return <div className="page case-arena"><button className="back-link" onClick={onBack}><ArrowLeft size={16}/> Case library</button><p>Detailed module unavailable.</p></div>;
  const s=d.sections[section];
  return <div className="page case-arena"><button className="back-link" onClick={onBack}><ArrowLeft size={16}/> Case library</button><section className="case-workspace">

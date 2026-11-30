@@ -70,3 +70,5 @@ This tracker is a release gate, not a claim that content is complete. Each case 
 
 ## Important
 The current app's presence of content is not evidence of clinical completeness. Existing cases may contain generic synthesis, outdated statements, or unsupported claims. Do not label a case complete until the checklist is signed off.
+
+| `hand-flexor-tendon` | REWORKED / SOURCE AUDIT IN PROGRESS | New Zones I–V case built from Case Review Ch.43, Janis Ch.80, Board Review Ch.36: exam, zones, timing discrepancies, retrieval, zone-specific repair, pulley venting, partial injury, rehab and examiner questions. Renderer/build validation pending. |

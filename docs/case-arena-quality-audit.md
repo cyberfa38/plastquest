@@ -1,0 +1,72 @@
+# Case Arena Clinical Quality Audit
+
+This tracker is a release gate, not a claim that content is complete. Each case must be reviewed against the four approved source files, and its case-specific module must satisfy the deep-case standard.
+
+## Audit status
+- **PASS**: source checked, all relevant sections case-specific, no unsupported claims, oral answer/drawing/examiner questions clinically complete.
+- **REWORK**: audit found superficial, generic, unsupported, or missing content.
+- **PENDING**: not yet audited in this full pass.
+
+## Mandatory review checklist per case
+- [ ] Case prompt and image interpretation match the source scenario
+- [ ] Classification and differential diagnosis
+- [ ] Immediate priorities / safety
+- [ ] History
+- [ ] Focused physical examination
+- [ ] Investigations: indication, expected result, impact on decision
+- [ ] Treatment decision and rationale; alternatives
+- [ ] Operative sequence, anatomy, technique, and technical details where source-supported
+- [ ] Drawing steps and key labels
+- [ ] Complications (early/late, functional/technical)
+- [ ] Postoperative care, rehabilitation, follow-up
+- [ ] Long-term pathway
+- [ ] Critical errors / examiner traps
+- [ ] Oral answer is structured and speakable
+- [ ] Examiner questions include follow-ups and decision challenges
+- [ ] Exact source provenance; unsupported details removed or flagged
+- [ ] Mobile UI renders all content; no empty/placeholder tabs
+- [ ] Build/routing checks pass
+
+## Case-by-case status
+
+| Case ID | Status | Notes |
+| `trauma-humerus` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `trauma-ankle-3c` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `trauma-tibia-3c` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `trauma-leg-middle` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `trauma-leg-distal` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `hand-degloving` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `hand-metacarpal` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `hand-jersey` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `hand-degloving-2` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `facial-trauma-nerve` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `trauma-plantar-crush` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `nasal-amputation` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `burn-electrical` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `burn-hot-water` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `burn-hand-necrosis` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `burn-escharotomy` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `burn-scalp` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `breast-reduction` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `breast-radiation` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `breast-tubular` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `breast-gynecomastia` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `poland` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `massive-weight-loss` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `abdominoplasty-fdl` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `oral-scc` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `dfsp-back` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `melanoma` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `cleft-lip` | REWORKED / SOURCE AUDITED | Replaced shallow summary with deep Case Review 2014 Case 11 + Janis Ch.29 module. |
+| `syndactyly` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `giant-nevus` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `haemangioma-eye` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `facial-palsy` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `scalp-radiation` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `sternum-defect` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `blepharoplasty` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `rhinoplasty` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `case-review-lip-cancer` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+
+## Important
+The current app's presence of content is not evidence of clinical completeness. Existing cases may contain generic synthesis, outdated statements, or unsupported claims. Do not label a case complete until the checklist is signed off.

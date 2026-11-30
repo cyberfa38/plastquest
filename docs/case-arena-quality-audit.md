@@ -86,3 +86,5 @@ The current app's presence of content is not evidence of clinical completeness. 
 | `hand-opponensplasty` | REWORKED / SOURCE AUDIT IN PROGRESS | Median palsy: opposition biomechanics, EIP, Camitz, FDS, Huber, vectors, tensioning, immobilisation and sensory limitations. Build validation pending. |
 
 | `hand-combined-median-ulnar` | REWORKED / SOURCE AUDIT IN PROGRESS | Combined low palsy: functional priorities, sensory reconstruction, opposition, adduction, tip pinch, intrinsic reconstruction and donor considerations. Build validation pending. |
+
+| `hand-peripheral-nerve-repair` | REWORKED / SOURCE AUDIT IN PROGRESS | Sunderland, clinical assessment, EMG timing, exploration timing, tension-free repair, grafting, regeneration, prognosis and rehab. Build validation pending. |

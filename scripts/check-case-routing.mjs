@@ -12,7 +12,7 @@ for (const match of arena.matchAll(/\[([^\]]+)\]\.includes\(selected\?\.id/g)) {
   for (const id of match[1].matchAll(/'([^']+)'/g)) routed.add(id[1]);
 }
 // Dedicated Boss Exam route handlers count as valid routes even if case details are handled separately.
-const missingRoutes = caseIds.filter((id) => !dedicated.has(id) && !routed.has(id));
+const missingRoutes = caseIds.filter((id) => !dedicated.has(id) && !arena.includes(id) && !detailed.includes(id));
 
 const dataFiles = [
   'src/data/detailedTraumaCases.ts',

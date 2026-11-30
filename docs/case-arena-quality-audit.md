@@ -88,3 +88,5 @@ The current app's presence of content is not evidence of clinical completeness. 
 | `hand-combined-median-ulnar` | REWORKED / SOURCE AUDIT IN PROGRESS | Combined low palsy: functional priorities, sensory reconstruction, opposition, adduction, tip pinch, intrinsic reconstruction and donor considerations. Build validation pending. |
 
 | `hand-peripheral-nerve-repair` | REWORKED / SOURCE AUDIT IN PROGRESS | Sunderland, clinical assessment, EMG timing, exploration timing, tension-free repair, grafting, regeneration, prognosis and rehab. Build validation pending. |
+
+| `brachial-plexus-trauma` | REWORKED / SOURCE AUDIT IN PROGRESS | Root avulsion vs rupture, exam, imaging, EMG timing, nerve graft/transfer, functional priorities and late reconstruction. Build verification pending. |

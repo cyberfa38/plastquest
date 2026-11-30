@@ -1,12 +1,16 @@
 import { useState } from 'react';
 import { ChevronRight, Image, Stethoscope } from 'lucide-react';
 import UniversalCase from './UniversalCase';
+import GustiloCase from './GustiloCase';
+import RadialHumerusCase from './RadialHumerusCase';
 
 import { cases, type CaseItem } from './data/caseCatalog';
 export default function CaseArena(){
  const [selected,setSelected]=useState<CaseItem|null>(null);const [filter,setFilter]=useState('All');
  const worlds=['All',...Array.from(new Set(cases.map(c=>c.world)))];
  const visible=cases.filter(c=>filter==='All'||c.world===filter);
+ if(selected?.id==='trauma-ankle-3c')return <GustiloCase onBack={()=>setSelected(null)}/>;
+ if(selected?.id==='trauma-humerus')return <RadialHumerusCase onBack={()=>setSelected(null}/>;
  if(!selected)return <div className="page case-arena"><section className="curriculum-intro"><div className="eyebrow"><Stethoscope size={14}/> IMAGE-FIRST CLINICAL REASONING</div><h1>Case Arena</h1><p>Train your mind to build a complete clinical answer from the first image.</p></section><div className="case-filter">{worlds.map(w=><button className={filter===w?'active':''} key={w} onClick={()=>setFilter(w)}>{w}</button>)}</div><div className="case-grid">{visible.map(c=><button className="case-card" key={c.id} onClick={()=>{setSelected(c)}}><div className="case-card-top"><span>{c.world}</span><span className="case-image-icon"><Image size={16}/></span></div><h3>{c.title}</h3><p>{c.prompt}</p><div className="case-tags">{c.tags.map(t=><span key={t}>{t}</span>)}</div><div className="case-card-bottom">Start case <ChevronRight size={15}/></div></button>)}</div></div>;
  return <UniversalCase selected={selected} onBack={()=>{setSelected(null)}}/>;
 }

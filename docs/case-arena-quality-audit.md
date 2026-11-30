@@ -34,7 +34,7 @@ This tracker is a release gate, not a claim that content is complete. Each case 
 | `trauma-ankle-3c` | REWORKED / SOURCE AUDIT IN PROGRESS | Gustilo IIIC module corrected for source support: CTA removed as unsupported; arteriography and source-specific acute sequence/timing differences added. Renderer/build review still pending. |
 | `trauma-tibia-3c` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
 | `trauma-leg-middle` | REWORKED / SOURCE AUDIT IN PROGRESS | Case 22 checked against Case Review, Janis Ch.67 and Board Review. Unsupported CTA and induced-membrane strategy removed from source-derived content; arteriography indication, soleus limitations and bone-gap source thresholds clarified. Renderer/build review pending. |
-| `trauma-leg-distal` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `trauma-leg-distal` | REWORKED / SOURCE AUDIT IN PROGRESS | Case 23 checked against Case Review and Board Review: CTA removed; plain films/angiography indications, local/free flap options, reverse sural pedicle endpoint, single-vessel end-to-side strategy, recipient vessels outside injury zone and source-specific bone-gap/timing points added. Renderer/build review pending. |
 | `hand-degloving` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
 | `hand-metacarpal` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
 | `hand-jersey` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |

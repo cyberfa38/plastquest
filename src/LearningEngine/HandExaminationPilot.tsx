@@ -1,4 +1,5 @@
 import {useState} from 'react';
+import AIEvaluator from '../components/AIEvaluator';
 import {BookOpen,Brain,Stethoscope,Mic,ShieldCheck,RotateCcw,CheckCircle2,ChevronLeft,ChevronRight} from 'lucide-react';
 
 type Props={onComplete:()=>void};

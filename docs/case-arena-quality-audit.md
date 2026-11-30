@@ -30,7 +30,7 @@ This tracker is a release gate, not a claim that content is complete. Each case 
 ## Case-by-case status
 
 | Case ID | Status | Notes |
-| `trauma-humerus` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `trauma-humerus` | REWORKED / SOURCE AUDIT IN PROGRESS | Case 45 checked against Case Review, Janis Chapter 94/82 and Board Review tendon-transfer sections. Ultrasound claim removed as unsupported; EMG timing, examination, open-vs-closed decision and tendon-transfer source provenance tightened. Renderer/build review pending. |
 | `trauma-ankle-3c` | REWORKED / SOURCE AUDIT IN PROGRESS | Gustilo IIIC module corrected for source support: CTA removed as unsupported; arteriography and source-specific acute sequence/timing differences added. Renderer/build review still pending. |
 | `trauma-tibia-3c` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
 | `trauma-leg-middle` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |

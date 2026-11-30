@@ -74,3 +74,5 @@ The current app's presence of content is not evidence of clinical completeness. 
 | `hand-flexor-tendon` | REWORKED / SOURCE AUDIT IN PROGRESS | New Zones I–V case built from Case Review Ch.43, Janis Ch.80, Board Review Ch.36: exam, zones, timing discrepancies, retrieval, zone-specific repair, pulley venting, partial injury, rehab and examiner questions. Renderer/build validation pending. |
 
 | `hand-digital-nerve` | REWORKED / SOURCE AUDIT IN PROGRESS | New case based on Janis Ch.71 & Ch.94: sensory testing, open laceration exploration, tension-free epineurial repair, gap grafting, timing, rehab, neuroma and examiner traps. Renderer/build validation pending. |
+
+| `hand-arterial-injury` | REWORKED / SOURCE AUDIT IN PROGRESS | New source-based hand vascular injury module: clinical vascular signs, Allen/Doppler, imaging only when stable/equivocal, exploration, repair vs selected ligation, vein grafting, arch decisions, coverage and monitoring. Routing verified by content checks; build pending. |

@@ -182,8 +182,24 @@ export default {
         const outputText = payload.output_text || (payload.output || []).flatMap((item:any) => item.content || []).map((item:any) => item.text || "").join("");
         let evaluation: any; try { evaluation = JSON.parse(outputText); } catch { return json({ error: "ai_response_not_json" }, 502); }
         if (typeof evaluation.score !== "number" || !Array.isArray(evaluation.missingPoints) || typeof evaluation.improvedAnswer !== "string") return json({ error: "ai_response_schema_invalid" }, 502);
-        if (env.DB) await env.DB.prepare("INSERT INTO ai_evaluation_usage (user_id, usage_date, count) VALUES (?, ?, 1) ON CONFLICT(user_id, usage_date) DO UPDATE SET count = count + 1, updated_at = CURRENT_TIMESTAMP").bind(user.id, today).run();
-        return json({ evaluation, usage: { used: (usage?.count || 0) + 1, limit: dailyLimit } });
+        const evaluationId = crypto.randomUUID();
+        if (env.DB) {
+          await env.DB.prepare("INSERT INTO ai_evaluation_usage (user_id, usage_date, count) VALUES (?, ?, 1) ON CONFLICT(user_id, usage_date) DO UPDATE SET count = count + 1, updated_at = CURRENT_TIMESTAMP").bind(user.id, today).run();
+          await env.DB.prepare("INSERT INTO ai_evaluations (id, user_id, topic, question, answer, score, evaluation_json, weak_point_tags_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?)").bind(evaluationId, user.id, topic || "General", question, answer, evaluation.score, JSON.stringify(evaluation), JSON.stringify(evaluation.weakPointTags || [])).run();
+        }
+        return json({ evaluation, evaluationId, usage: { used: (usage?.count || 0) + 1, limit: dailyLimit } });
+      }
+      if (url.pathname === "/api/ai/summary" && request.method === "GET") {
+        const sessionResult = await requireSession(request, env, url.origin);
+        if (sessionResult.ok === false) return sessionResult.response;
+        if (!env.DB) return json({ error: "database_not_configured" }, 503);
+        const user = sessionResult.user;
+        const overall = await env.DB.prepare("SELECT COUNT(*) AS total, AVG(score) AS average, MAX(score) AS best FROM ai_evaluations WHERE user_id = ?").bind(user.id).first<{total:number;average:number|null;best:number|null}>();
+        const byTopic = await env.DB.prepare("SELECT topic, COUNT(*) AS attempts, AVG(score) AS average, MAX(score) AS best FROM ai_evaluations WHERE user_id = ? GROUP BY topic ORDER BY average ASC").bind(user.id).all();
+        const recent = await env.DB.prepare("SELECT id, topic, score, created_at, weak_point_tags_json FROM ai_evaluations WHERE user_id = ? ORDER BY created_at DESC LIMIT 20").bind(user.id).all();
+        const today = new Date().toISOString().slice(0, 10);
+        const usage = await env.DB.prepare("SELECT count FROM ai_evaluation_usage WHERE user_id = ? AND usage_date = ?").bind(user.id, today).first<{count:number}>();
+        return json({ overall, byTopic: byTopic.results, recent: recent.results, usage: { used: usage?.count || 0, limit: Math.max(1, Math.min(100, Number(env.AI_EVALUATIONS_PER_DAY || 10))) } });
       }
       if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
       return json({ error: "not_found" }, 404);

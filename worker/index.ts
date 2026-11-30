@@ -101,7 +101,7 @@ export default {
 
       if (url.pathname === "/api/progress" && request.method === "GET") {
         const sessionResult = await requireSession(request, env, url.origin);
-        if ("error" in sessionResult) return sessionResult.error;
+        if (sessionResult.ok === false) return sessionResult.response;
         const user = sessionResult.user; await ensureProfile(env, user);
         const latest = await env.DB!.prepare(
           "SELECT s.id, s.schema_version, s.payload_json, s.created_at FROM progress_sync_snapshots s JOIN progress_sync_state st ON st.latest_snapshot_id = s.id AND st.user_id = s.user_id WHERE s.user_id = ? LIMIT 1"
@@ -113,7 +113,7 @@ export default {
 
       if (url.pathname === "/api/progress/sync" && request.method === "POST") {
         const sessionResult = await requireSession(request, env, url.origin);
-        if ("error" in sessionResult) return sessionResult.error;
+        if (sessionResult.ok === false) return sessionResult.response;
         const user = sessionResult.user; await ensureProfile(env, user);
         const contentLength = Number(request.headers.get("content-length") || 0);
         if (contentLength > MAX_PROGRESS_BYTES) return json({ error: "payload_too_large" }, 413);
@@ -143,7 +143,7 @@ export default {
       }
       if (url.pathname === "/api/progress/history" && request.method === "GET") {
         const sessionResult = await requireSession(request, env, url.origin);
-        if ("error" in sessionResult) return sessionResult.error;
+        if (sessionResult.ok === false) return sessionResult.response;
         const rows = await env.DB!.prepare("SELECT id, schema_version, created_at FROM progress_sync_snapshots WHERE user_id = ? ORDER BY created_at DESC LIMIT 20").bind(sessionResult.user.id).all<{id:string;schema_version:number;created_at:string}>();
         return json({ history: rows.results || [] });
       }

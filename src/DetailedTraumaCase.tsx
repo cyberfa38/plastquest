@@ -8,9 +8,11 @@ import {congenitalCases} from './data/congenitalCases';
 import {tumourCases} from './data/tumourCases';
 import {handDegloving2} from './data/handDegloving2';
 import {facialPalsyCase} from './data/facialPalsyCase';
+import {reconstructionCases} from './data/reconstructionCases';
+import {aestheticCases} from './data/aestheticCases';
 type Props={caseId:string;onBack:()=>void};
 export default function DetailedTraumaCase({caseId,onBack}:Props){
- const d=detailedTraumaCases[caseId]||(caseId==='burn-electrical'?electricalBurnCase:additionalBurnHandCases[caseId]||breastCases[caseId]||congenitalCases[caseId]||tumourCases[caseId]||(caseId==='hand-degloving-2'?handDegloving2:caseId==='facial-palsy'?facialPalsyCase:undefined));const [tab,setTab]=useState('learn'),[section,setSection]=useState(0),[q,setQ]=useState(0),[show,setShow]=useState(false);
+ const d=detailedTraumaCases[caseId]||(caseId==='burn-electrical'?electricalBurnCase:additionalBurnHandCases[caseId]||breastCases[caseId]||congenitalCases[caseId]||tumourCases[caseId]||reconstructionCases[caseId]||aestheticCases[caseId]||(caseId==='hand-degloving-2'?handDegloving2:caseId==='facial-palsy'?facialPalsyCase:undefined));const [tab,setTab]=useState('learn'),[section,setSection]=useState(0),[q,setQ]=useState(0),[show,setShow]=useState(false);
  if(!d)return <div className="page case-arena"><button className="back-link" onClick={onBack}><ArrowLeft size={16}/> Case library</button><p>Detailed module unavailable.</p></div>;
  const s=d.sections[section];
  return <div className="page case-arena"><button className="back-link" onClick={onBack}><ArrowLeft size={16}/> Case library</button><section className="case-workspace">

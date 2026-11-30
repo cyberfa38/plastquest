@@ -42,8 +42,7 @@ const dataFiles = [
   'src/data/brachialPlexusCase.ts',
   'src/data/obstetricBrachialPlexusCase.ts',
 ];
-const allCaseData = dataFiles.map((path) => fs.readFileSync(path, 'utf8')).join('
-');
+const allCaseData = dataFiles.map((path) => fs.readFileSync(path, 'utf8')).join('\\n');
 const dataKeys = new Set([...allCaseData.matchAll(/(?:'([^']+)'\s*:\s*\{|id:\s*'([^']+)'[\s,])/g)].map((m) => m[1] || m[2]));
 const missingData = caseIds.filter((id) => !dedicated.has(id) && !dataKeys.has(id));
 

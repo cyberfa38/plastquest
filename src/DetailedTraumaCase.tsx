@@ -1,6 +1,7 @@
 import {useState} from 'react';
 import {ArrowLeft,BookOpen,ChevronRight,Mic,Pencil,HelpCircle,ClipboardList,Layers} from 'lucide-react';
-import {detailedTraumaCases} from './data/detailedTraumaCases';\nimport {electricalBurnCase} from './data/electricalBurnCase';
+import {detailedTraumaCases} from './data/detailedTraumaCases';
+import {electricalBurnCase} from './data/electricalBurnCase';
 type Props={caseId:string;onBack:()=>void};
 export default function DetailedTraumaCase({caseId,onBack}:Props){
  const d=detailedTraumaCases[caseId]||(caseId==='burn-electrical'?electricalBurnCase:undefined);const [tab,setTab]=useState('learn'),[section,setSection]=useState(0),[q,setQ]=useState(0),[show,setShow]=useState(false);

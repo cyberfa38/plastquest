@@ -84,3 +84,5 @@ The current app's presence of content is not evidence of clinical completeness. 
 | `hand-ulnar-claw` | REWORKED / SOURCE AUDIT IN PROGRESS | Ulnar palsy and claw correction: high/low palsy, Bouvier test, Zancolli lasso, Bunnell–Stiles, static transfer, donor selection and complications. Build validation pending. |
 
 | `hand-opponensplasty` | REWORKED / SOURCE AUDIT IN PROGRESS | Median palsy: opposition biomechanics, EIP, Camitz, FDS, Huber, vectors, tensioning, immobilisation and sensory limitations. Build validation pending. |
+
+| `hand-combined-median-ulnar` | REWORKED / SOURCE AUDIT IN PROGRESS | Combined low palsy: functional priorities, sensory reconstruction, opposition, adduction, tip pinch, intrinsic reconstruction and donor considerations. Build validation pending. |

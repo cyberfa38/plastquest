@@ -29,6 +29,7 @@ const dataFiles = [
   'src/data/extensorTendonCase.ts',
   'src/data/tendonTransferCase.ts',
   'src/data/ulnarClawCase.ts',
+  'src/data/opponensplastyCase.ts',
 ];
 const allCaseData = dataFiles.map((path) => fs.readFileSync(path, 'utf8')).join('\n');
 const dataKeys = new Set([...allCaseData.matchAll(/(?:'([^']+)'\s*:\s*\{|id:\s*'([^']+)'[\s,])/g)].map((m) => m[1] || m[2]));
@@ -53,11 +54,12 @@ const requiredResolvers = [
   'extensorTendonCase',
   'tendonTransferCase',
   'ulnarClawCase',
+  'opponensplastyCase',
 ];
 const missingResolvers = requiredResolvers.filter((name) => !detailed.includes(name));
 
-if (caseIds.length !== 43) {
-  console.error(`Expected 43 catalog cases; found ${caseIds.length}.`);
+if (caseIds.length !== 44) {
+  console.error(`Expected 44 catalog cases; found ${caseIds.length}.`);
   process.exitCode = 1;
 }
 if (missingRoutes.length) {

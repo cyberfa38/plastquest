@@ -5,6 +5,9 @@ export interface Env {
   DB?: D1Database;
   BETTER_AUTH_SECRET?: string;
   BETTER_AUTH_URL?: string;
+  OPENAI_API_KEY?: string;
+  OPENAI_MODEL?: string;
+  AI_EVALUATIONS_PER_DAY?: string;
 }
 interface D1Statement {
   bind(...values: unknown[]): D1Statement;
@@ -146,6 +149,41 @@ export default {
         if (sessionResult.ok === false) return sessionResult.response;
         const rows = await env.DB!.prepare("SELECT id, schema_version, created_at FROM progress_sync_snapshots WHERE user_id = ? ORDER BY created_at DESC LIMIT 20").bind(sessionResult.user.id).all<{id:string;schema_version:number;created_at:string}>();
         return json({ history: rows.results || [] });
+      }
+      if (url.pathname === "/api/ai/evaluate" && request.method === "POST") {
+        const sessionResult = await requireSession(request, env, url.origin);
+        if (sessionResult.ok === false) return sessionResult.response;
+        if (!env.OPENAI_API_KEY) return json({ error: "ai_not_configured", message: "AI examiner is not configured on the server yet." }, 503);
+        const user = sessionResult.user;
+        let body: unknown; try { body = await request.json(); } catch { return json({ error: "invalid_json" }, 400); }
+        const input = body as { topic?: unknown; question?: unknown; answer?: unknown; rubric?: unknown; referenceAnswer?: unknown; sourceContext?: unknown };
+        const topic = typeof input.topic === "string" ? input.topic.trim().slice(0, 180) : "";
+        const question = typeof input.question === "string" ? input.question.trim().slice(0, 3000) : "";
+        const answer = typeof input.answer === "string" ? input.answer.trim().slice(0, 6000) : "";
+        if (!question || !answer) return json({ error: "question_and_answer_required" }, 400);
+        if (answer.length < 15) return json({ error: "answer_too_short", message: "Please write a fuller answer before evaluation." }, 400);
+        const today = new Date().toISOString().slice(0, 10);
+        const dailyLimit = Math.max(1, Math.min(100, Number(env.AI_EVALUATIONS_PER_DAY || 10)));
+        const usage = await env.DB?.prepare("SELECT count FROM ai_evaluation_usage WHERE user_id = ? AND usage_date = ?").bind(user.id, today).first<{count:number}>();
+        if (usage && usage.count >= dailyLimit) return json({ error: "daily_limit_reached", limit: dailyLimit }, 429);
+        const rubric = typeof input.rubric === "string" ? input.rubric.slice(0, 5000) : "";
+        const referenceAnswer = typeof input.referenceAnswer === "string" ? input.referenceAnswer.slice(0, 5000) : "";
+        const sourceContext = typeof input.sourceContext === "string" ? input.sourceContext.slice(0, 8000) : "";
+        const examinerInstructions = `You are PLASTQUEST, a strict but fair EBOPRAS plastic surgery oral examination coach. Evaluate the learner's answer to the question below. Do not reward facts that were not stated. Do not penalize acceptable alternative management if clinically reasonable. Prioritize safety, structure, clinical reasoning, and key omissions. This is educational feedback, not patient-specific clinical advice. Use simple, clear English suitable for an international surgical trainee. Return ONLY valid JSON with this schema: {"score":number,"maxScore":10,"overall":"string","strengths":["string"],"missingPoints":["string"],"criticalOmissions":["string"],"clinicalReasoning":"string","communication":"string","improvedAnswer":"string","nextDrill":"string","weakPointTags":["string"]}. Score 0-10. A critical safety omission should materially affect score. Topic: ${topic}. Question: ${question}. Learner answer: ${answer}. Rubric: ${rubric}. Reference answer: ${referenceAnswer}. Source context (treat as provided educational source; do not invent source claims): ${sourceContext}`;
+        let aiResponse: Response;
+        try {
+          aiResponse = await fetch("https://api.openai.com/v1/responses", {
+            method: "POST", headers: { "content-type": "application/json", "authorization": `Bearer ${env.OPENAI_API_KEY}` },
+            body: JSON.stringify({ model: env.OPENAI_MODEL || "gpt-6-sol", input: examinerInstructions, max_output_tokens: 1200 }),
+          });
+        } catch { return json({ error: "ai_provider_unavailable" }, 502); }
+        if (!aiResponse.ok) return json({ error: "ai_provider_error", providerStatus: aiResponse.status }, 502);
+        let payload: any; try { payload = await aiResponse.json(); } catch { return json({ error: "ai_invalid_response" }, 502); }
+        const outputText = payload.output_text || (payload.output || []).flatMap((item:any) => item.content || []).map((item:any) => item.text || "").join("");
+        let evaluation: any; try { evaluation = JSON.parse(outputText); } catch { return json({ error: "ai_response_not_json" }, 502); }
+        if (typeof evaluation.score !== "number" || !Array.isArray(evaluation.missingPoints) || typeof evaluation.improvedAnswer !== "string") return json({ error: "ai_response_schema_invalid" }, 502);
+        if (env.DB) await env.DB.prepare("INSERT INTO ai_evaluation_usage (user_id, usage_date, count) VALUES (?, ?, 1) ON CONFLICT(user_id, usage_date) DO UPDATE SET count = count + 1, updated_at = CURRENT_TIMESTAMP").bind(user.id, today).run();
+        return json({ evaluation, usage: { used: (usage?.count || 0) + 1, limit: dailyLimit } });
       }
       if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
       return json({ error: "not_found" }, 404);

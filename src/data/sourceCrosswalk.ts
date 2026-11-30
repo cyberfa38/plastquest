@@ -199,3 +199,26 @@ if (handPilot) {
   ];
   handPilot.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, case: true, recall: true, oralPresentation: true, examinerDefence: true, spacedReview: true };
 }
+
+const handFracturesPilot = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Fractures and dislocations');
+if (handFracturesPilot) {
+  handFracturesPilot.sourceStatus = 'reviewed';
+  handFracturesPilot.objectives = [
+    'Assess hand fractures including open injury, rotation, shortening, tendon and neurovascular status',
+    'Interpret AP, lateral and oblique radiographs and request dedicated finger views',
+    'Decide nonoperative versus operative management based on alignment, stability, soft tissue and patient factors',
+    'Plan fixation and rehabilitation while prioritising early safe motion',
+    'Recognise complications including stiffness, malunion, nonunion, infection and tendon adhesions',
+  ];
+  handFracturesPilot.sources = [{
+    sourceId: 'essentials', title: 'Essentials of Plastic Surgery', editionOrVersion: '3rd edition (2022)',
+    chapter: 'Chapter 76 — Metacarpal and Phalangeal Fractures', pages: '1068–1087',
+    verified: true, note: 'Directly inspected uploaded source. UEMS mapping pending verification.',
+  }];
+  handFracturesPilot.uemsCompetencies = ['Hand trauma assessment and management; competency crosswalk pending direct UEMS verification'];
+  handFracturesPilot.contentChecklist = {
+    coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true,
+    operativePrinciples:true, complications:true, outcomesAndFollowUp:true, case:true, recall:true,
+    oralPresentation:true, examinerDefence:true, spacedReview:true,
+  };
+}

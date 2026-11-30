@@ -22,6 +22,7 @@ const dataFiles = [
   'src/data/facialPalsyCase.ts',
   'src/data/caseContent.ts',
   'src/data/caseReviewLipCancer.ts',
+  'src/data/cleftLipDeep.ts',
 ];
 const allCaseData = dataFiles.map((path) => fs.readFileSync(path, 'utf8')).join('\n');
 const dataKeys = new Set([...allCaseData.matchAll(/(?:'([^']+)'\s*:\s*\{|id:\s*'([^']+)'[\s,])/g)].map((m) => m[1] || m[2]));
@@ -39,6 +40,7 @@ const requiredResolvers = [
   'handDegloving2',
   'facialPalsyCase',
   'caseReviewLipCancerCases',
+  'cleftLipDeepCase',
 ];
 const missingResolvers = requiredResolvers.filter((name) => !detailed.includes(name));
 

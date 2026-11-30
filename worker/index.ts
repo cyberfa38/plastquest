@@ -174,7 +174,7 @@ export default {
         try {
           aiResponse = await fetch("https://api.openai.com/v1/responses", {
             method: "POST", headers: { "content-type": "application/json", "authorization": `Bearer ${env.OPENAI_API_KEY}` },
-            body: JSON.stringify({ model: env.OPENAI_MODEL || "gpt-6-luna", input: examinerInstructions, max_output_tokens: 1200 }),
+            body: JSON.stringify({ model: env.OPENAI_MODEL || "gpt-6-luna", input: examinerInstructions, text: { format: { type: "json_object" } }, max_output_tokens: 1500 }),
           });
         } catch { return json({ error: "ai_provider_unavailable" }, 502); }
         if (!aiResponse.ok) return json({ error: "ai_provider_error", providerStatus: aiResponse.status }, 502);

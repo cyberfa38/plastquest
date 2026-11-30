@@ -1,0 +1,62 @@
+export interface Env {
+  ASSETS: { fetch(request: Request): Promise<Response> };
+  DB?: D1Database;
+}
+
+interface D1Database {
+  prepare(query: string): { first<T = unknown>(): Promise<T | null> };
+}
+
+const json = (data: unknown, status = 200) =>
+  new Response(JSON.stringify(data), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+  });
+
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    const url = new URL(request.url);
+
+    if (url.pathname.startsWith("/api/")) {
+      if (request.method === "OPTIONS") {
+        return new Response(null, {
+          status: 204,
+          headers: {
+            "allow": "GET, POST, OPTIONS",
+            "access-control-allow-methods": "GET, POST, OPTIONS",
+            "access-control-allow-headers": "content-type",
+            "access-control-max-age": "600",
+            "cache-control": "no-store",
+          },
+        });
+      }
+
+      if (request.method !== "GET") {
+        return json({ error: "method_not_allowed" }, 405);
+      }
+
+      if (url.pathname === "/api/health") {
+        return json({
+          status: "ok",
+          service: "plastquest-api",
+          auth: "not_configured",
+          database: env.DB ? "bound" : "not_configured",
+        });
+      }
+
+      if (url.pathname === "/api/meta") {
+        return json({
+          name: "PLASTQUEST",
+          stage: "private-beta-prototype",
+          membership: "preview",
+          authentication: "not_configured",
+          cloudProgress: "not_configured",
+        });
+      }
+
+      return json({ error: "not_found" }, 404);
+    }
+
+    return env.ASSETS.fetch(request);
+  },
+};

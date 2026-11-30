@@ -10,6 +10,7 @@ Mobile-first learning platform for plastic surgery residents, built around compe
 - 8 curriculum worlds
 - XP, level progression, daily quest completion
 - Local browser persistence for prototype progress
+- Boss Exam score records, XP, weak-point tracking and adaptive Rematch Quests
 - PWA manifest foundation
 - Cloudflare Workers static asset deployment configuration
 
@@ -44,7 +45,9 @@ For Git-connected deployments, configure the build command as `npm run build` an
 2. Study engine and curriculum topic pages
 3. Case Arena
 4. Oral Examiner mode
-5. Auth and cloud persistence
-6. Adaptive spaced repetition and analytics
+5. Membership/authentication: sign-up, login, password reset, profile, protected content and admin/founder roles
+6. Cloud persistence per authenticated user (Cloudflare Worker API + D1; Better Auth planned)
+7. Membership entitlements / subscription tiers and premium access controls
+8. Adaptive spaced repetition, Rematch Quest mastery and analytics
 
 Educational material will be original, referenced learning content; copyrighted textbooks will not be reproduced wholesale.

@@ -34,6 +34,7 @@ export default function App(){
       <div className="nav-label">YOUR TRAINING</div>
       {nav.map(([name,Icon])=><button key={name} className={'nav-item '+(page===name?'active':'')} onClick={()=>{setPage(name);setMenu(false)}}><Icon size={18}/><span>{name}</span>{name==='Case Arena'&&<span className="nav-badge">NEW</span>}</button>)}
       <div className="sidebar-bottom"><div className="mini-profile"><div className="avatar">F</div><div><b>Resident</b><small>Level {level} · {xp} XP</small></div><ChevronRight size={16}/></div><p className="sidebar-foot">Built for the pursuit of mastery.</p></div>
+    </aside>
     <main className="main"><header className="topbar"><button className="mobile-menu" onClick={()=>setMenu(!menu)}><Menu size={20}/></button><div className="breadcrumb">PLASTQUEST <span>/</span> {page.toUpperCase()}</div><div className="top-actions"><div className="streak"><Flame size={17} color="#ff9b51"/><b>{state.streak||1}</b><span>day streak</span></div><button className="profile-button"><UserRound size={17}/></button></div></header>
     {page==='Dashboard'?<div className="page">
       <section className="welcome"><div><div className="eyebrow"><Sparkles size={14}/> YOUR JOURNEY STARTS HERE</div><h1>Good evening, <span>Surgeon.</span></h1><p>Small deliberate steps. Exceptional surgical thinking.</p></div><div className="welcome-orb"><div className="orb-inner"><Stethoscope size={34}/><span>LEVEL {level}</span></div></div></section>

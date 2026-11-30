@@ -118,3 +118,22 @@ if (reconstructivePilot) {
   ];
   reconstructivePilot.contentChecklist = { ...emptyChecklist, coreKnowledge: true, principlesAndOptions: true, case: true, recall: true, oralPresentation: true, examinerDefence: true };
 }
+
+// Hand Examination pilot: primary source content directly inspected in uploaded Janis 3rd ed.
+const handPilot = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Hand anatomy and examination');
+if (handPilot) {
+  handPilot.sourceStatus = 'reviewed';
+  handPilot.objectives = [
+    'Perform a systematic, safety-first hand examination',
+    'Isolate key flexor and extensor tendons and intrinsic motor functions',
+    'Map sensory territories and use bedside sensory tests',
+    'Assess vascular status and select targeted investigations',
+    'Present findings clearly in an oral examination',
+  ];
+  handPilot.prerequisites = ['Hand anatomy', 'Basic tendon and nerve anatomy'];
+  handPilot.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 71: Basic Hand Examination', pages: 'pp. 975–986', verified: true, note: 'Directly checked against uploaded Markdown: history, safety priorities, overview examination, individual tendon/motor tests, sensory examination, vascular tests, radiographs and provocative tests.' },
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 92: Upper Extremity Compression Syndromes', pages: 'pp. 1277–1286', verified: true, note: 'Cross-reference for sensory tests, ultrasound/MRI and electrodiagnostic investigations in compression neuropathy; not used to imply all hand-trauma ultrasound indications.' },
+  ];
+  handPilot.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, case: true, recall: true, oralPresentation: true, examinerDefence: true, spacedReview: true };
+}

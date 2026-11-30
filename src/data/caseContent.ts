@@ -1,4 +1,5 @@
 import { caseReviewLipCancerCases } from './caseReviewLipCancer';
+import { cleftLipDeepCase } from './cleftLipDeep';
 
 export type CaseSection = { title: string; bullets: string[]; oralAnswer?: string };
 export type UniversalCaseContent = {
@@ -167,4 +168,13 @@ export const traumaCaseContent: Record<string, UniversalCaseContent> = {
     ]
   }
   ...caseReviewLipCancerCases,
+};
+
+// Connect the source-audited deep module to the actual Case Arena renderer.
+traumaCaseContent['cleft-lip']={
+ id:'cleft-lip',
+ sourceNote:cleftLipDeepCase.sourceNotes.join(' '),
+ sections:cleftLipDeepCase.sections.map(section=>({title:section.title,bullets:section.keyPoints,oralAnswer:section.oralPhrase})),
+ oralAnswer:cleftLipDeepCase.modelAnswer.join('\n\n'),
+ examinerQuestions:cleftLipDeepCase.examinerQuestions.map(question=>({question:question.question,keyPoints:[question.answer]})),
 };

@@ -33,3 +33,12 @@ Same-origin API under `/api`.
 
 ## Local development
 Run `npm run build` then `npm run dev:worker`. Worker routes API calls and sends all other requests to the Vite build assets binding.
+
+## AI Examiner evaluation
+- `POST /api/ai/evaluate` — requires a valid Better Auth session and server-side `OPENAI_API_KEY`. Accepts topic, question, learner answer, rubric, optional reference answer and source context. Returns a structured examiner evaluation with score, strengths, critical omissions, missing points, clinical reasoning, communication, improved answer, next drill and weak-point tags.
+- Server validates and bounds input lengths. The API key is never sent to the browser.
+- Daily quota defaults to 10 evaluations/user/day; override with `AI_EVALUATIONS_PER_DAY` (1–100). Usage is stored in D1. The quota currently applies only after the D1 schema migration is deployed.
+- Model is configured with `OPENAI_MODEL`; default is `gpt-6-sol`.
+- Configure secrets/vars using Wrangler: `wrangler secret put OPENAI_API_KEY`, and set `OPENAI_MODEL` / `AI_EVALUATIONS_PER_DAY` in Worker variables.
+- Apply D1 migration `0004_ai_evaluation_usage.sql` before enabling the endpoint.
+- AI feedback is educational; it must be checked against the verified source and curriculum. The evaluator is not a clinical decision-making service.

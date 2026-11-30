@@ -27,7 +27,8 @@ import {caseReviewLipCancerCases} from './data/caseReviewLipCancer';
 import {cleftLipDeepCase} from './data/cleftLipDeep';
 import PanfacialBossExam from './PanfacialBossExam';
 import FacialTraumaBossExam from './FacialTraumaBossExam';
-type ExamResult={score:number;maxScore:number;missed:{title:string;question:string}[]};
+type RematchQuestion={title:string;question:string;options:string[];correct:number;feedback:string;source:string};
+type ExamResult={score:number;maxScore:number;missed:RematchQuestion[]};
 type Props={caseId:string;onBack:()=>void;onExamComplete?:(caseId:string,result:ExamResult)=>void};
 export default function DetailedTraumaCase({caseId,onBack,onExamComplete}:Props){
  const d=detailedTraumaCases[caseId]||(caseId==='burn-electrical'?electricalBurnCase:additionalBurnHandCases[caseId]||breastCases[caseId]||congenitalCases[caseId]||tumourCases[caseId]||reconstructionCases[caseId]||aestheticCases[caseId]||(caseId==='hand-degloving-2'?handDegloving2:caseId==='hand-flexor-tendon'?flexorTendonCase:caseId==='hand-digital-nerve'?digitalNerveCase:caseId==='hand-arterial-injury'?handArterialInjuryCase:caseId==='hand-extensor-tendon'?extensorTendonCase:caseId==='hand-tendon-transfer'?tendonTransferCase:caseId==='hand-ulnar-claw'?ulnarClawCase:caseId==='hand-opponensplasty'?opponensplastyCase:caseId==='hand-combined-median-ulnar'?combinedMedianUlnarCase:caseId==='hand-peripheral-nerve-repair'?peripheralNerveRepairCase:caseId==='brachial-plexus-trauma'?brachialPlexusCase:caseId==='obstetric-brachial-plexus-palsy'?obstetricBrachialPlexusCase:caseId==='cleft-lip'?cleftLipDeepCase:caseId==='facial-palsy'?facialPalsyCase:caseId==='facial-trauma'?facialTraumaCase:caseId==='panfacial-trauma'?panfacialTraumaCase:undefined));const [tab,setTab]=useState('learn'),[section,setSection]=useState(0),[q,setQ]=useState(0),[show,setShow]=useState(false);

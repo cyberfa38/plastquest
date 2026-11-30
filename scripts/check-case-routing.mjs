@@ -70,8 +70,8 @@ const requiredResolvers = [
 ];
 const missingResolvers = requiredResolvers.filter((name) => !detailed.includes(name));
 
-if (caseIds.length !== 49) {
-  console.error(`Expected 49 catalog cases; found ${caseIds.length}.`);
+if (caseIds.length !== 50) {
+  console.error(`Expected 50 catalog cases; found ${caseIds.length}.`);
   process.exitCode = 1;
 }
 if (missingRoutes.length) {

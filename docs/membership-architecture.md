@@ -1,0 +1,40 @@
+# PLASTQUEST Membership & Cloud Progress Architecture
+
+## Product requirement
+PLASTQUEST is a membership-based platform. Progress must belong to the authenticated member, not only to a browser/device. The current prototype uses localStorage; this is not production account persistence.
+
+## Agreed stack direction
+- Cloudflare Worker API
+- Cloudflare D1 for relational user and learning-progress data
+- Better Auth for authentication (planned)
+- Cloudflare deployment and automatic GitHub-based delivery
+- Private beta first
+
+## Account features
+- Sign up / sign in / sign out
+- Email verification and password reset
+- Member profile
+- Protected member-only routes/content
+- Admin and founder roles
+- Membership tier/entitlement model (subscription/payment provider to be selected separately)
+- Account-level XP, levels, streaks, curriculum completion, case/exam records, weak points, rematch mastery
+
+## Proposed D1 entities
+- users / auth tables (Better Auth managed)
+- member_profiles: user_id, display_name, role, created_at
+- memberships: user_id, tier, status, starts_at, expires_at, provider, provider_customer_id
+- xp_transactions: user_id, source, amount, created_at, metadata
+- topic_progress: user_id, topic_id, status, mastery, updated_at
+- case_progress: user_id, case_id, status, score, attempts, updated_at
+- boss_exam_attempts: user_id, exam_id, score, max_score, xp_awarded, missed_question_ids, created_at
+- weak_points: user_id, exam_id, question_id, miss_count, correct_streak, mastered_at, last_seen_at
+
+## Data ownership and migration
+1. The prototype's local state remains a temporary offline cache.
+2. Once authentication is introduced, each server query and mutation must scope records by the authenticated user ID.
+3. First sign-in should offer/perform a safe merge of existing local progress into that member's account, avoiding duplicate XP transactions.
+4. Server state becomes authoritative; local cache is reconciled after successful sync.
+5. Membership/entitlements are checked server-side. UI-only gates are not security.
+
+## Current status
+Membership, authentication, billing, and cloud sync are **not implemented yet**. The present Rematch Quest and Boss Exam progress is stored in browser localStorage. This document records the architecture so new progression features can be migrated to per-member storage without redesigning their domain model.

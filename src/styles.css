@@ -149,3 +149,18 @@
 .ai-eval-tags{padding:12px;display:flex;flex-wrap:wrap;gap:7px;align-items:center;color:#c2ccda}
 .ai-eval-tags span{font-size:12px;padding:5px 8px;border-radius:99px;background:#332b49;border:1px solid #65558d;color:#d9ccff}
 .ai-eval-disclaimer{display:block;padding:0 12px 12px;color:#93a2b5;line-height:1.5}
+
+.ai-progress-panel{margin:18px 0 24px;padding:18px;border:1px solid #45536b;border-radius:16px;background:linear-gradient(145deg,#161f2d,#19172b);color:#e3eaf5}
+.ai-progress-panel>header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.ai-progress-panel h2{margin:4px 0 0;font-size:21px}.ai-progress-panel h3{font-size:14px;margin:16px 0 10px;color:#d7e2f2}
+.ai-progress-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#292342;color:#c8b9ff;border:1px solid #65548e}
+.ai-progress-muted{color:#a9b7c9;line-height:1.5}
+.ai-progress-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.ai-progress-stats>div{padding:12px;border-radius:12px;background:#202b3a;border:1px solid #3a4b61}
+.ai-progress-stats small{display:block;color:#a9b7c9;font-size:11px}.ai-progress-stats strong{display:block;font-size:23px;color:#e7f1ff;margin-top:4px}.ai-progress-stats em{font-size:11px;font-style:normal;color:#a9b7c9}
+.ai-topic-performance h3,.ai-recent-list h3{display:flex;align-items:center;gap:7px}
+.ai-topic-row{display:grid;grid-template-columns:minmax(90px,1.2fr) minmax(60px,1fr) auto auto;gap:8px;align-items:center;margin:9px 0;font-size:12px}
+.ai-topic-row>span{color:#d1deef}.ai-topic-bar{height:7px;background:#303b4c;border-radius:99px;overflow:hidden}.ai-topic-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7564d8,#57b7cf)}.ai-topic-row>b{color:#d9ccff}.ai-topic-row>small{color:#8fa0b4}
+.ai-recent-row{display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:9px 0;border-top:1px solid #2d3a4c;font-size:12px}.ai-recent-row>span{flex:1;color:#d1deef;min-width:120px}.ai-recent-row>b{color:#8ce0b1}.ai-recent-row>small{color:#93a3b6}.ai-recent-row>label{background:#302846;color:#d6c9ff;border:1px solid #5d4e7e;border-radius:99px;padding:3px 7px}
+.ai-usage-line{margin-top:12px;padding-top:10px;border-top:1px solid #344258;color:#9aadc2;font-size:12px}
+@media(max-width:520px){.ai-topic-row{grid-template-columns:1fr auto;}.ai-topic-bar{grid-column:1/-1;grid-row:2}.ai-progress-stats>div{padding:9px}.ai-progress-stats strong{font-size:20px}}

@@ -1,3 +1,5 @@
+import { caseReviewLipCancerCases } from './caseReviewLipCancer';
+
 export type CaseSection = { title: string; bullets: string[]; oralAnswer?: string };
 export type UniversalCaseContent = {
   id: string;
@@ -164,4 +166,5 @@ export const traumaCaseContent: Record<string, UniversalCaseContent> = {
       { question: 'When do you consider amputation?', keyPoints: ['Non-reconstructible vascular injury, overwhelming tissue destruction, severe contamination/infection, failed salvage, unacceptable expected function or patient preference.', 'Use multidisciplinary assessment and shared decision-making; avoid relying on a score alone.'] }
     ]
   }
+  ...caseReviewLipCancerCases,
 };

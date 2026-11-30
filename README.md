@@ -11,6 +11,7 @@ Mobile-first learning platform for plastic surgery residents, built around compe
 - XP, level progression, daily quest completion
 - Local browser persistence for prototype progress
 - PWA manifest foundation
+- Cloudflare Workers static asset deployment configuration
 
 ## Learning loop
 Learn → Recall → Apply → Present → Defend → Revisit
@@ -28,7 +29,15 @@ npm run dev
 ```bash
 npm run build
 ```
-Deploy the generated `dist` folder to a static hosting service such as Cloudflare Pages.
+
+## Deploy to Cloudflare Workers
+The repository includes `wrangler.jsonc`, configured to serve the Vite build output in `dist` as static assets and use SPA fallback routing.
+
+```bash
+npm run deploy
+```
+
+For Git-connected deployments, configure the build command as `npm run build` and the deploy command as `npx wrangler deploy` (if the Cloudflare setup asks for separate commands).
 
 ## Roadmap
 1. Foundation and dashboard

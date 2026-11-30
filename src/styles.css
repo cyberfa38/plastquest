@@ -41,3 +41,13 @@
 
 /* Cloud Progress v1 account controls */
 .cloud-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px;align-items:center}.cloud-actions .account-primary,.cloud-actions .secondary-action{display:inline-flex;align-items:center;justify-content:center;gap:4px;cursor:pointer}.cloud-actions .secondary-action{border:1px solid #293546;background:#0b1119;color:#b7c2d2;border-radius:9px;padding:10px 12px;font-size:12px}.cloud-actions button:disabled{opacity:.55;cursor:wait}.sync-indicator{display:flex;align-items:center;gap:5px;width:100%;font-size:11px;color:#8e9aac}.sync-indicator svg{color:#78d5a4}
+
+/* Curriculum source-readiness UI */
+.source-status-panel{margin:14px 0 18px;padding:14px;border:1px solid var(--border,#2b3345);border-radius:14px;background:rgba(120,130,160,.06)}
+.source-status-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.source-badge{font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:800;padding:5px 9px;border-radius:999px;background:rgba(130,140,160,.14);color:var(--text-muted,#aab3c5)}
+.source-badge.source-mapped{background:rgba(80,160,220,.14);color:#72c3f2}.source-badge.reviewed{background:rgba(160,130,230,.15);color:#c2a5ff}.source-badge.learning-ready{background:rgba(65,190,130,.14);color:#73e0aa}
+.source-status-panel small{display:block;color:var(--text-muted,#9ba5b8);line-height:1.5}
+.learning-quality-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:7px;margin-top:12px}
+.learning-quality-grid span{font-size:11px;padding:6px 8px;border-radius:8px;background:rgba(130,140,160,.08)}
+.quality-pending{color:var(--text-muted,#9ba5b8)}.quality-done{color:#6fd9a2;background:rgba(65,190,130,.1)!important}

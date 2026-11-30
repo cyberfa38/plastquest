@@ -23,6 +23,8 @@ const dataFiles = [
   'src/data/caseContent.ts',
   'src/data/caseReviewLipCancer.ts',
   'src/data/cleftLipDeep.ts',
+  'src/data/flexorTendonCase.ts',
+  'src/data/digitalNerveCase.ts',
 ];
 const allCaseData = dataFiles.map((path) => fs.readFileSync(path, 'utf8')).join('\n');
 const dataKeys = new Set([...allCaseData.matchAll(/(?:'([^']+)'\s*:\s*\{|id:\s*'([^']+)'[\s,])/g)].map((m) => m[1] || m[2]));
@@ -41,11 +43,13 @@ const requiredResolvers = [
   'facialPalsyCase',
   'caseReviewLipCancerCases',
   'cleftLipDeepCase',
+  'flexorTendonCase',
+  'digitalNerveCase',
 ];
 const missingResolvers = requiredResolvers.filter((name) => !detailed.includes(name));
 
-if (caseIds.length !== 37) {
-  console.error(`Expected 37 catalog cases; found ${caseIds.length}.`);
+if (caseIds.length !== 39) {
+  console.error(`Expected 39 catalog cases; found ${caseIds.length}.`);
   process.exitCode = 1;
 }
 if (missingRoutes.length) {

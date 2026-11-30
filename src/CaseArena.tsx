@@ -1,6 +1,4 @@
 import { useState } from 'react';
-import GustiloCase from './GustiloCase';
-import RadialHumerusCase from './RadialHumerusCase';
 import { ChevronRight, Image, Stethoscope } from 'lucide-react';
 import UniversalCase from './UniversalCase';
 

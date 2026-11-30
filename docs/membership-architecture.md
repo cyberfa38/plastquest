@@ -72,3 +72,14 @@ Membership, authentication, billing, and cloud sync are **not implemented yet**.
 - API routes do not accept mutations yet.
 - Health/meta responses do not expose secrets or member information.
 - Authenticated endpoints must be added only after a session/auth implementation is in place.
+
+
+## Authentication implementation stage (Better Auth)
+- Added `better-auth` dependency.
+- Worker now dispatches `/api/auth/*` to Better Auth using the request's D1 binding.
+- Email/password sign-in is enabled in configuration.
+- Added D1 schema migration `0002_better_auth.sql` for Better Auth user, session, account, and verification tables.
+- Applied migration to remote D1 and recorded in migration table.
+- Wrangler Node.js compatibility enabled.
+- Required deployment secret: `BETTER_AUTH_SECRET`; optional `BETTER_AUTH_URL`. These have not yet been configured, so authentication route currently returns 503 until secret is set and Worker is deployed.
+- Email verification / password reset delivery are not configured; do not treat this as production-ready.

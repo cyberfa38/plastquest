@@ -5,9 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/check-case-routing.mjs && node scripts/check-case-review-index.mjs && tsc -b && vite build",
+    "build": "node scripts/check-case-routing.mjs && node scripts/check-case-review-index.mjs && tsc -b && tsc -p tsconfig.worker.json && vite build",
     "preview": "vite preview",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "dev:worker": "npm run build && wrangler dev",
+    "d1:migrate:local": "wrangler d1 migrations apply plastquest-db --local",
+    "d1:migrate:remote": "wrangler d1 migrations apply plastquest-db --remote",
+    "worker:check": "wrangler deploy --dry-run --outdir .wrangler-dry-run"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

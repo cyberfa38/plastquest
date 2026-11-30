@@ -131,8 +131,10 @@ if (handPilot) {
     'Present findings clearly in an oral examination',
   ];
   handPilot.prerequisites = ['Hand anatomy', 'Basic tendon and nerve anatomy'];
+  handPilot.uemsCompetencies = ['Basic: targeted hand-related history and hand examination; assess fractures, dislocations and ligament injuries; imaging knowledge including ultrasound for selected hand/wrist questions (UEMS 2024 pp. 85–86).'];
   handPilot.sources = [
     { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 71: Basic Hand Examination', pages: 'pp. 975–986', verified: true, note: 'Directly checked against uploaded Markdown: history, safety priorities, overview examination, individual tendon/motor tests, sensory examination, vascular tests, radiographs and provocative tests.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Hand Surgery: All aspects of skin and soft tissue disorders / microsurgery / Dupuytren’s disease; fractures and joint injuries including wrist instability', pages: 'pp. 84–87', verified: true, note: 'Mapped to basic targeted hand-related history and hand examination, clinical assessment, and knowledge of imaging including plain/stress radiographs and the role of MRI, bone scan, ultrasound, arthrography and arthroscopy.' },
     { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 92: Upper Extremity Compression Syndromes', pages: 'pp. 1277–1286', verified: true, note: 'Cross-reference for sensory tests, ultrasound/MRI and electrodiagnostic investigations in compression neuropathy; not used to imply all hand-trauma ultrasound indications.' },
   ];
   handPilot.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, case: true, recall: true, oralPresentation: true, examinerDefence: true, spacedReview: true };

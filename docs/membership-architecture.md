@@ -45,7 +45,7 @@ Membership, authentication, billing, and cloud sync are **not implemented yet**.
 - It clearly labels the current session as local / unauthenticated and does not offer fake login or payment forms.
 - Display name can be changed locally; this is only a profile-preview value.
 - Added D1 schema migration at `migrations/0001_member_progress.sql` for profiles, memberships, idempotent XP transactions, topic progress, case progress, Boss Exam attempts, and weak points.
-- The migration has not been applied to a Cloudflare D1 database. No account authentication or cloud sync is active.
+- The migration has been applied to the provisioned Cloudflare D1 database. No account authentication or cloud sync is active.
 
 ## Next implementation sequence
 1. Provision D1 database and bind it to the Worker.
@@ -54,3 +54,21 @@ Membership, authentication, billing, and cloud sync are **not implemented yet**.
 4. Add first-login local progress migration with XP transaction idempotency.
 5. Entitlement middleware and membership management; only then connect a payment provider.
 6. Founder/admin role seeding and admin tools with server-side authorization.
+
+
+## Current infrastructure status (2026-11-30)
+- D1 database provisioned: `plastquest-db`
+- Database UUID: `a5accf9f-cce1-4093-994b-129bc894d23d`
+- Jurisdiction: EU; primary region EEUR
+- Worker entrypoint: `worker/index.ts`
+- Static frontend assets binding: `ASSETS`
+- D1 binding: `DB`
+- Migration `0001_member_progress.sql` applied to the remote D1 database and recorded in `d1_migrations`.
+- Worker API scaffold: `GET /api/health`, `GET /api/meta`; other API paths return JSON 404. No authentication or user data endpoints exist yet.
+- Worker TypeScript checking is included in the project build.
+
+## API safety baseline
+- No wildcard CORS.
+- API routes do not accept mutations yet.
+- Health/meta responses do not expose secrets or member information.
+- Authenticated endpoints must be added only after a session/auth implementation is in place.

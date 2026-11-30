@@ -31,7 +31,7 @@ This tracker is a release gate, not a claim that content is complete. Each case 
 
 | Case ID | Status | Notes |
 | `trauma-humerus` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
-| `trauma-ankle-3c` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
+| `trauma-ankle-3c` | REWORKED / SOURCE AUDIT IN PROGRESS | Gustilo IIIC module corrected for source support: CTA removed as unsupported; arteriography and source-specific acute sequence/timing differences added. Renderer/build review still pending. |
 | `trauma-tibia-3c` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
 | `trauma-leg-middle` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
 | `trauma-leg-distal` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |

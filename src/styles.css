@@ -86,3 +86,38 @@
 .hand-sequence li strong,.hand-test-grid article strong{color:#f3f6fb}
 .hand-sequence li p,.hand-test-grid article p{color:#c1ccda}
 .hand-test-grid article small{color:#9ba9bb;opacity:1}
+
+/* PLASTQUEST learning cards: visual hierarchy and semantic color system */
+.learning-pilot{display:flex;flex-direction:column;gap:14px;max-width:980px;margin:0 auto;color:#e6edf6}
+.learning-pilot .pilot-header{background:linear-gradient(135deg,#211d38 0%,#131d2b 62%,#101720 100%);border-color:#514477;box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
+.learning-pilot .pilot-header h1{color:#f3f0ff}
+.learning-pilot .pilot-header>p{color:#bdc8d8}
+.learning-pilot .pilot-source{margin-top:12px;padding:11px 13px;border-radius:10px;background:#111923;border:1px solid #334155;color:#c4d0df;font-size:12px;line-height:1.6}
+.learning-pilot .pilot-stage-nav button{background:#151d29;border-color:#2d3a4b;color:#a8b5c7}
+.learning-pilot .pilot-stage-nav button.active{background:#28213e;border-color:#8b78dc;color:#d8ccff;box-shadow:0 0 0 1px rgba(139,120,220,.16)}
+.learning-pilot .pilot-stage-nav button.done{background:#14251f;border-color:#32634b;color:#80ddb0}
+.learning-pilot .pilot-content{background:linear-gradient(160deg,#151d29,#111720);border-color:#344256;box-shadow:0 8px 24px rgba(0,0,0,.16)}
+.learning-pilot .pilot-content h2{color:#d8ccff;display:flex;align-items:center;gap:9px}
+.learning-pilot .pilot-content h3{color:#9fc9ff}
+.learning-pilot .pilot-content p,.learning-pilot .pilot-content li{color:#c6d1df}
+.learning-pilot .pilot-content b,.learning-pilot .pilot-content strong{color:#f3f6fb}
+.learning-pilot .defence-card,.learning-pilot .recall-card{padding:15px 16px;margin:12px 0;border-radius:13px;background:linear-gradient(145deg,#1b2635,#151d28);border:1px solid #3a4b61;position:relative;overflow:hidden}
+.learning-pilot .defence-card:before,.learning-pilot .recall-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#8c78e0}
+.learning-pilot .defence-card>b,.learning-pilot .recall-card>b{display:block;color:#d6ccff;font-size:15px;line-height:1.55;margin:0 0 8px;padding-left:3px}
+.learning-pilot .defence-card .secondary-action,.learning-pilot .recall-card .secondary-action{background:#253448;border:1px solid #4a617a;color:#d6e5f6;border-radius:9px;padding:10px 13px;font-weight:650;transition:all .15s ease}
+.learning-pilot .defence-card .secondary-action:hover,.learning-pilot .recall-card .secondary-action:hover{background:#31445b;border-color:#6b8cad}
+.learning-pilot .model-answer{margin-top:12px;padding:13px 15px;border-radius:10px;background:linear-gradient(145deg,#123126,#142821);border:1px solid #386c52;color:#cce8d8;line-height:1.7;font-size:14px}
+.learning-pilot .model-answer b,.learning-pilot .model-answer strong{color:#90e0b4}
+.learning-pilot .case-card{background:linear-gradient(145deg,#222039,#172230);border-color:#514577;color:#e5eaf4}
+.learning-pilot .case-card>p{color:#c5d0df}
+.learning-pilot .oral-template{padding:16px;border:1px solid #3b526b;border-radius:12px;background:linear-gradient(145deg,#172b3c,#141d29)}
+.learning-pilot .oral-template p:first-child{color:#bfe1ff;background:rgba(65,140,210,.1);border-left:3px solid #58a7e8;padding:12px;border-radius:8px}
+.learning-pilot textarea{background:#0e1620!important;border:1px solid #3b4b60!important;color:#edf3fb!important}
+.learning-pilot textarea::placeholder{color:#8292a7}
+.learning-pilot .pilot-callout{background:#1d2335;border-color:#8b78dc;color:#e6e1ff}
+.learning-pilot .pilot-callout p{color:#c9c5e8}
+.learning-pilot .complete-topic{background:linear-gradient(135deg,#5f4fb2,#8471df);color:white;border:1px solid #9b8bea;box-shadow:0 5px 16px rgba(105,83,190,.22)}
+.learning-pilot .pilot-footer .secondary-action{background:#1b2634;border-color:#3a4b60;color:#c4d1e1}
+.learning-pilot .pilot-footer .primary-action{background:#5e50ac;border:1px solid #8b78dc;color:#fff;border-radius:9px;padding:10px 14px}
+.learning-pilot .pilot-source{color:#c3d0df}
+@media(max-width:700px){.learning-pilot .defence-card,.learning-pilot .recall-card{padding:13px}.learning-pilot .defence-card>b,.learning-pilot .recall-card>b{font-size:14px}.learning-pilot .model-answer{font-size:13px}}

@@ -95,4 +95,5 @@ The current app's presence of content is not evidence of clinical completeness. 
 
 | `facial-palsy` | REWORKED / SOURCE AUDIT IN PROGRESS | House–Brackmann, branch exam, corneal protection, acute repair/graft, XII–VII/cross-face/masseteric, static sling, regional/free muscle transfer, synkinesis. Source timing differences preserved. |
 
+| `panfacial-trauma` | REWORKED / SOURCE AUDIT IN PROGRESS | Panfacial case: goals, pattern-dependent sequencing (no universal order), occlusion/MMF, buttress and ZMC reconstruction, orbit, NOE, frontal sinus, postop checks, A2 model answer, drawing and examiner questions. Source synthesis/build validation pending. |
 | `facial-trauma` | REWORKED / SOURCE AUDIT IN PROGRESS | Comprehensive source-based facial trauma: ATLS, examination, CT, ZMC, orbit emergencies/indications, Le Fort, NOE, frontal sinus, mandible, nasal injury, operative principles and critical errors. Build verification pending. |

@@ -80,3 +80,5 @@ The current app's presence of content is not evidence of clinical completeness. 
 | `hand-extensor-tendon` | REWORKED / SOURCE AUDIT IN PROGRESS | Comprehensive Zones I–VIII module: mallet, central slip/Elson, fight bite, sagittal bands, zone-specific repair, splinting and rehabilitation. Routing verification and build pending. |
 
 | `hand-tendon-transfer` | REWORKED / SOURCE AUDIT IN PROGRESS | Radial palsy tendon transfer: principles, preop requirements, timing, Brand/Boyes/FCU options, routing, tension, rehab and complications. Build validation pending. |
+
+| `hand-ulnar-claw` | REWORKED / SOURCE AUDIT IN PROGRESS | Ulnar palsy and claw correction: high/low palsy, Bouvier test, Zancolli lasso, Bunnell–Stiles, static transfer, donor selection and complications. Build validation pending. |

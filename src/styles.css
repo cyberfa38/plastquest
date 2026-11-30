@@ -79,5 +79,10 @@
 @media(max-width:700px){.pilot-stage-nav{grid-template-columns:repeat(3,1fr)}.pilot-option-grid{grid-template-columns:1fr}.pilot-review-plan{grid-template-columns:repeat(2,1fr)}.pilot-content{padding:14px}.pilot-header h2{font-size:22px}}
 
 /* Hand Examination Learning Engine pilot */
-.hand-sequence{display:grid;gap:12px;padding-left:22px}.hand-sequence li{padding:12px;background:var(--surface-2,#f5f6fa);border:1px solid var(--border,#e5e7eb);border-radius:12px}.hand-sequence p{margin:5px 0 0}
-.hand-test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.hand-test-grid article{padding:12px;border:1px solid var(--border,#e5e7eb);border-radius:12px;background:var(--surface,#fff)}.hand-test-grid article p{margin:5px 0;font-size:.93rem}.hand-test-grid article small{opacity:.72}
+.hand-sequence{display:grid;gap:12px;padding-left:22px}.hand-sequence li{padding:12px;background:#151c27;color:#e7edf6;border:1px solid #303c4d;border-radius:12px}.hand-sequence p{margin:5px 0 0}
+.hand-test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.hand-test-grid article{padding:12px;border:1px solid #303c4d;border-radius:12px;background:#151c27;color:#e7edf6}.hand-test-grid article p{margin:5px 0;font-size:.93rem}.hand-test-grid article small{opacity:.72}
+
+/* Contrast fix: hand examination cards on dark theme */
+.hand-sequence li strong,.hand-test-grid article strong{color:#f3f6fb}
+.hand-sequence li p,.hand-test-grid article p{color:#c1ccda}
+.hand-test-grid article small{color:#9ba9bb;opacity:1}

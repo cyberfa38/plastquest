@@ -12,7 +12,7 @@
     {
       "binding": "DB",
       "database_name": "plastquest-db",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "a5accf9f-cce1-4093-994b-129bc894d23d",
       "migrations_dir": "migrations"
     }
   ]

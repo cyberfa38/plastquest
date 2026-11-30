@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowLeft, ChevronLeft, ChevronRight, Eye, ShieldAlert } from 'lucide-react';
+import { ArrowLeft, ChevronLeft, ChevronRight, Eye, ShieldAlert, Brain } from 'lucide-react';
 import type { CaseItem } from './data/caseCatalog';
 import { traumaCaseContent } from './data/caseContent';
 
@@ -9,7 +9,8 @@ export default function UniversalCase({ selected, onBack }: Props) {
   const content = traumaCaseContent[selected.id];
   const [mode, setMode] = useState<typeof modes[number]>('LEARN');
   const [section, setSection] = useState(0);
-  const [revealed, setRevealed] = useState(false);\n  const [revealedQuestion, setRevealedQuestion] = useState<number | null>(null);
+  const [revealed, setRevealed] = useState(false);
+  const [revealedQuestion, setRevealedQuestion] = useState<number | null>(null);
   const [answer, setAnswer] = useState('');
   const sections = content?.sections ?? [];
   const current = sections[section];
@@ -18,7 +19,7 @@ export default function UniversalCase({ selected, onBack }: Props) {
     <button className="back-link" onClick={onBack}><ArrowLeft size={16}/> Case library</button>
     <section className="case-workspace">
       <div className="case-workspace-head"><div><div className="eyebrow">UNIVERSAL CASE ENGINE · {selected.world.toUpperCase()}</div><h1>{selected.title}</h1></div><span className="case-number">{section+1} / {sections.length}</span></div>
-      <div className="case-photo-placeholder"><Eye size={30}/><strong>Image-first case prompt</strong><p>{selected.prompt}</p><small>Upload / clinical image analysis will be connected in the next development pass.</small></div>
+      <div className="case-photo-placeholder"><Eye size={30}/><strong>Image-first case prompt</strong><p>{selected.prompt}</p><small>Case-specific visual asset is pending. This prompt is the clinical anchor; no unrelated image will be used.</small></div>
       <div className="case-stage-nav">{modes.map(m=><button key={m} className={mode===m?'active':''} onClick={()=>{setMode(m);setRevealed(false);setRevealedQuestion(null)}}><span>{m[0]}</span><small>{m}</small></button>)}</div>
       {mode==='LEARN'&&<article className="case-stage"><div className="case-stage-title"><span>SECTION {section+1}</span><h2>{current.title}</h2></div><ul>{current.bullets.map((b,i)=><li key={i}>{b}</li>)}</ul><div className="case-challenge"><ShieldAlert size={17}/><div><b>Oral board pearl</b><p>State the priority first. Then give your patient-specific plan and justify each decision.</p></div></div><div className="case-nav-actions">{section>0&&<button className="secondary-action" onClick={()=>setSection(section-1)}><ChevronLeft/>Previous</button>}{section<sections.length-1?<button className="complete-topic" onClick={()=>setSection(section+1)}>Next section<ChevronRight/></button>:<button className="complete-topic" onClick={()=>setMode('RECALL')}>Start recall<Brain/></button>}</div></article>}
       {mode==='RECALL'&&<article className="case-stage"><div className="case-stage-title"><span>ACTIVE RECALL</span><h2>Close the notes. Rebuild your plan.</h2></div><p>Answer aloud or type a short outline: image description → immediate priorities → examination → investigations → diagnosis → definitive plan → complications.</p><textarea value={answer} onChange={e=>setAnswer(e.target.value)} placeholder="Your answer / key points…" rows={6}/><button className="reveal-answer" onClick={()=>setRevealed(!revealed)}><Eye size={16}/>{revealed?'Hide self-check':'Reveal self-check'}</button>{revealed&&<ul>{sections.flatMap(s=>s.bullets.slice(0,2)).map((b,i)=><li key={i}>{b}</li>)}</ul>}<button className="complete-topic" onClick={()=>setMode('APPLY')}>Move to application<ChevronRight/></button></article>}

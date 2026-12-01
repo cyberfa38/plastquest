@@ -1,0 +1,356 @@
+# PLASTQUEST Master Product Roadmap
+**Status:** Living roadmap — authoritative continuation point  
+**Last updated:** 2026-12-01  
+**North star:** Become the most useful plastic surgery learning platform across the learner journey—from first exposure to plastic surgery through residency, fellowship, specialist practice, and board preparation.
+
+> PLASTQUEST is a knowledge and clinical-reasoning platform first, an exam simulator second, and a game that makes consistent learning rewarding throughout.
+
+## 0. Product principles (non-negotiable)
+- **Breadth before exam-only optimisation:** Oral Exam remains important, but cannot dominate the product.
+- **Teach, then test:** curriculum lessons must exist before expecting users to perform in AI mock exams.
+- **Source-grounded:** use the five-source library and source hierarchy below. Distinguish direct source content, synthesis, and AI-generated practice. Never fabricate chapter/page references.
+- **Depth by level:** Beginner → Core Resident → Advanced Resident/Fellow → Specialist/Board Track. Same topic can offer progressively deeper layers.
+- **Progress means learning evidence:** reading, recall, application, explanation, clinical decisions, oral performance, and spaced retention are separate signals.
+- **XP rewards meaningful actions:** prevent XP farming; reward completion, accuracy, improvement, streak consistency, and mastery.
+- **Build incrementally:** small commits, build checks, and verification. Never claim a feature is live without checking.
+- **Subscription must feel earned:** users should see value in a free tier and clear, compelling advanced features—not paywalls around an empty curriculum.
+
+## 1. Source library & hierarchy
+### Primary teaching source
+1. Jeffrey E. Janis — *Essentials of Plastic Surgery*, 3rd ed. (2022) Markdown.
+
+### Supporting source material
+2. *Essentials of Plastic Surgery: Q&A Companion* (2023) Markdown — chapter-aligned recall and application questions.
+3. *Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom* Markdown — board-review reinforcement.
+4. *Plastic Surgery Case Review: Oral Board Study Guide* (2014) Markdown — case-based practice and oral framing.
+5. UEMS 2024.31 Revised ETR — Plastic, Reconstructive and Aesthetic Surgery Markdown — competency and coverage audit.
+
+### Source rules
+- Janis is the default teaching backbone.
+- Q&A/Pearls are reinforcement and self-assessment; do not silently override primary text.
+- Case Review is for clinical application and exam practice.
+- UEMS maps competencies and coverage; it is not a substitute for textbook teaching.
+- External research is explicitly labelled as supplementary and used for updates, verification, or identified gaps.
+- Topic metadata should track: source located, content inspected, chapter mapping verified, page mapping verified, UEMS mapping verified, review status, reviewer, version, last-reviewed date.
+- Copyright-aware implementation: create original summaries, explanations, teaching structures, quizzes, and feedback; do not expose large verbatim copyrighted passages or reproduce source question banks wholesale.
+
+## 2. Learning architecture
+Every curriculum topic should eventually provide:
+1. **Orientation:** why it matters, prerequisite knowledge, learning objectives, difficulty/level.
+2. **Core lesson:** definitions, mechanisms, classification, indications, principles.
+3. **Anatomy:** layers, blood supply, innervation, landmarks, danger zones, functional anatomy.
+4. **Assessment:** history, physical examination, investigations, interpretation, classifications.
+5. **Decision framework:** timing, priorities, indications/contraindications, options, decision branches.
+6. **Technique/operative principles:** planning, steps at educational level, technical pearls, pitfalls.
+7. **Complications:** prevention, recognition, immediate response, definitive management.
+8. **Outcome/follow-up:** rehabilitation, patient counselling, function, aesthetic outcome, recurrence.
+9. **Visual learning:** diagrams, anatomy illustrations, algorithms, comparison tables, surgical planning visuals.
+10. **Active recall:** flashcards, cloze, short-answer, MCQ, image-based recognition.
+11. **Clinical application:** cases with progressive disclosure and decision checkpoints.
+12. **Teach-back/oral:** explain to a colleague, structured presentation, examiner challenge.
+13. **Spaced review:** schedule based on performance, confidence, and forgetting.
+14. **Source and provenance:** source links/metadata, review state, uncertainty flags.
+
+## 3. Learner journeys & content depth
+### Beginner / medical student
+- Plain-language orientation, vocabulary, anatomy foundations, why/how explanations.
+- Guided pathways and prerequisite recommendations.
+- Low-pressure quizzes and basic cases.
+
+### Junior resident
+- Practical consult framework, assessment, investigations, priorities, common operations/reconstruction principles.
+- “What should I do next?” decision checkpoints.
+- Common complications and on-call scenarios.
+
+### Senior resident / fellow
+- Complex decision-making, alternative options, trade-offs, evidence, operative planning, salvage strategies.
+- Difficult cases, complications, advanced anatomy and flap selection.
+
+### Specialist / board candidate
+- Rapid revision, advanced case debates, nuanced indications, evidence updates, oral/board simulation.
+- UEMS/EBOPRAS coverage map and timed exam tracks.
+
+## 4. Product pillars
+### A. Curriculum / Knowledge Hub (highest priority)
+- Comprehensive, searchable master curriculum.
+- Curriculum organised by Essentials' seven parts plus cross-cutting Trauma & Emergency.
+- Filters: level, anatomy, procedure, condition, exam relevance, duration, source status.
+- Topic pages with consistent lesson template and learning objectives.
+- Topic coverage and source-mapping dashboard.
+- Bookmark, notes, highlights, personal learning path.
+- Content status: Unmapped → Source-mapped → Draft → Reviewed → Learning-ready → Updated/Needs review.
+
+### B. Study Room / Lesson Engine (highest priority)
+Study Room becomes the active learning workspace—not an empty page.
+- Read/learn mode with progressive sections and beautiful visual hierarchy.
+- Beginner / Core / Advanced / Board-level toggles.
+- “Explain simply”, “Deep dive”, “Compare options”, “Clinical pearl”, “Pitfalls”, “Exam focus” tools.
+- AI tutor chat grounded in the selected topic and source excerpts; show when the answer is synthesis or external.
+- Ask a question at any point; tutor should preserve the current topic context.
+- Generate a session plan: 10-, 25-, or 60-minute learning session.
+- End-of-lesson knowledge check and summary.
+- Track section completion, time, recall performance, and confidence separately.
+
+### C. Recall / Question Engine
+- MCQ, single-best-answer, multi-select, short answer, cloze, image recognition, oral recall.
+- Q&A Companion and Pearls topics mapped to curriculum.
+- Adaptive difficulty and explanations for all options.
+- Question provenance and quality review.
+- Mistake notebook and “why I got this wrong” tags.
+- Generate new practice only from grounded topic material; label AI-generated items.
+
+### D. Clinical Case Arena
+- Progressive case presentation: initial complaint → history → examination → investigations → diagnosis → plan → operative strategy → complications/follow-up.
+- Reveal information in stages; score prioritisation and reasoning, not just final answer.
+- Branching decisions with rationale.
+- Case levels: beginner guided, resident, advanced, board.
+- Source-based cases and AI-generated cases clearly distinguished.
+- Existing case bank and facial trauma/boss cases retained and expanded.
+
+### E. AI Oral Exam / Boss Exams (keep strong; rebalance)
+- Continue examiner simulation, one question at a time, timed stations, rubric feedback.
+- Topic-specific and integrated cases.
+- Targeted weak-point missions use rubric-specific scoring when possible.
+- Examiner style settings: supportive, standard, strict.
+- Answer structure coach and feedback examples.
+- Oral exam becomes one activity within a topic learning loop, not the only learning content.
+
+### F. Personal mastery / adaptive learning
+- Topic mastery evidence: lesson completion, recall, MCQ, case, oral, spaced retention.
+- Confidence calibration: confident-but-wrong is a priority.
+- Review queue (due today, overdue, weak, recently learned).
+- Forgetting curve/spaced repetition with transparent scheduling.
+- Weak points are temporary, contextual signals.
+- Adaptive curriculum: recommend next topic, prerequisites, review, and challenge.
+- Learning analytics: accuracy, retention, improvement, time-to-mastery; avoid vanity metrics.
+
+### G. Gamification / XP / competitive layer
+- XP is unified across learning activities with an anti-farming policy.
+- Reward first meaningful completion, correct recall, case reasoning, oral performance, improvement, streaks, review, and mastery.
+- Separate **XP/Level** (engagement/progression) from **Mastery** (evidence).
+- Skill tree reflects activity evidence; no skill unlock based solely on clicks.
+- Quests: daily, weekly, curriculum, adaptive weak-point, team, seasonal.
+- Mission chains: Learn → Recall → Apply → Explain → Challenge → Review/Mastery.
+- Boss exams: integrated high-stakes checkpoints with rewards and unlocks.
+- Achievements, badges, cosmetic profile items, titles, streak protection/forgiveness.
+- Leaderboards: friends, cohort, specialty track, weekly season; opt-in and fair, no pay-to-win.
+- Team competitions, study groups, challenges, and collaborative case discussions.
+- XP anti-abuse: daily caps for repeated activity, diminishing returns, duplicate question detection, quality thresholds, server-side validation after accounts.
+
+### H. Community / social
+- Study cohorts and residency groups.
+- Peer oral practice, case discussion, challenge rooms.
+- Share study plans and achievements.
+- Moderation, reporting, privacy controls, verified professional profile options.
+- No patient-identifying data; strict case anonymisation reminders.
+
+### I. Accounts, cloud, mobile & subscription
+- Authentication, onboarding, learner level/goals, profile.
+- User-scoped cloud progress and sync, conflict handling, backup.
+- Privacy, export/delete, consent, terms, disclaimers, support.
+- Subscription entitlements validated server-side.
+- Free tier that demonstrates value; paid tier unlocks deeper content, AI tutor limits/advanced modes, adaptive plans, advanced cases, analytics, and exam tracks.
+- Avoid promising production billing/account infrastructure before end-to-end verification.
+- App Store/PWA readiness, accessibility, offline learning, notifications, localisation.
+
+### J. Content operations / quality control
+- Admin CMS for topics, source mappings, versions, review state, correction reports.
+- Editorial workflow: draft → source-check → clinical review → publish → review date.
+- AI content pipeline with grounded source excerpts and provenance.
+- Reviewer checklist, clinical safety flags, version history.
+- Usage analytics to find confusing lessons and missing content.
+- Content freshness review for rapidly changing topics.
+
+## 5. XP & mastery framework (design target)
+XP rewards (tune after analytics):
+- Read/complete a lesson section: small XP, once per section/version.
+- Lesson knowledge check: accuracy-scaled XP.
+- Recall session: accuracy + streak + difficulty.
+- Case Arena: reasoning rubric, completeness, decision quality.
+- Oral Exam: rubric-based score, improvement bonus.
+- Spaced review: due-item completion and retention bonus.
+- Topic mastery: substantial one-time reward after multi-modal evidence.
+- Boss exam: large reward, first clear and improvement bonus.
+- Weekly quest chain: bonus for diverse activity, not repetition.
+
+Mastery should require evidence from at least multiple modalities; suggested initial rule for a topic:
+- Lesson exposure/completion,
+- Recall threshold,
+- Case/application threshold,
+- and a later spaced review.
+Oral evidence is optional unless topic/track specifically requires it.
+Do not let users farm XP by repeatedly clicking “complete” or replaying easy questions.
+
+## 6. Roadmap phases and gates
+### Phase 0 — Product continuity & technical foundation
+**Status:** In progress / prototype.
+- [x] Product vision and source policy documentation.
+- [x] Master curriculum audit and seven-part navigation scaffold.
+- [x] Core gamification, XP, progression, achievements, skill tree.
+- [x] AI Oral Exam and structured rubric history.
+- [x] Weak-point signals and adaptive mission engine.
+- [x] Build/CI checks established.
+- [ ] Confirm full repo architecture and persistence limitations.
+- [ ] Establish content-data schema and stable IDs.
+- [ ] Add a single authoritative roadmap/status file and use it at every continuation.
+**Gate:** app build stable, roadmap/status updated, progress persistence understood.
+
+### Phase 1 — Curriculum & Knowledge Hub (NEXT; highest priority)
+1. Audit current curriculum UI and data against the master audit.
+2. Build complete searchable curriculum tree and filters.
+3. Connect topics to stable IDs, levels, prerequisites, source mappings.
+4. Create topic overview pages and content status.
+5. Add coverage dashboard (Essentials chapters + UEMS competency audit).
+6. Ensure “Curriculum” navigation actually opens and teaches, not just lists.
+**Gate:** every curriculum domain navigable; clear topic-level learning entry point; content status honest.
+
+### Phase 2 — Study Room / Content Engine (NEXT AFTER CURRICULUM SCAFFOLD)
+1. Implement reusable lesson schema and rendering.
+2. Pilot 3 high-quality source-grounded modules:
+   - Wound healing
+   - Reconstructive principles / complex wounds
+   - Flaps and flap selection
+3. Each pilot includes core lesson, anatomy/principles, algorithms, pitfalls, recap, active recall, case, source metadata.
+4. Implement level-aware content depth.
+5. AI tutor contextual Q&A with source-grounding/provenance.
+6. Add lesson notes, bookmarks, progress and review scheduling.
+**Gate:** a learner can study a topic end-to-end without leaving the app; content quality validated before scaling.
+
+### Phase 3 — Recall & adaptive learning
+1. Build flashcard/recall engine and question types.
+2. Map Q&A Companion and Pearls coverage.
+3. Error notebook and confidence scoring.
+4. Spaced repetition/review queue.
+5. Adaptive recommendation system.
+**Gate:** recall data feeds mastery, weak points, missions, and review schedule.
+
+### Phase 4 — Clinical Case Arena 2.0
+1. Guided case workflow with checkpoints.
+2. Investigation selection and interpretation.
+3. Differential diagnosis and classification.
+4. Treatment and reconstructive planning.
+5. Complications/follow-up branches.
+6. Rubric and source traceability.
+**Gate:** cases test application and reasoning with transparent feedback.
+
+### Phase 5 — AI Tutor & clinical reasoning
+1. Grounded topic tutor.
+2. “Teach me”, “explain simply”, “compare”, “quiz me”, “challenge me”, “make a study plan”.
+3. Source citations/quotes only within copyright-safe limits.
+4. Explicit confidence and uncertainty.
+5. Guardrails for patient-specific requests and emergencies.
+**Gate:** reliable, useful, grounded tutor; evaluate quality against expert-reviewed test prompts.
+
+### Phase 6 — Gamification 2.0
+1. Unified activity-to-XP ledger and anti-farming.
+2. Multi-modal mastery rules.
+3. Mission chains with persistent stages.
+4. Topic completion rewards.
+5. Daily/weekly/curriculum quests.
+6. Boss progression and unlocks.
+7. Leaderboards/seasons/team challenges.
+**Gate:** engagement supports learning and does not distort clinical quality.
+
+### Phase 7 — Community & competition
+1. Cohorts and study groups.
+2. Peer challenge rooms.
+3. Team quests.
+4. Leaderboards with opt-in/privacy controls.
+5. Moderation, reporting, and safety.
+**Gate:** safe social features and fair scoring.
+
+### Phase 8 — Accounts, cloud sync & monetization
+1. Authentication and onboarding.
+2. Cloud persistence and sync.
+3. User profile and goals.
+4. Subscription model and server-side entitlements.
+5. Free/paid value design.
+6. Privacy/legal/support.
+7. Analytics and retention experiments.
+**Gate:** subscription and sync verified end-to-end; no UI-only security.
+
+### Phase 9 — Launch readiness
+- UX polish and accessibility.
+- Performance, mobile, offline behaviour.
+- Content review and coverage audit.
+- Security and privacy review.
+- App Store/PWA packaging and submission assets.
+- Beta testing with residents, fellows, and specialists.
+- Feedback, crash reporting, analytics, support process.
+- Release checklist and rollback plan.
+
+## 7. First execution backlog (ordered)
+### Sprint 1: Curriculum scaffold audit & UI
+- Inspect current Curriculum, Study Room, topic data, routing, and progress state.
+- Compare against roadmap and existing curriculum audit.
+- Build missing navigation/search/filters and stable topic records.
+- Add “learning level” selection.
+- Create a topic detail shell with objectives, source status, and learning activities.
+- Add dashboard entry points: Continue learning, recommended next, review due.
+
+### Sprint 2: Lesson schema & rendering
+- Define typed lesson schema.
+- Build attractive, readable lesson renderer with sections, callouts, comparison tables, algorithms, images/diagram slots, and key takeaways.
+- Add progress per lesson.
+- Build source/provenance panel.
+- Create the first source-reviewed lessons.
+
+### Sprint 3: Three flagship modules
+- Wound healing.
+- Complex wounds / reconstructive planning.
+- Basics of flaps / flap selection.
+- For each: beginner, core, advanced, board layers; recall; clinical case; oral challenge; review.
+
+### Sprint 4: Recall and XP integration
+- Add question/flashcard activity.
+- Tie XP to quality and first completion.
+- Feed wrong answers to weak-point tracking.
+- Add due review to dashboard.
+
+### Sprint 5: Case Arena integration
+- Make topic lessons launch cases and cases return mastery evidence.
+- Case scoring with reasoning rubrics.
+
+## 8. Definition of done for a learning module
+- Stable topic ID and prerequisites.
+- Objectives and audience level.
+- Source metadata and exact mapping status.
+- Content reviewed against primary source.
+- Clear distinction between source content and supplementary synthesis.
+- Lesson UI works on mobile and desktop.
+- Recall questions with explanations.
+- At least one case/application activity.
+- Optional oral challenge.
+- Completion and mastery tracking.
+- XP reward is non-farmable.
+- Weak-point/review integration.
+- Accessibility and loading/error states.
+- CI build passes.
+
+## 9. Current implementation snapshot (2026-12-01)
+**Built/implemented (verify on branch before relying on this list):**
+- XP/levels, daily quests/streak, achievements, skill tree.
+- Dashboard progression and specialty mastery.
+- AI Oral Exam with structured rubric/history.
+- Adaptive missions from weak points/rubric evidence.
+- Mission attempts, streak, best score, mastery tracking.
+- Case Arena and facial trauma boss content (quality audit exists).
+- Curriculum navigation scaffold based on Essentials Parts I–VII plus cross-cutting Trauma.
+- Membership architecture documentation exists; production auth/sync/billing must not be assumed.
+
+**Known product gap:**
+- Curriculum is primarily a structure/navigation scaffold; rich, source-reviewed lesson content is not yet broadly populated.
+- Study Room does not yet function as a comprehensive source-grounded learning engine.
+- The app overweights oral simulation relative to teaching, recall, and clinical application.
+
+**Immediate next task:** start Sprint 1 audit and implement the Curriculum/Knowledge Hub scaffold, then Sprint 2 lesson renderer. Keep AI Oral Exam intact and integrate it into the broader topic learning loop.
+
+## 10. Continuity protocol for new conversations
+At the start of any new PLASTQUEST session:
+1. Read this file first.
+2. Read `docs/product-vision-roadmap.md`, `docs/plastic-surgery-master-curriculum-audit.md`, and `docs/learning-source-policy.md`.
+3. Check the latest GitHub commit and Actions build.
+4. Check the five source files in Library when content work depends on them.
+5. Confirm the current sprint/task and last verified build.
+6. Continue from the **Immediate next task**; do not restart planning, drift into unrelated features, or prioritise Oral Exam over the curriculum/content engine without a roadmap reason.
+7. After each meaningful implementation, update this roadmap's current snapshot/next task and verify build.

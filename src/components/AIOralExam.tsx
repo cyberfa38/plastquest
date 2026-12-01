@@ -12,6 +12,7 @@ export default function AIOralExam({onComplete}:Props){
  const [question,setQuestion]=useState('');
  const [feedback,setFeedback]=useState('');
  const [result,setResult]=useState<Response|null>(null);
+ const [earnedXP,setEarnedXP]=useState(0);
  const [error,setError]=useState('');
  async function call(stage:string,history:Turn[]){
   setLoading(true);setError('');
@@ -30,13 +31,13 @@ export default function AIOralExam({onComplete}:Props){
   finally{setLoading(false)}
  }
  async function begin(){const d=await call('start',[]);if(d?.nextQuestion){setQuestion(d.nextQuestion);setStarted(true);setTurns([]);setResult(null);setFeedback('')}}
- async function submit(){if(draft.trim().length<15)return;const h=[...turns,{question,answer:draft.trim()}];setTurns(h);setDraft('');const d=await call('continue',h);if(d){setFeedback(d.examinerFeedback||'');if(d.finished){setResult(d);const score=Number(d.score||0),maxScore=Number(d.maxScore||10);const xpAwarded=Math.max(25,Math.min(75,Math.round(25+score/maxScore*50)));onComplete?.({date:new Date().toISOString(),topic,score,maxScore,xpAwarded,weakPoints:d.weakPointTags||[]});}else if(d.nextQuestion)setQuestion(d.nextQuestion)}}
- function reset(){setStarted(false);setTurns([]);setQuestion('');setDraft('');setFeedback('');setResult(null)}
+ async function submit(){if(draft.trim().length<15)return;const h=[...turns,{question,answer:draft.trim()}];setTurns(h);setDraft('');const d=await call('continue',h);if(d){setFeedback(d.examinerFeedback||'');if(d.finished){setResult(d);const score=Number(d.score||0),maxScore=Number(d.maxScore||10);const xpAwarded=Math.max(25,Math.min(75,Math.round(25+score/Math.max(1,maxScore)*50)));setEarnedXP(xpAwarded);onComplete?.({date:new Date().toISOString(),topic,score,maxScore,xpAwarded,weakPoints:d.weakPointTags||[]});}else if(d.nextQuestion)setQuestion(d.nextQuestion)}}
+ function reset(){setStarted(false);setTurns([]);setQuestion('');setDraft('');setFeedback('');setResult(null);setEarnedXP(0)}
  const setup=<><label className="ai-oral-label">Choose examination topic</label><select value={topic} onChange={e=>setTopic(e.target.value)}>{topics.map(t=><option key={t}>{t}</option>)}</select><div className="ai-oral-rules"><b>Exam format</b><ul><li>English oral-exam style</li><li>Five question / follow-up turns</li><li>Examiner challenges your reasoning</li><li>Final score, omissions and weak points</li></ul></div><button className="ai-oral-start" onClick={begin} disabled={loading}>{loading?'Examiner preparing…':'Start oral exam'}</button></>;
  const exam=<><div className="ai-oral-progress"><span>QUESTION {turns.length+1} / 5</span><div><i style={{width:`${turns.length/5*100}%`}}/></div></div><div className="ai-oral-question"><b>EXAMINER</b><p>{question}</p></div>{feedback&&<div className="ai-oral-feedback"><b>Examiner feedback</b><p>{feedback}</p></div>}<label className="ai-oral-label">Your answer</label><textarea value={draft} onChange={e=>setDraft(e.target.value)} rows={5} placeholder="Speak your answer aloud, then type your key points…"/><button className="ai-oral-start" onClick={submit} disabled={loading||draft.trim().length<15}>{loading?'Examiner reviewing…':<><Send size={16}/> Submit answer</>}</button><button className="ai-oral-reset" onClick={reset}>End exam</button></>;
  const report=<div className="ai-oral-final">
   <div className="ai-oral-final-score"><span>FINAL SCORE</span><strong>{result?.score??'—'}<small>/{result?.maxScore??10}</small></strong></div>
-  <h3>Examiner report</h3><p>{result?.summary}</p>
+  <h3>Examiner report</h3><div className="ai-oral-xp-earned">⚡ +{earnedXP} XP earned and saved to your PLASTQUEST progress</div><p>{result?.summary}</p>
   {result?.strengths?.length ? <div><h4>Strengths</h4><ul>{result.strengths.map((x,i)=><li key={i}>{x}</li>)}</ul></div> : null}
   {result?.criticalOmissions?.length ? <div><h4>Critical omissions</h4><ul>{result.criticalOmissions.map((x,i)=><li key={i}>{x}</li>)}</ul></div> : null}
   {result?.weakPointTags?.length ? <div className="ai-eval-tags">Weak points: {result.weakPointTags.map(t=><span key={t}>{t}</span>)}</div> : null}

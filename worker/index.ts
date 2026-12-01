@@ -73,7 +73,7 @@ function createAuth(env: Env, origin: string) {
     secret: env.BETTER_AUTH_SECRET!,
     baseURL: env.BETTER_AUTH_URL || productionOrigin,
     emailAndPassword: { enabled: true },
-    socialProviders: env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET ? { google: { clientId: env.GOOGLE_CLIENT_ID, clientSecret: env.GOOGLE_CLIENT_SECRET } } : {},
+    socialProviders: env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET ? { google: { clientId: env.GOOGLE_CLIENT_ID, clientSecret: env.GOOGLE_CLIENT_SECRET, redirectURI: "https://plastquest.frknyldz38.workers.dev/api/auth/callback/google" } } : {},
     trustedOrigins: [...new Set([origin, productionOrigin, env.BETTER_AUTH_URL].filter(Boolean) as string[])],
   });
 }

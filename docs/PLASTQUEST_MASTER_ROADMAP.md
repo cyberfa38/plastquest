@@ -453,3 +453,12 @@ At the start of any new PLASTQUEST session:
 - Privacy-by-design: minimize collection, prohibit patient-identifiable case material, disclose AI/data processors, secure accounts, offer account deletion, document retention/transfers, and accurately complete App Store privacy disclosures.
 - If paid digital content/subscriptions are enabled, design for applicable Apple In-App Purchase rules, transparent pricing/renewal/cancellation and restore flow; region-specific exceptions must be verified rather than assumed.
 - Official Apple guidelines were checked on 2026-12-01; re-check immediately before submission because policies may change.
+
+
+## Wound Healing Q&A MCQ coverage sprint (2026-12-01)
+- Verified earlier App Store readiness commits #589 and #590 both passed CI.
+- Inspected the Q&A Companion Chapter 1 retrieved text for concepts (not copying source questions). Expanded the original PLASTQUEST Wound Healing MCQ bank from 12 to 20 questions, covering: healing phases, inflammatory cells, collagen, remodeling, tensile strength, growth factors, myofibroblast contraction, epithelialization, healing types, connective-tissue disorders, steroid/vitamin context, smoking cessation/cotinine, nicotine perfusion effects, chemotherapy timing, biofilm, abnormal scar distinction, multimodal keloid management, tissue hypoxia, and smoking effects.
+- Every question remains tagged with source chapter ID, source concept, weak-point tags, difficulty, and reviewStatus='draft'. No XP/mastery eligibility.
+- Added Wound Healing mapping entry (Chapter 1 p.3; TOC verified) with 19 coverage targets aligned to MCQ sourceTopic tags.
+- Knowledge Check UI now includes a chapter coverage panel showing concepts covered/missing and a compact responsive concept-tag display. This is intended to avoid the previous unreadable low-contrast mobile answer controls; maintain mobile readability in further UI QA.
+- Chapter source concept excerpts inspected; this is not yet equivalent to complete editorial review of every source question or clinical approval of all generated MCQs. Next: perform question-level accuracy review and integrate incorrect answers with weak-point/revision tracking after approval.

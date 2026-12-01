@@ -1,25 +1,62 @@
 import { useState } from 'react';
 import { Sparkles, Brain, GraduationCap, Swords, MessageCircle, Zap, BookOpen, RotateCcw } from 'lucide-react';
 
-type Props={topic:string;context?:string};
-type TutorResponse={answer:string;keyPoints?:string[];examPearls?:string[];memoryHook?:string;miniRecall?:string[];clinicalApplication?:string;sourceBasis?:string;followUpQuestion?:string};
-const modes=[{id:'teach',label:'Teach',icon:GraduationCap},{id:'challenge',label:'Challenge',icon:Swords},{id:'clinical',label:'Clinical',icon:Brain},{id:'explain',label:'Simple',icon:MessageCircle},{id:'recall',label:'Recall',icon:RotateCcw}];
-const quickPrompts=['Give me a 60-second overview','Create a step-by-step algorithm','Compare the main techniques','What are the common mistakes?'];
-export default function AITutorPanel({topic,context=''}:Props){
- const [mode,setMode]=useState('teach');const [question,setQuestion]=useState('');const [busy,setBusy]=useState(false);const [result,setResult]=useState<TutorResponse|null>(null);const [error,setError]=useState('');
- async function ask(q=question){if(!q.trim())return;setBusy(true);setError('');try{const r=await fetch('/api/ai/tutor',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({topic,mode,question:q,context})});const j=await r.json();if(!r.ok)throw new Error(j.message||j.error||'AI request failed');setResult(j.response);setQuestion('')}catch(e){setError(e instanceof Error?e.message:'AI unavailable')}finally{setBusy(false)}}
- return <section className="ai-tutor-panel ai-tutor-v2"><header className="ai-tutor-header"><div className="ai-tutor-mark"><Sparkles/></div><div><strong>PLASTQUEST AI TUTOR</strong><small>Learn · understand · recall · apply</small></div></header>
- <div className="ai-tutor-modes">{modes.map(m=><button key={m.id} className={mode===m.id?'active':''} onClick={()=>setMode(m.id)}><m.icon size={15}/>{m.label}</button>)}</div>
- <div className="ai-tutor-quick-prompts">{quickPrompts.map((p,i)=><button key={p} onClick={()=>{setMode(i===0?'explain':i===1?'teach':'clinical');setQuestion(p)}}>{p}</button>)}</div>
- <textarea value={question} onChange={e=>setQuestion(e.target.value)} placeholder={mode==='challenge'?'Give me a difficult question and challenge my reasoning…':mode==='recall'?'Test my recall. Ask one question at a time…':'Ask about this topic, request an algorithm, compare techniques, or explain a concept…'} rows={3}/>
- <button className="ai-tutor-submit" disabled={busy||!question.trim()} onClick={()=>ask()}><Sparkles size={16}/>{busy?'Building your learning response…':'Ask AI tutor'}</button>{error&&<p className="ai-tutor-error">{error}</p>}
- {result&&<div className="ai-tutor-result"><h3>Learning response</h3><div className="ai-tutor-answer">{result.answer}</div>
- {result.sourceBasis&&<div className="ai-tutor-source-note"><BookOpen size={15}/><span>{result.sourceBasis}</span></div>}
- {result.keyPoints?.length>0&&<section className="ai-tutor-section"><h4><Zap size={15}/> High-yield points</h4><ul>{result.keyPoints.map((p,i)=><li key={i}>{p}</li>)}</ul></section>}
- {result.examPearls?.length>0&&<section className="ai-tutor-section"><h4>💎 Clinical / exam pearls</h4><ul>{result.examPearls.map((p,i)=><li key={i}>{p}</li></ul></section>}
- {result.memoryHook&&<div className="ai-tutor-memory"><b>🧠 Memory hook</b><p>{result.memoryHook}</p></div>}
- {result.clinicalApplication&&<section className="ai-tutor-section"><h4>Apply it</h4><p>{result.clinicalApplication}</p></section>}
- {result.miniRecall?.length>0&&<section className="ai-tutor-recall"><h4>Active recall</h4>{result.miniRecall.map((p,i)=><details key={i}><summary>Question {i+1}: {p.split('|')[0]}</summary><p>{p.split('|').slice(1).join('|')||'Try to answer before revealing the explanation.'}</p></details>}</section>}
- {result.followUpQuestion&&<div className="ai-tutor-followup"><b>Next challenge</b><p>{result.followUpQuestion}</p><button onClick={()=>{setMode('challenge');setQuestion(result.followUpQuestion||'')}}>Try this question</button></div>}</div>}
- </section>
+type Props = { topic: string; context?: string };
+type TutorResponse = {
+ answer: string; keyPoints?: string[]; examPearls?: string[]; memoryHook?: string;
+ miniRecall?: string[]; clinicalApplication?: string; sourceBasis?: string; followUpQuestion?: string;
+};
+const modes = [
+ { id: 'teach', label: 'Teach', icon: GraduationCap },
+ { id: 'challenge', label: 'Challenge', icon: Swords },
+ { id: 'clinical', label: 'Clinical', icon: Brain },
+ { id: 'explain', label: 'Simple', icon: MessageCircle },
+ { id: 'recall', label: 'Recall', icon: RotateCcw },
+];
+const quickPrompts = ['Give me a 60-second overview', 'Create a step-by-step algorithm', 'Compare the main techniques', 'What are the common mistakes?'];
+
+export default function AITutorPanel({ topic, context = '' }: Props) {
+ const [mode, setMode] = useState('teach');
+ const [question, setQuestion] = useState('');
+ const [busy, setBusy] = useState(false);
+ const [result, setResult] = useState<TutorResponse | null>(null);
+ const [error, setError] = useState('');
+ async function ask(q = question) {
+  if (!q.trim()) return;
+  setBusy(true); setError('');
+  try {
+   const response = await fetch('/api/ai/tutor', {
+    method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ topic, mode, question: q, context }),
+   });
+   const payload = await response.json();
+   if (!response.ok) throw new Error(payload.message || payload.error || 'AI request failed');
+   setResult(payload.response); setQuestion('');
+  } catch (e) { setError(e instanceof Error ? e.message : 'AI unavailable'); }
+  finally { setBusy(false); }
+ }
+ return (
+  <section className="ai-tutor-panel ai-tutor-v2">
+   <header className="ai-tutor-header"><div className="ai-tutor-mark"><Sparkles /></div><div><strong>PLASTQUEST AI TUTOR</strong><small>Learn · understand · recall · apply</small></div></header>
+   <div className="ai-tutor-modes">
+    {modes.map((m) => { const Icon = m.icon; return <button key={m.id} className={mode === m.id ? 'active' : ''} onClick={() => setMode(m.id)}><Icon size={15}/>{m.label}</button>; })}
+   </div>
+   <div className="ai-tutor-quick-prompts">
+    {quickPrompts.map((prompt, i) => <button key={prompt} onClick={() => { setMode(i === 0 ? 'explain' : i === 1 ? 'teach' : 'clinical'); setQuestion(prompt); }}>{prompt}</button>)}
+   </div>
+   <textarea value={question} onChange={(e) => setQuestion(e.target.value)} placeholder={mode === 'challenge' ? 'Give me a difficult question and challenge my reasoning…' : mode === 'recall' ? 'Test my recall. Ask one question at a time…' : 'Ask about this topic, request an algorithm, compare techniques, or explain a concept…'} rows={3}/>
+   <button className="ai-tutor-submit" disabled={busy || !question.trim()} onClick={() => ask()}><Sparkles size={16}/>{busy ? 'Building your learning response…' : 'Ask AI tutor'}</button>
+   {error && <p className="ai-tutor-error">{error}</p>}
+   {result && <div className="ai-tutor-result">
+    <h3>Learning response</h3><div className="ai-tutor-answer">{result.answer}</div>
+    {result.sourceBasis && <div className="ai-tutor-source-note"><BookOpen size={15}/><span>{result.sourceBasis}</span></div>}
+    {result.keyPoints && result.keyPoints.length > 0 && <section className="ai-tutor-section"><h4><Zap size={15}/> High-yield points</h4><ul>{result.keyPoints.map((point, i) => <li key={i}>{point}</li>)}</ul></section>}
+    {result.examPearls && result.examPearls.length > 0 && <section className="ai-tutor-section"><h4>💎 Clinical / exam pearls</h4><ul>{result.examPearls.map((point, i) => <li key={i}>{point}</li>)}</ul></section>}
+    {result.memoryHook && <div className="ai-tutor-memory"><b>🧠 Memory hook</b><p>{result.memoryHook}</p></div>}
+    {result.clinicalApplication && <section className="ai-tutor-section"><h4>Apply it</h4><p>{result.clinicalApplication}</p></section>}
+    {result.miniRecall && result.miniRecall.length > 0 && <section className="ai-tutor-recall"><h4>Active recall</h4>{result.miniRecall.map((item, i) => { const parts = item.split('|'); return <details key={i}><summary>Question {i + 1}: {parts[0]}</summary><p>{parts.slice(1).join('|') || 'Try to answer before revealing the explanation.'}</p></details>; })}</section>}
+    {result.followUpQuestion && <div className="ai-tutor-followup"><b>Next challenge</b><p>{result.followUpQuestion}</p><button onClick={() => { setMode('challenge'); setQuestion(result.followUpQuestion || ''); }}>Try this question</button></div>}
+   </div>}
+  </section>
+ );
 }

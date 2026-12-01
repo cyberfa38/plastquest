@@ -385,3 +385,11 @@ At the start of any new PLASTQUEST session:
 - [ ] Content-level rendering for actual level-specific variants (current level switch is UI scaffolding until variant data is authored).
 - [ ] Build verification for integration commits.
 - [ ] Next: replace placeholder Wound Healing sections with source-inspected original teaching content; add validated checkpoint and review flow; then reusable lesson records for Complex Wounds and Basics of Flaps.
+
+
+## 11. Lesson Engine — current implementation notes (2026-12-01)
+- Reusable lesson schema and section renderer are implemented and build-verified.
+- Wound Healing is connected as a scaffold, not reviewed educational content; it must not award XP/mastery.
+- Section navigation, local session completion, checkpoints, outline, and source-status display are implemented.
+- Learner-level selector is currently a preview only; content variants are not yet implemented.
+- Next engineering tasks: persist section progress safely, add real reviewed content, knowledge-check engine, diagram/visual slots, AI tutor grounding, and connect multi-modal mastery evidence.

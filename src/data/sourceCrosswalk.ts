@@ -40,17 +40,18 @@ export type CurriculumNode = {
   };
 };
 
-const topicSeed: { domain: string; topics: string[] }[] = [
-  { domain: 'Congenital', topics: ['Cleft lip and palate','Craniosynostosis','Pierre Robin sequence','Microtia and ear reconstruction','Hypospadias','Vascular anomalies'] },
-  { domain: 'Trauma', topics: ['ATLS and primary survey','Facial fractures','Nasal trauma','Soft-tissue injuries','Tendon and nerve injuries','Mangling hand and limb'] },
-  { domain: 'Burns', topics: ['Burn assessment and TBSA','Fluid resuscitation','Inhalation injury','Escharotomy','Burn wound excision and grafting','Scar management'] },
-  { domain: 'Hand Surgery', topics: ['Hand anatomy and examination','Flexor tendon injuries','Extensor tendon injuries','Peripheral nerve injuries','Fractures and dislocations','Replantation and revascularisation'] },
-  { domain: 'Tumours', topics: ['Melanoma','Non-melanoma skin cancer','Soft-tissue sarcoma','DFSP','Benign lesions','Margins and reconstruction'] },
-  { domain: 'Reconstruction', topics: ['Reconstructive ladder','Skin grafts','Local flaps','Regional flaps','Free flap principles','Flap monitoring and complications'] },
-  { domain: 'Aesthetic', topics: ['Facial anatomy','Rhinoplasty principles','Blepharoplasty','Facelift and neck lift','Body contouring','Aesthetic complications'] },
-  { domain: 'Breast', topics: ['Breast assessment','Breast cancer and MDT','Oncoplastic techniques','Implant reconstruction','Autologous reconstruction','Breast reduction and mastopexy'] },
+// Essentials-first topic registry. Book parts are the navigation spine;
+// Trauma & Emergency is a cross-cutting clinical pathway, not a book part.
+const topicSeed: { domain: string; part: string; topics: string[] }[] = [
+ {domain:'Foundations',part:'Part I — Foundations',topics:['Wound healing','Complex wound management','Sutures and needles','Basics of flaps','Perforator flaps','Tissue expansion','Microsurgery','Biomaterials','Negative-pressure wound therapy','Lasers','Anaesthesia and pain','Photography','Complication prevention','Reconstructive ladder']},
+ {domain:'Skin & Soft Tissue',part:'Part II — Skin & Soft Tissue',topics:['Skin anatomy','Wound closure','Scar management','Skin grafting','Skin cancer and melanoma','Burns','Vascular anomalies','Congenital melanocytic nevi','Melanoma','Non-melanoma skin cancer','Soft-tissue sarcoma','DFSP','Benign lesions','Margins and reconstruction']},
+ {domain:'Head & Neck',part:'Part III — Head & Neck',topics:['Head and neck embryology','Craniosynostosis','Craniofacial clefts','Distraction osteogenesis','Cleft lip','Cleft palate','Pierre Robin sequence','Facial trauma','Facial fractures','Nasal reconstruction','Eyelid reconstruction','Ear reconstruction','Lip reconstruction','Mandibular reconstruction','Pharyngeal and oesophageal reconstruction','Facial reanimation','Nasal trauma']},
+ {domain:'Breast',part:'Part IV — Breast',topics:['Breast anatomy and embryology','Congenital breast deformities','Augmentation','Mastopexy','Augmentation-mastopexy','Breast reduction','Gynecomastia','Breast cancer','Autologous reconstruction','Implant reconstruction','Secondary reconstruction','Nipple-areola reconstruction','Breast assessment','Breast cancer and MDT','Oncoplastic techniques']},
+ {domain:'Trunk & Lower Extremity',part:'Part V — Trunk & Lower Extremity',topics:['Chest wall reconstruction','Abdominal wall reconstruction','Posterior trunk reconstruction','Perineal reconstruction','Genitourinary reconstruction','Pressure sores','Lower extremity reconstruction','Lymphedema']},
+ {domain:'Hand Surgery',part:'Part VI — Hand, Wrist & Upper Extremity',topics:['Hand anatomy and examination','Hand anatomy and biomechanics','Basic hand examination','Congenital hand anomalies','Carpal fractures','Carpal instability and dislocations','Flexor tendon injuries','Extensor tendon injuries','Tendon injuries','Peripheral nerve injuries','Peripheral nerve reconstruction','Fractures and dislocations','Replantation','Replantation and revascularisation','Dupuytren disease','Compression neuropathies','Tendon transfers','Hand infections','Upper-extremity vascular disorders']},
+ {domain:'Aesthetic',part:'Part VII — Aesthetic Surgery',topics:['Facial anatomy','Aesthetic facial anatomy','Facial analysis','Skin care','Neurotoxins','Soft-tissue fillers','Rhinoplasty','Rhinoplasty principles','Blepharoplasty','Brow and forehead','Facelift and neck lift','Fat grafting','Otoplasty','Body contouring','Aesthetic complications']},
+ {domain:'Trauma',part:'Cross-cutting — Trauma & Emergency',topics:['Initial assessment and resuscitation','ABCDE primary survey','Soft-tissue trauma','Soft-tissue injuries','Open fractures and orthoplastic care','Mangled extremity and salvage decisions','Vascular injury','Facial soft-tissue trauma','Hand trauma','Compartment syndrome','Crush and degloving','Tendon and nerve injuries','Tetanus and rabies considerations','Burn assessment and TBSA','Fluid resuscitation','Inhalation injury','Escharotomy','Burn wound excision and grafting']},
 ];
-
 const emptyChecklist = {
   coreKnowledge: false, anatomy: false, assessmentAndClassification: false,
   principlesAndOptions: false, operativePrinciples: false, complications: false,

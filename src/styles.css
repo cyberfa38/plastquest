@@ -182,3 +182,7 @@
 .ai-oral-final-score{display:flex;align-items:center;justify-content:space-between;padding:16px;border-radius:13px;background:linear-gradient(120deg,#24213e,#18303a);border:1px solid #66588f}
 .ai-oral-final-score span{color:#c1b7ff;font-size:12px;font-weight:800;letter-spacing:.08em}.ai-oral-final-score strong{font-size:32px;color:#f3efff}.ai-oral-final-score small{font-size:13px;color:#b4c1d3}
 .ai-oral-final h3{color:#e5ecf6}.ai-oral-final h4{color:#ffb09d}.ai-oral-final p,.ai-oral-final li{color:#d0dbe8;line-height:1.65}.ai-oral-final ul{padding-left:20px}
+
+
+/* Curriculum source audit dashboard */
+.source-coverage-bar{height:8px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden;margin:14px 0 8px}.source-coverage-fill{height:100%;background:linear-gradient(90deg,#6ca5ff,#4db6ac);border-radius:99px;transition:width .3s}.source-coverage-legend{display:flex;justify-content:space-between;align-items:center;color:var(--muted,#9aa4b5);font-size:12px}.source-coverage-status{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.source-coverage-status .source-badge{font-size:10px;padding:5px 8px;border-radius:20px;text-transform:capitalize;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}

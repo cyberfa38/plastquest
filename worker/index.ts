@@ -212,12 +212,6 @@ export default {
           const statuses=new Map((friendIds.results||[]).map(x=>[x.friend_user_id,x.status]));
           return json({members:members.map(m=>({userId:m.user_id,displayName:m.display_name,friendStatus:statuses.get(m.user_id)||"none"}))});
         }
-        if(url.pathname==="/api/ranking/friends/request" && request.method==="POST"){")+"%").all<{user_id:string;display_name:string}>();
-          const members=found.results||[];
-          const friendIds=await env.DB!.prepare("SELECT friend_user_id,status FROM member_friends WHERE user_id=?").bind(user.id).all<{friend_user_id:string;status:string}>();
-          const statuses=new Map((friendIds.results||[]).map(x=>[x.friend_user_id,x.status]));
-          return json({members:members.map(m=>({userId:m.user_id,displayName:m.display_name,friendStatus:statuses.get(m.user_id)||"none"}))});
-        }
         if(url.pathname==="/api/ranking/friends/request" && request.method==="POST"){
           let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
           const name=String(body.displayName||"").trim();if(name.length<2||name.length>60)return json({error:"invalid_display_name"},400);

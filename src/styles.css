@@ -410,3 +410,7 @@
 .weak-mission-card button:hover{background:rgba(139,124,246,.24)}
 @media(max-width:900px){.weak-mission-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.weak-mission-grid{grid-template-columns:1fr}.weak-mission-panel{padding:15px}}
+
+.mission-rank.mission-high{color:#ff8b73}
+.mission-rank.mission-priority{color:#f4c56d}
+.mission-rank.mission-maintenance{color:#7ed8c1}

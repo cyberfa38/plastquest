@@ -18,6 +18,7 @@ export type CurriculumSource = {
 export type CurriculumNode = {
   id: string;
   domain: string;
+  part: string;
   topic: string;
   objectives: string[];
   prerequisites: string[];
@@ -59,10 +60,11 @@ const emptyChecklist = {
   oralPresentation: false, examinerDefence: false, spacedReview: false,
 };
 
-export const curriculumRegistry: CurriculumNode[] = topicSeed.flatMap(({domain, topics}) =>
+export const curriculumRegistry: CurriculumNode[] = topicSeed.flatMap(({domain, part, topics}) =>
   topics.map((topic) => ({
     id: domain.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '--' + topic.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
     domain,
+    part,
     topic,
     objectives: [],
     prerequisites: [],
@@ -100,7 +102,7 @@ export function isLearningReady(node: CurriculumNode): boolean {
 // Pilot metadata: the uploaded Janis Essentials of Plastic Surgery, 3rd ed. (2022),
 // has been directly inspected and chapter/page mapping is verified for this pilot.
 // UEMS competency mapping remains pending.
-const reconstructivePilot = curriculumRegistry.find(n => n.domain === 'Reconstruction' && n.topic === 'Reconstructive ladder');
+const reconstructivePilot = curriculumRegistry.find(n => n.domain === 'Foundations' && n.topic === 'Reconstructive ladder');
 if (reconstructivePilot) {
   reconstructivePilot.sourceStatus = 'reviewed';
   reconstructivePilot.objectives = [

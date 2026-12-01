@@ -1,6 +1,6 @@
 export type SkillId='clinical-assessment'|'anatomy'|'investigations'|'decision-making'|'operative-planning'|'complications'|'communication'|'reconstruction';
 export type Skill = {id:SkillId;name:string;description:string;icon:string;prerequisites?:SkillId[];unlockAt:number;unlocked?:boolean};
-export type Achievement = {id:string;name:string;description:string;icon:string;earned:boolean;progress:number;target:number};
+export type Achievement = {id:string;name:string;description:string;icon:string;earned:boolean;progress:number;target:number;rarity:'Common'|'Rare'|'Epic'|'Legendary'};
 export type ProgressionSnapshot={xp:number;level:number;levelName:string;levelXp:number;nextLevelXp:number;mastery:number;skills:Skill[];achievements:Achievement[];earnedAchievements:number};
 const MAX_LEVEL=30;
 const levelNames=['Intern','Junior Resident','Resident','Senior Resident','Fellow','Consultant','Master Surgeon','Legend'];
@@ -48,6 +48,6 @@ export function buildProgression(input:{xp:number;completedTopics:number;examAtt
  {id:'triple-threat',name:'Triple Threat',description:'Reach 7-day streak, 7 reviews and 5 mastered weak points',icon:'🌟',progress:Math.min(input.streak>=7?1:0,input.dailyReviews>=7?1:0,input.masteredWeakPoints>=5?1:0),target:1},
  {id:'elite-reviewer',name:'Elite Reviewer',description:'Complete 30 reviews and master 10 weak points',icon:'👑',progress:Math.min(input.dailyReviews>=30?1:0,input.masteredWeakPoints>=10?1:0),target:1}
  ];
- const achievements=achievementDefs.map(a=>({...a,earned:a.progress>=a.target}));
+ const achievements=achievementDefs.map(a=>({...a,earned:a.progress>=a.target,rarity:(['streak-30','level-30','elite-reviewer'].includes(a.id)?'Legendary':['streak-14','master-10','triple-threat','review-30'].includes(a.id)?'Epic':['topic-explorer','deep-learner','case-collector','streak-7','level-5','level-10','review-7','master-5'].includes(a.id)?'Rare':'Common') as Achievement['rarity']}));
  return {xp:input.xp,level,levelName,levelXp,nextLevelXp,mastery,skills,achievements,earnedAchievements:achievements.filter(a=>a.earned).length};
 }

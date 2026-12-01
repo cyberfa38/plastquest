@@ -495,11 +495,15 @@ Return ONLY valid JSON with keys: {"answer":"markdown explanation","keyPoints":[
             initial_prompt: "Plastic surgery and EBOPRAS terminology: debridement, anastomosis, replantation, vascular compromise, avulsion injury, pedicled flap, perforator, recipient vessel, sensibility, tendon repair, nerve repair, graft, reconstruction, flap necrosis, ischemia, Doppler ultrasonography. Transcribe spoken English accurately."
           });
           const text = typeof result?.text === "string" ? result.text.trim() : "";
-          if (!text) return json({error:"transcription_empty",message:"No speech was detected. Please try again."},422);
+          if (!text) {
+            if(env.DB) await env.DB.prepare("UPDATE audio_transcription_usage SET count=MAX(0,count-1),updated_at=CURRENT_TIMESTAMP WHERE user_id=? AND usage_date=?").bind(sessionResult.user.id,today).run();
+            return json({error:"transcription_empty",message:"No speech was detected. Please try again."},422);
+          }
           return json({text,model:"whisper-large-v3-turbo"});
         } catch (error) {
           const diagnostic=error instanceof Error?error.message:String(error);
           console.error("Workers AI transcription error",diagnostic);
+          if(env.DB) { try { await env.DB.prepare("UPDATE audio_transcription_usage SET count=MAX(0,count-1),updated_at=CURRENT_TIMESTAMP WHERE user_id=? AND usage_date=?").bind(sessionResult.user.id,today).run(); } catch(e) { console.error("Whisper quota refund failed",e); } }
           return json({error:"transcription_failed",message:"Free AI transcription is temporarily unavailable. Please try again.",diagnostic:diagnostic.slice(0,240)},502);
         }
       }

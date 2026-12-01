@@ -23,7 +23,7 @@ export default function AIOralExam(){
     if(r.status===503&&d.error==='auth_not_configured')throw new Error('Server authentication is not configured.');
     if(d.error==='ai_not_configured')throw new Error('Gemini API key is missing from Worker secrets.');
     if(d.error==='ai_provider_error')throw new Error('Gemini provider rejected the request (HTTP '+(d.providerStatus||'unknown')+'). Check the API key, model access and quota in Google AI Studio.');
-    throw new Error('Oral exam unavailable: '+(d.message||d.error||r.status));
+    throw new Error('Oral exam unavailable: '+(d.message||d.error||r.status)+(d.providerStatus?' (provider HTTP '+d.providerStatus+')':''));
    }
    return d as Response;
   }catch(e){setError(e instanceof Error?e.message:'Request failed');return null}

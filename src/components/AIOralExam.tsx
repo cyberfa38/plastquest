@@ -1,7 +1,7 @@
 import {useRef,useState} from 'react';
 import {Send,RotateCcw,Sparkles,ShieldAlert} from 'lucide-react';
 type Turn={question:string;answer:string};
-type OralRecord={date:string;topic:string;score:number;maxScore:number;xpAwarded:number;weakPoints:string[]};type Props={onComplete?:(record:OralRecord)=>void;initialTopic?:string|null};type QuestionReview={question:string;candidateAnswer:string;missingPoints:string[];idealAnswer:string;expectedPoints:string[];whyItMatters:string};type Response={nextQuestion?:string;examinerFeedback?:string;finished?:boolean;summary?:string;score?:number;maxScore?:number;strengths?:string[];criticalOmissions?:string[];weakPointTags?:string[];questionReviews?:QuestionReview[]};
+type OralRecord={date:string;topic:string;score:number;maxScore:number;xpAwarded:number;weakPoints:string[]};type Props={onComplete?:(record:OralRecord)=>void;initialTopic?:string|null};type QuestionReview={question:string;candidateAnswer:string;missingPoints:string[];idealAnswer:string;expectedPoints:string[];whyItMatters:string};type OralExamResponse={caseSummary?:string;prioritizedAssessment?:string[];focusedHistoryAndExamination?:string[];investigations?:{test:string;purpose:string;expectedFinding:string}[];likelyDiagnosisAndClassification?:string;stepByStepManagement?:{step:string;action:string;rationale:string}[];biologicalOptimization?:string[];perioperativePlan?:string[];complicationsAndMonitoring?:{complication:string;monitoring:string;action:string}[];rehabilitationAndFollowUp?:string[];idealOralAnswer?:string;nextQuestion?:string;examinerFeedback?:string;finished?:boolean;summary?:string;score?:number;maxScore?:number;strengths?:string[];criticalOmissions?:string[];weakPointTags?:string[];questionReviews?:QuestionReview[]};
 const topics=["Hand injury","Panfacial trauma","Breast reconstruction","Burns","Cleft lip and palate","Free flap complications","Peripheral nerve injury","Flexor tendon injury"];
 export default function AIOralExam({onComplete,initialTopic}:Props){
  const availableTopics=initialTopic&&!topics.includes(initialTopic)?[initialTopic,...topics]:topics;
@@ -12,7 +12,7 @@ export default function AIOralExam({onComplete,initialTopic}:Props){
  const [draft,setDraft]=useState('');
  const [question,setQuestion]=useState('');
  const [feedback,setFeedback]=useState('');
- const [result,setResult]=useState<Response|null>(null);
+ const [result,setResult]=useState<OralExamResponse|null>(null);
  const [earnedXP,setEarnedXP]=useState(0);
  const [error,setError]=useState('');
  const [listening,setListening]=useState(false);
@@ -30,7 +30,7 @@ export default function AIOralExam({onComplete,initialTopic}:Props){
     if(d.error==='ai_provider_error')throw new Error('Gemini provider rejected the request (HTTP '+(d.providerStatus||'unknown')+'). Details: '+(d.providerDetail||'Check model access and quota in Google AI Studio.'));
     throw new Error('Oral exam unavailable: '+(d.message||d.error||r.status)+(d.providerStatus?' (provider HTTP '+d.providerStatus+')':''));
    }
-   return d as Response;
+   return d as OralExamResponse;
   }catch(e){setError(e instanceof Error?e.message:'Request failed');return null}
   finally{setLoading(false)}
  }

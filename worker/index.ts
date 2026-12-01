@@ -470,7 +470,17 @@ Return ONLY valid JSON with keys: {"answer":"markdown explanation","keyPoints":[
         }
         try {
           const bytes = new Uint8Array(await audio.arrayBuffer());
-          const result:any = await env.AI.run("@cf/openai/whisper-large-v3-turbo", { audio: Array.from(bytes) });
+          // Workers AI Whisper expects audio as Base64, not a JSON array of byte values.
+          let binary = "";
+          const chunkSize = 0x8000;
+          for (let i = 0; i < bytes.length; i += chunkSize) binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+          const audioBase64 = btoa(binary);
+          const result:any = await env.AI.run("@cf/openai/whisper-large-v3-turbo", {
+            audio: audioBase64,
+            language: "en",
+            task: "transcribe",
+            initial_prompt: "Plastic surgery and EBOPRAS terminology: debridement, anastomosis, replantation, vascular compromise, avulsion injury, pedicled flap, perforator, recipient vessel, sensibility, tendon repair, nerve repair, graft, reconstruction, flap necrosis, ischemia, Doppler ultrasonography. Transcribe spoken English accurately."
+          });
           const text = typeof result?.text === "string" ? result.text.trim() : "";
           if (!text) return json({error:"transcription_empty",message:"No speech was detected. Please try again."},422);
           return json({text,model:"whisper-large-v3-turbo"});

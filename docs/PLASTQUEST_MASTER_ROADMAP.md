@@ -409,3 +409,10 @@ At the start of any new PLASTQUEST session:
 - The syntax error was corrected in commit `e42701a4`; run #568 is pending verification. Do not mark this sprint build-verified until it passes.
 - Library search confirmed the user-provided Essentials of Plastic Surgery (2022) and Essentials Q&A Companion (2023) source files are available for inspection. Wound Healing content work can proceed against these exact sources; source status must stay conservative until relevant chapter excerpts are inspected.
 - Next: verify #568; inspect exact Wound Healing chapter excerpts from the Library; replace scaffold with original source-grounded lesson and reviewed MCQs; then connect learning evidence to mastery/weak-point/review only for reviewed content.
+
+
+## Mobile Knowledge Check UI Sprint (2026-12-01)
+- Commit `76243f27`: mobile-first contrast, full-width answer rows, readable answer text, distinct check-answer CTA, responsive layout and feedback states.
+- Commit `28d28d85`: quiz completion progress tracker and numbered jump navigation; states show unanswered, correct, incorrect, or self-assessed answer.
+- Commit `3a15efd7`: responsive styling for progress tracker.
+- Build #572 (CSS contrast/layout pass) pending at time of roadmap update; subsequent renderer and style commits require their own CI confirmation.

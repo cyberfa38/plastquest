@@ -462,3 +462,12 @@ At the start of any new PLASTQUEST session:
 - Added Wound Healing mapping entry (Chapter 1 p.3; TOC verified) with 19 coverage targets aligned to MCQ sourceTopic tags.
 - Knowledge Check UI now includes a chapter coverage panel showing concepts covered/missing and a compact responsive concept-tag display. This is intended to avoid the previous unreadable low-contrast mobile answer controls; maintain mobile readability in further UI QA.
 - Chapter source concept excerpts inspected; this is not yet equivalent to complete editorial review of every source question or clinical approval of all generated MCQs. Next: perform question-level accuracy review and integrate incorrect answers with weak-point/revision tracking after approval.
+
+
+## Wound Healing MCQ QA & weak-point review sprint (2026-12-01)
+- Retrieved and inspected Q&A Companion Chapter 1 question text and answer explanations from the Library. Item-by-item QA recorded in `docs/content-reviews/WOUND_HEALING_MCQ_REVIEW.md`.
+- All 20 original bank items received an AI-assisted content-inspection review for source consistency, answer key, distractors, ambiguity, clinical nuance, and EBOPRAS difficulty. Status set to `content-inspected` only. No item is labeled `clinically-reviewed` or `approved`; human clinical reviewer is still required.
+- Revisions: Q1 phase sequence distractors clarified; Q9 narrowed to split-thickness donor-site epithelialization; Q13 cotinine wording/explanation now cautions nicotine replacement can affect results; Q15 chapter's 14-day exam framing qualified for individual oncology decisions; Q16 stem focuses on biofilm immune evasion; Q18 treatment strategy avoids implying universal modality; Q20 smoking-effects wording simplified.
+- Added local-only weak-point and spaced review queue module `lessonReviewQueue.ts`. Wrong answers create immediate due items tagged by topic; successful recall schedules 1, 3, 7, 14, then 30-day intervals, and four consecutive correct reviews mark mastery. Queue is device-local; not synced to account.
+- Renderer records answers into queue, displays due counts/tag summaries, and offers “Review again” controls that reopen due MCQs. No XP/mastery rewards are added.
+- Remaining: human clinician sign-off; make reviews a dedicated dashboard/queue; sync to user account; add review-attempt analytics; validate local persistence, navigation and mobile contrast manually; only then consider XP/mastery integration.

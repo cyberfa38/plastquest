@@ -285,7 +285,7 @@ Do not let users farm XP by repeatedly clicking “complete” or replaying easy
 - Inspect current Curriculum, Study Room, topic data, routing, and progress state.
 - Compare against roadmap and existing curriculum audit.
 - Build missing navigation/search/filters and stable topic records.
-- Add “learning level” selection.
+- Keep the learning interface simple; do not add learner-level selectors unless adaptive content delivers a proven user benefit.
 - Create a topic detail shell with objectives, source status, and learning activities.
 - Add dashboard entry points: Continue learning, recommended next, review due.
 
@@ -300,7 +300,7 @@ Do not let users farm XP by repeatedly clicking “complete” or replaying easy
 - Wound healing.
 - Complex wounds / reconstructive planning.
 - Basics of flaps / flap selection.
-- For each: beginner, core, advanced, board layers; recall; clinical case; oral challenge; review.
+- For each: one clear source-grounded lesson; recall; clinical case; oral challenge; review. Add optional deeper content inline only when it improves the learning experience, not as a level-toggle system.
 
 ### Sprint 4: Recall and XP integration
 - Add question/flashcard activity.

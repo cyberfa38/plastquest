@@ -414,3 +414,5 @@
 .mission-rank.mission-high{color:#ff8b73}
 .mission-rank.mission-priority{color:#f4c56d}
 .mission-rank.mission-maintenance{color:#7ed8c1}
+
+.mission-due{display:inline-flex;align-items:center;margin:5px 0 0;padding:4px 8px;border-radius:999px;font-size:.65rem;font-weight:850;letter-spacing:.06em}.mission-due.overdue{color:#ff8b73;background:rgba(255,110,90,.12);border:1px solid rgba(255,110,90,.25)}.mission-due.due-today{color:#f4c56d;background:rgba(244,197,109,.12);border:1px solid rgba(244,197,109,.25)}.mission-due.upcoming{color:#7ed8c1;background:rgba(126,216,193,.1);border:1px solid rgba(126,216,193,.22)}

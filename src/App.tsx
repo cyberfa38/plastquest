@@ -26,7 +26,7 @@ type ExamAttempt={date:string;score:number;maxScore:number;xpAwarded:number};
 type ExamProgress={attempts:number;bestScore:number;maxScore:number;lastScore:number;xpEarned:number;history:ExamAttempt[];weakPoints:WeakPoint[]};
 type ExamResult={score:number;maxScore:number;missed:RematchQuestion[]};
 type AppState = {done:string[];completedTopics:string[];xp:number;streak?:number;memberName?:string;exams?:Record<string,ExamProgress>;masteryRecords?:Record<string,MasteryRecord>;rewardLedger?:string[];earnedAchievementIds?:string[];completedQuestIds?:string[];reviewCount?:number;dailyQuest?:{date:string;counts:{learn:number;case:number;review:number};claimed:boolean;lastActiveDate?:string};}
-import { Activity, BookOpen, Brain, ChevronRight, Flame, House, Menu, Shield, Sparkles, Stethoscope, Target, Trophy, UserRound, Zap, ArrowLeft, CheckCircle2 } from 'lucide-react';
+import { Activity, BookOpen, Brain, ChevronRight, Flame, Swords, House, Menu, Shield, Sparkles, Stethoscope, Target, Trophy, UserRound, Zap, ArrowLeft, CheckCircle2 } from 'lucide-react';
 
 const worlds: World[] = [
   {name:'Foundations',emoji:'🧱',color:'#8b7cf6',description:'Essentials Part I — fundamentals and reconstructive principles',topics:['Wound healing','Complex wound management','Sutures and needles','Basics of flaps','Perforator flaps','Tissue expansion','Microsurgery','Biomaterials','Negative-pressure wound therapy','Lasers','Anaesthesia and pain','Photography','Complication prevention']},

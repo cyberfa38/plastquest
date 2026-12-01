@@ -393,3 +393,20 @@
 .oral-weak-review{flex:0 0 auto;border:1px solid rgba(76,190,198,.3);background:rgba(45,160,170,.1);color:#8fe3e7;border-radius:9px;padding:7px 9px;font-size:.72rem;font-weight:700;cursor:pointer;white-space:nowrap}.oral-weak-review:hover{background:rgba(45,160,170,.2)}@media(max-width:600px){.oral-weak-list article{flex-wrap:wrap}.oral-weak-review{margin-left:auto}}
 
 .oral-weak-mastery{font-size:.65rem;font-weight:800;letter-spacing:.05em;color:#f0bd72;border:1px solid rgba(240,189,114,.25);background:rgba(240,189,114,.08);border-radius:99px;padding:5px 7px;white-space:nowrap}.oral-weak-mastery.mastered{color:#82e0a5;border-color:rgba(130,224,165,.3);background:rgba(130,224,165,.1)}
+
+/* Personalized weak-point missions */
+.weak-mission-panel{margin:22px 0;padding:20px;border:1px solid rgba(153,120,255,.25);border-radius:18px;background:linear-gradient(135deg,rgba(114,78,210,.10),rgba(22,26,38,.55))}
+.weak-mission-panel>header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.weak-mission-panel h2{margin:4px 0;font-size:1.2rem}
+.weak-mission-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.weak-mission-card{min-width:0;padding:15px;border:1px solid var(--border,rgba(255,255,255,.1));border-radius:14px;background:rgba(10,12,20,.45)}
+.weak-mission-card .mission-rank{font-size:.68rem;letter-spacing:.12em;color:#a996ff;font-weight:800}
+.weak-mission-card h3{margin:8px 0;font-size:1rem;overflow-wrap:anywhere}
+.weak-mission-card p{font-size:.78rem;line-height:1.5;color:var(--muted,#9aa3b5);margin:0 0 12px}
+.mission-progress{height:5px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin:8px 0}
+.mission-progress span{display:block;height:100%;background:linear-gradient(90deg,#8b7cf6,#4dd6bd);border-radius:99px;transition:width .25s}
+.weak-mission-card small{display:block;font-size:.7rem;color:var(--muted,#9aa3b5);min-height:30px}
+.weak-mission-card button{margin-top:12px;width:100%;border:1px solid rgba(139,124,246,.35);background:rgba(139,124,246,.12);color:inherit;border-radius:9px;padding:9px;font-weight:700;cursor:pointer}
+.weak-mission-card button:hover{background:rgba(139,124,246,.24)}
+@media(max-width:900px){.weak-mission-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.weak-mission-grid{grid-template-columns:1fr}.weak-mission-panel{padding:15px}}

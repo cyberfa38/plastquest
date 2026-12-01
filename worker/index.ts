@@ -109,22 +109,50 @@ export default {
       const cookieNames=cookieHeader.split(";").map(x=>x.trim().split("=")[0]).filter(Boolean);
       return json({ configured: !!env.DB && !!env.BETTER_AUTH_SECRET, googleConfigured: !!env.GOOGLE_CLIENT_ID && !!env.GOOGLE_CLIENT_SECRET, databaseConfigured: !!env.DB, secretConfigured: !!env.BETTER_AUTH_SECRET, requestOrigin: url.origin, canonicalAuthUrl: env.BETTER_AUTH_URL || "https://plastquest.frknyldz38.workers.dev", cookiePresent:cookieHeader.length>0,cookieNames,sessionFound,sessionError });
     }
+    if (url.pathname === "/api/auth-debug" && request.method === "GET") {
+      if (!env.DB) return json({ error: "database_not_configured" }, 503);
+      try {
+        const rows = await env.DB.prepare("SELECT id, event, method, path, has_code, has_state, provider_error, status, redirect_path, created_at FROM oauth_debug_logs ORDER BY id DESC LIMIT 12").all();
+        return json({ logs: rows.results || [] });
+      } catch (error) {
+        return json({ error: "debug_table_missing", detail: error instanceof Error ? error.message : String(error) }, 500);
+      }
+    }
     if (url.pathname.startsWith("/api/auth/")) {
       if (!env.DB || !env.BETTER_AUTH_SECRET) return json({ error: "auth_not_configured" }, 503);
+      const isGoogleCallback = url.pathname === "/api/auth/callback/google";
+      if (isGoogleCallback && env.DB) {
+        try {
+          await env.DB.prepare("CREATE TABLE IF NOT EXISTS oauth_debug_logs (id INTEGER PRIMARY KEY AUTOINCREMENT, event TEXT NOT NULL, method TEXT NOT NULL, path TEXT NOT NULL, has_code INTEGER NOT NULL DEFAULT 0, has_state INTEGER NOT NULL DEFAULT 0, provider_error TEXT, status INTEGER, redirect_path TEXT, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)").run();
+          await env.DB.prepare("INSERT INTO oauth_debug_logs (event,method,path,has_code,has_state,provider_error) VALUES (?,?,?,?,?,?)")
+            .bind("callback_received",request.method,url.pathname,url.searchParams.has("code")?1:0,url.searchParams.has("state")?1:0,url.searchParams.get("error")).run();
+        } catch (e) { console.error("[PLASTQUEST OAuth audit write failed]", e instanceof Error ? e.message : String(e)); }
+      }
       const authHandler = createAuth(env, url.origin).handler;
       try {
         const authResponse = await authHandler(request);
-        if (url.pathname === "/api/auth/callback/google") {
+        if (isGoogleCallback && env.DB) {
+          try {
+            const location = authResponse.headers.get("location");
+            const redirectPath = location ? (()=>{try{return new URL(location,url.origin).pathname}catch{return "invalid_location"}})() : null;
+            await env.DB.prepare("INSERT INTO oauth_debug_logs (event,method,path,has_code,has_state,provider_error,status,redirect_path) VALUES (?,?,?,?,?,?,?,?)")
+              .bind("callback_response",request.method,url.pathname,url.searchParams.has("code")?1:0,url.searchParams.has("state")?1:0,url.searchParams.get("error"),authResponse.status,redirectPath).run();
+          } catch (e) { console.error("[PLASTQUEST OAuth audit response write failed]",e instanceof Error?e.message:String(e)); }
           console.log("[PLASTQUEST OAuth callback]", { status: authResponse.status, redirected: !!authResponse.headers.get("location"), contentType: authResponse.headers.get("content-type") });
+          const headers = new Headers(authResponse.headers); headers.set("X-PLASTQUEST-OAuth-Callback","received");
+          return new Response(authResponse.body,{status:authResponse.status,statusText:authResponse.statusText,headers});
         }
         return authResponse;
       } catch (error) {
+        if (isGoogleCallback && env.DB) {
+          try { await env.DB.prepare("INSERT INTO oauth_debug_logs (event,method,path,has_code,has_state,provider_error,status) VALUES (?,?,?,?,?,?,?)").bind("callback_exception",request.method,url.pathname,url.searchParams.has("code")?1:0,url.searchParams.has("state")?1:0,url.searchParams.get("error"),500).run(); } catch {}
+        }
         console.error("[PLASTQUEST OAuth callback error]", {
           path: url.pathname,
           message: error instanceof Error ? error.message : String(error),
           stack: error instanceof Error ? error.stack : undefined,
         });
-        if (url.pathname === "/api/auth/callback/google") {
+        if (isGoogleCallback) {
           return json({ error: "oauth_callback_failed", diagnostic: error instanceof Error ? error.message : String(error) }, 500);
         }
         return json({ error: "auth_handler_failed" }, 500);

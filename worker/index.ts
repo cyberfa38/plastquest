@@ -167,11 +167,24 @@ export default {
         "access-control-max-age": "600",
         "cache-control": "no-store",
       }});
-      if (url.pathname === "/api/health" && request.method === "GET") return json({
-        status: "ok", service: "plastquest-api",
-        auth: env.DB && env.BETTER_AUTH_SECRET ? "configured" : "not_configured",
-        database: env.DB ? "bound" : "not_configured",
-      });
+      if (url.pathname === "/api/health" && request.method === "GET") {
+        let databaseStatus = env.DB ? "bound" : "not_configured";
+        let databaseError: string | undefined;
+        if (env.DB) {
+          try { await env.DB.prepare("SELECT 1 AS ok").first(); databaseStatus = "reachable"; }
+          catch (error) { databaseStatus = "unavailable"; databaseError = error instanceof Error ? error.message : "database_check_failed"; }
+        }
+        const healthy = databaseStatus === "reachable";
+        return json({
+          status: healthy ? "ok" : "degraded",
+          service: "plastquest-api",
+          auth: env.DB && env.BETTER_AUTH_SECRET ? "configured" : "not_configured",
+          database: databaseStatus,
+          ai: env.GEMINI_API_KEY ? "configured" : "not_configured",
+          googleOAuth: env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET ? "configured" : "not_configured",
+          ...(databaseError ? { databaseError } : {}),
+        }, healthy ? 200 : 503);
+      }
       if (url.pathname === "/api/meta" && request.method === "GET") return json({
         name: "PLASTQUEST", stage: "private-beta-prototype", membership: "preview",
         authentication: env.DB && env.BETTER_AUTH_SECRET ? "configured" : "not_configured",

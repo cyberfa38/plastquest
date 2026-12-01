@@ -369,3 +369,23 @@
 .whisper-usage-track{height:5px;border-radius:99px;background:rgba(150,150,180,.18);overflow:hidden;margin-bottom:6px}
 .whisper-usage-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8e78ed,#c3a7ff);transition:width .25s ease}
 .whisper-usage small{display:block;font-size:11px;opacity:.85}
+
+
+/* AI Oral Exam Weak Point Radar */
+.oral-weak-dashboard,.oral-weak-progress{background:linear-gradient(135deg,rgba(91,76,196,.12),rgba(30,144,160,.08));border:1px solid rgba(139,124,246,.25);border-radius:18px;padding:18px;margin:18px 0}
+.oral-weak-dashboard>header,.oral-weak-progress>header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.oral-weak-dashboard h2,.oral-weak-progress h2{margin:4px 0;font-size:1.15rem}
+.oral-weak-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.oral-weak-summary>div{background:rgba(255,255,255,.04);border-radius:12px;padding:12px;text-align:center}
+.oral-weak-summary strong{display:block;font-size:1.35rem;color:var(--accent,#9b8cff)}
+.oral-weak-summary small{display:block;opacity:.72;font-size:.72rem;margin-top:3px}
+.oral-weak-top{display:grid;gap:7px;margin-bottom:14px}
+.oral-weak-top>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;background:rgba(255,255,255,.045);border-radius:10px}
+.oral-weak-top b{color:#ffad62;background:rgba(255,173,98,.12);padding:3px 8px;border-radius:20px;font-size:.8rem}
+.oral-weak-action{width:100%;border:1px solid rgba(139,124,246,.4);background:linear-gradient(90deg,rgba(139,124,246,.18),rgba(48,180,190,.14));color:inherit;border-radius:12px;padding:12px;font-weight:700;cursor:pointer}
+.oral-weak-list{display:grid;gap:8px;margin:14px 0}
+.oral-weak-list article{display:flex;align-items:center;gap:12px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.025);border-radius:12px;padding:12px}
+.oral-weak-rank{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:rgba(139,124,246,.14);font-weight:800;color:#a99bff}
+.oral-weak-info{min-width:0;flex:1}.oral-weak-info b{display:block;text-transform:capitalize}.oral-weak-info small{display:block;opacity:.65;font-size:.72rem;margin-top:3px;overflow-wrap:anywhere}
+.oral-weak-count{font-weight:800;color:#ffad62;white-space:nowrap}.oral-weak-count small{font-weight:500;font-size:.7rem;opacity:.7}
+@media(max-width:600px){.oral-weak-dashboard,.oral-weak-progress{padding:14px}.oral-weak-summary{gap:6px}.oral-weak-summary>div{padding:9px 5px}.oral-weak-summary strong{font-size:1.15rem}.oral-weak-summary small{font-size:.65rem}}

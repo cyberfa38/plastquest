@@ -214,3 +214,33 @@ Every topic should follow:
 3. Populate a small pilot to high quality (Foundations/reconstructive principles; hand anatomy/examination; breast reconstruction).
 4. Test learning flow and mastery metrics.
 5. Expand systematically, with quality review gates.
+
+## PLASTQUEST navigation tree — Essentials-first v1 (implemented 2026-12-01)
+
+The primary navigation now follows the seven-part structure of *Essentials of Plastic Surgery, 3rd ed.* (Janis, 2022), with a separate cross-cutting **Trauma & Emergency** pathway. Trauma is intentionally not a standalone book part, and **ATLS/ABCDE is an initial-assessment framework inside the Trauma pathway, not an independent topic**.
+
+### Part I — Foundations
+Wound healing; complex wound management; sutures and needles; basics of flaps; perforator flaps; tissue expansion; microsurgery; biomaterials; negative-pressure wound therapy; lasers; anaesthesia and pain; photography; complication prevention.
+
+### Part II — Skin & Soft Tissue
+Skin anatomy; wound closure; scar management; skin grafting; skin cancer and melanoma; burns; vascular anomalies; congenital melanocytic nevi.
+
+### Part III — Head & Neck
+Head and neck embryology; craniosynostosis; craniofacial clefts; distraction osteogenesis; cleft lip; cleft palate; Pierre Robin sequence; facial trauma/fractures; nasal reconstruction; eyelid reconstruction; ear reconstruction; lip reconstruction; mandibular reconstruction; pharyngeal/oesophageal reconstruction; facial reanimation.
+
+### Part IV — Breast
+Breast anatomy and embryology; congenital breast deformities; augmentation; mastopexy; augmentation-mastopexy; reduction; gynecomastia; breast cancer; autologous reconstruction; implant-based reconstruction; secondary reconstruction; nipple-areola reconstruction.
+
+### Part V — Trunk & Lower Extremity
+Chest wall; abdominal wall; posterior trunk; perineal; genitourinary reconstruction; pressure sores; lower-extremity reconstruction; lymphedema.
+
+### Part VI — Hand, Wrist & Upper Extremity
+Hand anatomy/biomechanics; basic examination; congenital hand anomalies; carpal fractures; carpal instability/dislocations; tendon injuries; nerve injuries; peripheral nerve reconstruction; fractures/dislocations; replantation; Dupuytren; compression neuropathies; tendon transfers; hand infections; upper-extremity vascular disorders.
+
+### Part VII — Aesthetic Surgery
+Aesthetic facial anatomy; facial analysis; skin care; neurotoxins; fillers; rhinoplasty; blepharoplasty; brow/forehead; facelift/neck lift; fat grafting; otoplasty; body contouring; aesthetic complications.
+
+### Cross-cutting Trauma & Emergency pathway
+Initial assessment/resuscitation (ABCDE as an algorithm); soft-tissue trauma; open fractures/orthoplastic care; mangled extremity and salvage decisions; vascular injury; facial soft-tissue trauma; nasal/ear trauma; eyelid/ocular emergencies; hand trauma; compartment syndrome; crush/degloving; tetanus/rabies considerations.
+
+**Mapping status:** the chapter headings and Part I–VII structure are grounded in the uploaded Janis Essentials 3rd-edition table of contents. Individual chapter numbers/page ranges are not yet fully crosswalked in code. UEMS 2024 is a parallel coverage audit, not a replacement for the book's organisation. This tree is a navigation and coverage scaffold; it does not imply that all topic lessons are already source-reviewed or ready.

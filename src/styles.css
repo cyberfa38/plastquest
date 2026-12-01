@@ -335,3 +335,16 @@
 /* Oral exam voice input and comprehensive case solution */
 .oral-answer-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}.oral-voice-button{border:1px solid #4a477f;background:#25234a;color:#c7c0ff;border-radius:10px;padding:9px 13px;font-weight:700}.oral-answer-tools span{font-size:11px;color:var(--muted,#9ba8bd)}.oral-quick-structure{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}.oral-quick-structure button{background:rgba(255,255,255,.04);border:1px solid var(--border,#354057);border-radius:8px;color:#b8c4d9;padding:6px 9px;font-size:11px}
 .case-solution{margin:22px 0;padding:18px;border:1px solid #3c4c66;border-radius:18px;background:linear-gradient(145deg,#172639,#111a27);display:grid;gap:10px}.case-solution>h3{margin:0 0 5px;font-size:20px;color:#a9d9ff}.case-solution-section{padding:14px;border:1px solid rgba(255,255,255,.07);border-radius:12px;background:rgba(255,255,255,.025)}.case-solution-section h4{margin:0 0 9px;color:#b5c8ff;font-size:14px}.case-solution-section p,.case-solution-section li{color:#c4d0df;font-size:13px;line-height:1.65;white-space:pre-wrap}.case-solution-section ul{margin:5px 0 0;padding-left:20px}.case-management-step{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06)}.case-management-step:last-child{border-bottom:0}.case-management-step b{color:#e7edf9;font-size:13px}.case-management-step p{margin:5px 0}.case-management-step small,.case-solution-section small{display:block;color:#91b5c8;font-size:12px;line-height:1.5}.ideal-case-answer{background:rgba(69,144,99,.1);border-color:rgba(117,202,147,.2)}.ideal-case-answer h4{color:#9ce1b4}
+
+/* AI Tutor learning-enhancement layer */
+.ai-tutor-v2 .ai-tutor-quick-prompts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
+.ai-tutor-v2 .ai-tutor-quick-prompts button{border:1px solid var(--border-color,#344054);background:rgba(255,255,255,.035);color:inherit;border-radius:999px;padding:7px 10px;font-size:12px;cursor:pointer}
+.ai-tutor-v2 .ai-tutor-quick-prompts button:hover{border-color:#7c5cff;background:rgba(124,92,255,.12)}
+.ai-tutor-source-note{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:rgba(34,197,94,.07);border:1px solid rgba(34,197,94,.18);font-size:12px;margin:12px 0}
+.ai-tutor-section{margin-top:16px;padding-top:12px;border-top:1px solid rgba(128,128,128,.16)}
+.ai-tutor-section h4,.ai-tutor-recall h4{display:flex;align-items:center;gap:7px;margin:0 0 9px}
+.ai-tutor-memory{margin:14px 0;padding:12px 14px;border-radius:12px;background:rgba(245,158,11,.09);border:1px solid rgba(245,158,11,.22)}
+.ai-tutor-memory p{margin:6px 0 0}
+.ai-tutor-recall details{border:1px solid rgba(128,128,128,.2);border-radius:9px;padding:10px;margin:7px 0}
+.ai-tutor-recall summary{cursor:pointer;font-weight:600}
+.ai-tutor-recall details p{margin:9px 0 0;line-height:1.5}

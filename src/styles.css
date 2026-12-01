@@ -448,3 +448,12 @@
 @keyframes reward-bounce{0%{transform:scale(.3) rotate(-15deg)}70%{transform:scale(1.18) rotate(5deg)}100%{transform:scale(1) rotate(0)}}
 @keyframes reward-xp{0%{opacity:0;transform:translateY(10px) scale(.7)}100%{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.reward-toast,.reward-toast-icon,.reward-xp,.reward-toast:before{animation:none}}
+
+/* Level progression feedback */
+.level-progress-track{height:9px;position:relative;background:linear-gradient(90deg,#24263a,#303348);box-shadow:inset 0 1px 3px #0008;}
+.level-progress-fill{background:linear-gradient(90deg,#6752d9,#9584ff 55%,#c3b8ff);box-shadow:0 0 12px #8975ff66;transition:width 850ms cubic-bezier(.2,.75,.25,1);position:relative;z-index:1;}
+.level-progress-fill::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#ffffff55,transparent);background-size:220% 100%;animation:level-progress-shine 2.8s linear infinite;opacity:.65;}
+.level-progress-glow{position:absolute;inset:0;border-radius:10px;box-shadow:0 0 14px #8171ff33;pointer-events:none;}
+.level-progress-percent{color:#a9a0ff;font-weight:700;letter-spacing:.02em;}
+@keyframes level-progress-shine{from{background-position:100% 0}to{background-position:-100% 0}}
+@media(prefers-reduced-motion:reduce){.level-progress-fill{transition:none}.level-progress-fill::after{animation:none}}

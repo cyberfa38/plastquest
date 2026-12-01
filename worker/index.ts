@@ -112,8 +112,10 @@ export default {
     if (url.pathname === "/api/auth-debug" && request.method === "GET") {
       if (!env.DB) return json({ endpoint: "oauth-debug-v2", error: "database_not_configured" }, 503);
       try {
-        await env.DB.prepare("CREATE TABLE IF NOT EXISTS oauth_debug_logs (id INTEGER PRIMARY KEY AUTOINCREMENT, event TEXT NOT NULL, method TEXT NOT NULL, path TEXT NOT NULL, has_code INTEGER NOT NULL DEFAULT 0, has_state INTEGER NOT NULL DEFAULT 0, provider_error TEXT, status INTEGER, redirect_path TEXT, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)").run();
-        const rows = await env.DB.prepare("SELECT id, event, method, path, has_code, has_state, provider_error, status, redirect_path, created_at FROM oauth_debug_logs ORDER BY id DESC LIMIT 12").all();
+        await env.DB.prepare("CREATE TABLE IF NOT EXISTS oauth_debug_logs (id INTEGER PRIMARY KEY AUTOINCREMENT, event TEXT NOT NULL, method TEXT NOT NULL, path TEXT NOT NULL, has_code INTEGER NOT NULL DEFAULT 0, has_state INTEGER NOT NULL DEFAULT 0, provider_error TEXT, status INTEGER, redirect_path TEXT, has_set_cookie INTEGER DEFAULT 0, cookie_names TEXT, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)").run();
+        try { await env.DB.prepare("ALTER TABLE oauth_debug_logs ADD COLUMN has_set_cookie INTEGER DEFAULT 0").run(); } catch {}
+        try { await env.DB.prepare("ALTER TABLE oauth_debug_logs ADD COLUMN cookie_names TEXT").run(); } catch {}
+        const rows = await env.DB.prepare("SELECT id, event, method, path, has_code, has_state, provider_error, status, redirect_path, has_set_cookie, cookie_names, created_at FROM oauth_debug_logs ORDER BY id DESC LIMIT 12").all();
         return json({ endpoint: "oauth-debug-v2", deployed: true, logs: rows.results || [] });
       } catch (error) {
         return json({ endpoint: "oauth-debug-v2", error: "debug_query_failed", detail: error instanceof Error ? error.message : String(error) }, 500);
@@ -124,7 +126,9 @@ export default {
       const isGoogleCallback = url.pathname === "/api/auth/callback/google";
       if (isGoogleCallback && env.DB) {
         try {
-          await env.DB.prepare("CREATE TABLE IF NOT EXISTS oauth_debug_logs (id INTEGER PRIMARY KEY AUTOINCREMENT, event TEXT NOT NULL, method TEXT NOT NULL, path TEXT NOT NULL, has_code INTEGER NOT NULL DEFAULT 0, has_state INTEGER NOT NULL DEFAULT 0, provider_error TEXT, status INTEGER, redirect_path TEXT, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)").run();
+          await env.DB.prepare("CREATE TABLE IF NOT EXISTS oauth_debug_logs (id INTEGER PRIMARY KEY AUTOINCREMENT, event TEXT NOT NULL, method TEXT NOT NULL, path TEXT NOT NULL, has_code INTEGER NOT NULL DEFAULT 0, has_state INTEGER NOT NULL DEFAULT 0, provider_error TEXT, status INTEGER, redirect_path TEXT, has_set_cookie INTEGER DEFAULT 0, cookie_names TEXT, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)").run();
+          try { await env.DB.prepare("ALTER TABLE oauth_debug_logs ADD COLUMN has_set_cookie INTEGER DEFAULT 0").run(); } catch {}
+          try { await env.DB.prepare("ALTER TABLE oauth_debug_logs ADD COLUMN cookie_names TEXT").run(); } catch {}
           await env.DB.prepare("INSERT INTO oauth_debug_logs (event,method,path,has_code,has_state,provider_error) VALUES (?,?,?,?,?,?)")
             .bind("callback_received",request.method,url.pathname,url.searchParams.has("code")?1:0,url.searchParams.has("state")?1:0,url.searchParams.get("error")).run();
         } catch (e) { console.error("[PLASTQUEST OAuth audit write failed]", e instanceof Error ? e.message : String(e)); }
@@ -136,8 +140,10 @@ export default {
           try {
             const location = authResponse.headers.get("location");
             const redirectPath = location ? (()=>{try{return new URL(location,url.origin).pathname}catch{return "invalid_location"}})() : null;
-            await env.DB.prepare("INSERT INTO oauth_debug_logs (event,method,path,has_code,has_state,provider_error,status,redirect_path) VALUES (?,?,?,?,?,?,?,?)")
-              .bind("callback_response",request.method,url.pathname,url.searchParams.has("code")?1:0,url.searchParams.has("state")?1:0,url.searchParams.get("error"),authResponse.status,redirectPath).run();
+            const setCookie = authResponse.headers.get("set-cookie") || "";
+            const cookieNames = setCookie.split(/,\\s*(?=[^;,]+=)/).map(part=>part.split(";")[0].split("=")[0].trim()).filter(Boolean);
+            await env.DB.prepare("INSERT INTO oauth_debug_logs (event,method,path,has_code,has_state,provider_error,status,redirect_path,has_set_cookie,cookie_names) VALUES (?,?,?,?,?,?,?,?,?,?)")
+              .bind("callback_response",request.method,url.pathname,url.searchParams.has("code")?1:0,url.searchParams.has("state")?1:0,url.searchParams.get("error"),authResponse.status,redirectPath,setCookie?1:0,JSON.stringify(cookieNames)).run();
           } catch (e) { console.error("[PLASTQUEST OAuth audit response write failed]",e instanceof Error?e.message:String(e)); }
           console.log("[PLASTQUEST OAuth callback]", { status: authResponse.status, redirected: !!authResponse.headers.get("location"), contentType: authResponse.headers.get("content-type") });
           const headers = new Headers(authResponse.headers); headers.set("X-PLASTQUEST-OAuth-Callback","received");

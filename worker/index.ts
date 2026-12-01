@@ -22,6 +22,19 @@ type ProgressPayload = {
   updatedAt: string;
   progress: Record<string, unknown>;
 };
+type RankingPeriod = "weekly" | "monthly" | "lifetime";
+function periodBounds(period:RankingPeriod, now=new Date()){
+ const start=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()));
+ if(period==="weekly"){const day=(start.getUTCDay()+6)%7;start.setUTCDate(start.getUTCDate()-day);}
+ if(period==="monthly")start.setUTCDate(1);
+ const end=new Date(start);
+ if(period==="weekly")end.setUTCDate(end.getUTCDate()+7);
+ else if(period==="monthly")end.setUTCMonth(end.getUTCMonth()+1);
+ else end.setTime(0);
+ return {start:start.toISOString(),end:end.toISOString()};
+}
+const XP_CAPS:Record<string,{amount:number;daily:number}>={learn:{amount:10,daily:100},recall:{amount:15,daily:150},case:{amount:30,daily:180},oral:{amount:25,daily:150},review:{amount:10,daily:100},boss:{amount:50,daily:250},quest:{amount:60,daily:300},achievement:{amount:100,daily:300}};
+
 const MAX_PROGRESS_BYTES = 200_000;
 const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), {
@@ -149,6 +162,71 @@ export default {
         if (sessionResult.ok === false) return sessionResult.response;
         const rows = await env.DB!.prepare("SELECT id, schema_version, created_at FROM progress_sync_snapshots WHERE user_id = ? ORDER BY created_at DESC LIMIT 20").bind(sessionResult.user.id).all<{id:string;schema_version:number;created_at:string}>();
         return json({ history: rows.results || [] });
+      }
+      if (url.pathname.startsWith("/api/ranking")) {
+        const sessionResult = await requireSession(request, env, url.origin);
+        if (sessionResult.ok === false) return sessionResult.response;
+        const user=sessionResult.user; await ensureProfile(env,user);
+        if(url.pathname==="/api/ranking/visibility" && request.method==="POST"){
+          let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+          if(typeof body.public!=="boolean")return json({error:"invalid_visibility"},400);
+          await env.DB!.prepare("UPDATE member_profiles SET ranking_public=?,updated_at=CURRENT_TIMESTAMP WHERE user_id=?").bind(body.public?1:0,user.id).run();
+          return json({visibility:body.public});
+        }
+        if(url.pathname==="/api/ranking/xp" && request.method==="POST"){
+          let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+          const source=String(body?.source||"");const key=String(body?.idempotencyKey||"");
+          const rule=XP_CAPS[source];if(!rule||key.length<8||key.length>128)return json({error:"invalid_xp_event"},400);
+          const requested=Number(body.amount);const amount=Math.floor(requested);
+          if(!Number.isFinite(amount)||amount<1||amount>rule.amount)return json({error:"xp_amount_out_of_range",max:rule.amount},400);
+          const today=new Date().toISOString().slice(0,10);
+          const daily=await env.DB!.prepare("SELECT COALESCE(SUM(amount),0) AS total FROM xp_transactions WHERE user_id=? AND source=? AND created_at>=?").bind(user.id,source,today).first<{total:number}>();
+          if((daily?.total||0)+amount>rule.daily)return json({error:"daily_xp_cap",cap:rule.daily},429);
+          const exists=await env.DB!.prepare("SELECT id FROM xp_transactions WHERE user_id=? AND idempotency_key=?").bind(user.id,key).first();
+          if(exists)return json({awarded:0,duplicate:true});
+          const id=crypto.randomUUID();
+          await env.DB!.prepare("INSERT INTO xp_transactions(id,user_id,source,amount,idempotency_key,metadata_json) VALUES(?,?,?,?,?,?)").bind(id,user.id,source,amount,key,JSON.stringify(body.metadata||{})).run();
+          return json({awarded:amount,duplicate:false,totalXp:(await env.DB!.prepare("SELECT COALESCE(SUM(amount),0) AS total FROM xp_transactions WHERE user_id=?").bind(user.id).first<{total:number}>())?.total||0});
+        }
+        if(url.pathname==="/api/ranking/global"||url.pathname==="/api/ranking/season"||url.pathname==="/api/ranking/friends"){
+          const period:RankingPeriod=url.pathname.endsWith("/global")?"lifetime":(url.searchParams.get("period")==="monthly"?"monthly":"weekly");
+          const bounds=periodBounds(period);
+          const userRows=await env.DB!.prepare("SELECT COALESCE(SUM(amount),0) AS total FROM xp_transactions WHERE user_id=? AND (?='lifetime' OR created_at>=? AND created_at<?)").bind(user.id,period,bounds.start,bounds.end).first<{total:number}>();
+          const totalXp=userRows?.total||0;
+          let rows;
+          if(url.pathname.endsWith("/friends")){
+            rows=await env.DB!.prepare(`SELECT p.user_id,p.display_name,COALESCE(SUM(x.amount),0) xp FROM member_profiles p LEFT JOIN xp_transactions x ON x.user_id=p.user_id AND (?='lifetime' OR x.created_at>=? AND x.created_at<?) WHERE p.ranking_public=1 AND (p.user_id=? OR p.user_id IN (SELECT friend_user_id FROM member_friends WHERE user_id=? AND status='accepted')) GROUP BY p.user_id ORDER BY xp DESC,p.display_name ASC LIMIT 100`).bind(period,bounds.start,bounds.end,user.id,user.id).all<any>();
+          }else{
+            rows=await env.DB!.prepare(`SELECT p.user_id,p.display_name,COALESCE(SUM(x.amount),0) xp FROM member_profiles p LEFT JOIN xp_transactions x ON x.user_id=p.user_id AND (?='lifetime' OR x.created_at>=? AND x.created_at<?) WHERE p.ranking_public=1 GROUP BY p.user_id ORDER BY xp DESC,p.display_name ASC LIMIT 100`).bind(period,bounds.start,bounds.end).all<any>();
+          }
+          const list=rows.results||[];const rank=list.findIndex(r=>r.user_id===user.id)+1;
+          return json({period,season:{startsAt:period==="lifetime"?null:bounds.start,endsAt:period==="lifetime"?null:bounds.end},you:{userId:user.id,xp:totalXp,rank:rank||null},leaderboard:list.map((r:any,i)=>({rank:i+1,userId:r.user_id,displayName:r.display_name,xp:r.xp,isYou:r.user_id===user.id}))});
+        }
+        if(url.pathname==="/api/ranking/friends/request" && request.method==="POST"){
+          let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+          const name=String(body.displayName||"").trim();if(name.length<2||name.length>60)return json({error:"invalid_display_name"},400);
+          const target=await env.DB!.prepare("SELECT user_id,display_name FROM member_profiles WHERE display_name=? AND user_id<>? LIMIT 1").bind(name,user.id).first<{user_id:string;display_name:string}>();
+          if(!target)return json({error:"member_not_found"},404);
+          const existing=await env.DB!.prepare("SELECT status,requested_by FROM member_friends WHERE user_id=? AND friend_user_id=?").bind(user.id,target.user_id).first<{status:string;requested_by:string}>();
+          if(existing?.status==="accepted")return json({status:"already_friends"});
+          if(existing?.status==="pending"&&existing.requested_by!==user.id){await env.DB!.prepare("UPDATE member_friends SET status='accepted',updated_at=CURRENT_TIMESTAMP WHERE (user_id=? AND friend_user_id=?) OR (user_id=? AND friend_user_id=?)").bind(user.id,target.user_id,target.user_id,user.id).run();return json({status:"accepted"});}
+          await env.DB!.prepare("INSERT INTO member_friends(user_id,friend_user_id,status,requested_by) VALUES(?,?, 'pending',?) ON CONFLICT(user_id,friend_user_id) DO UPDATE SET status='pending',requested_by=excluded.requested_by,updated_at=CURRENT_TIMESTAMP").bind(user.id,target.user_id,user.id).run();
+          return json({status:"pending",target:target.display_name});
+        }
+        if(url.pathname==="/api/ranking/friends/requests" && request.method==="GET"){
+          const incoming=await env.DB!.prepare("SELECT f.user_id,p.display_name,f.created_at FROM member_friends f JOIN member_profiles p ON p.user_id=f.user_id WHERE f.friend_user_id=? AND f.status='pending' AND f.requested_by=f.user_id ORDER BY f.created_at DESC").bind(user.id).all<any>();
+          return json({requests:incoming.results||[]});
+        }
+        if(url.pathname==="/api/ranking/friends/accept" && request.method==="POST"){
+          let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+          const friendId=String(body.userId||"");
+          const pending=await env.DB!.prepare("SELECT 1 FROM member_friends WHERE user_id=? AND friend_user_id=? AND status='pending' AND requested_by=?").bind(friendId,user.id,friendId).first();
+          if(!pending)return json({error:"request_not_found"},404);
+          await env.DB!.prepare("INSERT INTO member_friends(user_id,friend_user_id,status,requested_by) VALUES(?,?, 'accepted',?) ON CONFLICT(user_id,friend_user_id) DO UPDATE SET status='accepted',updated_at=CURRENT_TIMESTAMP").bind(user.id,friendId,friendId).run();
+          await env.DB!.prepare("UPDATE member_friends SET status='accepted',updated_at=CURRENT_TIMESTAMP WHERE user_id=? AND friend_user_id=?").bind(friendId,user.id).run();
+          return json({status:"accepted"});
+        }
+        return json({error:"method_or_route_not_supported"},405);
       }
       if (url.pathname === "/api/ai/evaluate" && request.method === "POST") {
         const sessionResult = await requireSession(request, env, url.origin);

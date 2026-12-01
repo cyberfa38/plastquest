@@ -37,8 +37,8 @@ export default function AIOralExam(){
  const report=<div className="ai-oral-final">
   <div className="ai-oral-final-score"><span>FINAL SCORE</span><strong>{result?.score??'—'}<small>/{result?.maxScore??10}</small></strong></div>
   <h3>Examiner report</h3><p>{result?.summary}</p>
-  {result?.strengths?.length ? <div><h4>Strengths</h4><ul>{result.strengths.map((x,i)=><li key={i}>{x}</li></ul></div> : null}
-  {result?.criticalOmissions?.length ? <div><h4>Critical omissions</h4><ul>{result.criticalOmissions.map((x,i)=><li key={i}>{x}</li></ul></div> : null}
+  {result?.strengths?.length ? <div><h4>Strengths</h4><ul>{result.strengths.map((x,i)=><li key={i}>{x}</li>)</ul></div> : null}
+  {result?.criticalOmissions?.length ? <div><h4>Critical omissions</h4><ul>{result.criticalOmissions.map((x,i)=><li key={i}>{x}</li>)</ul></div> : null}
   {result?.weakPointTags?.length ? <div className="ai-eval-tags">Weak points: {result.weakPointTags.map(t=><span key={t}>{t}</span>)}</div> : null}
   <button className="ai-oral-start" onClick={reset}><RotateCcw size={16}/> New exam</button>
  </div>;

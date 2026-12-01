@@ -179,7 +179,7 @@ export default {
           return json({friends:rows.results||[]});
         }
         if(url.pathname==="/api/challenges" && request.method==="GET"){
-          const rows=await env.DB!.prepare("SELECT c.*,p1.display_name AS challenger_name,p2.display_name AS challenged_name FROM friend_challenges c JOIN member_profiles p1 ON p1.user_id=c.challenger_id JOIN member_profiles p2 ON p2.user_id=c.challenged_id WHERE c.challenger_id=? OR c.challenged_id=? ORDER BY c.created_at DESC LIMIT 50").bind(user.id,user.id).all<any>();
+          const rows=await env.DB!.prepare("SELECT c.*,CASE WHEN c.challenged_id=? THEN 1 ELSE 0 END AS is_incoming,p1.display_name AS challenger_name,p2.display_name AS challenged_name FROM friend_challenges c JOIN member_profiles p1 ON p1.user_id=c.challenger_id JOIN member_profiles p2 ON p2.user_id=c.challenged_id WHERE c.challenger_id=? OR c.challenged_id=? ORDER BY c.created_at DESC LIMIT 50").bind(user.id,user.id,user.id).all<any>();
           return json({challenges:rows.results||[]});
         }
         if(url.pathname==="/api/challenges" && request.method==="POST"){

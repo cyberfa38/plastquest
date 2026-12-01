@@ -5,7 +5,8 @@ export interface Env {
   DB?: D1Database;
   BETTER_AUTH_SECRET?: string;
   BETTER_AUTH_URL?: string;
-  GOOGLE_CLIENT_ID?: string;\n  GOOGLE_CLIENT_SECRET?: string;
+  GOOGLE_CLIENT_ID?: string;
+  GOOGLE_CLIENT_SECRET?: string;
   GEMINI_API_KEY?: string;
   GEMINI_MODEL?: string;
   AI_EVALUATIONS_PER_DAY?: string;
@@ -371,7 +372,10 @@ export default {
         if(stage==="continue"&&history.length>=5&&env.DB){
           const evaluationId=crypto.randomUUID();
           const oralEvaluation={score:Math.max(0,Math.min(10,result.score)),maxScore:10,overall:result.summary||"Live oral examination completed.",strengths:result.strengths||[],missingPoints:result.criticalOmissions||[],criticalOmissions:result.criticalOmissions||[],clinicalReasoning:"Assessed across the interactive oral exam.",communication:"Assessed across the interactive oral exam.",improvedAnswer:"Review the critical omissions and revisit the topic.",nextDrill:"Repeat this topic with focused recall.",weakPointTags:result.weakPointTags||[]};
-          const transcript=history.map(t=>"Examiner: "+t.question+"\\nCandidate: "+t.answer).join("\\n\\n");
+          const transcript=history.map(t=>"Examiner: "+t.question+"\
+Candidate: "+t.answer).join("\
+\
+");
           const today=new Date().toISOString().slice(0,10);
           await env.DB.prepare("INSERT INTO ai_evaluation_usage (user_id, usage_date, count) VALUES (?, ?, 1) ON CONFLICT(user_id, usage_date) DO UPDATE SET count = count + 1, updated_at = CURRENT_TIMESTAMP").bind(sessionResult.user.id,today).run();
           await env.DB.prepare("INSERT INTO ai_evaluations (id, user_id, topic, question, answer, score, evaluation_json, weak_point_tags_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?)").bind(evaluationId,sessionResult.user.id,"Live Oral Exam: "+topic,"Interactive five-question oral exam",transcript,oralEvaluation.score,JSON.stringify(oralEvaluation),JSON.stringify(oralEvaluation.weakPointTags)).run();

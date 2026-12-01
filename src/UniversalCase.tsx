@@ -3,7 +3,7 @@ import { Sparkles } from 'lucide-react';
 import { ArrowLeft, ChevronLeft, ChevronRight, Eye, ShieldAlert, Brain } from 'lucide-react';
 import type { CaseItem } from './data/caseCatalog';
 import { traumaCaseContent } from './data/caseContent';
-import { cleftLipDeepCase } from './data/cleftLipDeep';
+import { cleftLipDeepCase } from './data/cleftLipDeep';\nimport AITutorPanel from './components/AITutorPanel';
 
 type Props = { selected: CaseItem; onBack: () => void; onChallengeScore?: (score:number,maxScore:number)=>void };
 const modes = ['LEARN', 'RECALL', 'APPLY', 'PRESENT', 'DRAW', 'EXAMINER'] as const;

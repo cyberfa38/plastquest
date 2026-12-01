@@ -48,10 +48,11 @@ const appAuth = createAuthClient({ baseURL: window.location.origin });
 function loadState(storageKey='plastquest-state:guest'): AppState {try{return JSON.parse(localStorage.getItem(storageKey)||'{}')}catch{return {done:[],completedTopics:[],xp:0}}}
 const utcDay=()=>new Date().toISOString().slice(0,10);
 const dailyState=(prev:AppState,kind:'learn'|'case'|'review')=>{
- const today=utcDay();const prior=prev.dailyQuest?.date===today?prev.dailyQuest:{date:today,counts:{learn:0,case:0,review:0},claimed:false,lastActiveDate:prev.dailyQuest?.lastActiveDate};
+ const today=utcDay();const prior=prev.dailyQuest?.date===today?prev.dailyQuest:{date:today,counts:{learn:0,case:0,review:0},claimed:false,lastActiveDate:prev.dailyQuest?.lastActiveDate,reviewTags:[]};
  const last=prior.lastActiveDate;const yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);
  const streak=last===today?(prev.streak||1):last===yesterday?(prev.streak||0)+1:1;
- return {...prev,streak,dailyQuest:{...prior,counts:{...prior.counts,[kind]:prior.counts[kind]+1},lastActiveDate:today}};
+ const ledger=prev.rewardLedger||[];const milestones=[{days:3,xp:75},{days:7,xp:200},{days:14,xp:400},{days:30,xp:1000}];const earned=milestones.filter(m=>streak>=m.days&&!ledger.includes('streak:'+m.days));const bonus=earned.reduce((sum,m)=>sum+m.xp,0);
+ return {...prev,streak,xp:(prev.xp||0)+bonus,rewardLedger:[...ledger,...earned.map(m=>'streak:'+m.days)],dailyQuest:{...prior,counts:{...prior.counts,[kind]:prior.counts[kind]+1},lastActiveDate:today}};
 };
 export default function App(){
  const sessionQuery=appAuth.useSession();const accountKey=sessionQuery.data?.user?.id?`plastquest-state:${sessionQuery.data.user.id}`:'plastquest-state:guest';const [state,setState]=useState<AppState>(()=>loadState(accountKey));const skipSaveRef=useRef(false);const [page,setPage]=useState<string>('Dashboard');const [challengeCaseId,setChallengeCaseId]=useState<string|undefined>();const [activeChallengeId,setActiveChallengeId]=useState<string|undefined>();const [menu,setMenu]=useState(false);const [selectedWorld,setSelectedWorld]=useState<World|null>(null);const [selectedTopic,setSelectedTopic]=useState<string|null>(null);const [studyTopic,setStudyTopic]=useState<string|null>(null);const [studyStage,setStudyStage]=useState<number>(0);const [studyRating,setStudyRating]=useState<number>(3);const [rematchIndex,setRematchIndex]=useState(0);const [rematchChoice,setRematchChoice]=useState<number|null>(null);const [rematchFeedback,setRematchFeedback]=useState(false);

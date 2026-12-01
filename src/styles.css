@@ -243,3 +243,27 @@
 .daily-quest-reward>span{color:var(--muted,#98a2b3);font-size:.9rem}
 .daily-quest-reward b{font-size:.9rem}
 .daily-quest-reward .complete-topic{margin:0}
+
+.friend-challenges .challenge-create,.challenge-list-section{background:var(--panel,#151a24);border:1px solid var(--border,#2b3443);border-radius:18px;padding:18px;margin:18px 0}
+.challenge-create h2,.challenge-list-section h2{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:1.15rem}
+.challenge-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.challenge-form label,.challenge-score-form label{display:grid;gap:6px;font-size:.85rem;color:var(--muted,#98a2b3)}
+.challenge-form input,.challenge-form select,.challenge-score-form input,.challenge-score-form select{width:100%;min-width:0;background:var(--surface,#10151d);border:1px solid var(--border,#2b3443);border-radius:9px;padding:10px;color:inherit}
+.challenge-form button{grid-column:1/-1}
+.challenge-list-section>header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.challenge-list{display:grid;gap:12px}
+.challenge-card{border:1px solid var(--border,#2b3443);border-radius:14px;padding:15px;background:rgba(255,255,255,.025)}
+.challenge-card-top{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--muted,#98a2b3)}
+.challenge-status{border-radius:99px;padding:4px 8px;text-transform:capitalize;background:rgba(255,255,255,.08)}
+.status-active{color:#8dd7a8}.status-completed{color:#f4d078}.status-pending{color:#aab8ff}.status-expired{color:#9aa0a8}
+.challenge-card h3{margin:12px 0 6px}
+.challenge-versus{color:var(--muted,#98a2b3);font-size:.9rem}.challenge-versus b{margin:0 8px;color:#e3b66d}
+.challenge-card>small{display:flex;align-items:center;gap:5px;color:var(--muted,#98a2b3)}
+.challenge-score-form{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-top:14px}
+.challenge-score-form>div{display:flex;gap:10px}
+.challenge-score-form label{min-width:80px}
+.challenge-results{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--border,#2b3443)}
+.challenge-results>div{display:grid;gap:4px}.challenge-results span{font-size:.8rem;color:var(--muted,#98a2b3)}.challenge-results b{font-size:1.15rem}
+.challenge-winner{grid-column:1/-1;text-align:center;padding:8px;border-radius:8px;background:rgba(255,255,255,.04)}
+.challenge-message{padding:10px;color:#9dd6ad}
+@media(max-width:600px){.challenge-form{grid-template-columns:1fr}.challenge-score-form{align-items:stretch;flex-direction:column}.challenge-score-form>div{width:100%}.challenge-score-form label{flex:1}.challenge-form button{grid-column:auto}}

@@ -16,8 +16,40 @@ export default function AIOralExam({onComplete,initialTopic}:Props){
  const [earnedXP,setEarnedXP]=useState(0);
  const [error,setError]=useState('');
  const [listening,setListening]=useState(false);
- const recognitionRef=useRef<any>(null);
- function voiceInput(){if(listening){recognitionRef.current?.stop();setListening(false);return;}const Speech=(window as any).SpeechRecognition||(window as any).webkitSpeechRecognition;if(!Speech){setError('Voice recognition is not supported in this browser. Use your phone keyboard microphone (dictation) in the answer box.');return;}const rec=new Speech();recognitionRef.current=rec;rec.lang='en-US';rec.continuous=true;rec.interimResults=false;rec.onresult=(event:any)=>{let text='';for(let i=event.resultIndex;i<event.results.length;i++)text+=event.results[i][0].transcript+' ';const clean=text.trim();if(clean)setDraft(prev=>prev+(prev?' ':'')+clean)};rec.onerror=()=>setListening(false);rec.onend=()=>setListening(false);try{rec.start();setListening(true);setError('')}catch{setListening(false);setError('Microphone could not start. Please try again.')}}
+ const [transcribing,setTranscribing]=useState(false);
+ const mediaRecorderRef=useRef<MediaRecorder|null>(null);
+ const audioChunksRef=useRef<Blob[]>([]);
+ async function voiceInput(){
+  if(listening){mediaRecorderRef.current?.stop();setListening(false);return;}
+  if(!navigator.mediaDevices?.getUserMedia||typeof MediaRecorder==='undefined'){setError('Audio recording is not supported in this browser. Use your keyboard dictation microphone.');return;}
+  try{
+   setError('');
+   const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+   const preferred=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t));
+   const recorder=new MediaRecorder(stream,preferred?{mimeType:preferred}:undefined);
+   mediaRecorderRef.current=recorder;audioChunksRef.current=[];
+   recorder.ondataavailable=(e)=>{if(e.data.size>0)audioChunksRef.current.push(e.data)};
+   recorder.onerror=()=>{stream.getTracks().forEach(t=>t.stop());setListening(false);setError('Recording failed. Please try again.')};
+   recorder.onstop=async()=>{
+    stream.getTracks().forEach(t=>t.stop());
+    setListening(false);
+    const blob=new Blob(audioChunksRef.current,{type:recorder.mimeType||'audio/webm'});
+    if(!blob.size)return;
+    setTranscribing(true);
+    try{
+     const form=new FormData();form.append('audio',blob,recorder.mimeType.includes('mp4')?'answer.m4a':'answer.webm');form.append('language','en');
+     const response=await fetch('/api/audio/transcribe',{method:'POST',credentials:'include',body:form});
+     const data=await response.json();
+     if(!response.ok)throw new Error(data.message||data.error||'Transcription failed');
+     const text=String(data.text||'').trim();
+     if(text)setDraft(prev=>prev+(prev?'\n':'')+text);
+     else setError('No speech was detected. Please try again.');
+    }catch(e){setError(e instanceof Error?e.message:'Transcription failed. Try again or use keyboard dictation.')}
+    finally{setTranscribing(false)}
+   };
+   recorder.start();setListening(true);
+  }catch(e){setListening(false);setError(e instanceof Error&&e.name==='NotAllowedError'?'Microphone permission denied. Allow microphone access in browser settings.':'Could not access microphone. Please try again.')}
+ }
  async function call(stage:string,history:Turn[]){
   setLoading(true);setError('');
   try{
@@ -38,7 +70,7 @@ export default function AIOralExam({onComplete,initialTopic}:Props){
  async function submit(){if(draft.trim().length<15)return;const h=[...turns,{question,answer:draft.trim()}];setTurns(h);setDraft('');const d=await call('continue',h);if(d){setFeedback(d.examinerFeedback||'');if(d.finished){setResult(d);const score=Number(d.score||0),maxScore=Number(d.maxScore||10);const xpAwarded=Math.max(25,Math.min(75,Math.round(25+score/Math.max(1,maxScore)*50)));setEarnedXP(xpAwarded);onComplete?.({date:new Date().toISOString(),topic,score,maxScore,xpAwarded,weakPoints:d.weakPointTags||[]});}else if(d.nextQuestion)setQuestion(d.nextQuestion)}}
  function reset(){setStarted(false);setTurns([]);setQuestion('');setDraft('');setFeedback('');setResult(null);setEarnedXP(0)}
  const setup=<><label className="ai-oral-label">Choose examination topic</label><select value={topic} onChange={e=>setTopic(e.target.value)}>{availableTopics.map(t=><option key={t}>{t}</option>)}</select><div className="ai-oral-rules"><b>Exam format</b><ul><li>English oral-exam style</li><li>Five question / follow-up turns</li><li>Examiner challenges your reasoning</li><li>Final score, omissions and weak points</li></ul></div><button className="ai-oral-start" onClick={begin} disabled={loading}>{loading?'Examiner preparing…':'Start oral exam'}</button></>;
- const exam=<><div className="ai-oral-progress"><span>QUESTION {turns.length+1} / 5</span><div><i style={{width:`${turns.length/5*100}%`}}/></div></div><div className="ai-oral-question"><b>EXAMINER</b><p>{question}</p></div>{feedback&&<div className="ai-oral-feedback"><b>Examiner feedback</b><p>{feedback}</p></div>}<label className="ai-oral-label">Your answer</label><div className="oral-answer-tools"><button type="button" className="oral-voice-button" onClick={voiceInput}>{listening?"⏹ Stop recording":"🎙️ Speak answer"}</button><span>Or use your phone keyboard’s dictation microphone.</span></div><textarea value={draft} onChange={e=>setDraft(e.target.value)} rows={4} placeholder="Say your answer in English, or type only key points…"/><div className="oral-quick-structure"><button type="button" onClick={()=>setDraft(v=>v+(v?"\\n":"")+"Assessment: ")}>Assessment</button><button type="button" onClick={()=>setDraft(v=>v+(v?"\\n":"")+"Investigations: ")}>Investigations</button><button type="button" onClick={()=>setDraft(v=>v+(v?"\\n":"")+"Management: ")}>Management</button><button type="button" onClick={()=>setDraft(v=>v+(v?"\\n":"")+"Complications: ")}>Complications</button></div><button className="ai-oral-start" onClick={submit} disabled={loading||draft.trim().length<15}>{loading?'Examiner reviewing…':<><Send size={16}/> Submit answer</>}</button><button className="ai-oral-reset" onClick={reset}>End exam</button></>;
+ const exam=<><div className="ai-oral-progress"><span>QUESTION {turns.length+1} / 5</span><div><i style={{width:`${turns.length/5*100}%`}}/></div></div><div className="ai-oral-question"><b>EXAMINER</b><p>{question}</p></div>{feedback&&<div className="ai-oral-feedback"><b>Examiner feedback</b><p>{feedback}</p></div>}<label className="ai-oral-label">Your answer</label><div className="oral-answer-tools"><button type="button" className="oral-voice-button" onClick={voiceInput} disabled={transcribing}>{listening?"⏹ Stop recording":transcribing?"✨ Transcribing…":"🎙️ AI Dictation"}</button><span>{listening?"Speak naturally in English. Tap stop when finished.":transcribing?"Converting your speech to text…":"AI transcription for clearer medical terminology."}</span></div><textarea value={draft} onChange={e=>setDraft(e.target.value)} rows={4} placeholder="Say your answer in English, or type only key points…"/><div className="oral-quick-structure"><button type="button" onClick={()=>setDraft(v=>v+(v?"\\n":"")+"Assessment: ")}>Assessment</button><button type="button" onClick={()=>setDraft(v=>v+(v?"\\n":"")+"Investigations: ")}>Investigations</button><button type="button" onClick={()=>setDraft(v=>v+(v?"\\n":"")+"Management: ")}>Management</button><button type="button" onClick={()=>setDraft(v=>v+(v?"\\n":"")+"Complications: ")}>Complications</button></div><button className="ai-oral-start" onClick={submit} disabled={loading||draft.trim().length<15}>{loading?'Examiner reviewing…':<><Send size={16}/> Submit answer</>}</button><button className="ai-oral-reset" onClick={reset}>End exam</button></>;
  const report=<div className="ai-oral-final">
   <div className="ai-oral-final-score"><span>FINAL SCORE</span><strong>{result?.score??'—'}<small>/{result?.maxScore??10}</small></strong></div>
   <h3>Examiner report</h3><div className="ai-oral-xp-earned">⚡ +{earnedXP} XP earned and saved to your PLASTQUEST progress</div><p>{result?.summary}</p>

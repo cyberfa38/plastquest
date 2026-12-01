@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import {Send,RotateCcw,Sparkles,ShieldAlert} from 'lucide-react';
 type Turn={question:string;answer:string};
-type OralRecord={date:string;topic:string;score:number;maxScore:number;xpAwarded:number;weakPoints:string[]};\ntype Props={onComplete?:(record:OralRecord)=>void};\ntype Response={nextQuestion?:string;examinerFeedback?:string;finished?:boolean;summary?:string;score?:number;maxScore?:number;strengths?:string[];criticalOmissions?:string[];weakPointTags?:string[]};
+type OralRecord={date:string;topic:string;score:number;maxScore:number;xpAwarded:number;weakPoints:string[]};type Props={onComplete?:(record:OralRecord)=>void};type Response={nextQuestion?:string;examinerFeedback?:string;finished?:boolean;summary?:string;score?:number;maxScore?:number;strengths?:string[];criticalOmissions?:string[];weakPointTags?:string[]};
 const topics=["Hand injury","Panfacial trauma","Breast reconstruction","Burns","Cleft lip and palate","Free flap complications","Peripheral nerve injury","Flexor tendon injury"];
 export default function AIOralExam({onComplete}:Props){
  const [topic,setTopic]=useState(topics[0]);

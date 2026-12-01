@@ -30,6 +30,8 @@ export interface LessonSection {
   checkpoint?: { question: string; expectedAnswer: string; explanation?: string };
 }
 
+export interface LessonQuestion { id:string; type:'single-best-answer'|'short-answer'; prompt:string; options?:string[]; correctIndex?:number; answer:string; explanation:string; previewOnly?:boolean; }
+
 export interface PlasticSurgeryLesson {
   id: string;
   topic: string;
@@ -44,7 +46,7 @@ export interface PlasticSurgeryLesson {
   sourceReviewStatus: SourceReviewStatus;
   sources: LessonSource[];
   sections: LessonSection[];
-  knowledgeCheck?: { id: string; prompt: string; answer: string; explanation: string }[];
+  knowledgeCheck?: LessonQuestion[];
   caseLinks?: string[];
   oralChallenge?: string;
   version: string;

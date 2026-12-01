@@ -15,7 +15,10 @@ export default function Leaderboard() {
   const [visible, setVisible] = useState(false);
   const [requests, setRequests] = useState<FriendRequest[]>([]);
   const [friendName, setFriendName] = useState('');
-  const [friendMsg, setFriendMsg] = useState('');\n  const [memberQuery,setMemberQuery]=useState('');\n  const [members,setMembers]=useState<MemberResult[]>([]);\n  const [memberLoading,setMemberLoading]=useState(false);
+  const [friendMsg, setFriendMsg] = useState('');
+  const [memberQuery,setMemberQuery]=useState('');
+  const [members,setMembers]=useState<MemberResult[]>([]);
+  const [memberLoading,setMemberLoading]=useState(false);
 
   const load = async () => {
     setLoading(true); setError('');

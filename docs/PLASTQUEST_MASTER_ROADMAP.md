@@ -443,3 +443,13 @@ At the start of any new PLASTQUEST session:
 
 - Library source located and TOC inspected: *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023). Confirmed relevant TOC entries: Wound Healing Ch. 1 p.3; General Management of Complex Wounds Ch.2 p.13; Basics of Flaps Ch.4 p.29; Burns Ch.21 p.199; Craniosynostosis Ch.26 p.241; Cleft Lip Ch.29 p.262; Cleft Palate Ch.30 p.271; Facial Soft Tissue Trauma Ch.34 p.305; Facial Skeletal Trauma Ch.35 p.312; Melanoma included in Ch.20 p.182; Breast chapters 49–60 pp.447–541; Hand Anatomy Ch.70 p.619; Basic Hand Examination Ch.71 p.631; Aesthetic Facial Anatomy Ch.101 p.889.
 - Catalog mappings are now TOC-verified. The question-level concepts and exact coverage still require chapter text review; TOC verification is not equivalent to reviewing all chapter questions.
+
+
+## App Store release & compliance workstream (2026-12-01)
+- Added dedicated `docs/APP_STORE_READINESS.md` with release blockers and submission gates covering IP/copyright/trademarks, medical education safety and regulatory boundaries, privacy/data protection/account deletion, security, subscriptions/IAP, app completeness and meaningful functionality, demo access for App Review, accessibility, UGC moderation, localization, CI/QA, TestFlight, and release operations.
+- App Store submission is a roadmap milestone—not an assumption. Do not submit until checklist blockers have evidence and owner sign-off. No checklist can guarantee Apple approval.
+- Product content policy: no unlicensed textbook questions, answer choices, explanations, paragraphs, diagrams, scans or PDFs in shipped app. Q&A Companion is used as a learning-objective/source reference; question banks are original, chapter-aligned, provenance-tagged and clinically reviewed. Permission/license records are required for any third-party assets.
+- Medical product positioning: educational use for learners/professionals; not patient-specific diagnosis/treatment or emergency guidance. Review future features for potential regulated medical-device status before implementing clinical decision support.
+- Privacy-by-design: minimize collection, prohibit patient-identifiable case material, disclose AI/data processors, secure accounts, offer account deletion, document retention/transfers, and accurately complete App Store privacy disclosures.
+- If paid digital content/subscriptions are enabled, design for applicable Apple In-App Purchase rules, transparent pricing/renewal/cancellation and restore flow; region-specific exceptions must be verified rather than assumed.
+- Official Apple guidelines were checked on 2026-12-01; re-check immediately before submission because policies may change.

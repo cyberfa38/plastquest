@@ -343,7 +343,18 @@ Do not let users farm XP by repeatedly clicking “complete” or replaying easy
 - Study Room does not yet function as a comprehensive source-grounded learning engine.
 - The app overweights oral simulation relative to teaching, recall, and clinical application.
 
-**Immediate next task:** start Sprint 1 audit and implement the Curriculum/Knowledge Hub scaffold, then Sprint 2 lesson renderer. Keep AI Oral Exam intact and integrate it into the broader topic learning loop.
+**Immediate next task:** finish Sprint 1 Curriculum/Knowledge Hub (global search currently implemented; next add curriculum taxonomy metadata, topic-level prerequisites and navigation directly into lessons). Then build Sprint 2 reusable lesson renderer and source-grounded flagship modules. Keep AI Oral Exam intact and integrate it into the broader topic learning loop.
+
+### Sprint 1 progress (2026-12-01)
+- [x] Curriculum global search across worlds and topics.
+- [x] Topic search within selected world.
+- [x] Topic overview panel with objectives, source mapping status, and verified source details where available.
+- [x] Direct entry into Study Room and topic-specific oral challenge.
+- [x] Distinguish source-reviewed pilot topics from content-in-development topics.
+- [ ] Add topic metadata (learner levels, prerequisites, duration, anatomy/procedure tags) and usable filters.
+- [ ] Improve search result navigation so selecting a result opens its topic detail directly.
+- [ ] Replace generic topic brief with structured lesson content renderer.
+- [ ] Audit the full topic registry for duplicate/inconsistent topic names and world mismatches.
 
 ## 10. Continuity protocol for new conversations
 At the start of any new PLASTQUEST session:

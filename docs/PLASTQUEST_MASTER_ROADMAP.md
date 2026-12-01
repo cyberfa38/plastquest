@@ -416,3 +416,10 @@ At the start of any new PLASTQUEST session:
 - Commit `28d28d85`: quiz completion progress tracker and numbered jump navigation; states show unanswered, correct, incorrect, or self-assessed answer.
 - Commit `3a15efd7`: responsive styling for progress tracker.
 - Build #572 (CSS contrast/layout pass) pending at time of roadmap update; subsequent renderer and style commits require their own CI confirmation.
+
+
+## User-reported mobile finish & reward issues (2026-12-01)
+- Fixed the finish-session `Return to Study Room` button's low contrast (white text on pale background) with explicit dark-mode button styling and responsive full-width layout.
+- Fixed dashboard reward toast being triggered during account/state hydration: reward notifications now only compare state changes within the same account key; loading saved XP on refresh is not treated as newly earned XP.
+- Wound Healing scaffold progress (section completion, checked answers, finished flag) persists locally in device localStorage by lesson ID/version. Scaffold is not XP/mastery eligible, and its finish callback does not award XP.
+- Existing dashboard XP reflects other awarded activities; the +40 popup shown after refresh was a hydration false-positive, not a new reward.

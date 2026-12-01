@@ -67,13 +67,14 @@ const json = (data: unknown, status = 200) =>
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
   });
 function createAuth(env: Env, origin: string) {
+  const productionOrigin = "https://plastquest.frknyldz38.workers.dev";
   return betterAuth({
     database: env.DB!,
     secret: env.BETTER_AUTH_SECRET!,
-    baseURL: env.BETTER_AUTH_URL || origin,
+    baseURL: env.BETTER_AUTH_URL || productionOrigin,
     emailAndPassword: { enabled: true },
     socialProviders: env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET ? { google: { clientId: env.GOOGLE_CLIENT_ID, clientSecret: env.GOOGLE_CLIENT_SECRET } } : {},
-    trustedOrigins: [origin],
+    trustedOrigins: [...new Set([origin, productionOrigin, env.BETTER_AUTH_URL].filter(Boolean) as string[])],
   });
 }
 function validProgress(value: unknown): value is ProgressPayload {
@@ -101,6 +102,9 @@ async function ensureProfile(env: Env, user: { id: string; name?: string | null 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    if (url.pathname === "/api/auth-status") {
+      return json({ configured: !!env.DB && !!env.BETTER_AUTH_SECRET, googleConfigured: !!env.GOOGLE_CLIENT_ID && !!env.GOOGLE_CLIENT_SECRET, databaseConfigured: !!env.DB, secretConfigured: !!env.BETTER_AUTH_SECRET, requestOrigin: url.origin, canonicalAuthUrl: env.BETTER_AUTH_URL || "https://plastquest.frknyldz38.workers.dev" });
+    }
     if (url.pathname.startsWith("/api/auth/")) {
       if (!env.DB || !env.BETTER_AUTH_SECRET) return json({ error: "auth_not_configured" }, 503);
       return createAuth(env, url.origin).handler(request);

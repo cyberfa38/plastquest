@@ -365,3 +365,15 @@ At the start of any new PLASTQUEST session:
 5. Confirm the current sprint/task and last verified build.
 6. Continue from the **Immediate next task**; do not restart planning, drift into unrelated features, or prioritise Oral Exam over the curriculum/content engine without a roadmap reason.
 7. After each meaningful implementation, update this roadmap's current snapshot/next task and verify build.
+
+
+## Continuation update — 2026-12-01
+### Curriculum Hub / Lesson Engine progress
+- [x] Latest build check for commit `e6a0b982` passed (GitHub Actions run #554).
+- [x] Global search results now open the exact selected topic overview, not only its parent world (commit `750e93e6`).
+- [x] Added reusable typed lesson data model at `src/LearningEngine/lessonSchema.ts`: learner levels, section types, source provenance/review status, objectives, prerequisites, tags, UEMS mapping, tables, checkpoints, knowledge checks, cases, oral challenge, versioning.
+- [x] Added Wound Healing lesson scaffold with content intentionally marked **unmapped** and placeholder sections. It is not yet eligible for completion rewards/mastery.
+- [ ] Build verification for latest commits.
+- [ ] Add curriculum topic metadata and exact-topic filters.
+- [ ] Build UI renderer consuming the lesson schema; connect section completion, review and knowledge checks.
+- [ ] Inspect source excerpts and complete Wound Healing content; then mark reviewed only after review.

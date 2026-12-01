@@ -516,3 +516,10 @@ At the start of any new PLASTQUEST session:
 - Level Preview must stay on the learner's current lesson section and show the selected depth. It must not unexpectedly jump to Knowledge Check.
 - When a learner answers incorrectly, show the correct answer, explanation, and a clear learning prompt to revisit the relevant concept. Mistakes are part of the learning loop.
 - Dashboard learner level remains the global default and synchronizes with the lesson preview.
+
+
+## 2026-12-02 — Remove learner Level Preview UI
+- Product decision: the lesson-level Level Preview controls and explanation card were removed as unnecessary visual clutter.
+- Lessons now show one standard content path; all MCQs remain accessible, difficulty labels are informational, and incorrect answers still teach through feedback.
+- The underlying level-specific schema/data is not deleted in this cleanup; it is simply not exposed by the lesson UI.
+- Build verification pending.

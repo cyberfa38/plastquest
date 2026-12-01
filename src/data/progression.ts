@@ -15,9 +15,9 @@ export const skillTree:Skill[]=[
 {id:'reconstruction',name:'Reconstructive Strategy',description:'Defect analysis and reconstructive options',icon:'🧩',prerequisites:['anatomy','operative-planning'],unlockAt:1000},
 {id:'communication',name:'Surgical Communication',description:'Clear case presentation and defence',icon:'🎤',prerequisites:['clinical-assessment','decision-making'],unlockAt:1250}
 ];
-export function buildProgression(input:{xp:number;completedTopics:number;examAttempts:number;bestExamPercent:number;casesCompleted:number;streak:number}):ProgressionSnapshot{
+export function buildProgression(input:{xp:number;completedTopics:number;examAttempts:number;bestExamPercent:number;casesCompleted:number;streak:number;masteryScore?:number}):ProgressionSnapshot{
  const {level,levelName,levelXp,nextLevelXp}=getLevel(input.xp);
- const mastery=Math.min(100,Math.round((input.completedTopics/(Math.max(1,input.completedTopics+12)))*100));
+ const mastery=Math.max(0,Math.min(100,input.masteryScore??Math.min(100,Math.round((input.completedTopics/(Math.max(1,input.completedTopics+12)))*100))));
  const skills=skillTree.map(s=>({...s,unlocked:input.xp>=s.unlockAt&&(s.prerequisites||[]).every(p=>input.xp>=skillTree.find(x=>x.id===p)!.unlockAt)}));
  const achievementDefs=[
  {id:'first-topic',name:'First Steps',description:'Complete your first curriculum topic',icon:'📚',progress:input.completedTopics,target:1},

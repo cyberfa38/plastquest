@@ -174,6 +174,10 @@ export default {
           await env.DB!.prepare("UPDATE member_profiles SET ranking_public=?,updated_at=CURRENT_TIMESTAMP WHERE user_id=?").bind(body.public?1:0,user.id).run();
           return json({visibility:body.public});
         }
+        if(url.pathname==="/api/challenges/friends" && request.method==="GET"){
+          const rows=await env.DB!.prepare("SELECT p.user_id,p.display_name FROM member_friends f JOIN member_profiles p ON p.user_id=f.friend_user_id WHERE f.user_id=? AND f.status='accepted' ORDER BY p.display_name").bind(user.id).all<{user_id:string;display_name:string}>();
+          return json({friends:rows.results||[]});
+        }
         if(url.pathname==="/api/challenges" && request.method==="GET"){
           const rows=await env.DB!.prepare("SELECT c.*,p1.display_name AS challenger_name,p2.display_name AS challenged_name FROM friend_challenges c JOIN member_profiles p1 ON p1.user_id=c.challenger_id JOIN member_profiles p2 ON p2.user_id=c.challenged_id WHERE c.challenger_id=? OR c.challenged_id=? ORDER BY c.created_at DESC LIMIT 50").bind(user.id,user.id).all<any>();
           return json({challenges:rows.results||[]});

@@ -497,3 +497,5 @@ At the start of any new PLASTQUEST session:
 - Questions without difficulty metadata remain available across levels; this is a deliberate fallback for incomplete tagging.
 - Current Wound Healing bank needs a complete difficulty-tagging audit before the filter can provide meaningful level separation. No clinical approval implied.
 - Build verification pending.
+
+- Wound Healing bank tagging pilot: q10 (primary vs secondary healing) and q19 (tissue hypoxia) reclassified as foundational alongside q17 (keloid definition); q14–16, q18, q20 remain advanced. This creates a more useful beginner subset, but the full 20-question difficulty map still requires educational and clinical review.

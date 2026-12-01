@@ -22,7 +22,7 @@ export default function AIOralExam(){
     if(r.status===401)throw new Error('Please sign in or create a PLASTQUEST account first. Your exam session requires an authenticated account.');
     if(r.status===503&&d.error==='auth_not_configured')throw new Error('Server authentication is not configured.');
     if(d.error==='ai_not_configured')throw new Error('Gemini API key is missing from Worker secrets.');
-    if(d.error==='ai_provider_error')throw new Error('Gemini provider rejected the request (HTTP '+(d.providerStatus||'unknown')+'). Check the API key, model access and quota in Google AI Studio.');
+    if(d.error==='ai_provider_error')throw new Error('Gemini provider rejected the request (HTTP '+(d.providerStatus||'unknown')+'). Details: '+(d.providerDetail||'Check model access and quota in Google AI Studio.')');
     throw new Error('Oral exam unavailable: '+(d.message||d.error||r.status)+(d.providerStatus?' (provider HTTP '+d.providerStatus+')':''));
    }
    return d as Response;

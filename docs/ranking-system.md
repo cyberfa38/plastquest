@@ -1,0 +1,36 @@
+# PLASTQUEST Ranking API
+
+Ranking is account-backed and uses the XP transaction ledger. Client activity sends XP events to the server; events require authentication, a server-allowed source/amount, a unique idempotency key, and daily source caps.
+
+## Seasons
+- Weekly season: Monday 00:00 UTC through next Monday 00:00 UTC.
+- Monthly season: first day of month 00:00 UTC through first day of next month.
+- Season XP is derived from transactions in the time window. Lifetime XP is all transactions and never resets.
+- Weekly/monthly seasons are rolling UTC windows; no scheduled reset job is needed.
+
+## Endpoints
+- GET /api/ranking/global — lifetime leaderboard.
+- GET /api/ranking/season?period=weekly|monthly — current season standings and own rank.
+- GET /api/ranking/friends?period=weekly|monthly|lifetime — own profile and accepted friends.
+- GET /api/ranking/visibility and POST {public:boolean} — privacy preference.
+- POST /api/ranking/xp — award validated XP. Body: {source, amount, idempotencyKey, metadata?}.
+- POST /api/ranking/friends/request — exact display-name friend request.
+- GET /api/ranking/friends/requests — incoming requests.
+- POST /api/ranking/friends/accept — {userId} accepts an incoming request.
+
+## Server caps
+| Source | Per event | Daily cap |
+|---|---:|---:|
+| learn | 10 | 100 |
+| recall | 15 | 150 |
+| case | 30 | 180 |
+| oral | 25 | 150 |
+| review | 10 | 100 |
+| boss | 50 | 250 |
+| quest | 60 | 300 |
+| achievement | 100 | 300 |
+
+Visibility is private by default. Public leaderboards include only opted-in profiles. Friend ranking includes accepted connections and the current user, provided each profile is visible.
+
+## Current integration
+Curriculum topic completion, Boss Exam attempts and successful weak-point reviews send validated server XP events. Other gameplay modules will be connected as they are centralized in the progression service. Client-local XP is still the local progression snapshot; ranking XP is server-ledger XP, intentionally separated pending migration of legacy progress.

@@ -17,7 +17,15 @@ export default function AIOralExam(){
   setLoading(true);setError('');
   try{
    const r=await fetch('/api/ai/oral-exam',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({topic,stage,history})});
-   const d=await r.json();if(!r.ok)throw new Error(r.status===401?'Please sign in or create a PLASTQUEST account first. Your exam session requires an authenticated account.':r.status===503?'Authentication is not configured on the server yet.':'Oral exam unavailable: '+(d.message||d.error||r.status));return d as Response;
+   const d=await r.json();
+   if(!r.ok){
+    if(r.status===401)throw new Error('Please sign in or create a PLASTQUEST account first. Your exam session requires an authenticated account.');
+    if(r.status===503&&d.error==='auth_not_configured')throw new Error('Server authentication is not configured.');
+    if(d.error==='ai_not_configured')throw new Error('Gemini API key is missing from Worker secrets.');
+    if(d.error==='ai_provider_error')throw new Error('Gemini provider rejected the request (HTTP '+(d.providerStatus||'unknown')+'). Check the API key, model access and quota in Google AI Studio.');
+    throw new Error('Oral exam unavailable: '+(d.message||d.error||r.status));
+   }
+   return d as Response;
   }catch(e){setError(e instanceof Error?e.message:'Request failed');return null}
   finally{setLoading(false)}
  }
@@ -29,8 +37,8 @@ export default function AIOralExam(){
  const report=<div className="ai-oral-final">
   <div className="ai-oral-final-score"><span>FINAL SCORE</span><strong>{result?.score??'—'}<small>/{result?.maxScore??10}</small></strong></div>
   <h3>Examiner report</h3><p>{result?.summary}</p>
-  {result?.strengths?.length ? <div><h4>Strengths</h4><ul>{result.strengths.map((x,i)=><li key={i}>{x}</li>)}</ul></div> : null}
-  {result?.criticalOmissions?.length ? <div><h4>Critical omissions</h4><ul>{result.criticalOmissions.map((x,i)=><li key={i}>{x}</li>)}</ul></div> : null}
+  {result?.strengths?.length ? <div><h4>Strengths</h4><ul>{result.strengths.map((x,i)=><li key={i}>{x}</li></ul></div> : null}
+  {result?.criticalOmissions?.length ? <div><h4>Critical omissions</h4><ul>{result.criticalOmissions.map((x,i)=><li key={i}>{x}</li></ul></div> : null}
   {result?.weakPointTags?.length ? <div className="ai-eval-tags">Weak points: {result.weakPointTags.map(t=><span key={t}>{t}</span>)}</div> : null}
   <button className="ai-oral-start" onClick={reset}><RotateCcw size={16}/> New exam</button>
  </div>;

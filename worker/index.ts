@@ -174,6 +174,41 @@ export default {
           await env.DB!.prepare("UPDATE member_profiles SET ranking_public=?,updated_at=CURRENT_TIMESTAMP WHERE user_id=?").bind(body.public?1:0,user.id).run();
           return json({visibility:body.public});
         }
+        if(url.pathname==="/api/challenges" && request.method==="GET"){
+          const rows=await env.DB!.prepare("SELECT c.*,p1.display_name AS challenger_name,p2.display_name AS challenged_name FROM friend_challenges c JOIN member_profiles p1 ON p1.user_id=c.challenger_id JOIN member_profiles p2 ON p2.user_id=c.challenged_id WHERE c.challenger_id=? OR c.challenged_id=? ORDER BY c.created_at DESC LIMIT 50").bind(user.id,user.id).all<any>();
+          return json({challenges:rows.results||[]});
+        }
+        if(url.pathname==="/api/challenges" && request.method==="POST"){
+          let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+          const target=String(body.friendUserId||"");const kind=String(body.challengeType||"case");const title=String(body.title||"").trim();
+          if(!target||target===user.id||!["case","boss"].includes(kind)||title.length<3||title.length>100)return json({error:"invalid_challenge"},400);
+          const friend=await env.DB!.prepare("SELECT 1 FROM member_friends WHERE user_id=? AND friend_user_id=? AND status='accepted'").bind(user.id,target).first();
+          if(!friend)return json({error:"friendship_required"},403);
+          const id=crypto.randomUUID();const expires=new Date(Date.now()+7*86400000).toISOString();
+          await env.DB!.prepare("INSERT INTO friend_challenges(id,challenger_id,challenged_id,challenge_type,title,case_id,expires_at,status) VALUES(?,?,?,?,?,?,?,'pending')").bind(id,user.id,target,kind,title,String(body.caseId||"").slice(0,100),expires).run();
+          return json({id,status:"pending",expiresAt:expires},201);
+        }
+        if(url.pathname.startsWith("/api/challenges/") && request.method==="POST"){
+          const parts=url.pathname.split("/");const id=parts[3];const action=parts[4];
+          const challenge=await env.DB!.prepare("SELECT * FROM friend_challenges WHERE id=? AND (challenger_id=? OR challenged_id=?)").bind(id,user.id,user.id).first<any>();
+          if(!challenge)return json({error:"challenge_not_found"},404);
+          if(action==="accept"){
+            if(challenge.challenged_id!==user.id||challenge.status!=="pending")return json({error:"cannot_accept"},403);
+            if(Date.parse(challenge.expires_at)<=Date.now()){await env.DB!.prepare("UPDATE friend_challenges SET status='expired' WHERE id=?").bind(id).run();return json({error:"challenge_expired"},410);}
+            await env.DB!.prepare("UPDATE friend_challenges SET status='active',accepted_at=CURRENT_TIMESTAMP WHERE id=?").bind(id).run();return json({status:"active"});
+          }
+          if(action==="submit"){
+            if(challenge.status!=="active"||Date.parse(challenge.expires_at)<=Date.now())return json({error:"challenge_not_active"},409);
+            let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+            const score=Number(body.score),maxScore=Number(body.maxScore);
+            if(!Number.isInteger(score)||!Number.isInteger(maxScore)||maxScore<1||maxScore>100||score<0||score>maxScore)return json({error:"invalid_score"},400);
+            const col=challenge.challenger_id===user.id?"challenger_score":"challenged_score";const maxCol=challenge.challenger_id===user.id?"challenger_max":"challenged_max";
+            await env.DB!.prepare("UPDATE friend_challenges SET "+col+"=?, "+maxCol+"=?,status=CASE WHEN (challenger_id=? AND challenged_score IS NOT NULL) OR (challenged_id=? AND challenger_score IS NOT NULL) THEN 'completed' ELSE status END WHERE id=?").bind(score,maxScore,user.id,user.id,id).run();
+            const updated=await env.DB!.prepare("SELECT * FROM friend_challenges WHERE id=?").bind(id).first<any>();
+            return json({status:updated.status,challenge:updated});
+          }
+          return json({error:"unknown_action"},404);
+        }
         if(url.pathname==="/api/ranking/xp" && request.method==="POST"){
           let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
           const source=String(body?.source||"");const key=String(body?.idempotencyKey||"");

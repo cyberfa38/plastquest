@@ -40,26 +40,40 @@ const XP_CAPS:Record<string,{amount:number;daily:number}>={learn:{amount:10,dail
 
 async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600): Promise<{text:string;status?:number}> {
   if (!env.GEMINI_API_KEY) throw new Error("gemini_not_configured");
-  const model = "gemini-2.5-flash"; // stable model, avoids invalid/unavailable runtime model override
-  let response: Response;
-  try {
-    response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-      method: "POST",
-      headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
-      body: JSON.stringify({
-        contents: [{ role: "user", parts: [{ text: prompt }] }],
-        generationConfig: { responseMimeType: "application/json", temperature: 0.2, maxOutputTokens: maxOutputTokens }
-      })
-    });
-  } catch { throw new Error("gemini_provider_unavailable"); }
-  if (!response.ok) throw new Error(`gemini_provider_error:${response.status}`);
-  let payload: any;
-  try { payload = await response.json(); } catch { throw new Error("gemini_invalid_response"); }
-  const text = (payload?.candidates?.[0]?.content?.parts || []).map((part:any)=>part.text || "").join("").trim();
-  if (!text) throw new Error("gemini_empty_response");
-  return { text };
+  const models = ["gemini-2.5-flash", "gemini-2.5-flash-lite"];
+  const transient = new Set([429, 500, 502, 503, 504]);
+  let lastStatus = 0;
+  for (const model of models) {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      let response: Response;
+      try {
+        response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+          method: "POST",
+          headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+          body: JSON.stringify({
+            contents: [{ role: "user", parts: [{ text: prompt }] }],
+            generationConfig: { responseMimeType: "application/json", temperature: 0.2, maxOutputTokens }
+          })
+        });
+      } catch {
+        if (attempt < 2) { await new Promise(resolve => setTimeout(resolve, 800 * (attempt + 1))); continue; }
+        break;
+      }
+      if (response.ok) {
+        let payload: any;
+        try { payload = await response.json(); } catch { throw new Error("gemini_invalid_response"); }
+        const text = (payload?.candidates?.[0]?.content?.parts || []).map((part:any)=>part.text || "").join("").trim();
+        if (!text) throw new Error("gemini_empty_response");
+        return { text };
+      }
+      lastStatus = response.status;
+      if (!transient.has(response.status)) throw new Error(`gemini_provider_error:${response.status}`);
+      if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 800 * (attempt + 1)));
+    }
+    // If the primary model is overloaded, try the lightweight fallback.
+  }
+  throw new Error(`gemini_provider_error:${lastStatus || 503}`);
 }
-
 const MAX_PROGRESS_BYTES = 200_000;
 const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), {

@@ -431,3 +431,12 @@ At the start of any new PLASTQUEST session:
 - Wound Healing bank: 12 original MCQs, mapped to Q&A Companion Chapter 1 topics (phases, dominant inflammatory cells, collagen types, remodeling, tensile strength, growth factors, myofibroblast contraction, epithelialization, primary vs secondary healing, connective tissue disorders, smoking/vitamins). Source file inspected; bank content remains awaiting clinical review.
 - Lesson schema now uses single-best-answer only. Renderer removes text-entry UI and presents an MCQ score based on checked answers.
 - Next: expand every topic with source-mapped original MCQ coverage, build chapter/topic indexing, answer explanations, and robust review of incorrect items. Add provenance fields and content-review status per question; XP/mastery only after review/approval.
+
+
+## Q&A Companion Source Mapping & MCQ Bank Architecture (2026-12-01)
+- Four earlier CI runs (#579–#582) failed at TypeScript: each wound-healing question lacked required `type: 'single-best-answer'`. Fixed in the latest schema commit; revalidate CI.
+- Added `src/LearningEngine/questionBankArchitecture.ts`: provisional source/topic mapping catalog for all 9 current curriculum blueprint topics, mapping status, coverage targets, original-question authoring blueprint, coverage calculations, review-eligibility helper and draft builder.
+- Mapping statuses deliberately remain provisional; exact Q&A Companion chapter numbers/titles are not claimed until the actual TOC/chapter source is inspected. Next source QA step is to inspect the Q&A Companion TOC and verify every mapping.
+- MCQs now support source provenance, source concept, weak-point tags, difficulty and review status. Wound Healing's 12 questions carry chapter provenance and concept tags and remain draft (no XP/mastery eligibility).
+- Architecture supports per-topic coverage targets and reports total, reviewed, approved, coverage %, and missing concepts. UI integration and full MCQ banks remain next phases.
+- Copyright policy: create original stems/options/explanations; do not transcribe or closely paraphrase source questions. Use chapter objectives and coverage targets as an assessment blueprint.

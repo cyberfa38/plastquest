@@ -471,3 +471,12 @@ At the start of any new PLASTQUEST session:
 - Added local-only weak-point and spaced review queue module `lessonReviewQueue.ts`. Wrong answers create immediate due items tagged by topic; successful recall schedules 1, 3, 7, 14, then 30-day intervals, and four consecutive correct reviews mark mastery. Queue is device-local; not synced to account.
 - Renderer records answers into queue, displays due counts/tag summaries, and offers “Review again” controls that reopen due MCQs. No XP/mastery rewards are added.
 - Remaining: human clinician sign-off; make reviews a dedicated dashboard/queue; sync to user account; add review-attempt analytics; validate local persistence, navigation and mobile contrast manually; only then consider XP/mastery integration.
+
+
+## 2026-12-01 — Dashboard reward hydration and lesson level preview UX
+- Fixed reward notification logic to suppress the initial state hydration and account-switch load; refreshes should not replay XP/achievement notifications.
+- Added account-switch suppression and clearing of any stale reward toast.
+- Level Preview buttons now show a selected-level explanation panel (focus and expected learning depth) instead of appearing inert.
+- Explicitly labels the panel as preview-only: actual lesson content is not yet adapted by level. This avoids implying a feature that does not exist.
+- Fixed TypeScript review-progress answer typing discovered in CI.
+- Build verification pending for these commits.

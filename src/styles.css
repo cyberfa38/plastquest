@@ -583,3 +583,10 @@
 .level-preview-card{margin:8px 0 12px;padding:12px 14px;border:1px solid #31344b;border-radius:12px;background:linear-gradient(120deg,#17182a,#11151d);display:grid;gap:5px;max-width:100%}.level-preview-card b{font-size:12px;color:#c7bbff}.level-preview-card span{font-size:12px;color:#dce2ee}.level-preview-card small{font-size:11px;line-height:1.5;color:#8794a8}.level-preview-card em{font-size:10px;color:#e3b46d;font-style:normal;margin-top:2px}.level-preview-note{color:#8591a5;font-size:10px}
 
 .learner-level-panel{margin:18px 0;padding:18px;border:1px solid #2d3447;border-radius:18px;background:linear-gradient(135deg,#151a29,#10141d)}.learner-level-panel .section-heading p{margin:5px 0 0;color:#8b98ab;font-size:12px}.learner-level-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.learner-level-options button{display:flex;flex-direction:column;gap:5px;text-align:left;padding:12px;border:1px solid #30384a;border-radius:12px;background:#111722;color:#dce4f4}.learner-level-options button.selected{border-color:#8977ed;background:#22223b;box-shadow:0 0 0 1px #8977ed33}.learner-level-options b{font-size:12px}.learner-level-options small{font-size:10px;color:#8b98ab}@media(min-width:700px){.learner-level-options{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Universal question access + supportive learning feedback */
+.question-difficulty{color:#9aa8bc;font-size:10px;letter-spacing:.04em}
+.lesson-answer.answer-learning{border-color:#765b3a;background:linear-gradient(135deg,#241d17,#151922)}
+.learning-tip{margin-top:10px;padding:10px;border-left:3px solid #e2ad5a;background:#1c1b19;border-radius:6px}
+.learning-tip b{color:#e9bd75;font-size:12px}
+.learning-tip p{margin:5px 0 0;color:#d4d9e2;font-size:12px;line-height:1.55}

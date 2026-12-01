@@ -472,10 +472,10 @@ Return ONLY valid JSON with keys: {"answer":"markdown explanation","keyPoints":[
         const audio = form.get("audio");
         if (!(audio instanceof File) || audio.size < 1) return json({ error: "audio_required" }, 400);
         if (audio.size > 12 * 1024 * 1024) return json({ error: "audio_too_large", message: "Audio must be under 12 MB. Keep recordings under 3 minutes." }, 413);
+        const today = new Date().toISOString().slice(0,10);
         if (env.DB) {
           try {
             await env.DB.prepare("CREATE TABLE IF NOT EXISTS audio_transcription_usage (user_id TEXT NOT NULL, usage_date TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(user_id, usage_date))").run();
-            const today = new Date().toISOString().slice(0,10);
             await env.DB.prepare("INSERT OR IGNORE INTO audio_transcription_usage (user_id,usage_date,count) VALUES (?, ?, 0)").bind(sessionResult.user.id,today).run();
             const reservation = await env.DB.prepare("UPDATE audio_transcription_usage SET count=count+1,updated_at=CURRENT_TIMESTAMP WHERE user_id=? AND usage_date=? AND count<20 RETURNING count").bind(sessionResult.user.id,today).first<{count:number}>();
             if (!reservation) return json({error:"daily_transcription_limit",message:"Daily free dictation limit reached (20 recordings). Try again tomorrow."},429);

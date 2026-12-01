@@ -110,12 +110,13 @@ export default {
       return json({ configured: !!env.DB && !!env.BETTER_AUTH_SECRET, googleConfigured: !!env.GOOGLE_CLIENT_ID && !!env.GOOGLE_CLIENT_SECRET, databaseConfigured: !!env.DB, secretConfigured: !!env.BETTER_AUTH_SECRET, requestOrigin: url.origin, canonicalAuthUrl: env.BETTER_AUTH_URL || "https://plastquest.frknyldz38.workers.dev", cookiePresent:cookieHeader.length>0,cookieNames,sessionFound,sessionError });
     }
     if (url.pathname === "/api/auth-debug" && request.method === "GET") {
-      if (!env.DB) return json({ error: "database_not_configured" }, 503);
+      if (!env.DB) return json({ endpoint: "oauth-debug-v2", error: "database_not_configured" }, 503);
       try {
+        await env.DB.prepare("CREATE TABLE IF NOT EXISTS oauth_debug_logs (id INTEGER PRIMARY KEY AUTOINCREMENT, event TEXT NOT NULL, method TEXT NOT NULL, path TEXT NOT NULL, has_code INTEGER NOT NULL DEFAULT 0, has_state INTEGER NOT NULL DEFAULT 0, provider_error TEXT, status INTEGER, redirect_path TEXT, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)").run();
         const rows = await env.DB.prepare("SELECT id, event, method, path, has_code, has_state, provider_error, status, redirect_path, created_at FROM oauth_debug_logs ORDER BY id DESC LIMIT 12").all();
-        return json({ logs: rows.results || [] });
+        return json({ endpoint: "oauth-debug-v2", deployed: true, logs: rows.results || [] });
       } catch (error) {
-        return json({ error: "debug_table_missing", detail: error instanceof Error ? error.message : String(error) }, 500);
+        return json({ endpoint: "oauth-debug-v2", error: "debug_query_failed", detail: error instanceof Error ? error.message : String(error) }, 500);
       }
     }
     if (url.pathname.startsWith("/api/auth/")) {

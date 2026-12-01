@@ -348,3 +348,13 @@
 .ai-tutor-recall details{border:1px solid rgba(128,128,128,.2);border-radius:9px;padding:10px;margin:7px 0}
 .ai-tutor-recall summary{cursor:pointer;font-weight:600}
 .ai-tutor-recall details p{margin:9px 0 0;line-height:1.5}
+
+/* Study Room persistent learning loop */
+.study-review-summary{margin:14px 0;padding:13px;border:1px solid rgba(124,92,255,.25);background:rgba(124,92,255,.07);border-radius:14px;display:flex;flex-direction:column;gap:8px}
+.study-review-summary>span{font-size:12px;opacity:.75}
+.study-review-summary button{display:flex;justify-content:space-between;gap:10px;text-align:left;border:1px solid rgba(128,128,128,.2);background:rgba(255,255,255,.035);border-radius:9px;padding:9px 11px;color:inherit;cursor:pointer}
+.study-review-summary button small{opacity:.7;white-space:nowrap}
+.study-rating{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0}
+.study-rating small{width:100%;opacity:.7;font-size:12px}
+.study-rating button{border:1px solid rgba(128,128,128,.25);background:rgba(255,255,255,.04);color:inherit;border-radius:8px;min-width:32px;padding:7px;cursor:pointer}
+.study-rating button.selected{background:rgba(124,92,255,.22);border-color:#8b75ff;color:#fff}

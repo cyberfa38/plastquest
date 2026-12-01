@@ -24,6 +24,7 @@ export interface LessonSection {
   estimatedMinutes?: number;
   /** Original educational prose; do not paste large copyrighted excerpts. */
   content: string;
+  levelContent?: Partial<Record<LearnerLevel,{content?:string;bullets?:string[]}>>;
   bullets?: string[];
   table?: { headers: string[]; rows: string[][] };
   diagramPrompt?: string;

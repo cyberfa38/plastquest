@@ -186,3 +186,17 @@
 
 /* Curriculum source audit dashboard */
 .source-coverage-bar{height:8px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden;margin:14px 0 8px}.source-coverage-fill{height:100%;background:linear-gradient(90deg,#6ca5ff,#4db6ac);border-radius:99px;transition:width .3s}.source-coverage-legend{display:flex;justify-content:space-between;align-items:center;color:var(--muted,#9aa4b5);font-size:12px}.source-coverage-status{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.source-coverage-status .source-badge{font-size:10px;padding:5px 8px;border-radius:20px;text-transform:capitalize;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+/* Core progression dashboard */
+.progression-panel{margin:18px 0;padding:20px;border:1px solid rgba(130,150,190,.16);border-radius:18px;background:linear-gradient(145deg,rgba(30,36,58,.72),rgba(17,27,39,.75))}
+.progression-chip{font-size:11px;font-weight:700;padding:7px 10px;border-radius:20px;background:rgba(108,165,255,.12);color:#a9c8ff;border:1px solid rgba(108,165,255,.2)}
+.progression-columns{display:grid;grid-template-columns:minmax(230px,.7fr) minmax(300px,1.3fr);gap:12px;margin-top:14px}
+.progression-box{padding:15px;border-radius:13px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06)}
+.progression-title{font-size:12px;font-weight:800;letter-spacing:.04em;color:#aebbd0;margin-bottom:10px}
+.progression-box>strong{font-size:28px;display:block;margin:4px 0 10px;color:#e7efff}
+.progression-box small{display:block;color:#8798af;font-size:11px;line-height:1.5;margin-top:8px}
+.skill-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.skill-node{min-height:92px;border-radius:10px;padding:9px 7px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025)}
+.skill-node span{font-size:20px}.skill-node b{font-size:10px;line-height:1.25;color:#d9e4f3}.skill-node small{font-size:9px;line-height:1.25;margin:0}
+.skill-node.unlocked{border-color:rgba(77,182,172,.3);background:rgba(77,182,172,.08)}.skill-node.locked{opacity:.5;filter:saturate(.5)}
+.achievement-strip{margin-top:16px}.achievement-item{display:inline-flex;vertical-align:top;align-items:center;gap:8px;margin:5px 6px 0 0;padding:8px 10px;border-radius:11px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);max-width:220px}.achievement-item>span{font-size:19px}.achievement-item b{display:block;font-size:10px;color:#d5deeb}.achievement-item small{display:block;font-size:9px;color:#8595aa;line-height:1.3;margin-top:3px}.achievement-item.earned{background:rgba(255,190,90,.08);border-color:rgba(255,190,90,.24)}
+@media(max-width:800px){.progression-columns{grid-template-columns:1fr}.skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.progression-panel{padding:14px}}

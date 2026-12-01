@@ -111,7 +111,24 @@ export default {
     }
     if (url.pathname.startsWith("/api/auth/")) {
       if (!env.DB || !env.BETTER_AUTH_SECRET) return json({ error: "auth_not_configured" }, 503);
-      return createAuth(env, url.origin).handler(request);
+      const authHandler = createAuth(env, url.origin).handler;
+      try {
+        const authResponse = await authHandler(request);
+        if (url.pathname === "/api/auth/callback/google") {
+          console.log("[PLASTQUEST OAuth callback]", { status: authResponse.status, redirected: !!authResponse.headers.get("location"), contentType: authResponse.headers.get("content-type") });
+        }
+        return authResponse;
+      } catch (error) {
+        console.error("[PLASTQUEST OAuth callback error]", {
+          path: url.pathname,
+          message: error instanceof Error ? error.message : String(error),
+          stack: error instanceof Error ? error.stack : undefined,
+        });
+        if (url.pathname === "/api/auth/callback/google") {
+          return json({ error: "oauth_callback_failed", diagnostic: error instanceof Error ? error.message : String(error) }, 500);
+        }
+        return json({ error: "auth_handler_failed" }, 500);
+      }
     }
     if (url.pathname.startsWith("/api/")) {
       if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: {

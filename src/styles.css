@@ -314,3 +314,15 @@
 .knowledge-empty svg{vertical-align:middle;margin-right:6px;animation:knowledge-spin 1.2s linear infinite}
 @keyframes knowledge-spin{to{transform:rotate(360deg)}}
 @media(max-width:600px){.knowledge-hit{align-items:flex-start}.knowledge-hit button{padding:7px 8px}.hit-content h3{font-size:13px}}
+
+/* Adaptive learning missions */
+.adaptive-learning-panel{margin:20px 0;padding:22px;border:1px solid #34405a;border-radius:20px;background:linear-gradient(145deg,#172335,#101827)}
+.adaptive-mission-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.adaptive-mission-card{padding:16px;border:1px solid #35435b;border-radius:15px;background:#121c2b}
+.adaptive-mission-top{display:flex;justify-content:space-between;gap:8px;color:#a69cff;font-size:10px;letter-spacing:.7px;font-weight:800}
+.adaptive-mission-top b{color:#9fb8d8;font-size:11px;letter-spacing:0}
+.adaptive-mission-card h3{margin:12px 0 6px;color:#f1f4ff;font-size:16px}
+.adaptive-mission-card p{margin:0 0 12px;color:#9caac0;font-size:12px;line-height:1.5}
+.adaptive-mission-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.adaptive-mission-actions .complete-topic{margin:0}
+@media(max-width:600px){.adaptive-learning-panel{padding:16px}.adaptive-mission-list{grid-template-columns:1fr}}

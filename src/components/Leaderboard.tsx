@@ -1,22 +1,71 @@
-import {useEffect,useState} from 'react';
-import {Trophy,Users,Globe,CalendarDays,RefreshCw,UserPlus,Eye,EyeOff} from 'lucide-react';
-type Entry={rank:number;userId:string;displayName:string;xp:number;isYou:boolean};
-type Request={user_id:string;display_name:string;created_at:string};type Board={period:string;season:{startsAt:string|null;endsAt:string|null};you:{userId:string;xp:number;rank:number|null};leaderboard:Entry[]};
-export default function Leaderboard(){
- const [mode,setMode]=useState<'global'|'friends'|'season'>('season');const [period,setPeriod]=useState<'weekly'|'monthly'>('weekly');
- const [board,setBoard]=useState<Board|null>(null);const [loading,setLoading]=useState(false);const [error,setError]=useState('');
- const [visible,setVisible]=useState(false);const [requests,setRequests]=useState<Request[]>([]);const [friendName,setFriendName]=useState('');const [friendMsg,setFriendMsg]=useState('');
- const load=async()=>{setLoading(true);setError('');try{const endpoint=mode==='global'?'/api/ranking/global':mode==='friends'?'/api/ranking/friends':`/api/ranking/season?period=${period}`;const r=await fetch(endpoint,{credentials:'include'});const data=await r.json();if(!r.ok)throw new Error(data.error==='unauthorized'?'Sign in to view your ranking.':data.error||'Ranking request failed');setBoard(data)}catch(e){setError(e instanceof Error?e.message:'Could not load leaderboard')}finally{setLoading(false)}};
- useEffect(()=>{void load()},[mode,period]);
- useEffect(()=>{void fetch('/api/ranking/friends/requests',{credentials:'include'}).then(r=>r.json()).then(d=>setRequests(d.requests||[])).catch(()=>{})},[]);
- useEffect(()=>{void fetch('/api/ranking/visibility',{credentials:'include'}).then(r=>r.json()).then(d=>setVisible(!!d.public)).catch(()=>{})},[]);
- const acceptFriend=async(userId:string)=>{try{const r=await fetch('/api/ranking/friends/accept',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({userId})});if(r.ok){setRequests(prev=>prev.filter(x=>x.user_id!==userId));setFriendMsg('Friend request accepted.')}}catch{setFriendMsg('Could not accept request.')}};
- const toggleVisibility=async()=>{try{const r=await fetch('/api/ranking/visibility',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({public:!visible})});if(!r.ok)throw new Error();setVisible(!visible)}catch{setFriendMsg('Could not update ranking visibility.')}};
- const addFriend=async()=>{setFriendMsg('');try{const r=await fetch('/api/ranking/friends/request',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({displayName:friendName})});const d=await r.json();if(!r.ok)throw new Error(d.error);setFriendMsg(d.status==='accepted'?'Friend request accepted!':'Request sent.');setFriendName('');if(mode==='friends')void load()}catch(e){setFriendMsg(e instanceof Error?e.message:'Request failed')}};
- return <div className="page leaderboard-page"><section className="curriculum-intro"><div className="eyebrow"><Trophy size={14}/> COMPETITIVE PROGRESSION</div><h1>Leaderboard</h1><p>Compete through learning, recall, cases, oral practice and review. Seasonal XP resets; lifetime progression stays.</p></section>
- <section className="ranking-hero"><div className="rank-emblem">🏅</div><div><div className="ranking-kicker">YOUR RANK</div><h2>{board?.you.rank?(`#${board.you.rank}`):'Unranked'} · {(board?.you.xp||0).toLocaleString()} XP</h2><p>{mode==='global'?'Lifetime ranking':mode==='friends'?'Friends ranking':period+' season ranking'}</p></div><button className="secondary-action" onClick={()=>void load()}><RefreshCw size={16}/></button></section>
- <div className="ranking-controls"><button className={mode==='season'?'active':''} onClick={()=>setMode('season')}><CalendarDays size={15}/>Season</button><button className={mode==='global'?'active':''} onClick={()=>setMode('global')}><Globe size={15}/>Global</button><button className={mode==='friends'?'active':''} onClick={()=>setMode('friends')}><Users size={15}/>Friends</button>{mode==='season'&&<select value={period} onChange={e=>setPeriod(e.target.value as any)}><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select>}</div>
- {error?<div className="exam-empty">{error}</div>:loading?<div className="exam-empty">Loading rankings…</div>:<section className="ranking-list">{(board?.leaderboard||[]).map(entry=><article className={'ranking-row '+(entry.isYou?'ranking-you':'')} key={entry.userId}><span className="ranking-position">{entry.rank<=3?['🥇','🥈','🥉'][entry.rank-1]:entry.rank}</span><div className="ranking-person"><b>{entry.displayName}{entry.isYou?' (You)':''}</b><small>{entry.rank<=3?'Top competitor':'Ranked player'}</small></div><strong>{entry.xp.toLocaleString()} XP</strong></article>)}</section>}
- <section className="ranking-note"><b>Friends & privacy</b><p>Leaderboard visibility is opt-out. Hide your profile from public rankings while keeping your private XP and level.</p><button className="secondary-action" onClick={()=>void toggleVisibility()}>{visible?<Eye size={16}/>:<EyeOff size={16}/>} {visible?'Public ranking · hide me':'Hidden · show me'}</button><div className="friend-add"><input placeholder="Exact display name" value={friendName} onChange={e=>setFriendName(e.target.value)}/><button className="complete-topic" onClick={()=>void addFriend()} disabled={!friendName.trim()}><UserPlus size={15}/> Add friend</button></div>{friendMsg&&<small>{friendMsg}</small>}{requests.length>0&&<div className='friend-requests'><b>Incoming requests ({requests.length})</b>{requests.map(req=><div key={req.user_id}><span>{req.display_name}</span><button className='secondary-action' onClick={()=>void acceptFriend(req.user_id)}>Accept</button></div>)}</div>}</section>
- </div>;
+import { useEffect, useState } from 'react';
+import { Trophy, Users, Globe, CalendarDays, RefreshCw, UserPlus, Eye, EyeOff } from 'lucide-react';
+
+type Entry = { rank: number; userId: string; displayName: string; xp: number; isYou: boolean };
+type Board = { period: string; season: { startsAt: string | null; endsAt: string | null }; you: { userId: string; xp: number; rank: number | null }; leaderboard: Entry[] };
+type FriendRequest = { user_id: string; display_name: string; created_at: string };
+
+export default function Leaderboard() {
+  const [mode, setMode] = useState<'global' | 'friends' | 'season'>('season');
+  const [period, setPeriod] = useState<'weekly' | 'monthly'>('weekly');
+  const [board, setBoard] = useState<Board | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [visible, setVisible] = useState(false);
+  const [requests, setRequests] = useState<FriendRequest[]>([]);
+  const [friendName, setFriendName] = useState('');
+  const [friendMsg, setFriendMsg] = useState('');
+
+  const load = async () => {
+    setLoading(true); setError('');
+    try {
+      const endpoint = mode === 'global' ? '/api/ranking/global' : mode === 'friends' ? '/api/ranking/friends' : `/api/ranking/season?period=${period}`;
+      const response = await fetch(endpoint, { credentials: 'include' });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error === 'unauthorized' ? 'Sign in to view your ranking.' : data.error || 'Ranking request failed');
+      setBoard(data);
+    } catch (e) { setError(e instanceof Error ? e.message : 'Could not load leaderboard'); }
+    finally { setLoading(false); }
+  };
+
+  useEffect(() => { void load(); }, [mode, period]);
+  useEffect(() => {
+    void fetch('/api/ranking/friends/requests', { credentials: 'include' })
+      .then(r => r.json()).then(d => setRequests(d.requests || [])).catch(() => {});
+    void fetch('/api/ranking/visibility', { credentials: 'include' })
+      .then(r => r.json()).then(d => setVisible(!!d.public)).catch(() => {});
+  }, []);
+
+  const toggleVisibility = async () => {
+    try {
+      const response = await fetch('/api/ranking/visibility', { method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ public: !visible }) });
+      if (!response.ok) throw new Error();
+      setVisible(!visible);
+    } catch { setFriendMsg('Could not update ranking visibility.'); }
+  };
+  const addFriend = async () => {
+    setFriendMsg('');
+    try {
+      const response = await fetch('/api/ranking/friends/request', { method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ displayName: friendName }) });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error);
+      setFriendMsg(data.status === 'accepted' ? 'Friend request accepted!' : 'Request sent.');
+      setFriendName('');
+      if (mode === 'friends') void load();
+    } catch (e) { setFriendMsg(e instanceof Error ? e.message : 'Request failed'); }
+  };
+  const acceptFriend = async (userId: string) => {
+    try {
+      const response = await fetch('/api/ranking/friends/accept', { method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ userId }) });
+      if (response.ok) { setRequests(prev => prev.filter(r => r.user_id !== userId)); setFriendMsg('Friend request accepted.'); if (mode === 'friends') void load(); }
+    } catch { setFriendMsg('Could not accept request.'); }
+  };
+
+  return <div className="page leaderboard-page">
+    <section className="curriculum-intro"><div className="eyebrow"><Trophy size={14}/> COMPETITIVE PROGRESSION</div><h1>Leaderboard</h1><p>Compete through learning, recall, cases, oral practice and review. Seasonal XP resets; lifetime progression stays.</p></section>
+    <section className="ranking-hero"><div className="rank-emblem">🏅</div><div><div className="ranking-kicker">YOUR RANK</div><h2>{board?.you.rank ? `#${board.you.rank}` : 'Unranked'} · {(board?.you.xp || 0).toLocaleString()} XP</h2><p>{mode === 'global' ? 'Lifetime ranking' : mode === 'friends' ? 'Friends ranking' : period + ' season ranking'}</p></div><button className="secondary-action" onClick={() => void load()}><RefreshCw size={16}/></button></section>
+    <div className="ranking-controls"><button className={mode === 'season' ? 'active' : ''} onClick={() => setMode('season')}><CalendarDays size={15}/>Season</button><button className={mode === 'global' ? 'active' : ''} onClick={() => setMode('global')}><Globe size={15}/>Global</button><button className={mode === 'friends' ? 'active' : ''} onClick={() => setMode('friends')}><Users size={15}/>Friends</button>{mode === 'season' && <select value={period} onChange={e => setPeriod(e.target.value as 'weekly' | 'monthly')}><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select>}</div>
+    {error ? <div className="exam-empty">{error}</div> : loading ? <div className="exam-empty">Loading rankings…</div> : <section className="ranking-list">{(board?.leaderboard || []).map(entry => <article className={'ranking-row ' + (entry.isYou ? 'ranking-you' : '')} key={entry.userId}><span className="ranking-position">{entry.rank <= 3 ? ['🥇','🥈','🥉'][entry.rank - 1] : entry.rank}</span><div className="ranking-person"><b>{entry.displayName}{entry.isYou ? ' (You)' : ''}</b><small>{entry.rank <= 3 ? 'Top competitor' : 'Ranked player'}</small></div><strong>{entry.xp.toLocaleString()} XP</strong></article>)}</section>}
+    <section className="ranking-note"><b>Friends & privacy</b><p>Leaderboard visibility is opt-out. Hide your profile from public rankings while keeping your private XP and level.</p><button className="secondary-action" onClick={() => void toggleVisibility()}>{visible ? <Eye size={16}/> : <EyeOff size={16}/>} {visible ? 'Public ranking · hide me' : 'Hidden · show me'}</button><div className="friend-add"><input placeholder="Exact display name" value={friendName} onChange={e => setFriendName(e.target.value)}/><button className="complete-topic" onClick={() => void addFriend()} disabled={!friendName.trim()}><UserPlus size={15}/> Add friend</button></div>{friendMsg && <small>{friendMsg}</small>}{requests.length > 0 && <div className="friend-requests"><b>Incoming requests ({requests.length})</b>{requests.map(req => <div key={req.user_id}><span>{req.display_name}</span><button className="secondary-action" onClick={() => void acceptFriend(req.user_id)}>Accept</button></div>)}</div>}</section>
+  </div>;
 }

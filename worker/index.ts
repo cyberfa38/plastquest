@@ -9,6 +9,7 @@ export interface Env {
   GOOGLE_CLIENT_SECRET?: string;
   GEMINI_API_KEY?: string;
   GEMINI_MODEL?: string;
+  AI?: { run(model: string, input: Record<string, unknown>): Promise<any> };
   OPENAI_API_KEY?: string;
   AI_EVALUATIONS_PER_DAY?: string;
 }
@@ -446,31 +447,30 @@ export default {
       if (url.pathname === "/api/audio/transcribe" && request.method === "POST") {
         const sessionResult = await requireSession(request, env, url.origin);
         if (sessionResult.ok === false) return sessionResult.response;
-        if (!env.OPENAI_API_KEY) return json({ error: "transcription_not_configured", message: "AI dictation is not configured on the server yet." }, 503);
+        if (!env.AI) return json({ error: "transcription_not_configured" }, 503);
         let form: FormData;
         try { form = await request.formData(); } catch { return json({ error: "invalid_audio_upload" }, 400); }
         const audio = form.get("audio");
         if (!(audio instanceof File) || audio.size < 1) return json({ error: "audio_required" }, 400);
-        if (audio.size > 24 * 1024 * 1024) return json({ error: "audio_too_large", message: "Audio recording must be under 24 MB." }, 413);
-        const supported = new Set(["audio/webm", "audio/mp4", "audio/mpeg", "audio/mp3", "audio/wav", "audio/x-wav", "audio/m4a", "audio/ogg"]);
-        if (audio.type && ![...supported].some(type => audio.type.toLowerCase().includes(type))) return json({ error: "unsupported_audio_format", message: "Please record in a supported audio format." }, 415);
-        const outgoing = new FormData();
-        outgoing.append("file", audio, audio.name || "answer.webm");
-        outgoing.append("model", "gpt-4o-mini-transcribe");
-        outgoing.append("language", String(form.get("language") || "en").slice(0, 10));
-        outgoing.append("prompt", "Plastic surgery, reconstructive surgery, aesthetic surgery, anatomy, surgical procedures, medical terminology. Transcribe faithfully, with correct medical terms and punctuation.");
+        if (audio.size > 12 * 1024 * 1024) return json({ error: "audio_too_large", message: "Audio must be under 12 MB. Keep recordings under 3 minutes." }, 413);
+        if (env.DB) {
+          try {
+            await env.DB.prepare("CREATE TABLE IF NOT EXISTS audio_transcription_usage (user_id TEXT NOT NULL, usage_date TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(user_id, usage_date))").run();
+            const today = new Date().toISOString().slice(0,10);
+            const usage = await env.DB.prepare("SELECT count FROM audio_transcription_usage WHERE user_id=? AND usage_date=?").bind(sessionResult.user.id,today).first<{count:number}>();
+            if ((usage?.count||0) >= 20) return json({error:"daily_transcription_limit",message:"Daily free dictation limit reached (20 recordings). Try again tomorrow."},429);
+            await env.DB.prepare("INSERT INTO audio_transcription_usage (user_id,usage_date,count) VALUES (?, ?, 1) ON CONFLICT(user_id,usage_date) DO UPDATE SET count=count+1,updated_at=CURRENT_TIMESTAMP").bind(sessionResult.user.id,today).run();
+          } catch { return json({error:"usage_limit_unavailable"},503); }
+        }
         try {
-          const response = await fetch("https://api.openai.com/v1/audio/transcriptions", {
-            method: "POST",
-            headers: { authorization: `Bearer ${env.OPENAI_API_KEY}` },
-            body: outgoing
-          });
-          const payload: any = await response.json().catch(() => ({}));
-          if (!response.ok) return json({ error: "transcription_provider_error", message: response.status === 429 ? "Transcription quota or rate limit reached. Try again later." : "The transcription service could not process this audio.", providerStatus: response.status }, 502);
-          const text = typeof payload.text === "string" ? payload.text : "";
-          return json({ text });
-        } catch {
-          return json({ error: "transcription_unavailable", message: "Transcription service is temporarily unavailable." }, 502);
+          const bytes = new Uint8Array(await audio.arrayBuffer());
+          const result:any = await env.AI.run("@cf/openai/whisper-large-v3-turbo", { audio: Array.from(bytes) });
+          const text = typeof result?.text === "string" ? result.text.trim() : "";
+          if (!text) return json({error:"transcription_empty",message:"No speech was detected. Please try again."},422);
+          return json({text,model:"whisper-large-v3-turbo"});
+        } catch (error) {
+          console.error("Workers AI transcription error",error instanceof Error?error.message:String(error));
+          return json({error:"transcription_failed",message:"Free AI transcription is temporarily unavailable. Please try again."},502);
         }
       }
       if (url.pathname === "/api/ai/oral-exam" && request.method === "POST") {

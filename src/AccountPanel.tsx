@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { createAuthClient } from 'better-auth/react';
 import { ShieldCheck, Cloud, UserRound, LogOut, RefreshCw, DownloadCloud, CheckCircle2 } from 'lucide-react';
 
@@ -31,6 +31,7 @@ export default function AccountPanel({localName,onNameChange,xp,level,attempts,l
  const [message,setMessage]=useState('');const [busy,setBusy]=useState(false);const [isError,setIsError]=useState(false);
  const [syncStatus,setSyncStatus]=useState<'idle'|'synced'|'pending'|'error'>('idle');
  const sessionQuery=authClient.useSession();const session=sessionQuery.data?.session;const user=sessionQuery.data?.user;
+ useEffect(()=>{if(user){const displayName=(user.name||user.email?.split('@')[0]||'PLASTQUEST Resident').trim();if(displayName&&displayName!==localName)onNameChange(displayName)}},[user?.name,user?.email,localName,onNameChange]);
  const submit=async(e:React.FormEvent)=>{e.preventDefault();setMessage('');setIsError(false);setBusy(true);try{
   const result=mode==='signup'?await authClient.signUp.email({name:name.trim()||localName||'PLASTQUEST Resident',email,password}):await authClient.signIn.email({email,password});
   if(result.error){setMessage(result.error.message||'Authentication failed.');setIsError(true);}else setMessage(mode==='signup'?'Account created. Check your email if verification is required.':'Signed in successfully.');

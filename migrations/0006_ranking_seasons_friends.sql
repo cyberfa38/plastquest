@@ -1,6 +1,6 @@
 -- PLASTQUEST competitive ranking: public leaderboard opt-in, friendship graph and season-safe XP ledger.
 PRAGMA foreign_keys = ON;
-ALTER TABLE member_profiles ADD COLUMN ranking_public INTEGER NOT NULL DEFAULT 1 CHECK(ranking_public IN (0,1));
+ALTER TABLE member_profiles ADD COLUMN ranking_public INTEGER NOT NULL DEFAULT 0 CHECK(ranking_public IN (0,1));
 CREATE TABLE IF NOT EXISTS member_friends (
   user_id TEXT NOT NULL,
   friend_user_id TEXT NOT NULL,

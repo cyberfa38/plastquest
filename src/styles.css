@@ -510,3 +510,31 @@
 .lesson-table{width:100%;border-collapse:collapse;font-size:11px;margin:14px 0}.lesson-table th,.lesson-table td{border:1px solid #2b3745;padding:8px;text-align:left}.lesson-table th{background:#1a2330;color:#b4a8ef}.lesson-table td{color:#a4b0bf}
 @media(max-width:800px){.lesson-layout{grid-template-columns:1fr}.lesson-outline{display:grid;grid-template-columns:1fr 1fr}.lesson-outline>b{grid-column:1/-1}.lesson-engine{padding:11px}.lesson-section-card{padding:14px}.lesson-hero h1{font-size:25px}}
 @media(max-width:480px){.lesson-outline{grid-template-columns:1fr}.lesson-level-switch button{font-size:9px;padding:6px}.lesson-section-footer .complete-topic{flex:1}}
+
+
+/* PLASTQUEST Knowledge Check — mobile-first readability pass */
+.lesson-question{margin:18px 0;padding:clamp(16px,4vw,22px);border:1px solid #334155;border-radius:18px;background:linear-gradient(155deg,#17212d,#111923);box-shadow:0 8px 24px rgba(0,0,0,.16)}
+.lesson-question .question-number{display:block;color:#a99af6;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin-bottom:12px}
+.lesson-question h3{font-size:clamp(18px,4.5vw,22px);line-height:1.45;color:#f3f6fc;margin:0 0 18px;font-weight:700;letter-spacing:-.015em}
+.lesson-question .lesson-option{display:flex!important;align-items:center;gap:12px;width:100%;min-height:52px;margin:9px 0;padding:12px 14px!important;text-align:left!important;white-space:normal!important;line-height:1.4;border:1px solid #3a485b!important;border-radius:13px!important;background:#202c3a!important;color:#e8eef7!important;font-size:15px!important;font-weight:600!important;box-shadow:none!important;transition:border-color .15s,background .15s,transform .15s}
+.lesson-question .lesson-option span{display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;border-radius:8px;background:#334155;color:#dce6f3;font-size:12px;font-weight:800}
+.lesson-question .lesson-option.selected{border-color:#8b7cf6!important;background:#2a2545!important;color:#f5f2ff!important;box-shadow:0 0 0 2px rgba(139,124,246,.16)!important}
+.lesson-question .lesson-option.selected span{background:#7768df;color:white}
+.lesson-question .lesson-option.correct{border-color:#36b37e!important;background:#142d25!important;color:#e5fff2!important}
+.lesson-question .lesson-option.correct span{background:#23865c;color:white}
+.lesson-question .lesson-option.incorrect{border-color:#e06b75!important;background:#321e27!important;color:#ffe9ec!important}
+.lesson-question .lesson-option:disabled{opacity:1!important;cursor:default}
+.lesson-question .question-actions{margin-top:14px}
+.lesson-question .question-actions>button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 18px!important;border:1px solid #7566df!important;border-radius:12px!important;background:#6656d4!important;color:#fff!important;font-size:14px!important;font-weight:800!important;box-shadow:0 5px 14px rgba(102,86,212,.2)}
+.lesson-question .question-actions>button:disabled{background:#263241!important;border-color:#3b4858!important;color:#8190a4!important;box-shadow:none;opacity:1!important}
+.lesson-question .lesson-answer{padding:14px;margin-top:14px;border:1px solid #285a45;background:#142820;color:#d7f6e7;border-radius:12px;font-size:14px;line-height:1.65}
+.lesson-question .lesson-answer b{font-size:14px}
+.lesson-question .lesson-answer p{margin:8px 0;color:#d8e7df;font-size:14px;line-height:1.6}
+.lesson-question .lesson-answer small{margin-top:8px;color:#a9c8b8;font-size:12px;line-height:1.55}
+.lesson-short-answer{display:block;width:100%;min-height:116px;padding:13px;border:1px solid #3a485b;border-radius:13px;background:#0f1722;color:#edf3fb;font-size:15px;line-height:1.5;resize:vertical}
+.lesson-short-answer::placeholder{color:#8190a4}
+.knowledge-check-summary{margin:18px 0;padding:16px;border:1px solid #3d4c60;border-radius:15px;background:#182331;color:#eef4fc}
+.knowledge-check-summary b{font-size:16px}
+.knowledge-check-summary p{font-size:13px;color:#aebdd0;line-height:1.55;margin:7px 0 0}
+.lesson-section-card .lesson-section-footer .complete-topic{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 14px;border-radius:11px;background:#6656d4;color:white;border:1px solid #8174ed;font-weight:700}
+@media(max-width:600px){.lesson-question{margin:14px 0;padding:15px;border-radius:15px}.lesson-question h3{font-size:19px;line-height:1.45;margin-bottom:15px}.lesson-question .lesson-option{min-height:50px;padding:11px 12px!important;font-size:15px!important}.lesson-question .question-actions>button{width:100%}.lesson-section-card{padding:15px}.lesson-section-footer{display:grid;grid-template-columns:1fr}.lesson-section-footer button{width:100%}}

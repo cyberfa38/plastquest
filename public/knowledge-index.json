@@ -1,0 +1,368 @@
+{
+  "v": 1,
+  "coverage": "CURATED_HEADING_SAMPLE",
+  "sources": [
+    {
+      "id": "janis",
+      "name": "Essentials of Plastic Surgery (2022)"
+    },
+    {
+      "id": "pearls",
+      "name": "PRS Board Review — Pearls of Wisdom"
+    },
+    {
+      "id": "uems",
+      "name": "UEMS Training Requirements (2024)"
+    },
+    {
+      "id": "cases",
+      "name": "Plastic Surgery Case Review (2014)"
+    },
+    {
+      "id": "qa",
+      "name": "Essentials Q&A Companion (2023)"
+    }
+  ],
+  "entries": [
+    [
+      "Wound healing",
+      "janis",
+      "Part I — Fundamentals and Basics"
+    ],
+    [
+      "General management of complex wounds",
+      "janis",
+      "Part I — Fundamentals and Basics"
+    ],
+    [
+      "Sutures and needles",
+      "janis",
+      "Part I — Fundamentals and Basics"
+    ],
+    [
+      "Basics of flaps",
+      "janis",
+      "Part I — Fundamentals and Basics"
+    ],
+    [
+      "Perforator flaps",
+      "janis",
+      "Part I — Fundamentals and Basics"
+    ],
+    [
+      "Tissue expansion",
+      "janis",
+      "Part I — Fundamentals and Basics"
+    ],
+    [
+      "Vascularized composite allografts and transplant immunology",
+      "janis",
+      "Part I — Fundamentals and Basics"
+    ],
+    [
+      "Basics of microsurgery",
+      "janis",
+      "Part I — Fundamentals and Basics"
+    ],
+    [
+      "Biomaterials",
+      "janis",
+      "Part I — Fundamentals and Basics"
+    ],
+    [
+      "Wound healing",
+      "qa",
+      "Q&A Companion"
+    ],
+    [
+      "Abnormal scarring",
+      "qa",
+      "Q&A Companion"
+    ],
+    [
+      "Treatment for keloid scars",
+      "qa",
+      "Q&A Companion"
+    ],
+    [
+      "Strategies for studying",
+      "pearls",
+      "Chapter 1"
+    ],
+    [
+      "History of plastic surgery",
+      "pearls",
+      "Chapter 2"
+    ],
+    [
+      "Periorbital region and blepharoplasty",
+      "pearls",
+      "Chapter 3"
+    ],
+    [
+      "Chemodenervation (Botulinum toxin type A)",
+      "pearls",
+      "Chapter 4"
+    ],
+    [
+      "Brow lift",
+      "pearls",
+      "Chapter 5"
+    ],
+    [
+      "Facelift (rhytidectomy)",
+      "pearls",
+      "Chapter 6"
+    ],
+    [
+      "Otoplasty",
+      "pearls",
+      "Chapter 7"
+    ],
+    [
+      "Rhinoplasty",
+      "pearls",
+      "Chapter 8"
+    ],
+    [
+      "Skin resurfacing",
+      "pearls",
+      "Chapter 9"
+    ],
+    [
+      "Chemical peels",
+      "pearls",
+      "Chapter 10"
+    ],
+    [
+      "Alloplastic augmentation of facial skeleton",
+      "pearls",
+      "Chapter 11"
+    ],
+    [
+      "Lasers",
+      "pearls",
+      "Chapter 12"
+    ],
+    [
+      "Injectable fillers",
+      "pearls",
+      "Chapter 13"
+    ],
+    [
+      "Hair removal and transplantation",
+      "pearls",
+      "Chapter 14"
+    ],
+    [
+      "Body contouring",
+      "pearls",
+      "Chapter 15"
+    ],
+    [
+      "Suction lipectomy",
+      "pearls",
+      "Chapter 16"
+    ],
+    [
+      "Breast anatomy and embryology",
+      "pearls",
+      "Chapter 17"
+    ],
+    [
+      "Breast augmentation",
+      "pearls",
+      "Chapter 18"
+    ],
+    [
+      "Breast implant efficacy and safety",
+      "pearls",
+      "Chapter 19"
+    ],
+    [
+      "Breast cancer",
+      "pearls",
+      "Chapter 20"
+    ],
+    [
+      "Facial trauma",
+      "pearls",
+      "Chapter 46"
+    ],
+    [
+      "Facial nerve anatomy and paralysis",
+      "pearls",
+      "Chapter 47"
+    ],
+    [
+      "Facial paralysis: static and dynamic treatment",
+      "pearls",
+      "Chapter 48"
+    ],
+    [
+      "Head and neck reconstruction",
+      "pearls",
+      "Chapter 52"
+    ],
+    [
+      "Benign skin lesions",
+      "pearls",
+      "Chapter 56"
+    ],
+    [
+      "Malignant skin lesions (BCC and SCC)",
+      "pearls",
+      "Chapter 57"
+    ],
+    [
+      "Malignant melanoma: basis and treatment",
+      "pearls",
+      "Chapter 58"
+    ],
+    [
+      "Craniofacial syndromes",
+      "pearls",
+      "Chapter 59"
+    ],
+    [
+      "Craniosynostosis",
+      "pearls",
+      "Chapter 60"
+    ],
+    [
+      "Cleft lip and palate",
+      "pearls",
+      "Chapter 61"
+    ],
+    [
+      "Distraction osteogenesis",
+      "pearls",
+      "Chapter 64"
+    ],
+    [
+      "Congenital ear deformities",
+      "pearls",
+      "Chapter 66"
+    ],
+    [
+      "Vascular anomalies",
+      "pearls",
+      "Chapter 70"
+    ],
+    [
+      "Wound healing, keloids and negative-pressure wound therapy",
+      "pearls",
+      "Chapter 71"
+    ],
+    [
+      "Principles of skin grafting",
+      "pearls",
+      "Chapter 72"
+    ],
+    [
+      "Microsurgery and flaps",
+      "pearls",
+      "Chapter 73"
+    ],
+    [
+      "Perforator flaps",
+      "pearls",
+      "Chapter 74"
+    ],
+    [
+      "Burn care",
+      "pearls",
+      "Chapter 76"
+    ],
+    [
+      "Nasal reconstruction",
+      "pearls",
+      "Chapter 79"
+    ],
+    [
+      "Mandibular reconstruction",
+      "pearls",
+      "Chapter 80"
+    ],
+    [
+      "Lip reconstruction",
+      "pearls",
+      "Chapter 82"
+    ],
+    [
+      "Lower extremity reconstruction",
+      "pearls",
+      "Chapters 86–87"
+    ],
+    [
+      "Pressure sores",
+      "pearls",
+      "Chapter 88"
+    ],
+    [
+      "Hand surgery",
+      "uems",
+      "PRAS Syllabus"
+    ],
+    [
+      "Breast surgery",
+      "uems",
+      "PRAS Syllabus"
+    ],
+    [
+      "Aesthetic surgery",
+      "uems",
+      "PRAS Syllabus"
+    ],
+    [
+      "Burns",
+      "uems",
+      "PRAS Syllabus"
+    ],
+    [
+      "Craniofacial surgery",
+      "uems",
+      "PRAS Syllabus"
+    ],
+    [
+      "Microsurgery",
+      "uems",
+      "PRAS Syllabus"
+    ],
+    [
+      "Skin and soft-tissue tumours",
+      "uems",
+      "PRAS Syllabus"
+    ],
+    [
+      "Reconstructive surgery",
+      "uems",
+      "PRAS Syllabus"
+    ],
+    [
+      "Zygoma fractures",
+      "cases",
+      "Case Review — excluded from PLASTQUEST fracture case pool"
+    ],
+    [
+      "Mandible fractures",
+      "cases",
+      "Case Review — excluded from PLASTQUEST fracture case pool"
+    ],
+    [
+      "Frontal sinus fractures",
+      "cases",
+      "Case Review — excluded from PLASTQUEST fracture case pool"
+    ],
+    [
+      "Le Fort fractures",
+      "cases",
+      "Case Review — excluded from PLASTQUEST fracture case pool"
+    ],
+    [
+      "Pediatric mandible fractures",
+      "cases",
+      "Case Review — excluded from PLASTQUEST fracture case pool"
+    ]
+  ]
+}

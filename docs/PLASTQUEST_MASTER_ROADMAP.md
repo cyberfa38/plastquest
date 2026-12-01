@@ -393,3 +393,12 @@ At the start of any new PLASTQUEST session:
 - Section navigation, local session completion, checkpoints, outline, and source-status display are implemented.
 - Learner-level selector is currently a preview only; content variants are not yet implemented.
 - Next engineering tasks: persist section progress safely, add real reviewed content, knowledge-check engine, diagram/visual slots, AI tutor grounding, and connect multi-modal mastery evidence.
+
+
+## 12. Lesson Engine Sprint — persistent progress & Knowledge Check (2026-12-01)
+- Previous sprint build runs #562–#564 all passed.
+- Section completion, selected answers, checked feedback, and finished state persist in browser local storage, scoped by lesson ID and version.
+- Added reusable knowledge-check schema for single-best-answer and short-answer items, feedback/explanations, and preview-only flags.
+- Renderer includes dedicated knowledge-check stage, choices, checking, self-assessed short answers, and score summary.
+- Wound Healing scaffold has no reviewed question bank yet; mechanics are implemented, content intentionally empty pending source review.
+- Device-local persistence only; cloud sync remains future work. Scaffold does not award XP/mastery.

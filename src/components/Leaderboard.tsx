@@ -5,7 +5,7 @@ type Board={period:string;season:{startsAt:string|null;endsAt:string|null};you:{
 export default function Leaderboard(){
  const [mode,setMode]=useState<'global'|'friends'|'season'>('season');const [period,setPeriod]=useState<'weekly'|'monthly'>('weekly');
  const [board,setBoard]=useState<Board|null>(null);const [loading,setLoading]=useState(false);const [error,setError]=useState('');
- const [visible,setVisible]=useState(true);const [friendName,setFriendName]=useState('');const [friendMsg,setFriendMsg]=useState('');
+ const [visible,setVisible]=useState(false);const [friendName,setFriendName]=useState('');const [friendMsg,setFriendMsg]=useState('');
  const load=async()=>{setLoading(true);setError('');try{const endpoint=mode==='global'?'/api/ranking/global':mode==='friends'?'/api/ranking/friends':`/api/ranking/season?period=${period}`;const r=await fetch(endpoint,{credentials:'include'});const data=await r.json();if(!r.ok)throw new Error(data.error==='unauthorized'?'Sign in to view your ranking.':data.error||'Ranking request failed');setBoard(data)}catch(e){setError(e instanceof Error?e.message:'Could not load leaderboard')}finally{setLoading(false)}};
  useEffect(()=>{void load()},[mode,period]);
  useEffect(()=>{void fetch('/api/ranking/visibility',{credentials:'include'}).then(r=>r.json()).then(d=>setVisible(!!d.public)).catch(()=>{})},[]);

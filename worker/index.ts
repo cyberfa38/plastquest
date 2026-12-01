@@ -475,8 +475,9 @@ Return ONLY valid JSON with keys: {"answer":"markdown explanation","keyPoints":[
           if (!text) return json({error:"transcription_empty",message:"No speech was detected. Please try again."},422);
           return json({text,model:"whisper-large-v3-turbo"});
         } catch (error) {
-          console.error("Workers AI transcription error",error instanceof Error?error.message:String(error));
-          return json({error:"transcription_failed",message:"Free AI transcription is temporarily unavailable. Please try again."},502);
+          const diagnostic=error instanceof Error?error.message:String(error);
+          console.error("Workers AI transcription error",diagnostic);
+          return json({error:"transcription_failed",message:"Free AI transcription is temporarily unavailable. Please try again.",diagnostic:diagnostic.slice(0,240)},502);
         }
       }
       if (url.pathname === "/api/ai/oral-exam" && request.method === "POST") {

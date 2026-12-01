@@ -523,3 +523,11 @@ At the start of any new PLASTQUEST session:
 - Lessons now show one standard content path; all MCQs remain accessible, difficulty labels are informational, and incorrect answers still teach through feedback.
 - The underlying level-specific schema/data is not deleted in this cleanup; it is simply not exposed by the lesson UI.
 - Build verification pending.
+
+
+## 2026-12-02 — Remove global learner-level selector
+- Removed the Dashboard Beginner/Core Resident/Advanced/Specialist profile selector; it added clutter without a currently useful adaptive content experience.
+- Lesson rendering no longer receives a learner-level preference. Lessons present the standard content path.
+- XP progression level remains separate and unchanged; it is the actual game progression system.
+- Legacy learner-level state may remain in previously saved local data but is no longer read or written by the UI.
+- Build verification pending.

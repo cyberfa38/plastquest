@@ -33,4 +33,4 @@ Ranking is account-backed and uses the XP transaction ledger. Client activity se
 Member ranking is visible by default. Users may opt out at any time; opted-out profiles are excluded from global, seasonal and friend leaderboards. Friend ranking includes accepted connections and the current user, provided each profile is visible.
 
 ## Current integration
-Curriculum topic completion, Boss Exam attempts and successful weak-point reviews send validated server XP events. Other gameplay modules will be connected as they are centralized in the progression service. Client-local XP is still the local progression snapshot; ranking XP is server-ledger XP, intentionally separated pending migration of legacy progress.
+Curriculum topic completion, pilot Study Room sessions, Boss Exam attempts and successful weak-point reviews send validated server XP events through the shared client helper (`src/data/ranking.ts`). Other gameplay modules will be connected as they are centralized in the progression service. Client-local XP is still the local progression snapshot; ranking XP is server-ledger XP, intentionally separated pending migration of legacy progress.

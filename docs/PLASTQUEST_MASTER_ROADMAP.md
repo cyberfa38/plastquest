@@ -10,6 +10,7 @@
 - **Teach, then test:** curriculum lessons must exist before expecting users to perform in AI mock exams.
 - **Source-grounded:** use the five-source library and source hierarchy below. Distinguish direct source content, synthesis, and AI-generated practice. Never fabricate chapter/page references.
 - **Depth by level:** Beginner → Core Resident → Advanced Resident/Fellow → Specialist/Board Track. Same topic can offer progressively deeper layers.
+- **No learning gates by learner level:** all questions remain accessible to every learner. Level preview changes explanatory depth where adapted content exists; difficulty is a descriptive tag, not a filter. Learners should be allowed to attempt harder questions and learn from mistakes.
 - **Progress means learning evidence:** reading, recall, application, explanation, clinical decisions, oral performance, and spaced retention are separate signals.
 - **XP rewards meaningful actions:** prevent XP farming; reward completion, accuracy, improvement, streak consistency, and mastery.
 - **Build incrementally:** small commits, build checks, and verification. Never claim a feature is live without checking.
@@ -211,7 +212,7 @@ Do not let users farm XP by repeatedly clicking “complete” or replaying easy
    - Reconstructive principles / complex wounds
    - Flaps and flap selection
 3. Each pilot includes core lesson, anatomy/principles, algorithms, pitfalls, recap, active recall, case, source metadata.
-4. Implement level-aware content depth.
+4. Implement level-aware content depth as an optional presentation layer; never filter or hide knowledge-check questions based on learner level.
 5. AI tutor contextual Q&A with source-grounding/provenance.
 6. Add lesson notes, bookmarks, progress and review scheduling.
 **Gate:** a learner can study a topic end-to-end without leaving the app; content quality validated before scaling.
@@ -507,3 +508,11 @@ At the start of any new PLASTQUEST session:
 - Wound Healing LessonRenderer consumes the global profile; lesson-level controls update the global preference instead of a local-only state.
 - Selection is a shared profile foundation; only content with explicit level-specific overrides/difficulty tags currently adapts. Other curriculum content remains unchanged until tagged/adapted.
 - Build verification pending.
+
+
+## 2026-12-02 implementation decision — learner level preview
+- All knowledge-check questions are visible and attemptable at every learner level.
+- Question difficulty (`foundational`, `core`, `advanced`, `board`) is descriptive metadata only; it does not restrict the bank.
+- Level Preview must stay on the learner's current lesson section and show the selected depth. It must not unexpectedly jump to Knowledge Check.
+- When a learner answers incorrectly, show the correct answer, explanation, and a clear learning prompt to revisit the relevant concept. Mistakes are part of the learning loop.
+- Dashboard learner level remains the global default and synchronizes with the lesson preview.

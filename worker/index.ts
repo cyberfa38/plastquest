@@ -450,6 +450,19 @@ Return ONLY valid JSON with keys: {"answer":"markdown explanation","keyPoints":[
         }
         return json({ evaluation, evaluationId, usage: { used: (usage?.count || 0) + 1, limit: dailyLimit } });
       }
+      if (url.pathname === "/api/audio/transcription-usage" && request.method === "GET") {
+        const sessionResult = await requireSession(request, env, url.origin);
+        if (sessionResult.ok === false) return sessionResult.response;
+        if (!env.DB) return json({ error: "database_not_configured" }, 503);
+        const today = new Date().toISOString().slice(0,10);
+        const limit = 20;
+        try {
+          await env.DB.prepare("CREATE TABLE IF NOT EXISTS audio_transcription_usage (user_id TEXT NOT NULL, usage_date TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(user_id, usage_date))").run();
+          const usage = await env.DB.prepare("SELECT count FROM audio_transcription_usage WHERE user_id=? AND usage_date=?").bind(sessionResult.user.id,today).first<{count:number}>();
+          const used = usage?.count || 0;
+          return json({used,limit,remaining:Math.max(0,limit-used),resetsAt:"00:00 UTC"});
+        } catch { return json({error:"usage_limit_unavailable"},503); }
+      }
       if (url.pathname === "/api/audio/transcribe" && request.method === "POST") {
         const sessionResult = await requireSession(request, env, url.origin);
         if (sessionResult.ok === false) return sessionResult.response;

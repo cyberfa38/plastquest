@@ -402,3 +402,10 @@ At the start of any new PLASTQUEST session:
 - Renderer includes dedicated knowledge-check stage, choices, checking, self-assessed short answers, and score summary.
 - Wound Healing scaffold has no reviewed question bank yet; mechanics are implemented, content intentionally empty pending source review.
 - Device-local persistence only; cloud sync remains future work. Scaffold does not award XP/mastery.
+
+
+## Lesson Engine Sprint — build correction & source-grounded content (2026-12-01)
+- Knowledge Check Engine and device-local progress persistence were implemented, but CI runs #566 and #567 failed on a JSX syntax error in the lesson table renderer.
+- The syntax error was corrected in commit `e42701a4`; run #568 is pending verification. Do not mark this sprint build-verified until it passes.
+- Library search confirmed the user-provided Essentials of Plastic Surgery (2022) and Essentials Q&A Companion (2023) source files are available for inspection. Wound Healing content work can proceed against these exact sources; source status must stay conservative until relevant chapter excerpts are inspected.
+- Next: verify #568; inspect exact Wound Healing chapter excerpts from the Library; replace scaffold with original source-grounded lesson and reviewed MCQs; then connect learning evidence to mastery/weak-point/review only for reviewed content.

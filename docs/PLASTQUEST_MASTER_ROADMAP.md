@@ -480,3 +480,12 @@ At the start of any new PLASTQUEST session:
 - Explicitly labels the panel as preview-only: actual lesson content is not yet adapted by level. This avoids implying a feature that does not exist.
 - Fixed TypeScript review-progress answer typing discovered in CI.
 - Build verification pending for these commits.
+
+
+## 2026-12-01 — Level-adaptive lesson engine pilot
+- Added optional per-level section content overrides to the lesson schema.
+- LessonRenderer now renders level-specific text/bullets when available, with fallback to shared content.
+- Wound Healing orientation pilot now contains four original, level-targeted versions (Beginner, Core Resident, Advanced/Fellow, Specialist/Board).
+- Level Preview communicates whether selected-level content is active in any section; avoids misleading users when a lesson has no adaptation.
+- Still a pilot: remaining sections and knowledge checks are not yet adapted; content is scaffold/source-inspected and not clinically approved.
+- Build verification pending.

@@ -1,5 +1,5 @@
 export type SkillId='clinical-assessment'|'anatomy'|'investigations'|'decision-making'|'operative-planning'|'complications'|'communication'|'reconstruction';
-export type Skill = {id:SkillId;name:string;description:string;icon:string;prerequisites?:SkillId[];unlockAt:number};
+export type Skill = {id:SkillId;name:string;description:string;icon:string;prerequisites?:SkillId[];unlockAt:number;unlocked?:boolean};
 export type Achievement = {id:string;name:string;description:string;icon:string;earned:boolean;progress:number;target:number};
 export type ProgressionSnapshot={xp:number;level:number;levelName:string;levelXp:number;nextLevelXp:number;mastery:number;skills:Skill[];achievements:Achievement[];earnedAchievements:number};
 const LEVEL_SIZE=500;

@@ -489,3 +489,11 @@ At the start of any new PLASTQUEST session:
 - Level Preview communicates whether selected-level content is active in any section; avoids misleading users when a lesson has no adaptation.
 - Still a pilot: remaining sections and knowledge checks are not yet adapted; content is scaffold/source-inspected and not clinically approved.
 - Build verification pending.
+
+
+## 2026-12-01 — Level-aware Knowledge Check
+- LessonRenderer now filters questions by difficulty when question items have difficulty metadata: Beginner=foundational; Core Resident=foundational/core; Advanced=foundational/core/advanced; Specialist/Board=all tiers including board.
+- Switching level from the lesson controls moves the learner to the Knowledge Check so the change in question set is immediately visible.
+- Questions without difficulty metadata remain available across levels; this is a deliberate fallback for incomplete tagging.
+- Current Wound Healing bank needs a complete difficulty-tagging audit before the filter can provide meaningful level separation. No clinical approval implied.
+- Build verification pending.

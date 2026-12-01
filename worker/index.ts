@@ -208,7 +208,8 @@ export default {
             if(!Number.isInteger(score)||!Number.isInteger(maxScore)||maxScore<1||maxScore>100||score<0||score>maxScore)return json({error:"invalid_score"},400);
             const col=challenge.challenger_id===user.id?"challenger_score":"challenged_score";const maxCol=challenge.challenger_id===user.id?"challenger_max":"challenged_max";
             if(challenge[col]!==null)return json({error:"score_already_submitted"},409);
-            await env.DB!.prepare("UPDATE friend_challenges SET "+col+"=?, "+maxCol+"=?,status=CASE WHEN (challenger_id=? AND challenged_score IS NOT NULL) OR (challenged_id=? AND challenger_score IS NOT NULL) THEN 'completed' ELSE status END WHERE id=?").bind(score,maxScore,user.id,user.id,id).run();
+            const submitResult=await env.DB!.prepare("UPDATE friend_challenges SET "+col+"=?, "+maxCol+"=?,status=CASE WHEN (challenger_id=? AND challenged_score IS NOT NULL) OR (challenged_id=? AND challenger_score IS NOT NULL) THEN 'completed' ELSE status END WHERE id=? AND "+col+" IS NULL").bind(score,maxScore,user.id,user.id,id).run();
+            if(!submitResult.meta?.changes)return json({error:"score_already_submitted"},409);
             const updated=await env.DB!.prepare("SELECT * FROM friend_challenges WHERE id=?").bind(id).first<any>();
             return json({status:updated.status,challenge:updated});
           }

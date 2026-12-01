@@ -17,7 +17,7 @@ export default function AIOralExam(){
   setLoading(true);setError('');
   try{
    const r=await fetch('/api/ai/oral-exam',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({topic,stage,history})});
-   const d=await r.json();if(!r.ok)throw new Error(d.message||d.error||'Oral exam unavailable');return d as Response;
+   const d=await r.json();if(!r.ok)throw new Error(r.status===401?'Please sign in or create a PLASTQUEST account first. Your exam session requires an authenticated account.':r.status===503?'Authentication is not configured on the server yet.':'Oral exam unavailable: '+(d.message||d.error||r.status));return d as Response;
   }catch(e){setError(e instanceof Error?e.message:'Request failed');return null}
   finally{setLoading(false)}
  }

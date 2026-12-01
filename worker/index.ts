@@ -163,7 +163,7 @@ export default {
         const rows = await env.DB!.prepare("SELECT id, schema_version, created_at FROM progress_sync_snapshots WHERE user_id = ? ORDER BY created_at DESC LIMIT 20").bind(sessionResult.user.id).all<{id:string;schema_version:number;created_at:string}>();
         return json({ history: rows.results || [] });
       }
-      if (url.pathname.startsWith("/api/ranking")) {
+      if (url.pathname.startsWith("/api/ranking") || url.pathname.startsWith("/api/challenges")) {
         const sessionResult = await requireSession(request, env, url.origin);
         if (sessionResult.ok === false) return sessionResult.response;
         const user=sessionResult.user; await ensureProfile(env,user);

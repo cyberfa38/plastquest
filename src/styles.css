@@ -389,3 +389,5 @@
 .oral-weak-info{min-width:0;flex:1}.oral-weak-info b{display:block;text-transform:capitalize}.oral-weak-info small{display:block;opacity:.65;font-size:.72rem;margin-top:3px;overflow-wrap:anywhere}
 .oral-weak-count{font-weight:800;color:#ffad62;white-space:nowrap}.oral-weak-count small{font-weight:500;font-size:.7rem;opacity:.7}
 @media(max-width:600px){.oral-weak-dashboard,.oral-weak-progress{padding:14px}.oral-weak-summary{gap:6px}.oral-weak-summary>div{padding:9px 5px}.oral-weak-summary strong{font-size:1.15rem}.oral-weak-summary small{font-size:.65rem}}
+
+.oral-weak-review{flex:0 0 auto;border:1px solid rgba(76,190,198,.3);background:rgba(45,160,170,.1);color:#8fe3e7;border-radius:9px;padding:7px 9px;font-size:.72rem;font-weight:700;cursor:pointer;white-space:nowrap}.oral-weak-review:hover{background:rgba(45,160,170,.2)}@media(max-width:600px){.oral-weak-list article{flex-wrap:wrap}.oral-weak-review{margin-left:auto}}

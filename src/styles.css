@@ -573,3 +573,9 @@
 .coverage-tag.covered{border-color:#24694f;background:#143328;color:#9ce2c2}
 .mcq-coverage-card>small{color:#90a0b4;font-size:11px;line-height:1.45}
 @media(max-width:600px){.mcq-coverage-card{padding:12px}.coverage-tag{font-size:10px;padding:5px 7px}}
+
+.lesson-review-queue-summary{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;padding:10px;border:1px solid #3d4860;border-radius:10px;background:#121b29;color:#e2e8f0}
+.lesson-review-queue-summary span{color:#aebbd0;font-size:12px}
+.lesson-due-review{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid #28384a}
+.lesson-due-review span{font-size:11px;color:#a7b7ca;min-width:0;overflow-wrap:anywhere}
+.lesson-due-review button{flex-shrink:0;border:1px solid #6c5dd6;background:#252044;color:#e8e3ff;border-radius:8px;padding:7px 10px;font-size:12px;font-weight:700}

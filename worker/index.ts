@@ -204,9 +204,15 @@ export default {
           return json({period,season:{startsAt:period==="lifetime"?null:bounds.start,endsAt:period==="lifetime"?null:bounds.end},you:{userId:user.id,xp:totalXp,rank:rank||null},leaderboard:list.map((r:any,i)=>({rank:i+1,userId:r.user_id,displayName:r.display_name,xp:r.xp,isYou:r.user_id===user.id}))});
         }
         if(url.pathname==="/api/ranking/members" && request.method==="GET"){
-          const q=(url.searchParams.get("q")||"").trim();
+          const q=(url.searchParams.get("q")||"").trim().replace(/[%_\\]/g,"");
           if(q.length<2)return json({members:[]});
-          const found=await env.DB!.prepare("SELECT user_id,display_name FROM member_profiles WHERE ranking_public=1 AND user_id<>? AND display_name LIKE ? ESCAPE '\\' ORDER BY display_name ASC LIMIT 20").bind(user.id,"%"+q.replace(/[\\%_]/g,"\\\\        if(url.pathname==="/api/ranking/friends/request" && request.method==="POST"){")+"%").all<{user_id:string;display_name:string}>();
+          const found=await env.DB!.prepare("SELECT user_id,display_name FROM member_profiles WHERE ranking_public=1 AND user_id<>? AND display_name LIKE ? ORDER BY display_name ASC LIMIT 20").bind(user.id,"%"+q+"%").all<{user_id:string;display_name:string}>();
+          const members=found.results||[];
+          const friendIds=await env.DB!.prepare("SELECT friend_user_id,status FROM member_friends WHERE user_id=?").bind(user.id).all<{friend_user_id:string;status:string}>();
+          const statuses=new Map((friendIds.results||[]).map(x=>[x.friend_user_id,x.status]));
+          return json({members:members.map(m=>({userId:m.user_id,displayName:m.display_name,friendStatus:statuses.get(m.user_id)||"none"}))});
+        }
+        if(url.pathname==="/api/ranking/friends/request" && request.method==="POST"){")+"%").all<{user_id:string;display_name:string}>();
           const members=found.results||[];
           const friendIds=await env.DB!.prepare("SELECT friend_user_id,status FROM member_friends WHERE user_id=?").bind(user.id).all<{friend_user_id:string;status:string}>();
           const statuses=new Map((friendIds.results||[]).map(x=>[x.friend_user_id,x.status]));

@@ -10,9 +10,9 @@ import PanfacialBossExam from './PanfacialBossExam';
 import { cases, type CaseItem } from './data/caseCatalog';
 type RematchQuestion={title:string;question:string;options:string[];correct:number;feedback:string;source:string};
 type ExamResult={score:number;maxScore:number;missed:RematchQuestion[]};
-type Props={onExamComplete?:(caseId:string,result:ExamResult)=>void};
-export default function CaseArena({onExamComplete}:Props){
- const [selected,setSelected]=useState<CaseItem|null>(null);const [filter,setFilter]=useState('All');
+type Props={onExamComplete?:(caseId:string,result:ExamResult)=>void;initialCaseId?:string};
+export default function CaseArena({onExamComplete,initialCaseId}:Props){
+ const [selected,setSelected]=useState<CaseItem|null>(()=>cases.find(c=>c.id===initialCaseId)||null);const [filter,setFilter]=useState('All');
  const worlds=['All',...Array.from(new Set(cases.map(c=>c.world)))];
  const visible=cases.filter(c=>filter==='All'||c.world===filter);
  if(selected?.id==='trauma-ankle-3c')return <GustiloCase onBack={()=>setSelected(null)}/>;

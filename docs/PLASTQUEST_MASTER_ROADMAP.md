@@ -377,3 +377,11 @@ At the start of any new PLASTQUEST session:
 - [ ] Add curriculum topic metadata and exact-topic filters.
 - [ ] Build UI renderer consuming the lesson schema; connect section completion, review and knowledge checks.
 - [ ] Inspect source excerpts and complete Wound Healing content; then mark reviewed only after review.
+
+### Lesson Engine UI progress — 2026-12-01
+- [x] Added `LessonRenderer.tsx`: section navigation, section completion progress, learner-level selector, knowledge checkpoint answer reveal, responsive outline, source-status panel.
+- [x] Connected Wound Healing scaffold to Study Room.
+- [x] Added responsive Lesson Engine styling.
+- [ ] Content-level rendering for actual level-specific variants (current level switch is UI scaffolding until variant data is authored).
+- [ ] Build verification for integration commits.
+- [ ] Next: replace placeholder Wound Healing sections with source-inspected original teaching content; add validated checkpoint and review flow; then reusable lesson records for Complex Wounds and Basics of Flaps.

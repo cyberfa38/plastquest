@@ -423,3 +423,11 @@ At the start of any new PLASTQUEST session:
 - Fixed dashboard reward toast being triggered during account/state hydration: reward notifications now only compare state changes within the same account key; loading saved XP on refresh is not treated as newly earned XP.
 - Wound Healing scaffold progress (section completion, checked answers, finished flag) persists locally in device localStorage by lesson ID/version. Scaffold is not XP/mastery eligible, and its finish callback does not award XP.
 - Existing dashboard XP reflects other awarded activities; the +40 popup shown after refresh was a hydration false-positive, not a new reward.
+
+
+## Q&A Companion MCQ learning model (2026-12-01)
+- Product decision: standard end-of-topic Knowledge Check uses MCQs only; no open-ended fill-in/self-assessment items.
+- Q&A Companion chapter alignment is the default assessment blueprint for each topic. Since reproducing a copyrighted question bank verbatim is not permitted, create a complete topic-aligned set of original PLASTQUEST MCQs that test the same learning objectives/concepts, with new stems/options and original explanations. Map every question to a source chapter/topic; do not claim copied/official questions.
+- Wound Healing bank: 12 original MCQs, mapped to Q&A Companion Chapter 1 topics (phases, dominant inflammatory cells, collagen types, remodeling, tensile strength, growth factors, myofibroblast contraction, epithelialization, primary vs secondary healing, connective tissue disorders, smoking/vitamins). Source file inspected; bank content remains awaiting clinical review.
+- Lesson schema now uses single-best-answer only. Renderer removes text-entry UI and presents an MCQ score based on checked answers.
+- Next: expand every topic with source-mapped original MCQ coverage, build chapter/topic indexing, answer explanations, and robust review of incorrect items. Add provenance fields and content-review status per question; XP/mastery only after review/approval.

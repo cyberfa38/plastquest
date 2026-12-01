@@ -1,9 +1,9 @@
 import {useState} from 'react';
 import {Send,RotateCcw,Sparkles,ShieldAlert} from 'lucide-react';
 type Turn={question:string;answer:string};
-type Response={nextQuestion?:string;examinerFeedback?:string;finished?:boolean;summary?:string;score?:number;maxScore?:number;strengths?:string[];criticalOmissions?:string[];weakPointTags?:string[]};
+type OralRecord={date:string;topic:string;score:number;maxScore:number;xpAwarded:number;weakPoints:string[]};\ntype Props={onComplete?:(record:OralRecord)=>void};\ntype Response={nextQuestion?:string;examinerFeedback?:string;finished?:boolean;summary?:string;score?:number;maxScore?:number;strengths?:string[];criticalOmissions?:string[];weakPointTags?:string[]};
 const topics=["Hand injury","Panfacial trauma","Breast reconstruction","Burns","Cleft lip and palate","Free flap complications","Peripheral nerve injury","Flexor tendon injury"];
-export default function AIOralExam(){
+export default function AIOralExam({onComplete}:Props){
  const [topic,setTopic]=useState(topics[0]);
  const [started,setStarted]=useState(false);
  const [loading,setLoading]=useState(false);
@@ -30,7 +30,7 @@ export default function AIOralExam(){
   finally{setLoading(false)}
  }
  async function begin(){const d=await call('start',[]);if(d?.nextQuestion){setQuestion(d.nextQuestion);setStarted(true);setTurns([]);setResult(null);setFeedback('')}}
- async function submit(){if(draft.trim().length<15)return;const h=[...turns,{question,answer:draft.trim()}];setTurns(h);setDraft('');const d=await call('continue',h);if(d){setFeedback(d.examinerFeedback||'');if(d.finished)setResult(d);else if(d.nextQuestion)setQuestion(d.nextQuestion)}}
+ async function submit(){if(draft.trim().length<15)return;const h=[...turns,{question,answer:draft.trim()}];setTurns(h);setDraft('');const d=await call('continue',h);if(d){setFeedback(d.examinerFeedback||'');if(d.finished){setResult(d);const score=Number(d.score||0),maxScore=Number(d.maxScore||10);const xpAwarded=Math.max(25,Math.min(75,Math.round(25+score/maxScore*50)));onComplete?.({date:new Date().toISOString(),topic,score,maxScore,xpAwarded,weakPoints:d.weakPointTags||[]});}else if(d.nextQuestion)setQuestion(d.nextQuestion)}}
  function reset(){setStarted(false);setTurns([]);setQuestion('');setDraft('');setFeedback('');setResult(null)}
  const setup=<><label className="ai-oral-label">Choose examination topic</label><select value={topic} onChange={e=>setTopic(e.target.value)}>{topics.map(t=><option key={t}>{t}</option>)}</select><div className="ai-oral-rules"><b>Exam format</b><ul><li>English oral-exam style</li><li>Five question / follow-up turns</li><li>Examiner challenges your reasoning</li><li>Final score, omissions and weak points</li></ul></div><button className="ai-oral-start" onClick={begin} disabled={loading}>{loading?'Examiner preparing…':'Start oral exam'}</button></>;
  const exam=<><div className="ai-oral-progress"><span>QUESTION {turns.length+1} / 5</span><div><i style={{width:`${turns.length/5*100}%`}}/></div></div><div className="ai-oral-question"><b>EXAMINER</b><p>{question}</p></div>{feedback&&<div className="ai-oral-feedback"><b>Examiner feedback</b><p>{feedback}</p></div>}<label className="ai-oral-label">Your answer</label><textarea value={draft} onChange={e=>setDraft(e.target.value)} rows={5} placeholder="Speak your answer aloud, then type your key points…"/><button className="ai-oral-start" onClick={submit} disabled={loading||draft.trim().length<15}>{loading?'Examiner reviewing…':<><Send size={16}/> Submit answer</>}</button><button className="ai-oral-reset" onClick={reset}>End exam</button></>;

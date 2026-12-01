@@ -499,3 +499,11 @@ At the start of any new PLASTQUEST session:
 - Build verification pending.
 
 - Wound Healing bank tagging pilot: q10 (primary vs secondary healing) and q19 (tissue hypoxia) reclassified as foundational alongside q17 (keloid definition); q14–16, q18, q20 remain advanced. This creates a more useful beginner subset, but the full 20-question difficulty map still requires educational and clinical review.
+
+
+## 2026-12-02 — Global learner level profile
+- Dashboard now includes a persistent learner-level selector: Beginner, Core Resident, Advanced/Fellow, Specialist/Board.
+- Selected learner level is stored in the account's existing local state and defaults to Core Resident.
+- Wound Healing LessonRenderer consumes the global profile; lesson-level controls update the global preference instead of a local-only state.
+- Selection is a shared profile foundation; only content with explicit level-specific overrides/difficulty tags currently adapts. Other curriculum content remains unchanged until tagged/adapted.
+- Build verification pending.

@@ -40,9 +40,11 @@ const XP_CAPS:Record<string,{amount:number;daily:number}>={learn:{amount:10,dail
 
 async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600): Promise<{text:string;status?:number}> {
   if (!env.GEMINI_API_KEY) throw new Error("gemini_not_configured");
-  const models = ["gemini-2.5-flash", "gemini-2.5-flash-lite"];
+  // Gemini 2.5 generation access is restricted for some newer projects.
+  const models = ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
   const transient = new Set([429, 500, 502, 503, 504]);
   let lastStatus = 0;
+  let lastReason = "";
   for (const model of models) {
     for (let attempt = 0; attempt < 3; attempt++) {
       let response: Response;
@@ -67,12 +69,13 @@ async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600): Pro
         return { text };
       }
       lastStatus = response.status;
-      if (!transient.has(response.status)) throw new Error(`gemini_provider_error:${response.status}`);
+      try { const err:any=await response.json(); lastReason=String(err?.error?.message||err?.error?.status||"").slice(0,240); } catch {}
+      if (!transient.has(response.status)) break;
       if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 800 * (attempt + 1)));
     }
-    // If the primary model is overloaded, try the lightweight fallback.
+    // Move to the next model after transient failures or model-access errors.
   }
-  throw new Error(`gemini_provider_error:${lastStatus || 503}`);
+  throw new Error(`gemini_provider_error:${lastStatus || 503}:${lastReason}`);
 }
 const MAX_PROGRESS_BYTES = 200_000;
 const json = (data: unknown, status = 200) =>

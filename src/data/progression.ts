@@ -18,7 +18,7 @@ export const skillTree:Skill[]=[
 {id:'reconstruction',name:'Reconstructive Strategy',description:'Defect analysis and reconstructive options',icon:'🧩',prerequisites:['anatomy','operative-planning'],unlockAt:10000},
 {id:'communication',name:'Surgical Communication',description:'Clear case presentation and defence',icon:'🎤',prerequisites:['clinical-assessment','decision-making'],unlockAt:15000}
 ];
-export function buildProgression(input:{xp:number;completedTopics:number;examAttempts:number;bestExamPercent:number;casesCompleted:number;streak:number;masteryScore?:number}):ProgressionSnapshot{
+export function buildProgression(input:{xp:number;completedTopics:number;examAttempts:number;bestExamPercent:number;casesCompleted:number;streak:number;masteryScore?:number;dailyReviews:number;masteredWeakPoints:number;dailyQuestComplete:number}):ProgressionSnapshot{
  const {level,levelName,levelXp,nextLevelXp}=getLevel(input.xp);
  const mastery=Math.max(0,Math.min(100,input.masteryScore??Math.min(100,Math.round((input.completedTopics/(Math.max(1,input.completedTopics+12)))*100))));
  const skills=skillTree.map(s=>({...s,unlocked:input.xp>=s.unlockAt&&(s.prerequisites||[]).every(p=>input.xp>=skillTree.find(x=>x.id===p)!.unlockAt)}));
@@ -35,7 +35,18 @@ export function buildProgression(input:{xp:number;completedTopics:number;examAtt
  {id:'level-5',name:'Rising Surgeon',description:'Reach Level 5',icon:'⬆️',progress:level,target:5},
  {id:'level-10',name:'Veteran',description:'Reach Level 10',icon:'💎',progress:level,target:10},
  {id:'mastery-100',name:'Mastery Milestone',description:'Complete 12 topics',icon:'🎯',progress:input.completedTopics,target:12},
- {id:'level-30',name:'Legendary Surgeon',description:'Reach maximum Level 30',icon:'👑',progress:level,target:30}
+ {id:'level-30',name:'Legendary Surgeon',description:'Reach maximum Level 30',icon:'👑',progress:level,target:30},
+ {id:'streak-14',name:'Unbreakable',description:'Reach a 14-day streak',icon:'🛡️',progress:input.streak,target:14},
+ {id:'streak-30',name:'Iron Discipline',description:'Reach a 30-day streak',icon:'🏅',progress:input.streak,target:30},
+ {id:'review-first',name:'First Review',description:'Complete your first weak-point review',icon:'🔍',progress:input.dailyReviews,target:1},
+ {id:'review-7',name:'Review Specialist',description:'Complete 7 daily weak-point reviews',icon:'🧠',progress:input.dailyReviews,target:7},
+ {id:'review-30',name:'Review Machine',description:'Complete 30 daily weak-point reviews',icon:'📚',progress:input.dailyReviews,target:30},
+ {id:'master-1',name:'Weak Point Hunter',description:'Master 1 weak point',icon:'🎯',progress:input.masteredWeakPoints,target:1},
+ {id:'master-5',name:'Precision Surgeon',description:'Master 5 weak points',icon:'🥇',progress:input.masteredWeakPoints,target:5},
+ {id:'master-10',name:'Clinical Master',description:'Master 10 weak points',icon:'💠',progress:input.masteredWeakPoints,target:10},
+ {id:'daily-complete',name:'Daily Champion',description:'Complete all daily quest categories in one day',icon:'⚡',progress:input.dailyQuestComplete,target:1},
+ {id:'triple-threat',name:'Triple Threat',description:'Reach 7-day streak, 7 reviews and 5 mastered weak points',icon:'🌟',progress:Math.min(input.streak>=7?1:0,input.dailyReviews>=7?1:0,input.masteredWeakPoints>=5?1:0),target:1},
+ {id:'elite-reviewer',name:'Elite Reviewer',description:'Complete 30 reviews and master 10 weak points',icon:'👑',progress:Math.min(input.dailyReviews>=30?1:0,input.masteredWeakPoints>=10?1:0),target:1}
  ];
  const achievements=achievementDefs.map(a=>({...a,earned:a.progress>=a.target}));
  return {xp:input.xp,level,levelName,levelXp,nextLevelXp,mastery,skills,achievements,earnedAchievements:achievements.filter(a=>a.earned).length};

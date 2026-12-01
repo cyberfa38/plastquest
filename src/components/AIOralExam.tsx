@@ -18,38 +18,23 @@ export default function AIOralExam({onComplete,initialTopic}:Props){
  const [listening,setListening]=useState(false);
  const [transcribing,setTranscribing]=useState(false);
  const mediaRecorderRef=useRef<MediaRecorder|null>(null);
- const audioChunksRef=useRef<Blob[]>([]);
+ const audioChunksRef=useRef<Blob[]>([]);const speechRecognitionRef=useRef<any>(null);
  async function voiceInput(){
-  if(listening){mediaRecorderRef.current?.stop();return;}
-  if(!navigator.mediaDevices?.getUserMedia||typeof MediaRecorder==='undefined'){setError('Audio recording is not supported in this browser.');return;}
-  try{
-   setError('');
-   const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-   const mimeType=MediaRecorder.isTypeSupported('audio/webm;codecs=opus')?'audio/webm;codecs=opus':MediaRecorder.isTypeSupported('audio/mp4')?'audio/mp4':'';
-   const recorder=new MediaRecorder(stream,mimeType?{mimeType}:undefined);
-   mediaRecorderRef.current=recorder;
-   audioChunksRef.current=[];
-   const initialDraft=draft;
+  if(listening){if(speechRecognitionRef.current){speechRecognitionRef.current.stop();speechRecognitionRef.current=null;setListening(false);return;}mediaRecorderRef.current?.stop();return;}
+  const SpeechRecognition=(window as any).SpeechRecognition||(window as any).webkitSpeechRecognition;
+  if(SpeechRecognition){try{setError('');const recognition=new SpeechRecognition();speechRecognitionRef.current=recognition;recognition.lang='en-US';recognition.continuous=true;recognition.interimResults=true;const initialDraft=draft;let finalText='';
+   recognition.onresult=(event:any)=>{let interim='';for(let i=event.resultIndex;i<event.results.length;i++){const text=event.results[i][0]?.transcript||'';if(event.results[i].isFinal)finalText+=text;else interim+=text;}setDraft(initialDraft+(initialDraft&&(finalText||interim)?'\n':'')+finalText+interim);};
+   recognition.onerror=(event:any)=>{if(event.error!=='no-speech'&&event.error!=='aborted')setError('Live speech recognition failed.');};
+   recognition.onend=()=>{speechRecognitionRef.current=null;setListening(false);if(finalText)setDraft(initialDraft+(initialDraft&&finalText?'\n':'')+finalText);};
+   recognition.start();setListening(true);return;}catch{/* fall through to Whisper */}}
+  if(!navigator.mediaDevices?.getUserMedia||typeof MediaRecorder==='undefined'){setError('Speech recognition and audio recording are not supported in this browser.');return;}
+  try{setError('');const stream=await navigator.mediaDevices.getUserMedia({audio:true});const mimeType=MediaRecorder.isTypeSupported('audio/webm;codecs=opus')?'audio/webm;codecs=opus':MediaRecorder.isTypeSupported('audio/mp4')?'audio/mp4':'';const recorder=new MediaRecorder(stream,mimeType?{mimeType}:undefined);mediaRecorderRef.current=recorder;audioChunksRef.current=[];const initialDraft=draft;
    recorder.ondataavailable=(event)=>{if(event.data.size>0)audioChunksRef.current.push(event.data)};
-   recorder.onstop=async()=>{
-    stream.getTracks().forEach(track=>track.stop());
-    setListening(false);setTranscribing(true);
-    const blob=new Blob(audioChunksRef.current,{type:recorder.mimeType||'audio/webm'});
-    if(blob.size>12*1024*1024){setError('Recording too large. Keep your answer shorter than 3 minutes.');setTranscribing(false);return;}
-    try{
-     const form=new FormData();form.append('audio',blob,recorder.mimeType.includes('mp4')?'answer.mp4':'answer.webm');form.append('language','en');
-     const response=await fetch('/api/audio/transcribe',{method:'POST',credentials:'include',body:form});
-     const payload=await response.json();
-     if(!response.ok)throw new Error(payload.message||payload.error||'Transcription failed');
-     const transcript=String(payload.text||'').trim();
-     if(transcript)setDraft(initialDraft+(initialDraft&&transcript?'\\n':'')+transcript);
-     else setError('No speech was detected. Please try again.');
-    }catch(error){setError(error instanceof Error?error.message:'Transcription failed');}
-    finally{setTranscribing(false);audioChunksRef.current=[];}
-   };
-   recorder.start();setListening(true);
-   window.setTimeout(()=>{if(recorder.state==='recording')recorder.stop();},180000);
-  }catch(e){setListening(false);setError('Microphone permission denied or unavailable. Please allow microphone access.')}
+   recorder.onstop=async()=>{stream.getTracks().forEach(track=>track.stop());setListening(false);setTranscribing(true);const blob=new Blob(audioChunksRef.current,{type:recorder.mimeType||'audio/webm'});if(blob.size>12*1024*1024){setError('Recording too large. Keep recordings under 3 minutes.');setTranscribing(false);return;}
+    try{const form=new FormData();form.append('audio',blob,recorder.mimeType.includes('mp4')?'answer.mp4':'answer.webm');form.append('language','en');const response=await fetch('/api/audio/transcribe',{method:'POST',credentials:'include',body:form});const payload=await response.json();if(!response.ok)throw new Error(payload.message||payload.error||'Transcription failed');const transcript=String(payload.text||'').trim();if(transcript)setDraft(initialDraft+(initialDraft&&transcript?'\n':'')+transcript);else setError('No speech was detected. Please try again.');}
+    catch(error){setError(error instanceof Error?error.message:'Transcription failed');}finally{setTranscribing(false);audioChunksRef.current=[];}};
+   recorder.start();setListening(true);window.setTimeout(()=>{if(recorder.state==='recording')recorder.stop();},180000);
+  }catch{setListening(false);setError('Microphone permission denied or unavailable. Please allow microphone access.')}
  }
  async function call(stage:string,history:Turn[]){
   setLoading(true);setError('');
@@ -71,7 +56,7 @@ export default function AIOralExam({onComplete,initialTopic}:Props){
  async function submit(){if(draft.trim().length<15)return;const h=[...turns,{question,answer:draft.trim()}];setTurns(h);setDraft('');const d=await call('continue',h);if(d){setFeedback(d.examinerFeedback||'');if(d.finished){setResult(d);const score=Number(d.score||0),maxScore=Number(d.maxScore||10);const xpAwarded=Math.max(25,Math.min(75,Math.round(25+score/Math.max(1,maxScore)*50)));setEarnedXP(xpAwarded);onComplete?.({date:new Date().toISOString(),topic,score,maxScore,xpAwarded,weakPoints:d.weakPointTags||[]});}else if(d.nextQuestion)setQuestion(d.nextQuestion)}}
  function reset(){setStarted(false);setTurns([]);setQuestion('');setDraft('');setFeedback('');setResult(null);setEarnedXP(0)}
  const setup=<><label className="ai-oral-label">Choose examination topic</label><select value={topic} onChange={e=>setTopic(e.target.value)}>{availableTopics.map(t=><option key={t}>{t}</option>)}</select><div className="ai-oral-rules"><b>Exam format</b><ul><li>English oral-exam style</li><li>Five question / follow-up turns</li><li>Examiner challenges your reasoning</li><li>Final score, omissions and weak points</li></ul></div><button className="ai-oral-start" onClick={begin} disabled={loading}>{loading?'Examiner preparing…':'Start oral exam'}</button></>;
- const exam=<><div className="ai-oral-progress"><span>QUESTION {turns.length+1} / 5</span><div><i style={{width:`${turns.length/5*100}%`}}/></div></div><div className="ai-oral-question"><b>EXAMINER</b><p>{question}</p></div>{feedback&&<div className="ai-oral-feedback"><b>Examiner feedback</b><p>{feedback}</p></div>}<label className="ai-oral-label">Your answer</label><div className="oral-answer-tools"><button type="button" className="oral-voice-button" onClick={voiceInput} disabled={transcribing}>{listening?"⏹ Stop recording":transcribing?"✨ Transcribing…":"🎙️ Whisper AI Dictation"}</button><span>{listening?"Speak clearly in English. Recording stops automatically after 3 minutes.":transcribing?"Whisper is converting your speech…":"Whisper Large V3 Turbo • AI transcription • free quota"}</span></div><textarea value={draft} onChange={e=>setDraft(e.target.value)} rows={4} placeholder="Say your answer in English, or type only key points…"/><div className="oral-quick-structure"><button type="button" onClick={()=>setDraft(v=>v+(v?"\\n":"")+"Assessment: ")}>Assessment</button><button type="button" onClick={()=>setDraft(v=>v+(v?"\\n":"")+"Investigations: ")}>Investigations</button><button type="button" onClick={()=>setDraft(v=>v+(v?"\\n":"")+"Management: ")}>Management</button><button type="button" onClick={()=>setDraft(v=>v+(v?"\\n":"")+"Complications: ")}>Complications</button></div><button className="ai-oral-start" onClick={submit} disabled={loading||draft.trim().length<15}>{loading?'Examiner reviewing…':<><Send size={16}/> Submit answer</>}</button><button className="ai-oral-reset" onClick={reset}>End exam</button></>;
+ const exam=<><div className="ai-oral-progress"><span>QUESTION {turns.length+1} / 5</span><div><i style={{width:`${turns.length/5*100}%`}}/></div></div><div className="ai-oral-question"><b>EXAMINER</b><p>{question}</p></div>{feedback&&<div className="ai-oral-feedback"><b>Examiner feedback</b><p>{feedback}</p></div>}<label className="ai-oral-label">Your answer</label><div className="oral-answer-tools"><button type="button" className="oral-voice-button" onClick={voiceInput} disabled={transcribing}>{listening?"⏹ Stop listening":transcribing?"✨ Transcribing…":"🎙️ Speak"}</button><span>{listening?"Listening… Speak in English. Tap to stop.":transcribing?"Whisper is converting your speech…":"Live speech-to-text • Tap and speak in English"}</span></div><textarea value={draft} onChange={e=>setDraft(e.target.value)} rows={4} placeholder="Say your answer in English, or type only key points…"/><div className="oral-quick-structure"><button type="button" onClick={()=>setDraft(v=>v+(v?"\\n":"")+"Assessment: ")}>Assessment</button><button type="button" onClick={()=>setDraft(v=>v+(v?"\\n":"")+"Investigations: ")}>Investigations</button><button type="button" onClick={()=>setDraft(v=>v+(v?"\\n":"")+"Management: ")}>Management</button><button type="button" onClick={()=>setDraft(v=>v+(v?"\\n":"")+"Complications: ")}>Complications</button></div><button className="ai-oral-start" onClick={submit} disabled={loading||draft.trim().length<15}>{loading?'Examiner reviewing…':<><Send size={16}/> Submit answer</>}</button><button className="ai-oral-reset" onClick={reset}>End exam</button></>;
  const report=<div className="ai-oral-final">
   <div className="ai-oral-final-score"><span>FINAL SCORE</span><strong>{result?.score??'—'}<small>/{result?.maxScore??10}</small></strong></div>
   <h3>Examiner report</h3><div className="ai-oral-xp-earned">⚡ +{earnedXP} XP earned and saved to your PLASTQUEST progress</div><p>{result?.summary}</p>

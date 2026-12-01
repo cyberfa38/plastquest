@@ -103,7 +103,11 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname === "/api/auth-status") {
-      return json({ configured: !!env.DB && !!env.BETTER_AUTH_SECRET, googleConfigured: !!env.GOOGLE_CLIENT_ID && !!env.GOOGLE_CLIENT_SECRET, databaseConfigured: !!env.DB, secretConfigured: !!env.BETTER_AUTH_SECRET, requestOrigin: url.origin, canonicalAuthUrl: env.BETTER_AUTH_URL || "https://plastquest.frknyldz38.workers.dev" });
+      const cookieHeader=request.headers.get("cookie")||"";
+      let sessionFound=false;let sessionError:string|undefined;
+      if(env.DB&&env.BETTER_AUTH_SECRET){try{const active=await createAuth(env,url.origin).api.getSession({headers:request.headers});sessionFound=!!active?.user;}catch(e){sessionError=e instanceof Error?e.message:"session_check_error";}}
+      const cookieNames=cookieHeader.split(";").map(x=>x.trim().split("=")[0]).filter(Boolean);
+      return json({ configured: !!env.DB && !!env.BETTER_AUTH_SECRET, googleConfigured: !!env.GOOGLE_CLIENT_ID && !!env.GOOGLE_CLIENT_SECRET, databaseConfigured: !!env.DB, secretConfigured: !!env.BETTER_AUTH_SECRET, requestOrigin: url.origin, canonicalAuthUrl: env.BETTER_AUTH_URL || "https://plastquest.frknyldz38.workers.dev", cookiePresent:cookieHeader.length>0,cookieNames,sessionFound,sessionError });
     }
     if (url.pathname.startsWith("/api/auth/")) {
       if (!env.DB || !env.BETTER_AUTH_SECRET) return json({ error: "auth_not_configured" }, 503);

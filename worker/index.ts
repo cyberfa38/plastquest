@@ -40,7 +40,7 @@ const XP_CAPS:Record<string,{amount:number;daily:number}>={learn:{amount:10,dail
 
 async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600): Promise<{text:string;status?:number}> {
   if (!env.GEMINI_API_KEY) throw new Error("gemini_not_configured");
-  const model = env.GEMINI_MODEL || "gemini-3.8-flash";
+  const model = "gemini-2.5-flash"; // stable model, avoids invalid/unavailable runtime model override
   let response: Response;
   try {
     response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {

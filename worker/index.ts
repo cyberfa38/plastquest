@@ -4,7 +4,8 @@ export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
   DB?: D1Database;
   BETTER_AUTH_SECRET?: string;
-  BETTER_AUTH_URL?: string;\n  GOOGLE_CLIENT_ID?: string;\n  GOOGLE_CLIENT_SECRET?: string;
+  BETTER_AUTH_URL?: string;
+  GOOGLE_CLIENT_ID?: string;\n  GOOGLE_CLIENT_SECRET?: string;
   GEMINI_API_KEY?: string;
   GEMINI_MODEL?: string;
   AI_EVALUATIONS_PER_DAY?: string;
@@ -69,7 +70,8 @@ function createAuth(env: Env, origin: string) {
     database: env.DB!,
     secret: env.BETTER_AUTH_SECRET!,
     baseURL: env.BETTER_AUTH_URL || origin,
-    emailAndPassword: { enabled: true },\n    socialProviders: env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET ? { google: { clientId: env.GOOGLE_CLIENT_ID, clientSecret: env.GOOGLE_CLIENT_SECRET } } : {},
+    emailAndPassword: { enabled: true },
+    socialProviders: env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET ? { google: { clientId: env.GOOGLE_CLIENT_ID, clientSecret: env.GOOGLE_CLIENT_SECRET } } : {},
     trustedOrigins: [origin],
   });
 }

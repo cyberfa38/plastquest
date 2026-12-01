@@ -9,6 +9,7 @@ export interface Env {
   GOOGLE_CLIENT_SECRET?: string;
   GEMINI_API_KEY?: string;
   GEMINI_MODEL?: string;
+  OPENAI_API_KEY?: string;
   AI_EVALUATIONS_PER_DAY?: string;
 }
 interface D1Statement {
@@ -442,6 +443,36 @@ export default {
         }
         return json({ evaluation, evaluationId, usage: { used: (usage?.count || 0) + 1, limit: dailyLimit } });
       }
+      if (url.pathname === "/api/audio/transcribe" && request.method === "POST") {
+        const sessionResult = await requireSession(request, env, url.origin);
+        if (sessionResult.ok === false) return sessionResult.response;
+        if (!env.OPENAI_API_KEY) return json({ error: "transcription_not_configured", message: "AI dictation is not configured on the server yet." }, 503);
+        let form: FormData;
+        try { form = await request.formData(); } catch { return json({ error: "invalid_audio_upload" }, 400); }
+        const audio = form.get("audio");
+        if (!(audio instanceof File) || audio.size < 1) return json({ error: "audio_required" }, 400);
+        if (audio.size > 24 * 1024 * 1024) return json({ error: "audio_too_large", message: "Audio recording must be under 24 MB." }, 413);
+        const supported = new Set(["audio/webm", "audio/mp4", "audio/mpeg", "audio/mp3", "audio/wav", "audio/x-wav", "audio/m4a", "audio/ogg"]);
+        if (audio.type && ![...supported].some(type => audio.type.toLowerCase().includes(type))) return json({ error: "unsupported_audio_format", message: "Please record in a supported audio format." }, 415);
+        const outgoing = new FormData();
+        outgoing.append("file", audio, audio.name || "answer.webm");
+        outgoing.append("model", "gpt-4o-mini-transcribe");
+        outgoing.append("language", String(form.get("language") || "en").slice(0, 10));
+        outgoing.append("prompt", "Plastic surgery, reconstructive surgery, aesthetic surgery, anatomy, surgical procedures, medical terminology. Transcribe faithfully, with correct medical terms and punctuation.");
+        try {
+          const response = await fetch("https://api.openai.com/v1/audio/transcriptions", {
+            method: "POST",
+            headers: { authorization: `Bearer ${env.OPENAI_API_KEY}` },
+            body: outgoing
+          });
+          const payload: any = await response.json().catch(() => ({}));
+          if (!response.ok) return json({ error: "transcription_provider_error", message: response.status === 429 ? "Transcription quota or rate limit reached. Try again later." : "The transcription service could not process this audio.", providerStatus: response.status }, 502);
+          const text = typeof payload.text === "string" ? payload.text : "";
+          return json({ text });
+        } catch {
+          return json({ error: "transcription_unavailable", message: "Transcription service is temporarily unavailable." }, 502);
+        }
+      }
       if (url.pathname === "/api/ai/oral-exam" && request.method === "POST") {
         const sessionResult = await requireSession(request, env, url.origin);
         if (sessionResult.ok === false) return sessionResult.response;
@@ -493,7 +524,7 @@ Candidate: "+t.answer).join("\
     secured.headers.set("x-content-type-options", "nosniff");
     secured.headers.set("referrer-policy", "strict-origin-when-cross-origin");
     secured.headers.set("x-frame-options", "DENY");
-    secured.headers.set("permissions-policy", "camera=(), microphone=(), geolocation=()");
+    secured.headers.set("permissions-policy", "camera=(), microphone=(self), geolocation=()");
     return secured;
   },
 };

@@ -538,3 +538,16 @@
 .knowledge-check-summary p{font-size:13px;color:#aebdd0;line-height:1.55;margin:7px 0 0}
 .lesson-section-card .lesson-section-footer .complete-topic{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 14px;border-radius:11px;background:#6656d4;color:white;border:1px solid #8174ed;font-weight:700}
 @media(max-width:600px){.lesson-question{margin:14px 0;padding:15px;border-radius:15px}.lesson-question h3{font-size:19px;line-height:1.45;margin-bottom:15px}.lesson-question .lesson-option{min-height:50px;padding:11px 12px!important;font-size:15px!important}.lesson-question .question-actions>button{width:100%}.lesson-section-card{padding:15px}.lesson-section-footer{display:grid;grid-template-columns:1fr}.lesson-section-footer button{width:100%}}
+
+.quiz-progress-panel{margin:14px 0 20px;padding:15px;border:1px solid #334155;border-radius:15px;background:#131d29}
+.quiz-progress-top{display:flex;justify-content:space-between;gap:10px;align-items:center;color:#dce6f2;font-size:12px;margin-bottom:10px}
+.quiz-progress-top b{color:#a99af6;letter-spacing:.08em;font-size:10px}
+.quiz-progress-track{height:7px;border-radius:99px;background:#293647;overflow:hidden}
+.quiz-progress-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#7565df,#a99af6);transition:width .2s}
+.quiz-question-nav{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0 8px}
+.quiz-question-nav button{width:38px;height:38px;border-radius:11px;border:1px solid #435268;background:#202c3a;color:#d9e4f2;font-weight:800;font-size:13px}
+.quiz-question-nav button.correct{border-color:#29956b;background:#16352a;color:#a9f0ce}
+.quiz-question-nav button.incorrect{border-color:#c45d69;background:#3a2028;color:#ffc4cc}
+.quiz-question-nav button.answered{border-color:#7868d8;background:#2a2445;color:#d9d2ff}
+.quiz-progress-panel>small{font-size:11px;color:#8fa0b5}
+@media(max-width:600px){.quiz-progress-panel{padding:13px}.quiz-question-nav{gap:7px}.quiz-question-nav button{width:36px;height:36px}}

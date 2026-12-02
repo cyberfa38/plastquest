@@ -72,6 +72,33 @@ function mergeProgress(local:LocalProgress,cloud:LocalProgress):LocalProgress {
     Array.isArray(cloud.lessonReviewQueue)?cloud.lessonReviewQueue as LessonReviewRecord[]:[]
   );
   merged.lessonProgress=mergeLessonProgress(readLocalLessonProgress(),(cloud.lessonProgress&&typeof cloud.lessonProgress==='object'?cloud.lessonProgress:{}) as Record<string,LessonProgressSnapshot>);
+  const mergeUniqueStrings=(key:'rewardLedger'|'earnedAchievementIds'|'completedQuestIds')=>{
+    merged[key]=[...new Set([...(Array.isArray(cloud[key])?cloud[key] as string[]:[]),...(Array.isArray(local[key])?local[key] as string[]:[])])];
+  };
+  mergeUniqueStrings('rewardLedger');mergeUniqueStrings('earnedAchievementIds');mergeUniqueStrings('completedQuestIds');
+  merged.streak=Math.max(Number(cloud.streak||0),Number(local.streak||0));
+  merged.reviewCount=Math.max(Number(cloud.reviewCount||0),Number(local.reviewCount||0));
+  const oral=[...(Array.isArray(cloud.aiOralHistory)?cloud.aiOralHistory as any[]:[]),...(Array.isArray(local.aiOralHistory)?local.aiOralHistory as any[]:[])];
+  const oralUnique=new Map<string,any>();
+  for(const item of oral){const key=String(item.date||'')+'|'+String(item.topic||'')+'|'+String(item.score||'')+'|'+String(item.maxScore||'');if(!oralUnique.has(key))oralUnique.set(key,item);}
+  merged.aiOralHistory=[...oralUnique.values()].sort((x,y)=>String(y.date||'').localeCompare(String(x.date||''))).slice(0,50);
+  const mastery:Record<string,any>={...(cloud.masteryRecords as Record<string,any>||{})};
+  for(const [key,value] of Object.entries(local.masteryRecords as Record<string,any>||{})){
+    const prior=mastery[key];
+    mastery[key]=!prior?value:{...prior,...value,score:Math.max(Number(prior.score||0),Number(value.score||0)),attempts:Math.max(Number(prior.attempts||0),Number(value.attempts||0))};
+  }
+  merged.masteryRecords=mastery;
+  const study:Record<string,any>={...(cloud.studyProgress as Record<string,any>||{})};
+  for(const [key,value] of Object.entries(local.studyProgress as Record<string,any>||{})){
+    const prior=study[key];
+    study[key]=!prior?value:(Number(value.attempts||0)>Number(prior.attempts||0)||Number(value.lastUpdated||0)>=Number(prior.lastUpdated||0)?value:prior);
+  }
+  merged.studyProgress=study;
+  if(cloud.dailyQuest||local.dailyQuest){
+    const a=cloud.dailyQuest as any||{},b=local.dailyQuest as any||{};
+    const latest=String(b.date||'')>=String(a.date||'')?b:a;
+    merged.dailyQuest={...a,...b,...latest,counts:{learn:Math.max(a.counts?.learn||0,b.counts?.learn||0),case:Math.max(a.counts?.case||0,b.counts?.case||0),review:Math.max(a.counts?.review||0,b.counts?.review||0)},claimed:!!(a.claimed||b.claimed),reviewTags:[...new Set([...(a.reviewTags||[]),...(b.reviewTags||[])])]};
+  }
   return merged;
 }
 export default function AccountPanel({localName,onNameChange,xp,level,attempts,localProgress,onRestore}:Props){

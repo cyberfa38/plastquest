@@ -653,3 +653,31 @@ if (congenitalMelanocyticNeviNode) {
   ];
   congenitalMelanocyticNeviNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Focused melanoma module: Chapter 20 and UEMS skin-neoplasia requirements directly inspected.
+const melanomaFocusedNode = curriculumRegistry.find(n => n.domain === 'Skin & Soft Tissue' && n.topic === 'Melanoma');
+if (melanomaFocusedNode) {
+  melanomaFocusedNode.sourceStatus = 'source-mapped';
+  melanomaFocusedNode.objectives = [
+    'Recognise melanoma subtypes and clinical warning signs',
+    'Select an appropriate diagnostic biopsy and interpret prognostic histology',
+    'Apply current melanoma staging and stage-appropriate investigations',
+    'Explain wide local excision margins and sentinel lymph node biopsy',
+    'Coordinate regional and advanced disease management with the melanoma MDT',
+    'Plan reconstruction without compromising oncologic clearance',
+  ];
+  melanomaFocusedNode.prerequisites = ['Skin anatomy', 'Skin cancer and melanoma', 'Congenital melanocytic nevi'];
+  melanomaFocusedNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 20: Basal Cell Carcinoma, Squamous Cell Carcinoma, and Melanoma', pages: 'pp. 255–275', verified: true, note: 'Chapter and page mapping verified; content inspected for melanoma biology, subtypes, diagnostic biopsy, Breslow thickness, staging, excision, SLNB, advanced disease and reconstruction.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 20: Basal Cell Carcinoma, Squamous Cell Carcinoma, and Melanoma', pages: 'pp. 181–197', verified: true, note: 'Chapter mapping and answer explanations inspected for melanoma subtypes, prognostic factors, AJCC staging, surgical margins, nodal staging, advanced therapy and follow-up.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Skin and Soft Tissue Surgery; Skin-related Neoplasia of the Head & Neck; Primary Treatment of Skin-related Neoplasia', pages: 'pp. 127, 130–131', verified: true, note: 'Directly inspected for melanoma histological classification, staging, prognostic factors, melanoma biology, metastasis, adjuvant/neoadjuvant therapy, MDT and reconstructive options.' },
+  ];
+  melanomaFocusedNode.uemsCompetencies = [
+    'Demonstrate knowledge of melanoma biology, staging and prognostic factors',
+    'Assess suspicious lesions and regional lymph nodes and initiate appropriate investigations',
+    'Explain surgical treatment, sentinel node staging and reconstructive options',
+    'Understand current adjuvant and neoadjuvant systemic treatment principles and MDT care',
+  ];
+  melanomaFocusedNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

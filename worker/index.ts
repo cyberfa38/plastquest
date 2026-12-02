@@ -103,6 +103,7 @@ function validProgress(value: unknown): value is ProgressPayload {
   return p.schemaVersion === 1 &&
     typeof p.snapshotId === "string" && p.snapshotId.length >= 8 && p.snapshotId.length <= 128 &&
     typeof p.updatedAt === "string" && !Number.isNaN(Date.parse(p.updatedAt)) &&
+    (!Object.prototype.hasOwnProperty.call(p, "baseSnapshotId") || p.baseSnapshotId === null || (typeof p.baseSnapshotId === "string" && p.baseSnapshotId.length >= 8 && p.baseSnapshotId.length <= 128)) &&
     !!p.progress && typeof p.progress === "object" && !Array.isArray(p.progress);
 }
 type SessionUser = { id: string; name?: string | null; email?: string | null };

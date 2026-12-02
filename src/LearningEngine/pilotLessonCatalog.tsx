@@ -6,6 +6,7 @@ import ExtensorTendonPilot from './ExtensorTendonPilot';
 import PeripheralNervePilot from './PeripheralNervePilot';
 import HandFracturesPilot from './HandFracturesPilot';
 import TissueExpansionPilot from './TissueExpansionPilot';
+import VcaTransplantImmunologyPilot from './VcaTransplantImmunologyPilot';
 
 type PilotProps = { onComplete: () => void };
 type PilotComponent = ComponentType<PilotProps>;
@@ -17,6 +18,7 @@ type PilotComponent = ComponentType<PilotProps>;
 const pilotLessonCatalog: Record<string, PilotComponent> = {
   'Reconstructive ladder': ReconstructivePrinciplesPilot,
   'Tissue expansion': TissueExpansionPilot,
+  'Vascularized composite allografts and transplant immunology': VcaTransplantImmunologyPilot,
   'Basic hand examination': HandExaminationPilot,
   'Flexor tendon injuries': FlexorTendonPilot,
   'Extensor tendon injuries': ExtensorTendonPilot,

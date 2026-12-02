@@ -229,7 +229,7 @@ export const woundClosureLessonScaffold: PlasticSurgeryLesson = {
   id: 'skin-soft-tissue-wound-closure',
   topic: 'Wound closure',
   world: 'Skin & Soft Tissue',
-  summary: 'A source-based resident lesson covering wound assessment, wound-bed preparation, closure strategies, suture principles and techniques, staples and tissue adhesives.',
+  summary: 'A resident-level lesson covering wound assessment, wound-bed preparation, closure strategies, suture principles and techniques, staples and tissue adhesives.',
   objectives: [
     'Assess wound condition, contamination, tissue viability and patient factors before closure.',
     'Choose between primary, delayed primary and secondary healing.',
@@ -264,7 +264,7 @@ export const woundClosureLessonScaffold: PlasticSurgeryLesson = {
       id: 'wound-bed', title: '2. Wound-bed preparation: debridement and irrigation', kind: 'algorithm', estimatedMinutes: 8,
       content: 'Definitive closure should follow adequate wound-bed preparation. Debridement removes nonviable tissue and foreign material to create a healthy wound bed suitable for closure. Use sharp, progressive removal so tissue viability can be reassessed as you proceed. Avoid monopolar diathermy as the primary debridement instrument because it obscures bleeding used to assess viability and may add thermal injury. Haemostasis can be achieved after the debridement assessment.',
       bullets: [
-        'Source-described endpoints: healthy bleeding skin edges with dense dermis; viable soft yellow fat; solid tendon; red bleeding muscle; hard healthy bone with pinpoint bleeding (“paprika sign”).',
+        'Clinical endpoints of adequate debridement: healthy bleeding skin edges with dense dermis; viable soft yellow fat; solid tendon; red bleeding muscle; hard healthy bone with pinpoint bleeding (“paprika sign”).',
         'If viability remains uncertain, further excision or delayed reconstruction may be needed to allow demarcation.',
         'Use conservative debridement margins in the face when viability is uncertain because of its rich vascularity and the importance of preserving specialised tissue.',
         'Irrigation removes gross contamination and foreign bodies; adequate technique and volume are more important than choosing a supposedly superior fluid.',
@@ -276,7 +276,7 @@ export const woundClosureLessonScaffold: PlasticSurgeryLesson = {
       id: 'closure-strategies', title: '3. Primary, delayed primary and secondary closure', kind: 'comparison', estimatedMinutes: 7,
       content: 'Primary closure reapproximates wound edges at the initial treatment when the wound and tissues are suitable. Delayed primary closure leaves the wound open initially, then converts it to an acute wound by sharp debridement back to viable tissue and closes it directly when oedema, contamination or infection has improved and tissue laxity permits. Secondary intention allows granulation, contraction and epithelialisation without direct skin closure.',
       table: {
-        headers: ['Strategy', 'Source-described concept', 'Important consideration'],
+        headers: ['Strategy', 'Definition', 'Important consideration'],
         rows: [
           ['Primary closure', 'Immediate wound-edge reapproximation', 'Requires suitable tissue and a closure that does not compromise edge viability.'],
           ['Delayed primary closure', 'Initial open management, later sharp debridement and direct closure', 'May be useful after oedema reduces or contamination/recent infection has settled; NPWT may temporise selected larger wounds.'],

@@ -1,0 +1,33 @@
+import type { ComponentType } from 'react';
+import ReconstructivePrinciplesPilot from './ReconstructivePrinciplesPilot';
+import HandExaminationPilot from './HandExaminationPilot';
+import FlexorTendonPilot from './FlexorTendonPilot';
+import ExtensorTendonPilot from './ExtensorTendonPilot';
+import PeripheralNervePilot from './PeripheralNervePilot';
+import HandFracturesPilot from './HandFracturesPilot';
+
+type PilotProps = { onComplete: () => void };
+type PilotComponent = ComponentType<PilotProps>;
+
+/**
+ * Single registration point for source-reviewed interactive pilot lessons.
+ * Keep keys aligned with the visible curriculum topic labels.
+ */
+const pilotLessonCatalog: Record<string, PilotComponent> = {
+  'Reconstructive ladder': ReconstructivePrinciplesPilot,
+  'Basic hand examination': HandExaminationPilot,
+  'Flexor tendon injuries': FlexorTendonPilot,
+  'Extensor tendon injuries': ExtensorTendonPilot,
+  'Peripheral nerve injuries': PeripheralNervePilot,
+  'Fractures and dislocations': HandFracturesPilot,
+};
+
+export function getPilotLessonComponent(topic: string): PilotComponent | undefined {
+  return pilotLessonCatalog[topic];
+}
+
+export function PilotLessonHost({ topic, onComplete }: { topic: string; onComplete: () => void }) {
+  const Lesson = getPilotLessonComponent(topic);
+  if (!Lesson) return null;
+  return <Lesson onComplete={onComplete} />;
+}

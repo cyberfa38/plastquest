@@ -302,6 +302,27 @@ if (tissueExpansionNode) {
 }
 
 
+// Biomaterials: directly inspected Janis Chapter 9 and Q&A Companion Chapter 9.
+const biomaterialsNode = curriculumRegistry.find(n => n.domain === 'Foundations' && n.topic === 'Biomaterials');
+if (biomaterialsNode) {
+  biomaterialsNode.sourceStatus = 'reviewed';
+  biomaterialsNode.objectives = [
+    'Classify autografts, allografts, xenografts and alloplasts',
+    'Explain biocompatibility and the foreign body reaction',
+    'Compare skin substitutes, dermal scaffolds and acellular dermal matrices',
+    'Describe bone graft mechanisms and synthetic bone substitutes',
+    'Compare permanent and resorbable implants and meshes',
+    'Recognise red breast syndrome and investigate late peri-implant seroma for BIA-ALCL',
+  ];
+  biomaterialsNode.prerequisites = ['Wound healing', 'Wound closure', 'Skin grafting', 'Basics of flaps'];
+  biomaterialsNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 9: Biomaterials', pages: 'pp. 104–117', verified: true, note: 'Chapter and page mapping verified; content inspected for graft definitions, biocompatibility, foreign body response, skin substitutes, ADM, bone substitutes, permanent implants, resorbable polymers, mesh and BIA-ALCL.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 9: Biomaterials', pages: 'pp. 79–87', verified: true, note: 'Chapter and page mapping verified; questions and explanations inspected for biomaterial classes, foreign body reaction, red breast syndrome, ADM, Integra, bone repair, synthetic substitutes, mesh and BIA-ALCL.' },
+  ];
+  biomaterialsNode.uemsCompetencies = [];
+  biomaterialsNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, case: true, recall: true, oralPresentation: true, examinerDefence: true, spacedReview: true };
+}
+
 // Microsurgery: directly inspected Janis Chapter 8 and Q&A Companion Chapter 8.
 const microsurgeryNode = curriculumRegistry.find(n => n.domain === 'Foundations' && n.topic === 'Microsurgery');
 if (microsurgeryNode) {

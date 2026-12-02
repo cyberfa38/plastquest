@@ -451,3 +451,25 @@ if (painManagementNode) {
   painManagementNode.uemsCompetencies = [];
   painManagementNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, case: true, recall: true, oralPresentation: true, examinerDefence: true };
 }
+
+
+// Photography: directly inspected Janis Chapter 14 and Q&A Companion Chapter 14.
+const photographyNode = curriculumRegistry.find(n => n.domain === 'Foundations' && n.topic === 'Photography');
+if (photographyNode) {
+  photographyNode.sourceStatus = 'source-mapped';
+  photographyNode.objectives = [
+    'Explain the clinical, educational, communication and medicolegal roles of clinical photography',
+    'Standardise photographic views, scale, camera position, focal length, lighting and colour',
+    'Explain aperture, shutter speed, depth of field, resolution and image formats',
+    'Select reproducible facial, lip, nasal, breast and body photographic series',
+    'Apply consent, privacy, secure storage and metadata principles',
+    'Describe three-dimensional imaging and its limitations',
+  ];
+  photographyNode.prerequisites = ['Basic clinical documentation', 'Patient consent and confidentiality', 'Basic digital imaging'];
+  photographyNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 14: Photography for the Plastic Surgeon', pages: 'pp. 170–193', verified: true, note: 'Chapter and page mapping verified; content inspected for standardised photography, camera terminology, procedure-specific series, 3D imaging, consent, privacy, secure storage and metadata.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 14: Photography for the Plastic Surgeon', pages: 'pp. 125–135', verified: true, note: 'Chapter and page mapping verified; questions and explanations inspected for standardisation, focal length, depth of field, image resolution, facial positioning, storage and consent.' },
+  ];
+  photographyNode.uemsCompetencies = [];
+  photographyNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, case: true, recall: true, oralPresentation: true, examinerDefence: true };
+}

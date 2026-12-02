@@ -531,3 +531,19 @@ At the start of any new PLASTQUEST session:
 - XP progression level remains separate and unchanged; it is the actual game progression system.
 - Legacy learner-level state may remain in previously saved local data but is no longer read or written by the UI.
 - Build verification pending.
+
+
+
+## 2026-12-02 — Reaffirm removal of all learner Level Preview UI
+- This is the latest authoritative decision and overrides earlier roadmap sections describing level toggles or a global learner-level selector.
+- Do not add a LEARNING LEVEL selector, level preview card, per-section level task, learner-level profile setting, or question filtering by learner level anywhere in the learner UI.
+- Present one standard lesson content path. All questions remain available; difficulty labels are informational only.
+- Keep the game's XP/rank progression (e.g. Level 1, Level 2) separate; this is not a learner content-level selector.
+- Existing level-specific schema fields may remain for backward compatibility, but must not be exposed or used to change lesson display.
+- The previous accidental reintroduction in LessonRenderer has been reverted. Future UI changes must follow this rule.
+
+
+## 2026-12-02 — NPWT Study Room routing correction
+- The visible Foundations topic label must exactly match the registered lesson key: `Negative Pressure Wound Therapy`.
+- The previous label `Negative-pressure wound therapy` did not match the pilot catalog key, so Study Room fell through to the generic framework page and appeared empty.
+- Keep the curriculum topic label, pilot catalog key, and source-crosswalk topic aligned whenever a lesson is registered.

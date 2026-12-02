@@ -669,3 +669,14 @@ At the start of any new PLASTQUEST session:
 - Formula-based fluid estimates are explicitly framed as starting estimates requiring goal-directed titration; current local burn-centre protocols govern thresholds, paediatric/electrical/chemical injury and transfer decisions.
 - Source status remains inspected, question status content-inspected; AI-assisted QA is not independent specialist approval. No XP/mastery unlock or unsupported UEMS codes.
 - Lesson contains teaching and Knowledge Check only. No separate oral challenge, learner-level selector/filter, or facial fracture content added. Build verification pending.
+
+
+## 2026-12-02 — Vascular Anomalies Study Room pilot
+- Added Vascular anomalies as the next Part II — Skin & Soft Tissue topic after Burns.
+- Inspected Essentials of Plastic Surgery, 3rd ed., Chapter 22 (pp. 291–300), Essentials Q&A Companion, 2nd ed., Chapter 22 (pp. 209–219), and UEMS 2024 Vascular Anomalies syllabus (pp. 145–146).
+- Added 12 teaching sections and 20 original Knowledge Check questions with five options, explanations and weak-point tags.
+- Registered the exact visible topic label in the pilot catalog and added source/UEMS crosswalk mapping.
+- Added item-by-item QA at docs/content-reviews/VASCULAR_ANOMALIES_MCQ_REVIEW.md.
+- Current ISSVA terminology and local specialist pathways take precedence; medication safety, PHACE assessment, imaging, coagulopathy and interventions require current protocols and MDT decisions.
+- Source status remains inspected and questions content-inspected; AI-assisted QA is not independent specialist approval. No XP/mastery unlock.
+- Teaching plus Knowledge Check only. No separate oral challenge, learner-level selector/filter, or facial fracture content.

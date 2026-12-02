@@ -36,7 +36,6 @@ try {
 }
 
 const errors = [];
-const warnings = [];
 const ids = new Set();
 if (questions.length !== 20) errors.push(`Expected 20 Wound Healing questions; found ${questions.length}.`);
 
@@ -66,6 +65,21 @@ for (const [index, question] of questions.entries()) {
 
 const lessonStatus = source.match(/sourceReviewStatus:\s*'([^']+)'/)?.[1];
 if (!lessonStatus) errors.push('Lesson-level sourceReviewStatus is missing.');
+if (!['unmapped', 'mapped', 'inspected', 'reviewed', 'approved'].includes(lessonStatus)) {
+  errors.push(`Invalid lesson sourceReviewStatus: ${lessonStatus}.`);
+}
+const sourceBlock = source.match(/sources:\s*\[([\s\S]*?)\],\s*sections:/)?.[1];
+if (!sourceBlock) errors.push('Lesson source records are missing.');
+else {
+  const sourceRecords = [...sourceBlock.matchAll(/\{\s*sourceId:\s*'([^']+)'[\s\S]*?mappingVerified:\s*(true|false),\s*contentInspected:\s*(true|false)\s*\}/g)];
+  if (!sourceRecords.length) errors.push('No parseable lesson source records were found.');
+  if (['mapped', 'inspected', 'reviewed', 'approved'].includes(lessonStatus) && sourceRecords.some(record => record[2] !== 'true')) {
+    errors.push('Mapped or higher lesson status requires every listed source mapping to be verified.');
+  }
+  if (['inspected', 'reviewed', 'approved'].includes(lessonStatus) && sourceRecords.some(record => record[3] !== 'true')) {
+    errors.push('Inspected or higher lesson status requires every listed source to be content-inspected.');
+  }
+}
 if (['unmapped', 'mapped', 'inspected'].includes(lessonStatus) && questions.some(q => ['clinically-reviewed', 'approved'].includes(q.reviewStatus))) {
   errors.push('Question clinical approval cannot exceed the lesson-level review gate.');
 }
@@ -78,5 +92,4 @@ if (errors.length) {
   for (const error of errors) console.error(`- ${error}`);
   process.exit(1);
 }
-if (warnings.length) for (const warning of warnings) console.warn(`WARN: ${warning}`);
-console.log(`Wound Healing quality gate passed: ${questions.length} questions, unique IDs, four options, valid answer indexes, explanations and source metadata. Lesson review status: ${lessonStatus}.`);
+console.log(`Wound Healing quality gate passed: ${questions.length} questions, unique IDs, four options, valid answer indexes, explanations, source metadata and lesson/source status consistency. Lesson review status: ${lessonStatus}.`);

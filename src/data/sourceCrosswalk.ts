@@ -302,6 +302,28 @@ if (tissueExpansionNode) {
 }
 
 
+
+// NPWT: directly inspected Janis Chapter 10 and Q&A Companion Chapter 10.
+const npwtNode = curriculumRegistry.find(n => n.domain === 'Foundations' && n.topic === 'Negative Pressure Wound Therapy');
+if (npwtNode) {
+  npwtNode.sourceStatus = 'reviewed';
+  npwtNode.objectives = [
+    'Define NPWT and explain fluid-based and mechanical mechanisms',
+    'Differentiate macrostrain and microstrain',
+    'Describe dressing components, pressure modes and pressure selection',
+    'Recognise indications and contraindications',
+    'Explain applications in extremity wounds, sternal infection and open abdomen',
+    'Describe graft bolstering, closed-incision NPWT and complications',
+  ];
+  npwtNode.prerequisites = ['Wound healing', 'Wound closure', 'Complex wound management', 'Skin grafting'];
+  npwtNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 10: Negative Pressure Wound Therapy', pages: 'pp. 121–130', verified: true, note: 'Chapter and page mapping verified; content inspected for definition, mechanisms, application, pressure, instillation, ciNPWT, indications, contraindications, extremity and sternal applications, abdominal wall, grafting and complications.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 10: Negative Pressure Wound Therapy', pages: 'pp. 88–94', verified: true, note: 'Chapter and page mapping verified; questions and explanations inspected for mechanisms, macrostrain, microstrain, foam, pressure selection, dressing intervals and clinical application.' },
+  ];
+  npwtNode.uemsCompetencies = [];
+  npwtNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, case: true, recall: true, oralPresentation: true, examinerDefence: true, spacedReview: true };
+}
+
 // Biomaterials: directly inspected Janis Chapter 9 and Q&A Companion Chapter 9.
 const biomaterialsNode = curriculumRegistry.find(n => n.domain === 'Foundations' && n.topic === 'Biomaterials');
 if (biomaterialsNode) {

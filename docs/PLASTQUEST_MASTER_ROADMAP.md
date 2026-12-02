@@ -706,3 +706,15 @@ At the start of any new PLASTQUEST session:
 - Source status remains inspected and questions content-inspected; AI-assisted QA is not independent specialist approval. No XP/mastery unlock.
 - Teaching plus Knowledge Check only. No separate oral challenge, learner-level selector/filter, or facial fracture content.
 - GitHub Actions validation pending.
+
+
+## 2026-12-02 — Non-melanoma Skin Cancer Study Room pilot
+- Added a focused standalone Non-melanoma skin cancer lesson while preserving the existing combined Skin cancer and melanoma overview.
+- Inspected Essentials of Plastic Surgery, 3rd ed., Chapter 20 (pp. 255–275), Essentials Q&A Companion, 2nd ed., Chapter 20 (pp. 181–197), and UEMS 2024 skin-related neoplasia requirements (pp. 127, 129–131).
+- Added 12 teaching sections covering BCC and cSCC biology, clinical assessment, BCC histological subtypes and risk, Mohs and nonsurgical options, cSCC high-risk features, staging and nodal assessment, margin control, reconstruction and follow-up.
+- Added 20 original Knowledge Check questions with five options, balanced correct-answer positions, explanations and weak-point tags.
+- Registered the exact visible curriculum label `Non-melanoma skin cancer` and mapped the topic to inspected Essentials, Q&A and UEMS sources.
+- Added item-by-item QA at `docs/content-reviews/NON_MELANOMA_SKIN_CANCER_MCQ_REVIEW.md`.
+- Historical margin and size thresholds are teaching frameworks only; current local guidelines and individual risk factors govern clinical decisions.
+- Source status remains inspected and questions content-inspected; AI-assisted QA is not independent specialist approval. No XP/mastery unlock.
+- Teaching plus Knowledge Check only. No separate oral challenge, learner-level selector/filter, or facial fracture content.

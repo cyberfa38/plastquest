@@ -91,11 +91,20 @@ export default function AccountPanel({localName,onNameChange,xp,level,attempts,l
  const cloudGet=async()=>{const res=await fetch('/api/progress',{credentials:'include'});if(!res.ok)throw new Error(res.status===401?'Please sign in again.':'Cloud progress request failed.');return await res.json()};
  useEffect(()=>{if(!user?.id)return;let cancelled=false;(async()=>{try{const data=await cloudGet();if(!cancelled&&data.synced&&data.progress?.progress){restoreLessonReviews(data.progress.progress);restoreLessonProgress(data.progress.progress);onRestore(data.progress.progress);setSyncStatus('synced');setMessage('Account progress loaded from cloud.');setIsError(false)}}catch(e){if(!cancelled){setSyncStatus('error');setMessage(e instanceof Error?e.message:'Cloud restore failed');setIsError(true)}}})();return()=>{cancelled=true}},[user?.id]);
  const sync=async()=>{setBusy(true);setSyncStatus('pending');setMessage('');try{
-  const current=await cloudGet();const combined=mergeProgress(localProgress,current.synced&&current.progress?.progress?current.progress.progress:{});
-  const payload={schemaVersion:1,snapshotId:crypto.randomUUID?.()||('pq-'+Date.now()+'-'+Math.random().toString(36).slice(2)),updatedAt:new Date().toISOString(),progress:combined};
-  const res=await fetch('/api/progress/sync',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
-  const body=await res.json();if(!res.ok)throw new Error(body.error||'Sync failed');
-  restoreLessonReviews(combined);restoreLessonProgress(combined);onRestore(combined);setSyncStatus('synced');setMessage('Lesson progress and spaced reviews synced to your account.');setIsError(false);
+  let combined:LocalProgress|undefined;
+  let synced=false;
+  for(let attempt=0;attempt<3;attempt++){
+   const current=await cloudGet();
+   combined=mergeProgress(localProgress,current.synced&&current.progress?.progress?current.progress.progress:{});
+   const payload={schemaVersion:1,snapshotId:crypto.randomUUID?.()||('pq-'+Date.now()+'-'+Math.random().toString(36).slice(2)),updatedAt:new Date().toISOString(),baseSnapshotId:current.synced?current.snapshot?.id||null:null,progress:combined};
+   const res=await fetch('/api/progress/sync',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
+   const body=await res.json();
+   if(res.status===409&&attempt<2)continue;
+   if(!res.ok)throw new Error(body.error||'Sync failed');
+   synced=true;break;
+  }
+  if(!synced||!combined)throw new Error('Sync changed on another device repeatedly. Please retry.');
+  restoreLessonReviews(combined);restoreLessonProgress(combined);onRestore(combined);setSyncStatus('synced');setMessage('Lesson progress and spaced reviews synced safely across devices.');setIsError(false);
  }catch(e){setSyncStatus('error');setMessage(e instanceof Error?e.message:'Sync failed.');setIsError(true)}finally{setBusy(false)}};
  const restore=async()=>{setBusy(true);setMessage('');try{const data=await cloudGet();if(!data.synced||!data.progress?.progress){setMessage('No cloud snapshot exists yet. Use Sync Progress to create one.');return;}const combined=data.progress.progress;restoreLessonReviews(combined);onRestore(combined);setMessage('Cloud lesson progress and spaced reviews restored to this account/device.');setSyncStatus('synced');setIsError(false);}catch(e){setMessage(e instanceof Error?e.message:'Restore failed.');setSyncStatus('error');setIsError(true)}finally{setBusy(false)}};
  return <><div className="account-grid"><section className="account-card"><div className="eyebrow"><ShieldCheck size={14}/> SECURE ACCOUNT</div>

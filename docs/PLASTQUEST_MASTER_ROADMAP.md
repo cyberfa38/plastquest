@@ -565,3 +565,12 @@ At the start of any new PLASTQUEST session:
 - Consent teaching distinguishes treatment documentation from non-treatment use. HIPAA is explicitly identified as a US framework; learners are directed to follow applicable local law and institutional policy.
 - Facial fracture content was not introduced. Source status remains inspected, not clinically reviewed or approved. UEMS competency codes remain unassigned rather than guessed.
 - Build verification pending.
+
+
+## 2026-12-02 — Complication Prevention lesson pilot added
+- Added a Chapter 15 Foundations lesson with 10 sections: risk framework, comorbidities and medications, communication and consent, smoking and nutrition, infection prevention, antibiotic timing, VTE risk, WHO checklist, procedure-specific prevention and postoperative surveillance.
+- Added 16 original single-best-answer MCQs and one integrated EBOPRAS oral challenge. Question IDs are unique; each question has five options and a valid answer index.
+- Registered the exact visible topic label `Complication prevention` in the Study Room pilot catalog and added Chapter 15 source mapping.
+- Key thresholds and protocols are taught as chapter-described guidance with explicit reminders to follow current local policy; no universal prescription is implied.
+- Source status remains inspected, not clinically reviewed or approved. UEMS competency codes remain unassigned rather than guessed. No facial fracture content or learner-level selector was added.
+- Build verification pending.

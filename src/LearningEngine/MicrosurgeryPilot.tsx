@@ -1,8 +1,6 @@
-import { useState } from 'react';
+import LessonRenderer from './LessonRenderer';
 import { microsurgeryLessonScaffold } from './lessonSchema';
-import { LessonPilotShell } from './LessonPilotShell';
 
 export default function MicrosurgeryPilot({ onComplete }: { onComplete: () => void }) {
-  const [lesson] = useState(() => microsurgeryLessonScaffold);
-  return <LessonPilotShell lesson={lesson} onComplete={onComplete} />;
+  return <LessonRenderer lesson={microsurgeryLessonScaffold} onComplete={onComplete} />;
 }

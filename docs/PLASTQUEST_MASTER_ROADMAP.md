@@ -603,3 +603,14 @@ At the start of any new PLASTQUEST session:
 - Source review confirms: Ehlers–Danlos syndrome is associated with fragile/hyperextensible skin, joint hypermobility and poor wound healing; cutis laxa and pseudoxanthoma elasticum are described with generally normal wound healing; Werner syndrome is associated with microangiopathy.
 - MCQ status remains `content-inspected`; this review does not constitute independent specialist clinical approval. Lesson source status remains `inspected`.
 - Build verification for this quality-review commit pending.
+
+
+## 2026-12-02 — Wound Closure Study Room pilot activated
+- Activated the existing seven-section Wound Closure lesson scaffold in Study Room using the exact visible curriculum key `Wound closure`; aligned the lesson topic label, pilot catalog key and Skin & Soft Tissue curriculum topic.
+- Registered the lesson renderer and retained the agreed lesson structure: teaching content plus Knowledge Check only. No separate oral challenge or extra block.
+- Standardised all 20 Knowledge Check items to five options each, retained unique question IDs and valid correct-answer indexes, and added a fifth distractor to each item.
+- Removed awkward learner-facing source narration from the wound-debridement, irrigation, skin-eversion, suture-pattern and tissue-adhesive explanations. Explanations now teach the clinical principle directly.
+- Preserved key wound-closure teaching: wound assessment, debridement endpoints, irrigation, primary/delayed-primary/secondary closure, tension and perfusion, suture materials and patterns, eversion, staples, adhesives, removal timing and complications.
+- Source mapping is present for Essentials Chapter 17, pp. 225–237 and Q&A Companion Chapter 17, pp. 158–167. Source status remains `inspected`, not clinically reviewed or approved; no unverified UEMS code has been assigned.
+- Facial soft-tissue debridement is included as a wound-care principle; no facial fracture content has been added.
+- Build verification pending.

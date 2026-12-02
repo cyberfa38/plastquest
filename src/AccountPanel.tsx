@@ -22,6 +22,33 @@ function restoreLessonReviews(progress:LocalProgress){
  const records=progress.lessonReviewQueue;
  if(Array.isArray(records))try{localStorage.setItem(LESSON_REVIEW_KEY,JSON.stringify(records))}catch{}
 }
+
+type LessonProgressSnapshot={completed:string[];answers:Record<string,number|string|undefined>;checked:Record<string,boolean>;finished:boolean;updatedAt?:string};
+const LESSON_PROGRESS_PREFIX='plastquest-lesson-progress:';
+function readLocalLessonProgress():Record<string,LessonProgressSnapshot>{
+ const snapshots:Record<string,LessonProgressSnapshot>={};
+ try{for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(!key?.startsWith(LESSON_PROGRESS_PREFIX))continue;const id=key.slice(LESSON_PROGRESS_PREFIX.length);if(!id||id.includes('\\\\'))continue;const raw=localStorage.getItem(key);if(!raw)continue;const parsed=JSON.parse(raw);if(parsed&&Array.isArray(parsed.completed)&&parsed.answers&&parsed.checked)snapshots[id]=parsed as LessonProgressSnapshot;}}catch{}
+ return snapshots;
+}
+function mergeLessonProgress(local:Record<string,LessonProgressSnapshot>,cloud:Record<string,LessonProgressSnapshot>):Record<string,LessonProgressSnapshot>{
+ const merged:Record<string,LessonProgressSnapshot>={};
+ for(const id of new Set([...Object.keys(local),...Object.keys(cloud)])){
+  const a=cloud[id],b=local[id];if(!a){merged[id]=b;continue;}if(!b){merged[id]=a;continue;}
+  const aTime=Date.parse(a.updatedAt||'')||0,bTime=Date.parse(b.updatedAt||'')||0;
+  const latest=bTime>=aTime?b:a,answers:LessonProgressSnapshot['answers']={},checked:LessonProgressSnapshot['checked']={};
+  for(const qid of new Set([...Object.keys(a.answers||{}),...Object.keys(b.answers||{})])){
+   const ac=!!a.checked?.[qid],bc=!!b.checked?.[qid];const source=ac&&!bc?a:bc&&!ac?b:latest;
+   if(source.answers?.[qid]!==undefined)answers[qid]=source.answers[qid];
+   if(ac||bc)checked[qid]=true;
+  }
+  merged[id]={...latest,completed:[...new Set([...(a.completed||[]),...(b.completed||[])])],answers,checked,finished:!!(a.finished||b.finished),updatedAt:new Date(Math.max(aTime,bTime)||Date.now()).toISOString()};
+ }
+ return merged;
+}
+function restoreLessonProgress(progress:LocalProgress){
+ const snapshots=progress.lessonProgress;if(!snapshots||typeof snapshots!=='object')return;
+ try{for(const [id,snapshot] of Object.entries(snapshots as Record<string,LessonProgressSnapshot>)){if(!id||id.includes('\\\\'))continue;localStorage.setItem(LESSON_PROGRESS_PREFIX+id,JSON.stringify(snapshot));}}catch{}
+}
 function mergeProgress(local:LocalProgress,cloud:LocalProgress):LocalProgress {
   const merged:LocalProgress={...cloud,...local};
   merged.done=[...new Set([...(cloud.done||[]),...(local.done||[])])];
@@ -44,6 +71,7 @@ function mergeProgress(local:LocalProgress,cloud:LocalProgress):LocalProgress {
     readLocalLessonReviews(),
     Array.isArray(cloud.lessonReviewQueue)?cloud.lessonReviewQueue as LessonReviewRecord[]:[]
   );
+  merged.lessonProgress=mergeLessonProgress(readLocalLessonProgress(),(cloud.lessonProgress&&typeof cloud.lessonProgress==='object'?cloud.lessonProgress:{}) as Record<string,LessonProgressSnapshot>);
   return merged;
 }
 export default function AccountPanel({localName,onNameChange,xp,level,attempts,localProgress,onRestore}:Props){
@@ -61,15 +89,15 @@ export default function AccountPanel({localName,onNameChange,xp,level,attempts,l
  const googleLogin=async()=>{setBusy(true);setMessage('Connecting to Google…');setIsError(false);try{const result=await authClient.signIn.social({provider:'google',callbackURL:window.location.origin});if(result?.error){setMessage('Google OAuth error: '+(result.error.message||'Sign-in failed'));setIsError(true)}else if(result?.data?.url){window.location.assign(result.data.url)}}catch(e){setMessage(e instanceof Error?e.message:'Google sign-in failed');setIsError(true)}finally{setBusy(false)}};
  const logout=async()=>{setBusy(true);try{await authClient.signOut();setMessage('Signed out.');setSyncStatus('idle')}catch{setMessage('Sign-out failed.');setIsError(true)}finally{setBusy(false)}};
  const cloudGet=async()=>{const res=await fetch('/api/progress',{credentials:'include'});if(!res.ok)throw new Error(res.status===401?'Please sign in again.':'Cloud progress request failed.');return await res.json()};
- useEffect(()=>{if(!user?.id)return;let cancelled=false;(async()=>{try{const data=await cloudGet();if(!cancelled&&data.synced&&data.progress?.progress){restoreLessonReviews(data.progress.progress);onRestore(data.progress.progress);setSyncStatus('synced');setMessage('Account progress loaded from cloud.');setIsError(false)}}catch(e){if(!cancelled){setSyncStatus('error');setMessage(e instanceof Error?e.message:'Cloud restore failed');setIsError(true)}}})();return()=>{cancelled=true}},[user?.id]);
+ useEffect(()=>{if(!user?.id)return;let cancelled=false;(async()=>{try{const data=await cloudGet();if(!cancelled&&data.synced&&data.progress?.progress){restoreLessonReviews(data.progress.progress);restoreLessonProgress(data.progress.progress);onRestore(data.progress.progress);setSyncStatus('synced');setMessage('Account progress loaded from cloud.');setIsError(false)}}catch(e){if(!cancelled){setSyncStatus('error');setMessage(e instanceof Error?e.message:'Cloud restore failed');setIsError(true)}}})();return()=>{cancelled=true}},[user?.id]);
  const sync=async()=>{setBusy(true);setSyncStatus('pending');setMessage('');try{
   const current=await cloudGet();const combined=mergeProgress(localProgress,current.synced&&current.progress?.progress?current.progress.progress:{});
   const payload={schemaVersion:1,snapshotId:crypto.randomUUID?.()||('pq-'+Date.now()+'-'+Math.random().toString(36).slice(2)),updatedAt:new Date().toISOString(),progress:combined};
   const res=await fetch('/api/progress/sync',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
   const body=await res.json();if(!res.ok)throw new Error(body.error||'Sync failed');
-  restoreLessonReviews(combined);onRestore(combined);setSyncStatus('synced');setMessage('Progress and spaced reviews synced to your account.');setIsError(false);
+  restoreLessonReviews(combined);restoreLessonProgress(combined);onRestore(combined);setSyncStatus('synced');setMessage('Lesson progress and spaced reviews synced to your account.');setIsError(false);
  }catch(e){setSyncStatus('error');setMessage(e instanceof Error?e.message:'Sync failed.');setIsError(true)}finally{setBusy(false)}};
- const restore=async()=>{setBusy(true);setMessage('');try{const data=await cloudGet();if(!data.synced||!data.progress?.progress){setMessage('No cloud snapshot exists yet. Use Sync Progress to create one.');return;}const combined=data.progress.progress;restoreLessonReviews(combined);onRestore(combined);setMessage('Cloud progress and spaced reviews restored to this account/device.');setSyncStatus('synced');setIsError(false);}catch(e){setMessage(e instanceof Error?e.message:'Restore failed.');setSyncStatus('error');setIsError(true)}finally{setBusy(false)}};
+ const restore=async()=>{setBusy(true);setMessage('');try{const data=await cloudGet();if(!data.synced||!data.progress?.progress){setMessage('No cloud snapshot exists yet. Use Sync Progress to create one.');return;}const combined=data.progress.progress;restoreLessonReviews(combined);onRestore(combined);setMessage('Cloud lesson progress and spaced reviews restored to this account/device.');setSyncStatus('synced');setIsError(false);}catch(e){setMessage(e instanceof Error?e.message:'Restore failed.');setSyncStatus('error');setIsError(true)}finally{setBusy(false)}};
  return <><div className="account-grid"><section className="account-card"><div className="eyebrow"><ShieldCheck size={14}/> SECURE ACCOUNT</div>
   {user?<><div className="account-user"><div className="avatar">{(user.name||user.email||'U').slice(0,1).toUpperCase()}</div><div><b>{user.name||'PLASTQUEST member'}</b><small>{user.email}</small></div></div><p>Your authenticated session is active. Cloud progress is scoped to your account.</p><button className="account-primary" onClick={logout} disabled={busy}><LogOut size={14} style={{verticalAlign:'-2px',marginRight:7}}/>{busy?'Please wait…':'Sign out'}</button></>
   :<><div className="account-tabs"><button className={mode==='signin'?'active':''} onClick={()=>{setMode('signin');setMessage('')}}>Sign in</button><button className={mode==='signup'?'active':''} onClick={()=>{setMode('signup');setMessage('')}}>Create account</button></div><form className="account-form" onSubmit={submit}>{mode==='signup'&&<input value={name} onChange={e=>{setName(e.target.value);onNameChange(e.target.value)}} placeholder="Display name" autoComplete="name"/>}<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="Email address" autoComplete="email"/><input type="password" required minLength={8} value={password} onChange={e=>setPassword(e.target.value)} placeholder="Password (min. 8 characters)" autoComplete={mode==='signup'?'new-password':'current-password'}/><button className="account-primary" disabled={busy}>{busy?'Please wait…':mode==='signup'?'Create account':'Sign in'}</button></form><div className="auth-actions" style={{display:"flex",flexDirection:"column",gap:12,width:"100%",marginTop:12}}><button type="button" className="account-primary google-signin" onClick={googleLogin} disabled={busy} style={{width:"100%",margin:0}}>Continue with Google</button><button type="button" className="secondary-action" onClick={verifySession} disabled={busy} style={{width:"100%",margin:0}}>Verify sign-in status</button></div><p className="account-auth-status"><b>Session status:</b> {sessionQuery.data?"Signed in. Your session is active.":"Not signed in. Use Google or email, then verify your session here."}</p></>}

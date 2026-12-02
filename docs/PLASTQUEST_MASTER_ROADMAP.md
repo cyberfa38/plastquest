@@ -9,8 +9,8 @@
 - **Breadth before exam-only optimisation:** Oral Exam remains important, but cannot dominate the product.
 - **Teach, then test:** curriculum lessons must exist before expecting users to perform in AI mock exams.
 - **Source-grounded:** use the five-source library and source hierarchy below. Distinguish direct source content, synthesis, and AI-generated practice. Never fabricate chapter/page references.
-- **Depth by level:** Beginner → Core Resident → Advanced Resident/Fellow → Specialist/Board Track. Same topic can offer progressively deeper layers.
-- **No learning gates by learner level:** all questions remain accessible to every learner. Level preview changes explanatory depth where adapted content exists; difficulty is a descriptive tag, not a filter. Learners should be allowed to attempt harder questions and learn from mistakes.
+- **One standard learner path:** do not expose Beginner/Core/Advanced/Board content-level selectors. Keep lessons coherent and complete for all learners; difficulty tags are descriptive only.
+- **No learner-level UI or filtering:** all questions remain accessible to every learner. Difficulty is a descriptive tag, not a filter. Learners should be allowed to attempt harder questions and learn from mistakes.
 - **Progress means learning evidence:** reading, recall, application, explanation, clinical decisions, oral performance, and spaced retention are separate signals.
 - **XP rewards meaningful actions:** prevent XP farming; reward completion, accuracy, improvement, streak consistency, and mastery.
 - **Build incrementally:** small commits, build checks, and verification. Never claim a feature is live without checking.
@@ -75,7 +75,7 @@ Every curriculum topic should eventually provide:
 ### A. Curriculum / Knowledge Hub (highest priority)
 - Comprehensive, searchable master curriculum.
 - Curriculum organised by Essentials' seven parts plus cross-cutting Trauma & Emergency.
-- Filters: level, anatomy, procedure, condition, exam relevance, duration, source status.
+- Filters: anatomy, procedure, condition, exam relevance, duration, source status. Do not add a learner content-level filter.
 - Topic pages with consistent lesson template and learning objectives.
 - Topic coverage and source-mapping dashboard.
 - Bookmark, notes, highlights, personal learning path.
@@ -84,7 +84,7 @@ Every curriculum topic should eventually provide:
 ### B. Study Room / Lesson Engine (highest priority)
 Study Room becomes the active learning workspace—not an empty page.
 - Read/learn mode with progressive sections and beautiful visual hierarchy.
-- Beginner / Core / Advanced / Board-level toggles.
+- One standard lesson path for every learner; use clear explanations, clinical examples and feedback rather than learner-level toggles.
 - “Explain simply”, “Deep dive”, “Compare options”, “Clinical pearl”, “Pitfalls”, “Exam focus” tools.
 - AI tutor chat grounded in the selected topic and source excerpts; show when the answer is synthesis or external.
 - Ask a question at any point; tutor should preserve the current topic context.
@@ -212,7 +212,7 @@ Do not let users farm XP by repeatedly clicking “complete” or replaying easy
    - Reconstructive principles / complex wounds
    - Flaps and flap selection
 3. Each pilot includes core lesson, anatomy/principles, algorithms, pitfalls, recap, active recall, case, source metadata.
-4. Implement level-aware content depth as an optional presentation layer; never filter or hide knowledge-check questions based on learner level.
+4. Keep one standard content presentation; difficulty labels remain descriptive and never filter or hide knowledge-check questions.
 5. AI tutor contextual Q&A with source-grounding/provenance.
 6. Add lesson notes, bookmarks, progress and review scheduling.
 **Gate:** a learner can study a topic end-to-end without leaving the app; content quality validated before scaling.
@@ -515,7 +515,7 @@ At the start of any new PLASTQUEST session:
 - Question difficulty (`foundational`, `core`, `advanced`, `board`) is descriptive metadata only; it does not restrict the bank.
 - Level Preview must stay on the learner's current lesson section and show the selected depth. It must not unexpectedly jump to Knowledge Check.
 - When a learner answers incorrectly, show the correct answer, explanation, and a clear learning prompt to revisit the relevant concept. Mistakes are part of the learning loop.
-- Dashboard learner level remains the global default and synchronizes with the lesson preview.
+- SUPERSEDED by the 2026-12-02 decision below: no Dashboard learner-level setting and no lesson Level Preview UI.
 
 
 ## 2026-12-02 — Remove learner Level Preview UI

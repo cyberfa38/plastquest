@@ -590,3 +590,19 @@
 .learning-tip{margin-top:10px;padding:10px;border-left:3px solid #e2ad5a;background:#1c1b19;border-radius:6px}
 .learning-tip b{color:#e9bd75;font-size:12px}
 .learning-tip p{margin:5px 0 0;color:#d4d9e2;font-size:12px;line-height:1.55}
+
+
+/* Interactive lesson level selector */
+.lesson-level-preview{margin:16px 0 4px;padding:13px 15px;border:1px solid #34445a;border-radius:14px;background:#131e2b;color:#dce6f2}
+.lesson-level-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.lesson-level-heading b{font-size:10px;letter-spacing:.1em;color:#b7aaff}
+.lesson-level-heading span{font-size:11px;color:#9aaabd}
+.lesson-level-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.lesson-level-options button{min-height:40px;padding:8px 7px;border:1px solid #3b4a5e;border-radius:9px;background:#1b2938;color:#bdcadd;font-size:11px;font-weight:750;line-height:1.25;cursor:pointer}
+.lesson-level-options button.active{border-color:#9384f4;background:#302b50;color:#f2efff;box-shadow:inset 0 0 0 1px #7467d2}
+.lesson-level-preview>p,.lesson-level-focus p{margin:10px 0 0;color:#c2cddd;font-size:12px;line-height:1.55}
+.lesson-level-focus{margin:12px 0 16px;padding:12px 14px;border-left:3px solid #8e80ed;border-radius:8px;background:#182333;color:#dce6f2}
+.lesson-level-focus>b{font-size:12px;color:#c6bcff}
+.lesson-level-focus p{margin:5px 0}
+.lesson-level-focus small{font-size:10px;color:#94a5ba}
+@media(max-width:650px){.lesson-level-options{grid-template-columns:repeat(2,minmax(0,1fr))}.lesson-level-heading{align-items:flex-start;flex-direction:column;gap:4px}.lesson-level-options button{min-height:44px;font-size:12px}}

@@ -693,3 +693,16 @@ At the start of any new PLASTQUEST session:
 - Source status remains inspected and questions content-inspected; AI-assisted QA is not independent specialist approval. No XP/mastery unlock or unsupported UEMS competency code.
 - Lesson contains teaching and Knowledge Check only. No separate oral challenge, learner-level selector/filter, or facial fracture content.
 - GitHub Actions build verification pending.
+
+
+## 2026-12-02 — Focused Melanoma Study Room pilot
+- Added a dedicated Melanoma learning path alongside the existing combined Skin cancer and melanoma overview; this focused module deepens melanoma-specific assessment, staging, nodal management and reconstruction rather than replacing the overview.
+- Inspected Essentials of Plastic Surgery, 3rd ed., Chapter 20 (pp. 255–275), Essentials Q&A Companion, 2nd ed., Chapter 20 (pp. 181–197), and UEMS 2024 skin-related neoplasia requirements (pp. 127, 130–131).
+- Added 11 teaching sections covering biology, subtypes, assessment, biopsy, Breslow thickness, staging, wide excision, SLNB, regional nodes, advanced systemic therapy and reconstruction/follow-up.
+- Added 20 original Knowledge Check questions with five options, valid and distributed answer indexes, and explanations.
+- Registered exact visible topic label `Melanoma` in the pilot catalog and added source/UEMS crosswalk mapping.
+- Added question-by-question review at `docs/content-reviews/MELANOMA_MCQ_REVIEW.md`.
+- Current AJCC and national/local melanoma guidelines take precedence; excision margins, SLNB thresholds, imaging and nodal management are individualised. Contemporary immunotherapy/targeted therapy is taught without treating older systemic regimens as current standards.
+- Source status remains inspected and questions content-inspected; AI-assisted QA is not independent specialist approval. No XP/mastery unlock.
+- Teaching plus Knowledge Check only. No separate oral challenge, learner-level selector/filter, or facial fracture content.
+- GitHub Actions validation pending.

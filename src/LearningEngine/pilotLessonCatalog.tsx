@@ -22,6 +22,7 @@ import SkinGraftingPilot from './SkinGraftingPilot';
 import SkinCancerMelanomaPilot from './SkinCancerMelanomaPilot';
 import BurnsPilot from './BurnsPilot';
 import VascularAnomaliesPilot from './VascularAnomaliesPilot';
+import CongenitalMelanocyticNeviPilot from './CongenitalMelanocyticNeviPilot';
 
 type PilotProps = { onComplete: () => void };
 type PilotComponent = ComponentType<PilotProps>;
@@ -49,6 +50,7 @@ const pilotLessonCatalog: Record<string, PilotComponent> = {
   'Skin cancer and melanoma': SkinCancerMelanomaPilot,
   'Burns': BurnsPilot,
   'Vascular anomalies': VascularAnomaliesPilot,
+  'Congenital melanocytic nevi': CongenitalMelanocyticNeviPilot,
   'Basic hand examination': HandExaminationPilot,
   'Flexor tendon injuries': FlexorTendonPilot,
   'Extensor tendon injuries': ExtensorTendonPilot,

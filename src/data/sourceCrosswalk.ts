@@ -155,24 +155,25 @@ if (scarManagementNode) {
 // Pilot metadata: the uploaded Janis Essentials of Plastic Surgery, 3rd ed. (2022),
 // has been directly inspected and chapter/page mapping is verified for this pilot.
 // UEMS competency mapping remains pending.
+// Reconstructive ladder: directly inspected Janis Chapters 2 and 4 and Q&A Chapter 2.
 const reconstructivePilot = curriculumRegistry.find(n => n.domain === 'Foundations' && n.topic === 'Reconstructive ladder');
 if (reconstructivePilot) {
   reconstructivePilot.sourceStatus = 'reviewed';
   reconstructivePilot.objectives = [
-    'Define a defect and reconstructive goals before selecting a procedure',
-    'Compare ladder and elevator concepts without treating them as rigid algorithms',
-    'Justify a defect-, function-, patient- and donor-site-based reconstructive choice',
-    'Present and defend a reconstruction plan',
+    'Analyse the defect after debridement and define the required tissue components',
+    'Explain the traditional and modified reconstructive ladder',
+    'Distinguish the ladder, elevator, triangle and matrix',
+    'Select reconstruction using patient, local, flap and donor-site factors',
+    'Defend a patient-centred reconstructive plan',
   ];
-  reconstructivePilot.prerequisites = ['Wound healing fundamentals', 'Basic graft and flap concepts'];
+  reconstructivePilot.prerequisites = ['Wound healing', 'Complex wound management', 'Basics of flaps'];
   reconstructivePilot.sources = [
-    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 2: General Management of Complex Wounds; Chapter 4: Basics of Flaps', pages: 'Chapter 2: pp. 12–20 (reconstructive planning/ladder content around pp. 16–18); Chapter 4: pp. 32–55 (flap choice/defect analysis around pp. 47–49)', verified: true, note: 'Directly checked against the user-uploaded Markdown copy. This pilot uses the reconstructive planning and flap-selection portions; page mapping is specific to this edition.' },
-    { sourceId: 'external-review', title: 'ASPS Plastic Surgery Essentials for Students, 10th edition (2025)', chapter: 'Chapters 4–7: Techniques and Principles; Wounds; Grafts and Flaps; Microsurgery', url: 'https://www.uoftplasticsurgery.ca/wp-content/uploads/ASPS-Plastic-Surgery-Essentials-for-Students.pdf', verified: true, note: 'Supplementary comparison source; not the primary source for this pilot.' },
-    { sourceId: 'external-review', title: 'Reconstructive Paradigms: A Problem-Solving Approach in Complex Tissue Defects (2024)', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10971357/', verified: true, note: 'Review of reconstructive decision frameworks.' },
-    { sourceId: 'external-review', title: 'The Hierarchy of Needs: A Problem-based Framework for Extremity Reconstruction (2024)', url: 'https://doi.org/10.1097/GOX.0000000000006037', verified: true, note: 'Problem-based defect reconstruction framework.' },
-    { sourceId: 'external-review', title: 'The Reconstructive Toolbox (2023)', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10411193/', verified: true, note: 'Discussion of reconstructive paradigms and options.' },
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 2: General Management of Complex Wounds', pages: 'pp. 16–18', verified: true, note: 'Directly inspected for the traditional and modified ladder, reconstructive triangle, elevator, matrix and dermal matrices.' },
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 4: Basics of Flaps', pages: 'pp. 47–49', verified: true, note: 'Directly inspected for defect analysis, patient/local/flap factors and the updated reconstructive options.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 2: General Management of Complex Wounds', pages: 'p. 17', verified: true, note: 'Directly inspected for assessment of the original ladder limitation and the reconstructive elevator.' },
   ];
-  reconstructivePilot.contentChecklist = { ...emptyChecklist, coreKnowledge: true, principlesAndOptions: true, case: true, recall: true, oralPresentation: true, examinerDefence: true };
+  reconstructivePilot.uemsCompetencies = [];
+  reconstructivePilot.contentChecklist = { ...emptyChecklist, coreKnowledge: true, principlesAndOptions: true, assessmentAndClassification: true, case: true, recall: true, oralPresentation: true, examinerDefence: true };
 }
 
 // Peripheral nerve pilot: source content directly inspected in Janis Chapter 94.

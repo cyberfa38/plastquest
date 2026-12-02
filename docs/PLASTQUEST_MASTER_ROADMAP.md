@@ -581,3 +581,14 @@ At the start of any new PLASTQUEST session:
 - Removed the `oralChallenge` field from both newly added lessons.
 - Future lessons must follow the established structure: teaching content and Knowledge Check. Do not add a standalone oral challenge, oral exam, viva prompt, or extra section unless the user explicitly requests it.
 - Do not infer new lesson components from the EBOPRAS preparation goal. Keep the agreed Knowledge Check structure unchanged.
+
+
+## 2026-12-02 — Skin Anatomy lesson pilot
+- Added the first Skin & Soft Tissue lesson using the exact Study Room topic label `Skin anatomy`; the curriculum label, pilot catalog key and source-crosswalk topic are aligned.
+- Teaching content covers skin organisation and embryology, epidermal strata and cells, papillary/reticular dermis, collagen/elastin/ground substance, appendages and hypodermis, sensory receptors, cutaneous vascular plexuses, ageing and selected inherited connective-tissue disorders.
+- Added 18 original single-best-answer Knowledge Check MCQs with five options each, unique IDs, source-topic tags and explanations. Questions are original and concept-aligned; no Q&A Companion stems/options are copied.
+- Sources inspected: Essentials of Plastic Surgery, 3rd ed., Chapter 16, pp. 215–222; Q&A Companion, 2nd ed., Chapter 16, pp. 151–157; UEMS 2024 Skin and Soft Tissue Surgery — Basic Sciences and Skin Assessment, p. 127.
+- UEMS regional vascular, neuronal and lymphatic anatomy requirements are acknowledged, but detailed regional maps remain for the relevant head/neck, trunk, limb and flap anatomy topics; no unsupported regional detail or competency code has been invented.
+- Lesson status remains `inspected`, not clinically reviewed or approved. XP/mastery eligibility remains locked until the established review gate is met.
+- Lesson structure remains teaching content + Knowledge Check only. No separate oral challenge, viva or extra lesson block.
+- Build verification pending.

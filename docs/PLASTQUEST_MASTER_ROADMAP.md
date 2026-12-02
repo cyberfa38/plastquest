@@ -646,3 +646,14 @@ At the start of any new PLASTQUEST session:
 - Preserved the source-supported 1–2 week immobilisation point specifically for radial forearm flap donor-site grafts; do not generalise it to all grafts.
 - All 18 questions retain five options and valid answer keys. Source status remains `inspected`; question status remains `content-inspected`. This is AI-assisted review, not independent specialist clinical approval. No XP/mastery unlock or UEMS competency code assignment.
 - No separate oral challenge, learner-level UI/filter, or facial fracture content added. Build verification pending.
+
+
+## 2026-12-02 — Skin Cancer and Melanoma Study Room pilot
+- Added the next Part II — Skin & Soft Tissue topic, `Skin cancer and melanoma`, after Skin grafting in the Essentials-first navigation sequence.
+- Inspected Essentials of Plastic Surgery, 3rd ed., Chapter 20 (pp. 255–275), Q&A Companion, 2nd ed., Chapter 20 (pp. 181–197), and UEMS 2024 Skin and Soft Tissue / Skin-related Neoplasia requirements (pp. 127, 130–131).
+- Added nine teaching sections covering risk assessment, clinical examination/ABCDE and dermoscopy, BCC, cSCC, premalignant lesions and biopsy, melanoma pathology/staging, excision and SLNB, advanced disease, reconstruction and follow-up.
+- Added 20 original single-best-answer Knowledge Check items with five options, unique IDs, source/topic tags and explanations.
+- Registered the exact visible curriculum topic label `Skin cancer and melanoma` in Study Room and added the Chapter 20/UEMS source crosswalk.
+- Added question-by-question QA in `docs/content-reviews/SKIN_CANCER_MELANOMA_MCQ_REVIEW.md`.
+- Contemporary-practice caveat: current AJCC staging, SLNB thresholds, systemic therapy and follow-up are not to be frozen to older textbook-era pathways; use current national/local guidelines and MDT decisions.
+- Source status remains `inspected`, not clinically reviewed or approved. No XP/mastery unlock or unsupported UEMS competency claim. No separate oral challenge, learner-level selector/filter, or facial fracture content added. Build verification pending.

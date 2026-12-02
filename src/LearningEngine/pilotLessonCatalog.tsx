@@ -10,6 +10,7 @@ import VcaTransplantImmunologyPilot from './VcaTransplantImmunologyPilot';
 import MicrosurgeryPilot from './MicrosurgeryPilot';
 import BiomaterialsPilot from './BiomaterialsPilot';
 import NegativePressureWoundTherapyPilot from './NegativePressureWoundTherapyPilot';
+import LasersPilot from './LasersPilot';
 
 type PilotProps = { onComplete: () => void };
 type PilotComponent = ComponentType<PilotProps>;
@@ -25,6 +26,7 @@ const pilotLessonCatalog: Record<string, PilotComponent> = {
   'Microsurgery': MicrosurgeryPilot,
   'Biomaterials': BiomaterialsPilot,
   'Negative Pressure Wound Therapy': NegativePressureWoundTherapyPilot,
+  'Lasers': LasersPilot,
   'Basic hand examination': HandExaminationPilot,
   'Flexor tendon injuries': FlexorTendonPilot,
   'Extensor tendon injuries': ExtensorTendonPilot,

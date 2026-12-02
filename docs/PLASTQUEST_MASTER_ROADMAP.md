@@ -614,3 +614,15 @@ At the start of any new PLASTQUEST session:
 - Source mapping is present for Essentials Chapter 17, pp. 225–237 and Q&A Companion Chapter 17, pp. 158–167. Source status remains `inspected`, not clinically reviewed or approved; no unverified UEMS code has been assigned.
 - Facial soft-tissue debridement is included as a wound-care principle; no facial fracture content has been added.
 - Build verification pending.
+
+
+## 2026-12-02 — Scar Management Study Room pilot activated
+- Activated the existing Scar Management lesson scaffold in Study Room using the exact visible topic key `Scar management`.
+- Added the dedicated `ScarManagementPilot` renderer and registered it in the pilot lesson catalog.
+- Standardised all 15 Knowledge Check questions to five options each; retained original correct-answer indices and added a fifth distractor to each item.
+- Removed the separate learner-facing oral challenge. The lesson remains teaching content plus Knowledge Check only.
+- Cleaned learner-facing source narration and improved incomplete question/explanation wording.
+- Source mapping: Essentials of Plastic Surgery, 3rd ed., Chapter 18, pp. 238–245; Q&A Companion, 2nd ed., Chapter 18, pp. 168–174. The Q&A page range was corrected after direct inspection.
+- Content includes scar biology, hypertrophic scar versus keloid, VSS/POSAS, prevention, silicone and pressure, intralesional options, lasers, fat grafting, scar massage, photoprotection and multimodal keloid treatment.
+- Source status remains `inspected`; this is not clinical approval. UEMS competency codes remain unassigned pending verification.
+- No learner-level selector or facial fracture content was added. Build verification pending.

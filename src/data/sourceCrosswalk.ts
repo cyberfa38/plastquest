@@ -183,7 +183,7 @@ if (flexorPilot) {
 }
 
 // Hand Examination pilot: primary source content directly inspected in uploaded Janis 3rd ed.
-const handPilot = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Hand anatomy and examination');
+const handPilot = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Basic hand examination');
 if (handPilot) {
   handPilot.sourceStatus = 'reviewed';
   handPilot.objectives = [

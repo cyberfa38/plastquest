@@ -680,3 +680,16 @@ At the start of any new PLASTQUEST session:
 - Current ISSVA terminology and local specialist pathways take precedence; medication safety, PHACE assessment, imaging, coagulopathy and interventions require current protocols and MDT decisions.
 - Source status remains inspected and questions content-inspected; AI-assisted QA is not independent specialist approval. No XP/mastery unlock.
 - Teaching plus Knowledge Check only. No separate oral challenge, learner-level selector/filter, or facial fracture content.
+
+
+## 2026-12-02 — Congenital Melanocytic Nevi Study Room pilot
+- Added Congenital melanocytic nevi as the next Skin & Soft Tissue topic after Vascular anomalies.
+- Inspected Essentials of Plastic Surgery, 3rd ed., Chapter 23 (pp. 301–306), Essentials Q&A Companion, 2nd ed., Chapter 23 (pp. 217–220), and UEMS 2024 Skin and Soft Tissue Surgery requirements (pp. 127, 130–131).
+- Added 12 teaching sections covering classification, histology and natural history, clinical assessment, melanoma risk, neurocutaneous melanosis, red flags and biopsy, surveillance, treatment indications, surgical reconstruction, superficial treatment limitations, differential diagnosis and long-term multidisciplinary care.
+- Added 20 original Knowledge Check questions with five options, valid answer indexes, unique IDs and explanations; answer positions are distributed.
+- Registered the exact visible topic label `Congenital melanocytic nevi` in the Study Room pilot catalog and added the Essentials/Q&A/UEMS source crosswalk.
+- Added item-by-item QA at `docs/content-reviews/CONGENITAL_MELANOCYTIC_NEVI_MCQ_REVIEW.md`.
+- Risk estimates, MRI timing, surveillance and prophylactic excision are framed as individualised decisions; no single lifetime-risk figure or universal excision rule is taught.
+- Source status remains inspected and questions content-inspected; AI-assisted QA is not independent specialist approval. No XP/mastery unlock or unsupported UEMS competency code.
+- Lesson contains teaching and Knowledge Check only. No separate oral challenge, learner-level selector/filter, or facial fracture content.
+- GitHub Actions build verification pending.

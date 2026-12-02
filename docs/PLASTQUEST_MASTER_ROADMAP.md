@@ -556,3 +556,12 @@ At the start of any new PLASTQUEST session:
 - Expanded the knowledge check from 12 to 18 original MCQs; all 18 have unique IDs, five options and valid answer indexes.
 - Oral challenge retained. Source status remains **inspected**, not clinically reviewed or approved. UEMS competency codes remain unassigned rather than guessed.
 - GitHub Actions build and worker checks: successful (run 46893364489).
+
+
+## 2026-12-02 — Photography lesson pilot added
+- Added a source-inspected Chapter 14 Photography lesson with 10 teaching sections covering clinical purpose, standardised setup, camera terminology, resolution and formats, patient positioning, procedure-specific views, operating-room photography, consent, data security, metadata and 3D imaging.
+- Added 16 original MCQs and an EBOPRAS oral challenge. All question IDs are unique; each question has five options and a valid answer index.
+- Registered the lesson in the Study Room pilot catalog using the exact visible topic label Photography and added its source-crosswalk mapping.
+- Consent teaching distinguishes treatment documentation from non-treatment use. HIPAA is explicitly identified as a US framework; learners are directed to follow applicable local law and institutional policy.
+- Facial fracture content was not introduced. Source status remains inspected, not clinically reviewed or approved. UEMS competency codes remain unassigned rather than guessed.
+- Build verification pending.

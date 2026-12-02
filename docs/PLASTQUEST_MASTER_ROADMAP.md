@@ -626,3 +626,13 @@ At the start of any new PLASTQUEST session:
 - Content includes scar biology, hypertrophic scar versus keloid, VSS/POSAS, prevention, silicone and pressure, intralesional options, lasers, fat grafting, scar massage, photoprotection and multimodal keloid treatment.
 - Source status remains `inspected`; this is not clinical approval. UEMS competency codes remain unassigned pending verification.
 - No learner-level selector or facial fracture content was added. Build verification pending.
+
+
+## 2026-12-02 — Skin Grafting Study Room pilot activated
+- Added a dedicated Skin Grafting lesson scaffold and Study Room renderer, registered under the exact visible topic key `Skin grafting`.
+- Eight teaching sections cover graft classification, indications and recipient-bed requirements, STSG versus FTSG, contraction and donor-site selection, graft take, harvest/meshing/fixation, FTSG application and donor-site care, and graft failure.
+- Added 18 original Knowledge Check questions with five options each; correct-answer indices retained and validated.
+- Lesson structure remains teaching content plus Knowledge Check only; no separate oral challenge or learner-level filtering.
+- Source mapping: Essentials of Plastic Surgery, 3rd ed., Chapter 19, pp. 246–253; Q&A Companion, 2nd ed., Chapter 19, pp. 175–179.
+- Source status remains `inspected`, not clinically reviewed or approved. UEMS competency codes remain unassigned pending verification.
+- No facial fracture content added. Build verification pending.

@@ -417,13 +417,14 @@ if (anesthesiaNode) {
   anesthesiaNode.objectives = [
     'Assess perioperative risk and interpret ASA physical status',
     'Describe general anesthesia, airway management and emergence',
-    'Compare local infiltration, peripheral nerve blocks and neuraxial techniques',
-    'Calculate local anesthetic doses and recognise and manage LAST',
-    'Apply malignant-hyperthermia precautions and postoperative safety principles',
+    'Compare local infiltration, peripheral nerve blocks, Bier block and neuraxial techniques',
+    'Explain local anesthetic classes, additives, topical agents and sustained-release formulations',
+    'Calculate local anesthetic doses and recognise and manage LAST, including methemoglobinaemia',
+    'Apply epinephrine safety principles, malignant-hyperthermia precautions and postoperative monitoring',
   ];
   anesthesiaNode.prerequisites = ['Basic physiology', 'Pharmacology', 'Patient assessment'];
   anesthesiaNode.sources = [
-    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 12: Anesthesia', pages: 'pp. 143–158', verified: true, note: 'Chapter and page mapping verified; content inspected for preoperative assessment, ASA classification, general anesthesia, airway and induction agents, local anesthetic pharmacology and dosing, regional techniques, toxicity and complications.' },
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 12: Anesthesia', pages: 'pp. 143–158', verified: true, note: 'Chapter and page mapping verified; content inspected for preoperative assessment, ASA classification, general anesthesia, airway and induction agents, local anesthetic pharmacology, epinephrine, Bier block, neuraxial and topical techniques, liposomal bupivacaine, toxicity and complications.' },
     { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 12: Anesthesia', pages: 'pp. 105–117', verified: true, note: 'Chapter and page mapping verified; questions and explanations inspected for ASA status, induction agents, malignant hyperthermia, local anesthetic pharmacology, safe dose calculation and fasting.' },
   ];
   anesthesiaNode.uemsCompetencies = [];

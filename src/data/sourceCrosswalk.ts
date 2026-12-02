@@ -302,6 +302,26 @@ if (tissueExpansionNode) {
 }
 
 
+// Microsurgery: directly inspected Janis Chapter 8 and Q&A Companion Chapter 8.
+const microsurgeryNode = curriculumRegistry.find(n => n.domain === 'Foundations' && n.topic === 'Microsurgery');
+if (microsurgeryNode) {
+  microsurgeryNode.sourceStatus = 'reviewed';
+  microsurgeryNode.objectives = [
+    'Select patients for free tissue transfer and recognise relative contraindications',
+    'Describe microsurgical equipment, vessel handling and anastomotic tests',
+    'Choose end-to-end or end-to-side anastomosis and manage vessel size discrepancy',
+    'Monitor free flaps and recognise arterial or venous compromise',
+    'Explain urgent flap salvage, anticoagulation and tension-free nerve repair',
+  ];
+  microsurgeryNode.prerequisites = ['Basics of flaps', 'Perforator flaps', 'Reconstructive ladder'];
+  microsurgeryNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 8: Basics of Microsurgery', pages: 'pp. 88–104', verified: true, note: 'Chapter and page mapping verified; content inspected for indications, patient selection, equipment, vessel handling, anastomosis, vein grafts, size discrepancy, postoperative monitoring, flap failure, anticoagulation and microneural repair.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 8: Basics of Microsurgery', pages: 'pp. 69–78', verified: true, note: 'Chapter and page mapping verified; questions and explanations inspected for patient selection, equipment, technical considerations, anastomotic options, monitoring, flap failure, anticoagulation and nerve repair.' },
+  ];
+  microsurgeryNode.uemsCompetencies = [];
+  microsurgeryNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, case: true, recall: true, oralPresentation: true, examinerDefence: true, spacedReview: true };
+}
+
 // VCA and transplant immunology: directly inspected Janis Chapter 7 and Q&A Companion Chapter 7.
 const vcaNode = curriculumRegistry.find(n => n.domain === 'Foundations' && n.topic === 'Vascularized composite allografts and transplant immunology');
 if (vcaNode) {

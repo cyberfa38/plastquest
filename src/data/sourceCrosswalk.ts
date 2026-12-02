@@ -570,3 +570,31 @@ if (skinCancerNode) {
   ];
   skinCancerNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Burns: Chapter 21 and UEMS 2024 pages 41–44 directly inspected; source-inspected, not clinically approved.
+const burnsNode = curriculumRegistry.find(n => n.domain === 'Skin & Soft Tissue' && n.topic === 'Burns');
+if (burnsNode) {
+  burnsNode.sourceStatus = 'source-mapped';
+  burnsNode.objectives = [
+    'Assess burn mechanism, depth, extent and associated life-threatening injury',
+    'Apply an organised primary survey and recognise inhalation injury',
+    'Estimate TBSA and plan goal-directed fluid resuscitation',
+    'Recognise specialist transfer criteria and indications for escharotomy or fasciotomy',
+    'Explain early excision, wound coverage, reconstruction and rehabilitation principles',
+  ];
+  burnsNode.prerequisites = ['Skin anatomy', 'Wound healing', 'Skin grafting', 'ATLS principles'];
+  burnsNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 21: Burns', pages: 'pp. 276–289', verified: true, note: 'Chapter and page mapping verified; content inspected for burn depth, TBSA, inhalation injury, electrical and chemical burns, fluid resuscitation, escharotomy, excision, coverage and reconstruction.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 21: Burns', pages: 'pp. 201–207 and answer explanations', verified: true, note: 'Chapter mapping verified; question explanations inspected for the five Rs, burn depth, TBSA, resuscitation, nutrition, infection and critical care.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Burns: classification, primary management, transfer, resuscitation, critical care and early surgery', pages: 'pp. 41–44', verified: true, note: 'Directly inspected for initial management, adult/child assessment, transfer, inhalation/chemical/electrical injury, burn resuscitation, critical care, escharotomy/fasciotomy, early surgery, MDT and rehabilitation.' },
+  ];
+  burnsNode.uemsCompetencies = [
+    'Burn classification, primary management and transfer: history, severity assessment, limb vascular status and compartment syndrome recognition',
+    'Burns resuscitation and critical care: airway, burn shock, inhalation injury, wound management, nutrition and metabolic response',
+    'Burns early surgery: excision, debridement, temporary and definitive coverage',
+    'Technical skills: TBSA/depth assessment, dressings, escharotomy, fasciotomy and airway management',
+    'MDT coordination, paediatric fluid regimes, antibiotic stewardship and rehabilitation',
+  ];
+  burnsNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

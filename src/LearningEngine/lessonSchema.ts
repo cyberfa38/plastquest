@@ -385,3 +385,102 @@ export const woundClosureLessonScaffold: PlasticSurgeryLesson = {
   oralChallenge: 'A patient presents with a contaminated wound and local oedema. Assess the wound, prepare the wound bed, choose a closure strategy, justify your technique and discuss complications.',
   version: '0.1.0'
 };
+
+
+/** Source-inspected lesson scaffold; educational content is not a substitute for clinical review. */
+export const scarManagementLessonScaffold: PlasticSurgeryLesson = {
+  id: 'skin-soft-tissue-scar-management',
+  topic: 'Scar Management',
+  world: 'Skin & Soft Tissue',
+  summary: 'Assessment and treatment of normal, hypertrophic and keloid scars, with prevention strategies and multimodal treatment selection.',
+  objectives: [
+    'Differentiate hypertrophic scars from keloids clinically and histologically.',
+    'Assess scar quality using VSS and POSAS.',
+    'Select evidence-supported preventive and therapeutic options.',
+    'Explain keloid recurrence risk and the rationale for multimodal treatment.',
+    'Counsel patients about scar maturation, massage and photoprotection.'
+  ],
+  prerequisites: ['Wound healing', 'Wound closure', 'Skin anatomy'],
+  tags: ['scar', 'hypertrophic-scar', 'keloid', 'silicone', 'laser', 'skin'],
+  levels: ['beginner', 'core-resident', 'advanced', 'specialist-board'],
+  estimatedMinutes: 52,
+  uemsCompetencies: [],
+  sourceReviewStatus: 'inspected',
+  sources: [
+    { sourceId: 'essentials-2022-ch18', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 18: Scars and Scar Management', pageRange: 'pp. 238–245', mappingVerified: true, contentInspected: true },
+    { sourceId: 'essentials-qa-2023-ch18', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 18: Scars and Scar Management', pageRange: 'pp. 170–174', mappingVerified: true, contentInspected: true }
+  ],
+  sections: [
+    { id:'scar-spectrum', title:'Scar biology and the scar spectrum', kind:'text', estimatedMinutes:6,
+      content:'Scarring follows injury when adult skin repairs by fibrosis rather than complete regeneration. The chapter contrasts fetal wound healing, which is associated with minimal inflammation and a higher relative concentration of TGF-β3, with adult healing, in which TGF-β1 and TGF-β2 are higher and TGF-β3 is lower. These mechanisms help explain scar formation but do not provide a routine clinical treatment target.',
+      bullets:['Scar problems include thickening or thinning, stretch, pigment change, pain and pruritus.','Hypertrophic scars remain within the original wound boundary.','Keloids extend beyond the original wound and may continue growing for months or years.'],
+      checkpoint:{question:'A raised scar grows beyond the original incision and continues to enlarge. Which diagnosis is most likely?',expectedAnswer:'Keloid.',explanation:'Extension beyond the original wound border is the key clinical distinction.'}
+    },
+    { id:'hypertrophic-keloid', title:'Hypertrophic scar versus keloid', kind:'comparison', estimatedMinutes:7,
+      content:'The source describes hypertrophic scars as containing relatively well-organised collagen fibres and myofibroblasts. Keloids contain disorganised, thick collagen fibres and are described as lacking myofibroblasts. Hypertrophic scars are common in high-tension regions such as knees and ankles and after burn wounds; keloids are common on the sternum, earlobes and upper arms.',
+      table:{headers:['Feature','Hypertrophic scar','Keloid'],rows:[
+        ['Relation to wound','Within wound borders','Extends beyond wound borders'],
+        ['Collagen','Well-organised fibres','Disorganised, thick fibres'],
+        ['Myofibroblasts','Present','Absent in source description'],
+        ['Typical sites','Knees, ankles, high-tension areas, burns','Chest/sternum, earlobes, upper arms'],
+        ['Natural history','May mature and regress','May continue to grow over time']
+      ]},
+      checkpoint:{question:'What is the single most useful clinical feature to distinguish a keloid from a hypertrophic scar?',expectedAnswer:'Whether the scar extends beyond the original wound boundary.',explanation:'The source emphasises this as the key differentiating feature.'}
+    },
+    { id:'scar-assessment', title:'Structured scar assessment', kind:'comparison', estimatedMinutes:6,
+      content:'The Vancouver Scar Scale (VSS) is clinician-rated and assesses vascularity, pigmentation, pliability and height. POSAS combines observer assessment with the patient’s perspective. The patient component includes symptoms such as pain and itching as well as colour, stiffness, thickness, irregularity and overall opinion. The patient perspective is the important additional feature of POSAS.',
+      table:{headers:['Tool','What it assesses','Distinctive point'],rows:[
+        ['Vancouver Scar Scale','Vascularity, pigmentation, pliability, height','Clinician assessment'],
+        ['POSAS','Observer scar features plus patient-reported symptoms and opinion','Includes the patient’s perspective']
+      ]},
+      checkpoint:{question:'Why may POSAS be preferable when evaluating a symptomatic scar?',expectedAnswer:'It includes the patient’s own assessment, including pain, itching and overall opinion.',explanation:'VSS is clinician-focused; POSAS adds patient-reported assessment.'}
+    },
+    { id:'prevention', title:'Prevention and early scar optimisation', kind:'algorithm', estimatedMinutes:8,
+      content:'The source emphasises prevention at the time of wound closure: reduce closure tension and evert wound edges. After surgery, silicone can be started once the wound has epithelialised, approximately 1–2 weeks postoperatively, and continued for at least 3 months. Scar massage is described from around 2 weeks in Essentials and 2–3 weeks in the Q&A Companion; begin only after epithelialisation and when the wound is safe to massage. Protect immature scars from ultraviolet exposure. The source advises sunscreen from 2–3 weeks after surgery for 18 months. Pressure therapy is mainly used for burn scars and selected earlobe keloids, and requires near-continuous daily compliance.',
+      bullets:['Silicone: sheet or gel; start after epithelialisation, around 1–2 weeks; continue at least 3 months.','Massage: firm, regular massage several times daily after the wound has healed sufficiently; source timing is approximately 2–3 weeks.','Photoprotection: clothing/physical protection and sunscreen; UV exposure can cause hyperpigmentation in immature scars.','Pressure garments: selected burn scars and earlobe keloids; compliance is demanding.'],
+      checkpoint:{question:'A patient asks when to start silicone gel on a fresh surgical scar. What do you advise?',expectedAnswer:'After complete epithelialisation, usually around 1–2 weeks after surgery, and continue for at least 3 months.',explanation:'This timing and duration are stated in the Essentials chapter.'}
+    },
+    { id:'topical-injectable', title:'Topical and injectable treatment options', kind:'comparison', estimatedMinutes:8,
+      content:'The source reports evidence for silicone, sunscreen and pressure among topical or external measures. Evidence for onion extract is mixed or weak, and vitamin E has not shown convincing clinical benefit. Intralesional corticosteroids, 5-fluorouracil and bleomycin are described as effective options for hypertrophic scars and keloids. Treatment choice must consider scar type, site, skin characteristics, symptoms and adverse effects.',
+      table:{headers:['Treatment','Source-described role','Important adverse effect / limitation'],rows:[
+        ['Silicone','Prevention and improvement of hypertrophic scars','Use after epithelialisation; sustained application required'],
+        ['Pressure','Selected burn scars and earlobe keloids','Requires 24-hour compliance'],
+        ['Corticosteroid injection','Hypertrophic scars and keloids','Can cause depigmentation, particularly in darker skin'],
+        ['5-Fluorouracil','Inhibits fibroblast proliferation; used for hypertrophic scars/keloids','Pain and skin ulceration'],
+        ['Bleomycin','Intralesional option for hypertrophic scars/keloids','Excessive doses may cause skin and pulmonary fibrosis'],
+        ['Onion extract / vitamin E','Not reliable first-line evidence-based choices','Evidence mixed/weak for onion; no convincing benefit for vitamin E']
+      ]},
+      checkpoint:{question:'Which intralesional agents are described as effective options for hypertrophic scars and keloids?',expectedAnswer:'Corticosteroids, 5-fluorouracil and bleomycin.',explanation:'The chapter lists all three, with distinct adverse-effect profiles.'}
+    },
+    { id:'energy-fat', title:'Energy-based treatments and fat grafting', kind:'comparison', estimatedMinutes:7,
+      content:'Pulsed dye laser (PDL) is described as useful for established hypertrophic scars, particularly scars less than one year old. Evidence for using PDL early to prevent hypertrophic scarring is mixed. CO₂ and Er:YAG ablative lasers can thin thick hypertrophic scars and improve pliability through collagen remodelling. Intense pulsed light (IPL) can improve scar dyschromia. Fat grafting may improve depressed scar volume and pliability, including in irradiated tissue; the chapter also discusses neoangiogenesis.',
+      bullets:['PDL: established, relatively immature hypertrophic scars; prevention evidence in fresh scars is mixed.','CO₂ / Er:YAG: thinning and remodelling of thick scars.','IPL: dyschromia.','Fat grafting: volume restoration and potential improvement in pliability.'],
+      checkpoint:{question:'A red, raised hypertrophic scar is 8 months old. Which laser modality is highlighted for established hypertrophic scars?',expectedAnswer:'Pulsed dye laser.',explanation:'The source notes particular effectiveness in hypertrophic scars less than one year old.'}
+    },
+    { id:'keloid-surgery', title:'Keloid treatment and recurrence prevention', kind:'algorithm', estimatedMinutes:8,
+      content:'Keloids have a high recurrence risk after excision alone. The Essentials chapter reports recurrence of 50–80% after excision alone, 40–50% after excision with steroid injection, and 10–30% after excision with postoperative radiotherapy. The Q&A Companion emphasises multimodality treatment and realistic counselling. Its described postoperative radiation approach is commonly started within 3 days, often on postoperative day 2, in three fractions totalling 15–30 Gy. These are source-reported protocols and recurrence ranges, not a substitute for local radiation oncology protocols or individual risk assessment.',
+      bullets:['Avoid presenting excision alone as definitive treatment for a keloid.','Discuss combination strategies, including excision with steroid or postoperative radiotherapy.','Counsel clearly about recurrence, treatment burden, risks and realistic expectations.','Coordinate radiotherapy planning with the relevant specialist team.'],
+      checkpoint:{question:'Why should excision alone generally be avoided as the only treatment for a keloid?',expectedAnswer:'Because recurrence is high; the chapter reports 50–80% after excision alone.',explanation:'Combination treatment is associated with lower reported recurrence in the source.'}
+    }
+  ],
+  knowledgeCheck: [
+    {id:'sc-q1',type:'single-best-answer',sourceId:'essentials-2022-ch18',sourceTopic:'scar-diagnosis',difficulty:'foundational',reviewStatus:'content-inspected',prompt:'A raised scar extends beyond the margins of the original surgical incision. What is the most likely diagnosis?',options:['Mature normotrophic scar','Hypertrophic scar','Keloid','Atrophic scar'],correctIndex:2,answer:'Keloid.',explanation:'A keloid extends beyond the original wound boundary; a hypertrophic scar remains within it.'},
+    {id:'sc-q2',type:'single-best-answer',sourceId:'essentials-2022-ch18',sourceTopic:'histology',difficulty:'advanced',reviewStatus:'content-inspected',prompt:'Which histological description is associated with a hypertrophic scar?',options:['Disorganised thick collagen with no myofibroblasts','Well-organised collagen fibres with myofibroblasts','Complete absence of collagen','Normal dermis with no fibroblast activity'],correctIndex:1,answer:'Well-organised collagen fibres with myofibroblasts.',explanation:'This is the source-described distinction from keloid histology.'},
+    {id:'sc-q3',type:'single-best-answer',sourceId:'essentials-qa-2023-ch18',sourceTopic:'scar-assessment',difficulty:'core',reviewStatus:'content-inspected',prompt:'Which feature distinguishes POSAS from the Vancouver Scar Scale?',options:['It measures scar height only','It includes the patient’s own assessment','It excludes symptoms','It is based only on histology'],correctIndex:1,answer:'It includes the patient’s own assessment.',explanation:'POSAS combines observer assessment with patient-reported symptoms and overall opinion.'},
+    {id:'sc-q4',type:'single-best-answer',sourceId:'essentials-2022-ch18',sourceTopic:'silicone',difficulty:'foundational',reviewStatus:'content-inspected',prompt:'When is it appropriate to start silicone treatment on a postoperative scar?',options:['Immediately over an open wound','After epithelialisation, usually around 1–2 weeks after surgery','Only after one year','Only after complete scar maturation'],correctIndex:1,answer:'After epithelialisation, usually around 1–2 weeks after surgery.',explanation:'The chapter advises starting silicone once the wound has epithelialised and continuing for at least 3 months.'},
+    {id:'sc-q5',type:'single-best-answer',sourceId:'essentials-qa-2023-ch18',sourceTopic:'massage',difficulty:'core',reviewStatus:'content-inspected',prompt:'A patient asks how to improve scar pliability after uncomplicated surgery. When should regular firm scar massage generally begin?',options:['On the day of surgery','After epithelialisation, around 2–3 weeks postoperatively','Only after 6 months','Only after the scar becomes pale'],correctIndex:1,answer:'After epithelialisation, around 2–3 weeks postoperatively.',explanation:'The Q&A Companion recommends regular firm massage several times daily from around 2–3 weeks, once safe to do so.'},
+    {id:'sc-q6',type:'single-best-answer',sourceId:'essentials-2022-ch18',sourceTopic:'photoprotection',difficulty:'core',reviewStatus:'content-inspected',prompt:'What is the main reason to protect an immature surgical scar from ultraviolet exposure?',options:['To prevent wound dehiscence','To reduce the risk of hyperpigmentation','To prevent bacterial colonisation','To increase scar vascularity'],correctIndex:1,answer:'To reduce the risk of hyperpigmentation.',explanation:'UV exposure of immature scars can lead to hyperpigmentation.'},
+    {id:'sc-q7',type:'single-best-answer',sourceId:'essentials-2022-ch18',sourceTopic:'topical-evidence',difficulty:'advanced',reviewStatus:'content-inspected',prompt:'Which topical product has the strongest source-supported role in prevention and improvement of hypertrophic scars?',options:['Vitamin E','Onion extract alone','Medical silicone','Topical antibiotic ointment'],correctIndex:2,answer:'Medical silicone.',explanation:'The chapter identifies silicone as an evidence-supported option; onion extract evidence is mixed and vitamin E lacks convincing benefit.'},
+    {id:'sc-q8',type:'single-best-answer',sourceId:'essentials-2022-ch18',sourceTopic:'intralesional-therapy',difficulty:'core',reviewStatus:'content-inspected',prompt:'Which intralesional agent may cause depigmentation and is used to treat hypertrophic scars and keloids?',options:['Corticosteroid','Hyaluronic acid','Botulinum toxin','Saline'],correctIndex:0,answer:'Corticosteroid.',explanation:'The chapter describes corticosteroids as effective but notes depigmentation as a potential adverse effect.'},
+    {id:'sc-q9',type:'single-best-answer',sourceId:'essentials-2022-ch18',sourceTopic:'5fu',difficulty:'advanced',reviewStatus:'content-inspected',prompt:'Which adverse effect should be discussed when using intralesional 5-fluorouracil for a problematic scar?',options:['Permanent hair growth','Skin ulceration and pain','Pulmonary embolism','Tendon rupture'],correctIndex:1,answer:'Skin ulceration and pain.',explanation:'These are the adverse effects listed in the source chapter.'},
+    {id:'sc-q10',type:'single-best-answer',sourceId:'essentials-2022-ch18',sourceTopic:'laser',difficulty:'core',reviewStatus:'content-inspected',prompt:'Which laser is particularly useful for an established, relatively immature hypertrophic scar?',options:['Pulsed dye laser','Alexandrite laser','Nd:YAG hair-removal protocol','Fractional ablative laser only'],correctIndex:0,answer:'Pulsed dye laser.',explanation:'PDL is described as effective for established hypertrophic scars, particularly those less than one year old.'},
+    {id:'sc-q11',type:'single-best-answer',sourceId:'essentials-2022-ch18',sourceTopic:'laser-prevention',difficulty:'advanced',reviewStatus:'content-inspected',prompt:'What does the source evidence indicate about pulsed dye laser used very early to prevent hypertrophic scarring?',options:['Prevention is definitively proven','Studies show mixed results','It always worsens scar quality','It is only effective after 5 years'],correctIndex:1,answer:'Studies show mixed results.',explanation:'The chapter distinguishes mixed prevention evidence from effectiveness in established hypertrophic scars.'},
+    {id:'sc-q12',type:'single-best-answer',sourceId:'essentials-2022-ch18',sourceTopic:'ablative-laser',difficulty:'advanced',reviewStatus:'content-inspected',prompt:'A thick hypertrophic scar is stiff and raised. Which laser approach can thin the scar and improve pliability through collagen remodelling?',options:['CO₂ or Er:YAG ablative laser','Intense pulsed light alone','Alexandrite laser','No laser modality has this role'],correctIndex:0,answer:'CO₂ or Er:YAG ablative laser.',explanation:'Both ablative lasers are described as options to thin hypertrophic scars and improve pliability.'},
+    {id:'sc-q13',type:'single-best-answer',sourceId:'essentials-2022-ch18',sourceTopic:'keloid-recurrence',difficulty:'core',reviewStatus:'content-inspected',prompt:'What recurrence range is reported after keloid excision alone in the chapter?',options:['0–5%','10–20%','50–80%','90–100%'],correctIndex:2,answer:'50–80%.',explanation:'The chapter reports high recurrence after excision alone.'},
+    {id:'sc-q14',type:'single-best-answer',sourceId:'essentials-qa-2023-ch18',sourceTopic:'keloid-radiotherapy',difficulty:'advanced',reviewStatus:'content-inspected',prompt:'When postoperative radiotherapy is selected as part of keloid treatment, when is it generally commenced in the described protocol?',options:['Six months after excision','Within approximately 3 days after surgery','Only after complete scar maturation','At least 1 year after surgery'],correctIndex:1,answer:'Within approximately 3 days after surgery.',explanation:'The Q&A Companion describes radiotherapy ideally within 3 days, often starting on postoperative day 2; local protocols and specialist planning apply.'},
+    {id:'sc-q15',type:'single-best-answer',sourceId:'essentials-2022-ch18',sourceTopic:'pressure',difficulty:'core',reviewStatus:'content-inspected',prompt:'In which setting is pressure therapy most commonly used for scar management?',options:['Every uncomplicated surgical incision','Burn scars and selected earlobe keloids','Fresh open wounds','Atrophic acne scars'],correctIndex:1,answer:'Burn scars and selected earlobe keloids.',explanation:'The source describes pressure garments mainly for burn-related hypertrophic scarring and selected keloids, especially earlobes.'}
+  ],
+  caseLinks: [],
+  oralChallenge: 'A 24-year-old patient presents with a symptomatic anterior chest scar that has enlarged beyond the original incision. Assess and classify the scar, discuss treatment options, recurrence risk and how you would counsel the patient.',
+  version: '0.1.0'
+};

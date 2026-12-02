@@ -99,6 +99,24 @@ export function isLearningReady(node: CurriculumNode): boolean {
 }
 
 
+// Wound closure: directly inspected source mapping; full lesson is content-inspected, not clinically approved.
+const woundClosureNode = curriculumRegistry.find(n => n.domain === 'Skin & Soft Tissue' && n.topic === 'Wound closure');
+if (woundClosureNode) {
+  woundClosureNode.sourceStatus = 'source-mapped';
+  woundClosureNode.objectives = [
+    'Assess wound contamination, foreign material, tissue viability and patient-specific factors',
+    'Select primary, delayed primary or secondary closure',
+    'Apply layered closure, tension control and skin eversion principles',
+    'Select suture patterns, staples, tissue adhesives and strips',
+    'Prepare the wound bed with appropriate debridement and irrigation',
+  ];
+  woundClosureNode.prerequisites = ['Wound healing', 'Sutures and needles', 'Basic skin anatomy'];
+  woundClosureNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 17: Basics of Plastic Surgery: Wound Closure', pages: 'pp. 225–237', verified: true, note: 'Directly inspected in the uploaded source: wound assessment, debridement, irrigation, closure principles, suture materials and techniques, staples, adhesives, complications and key points.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 17: Basics of Plastic Surgery Wound Closure', pages: 'pp. 158–167', verified: true, note: 'Directly inspected for source-aligned question and explanation coverage; source mapping is not formal clinical approval.' },
+  ];
+}
+
 // Pilot metadata: the uploaded Janis Essentials of Plastic Surgery, 3rd ed. (2022),
 // has been directly inspected and chapter/page mapping is verified for this pilot.
 // UEMS competency mapping remains pending.

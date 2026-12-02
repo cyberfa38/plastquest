@@ -222,3 +222,166 @@ export const woundHealingLessonScaffold: PlasticSurgeryLesson = {
   oralChallenge: 'Explain wound healing and discuss factors that may impair it.',
   version: '0.1.0',
 };
+
+
+/** Source-inspected wound-closure lesson. XP remains locked until independent clinical review. */
+export const woundClosureLessonScaffold: PlasticSurgeryLesson = {
+  id: 'foundations-wound-closure',
+  topic: 'Wound Closure',
+  world: 'Foundations',
+  summary: 'A source-based resident lesson covering wound assessment, wound-bed preparation, closure strategies, suture principles and techniques, staples and tissue adhesives.',
+  objectives: [
+    'Assess wound condition, contamination, tissue viability and patient factors before closure.',
+    'Choose between primary, delayed primary and secondary healing.',
+    'Apply principles of atraumatic, tension-conscious, layered closure and skin eversion.',
+    'Select suture techniques and alternative closure materials for the wound and anatomical site.',
+    'Explain debridement, irrigation and closure-specific complications.'
+  ],
+  prerequisites: ['Wound healing', 'Skin anatomy', 'Basic suture and needle knowledge'],
+  tags: ['wound', 'closure', 'suturing', 'debridement', 'irrigation', 'foundations'],
+  levels: ['beginner', 'core-resident', 'advanced', 'specialist-board'],
+  estimatedMinutes: 55,
+  uemsCompetencies: ['Wound assessment and management', 'Surgical techniques', 'Clinical decision-making'],
+  sourceReviewStatus: 'inspected',
+  sources: [
+    { sourceId: 'essentials-2022-ch17', title: 'Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 17: Basics of Plastic Surgery: Wound Closure', pageRange: '225–237', mappingVerified: true, contentInspected: true },
+    { sourceId: 'essentials-qa-2023-ch17', title: 'Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 17: Basics of Plastic Surgery Wound Closure', pageRange: '158–167', mappingVerified: true, contentInspected: true }
+  ],
+  sections: [
+    {
+      id: 'closure-assessment', title: '1. Wound assessment and closure goals', kind: 'text', estimatedMinutes: 7,
+      content: 'The source chapter frames closure as a decision based on wound tension, desired haemostasis, repair type, patient selection, and wound location and characteristics. Before definitive closure, examine the wound for contamination, foreign bodies and devitalised tissue. Optimise systemic and local factors. The ideal closure provides precise edge apposition and eversion, adequate haemostasis, low tension, minimal tissue trauma and an acceptable scar.',
+      bullets: [
+        'Assess mechanism, time since injury, wound dimensions, depth, tissue loss and anatomical structures at risk.',
+        'Inspect for contamination, foreign material, devitalised tissue, inflammation and oedema.',
+        'Consider vascularity, tissue laxity, local tension, anatomical site and cosmetic/functional priorities.',
+        'Avoid crushing tissue with forceps and repeated unnecessary needle passes.',
+        'Do not close simply because the skin edges can be brought together: assess whether closure threatens perfusion or seals an unsuitable wound.'
+      ],
+      checkpoint: { question: 'Name the main wound-specific factors that influence closure material and technique.', expectedAnswer: 'Tension, haemostasis requirement, repair type, wound location and characteristics, plus patient selection.', explanation: 'These are the decision factors highlighted in the Essentials chapter.' }
+    },
+    {
+      id: 'wound-bed', title: '2. Wound-bed preparation: debridement and irrigation', kind: 'algorithm', estimatedMinutes: 8,
+      content: 'Definitive closure should follow adequate wound-bed preparation. The source describes debridement as removal of nonviable tissue and foreign material to return the wound to a healthy bed suitable for closure. Use sharp, progressive removal so tissue viability can be reassessed as you proceed. The chapter advises against monopolar diathermy as the debridement instrument because it obscures bleeding that helps assess viability and may add thermal injury. Haemostasis can be achieved after the debridement assessment.',
+      bullets: [
+        'Source-described endpoints: healthy bleeding skin edges with dense dermis; viable soft yellow fat; solid tendon; red bleeding muscle; hard healthy bone with pinpoint bleeding (“paprika sign”).',
+        'If viability remains uncertain, further excision or delayed reconstruction may be needed to allow demarcation.',
+        'The Q&A Companion advises conservative margins in the face when viability is uncertain, reflecting its rich vascularity and the value of preserving specialised tissue.',
+        'Irrigation removes gross contamination and foreign bodies; the source emphasises adequate technique and volume rather than a proven superior fluid.',
+        'Irrigation does not replace debridement when necrotic tissue or biofilm is present.'
+      ],
+      checkpoint: { question: 'Why does the Q&A Companion advise avoiding monopolar diathermy during the debridement assessment?', expectedAnswer: 'It can obscure wound-edge bleeding used to assess viability and cause additional thermal tissue injury.', explanation: 'The source recommends sharp progressive debridement and using cautery for haemostasis after viability assessment.' }
+    },
+    {
+      id: 'closure-strategies', title: '3. Primary, delayed primary and secondary closure', kind: 'comparison', estimatedMinutes: 7,
+      content: 'Primary closure reapproximates wound edges at the initial treatment when the wound and tissues are suitable. Delayed primary closure leaves the wound open initially, then converts it to an acute wound by sharp debridement back to viable tissue and closes it directly when oedema, contamination or infection has improved and tissue laxity permits. Secondary intention allows granulation, contraction and epithelialisation without direct skin closure.',
+      table: {
+        headers: ['Strategy', 'Source-described concept', 'Important consideration'],
+        rows: [
+          ['Primary closure', 'Immediate wound-edge reapproximation', 'Requires suitable tissue and a closure that does not compromise edge viability.'],
+          ['Delayed primary closure', 'Initial open management, later sharp debridement and direct closure', 'May be useful after oedema reduces or contamination/recent infection has settled; NPWT may temporise selected larger wounds.'],
+          ['Secondary intention', 'Granulation, contraction and epithelialisation', 'Avoids early closure and donor site, but can cause prolonged healing, contraction and distortion.']
+        ]
+      },
+      bullets: [
+        'The Q&A Companion describes delayed primary healing outcomes as comparable to primary closure when appropriately selected.',
+        'Secondary intention may give a good contour in selected defects, including a paramedian forehead-flap donor site.',
+        'Beware distortion in anatomically sensitive areas: the source gives lower-eyelid ectropion and nasal alar/nostril distortion as examples.',
+        'The source advises explaining that secondary healing may take at least 6–8 weeks, depending on site and size.'
+      ],
+      checkpoint: { question: 'A contaminated wound is swollen at presentation. What closure strategy may be considered after debridement and reassessment?', expectedAnswer: 'Delayed primary closure, if contamination/infection has settled, tissues are viable and sufficiently lax, and direct closure is safe.', explanation: 'The source includes oedematous, contaminated and recently infected wounds among potential delayed-primary-closure situations.' }
+    },
+    {
+      id: 'suture-principles', title: '4. Suture principles and material selection', kind: 'text', estimatedMinutes: 8,
+      content: 'Sutures should provide adequate support for the required duration while avoiding tissue strangulation. There is no fixed number of sutures per unit wound length. The Q&A Companion gives 5–10 mm as a usual spacing guide for delicate facial areas and notes that trunk and limb sutures may be slightly farther apart. Excessive numbers, close placement or overtightening can compromise wound-edge perfusion. Use the smallest calibre that maintains the necessary strength. The parent text emphasises matching material tensile-strength retention to the healing interval and placing absorbable support in deeper layers before epidermal closure.',
+      bullets: [
+        'Offset tension sufficiently, but do not strangulate the edges.',
+        'Avoid excessive bites and repeated needle passes; protect corners and flap tips where perfusion is vulnerable.',
+        'Layered closure can obliterate dead space and transfer tension away from dermis and epidermis.',
+        'The source advises absorbable sutures for buried skin and superficial fascial layers; deep fascia, tendon, cartilage and periosteum are frequently repaired with nonabsorbable material.',
+        'Avoid braided sutures in contaminated wounds according to the parent chapter; monofilament material may be preferred in that context.',
+        'The Q&A Companion notes that deep sutures support the wound while superficial sutures are removed according to site and clinical context.'
+      ],
+      checkpoint: { question: 'What is the governing principle when setting suture tension?', expectedAnswer: 'Provide enough support to offset tension while avoiding strangulation and perfusion compromise.', explanation: 'More sutures or tighter sutures are not automatically better.' }
+    },
+    {
+      id: 'suture-techniques', title: '5. Suture techniques, eversion and special patterns', kind: 'comparison', estimatedMinutes: 8,
+      content: 'The source describes simple interrupted and running sutures, mattress techniques, figure-of-eight, three-point, purse-string and progressive-tension sutures. Technique should match tissue, wound geometry, tension and the desired edge position. Skin eversion increases dermal contact by taking a larger bite at depth than at the surface. The early ridge is expected to settle and is associated in the source with reduced dehiscence, scar widening and improved cosmesis.',
+      table: {
+        headers: ['Technique', 'Source-described use / principle'],
+        rows: [
+          ['Vertical or horizontal mattress', 'Useful when eversion is required; can compromise perfusion or cut through tissue if too tight.'],
+          ['Running horizontal mattress', 'Distributes coaptive tension along a longer wound length; useful for friable edges.'],
+          ['Figure-of-eight', 'Fascia, muscle or tendon approximation and haemostasis; not a skin-closure technique.'],
+          ['Purse-string', 'Reduces a circular defect before grafting or secondary healing.'],
+          ['Progressive-tension sutures', 'Distribute tension and obliterate dead space in large subcutaneous flaps, e.g. abdominoplasty.'],
+          ['Three-point suture', 'Useful as a corner stitch in selected closure patterns.']
+        ]
+      },
+      bullets: [
+        'Eversion: capture more dermis at depth than superficially.',
+        'Inversion may be deliberately selected when a deeper scar line is desired in a natural concavity, as described in the parent text.',
+        'Avoid excessive mattress-suture compression and tissue strangulation.',
+        'A figure-of-eight suture can secure fascia, muscle or tendon and help haemostasis, but the source says it is not appropriate for skin closure.'
+      ],
+      checkpoint: { question: 'Which suture pattern is described for reducing a circular defect before grafting or secondary healing?', expectedAnswer: 'Purse-string suture.', explanation: 'It reduces the defect circumference before definitive coverage or secondary healing.' }
+    },
+    {
+      id: 'staples-adhesives', title: '6. Staples, tissue adhesives and strips', kind: 'comparison', estimatedMinutes: 6,
+      content: 'The parent chapter describes nonabsorbable skin staples as rapid, reliable closure devices with high tensile strength, low reactivity and good eversion. They are commonly used for long or high-tension wounds and scalp wounds. Their removal can be uncomfortable and prolonged retention may leave track marks; the Q&A Companion specifically notes that staples do not accommodate postoperative swelling. Absorbable dermal staples can shorten closure time but have limitations including a learning curve and unsuitability for thin/friable dermis, narrow wounds and tissue oedema.',
+      bullets: [
+        'Tissue adhesives may close short, low-tension incisions or lacerations after adequate deep dermal approximation.',
+        'Adhesive is not a substitute for deep approximation in deep wounds, high-tension areas or cosmetically critical sites.',
+        'Keep glue on the skin surface; seepage into the wound can cause discomfort and hold wound edges apart.',
+        'The source describes waterproofing and reduced wound-care burden as advantages; local hypersensitivity reactions are uncommon but reported.',
+        'Surgical strips can support a sutured wound or close selected low-tension wounds.'
+      ],
+      checkpoint: { question: 'Can tissue adhesive replace deep dermal approximation in a high-tension wound?', expectedAnswer: 'No. The source says it is not a substitute for good suture approximation in deep or high-tension wounds.', explanation: 'Adhesives are for appropriately selected superficial, well-approximated low-tension wounds.' }
+    },
+    {
+      id: 'suture-removal-complications', title: '7. Suture removal, complications and final checklist', kind: 'key-points', estimatedMinutes: 6,
+      content: 'Suture removal timing depends on wound and patient factors, the location and vascularity, wound tension, and whether deeper support has been placed. The Q&A Companion gives typical site-based timings but these are guides rather than rules. Closure complications in the parent chapter include seroma, infection, dehiscence, necrosis and scar problems.',
+      table: {
+        headers: ['Site', 'Q&A Companion timing guide'],
+        rows: [
+          ['Face', '4–7 days'],
+          ['Scalp', 'About 7–10 days in the explanatory text; table gives 1–2 weeks'],
+          ['Trunk', 'About 2 weeks'],
+          ['Extremities', 'About 2 weeks']
+        ]
+      },
+      bullets: [
+        'The source text contains slightly different scalp timing descriptions (7–10 days in prose; 1–2 weeks in its table); use clinical context and local practice rather than treating either as absolute.',
+        'Early facial removal is supported by high vascularity and cosmetic concerns; deeper absorbable support may be important.',
+        'Check for haematoma/seroma, infection, edge ischaemia or necrosis, dehiscence and evolving scar problems.',
+        'Reassess the patient, wound and closure choice rather than applying a fixed rule to every anatomical site.'
+      ],
+      checkpoint: { question: 'What are the main complications listed in the parent chapter?', expectedAnswer: 'Seroma, infection, dehiscence, necrosis and scar problems.', explanation: 'These are listed among the chapter’s wound-closure complications.' }
+    }
+  ],
+  knowledgeCheck: [
+    {id:'wc-q1',type:'single-best-answer',sourceId:'essentials-qa-2023-ch17',sourceTopic:'hemostasis',weakPointTags:['hemostasis','tissue-trauma'],difficulty:'core',reviewStatus:'content-inspected',prompt:'A small, tension-free wound has mild dermal-edge oozing. According to the Q&A Companion, what is the preferred approach?',options:['Extensive bipolar cautery of the dermal edges','Reapproximate the edges with standard sutures','Apply monopolar cautery repeatedly','Leave the wound open in every case'],correctIndex:1,answer:'Wound closure with standard sutures.',explanation:'The source explains that dermal-edge bleeding usually stops after edge reapproximation; excessive cautery may damage tissue.'},
+    {id:'wc-q2',type:'single-best-answer',sourceId:'essentials-qa-2023-ch17',sourceTopic:'inflamed-tissue',weakPointTags:['inflammation','closure-selection'],difficulty:'core',reviewStatus:'content-inspected',prompt:'The soft tissues around an open wound are markedly inflamed and oedematous. Which management principle is supported by the Q&A Companion?',options:['Tight direct closure with mattress sutures','Immediate tissue adhesive closure','Avoid or postpone direct closure; allow secondary healing when appropriate','Close under maximal tension to reduce dead space'],correctIndex:2,answer:'Avoid or postpone direct closure; secondary healing may be appropriate.',explanation:'Inflamed and oedematous tissues are fragile; local oedema can impair cell signalling and migration.'},
+    {id:'wc-q3',type:'single-best-answer',sourceId:'essentials-qa-2023-ch17',sourceTopic:'suture-tension',weakPointTags:['suture','perfusion'],difficulty:'core',reviewStatus:'content-inspected',prompt:'What is the correct principle for setting suture tension?',options:['Use maximal tension to prevent gaping','Use enough tension for support but avoid strangulation','Place as many sutures as possible','Use the same fixed number of sutures per centimetre'],correctIndex:1,answer:'Offset tension while avoiding strangulation.',explanation:'The source warns that overtightening and excessive sutures may compromise wound-edge perfusion.'},
+    {id:'wc-q4',type:'single-best-answer',sourceId:'essentials-qa-2023-ch17',sourceTopic:'suture-removal',weakPointTags:['suture-removal','facial-wounds'],difficulty:'foundational',reviewStatus:'content-inspected',prompt:'Following elective plastic surgery, which site generally permits the earliest suture removal?',options:['Back','Thigh','Face','Trunk'],correctIndex:2,answer:'Face.',explanation:'The Q&A Companion gives 4–7 days for facial sites such as periorbital skin, cheek, lip and chin, depending on wound context and support.'},
+    {id:'wc-q5',type:'single-best-answer',sourceId:'essentials-qa-2023-ch17',sourceTopic:'tensile-strength',weakPointTags:['wound-strength','healing'],difficulty:'foundational',reviewStatus:'content-inspected',prompt:'What peak tensile strength does the Q&A Companion cite for a directly closed wound?',options:['50%','60%','70%','80%'],correctIndex:3,answer:'Approximately 80%.',explanation:'The source states peak tensile strength is reached at about 90 days and does not return to 100%.'},
+    {id:'wc-q6',type:'single-best-answer',sourceId:'essentials-qa-2023-ch17',sourceTopic:'cat-bite',weakPointTags:['bite-injury','hand','infection'],difficulty:'advanced',reviewStatus:'content-inspected',prompt:'A patient presents three hours after a cat bite to the hand. Which management is described in the Q&A Companion?',options:['Primary tight closure after a brief rinse','Early debridement and copious irrigation, then leave open with close review','Immediate skin grafting','No antibiotics are required if the wound is small'],correctIndex:1,answer:'Early debridement and copious irrigation, followed by open management and close review.',explanation:'The source highlights small but deeply penetrating cat bites and their high infection risk; its discussion includes daily review, irrigation and antibiotics.'},
+    {id:'wc-q7',type:'single-best-answer',sourceId:'essentials-qa-2023-ch17',sourceTopic:'delayed-primary-closure',weakPointTags:['delayed-closure','debridement'],difficulty:'core',reviewStatus:'content-inspected',prompt:'Which statement best describes delayed primary closure?',options:['Immediate closure without wound preparation','Sharp debridement back to viable tissue followed by direct closure at a later stage','Healing only by granulation and epithelialisation','Closure exclusively with a skin graft'],correctIndex:1,answer:'Delayed sharp debridement followed by direct closure when suitable.',explanation:'The source describes converting a subacute or chronic wound to an acute wound by debriding to healthy viable tissue.'},
+    {id:'wc-q8',type:'single-best-answer',sourceId:'essentials-qa-2023-ch17',sourceTopic:'secondary-intention',weakPointTags:['secondary-healing','contracture'],difficulty:'core',reviewStatus:'content-inspected',prompt:'Which outcome is an important disadvantage of healing by secondary intention?',options:['It always requires a skin graft','It cannot occur in surgical wounds','Contraction may distort adjacent structures','It prevents granulation tissue formation'],correctIndex:2,answer:'Contraction may distort adjacent structures.',explanation:'The source gives lower-eyelid ectropion and nasal alar/nostril distortion as examples.'},
+    {id:'wc-q9',type:'single-best-answer',sourceId:'essentials-qa-2023-ch17',sourceTopic:'debridement-site',weakPointTags:['debridement','facial-trauma'],difficulty:'advanced',reviewStatus:'content-inspected',prompt:'When tissue viability is uncertain after facial trauma, where does the Q&A Companion advise being more conservative with debridement margins?',options:['Face','Lower leg','Dorsum of foot','Scalp only'],correctIndex:0,answer:'Face.',explanation:'The source emphasises rich vascularity and preservation of specialised facial tissue.'},
+    {id:'wc-q10',type:'single-best-answer',sourceId:'essentials-qa-2023-ch17',sourceTopic:'irrigation',weakPointTags:['irrigation','open-fracture'],difficulty:'advanced',reviewStatus:'content-inspected',prompt:'During irrigation of an open limb fracture wound, which factor is described as most important?',options:['The brand of saline','The overall irrigation technique and sufficient volume','Using the highest possible pressure in every wound','Using hydrogen peroxide as the routine fluid'],correctIndex:1,answer:'The overall technique and sufficient irrigation volume.',explanation:'The source says there is little evidence that one lavage fluid is superior; adequate technique and volume to remove gross contamination are emphasised.'},
+    {id:'wc-q11',type:'single-best-answer',sourceId:'essentials-qa-2023-ch17',sourceTopic:'debridement-tool',weakPointTags:['debridement','electrosurgery'],difficulty:'advanced',reviewStatus:'content-inspected',prompt:'Which instrument does the Q&A Companion advise avoiding during the debridement assessment?',options:['Scalpel','Scissors','Curette','Monopolar diathermy'],correctIndex:3,answer:'Monopolar diathermy.',explanation:'It can obscure bleeding used to judge viability and cause thermal injury; sharp progressive debridement is recommended.'},
+    {id:'wc-q12',type:'single-best-answer',sourceId:'essentials-qa-2023-ch17',sourceTopic:'skin-eversion',weakPointTags:['eversion','scar-quality'],difficulty:'core',reviewStatus:'content-inspected',prompt:'What is the principal reason for everting skin edges during closure?',options:['To reduce dermal contact','To increase the dermal contact surface area','To create permanent skin redundancy','To reduce the need for deep sutures'],correctIndex:1,answer:'To increase dermal contact surface area.',explanation:'The source explains that deeper bites capture more dermis and create a temporary ridge that settles.'},
+    {id:'wc-q13',type:'single-best-answer',sourceId:'essentials-qa-2023-ch17',sourceTopic:'suture-patterns',weakPointTags:['suture-pattern','friable-edges'],difficulty:'advanced',reviewStatus:'content-inspected',prompt:'Which running suture pattern distributes coaptive tension along a greater length and is indicated for friable wound edges?',options:['Running horizontal mattress','Figure-of-eight','Purse-string','Three-point corner stitch'],correctIndex:0,answer:'Running horizontal mattress.',explanation:'The source specifically describes this tension-distributing use for friable edges.'},
+    {id:'wc-q14',type:'single-best-answer',sourceId:'essentials-qa-2023-ch17',sourceTopic:'figure-of-eight',weakPointTags:['suture-pattern','deep-tissue'],difficulty:'core',reviewStatus:'content-inspected',prompt:'Which structure is an appropriate target for a figure-of-eight suture according to the parent chapter?',options:['Epidermis','Skin edge only','Fascia, muscle or tendon','Subcuticular skin closure'],correctIndex:2,answer:'Fascia, muscle or tendon.',explanation:'The parent chapter describes figure-of-eight sutures for deep tissue approximation and haemostasis, not skin closure.'},
+    {id:'wc-q15',type:'single-best-answer',sourceId:'essentials-qa-2023-ch17',sourceTopic:'purse-string',weakPointTags:['suture-pattern','circular-defect'],difficulty:'core',reviewStatus:'content-inspected',prompt:'Which suture is useful to reduce a circular defect before skin grafting or secondary healing?',options:['Three-point','Purse-string','Figure-of-eight','Progressive-tension'],correctIndex:1,answer:'Purse-string suture.',explanation:'A continuous subcuticular suture around the defect reduces its circumference.'},
+    {id:'wc-q16',type:'single-best-answer',sourceId:'essentials-qa-2023-ch17',sourceTopic:'progressive-tension',weakPointTags:['progressive-tension','dead-space'],difficulty:'advanced',reviewStatus:'content-inspected',prompt:'What is the principal role of progressive-tension sutures in abdominoplasty?',options:['Close the epidermis rapidly','Distribute tension across multiple points and obliterate dead space','Replace fascial plication','Prevent all postoperative seromas'],correctIndex:1,answer:'Distribute tension across multiple points and obliterate dead space.',explanation:'This is the specific use described in the Q&A Companion and parent chapter.'},
+    {id:'wc-q17',type:'single-best-answer',sourceId:'essentials-qa-2023-ch17',sourceTopic:'braided-monofilament',weakPointTags:['suture-material','contamination'],difficulty:'advanced',reviewStatus:'content-inspected',prompt:'In which setting does the parent chapter advise avoiding braided sutures?',options:['Clean elective skin closure','Contaminated wounds','Deep fascial repair in a clean field','Securing a temporary traction suture'],correctIndex:1,answer:'Contaminated wounds.',explanation:'The parent chapter notes braided sutures may increase local inflammatory response and harbour bacteria on their surface.'},
+    {id:'wc-q18',type:'single-best-answer',sourceId:'essentials-qa-2023-ch17',sourceTopic:'tissue-adhesive',weakPointTags:['adhesive','wound-selection'],difficulty:'core',reviewStatus:'content-inspected',prompt:'Which wound is most suitable for tissue adhesive alone, according to the parent chapter?',options:['Deep high-tension wound','Short, well-approximated, low-tension incision','Wound with persistent gaping','Wound requiring deep structural repair'],correctIndex:1,answer:'A short, well-approximated, low-tension incision.',explanation:'The source says adhesives are not a substitute for deep suture approximation in deep or high-tension wounds.'},
+    {id:'wc-q19',type:'single-best-answer',sourceId:'essentials-qa-2023-ch17',sourceTopic:'staples',weakPointTags:['staples','closure-material'],difficulty:'core',reviewStatus:'content-inspected',prompt:'What is a key advantage of external skin staples in long wounds such as abdominoplasty?',options:['They accommodate postoperative swelling','They reduce operating time','They eliminate the need for deep closure','They always improve cosmesis over sutures'],correctIndex:1,answer:'They reduce operating time.',explanation:'The Q&A Companion identifies speed as the key advantage; staples do not accommodate swelling and may leave track marks if retained too long.'},
+    {id:'wc-q20',type:'single-best-answer',sourceId:'essentials-qa-2023-ch17',sourceTopic:'tissue-adhesive-technique',weakPointTags:['adhesive','technical-error'],difficulty:'advanced',reviewStatus:'content-inspected',prompt:'What can happen if liquid tissue adhesive seeps into the wound between the skin edges?',options:['It improves deep dermal apposition','It may cause discomfort and hold the edges apart','It increases tensile strength of deep fascia','It prevents all scar formation'],correctIndex:1,answer:'It may cause discomfort and hold the edges apart.',explanation:'The parent chapter advises using forceps to evert and seal the edges and keeping adhesive on the surface.'}
+  ],
+  caseLinks: [],
+  oralChallenge: 'A patient presents with a contaminated wound and local oedema. Assess the wound, prepare the wound bed, choose a closure strategy, justify your technique and discuss complications.',
+  version: '0.1.0'
+};

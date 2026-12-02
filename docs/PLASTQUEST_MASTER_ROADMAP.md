@@ -574,3 +574,10 @@ At the start of any new PLASTQUEST session:
 - Key thresholds and protocols are taught as chapter-described guidance with explicit reminders to follow current local policy; no universal prescription is implied.
 - Source status remains inspected, not clinically reviewed or approved. UEMS competency codes remain unassigned rather than guessed. No facial fracture content or learner-level selector was added.
 - Build verification pending.
+
+
+## 2026-12-02 — Do not add a separate EBOPRAS Oral Challenge block to lessons
+- Correction: the separate `EBOPRAS ORAL CHALLENGE` block was added to the Photography and Complication Prevention lessons without being part of the agreed lesson structure.
+- Removed the `oralChallenge` field from both newly added lessons.
+- Future lessons must follow the established structure: teaching content and Knowledge Check. Do not add a standalone oral challenge, oral exam, viva prompt, or extra section unless the user explicitly requests it.
+- Do not infer new lesson components from the EBOPRAS preparation goal. Keep the agreed Knowledge Check structure unchanged.

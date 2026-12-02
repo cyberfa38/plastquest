@@ -547,3 +547,12 @@ At the start of any new PLASTQUEST session:
 - The visible Foundations topic label must exactly match the registered lesson key: `Negative Pressure Wound Therapy`.
 - The previous label `Negative-pressure wound therapy` did not match the pilot catalog key, so Study Room fell through to the generic framework page and appeared empty.
 - Keep the curriculum topic label, pilot catalog key, and source-crosswalk topic aligned whenever a lesson is registered.
+
+
+## 2026-12-02 — Anesthesia lesson content expansion
+- Expanded the existing Anesthesia lesson while preserving its 12-section structure and single standard learner path.
+- Added source-grounded teaching on amide and ester local anesthetics, bupivacaine and ropivacaine differences, prilocaine-associated methemoglobinaemia, liposome-encapsulated bupivacaine interactions, epinephrine absolute/relative contraindications and phentolamine reversal.
+- Added Bier block technique and the 40-minute minimum tourniquet interval, topical EMLA composition/use, neuraxial complications, and moderate sedation airway-rescue principles.
+- Expanded the knowledge check from 12 to 18 original MCQs; all 18 have unique IDs, five options and valid answer indexes.
+- Oral challenge retained. Source status remains **inspected**, not clinically reviewed or approved. UEMS competency codes remain unassigned rather than guessed.
+- GitHub Actions build and worker checks: successful (run 46893364489).

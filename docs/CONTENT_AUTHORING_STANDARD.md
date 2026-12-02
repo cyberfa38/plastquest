@@ -34,7 +34,7 @@ Do not force irrelevant headings into a topic. Preserve the chapter's distinctiv
 
 ## 4. Questions
 - Write original, clinically meaningful, single-best-answer questions. They should test knowledge, interpretation or clinical decisions—not the learner's ability to remember which book said something.
-- Never use phrases such as "According to Essentials", "the Q&A Companion states", "as described in the chapter", "the source recommends", or "which option is supported by the book" in question stems, lesson prose or learner-facing explanations.
+- Never use source-narration or research-process lead-ins in learner-facing content. Forbidden examples include: “According to Essentials…”, “The Q&A chapter says…”, “The Q&A chapter text…”, “The Q&A material…”, “The source states/recommends…”, “The chapter describes…”, “As noted in the book…”, “Which option is supported by the book?”. State the medical fact, principle, indication, limitation or uncertainty directly. If attribution is pedagogically important, place it in internal metadata or a non-learner-facing editorial note, never as the opening of a teaching sentence or MCQ explanation.
 - Keep source mapping in code metadata / internal editorial documentation only. Source names and citations do not belong in the learner-facing stem.
 - Use the Q&A Companion to guide the range and style of examinable concepts, but rewrite every item in original language and clinical context. Do not copy its question wording or options.
 - Distractors must be plausible, mutually exclusive and clinically defensible. Avoid absurd distractors, ambiguous wording, trick wording and multiple correct answers.
@@ -44,7 +44,7 @@ Do not force irrelevant headings into a topic. Preserve the chapter's distinctiv
 
 ## 5. Learner-facing language and presentation
 - Write directly to the learner as a high-quality plastic surgery teaching resource.
-- Do not narrate the research process ("the chapter says", "the source lists", "according to the book"). State the medical concept directly.
+- Learner-facing lesson prose must read like a polished textbook, not a literature review or research log. Do not mention “Q&A chapter”, “Q&A material”, “the source”, “the chapter”, “the book”, or authors when explaining a medical fact. Avoid these phrases anywhere in lesson content, checkpoint questions/answers, MCQ stems/options/answers/explanations, case prompts and oral challenges. State the concept directly (e.g. write “Venous insufficiency is the commonest primary cause of early flap failure” rather than “The Q&A chapter identifies venous insufficiency…”). Preserve source traceability only in source metadata, source crosswalks and internal audit documents.
 - Use precise standard medical terminology, define unfamiliar terms and maintain consistent British English spelling where appropriate (e.g. haemostasis, oedema, epithelialisation).
 - Prefer explanatory paragraphs supported by concise bullets and well-designed tables. Avoid overly compressed notes and repetitive filler.
 - Do not invent numerical cut-offs, timelines, classifications or treatment protocols. Preserve qualifications and uncertainty present in the primary text.
@@ -62,7 +62,7 @@ Do not force irrelevant headings into a topic. Preserve the chapter's distinctiv
 - Implement the lesson in the existing reusable lesson schema and route it into Study Room.
 - Add/update its curriculum source crosswalk entry and prerequisites.
 - Ensure the visible Study Room topic label matches the route key.
-- Check all question stems for source-referential language before committing.
+- Check every learner-visible field—not only question stems—for source-referential language before committing. Scan lesson titles, summaries, objectives, section content, bullets, tables, checkpoints, MCQ prompts/options/answers/explanations, case links and oral challenges.
 - Run the repository's full build/check workflow. Fix failures caused by the change before calling the topic complete.
 - Do not claim a lesson is complete merely because it compiles. Content must also meet this editorial standard.
 - Preserve existing learning/progress systems; do not break XP, completion, weak-point tracking or oral exam flow.
@@ -83,3 +83,14 @@ Before marking a topic ready, confirm:
 - [ ] Study Room routing verified
 - [ ] Full build/check successful
 - [ ] No claim of clinical approval without human review
+
+
+## 9. Mandatory learner-facing editorial rule — no source narration
+This rule applies retrospectively to every existing lesson and prospectively to every new lesson.
+- Never write “The Q&A chapter…”, “The Q&A chapter text…”, “The Q&A material…”, “The textbook says…”, “The source states…”, “According to the chapter…”, or equivalent lead-ins in the learner experience.
+- Never make the learner read about the authoring or research process. Attribute evidence only in internal source metadata or a separate editorial audit.
+- Convert every source-attributed sentence into a direct teaching statement without changing its meaning or certainty. Example: “The chapter recommends CT angiography…” becomes “CT angiography is useful for mapping variable perforator anatomy such as DIEP and ALT donor sites; it is not essential in every case.”
+- MCQs must test clinical knowledge and decision-making. They must never ask what a named source says, nor mention the Q&A Companion in a stem or explanation.
+- Run a case-insensitive source-narration scan across all learner-visible lesson fields before each commit. Review every match manually; do not blindly replace phrases if grammar or clinical meaning changes.
+- Source IDs, chapter titles, page ranges and provenance stay in non-learner-facing metadata.
+- Apply this cleanup to all previously created topics, including Wound Healing, Wound Closure, Complex Wound Management, Sutures and Needles, Basics of Flaps and Perforator Flaps.

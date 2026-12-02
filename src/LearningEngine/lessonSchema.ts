@@ -2491,13 +2491,13 @@ export const nonMelanomaSkinCancerLessonScaffold: PlasticSurgeryLesson = {
       "reviewStatus": "content-inspected",
       "prompt": "Which statement best describes the usual behaviour of basal cell carcinoma?",
       "options": [
-        "BCC commonly metastasises early",
         "BCC is usually locally destructive and only rarely metastasises",
+        "BCC commonly metastasises early",
         "BCC is a melanocytic malignancy",
         "BCC is always multifocal",
         "BCC never recurs"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "answer": "BCC is usually locally destructive and only rarely metastasises.",
       "explanation": "BCC is usually locally destructive and only rarely metastasises."
     },
@@ -2514,12 +2514,12 @@ export const nonMelanomaSkinCancerLessonScaffold: PlasticSurgeryLesson = {
       "prompt": "Which BCC histological subtype is generally considered aggressive and associated with subclinical extension?",
       "options": [
         "Superficial",
-        "Nodular",
         "Morpheaform",
+        "Nodular",
         "Pigmented only",
         "Fibroepithelial"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "answer": "Morpheaform.",
       "explanation": "Morpheaform."
     },
@@ -2536,12 +2536,12 @@ export const nonMelanomaSkinCancerLessonScaffold: PlasticSurgeryLesson = {
       "prompt": "A 5-mm lesion is present on the central face. Why can it still be high risk?",
       "options": [
         "All lesions under 1 cm are low risk",
-        "Central facial location is a high-risk anatomical zone",
         "Small lesions cannot be excised",
+        "Central facial location is a high-risk anatomical zone",
         "BCC on the face is always metastatic",
         "Size is the only risk factor"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "answer": "Central facial location is a high-risk anatomical zone.",
       "explanation": "Central facial location is a high-risk anatomical zone."
     },
@@ -2559,11 +2559,11 @@ export const nonMelanomaSkinCancerLessonScaffold: PlasticSurgeryLesson = {
       "options": [
         "Small, well-defined superficial lesion on trunk",
         "Primary, well-defined nodular lesion on proximal limb",
-        "Recurrent infiltrative lesion with poorly defined borders near a critical facial structure",
         "A benign intradermal naevus",
+        "Recurrent infiltrative lesion with poorly defined borders near a critical facial structure",
         "A superficial lesion suitable for topical treatment"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "answer": "Recurrent infiltrative lesion with poorly defined borders near a critical facial structure.",
       "explanation": "Recurrent infiltrative lesion with poorly defined borders near a critical facial structure."
     },
@@ -2580,12 +2580,12 @@ export const nonMelanomaSkinCancerLessonScaffold: PlasticSurgeryLesson = {
       "prompt": "A small, well-defined, low-risk BCC is planned for standard excision. Which statement about margins is most appropriate?",
       "options": [
         "A single margin is mandatory for every BCC",
-        "Use a guideline-based margin; approximately 4 mm is a common teaching example for selected well-defined lesions",
         "No clinical margin is needed",
         "Take 2 cm in every case",
-        "Margins are chosen only after reconstruction"
+        "Margins are chosen only after reconstruction",
+        "Use a guideline-based margin; approximately 4 mm is a common teaching example for selected well-defined lesions"
       ],
-      "correctIndex": 1,
+      "correctIndex": 4,
       "answer": "Use a guideline-based margin; approximately 4 mm is a common teaching example for selected well-defined lesions.",
       "explanation": "Use a guideline-based margin; approximately 4 mm is a common teaching example for selected well-defined lesions."
     },
@@ -2601,13 +2601,13 @@ export const nonMelanomaSkinCancerLessonScaffold: PlasticSurgeryLesson = {
       "reviewStatus": "content-inspected",
       "prompt": "Which treatment is most appropriate only for selected superficial low-risk BCCs?",
       "options": [
+        "Wide excision of the entire anatomical unit",
         "Topical imiquimod",
         "Systemic chemotherapy for every case",
-        "Wide excision of the entire anatomical unit",
         "Sentinel lymph-node biopsy",
         "Elective neck dissection"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "answer": "Topical imiquimod.",
       "explanation": "Topical imiquimod."
     },
@@ -2624,12 +2624,12 @@ export const nonMelanomaSkinCancerLessonScaffold: PlasticSurgeryLesson = {
       "prompt": "During excision of a facial BCC, the surgeon is uncertain about complete clearance. What is the safest reconstructive principle?",
       "options": [
         "Perform a large rotation flap immediately",
-        "Close under tension and review later",
         "Temporise and obtain further histological margin assessment before complex reconstruction",
+        "Close under tension and review later",
         "Ignore the deep margin",
         "Use a skin graft to sterilise residual tumour"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "answer": "Temporise and obtain further histological margin assessment before complex reconstruction.",
       "explanation": "Temporise and obtain further histological margin assessment before complex reconstruction."
     },
@@ -2668,12 +2668,12 @@ export const nonMelanomaSkinCancerLessonScaffold: PlasticSurgeryLesson = {
       "prompt": "Which patient has the clearest host-related high-risk factor for cSCC?",
       "options": [
         "Healthy patient with a small trunk lesion",
-        "Solid-organ transplant recipient receiving immunosuppression",
         "Patient with a benign seborrhoeic keratosis",
         "Patient with a superficial BCC",
+        "Solid-organ transplant recipient receiving immunosuppression",
         "Patient with a stable epidermal naevus"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "answer": "Solid-organ transplant recipient receiving immunosuppression.",
       "explanation": "Solid-organ transplant recipient receiving immunosuppression."
     },
@@ -2690,12 +2690,12 @@ export const nonMelanomaSkinCancerLessonScaffold: PlasticSurgeryLesson = {
       "prompt": "A cSCC arises on the lower lip. Which statement is most appropriate?",
       "options": [
         "Lip location is irrelevant to risk",
-        "It should be considered a high-risk site and assessed accordingly",
         "It cannot metastasise",
         "No nodal examination is needed",
-        "Topical treatment is always first line"
+        "Topical treatment is always first line",
+        "It should be considered a high-risk site and assessed accordingly"
       ],
-      "correctIndex": 1,
+      "correctIndex": 4,
       "answer": "It should be considered a high-risk site and assessed accordingly.",
       "explanation": "It should be considered a high-risk site and assessed accordingly."
     },
@@ -2711,13 +2711,13 @@ export const nonMelanomaSkinCancerLessonScaffold: PlasticSurgeryLesson = {
       "reviewStatus": "content-inspected",
       "prompt": "A patient with high-risk cSCC has a palpable suspicious regional lymph node. What is an appropriate next step?",
       "options": [
-        "Immediate elective dissection without confirmation",
         "Ultrasound-guided FNA or core biopsy",
+        "Immediate elective dissection without confirmation",
         "No investigation if the primary is excised",
         "Topical 5-FU to the node",
         "Sentinel-node biopsy as a substitute for diagnosis"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "answer": "Ultrasound-guided FNA or core biopsy.",
       "explanation": "Ultrasound-guided FNA or core biopsy."
     },
@@ -2778,12 +2778,12 @@ export const nonMelanomaSkinCancerLessonScaffold: PlasticSurgeryLesson = {
       "prompt": "Which cSCC scenario most strongly supports multidisciplinary discussion?",
       "options": [
         "Small low-risk lesion completely excised on the trunk",
-        "High-risk recurrent tumour with deep invasion and perineural involvement",
         "Actinic keratosis without invasion",
         "Benign wart",
+        "High-risk recurrent tumour with deep invasion and perineural involvement",
         "Small superficial lesion with clear margins"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "answer": "High-risk recurrent tumour with deep invasion and perineural involvement.",
       "explanation": "High-risk recurrent tumour with deep invasion and perineural involvement."
     },
@@ -2800,12 +2800,12 @@ export const nonMelanomaSkinCancerLessonScaffold: PlasticSurgeryLesson = {
       "prompt": "Which skin cancer has the greater general propensity for regional nodal metastasis?",
       "options": [
         "Basal cell carcinoma",
-        "Cutaneous squamous cell carcinoma",
         "Both are equally metastatic in most cases",
         "Neither can metastasise",
-        "Only superficial BCC"
+        "Only superficial BCC",
+        "Cutaneous squamous cell carcinoma"
       ],
-      "correctIndex": 1,
+      "correctIndex": 4,
       "answer": "Cutaneous squamous cell carcinoma.",
       "explanation": "Cutaneous squamous cell carcinoma."
     },
@@ -2821,13 +2821,13 @@ export const nonMelanomaSkinCancerLessonScaffold: PlasticSurgeryLesson = {
       "reviewStatus": "content-inspected",
       "prompt": "Which information should be checked in the final histopathology report for BCC or cSCC?",
       "options": [
+        "Only the patient's age",
         "Histological subtype, depth, margins and perineural/lymphovascular invasion where relevant",
         "Only the gross specimen weight",
-        "Only the patient's age",
         "Only the closure method",
         "Only the lesion colour"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "answer": "Histological subtype, depth, margins and perineural/lymphovascular invasion where relevant.",
       "explanation": "Histological subtype, depth, margins and perineural/lymphovascular invasion where relevant."
     },
@@ -2866,12 +2866,12 @@ export const nonMelanomaSkinCancerLessonScaffold: PlasticSurgeryLesson = {
       "prompt": "Which principle should guide reconstruction after excision of a high-risk cSCC with uncertain peripheral margins?",
       "options": [
         "Prioritise immediate flap closure over margin status",
-        "Use staged or delayed reconstruction when appropriate until clearance is confirmed",
         "Close the wound without pathology",
+        "Use staged or delayed reconstruction when appropriate until clearance is confirmed",
         "Avoid recording the defect",
         "Use the largest possible flap"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "answer": "Use staged or delayed reconstruction when appropriate until clearance is confirmed.",
       "explanation": "Use staged or delayed reconstruction when appropriate until clearance is confirmed."
     },
@@ -2888,12 +2888,12 @@ export const nonMelanomaSkinCancerLessonScaffold: PlasticSurgeryLesson = {
       "prompt": "Which follow-up approach is most appropriate after treatment of high-risk cSCC?",
       "options": [
         "No follow-up is required after excision",
-        "Risk-adapted skin and regional nodal surveillance with patient education",
         "Routine sentinel-node biopsy at every visit",
         "Only annual chest radiographs",
+        "Risk-adapted skin and regional nodal surveillance with patient education",
         "Follow-up only if pain develops"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "answer": "Risk-adapted skin and regional nodal surveillance with patient education.",
       "explanation": "Risk-adapted skin and regional nodal surveillance with patient education."
     },
@@ -2911,11 +2911,11 @@ export const nonMelanomaSkinCancerLessonScaffold: PlasticSurgeryLesson = {
       "options": [
         "Its historical size cut-offs replace all modern guidelines",
         "It should be applied without considering anatomical site",
-        "Use it as a learning framework, but confirm current local guideline thresholds and individual risk factors",
         "It proves that all small lesions are low risk",
-        "It applies only to melanoma"
+        "It applies only to melanoma",
+        "Use it as a learning framework, but confirm current local guideline thresholds and individual risk factors"
       ],
-      "correctIndex": 2,
+      "correctIndex": 4,
       "answer": "Use it as a learning framework, but confirm current local guideline thresholds and individual risk factors.",
       "explanation": "Use it as a learning framework, but confirm current local guideline thresholds and individual risk factors."
     }

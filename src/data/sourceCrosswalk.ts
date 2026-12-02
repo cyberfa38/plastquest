@@ -44,7 +44,7 @@ export type CurriculumNode = {
 // Essentials-first topic registry. Book parts are the navigation spine;
 // Trauma & Emergency is a cross-cutting clinical pathway, not a book part.
 const topicSeed: { domain: string; part: string; topics: string[] }[] = [
- {domain:'Foundations',part:'Part I — Foundations',topics:['Wound healing','Complex wound management','Sutures and needles','Basics of flaps','Perforator flaps','Tissue expansion','Microsurgery','Biomaterials','Negative-pressure wound therapy','Lasers','Anaesthesia and pain','Photography','Complication prevention','Reconstructive ladder']},
+ {domain:'Foundations',part:'Part I — Foundations',topics:['Wound healing','Complex wound management','Sutures and needles','Basics of flaps','Perforator flaps','Tissue expansion','Microsurgery','Biomaterials','Negative-pressure wound therapy','Lasers','Anesthesia','Pain management in plastic surgery','Photography','Complication prevention','Reconstructive ladder']},
  {domain:'Skin & Soft Tissue',part:'Part II — Skin & Soft Tissue',topics:['Skin anatomy','Wound closure','Scar management','Skin grafting','Skin cancer and melanoma','Burns','Vascular anomalies','Congenital melanocytic nevi','Melanoma','Non-melanoma skin cancer','Soft-tissue sarcoma','DFSP','Benign lesions','Margins and reconstruction']},
  {domain:'Head & Neck',part:'Part III — Head & Neck',topics:['Head and neck embryology','Craniosynostosis','Craniofacial clefts','Distraction osteogenesis','Cleft lip','Cleft palate','Pierre Robin sequence','Facial trauma','Facial fractures','Nasal reconstruction','Eyelid reconstruction','Ear reconstruction','Lip reconstruction','Mandibular reconstruction','Pharyngeal and oesophageal reconstruction','Facial reanimation','Nasal trauma']},
  {domain:'Breast',part:'Part IV — Breast',topics:['Breast anatomy and embryology','Congenital breast deformities','Augmentation','Mastopexy','Augmentation-mastopexy','Breast reduction','Gynecomastia','Breast cancer','Autologous reconstruction','Implant reconstruction','Secondary reconstruction','Nipple-areola reconstruction','Breast assessment','Breast cancer and MDT','Oncoplastic techniques']},
@@ -407,4 +407,25 @@ if (lasersNode) {
   ];
   lasersNode.uemsCompetencies = ['Technology: energy-based devices (lasers, radiofrequency, HIFU and plasma)','Aesthetic surgery: patient assessment, treatment selection, risks, benefits and complications'];
   lasersNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, case: true, recall: true, oralPresentation: true, examinerDefence: true };
+}
+
+
+// Anesthesia: directly inspected Janis Chapter 12 and Q&A Companion Chapter 12.
+const anesthesiaNode = curriculumRegistry.find(n => n.domain === 'Foundations' && n.topic === 'Anesthesia');
+if (anesthesiaNode) {
+  anesthesiaNode.sourceStatus = 'source-mapped';
+  anesthesiaNode.objectives = [
+    'Assess perioperative risk and interpret ASA physical status',
+    'Describe general anesthesia, airway management and emergence',
+    'Compare local infiltration, peripheral nerve blocks and neuraxial techniques',
+    'Calculate local anesthetic doses and recognise and manage LAST',
+    'Apply malignant-hyperthermia precautions and postoperative safety principles',
+  ];
+  anesthesiaNode.prerequisites = ['Basic physiology', 'Pharmacology', 'Patient assessment'];
+  anesthesiaNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 12: Anesthesia', pages: 'pp. 143–158', verified: true, note: 'Chapter and page mapping verified; content inspected for preoperative assessment, ASA classification, general anesthesia, airway and induction agents, local anesthetic pharmacology and dosing, regional techniques, toxicity and complications.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 12: Anesthesia', pages: 'pp. 105–117', verified: true, note: 'Chapter and page mapping verified; questions and explanations inspected for ASA status, induction agents, malignant hyperthermia, local anesthetic pharmacology, safe dose calculation and fasting.' },
+  ];
+  anesthesiaNode.uemsCompetencies = [];
+  anesthesiaNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, case: true, recall: true, oralPresentation: true, examinerDefence: true };
 }

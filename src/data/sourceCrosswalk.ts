@@ -148,7 +148,7 @@ if (scarManagementNode) {
   scarManagementNode.prerequisites = ['Wound healing', 'Wound closure', 'Skin anatomy'];
   scarManagementNode.sources = [
     { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 18: Scars and Scar Management', pages: 'pp. 238–245', verified: true, note: 'Directly inspected for scar biology, assessment scales, prevention, topical and injectable therapies, lasers, massage, photoprotection and keloid treatment.' },
-    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 18: Scars and Scar Management', pages: 'pp. 170–174', verified: true, note: 'Directly inspected for POSAS, scar massage, photoprotection, pressure therapy and keloid multimodality treatment.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 18: Scars and Scar Management', pages: 'pp. 168–174', verified: true, note: 'Directly inspected for POSAS, scar massage, photoprotection, pressure therapy and keloid multimodality treatment.' },
   ];
 }
 

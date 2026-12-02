@@ -11,6 +11,7 @@ import MicrosurgeryPilot from './MicrosurgeryPilot';
 import BiomaterialsPilot from './BiomaterialsPilot';
 import NegativePressureWoundTherapyPilot from './NegativePressureWoundTherapyPilot';
 import LasersPilot from './LasersPilot';
+import AnesthesiaPilot from './AnesthesiaPilot';
 
 type PilotProps = { onComplete: () => void };
 type PilotComponent = ComponentType<PilotProps>;
@@ -27,6 +28,7 @@ const pilotLessonCatalog: Record<string, PilotComponent> = {
   'Biomaterials': BiomaterialsPilot,
   'Negative Pressure Wound Therapy': NegativePressureWoundTherapyPilot,
   'Lasers': LasersPilot,
+  'Anesthesia': AnesthesiaPilot,
   'Basic hand examination': HandExaminationPilot,
   'Flexor tendon injuries': FlexorTendonPilot,
   'Extensor tendon injuries': ExtensorTendonPilot,

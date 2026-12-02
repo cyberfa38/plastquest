@@ -681,3 +681,29 @@ if (melanomaFocusedNode) {
   ];
   melanomaFocusedNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+// Non-melanoma skin cancer: source-inspected BCC and cSCC mapping.
+const nonMelanomaNode = curriculumRegistry.find(n => n.domain === 'Skin & Soft Tissue' && n.topic === 'Non-melanoma skin cancer');
+if (nonMelanomaNode) {
+  nonMelanomaNode.sourceStatus = 'source-mapped';
+  nonMelanomaNode.objectives = [
+    'Differentiate BCC and cSCC biology and clinical behaviour',
+    'Stratify BCC and cSCC using site, size, histology, recurrence and host factors',
+    'Select biopsy, imaging and nodal investigations appropriately',
+    'Choose standard excision, Mohs or staged margin control',
+    'Plan reconstruction without compromising oncologic clearance',
+  ];
+  nonMelanomaNode.prerequisites = ['Skin anatomy', 'Skin cancer and melanoma', 'Wound closure', 'Skin grafting'];
+  nonMelanomaNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 20: Basal Cell Carcinoma, Squamous Cell Carcinoma, and Melanoma', pages: 'pp. 255–275', verified: true, note: 'Chapter text inspected for BCC and cSCC biology, histological subtypes, recurrence risk, surgery, margin control, nodal assessment and reconstruction.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 20: Basal Cell Carcinoma, Squamous Cell Carcinoma, and Melanoma', pages: 'pp. 181–197', verified: true, note: 'Question explanations inspected for BCC risk stratification, Mohs indications, excision and cSCC high-risk features. Original PLASTQUEST questions are newly authored.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', section: 'Skin and Soft Tissue Surgery; Primary Treatment of Skin-related Neoplasia', pages: 'pp. 127, 129–131', verified: true, note: 'Competency requirements inspected for skin lesion assessment, histological classification, staging, prognostic factors, margins, imaging, nodal sampling, MDT and reconstruction.' },
+  ];
+  nonMelanomaNode.uemsCompetencies = [
+    'Primary treatment of skin-related neoplasia: BCC and SCC histology, staging, prognostic factors and excision margins',
+    'Focused skin history, examination and assessment of immunosuppression and exposure risks',
+    'Interpretation of skin histopathology and cytological/histological nodal sampling',
+    'Use of staged histological clearance and appropriate imaging',
+    'MDT planning and reconstruction after oncologic excision',
+  ];
+}

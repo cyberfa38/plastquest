@@ -5,7 +5,7 @@
 export type LearnerLevel = 'beginner' | 'core-resident' | 'advanced' | 'specialist-board';
 export type LessonSectionKind =
   | 'text' | 'key-points' | 'anatomy' | 'algorithm' | 'comparison'
-  | 'clinical-pearl' | 'pitfall' | 'complications' | 'case' | 'visual' | 'recall';
+  | 'clinical-pearl' | 'pitfall' | 'complications' | 'clinical-application' | 'case' | 'visual' | 'recall';
 export type SourceReviewStatus = 'unmapped' | 'mapped' | 'inspected' | 'reviewed' | 'approved';
 
 export interface LessonSource {

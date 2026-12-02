@@ -1814,3 +1814,186 @@ export const skinAnatomyLessonScaffold: PlasticSurgeryLesson = {
   caseLinks: [],
   version: '0.1.0'
 };
+
+
+
+/** Source-inspected lesson scaffold; not clinically approved. */
+export const skinGraftingLessonScaffold: PlasticSurgeryLesson = {
+  id: 'skin-soft-tissue-skin-grafting',
+  topic: 'Skin grafting',
+  world: 'Skin & Soft Tissue',
+  summary: 'A practical guide to graft selection, recipient-bed preparation, graft take, application, donor-site care and failure prevention.',
+  objectives: [
+    'Classify skin grafts by tissue composition and donor relationship.',
+    'Select STSG or FTSG according to defect size, site, function and donor availability.',
+    'Assess recipient-bed suitability and identify contraindications.',
+    'Explain graft adherence and revascularisation in the correct sequence.',
+    'Plan graft harvest, fixation, dressings and donor-site care.',
+    'Recognise causes of graft failure and postoperative complications.'
+  ],
+  prerequisites: ['Skin anatomy', 'Wound healing', 'Wound closure'],
+  tags: ['skin-graft', 'STSG', 'FTSG', 'graft-take', 'donor-site', 'burns'],
+  levels: ['beginner', 'core-resident', 'advanced', 'specialist-board'],
+  estimatedMinutes: 55,
+  uemsCompetencies: [],
+  sourceReviewStatus: 'inspected',
+  sources: [
+    { sourceId: 'essentials-2022-ch19', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 19: Skin Grafting', pageRange: 'pp. 246–253', mappingVerified: true, contentInspected: true },
+    { sourceId: 'essentials-qa-2023-ch19', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 19: Skin Grafting', pageRange: 'pp. 175–179', mappingVerified: true, contentInspected: true }
+  ],
+  sections: [
+    {
+      id: 'graft-concepts', title: '1. What is a skin graft?', kind: 'text', estimatedMinutes: 5,
+      content: 'A skin graft is tissue transferred from a donor site to a recipient site without its own intrinsic blood supply. It must receive nutrients from the recipient bed and then establish a new vascular connection. Grafts are classified by their tissue composition and by the relationship between donor and recipient.',
+      bullets: [
+        'Autograft: tissue transferred between two sites in the same patient; this is the definitive biological skin cover.',
+        'Allograft: tissue transferred between different individuals of the same species, such as cadaveric skin.',
+        'Xenograft: tissue transferred between different species; porcine skin is a common example.',
+        'Composite graft: contains more than one tissue type, for example skin with cartilage.',
+        'Alloplast: a synthetic material; it does not biologically integrate like living tissue.'
+      ],
+      checkpoint: { question: 'A cadaveric split-thickness skin graft is applied temporarily to a burn wound. How is it classified?', expectedAnswer: 'An allograft.', explanation: 'The donor and recipient are different individuals of the same species.' }
+    },
+    {
+      id: 'indications-bed', title: '2. Indications and recipient-bed requirements', kind: 'algorithm', estimatedMinutes: 7,
+      content: 'Skin grafting is useful when a wound cannot be closed primarily or with adjacent tissue, when a large surface requires coverage, or when a patient may not tolerate a more complex reconstruction. It is also used to cover selected flap donor sites. Graft take depends on a clean, vascular recipient bed and stable contact between graft and bed.',
+      bullets: [
+        'Common indications include traumatic skin loss, burn wounds and suitable flap donor-site defects.',
+        'The bed should be well vascularised, clean, adequately debrided and haemostatic.',
+        'Suitable vascularised surfaces include fascia, muscle, healthy granulation tissue, paratenon, periosteum and perichondrium.',
+        'Active infection, poor perfusion, persistent shear or movement, and exposed avascular tendon, bone or cartilage without their vascular coverings are contraindications.',
+        'Avascular structures may become graftable if a healthy vascularised granulation layer or appropriate covering develops; selected calvarial wounds may be prepared by burring the outer table.',
+        'Assess nicotine exposure, anticoagulation, previous radiotherapy and other comorbidities that may affect graft or donor-site healing.'
+      ],
+      checkpoint: { question: 'Can a skin graft reliably take directly on an exposed tendon without paratenon?', expectedAnswer: 'No. The recipient bed is avascular and cannot support reliable graft take.', explanation: 'A vascularised covering such as intact paratenon or healthy granulation tissue is needed.' }
+    },
+    {
+      id: 'graft-types', title: '3. STSG versus FTSG', kind: 'comparison', estimatedMinutes: 8,
+      content: 'A split-thickness skin graft (STSG) contains the epidermis and part of the dermis. A full-thickness skin graft (FTSG) contains the epidermis and the entire dermis. The amount of dermis changes graft survival, contraction, appearance, donor-site management and the likely clinical indication.',
+      table: {
+        headers: ['Feature', 'STSG', 'FTSG'],
+        rows: [
+          ['Composition', 'Epidermis + part of dermis', 'Epidermis + entire dermis'],
+          ['Take', 'More reliable; less demanding bed', 'Less reliable; needs a good vascular bed'],
+          ['Secondary contraction', 'Greater', 'Less'],
+          ['Primary contraction at harvest', 'Less', 'Greater'],
+          ['Appearance', 'Usually poorer colour and texture match', 'Usually better colour and texture match'],
+          ['Donor site', 'Re-epithelialises from retained dermal appendages; can be reharvested', 'Usually requires primary closure'],
+          ['Typical use', 'Large areas and less cosmetically sensitive sites', 'Small, cosmetically sensitive defects and selected areas across joints']
+        ]
+      },
+      bullets: [
+        'STSG thickness is measured in thousandths of an inch; a common harvest is approximately 10–12/1000 inch.',
+        'Thin, intermediate and thick STSG categories are described according to the amount of dermis harvested.',
+        'FTSG transfers more dermal appendages and may transfer hair from the donor site; choose the donor site carefully.',
+        'STSG generally has faster reinnervation; FTSG may provide more robust sensory recovery.'
+      ],
+      checkpoint: { question: 'Which graft generally has less secondary contraction?', expectedAnswer: 'A full-thickness skin graft.', explanation: 'The greater dermal content is associated with less secondary contraction.' }
+    },
+    {
+      id: 'contraction-donor', title: '4. Graft contraction and donor-site selection', kind: 'comparison', estimatedMinutes: 6,
+      content: 'Graft contraction occurs at two different times. Primary contraction occurs immediately after harvest and is related to elastic recoil in the dermis. Secondary contraction develops during healing and is associated with myofibroblast activity. The amount of dermis has opposite effects on these two processes.',
+      table: {
+        headers: ['Process', 'Timing', 'Relationship to dermal content'],
+        rows: [
+          ['Primary contraction', 'Immediately after harvest', 'More dermis produces greater primary contraction'],
+          ['Secondary contraction', 'During healing and maturation', 'Less dermis produces greater secondary contraction']
+        ]
+      },
+      bullets: [
+        'Common STSG donor sites: thigh, buttock and back.',
+        'Common FTSG donor sites: preauricular, postauricular, supraclavicular, groin and axilla.',
+        'Choose donor skin with a suitable colour, texture, thickness and hair pattern for the recipient site.',
+        'The scalp can be a useful STSG donor site in selected head and neck reconstruction, including burns: it may offer colour match, rapid healing and hair camouflage.'
+      ],
+      checkpoint: { question: 'Which graft type has greater secondary contraction: STSG or FTSG?', expectedAnswer: 'STSG.', explanation: 'A thinner graft contains less dermis and is more prone to secondary contraction.' }
+    },
+    {
+      id: 'graft-take', title: '5. The stages of graft take', kind: 'algorithm', estimatedMinutes: 8,
+      content: 'Graft take is a sequence of early adherence, nutrient transfer and vascular connection. The graft must remain in close contact with a clean, vascular bed throughout this period. Memorise the sequence and approximate timing, but remember that biological events overlap.',
+      table: {
+        headers: ['Stage', 'Approximate timing', 'Main event'],
+        rows: [
+          ['Fibrin adherence', '0–24 hours', 'Fibrin forms between graft and recipient bed and helps initial adherence'],
+          ['Plasmatic / serum imbibition', '24–48 hours', 'The graft receives nutrients by diffusion from the wound bed'],
+          ['Inosculation', '48–72 hours', 'Donor and recipient capillary ends align and connect'],
+          ['Revascularisation', 'Around days 4–6', 'Recipient capillaries grow into the graft and establish circulation']
+        ]
+      },
+      bullets: [
+        'Early fibrin adherence is vulnerable to movement and fluid collection.',
+        'A haematoma or seroma separates the graft from its bed and interferes with nutrient transfer and vascular connection.',
+        'Secure fixation and an appropriate dressing help maintain uniform contact.'
+      ],
+      checkpoint: { question: 'What is the correct sequence of skin graft take?', expectedAnswer: 'Fibrin adherence, plasmatic imbibition, inosculation, then revascularisation.', explanation: 'This is the sequence from initial attachment to establishment of a vascular supply.' }
+    },
+    {
+      id: 'harvest-application', title: '6. Harvest, meshing and fixation', kind: 'comparison', estimatedMinutes: 8,
+      content: 'STSG is commonly harvested with a powered dermatome at a selected thickness. It may be applied as a sheet or meshed graft. The choice depends on the required surface area, cosmetic priorities, function and the need for fluid egress.',
+      table: {
+        headers: ['Method', 'Advantages', 'Limitations'],
+        rows: [
+          ['Sheet graft', 'Better cosmetic result; useful in cosmetically sensitive areas and across functional hand joints', 'No mesh openings for blood or serum egress; less expansion'],
+          ['Meshed graft', 'Expands coverage, reduces donor-site requirement and allows fluid egress', 'More visible cobblestone appearance; poorer cosmetic and sometimes functional outcome']
+        ]
+      },
+      bullets: [
+        'Common mesh ratios include 1.5:1, 2:1 and 3:1; actual expansion may be less than the nominal ratio.',
+        'A 1.5:1 mesh may expand approximately 1.36 times; a 3:1 mesh approximately 1.8 times.',
+        'Secure the graft at its periphery and, where needed, within the graft to prevent tenting.',
+        'A tie-over bolster provides even pressure and reduces shear and fluid collection.',
+        'Negative pressure wound therapy can help secure grafts in difficult locations and large wounds; avoid routine bolster or NPWT use over a free or pedicled muscle flap when it would compromise flap pressure or monitoring.'
+      ],
+      checkpoint: { question: 'Which graft is generally preferred over a hand joint when cosmetic and functional outcomes are important?', expectedAnswer: 'A sheet graft.', explanation: 'Meshing may worsen the cosmetic and functional result around a joint.' }
+    },
+    {
+      id: 'ftsg-donor-care', title: '7. FTSG application and donor-site care', kind: 'text', estimatedMinutes: 6,
+      content: 'FTSG is harvested with the full dermis and is commonly used for small defects where colour, texture and reduced secondary contraction are important. The donor site is usually designed to permit primary closure. Excess subcutaneous fat is carefully removed from the graft to improve contact and survival.',
+      bullets: [
+        'An elliptical donor-site design helps achieve primary closure.',
+        'Debulk subcutaneous fat carefully, leaving the dermis intact.',
+        'A bolster dressing can provide stable contact at the recipient site.',
+        'STSG donor sites heal by re-epithelialisation from retained dermal appendages; healing may take approximately 14–21 days.',
+        'A moist donor-site environment supports re-epithelialisation. Non-adherent dressings with an appropriate protective or occlusive layer are commonly used.',
+        'Donor-site dressing choice and change frequency depend on wound characteristics and local practice.'
+      ],
+      checkpoint: { question: 'Why can an STSG donor site re-epithelialise without primary closure?', expectedAnswer: 'Because dermal appendages remain in the donor bed and provide epithelial cells.', explanation: 'Hair follicles and other retained appendages support re-epithelialisation.' }
+    },
+    {
+      id: 'failure-complications', title: '8. Graft failure and postoperative assessment', kind: 'algorithm', estimatedMinutes: 7,
+      content: 'The common mechanisms of graft failure are mechanical separation, fluid collection, infection and inadequate perfusion. When a graft fails, assess the recipient bed, fixation, dressing, fluid collection, infection and patient-related factors rather than focusing only on the graft itself.',
+      bullets: [
+        'Shear or movement disrupts early adherence.',
+        'Haematoma and seroma separate the graft from the recipient bed.',
+        'Infection and biofilm can prevent successful take.',
+        'Poor vascularity, irradiated tissue and avascular exposed structures reduce the chance of survival.',
+        'Smoking, anticoagulation and systemic comorbidities may increase risk.',
+        'For a radial forearm flap donor site graft, retain paratenon over the flexor tendons and immobilise the wrist and hand during early graft take; a period of 1–2 weeks is commonly used.'
+      ],
+      checkpoint: { question: 'A graft is pale and mobile on postoperative day 2 with a fluid collection beneath it. What is the likely problem?', expectedAnswer: 'Early graft separation due to a haematoma or seroma, with impaired adherence and take.', explanation: 'Fluid beneath the graft prevents close contact with the vascular recipient bed.' }
+    }
+  ],
+  knowledgeCheck: [
+    { id:'sg-q1', type:'single-best-answer', sourceId:'essentials-qa-2023-ch19', sourceTopic:'graft-classification', difficulty:'foundational', reviewStatus:'content-inspected', prompt:'Cadaveric skin is temporarily applied to a patient with a large burn. How is this graft classified?', options:['Autograft','Allograft','Xenograft','Composite graft','Alloplast'], correctIndex:1, answer:'Allograft.', explanation:'An allograft is transferred between different individuals of the same species.' },
+    { id:'sg-q2', type:'single-best-answer', sourceId:'essentials-2022-ch19', sourceTopic:'recipient-bed', difficulty:'core', reviewStatus:'content-inspected', prompt:'Which recipient-bed finding is a contraindication to immediate skin grafting?', options:['Healthy red granulation tissue','Intact paratenon over tendon','Active wound infection','Well-vascularised fascia','Adequate haemostasis'], correctIndex:2, answer:'Active wound infection.', explanation:'The wound should be clean and free of active infection before graft placement.' },
+    { id:'sg-q3', type:'single-best-answer', sourceId:'essentials-2022-ch19', sourceTopic:'avascular-structures', difficulty:'core', reviewStatus:'content-inspected', prompt:'A wound has exposed tendon without paratenon. Why is a skin graft unlikely to take directly?', options:['The tendon is too elastic','The tendon surface is avascular','The tendon produces excess collagen','The tendon is always infected','The tendon prevents epithelial migration from the graft'], correctIndex:1, answer:'The tendon surface is avascular.', explanation:'A graft requires a vascularised recipient bed; intact paratenon or healthy granulation tissue may provide this.' },
+    { id:'sg-q4', type:'single-best-answer', sourceId:'essentials-qa-2023-ch19', sourceTopic:'graft-take', difficulty:'foundational', reviewStatus:'content-inspected', prompt:'Which sequence correctly describes skin graft take?', options:['Fibrin adherence → imbibition → inosculation → revascularisation','Imbibition → fibrin adherence → revascularisation → inosculation','Inosculation → fibrin adherence → imbibition → revascularisation','Revascularisation → imbibition → fibrin adherence → inosculation','Fibrin adherence → inosculation → revascularisation → imbibition'], correctIndex:0, answer:'Fibrin adherence → imbibition → inosculation → revascularisation.', explanation:'The sequence progresses from early adherence to nutrient diffusion and then vascular connection.' },
+    { id:'sg-q5', type:'single-best-answer', sourceId:'essentials-2022-ch19', sourceTopic:'imbibition', difficulty:'core', reviewStatus:'content-inspected', prompt:'During which period does plasmatic imbibition mainly occur?', options:['First 6 hours','24–48 hours','48–72 hours','Days 4–6','After 2 weeks'], correctIndex:1, answer:'24–48 hours.', explanation:'Nutrients diffuse from the recipient bed into the graft during this early period.' },
+    { id:'sg-q6', type:'single-best-answer', sourceId:'essentials-qa-2023-ch19', sourceTopic:'inosculation', difficulty:'core', reviewStatus:'content-inspected', prompt:'What happens during inosculation?', options:['The donor site re-epithelialises','Fibrin is first deposited','Donor and recipient capillary ends align and connect','The graft undergoes secondary contraction','The epidermis becomes keratinised'], correctIndex:2, answer:'Donor and recipient capillary ends align and connect.', explanation:'Inosculation precedes full revascularisation of the graft.' },
+    { id:'sg-q7', type:'single-best-answer', sourceId:'essentials-2022-ch19', sourceTopic:'graft-composition', difficulty:'foundational', reviewStatus:'content-inspected', prompt:'Which structures are included in a split-thickness skin graft?', options:['Epidermis only','Epidermis and part of dermis','Entire dermis without epidermis','Dermis and subcutaneous fat','Epidermis, dermis and fascia'], correctIndex:1, answer:'Epidermis and part of dermis.', explanation:'An STSG contains the full epidermis and a variable portion of the dermis.' },
+    { id:'sg-q8', type:'single-best-answer', sourceId:'essentials-2022-ch19', sourceTopic:'STSG-FTSG', difficulty:'core', reviewStatus:'content-inspected', prompt:'Which is an advantage of an STSG compared with an FTSG?', options:['Better colour and texture match','Less secondary contraction','More reliable graft take','Less donor-site re-epithelialisation','Greater dermal appendage transfer'], correctIndex:2, answer:'More reliable graft take.', explanation:'The smaller dermal component makes STSG more likely to survive on a suitable but less demanding bed.' },
+    { id:'sg-q9', type:'single-best-answer', sourceId:'essentials-qa-2023-ch19', sourceTopic:'secondary-contraction', difficulty:'core', reviewStatus:'content-inspected', prompt:'Which graft is more prone to secondary contraction?', options:['Full-thickness skin graft','Split-thickness skin graft','Composite skin-cartilage graft only','Allograft only','Xenograft only'], correctIndex:1, answer:'Split-thickness skin graft.', explanation:'Thinner grafts with less dermis have greater secondary contraction.' },
+    { id:'sg-q10', type:'single-best-answer', sourceId:'essentials-2022-ch19', sourceTopic:'primary-contraction', difficulty:'advanced', reviewStatus:'content-inspected', prompt:'Which statement about primary graft contraction is correct?', options:['It occurs months after grafting and is caused by myofibroblasts','It occurs immediately after harvest and is greater in thicker grafts','It occurs only in meshed grafts','It is unrelated to dermal elastin','It is greater in thinner STSGs than in FTSGs'], correctIndex:1, answer:'It occurs immediately after harvest and is greater in thicker grafts.', explanation:'Primary contraction is associated with elastic recoil in the dermis.' },
+    { id:'sg-q11', type:'single-best-answer', sourceId:'essentials-2022-ch19', sourceTopic:'donor-sites', difficulty:'foundational', reviewStatus:'content-inspected', prompt:'Which is a common donor site for an FTSG?', options:['Anterior thigh only','Preauricular skin','Mid-back only','Calf only','Plantar heel'], correctIndex:1, answer:'Preauricular skin.', explanation:'Preauricular, postauricular, supraclavicular, groin and axilla are common FTSG donor sites.' },
+    { id:'sg-q12', type:'single-best-answer', sourceId:'essentials-qa-2023-ch19', sourceTopic:'meshing', difficulty:'advanced', reviewStatus:'content-inspected', prompt:'A 3:1 meshed STSG is used for a large burn. What expansion was reported in the chapter example?', options:['1.2 times','1.36 times','1.5 times','1.8 times','3 times exactly'], correctIndex:3, answer:'Approximately 1.8 times.', explanation:'The actual expansion may be less than the nominal mesh ratio.' },
+    { id:'sg-q13', type:'single-best-answer', sourceId:'essentials-qa-2023-ch19', sourceTopic:'sheet-versus-mesh', difficulty:'core', reviewStatus:'content-inspected', prompt:'Which graft is generally preferred over a functional hand joint when a good cosmetic and functional result is important?', options:['A widely meshed graft','A sheet graft','A 3:1 meshed graft','A temporary xenograft','A cadaveric allograft'], correctIndex:1, answer:'A sheet graft.', explanation:'Meshing may worsen cosmetic and functional outcomes around joints.' },
+    { id:'sg-q14', type:'single-best-answer', sourceId:'essentials-2022-ch19', sourceTopic:'donor-site-healing', difficulty:'core', reviewStatus:'content-inspected', prompt:'Why can an STSG donor site heal by re-epithelialisation?', options:['The entire dermis remains intact','Retained dermal appendages provide epithelial cells','The donor site receives a free flap','The epidermis regenerates from fascia','A skin substitute forms a new dermis'], correctIndex:1, answer:'Retained dermal appendages provide epithelial cells.', explanation:'Hair follicles and other appendages in the remaining dermis support re-epithelialisation.' },
+    { id:'sg-q15', type:'single-best-answer', sourceId:'essentials-qa-2023-ch19', sourceTopic:'postoperative-care', difficulty:'advanced', reviewStatus:'content-inspected', prompt:'A radial forearm flap donor site has been covered with an STSG. What is the most important early measure to protect graft take over the flexor tendons?', options:['Daily graft exposure to air','Wrist and hand immobilisation for approximately 1–2 weeks','Immediate active wrist mobilisation','Routine systemic antibiotics for 5 days','Daily aggressive massage'], correctIndex:1, answer:'Wrist and hand immobilisation for approximately 1–2 weeks.', explanation:'Immobilisation reduces shear over the graft while early adherence and vascular connection develop.' },
+    { id:'sg-q16', type:'single-best-answer', sourceId:'essentials-2022-ch19', sourceTopic:'graft-failure', difficulty:'foundational', reviewStatus:'content-inspected', prompt:'Which is a common cause of skin graft failure?', options:['Adequate haemostasis','Stable fixation','Haematoma beneath the graft','Healthy granulation tissue','Good recipient-site perfusion'], correctIndex:2, answer:'Haematoma beneath the graft.', explanation:'A collection separates the graft from the recipient bed and interferes with take.' },
+    { id:'sg-q17', type:'single-best-answer', sourceId:'essentials-2022-ch19', sourceTopic:'FTSG-preparation', difficulty:'advanced', reviewStatus:'content-inspected', prompt:'Why is excess subcutaneous fat carefully removed from an FTSG before inset?', options:['To increase hair growth','To improve contact and vascular access from the recipient bed','To increase primary contraction','To prevent all secondary contraction','To make the graft behave like an allograft'], correctIndex:1, answer:'To improve contact and vascular access from the recipient bed.', explanation:'A graft needs close contact with a vascular recipient bed; excess fat can interfere with this.' },
+    { id:'sg-q18', type:'single-best-answer', sourceId:'essentials-qa-2023-ch19', sourceTopic:'graft-failure', difficulty:'advanced', reviewStatus:'content-inspected', prompt:'A graft is mobile on postoperative day 2 and a fluid collection is present beneath it. What is the most likely mechanism of impending graft loss?', options:['Excessive sensory reinnervation','Separation from the recipient bed with impaired adherence','Excessive primary contraction','Rapid donor-site epithelialisation','Increased dermal appendage density'], correctIndex:1, answer:'Separation from the recipient bed with impaired adherence.', explanation:'Fluid beneath the graft prevents close contact and disrupts the early stages of graft take.' }
+  ],
+  caseLinks: [],
+  version: '0.1.0'
+};
+

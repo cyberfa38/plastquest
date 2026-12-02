@@ -429,3 +429,24 @@ if (anesthesiaNode) {
   anesthesiaNode.uemsCompetencies = [];
   anesthesiaNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, case: true, recall: true, oralPresentation: true, examinerDefence: true };
 }
+
+
+// Pain management in plastic surgery: directly inspected Janis Chapter 13 and Q&A Companion Chapter 13.
+const painManagementNode = curriculumRegistry.find(n => n.domain === 'Foundations' && n.topic === 'Pain management in plastic surgery');
+if (painManagementNode) {
+  painManagementNode.sourceStatus = 'source-mapped';
+  painManagementNode.objectives = [
+    'Differentiate acute pain from chronic persistent postsurgical pain',
+    'Recognise consequences of inadequate analgesia and opioid adverse effects',
+    'Identify risk factors for persistent opioid use and apply opioid stewardship',
+    'Construct multimodal analgesic plans using local, regional and systemic agents',
+    'Apply ERAS principles and safe discharge counselling',
+  ];
+  painManagementNode.prerequisites = ['Pain physiology', 'Pharmacology', 'Anesthesia'];
+  painManagementNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 13: Pain Management in Plastic Surgery', pages: 'pp. 159–167', verified: true, note: 'Chapter and page mapping verified; content inspected for pain physiology, consequences of inadequate pain control, opioids, persistent use, diversion, multimodal analgesia, systemic agents, local/regional techniques and ERAS.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 13: Pain Management in Plastic Surgery', pages: 'pp. 118–125', verified: true, note: 'Chapter and page mapping verified; questions and explanations inspected for opioid stewardship, persistent use, risk factors, waste/diversion, ERAS and multimodal analgesia.' },
+  ];
+  painManagementNode.uemsCompetencies = [];
+  painManagementNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, case: true, recall: true, oralPresentation: true, examinerDefence: true };
+}

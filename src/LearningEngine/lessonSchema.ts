@@ -70,7 +70,7 @@ export const woundHealingLessonScaffold: PlasticSurgeryLesson = {
   id: 'foundations-wound-healing',
   topic: 'Wound Healing',
   world: 'Foundations',
-  summary: 'A structured lesson covering the biology and clinical factors that influence wound repair.',
+  summary: 'A source-based lesson on the overlapping phases of wound repair, cellular response, matrix formation, epithelialisation, contraction, remodelling and clinical implications.',
   objectives: [
     'Explain the phases of wound healing and how they overlap.',
     'Describe the main cellular and extracellular matrix events in repair.',
@@ -80,17 +80,121 @@ export const woundHealingLessonScaffold: PlasticSurgeryLesson = {
   prerequisites: ['Skin anatomy', 'Basic cell biology'],
   tags: ['wound', 'healing', 'biology', 'scar', 'foundations'],
   levels: ['beginner', 'core-resident', 'advanced', 'specialist-board'],
-  estimatedMinutes: 25,
+  estimatedMinutes: 46,
   uemsCompetencies: [],
   sourceReviewStatus: 'inspected',
   sources: [{ sourceId: 'essentials-2022-ch1', title: 'Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 1: Wound Healing', pageRange: '3–11', mappingVerified: true, contentInspected: true }, { sourceId: 'essentials-qa-2023-ch1', title: 'Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 1: Wound Healing', pageRange: '3–9', mappingVerified: true, contentInspected: true }],
   sections: [
-    { id: 'orientation', title: 'Why wound healing matters', kind: 'text', estimatedMinutes: 2, content: 'Healing restores barrier and tissue integrity. Plastic surgery decisions depend on wound biology: when to close, how to prepare the wound bed, how long tissues remain weak, and which patient or local factors may lead to infection, dehiscence, delayed healing or abnormal scars.', levelContent: { beginner: {content:'Wound healing is the body’s process of repairing injured tissue. It restores the skin barrier and helps protect the body. In plastic surgery, we use this knowledge to decide when and how to close wounds and how to reduce problems such as infection or wound separation.'}, 'core-resident': {content:'Wound repair guides closure timing, wound-bed preparation and postoperative care. Assess patient factors and local conditions that may impair healing, and anticipate infection, dehiscence, delayed healing and abnormal scarring.'}, advanced: {content:'Apply wound biology to reconstructive decisions: optimise the wound bed, account for tissue perfusion and systemic modifiers, and balance closure strategy against infection, dehiscence, delayed repair and scar risk. Explain how the biological phase influences timing and intervention.'}, 'specialist-board': {content:'At board level, synthesise wound biology, patient risk and local tissue quality to justify timing and method of closure or reconstruction. Prioritise modifiable factors, identify when the wound is not ready for definitive closure, and defend a plan while anticipating failure modes and scar outcomes.'}} },
-    { id: 'phases', title: 'Phases of healing', kind: 'anatomy', estimatedMinutes: 6, content: 'Three overlapping phases: inflammatory (days 1–6), fibroproliferative (day 4 to week 3), and maturation/remodeling (week 3 to 1 year). The timing is a high-yield examination point.' },
-    { id: 'cells-matrix', title: 'Cells and extracellular matrix', kind: 'text', estimatedMinutes: 5, content: 'Inflammation: injured vessels constrict for 5–10 minutes; platelets and fibrin create a clot and signal repair. Vasodilation and permeability follow. Neutrophils arrive at 24–48 hours but are not critical to healing. Macrophages dominate around 48–96 hours and are the most critical orchestrators. Fibroblasts enter on days 2–3, become dominant around day 7, and synthesize collagen from day 5 to week 3. Hyaluronic acid and other GAGs form the matrix. Low oxygen and lactate, VEGF and PDGF-B stimulate angiogenesis.' },
-    { id: 'factors', title: 'Factors that influence healing', kind: 'key-points', estimatedMinutes: 5, content: 'Epithelialization: loss of contact inhibition mobilizes edge/appendage cells; they migrate across the wound, basal cells proliferate behind them, then cells differentiate after migration stops. Myofibroblasts appear around day 3, are most active days 10–21, and contract the wound. More dermis means less secondary contraction. Growth factors: FGF—fibroblast/keratinocyte proliferation and fibroblast chemotaxis; VEGF—angiogenesis; TGF-β—fibroblast migration/proliferation; PDGF—cell proliferation/chemotaxis and matrix production; EGF—keratinocyte/fibroblast division and migration.' },
-    { id: 'abnormal', title: 'Abnormal healing and complications', kind: 'complications', estimatedMinutes: 4, content: 'Remodeling starts around week 3. After 3–5 weeks collagen synthesis and breakdown reach equilibrium; collagen organization and cross-linking improve. Type III is replaced by type I, restoring the approximate 4:1 ratio. GAGs, water, vascularity and cell numbers decrease. Tensile strength: ~3% at 1 week, ~30% at 3 weeks, ~80% at 3 months; never fully returns to normal. Hypertrophic scars stay within the wound boundary; keloids extend beyond it and have high recurrence, so multimodal treatment is generally needed.' },
-    { id: 'clinical', title: 'Clinical application', kind: 'case', estimatedMinutes: 3, content: 'Primary healing: edges closed soon after injury. Secondary healing: contraction and epithelialization. Delayed primary closure: wound is prepared/debrided and closed later. Systemic factors include diabetes, vascular disease, renal failure, immunodeficiency, nutrition, smoking, steroids and age. Local factors include oxygen/perfusion, infection and biofilm, radiation, edema, moisture and warmth. Optimize comorbidities and correct local wound conditions. Chronic wounds may have persistent inflammation; debridement removes devitalized tissue and inflammatory mediators to encourage progression.' },
+    {
+      id: 'orientation', title: 'Why wound biology matters', kind: 'text', estimatedMinutes: 3,
+      content: 'Wound healing is a coordinated biological response that restores tissue continuity and the skin barrier. In plastic surgery, it affects the timing and method of closure, the choice of suture, postoperative activity, graft behaviour and scar quality. The phases overlap; they are a framework for understanding events, not isolated compartments.',
+      bullets: [
+        'Think in terms of haemostasis, inflammation, fibroplasia and matrix remodelling.',
+        'A wound that remains in prolonged inflammation may fail to progress normally.',
+        'Clinical decisions must also account for local tissue quality and patient-related factors.'
+      ],
+      checkpoint: { question: 'Are the phases of wound healing separate, non-overlapping stages?', expectedAnswer: 'No. They overlap in time.', explanation: 'The Essentials chapter explicitly highlights overlapping phases and their different durations.' }
+    },
+    {
+      id: 'phases', title: 'The three phases and their timeline', kind: 'comparison', estimatedMinutes: 5,
+      content: 'Essentials describes three overlapping phases. The inflammatory phase extends from day 1 to day 6. The fibroproliferative phase begins around day 4 and continues to week 3. The maturation or remodelling phase begins around week 3 and may continue to 1 year. These ranges overlap and should not be memorised as rigid boundaries.',
+      table: {
+        headers: ['Phase', 'Approximate timing', 'Main events'],
+        rows: [
+          ['Inflammatory', 'Days 1–6', 'Vascular response, clot, inflammatory cell recruitment'],
+          ['Fibroproliferative', 'Day 4–week 3', 'Fibroblasts, matrix production, angiogenesis, epithelialisation'],
+          ['Maturation / remodelling', 'Week 3–1 year', 'Collagen reorganisation, cross-linking and changing tissue strength']
+        ]
+      },
+      checkpoint: { question: 'A wound is on day 5. Which phases may be active?', expectedAnswer: 'The inflammatory and fibroproliferative phases overlap at this time.', explanation: 'The stated timelines overlap from approximately day 4 to day 6.' }
+    },
+    {
+      id: 'inflammation', title: 'Haemostasis and inflammatory response', kind: 'anatomy', estimatedMinutes: 6,
+      content: 'Immediately after injury, injured vessels constrict for approximately 5–10 minutes. Platelets and fibrin form a clot. The clot provides an initial matrix and carries signals that initiate repair. Vasodilation and increased vascular permeability follow; histamine, serotonin and nitric oxide are listed mediators. Chemotactic signals include platelet products, coagulation products, complement C5a, tissue products and bacterial products.',
+      bullets: [
+        'Margination: leukocytes increase adhesion to the vessel wall.',
+        'Diapedesis: cells pass through the vessel wall into tissue.',
+        'Neutrophils: arrive at about 24–48 hours; phagocytosis and inflammatory activity; the chapter states they are not critical to wound healing.',
+        'Macrophages: about 48–96 hours; become the dominant population and are described as the most critical coordinators of growth-factor signalling.',
+        'Lymphocytes: about days 5–7; their role is less clearly defined in the chapter.'
+      ],
+      checkpoint: { question: 'Which cell population becomes dominant at approximately 48–96 hours?', expectedAnswer: 'Macrophages.', explanation: 'They coordinate the transition toward fibroproliferation through growth-factor signalling.' }
+    },
+    {
+      id: 'fibroproliferation', title: 'Fibroplasia, matrix and angiogenesis', kind: 'text', estimatedMinutes: 6,
+      content: 'Fibroblasts enter the wound around days 2–3, become the dominant cell population at approximately day 7, and produce collagen at a high rate from day 5 to week 3. Matrix production includes glycosaminoglycans: hyaluronic acid appears first, followed by chondroitin-4 sulfate, dermatan sulfate and heparan sulfate. Tensile strength begins to rise around days 4–5. Angiogenesis is stimulated by low oxygen tension and high lactate, with VEGF and PDGF-B identified in the chapter.',
+      bullets: [
+        'Angiogenesis means new vessels arise from existing vessels.',
+        'Vasculogenesis means vessels form de novo.',
+        'FGF: fibroblast and keratinocyte proliferation; fibroblast chemotaxis.',
+        'VEGF: endothelial proliferation and migration, supporting angiogenesis.',
+        'TGF-β: fibroblast migration and proliferation.',
+        'PDGF: proliferation and chemotaxis of several cell types and production of extracellular matrix proteins.',
+        'EGF: keratinocyte and fibroblast division and migration.'
+      ],
+      checkpoint: { question: 'Which growth factor is paired with angiogenesis in the source table?', expectedAnswer: 'VEGF.', explanation: 'The source links VEGF to endothelial-cell proliferation and migration.' }
+    },
+    {
+      id: 'epithelialization-contraction', title: 'Epithelialisation and wound contraction', kind: 'text', estimatedMinutes: 5,
+      content: 'Epithelialisation includes mobilisation, migration, mitosis and differentiation. Loss of contact inhibition allows cells at the wound edge, and cells from appendages in partial-thickness wounds, to flatten and migrate. Basal cells behind the advancing edge proliferate to replace cells. Differentiation and restoration of epithelial layers follow when migration stops.',
+      bullets: [
+        'Myofibroblasts are specialised contractile fibroblasts distributed through granulation tissue.',
+        'They appear around day 3, are most active around days 10–21, and disappear as contraction is completed.',
+        'More dermis in the wound is associated with less contraction.',
+        'The chapter notes less secondary contraction with full-thickness than split-thickness skin grafts.',
+        'Myofibroblasts are also implicated in Dupuytren contracture.'
+      ],
+      checkpoint: { question: 'Which cell is chiefly responsible for reducing the surface area of a granulating wound?', expectedAnswer: 'The myofibroblast.', explanation: 'Its contractile elements help contract the wound bed.' }
+    },
+    {
+      id: 'remodelling-strength', title: 'Collagen remodelling and tensile strength', kind: 'comparison', estimatedMinutes: 6,
+      content: 'During maturation, collagen synthesis and breakdown reach equilibrium after approximately 3–5 weeks. Collagen fibres become better organised and develop stronger cross-links. Type III collagen is replaced by type I, restoring the normal 4:1 ratio described in the chapter. Glycosaminoglycans, water content, vascularity and cellularity decrease. The wound does not regain the full tensile strength of uninjured skin.',
+      table: {
+        headers: ['Time after injury', 'Approximate tensile strength'],
+        rows: [['1 week', '3%'], ['3 weeks', '30%'], ['3 months', '80%']]
+      },
+      bullets: [
+        'Type I collagen is the most abundant collagen type in the body and is dominant in skin, tendon and bone.',
+        'Type III collagen is found in vessel and bowel walls, uterus and skin.',
+        'The chapter links matrix remodelling and collagen deposition to postoperative activity and suture selection.'
+      ],
+      checkpoint: { question: 'What tensile strength does the chapter give at approximately 3 months?', expectedAnswer: 'Approximately 80% of pre-injury strength.', explanation: 'The chapter states that tensile strength never returns to 100%.' }
+    },
+    {
+      id: 'healing-types', title: 'Primary, secondary and delayed primary healing', kind: 'comparison', estimatedMinutes: 4,
+      content: 'Primary healing occurs when wound edges are re-approximated and the wound is closed within hours of creation. Secondary healing occurs when the wound is left to heal through contraction and epithelialisation. Delayed primary healing converts a subacute or chronic wound into an acute wound by sharp debridement, followed by primary closure; the chapter describes healing as comparable to primary closure.',
+      table: {
+        headers: ['Type', 'Defining feature'],
+        rows: [
+          ['Primary', 'Early closure by re-approximating wound edges'],
+          ['Secondary', 'Healing by contraction and epithelialisation'],
+          ['Delayed primary', 'Debridement of a subacute/chronic wound, then primary closure']
+        ]
+      },
+      checkpoint: { question: 'What determines whether a cutaneous wound heals primarily or secondarily in the Q&A Companion question?', expectedAnswer: 'How closely the wound edges are apposed.', explanation: 'The Q&A Companion tests edge approximation rather than mechanism of injury.' }
+    },
+    {
+      id: 'clinical-factors', title: 'Factors affecting healing and clinical translation', kind: 'key-points', estimatedMinutes: 7,
+      content: 'The Essentials chapter discusses genetic and patient-related factors, skin characteristics and age. It identifies predisposition to hypertrophic or keloid scarring and describes inherited connective-tissue conditions. Age affects all stages of healing. The chapter also discusses prolonged inflammation in chronic wounds; debridement aims to remove inflammatory mediators and senescent cells and help reset the wound-healing process.',
+      bullets: [
+        'Assess scar predisposition, skin pigmentation, elasticity, thickness, sebaceous quality and anatomical location.',
+        'The source table describes Ehlers–Danlos syndrome with hyperflexible joints, stretchy fragile skin and easy bruising; surgical intervention is listed as not recommended.',
+        'For chronic wounds, the chapter highlights prolonged, unresolved inflammation and the role of debridement in removing inflammatory mediators and senescent cells.',
+        'The source material also discusses local and systemic modifiers; the specific implications should be considered in the relevant clinical context rather than reduced to a single universal rule.'
+      ],
+      checkpoint: { question: 'What is the stated biological aim of debridement in a chronic wound in Chapter 1?', expectedAnswer: 'To remove inflammatory mediators and senescent cells and help convert the chronic wound environment toward an acute healing response.', explanation: 'This is the chapter’s “resetting” concept.' }
+    },
+    {
+      id: 'exam-synthesis', title: 'EBOPRAS synthesis: explain the process', kind: 'recall', estimatedMinutes: 4,
+      content: 'A concise oral answer should move from the timeline to the dominant cells, matrix events and functional consequences. State that the phases overlap. Then explain early clot formation and macrophage coordination, fibroblast-driven matrix production and angiogenesis, epithelialisation and myofibroblast contraction, and finally collagen remodelling with incomplete recovery of tensile strength.',
+      bullets: [
+        'Do not confuse angiogenesis with vasculogenesis.',
+        'Do not describe neutrophils as the key orchestrators; the source identifies macrophages as most critical.',
+        'Do not claim that a healed wound reaches 100% of normal tensile strength.',
+        'Use the three tensile-strength figures accurately: 3% at 1 week, 30% at 3 weeks and 80% at 3 months.'
+      ],
+      checkpoint: { question: 'Give the three phases, their timing and one key event in each.', expectedAnswer: 'Inflammatory (days 1–6): clot and inflammatory cells; fibroproliferative (day 4–week 3): fibroblasts and matrix; maturation/remodelling (week 3–1 year): collagen organisation and cross-linking.', explanation: 'The time ranges overlap.' }
+    }
   ],
   knowledgeCheck: [
     {"id":"wh-q1","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"phases","weakPointTags":["phases","timing"],"difficulty":"core","reviewStatus":"content-inspected","prompt":"Which statement about normal wound healing is correct?","options":["It consists of five distinct phases","The phases overlap and vary in duration","Vasodilation is the initial vascular response","Fetal wound healing differs from adult healing"],"correctIndex":1,"answer":"The phases overlap and have different durations.","explanation":"Wound healing is a continuous, overlapping process; phases are not distinct or equal in duration."},

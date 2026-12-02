@@ -17,6 +17,7 @@ import PhotographyPilot from './PhotographyPilot';
 import ComplicationPreventionPilot from './ComplicationPreventionPilot';
 import SkinAnatomyPilot from './SkinAnatomyPilot';
 import WoundClosurePilot from './WoundClosurePilot';
+import ScarManagementPilot from './ScarManagementPilot';
 
 type PilotProps = { onComplete: () => void };
 type PilotComponent = ComponentType<PilotProps>;
@@ -39,6 +40,7 @@ const pilotLessonCatalog: Record<string, PilotComponent> = {
   'Complication prevention': ComplicationPreventionPilot,
   'Skin anatomy': SkinAnatomyPilot,
   'Wound closure': WoundClosurePilot,
+  'Scar management': ScarManagementPilot,
   'Basic hand examination': HandExaminationPilot,
   'Flexor tendon injuries': FlexorTendonPilot,
   'Extensor tendon injuries': ExtensorTendonPilot,

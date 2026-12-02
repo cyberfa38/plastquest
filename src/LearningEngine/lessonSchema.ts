@@ -421,7 +421,7 @@ export const scarManagementLessonScaffold: PlasticSurgeryLesson = {
       table:{headers:['Feature','Hypertrophic scar','Keloid'],rows:[
         ['Relation to wound','Within wound borders','Extends beyond wound borders'],
         ['Collagen','Well-organised fibres','Disorganised, thick fibres'],
-        ['Myofibroblasts','Present','Absent in source description'],
+        ['Myofibroblasts','Present','Usually absent'],
         ['Typical sites','Knees, ankles, high-tension areas, burns','Chest/sternum, earlobes, upper arms'],
         ['Natural history','May mature and regress','May continue to grow over time']
       ]},
@@ -438,11 +438,11 @@ export const scarManagementLessonScaffold: PlasticSurgeryLesson = {
     { id:'prevention', title:'Prevention and early scar optimisation', kind:'algorithm', estimatedMinutes:8,
       content:'Prevent abnormal scarring at the time of wound closure by reducing tension and everting wound edges. After surgery, silicone can be started once the wound has epithelialised, approximately 1–2 weeks postoperatively, and continued for at least 3 months. Begin scar massage from around 2–3 weeks; begin only after epithelialisation and when the wound is safe to massage. Protect immature scars from ultraviolet exposure. Use sunscreen from 2–3 weeks after surgery and continue for 18 months. Pressure therapy is mainly used for burn scars and selected earlobe keloids, and requires near-continuous daily compliance.',
       bullets:['Silicone: sheet or gel; start after epithelialisation, around 1–2 weeks; continue at least 3 months.','Massage: firm, regular massage several times daily after the wound has healed sufficiently; source timing is approximately 2–3 weeks.','Photoprotection: clothing/physical protection and sunscreen; UV exposure can cause hyperpigmentation in immature scars.','Pressure garments: selected burn scars and earlobe keloids; compliance is demanding.'],
-      checkpoint:{question:'A patient asks when to start silicone gel on a fresh surgical scar. What do you advise?',expectedAnswer:'After complete epithelialisation, usually around 1–2 weeks after surgery, and continue for at least 3 months.',explanation:'This timing and duration are stated in the Essentials chapter.'}
+      checkpoint:{question:'A patient asks when to start silicone gel on a fresh surgical scar. What do you advise?',expectedAnswer:'After complete epithelialisation, usually around 1–2 weeks after surgery, and continue for at least 3 months.',explanation:'Silicone is used after epithelialisation and requires sustained application.'}
     },
     { id:'topical-injectable', title:'Topical and injectable treatment options', kind:'comparison', estimatedMinutes:8,
       content:'Evidence supports silicone, sunscreen and pressure among topical or external measures. Evidence for onion extract is mixed or weak, and vitamin E has not shown convincing clinical benefit. Intralesional corticosteroids, 5-fluorouracil and bleomycin are described as effective options for hypertrophic scars and keloids. Treatment choice must consider scar type, site, skin characteristics, symptoms and adverse effects.',
-      table:{headers:['Treatment','Source-described role','Important adverse effect / limitation'],rows:[
+      table:{headers:['Treatment','Clinical role','Important adverse effect / limitation'],rows:[
         ['Silicone','Prevention and improvement of hypertrophic scars','Use after epithelialisation; sustained application required'],
         ['Pressure','Selected burn scars and earlobe keloids','Requires 24-hour compliance'],
         ['Corticosteroid injection','Hypertrophic scars and keloids','Can cause depigmentation, particularly in darker skin'],

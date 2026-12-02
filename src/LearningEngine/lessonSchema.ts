@@ -308,7 +308,7 @@ export const woundClosureLessonScaffold: PlasticSurgeryLesson = {
       id: 'suture-techniques', title: '5. Suture techniques, eversion and special patterns', kind: 'comparison', estimatedMinutes: 8,
       content: 'Common closure patterns include simple interrupted and running sutures, mattress techniques, figure-of-eight, three-point, purse-string and progressive-tension sutures. Technique should match tissue, wound geometry, tension and the desired edge position. Skin eversion increases dermal contact by taking a larger bite at depth than at the surface. The early ridge is expected to settle and may reduce dehiscence and scar widening while improving cosmesis.',
       table: {
-        headers: ['Technique', 'Source-described use / principle'],
+        headers: ['Technique', 'Use / principle'],
         rows: [
           ['Vertical or horizontal mattress', 'Useful when eversion is required; can compromise perfusion or cut through tissue if too tight.'],
           ['Running horizontal mattress', 'Distributes coaptive tension along a longer wound length; useful for friable edges.'],

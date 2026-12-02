@@ -152,6 +152,27 @@ if (scarManagementNode) {
   ];
 }
 
+
+ 
+// Skin grafting: chapter and page mapping directly inspected; lesson remains source-inspected, not clinically approved.
+const skinGraftingNode = curriculumRegistry.find(n => n.domain === 'Skin & Soft Tissue' && n.topic === 'Skin grafting');
+if (skinGraftingNode) {
+  skinGraftingNode.sourceStatus = 'source-mapped';
+  skinGraftingNode.objectives = [
+    'Classify grafts by tissue composition and donor relationship',
+    'Select STSG or FTSG for a clinical defect',
+    'Assess recipient-bed suitability and contraindications',
+    'Explain graft adherence and revascularisation in sequence',
+    'Plan harvest, fixation, dressings and donor-site care',
+    'Recognise causes of graft failure',
+  ];
+  skinGraftingNode.prerequisites = ['Skin anatomy', 'Wound healing', 'Wound closure'];
+  skinGraftingNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 19: Skin Grafting', pages: 'pp. 246–253', verified: true, note: 'Directly inspected for graft classification, indications and contraindications, graft take, STSG/FTSG selection, contraction, harvest, meshing, dressings, donor-site care and graft failure.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 19: Skin Grafting', pages: 'pp. 175–179', verified: true, note: 'Directly inspected for recipient-bed suitability, graft take sequence, postoperative immobilisation, meshing, donor sites and graft selection.' },
+  ];
+}
+
 // Pilot metadata: the uploaded Janis Essentials of Plastic Surgery, 3rd ed. (2022),
 // has been directly inspected and chapter/page mapping is verified for this pilot.
 // UEMS competency mapping remains pending.

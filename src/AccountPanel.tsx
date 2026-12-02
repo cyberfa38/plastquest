@@ -85,13 +85,17 @@ function mergeProgress(local:LocalProgress,cloud:LocalProgress):LocalProgress {
   const mastery:Record<string,any>={...(cloud.masteryRecords as Record<string,any>||{})};
   for(const [key,value] of Object.entries(local.masteryRecords as Record<string,any>||{})){
     const prior=mastery[key];
-    mastery[key]=!prior?value:{...prior,...value,score:Math.max(Number(prior.score||0),Number(value.score||0)),attempts:Math.max(Number(prior.attempts||0),Number(value.attempts||0))};
+    const activities:Record<string,number>={...(prior?.activityScores||{})};
+    for(const [activity,score] of Object.entries(value?.activityScores||{}))activities[activity]=Math.max(activities[activity]||0,Number(score)||0);
+    mastery[key]=!prior?value:{...prior,...value,score:Math.max(Number(prior.score||0),Number(value.score||0)),activityScores:activities,lastActivity:String(value.lastActivity||'')>=String(prior.lastActivity||'')?value.lastActivity:prior.lastActivity};
   }
   merged.masteryRecords=mastery;
   const study:Record<string,any>={...(cloud.studyProgress as Record<string,any>||{})};
   for(const [key,value] of Object.entries(local.studyProgress as Record<string,any>||{})){
     const prior=study[key];
-    study[key]=!prior?value:(Number(value.attempts||0)>Number(prior.attempts||0)||Number(value.lastUpdated||0)>=Number(prior.lastUpdated||0)?value:prior);
+    if(!prior){study[key]=value;continue;}
+    const latest=String(value.lastStudied||'')>=String(prior.lastStudied||'')?value:prior;
+    study[key]={...prior,...value,...latest,completedStages:[...new Set([...(prior.completedStages||[]),...(value.completedStages||[])])].sort((x:number,y:number)=>x-y),attempts:Math.max(Number(prior.attempts||0),Number(value.attempts||0)),mastery:Math.max(Number(prior.mastery||0),Number(value.mastery||0)),recallRating:Math.max(Number(prior.recallRating||0),Number(value.recallRating||0))||undefined,applyRating:Math.max(Number(prior.applyRating||0),Number(value.applyRating||0))||undefined};
   }
   merged.studyProgress=study;
   if(cloud.dailyQuest||local.dailyQuest){

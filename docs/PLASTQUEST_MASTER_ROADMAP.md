@@ -657,3 +657,15 @@ At the start of any new PLASTQUEST session:
 - Added question-by-question QA in `docs/content-reviews/SKIN_CANCER_MELANOMA_MCQ_REVIEW.md`.
 - Contemporary-practice caveat: current AJCC staging, SLNB thresholds, systemic therapy and follow-up are not to be frozen to older textbook-era pathways; use current national/local guidelines and MDT decisions.
 - Source status remains `inspected`, not clinically reviewed or approved. No XP/mastery unlock or unsupported UEMS competency claim. No separate oral challenge, learner-level selector/filter, or facial fracture content added. Build verification pending.
+
+
+## 2026-12-02 — Burns Study Room pilot
+- Added Burns as the next Part II — Skin & Soft Tissue topic after Skin cancer and melanoma.
+- Inspected Essentials of Plastic Surgery, 3rd ed., Chapter 21 (pp. 276–289), Essentials Q&A Companion, 2nd ed., Chapter 21 (pp. 201–207 and answer explanations), and UEMS 2024 Burns syllabus (pp. 41–44).
+- Added 13 teaching sections covering the five Rs, mechanism/pathophysiology, burn depth, TBSA, primary survey, inhalation injury, fluid resuscitation, specialist transfer, electrical/chemical/circumferential burns, escharotomy versus fasciotomy, early excision/coverage, critical care/nutrition, reconstruction and rehabilitation.
+- Added 20 original Knowledge Check questions, each with five options, a valid answer index, explanation, source tags and weak-point tags.
+- Registered the exact visible topic label Burns in the Study Room pilot catalog and mapped the curriculum node to the inspected Essentials and UEMS sources.
+- Added question-by-question review at docs/content-reviews/BURNS_MCQ_REVIEW.md.
+- Formula-based fluid estimates are explicitly framed as starting estimates requiring goal-directed titration; current local burn-centre protocols govern thresholds, paediatric/electrical/chemical injury and transfer decisions.
+- Source status remains inspected, question status content-inspected; AI-assisted QA is not independent specialist approval. No XP/mastery unlock or unsupported UEMS codes.
+- Lesson contains teaching and Knowledge Check only. No separate oral challenge, learner-level selector/filter, or facial fracture content added. Build verification pending.

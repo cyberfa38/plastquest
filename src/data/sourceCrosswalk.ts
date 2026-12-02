@@ -598,3 +598,31 @@ if (burnsNode) {
   ];
   burnsNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Vascular anomalies: Essentials Chapter 22 and UEMS 2024 pages 145–146 directly inspected.
+const vascularAnomaliesNode = curriculumRegistry.find(n => n.domain === 'Skin & Soft Tissue' && n.topic === 'Vascular anomalies');
+if (vascularAnomaliesNode) {
+  vascularAnomaliesNode.sourceStatus = 'source-mapped';
+  vascularAnomaliesNode.objectives = [
+    'Apply current ISSVA terminology to vascular tumours and malformations',
+    'Distinguish infantile and congenital haemangiomas from vascular malformations',
+    'Recognise associated syndromes, high-risk features and complications',
+    'Select appropriate clinical and imaging investigations',
+    'Plan medical, laser, interventional radiology and surgical treatment with the MDT',
+  ];
+  vascularAnomaliesNode.prerequisites = ['Skin anatomy', 'Paediatric assessment', 'Basic vascular anatomy'];
+  vascularAnomaliesNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 22: Vascular Anomalies', pages: 'pp. 291–300', verified: true, note: 'Chapter and page mapping verified; content inspected for ISSVA classification, infantile/congenital haemangiomas, capillary, venous, lymphatic and arteriovenous malformations, syndromes, imaging and treatment.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 22: Vascular Anomalies', pages: 'pp. 209–219', verified: true, note: 'Chapter mapping and question explanations inspected for haemangioma epidemiology, natural history, propranolol/timolol, complications, malformations and syndromic associations.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Vascular Anomalies', pages: 'pp. 145–146', verified: true, note: 'Directly inspected for classification, flow distinction, syndromes, imaging, pharmacological treatment, laser, sclerotherapy, embolisation, surgery, MDT and handheld Doppler skills.' },
+  ];
+  vascularAnomaliesNode.uemsCompetencies = [
+    'Classification and natural history of common vascular tumours and malformations; distinguish high- and low-flow lesions',
+    'Recognise PHACE, Kasabach–Merritt, Sturge–Weber, Klippel–Trenaunay, Parkes Weber and hereditary haemorrhagic telangiectasia',
+    'Select ultrasound, MRI, CT and angiography and understand their safety considerations',
+    'Explain pharmacological, laser, sclerotherapy, embolisation and surgical options and complications',
+    'Use handheld Doppler and coordinate specialist multidisciplinary care',
+  ];
+  vascularAnomaliesNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

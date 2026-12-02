@@ -626,3 +626,30 @@ if (vascularAnomaliesNode) {
   ];
   vascularAnomaliesNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Congenital melanocytic nevi: Essentials Chapter 23 and UEMS skin requirements directly inspected.
+const congenitalMelanocyticNeviNode = curriculumRegistry.find(n => n.domain === 'Skin & Soft Tissue' && n.topic === 'Congenital melanocytic nevi');
+if (congenitalMelanocyticNeviNode) {
+  congenitalMelanocyticNeviNode.sourceStatus = 'source-mapped';
+  congenitalMelanocyticNeviNode.objectives = [
+    'Classify CMN by projected adult size, distribution and clinical phenotype',
+    'Assess melanoma and neurocutaneous melanosis risk without overstating uncertain estimates',
+    'Recognise suspicious change and plan appropriate biopsy and imaging',
+    'Discuss surveillance, indications for treatment and reconstructive options',
+    'Provide individualised counselling and coordinate multidisciplinary care',
+  ];
+  congenitalMelanocyticNeviNode.prerequisites = ['Skin anatomy', 'Skin cancer and melanoma', 'Paediatric assessment'];
+  congenitalMelanocyticNeviNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 23: Congenital Melanocytic Nevi', pages: 'pp. 301–306', verified: true, note: 'Chapter and page mapping verified; content inspected for classification, histology, natural history, neurocutaneous melanosis, melanoma risk, surveillance and surgical reconstruction.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 23: Congenital Melanocytic Nevi', pages: 'pp. 217–220', verified: true, note: 'Chapter mapping and answer explanations inspected for giant CMN, histology, malignant transformation, surveillance, management and neurocutaneous melanosis.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Skin and Soft Tissue Surgery — Skin Assessment and Neoplasia', pages: 'pp. 127, 130–131', verified: true, note: 'Directly inspected for melanocytic naevi including giant lesions and risk of malignant transformation, alongside skin tumour assessment and management competencies.' },
+  ];
+  congenitalMelanocyticNeviNode.uemsCompetencies = [
+    'Assess congenital and giant melanocytic naevi and recognise risk features for malignant transformation',
+    'Select appropriate diagnostic assessment, imaging and biopsy for suspicious lesions',
+    'Explain surveillance, excision and reconstructive options with their limitations',
+    'Coordinate multidisciplinary care and counsel patients and families about uncertainty and residual risk',
+  ];
+  congenitalMelanocyticNeviNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

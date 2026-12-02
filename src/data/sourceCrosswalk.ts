@@ -494,3 +494,30 @@ if (complicationPreventionNode) {
   complicationPreventionNode.uemsCompetencies = [];
   complicationPreventionNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, case: true, recall: true, oralPresentation: true, examinerDefence: true };
 }
+
+
+// Skin anatomy: Chapter 16 source mapping and UEMS 2024 basic-science alignment.
+const skinAnatomyNode = curriculumRegistry.find(n => n.domain === 'Skin & Soft Tissue' && n.topic === 'Skin anatomy');
+if (skinAnatomyNode) {
+  skinAnatomyNode.sourceStatus = 'source-mapped';
+  skinAnatomyNode.objectives = [
+    'Describe the development, anatomy and physiology of the epidermis, dermis and skin appendages',
+    'Identify epidermal strata and the principal cellular components of skin',
+    'Explain dermal collagen, elastin, ground substance and their histological distribution',
+    'Describe cutaneous sensory receptors and the organisation of cutaneous vascular plexuses',
+    'Recognise histological changes of intrinsic ageing, photoageing and selected inherited connective-tissue disorders',
+    'Relate skin thickness, tissue quality and vascularity to plastic-surgical planning',
+  ];
+  skinAnatomyNode.prerequisites = ['Basic cell biology', 'Wound healing'];
+  skinAnatomyNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 16: The Basics of Skin', pages: 'pp. 215–222', verified: true, note: 'Chapter and page mapping verified; content inspected for skin functions, embryology, epidermal strata and cells, papillary/reticular dermis, extracellular matrix, appendages, sensory receptors, cutaneous vascular plexuses, ageing and inherited connective-tissue disorders.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 16: The Basics of Skin', pages: 'pp. 151–157', verified: true, note: 'Chapter and page mapping verified; questions and answer explanations inspected for epidermal cells, strata, sensory receptors, dermal structure, collagen types and connective-tissue disorders.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Skin and Soft Tissue Surgery — Basic Sciences and Skin Assessment', pages: 'p. 127', verified: true, note: 'Directly inspected; curriculum requires skin development, anatomy and physiology, epidermal/dermal layers, appendages, histopathology, body-surface anatomy and vascular, neuronal and lymphatic supply/drainage. Regional vascular, neuronal and lymphatic maps remain assigned to relevant regional anatomy topics.' },
+  ];
+  skinAnatomyNode.uemsCompetencies = [
+    'Skin and Soft Tissue Surgery: Basic Sciences and Skin Assessment — development, anatomy and physiology of skin',
+    'Skin and Soft Tissue Surgery: Basic Sciences and Skin Assessment — epidermal and dermal layers, appendageal structures and histopathology',
+    'Skin and Soft Tissue Surgery: Basic Sciences and Skin Assessment — vascular, neuronal and lymphatic supply/drainage (regional detail addressed in regional anatomy topics)',
+  ];
+  skinAnatomyNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true };
+}

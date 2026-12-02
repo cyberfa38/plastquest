@@ -636,3 +636,13 @@ At the start of any new PLASTQUEST session:
 - Source mapping: Essentials of Plastic Surgery, 3rd ed., Chapter 19, pp. 246–253; Q&A Companion, 2nd ed., Chapter 19, pp. 175–179.
 - Source status remains `inspected`, not clinically reviewed or approved. UEMS competency codes remain unassigned pending verification.
 - No facial fracture content added. Build verification pending.
+
+
+## 2026-12-02 — Skin Grafting clinical content and Knowledge Check QA
+- Inspected the uploaded Essentials of Plastic Surgery, 3rd ed., Chapter 19 (pp. 246–253) and Q&A Companion, 2nd ed., Chapter 19 (pp. 175–179) directly through the Library.
+- Reviewed all 18 original Skin Grafting Knowledge Check items for source consistency, answer key, distractor quality, clinical accuracy, ambiguity and EBOPRAS relevance; recorded item-by-item findings in `docs/content-reviews/SKIN_GRAFTING_MCQ_REVIEW.md`.
+- Replaced the duplicate postoperative fluid-collection question with an original question on the expected fate of a cadaveric allograft used for temporary burn coverage.
+- Expanded teaching on temporary allograft/xenograft coverage and rejection, biofilm awareness and culture consideration when infection is suspected, STSG thickness ranges, and STSG versus FTSG reinnervation.
+- Preserved the source-supported 1–2 week immobilisation point specifically for radial forearm flap donor-site grafts; do not generalise it to all grafts.
+- All 18 questions retain five options and valid answer keys. Source status remains `inspected`; question status remains `content-inspected`. This is AI-assisted review, not independent specialist clinical approval. No XP/mastery unlock or UEMS competency code assignment.
+- No separate oral challenge, learner-level UI/filter, or facial fracture content added. Build verification pending.

@@ -300,3 +300,25 @@ if (tissueExpansionNode) {
   tissueExpansionNode.uemsCompetencies = [];
   tissueExpansionNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, case: true, recall: true, oralPresentation: true, examinerDefence: true };
 }
+
+
+// VCA and transplant immunology: directly inspected Janis Chapter 7 and Q&A Companion Chapter 7.
+const vcaNode = curriculumRegistry.find(n => n.domain === 'Foundations' && n.topic === 'Vascularized composite allografts and transplant immunology');
+if (vcaNode) {
+  vcaNode.sourceStatus = 'reviewed';
+  vcaNode.objectives = [
+    'Define transplant tissue types and vascularized composite allografts',
+    'Explain HLA/MHC class I and class II antigen presentation',
+    'Compare innate and adaptive immunity and donor recognition pathways',
+    'Recognise rejection patterns and explain their mechanisms and timing',
+    'Apply Banff grading to skin-containing VCA rejection',
+    'Describe induction, maintenance and rescue immunosuppression and complications',
+  ];
+  vcaNode.prerequisites = ['Wound healing', 'Basics of flaps', 'Microsurgery', 'Reconstructive ladder'];
+  vcaNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 7: Vascularized Composite Allografts and Transplant Immunology', pages: 'pp. 82–87', verified: true, note: 'Chapter and page mapping verified; content inspected for graft definitions, HLA/MHC, innate/adaptive immunity, rejection pathways, VCA rejection, Banff grading and immunosuppression.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 7: Vascularized Composite Allografts and Transplant Immunology', pages: 'pp. 63–67', verified: true, note: 'Chapter and page mapping verified; content inspected for graft types, HLA, rejection, VCA antigenicity, Banff grading, maintenance therapy and immunosuppression complications.' },
+  ];
+  vcaNode.uemsCompetencies = [];
+  vcaNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, complications: true, outcomesAndFollowUp: true, case: true, recall: true, oralPresentation: true, examinerDefence: true };
+}

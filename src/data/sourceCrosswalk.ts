@@ -542,3 +542,31 @@ if (skinAnatomyNode) {
   ];
   skinAnatomyNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true };
 }
+
+
+// Skin cancer and melanoma: Chapter 20 mapping directly inspected; lesson is source-inspected, not clinically approved.
+const skinCancerNode = curriculumRegistry.find(n => n.domain === 'Skin & Soft Tissue' && n.topic === 'Skin cancer and melanoma');
+if (skinCancerNode) {
+  skinCancerNode.sourceStatus = 'source-mapped';
+  skinCancerNode.objectives = [
+    'Assess suspicious pigmented and non-pigmented lesions using focused history and examination',
+    'Differentiate BCC, cSCC and melanoma and recognise high-risk features',
+    'Select an appropriate biopsy method and interpret key histopathological findings',
+    'Apply melanoma Breslow thickness, staging, excision margins and SLNB principles',
+    'Plan oncologic excision and reconstruction through multidisciplinary decision-making',
+  ];
+  skinCancerNode.prerequisites = ['Skin anatomy', 'Wound closure', 'Scar management', 'Skin grafting'];
+  skinCancerNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 20: Basal Cell Carcinoma, Squamous Cell Carcinoma, and Melanoma', pages: 'pp. 255–275', verified: true, note: 'Chapter and page mapping verified; content inspected for BCC, cSCC, premalignant lesions, melanoma pathology, biopsy, staging, excision, nodal management and reconstruction.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 20: Basal Cell Carcinoma, Squamous Cell Carcinoma, and Melanoma', pages: 'pp. 181–197', verified: true, note: 'Chapter and page mapping verified; assessment concepts inspected for BCC risk/Mohs, cSCC risk, melanoma subtypes, biopsy, staging, margins and advanced disease.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Skin and Soft Tissue Surgery; Skin-related Neoplasia of the Head & Neck; Primary Treatment of Skin-related Neoplasia', pages: 'pp. 127, 130–131', verified: true, note: 'Directly inspected for suspicious lesion diagnosis and imaging, histological classification, staging, prognostic factors, margins, MDT, biopsy, nodal assessment, SLNB, imaging interpretation and reconstruction.' },
+  ];
+  skinCancerNode.uemsCompetencies = [
+    'Skin and Soft Tissue Surgery: diagnosis, imaging and management of suspicious skin lesions',
+    'Primary treatment of skin-related neoplasia: histological classification, staging, prognostic factors and excision margins',
+    'Skin-related neoplasia of the head and neck: focused history, examination, nodal assessment, investigations and MDT planning',
+    'Biopsy of skin lesions, lymph-node FNA/core sampling, local flap and skin-graft reconstruction',
+    'Sentinel lymph node biopsy: indications, technique and interpretation',
+  ];
+  skinCancerNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

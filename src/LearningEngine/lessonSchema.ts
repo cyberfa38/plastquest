@@ -1849,6 +1849,7 @@ export const skinGraftingLessonScaffold: PlasticSurgeryLesson = {
         'Autograft: tissue transferred between two sites in the same patient; this is the definitive biological skin cover.',
         'Allograft: tissue transferred between different individuals of the same species, such as cadaveric skin.',
         'Xenograft: tissue transferred between different species; porcine skin is a common example.',
+        'Temporary biological coverage: cadaveric allograft and porcine xenograft can protect selected wounds when autograft is not immediately available. An allograft may become vascularised and is usually rejected at around 10 days; a xenograft is generally rejected before vascularisation.',
         'Composite graft: contains more than one tissue type, for example skin with cartilage.',
         'Alloplast: a synthetic material; it does not biologically integrate like living tissue.'
       ],
@@ -1863,7 +1864,8 @@ export const skinGraftingLessonScaffold: PlasticSurgeryLesson = {
         'Suitable vascularised surfaces include fascia, muscle, healthy granulation tissue, paratenon, periosteum and perichondrium.',
         'Active infection, poor perfusion, persistent shear or movement, and exposed avascular tendon, bone or cartilage without their vascular coverings are contraindications.',
         'Avascular structures may become graftable if a healthy vascularised granulation layer or appropriate covering develops; selected calvarial wounds may be prepared by burring the outer table.',
-        'Assess nicotine exposure, anticoagulation, previous radiotherapy and other comorbidities that may affect graft or donor-site healing.'
+        'Assess nicotine exposure, anticoagulation, previous radiotherapy and other comorbidities that may affect graft or donor-site healing.',
+        'Consider biofilm as a cause of graft loss. If infection is suspected or there is a relevant infection history, perform careful debridement and consider post-debridement tissue culture; interpret results with the clinical picture and local protocol.'
       ],
       checkpoint: { question: 'Can a skin graft reliably take directly on an exposed tendon without paratenon?', expectedAnswer: 'No. The recipient bed is avascular and cannot support reliable graft take.', explanation: 'A vascularised covering such as intact paratenon or healthy granulation tissue is needed.' }
     },
@@ -1874,9 +1876,10 @@ export const skinGraftingLessonScaffold: PlasticSurgeryLesson = {
         headers: ['Feature', 'STSG', 'FTSG'],
         rows: [
           ['Composition', 'Epidermis + part of dermis', 'Epidermis + entire dermis'],
-          ['Take', 'More reliable; less demanding bed', 'Less reliable; needs a good vascular bed'],
+          ['Take', 'Higher chance of survival; less demanding bed', 'Lower chance of survival; needs a well-vascularised bed'],
           ['Secondary contraction', 'Greater', 'Less'],
           ['Primary contraction at harvest', 'Less', 'Greater'],
+          ['Reinnervation', 'Faster', 'More robust sensory recovery'],
           ['Appearance', 'Usually poorer colour and texture match', 'Usually better colour and texture match'],
           ['Donor site', 'Re-epithelialises from retained dermal appendages; can be reharvested', 'Usually requires primary closure'],
           ['Typical use', 'Large areas and less cosmetically sensitive sites', 'Small, cosmetically sensitive defects and selected areas across joints']
@@ -1884,7 +1887,7 @@ export const skinGraftingLessonScaffold: PlasticSurgeryLesson = {
       },
       bullets: [
         'STSG thickness is measured in thousandths of an inch; a common harvest is approximately 10–12/1000 inch.',
-        'Thin, intermediate and thick STSG categories are described according to the amount of dermis harvested.',
+        'STSG thickness categories are commonly described as thin (5–12/1,000 inch), intermediate (12–16/1,000 inch) and thick (greater than 16/1,000 inch); exact harvest selection depends on the recipient site and clinical goal.',
         'FTSG transfers more dermal appendages and may transfer hair from the donor site; choose the donor site carefully.',
         'STSG generally has faster reinnervation; FTSG may provide more robust sensory recovery.'
       ],
@@ -1991,7 +1994,7 @@ export const skinGraftingLessonScaffold: PlasticSurgeryLesson = {
     { id:'sg-q15', type:'single-best-answer', sourceId:'essentials-qa-2023-ch19', sourceTopic:'postoperative-care', difficulty:'advanced', reviewStatus:'content-inspected', prompt:'A radial forearm flap donor site has been covered with an STSG. What is the most important early measure to protect graft take over the flexor tendons?', options:['Daily graft exposure to air','Wrist and hand immobilisation for approximately 1–2 weeks','Immediate active wrist mobilisation','Routine systemic antibiotics for 5 days','Daily aggressive massage'], correctIndex:1, answer:'Wrist and hand immobilisation for approximately 1–2 weeks.', explanation:'Immobilisation reduces shear over the graft while early adherence and vascular connection develop.' },
     { id:'sg-q16', type:'single-best-answer', sourceId:'essentials-2022-ch19', sourceTopic:'graft-failure', difficulty:'foundational', reviewStatus:'content-inspected', prompt:'Which is a common cause of skin graft failure?', options:['Adequate haemostasis','Stable fixation','Haematoma beneath the graft','Healthy granulation tissue','Good recipient-site perfusion'], correctIndex:2, answer:'Haematoma beneath the graft.', explanation:'A collection separates the graft from the recipient bed and interferes with take.' },
     { id:'sg-q17', type:'single-best-answer', sourceId:'essentials-2022-ch19', sourceTopic:'FTSG-preparation', difficulty:'advanced', reviewStatus:'content-inspected', prompt:'Why is excess subcutaneous fat carefully removed from an FTSG before inset?', options:['To increase hair growth','To improve contact and vascular access from the recipient bed','To increase primary contraction','To prevent all secondary contraction','To make the graft behave like an allograft'], correctIndex:1, answer:'To improve contact and vascular access from the recipient bed.', explanation:'A graft needs close contact with a vascular recipient bed; excess fat can interfere with this.' },
-    { id:'sg-q18', type:'single-best-answer', sourceId:'essentials-qa-2023-ch19', sourceTopic:'graft-failure', difficulty:'advanced', reviewStatus:'content-inspected', prompt:'A graft is mobile on postoperative day 2 and a fluid collection is present beneath it. What is the most likely mechanism of impending graft loss?', options:['Excessive sensory reinnervation','Separation from the recipient bed with impaired adherence','Excessive primary contraction','Rapid donor-site epithelialisation','Increased dermal appendage density'], correctIndex:1, answer:'Separation from the recipient bed with impaired adherence.', explanation:'Fluid beneath the graft prevents close contact and disrupts the early stages of graft take.' }
+    { id:'sg-q18', type:'single-best-answer', sourceId:'essentials-2022-ch19', sourceTopic:'temporary-biological-coverage', weakPointTags:['allograft','xenograft','burns'], difficulty:'advanced', reviewStatus:'content-inspected', prompt:'A cadaveric skin allograft is used as temporary coverage for a major burn wound. Which outcome is expected?', options:['It remains permanently integrated','It is usually rejected before vascularisation','It may vascularise and then be rejected at around 10 days','It is converted into an autograft by the recipient','It prevents the need for later definitive wound coverage'], correctIndex:2, answer:'It may vascularise and then be rejected at around 10 days.', explanation:'Cadaveric allograft can provide temporary biological coverage. It may become vascularised before immune rejection; it is not definitive permanent skin replacement.' }
   ],
   caseLinks: [],
   version: '0.1.0'

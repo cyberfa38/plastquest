@@ -592,3 +592,14 @@ At the start of any new PLASTQUEST session:
 - Lesson status remains `inspected`, not clinically reviewed or approved. XP/mastery eligibility remains locked until the established review gate is met.
 - Lesson structure remains teaching content + Knowledge Check only. No separate oral challenge, viva or extra lesson block.
 - Build verification pending.
+
+
+## 2026-12-02 — Skin Anatomy Knowledge Check quality review
+- Reviewed all 18 Skin Anatomy MCQs against the uploaded Essentials Chapter 16 and Q&A Companion Chapter 16 material.
+- Retained original question wording and options; no question stem or answer set was copied verbatim from the Q&A Companion.
+- Strengthened clinical application in the Ehlers–Danlos question (preoperative tissue fragility and abnormal scarring) and the cutis laxa question (skin recoil, wound-healing history and surgical planning).
+- Replaced the normal-skin collagen ratio recall item with an advanced keloid matrix question. The explanation distinguishes adult skin (4:1), immature/hypertrophic scars (2:1), keloids (3:1) and fetal wounds (1:3), and warns that these ratios are teaching values rather than diagnostic tests.
+- Clarified inherited-disorder teaching so poor wound healing is attributed to progeria and microangiopathy to Werner syndrome, rather than grouping both findings ambiguously.
+- Source review confirms: Ehlers–Danlos syndrome is associated with fragile/hyperextensible skin, joint hypermobility and poor wound healing; cutis laxa and pseudoxanthoma elasticum are described with generally normal wound healing; Werner syndrome is associated with microangiopathy.
+- MCQ status remains `content-inspected`; this review does not constitute independent specialist clinical approval. Lesson source status remains `inspected`.
+- Build verification for this quality-review commit pending.

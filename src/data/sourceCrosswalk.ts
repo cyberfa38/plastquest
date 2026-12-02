@@ -473,3 +473,24 @@ if (photographyNode) {
   photographyNode.uemsCompetencies = [];
   photographyNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, case: true, recall: true, oralPresentation: true, examinerDefence: true };
 }
+
+
+// Complication prevention: Chapter 15 source mapping.
+const complicationPreventionNode = curriculumRegistry.find(n => n.domain === 'Foundations' && n.topic === 'Complication prevention');
+if (complicationPreventionNode) {
+  complicationPreventionNode.sourceStatus = 'source-mapped';
+  complicationPreventionNode.objectives = [
+    'Identify patient, procedure and system factors that increase perioperative risk',
+    'Optimise comorbidities, smoking status, nutrition, medications and expectations',
+    'Apply infection prevention, antibiotic timing and VTE risk assessment',
+    'Use the WHO surgical safety checklist and structured team communication',
+    'Anticipate procedure-specific complications and plan risk-reduction measures',
+  ];
+  complicationPreventionNode.prerequisites = ['Wound healing', 'Perioperative assessment', 'Basic surgical principles'];
+  complicationPreventionNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 15: Decreasing Complications in Plastic Surgery', pages: 'pp. 194–211', verified: true, note: 'Chapter and page mapping verified; content inspected for comorbidity optimisation, communication, smoking, nutrition, decolonisation, VTE risk, WHO checklist, antibiotic timing and procedure-specific risk reduction.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 15: Decreasing Complications in Plastic Surgery', pages: 'pp. 136–150', verified: true, note: 'Chapter and page mapping verified; questions and explanations inspected for optimisation, smoking cessation, MRSA decolonisation, Caprini risk, WHO checklist and antibiotic administration.' },
+  ];
+  complicationPreventionNode.uemsCompetencies = [];
+  complicationPreventionNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, case: true, recall: true, oralPresentation: true, examinerDefence: true };
+}

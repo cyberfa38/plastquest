@@ -99,6 +99,24 @@ export function isLearningReady(node: CurriculumNode): boolean {
 }
 
 
+// Complex wound management: directly inspected Janis Chapter 2 source mapping.
+const complexWoundNode = curriculumRegistry.find(n => n.domain === 'Foundations' && n.topic === 'Complex wound management');
+if (complexWoundNode) {
+  complexWoundNode.sourceStatus = 'source-mapped';
+  complexWoundNode.objectives = [
+    'Perform a structured patient and wound assessment',
+    'Select laboratory, imaging and vascular investigations',
+    'Prepare the wound bed and plan debridement',
+    'Recognise indications and contraindications for NPWT',
+    'Build a patient-specific reconstructive plan and monitoring strategy',
+  ];
+  complexWoundNode.prerequisites = ['Wound healing', 'Basic skin and soft-tissue anatomy'];
+  complexWoundNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 2: General Management of Complex Wounds', pages: 'pp. 12–20', verified: true, note: 'Directly inspected for systematic assessment, examination, wound evaluation, investigations, vascular testing, wound-bed preparation and reconstruction planning.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 2: General Management of Complex Wounds', pages: 'pp. 13–19', verified: true, note: 'Directly inspected for NPWT, methylene-blue-assisted debridement, osteoradionecrosis and skin substitute questions.' },
+  ];
+}
+
 // Wound closure: directly inspected source mapping; full lesson is content-inspected, not clinically approved.
 const woundClosureNode = curriculumRegistry.find(n => n.domain === 'Skin & Soft Tissue' && n.topic === 'Wound closure');
 if (woundClosureNode) {

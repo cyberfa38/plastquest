@@ -5,6 +5,23 @@ import { ShieldCheck, Cloud, UserRound, LogOut, RefreshCw, DownloadCloud, CheckC
 const authClient = createAuthClient({ baseURL: window.location.origin });
 type LocalProgress = Record<string, unknown> & { done?: string[]; completedTopics?: string[]; xp?: number; exams?: Record<string, any>; memberName?: string };
 type Props={localName:string;onNameChange:(name:string)=>void;xp:number;level:number;attempts:number;localProgress:LocalProgress;onRestore:(progress:LocalProgress)=>void};
+type LessonReviewRecord={lessonId:string;questionId:string;topic:string;tags:string[];prompt:string;misses:number;correctStreak:number;dueAt:string;lastAttemptAt:string;intervalDays:number;mastered:boolean};
+const LESSON_REVIEW_KEY='plastquest-spaced-review-v1';
+function readLocalLessonReviews():LessonReviewRecord[]{try{return JSON.parse(localStorage.getItem(LESSON_REVIEW_KEY)||'[]')}catch{return []}}
+function mergeLessonReviews(local:LessonReviewRecord[],cloud:LessonReviewRecord[]):LessonReviewRecord[]{
+ const records=new Map<string,LessonReviewRecord>();
+ for(const item of [...cloud,...local]){
+  const key=item.lessonId+'|'+item.questionId,prior=records.get(key);
+  if(!prior){records.set(key,item);continue;}
+  const latest=Date.parse(item.lastAttemptAt)>=Date.parse(prior.lastAttemptAt)?item:prior;
+  records.set(key,{...latest,misses:Math.max(prior.misses||0,item.misses||0),tags:[...new Set([...(prior.tags||[]),...(item.tags||[])])]});
+ }
+ return [...records.values()];
+}
+function restoreLessonReviews(progress:LocalProgress){
+ const records=progress.lessonReviewQueue;
+ if(Array.isArray(records))try{localStorage.setItem(LESSON_REVIEW_KEY,JSON.stringify(records))}catch{}
+}
 function mergeProgress(local:LocalProgress,cloud:LocalProgress):LocalProgress {
   const merged:LocalProgress={...cloud,...local};
   merged.done=[...new Set([...(cloud.done||[]),...(local.done||[])])];
@@ -23,6 +40,10 @@ function mergeProgress(local:LocalProgress,cloud:LocalProgress):LocalProgress {
     exams[id]={...a,...b,attempts:Math.max(a.attempts||0,b.attempts||0),bestScore:Math.max(a.bestScore||0,b.bestScore||0),maxScore:Math.max(a.maxScore||0,b.maxScore||0),lastScore:b.lastScore??a.lastScore,xpEarned:Math.max(a.xpEarned||0,b.xpEarned||0),history:[...unique.values()].sort((x:any,y:any)=>String(y.date).localeCompare(String(x.date))).slice(0,10),weakPoints:[...weakMap.values()].sort((x:any,y:any)=>(y.misses||0)-(x.misses||0))};
   }
   merged.exams=exams;
+  merged.lessonReviewQueue=mergeLessonReviews(
+    readLocalLessonReviews(),
+    Array.isArray(cloud.lessonReviewQueue)?cloud.lessonReviewQueue as LessonReviewRecord[]:[]
+  );
   return merged;
 }
 export default function AccountPanel({localName,onNameChange,xp,level,attempts,localProgress,onRestore}:Props){
@@ -40,15 +61,15 @@ export default function AccountPanel({localName,onNameChange,xp,level,attempts,l
  const googleLogin=async()=>{setBusy(true);setMessage('Connecting to Google…');setIsError(false);try{const result=await authClient.signIn.social({provider:'google',callbackURL:window.location.origin});if(result?.error){setMessage('Google OAuth error: '+(result.error.message||'Sign-in failed'));setIsError(true)}else if(result?.data?.url){window.location.assign(result.data.url)}}catch(e){setMessage(e instanceof Error?e.message:'Google sign-in failed');setIsError(true)}finally{setBusy(false)}};
  const logout=async()=>{setBusy(true);try{await authClient.signOut();setMessage('Signed out.');setSyncStatus('idle')}catch{setMessage('Sign-out failed.');setIsError(true)}finally{setBusy(false)}};
  const cloudGet=async()=>{const res=await fetch('/api/progress',{credentials:'include'});if(!res.ok)throw new Error(res.status===401?'Please sign in again.':'Cloud progress request failed.');return await res.json()};
- useEffect(()=>{if(!user?.id)return;let cancelled=false;(async()=>{try{const data=await cloudGet();if(!cancelled&&data.synced&&data.progress?.progress){onRestore(data.progress.progress);setSyncStatus('synced');setMessage('Account progress loaded from cloud.');setIsError(false)}}catch(e){if(!cancelled){setSyncStatus('error');setMessage(e instanceof Error?e.message:'Cloud restore failed');setIsError(true)}}})();return()=>{cancelled=true}},[user?.id]);
+ useEffect(()=>{if(!user?.id)return;let cancelled=false;(async()=>{try{const data=await cloudGet();if(!cancelled&&data.synced&&data.progress?.progress){restoreLessonReviews(data.progress.progress);onRestore(data.progress.progress);setSyncStatus('synced');setMessage('Account progress loaded from cloud.');setIsError(false)}}catch(e){if(!cancelled){setSyncStatus('error');setMessage(e instanceof Error?e.message:'Cloud restore failed');setIsError(true)}}})();return()=>{cancelled=true}},[user?.id]);
  const sync=async()=>{setBusy(true);setSyncStatus('pending');setMessage('');try{
-  const current=await cloudGet();const combined=current.synced&&current.progress?.progress?current.progress.progress:localProgress;
+  const current=await cloudGet();const combined=mergeProgress(localProgress,current.synced&&current.progress?.progress?current.progress.progress:{});
   const payload={schemaVersion:1,snapshotId:crypto.randomUUID?.()||('pq-'+Date.now()+'-'+Math.random().toString(36).slice(2)),updatedAt:new Date().toISOString(),progress:combined};
   const res=await fetch('/api/progress/sync',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
   const body=await res.json();if(!res.ok)throw new Error(body.error||'Sync failed');
-  onRestore(combined);setSyncStatus('synced');setMessage('Progress synced to your account.');setIsError(false);
+  restoreLessonReviews(combined);onRestore(combined);setSyncStatus('synced');setMessage('Progress and spaced reviews synced to your account.');setIsError(false);
  }catch(e){setSyncStatus('error');setMessage(e instanceof Error?e.message:'Sync failed.');setIsError(true)}finally{setBusy(false)}};
- const restore=async()=>{setBusy(true);setMessage('');try{const data=await cloudGet();if(!data.synced||!data.progress?.progress){setMessage('No cloud snapshot exists yet. Use Sync Progress to create one.');return;}const combined=data.progress.progress;onRestore(combined);setMessage('Cloud progress restored to this account/device.');setSyncStatus('synced');setIsError(false);}catch(e){setMessage(e instanceof Error?e.message:'Restore failed.');setSyncStatus('error');setIsError(true)}finally{setBusy(false)}};
+ const restore=async()=>{setBusy(true);setMessage('');try{const data=await cloudGet();if(!data.synced||!data.progress?.progress){setMessage('No cloud snapshot exists yet. Use Sync Progress to create one.');return;}const combined=data.progress.progress;restoreLessonReviews(combined);onRestore(combined);setMessage('Cloud progress and spaced reviews restored to this account/device.');setSyncStatus('synced');setIsError(false);}catch(e){setMessage(e instanceof Error?e.message:'Restore failed.');setSyncStatus('error');setIsError(true)}finally{setBusy(false)}};
  return <><div className="account-grid"><section className="account-card"><div className="eyebrow"><ShieldCheck size={14}/> SECURE ACCOUNT</div>
   {user?<><div className="account-user"><div className="avatar">{(user.name||user.email||'U').slice(0,1).toUpperCase()}</div><div><b>{user.name||'PLASTQUEST member'}</b><small>{user.email}</small></div></div><p>Your authenticated session is active. Cloud progress is scoped to your account.</p><button className="account-primary" onClick={logout} disabled={busy}><LogOut size={14} style={{verticalAlign:'-2px',marginRight:7}}/>{busy?'Please wait…':'Sign out'}</button></>
   :<><div className="account-tabs"><button className={mode==='signin'?'active':''} onClick={()=>{setMode('signin');setMessage('')}}>Sign in</button><button className={mode==='signup'?'active':''} onClick={()=>{setMode('signup');setMessage('')}}>Create account</button></div><form className="account-form" onSubmit={submit}>{mode==='signup'&&<input value={name} onChange={e=>{setName(e.target.value);onNameChange(e.target.value)}} placeholder="Display name" autoComplete="name"/>}<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="Email address" autoComplete="email"/><input type="password" required minLength={8} value={password} onChange={e=>setPassword(e.target.value)} placeholder="Password (min. 8 characters)" autoComplete={mode==='signup'?'new-password':'current-password'}/><button className="account-primary" disabled={busy}>{busy?'Please wait…':mode==='signup'?'Create account':'Sign in'}</button></form><div className="auth-actions" style={{display:"flex",flexDirection:"column",gap:12,width:"100%",marginTop:12}}><button type="button" className="account-primary google-signin" onClick={googleLogin} disabled={busy} style={{width:"100%",margin:0}}>Continue with Google</button><button type="button" className="secondary-action" onClick={verifySession} disabled={busy} style={{width:"100%",margin:0}}>Verify sign-in status</button></div><p className="account-auth-status"><b>Session status:</b> {sessionQuery.data?"Signed in. Your session is active.":"Not signed in. Use Google or email, then verify your session here."}</p></>}

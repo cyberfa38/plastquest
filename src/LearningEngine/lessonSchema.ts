@@ -1558,3 +1558,260 @@ export const complicationPreventionLessonScaffold: PlasticSurgeryLesson = {
   caseLinks:[],
   version:'0.1.0'
 };
+
+
+// Skin anatomy: source-inspected Skin & Soft Tissue lesson (Chapter 16).
+export const skinAnatomyLessonScaffold: PlasticSurgeryLesson = {
+  id: 'skin-soft-tissue-skin-anatomy',
+  topic: 'Skin anatomy',
+  world: 'Skin & Soft Tissue',
+  summary: 'A structured review of skin layers, cellular components, dermal matrix, appendages, sensory receptors, cutaneous circulation, ageing and inherited connective-tissue disorders.',
+  objectives: [
+    'Describe the functions, embryological origins and major layers of the skin.',
+    'Identify the five epidermal strata and the principal cells within the epidermis.',
+    'Compare papillary and reticular dermis and explain the roles of collagen, elastin and ground substance.',
+    'Describe cutaneous appendages, hypodermis and the principal sensory receptors.',
+    'Explain the organisation of cutaneous vascular plexuses and the clinical relevance of skin thickness and blood supply.',
+    'Recognise major histological changes of intrinsic ageing, photoageing and selected inherited connective-tissue disorders.'
+  ],
+  prerequisites: ['Basic cell biology', 'Wound healing'],
+  tags: ['skin', 'epidermis', 'dermis', 'skin-anatomy', 'appendages', 'cutaneous-circulation', 'foundations'],
+  levels: ['beginner', 'core-resident', 'advanced', 'specialist-board'],
+  estimatedMinutes: 58,
+  uemsCompetencies: ['Skin and Soft Tissue Surgery: Basic Sciences and Skin Assessment — development, anatomy and physiology of skin; appendageal structures; histopathology; body-surface anatomy; vascular, neuronal and lymphatic supply/drainage'],
+  sourceReviewStatus: 'inspected',
+  sources: [
+    { sourceId: 'essentials-2022-ch16', title: 'Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 16: The Basics of Skin', pageRange: '215–222', mappingVerified: true, contentInspected: true },
+    { sourceId: 'essentials-qa-2023-ch16', title: 'Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 16: The Basics of Skin', pageRange: '151–157', mappingVerified: true, contentInspected: true },
+    { sourceId: 'uems-2024-skin-soft-tissue', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Skin and Soft Tissue Surgery — Basic Sciences and Skin Assessment', pageRange: '127', mappingVerified: true, contentInspected: true }
+  ],
+  sections: [
+    {
+      id: 'skin-organisation',
+      title: '1. Skin: organisation and functions',
+      kind: 'anatomy',
+      estimatedMinutes: 4,
+      content: 'The skin is the largest organ of the body and represents approximately 16% of total body weight. It has two principal layers: the epidermis and dermis. The hypodermis, or subcutaneous tissue, lies deep to the dermis and is closely related to the skin but is not part of the skin proper. The skin protects against ultraviolet radiation, mechanical and chemical injury, heat loss and microorganisms. It also contributes to thermoregulation, sensation and vitamin D synthesis.',
+      bullets: [
+        'Epidermis: superficial epithelial barrier.',
+        'Dermis: connective-tissue support, strength, elasticity, vessels, nerves and appendages.',
+        'Hypodermis: adipose and connective tissue providing insulation, energy storage and mobility over deeper structures.',
+        'Skin thickness varies by anatomical site; this matters when planning incision, graft and flap procedures.'
+      ],
+      checkpoint: { question: 'Which two layers constitute the skin proper?', expectedAnswer: 'The epidermis and dermis. The hypodermis lies deep to the dermis.', explanation: 'The subcutaneous layer is closely related to the skin but is not counted as one of its two principal layers.' }
+    },
+    {
+      id: 'embryology',
+      title: '2. Embryological origins',
+      kind: 'comparison',
+      estimatedMinutes: 3,
+      content: 'The epidermis develops from ectoderm, while most of the dermis develops from mesoderm. Some specialised skin cells have a different origin. Melanocytes migrate from the neural crest. Langerhans cells arise from bone-marrow-derived precursor cells and belong to the monocyte/macrophage lineage. Knowing these origins helps explain the different roles of barrier, pigmentary and immune cells.',
+      table: {
+        headers: ['Structure / cell', 'Embryological origin'],
+        rows: [
+          ['Epidermis', 'Ectoderm'],
+          ['Dermis', 'Mesoderm'],
+          ['Melanocyte', 'Neural crest'],
+          ['Langerhans cell', 'Bone-marrow-derived precursor; mesenchymal lineage']
+        ]
+      },
+      checkpoint: { question: 'What is the embryological origin of melanocytes?', expectedAnswer: 'Neural crest.', explanation: 'Melanocytes migrate from the neural crest into the developing skin.' }
+    },
+    {
+      id: 'epidermal-layers',
+      title: '3. Epidermis: five strata',
+      kind: 'anatomy',
+      estimatedMinutes: 7,
+      content: 'The epidermis is an avascular stratified squamous epithelium. It accounts for approximately 5% of full-thickness skin depth in the chapter description. Keratinocytes are the predominant cells. They proliferate in the basal layer, differentiate as they migrate toward the surface and become corneocytes in the stratum corneum. The process of keratinocyte differentiation takes approximately 28–45 days. From deep to superficial, the five strata are basale, spinosum, granulosum, lucidum and corneum. The stratum lucidum is present in thick glabrous skin, especially the palms and soles.',
+      table: {
+        headers: ['Layer (deep → superficial)', 'Key feature'],
+        rows: [
+          ['Stratum basale', 'Mitotically active keratinocytes; melanocytes and tactile cells are also present'],
+          ['Stratum spinosum', 'Viable keratinocytes with prominent intercellular connections'],
+          ['Stratum granulosum', 'Keratinisation and barrier-lipid formation; transition toward cornification'],
+          ['Stratum lucidum', 'Thin translucent layer of nonviable keratinocytes in thick glabrous skin'],
+          ['Stratum corneum', 'Superficial layer of nonviable, cornified keratinocytes; prominent in palms and soles']
+        ]
+      },
+      bullets: [
+        'Mnemonic from deep to superficial: B-S-G-L-C.',
+        'The deeper three strata contain viable keratinocytes; lucidum and corneum contain nonviable/cornified cells.',
+        'The stratum corneum contributes substantially to the thickness of glabrous skin.',
+        'The epidermis has no intrinsic blood vessels; nutrients diffuse from the underlying dermal vascular network.'
+      ],
+      checkpoint: { question: 'Which epidermal layer is characteristic of thick glabrous skin of the palms and soles?', expectedAnswer: 'Stratum lucidum.', explanation: 'The stratum lucidum is the additional translucent layer found in thick glabrous skin.' }
+    },
+    {
+      id: 'epidermal-cells',
+      title: '4. Epidermal cells and their functions',
+      kind: 'comparison',
+      estimatedMinutes: 6,
+      content: 'Keratinocytes form the main physical barrier and contribute to innate defence. Melanocytes produce melanin in melanosomes and transfer it to keratinocytes, providing pigmentation and ultraviolet protection. Langerhans cells are antigen-presenting immune cells. Merkel cells are associated with constant touch and pressure sensation, including static two-point discrimination. Mast cells are principally located in the dermis, where they participate in allergic and inflammatory responses; they should not be confused with Langerhans cells.',
+      table: {
+        headers: ['Cell', 'Main location', 'Principal role'],
+        rows: [
+          ['Keratinocyte', 'Epidermis', 'Barrier; keratin production; receives melanin'],
+          ['Melanocyte', 'Basal epidermis', 'Melanin production; pigmentation and UV protection'],
+          ['Langerhans cell', 'Epidermis', 'Antigen presentation and immune surveillance'],
+          ['Merkel cell', 'Basal epidermis', 'Constant touch and pressure sensation'],
+          ['Fibroblast', 'Dermis', 'Collagen, elastin and extracellular matrix production'],
+          ['Mast cell', 'Dermis', 'Allergic and inflammatory mediator release'],
+          ['Macrophage', 'Dermis', 'Phagocytosis and scavenging']
+        ]
+      },
+      checkpoint: { question: 'Which epidermal cell is responsible for antigen presentation?', expectedAnswer: 'The Langerhans cell.', explanation: 'Langerhans cells are antigen-presenting cells involved in cutaneous immune surveillance.' }
+    },
+    {
+      id: 'dermal-architecture',
+      title: '5. Dermis: papillary and reticular layers',
+      kind: 'comparison',
+      estimatedMinutes: 6,
+      content: 'The dermis is connective tissue and accounts for most of the skin thickness. It is divided into superficial papillary and deeper reticular layers. The papillary dermis begins at the basement membrane beneath the epidermis. It is relatively thin, has a higher proportion of type III collagen and lacks mature elastic fibres. The reticular dermis forms the bulk of the dermis, contains thicker bundles composed mainly of type I collagen and has mature elastic fibres. Dermal thickness varies considerably: it is thinnest in the eyelids and thicker in the scalp, back and feet.',
+      table: {
+        headers: ['Feature', 'Papillary dermis', 'Reticular dermis'],
+        rows: [
+          ['Position', 'Superficial; immediately below epidermis', 'Deep; extends toward hypodermis'],
+          ['Collagen', 'Relatively more type III', 'Predominantly type I in thick bundles'],
+          ['Elastic fibres', 'Mature elastic fibres absent in the chapter description', 'Large, mature elastic fibres present'],
+          ['Structure', 'Fine connective tissue and superficial vascular loops', 'Dense irregular connective tissue; bulk of dermis']
+        ]
+      },
+      bullets: [
+        'Skin thickness is mainly determined by dermal thickness at a given anatomical site.',
+        'Eyelid skin is among the thinnest; scalp and back skin are among the thickest.',
+        'The dermal–epidermal junction provides the interface between epithelial and connective-tissue compartments.'
+      ],
+      checkpoint: { question: 'Which dermal layer contains most of the thick type I collagen bundles?', expectedAnswer: 'The reticular dermis.', explanation: 'The reticular dermis forms most of the dermal thickness and contains large type I collagen bundles.' }
+    },
+    {
+      id: 'dermal-matrix',
+      title: '6. Dermal extracellular matrix',
+      kind: 'text',
+      estimatedMinutes: 6,
+      content: 'The dermal extracellular matrix provides tensile strength, elasticity and a medium for diffusion of metabolites. Collagen is the principal structural protein. Type I collagen predominates in adult skin, with an approximate type I:type III ratio of 4:1. Type III collagen is relatively more abundant in the papillary dermis and in several other tissues, including vessel and bowel walls. Type II collagen is characteristic of hyaline cartilage. Type IV and V collagens are associated with basement membranes. Elastin, assembled from tropoelastin with fibrillin support, allows stretch and elastic recoil. Ground substance is a hydrated gel containing glycosaminoglycans, including hyaluronic acid, and proteoglycans.',
+      table: {
+        headers: ['Matrix component', 'Main role / distribution'],
+        rows: [
+          ['Type I collagen', 'Major collagen in adult skin; tensile strength'],
+          ['Type III collagen', 'Relatively increased in papillary dermis; also vessels, uterus and bowel wall'],
+          ['Type II collagen', 'Hyaline cartilage and selected eye tissues'],
+          ['Type IV and V collagen', 'Basement-membrane-associated collagen types'],
+          ['Elastin', 'Stretch and elastic recoil; fibrillin supports fibre assembly'],
+          ['Ground substance', 'Glycosaminoglycans and proteoglycans; permits metabolite diffusion']
+        ]
+      },
+      bullets: [
+        'Adult skin type I:type III collagen ratio: approximately 4:1.',
+        'The collagen ratio changes in immature scars and abnormal scars; do not assume the normal ratio applies to every scar.',
+        'Elastin fibres decrease with ageing and contribute to reduced recoil.',
+        'Vitamin C and iron are required for normal collagen hydroxylation; deficiencies can impair collagen formation.'
+      ],
+      checkpoint: { question: 'What is the approximate type I:type III collagen ratio in adult skin?', expectedAnswer: 'Approximately 4:1.', explanation: 'Type I collagen is the predominant collagen in normal adult skin.' }
+    },
+    {
+      id: 'appendages-hypodermis',
+      title: '7. Skin appendages and hypodermis',
+      kind: 'anatomy',
+      estimatedMinutes: 5,
+      content: 'Most skin appendages are located in the dermis and may extend into the subcutis. They include hair follicles, sebaceous glands, eccrine sweat glands and apocrine sweat glands. The arrector pili muscle attaches to the hair follicle and contributes to piloerection. Sebaceous glands produce sebum. Eccrine glands are widely distributed and are important for thermoregulation. Apocrine glands are concentrated in selected regions and become functionally active around puberty. The hypodermis contains adipocytes and fibrous septa; it provides insulation, energy storage and a gliding plane between skin and deeper structures.',
+      table: {
+        headers: ['Appendage / structure', 'Main function'],
+        rows: [
+          ['Hair follicle', 'Hair production; associated with sensory and pilosebaceous structures'],
+          ['Sebaceous gland', 'Sebum production'],
+          ['Eccrine sweat gland', 'Sweat production and thermoregulation'],
+          ['Apocrine sweat gland', 'Specialised sweat secretion in selected anatomical regions'],
+          ['Arrector pili muscle', 'Piloerection'],
+          ['Hypodermal adipocyte', 'Energy storage, insulation and contour']
+        ]
+      },
+      checkpoint: { question: 'Which sweat gland is most directly involved in whole-body thermoregulation?', expectedAnswer: 'The eccrine sweat gland.', explanation: 'Eccrine glands are widely distributed and contribute to evaporative cooling.' }
+    },
+    {
+      id: 'sensory-receptors',
+      title: '8. Cutaneous sensation and receptors',
+      kind: 'comparison',
+      estimatedMinutes: 6,
+      content: 'Cutaneous sensation is mediated by free nerve endings and specialised sensory receptors. Receptors detect touch, pressure, vibration, stretch, temperature and potentially harmful stimuli. Free nerve endings are important for pain and temperature. Meissner corpuscles are associated with light touch and dynamic two-point discrimination. Merkel cells contribute to constant touch and static pressure. Pacinian corpuscles detect vibration and deep pressure. Ruffini endings respond to sustained pressure and skin stretch. The bulb of Krause is classically associated with cold sensation in the chapter table.',
+      table: {
+        headers: ['Receptor', 'Sensation / test association'],
+        rows: [
+          ['Free nerve endings', 'Pain, temperature and chemical stimuli'],
+          ['Meissner corpuscle', 'Light touch; dynamic two-point discrimination'],
+          ['Merkel cell / tactile complex', 'Constant touch, pressure and static two-point discrimination'],
+          ['Pacinian corpuscle', 'Vibration and deep pressure'],
+          ['Ruffini ending', 'Sustained pressure and skin stretch; warmth in the chapter table'],
+          ['Bulb of Krause', 'Cold sensation in the chapter table']
+        ]
+      },
+      bullets: [
+        'Dynamic two-point discrimination: moving stimulus; classically linked to Meissner corpuscles.',
+        'Static two-point discrimination: sustained stimulus; classically linked to Merkel cell complexes.',
+        'Use the receptor terminology in context; sensory testing also depends on nerve integrity and anatomical site.'
+      ],
+      checkpoint: { question: 'Which receptor is classically associated with vibration and deep pressure?', expectedAnswer: 'The Pacinian corpuscle.', explanation: 'Pacinian corpuscles are rapidly adapting mechanoreceptors for vibration and deep pressure.' }
+    },
+    {
+      id: 'cutaneous-circulation',
+      title: '9. Cutaneous circulation and clinical relevance',
+      kind: 'anatomy',
+      estimatedMinutes: 6,
+      content: 'The skin has interconnected vascular plexuses arranged at different tissue levels. The chapter illustrates dermal, subpapillary, subdermal and subcutaneous vascular networks, with papillary capillary loops extending toward the epidermis. The epidermis is avascular and receives nutrients by diffusion from the dermal circulation. These communicating networks support skin viability and help explain why vascularity, tissue handling and flap design matter in plastic surgery. The detailed regional arterial territories and perforator anatomy are developed further in flap and regional anatomy topics.',
+      bullets: [
+        'The epidermis has no intrinsic blood vessels.',
+        'Papillary capillary loops lie close to the epidermis and support diffusion.',
+        'Dermal and subdermal plexuses are interconnected with deeper vascular networks.',
+        'Skin perfusion is clinically relevant to incision placement, flap elevation, undermining, graft-bed assessment and wound healing.',
+        'UEMS also expects knowledge of regional vascular, neuronal and lymphatic supply/drainage of the head and neck, trunk and limbs; those regional maps are covered in the relevant anatomical and reconstructive topics rather than inferred from this basic skin chapter.'
+      ],
+      checkpoint: { question: 'How does the avascular epidermis receive oxygen and nutrients?', expectedAnswer: 'By diffusion from the underlying dermal vascular plexus.', explanation: 'The epidermis does not contain its own blood vessels.' }
+    },
+    {
+      id: 'ageing-inherited-disorders',
+      title: '10. Ageing skin and inherited connective-tissue disorders',
+      kind: 'comparison',
+      estimatedMinutes: 8,
+      content: 'Intrinsic ageing produces epidermal and dermal atrophy, flattening of the dermal–epidermal junction, reduced cellular activity and fewer sensory receptors. Photoageing is driven mainly by chronic ultraviolet exposure and is associated with wrinkles, laxity, pigmentary mottling, dermal elastosis and collagen fragmentation. The chapter also reviews inherited disorders that alter skin elasticity and surgical tissue quality. Ehlers–Danlos syndrome is associated with abnormal collagen structure or processing, hypermobile joints, fragile hyperextensible skin and easy bruising. Cutis laxa results from abnormal elastic fibres and causes reduced recoil; wound healing may be relatively normal. Pseudoxanthoma elasticum causes calcification and fragmentation of elastic fibres with characteristic yellowish cobblestone plaques and possible ocular and cardiovascular involvement. Progeria and Werner syndrome have premature-ageing features and may be associated with poor wound healing or microangiopathy.',
+      table: {
+        headers: ['Condition / process', 'Key skin feature', 'Surgical relevance'],
+        rows: [
+          ['Intrinsic ageing', 'Atrophy, flattened junction, reduced cells and receptors', 'Reduced barrier, sensory, vascular and repair responses'],
+          ['Photoageing', 'Rhytids, laxity, mottled pigment, dermal elastosis', 'Assess skin quality and actinic damage'],
+          ['Ehlers–Danlos syndrome', 'Fragile, hyperextensible skin; joint hypermobility; easy bruising', 'Tissue fragility and impaired wound healing may occur'],
+          ['Cutis laxa', 'Loss of elastic recoil and skin laxity', 'Wound healing may be relatively normal'],
+          ['Pseudoxanthoma elasticum', 'Yellow cobblestone plaques from elastic-fibre degeneration/calcification', 'Consider ocular and cardiovascular manifestations'],
+          ['Progeria / Werner syndrome', 'Premature-ageing phenotype', 'Potential poor healing or microangiopathy; assess individually']
+        ]
+      },
+      bullets: [
+        'Intrinsic ageing and photoageing commonly coexist in adults.',
+        'UVA is strongly associated with photoageing; UVB is primarily associated with sunburn.',
+        'Do not assume all inherited skin-laxity disorders have the same wound-healing behaviour.',
+        'Elective aesthetic surgery requires individual assessment of tissue quality, vascular status, comorbidities and expected benefit.'
+      ],
+      checkpoint: { question: 'Which inherited disorder is associated with hypermobile joints, fragile hyperextensible skin and easy bruising?', expectedAnswer: 'Ehlers–Danlos syndrome.', explanation: 'These are characteristic connective-tissue findings described in the chapter.' }
+    }
+  ],
+  knowledgeCheck: [
+    { id:'skin-q1', type:'single-best-answer', sourceId:'essentials-qa-2023-ch16', sourceTopic:'epidermal-immunity', weakPointTags:['epidermis','immune-cells'], difficulty:'foundational', reviewStatus:'content-inspected', prompt:'Which cell in the epidermis is primarily responsible for antigen presentation?', options:['Keratinocyte','Melanocyte','Langerhans cell','Merkel cell','Mast cell'], correctIndex:2, answer:'Langerhans cell.', explanation:'Langerhans cells are antigen-presenting cells involved in cutaneous immune surveillance.' },
+    { id:'skin-q2', type:'single-best-answer', sourceId:'essentials-qa-2023-ch16', sourceTopic:'melanocytes', weakPointTags:['epidermis','pigmentation'], difficulty:'foundational', reviewStatus:'content-inspected', prompt:'Which cell produces melanin and transfers it to keratinocytes?', options:['Fibroblast','Melanocyte','Merkel cell','Langerhans cell','Mast cell'], correctIndex:1, answer:'Melanocyte.', explanation:'Melanocytes are neural-crest-derived cells that produce melanin in melanosomes.' },
+    { id:'skin-q3', type:'single-best-answer', sourceId:'essentials-qa-2023-ch16', sourceTopic:'epidermal-strata', weakPointTags:['epidermis','histology'], difficulty:'foundational', reviewStatus:'content-inspected', prompt:'Which sequence lists the epidermal strata from deep to superficial?', options:['Spinosum, basale, granulosum, corneum, lucidum','Basale, spinosum, granulosum, lucidum, corneum','Basale, granulosum, spinosum, corneum, lucidum','Corneum, lucidum, granulosum, spinosum, basale','Basale, lucidum, spinosum, granulosum, corneum'], correctIndex:1, answer:'Basale → spinosum → granulosum → lucidum → corneum.', explanation:'Remember the order from the basement membrane toward the skin surface.' },
+    { id:'skin-q4', type:'single-best-answer', sourceId:'essentials-qa-2023-ch16', sourceTopic:'stratum-lucidum', weakPointTags:['epidermis','glabrous-skin'], difficulty:'foundational', reviewStatus:'content-inspected', prompt:'Where is the stratum lucidum normally present?', options:['Thin eyelid skin','Hair-bearing scalp','Palms and soles','Axilla only','All body sites'], correctIndex:2, answer:'Palms and soles.', explanation:'The stratum lucidum is characteristic of thick glabrous skin.' },
+    { id:'skin-q5', type:'single-best-answer', sourceId:'essentials-qa-2023-ch16', sourceTopic:'epidermal-thickness', weakPointTags:['epidermis','skin-thickness'], difficulty:'core', reviewStatus:'content-inspected', prompt:'Approximately what proportion of full-thickness skin depth is represented by the epidermis in the chapter summary?', options:['5%','15%','25%','50%','75%'], correctIndex:0, answer:'Approximately 5%.', explanation:'The dermis accounts for most of the full-thickness skin depth.' },
+    { id:'skin-q6', type:'single-best-answer', sourceId:'essentials-qa-2023-ch16', sourceTopic:'dermal-thickness', weakPointTags:['dermis','anatomical-variation'], difficulty:'core', reviewStatus:'content-inspected', prompt:'Which anatomical site has particularly thin skin?', options:['Upper back','Scalp','Eyelid','Sole','Posterior trunk'], correctIndex:2, answer:'Eyelid.', explanation:'The eyelids have among the thinnest skin; the scalp, back and feet are thicker.' },
+    { id:'skin-q7', type:'single-best-answer', sourceId:'essentials-qa-2023-ch16', sourceTopic:'papillary-dermis', weakPointTags:['dermis','collagen'], difficulty:'core', reviewStatus:'content-inspected', prompt:'Which collagen type is relatively more abundant in the papillary dermis?', options:['Type I','Type II','Type III','Type IV','Type V'], correctIndex:2, answer:'Type III collagen.', explanation:'The papillary dermis contains relatively more type III collagen than the reticular dermis.' },
+    { id:'skin-q8', type:'single-best-answer', sourceId:'essentials-qa-2023-ch16', sourceTopic:'reticular-dermis', weakPointTags:['dermis','collagen'], difficulty:'core', reviewStatus:'content-inspected', prompt:'Which feature best describes the reticular dermis?', options:['It is avascular epithelium','It contains the bulk of the dermis and thick type I collagen bundles','It contains no elastic fibres','It is composed mainly of adipocytes','It is found only in glabrous skin'], correctIndex:1, answer:'It contains the bulk of the dermis and thick type I collagen bundles.', explanation:'The reticular dermis is the deeper, thicker connective-tissue layer.' },
+    { id:'skin-q9', type:'single-best-answer', sourceId:'essentials-qa-2023-ch16', sourceTopic:'collagen-ratio', weakPointTags:['dermal-matrix','collagen'], difficulty:'core', reviewStatus:'content-inspected', prompt:'What is the approximate type I:type III collagen ratio in normal adult skin?', options:['1:4','1:1','2:1','4:1','10:1'], correctIndex:3, answer:'Approximately 4:1.', explanation:'Type I collagen predominates in normal adult skin.' },
+    { id:'skin-q10', type:'single-best-answer', sourceId:'essentials-qa-2023-ch16', sourceTopic:'collagen-type-ii', weakPointTags:['dermal-matrix','collagen-types'], difficulty:'core', reviewStatus:'content-inspected', prompt:'Type II collagen is most characteristically associated with which tissue?', options:['Skin','Hyaline cartilage','Vessel wall','Dermal basement membrane','Tendon'], correctIndex:1, answer:'Hyaline cartilage.', explanation:'Type II collagen is the principal collagen type in hyaline cartilage.' },
+    { id:'skin-q11', type:'single-best-answer', sourceId:'essentials-qa-2023-ch16', sourceTopic:'ground-substance', weakPointTags:['dermal-matrix','glycosaminoglycans'], difficulty:'core', reviewStatus:'content-inspected', prompt:'What is a principal function of dermal ground substance?', options:['Generating action potentials','Providing a medium for metabolite diffusion','Producing melanin','Forming keratin','Creating sweat'], correctIndex:1, answer:'Providing a medium for metabolite diffusion.', explanation:'Ground substance is a hydrated gel containing glycosaminoglycans and proteoglycans.' },
+    { id:'skin-q12', type:'single-best-answer', sourceId:'essentials-qa-2023-ch16', sourceTopic:'skin-appendages', weakPointTags:['appendages','glands'], difficulty:'foundational', reviewStatus:'content-inspected', prompt:'Which skin appendage has the main role in thermoregulation?', options:['Sebaceous gland','Apocrine gland','Eccrine sweat gland','Hair follicle','Arrector pili muscle'], correctIndex:2, answer:'Eccrine sweat gland.', explanation:'Eccrine glands are widely distributed and contribute to evaporative cooling.' },
+    { id:'skin-q13', type:'single-best-answer', sourceId:'essentials-qa-2023-ch16', sourceTopic:'sensory-receptors', weakPointTags:['sensation','receptors'], difficulty:'foundational', reviewStatus:'content-inspected', prompt:'Which receptor is classically associated with light touch and dynamic two-point discrimination?', options:['Pacinian corpuscle','Ruffini ending','Meissner corpuscle','Bulb of Krause','Free nerve ending'], correctIndex:2, answer:'Meissner corpuscle.', explanation:'Meissner corpuscles are associated with light touch and dynamic two-point discrimination.' },
+    { id:'skin-q14', type:'single-best-answer', sourceId:'essentials-qa-2023-ch16', sourceTopic:'sensory-receptors', weakPointTags:['sensation','receptors'], difficulty:'foundational', reviewStatus:'content-inspected', prompt:'Which receptor is most associated with vibration and deep pressure?', options:['Merkel cell','Pacinian corpuscle','Meissner corpuscle','Free nerve ending','Bulb of Krause'], correctIndex:1, answer:'Pacinian corpuscle.', explanation:'Pacinian corpuscles are specialised for vibration and deep pressure.' },
+    { id:'skin-q15', type:'single-best-answer', sourceId:'essentials-qa-2023-ch16', sourceTopic:'epidermal-vascularity', weakPointTags:['cutaneous-circulation','epidermis'], difficulty:'core', reviewStatus:'content-inspected', prompt:'How does the avascular epidermis receive nutrients?', options:['Through its own capillary network','By diffusion from the dermal vascular plexus','Through lymphatic vessels only','Directly from subcutaneous arteries','By diffusion from sweat glands'], correctIndex:1, answer:'By diffusion from the dermal vascular plexus.', explanation:'The epidermis contains no blood vessels; nutrients diffuse from the underlying dermis.' },
+    { id:'skin-q16', type:'single-best-answer', sourceId:'essentials-qa-2023-ch16', sourceTopic:'embryology', weakPointTags:['embryology','melanocytes'], difficulty:'core', reviewStatus:'content-inspected', prompt:'What is the embryological origin of melanocytes?', options:['Surface ectoderm','Mesoderm','Neural crest','Neural tube floor plate','Endoderm'], correctIndex:2, answer:'Neural crest.', explanation:'Melanocytes migrate from the neural crest into the developing skin.' },
+    { id:'skin-q17', type:'single-best-answer', sourceId:'essentials-qa-2023-ch16', sourceTopic:'connective-tissue-disorders', weakPointTags:['inherited-disorders','skin-quality'], difficulty:'advanced', reviewStatus:'content-inspected', prompt:'A patient has joint hypermobility, fragile hyperextensible skin and easy bruising. Which diagnosis is most likely?', options:['Cutis laxa','Pseudoxanthoma elasticum','Ehlers–Danlos syndrome','Werner syndrome','Hutchinson–Gilford progeria'], correctIndex:2, answer:'Ehlers–Danlos syndrome.', explanation:'The combination of joint hypermobility, tissue fragility and hyperextensible skin is characteristic.' },
+    { id:'skin-q18', type:'single-best-answer', sourceId:'essentials-qa-2023-ch16', sourceTopic:'connective-tissue-disorders', weakPointTags:['inherited-disorders','elastic-fibres'], difficulty:'advanced', reviewStatus:'content-inspected', prompt:'Which disorder is associated with loss of dermal elastic recoil and may have relatively normal wound healing?', options:['Ehlers–Danlos syndrome','Cutis laxa','Werner syndrome','Progeria','Pseudoxanthoma elasticum'], correctIndex:1, answer:'Cutis laxa.', explanation:'Cutis laxa results from abnormal elastic fibres and reduced recoil; the chapter describes wound healing as relatively normal.' }
+  ],
+  caseLinks: [],
+  version: '0.1.0'
+};

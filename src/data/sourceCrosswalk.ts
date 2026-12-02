@@ -385,3 +385,26 @@ if (vcaNode) {
   vcaNode.uemsCompetencies = [];
   vcaNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, complications: true, outcomesAndFollowUp: true, case: true, recall: true, oralPresentation: true, examinerDefence: true };
 }
+
+
+// Lasers: directly inspected Janis Chapter 11, Q&A Companion Chapter 11 and UEMS 2024 Technology domain.
+const lasersNode = curriculumRegistry.find(n => n.domain === 'Foundations' && n.topic === 'Lasers');
+if (lasersNode) {
+  lasersNode.sourceStatus = 'source-mapped';
+  lasersNode.objectives = [
+    'Explain laser physics, selective photothermolysis and the parameters governing tissue interaction',
+    'Select laser platforms by wavelength, chromophore, target depth and skin phototype',
+    'Apply eye, fire, room and plume safety precautions',
+    'Plan treatment for vascular and pigmented lesions, hair, tattoos and scars',
+    'Compare ablative, non-ablative, fractional and full-field resurfacing',
+    'Recognise complications and counsel patients about recovery and follow-up',
+  ];
+  lasersNode.prerequisites = ['Skin anatomy', 'Wound healing', 'Scar management'];
+  lasersNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 11: Lasers in Plastic Surgery', pages: 'pp. 131–142', verified: true, note: 'Chapter and page mapping verified; content inspected for laser physics, selective photothermolysis, settings, safety, vascular and pigmented lesions, hair and tattoo removal, scar treatment, resurfacing, laser-assisted liposuction and complications.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 11: Lasers in Plastic Surgery', verified: true, note: 'Chapter mapping verified; assessment concepts inspected for laser physics, target chromophores, common wavelengths, laser safety and tissue cooling.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'PRAS syllabus: Technology', pages: 'pp. 14–15', verified: true, note: 'Directly inspected; energy-based devices explicitly include lasers, radiofrequency, HIFU and plasma.' },
+  ];
+  lasersNode.uemsCompetencies = ['Technology: energy-based devices (lasers, radiofrequency, HIFU and plasma)','Aesthetic surgery: patient assessment, treatment selection, risks, benefits and complications'];
+  lasersNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, case: true, recall: true, oralPresentation: true, examinerDefence: true };
+}

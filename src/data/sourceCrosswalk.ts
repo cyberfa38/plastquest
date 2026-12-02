@@ -117,6 +117,23 @@ if (woundClosureNode) {
   ];
 }
 
+// Scar management: directly inspected chapter mapping; lesson is source-inspected, not clinically approved.
+const scarManagementNode = curriculumRegistry.find(n => n.domain === 'Skin & Soft Tissue' && n.topic === 'Scar management');
+if (scarManagementNode) {
+  scarManagementNode.sourceStatus = 'source-mapped';
+  scarManagementNode.objectives = [
+    'Differentiate hypertrophic scars from keloids clinically and histologically',
+    'Assess scar quality using VSS and POSAS',
+    'Select prevention and treatment options for problematic scars',
+    'Discuss multimodal keloid treatment and recurrence risk',
+  ];
+  scarManagementNode.prerequisites = ['Wound healing', 'Wound closure', 'Skin anatomy'];
+  scarManagementNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 18: Scars and Scar Management', pages: 'pp. 238–245', verified: true, note: 'Directly inspected for scar biology, assessment scales, prevention, topical and injectable therapies, lasers, massage, photoprotection and keloid treatment.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 18: Scars and Scar Management', pages: 'pp. 170–174', verified: true, note: 'Directly inspected for POSAS, scar massage, photoprotection, pressure therapy and keloid multimodality treatment.' },
+  ];
+}
+
 // Pilot metadata: the uploaded Janis Essentials of Plastic Surgery, 3rd ed. (2022),
 // has been directly inspected and chapter/page mapping is verified for this pilot.
 // UEMS competency mapping remains pending.

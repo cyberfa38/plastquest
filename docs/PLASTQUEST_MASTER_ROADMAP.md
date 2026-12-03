@@ -1201,6 +1201,12 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Diagnosed why completed Head & Neck lessons still displayed "In development": the latest Breast Anatomy source-crosswalk entry used an invalid source ID (`uems` instead of the required `uems-2024`), so the latest build failed and the deployment did not advance.
 - [x] Corrected the UEMS source ID.
 - [x] Added Breast Anatomy and Embryology to the direct-lesson availability registry so its Curriculum and Study Room labels agree with its actual route.
-- [x] Removed Facial fractures and Mandibular fractures from the displayed curriculum topic list in accordance with the project scope excluding facial-fracture topics.
+- [x] Restored Facial fractures and Mandibular fractures to the displayed curriculum topic list after confirming that source-book topics must remain represented; availability labels reflect whether a lesson is implemented.
 - [ ] Re-run build and worker dry-run; confirm the latest deployment includes the status corrections.
 - [ ] Resume lesson creation in the existing curriculum order, completing the current domain before moving to the next domain.
+
+
+## 2026-12-03 — Restore source-book fracture topics
+- [x] Restored **Facial fractures** and **Mandibular fractures** in the Head & Neck curriculum list.
+- [x] Restored the existing direct-lesson availability mapping for Facial fractures; Mandibular fractures remains visible and is labelled according to its actual implementation status.
+- [x] Confirmed that curriculum coverage follows Essentials and UEMS source scope; user study preferences must not remove source-book topics.

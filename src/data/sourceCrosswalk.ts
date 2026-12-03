@@ -3181,3 +3181,38 @@ if (skinCareNode) {
     recall: true
   };
 }
+
+
+// Neurotoxins — source-inspected curriculum mapping; specialist clinical approval remains outstanding.
+const neurotoxinsNode = curriculumRegistry.find(n => n.domain === 'Aesthetic' && n.topic === 'Neurotoxins');
+if (neurotoxinsNode) {
+  neurotoxinsNode.sourceStatus = 'source-mapped';
+  neurotoxinsNode.objectives = [
+    'Explain botulinum toxin serotypes and the mechanism of temporary chemodenervation',
+    'Distinguish botulinum toxin A preparations and explain why their units are not interchangeable',
+    'Assess facial animation, muscle activity, asymmetry and functional risks before treatment',
+    'Describe treatment principles for glabella, forehead, periorbital, nasal, perioral and cervical areas',
+    'Recognise contraindications, precautions, adverse effects and methods to reduce diffusion-related complications',
+    'Counsel patients about onset, duration, review, retreatment intervals and realistic outcomes',
+    'Integrate neurotoxins with other nonsurgical facial rejuvenation treatments safely'
+  ];
+  neurotoxinsNode.prerequisites = ['Aesthetic facial anatomy','Facial analysis','Skin care','Facial nerve and mimetic muscle function'];
+  neurotoxinsNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 104: Neurotoxins', pages: 'pp. 1456–1467', verified: true, note: 'Directly inspected mechanism and serotypes, product preparations, regulatory indications, reconstitution and handling, precautions, immunogenicity, efficacy, upper-face treatment, lower-face and neck treatment, complications and follow-up.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 104: Neurotoxins', pages: 'pp. 913–915', verified: true, note: 'Inspected questions and explanations on serotypes, indications, combined filler treatment, unit differences, product properties, reconstitution, forehead ptosis, target muscles, microbotox and consent. PLASTQUEST questions are newly written.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Aesthetic Surgery — nonsurgical facial rejuvenation', pages: 'p. 29', verified: true, note: 'Mapped to the INTERMEDIATE competency to perform or administer botulinum toxin injections to glabella, forehead, periorbital, perioral and cervical areas for targeted muscle paralysis.' }
+  ];
+  neurotoxinsNode.uemsCompetencies = [
+    'INTERMEDIATE: perform or administer botulinum toxin injections to glabella, forehead, periorbital, perioral and cervical areas for targeted muscle paralysis'
+  ];
+  neurotoxinsNode.contentChecklist = {
+    ...emptyChecklist,
+    coreKnowledge: true,
+    anatomy: true,
+    assessmentAndClassification: true,
+    principlesAndOptions: true,
+    complications: true,
+    outcomesAndFollowUp: true,
+    recall: true
+  };
+}

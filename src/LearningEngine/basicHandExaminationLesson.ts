@@ -1,126 +1,126 @@
 import type { PlasticSurgeryLesson } from './lessonSchema';
 
 export const basicHandExaminationLesson: PlasticSurgeryLesson = {
-  id: 'basic-hand-examination',
-  topic: 'Basic hand examination',
-  world: 'Hand & Upper Extremity',
-  summary: 'A systematic examination of the injured and symptomatic hand, covering history, immediate threats, skin, tendon and muscle function, sensory and vascular assessment, skeletal examination, targeted clinical tests and imaging.',
-  objectives: [
-    'Obtain a focused traumatic or non-traumatic hand history.',
-    'Identify immediate threats to hand viability, including vascular injury, compartment syndrome, tendon and nerve injury, skeletal instability and threatened skin loss.',
-    'Perform a reproducible inspection and range-of-motion examination.',
-    'Isolate the principal flexor, extensor and intrinsic muscle-tendon units.',
-    'Map sensory territories and select appropriate sensory tests.',
-    'Assess perfusion using pulses, capillary refill, Allen testing and Doppler when indicated.',
-    'Examine the skeleton, joints and relevant ligament or tendon insertions.',
-    'Perform selected clinical manoeuvres and interpret them in context.',
-    'Select and review appropriate initial radiographs and present the findings clearly.'
-  ],
-  prerequisites: ['Hand anatomy and biomechanics', 'Basic upper-limb neurovascular anatomy'],
-  tags: ['basic hand examination','hand assessment','FDS','FDP','FPL','EPL','2-point discrimination','Ten-test','Allen test','Froment sign','Tinel sign','Phalen test','Durkan test','Finkelstein test'],
-  levels: ['beginner','core-resident','advanced','specialist-board'],
-  estimatedMinutes: 65,
-  uemsCompetencies: [
-    'BASIC: take a targeted hand-related history and perform a structured clinical examination; demonstrate knowledge of skin, soft-tissue anatomy, blood supply and wound healing.',
-    'BASIC clinical skills: assess common hand and wrist conditions and select appropriate initial imaging.',
-    'INTERMEDIATE: interpret hand and wrist imaging, including radiographs and selected ultrasound, MRI, bone scan, arthrography or arthroscopy according to the clinical question.'
-  ],
-  sourceReviewStatus: 'inspected',
+ id: 'Basic-hand-examination',
+ topic: 'Basic hand examination',
+ world: 'Hand & Upper Extremity',
+ summary: 'A systematic examination of the injured and symptomatic hand, covering history, immediate threats, skin, tendon and muscle function, sensory and vascular assessment, skeletal examination, targeted clinical tests and imaging.',
+ objectives: [
+ 'Obtain a focused traumatic or non-traumatic hand history.',
+ 'Identify immediate threats to hand viability, including vascular injury, compartment syndrome, tendon and nerve injury, skeletal instability and threatened skin loss.',
+ 'Perform a reproducible inspection and range-of-motion examination.',
+ 'Isolate the principal flexor, extensor and intrinsic muscle-tendon units.',
+ 'Map sensory territories and select appropriate sensory tests.',
+ 'Assess perfusion using pulses, capillary refill, Allen testing and Doppler when indicated.',
+ 'Examine the skeleton, joints and relevant ligament or tendon insertions.',
+ 'Perform selected clinical manoeuvres and interpret them in context.',
+ 'Select and review appropriate initial radiographs and present the findings clearly.'
+ ],
+ prerequisites: ['Hand anatomy and biomechanics', 'Basic upper-limb neurovascular anatomy'],
+ tags: ['basic hand examination','hand assessment','FDS','FDP','FPL','EPL','2-point discrimination','Ten-test','Allen test','Froment sign','Tinel sign','Phalen test','Durkan test','Finkelstein test'],
+ levels: ['beginner','core-resident','advanced','specialist-board'],
+ estimatedMinutes: 65,
+ uemsCompetencies: [
+ 'BASIC: take a targeted hand-related history and perform a structured clinical examination; demonstrate knowledge of skin, soft-tissue anatomy, blood supply and wound healing.',
+ 'BASIC clinical skills: assess common hand and wrist conditions and select appropriate initial imaging.',
+ 'INTERMEDIATE: interpret hand and wrist imaging, including radiographs and selected ultrasound, MRI, bone scan, arthrography or arthroscopy according to the clinical question.'
+ ],
+ sourceReviewStatus: 'Inspected',
   sources: [
     { sourceId: 'essentials-2022-ch71', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 71: Basic Hand Examination', pageRange: 'pp. 975–987', mappingVerified: true, contentInspected: true },
     { sourceId: 'essentials-qa-2023-ch71', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 71: Basic Hand Examination', pageRange: 'Chapter 71, pp. 633–638', mappingVerified: true, contentInspected: true },
     { sourceId: 'uems-2024-hand-examination', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Hand Surgery', pageRange: 'pp. 84–87', mappingVerified: true, contentInspected: true }
-  ],
-  version: '1.0.0',
-  lastReviewed: '2026-12-03',
-  sections: [
-    {
-      id: 'bhe-purpose-and-safety', title: 'Purpose and immediate safety assessment', kind: 'algorithm', estimatedMinutes: 4,
-      content: 'The first examination of an injured hand must establish whether the hand or digit is viable and identify injuries that need urgent attention. Do not begin with a long list of isolated tests before answering the safety questions. Determine whether there is vascular injury, ischemic compartment syndrome, tendon damage, nerve injury, skeletal instability or actual/threatened skin loss.',
-      bullets: ['Is the hand or digit viable?', 'Is there a vascular injury?', 'Is ischemic compartment syndrome present?', 'Is there tendon damage or nerve injury?', 'Is the skeleton stable?', 'Is there actual or threatened skin loss?', 'Document findings before and after any intervention.'],
-      checkpoint: { question: 'What must the initial emergency examination of an injured hand establish?', expectedAnswer: 'Viability and the presence of vascular injury, ischemic compartment syndrome, tendon injury, nerve injury, skeletal instability and actual or threatened skin loss.', explanation: 'These are the immediate priorities before detailed diagnosis and definitive treatment.' }
-    },
-    {
-      id: 'bhe-history', title: 'Focused history: traumatic and non-traumatic presentations', kind: 'comparison', estimatedMinutes: 5,
-      content: 'For trauma, determine the patient’s age, occupation and other pursuits; whether the dominant hand is injured; any previous trauma; when, where and how the injury occurred; and what treatment has already been given. For a non-traumatic presentation, establish when pain, swelling or sensory change began, the sequence and progression of symptoms, functional impairment, involvement of other joints or digits, aggravating and relieving factors, and whether symptoms vary by time of day or night.',
-      table: { headers: ['Traumatic history', 'Non-traumatic history'], rows: [['Age, occupation and activities', 'Onset of pain, swelling or sensory change'], ['Dominant hand and previous trauma', 'Progression and sequence of symptoms'], ['When, where and how injury occurred', 'Functional impairment and other joints/digits involved'], ['Previous treatment', 'Aggravating/relieving factors and day/night pattern']] },
-      checkpoint: { question: 'Which history points are particularly important after hand trauma?', expectedAnswer: 'Dominance, occupation and activities, previous trauma, and when, where and how the injury occurred, together with previous treatment.', explanation: 'The history helps define mechanism, functional impact and treatment context.' }
-    },
-    {
-      id: 'bhe-inspection', title: 'Inspection and general overview', kind: 'text', estimatedMinutes: 4,
-      content: 'Uncover the entire upper extremity. Assess swelling or oedema, colour, moisture and papillary ridges. Examine, characterise and document every wound. Compare findings with the contralateral extremity and note atrophy, particularly in the thenar region or other muscle groups. A hand-only view can miss proximal injury or relevant asymmetry.',
-      bullets: ['Expose the entire upper extremity.', 'Inspect swelling, colour, moisture and papillary ridges.', 'Characterise and document all wounds.', 'Compare with the opposite extremity.', 'Look for thenar and other muscle atrophy.'],
-      checkpoint: { question: 'Why should the entire upper extremity be uncovered during inspection?', expectedAnswer: 'To avoid missing proximal findings and to allow a complete examination and comparison of the affected and contralateral sides.', explanation: 'The chapter specifically directs examination of the entire upper extremity.' }
-    },
-    {
-      id: 'bhe-general-motor', title: 'General motor function and range of motion', kind: 'algorithm', estimatedMinutes: 4,
-      content: 'Determine active and passive range of motion. Ask the patient to make a fist and then straighten the fingers. Observe the digital cascade and establish whether each joint of the hand and wrist can fully flex and extend. Pain disproportionate to the injury or significant pain with passive motion may indicate serious pathology, including ischemic compartment syndrome or suppurative flexor tenosynovitis.',
-      bullets: ['Assess active and passive ROM.', 'Ask the patient to make a fist and straighten the fingers.', 'Observe the finger cascade.', 'Check full flexion and extension of each hand and wrist joint.', 'Treat disproportionate pain or marked pain with passive movement as a red flag.'],
-      checkpoint: { question: 'What serious conditions may be suggested by disproportionate pain or significant pain with passive finger motion?', expectedAnswer: 'Ischemic compartment syndrome or suppurative flexor tenosynovitis.', explanation: 'These findings should prompt urgent assessment rather than routine range-of-motion testing.' }
-    },
-    {
-      id: 'bhe-flexor-tests', title: 'Specific motor examination: flexor tendons', kind: 'anatomy', estimatedMinutes: 5,
-      content: 'Test the flexor pollicis longus (FPL) by asking the patient to bend the tip of the thumb, isolating thumb interphalangeal flexion. Test flexor digitorum profundus (FDP) by stabilising the PIP joint while the patient flexes the DIP joint. Test each flexor digitorum superficialis (FDS) individually by holding the other digits extended and asking the patient to flex the tested finger at the PIP joint. Add resistance when assessing strength where appropriate.',
-      table: { headers: ['Structure', 'How to test', 'Movement isolated'], rows: [['FPL', 'Ask the patient to bend the tip of the thumb', 'Thumb IP flexion'], ['FDP', 'Stabilise PIP and ask the patient to bend the fingertip', 'DIP flexion'], ['FDS', 'Hold the other digits extended; ask for flexion of the tested finger', 'PIP flexion']] },
-      bullets: ['FPL is tested at the thumb IP joint, not by thumb MCP flexion.', 'FDP is isolated at the DIP joint with the PIP stabilised.', 'FDS is tested digit by digit with adjacent fingers held extended.'],
-      checkpoint: { question: 'How do you isolate FDP function in one finger?', expectedAnswer: 'Stabilise the PIP joint and ask the patient to actively flex the DIP joint.', explanation: 'This tests the FDP tendon independently.' }
-    },
-    {
-      id: 'bhe-extensor-tests', title: 'Specific motor examination: extensor tendons', kind: 'anatomy', estimatedMinutes: 5,
-      content: 'Assess abductor pollicis longus (APL) and extensor pollicis brevis (EPB) by asking the patient to bring the thumb out to the side and palpating the taut tendons at the radial wrist. Test extensor carpi radialis longus and brevis (ECRL/ECRB) by asking the patient to make a fist and strongly extend the wrist; palpate the dorsoradial tendons. Test extensor pollicis longus (EPL) by asking the patient to lift only the thumb from a flat surface. Test extensor digitorum communis (EDC) by straightening the fingers, extensor indicis proprius (EIP) by extending the index while the others remain flexed, extensor digiti minimi (EDM/EDQ) by extending the small finger independently, and extensor carpi ulnaris (ECU) by extending the wrist toward the ulnar side while palpating its tendon.',
-      table: { headers: ['Tendon', 'Instruction / manoeuvre'], rows: [['APL / EPB', 'Bring the thumb out to the side; palpate radial wrist tendons'], ['ECRL / ECRB', 'Make a fist and strongly bring the wrist back; palpate dorsoradial tendons'], ['EPL', 'Place hand flat and lift only the thumb'], ['EDC', 'Straighten the fingers'], ['EIP', 'Stick out the index finger with the others in a fist'], ['EDM / EDQ', 'Stick out the small finger with the others in a fist'], ['ECU', 'Pull the hand up and out to the ulnar side; palpate tendon']] },
-      checkpoint: { question: 'How do you test EIP independently?', expectedAnswer: 'Ask the patient to stick out the index finger while keeping the other fingers in a fist.', explanation: 'This isolates independent index extension.' }
-    },
-    {
-      id: 'bhe-intrinsic-tests', title: 'Specific motor examination: intrinsic muscles', kind: 'anatomy', estimatedMinutes: 4,
-      content: 'Test the thenar muscles by asking the patient to touch the thumb to the small finger. Test adductor pollicis by asking the patient to hold a piece of paper firmly between the thumb and radial side of the index proximal phalanx; observe for compensatory thumb IP flexion (Froment’s sign). Test the interossei by applying resistance while the patient spreads the index and small fingers apart. Test the hypothenar muscles by asking the patient to move the small finger away from the other digits. The Q&A Companion highlights that abductor pollicis brevis (APB) is assessed with the hand on a table and the palm facing upward.',
-      table: { headers: ['Muscle group', 'Test'], rows: [['Thenar muscles', 'Touch thumb to small finger (opposition)'], ['Adductor pollicis', 'Paper pinch between thumb and radial side of index proximal phalanx; observe Froment’s sign'], ['Interossei', 'Spread fingers against resistance'], ['Hypothenar muscles', 'Move the small finger away from the others'], ['APB', 'Hand on table, palm facing upward; test thumb abduction']] },
-      checkpoint: { question: 'What is a positive Froment’s sign during paper pinch?', expectedAnswer: 'Compensatory flexion of the thumb IP joint due to adductor pollicis weakness.', explanation: 'The paper is held between the thumb and radial side of the index proximal phalanx.' }
-    },
-    {
-      id: 'bhe-sensory', title: 'Sensory examination', kind: 'comparison', estimatedMinutes: 5,
-      content: 'Map sensation in the ulnar, median and radial nerve territories and compare with the contralateral hand. Static two-point discrimination (2PD) of the digits should approach 6 mm or less; dynamic 2PD should be approximately 3 mm or less. Loss of sweating and papillary ridges may follow digital nerve interruption. Glabrous skin normally wrinkles after immersion in water for five minutes; denervated skin does not. The Ten-test asks the patient to rate sensation in the affected area relative to an unaffected area assigned a baseline of 10. The Q&A Companion also emphasises anatomical variations such as Martin-Gruber anastomosis, which may alter expected motor findings.',
-      bullets: ['Ulnar territory: ulnar half of ring finger and the small finger.', 'Median territory: volar thumb, index, middle and radial half of ring finger.', 'Static 2PD: ≤6 mm; dynamic 2PD: ≤3 mm.', 'Consider sweating, papillary ridges and the immersion wrinkle test.', 'Ten-test: compare the affected area with an unaffected “10” baseline.', 'Interpret motor and sensory findings in the context of anatomical nerve communications.'],
-      checkpoint: { question: 'What are the approximate normal thresholds for static and dynamic 2PD in the chapter?', expectedAnswer: 'Static 2PD approximately 6 mm or less; dynamic 2PD approximately 3 mm or less.', explanation: 'These values are key sensory examination points.' }
-    },
-    {
-      id: 'bhe-vascular', title: 'Vascular examination', kind: 'algorithm', estimatedMinutes: 4,
-      content: 'Palpate radial and ulnar pulses. Capillary refill should occur in less than two seconds. Allen’s test can be performed on the hand and on individual digits. Perform Doppler assessment whenever vascular compromise remains in question after clinical examination. Record the findings and reassess after reduction, wound treatment or other intervention.',
-      bullets: ['Palpate radial and ulnar pulses.', 'Capillary refill should be less than 2 seconds.', 'Allen’s test can assess the hand or individual digits.', 'Use Doppler when any question of vascular compromise remains.'],
-      checkpoint: { question: 'When does the chapter recommend Doppler assessment?', expectedAnswer: 'When any question of vascular compromise remains after clinical assessment.', explanation: 'Doppler is a targeted adjunct, not a replacement for the clinical examination.' }
-    },
-    {
-      id: 'bhe-skeleton-imaging', title: 'Skeletal examination and radiographs', kind: 'algorithm', estimatedMinutes: 4,
-      content: 'Assess swelling, deformity, abnormal or decreased range of motion, increased range of motion that may indicate ligamentous injury, and tenderness. Pay particular attention to ligament and tendon insertion points and articular surfaces. Carefully review all radiographs. Obtain posteroanterior and lateral views at minimum; repeat inadequate films or add views when indicated. Comparison views of the contralateral side can be helpful, particularly in children or when the wrist is involved.',
-      bullets: ['Look for swelling and deformity.', 'Assess abnormal, reduced or increased ROM; increased ROM may indicate ligament injury.', 'Palpate tenderness and inspect tendon/ligament insertions and articular surfaces.', 'Review PA and lateral radiographs at minimum.', 'Repeat inadequate views or add targeted views when indicated.', 'Consider contralateral comparison views in children or wrist injuries.'],
-      checkpoint: { question: 'What are the minimum radiographic views and when are comparison views particularly useful?', expectedAnswer: 'At least PA and lateral views; comparison views are particularly useful in children and when the wrist is involved.', explanation: 'The chapter recommends carefully reviewing films and obtaining adequate views.' }
-    },
-    {
-      id: 'bhe-special-tests', title: 'Selected clinical signs and provocative tests', kind: 'comparison', estimatedMinutes: 5,
-      content: 'Deep tenderness in the anatomical snuffbox suggests a possible scaphoid fracture. The grind test described in the chapter assesses degenerative arthritis of the thumb metacarpophalangeal joint by compression and adduction or compression and rotation. Finkelstein’s test is performed by grasping the thumb and deviating the wrist ulnarly; it assesses for de Quervain disease. Tinel’s sign is positive when tapping over the median nerve at the carpal tunnel produces hand paraesthesia; similar testing may be used over the cubital and radial tunnels. Phalen’s manoeuvre holds the wrists in full flexion for one minute; paraesthesia suggests carpal tunnel syndrome. Durkan’s test applies direct median nerve compression at the transverse carpal ligament for 30 seconds; paraesthesia is a positive response.',
-      table: { headers: ['Test / sign', 'Method', 'Clinical association'], rows: [['Anatomical snuffbox tenderness', 'Deep palpation in the snuffbox', 'Possible scaphoid fracture'], ['Grind test', 'Thumb MCP compression with adduction or rotation', 'Degenerative arthritis of thumb MCP joint'], ['Finkelstein', 'Grasp thumb and deviate wrist ulnarly', 'De Quervain disease'], ['Tinel', 'Tap over median nerve at carpal tunnel', 'Carpal tunnel syndrome if paraesthesia occurs'], ['Phalen', 'Full wrist flexion for 1 minute', 'Carpal tunnel syndrome if paraesthesia occurs'], ['Durkan', 'Direct median nerve compression for 30 seconds', 'Carpal tunnel syndrome if paraesthesia occurs']] },
-      checkpoint: { question: 'How is Durkan’s compression test performed?', expectedAnswer: 'Apply direct compression over the median nerve at the transverse carpal ligament for 30 seconds; paraesthesia is a positive response.', explanation: 'This is one of the chapter’s provocative tests for carpal tunnel syndrome.' }
-    },
-    {
-      id: 'bhe-integrated-presentation', title: 'Integrated examination and clinical presentation', kind: 'clinical-application', estimatedMinutes: 5,
-      content: 'Present the examination in a consistent order: immediate viability and red flags; focused history; inspection of the entire upper extremity; active and passive motion with finger cascade; individual tendon and intrinsic muscle testing; sensory mapping and 2PD; vascular assessment; skeletal and joint examination; targeted special tests; and imaging. State abnormal findings, what they suggest, and what must be assessed next. Avoid saying only “X-ray” or “neurovascularly intact”: name the specific views, sensory territories, motor units and perfusion findings.',
-      bullets: ['Open with hand viability and immediate threats.', 'State the mechanism, dominance and functional context.', 'Describe skin and wound findings, then movement and individual motor tests.', 'Report sensory territories and objective testing.', 'Report pulses, capillary refill, Allen test and Doppler if indicated.', 'Describe skeletal findings and the exact radiographic views.', 'Finish with the likely injured structures, urgency and next step.'],
-      checkpoint: { question: 'What makes “neurovascularly intact” an inadequate examination statement in an oral examination?', expectedAnswer: 'It does not specify the tested motor units, sensory territories, objective sensory findings or vascular observations. State what was actually examined and the results.', explanation: 'A reproducible examination prevents omissions and supports a defensible clinical plan.' }
-    },
-    {
-      id: 'bhe-clinical-case', title: 'Clinical application: volar index-finger laceration', kind: 'case', estimatedMinutes: 5,
-      content: 'A 28-year-old right-hand-dominant worker presents after a sharp laceration to the volar index finger. He reports numbness and difficulty flexing the fingertip. The wound is bleeding; the finger is warm. First establish viability and control immediate threats. Document the wound and perfusion, assess active and passive motion and cascade, isolate FDS and FDP, map sensation and perform 2PD, and assess skeletal tenderness or instability. Obtain PA and lateral radiographs when fracture, foreign body or skeletal injury is suspected. State the suspected tendon, nerve or vascular injury and the urgency of management; reassess after intervention.',
-      bullets: ['Do not jump to definitive repair before establishing safety and injury anatomy.', 'FDP: stabilise PIP and test DIP flexion.', 'FDS: hold adjacent digits extended and test PIP flexion.', 'Map digital nerve sensation and compare sides.', 'Document perfusion and bleeding; use Doppler if vascular compromise remains uncertain.', 'Use imaging to answer a defined question.'],
-      checkpoint: { question: 'In this laceration, how would you distinguish an FDP injury from an FDS injury?', expectedAnswer: 'Isolate FDP by stabilising the PIP and testing DIP flexion. Isolate FDS by holding the other digits extended and asking for PIP flexion in the index finger.', explanation: 'Individual tendon testing is essential because gross finger motion can be misleading.' }
-    },
-    {
-      id: 'bhe-revision', title: 'Revision and mastery checklist', kind: 'recall', estimatedMinutes: 3,
-      content: 'Use active recall rather than rereading. Reproduce the complete examination from memory, then repeat it with a traumatic case. Revisit on Day 1, Day 3, Day 7 and Day 14. At each review, identify omissions and practise a concise oral presentation.',
-      bullets: ['Today: perform the full examination from memory.', 'Day 1: recall the sequence and individual tendon tests.', 'Day 3: practise a trauma case and identify red flags.', 'Day 7: give a timed 90-second presentation.', 'Day 14: answer random examiner questions and repair weak points.'],
-      checkpoint: { question: 'What must you be able to demonstrate before considering the examination mastered?', expectedAnswer: 'Present the examination in order without prompting, isolate FDS/FDP and key motor units, map sensation, explain vascular assessment and justify imaging choices.', explanation: 'Mastery requires a complete, reproducible examination and clear presentation.' }
-    }
-  ],
-  knowledgeCheck: [
+ ],
+ version: '1.0.0',
+ lastReviewed: '2026-12-03',
+ sections: [
+ {
+ id: 'Bhe-purpose-and-safety', title: 'Purpose and immediate safety assessment', kind: 'Algorithm', estimatedMinutes: 4,
+ content: 'The first examination of an injured hand must establish whether the hand or digit is viable and identify injuries that need urgent attention. Do not begin with a long list of isolated tests before answering the safety questions. Determine whether there is vascular injury, ischemic compartment syndrome, tendon damage, nerve injury, skeletal instability or actual/threatened skin loss.',
+ bullets: ['Is the hand or digit viable?', 'Is there a vascular injury?', 'Is ischemic compartment syndrome present?', 'Is there tendon damage or nerve injury?', 'Is the skeleton stable?', 'Is there actual or threatened skin loss?', 'Document findings before and after any intervention.'],
+ checkpoint: { question: 'What must the initial emergency examination of an injured hand establish?', expectedAnswer: 'Viability and the presence of vascular injury, ischemic compartment syndrome, tendon injury, nerve injury, skeletal instability and actual or threatened skin loss.', explanation: 'These are the immediate priorities before detailed diagnosis and definitive treatment.' }
+ },
+ {
+ id: 'Bhe-history', title: 'Focused history: traumatic and non-traumatic presentations', kind: 'Comparison', estimatedMinutes: 5,
+ content: 'For trauma, determine the patient’s age, occupation and other pursuits; whether the dominant hand is injured; any previous trauma; when, where and how the injury occurred; and what treatment has already been given. For a non-traumatic presentation, establish when pain, swelling or sensory change began, the sequence and progression of symptoms, functional impairment, involvement of other joints or digits, aggravating and relieving factors, and whether symptoms vary by time of day or night.',
+ table: { headers: ['Traumatic history', 'Non-traumatic history'], rows: [['Age, occupation and activities', 'Onset of pain, swelling or sensory change'], ['Dominant hand and previous trauma', 'Progression and sequence of symptoms'], ['When, where and how injury occurred', 'Functional impairment and other joints/digits involved'], ['Previous treatment', 'Aggravating/relieving factors and day/night pattern']] },
+ checkpoint: { question: 'Which history points are particularly important after hand trauma?', expectedAnswer: 'Dominance, occupation and activities, previous trauma, and when, where and how the injury occurred, together with previous treatment.', explanation: 'The history helps define mechanism, functional impact and treatment context.' }
+ },
+ {
+ id: 'Bhe-inspection', title: 'Inspection and general overview', kind: 'Text', estimatedMinutes: 4,
+ content: 'Uncover the entire upper extremity. Assess swelling or oedema, colour, moisture and papillary ridges. Examine, characterise and document every wound. Compare findings with the contralateral extremity and note atrophy, particularly in the thenar region or other muscle groups. A hand-only view can miss proximal injury or relevant asymmetry.',
+ bullets: ['Expose the entire upper extremity.', 'Inspect swelling, colour, moisture and papillary ridges.', 'Characterise and document all wounds.', 'Compare with the opposite extremity.', 'Look for thenar and other muscle atrophy.'],
+ checkpoint: { question: 'Why should the entire upper extremity be uncovered during inspection?', expectedAnswer: 'To avoid missing proximal findings and to allow a complete examination and comparison of the affected and contralateral sides.', explanation: 'The chapter specifically directs examination of the entire upper extremity.' }
+ },
+ {
+ id: 'Bhe-general-motor', title: 'General motor function and range of motion', kind: 'Algorithm', estimatedMinutes: 4,
+ content: 'Determine active and passive range of motion. Ask the patient to make a fist and then straighten the fingers. Observe the digital cascade and establish whether each joint of the hand and wrist can fully flex and extend. Pain disproportionate to the injury or significant pain with passive motion may indicate serious pathology, including ischemic compartment syndrome or suppurative flexor tenosynovitis.',
+ bullets: ['Assess active and passive ROM.', 'Ask the patient to make a fist and straighten the fingers.', 'Observe the finger cascade.', 'Check full flexion and extension of each hand and wrist joint.', 'Treat disproportionate pain or marked pain with passive movement as a red flag.'],
+ checkpoint: { question: 'What serious conditions may be suggested by disproportionate pain or significant pain with passive finger motion?', expectedAnswer: 'Ischemic compartment syndrome or suppurative flexor tenosynovitis.', explanation: 'These findings should prompt urgent assessment rather than routine range-of-motion testing.' }
+ },
+ {
+ id: 'Bhe-flexor-tests', title: 'Specific motor examination: flexor tendons', kind: 'Anatomy', estimatedMinutes: 5,
+ content: 'Test the flexor pollicis longus (FPL) by asking the patient to bend the tip of the thumb, isolating thumb interphalangeal flexion. Test flexor digitorum profundus (FDP) by stabilising the PIP joint while the patient flexes the DIP joint. Test each flexor digitorum superficialis (FDS) individually by holding the other digits extended and asking the patient to flex the tested finger at the PIP joint. Add resistance when assessing strength where appropriate.',
+ table: { headers: ['Structure', 'How to test', 'Movement isolated'], rows: [['FPL', 'Ask the patient to bend the tip of the thumb', 'Thumb IP flexion'], ['FDP', 'Stabilise PIP and ask the patient to bend the fingertip', 'DIP flexion'], ['FDS', 'Hold the other digits extended; ask for flexion of the tested finger', 'PIP flexion']] },
+ bullets: ['FPL is tested at the thumb IP joint, not by thumb MCP flexion.', 'FDP is isolated at the DIP joint with the PIP stabilised.', 'FDS is tested digit by digit with adjacent fingers held extended.'],
+ checkpoint: { question: 'How do you isolate FDP function in one finger?', expectedAnswer: 'Stabilise the PIP joint and ask the patient to actively flex the DIP joint.', explanation: 'This tests the FDP tendon independently.' }
+ },
+ {
+ id: 'Bhe-extensor-tests', title: 'Specific motor examination: extensor tendons', kind: 'Anatomy', estimatedMinutes: 5,
+ content: 'Assess abductor pollicis longus (APL) and extensor pollicis brevis (EPB) by asking the patient to bring the thumb out to the side and palpating the taut tendons at the radial wrist. Test extensor carpi radialis longus and brevis (ECRL/ECRB) by asking the patient to make a fist and strongly extend the wrist; palpate the dorsoradial tendons. Test extensor pollicis longus (EPL) by asking the patient to lift only the thumb from a flat surface. Test extensor digitorum communis (EDC) by straightening the fingers, extensor indicis proprius (EIP) by extending the index while the others remain flexed, extensor digiti minimi (EDM/EDQ) by extending the small finger independently, and extensor carpi ulnaris (ECU) by extending the wrist toward the ulnar side while palpating its tendon.',
+ table: { headers: ['Tendon', 'Instruction / manoeuvre'], rows: [['APL / EPB', 'Bring the thumb out to the side; palpate radial wrist tendons'], ['ECRL / ECRB', 'Make a fist and strongly bring the wrist back; palpate dorsoradial tendons'], ['EPL', 'Place hand flat and lift only the thumb'], ['EDC', 'Straighten the fingers'], ['EIP', 'Stick out the index finger with the others in a fist'], ['EDM / EDQ', 'Stick out the small finger with the others in a fist'], ['ECU', 'Pull the hand up and out to the ulnar side; palpate tendon']] },
+ checkpoint: { question: 'How do you test EIP independently?', expectedAnswer: 'Ask the patient to stick out the index finger while keeping the other fingers in a fist.', explanation: 'This isolates independent index extension.' }
+ },
+ {
+ id: 'Bhe-intrinsic-tests', title: 'Specific motor examination: intrinsic muscles', kind: 'Anatomy', estimatedMinutes: 4,
+ content: 'Test the thenar muscles by asking the patient to touch the thumb to the small finger. Test adductor pollicis by asking the patient to hold a piece of paper firmly between the thumb and radial side of the index proximal phalanx; observe for compensatory thumb IP flexion (Froment’s sign). Test the interossei by applying resistance while the patient spreads the index and small fingers apart. Test the hypothenar muscles by asking the patient to move the small finger away from the other digits. abductor pollicis brevis (APB) is assessed with the hand on a table and the palm facing upward.',
+ table: { headers: ['Muscle group', 'Test'], rows: [['Thenar muscles', 'Touch thumb to small finger (opposition)'], ['Adductor pollicis', 'Paper pinch between thumb and radial side of index proximal phalanx; observe Froment’s sign'], ['Interossei', 'Spread fingers against resistance'], ['Hypothenar muscles', 'Move the small finger away from the others'], ['APB', 'Hand on table, palm facing upward; test thumb abduction']] },
+ checkpoint: { question: 'What is a positive Froment’s sign during paper pinch?', expectedAnswer: 'Compensatory flexion of the thumb IP joint due to adductor pollicis weakness.', explanation: 'The paper is held between the thumb and radial side of the index proximal phalanx.' }
+ },
+ {
+ id: 'Bhe-sensory', title: 'Sensory examination', kind: 'Comparison', estimatedMinutes: 5,
+ content: 'Map sensation in the ulnar, median and radial nerve territories and compare with the contralateral hand. Static two-point discrimination (2PD) of the digits should approach 6 mm or less; dynamic 2PD should be approximately 3 mm or less. Loss of sweating and papillary ridges may follow digital nerve interruption. Glabrous skin normally wrinkles after immersion in water for five minutes; denervated skin does not. The Ten-test asks the patient to rate sensation in the affected area relative to an unaffected area assigned a baseline of 10. The Q&A Companion also emphasises anatomical variations such as Martin-Gruber anastomosis, which may alter expected motor findings.',
+ bullets: ['Ulnar territory: ulnar half of ring finger and the small finger.', 'Median territory: volar thumb, index, middle and radial half of ring finger.', 'Static 2PD: ≤6 mm; dynamic 2PD: ≤3 mm.', 'Consider sweating, papillary ridges and the immersion wrinkle test.', 'Ten-test: compare the affected area with an unaffected “10” baseline.', 'Interpret motor and sensory findings in the context of anatomical nerve communications.'],
+ checkpoint: { question: 'What are the approximate normal thresholds for static and dynamic 2PD ?', expectedAnswer: 'Static 2PD approximately 6 mm or less; dynamic 2PD approximately 3 mm or less.', explanation: 'These values are key sensory examination points.' }
+ },
+ {
+ id: 'Bhe-vascular', title: 'Vascular examination', kind: 'Algorithm', estimatedMinutes: 4,
+ content: 'Palpate radial and ulnar pulses. Capillary refill should occur in less than two seconds. Allen’s test can be performed on the hand and on individual digits. Perform Doppler assessment whenever vascular compromise remains in question after clinical examination. Record the findings and reassess after reduction, wound treatment or other intervention.',
+ bullets: ['Palpate radial and ulnar pulses.', 'Capillary refill should be less than 2 seconds.', 'Allen’s test can assess the hand or individual digits.', 'Use Doppler when any question of vascular compromise remains.'],
+ checkpoint: { question: 'When does the chapter recommend Doppler assessment?', expectedAnswer: 'When any question of vascular compromise remains after clinical assessment.', explanation: 'Doppler is a targeted adjunct, not a replacement for the clinical examination.' }
+ },
+ {
+ id: 'Bhe-skeleton-imaging', title: 'Skeletal examination and radiographs', kind: 'Algorithm', estimatedMinutes: 4,
+ content: 'Assess swelling, deformity, abnormal or decreased range of motion, increased range of motion that may indicate ligamentous injury, and tenderness. Pay particular attention to ligament and tendon insertion points and articular surfaces. Carefully review all radiographs. Obtain posteroanterior and lateral views at minimum; repeat inadequate films or add views when indicated. Comparison views of the contralateral side can be helpful, particularly in children or when the wrist is involved.',
+ bullets: ['Look for swelling and deformity.', 'Assess abnormal, reduced or increased ROM; increased ROM may indicate ligament injury.', 'Palpate tenderness and inspect tendon/ligament insertions and articular surfaces.', 'Review PA and lateral radiographs at minimum.', 'Repeat inadequate views or add targeted views when indicated.', 'Consider contralateral comparison views in children or wrist injuries.'],
+ checkpoint: { question: 'What are the minimum radiographic views and when are comparison views particularly useful?', expectedAnswer: 'At least PA and lateral views; comparison views are particularly useful in children and when the wrist is involved.', explanation: 'Carefully reviewing films and obtaining adequate views.' }
+ },
+ {
+ id: 'Bhe-special-tests', title: 'Selected clinical signs and provocative tests', kind: 'Comparison', estimatedMinutes: 5,
+ content: 'Deep tenderness in the anatomical snuffbox suggests a possible scaphoid fracture. The grind test described assesses degenerative arthritis of the thumb metacarpophalangeal joint by compression and adduction or compression and rotation. Finkelstein’s test is performed by grasping the thumb and deviating the wrist ulnarly; it assesses for de Quervain disease. Tinel’s sign is positive when tapping over the median nerve at the carpal tunnel produces hand paraesthesia; similar testing may be used over the cubital and radial tunnels. Phalen’s manoeuvre holds the wrists in full flexion for one minute; paraesthesia suggests carpal tunnel syndrome. Durkan’s test applies direct median nerve compression at the transverse carpal ligament for 30 seconds; paraesthesia is a positive response.',
+ table: { headers: ['Test / sign', 'Method', 'Clinical association'], rows: [['Anatomical snuffbox tenderness', 'Deep palpation in the snuffbox', 'Possible scaphoid fracture'], ['Grind test', 'Thumb MCP compression with adduction or rotation', 'Degenerative arthritis of thumb MCP joint'], ['Finkelstein', 'Grasp thumb and deviate wrist ulnarly', 'De Quervain disease'], ['Tinel', 'Tap over median nerve at carpal tunnel', 'Carpal tunnel syndrome if paraesthesia occurs'], ['Phalen', 'Full wrist flexion for 1 minute', 'Carpal tunnel syndrome if paraesthesia occurs'], ['Durkan', 'Direct median nerve compression for 30 seconds', 'Carpal tunnel syndrome if paraesthesia occurs']] },
+ checkpoint: { question: 'How is Durkan’s compression test performed?', expectedAnswer: 'Apply direct compression over the median nerve at the transverse carpal ligament for 30 seconds; paraesthesia is a positive response.', explanation: 'This is one of the chapter’s provocative tests for carpal tunnel syndrome.' }
+ },
+ {
+ id: 'Bhe-integrated-presentation', title: 'Integrated examination and clinical presentation', kind: 'Clinical-application', estimatedMinutes: 5,
+ content: 'Present the examination in a consistent order: immediate viability and red flags; focused history; inspection of the entire upper extremity; active and passive motion with finger cascade; individual tendon and intrinsic muscle testing; sensory mapping and 2PD; vascular assessment; skeletal and joint examination; targeted special tests; and imaging. State abnormal findings, what they suggest, and what must be assessed next. Avoid saying only “X-ray” or “neurovascularly intact”: name the specific views, sensory territories, motor units and perfusion findings.',
+ bullets: ['Open with hand viability and immediate threats.', 'State the mechanism, dominance and functional context.', 'Describe skin and wound findings, then movement and individual motor tests.', 'Report sensory territories and objective testing.', 'Report pulses, capillary refill, Allen test and Doppler if indicated.', 'Describe skeletal findings and the exact radiographic views.', 'Finish with the likely injured structures, urgency and next step.'],
+ checkpoint: { question: 'What makes “neurovascularly intact” an inadequate examination statement in an oral examination?', expectedAnswer: 'It does not specify the tested motor units, sensory territories, objective sensory findings or vascular observations. State what was actually examined and the results.', explanation: 'A reproducible examination prevents omissions and supports a defensible clinical plan.' }
+ },
+ {
+ id: 'Bhe-clinical-case', title: 'Clinical application: volar index-finger laceration', kind: 'Case', estimatedMinutes: 5,
+ content: 'A 28-year-old right-hand-dominant worker presents after a sharp laceration to the volar index finger. He reports numbness and difficulty flexing the fingertip. The wound is bleeding; the finger is warm. First establish viability and control immediate threats. Document the wound and perfusion, assess active and passive motion and cascade, isolate FDS and FDP, map sensation and perform 2PD, and assess skeletal tenderness or instability. Obtain PA and lateral radiographs when fracture, foreign body or skeletal injury is suspected. State the suspected tendon, nerve or vascular injury and the urgency of management; reassess after intervention.',
+ bullets: ['Do not jump to definitive repair before establishing safety and injury anatomy.', 'FDP: stabilise PIP and test DIP flexion.', 'FDS: hold adjacent digits extended and test PIP flexion.', 'Map digital nerve sensation and compare sides.', 'Document perfusion and bleeding; use Doppler if vascular compromise remains uncertain.', 'Use imaging to answer a defined question.'],
+ checkpoint: { question: 'In this laceration, how would you distinguish an FDP injury from an FDS injury?', expectedAnswer: 'Isolate FDP by stabilising the PIP and testing DIP flexion. Isolate FDS by holding the other digits extended and asking for PIP flexion in the index finger.', explanation: 'Individual tendon testing is essential because gross finger motion can be misleading.' }
+ },
+ {
+ id: 'Bhe-revision', title: 'Revision and mastery checklist', kind: 'Recall', estimatedMinutes: 3,
+ content: 'Use active recall rather than rereading. Reproduce the complete examination from memory, then repeat it with a traumatic case. Revisit on Day 1, Day 3, Day 7 and Day 14. At each review, identify omissions and practise a concise oral presentation.',
+ bullets: ['Today: perform the full examination from memory.', 'Day 1: recall the sequence and individual tendon tests.', 'Day 3: practise a trauma case and identify red flags.', 'Day 7: give a timed 90-second presentation.', 'Day 14: answer random examiner questions and repair weak points.'],
+ checkpoint: { question: 'What must you be able to demonstrate before considering the examination mastered?', expectedAnswer: 'Present the examination in order without prompting, isolate FDS/FDP and key motor units, map sensation, explain vascular assessment and justify imaging choices.', explanation: 'Mastery requires a complete, reproducible examination and clear presentation.' }
+ }
+ ],
+ knowledgeCheck: [
     { id:'bhe-q01', type:'single-best-answer', difficulty:'foundational', prompt:'Which is a priority of the initial examination of an injured hand?', options:['Assess scar maturation','Establish hand or digit viability','Measure grip endurance only','Perform provocative nerve tests first','Assess cosmetic appearance only'], correctIndex:1, answer:'Establish hand or digit viability.', explanation:'The first examination must identify viability and immediate threats.', sourceId:'essentials-2022-ch71', sourceTopic:'Initial physical examination', reviewStatus:'content-inspected' },
     { id:'bhe-q02', type:'single-best-answer', difficulty:'foundational', prompt:'Which information belongs in the traumatic hand history?', options:['Only pain score','Dominance, occupation, mechanism, timing and previous treatment','Only family history','Only hand circumference','Only sleep pattern'], correctIndex:1, answer:'Dominance, occupation, mechanism, timing and previous treatment.', explanation:'These are core elements of the traumatic history.', sourceId:'essentials-2022-ch71', sourceTopic:'Traumatic history', reviewStatus:'content-inspected' },
     { id:'bhe-q03', type:'single-best-answer', difficulty:'core', prompt:'Which finding may indicate ischemic compartment syndrome or suppurative flexor tenosynovitis?', options:['Mild painless stiffness','Disproportionate pain or significant pain with passive motion','Normal finger cascade','Capillary refill under two seconds','Normal papillary ridges'], correctIndex:1, answer:'Disproportionate pain or significant pain with passive motion.', explanation:'This is a red flag in the general motor examination.', sourceId:'essentials-2022-ch71', sourceTopic:'General motor function', reviewStatus:'content-inspected' },
@@ -136,5 +136,5 @@ export const basicHandExaminationLesson: PlasticSurgeryLesson = {
     { id:'bhe-q13', type:'single-best-answer', difficulty:'core', prompt:'Which provocative test involves full wrist flexion for one minute?', options:['Durkan test','Finkelstein test','Phalen manoeuvre','Grind test','Allen test'], correctIndex:2, answer:'Phalen manoeuvre.', explanation:'Paraesthesia during the manoeuvre suggests carpal tunnel syndrome.', sourceId:'essentials-2022-ch71', sourceTopic:'Clinical signs', reviewStatus:'content-inspected' },
     { id:'bhe-q14', type:'single-best-answer', difficulty:'core', prompt:'How is Durkan’s compression test performed?', options:['Ulnar deviation with thumb grasp','Direct median nerve compression for 30 seconds','Tap over cubital tunnel','Compress and rotate thumb MCP','Immerse the hand for five minutes'], correctIndex:1, answer:'Direct median nerve compression for 30 seconds.', explanation:'Compression is applied at the transverse carpal ligament; paraesthesia is positive.', sourceId:'essentials-2022-ch71', sourceTopic:'Clinical signs', reviewStatus:'content-inspected' },
     { id:'bhe-q15', type:'single-best-answer', difficulty:'advanced', prompt:'A patient has tenderness in the anatomical snuffbox after a fall. What does this finding suggest?', options:['Definite scaphoid fracture','Possible scaphoid fracture requiring appropriate assessment','Definite de Quervain disease','Carpal tunnel syndrome','Ulnar nerve palsy'], correctIndex:1, answer:'Possible scaphoid fracture requiring appropriate assessment.', explanation:'Snuffbox tenderness suggests a possible fracture but is not diagnostic alone.', sourceId:'essentials-2022-ch71', sourceTopic:'Clinical signs of acute pathology', reviewStatus:'content-inspected' }
-  ]
+ ]
 };

@@ -46,8 +46,8 @@ if (!source.includes("lesson.id + ':' + section.id")) {
 }
 const pilotCatalogPath = path.join(root, 'src/LearningEngine/pilotLessonCatalog.tsx');
 const pilotCatalog = fs.readFileSync(pilotCatalogPath, 'utf8');
-const pilotImports = [...pilotCatalog.matchAll(/import\\s+\\w+\\s+from\\s+['"]\\.\\/([^'"]+\\.tsx)['"]/g)];
-const pilotTopics = [...pilotCatalog.matchAll(/'([^']+)'\\s*:\\s*\\w+/g)].map(match => match[1]);
+const pilotImports = [...pilotCatalog.matchAll(/import\s+\w+\s+from\s+['"]\.\/([^'"]+\.tsx)['"]/g)];
+const pilotTopics = [...pilotCatalog.matchAll(/'([^']+)'\s*:\s*\w+/g)].map(match => match[1]);
 if (!pilotImports.length || !pilotTopics.length) errors.push('Could not read the registered interactive pilot catalog.');
 for (const match of pilotImports) {
   const file = match[1];
@@ -58,7 +58,7 @@ for (const topic of pilotTopics) {
 }
 const searchUiPath = path.join(root, 'src/components/KnowledgeSearch.tsx');
 const searchUi = fs.readFileSync(searchUiPath, 'utf8');
-if (!searchUi.includes("replace(/[^\\\\w]+/g") || !searchUi.includes("replace(/\\\\s+/g")) {
+if (!/replace\(\/\[\^\\w\]\+\/g/.test(searchUi) || !/replace\(\/\\s\+\/g/.test(searchUi)) {
   errors.push('Medical Search must normalize punctuation and actual whitespace before matching.');
 }
 for (const synonym of ['stsg', 'ftsg', 'diep', 'tram', 'alt', 'siea', 'bcc', 'scc', 'npwt', 'vca']) {

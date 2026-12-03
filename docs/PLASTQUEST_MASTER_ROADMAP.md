@@ -1032,7 +1032,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [ ] Do not index the full five copyrighted source Markdown files. Use them to author original lesson explanations; search PLASTQUEST-authored content and display source/page provenance only.
 
 ## 2026-12-03 — Full-text Study Room search implementation
-- Added `src/data/lessonSearchIndex.ts`, which builds section-level search records from 41 structured Study Room lesson models already used by Study Room. Indexed fields include original section prose, bullets, table headers/cells, checkpoints, level-specific content, tags, topic/world and source provenance.
+- Added `src/data/lessonSearchIndex.ts`, which builds section-level search records from 42 structured Study Room lesson models already used by Study Room. Indexed fields include original section prose, bullets, table headers/cells, checkpoints, level-specific content, tags, topic/world and source provenance.
 - Replaced the static `public/knowledge-index.json` heading-only fetch in Medical Search with the lesson-content index. Search uses all query terms, respects the selected world, shows a short matching excerpt and review/source metadata, and is capped to the best 60 section matches.
 - Added direct section navigation: a result opens the owning Study Room topic at the matched section. Case Arena case-book material and full copyrighted source-book text are not indexed; the five source pillars remain source/provenance references.
 - Added **Head & Neck → Facial fractures** to the search topic pathways. This is the next lesson after Facial trauma; it is not marked as an existing completed lesson.

@@ -1192,3 +1192,34 @@ if (eyelidReconstructionNode) {
   ];
   eyelidReconstructionNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+// Ear reconstruction — Janis Chapters 32, 33 and 43, Q&A Companion Chapter 43 and UEMS 2024 inspected.
+const earReconstructionNode = curriculumRegistry.find(n => n.domain === 'Head & Neck' && n.topic === 'Ear reconstruction');
+if (earReconstructionNode) {
+  earReconstructionNode.sourceStatus = 'source-mapped';
+  earReconstructionNode.objectives = [
+    'Describe auricular anatomy, embryology, vascularity and aesthetic landmarks',
+    'Classify congenital and acquired ear deformities and assess hearing and associated anomalies',
+    'Plan acute auricular trauma management including replantation and secondary reconstruction',
+    'Select local and regional flaps and cartilage grafts for partial auricular defects',
+    'Compare autologous cartilage, alloplastic frameworks and prosthetic reconstruction',
+    'Plan soft-tissue coverage, framework elevation and multidisciplinary follow-up',
+  ];
+  earReconstructionNode.prerequisites = ['Head and neck anatomy', 'Skin grafting', 'Local and regional flaps', 'Cartilage grafting', 'Microsurgery principles'];
+  earReconstructionNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 43: Ear Reconstruction', pages: 'pp. 577–589', verified: true, note: 'Inspected for auricular anatomy, vascularity, acquired deformities, partial defects, regional flaps, framework construction, total reconstruction and prosthetic options.' },
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 32: Microtia', pages: 'pp. 400–414', verified: true, note: 'Inspected for microtia assessment, timing, hearing work-up, classification, autologous and alloplastic reconstruction.' },
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 33: Prominent Ear', pages: 'pp. 415–429', verified: true, note: 'Inspected for prominent ear analysis and corrective techniques.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 43: Ear Reconstruction', pages: 'pp. 397–405', verified: true, note: 'Inspected for auricular amputation, replantation, venous drainage, cartilage banking and reconstructive decision-making.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Ear Anomalies and Ear Reconstruction', pages: 'pp. 76–77', verified: true, note: 'Inspected for deformity assessment, local/regional flaps, microtia reconstruction, framework carving, TPF coverage, prostheses and complication management.' },
+  ];
+  earReconstructionNode.uemsCompetencies = [
+    'Diagnose and classify congenital and acquired auricular deformities',
+    'Assess hearing, facial nerve function, mandibular development and associated syndromes',
+    'Assess soft-tissue cover and select tissue expansion or local/regional flap coverage',
+    'Assess suitability for autogenous versus prosthetic reconstruction',
+    'Plan framework harvest, carving, coverage and staged reconstruction',
+    'Manage complications and coordinate the multidisciplinary timeline',
+  ];
+  earReconstructionNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

@@ -1,4 +1,4 @@
-import { LessonRenderer } from './LessonRenderer';
+import LessonRenderer from './LessonRenderer';
 import { cleftLipLessonScaffold } from './cleftLipLesson';
 
 type Props = { onComplete: () => void };

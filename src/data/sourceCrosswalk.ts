@@ -1483,6 +1483,37 @@ if (mastopexyNode) {
   mastopexyNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
 
+// Breast Reduction — Janis Chapter 54, Q&A Companion Chapter 54 and UEMS 2024 Breast Surgery competencies directly inspected.
+const breastReductionNode = curriculumRegistry.find(n => n.domain === 'Breast' && n.topic.toLowerCase() === 'breast reduction');
+if (breastReductionNode) {
+  breastReductionNode.sourceStatus = 'source-mapped';
+  breastReductionNode.objectives = [
+    'Assess symptomatic breast hypertrophy using symptom burden and functional impact rather than resection weight alone',
+    'Perform a structured breast history, examination, measurements, asymmetry assessment and appropriate investigations',
+    'Plan resection volume, skin pattern and pedicle according to breast anatomy, skin excess and patient goals',
+    'Compare inferior, superomedial, superior, medial, lateral and central mound pedicles and their functional trade-offs',
+    'Explain NAC perfusion, sensation and breastfeeding risks, including the role of free nipple grafting',
+    'Recognise and manage haematoma, wound breakdown, fat necrosis, NAC compromise and recurrent hypertrophy',
+    'Plan safe secondary reduction using the previous operative report and pedicle information',
+  ];
+  breastReductionNode.prerequisites = ['Breast anatomy and embryology', 'Congenital breast deformities', 'Breast assessment', 'Mastopexy'];
+  breastReductionNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 54: Breast Reduction', pages: 'pp. 735–752', verified: true, note: 'Directly inspected for hypermastia, symptoms and indications, markings, resection planning, suction reduction, pedicle designs, skin patterns, NAC safety, complications, postoperative care and secondary reduction.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 54: Breast Reduction', pages: 'pp. 493–500', verified: true, note: 'Directly inspected for ideal breast measurements, hypermastia, adolescent hypertrophy, suction lipectomy, pedicle selection, skin patterns, NAC perfusion, evidence and complications.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Breast Surgery — knowledge, clinical skills and technical skills', pages: 'pp. 30–37', verified: true, note: 'Mapped breast reduction and mastopexy patterns, complications, targeted history, examination, investigations, surgical planning, Wise-pattern and vertical-pattern reduction, and asymmetric reduction competencies. UEMS does not mandate one universal pedicle.' },
+  ];
+  breastReductionNode.uemsCompetencies = [
+    'Understand designs and patterns of breast reduction and their applications',
+    'Understand complications and management of breast reduction and remodelling',
+    'Take a targeted breast history and perform a breast examination with aesthetic assessment',
+    'Manage patients using appropriate algorithms and investigations',
+    'Demonstrate judgement, diagnostic synthesis and surgical planning',
+    'Understand Wise-pattern and vertical-pattern bilateral breast reduction and asymmetric reduction',
+    'UEMS describes required competencies but does not prescribe a single pedicle or resection algorithm',
+  ];
+  breastReductionNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}
+
 // Congenital Breast Deformities — Janis Chapter 50, Q&A Companion Chapter 50 and UEMS 2024 Breast Surgery basic-sciences competencies directly inspected.
 const congenitalBreastNode = curriculumRegistry.find(n => n.domain === 'Breast' && n.topic.toLowerCase() === 'congenital breast deformities');
 if (congenitalBreastNode) {

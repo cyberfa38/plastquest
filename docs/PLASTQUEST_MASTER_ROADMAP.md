@@ -1045,3 +1045,14 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - The structured lesson index currently covers 41 structured Study Room lesson models and their authored section text. It does **not** yet cover prose that exists only inside standalone React Pilot components (notably Reconstructive Principles and several hand examination/tendon/nerve pilots). Those passages must not be represented as searchable until they are added through a structured, reviewable index.
 - The full five copyrighted source Markdown files remain excluded from search. Search is for PLASTQUEST-authored teaching text, with source provenance only.
 - Validation required: confirm the tokenizer fix with multi-word clinical queries, confirm section navigation, and run the full build/worker check. Do not describe Pilot-only component coverage as complete.
+
+
+## 2026-12-03 — Head & Neck → Facial fractures
+- Added the next visible Study Room topic **Facial fractures**, immediately after **Facial trauma**. Previous lessons were not recreated.
+- Source inspection completed: Janis, *Essentials of Plastic Surgery*, 3rd ed., Chapter 35 (Facial Skeletal Trauma), pp. 444–471; Chapter 36 (Mandibular Fractures), pp. 472–485; Q&A Companion 2nd ed., Chapters 35–36, pp. 315–328; UEMS PRAS ETR v2/2024, Craniomaxillofacial Trauma, pp. 70–72.
+- Implemented `src/LearningEngine/facialFracturesLesson.ts` with 19 teaching sections and 20 original five-option SBA Knowledge Check questions.
+- Scope covers frontal sinus, NOE, nasal/septal, orbital, ZMC, zygomatic arch, maxillary/Le Fort, panfacial and mandibular fractures; imaging, occlusion, fixation biomechanics, condylar management, paediatric considerations, complications and follow-up.
+- Explicitly avoids repeating the previous Facial trauma primary-survey lesson. It does not absorb the separate Facial soft-tissue trauma topic.
+- Added the lesson to Study Room routing, curriculum source crosswalk and the full-text search index. Search can navigate directly to its matched section.
+- Added item-level internal QA at `docs/content-reviews/FACIAL_FRACTURES_MCQ_REVIEW.md`. Internal review complete; independent clinical approval remains pending. Lesson source status remains **inspected** and XP/mastery eligibility remains locked.
+- Verify the latest GitHub Actions build and worker dry-run before marking the implementation validated. Next visible Head & Neck topic after this lesson: **Nasal reconstruction**.

@@ -1959,4 +1959,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Audited Case Arena: existing combined median-ulnar palsy and ulnar claw cases are traumatic palsy/reconstruction cases, not focal entrapment cases. No unrelated case was attached.
 - [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
 - [x] Corrected next-topic selection: Brachial Plexus (Janis Chapter 93) already has a dedicated lesson and is positioned earlier in the Hand & Upper Extremity sequence; do not recreate it.
-- **Next Study Room topic:** Dupuytren disease — the next item after Soft-tissue coverage of the hand and upper extremity in the live curriculum. Audit existing lesson files, Study Room route, Medical Search, Source Crosswalk and Case Arena before implementation; do not create duplicate curriculum entries.
+
+## 2026-12-03 — Dupuytren Disease (Janis Chapter 97)
+- [x] Audited the existing Hand & Upper Extremity curriculum sequence and confirmed Dupuytren disease follows soft-tissue coverage; no duplicate curriculum topic was created.
+- [x] Inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 97, pp. 1353–1362: definition and natural history, epidemiology and diathesis, pathological phases, fascial anatomy and cord patterns, spiral cord neurovascular displacement, examination and tabletop test, indications, percutaneous and enzymatic release, fasciectomy, dermofasciectomy, PIP correction limits, complications, recurrence and outcomes.
+- [x] Inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 97, pp. 853–856: PIP joint contracture and neurovascular tolerance, treatment selection, recurrence trade-offs, safe fasciectomy, wound planning and postoperative flare. PLASTQUEST questions are newly written.
+- [x] Inspected UEMS PRAS ETR Version 2/2024, Hand Surgery, pp. 84–85. The syllabus explicitly requires competence in all aspects of Dupuytren disease care; BASIC includes surgical/pathological anatomy and assessment of surgical eligibility; INTERMEDIATE includes pathogenesis, indications and principles of operations, and postoperative complications.
+- [x] Added `src/LearningEngine/dupuytrenDiseaseLesson.ts` with 20 teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Added the Study Room LessonRenderer route and registered the lesson in Medical Search.
+- [x] Populated the existing Dupuytren disease Source Crosswalk node with inspected Janis, Q&A Companion and explicit UEMS mapping.
+- [x] Updated curriculum lesson availability so both Dupuytren disease and the already-created Compression neuropathies lesson display as interactive lessons rather than "In development".
+- [x] Audited Case Arena data: no Dupuytren-specific case was found; no unrelated case was attached.
+- [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
+- **Next Study Room topic:** Compression neuropathies (Janis Chapter 92) is already implemented; next new topic is Tendon transfers. Audit existing lesson files, Study Room route, Medical Search, Source Crosswalk and Case Arena before creating or changing content.

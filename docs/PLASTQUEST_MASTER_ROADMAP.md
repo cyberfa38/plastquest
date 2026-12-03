@@ -862,3 +862,16 @@ At the start of any new PLASTQUEST session:
 - Source status remains inspected and questions content-inspected; AI-assisted QA is not independent specialist approval. No XP/mastery unlock.
 - Teaching plus Knowledge Check only. No separate Oral Challenge, learner-level selector/filter, or facial fracture content.
 - GitHub Actions validation pending.
+
+
+## 2026-12-03 — Basic Oral Surgery Study Room pilot
+- Added Essentials Chapter 37 in the verified Part III — Head & Neck sequence.
+- Inspected *Essentials of Plastic Surgery*, 3rd ed., Chapter 37 (pp. 486–504), and *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed., Chapter 37 (pp. 332–343).
+- Added 14 teaching sections: skull base/oral cavity anatomy, cranial nerve foramina, vascular and muscle anatomy, dentition and eruption, dental terminology and occlusion, cephalometry, orthognathic principles, sensory nerve blocks, odontogenic infection assessment and treatment, odontogenic cysts/tumours, TMJ disorders, jaw osteonecrosis, and maxillomandibular fixation.
+- Added 15 original SBA Knowledge Check questions with five options, explanations, provenance and weak-point tags.
+- Registered exact Study Room label `Basic oral surgery`; added topic seed and Essentials/Q&A/UEMS source crosswalk.
+- Added item-by-item quality review at `docs/content-reviews/BASIC_ORAL_SURGERY_MCQ_REVIEW.md`.
+- Key safety emphasis: threatened airway in deep odontogenic infection, surgical drainage and dental source control, histopathology of jaw lesions, and exclusion of recurrent malignancy when assessing exposed irradiated jaw bone.
+- Source status remains inspected and questions content-inspected; AI-assisted QA is not independent specialist approval. No XP/mastery unlock.
+- Teaching plus Knowledge Check only.
+- GitHub Actions validation pending.

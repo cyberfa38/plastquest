@@ -2354,3 +2354,34 @@ if (basicHandExaminationNode) {
   basicHandExaminationNode.uemsCompetencies = ['BASIC KNOWLEDGE: skin and soft-tissue anatomy, blood supply and flow, wound healing and principles relevant to hand examination','BASIC CLINICAL SKILLS: targeted hand history, structured examination, assessment of common hand/wrist conditions and appropriate initial imaging','INTERMEDIATE CLINICAL SKILLS: interpretation of radiographs and selected ultrasound, MRI, bone scan, arthrography or arthroscopy according to the clinical question'];
   basicHandExaminationNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Carpal Instability and Dislocations — Janis Chapter 74, Q&A Companion Chapter 74 and UEMS 2024 Hand Surgery.
+const carpalInstabilityNode = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Carpal instability and dislocations');
+if (carpalInstabilityNode) {
+  carpalInstabilityNode.sourceStatus = 'source-mapped';
+  carpalInstabilityNode.objectives = [
+    'Classify CID, CIND and combined instability and distinguish predynamic, dynamic and static patterns',
+    'Recognise DISI and VISI and relate these patterns to intrinsic ligament injury',
+    'Assess scapholunate and lunotriquetral ligament injuries and perform relevant clinical tests',
+    'Select stress radiographs, CT, MRI, MR arthrography and arthroscopy according to the clinical question',
+    'Apply the Geissler arthroscopic classification and assess tissue quality, reducibility and cartilage',
+    'Recognise perilunate and lunate dislocations and apply the Mayfield progression concept',
+    'Distinguish lesser-arc ligamentous injuries from greater-arc fracture-dislocations',
+    'Assess TFCC injury and DRUJ instability, including the deep foveal attachment',
+    'Select acute repair, temporary stabilisation, chronic reconstruction or salvage procedures',
+    'Describe wrist arthroscopy principles, portals, complications, rehabilitation and follow-up',
+  ];
+  carpalInstabilityNode.prerequisites = ['Hand anatomy and biomechanics','Basic hand examination','Carpal fractures'];
+  carpalInstabilityNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 74: Carpal Instability and Dislocations', pages: 'pp. 1025–1051', verified: true, note: 'Inspected for CID/CIND, temporal and directional instability patterns, scapholunate and lunotriquetral injury, perilunate and lunate dislocations, imaging, management and salvage principles.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 74: Carpal Instability and Dislocations', pages: 'Chapter 74', verified: true, note: 'Inspected for carpal instability classification, Watson testing, chronic scapholunate injury and Geissler arthroscopic grading. PLASTQUEST questions are newly written.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Hand Surgery — Fractures and Joint Injuries including Wrist Instability', pages: 'pp. 86–87', verified: true, note: 'Mapped BASIC unstable-wrist assessment; INTERMEDIATE carpal and DRUJ injury management and wrist biomechanics; ADVANCED recognition and management of carpal/DRUJ ligament injuries and diagnostic/therapeutic arthroscopy.' },
+  ];
+  carpalInstabilityNode.uemsCompetencies = [
+    'BASIC: assess an unstable wrist and identify ligament injuries of the hand and wrist; select appropriate initial investigations',
+    'INTERMEDIATE: understand detailed management of carpal and DRUJ injuries and normal/abnormal wrist biomechanics',
+    'ADVANCED: recognise instability patterns, select investigations and interventions, manage carpal and DRUJ ligament injuries, and understand diagnostic and therapeutic wrist arthroscopy',
+  ];
+  carpalInstabilityNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, case: true, recall: true, oralPresentation: true, examinerDefence: true, spacedReview: true };
+}

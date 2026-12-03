@@ -32,7 +32,7 @@ Each original question was checked for source consistency, answer key, distracto
 | va-q19 | MDT planning | Correct; complex cervicofacial lesions need imaging and multidisciplinary staged care. | Distractors are clearly unsafe or overly simplistic. | Clear. |
 | va-q20 | Handheld Doppler | Correct; UEMS includes handheld Doppler in basic technical skills. | Other tools are unrelated. | Direct curriculum alignment. |
 
-## Structural checks
+## UEMS coverage audit\n- Classification and natural history of vascular tumours and malformations, including flow assessment.\n- Recognition of key syndromic associations and complications.\n- Imaging selection and interpretation for lesion extent and flow characteristics.\n- Medical, laser, interventional radiology and surgical treatment options with complication awareness.\n- Handheld Doppler and multidisciplinary care.\n- Mapped to UEMS ETR Version 2/2024, Vascular Anomalies, pp. 145–146.\n\n## Structural checks
 - 20 unique IDs (va-q1 to va-q20).
 - Five options per question; correct indices are within bounds.
 - Each question has an explanation, source ID, source topic, weak-point tags and content-inspected status.

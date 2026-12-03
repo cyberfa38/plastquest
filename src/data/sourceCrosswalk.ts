@@ -1423,6 +1423,36 @@ if (breastAugmentationNode) {
   breastAugmentationNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
 
+// Augmentation-Mastopexy — Janis Chapter 53, Q&A Companion Chapter 53 and UEMS 2024 Breast Surgery pages 30–31 directly inspected.
+const augmentationMastopexyNode = curriculumRegistry.find(n => n.domain === 'Breast' && n.topic.toLowerCase() === 'augmentation-mastopexy');
+if (augmentationMastopexyNode) {
+  augmentationMastopexyNode.sourceStatus = 'source-mapped';
+  augmentationMastopexyNode.objectives = [
+    'Explain the opposing mechanical effects of implant augmentation and mastopexy',
+    'Select augmentation alone, mastopexy alone or a combined procedure from the patient’s deformity and goals',
+    'Apply tissue-based assessment using skin stretch, nipple-to-IMF stretch, vertical excess and breast base diameter',
+    'Identify patients who may benefit from a staged procedure',
+    'Select periareolar, vertical or Wise-pattern skin excision according to NAC position and skin excess',
+    'Describe implant choice, pocket planning and intraoperative sequencing',
+    'Recognise wound problems, recurrent ptosis, bottoming out, implant malposition, asymmetry and NAC compromise',
+    'Counsel about scars, uncertainty, revision and possible staged surgery',
+  ];
+  augmentationMastopexyNode.prerequisites = ['Breast anatomy and embryology', 'Breast augmentation', 'Mastopexy', 'Breast assessment and ptosis classification'];
+  augmentationMastopexyNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 53: Augmentation-Mastopexy', pages: 'pp. 728–734', verified: true, note: 'Directly inspected for indications, alternatives, tissue-based assessment, single-stage and staged procedures, incision selection, implant and pocket planning, operative sequence, outcomes and complications.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 53: Augmentation-Mastopexy', pages: 'pp. 487–492', verified: true, note: 'Directly inspected for SBA cases on patient selection, Regnault classification, single-stage indications, skin pattern, staging sequence and revision counselling.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Breast Surgery — Basic Sciences and Breast Assessment', pages: 'pp. 30–31', verified: true, note: 'Mapped breast aesthetic analysis, measurements, focused assessment, diagnostic synthesis and surgical planning. UEMS does not prescribe a specific augmentation-mastopexy staging algorithm.' },
+  ];
+  augmentationMastopexyNode.uemsCompetencies = [
+    'Demonstrate breast aesthetic analysis, measurements and assessment of asymmetry',
+    'Take a focused breast history and examine the breast and axilla; arrange investigations when indicated',
+    'Demonstrate advanced diagnostic synthesis, judgement and surgical planning',
+    'Obtain informed consent and assess psychological suitability and patient expectations',
+    'UEMS provides broad assessment and planning competencies; it does not prescribe a one-stage or two-stage augmentation-mastopexy algorithm',
+  ];
+  augmentationMastopexyNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}
+
 // Mastopexy — Janis Chapter 52, Q&A Companion Chapter 52 and UEMS 2024 Breast Surgery pages 30–31 directly inspected.
 const mastopexyNode = curriculumRegistry.find(n => n.domain === 'Breast' && n.topic.toLowerCase() === 'mastopexy');
 if (mastopexyNode) {

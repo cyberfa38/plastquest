@@ -3029,3 +3029,43 @@ if (osteoarthritisHandNode) {
     recall: true
   };
 }
+
+
+// Upper-extremity vascular disorders — directly inspected source mapping; independent specialist approval remains outstanding.
+const upperExtremityVascularNode = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Upper-extremity vascular disorders');
+if (upperExtremityVascularNode) {
+  upperExtremityVascularNode.sourceStatus = 'source-mapped';
+  upperExtremityVascularNode.objectives = [
+    'Perform a structured vascular history and examination and interpret Allen testing, pulses, capillary refill and Doppler findings',
+    'Select duplex ultrasound, CTA, MRA and catheter angiography according to the clinical question and urgency',
+    'Recognise traumatic arterial injury and plan exploration, primary repair, vein grafting and soft-tissue coverage',
+    'Assess acute and chronic upper-limb ischaemia, embolism, atherosclerotic disease and aneurysm',
+    'Diagnose hypothenar hammer syndrome and select conservative or operative treatment',
+    'Differentiate primary and secondary Raynaud phenomenon and plan stepwise medical and surgical treatment',
+    'Recognise thromboangiitis obliterans and the importance of complete tobacco cessation',
+    'Classify neurogenic, venous and arterial thoracic outlet syndrome and coordinate appropriate management',
+    'Assess vascular anomalies and glomus tumours and plan imaging and multidisciplinary care'
+  ];
+  upperExtremityVascularNode.prerequisites = ['Hand anatomy and biomechanics','Basic hand examination','Microsurgery','Compartment syndrome','Hand trauma'];
+  upperExtremityVascularNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 100: Vascular Disorders of the Upper Extremity', pages: 'pp. 1389–1414', verified: true, note: 'Directly inspected upper-limb vascular history and examination, noninvasive studies, imaging, traumatic and iatrogenic arterial injury, paediatric supracondylar fractures, acute embolism, atherosclerotic disease, aneurysm, Raynaud phenomenon, Buerger disease, thoracic outlet syndrome, vascular tumours and malformations.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 100: Vascular Disorders of the Upper Extremity', pages: 'pp. 874–883', verified: true, note: 'Inspected original assessment themes and explanations for vascular examination, Allen testing, angiography, acute ischaemia, Raynaud management, aneurysms, paediatric arterial injury, thoracic outlet syndrome, vascular anomalies and glomus tumours. PLASTQUEST questions are newly written.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Hand Surgery — congenital hand, vascular disorders and tumours; Microsurgery — microsurgical repair of vessels', pages: 'pp. 84–95, 121–123', verified: true, note: 'Mapped the Hand Surgery curriculum grouping that explicitly includes vascular disorders and the microsurgical vessel-repair competencies. The detailed vascular condition list and procedural depth are derived from the inspected clinical teaching material; no separate UEMS vascular-disorders module or unsupported condition-specific competency is claimed.' }
+  ];
+  upperExtremityVascularNode.uemsCompetencies = [
+    'BASIC: assess upper-limb vascular status, recognise vascular disorders and identify urgent neurovascular compromise',
+    'INTERMEDIATE: investigate and plan treatment for vascular disorders of the hand and upper limb; understand indications and principles of vascular repair',
+    'ADVANCED: coordinate complex vascular and microsurgical care, select revascularisation or salvage strategies and manage vascular anomalies with a multidisciplinary team'
+  ];
+  upperExtremityVascularNode.contentChecklist = {
+    ...emptyChecklist,
+    coreKnowledge: true,
+    anatomy: true,
+    assessmentAndClassification: true,
+    principlesAndOptions: true,
+    operativePrinciples: true,
+    complications: true,
+    outcomesAndFollowUp: true,
+    recall: true
+  };
+}

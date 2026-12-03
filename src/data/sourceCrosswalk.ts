@@ -1303,3 +1303,33 @@ if (pharyngealOesophagealNode) {
   ];
   pharyngealOesophagealNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Facial reanimation — Janis Chapter 47, Q&A Companion Chapter 47 and UEMS 2024 Facial Reanimation competency directly inspected.
+const facialReanimationNode = curriculumRegistry.find(n => n.domain === 'Head & Neck' && n.topic === 'Facial reanimation');
+if (facialReanimationNode) {
+  facialReanimationNode.sourceStatus = 'source-mapped';
+  facialReanimationNode.objectives = [
+    'Localise facial nerve lesions using anatomy, history and focused examination',
+    'Grade facial function and assess ocular, oral, nasal and emotional deficits',
+    'Select CT, MRI, ENoG, EMG and nerve conduction studies according to cause and timing',
+    'Choose direct nerve repair, interposition graft, cross-face nerve graft and cranial nerve transfer',
+    'Compare regional muscle transfer, free functional gracilis transfer and static procedures',
+    'Plan corneal protection, synkinesis treatment and long-term rehabilitation',
+  ];
+  facialReanimationNode.prerequisites = ['Facial nerve anatomy', 'Peripheral nerve repair', 'Microsurgery', 'Oculoplastic principles'];
+  facialReanimationNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 47: Facial Reanimation', pages: 'pp. 633–654', verified: true, note: 'Directly inspected for facial nerve anatomy and localisation, grading, investigations, prognosis, nerve repair and grafting, cross-face graft, hypoglossal and masseteric transfers, regional muscle transfer, gracilis free functional muscle transfer, static reconstruction, ocular protection and synkinesis.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 47: Facial Reanimation', pages: 'pp. 428–438', verified: true, note: 'Directly inspected for clinical grading, eye protection, brow and lower eyelid management, acute nerve repair, cable grafting, digastric transfer and gracilis indications. PLASTQUEST questions are original.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Facial Reanimation', pages: 'pp. 108–109', verified: true, note: 'Directly inspected for static and dynamic procedures, non-surgical treatment, nerve repair and grafting, cross-face grafting, free muscle transfer, cranial nerve transfers, focused examination and CT/MRI/EMG/nerve conduction investigations.' },
+  ];
+  facialReanimationNode.uemsCompetencies = [
+    'Diagnose facial palsy and manage using static, dynamic and non-surgical treatments',
+    'Demonstrate knowledge of facial nerve anatomy, aetiology, prognosis and reconstructive options',
+    'Take a focused history, perform facial nerve examination and initiate CT, MRI, EMG and nerve conduction studies',
+    'Understand direct nerve repair, nerve grafting and cross-face nerve grafting',
+    'Understand static slings, temporalis and masseter transfers, free functional muscle transfer and cranial nerve transfers',
+    'Formulate and communicate a patient-centred treatment plan and discuss risks and alternatives',
+  ];
+  facialReanimationNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

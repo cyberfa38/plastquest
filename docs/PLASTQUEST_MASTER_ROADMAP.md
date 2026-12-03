@@ -1246,3 +1246,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Source review status: inspected; independent specialist approval remains outstanding.
 - [ ] Verify npm run build, npm run worker:check and deployment.
 - **Next topic in Head & Neck sequence:** Cheek Reconstruction.
+
+
+## 2026-12-03 — Cheek Reconstruction
+- [x] Directly inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 42, pp. 568–576.
+- [x] Directly inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 42, pp. 383–391.
+- [x] Directly inspected UEMS PRAS ETR Version 2/2024, Head and Neck Surgery, pp. 96–99. Mapped broad head/neck soft-tissue reconstruction competencies without inventing a cheek-specific UEMS algorithm.
+- [x] Added 16 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Integrated into Study Room routing, direct lesson availability, Medical Search and source crosswalk.
+- [x] Covered partial- and full-thickness defects, local/cervicofacial/cervicopectoral flaps, tissue expansion, lining, salvage/free flaps and secondary revision.
+- [x] Source review status: inspected; independent specialist approval remains outstanding.
+- [ ] Verify npm run build, npm run worker:check and deployment.
+- **Next topic in Head & Neck sequence:** Face Transplantation.

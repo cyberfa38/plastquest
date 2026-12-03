@@ -1666,5 +1666,6 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Covered terminology, skin and palmar fascia, retinacular ligaments, deep spaces, extensor compartments and mechanism, flexor anatomy and zones, pulley system, intrinsic muscles, arterial supply, median/ulnar/radial nerves, anomalous communications, bones and joints, carpal rows, wrist ligaments, DRUJ and TFCC.
 - [x] Integrated into Study Room routing, Medical Search indexing and Source Crosswalk.
 - [x] Removed the stale `Hand anatomy and examination` curriculum alias and aligned tendon/nerve pilot prerequisites with the two distinct existing topics: Hand anatomy and biomechanics and Basic hand examination.
+- [x] Added Lymphedema and Hand anatomy and biomechanics to the direct-lesson availability registry so their curriculum rows display as available rather than `In development`.
 - [ ] Verify current-HEAD GitHub Actions: npm install, npm run build and npm run worker:check.
 - **Next Study Room topic:** Congenital hand anomalies (Janis Chapter 72) — inspect existing lesson status and source mapping before creating or changing anything. Basic Hand Examination is already an existing separate pilot lesson.

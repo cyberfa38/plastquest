@@ -1567,7 +1567,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Directly inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 62, pp. 845–862.
 - [x] Directly inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 62, pp. 557–565.
 - [x] Inspected UEMS PRAS ETR Version 2/2024, soft-tissue reconstruction and abdominal wall defect competencies, pp. 134 and 143.
-- [x] Added `src/LearningEngine/abdominalWallReconstructionLesson.ts` with 20 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Added `src/LearningEngine/abdominalWallReconstructionLesson.ts` with 22 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
 - [x] Kept this lesson distinct from Chest Wall Reconstruction: abdominal myofascial anatomy, ventral hernia risk, mesh and plane, component separation/TAR, loss of domain, fistula, donor-site failure and abdominal soft-tissue coverage.
 - [x] Integrated into Study Room routing, Medical Search discovery, searchable lesson indexing and Source Crosswalk.
 - [x] Verified the lesson and all four current-HEAD integrations; every run passed `npm install`, `npm run build` and `npm run worker:check` (runs 47100170500, 47100217336, 47100227660, 47100237435, 47100250195).

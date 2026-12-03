@@ -770,3 +770,17 @@ At the start of any new PLASTQUEST session:
 - Source status remains inspected and questions content-inspected; AI-assisted QA is not independent specialist approval. No XP/mastery unlock.
 - Teaching plus Knowledge Check only. No separate oral challenge, learner-level selector/filter, or facial fracture content.
 - GitHub Actions validation pending.
+
+
+## 2026-12-03 — Distraction Osteogenesis Study Room pilot
+- Added Essentials Chapter 28 as the next Part III — Head & Neck topic, following Craniofacial Clefts.
+- Inspected *Essentials of Plastic Surgery*, 3rd ed., Chapter 28 (pp. 357–362), *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed., Chapter 28 (pp. 258–261), and UEMS ETR Version 2/2024 Craniofacial Surgery / Craniosynostosis competencies (pp. 63–64).
+- Added 10 teaching sections covering the biological principle, regenerate histology, soft-tissue histogenesis, distraction phases, latency/rate/rhythm, indications, external/internal devices, mandibular planning, midface/maxillary distraction and complications.
+- Added 15 original Knowledge Check questions with five options, explanations, provenance and weak-point tags.
+- Registered the exact visible curriculum topic label `Distraction osteogenesis` in the Study Room pilot catalog and added the Essentials/Q&A/UEMS source crosswalk.
+- Added item-by-item QA at `docs/content-reviews/DISTRACTION_OSTEOGENESIS_MCQ_REVIEW.md`.
+- Age- and site-specific distraction protocols are identified as reference values, not universal prescriptions. Rate and rhythm are distinguished; airway, vision, tooth buds, inferior alveolar nerve, vector accuracy and consolidation stability are explicit safety points.
+- Historical complication frequencies are attributed to the cited 3,278-case review and are not presented as universal contemporary rates.
+- Source status remains inspected and questions content-inspected; AI-assisted QA is not independent specialist approval. No XP or mastery unlock.
+- Teaching plus Knowledge Check only. No separate oral challenge, learner-level selector/filter, or facial fracture content.
+- GitHub Actions validation pending.

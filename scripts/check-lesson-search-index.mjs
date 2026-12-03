@@ -44,16 +44,25 @@ if (!source.includes("lesson.sourceReviewStatus !== 'unmapped'")) {
 if (!source.includes("lesson.id + ':' + section.id")) {
   errors.push('Search records must retain stable lesson/section identifiers for direct navigation.');
 }
-const pilotFiles = [
-  'ReconstructivePrinciplesPilot.tsx',
-  'HandExaminationPilot.tsx',
-  'FlexorTendonPilot.tsx',
-  'ExtensorTendonPilot.tsx',
-  'PeripheralNervePilot.tsx',
-  'HandFracturesPilot.tsx',
-];
-for (const file of pilotFiles) {
-  if (!source.includes(file + '?raw')) errors.push('Standalone pilot content is missing from search index: ' + file);
+const pilotCatalogPath = path.join(root, 'src/LearningEngine/pilotLessonCatalog.tsx');
+const pilotCatalog = fs.readFileSync(pilotCatalogPath, 'utf8');
+const pilotImports = [...pilotCatalog.matchAll(/import\\s+\\w+\\s+from\\s+['"]\\.\\/([^'"]+\\.tsx)['"]/g)];
+const pilotTopics = [...pilotCatalog.matchAll(/'([^']+)'\\s*:\\s*\\w+/g)].map(match => match[1]);
+if (!pilotImports.length || !pilotTopics.length) errors.push('Could not read the registered interactive pilot catalog.');
+for (const match of pilotImports) {
+  const file = match[1];
+  if (!source.includes(file + '?raw')) errors.push('Registered interactive pilot is missing from Medical Search: ' + file);
+}
+for (const topic of pilotTopics) {
+  if (!source.includes("topic:'" + topic + "'")) errors.push('Registered pilot topic has no searchable entry: ' + topic);
+}
+const searchUiPath = path.join(root, 'src/components/KnowledgeSearch.tsx');
+const searchUi = fs.readFileSync(searchUiPath, 'utf8');
+if (!searchUi.includes("replace(/[^\\\\w]+/g") || !searchUi.includes("replace(/\\\\s+/g")) {
+  errors.push('Medical Search must normalize punctuation and actual whitespace before matching.');
+}
+for (const synonym of ['stsg', 'ftsg', 'diep', 'tram', 'alt', 'siea', 'bcc', 'scc', 'npwt', 'vca']) {
+  if (!searchUi.includes(synonym + ':')) errors.push('Clinical synonym mapping is missing: ' + synonym);
 }
 if (!source.includes("kind:'interactive-pilot'") || !source.includes('extractPilotText')) {
   errors.push('Standalone pilot content extraction is not registered in the search index.');

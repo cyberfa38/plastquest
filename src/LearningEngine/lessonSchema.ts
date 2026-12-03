@@ -2483,11 +2483,11 @@ export const nonMelanomaSkinCancerLessonScaffold: PlasticSurgeryLesson = {
       "id": "bcc-q1",
       "type": "single-best-answer",
       "sourceId": "essentials-2022-ch20",
-      "sourceTopic": "BCC has substantial local morbidity when neglected, while metastatic spread is uncommon.",
+      "sourceTopic": "bcc-behaviour",
       "weakPointTags": [
-        "BCC has substantial local morbidity when neglected, while metastatic spread is uncommon."
+        "bcc-behaviour"
       ],
-      "difficulty": "bcc",
+      "difficulty": "foundational",
       "reviewStatus": "content-inspected",
       "prompt": "Which statement best describes the usual behaviour of basal cell carcinoma?",
       "options": [
@@ -2499,17 +2499,17 @@ export const nonMelanomaSkinCancerLessonScaffold: PlasticSurgeryLesson = {
       ],
       "correctIndex": 0,
       "answer": "BCC is usually locally destructive and only rarely metastasises.",
-      "explanation": "BCC is usually locally destructive and only rarely metastasises."
+      "explanation": "BCC is locally invasive and can cause major tissue destruction when neglected, but metastatic spread is very uncommon."
     },
     {
       "id": "bcc-q2",
       "type": "single-best-answer",
       "sourceId": "essentials-2022-ch20",
-      "sourceTopic": "Morpheaform, infiltrative, sclerosing and micronodular patterns are high-risk subtypes.",
+      "sourceTopic": "bcc-histology",
       "weakPointTags": [
-        "Morpheaform, infiltrative, sclerosing and micronodular patterns are high-risk subtypes."
+        "bcc-histology"
       ],
-      "difficulty": "bcc",
+      "difficulty": "core",
       "reviewStatus": "content-inspected",
       "prompt": "Which BCC histological subtype is generally considered aggressive and associated with subclinical extension?",
       "options": [
@@ -2521,17 +2521,17 @@ export const nonMelanomaSkinCancerLessonScaffold: PlasticSurgeryLesson = {
       ],
       "correctIndex": 1,
       "answer": "Morpheaform.",
-      "explanation": "Morpheaform."
+      "explanation": "Morpheaform and infiltrative patterns have poorly defined subclinical extension and higher recurrence risk than many nodular or superficial lesions."
     },
     {
       "id": "bcc-q3",
       "type": "single-best-answer",
       "sourceId": "essentials-2022-ch20",
-      "sourceTopic": "Anatomic site modifies risk; small diameter does not automatically mean low risk.",
+      "sourceTopic": "bcc-risk",
       "weakPointTags": [
-        "Anatomic site modifies risk; small diameter does not automatically mean low risk."
+        "bcc-risk"
       ],
-      "difficulty": "bcc-risk",
+      "difficulty": "core",
       "reviewStatus": "content-inspected",
       "prompt": "A 5-mm lesion is present on the central face. Why can it still be high risk?",
       "options": [
@@ -2543,17 +2543,17 @@ export const nonMelanomaSkinCancerLessonScaffold: PlasticSurgeryLesson = {
       ],
       "correctIndex": 2,
       "answer": "Central facial location is a high-risk anatomical zone.",
-      "explanation": "Central facial location is a high-risk anatomical zone."
+      "explanation": "Risk assessment incorporates anatomical zone as well as diameter. Central facial lesions may require tissue-sparing margin control even when small."
     },
     {
       "id": "bcc-q4",
       "type": "single-best-answer",
       "sourceId": "essentials-2022-ch20",
-      "sourceTopic": "Recurrence, aggressive histology, poorly defined borders and tissue-critical sites favour margin-controlled surgery.",
+      "sourceTopic": "bcc-treatment",
       "weakPointTags": [
-        "Recurrence, aggressive histology, poorly defined borders and tissue-critical sites favour margin-controlled surgery."
+        "bcc-treatment"
       ],
-      "difficulty": "bcc-treatment",
+      "difficulty": "advanced",
       "reviewStatus": "content-inspected",
       "prompt": "Which feature most strongly favours Mohs or another complete margin-assessment technique for BCC?",
       "options": [
@@ -2565,17 +2565,17 @@ export const nonMelanomaSkinCancerLessonScaffold: PlasticSurgeryLesson = {
       ],
       "correctIndex": 3,
       "answer": "Recurrent infiltrative lesion with poorly defined borders near a critical facial structure.",
-      "explanation": "Recurrent infiltrative lesion with poorly defined borders near a critical facial structure."
+      "explanation": "A recurrent, infiltrative lesion with poorly defined borders beside a critical facial structure is a strong indication for Mohs or another complete margin-assessment technique."
     },
     {
       "id": "bcc-q5",
       "type": "single-best-answer",
       "sourceId": "essentials-2022-ch20",
-      "sourceTopic": "The approximately 4-mm example is not universal; risk, site and local guideline determine the plan.",
+      "sourceTopic": "bcc-margins",
       "weakPointTags": [
-        "The approximately 4-mm example is not universal; risk, site and local guideline determine the plan."
+        "bcc-margins"
       ],
-      "difficulty": "bcc-margins",
+      "difficulty": "core",
       "reviewStatus": "content-inspected",
       "prompt": "A small, well-defined, low-risk BCC is planned for standard excision. Which statement about margins is most appropriate?",
       "options": [
@@ -2587,17 +2587,17 @@ export const nonMelanomaSkinCancerLessonScaffold: PlasticSurgeryLesson = {
       ],
       "correctIndex": 4,
       "answer": "Use a guideline-based margin; approximately 4 mm is a common teaching example for selected well-defined lesions.",
-      "explanation": "Use a guideline-based margin; approximately 4 mm is a common teaching example for selected well-defined lesions."
+      "explanation": "A 4-mm clinical margin is a commonly taught option for selected well-defined low-risk BCCs, not a universal margin for all sites and subtypes."
     },
     {
       "id": "bcc-q6",
       "type": "single-best-answer",
       "sourceId": "essentials-2022-ch20",
-      "sourceTopic": "Topical imiquimod and 5-FU may be considered for selected superficial low-risk lesions, not deeply infiltrative tumours.",
+      "sourceTopic": "bcc-treatment",
       "weakPointTags": [
-        "Topical imiquimod and 5-FU may be considered for selected superficial low-risk lesions, not deeply infiltrative tumours."
+        "bcc-treatment"
       ],
-      "difficulty": "bcc-treatment",
+      "difficulty": "core",
       "reviewStatus": "content-inspected",
       "prompt": "Which treatment is most appropriate only for selected superficial low-risk BCCs?",
       "options": [
@@ -2609,17 +2609,17 @@ export const nonMelanomaSkinCancerLessonScaffold: PlasticSurgeryLesson = {
       ],
       "correctIndex": 0,
       "answer": "Topical imiquimod.",
-      "explanation": "Topical imiquimod."
+      "explanation": "Topical imiquimod is reserved for selected superficial low-risk BCCs when surgery is unsuitable or declined; it is not adequate for deeply infiltrative disease."
     },
     {
       "id": "bcc-q7",
       "type": "single-best-answer",
       "sourceId": "essentials-2022-ch20",
-      "sourceTopic": "Do not allow reconstruction to obscure residual tumour or compromise subsequent clearance.",
+      "sourceTopic": "reconstruction",
       "weakPointTags": [
-        "Do not allow reconstruction to obscure residual tumour or compromise subsequent clearance."
+        "reconstruction"
       ],
-      "difficulty": "reconstruction",
+      "difficulty": "advanced",
       "reviewStatus": "content-inspected",
       "prompt": "During excision of a facial BCC, the surgeon is uncertain about complete clearance. What is the safest reconstructive principle?",
       "options": [
@@ -2631,17 +2631,17 @@ export const nonMelanomaSkinCancerLessonScaffold: PlasticSurgeryLesson = {
       ],
       "correctIndex": 1,
       "answer": "Temporise and obtain further histological margin assessment before complex reconstruction.",
-      "explanation": "Temporise and obtain further histological margin assessment before complex reconstruction."
+      "explanation": "When clearance is uncertain, complex reconstruction can obscure residual tumour and make re-excision difficult. Confirm margins or use a planned staged approach."
     },
     {
       "id": "scc-q8",
       "type": "single-best-answer",
       "sourceId": "essentials-2022-ch20",
-      "sourceTopic": "Perineural invasion is an important adverse feature and may require imaging and multidisciplinary review.",
+      "sourceTopic": "scc-risk",
       "weakPointTags": [
-        "Perineural invasion is an important adverse feature and may require imaging and multidisciplinary review."
+        "scc-risk"
       ],
-      "difficulty": "scc-risk",
+      "difficulty": "core",
       "reviewStatus": "content-inspected",
       "prompt": "Which feature is a recognised high-risk factor for cutaneous SCC?",
       "options": [
@@ -2653,17 +2653,17 @@ export const nonMelanomaSkinCancerLessonScaffold: PlasticSurgeryLesson = {
       ],
       "correctIndex": 2,
       "answer": "Perineural invasion.",
-      "explanation": "Perineural invasion."
+      "explanation": "Perineural invasion is an adverse prognostic feature. Symptoms or named-nerve involvement may prompt MRI and multidisciplinary planning."
     },
     {
       "id": "scc-q9",
       "type": "single-best-answer",
       "sourceId": "essentials-2022-ch20",
-      "sourceTopic": "Immunosuppression, especially after transplantation, increases cSCC incidence and aggressive behaviour.",
+      "sourceTopic": "scc-risk",
       "weakPointTags": [
-        "Immunosuppression, especially after transplantation, increases cSCC incidence and aggressive behaviour."
+        "scc-risk"
       ],
-      "difficulty": "scc-risk",
+      "difficulty": "core",
       "reviewStatus": "content-inspected",
       "prompt": "Which patient has the clearest host-related high-risk factor for cSCC?",
       "options": [
@@ -2675,17 +2675,17 @@ export const nonMelanomaSkinCancerLessonScaffold: PlasticSurgeryLesson = {
       ],
       "correctIndex": 3,
       "answer": "Solid-organ transplant recipient receiving immunosuppression.",
-      "explanation": "Solid-organ transplant recipient receiving immunosuppression."
+      "explanation": "Solid-organ transplantation and immunosuppressive therapy increase cSCC incidence and the likelihood of aggressive behaviour."
     },
     {
       "id": "scc-q10",
       "type": "single-best-answer",
       "sourceId": "essentials-2022-ch20",
-      "sourceTopic": "Lip and ear cSCC have increased risk and warrant careful assessment and follow-up.",
+      "sourceTopic": "scc-risk",
       "weakPointTags": [
-        "Lip and ear cSCC have increased risk and warrant careful assessment and follow-up."
+        "scc-risk"
       ],
-      "difficulty": "scc-risk",
+      "difficulty": "foundational",
       "reviewStatus": "content-inspected",
       "prompt": "A cSCC arises on the lower lip. Which statement is most appropriate?",
       "options": [
@@ -2697,17 +2697,17 @@ export const nonMelanomaSkinCancerLessonScaffold: PlasticSurgeryLesson = {
       ],
       "correctIndex": 4,
       "answer": "It should be considered a high-risk site and assessed accordingly.",
-      "explanation": "It should be considered a high-risk site and assessed accordingly."
+      "explanation": "The lip is a high-risk anatomical site for cSCC; careful assessment of tumour features and regional nodes is required."
     },
     {
       "id": "scc-q11",
       "type": "single-best-answer",
       "sourceId": "essentials-2022-ch20",
-      "sourceTopic": "Confirm nodal disease with tissue sampling and discuss staging and treatment at the MDT.",
+      "sourceTopic": "scc-staging",
       "weakPointTags": [
-        "Confirm nodal disease with tissue sampling and discuss staging and treatment at the MDT."
+        "scc-staging"
       ],
-      "difficulty": "scc-staging",
+      "difficulty": "core",
       "reviewStatus": "content-inspected",
       "prompt": "A patient with high-risk cSCC has a palpable suspicious regional lymph node. What is an appropriate next step?",
       "options": [
@@ -2719,17 +2719,17 @@ export const nonMelanomaSkinCancerLessonScaffold: PlasticSurgeryLesson = {
       ],
       "correctIndex": 0,
       "answer": "Ultrasound-guided FNA or core biopsy.",
-      "explanation": "Ultrasound-guided FNA or core biopsy."
+      "explanation": "A suspicious regional node should be assessed with imaging and tissue sampling, commonly ultrasound-guided FNA or core biopsy, before definitive nodal treatment."
     },
     {
       "id": "scc-q12",
       "type": "single-best-answer",
       "sourceId": "essentials-2022-ch20",
-      "sourceTopic": "MRI can delineate perineural spread and deep soft-tissue extension; protocol and coverage should be tailored.",
+      "sourceTopic": "scc-staging",
       "weakPointTags": [
-        "MRI can delineate perineural spread and deep soft-tissue extension; protocol and coverage should be tailored."
+        "scc-staging"
       ],
-      "difficulty": "scc-staging",
+      "difficulty": "advanced",
       "reviewStatus": "content-inspected",
       "prompt": "Which imaging modality is particularly useful when clinical features suggest perineural spread along a named nerve?",
       "options": [
@@ -2741,17 +2741,17 @@ export const nonMelanomaSkinCancerLessonScaffold: PlasticSurgeryLesson = {
       ],
       "correctIndex": 1,
       "answer": "MRI with an appropriate protocol.",
-      "explanation": "MRI with an appropriate protocol."
+      "explanation": "MRI is particularly useful for mapping perineural spread along named nerves and assessing deep soft-tissue extension."
     },
     {
       "id": "scc-q13",
       "type": "single-best-answer",
       "sourceId": "essentials-2022-ch20",
-      "sourceTopic": "Margins are risk-adapted; high-risk lesions may require margin-controlled surgery or MDT planning.",
+      "sourceTopic": "scc-treatment",
       "weakPointTags": [
-        "Margins are risk-adapted; high-risk lesions may require margin-controlled surgery or MDT planning."
+        "scc-treatment"
       ],
-      "difficulty": "scc-treatment",
+      "difficulty": "core",
       "reviewStatus": "content-inspected",
       "prompt": "Which factor should influence cSCC excision margin selection?",
       "options": [
@@ -2763,17 +2763,17 @@ export const nonMelanomaSkinCancerLessonScaffold: PlasticSurgeryLesson = {
       ],
       "correctIndex": 2,
       "answer": "Tumour risk category, site and current guideline.",
-      "explanation": "Tumour risk category, site and current guideline."
+      "explanation": "Excision margins depend on tumour risk, anatomical site, histology and current local guideline; high-risk lesions may need complete margin assessment."
     },
     {
       "id": "scc-q14",
       "type": "single-best-answer",
       "sourceId": "essentials-2022-ch20",
-      "sourceTopic": "Deep invasion, recurrence and perineural involvement may change imaging, surgery, radiotherapy and systemic treatment decisions.",
+      "sourceTopic": "scc-treatment",
       "weakPointTags": [
-        "Deep invasion, recurrence and perineural involvement may change imaging, surgery, radiotherapy and systemic treatment decisions."
+        "scc-treatment"
       ],
-      "difficulty": "scc-treatment",
+      "difficulty": "advanced",
       "reviewStatus": "content-inspected",
       "prompt": "Which cSCC scenario most strongly supports multidisciplinary discussion?",
       "options": [
@@ -2785,17 +2785,17 @@ export const nonMelanomaSkinCancerLessonScaffold: PlasticSurgeryLesson = {
       ],
       "correctIndex": 3,
       "answer": "High-risk recurrent tumour with deep invasion and perineural involvement.",
-      "explanation": "High-risk recurrent tumour with deep invasion and perineural involvement."
+      "explanation": "Recurrence, deep invasion and perineural involvement can alter staging, imaging, surgery, radiotherapy and systemic treatment decisions, so MDT review is appropriate."
     },
     {
       "id": "nmsc-q15",
       "type": "single-best-answer",
       "sourceId": "essentials-2022-ch20",
-      "sourceTopic": "cSCC has a materially greater metastatic potential than BCC, although absolute risk varies with tumour and host features.",
+      "sourceTopic": "tumour-comparison",
       "weakPointTags": [
-        "cSCC has a materially greater metastatic potential than BCC, although absolute risk varies with tumour and host features."
+        "tumour-comparison"
       ],
-      "difficulty": "overview",
+      "difficulty": "foundational",
       "reviewStatus": "content-inspected",
       "prompt": "Which skin cancer has the greater general propensity for regional nodal metastasis?",
       "options": [
@@ -2807,17 +2807,17 @@ export const nonMelanomaSkinCancerLessonScaffold: PlasticSurgeryLesson = {
       ],
       "correctIndex": 4,
       "answer": "Cutaneous squamous cell carcinoma.",
-      "explanation": "Cutaneous squamous cell carcinoma."
+      "explanation": "cSCC has a greater general propensity for regional nodal metastasis than BCC, although individual risk varies substantially."
     },
     {
       "id": "nmsc-q16",
       "type": "single-best-answer",
       "sourceId": "essentials-2022-ch20",
-      "sourceTopic": "These findings inform recurrence risk, staging and need for further treatment.",
+      "sourceTopic": "pathology",
       "weakPointTags": [
-        "These findings inform recurrence risk, staging and need for further treatment."
+        "pathology"
       ],
-      "difficulty": "pathology",
+      "difficulty": "core",
       "reviewStatus": "content-inspected",
       "prompt": "Which information should be checked in the final histopathology report for BCC or cSCC?",
       "options": [
@@ -2829,17 +2829,17 @@ export const nonMelanomaSkinCancerLessonScaffold: PlasticSurgeryLesson = {
       ],
       "correctIndex": 0,
       "answer": "Histological subtype, depth, margins and perineural/lymphovascular invasion where relevant.",
-      "explanation": "Histological subtype, depth, margins and perineural/lymphovascular invasion where relevant."
+      "explanation": "Final pathology should be reviewed for subtype, depth, differentiation, margin status and perineural or lymphovascular invasion where relevant."
     },
     {
       "id": "nmsc-q17",
       "type": "single-best-answer",
       "sourceId": "essentials-2022-ch20",
-      "sourceTopic": "High-risk features and suspected deep or perineural extension guide ultrasound, CT or MRI selection.",
+      "sourceTopic": "scc-staging",
       "weakPointTags": [
-        "High-risk features and suspected deep or perineural extension guide ultrasound, CT or MRI selection."
+        "scc-staging"
       ],
-      "difficulty": "scc-staging",
+      "difficulty": "advanced",
       "reviewStatus": "content-inspected",
       "prompt": "A high-risk cSCC has no palpable nodes. Which statement about imaging is most appropriate?",
       "options": [
@@ -2851,17 +2851,17 @@ export const nonMelanomaSkinCancerLessonScaffold: PlasticSurgeryLesson = {
       ],
       "correctIndex": 1,
       "answer": "Imaging is risk- and symptom-directed; it is not automatic for every low-risk lesion.",
-      "explanation": "Imaging is risk- and symptom-directed; it is not automatic for every low-risk lesion."
+      "explanation": "Imaging is guided by clinical stage, high-risk features and suspected deep, nodal or perineural disease; it is not automatic for every low-risk lesion."
     },
     {
       "id": "nmsc-q18",
       "type": "single-best-answer",
       "sourceId": "essentials-2022-ch20",
-      "sourceTopic": "Oncologic clearance takes priority; reconstruction must not compromise further excision.",
+      "sourceTopic": "reconstruction",
       "weakPointTags": [
-        "Oncologic clearance takes priority; reconstruction must not compromise further excision."
+        "reconstruction"
       ],
-      "difficulty": "reconstruction",
+      "difficulty": "advanced",
       "reviewStatus": "content-inspected",
       "prompt": "Which principle should guide reconstruction after excision of a high-risk cSCC with uncertain peripheral margins?",
       "options": [
@@ -2873,17 +2873,17 @@ export const nonMelanomaSkinCancerLessonScaffold: PlasticSurgeryLesson = {
       ],
       "correctIndex": 2,
       "answer": "Use staged or delayed reconstruction when appropriate until clearance is confirmed.",
-      "explanation": "Use staged or delayed reconstruction when appropriate until clearance is confirmed."
+      "explanation": "For high-risk tumours with uncertain margins, staged or delayed reconstruction can preserve access for further excision and protect oncologic clearance."
     },
     {
       "id": "nmsc-q19",
       "type": "single-best-answer",
       "sourceId": "essentials-2022-ch20",
-      "sourceTopic": "High-risk disease warrants appropriate skin and nodal surveillance, with interval determined by guideline and patient risk.",
+      "sourceTopic": "followup",
       "weakPointTags": [
-        "High-risk disease warrants appropriate skin and nodal surveillance, with interval determined by guideline and patient risk."
+        "followup"
       ],
-      "difficulty": "followup",
+      "difficulty": "core",
       "reviewStatus": "content-inspected",
       "prompt": "Which follow-up approach is most appropriate after treatment of high-risk cSCC?",
       "options": [
@@ -2895,17 +2895,17 @@ export const nonMelanomaSkinCancerLessonScaffold: PlasticSurgeryLesson = {
       ],
       "correctIndex": 3,
       "answer": "Risk-adapted skin and regional nodal surveillance with patient education.",
-      "explanation": "Risk-adapted skin and regional nodal surveillance with patient education."
+      "explanation": "Follow-up is risk-adapted and may include skin and regional nodal surveillance, particularly after high-risk cSCC."
     },
     {
       "id": "nmsc-q20",
       "type": "single-best-answer",
       "sourceId": "essentials-2022-ch20",
-      "sourceTopic": "Older textbook thresholds are useful for understanding risk domains but should not override current guideline-based assessment.",
+      "sourceTopic": "risk-stratification",
       "weakPointTags": [
-        "Older textbook thresholds are useful for understanding risk domains but should not override current guideline-based assessment."
+        "risk-stratification"
       ],
-      "difficulty": "risk-stratification",
+      "difficulty": "advanced",
       "reviewStatus": "content-inspected",
       "prompt": "Which statement about the source-derived BCC risk table is safest in current clinical practice?",
       "options": [
@@ -2917,7 +2917,7 @@ export const nonMelanomaSkinCancerLessonScaffold: PlasticSurgeryLesson = {
       ],
       "correctIndex": 4,
       "answer": "Use it as a learning framework, but confirm current local guideline thresholds and individual risk factors.",
-      "explanation": "Use it as a learning framework, but confirm current local guideline thresholds and individual risk factors."
+      "explanation": "Historical textbook tables explain risk domains, but current guideline thresholds and patient-specific factors should guide contemporary decisions."
     }
   ],
   "caseLinks": [],

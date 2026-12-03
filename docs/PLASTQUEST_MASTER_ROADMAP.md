@@ -718,3 +718,16 @@ At the start of any new PLASTQUEST session:
 - Historical margin and size thresholds are teaching frameworks only; current local guidelines and individual risk factors govern clinical decisions.
 - Source status remains inspected and questions content-inspected; AI-assisted QA is not independent specialist approval. No XP/mastery unlock.
 - Teaching plus Knowledge Check only. No separate oral challenge, learner-level selector/filter, or facial fracture content.
+
+
+## 2026-12-03 — Head and Neck Embryology Study Room pilot
+- Added the next Essentials-first Part III — Head & Neck topic, `Head and neck embryology` (Chapter 24).
+- Inspected Essentials of Plastic Surgery, 3rd ed., Chapter 24 (pp. 309–314), Q&A Companion, 2nd ed., Chapter 24 (pp. 229–232), and UEMS ETR Version 2/2024 Head and Neck Surgery / Craniofacial Surgery requirements (pp. 60, 96).
+- Added 10 teaching sections covering germ layers/neural crest, pharyngeal arches, grooves and pouches, branchial anomalies, facial prominences, cleft embryology, palate, tongue, thyroid, external ear and clinical integration.
+- Added 15 original Knowledge Check questions with five options, valid answer indexes, explanations, source/topic tags and weak-point tags.
+- Registered the exact visible curriculum topic label `Head and neck embryology` in the Study Room pilot catalog and added Essentials/Q&A/UEMS source crosswalk mapping.
+- Added question-by-question QA at `docs/content-reviews/HEAD_AND_NECK_EMBRYOLOGY_MCQ_REVIEW.md`.
+- The first pouch is described as contributing to the middle-ear cavity and auditory tube; no ambiguous “internal auditory canal” wording is repeated from extracted source text.
+- Source status remains inspected and questions content-inspected; AI-assisted QA is not independent specialist approval. No XP/mastery unlock.
+- Teaching plus Knowledge Check only. No separate oral challenge, learner-level selector/filter, or facial fracture content.
+- GitHub Actions validation pending.

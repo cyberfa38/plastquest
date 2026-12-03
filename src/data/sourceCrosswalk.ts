@@ -839,3 +839,32 @@ if (distractionOsteogenesisNode) {
   ];
   distractionOsteogenesisNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Cleft lip — Essentials Chapter 29 / UEMS 2024 Cleft Lip and Palate syllabus.
+const cleftLipNode = curriculumRegistry.find(n => n.domain === 'Head & Neck' && n.topic === 'Cleft lip');
+if (cleftLipNode) {
+  cleftLipNode.sourceStatus = 'source-mapped';
+  cleftLipNode.objectives = [
+    'Classify cleft lip and describe normal upper-lip and cleft nasal anatomy',
+    'Assess feeding, growth, associated anomalies and family needs',
+    'Explain presurgical orthopedics and the timing of staged cleft care',
+    'Compare unilateral and bilateral cleft lip repair principles',
+    'Describe primary nasal correction, postoperative care and complications',
+    'Assess secondary cleft lip and nasal deformity and plan within the cleft MDT',
+  ];
+  cleftLipNode.prerequisites = ['Head and neck embryology', 'Craniofacial anatomy'];
+  cleftLipNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 29: Cleft Lip', pages: 'pp. 363–375', verified: true, note: 'Chapter inspected for normal and pathological lip/nasal anatomy, classification, feeding, presurgical preparation, timing, unilateral and bilateral repair, complications and secondary management.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 29: Cleft Lip', pages: 'pp. 262–267', verified: true, note: 'Questions and explanations inspected for demographics, anatomy, feeding, presurgical orthopedics, timing, Millard/Fisher principles and whistle deformity. PLASTQUEST questions are original.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', section: 'Cleft Lip / Palate — Primary and Secondary Management of Cleft Lip and Nose', pages: 'pp. 52–54', verified: true, note: 'Directly inspected for knowledge, parental counselling, cleft MDT planning, perioperative care, technical marking/repair sequence and secondary cleft lip/nose management.' },
+  ];
+  cleftLipNode.uemsCompetencies = [
+    'Demonstrate knowledge of cleft anatomy, embryology, genetics and associated anomalies',
+    'Counsel parents and plan treatment within the cleft MDT',
+    'Manage preoperative and postoperative care of the child undergoing cleft surgery',
+    'Mark and perform cleft lip and nose repair using accepted techniques',
+    'Assess and plan secondary cleft lip and nasal correction within an integrated MDT',
+  ];
+  cleftLipNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

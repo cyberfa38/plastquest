@@ -1869,4 +1869,18 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Removed duplicate Replantation/Replantation and revascularisation and repeated Metacarpal and phalangeal fractures entries from the Source Crosswalk seed; the visible Study Room topic remains the single canonical **Replantation** entry.
 - [x] Kept the Case Arena unmodified because no dedicated replantation case exists.
 - [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
+- [x] Verified current-HEAD GitHub Actions #1440: `npm install`, `npm run build` and `npm run worker:check` all passed.
 - **Next Study Room topic:** Hand and finger amputations (Janis Chapter 84) — audit existing lesson, case and crosswalk assets before implementation.
+
+
+## 2026-12-03 — Hand and Finger Amputations (Janis Chapter 84 / UEMS-aligned)
+- [x] Audited the visible Hand & Upper Extremity curriculum, direct Study Room routes, Medical Search, Source Crosswalk, existing hand lessons and Case Arena files. No dedicated Hand and Finger Amputations lesson or matching Case Arena case existed.
+- [x] Reviewed Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 84, pp. 1175–1182: goals and decision factors, acute assessment, indications, general technique, fish-mouth flap design, nail matrix ablation, digital amputation levels, tendon balance, quadriga, lumbrical-plus deformity, thumb and multiple-digit loss, spare-parts surgery, ray amputation, central-ray gap closure, outcomes, wrist disarticulation, forearm amputation and future TMR planning.
+- [x] Reviewed *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 84, pp. 745–749: digital revision, neuroma, ray resection, metacarpal level and transposition, wrist/forearm levels, lumbrical-plus deformity and quadriga. All PLASTQUEST questions are newly written.
+- [x] Mapped UEMS PRAS ETR Version 2/2024, Hand Surgery, pp. 84–85: upper-limb amputation levels, acute patient assessment, targeted hand history and examination, management algorithms, judgement and surgical planning. Also mapped Microsurgery — Microsurgical Repair of the Vessels, pp. 121–122, for amputated-part transfer, amputation types and management of minor amputations.
+- [x] Added `src/LearningEngine/handFingerAmputationsLesson.ts` with 20 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Integrated the standard LessonRenderer route, direct Study Room availability, Medical Search and Source Crosswalk.
+- [x] Kept this lesson distinct from Fingertip and Nail-bed Injuries, Replantation and Targeted Muscle Reinnervation; those modules are prerequisites/cross-references, not duplicated content.
+- [x] No dedicated matching Case Arena case was found; no unrelated case was attached.
+- [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
+- **Next Study Room topic:** Hand transplantation (Janis Chapter 86) — audit existing lesson, pilot and case assets before implementation.

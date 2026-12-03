@@ -7,7 +7,7 @@ export const upperExtremityVascularLesson: PlasticSurgeryLesson = {
   summary: 'Assess upper-limb perfusion, investigate vascular injury and ischaemia, and select urgent, medical, endovascular or reconstructive treatment for common arterial, vasospastic and compressive disorders.',
   objectives: [
     'Perform a structured vascular history and examination of the upper limb, including interpretation and limitations of Allen testing and Doppler signals.',
-    'Select duplex ultrasound, CTA, MRA and catheter angiography according to the clinical question and urgency.',
+    'Select duplex ultrasound, CTA, MRA and catheter angiography based on the clinical question and urgency.',
     'Recognise hard signs of arterial injury and plan urgent exploration, repair, grafting and soft-tissue coverage.',
     'Diagnose acute embolic ischaemia, chronic arterial disease, aneurysm and hypothenar hammer syndrome.',
     'Differentiate primary and secondary Raynaud phenomenon and select stepwise treatment.',
@@ -63,7 +63,7 @@ export const upperExtremityVascularLesson: PlasticSurgeryLesson = {
     },
     {
       id: 'imaging-selection', title: 'Choosing vascular imaging', kind: 'comparison', estimatedMinutes: 4,
-      content: 'Choose imaging according to the suspected lesion, stability and whether intervention is likely. Duplex is a useful initial test in a stable patient. CTA is commonly used for traumatic arterial injury because it is rapid and provides high spatial resolution. MRA is useful in vascular anomalies and avoids ionising radiation. Conventional catheter angiography remains the reference investigation for detailed distal arterial anatomy and may permit immediate endovascular treatment.',
+      content: 'Choose imaging based on the suspected lesion, stability and whether intervention is likely. Duplex is a useful initial test in a stable patient. CTA is commonly used for traumatic arterial injury because it is rapid and provides high spatial resolution. MRA is useful in vascular anomalies and avoids ionising radiation. Conventional catheter angiography remains the reference investigation for detailed distal arterial anatomy and may permit immediate endovascular treatment.',
       bullets: ['Do not delay exploration for imaging in an unstable patient or one with clear hard signs.', 'Calcified small vessels may be poorly assessed by CTA; catheter angiography can be more informative.', 'MRA is often preferred for defining the extent and tissue relationships of complex vascular malformations.', 'Discuss contrast, renal function, implants and access-site risks before selecting a study.'],
       checkpoint: { question: 'Which study can diagnose a distal arterial lesion and allow endovascular treatment in the same session?', expectedAnswer: 'Conventional catheter angiography.', explanation: 'It provides detailed vessel imaging and can be followed by thrombectomy, thrombolysis, angioplasty or stenting when appropriate.' }
     },
@@ -147,7 +147,7 @@ export const upperExtremityVascularLesson: PlasticSurgeryLesson = {
     {
       id: 'tos-assessment', title: 'Thoracic outlet syndrome: assessment', kind: 'algorithm', estimatedMinutes: 4,
       content: 'Take a detailed history of positional pain, paraesthesia, fatigue, swelling, colour change, coldness and exertional symptoms. Examine posture, cervical and shoulder girdle anatomy, pulses, neurological function and limb volume. Provocative manoeuvres such as the elevated arm stress test may reproduce symptoms but have false-positive results and must not establish the diagnosis alone.',
-      bullets: ['Neurogenic symptoms may overlap with cervical radiculopathy and peripheral nerve entrapment.', 'Venous TOS may present with unilateral swelling, cyanosis and prominent superficial veins.', 'Arterial TOS may present with coldness, pallor, distal emboli or digital ischaemia.', 'Select chest radiography, duplex, CTA or MRA according to the suspected structure and clinical question.'],
+      bullets: ['Neurogenic symptoms may overlap with cervical radiculopathy and peripheral nerve entrapment.', 'Venous TOS may present with unilateral swelling, cyanosis and prominent superficial veins.', 'Arterial TOS may present with coldness, pallor, distal emboli or digital ischaemia.', 'Select chest radiography, duplex, CTA or MRA based on the suspected structure and clinical question.'],
       checkpoint: { question: 'Can a positive provocative manoeuvre alone confirm thoracic outlet syndrome?', expectedAnswer: 'No. It must be interpreted with the history, examination and appropriate imaging or electrodiagnostic studies.', explanation: 'Provocative tests have limited specificity and may be positive in asymptomatic people.' }
     },
     {
@@ -165,7 +165,7 @@ export const upperExtremityVascularLesson: PlasticSurgeryLesson = {
     {
       id: 'glomus-tumour', title: 'Glomus tumour and painful digital lesions', kind: 'clinical-application', estimatedMinutes: 3,
       content: 'A glomus tumour is a benign neoplasm arising from the glomus body, commonly in the fingertip or subungual region. The classic presentation is severe focal pain, cold hypersensitivity and pinpoint tenderness. Nail deformity or a small subungual lesion may be present. MRI can help localise an occult lesion; definitive treatment is complete surgical excision with careful protection of the nail apparatus.',
-      bullets: ['Use focused examination to identify the exact point of maximal tenderness.', 'Consider a glomus tumour in unexplained severe focal fingertip pain, especially with cold sensitivity.', 'Missed satellite lesions may cause recurrence.', 'Plan the surgical approach according to the subungual location and nail-bed anatomy.'],
+      bullets: ['Use focused examination to identify the exact point of maximal tenderness.', 'Consider a glomus tumour in unexplained severe focal fingertip pain, especially with cold sensitivity.', 'Missed satellite lesions may cause recurrence.', 'Plan the surgical approach based on the subungual location and nail-bed anatomy.'],
       checkpoint: { question: 'What is the classic clinical triad of a glomus tumour?', expectedAnswer: 'Paroxysmal pain, cold hypersensitivity and pinpoint tenderness.', explanation: 'The combination is highly characteristic of a digital glomus tumour.' }
     },
     {

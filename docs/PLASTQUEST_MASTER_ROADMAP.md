@@ -1,6 +1,6 @@
 # PLASTQUEST Master Product Roadmap
 **Status:** Living roadmap — authoritative continuation point  
-**Last updated:** 2026-12-01  
+**Last updated:** 2026-12-03  
 **North star:** Become the most useful plastic surgery learning platform across the learner journey—from first exposure to plastic surgery through residency, fellowship, specialist practice, and board preparation.
 
 > PLASTQUEST is a knowledge and clinical-reasoning platform first, an exam simulator second, and a game that makes consistent learning rewarding throughout.
@@ -15,6 +15,33 @@
 - **XP rewards meaningful actions:** prevent XP farming; reward completion, accuracy, improvement, streak consistency, and mastery.
 - **Build incrementally:** small commits, build checks, and verification. Never claim a feature is live without checking.
 - **Subscription must feel earned:** users should see value in a free tier and clear, compelling advanced features—not paywalls around an empty curriculum.
+
+## 0.1. Separation of Study Room and Case Arena (mandatory product boundary)
+This separation is authoritative and must be checked before every content task.
+
+### Study Room — textbook curriculum
+- Study Room is for systematic topic learning and topic-linked Knowledge Check questions.
+- The canonical sequence is the chapter order of Jeffrey E. Janis, *Essentials of Plastic Surgery*, 3rd edition, organised by its seven parts.
+- The five Markdown source books, Q&A Companion, Pearls of Wisdom and UEMS 2024 support and enrich the relevant textbook topic; they do not reorder the Study Room curriculum.
+- Each Study Room topic has its own lesson and original Knowledge Check bank. Q&A/Pearls questions are reinforcement mapped to the same textbook topic, not a separate sequence.
+- Do not use Case Review case numbers, case order, or oral-exam scenarios to decide the next Study Room topic.
+- Before adding a new Study Room topic, verify the next chapter in Essentials and check whether a topic already exists under a different label. Do not create a duplicate standalone topic for a case vignette already covered by a textbook chapter.
+- Study Room currently has priority in the active development workflow.
+
+### Case Arena — case-book and clinical case practice
+- The *Plastic Surgery Case Review: Oral Board Study Guide* and the user's EBOPRAS case book belong in Case Arena.
+- Case Arena is a separate case-based learning space for progressive disclosure, structured case presentation, history, examination, investigations, diagnosis, decision-making, treatment, operative strategy, complications and follow-up.
+- Preserve the source case numbers and case-book sequence in Case Arena where applicable.
+- Case Arena cases must not be inserted into the Study Room chapter sequence or used to determine the next Study Room lesson.
+- A case may be linked to one or more Study Room topics for reinforcement, but the case itself remains in Case Arena.
+- AI-generated cases must be labelled as generated and distinguished from source-book cases.
+
+### Continuation checklist
+1. Identify which product area is being worked on: Study Room or Case Arena.
+2. If Study Room: inspect Essentials chapter sequence and continue with the next uncompleted chapter/topic.
+3. If Case Arena: use the case-book sequence and case-specific source material.
+4. Update only the relevant product-area status and cross-links; never merge the two sequences.
+5. If a source case also represents a textbook topic, teach the topic in Study Room according to Essentials and place the case scenario in Case Arena.
 
 ## 1. Source library & hierarchy
 ### Primary teaching source
@@ -890,12 +917,12 @@ At the start of any new PLASTQUEST session:
 - GitHub Actions validation pending.
 
 
-## 2026-12-03 — Giant Hairy Nevus (Case 21) Study Room pilot
-- Continued the user's EBOPRAS case sequence after Pierre Robin Sequence (Case 18), Prominent Ear (Case 19) and Microtia (Case 20).
+## 2026-12-03 — Giant Hairy Nevus (Case 21) — reclassified to Case Arena backlog
+- This source-book scenario belongs in Case Arena, not in the Study Room chapter sequence. Case 21 is retained as a future Case Arena item; it does not determine the next Study Room topic.
 - Inspected *Essentials of Plastic Surgery*, 3rd ed., Chapter 23 (pp. 301–306), *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed., Chapter 23 (pp. 218–221), UEMS ETR Version 2/2024 Skin and Soft Tissue Surgery (pp. 127–128), and the user's Case 21 rapid-recall source.
 - Added 12 teaching sections and 15 original five-option SBA Knowledge Check questions.
 - Covered projected adult size classification, phenotype, melanoma risk and uncertainty, warning signs, examination, neurocutaneous melanosis, MRI, targeted biopsy, treatment indications, excision planning, reconstruction and long-term surveillance.
-- Registered exact Study Room label `Giant hairy nevus`, added the source crosswalk and item-by-item clinical quality review at `docs/content-reviews/GIANT_HAIRY_NEVUS_MCQ_REVIEW.md`.
+- The initial implementation as a standalone Study Room pilot was a categorisation error. The lesson and review files are retained as draft source material for later Case Arena adaptation; the Study Room catalog registration and standalone curriculum mapping are removed.
 - Tissue expansion is presented as one option rather than a universal requirement. Excision is not described as eliminating all melanoma risk. Timing is individualised; suspicious nodules require prompt biopsy.
-- Source status remains inspected and questions content-inspected; independent specialist approval remains pending. No XP/mastery unlock. Teaching plus Knowledge Check only.
+- Do not publish this as a Study Room topic. Reassess and adapt it as Case Arena Case 21 when Case Arena work begins; independent specialist approval remains pending. No XP/mastery unlock.
 - The Pierre Robin Sequence CI failure was traced to a missing required lesson version and two unsupported source identifiers in the crosswalk; both have been corrected. Final validation pending.

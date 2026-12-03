@@ -1379,5 +1379,5 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Kept this chapter distinct from benign breast surgery and reconstruction: cancer diagnosis, biomarkers, staging, MDT, oncologic resection, axillary management, systemic/radiation therapy and oncoplastic decision-making.
 - [x] Explicitly flagged historical source staging tables and drug regimens: use current UICC/AJCC staging and current specialist MDT guidance; do not treat older textbook regimens as current prescriptions.
 - [x] Integrated into Study Room routing, Medical Search discovery, searchable lesson indexing and Source Crosswalk.
-- [ ] Verify GitHub Actions build, `npm run build` and `npm run worker:check` for the lesson and each integration commit.
+- [x] Verified the lesson and all four current-HEAD integrations; every run passed `npm install`, `npm run build` and `npm run worker:check` (runs 47095248097, 47095330309, 47095338691, 47095349017, 47095358775).
 - **Next Study Room topic:** Autologous Breast Reconstruction — inspect existing lesson status and source mapping before creating or changing anything.

@@ -744,3 +744,16 @@ At the start of any new PLASTQUEST session:
 - Source status remains inspected and questions content-inspected; AI-assisted QA is not independent specialist approval. No XP/mastery unlock.
 - Teaching plus Knowledge Check only. No separate oral challenge, learner-level selector/filter, or facial fracture content.
 - GitHub Actions validation pending.
+
+
+## 2026-12-03 — Craniosynostosis Study Room pilot
+- Added the next Part III — Head & Neck topic, Essentials Chapter 26.
+- Inspected *Essentials of Plastic Surgery*, 3rd ed., Chapter 26 (pp. 329–345), *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed., Chapter 26 (pp. 241–253), and UEMS ETR Version 2/2024 Craniosynostosis requirements (pp. 63–64).
+- Added 10 teaching sections covering suture growth, single-suture morphology, positional differential, syndromic patterns, raised ICP, assessment and imaging, MDT goals, timing and techniques, perioperative risks and integrated planning.
+- Added 15 original Knowledge Check questions with five options, explanations, provenance and weak-point tags.
+- Registered the exact visible curriculum topic label `Craniosynostosis` in the Study Room pilot catalog and added the Essentials/Q&A/UEMS source crosswalk.
+- Added item-by-item QA at `docs/content-reviews/CRANIOSYNOSTOSIS_MCQ_REVIEW.md`.
+- Timing and operative selection are individualised; raised ICP is taught as multifactorial. Airway, vision and neurological threats take priority. Radiation exposure, blood loss and staged procedures are explicit safety considerations.
+- Source status remains inspected and questions content-inspected; AI-assisted QA is not independent specialist approval. No XP/mastery unlock.
+- Teaching plus Knowledge Check only. No separate oral challenge, learner-level selector/filter, or facial fracture content.
+- GitHub Actions validation pending.

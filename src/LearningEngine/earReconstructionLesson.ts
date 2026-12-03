@@ -129,7 +129,7 @@ export const earReconstructionLesson: PlasticSurgeryLesson = {
     {
       id: 'autologous-framework',
       title: 'Autologous costal cartilage reconstruction',
-      kind: 'operative-principles',
+      kind: 'clinical-application',
       estimatedMinutes: 7,
       content: 'Autologous reconstruction uses sculpted costal cartilage as a stable three-dimensional framework covered by vascularised soft tissue. A template is made from the contralateral ear and transferred to the operative field. The framework is carved to reproduce the concha, antihelix, helix and tragus with adequate structural strength and smooth edges. The framework is inserted into a carefully dissected skin pocket or beneath a vascularised fascial flap. Donor cartilage is commonly obtained from the synchondrotic rib block, with additional cartilage used for the helix and tragus. The framework must be covered without tension or pressure points.',
       bullets: [
@@ -145,7 +145,7 @@ export const earReconstructionLesson: PlasticSurgeryLesson = {
     {
       id: 'soft-tissue-coverage',
       title: 'Soft-tissue coverage and temporoparietal fascia',
-      kind: 'operative-principles',
+      kind: 'clinical-application',
       estimatedMinutes: 5,
       content: 'A framework requires a thin, well-vascularised and durable soft-tissue envelope. The temporoparietal fascia (TPF) is a versatile regional flap based on the superficial temporal vascular system and is commonly covered with a skin graft when used for framework coverage. Expanded periauricular skin is another option in selected patients. The scalp incision, hairline, superficial temporal vessels and facial nerve temporal branch must be considered during flap elevation. Do not sacrifice a valuable TPF flap for temporary acute wound coverage if it may be needed for definitive reconstruction.',
       bullets: [
@@ -182,7 +182,7 @@ export const earReconstructionLesson: PlasticSurgeryLesson = {
     {
       id: 'framework-elevation',
       title: 'Framework elevation and postauricular sulcus',
-      kind: 'operative-principles',
+      kind: 'clinical-application',
       estimatedMinutes: 4,
       content: 'After the framework has healed beneath its soft-tissue envelope, the ear is elevated to create projection and a visible postauricular sulcus. The posterior surface requires vascularised coverage, often using a fascial flap and skin graft, with cartilage support to maintain the new position. The elevation vector must reproduce the patient’s natural auriculocephalic angle and avoid excessive projection or a sharp transition. Check the helix, lobule and upper pole from multiple views.',
       bullets: [

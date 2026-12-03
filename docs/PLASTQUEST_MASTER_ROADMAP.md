@@ -1381,3 +1381,14 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Integrated into Study Room routing, Medical Search discovery, searchable lesson indexing and Source Crosswalk.
 - [x] Verified the lesson and all four current-HEAD integrations; every run passed `npm install`, `npm run build` and `npm run worker:check` (runs 47095248097, 47095330309, 47095338691, 47095349017, 47095358775).
 - **Next Study Room topic:** Autologous Breast Reconstruction — inspect existing lesson status and source mapping before creating or changing anything.
+
+
+## 2026-12-03 — Autologous Breast Reconstruction (Chapter 57)
+- [x] Directly inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 57, pp. 777–793.
+- [x] Directly inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 57, pp. 517–526.
+- [x] Inspected UEMS PRAS ETR Version 2/2024, Breast Reconstruction — Autologous Tissue Based Techniques, pp. 39–40. Mapped flap classification, microsurgical principles, LD/abdominal/GAP/TUG/TDAP anatomy, IBR/DBR, radiotherapy effects, donor-site assessment, complications, PROMs, flap monitoring, salvage and lipomodelling.
+- [x] Added `src/LearningEngine/autologousBreastReconstructionLesson.ts` with 18 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Kept this lesson focused on autologous reconstruction and donor-site/microsurgical decisions; oncologic diagnosis and implant-based reconstruction remain in separate chapters.
+- [x] Integrated into Study Room routing, Medical Search discovery, searchable lesson indexing and Source Crosswalk.
+- [ ] Verify GitHub Actions build, `npm run build` and `npm run worker:check` for the lesson and each integration commit.
+- **Next Study Room topic:** Implant-Based Breast Reconstruction — inspect existing lesson status and source mapping before creating or changing anything.

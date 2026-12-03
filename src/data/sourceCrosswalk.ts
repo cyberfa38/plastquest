@@ -1879,3 +1879,35 @@ if (nippleAreolarReconstructionNode) {
   ];
   nippleAreolarReconstructionNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Breast Assessment — Janis Chapter 49, Q&A Companion Chapter 49 and UEMS 2024 Breast Assessment competencies directly inspected.
+const breastAssessmentNode = curriculumRegistry.find(n => n.domain === 'Breast' && n.topic.toLowerCase() === 'breast assessment');
+if (breastAssessmentNode) {
+  breastAssessmentNode.sourceStatus = 'source-mapped';
+  breastAssessmentNode.objectives = [
+    'Take a focused breast history covering symptoms, risk factors, previous procedures and patient goals',
+    'Perform systematic breast and axillary examination and record findings accurately',
+    'Measure both breasts and document footprint, skin quality, NAC position, ptosis and asymmetry',
+    'Assess chest-wall shape, breast proportions and patient-specific aesthetic goals',
+    'Select appropriate investigations and understand the concept and limitations of triple assessment',
+    'Recognise red flags and refer for diagnostic assessment before elective surgery',
+    'Interpret initial imaging and pathology reports and recognise clinical-imaging discordance',
+    'Use diagnostic synthesis to formulate a documented and patient-centred management plan',
+  ];
+  breastAssessmentNode.prerequisites = ['Breast anatomy and embryology', 'Congenital breast deformities'];
+  breastAssessmentNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 49: Breast Anatomy and Embryology', pages: 'pp. 667–677', verified: true, note: 'Directly inspected for breast anatomy, vascular/lymphatic/nerve supply, breast footprint, aesthetic measurements, ptosis, chest-wall muscles and relevant complications.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 49: Breast Anatomy and Embryology', pages: 'pp. 447–455', verified: true, note: 'Directly inspected for normal breast anatomy, vascular and sensory supply, axillary anatomy, lymphatic drainage, breast aesthetics and postoperative nerve injury.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Breast Surgery — Basic Sciences and Breast Assessment', pages: 'pp. 30–31', verified: true, note: 'Mapped focused breast history, breast/axillary examination, triple assessment, imaging and biopsy interpretation, accurate documentation, aesthetic measurements, diagnostic synthesis and surgical planning.' },
+  ];
+  breastAssessmentNode.uemsCompetencies = [
+    'Take a focused breast history and examine breast and axilla',
+    'Request the components of triple assessment and ensure results are discussed at breast MDT',
+    'Accurately record diagnostic findings',
+    'Interpret mammogram, ultrasound and biopsy findings',
+    'Demonstrate breast aesthetic analysis, measurements and asymmetry assessment',
+    'Demonstrate diagnostic synthesis, judgement and surgical planning',
+  ];
+  breastAssessmentNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

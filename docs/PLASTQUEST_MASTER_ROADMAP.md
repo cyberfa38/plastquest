@@ -1313,3 +1313,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Verified all six GitHub Actions workflows for the lesson and integrations; each passed `npm install`, `npm run build` and `npm run worker:check` (runs 47088965637, 47089042803, 47089048283, 47089054813, 47089061528, 47089069280).
 - [x] Build/worker checks passed for every Breast Augmentation integration commit.
 - **Next Study Room topic:** Mastopexy — Chapter 52; inspect existing topic/lesson status before creating anything.
+
+
+## 2026-12-03 — Mastopexy (Chapter 52)
+- [x] Directly inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 52, pp. 710–727.
+- [x] Directly inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 52, pp. 476–480.
+- [x] Inspected UEMS PRAS ETR Version 2/2024, Breast Surgery, pp. 30–31. Mapped breast assessment, aesthetic analysis, psychological suitability, consent, surgical planning and knowledge of mastopexy patterns; did not invent a UEMS-specific operative algorithm.
+- [x] Added `src/LearningEngine/mastopexyLesson.ts` with 16 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Covered ptosis aetiology, Regnault classification, assessment and measurements, periareolar/vertical/Wise patterns, parenchymal support, pseudoptosis, massive-weight-loss breast, augmentation/explantation considerations, complications and follow-up.
+- [x] Integrated into Study Room routing, Medical Search topic discovery, searchable lesson indexing and source crosswalk.
+- [x] Preserved source boundaries: no single UEMS-prescribed mastopexy technique/pedicle is claimed; historical source-era figures are not used as current practice recommendations.
+- [x] Source review status: inspected; independent specialist approval remains outstanding.
+- [ ] Verify GitHub Actions build, `npm run build` and `npm run worker:check` for all integration commits.
+- **Next Study Room topic:** Augmentation-Mastopexy — Chapter 53.

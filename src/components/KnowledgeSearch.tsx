@@ -58,7 +58,7 @@ const clinicalSynonyms: Record<string, string[]> = {
   'negative pressure': ['npwt', 'vacuum assisted closure'], vca: ['vascularized composite allograft'],
   keloid: ['keloidal scar'], nerve: ['neuropathy'], flap: ['flaps'], burn: ['burns'],
 };
-const normalizeSearchText = (value: string) => value.toLocaleLowerCase().replace(/[^\\w]+/g, ' ').replace(/\\s+/g, ' ').trim();
+const normalizeSearchText = (value: string) => value.toLocaleLowerCase().replace(/[^\w]+/g, ' ').replace(/\s+/g, ' ').trim();
 const searchGroups = (query: string) => normalizeSearchText(query).split(' ').filter(Boolean).map(term =>
   [term, ...(clinicalSynonyms[term] || []).map(alias => normalizeSearchText(alias))]
 );

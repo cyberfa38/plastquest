@@ -438,6 +438,31 @@ export const facialFracturesLesson: PlasticSurgeryLesson = {
       explanation: 'Panfacial reconstruction has no universal sequence. A common strategy rebuilds the mandible and zygomatic projection before completing the midface, but the intact reference points determine the plan.',
       sourceTopic: 'Facial fractures', weakPointTags: ['Panfacial sequencing'], difficulty: 'board', reviewStatus: 'content-inspected', sourceId: 'essentials-2022-ch35',
     },
+
+    {
+      id: 'ff-q13', type: 'single-best-answer',
+      prompt: 'A patient with a displaced orbital floor fracture has persistent diplopia in primary gaze after swelling has settled and CT shows soft-tissue herniation. What is the most appropriate principle?',
+      options: ['Continue observation indefinitely', 'Consider orbital reconstruction to restore contour and volume after specialist assessment', 'Perform routine lateral canthotomy', 'Fix the nasal bones only', 'Treat with maxillomandibular fixation'],
+      correctIndex: 1, answer: 'Consider orbital reconstruction to restore contour and volume after specialist assessment',
+      explanation: 'Persistent functionally significant diplopia and soft-tissue herniation after oedema resolves support consideration of reconstruction; exclude true entrapment and ocular injury.',
+      sourceTopic: 'Orbital fractures', weakPointTags: ['orbital fracture indications'], difficulty: 'advanced', reviewStatus: 'content-inspected', sourceId: 'essentials-2022-ch35',
+    },
+    {
+      id: 'ff-q14', type: 'single-best-answer',
+      prompt: 'A patient has a NOE fracture. Which late deformity is most directly associated with failure to restore medial canthal tendon position?',
+      options: ['Malar ptosis', 'Telecanthus', 'Enophthalmos from floor defect', 'Mandibular deviation', 'Saddle nose from septal haematoma'],
+      correctIndex: 1, answer: 'Telecanthus',
+      explanation: 'Loss of medial canthal tendon support widens the intercanthal distance and produces telecanthus.',
+      sourceTopic: 'NOE fractures', weakPointTags: ['NOE complications'], difficulty: 'core', reviewStatus: 'content-inspected', sourceId: 'essentials-2022-ch35',
+    },
+    {
+      id: 'ff-q15', type: 'single-best-answer',
+      prompt: 'A patient has a displaced ZMC fracture with marked comminution at all four articulations. Which operative planning statement is most appropriate?',
+      options: ['A single intraoral exposure is always sufficient', 'Wide exposure may be needed to assess and reduce all relevant articulations', 'Orbital floor exploration is mandatory in every case', 'No fixation is required because the zygoma remodels', 'The fracture should be treated as an isolated arch fracture'],
+      correctIndex: 1, answer: 'Wide exposure may be needed to assess and reduce all relevant articulations',
+      explanation: 'High-energy comminuted ZMC injuries require exposure tailored to the fracture pattern so that three-dimensional reduction can be confirmed.',
+      sourceTopic: 'ZMC fractures', weakPointTags: ['ZMC operative planning'], difficulty: 'advanced', reviewStatus: 'content-inspected', sourceId: 'essentials-2022-ch35',
+    },
   ],
-  version: '1.1.0',
+  version: '1.2.0',
 };

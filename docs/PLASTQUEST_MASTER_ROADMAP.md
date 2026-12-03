@@ -797,3 +797,16 @@ At the start of any new PLASTQUEST session:
 - Source status remains inspected and questions content-inspected; AI-assisted QA is not independent specialist approval. No XP/mastery unlock.
 - Teaching plus Knowledge Check only. No separate oral challenge, learner-level selector/filter, or facial fracture content.
 - GitHub Actions validation pending.
+
+
+## 2026-12-03 — Cleft Palate Study Room pilot
+- Added Essentials Chapter 30 after Cleft Lip, following the verified Part III — Head & Neck chapter sequence.
+- Inspected *Essentials of Plastic Surgery*, 3rd ed., Chapter 30 (pp. 376–388), *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed., Chapter 30 (pp. 271–274), and UEMS ETR Version 2/2024, Primary Repair of Cleft Palate and Secondary Speech Surgery (pp. 55–57).
+- Added 14 teaching sections covering embryology, anatomy, pathoanatomy/classification, syndromic associations, airway, feeding/hearing, MDT and timing, soft-palate and hard-palate techniques, wide-cleft adjuncts, postoperative care, speech/VPI assessment and secondary speech surgery.
+- Added 15 original single-best-answer Knowledge Check questions with five options, explanations, provenance and weak-point tags.
+- Registered the exact curriculum label `Cleft palate` in the Study Room pilot catalog and mapped Essentials, Q&A Companion and UEMS competencies in the source crosswalk.
+- Added item-by-item QA at `docs/content-reviews/CLEFT_PALATE_MCQ_REVIEW.md`.
+- Primary repair timing is presented as debated and individualised; 9–12 months is a commonly favoured reference range in the Essentials chapter, not a universal rule. Secondary VPI procedures require speech and dynamic anatomical assessment with airway risk considered.
+- Source status remains inspected and questions content-inspected; AI-assisted QA is not independent specialist approval. No XP/mastery unlock.
+- Teaching plus Knowledge Check only. No separate oral challenge, learner-level selector/filter, or facial fracture content.
+- GitHub Actions validation pending.

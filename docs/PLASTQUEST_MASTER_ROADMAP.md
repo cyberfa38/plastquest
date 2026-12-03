@@ -1652,5 +1652,18 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Covered lymphatic anatomy and physiology, ISL staging, primary and secondary disease, genetic associations, complications, clinical assessment, differential diagnosis including lipedema, lymphoscintigraphy, MR lymphangiography, ICG, CDT, Barcelona surgical decision framework, LVA, VLNT, donor-site selection and reverse mapping, interposition lymph vessel transplantation, liposuction, Charles/modified Charles/Miller procedures, prophylactic LVA and surgical complications.
 - [x] Recorded the limits of available material: detailed operative indications and steps for Homans, Thompson and Sistrunk procedures are not included in the inspected pages and are not invented.
 - [x] Integrated into Study Room routing, Medical Search indexing and Source Crosswalk; existing curriculum topic retained without duplication.
-- [x] Verified current-HEAD GitHub Actions: npm install, npm run build and npm run worker:check all passed (run 47105253283).
+- [x] Verified current-HEAD GitHub Actions: npm install, npm run build and npm run worker:check all passed (run 47105457696).
 - **Next Study Room topic:** Hand anatomy and biomechanics (Janis Chapter 70) — inspect existing lesson status and source mapping before creating or changing anything.
+
+
+## 2026-12-03 — Hand Anatomy and Biomechanics (Janis Chapter 70 / UEMS Hand Surgery)
+- [x] Confirmed no dedicated Hand Anatomy and Biomechanics lesson file or direct Medical Search lesson existed; no duplicate lesson was overwritten.
+- [x] Confirmed Basic Hand Examination is a separate existing interactive pilot and kept its scope separate from this anatomy/biomechanics lesson.
+- [x] Directly inspected Janis, Essentials of Plastic Surgery, 3rd ed. (2022), Chapter 70, pp. 959–974.
+- [x] Directly inspected Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023), Chapter 70, pp. 619–630, including all 16 questions and answer explanations. PLASTQUEST questions are newly written.
+- [x] Inspected UEMS PRAS ETR Version 2/2024, Hand Surgery module, pp. 84–87. This is mapped to relevant hand anatomy, examination, joint/ligament anatomy, osseoligamentous biomechanics and wrist anatomy competencies; no separate UEMS hand-anatomy module is claimed.
+- [x] Added src/LearningEngine/handAnatomyBiomechanicsLesson.ts with 25 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Covered terminology, skin and palmar fascia, retinacular ligaments, deep spaces, extensor compartments and mechanism, flexor anatomy and zones, pulley system, intrinsic muscles, arterial supply, median/ulnar/radial nerves, anomalous communications, bones and joints, carpal rows, wrist ligaments, DRUJ and TFCC.
+- [x] Integrated into Study Room routing, Medical Search indexing and Source Crosswalk.
+- [ ] Verify current-HEAD GitHub Actions: npm install, npm run build and npm run worker:check.
+- **Next Study Room topic:** Congenital hand anomalies (Janis Chapter 72) — inspect existing lesson status and source mapping before creating or changing anything. Basic Hand Examination is already an existing separate pilot lesson.

@@ -397,6 +397,35 @@ if (compartmentSyndromeNode) {
   'UEMS does not specify a separate compartment syndrome or fasciotomy competency in the cited Hand Surgery section'
  ];
  compartmentSyndromeNode.contentChecklist = { ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true, operativePrinciples:true, complications:true, outcomesAndFollowUp:true, recall:true, oralPresentation:true, examinerDefence:true, spacedReview:true };
+
+}
+
+// Upper-extremity compression neuropathies — Janis Chapter 92 and UEMS nerve-related disorders competencies.
+const compressionNeuropathiesNode = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Compression neuropathies');
+if (compressionNeuropathiesNode) {
+  compressionNeuropathiesNode.sourceStatus = 'reviewed';
+  compressionNeuropathiesNode.objectives = [
+    'Localise median, radial and ulnar nerve compression using sensory and motor findings',
+    'Differentiate carpal tunnel, proximal median nerve compression and anterior interosseous neuropathy',
+    'Distinguish radial tunnel pain, posterior interosseous motor palsy and superficial radial sensory neuropathy',
+    'Assess cubital tunnel and Guyon canal syndromes, including the three Guyon canal zones',
+    'Select electrodiagnostic and imaging investigations and interpret them in clinical context',
+    'Choose appropriate nonoperative treatment or surgical decompression and protect vulnerable nerve branches',
+    'Recognise persistent or recurrent compression and common diagnostic mimics'
+  ];
+  compressionNeuropathiesNode.prerequisites = ['Hand anatomy and biomechanics', 'Basic hand examination', 'Peripheral nerve injuries'];
+  compressionNeuropathiesNode.sources = [
+    {sourceId:'essentials',title:'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)',chapter:'Chapter 92: Upper Extremity Compression Syndromes',pages:'pp. 1272–1286',verified:true,note:'Directly inspected median nerve anatomy and carpal tunnel syndrome; pronator and anterior interosseous syndromes; radial tunnel, posterior interosseous and superficial radial nerve compression; cubital tunnel and Guyon canal syndromes, diagnostic tests, imaging, nonoperative care, decompression options and complications.'},
+    {sourceId:'external-review',title:'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)',chapter:'Chapter 92: Upper Extremity Compression Syndromes',pages:'pp. 810–811',verified:true,note:'Inspected question coverage on median nerve localisation, radial nerve compression, ulnar motor testing, nerve compression physiology, Wartenberg syndrome versus sign, cubital tunnel decompression and Guyon canal zones. PLASTQUEST questions are newly written.'},
+    {sourceId:'uems-2024',title:'UEMS European Training Requirements for PRAS, Version 2/2024',chapter:'Nerve and Nerve-related Disorders; Microsurgical Repair of the Nerves',pages:'pp. 91–93, 122–123',verified:true,note:'Direct mapping to diagnosis and management of nerve compression, knowledge of compressive pathophysiology, clinical assessment and specialist imaging including electrophysiological investigation and ultrasound; basic procedures include carpal tunnel release and simple cubital tunnel decompression.'}
+  ];
+  compressionNeuropathiesNode.uemsCompetencies = [
+    'BASIC knowledge: topographic peripheral nerve anatomy and pathophysiology of nerve compressive disorders',
+    'BASIC clinical skills: assess nerve-related disorders and use electrophysiological investigation and ultrasound where indicated',
+    'BASIC technical skills: perform or manage carpal tunnel release and simple cubital tunnel decompression',
+    'INTERMEDIATE clinical skills: apply clinical assessment and management algorithms and assess nerve function with Semmes-Weinstein filaments'
+  ];
+  compressionNeuropathiesNode.contentChecklist = { ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true, operativePrinciples:true, complications:true, outcomesAndFollowUp:true, recall:true, oralPresentation:true, examinerDefence:true, spacedReview:true };
 }
 
 // Soft-tissue coverage of the hand and upper extremity — Janis Chapter 90 and UEMS hand/microsurgery competencies.

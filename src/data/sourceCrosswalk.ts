@@ -1684,3 +1684,34 @@ if (faceTransplantationNode) {
   ];
   faceTransplantationNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Gynecomastia — Janis Chapter 55, Q&A Companion Chapter 55 and UEMS 2024 Breast Surgery competencies directly inspected.
+const gynecomastiaNode = curriculumRegistry.find(n => n.domain === 'Breast' && n.topic.toLowerCase() === 'gynecomastia');
+if (gynecomastiaNode) {
+  gynecomastiaNode.sourceStatus = 'source-mapped';
+  gynecomastiaNode.objectives = [
+    'Differentiate true glandular gynecomastia from pseudogynecomastia and suspicious male breast masses',
+    'Explain physiologic, idiopathic, pathologic and pharmacologic causes',
+    'Take a focused medication, endocrine, systemic and family history and examine the breast and testes',
+    'Select targeted endocrine tests, testicular ultrasound and breast imaging according to clinical findings',
+    'Recognise when observation, cause-directed treatment or selected medical therapy is appropriate',
+    'Use Simon, UTSW and McMaster classifications to describe volume, tissue composition and skin excess',
+    'Select liposuction, subareolar gland excision, skin excision and NAC repositioning according to deformity',
+    'Prevent and manage haematoma, seroma, contour deformity, sensory change and under-resection',
+  ];
+  gynecomastiaNode.prerequisites = ['Breast anatomy and embryology', 'Breast assessment', 'Breast reduction'];
+  gynecomastiaNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 55: Gynecomastia', pages: 'pp. 753–762', verified: true, note: 'Directly inspected for male chest anatomy, true versus pseudogynecomastia, pathogenesis, causes, cancer risk, workup, natural history, classification, liposuction, gland excision, skin management and complications.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 55: Gynecomastia', pages: 'pp. 499–507', verified: true, note: 'Directly inspected for aetiology, medication review, examination, investigations, cancer risk, classification, natural history, operative selection and complications.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Breast Surgery — benign breast conditions and aesthetic breast surgery', pages: 'pp. 34–37', verified: true, note: 'Mapped knowledge of presentation, aetiology, management and complications of gynaecomastia; focused breast history and examination, investigations, diagnostic synthesis and the technical skill of excision incorporating appropriate liposuction.' },
+  ];
+  gynecomastiaNode.uemsCompetencies = [
+    'Describe presentation, aetiology, management and complications of gynaecomastia',
+    'Take a targeted breast history and examine breast, axilla and relevant systems',
+    'Use appropriate investigations and formulate a management plan',
+    'Demonstrate diagnostic synthesis, judgement and surgical planning',
+    'Perform or manage excision of gynaecomastia incorporating appropriate forms of liposuction',
+  ];
+  gynecomastiaNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

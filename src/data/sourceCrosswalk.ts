@@ -1363,3 +1363,32 @@ if (nasalTraumaNode) {
   ];
   nasalTraumaNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Breast anatomy and embryology — Janis Chapter 49, Q&A Companion Chapter 49 and UEMS 2024 Breast Surgery basic-sciences module directly inspected.
+const breastAnatomyNode = curriculumRegistry.find(n => n.domain === 'Breast' && n.topic.toLowerCase() === 'breast anatomy and embryology');
+if (breastAnatomyNode) {
+  breastAnatomyNode.sourceStatus = 'source-mapped';
+  breastAnatomyNode.objectives = [
+    'Explain embryological development, the milk line and common developmental variants',
+    'Describe breast surface anatomy, parenchyma, fascial support, Cooper ligaments and the inframammary fold',
+    'Identify arterial supply, venous drainage and sensory innervation of the breast and nipple-areola complex',
+    'Describe superficial and deep lymphatic drainage and axillary node levels',
+    'Explain endocrine changes during puberty, the menstrual cycle, pregnancy, lactation and menopause',
+    'Apply breast and chest-wall anatomy to surgical planning and complication prevention',
+  ];
+  breastAnatomyNode.prerequisites = ['Thoracic wall anatomy', 'Basic embryology', 'Endocrine physiology', 'Axillary anatomy'];
+  breastAnatomyNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 49: Breast Anatomy and Embryology', pages: 'pp. 667–677', verified: true, note: 'Directly inspected for embryology, Tanner development, adult breast anatomy, fascia, vascular and neural supply, lymphatic drainage and chest-wall anatomy.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 49: Breast Anatomy and Embryology', pages: 'pp. 447–455', verified: true, note: 'Directly inspected for embryology, developmental variants, breast anatomy, vascular supply, innervation, lymphatics and applied questions.' },
+    { sourceId: 'uems', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Breast Surgery — Basic Sciences and Breast Assessment', pages: 'p. 30', verified: true, note: 'Directly inspected for topographical, segmental, vascular, neural and lymphatic anatomy, embryology and endocrine physiology.' },
+  ];
+  breastAnatomyNode.uemsCompetencies = [
+    'Demonstrate knowledge of topographical and segmental breast anatomy',
+    'Describe vascular, neural and lymphatic supply and drainage of the breast',
+    'Demonstrate knowledge of breast embryology and developmental abnormalities',
+    'Understand endocrine effects during puberty, pregnancy, lactation and menopause',
+    'Understand chest-wall, abdominal and axillary anatomy relevant to breast surgery',
+  ];
+  breastAnatomyNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

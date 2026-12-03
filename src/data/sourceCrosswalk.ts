@@ -1166,3 +1166,29 @@ if (nasalReconstructionNode) {
   ];
   nasalReconstructionNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+// Eyelid reconstruction — Janis Chapter 40 and UEMS 2024 periocular competencies inspected.
+const eyelidReconstructionNode = curriculumRegistry.find(n => n.domain === 'Head & Neck' && n.topic === 'Eyelid reconstruction');
+if (eyelidReconstructionNode) {
+  eyelidReconstructionNode.sourceStatus = 'source-mapped';
+  eyelidReconstructionNode.objectives = [
+    'Assess eyelid defects by site, dimensions, lamellae, margin and canthal support',
+    'Restore ocular protection, lid position and a stable eyelid margin',
+    'Select grafts and local, regional or eyelid-sharing flaps for anterior and posterior lamellar defects',
+    'Reconstruct upper and lower eyelids while protecting donor-lid function',
+    'Recognise exposure keratopathy, lid malposition and other complications',
+  ];
+  eyelidReconstructionNode.prerequisites = ['Periorbital anatomy', 'Skin grafting', 'Local flap principles', 'Basic ophthalmic examination'];
+  eyelidReconstructionNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 40: Eyelid Reconstruction', pages: 'pp. 529–547', verified: true, note: 'Directly inspected for eyelid anatomy, lamellar defects, graft selection, primary closure, Tenzel, Cutler-Beard, Hughes, Tripier, Mustardé and canthal anchoring. Lesson content is an original synthesis.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 40: Eyelid Reconstruction', pages: 'pp. 364–371', verified: true, note: 'Directly inspected for clinical decision-making, upper and lower eyelid cases, flap indications and complication prevention. PLASTQUEST questions are original.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Aesthetic Surgery of Face, Orbit, Forehead, Scalp, Lips & Neck', pages: 'pp. 19–21', verified: true, note: 'Directly inspected for eyelid anatomy, blepharoplasty knowledge, periocular assessment, investigations, complication management and operative competencies.' },
+  ];
+  eyelidReconstructionNode.uemsCompetencies = [
+    'Demonstrate detailed knowledge of eyelid anatomy and periocular function',
+    'Assess the patient and plan safe periocular surgery',
+    'Understand indications, limitations and complications of eyelid procedures',
+    'Recognise ocular surface risks and coordinate multidisciplinary care',
+  ];
+  eyelidReconstructionNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

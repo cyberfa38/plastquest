@@ -1550,3 +1550,14 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - **Next Study Room topic:** Chest Wall Reconstruction — inspect existing lesson status and source mapping before creating or changing anything.
 
 - [ ] Re-run current-HEAD Chest Wall Reconstruction checks after aligning section kinds with the shared lesson schema.
+
+
+## 2026-12-03 — Chest Wall Reconstruction (Janis Chapter 61 / UEMS Chest Wall)
+- [x] Directly inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 61, pp. 833–844.
+- [x] Directly inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 61, pp. 551–555.
+- [x] Inspected UEMS PRAS ETR Version 2/2024, Chest Wall Reconstruction, pp. 50–51.
+- [x] Added `src/LearningEngine/chestWallReconstructionLesson.ts` with 19 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Covered respiratory mechanics, skeletal support, sternotomy classifications, staged debridement/NPWT, prosthetic materials, regional flaps, dead space/BPF, radiation injury, congenital deformities and salvage.
+- [x] Integrated into Study Room routing, Medical Search discovery, searchable lesson indexing and Source Crosswalk.
+- [ ] Verify GitHub Actions build, `npm run build` and `npm run worker:check` for the lesson and each integration commit.
+- **Next Study Room topic:** Abdominal Wall Reconstruction — inspect existing lesson status and source mapping before creating or changing anything.

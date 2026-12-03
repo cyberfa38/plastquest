@@ -848,3 +848,17 @@ At the start of any new PLASTQUEST session:
 - Source status remains inspected and questions content-inspected; AI-assisted QA is not independent specialist approval. No XP/mastery unlock.
 - Teaching plus Knowledge Check only. No separate Oral Challenge, learner-level selector/filter, or facial fracture content.
 - GitHub Actions validation pending.
+
+
+## 2026-12-03 — Facial Soft-Tissue Trauma Study Room pilot
+- Added Essentials Chapter 34 as the next verified Head & Neck topic after Prominent Ear.
+- Inspected *Essentials of Plastic Surgery*, 3rd ed., Chapter 34 (pp. 430–443), *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed., Chapter 34 (pp. 305–311), and UEMS ETR Version 2/2024 relevant trauma assessment and technical competencies (pp. 72–73).
+- Added 12 teaching sections covering ATLS priorities, wound classification, examination before local anaesthesia, haemostasis, irrigation/debridement, layered repair, bite wounds, facial nerve/parotid duct/lacrimal injuries, lip/perioral wounds, eyelid/nasal wounds, ear/scalp wounds, tissue loss, aftercare and complications.
+- Added 15 original single-best-answer Knowledge Check questions with five options, explanations, provenance and weak-point tags.
+- Registered exact Study Room label `Facial soft-tissue trauma`; added Essentials/Q&A/UEMS source crosswalk and curriculum topic seed.
+- Added item-by-item QA at `docs/content-reviews/FACIAL_SOFT_TISSUE_TRAUMA_MCQ_REVIEW.md`.
+- Scope boundary: facial soft-tissue injuries only. Facial skeletal trauma, facial fractures and mandibular fractures are explicitly excluded. UEMS mapping is limited to soft-tissue assessment/repair, nerve repair under magnification and duct stenting/repair.
+- Safety points include ATLS first, baseline nerve examination before local anaesthetic, avoidance of blind clamping, conservative debridement, specialised structure assessment and multidisciplinary referral.
+- Source status remains inspected and questions content-inspected; AI-assisted QA is not independent specialist approval. No XP/mastery unlock.
+- Teaching plus Knowledge Check only. No separate Oral Challenge, learner-level selector/filter, or facial fracture content.
+- GitHub Actions validation pending.

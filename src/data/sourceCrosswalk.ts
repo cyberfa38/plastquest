@@ -45,7 +45,7 @@ export type CurriculumNode = {
 // Trauma & Emergency is a cross-cutting clinical pathway, not a book part.
 const topicSeed: { domain: string; part: string; topics: string[] }[] = [
  {domain:'Foundations',part:'Part I — Foundations',topics:['Wound healing','Complex wound management','Sutures and needles','Basics of flaps','Perforator flaps','Tissue expansion','Microsurgery','Biomaterials','Negative Pressure Wound Therapy','Lasers','Anesthesia','Pain management in plastic surgery','Photography','Complication prevention','Reconstructive ladder']},
- {domain:'Skin & Soft Tissue',part:'Part II — Skin & Soft Tissue',topics:['Skin anatomy','Wound closure','Scar management','Skin grafting','Skin cancer and melanoma','Burns','Vascular anomalies','Congenital melanocytic nevi','Melanoma','Non-melanoma skin cancer','Soft-tissue sarcoma','DFSP','Benign lesions','Margins and reconstruction']},
+ {domain:'Skin & Soft Tissue',part:'Part II — Skin & Soft Tissue',topics:['Skin anatomy','Wound closure','Scar management','Skin grafting','Skin cancer and melanoma','Burns','Vascular anomalies','Congenital melanocytic nevi','Giant hairy nevus','Melanoma','Non-melanoma skin cancer','Soft-tissue sarcoma','DFSP','Benign lesions','Margins and reconstruction']},
  {domain:'Head & Neck',part:'Part III — Head & Neck',topics:['Head and neck embryology','Surgical treatment of migraine headaches','Craniosynostosis','Craniofacial clefts','Distraction osteogenesis','Cleft lip','Cleft palate','Pierre Robin sequence','Microtia','Prominent ear','Facial trauma','Facial soft-tissue trauma','Facial fractures','Basic oral surgery','Nasal reconstruction','Eyelid reconstruction','Ear reconstruction','Lip reconstruction','Mandibular reconstruction','Pharyngeal and oesophageal reconstruction','Facial reanimation','Nasal trauma']},
  {domain:'Breast',part:'Part IV — Breast',topics:['Breast anatomy and embryology','Congenital breast deformities','Augmentation','Mastopexy','Augmentation-mastopexy','Breast reduction','Gynecomastia','Breast cancer','Autologous reconstruction','Implant reconstruction','Secondary reconstruction','Nipple-areola reconstruction','Breast assessment','Breast cancer and MDT','Oncoplastic techniques']},
  {domain:'Trunk & Lower Extremity',part:'Part V — Trunk & Lower Extremity',topics:['Chest wall reconstruction','Abdominal wall reconstruction','Posterior trunk reconstruction','Perineal reconstruction','Genitourinary reconstruction','Pressure sores','Lower extremity reconstruction','Lymphedema']},
@@ -1049,6 +1049,33 @@ if (facialSoftTissueNode) {
   facialSoftTissueNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
 
+
+// Giant hairy nevus — Case 21; mapped to the broader congenital melanocytic nevus curriculum.
+const giantHairyNevusNode = curriculumRegistry.find(n => n.domain === 'Skin & Soft Tissue' && n.topic === 'Giant hairy nevus');
+if (giantHairyNevusNode) {
+  giantHairyNevusNode.sourceStatus = 'source-mapped';
+  giantHairyNevusNode.objectives = [
+    'Classify congenital melanocytic nevi using projected adult size and describe the giant CMN phenotype',
+    'Assess melanoma warning signs, lesion distribution and satellite nevi',
+    'Recognise neurocutaneous melanosis risk and select appropriate MRI assessment',
+    'Explain surveillance and the limitations of prophylactic excision',
+    'Plan staged excision and individualised reconstruction using expansion, flaps or grafts',
+    'Counsel families about residual risk, scarring, repeated procedures and long-term follow-up',
+  ];
+  giantHairyNevusNode.prerequisites = ['Skin anatomy', 'Wound healing', 'Tissue expansion', 'Skin grafting'];
+  giantHairyNevusNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 23: Congenital Melanocytic Nevi', pages: 'pp. 301–306', verified: true, note: 'Inspected for phenotype, risk features, neurocutaneous melanosis, imaging, management and reconstructive options.' },
+    { sourceId: 'external-review', title: 'Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 23: Congenital Melanocytic Nevi', pages: 'pp. 218–221', verified: true, note: 'Inspected for melanoma risk, indications for treatment, surveillance and reconstruction. PLASTQUEST questions are original.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', section: 'Skin and Soft Tissue Surgery — Basic Sciences and Skin Assessment', pages: 'pp. 127–128', verified: true, note: 'Mapped to giant melanocytic naevi, malignant transformation risk, suspicious lesion diagnosis and surgical management.' },
+    { sourceId: 'case-bank', title: 'EBOPRAS Cases 7–62 — Case 21: Giant Hairy Nevus', chapter: 'Case 21', verified: true, note: 'Inspected for the infant presentation, posterior trunk lesion, satellite nevi, assessment, counselling and staged reconstruction.' },
+  ];
+  giantHairyNevusNode.uemsCompetencies = [
+    'Assess melanocytic naevi including giant lesions and malignant transformation risk',
+    'Select appropriate diagnostic imaging and biopsy for suspicious skin lesions',
+    'Plan surgical ablation and soft-tissue reconstruction within a multidisciplinary team',
+  ];
+  giantHairyNevusNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, case: true, recall: true };
+}
 
 // Basic oral surgery — Essentials Chapter 37.
 const basicOralSurgeryNode = curriculumRegistry.find(n => n.domain === 'Head & Neck' && n.topic === 'Basic oral surgery');

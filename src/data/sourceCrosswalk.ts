@@ -2477,3 +2477,31 @@ if (flexorTendonNode) {
  ];
  flexorTendonNode.contentChecklist = { ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true, operativePrinciples:true, complications:true, outcomesAndFollowUp:true, case:true, recall:true, oralPresentation:true, examinerDefence:true, spacedReview:true };
 }
+
+
+// Extensor tendon injuries — Janis Chapter 81, Q&A Companion Chapter 81 and UEMS tendon competencies.
+const extensorTendonNode = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Extensor tendon injuries');
+if (extensorTendonNode) {
+ extensorTendonNode.sourceStatus = 'reviewed';
+ extensorTendonNode.objectives = [
+  'Describe the extrinsic and intrinsic extensor systems and the extensor mechanism of the digits',
+  'Map the nine finger zones and five thumb zones and relate each zone to injury patterns and prognosis',
+  'Assess tendon function, central slip integrity, sagittal band stability, neurovascular status and associated joint or bone injury',
+  'Select investigations and distinguish open tendon lacerations from closed tendon ruptures and extensor mechanism disorders',
+  'Choose nonoperative splinting or operative repair according to injury zone, extent, tissue loss, instability and patient factors',
+  'Plan protected rehabilitation and recognise adhesions, extensor lag, rupture, boutonniere and swan-neck deformities',
+  'Evaluate complex extensor dysfunction and select tenolysis, tendon grafting, tenodesis or tendon transfer when indicated',
+ ];
+ extensorTendonNode.prerequisites = ['Hand anatomy and biomechanics','Basic hand examination','Flexor tendon injuries'];
+ extensorTendonNode.sources = [
+  {sourceId:'essentials',title:'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)',chapter:'Chapter 81: Extensor Tendon Injuries',pages:'pp. 1142–1152',verified:true,note:'Inspected extrinsic/intrinsic anatomy, extensor mechanism, vascular anatomy, zones, mallet injuries, central slip, sagittal bands, fight bite, Zone I–IX and thumb injuries, rehabilitation, complications and reconstruction.'},
+  {sourceId:'external-review',title:'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)',chapter:'Chapter 81: Extensor Tendon Injuries',pages:'pp. 716–727',verified:true,note:'Inspected anatomy, extensor zones, Seymour fracture overlap, mallet, central slip, sagittal band, tendon rehabilitation and secondary extensor problems. PLASTQUEST questions are newly written.'},
+  {sourceId:'uems-2024',title:'UEMS European Training Requirements for PRAS, Version 2/2024',chapter:'Hand Surgery — Tendon and Tendon-related Disorders',pages:'pp. 90–91',verified:true,note:'Mapped BASIC extensor tendon assessment, specialist imaging and extensor tendon repair; INTERMEDIATE tendon biomechanics, rehabilitation, extensor tenolysis and tendon transfer; ADVANCED complex tendon loss, nerve palsy, late reconstruction and individualised tendon transfers.'},
+ ];
+ extensorTendonNode.uemsCompetencies = [
+  'BASIC: assess injured extensor tendons; select specialist imaging such as ultrasound; perform or manage extensor tendon repair',
+  'INTERMEDIATE: understand tendon biomechanics, repair techniques and rehabilitation; perform or manage extensor tenolysis and tendon transfer',
+  'ADVANCED: assess complex tendon loss and nerve palsy; plan late tendon grafting and individualised tendon transfers; modify therapy for contracture',
+ ];
+ extensorTendonNode.contentChecklist = { ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true, operativePrinciples:true, complications:true, outcomesAndFollowUp:true, case:true, recall:true, oralPresentation:true, examinerDefence:true, spacedReview:true };
+}

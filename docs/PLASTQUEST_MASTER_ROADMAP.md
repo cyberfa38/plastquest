@@ -1559,5 +1559,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Added `src/LearningEngine/chestWallReconstructionLesson.ts` with 19 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
 - [x] Covered respiratory mechanics, skeletal support, sternotomy classifications, staged debridement/NPWT, prosthetic materials, regional flaps, dead space/BPF, radiation injury, congenital deformities and salvage.
 - [x] Integrated into Study Room routing, Medical Search discovery, searchable lesson indexing and Source Crosswalk.
+- [x] Verified the lesson, four integrations and roadmap workflow; every run passed `npm install`, `npm run build` and `npm run worker:check` (runs 47099645123, 47099666173, 47099673902, 47099682422, 47099693253, 47099703088).
+- **Next Study Room topic:** Abdominal Wall Reconstruction — source review and lesson integration are complete; verify current-head CI.
+
+
+## 2026-12-03 — Abdominal Wall Reconstruction (Janis Chapter 62 / UEMS trunk competencies)
+- [x] Directly inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 62, pp. 845–862.
+- [x] Directly inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 62, pp. 557–565.
+- [x] Inspected UEMS PRAS ETR Version 2/2024, soft-tissue reconstruction and abdominal wall defect competencies, pp. 134 and 143.
+- [x] Added `src/LearningEngine/abdominalWallReconstructionLesson.ts` with 18 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Kept this lesson distinct from Chest Wall Reconstruction: abdominal myofascial anatomy, ventral hernia risk, mesh and plane, component separation/TAR, loss of domain, fistula, donor-site failure and abdominal soft-tissue coverage.
+- [x] Integrated into Study Room routing, Medical Search discovery, searchable lesson indexing and Source Crosswalk.
 - [ ] Verify GitHub Actions build, `npm run build` and `npm run worker:check` for the lesson and each integration commit.
-- **Next Study Room topic:** Abdominal Wall Reconstruction — inspect existing lesson status and source mapping before creating or changing anything.
+- **Next Study Room topic:** Posterior Trunk Reconstruction — inspect existing lesson status and source mapping before creating or changing anything.

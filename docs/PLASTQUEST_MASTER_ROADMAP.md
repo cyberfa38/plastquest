@@ -823,3 +823,15 @@ At the start of any new PLASTQUEST session:
 - Source status remains inspected and questions content-inspected; AI-assisted QA is not independent specialist approval. No XP/mastery unlock.
 - Teaching plus Knowledge Check only. No separate Oral Challenge, learner-level selector/filter, or facial fracture content.
 - GitHub Actions validation pending.
+
+
+## 2026-12-03 — Microtia Study Room pilot
+- Added Essentials Chapter 32 following the verified sequence after Velopharyngeal Dysfunction.
+- Source mapping inspected: *Essentials of Plastic Surgery*, 3rd ed., Chapter 32, pp. 400–414; *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed., Chapter 32, approximately pp. 289–292; UEMS ETR Version 2/2024, Ear Anomalies and Ear Reconstruction, pp. 75–77.
+- Added 13 teaching sections covering embryology, definition and spectrum, classification, syndromic associations, clinical assessment, hearing, timing, autologous costal cartilage, porous polyethylene, osseointegrated prosthesis, soft-tissue cover, complications and integrated clinical planning.
+- Added 15 original SBA Knowledge Check questions with five options, explanations, provenance and weak-point tags.
+- Registered exact Study Room label `Microtia`, mapped UEMS competencies and source crosswalk, and added item-by-item QA at `docs/content-reviews/MICROTIA_MCQ_REVIEW.md`.
+- Hearing is assessed independently of external ear appearance; timing is individualised; autologous, porous polyethylene and prosthetic options are compared without declaring a universal best option.
+- Source status remains inspected and questions content-inspected; AI-assisted QA is not independent specialist approval. No XP/mastery unlock.
+- Teaching plus Knowledge Check only. No separate Oral Challenge, learner-level selector/filter, or facial fracture content.
+- GitHub Actions validation pending.

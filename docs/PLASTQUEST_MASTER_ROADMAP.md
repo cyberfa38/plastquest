@@ -1833,7 +1833,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 
 
 ## 2026-12-03 — Curriculum label cleanup and Brachial Plexus
-- [x] Removed the duplicate learner-facing **Nerve injuries** topic label from Hand & Upper Extremity. The existing standalone lesson remains under the precise title **Peripheral nerve injuries**; no alias route is retained.
+- [x] Removed the duplicate learner-facing **Nerve injuries** curriculum entry entirely. The existing Peripheral Nerve Injuries lesson remains available through Medical Search and its internal lesson registration; no curriculum alias or redirect is retained.
 - [x] Audited the existing adult traumatic and obstetric brachial plexus Case Arena assets before lesson authoring. Their case prompts remain distinct practice resources and are linked from the new lesson.
 - [x] Inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 93, pp. 1287–1302: plexus anatomy, root/trunk patterns, preganglionic versus postganglionic lesions, clinical examination, MRC grading, EMG/NCS, imaging, obstetric palsy, Narakas classification, timing, reconstruction, functional priorities, secondary shoulder deformity and outcomes.
 - [x] Inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 93, pp. 812–822. PLASTQUEST Knowledge Check questions are newly written.

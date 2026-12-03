@@ -57,7 +57,7 @@ const topicSeed: { domain: string; part: string; topics: string[] }[] = [
  {domain:'Head & Neck',part:'Part III — Head & Neck',topics:['Head and neck embryology','Surgical treatment of migraine headaches','Craniosynostosis','Craniofacial clefts','Distraction osteogenesis','Cleft lip','Cleft palate','Pierre Robin sequence','Microtia','Prominent ear','Facial trauma','Facial soft-tissue trauma','Facial fractures','Mandibular fractures','Basic oral surgery','Nasal reconstruction','Eyelid reconstruction','Ear reconstruction','Lip reconstruction','Mandibular reconstruction','Pharyngeal and oesophageal reconstruction','Facial reanimation','Nasal trauma','Principles of head and neck cancer: staging and management','Scalp and calvarial reconstruction','Cheek reconstruction','Face transplantation']},
  {domain:'Breast',part:'Part IV — Breast',topics:['Breast anatomy and embryology','Congenital breast deformities','Augmentation','Mastopexy','Augmentation-mastopexy','Breast reduction','Gynecomastia','Breast cancer','Autologous reconstruction','Implant reconstruction','Secondary reconstruction','Nipple-areola reconstruction','Breast assessment','Oncoplastic techniques']},
  {domain:'Trunk & Lower Extremity',part:'Part V — Trunk & Lower Extremity',topics:['Chest wall reconstruction','Abdominal wall reconstruction','Posterior trunk reconstruction','Perineal reconstruction','Genitourinary reconstruction','Pressure sores','Lower extremity reconstruction','Foot ulcers','Lymphedema']},
- {domain:'Hand Surgery',part:'Part VI — Hand, Wrist & Upper Extremity',topics:['Hand anatomy and biomechanics','Basic hand examination','Congenital hand anomalies','Carpal fractures','Carpal instability and dislocations','Distal radius fractures','Metacarpal and phalangeal fractures','Fingertip and nail-bed injuries','Flexor tendon injuries','Extensor tendon injuries','Peripheral nerve injuries','Peripheral nerve reconstruction','Brachial plexus','Hand and finger amputations','Replantation','Hand transplantation','Targeted muscle reinnervation','Hand rehabilitation','Thumb reconstruction','Soft-tissue coverage of the hand and upper extremity','Dupuytren disease','Compression neuropathies','Tendon transfers','Hand infections','Upper-extremity vascular disorders']},
+ {domain:'Hand Surgery',part:'Part VI — Hand, Wrist & Upper Extremity',topics:['Hand anatomy and biomechanics','Basic hand examination','Congenital hand anomalies','Carpal fractures','Carpal instability and dislocations','Distal radius fractures','Metacarpal and phalangeal fractures','Fingertip and nail-bed injuries','Flexor tendon injuries','Extensor tendon injuries','Peripheral nerve injuries','Peripheral nerve reconstruction','Brachial plexus','Hand and finger amputations','Replantation','Hand transplantation','Targeted muscle reinnervation','Hand rehabilitation','Thumb reconstruction','Soft-tissue coverage of the hand and upper extremity','Dupuytren disease','Compression neuropathies','Tendon transfers','Hand infections','Benign and malignant masses of the hand','Upper-extremity vascular disorders']},
  {domain:'Aesthetic',part:'Part VII — Aesthetic Surgery',topics:['Facial anatomy','Aesthetic facial anatomy','Facial analysis','Skin care','Neurotoxins','Soft-tissue fillers','Rhinoplasty','Rhinoplasty principles','Blepharoplasty','Brow and forehead','Facelift and neck lift','Fat grafting','Otoplasty','Body contouring','Aesthetic complications']},
  {domain:'Trauma',part:'Cross-cutting — Trauma & Emergency',topics:['Initial assessment and resuscitation','ABCDE primary survey','Soft-tissue trauma','Soft-tissue injuries','Open fractures and orthoplastic care','Mangled extremity and salvage decisions','Vascular injury','Facial soft-tissue trauma','Hand trauma','Compartment syndrome','Crush and degloving','Tendon and nerve injuries','Tetanus and rabies considerations','Burn assessment and TBSA','Fluid resuscitation','Inhalation injury','Escharotomy','Burn wound excision and grafting']},
 ];
@@ -426,6 +426,36 @@ if (handInfectionsNode) {
     'UEMS p. 88 — BASIC knowledge: pathophysiology of septic arthritis, within Osteoarthritis and Inflammatory Arthritis'
   ];
   handInfectionsNode.contentChecklist = { ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true, operativePrinciples:true, complications:true, outcomesAndFollowUp:true, recall:true, oralPresentation:true, examinerDefence:true, spacedReview:true };
+}
+
+ 
+// Benign and malignant masses of the hand — Janis Chapter 96 and UEMS Hand Surgery tumour competencies.
+const handMassesNode = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Benign and malignant masses of the hand');
+if (handMassesNode) {
+  handMassesNode.sourceStatus = 'reviewed';
+  handMassesNode.objectives = [
+    'Classify hand masses by tissue of origin, anatomical location and clinical behaviour',
+    'Recognise common ganglia, tendon-sheath tumours, inclusion cysts, glomus tumours and vascular lesions',
+    'Interpret key clinical and radiological patterns of benign and malignant bone tumours',
+    'Identify soft-tissue sarcoma red flags and plan safe imaging and biopsy',
+    'Describe oncologic treatment principles for skin malignancy, soft-tissue sarcoma and malignant bone tumours',
+    'Plan functional reconstruction after tumour excision without compromising oncologic clearance'
+  ];
+  handMassesNode.prerequisites = ['Hand anatomy and biomechanics','Basic hand examination','Fingertip and nail-bed injuries','Skin cancer and melanoma','Upper-extremity vascular disorders'];
+  handMassesNode.sources = [
+    {sourceId:'essentials',title:'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)',chapter:'Chapter 96: Benign and Malignant Masses of the Hand',pages:'pp. 1337–1353',verified:true,note:'Inspected benign soft-tissue tumours (ganglia, GCTTS, epidermal inclusion cyst), vascular lesions, glomus tumour, ulnar artery aneurysm, peripheral nerve tumours, cutaneous malignancies, soft-tissue sarcoma, benign bone tumours and malignant bone tumours.'},
+    {sourceId:'external-review',title:'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)',chapter:'Chapter 96: Benign and Malignant Masses of the Hand',pages:'pp. 841–849',verified:true,note:'Inspected questions and explanations on ganglia, GCTTS, fingertip lesions, mucous cyst, ulnar artery aneurysm, glomus tumour, sarcoma red flags, core biopsy, imaging, biopsy tract, bone tumours and chondrosarcoma. PLASTQUEST questions are newly written.'},
+    {sourceId:'uems-2024',title:'UEMS European Training Requirements for PRAS, Version 2/2024',chapter:'Hand Surgery — Congenital Hand, Vascular Disorders and Tumours',pages:'pp. 93–95',verified:true,note:'Direct mapping: BASIC knowledge includes common hand swellings, soft-tissue and bony tumour principles, biopsy, margins, regional nodes and formal amputation; INTERMEDIATE includes tumour management, reconstruction and skin cancer principles; ADVANCED includes classification/histopathology, treatment options, margins, reconstruction and adjuvant treatment. Technical skills include safe biopsy, ganglion excision, GCTTS excision, enchondroma curettage, nerve tumour excision and advanced malignant tumour excision with compartmentectomy and reconstruction.'}
+  ];
+  handMassesNode.uemsCompetencies = [
+    'UEMS pp. 93–94 — BASIC: principles of soft-tissue and bony tumours and common hand swellings; biopsy techniques, excision margins, regional nodes and formal amputation',
+    'UEMS p. 93 — INTERMEDIATE: management of soft-tissue and bony tumours, formal amputation and reconstruction; upper-limb skin cancer and regional node management',
+    'UEMS p. 94 — ADVANCED: classification and histopathology of upper-limb skin cancer, sarcoma and bone tumours; treatment options, margins, reconstruction and adjuvant treatment',
+    'UEMS p. 94 — BASIC technical skill: safe biopsy of suspected upper-limb tumours and ganglion excision',
+    'UEMS p. 95 — INTERMEDIATE technical skills: GCTTS excision, enchondroma curettage, schwannoma/nerve tumour excision and other benign tumour excision',
+    'UEMS p. 95 — ADVANCED technical skill: malignant bone and soft-tissue tumour excision, including compartmentectomy and reconstruction'
+  ];
+  handMassesNode.contentChecklist = { ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true, operativePrinciples:true, complications:true, outcomesAndFollowUp:true, case:false, recall:true, oralPresentation:true, examinerDefence:true, spacedReview:true };
 }
 
 // Tendon transfers — Janis Chapter 82, Q&A Companion Chapter 82 and UEMS Hand Surgery tendon competencies.

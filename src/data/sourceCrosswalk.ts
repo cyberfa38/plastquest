@@ -2990,3 +2990,42 @@ if (rheumatoidArthritisHandNode) {
     recall: true
   };
 }
+
+
+// Osteoarthritis of the hand — directly inspected source mapping; independent specialist approval remains outstanding.
+const osteoarthritisHandNode = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Osteoarthritis of the hand');
+if (osteoarthritisHandNode) {
+  osteoarthritisHandNode.sourceStatus = 'source-mapped';
+  osteoarthritisHandNode.objectives = [
+    'Explain primary and secondary osteoarthritis and the effects of cartilage loss, abnormal loading and joint instability',
+    'Recognise the distribution and clinical features of DIP, PIP, thumb CMC, MCP and wrist osteoarthritis',
+    'Perform a structured history and examination and distinguish degenerative disease from inflammatory, crystal and infective conditions',
+    'Interpret standard hand/wrist radiographs, Robert’s view, Eaton stress views and Eaton CMC staging',
+    'Select conservative treatment, injections and surgery according to symptoms and functional goals',
+    'Compare ligament reconstruction, trapeziectomy, suspension/interposition, arthrodesis and arthroplasty for thumb basal-joint disease',
+    'Select procedures for MCP, PIP, DIP and wrist arthritis according to loading, stability and preserved articular surfaces',
+    'Plan rehabilitation and counsel about pain relief, motion, strength, complications and revision risk'
+  ];
+  osteoarthritisHandNode.prerequisites = ['Hand anatomy and biomechanics','Basic hand examination','Carpal instability and dislocations','Rheumatoid arthritis of the hand'];
+  osteoarthritisHandNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 99: Osteoarthritis', pages: 'pp. 1377–1388', verified: true, note: 'Directly inspected epidemiology and primary/secondary aetiology, clinical history and examination, differential diagnosis, hand and wrist imaging, nonoperative treatment, operative principles, thumb CMC anatomy and Eaton staging, trapeziectomy and adjuncts, MCP/PIP/DIP reconstruction, mucous cysts, SLAC/SNAC and wrist salvage.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 99: Osteoarthritis', pages: 'pp. 865–873', verified: true, note: 'Directly inspected original assessment themes and explanations for epidemiology, clinical pattern, joint distribution, Heberden/Bouchard nodes, early radiographic findings, Robert’s view, basal-joint examination and staging, nonoperative care, CMC treatment, MCP/PIP/DIP surgery and fusion positions. PLASTQUEST questions are newly written.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Hand Surgery — Osteoarthritis and Inflammatory Arthritis', pages: 'pp. 88–89', verified: true, note: 'Mapped the objective of diagnosis and management of osteoarthritic joints of the hand and wrist; BASIC arthritic-patient assessment, disease-pattern recognition and conservative care including splinting, exercises and occupational therapy; INTERMEDIATE detailed management of common hand/wrist OA including thumb basal-joint disease and joint injection skills; ADVANCED management of complex and secondary osteoarthritis. Technical procedures mapped where relevant include DIP/PIP/MCP arthrodesis, trapeziectomy with or without ligament reconstruction, wrist arthrodesis and selected wrist salvage.' }
+  ];
+  osteoarthritisHandNode.uemsCompetencies = [
+    'BASIC: explain osteoarthritis pathophysiology and typical patterns; assess an arthritic hand; demonstrate splinting, exercises and occupational-therapy principles',
+    'INTERMEDIATE: plan detailed management of common hand and wrist osteoarthritis, including thumb basal-joint disease; assess joint pathology and understand injection and reconstructive options',
+    'ADVANCED: plan management algorithms for complex and secondary osteoarthritis of the hand and wrist, selecting joint-preserving, fusion, replacement and salvage procedures'
+  ];
+  osteoarthritisHandNode.contentChecklist = {
+    ...emptyChecklist,
+    coreKnowledge: true,
+    anatomy: true,
+    assessmentAndClassification: true,
+    principlesAndOptions: true,
+    operativePrinciples: true,
+    complications: true,
+    outcomesAndFollowUp: true,
+    recall: true
+  };
+}

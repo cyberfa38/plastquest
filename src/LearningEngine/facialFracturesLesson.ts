@@ -28,7 +28,6 @@ export const facialFracturesLesson: PlasticSurgeryLesson = {
     'Interpret relevant radiographic imaging of craniofacial fractures.',
     'Understand open and closed surgical techniques, intermaxillary fixation, external fixation and plate osteosynthesis.',
     'Manage time-critical orbital conditions and recognise changes in orbital volume.',
-
   ],
   sourceReviewStatus: 'inspected',
   sources: [
@@ -69,6 +68,7 @@ export const facialFracturesLesson: PlasticSurgeryLesson = {
         'The main functional endpoints are a reproducible premorbid occlusion, stable globe position and movement, nasal airway, and acceptable mandibular movement.',
         'The main structural endpoints are facial width, vertical height, anteroposterior projection and continuity of the facial buttresses.',
         'Separate isolated injuries from combined or panfacial patterns; associated injuries can change the sequence and timing of reconstruction.',
+        'Mandibular fracture-specific classification, examination, fixation and condylar management are reserved for the separate later Study Room topic: Mandibular fractures.'
       ],
       checkpoint: {
         question: 'What are the key endpoints you must restore when planning repair of complex facial fractures?',
@@ -464,5 +464,5 @@ export const facialFracturesLesson: PlasticSurgeryLesson = {
       sourceTopic: 'ZMC fractures', weakPointTags: ['ZMC operative planning'], difficulty: 'advanced', reviewStatus: 'content-inspected', sourceId: 'essentials-2022-ch35',
     },
   ],
-  version: '1.2.0',
+  version: '1.3.0',
 };

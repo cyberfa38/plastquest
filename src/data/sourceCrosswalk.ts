@@ -2242,3 +2242,36 @@ if (lymphedemaNode) {
   ];
   lymphedemaNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Hand Anatomy and Biomechanics — Janis Chapter 70, Q&A Companion Chapter 70 and relevant UEMS 2024 Hand Surgery competencies.
+const handAnatomyBiomechanicsNode = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic.toLowerCase() === 'hand anatomy and biomechanics');
+if (handAnatomyBiomechanicsNode) {
+  handAnatomyBiomechanicsNode.sourceStatus = 'source-mapped';
+  handAnatomyBiomechanicsNode.objectives = [
+    'Use precise hand terminology and describe the anatomy of the digits, joints and movements',
+    'Explain volar and dorsal skin, palmar fascia and the digital retinacular system',
+    'Identify deep fascial spaces and explain routes of infection spread',
+    'Describe extensor compartments, extensor mechanism, zones and juncturae tendinum',
+    'Describe flexor tendons, zones, Camper chiasm and the pulley system',
+    'Explain intrinsic and extrinsic muscle actions and innervation',
+    'Map the arterial supply, palmar arches and digital neurovascular relationships',
+    'Describe median, ulnar and radial nerve motor and sensory anatomy',
+    'Recognise Martin-Gruber and Riche-Cannieu anastomoses',
+    'Describe hand and wrist bones, joints, ligaments, DRUJ and TFCC biomechanics',
+    'Relate anatomical structures to clinical examination, injury patterns and surgical planning',
+  ];
+  handAnatomyBiomechanicsNode.prerequisites = ['Upper-limb anatomy', 'Basic neurovascular anatomy', 'Tendon anatomy', 'Basic hand examination'];
+  handAnatomyBiomechanicsNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 70: Hand Anatomy and Biomechanics', pages: 'pp. 959–974', verified: true, note: 'Directly inspected for terminology, skin and palmar fascia, retinacular ligaments, deep spaces, extensor compartments and mechanism, flexor tendons and zones, pulley system, intrinsic muscles, vascular supply, median/ulnar/radial nerves, nerve communications, hand bones and joints, carpal rows, wrist ligaments, DRUJ and TFCC.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 70: Hand Anatomy and Biomechanics', pages: 'pp. 619–630', verified: true, note: 'Directly inspected the 16-question chapter and answer explanations covering digital ligaments, deep spaces, dorsal wrist compartments, extensor zones, sagittal bands, tendon insertions, carpal tunnel, pulleys, thumb flexor anatomy, arterial landmarks, nerve anatomy and carpal bones. All PLASTQUEST questions are newly written.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Hand Surgery', pages: 'pp. 84–87', verified: true, note: 'Mapped relevant BASIC hand and soft-tissue anatomy and examination competencies, INTERMEDIATE knowledge of detailed joint/ligament anatomy and normal osseoligamentous biomechanics, and ADVANCED detailed wrist anatomy and instability. This is a mapping to the broader Hand Surgery module, not a separate UEMS hand-anatomy module.' },
+  ];
+  handAnatomyBiomechanicsNode.uemsCompetencies = [
+    'BASIC: demonstrate knowledge of skin and soft-tissue anatomy, blood supply and flow; undertake targeted hand-related history and examination',
+    'INTERMEDIATE: understand detailed radiocarpal, DRUJ, MCP, PIP, DIP and thumb CMC joint anatomy, ligamentous anatomy and normal osseoligamentous biomechanics',
+    'ADVANCED: demonstrate detailed wrist anatomy and understand patterns and clinical presentations of wrist instability',
+    'Select and interpret appropriate hand and wrist imaging, including radiographs and focused use of ultrasound, MRI, bone scan, arthrography or arthroscopy',
+  ];
+  handAnatomyBiomechanicsNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

@@ -1570,5 +1570,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Added `src/LearningEngine/abdominalWallReconstructionLesson.ts` with 18 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
 - [x] Kept this lesson distinct from Chest Wall Reconstruction: abdominal myofascial anatomy, ventral hernia risk, mesh and plane, component separation/TAR, loss of domain, fistula, donor-site failure and abdominal soft-tissue coverage.
 - [x] Integrated into Study Room routing, Medical Search discovery, searchable lesson indexing and Source Crosswalk.
-- [ ] Verify GitHub Actions build, `npm run build` and `npm run worker:check` for the lesson and each integration commit.
+- [x] Verified the lesson and all four current-HEAD integrations; every run passed `npm install`, `npm run build` and `npm run worker:check` (runs 47100170500, 47100217336, 47100227660, 47100237435, 47100250195).
 - **Next Study Room topic:** Posterior Trunk Reconstruction — inspect existing lesson status and source mapping before creating or changing anything.
+
+
+## 2026-12-03 — Posterior Trunk Reconstruction (Janis Chapter 63)
+- [x] Directly inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 63, pp. 863–871.
+- [x] Directly inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 63, pp. 566–571.
+- [x] Mapped UEMS PRAS ETR Version 2/2024 general reconstructive technique competencies for perforator/angiosome anatomy, defect assessment, donor-site evaluation, local/regional/free flap planning and multidisciplinary care (pp. 134–135, 143). UEMS does not define a separate posterior trunk module.
+- [x] Added `src/LearningEngine/posteriorTrunkReconstructionLesson.ts` with 18 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Kept this lesson distinct from Chest Wall Reconstruction: posterior spinal wounds, hardware preservation, paraspinous/trapezius/latissimus flaps, sacral defects, CSF leak and spinal complications.
+- [x] Integrated into Study Room routing, Medical Search discovery, searchable lesson indexing and Source Crosswalk.
+- [ ] Verify GitHub Actions build, `npm run build` and `npm run worker:check` for the lesson and each integration commit.
+- **Next Study Room topic:** Perineal Reconstruction — inspect existing lesson status and source mapping before creating or changing anything.

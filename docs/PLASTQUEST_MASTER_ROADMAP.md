@@ -1037,3 +1037,11 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Added direct section navigation: a result opens the owning Study Room topic at the matched section. Case Arena case-book material and full copyrighted source-book text are not indexed; the five source pillars remain source/provenance references.
 - Added **Head & Neck → Facial fractures** to the search topic pathways. This is the next lesson after Facial trauma; it is not marked as an existing completed lesson.
 - Build verification must be based on the latest GitHub Actions run, not earlier intermediate commits.
+
+
+## 2026-12-03 — Medical Search tokenizer correction and coverage boundary
+- Corrected the multi-term tokenizer to split on actual whitespace and punctuation; previously escaped whitespace syntax could treat the letter “s” as a delimiter rather than whitespace.
+- Added the next visible Head & Neck pathway, **Facial fractures**, without marking it complete or conflating it with Facial trauma.
+- The structured lesson index currently covers 41 structured Study Room lesson models and their authored section text. It does **not** yet cover prose that exists only inside standalone React Pilot components (notably Reconstructive Principles and several hand examination/tendon/nerve pilots). Those passages must not be represented as searchable until they are added through a structured, reviewable index.
+- The full five copyrighted source Markdown files remain excluded from search. Search is for PLASTQUEST-authored teaching text, with source provenance only.
+- Validation required: confirm the tokenizer fix with multi-word clinical queries, confirm section navigation, and run the full build/worker check. Do not describe Pilot-only component coverage as complete.

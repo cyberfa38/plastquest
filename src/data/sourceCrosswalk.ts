@@ -233,6 +233,33 @@ if (peripheralNerveNode) {
  peripheralNerveNode.contentChecklist = { ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true, operativePrinciples:true, complications:true, outcomesAndFollowUp:true, case:true, recall:true, oralPresentation:true, examinerDefence:true, spacedReview:true };
 }
 
+// Peripheral nerve reconstruction — focused operative source mapping.
+const peripheralNerveReconstructionNode = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Peripheral nerve reconstruction');
+if (peripheralNerveReconstructionNode) {
+ peripheralNerveReconstructionNode.sourceStatus = 'reviewed';
+ peripheralNerveReconstructionNode.objectives = [
+  'Select direct repair or grafting according to tension, nerve function, defect and recipient bed',
+  'Compare autograft, processed allograft, vein graft and synthetic conduit indications and limitations',
+  'Choose and harvest an appropriate sensory donor nerve while minimising morbidity',
+  'Plan cable graft reconstruction for large mixed nerves',
+  'Recognise indications for vascularised nerve grafting in compromised recipient beds',
+  'Perform atraumatic microsurgical inset and tension-free coaptation',
+  'Identify failure mechanisms and plan rehabilitation and follow-up',
+ ];
+ peripheralNerveReconstructionNode.prerequisites = ['Hand anatomy and biomechanics','Basic hand examination','Peripheral nerve injuries'];
+ peripheralNerveReconstructionNode.sources = [
+  {sourceId:'essentials',title:'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)',chapter:'Chapter 94: Nerve Injuries — Nerve Grafting and Nerve Gap Options',pages:'pp. 1311–1312',verified:true,note:'Inspected autograft donor selection, sural/lateral and medial antebrachial cutaneous/PIN donors, vascularised nerve grafts, vein grafts, processed nerve allografts and synthetic conduits.'},
+  {sourceId:'external-review',title:'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)',chapter:'Chapter 94: Nerve Injuries — Nerve Repair Techniques',pages:'pp. 823–830',verified:true,note:'Inspected nerve-gap and graft-selection scenarios. PLASTQUEST questions are newly written.'},
+  {sourceId:'uems-2024',title:'UEMS European Training Requirements for PRAS, Version 2/2024',chapter:'Hand Surgery — Microsurgical Repair of the Nerves',pages:'pp. 122–123',verified:true,note:'Mapped BASIC nerve graft harvest, INTERMEDIATE segmental nerve grafting and ADVANCED use of nerve grafts/conduits and reconstruction techniques.'},
+ ];
+ peripheralNerveReconstructionNode.uemsCompetencies = [
+  'BASIC: understand peripheral nerve anatomy and repair principles; perform or manage nerve graft harvest',
+  'INTERMEDIATE: select and perform or manage grafting for segmental nerve defects',
+  'ADVANCED: select appropriate grafts and conduits and plan complex nerve reconstruction in compromised recipient beds',
+ ];
+ peripheralNerveReconstructionNode.contentChecklist = { ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true, operativePrinciples:true, complications:true, outcomesAndFollowUp:true, case:true, recall:true, oralPresentation:true, examinerDefence:true, spacedReview:true };
+}
+
 // Extensor tendon pilot: source content directly inspected in Janis Chapter 81.
 const extensorPilot = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Extensor tendon injuries');
 if (extensorPilot) {

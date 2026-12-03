@@ -110,3 +110,9 @@ This rule applies retrospectively to every existing lesson and prospectively to 
 - Do not remove legitimate clinical language such as "source control" or "source of contamination"; distinguish clinical meaning from attribution to educational material.
 - Manually inspect every match from the source-narration scan. Never blindly replace text if doing so could make the sentence ungrammatical, ambiguous or clinically inaccurate.
 - This is a retrospective requirement for all existing lessons and a release blocker for all future lessons.
+
+## 11. Pilot modules and search surfaces
+- The no-source-narration rule also applies to legacy/pilot lesson components, examiner-defence prompts, Medical Search snippets, lesson summaries and any learner-facing text assembled outside the standard lesson schema.
+- Do not use phrases such as “highlighted in the chapter”, “the material inspected”, “the textbook gives”, “UEMS expects”, or “UEMS requires” in learner-facing content. Rewrite them as direct clinical statements or clinical questions.
+- UEMS competency mapping and source provenance may remain in internal-only fields and Source Crosswalk records, provided the application does not render those fields to learners.
+- The retrospective audit must include both standard lesson files and legacy pilot components, plus any separately maintained learner-facing question banks and search indexes.

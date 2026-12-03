@@ -1183,3 +1183,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Kept source review status at `inspected`; independent specialist approval remains outstanding. XP/mastery eligibility must not be implied.
 - [ ] Verify npm install, npm run build, npm run worker:check and lesson-search index validation in GitHub Actions.
 - **Next Study Room topic:** Breast Anatomy and Embryology.
+
+
+## 2026-12-03 — Breast Anatomy and Embryology Study Room lesson
+- [x] Inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 49: Breast Anatomy and Embryology, pp. 667–677.
+- [x] Inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 49: Breast Anatomy and Embryology, pp. 447–455.
+- [x] Inspected UEMS PRAS ETR Version 2/2024, Breast Surgery — Basic Sciences and Breast Assessment, p. 30.
+- [x] Added `src/LearningEngine/breastAnatomyEmbryologyLesson.ts` with 14 structured teaching sections and 20 original five-option SBA Knowledge Check questions. No separate Oral Challenge section.
+- [x] Covered embryology and milk line, Tanner stages, surface anatomy, parenchyma and ducts, Cooper ligaments and IMF, arterial and venous supply, sensory innervation, lymphatic drainage, axillary levels, endocrine physiology, pregnancy and lactation, involution, chest-wall anatomy and surgical applications.
+- [x] Integrated the lesson into Study Room routing, structured Medical Search indexing and the Breast curriculum source crosswalk.
+- [x] Kept source review status at `inspected`; independent specialist approval remains outstanding. XP/mastery eligibility must not be implied.
+- [ ] Verify npm install, npm run build, npm run worker:check and lesson-search index validation in GitHub Actions.
+- **Next Study Room topic:** Congenital Breast Deformities.

@@ -1,3 +1,4 @@
+// CI refresh: validate current Gynecomastia Medical Search discovery.
 // CI refresh: validate the current Medical Search integration.
 import { useMemo, useState } from 'react';
 import { lessonSearchIndex } from '../data/lessonSearchIndex';

@@ -373,6 +373,33 @@ if (handTransplantationNode) {
  handTransplantationNode.contentChecklist = { ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true, operativePrinciples:true, complications:true, outcomesAndFollowUp:true, recall:true, oralPresentation:true, examinerDefence:true, spacedReview:true };
 }
 
+// Soft-tissue coverage of the hand and upper extremity — Janis Chapter 90 and UEMS hand/microsurgery competencies.
+const handSoftTissueCoverageNode = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Soft-tissue coverage of the hand and upper extremity');
+if (handSoftTissueCoverageNode) {
+ handSoftTissueCoverageNode.sourceStatus = 'reviewed';
+ handSoftTissueCoverageNode.objectives = [
+  'Describe the functional requirements of dorsal and volar upper-extremity skin',
+  'Assess complex wounds and identify prerequisites for definitive soft-tissue reconstruction',
+  'Select secondary healing, skin graft, dermal matrix, local flap, regional flap or free tissue transfer',
+  'Explain the indications, vascular anatomy, design and limitations of key hand and forearm flaps',
+  'Compare radial forearm, reverse radial forearm, posterior interosseous, lateral arm and groin flaps',
+  'Select thin, pliable and composite free flaps for complex upper-extremity defects',
+  'Recognise flap complications and plan postoperative monitoring and rehabilitation'
+ ];
+ handSoftTissueCoverageNode.prerequisites = ['Hand anatomy and biomechanics','Basic hand examination','Fingertip and nail-bed injuries','Hand and finger amputations','Replantation','Hand rehabilitation','Thumb reconstruction','Wound healing','Basics of flaps','Skin grafting'];
+ handSoftTissueCoverageNode.sources = [
+  {sourceId:'essentials',title:'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)',chapter:'Chapter 90: Soft-Tissue Coverage of the Hand and Upper Extremity',pages:'pp. 1246–1259',verified:true,note:'Inspected functional dorsal and volar skin, prerequisites for coverage, secondary healing, NPWT, skin grafts, dermal matrices, tissue expansion, local digital flaps, Quaba and Kite flaps, radial forearm and reverse radial forearm flaps, reverse posterior interosseous flap, elbow flaps, lateral arm, groin and free tissue transfer options.'},
+  {sourceId:'external-review',title:'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)',chapter:'Chapter 90: Soft-Tissue Coverage of the Hand and Upper Extremity',pages:'pp. 788–795',verified:true,note:'Inspected questions and explanations on hand skin grafting, local finger and thumb flaps, dorsal hand coverage, radial forearm flap, reverse posterior interosseous flap, elbow coverage and free-flap vascular anatomy. PLASTQUEST questions are newly written.'},
+  {sourceId:'uems-2024',title:'UEMS European Training Requirements for PRAS, Version 2/2024',chapter:'Hand Surgery — skin and soft-tissue disorders; Microsurgery — microsurgical vessel repair and free tissue transfer',pages:'pp. 84–85, 121–122',verified:true,note:'Mapped hand wound assessment, wound healing, VAC, flap planning and execution, distant and free tissue transfer, recipient-vessel preparation and microsurgical transfer competencies.'}
+ ];
+ handSoftTissueCoverageNode.uemsCompetencies = [
+  'BASIC: assess acute hand wounds, skin blood supply, wound healing and infection',
+  'INTERMEDIATE: select grafts and local flaps, manage complex wounds and postoperative complications',
+  'ADVANCED: plan and execute flap reconstruction, distant flaps, free tissue transfer and microsurgical free tissue transfer'
+ ];
+ handSoftTissueCoverageNode.contentChecklist = { ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true, operativePrinciples:true, complications:true, outcomesAndFollowUp:true, recall:true, oralPresentation:true, examinerDefence:true, spacedReview:true };
+}
+
 // Thumb reconstruction — Janis Chapter 89 and UEMS advanced hand microsurgery competencies.
 const thumbReconstructionNode = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Thumb reconstruction');
 if (thumbReconstructionNode) {

@@ -205,24 +205,32 @@ if (reconstructivePilot) {
   reconstructivePilot.contentChecklist = { ...emptyChecklist, coreKnowledge: true, principlesAndOptions: true, assessmentAndClassification: true, case: true, recall: true, oralPresentation: true, examinerDefence: true };
 }
 
-// Peripheral nerve pilot: source content directly inspected in Janis Chapter 94.
-const peripheralNervePilot = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Peripheral nerve injuries');
-if (peripheralNervePilot) {
-  peripheralNervePilot.sourceStatus = 'reviewed';
-  peripheralNervePilot.objectives = [
-    'Classify nerve injury using Seddon and Sunderland systems',
-    'Perform systematic sensory and motor examination and document baseline',
-    'Choose appropriate electrodiagnostic timing and interpret limitations',
-    'Select exploration, primary repair, graft, conduit or nerve transfer',
-    'Plan protection, rehabilitation and secondary functional reconstruction',
-  ];
-  peripheralNervePilot.prerequisites = ['Hand anatomy and biomechanics', 'Basic hand examination', 'Tendon injury assessment'];
-  peripheralNervePilot.sources = [
-    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 94: Nerve Injuries', pages: 'pp. 1305–1315', verified: true, note: 'Directly inspected in uploaded Markdown: nerve anatomy, injury classification, regeneration, sensory/motor tests, electrodiagnostic timing, exploration, repair, grafts, conduits, transfers, postoperative care and late reconstruction.' },
-    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Hand Surgery / peripheral nerve injury competencies', pages: 'Hand Surgery syllabus, pp. 84–87', verified: true, note: 'Competency-level crosswalk; exact technique mapping not claimed.' },
-  ];
-  peripheralNervePilot.uemsCompetencies = ['Hand surgery: assessment, management and reconstruction of peripheral nerve injuries, including rehabilitation (UEMS 2024 Hand Surgery syllabus, pp. 84–87).'];
-  peripheralNervePilot.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, case: true, recall: true, oralPresentation: true, examinerDefence: true, spacedReview: true };
+// Peripheral nerve injuries — Janis Chapter 94 and UEMS Hand Surgery competencies.
+const peripheralNerveNode = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Peripheral nerve injuries');
+if (peripheralNerveNode) {
+ peripheralNerveNode.sourceStatus = 'reviewed';
+ peripheralNerveNode.objectives = [
+  'Describe peripheral nerve microanatomy, blood supply and anomalous nerve communications',
+  'Classify injuries using Seddon, Sunderland and Mackinnon–Dellon systems and relate structure to prognosis',
+  'Perform and document a systematic motor and sensory examination, including autonomous zones and sensory grading',
+  'Select imaging and electrodiagnostic investigations and explain their timing limitations',
+  'Decide when to explore open and closed injuries and select primary or delayed repair',
+  'Explain tension-free epineurial or fascicular repair and choose an appropriate nerve-gap strategy',
+  'Plan postoperative protection, rehabilitation, sensory re-education and objective follow-up',
+  'Recognise neuroma and persistent deficit and select appropriate secondary procedures',
+ ];
+ peripheralNerveNode.prerequisites = ['Hand anatomy and biomechanics','Basic hand examination','Flexor tendon injuries','Extensor tendon injuries'];
+ peripheralNerveNode.sources = [
+  {sourceId:'essentials-2022-ch94',title:'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)',chapter:'Chapter 94: Nerve Injuries',pages:'pp. 1303–1315',verified:true,note:'Inspected nerve microanatomy, anomalous communications, Wallerian degeneration, Seddon/Sunderland classification, denervation, clinical examination, sensory grading, electrodiagnostic timing, exploration, repair, grafting, rehabilitation, neuroma and secondary procedures.'},
+  {sourceId:'essentials-qa-2023-ch94',title:'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)',chapter:'Chapter 94: Nerve Injuries',pages:'pp. 823–830',verified:true,note:'Inspected the nerve injury question set and explanatory answers covering anatomy, classification, sensory testing, primary repair, nerve gaps, repair technique and outcome assessment. PLASTQUEST questions are newly written.'},
+  {sourceId:'uems-2024-hand-nerve',title:'UEMS European Training Requirements for PRAS, Version 2/2024',chapter:'PRAS Syllabus — Hand Surgery',pages:'pp. 84–87',verified:true,note:'Mapped the Hand Surgery competency framework for assessment, management, reconstruction and rehabilitation of peripheral nerve injuries; detailed operative techniques are mapped to Janis Chapter 94.'},
+ ];
+ peripheralNerveNode.uemsCompetencies = [
+  'BASIC: recognise peripheral nerve injury, document motor and sensory deficit, assess associated injury and initiate appropriate management',
+  'INTERMEDIATE: select investigations and plan repair or reconstruction with microsurgical and rehabilitation principles',
+  'ADVANCED: manage complex nerve injury, interpret recovery and plan secondary functional reconstruction within a multidisciplinary pathway',
+ ];
+ peripheralNerveNode.contentChecklist = { ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true, operativePrinciples:true, complications:true, outcomesAndFollowUp:true, case:true, recall:true, oralPresentation:true, examinerDefence:true, spacedReview:true };
 }
 
 // Extensor tendon pilot: source content directly inspected in Janis Chapter 81.

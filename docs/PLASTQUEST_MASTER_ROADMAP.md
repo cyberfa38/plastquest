@@ -1159,3 +1159,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Kept source review status at `inspected`; independent specialist approval remains outstanding. XP/mastery eligibility must not be implied.
 - [ ] Verify npm install, npm run build, npm run worker:check and lesson-search index validation in GitHub Actions.
 - **Next Study Room topic:** Facial Reanimation.
+
+
+## 2026-12-03 — Facial Reanimation Study Room lesson
+- [x] Inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 47: Facial Reanimation, pp. 633–654.
+- [x] Inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 47: Facial Reanimation, pp. 428–438.
+- [x] Inspected UEMS PRAS ETR Version 2/2024, Facial Reanimation, pp. 108–109.
+- [x] Added `src/LearningEngine/facialReanimationLesson.ts` with 15 structured teaching sections and 20 original five-option SBA Knowledge Check questions. No separate Oral Challenge section.
+- [x] Covered facial nerve anatomy/localisation, aetiology, grading, investigations and prognosis, timing, primary repair and cable grafts, cross-face nerve grafting, hypoglossal and masseteric transfers, temporalis/masseter/digastric transfers, gracilis free functional muscle transfer, static slings, ocular protection, synkinesis, complications and an integrated algorithm.
+- [x] Integrated Facial Reanimation into Study Room routing, direct lesson availability, Medical Search indexing and the Head & Neck source crosswalk.
+- [x] Kept source review status at `inspected`; independent specialist approval remains outstanding. XP/mastery eligibility must not be implied.
+- [ ] Verify npm install, npm run build, npm run worker:check and lesson-search index validation in GitHub Actions.
+- **Next Study Room topic:** Nasal Trauma.

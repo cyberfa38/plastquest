@@ -72,7 +72,7 @@ export const facialReanimationLesson: PlasticSurgeryLesson = {
       checkpoint: { question: 'Why is the duration of complete denervation a major treatment variable?', expectedAnswer: 'It helps estimate whether native mimetic muscles and motor endplates remain viable for reinnervation or whether a new muscle transfer is needed.', explanation: 'Long-standing denervation causes progressive muscle atrophy and fibrosis; the three-year figure is a guide, not an absolute rule.' },
     },
     {
-      id: 'clinical-examination-grading', title: 'Clinical examination and grading systems', kind: 'assessment', estimatedMinutes: 7,
+      id: 'clinical-examination-grading', title: 'Clinical examination and grading systems', kind: 'key-points', estimatedMinutes: 7,
       content: 'Examine the face at rest and during brow elevation, gentle and tight eye closure, smile, showing teeth, lip pursing and lower lip depression. Compare symmetry, excursion, tone, synkinesis and voluntary control. Assess corneal sensation, Bell phenomenon, eyelid closure, lower lid position, brow ptosis, oral competence, drooling, speech, nasal valve collapse and facial skin. House-Brackmann is a widely used global six-grade scale. Sunnybrook provides a more detailed regional assessment of resting symmetry, voluntary movement and synkinesis.',
       table: {
         headers: ['House-Brackmann', 'Description', 'General feature'],

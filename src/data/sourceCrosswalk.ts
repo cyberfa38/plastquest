@@ -2143,3 +2143,36 @@ if (pressureSoresNode) {
   ];
   pressureSoresNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Lower Extremity Reconstruction — Janis Chapter 67 and UEMS 2024 Lower Limb module.
+const lowerExtremityNode = curriculumRegistry.find(n => n.domain === 'Trunk & Lower Extremity' && n.topic.toLowerCase() === 'lower extremity reconstruction');
+if (lowerExtremityNode) {
+  lowerExtremityNode.sourceStatus = 'source-mapped';
+  lowerExtremityNode.objectives = [
+    'Assess lower-limb trauma using ATLS and document vascular, neurological and soft-tissue status',
+    'Classify open tibial fractures using Gustilo-Anderson and Byrd systems',
+    'Plan orthoplastic debridement, fracture stabilisation, temporary wound management and definitive coverage',
+    'Recognise compartment syndrome and understand pressure measurement and fasciotomy',
+    'Explain tibial blood supply and implications for fracture healing',
+    'Select regional and free flaps according to defect level and tissue requirements',
+    'Evaluate chronic lower-limb wounds and distinguish their aetiologies',
+    'Investigate and manage osteomyelitis, vascular injury and limb-threatening complications',
+    'Assess limb salvage and amputation options and plan rehabilitation',
+  ];
+  lowerExtremityNode.prerequisites = ['Wound healing', 'Wound closure', 'Flap anatomy', 'Perforator flaps', 'Microsurgery'];
+  lowerExtremityNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 67: Lower Extremity Reconstruction', pages: 'pp. 902–921', verified: true, note: 'Inspected for wound aetiology, reconstruction goals, assessment, Gustilo and Byrd classifications, open tibial fractures, timing of coverage, tibial blood supply, compartment syndrome, regional/free flaps, chronic ulcers, osteomyelitis and amputation.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 67: Lower Extremity Reconstruction', pages: 'pp. 593–600', verified: true, note: 'Inspected for Gustilo and Byrd classification, prognostic factors, acute treatment sequence, timing of soft-tissue reconstruction and tibial blood supply.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Lower Limb', pages: 'pp. 110–117', verified: true, note: 'Mapped basic, intermediate and advanced knowledge, clinical skills and technical procedures for lower-limb trauma, debridement, stabilisation, compartment syndrome, soft-tissue reconstruction, vascular injury, amputation and complications.' },
+  ];
+  lowerExtremityNode.uemsCompetencies = [
+    'Apply ATLS principles and assess open lower-limb injuries, vascular status and compartment syndrome',
+    'Understand Gustilo classification, angiosomes, degloving, antibiotics, debridement and fracture stabilisation',
+    'Plan local and free-flap reconstruction with orthopaedic colleagues',
+    'Understand proximal and distal fasciocutaneous flaps, gastrocnemius flap, free-flap anastomosis and vein grafting at the specified levels',
+    'Assess vascular injuries, indications and levels of amputation, stump requirements and rehabilitation',
+    'Recognise and manage bone, soft-tissue and flap complications',
+  ];
+  lowerExtremityNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

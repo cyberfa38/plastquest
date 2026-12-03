@@ -57,7 +57,7 @@ const topicSeed: { domain: string; part: string; topics: string[] }[] = [
  {domain:'Head & Neck',part:'Part III — Head & Neck',topics:['Head and neck embryology','Surgical treatment of migraine headaches','Craniosynostosis','Craniofacial clefts','Distraction osteogenesis','Cleft lip','Cleft palate','Pierre Robin sequence','Microtia','Prominent ear','Facial trauma','Facial soft-tissue trauma','Facial fractures','Mandibular fractures','Basic oral surgery','Nasal reconstruction','Eyelid reconstruction','Ear reconstruction','Lip reconstruction','Mandibular reconstruction','Pharyngeal and oesophageal reconstruction','Facial reanimation','Nasal trauma','Principles of head and neck cancer: staging and management','Scalp and calvarial reconstruction','Cheek reconstruction','Face transplantation']},
  {domain:'Breast',part:'Part IV — Breast',topics:['Breast anatomy and embryology','Congenital breast deformities','Augmentation','Mastopexy','Augmentation-mastopexy','Breast reduction','Gynecomastia','Breast cancer','Autologous reconstruction','Implant reconstruction','Secondary reconstruction','Nipple-areola reconstruction','Breast assessment','Oncoplastic techniques']},
  {domain:'Trunk & Lower Extremity',part:'Part V — Trunk & Lower Extremity',topics:['Chest wall reconstruction','Abdominal wall reconstruction','Posterior trunk reconstruction','Perineal reconstruction','Genitourinary reconstruction','Pressure sores','Lower extremity reconstruction','Foot ulcers','Lymphedema']},
- {domain:'Hand Surgery',part:'Part VI — Hand, Wrist & Upper Extremity',topics:['Hand anatomy and biomechanics','Basic hand examination','Congenital hand anomalies','Carpal fractures','Carpal instability and dislocations','Distal radius fractures','Metacarpal and phalangeal fractures','Fingertip and nail-bed injuries','Flexor tendon injuries','Extensor tendon injuries','Peripheral nerve injuries','Peripheral nerve reconstruction','Brachial plexus','Hand and finger amputations','Replantation','Hand transplantation','Targeted muscle reinnervation','Hand rehabilitation','Thumb reconstruction','Soft-tissue coverage of the hand and upper extremity','Dupuytren disease','Compression neuropathies','Tendon transfers','Hand infections','Benign and malignant masses of the hand','Upper-extremity vascular disorders']},
+ {domain:'Hand Surgery',part:'Part VI — Hand, Wrist & Upper Extremity',topics:['Hand anatomy and biomechanics','Basic hand examination','Congenital hand anomalies','Carpal fractures','Carpal instability and dislocations','Distal radius fractures','Metacarpal and phalangeal fractures','Fingertip and nail-bed injuries','Flexor tendon injuries','Extensor tendon injuries','Peripheral nerve injuries','Peripheral nerve reconstruction','Brachial plexus','Hand and finger amputations','Replantation','Hand transplantation','Targeted muscle reinnervation','Hand rehabilitation','Thumb reconstruction','Soft-tissue coverage of the hand and upper extremity','Dupuytren disease','Compression neuropathies','Tendon transfers','Hand infections','Benign and malignant masses of the hand','Rheumatoid arthritis of the hand','Upper-extremity vascular disorders']},
  {domain:'Aesthetic',part:'Part VII — Aesthetic Surgery',topics:['Facial anatomy','Aesthetic facial anatomy','Facial analysis','Skin care','Neurotoxins','Soft-tissue fillers','Rhinoplasty','Rhinoplasty principles','Blepharoplasty','Brow and forehead','Facelift and neck lift','Fat grafting','Otoplasty','Body contouring','Aesthetic complications']},
  {domain:'Trauma',part:'Cross-cutting — Trauma & Emergency',topics:['Initial assessment and resuscitation','ABCDE primary survey','Soft-tissue trauma','Soft-tissue injuries','Open fractures and orthoplastic care','Mangled extremity and salvage decisions','Vascular injury','Facial soft-tissue trauma','Hand trauma','Compartment syndrome','Crush and degloving','Tendon and nerve injuries','Tetanus and rabies considerations','Burn assessment and TBSA','Fluid resuscitation','Inhalation injury','Escharotomy','Burn wound excision and grafting']},
 ];
@@ -2951,4 +2951,42 @@ if (extensorTendonNode) {
   'ADVANCED: assess complex tendon loss and nerve palsy; plan late tendon grafting and individualised tendon transfers; modify therapy for contracture',
  ];
  extensorTendonNode.contentChecklist = { ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true, operativePrinciples:true, complications:true, outcomesAndFollowUp:true, case:true, recall:true, oralPresentation:true, examinerDefence:true, spacedReview:true };
+}
+
+
+// Rheumatoid arthritis of the hand — directly inspected source mapping; lesson is inspected, not independently clinically approved.
+const rheumatoidArthritisHandNode = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Rheumatoid arthritis of the hand');
+if (rheumatoidArthritisHandNode) {
+  rheumatoidArthritisHandNode.sourceStatus = 'source-mapped';
+  rheumatoidArthritisHandNode.objectives = [
+    'Explain synovial and tenosynovial inflammation, pannus formation and progressive tissue destruction',
+    'Recognise characteristic wrist, DRUJ, MCP, PIP, DIP and thumb patterns',
+    'Explain the pathomechanics of ulnar drift, volar MCP subluxation, boutonnière and swan-neck deformities',
+    'Assess tendon attrition, tenosynovitis, trigger digit and compressive neuropathy',
+    'Select investigations and coordinate medical optimisation with rheumatology',
+    'Choose conservative treatment, soft-tissue balancing, tendon reconstruction, arthrodesis, arthroplasty or wrist salvage according to symptoms and anatomy',
+    'Plan perioperative risk reduction, rehabilitation and functional follow-up'
+  ];
+  rheumatoidArthritisHandNode.prerequisites = ['Hand anatomy and biomechanics','Basic hand examination','Flexor tendon injuries','Extensor tendon injuries','Compression neuropathies'];
+  rheumatoidArthritisHandNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 98: Rheumatoid Arthritis', pages: 'pp. 1363–1376', verified: true, note: 'Directly inspected for synovial pathophysiology, diagnosis, laboratory and imaging assessment, wrist and DRUJ patterns, MCP and digital deformities, tendon complications, systemic disease, medical management, surgical indications, tendon procedures, joint reconstruction and perioperative planning.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 98: Rheumatoid Arthritis', pages: 'pp. 857–865', verified: true, note: 'Directly inspected for original assessment blueprint coverage of pathophysiology, diagnosis, deformity mechanics, PIP surgery, swan-neck deformity, rheumatoid thumb, medication planning, surgical indications, tendon procedures, MCP balancing and wrist salvage.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Hand Surgery — Osteoarthritis and Inflammatory Arthritis', pages: 'pp. 88–89', verified: true, note: 'Mapped BASIC knowledge and assessment of inflammatory arthritis patterns and deformities; INTERMEDIATE detailed rheumatoid hand/wrist management, small-joint replacement biomechanics, soft-tissue reconstruction, fusion, replacement and MDT prioritisation; ADVANCED surgical and non-surgical management of complex wrist, tendon and small-joint disease.' }
+  ];
+  rheumatoidArthritisHandNode.uemsCompetencies = [
+    'BASIC: demonstrate knowledge of inflammatory arthritis pathophysiology and patterns; recognise DRUJ subluxation, carpal translocation, MCP subluxation and ulnar drift, boutonnière, swan-neck and thumb deformities; assess the arthritic hand and demonstrate splinting, exercises and occupational-therapy principles',
+    'INTERMEDIATE: perform a detailed inflammatory-arthritis examination; understand small-joint replacement biomechanics and the roles of soft-tissue reconstruction, joint fusion, replacement, interposition and excision arthroplasty; plan and prioritise treatment within an MDT',
+    'ADVANCED: apply surgical and non-surgical management algorithms for complex rheumatoid wrist, tendon and small-joint disease, including imbalance disorders'
+  ];
+  rheumatoidArthritisHandNode.contentChecklist = {
+    ...emptyChecklist,
+    coreKnowledge: true,
+    anatomy: true,
+    assessmentAndClassification: true,
+    principlesAndOptions: true,
+    operativePrinciples: true,
+    complications: true,
+    outcomesAndFollowUp: true,
+    recall: true
+  };
 }

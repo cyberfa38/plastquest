@@ -782,3 +782,31 @@ if (craniosynostosisNode) {
   ];
   craniosynostosisNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Craniofacial clefts — Essentials Chapter 27 / UEMS 2024 tissue-deficiency module.
+const craniofacialCleftsNode = curriculumRegistry.find(n => n.domain === 'Head & Neck' && n.topic === 'Craniofacial clefts');
+if (craniofacialCleftsNode) {
+  craniofacialCleftsNode.sourceStatus = 'source-mapped';
+  craniofacialCleftsNode.objectives = [
+    'Describe facial embryology and the main theories of cleft pathogenesis',
+    'Use Tessier classification to locate and describe craniofacial clefts',
+    'Recognise key clinical patterns and associated anomalies',
+    'Assess airway, nutrition, vision, hearing, cranial and neurological risks',
+    'Plan staged multidisciplinary reconstruction while respecting growth',
+  ];
+  craniofacialCleftsNode.prerequisites = ['Head and neck embryology', 'Craniofacial anatomy', 'Craniosynostosis'];
+  craniofacialCleftsNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 27: Craniofacial Clefts', pages: 'pp. 346–356', verified: true, note: 'Chapter text inspected for facial embryology, pathogenesis theories, Tessier classification, individual cleft patterns, reconstruction goals and staged timing.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 27: Craniofacial Clefts', pages: 'pp. 252–255', verified: true, note: 'Questions and explanations inspected for facial embryology, Tessier clefts, Treacher Collins, Goldenhar, cleft 7, cleft 14 and cleft 30. PLASTQUEST items are original.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', section: 'Craniofacial Syndromes of Tissue Deficiency', pages: 'pp. 66–67', verified: true, note: 'Directly inspected for Tessier classification, developmental pathology, airway management, MDT assessment, growth-aware planning and secondary procedures.' },
+  ];
+  craniofacialCleftsNode.uemsCompetencies = [
+    'Recognise and understand the developmental pathology and natural history of craniofacial clefts',
+    'Demonstrate knowledge of Tessier classification',
+    'Manage compromised airway and protect vital structures',
+    'Plan staged treatment considering facial growth',
+    'Formulate secondary-procedure plans within a multidisciplinary team',
+  ];
+  craniofacialCleftsNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

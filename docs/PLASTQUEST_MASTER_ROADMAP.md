@@ -1304,7 +1304,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Directly inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 51, pp. 686–709.
 - [x] Directly inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 51, pp. 462–465.
 - [x] Directly inspected UEMS PRAS ETR Version 2/2024, Breast Surgery, pp. 30–31. Mapped breast aesthetic analysis, measurements, focused history, examination, psychological/psychosexual considerations and surgical planning; did not invent a UEMS-prescribed implant or pocket algorithm.
-- [x] Added `src/LearningEngine/breastAugmentationLesson.ts` with 18 structured teaching sections and 20 original five-option SBA questions.
+- [x] Added `src/LearningEngine/breastAugmentationLesson.ts` with 19 structured teaching sections and 20 original five-option SBA questions.
 - [x] Covered indications/contraindications, patient selection, examination and measurements, implant filler/surface/shape/profile, incision choices, pocket planes, dual plane I–III, IMF planning, operative principles, postoperative care, Baker grading, rupture imaging, malposition/double bubble, BIA-ALCL and revision.
 - [x] Integrated the lesson into Study Room routing, Medical Search topic discovery and searchable lesson indexing.
 - [x] Added source mapping, objectives, prerequisites and UEMS competency boundaries to the curriculum crosswalk.

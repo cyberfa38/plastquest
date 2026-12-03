@@ -1284,3 +1284,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Preserved source status as `inspected`; independent specialist approval remains outstanding.
 - [ ] Verify GitHub Actions for the editorial correction and confirm build/worker checks.
 - **Next new Study Room topic:** Congenital Breast Deformities — Chapter 50.
+
+
+## 2026-12-03 — Congenital Breast Deformities (Chapter 50)
+- [x] Directly inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 50, pp. 678–685.
+- [x] Directly inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 50, pp. 456–462.
+- [x] Directly inspected UEMS PRAS ETR Version 2/2024, Breast Surgery — Basic Sciences and Breast Assessment, p. 30. Mapped developmental abnormalities, accessory tissue, Poland syndrome, chest-wall/limb abnormalities and general assessment competencies without inventing a UEMS-specific operative algorithm.
+- [x] Added `src/LearningEngine/congenitalBreastDeformitiesLesson.ts` with 18 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Covered counselling, assessment, Poland syndrome, Kajava classification, polythelia, polymastia, athelia/amastia/amazia, Trier classification, hypomastia, tuberous breast/Meara grading, nipple inversion and synmastia.
+- [x] Integrated the lesson into Study Room routing, Medical Search topic discovery and searchable lesson indexing.
+- [x] Added source mapping, objectives, prerequisites and UEMS competency boundaries to the curriculum crosswalk.
+- [x] Preserved source provenance in metadata; learner-facing content contains no source-narration lead-ins.
+- [x] Source review status: inspected; independent specialist approval remains outstanding.
+- [ ] Verify GitHub Actions build, `npm run build` and `npm run worker:check` for all integration commits.
+- **Next Study Room topic:** Breast Augmentation — Chapter 51.

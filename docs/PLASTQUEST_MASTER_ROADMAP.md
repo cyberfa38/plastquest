@@ -1884,3 +1884,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] No dedicated matching Case Arena case was found; no unrelated case was attached.
 - [x] Verified current-HEAD GitHub Actions #1446: `npm install`, `npm run build` and `npm run worker:check` all passed.
 - **Next Study Room topic:** Hand transplantation (Janis Chapter 86) — audit existing lesson, pilot and case assets before implementation.
+
+
+## 2026-12-03 — Hand Transplantation (Janis Chapter 86 / UEMS-aligned)
+- [x] Audited the Hand & Upper Extremity curriculum, Study Room direct availability and routes, Medical Search, Source Crosswalk, Case Arena and existing transplant-related assets before authoring.
+- [x] Confirmed that no dedicated Hand Transplantation lesson, Study Room route or Medical Search entry existed. The existing Vascularized Composite Allografts and Transplant Immunology pilot is a separate Foundations resource; this lesson focuses on hand-transplant-specific candidate selection, donor matching, operative planning, immunosuppression in clinical context, graft monitoring, rehabilitation and outcomes rather than duplicating core HLA/MHC and rejection immunology teaching.
+- [x] Inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 86, pp. 1199–1208: disability by amputation level, indications and contraindications, medical and psychosocial clearance, immunologic compatibility, imaging, donor procurement, recipient preparation, level-specific operative sequence, tendon balance, vascular and nerve repair, immunosuppression, graft monitoring, rehabilitation, outcomes and complications.
+- [x] Inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 86, pp. 759–764: prosthetic levels, candidate selection, contraindications, donor matching, operative sequence, immunosuppression, tissue antigenicity, functional outcomes, Banff biopsy and acute rejection. All PLASTQUEST questions are original.
+- [x] Mapped UEMS PRAS ETR Version 2/2024, Hand Surgery, pp. 84–85, and Microsurgery, pp. 121–122. UEMS provides general competencies in assessment of traumatic loss, psychosocial suitability, microsurgery, hand therapy, complications and surgical planning; it does not list hand transplantation as a separate procedure.
+- [x] Added `src/LearningEngine/handTransplantationLesson.ts` with 20 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Integrated the standard LessonRenderer route, direct Study Room availability, Medical Search and Source Crosswalk.
+- [x] No dedicated Hand Transplantation Case Arena case was found; no unrelated case was attached.
+- [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
+- **Next Study Room topic:** Hand Rehabilitation (Janis Chapter 88) — audit the existing lesson, scaffold, routes, Medical Search, Source Crosswalk and Case Arena assets before implementation.

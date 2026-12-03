@@ -1854,5 +1854,19 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Integrated standard LessonRenderer routing, direct lesson availability, Medical Search and Source Crosswalk.
 - [x] Kept TMR distinct from Nerve Transfers and Brachial Plexus. Added a concise TMR–RPNI comparison without expanding RPNI beyond the TMR chapter.
 - [x] No TMR-specific Case Arena case was present; no unrelated case was attached.
-- [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
+- [x] Verified current-HEAD GitHub Actions #1435: `npm install`, `npm run build` and `npm run worker:check` all passed.
 - **Next Study Room topic:** Replantation — audit the existing lesson, pilot and case assets before implementation.
+
+
+## 2026-12-03 — Replantation (Janis Chapter 85 / UEMS-aligned)
+- [x] Audited the Study Room curriculum, direct lesson routes, existing lesson files, Medical Search, Source Crosswalk and Case Arena assets before implementation. No active Replantation lesson or pilot was found.
+- [x] Reviewed existing hand cases. The Hand Arterial Injury case is relevant background but is not a dedicated replantation case; no unrelated case was attached.
+- [x] Inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 85, pp. 1183–1198: indications and contraindications, flexor-zone context, Tamai and Chung fingertip classifications, Urbaniak ring-avulsion classification, paediatric replantation, transfer and preservation, ischemia, preoperative workup, operative sequence, vessel injury signs, microsurgical repair, postoperative monitoring, pharmacological adjuncts, vascular compromise, outcomes and secondary procedures.
+- [x] Inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 85, pp. 751–758. PLASTQUEST Knowledge Check questions are newly written and clinically reframed.
+- [x] Mapped UEMS PRAS ETR Version 2/2024: Hand Surgery, pp. 84–85, and Microsurgery — Microsurgical Repair of the Vessels, pp. 121–122. The mapping distinguishes intermediate knowledge of clean-cut single-digit replantation from advanced management and technical replantation of digits or upper-limb segments.
+- [x] Added `src/LearningEngine/replantationLesson.ts` with 23 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Integrated the standard LessonRenderer route, direct lesson availability, Medical Search and Source Crosswalk.
+- [x] Removed duplicate Replantation/Replantation and revascularisation and repeated Metacarpal and phalangeal fractures entries from the Source Crosswalk seed; the visible Study Room topic remains the single canonical **Replantation** entry.
+- [x] Kept the Case Arena unmodified because no dedicated replantation case exists.
+- [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
+- **Next Study Room topic:** Hand and finger amputations (Janis Chapter 84) — audit existing lesson, case and crosswalk assets before implementation.

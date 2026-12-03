@@ -2048,3 +2048,20 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - No new Case Arena case was created or linked. Dedicated OA Case Arena coverage remains a separate future audit item.
 - GitHub Actions validation is pending for the final current HEAD. Do not mark this lesson build-verified until `npm install`, `npm run build` and `npm run worker:check` pass on the latest commit.
 - **Next Hand & Upper Extremity topic:** Upper-extremity vascular disorders. Inspect the existing topic, source mapping, lesson status and case coverage before implementation; do not create a duplicate curriculum row.
+
+
+## 2026-12-03 — Upper-extremity Vascular Disorders Study Room lesson
+- Audited the existing Hand & Upper Extremity curriculum sequence. **Upper-extremity vascular disorders** was already present in the curriculum seed; no duplicate curriculum row was created.
+- Confirmed there was no dedicated Study Room lesson file, direct LessonRenderer route, direct interactive-lesson availability registration or structured Medical Search lesson entry.
+- Inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 100, pp. 1389–1414, including vascular history/examination, noninvasive testing, imaging, traumatic and iatrogenic arterial injury, paediatric supracondylar fractures, acute embolism, atherosclerotic disease, aneurysm, Raynaud phenomenon, Buerger disease, thoracic outlet syndrome, vascular anomalies and glomus tumour.
+- Inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 100, pp. 874–883, for clinical assessment and question/explanation themes. All PLASTQUEST Knowledge Check questions are newly written.
+- Mapped UEMS ETR Version 2/2024 to the Hand Surgery curriculum grouping that explicitly includes congenital hand, vascular disorders and tumours, and the Microsurgery vessel-repair competencies. The UEMS mapping is intentionally bounded: no separate vascular-disorders module or unsupported condition-specific competency is claimed.
+- Added `src/LearningEngine/upperExtremityVascularLesson.ts` with 18 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- Covered vascular anatomy and perfusion, history/examination, Allen testing and Doppler limitations, digital pressure assessment, duplex/CTA/MRA/catheter angiography, hard signs of arterial injury, primary repair and vein grafting, soft-tissue coverage, paediatric pulseless hand, iatrogenic injury and dialysis access steal, acute embolic ischaemia, atherosclerosis, aneurysm/pseudoaneurysm, hypothenar hammer syndrome, Raynaud disease/phenomenon, Buerger disease, neurogenic/venous/arterial TOS, vascular anomalies and glomus tumour.
+- Integrated the lesson into Study Room routing, interactive-lesson availability and Medical Search indexing. The existing curriculum topic and sequence remain unchanged.
+- Added the existing Upper-extremity vascular disorders curriculum node to Source Crosswalk with inspected clinical-source mapping and bounded UEMS coverage.
+- Case Arena audit identified an existing standalone `hand-arterial-injury` case file. No duplicate case was created. The broader vascular lesson does not currently add a Case Arena route or link because the existing file is not registered in the active Case Arena catalogue.
+- Learner-facing lesson text and Knowledge Check content use direct clinical language; source provenance remains in internal lesson metadata and Source Crosswalk only.
+- Lesson source status is **inspected** and all 20 questions are **content-inspected**. Independent specialist clinical approval remains outstanding. No XP/mastery eligibility is implied.
+- GitHub Actions validation is pending for the latest integration commit. Do not mark this lesson build-verified until `npm install`, `npm run build` and `npm run worker:check` pass on current HEAD.
+- **Next Hand & Upper Extremity topic:** audit the next curriculum item in sequence before implementation; do not assume a chapter or create a duplicate lesson.

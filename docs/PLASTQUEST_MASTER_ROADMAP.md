@@ -944,3 +944,12 @@ At the start of any new PLASTQUEST session:
 - Updated `docs/content-reviews/VASCULAR_ANOMALIES_MCQ_REVIEW.md` with a UEMS coverage audit mapped to ETR Version 2/2024, pp. 145–146.
 - Lesson source status remains inspected; question status remains content-inspected. Independent specialist clinical approval remains pending. No XP/mastery unlock. Teaching plus Knowledge Check only.
 - Chapter 23 — Congenital Melanocytic Nevi is the next Essentials chapter. Its existing Study Room lesson must be audited for completeness before moving to Chapter 24.
+
+
+## 2026-12-03 — Study Room Chapter 23 Congenital Melanocytic Nevi UEMS alignment
+- Continued the Essentials sequence after Chapter 22 Vascular Anomalies. Chapter 23 Congenital Melanocytic Nevi already existed as a 20-question Study Room lesson with item-by-item QA; no duplicate lesson was created.
+- Added explicit lesson-level UEMS competencies for projected adult size classification, melanoma risk and biopsy, neurocutaneous melanosis and MRI, surveillance, treatment decisions, reconstruction and counselling.
+- Updated `docs/content-reviews/CONGENITAL_MELANOCYTIC_NEVI_MCQ_REVIEW.md` with a UEMS coverage audit mapped to ETR Version 2/2024, pp. 127 and 130–131.
+- The separately drafted Giant Hairy Nevus Case 21 remains Case Arena material and does not replace or reorder this Essentials Chapter 23 Study Room topic.
+- Lesson source status remains inspected; questions remain content-inspected. Independent specialist clinical approval remains pending. No XP/mastery unlock.
+- Chapter 24 — Head and Neck Embryology is next in the Essentials sequence; an existing lesson and 15-question review are present and should be audited, not duplicated.

@@ -124,7 +124,7 @@ export const handInfectionsLesson: PlasticSurgeryLesson = {
  {
  id: 'septic-arthritis', title: 'Septic arthritis of the hand', kind: 'clinical-application', estimatedMinutes: 4,
  content: 'Septic arthritis may follow penetrating trauma or spread from adjacent infection. Septic arthritis may present with fusiform joint swelling, erythema and pain on active or passive movement. Joint aspiration is required for definitive diagnosis; request cell count, crystal analysis, Gram stain and cultures. A synovial white-cell count above 50,000 cells/µL supports the diagnosis of septic arthritis, but this should be interpreted with the full clinical picture. Treatment is irrigation and debridement with antimicrobial therapy.',
- bullets: ['Do not overlook a joint beneath a bite wound or adjacent abscess.', 'Approach depends on the involved joint; preserve extensor mechanism structures where possible.', 'UEMS separately includes knowledge of septic arthritis pathophysiology within the hand arthritis section (p. 88).'],
+ bullets: ['Do not overlook a joint beneath a bite wound or adjacent abscess.', 'Approach depends on the involved joint; preserve extensor mechanism structures where possible.', 'Septic arthritis must be considered when infection involves or lies close to a joint; aspiration is required when the diagnosis is suspected.'],
  checkpoint: { question: 'What is the definitive diagnostic investigation for suspected septic arthritis?', expectedAnswer: 'Joint aspiration with synovial fluid cell count, crystal analysis, Gram stain and cultures.', explanation: 'Clinical findings raise suspicion; aspiration provides diagnostic fluid analysis.' }
  },
  {

@@ -870,6 +870,35 @@ if (cleftLipNode) {
 }
 
 
+
+// Pierre Robin sequence — Cleft palate / craniofacial airway and mandibular management.
+const pierreRobinNode = curriculumRegistry.find(n => n.domain === 'Head & Neck' && n.topic === 'Pierre Robin sequence');
+if (pierreRobinNode) {
+  pierreRobinNode.sourceStatus = 'source-mapped';
+  pierreRobinNode.objectives = [
+    'Explain the sequence linking mandibular hypoplasia, glossoptosis and upper-airway obstruction',
+    'Prioritise airway stabilisation and assess feeding, aspiration and growth',
+    'Identify associated syndromes and additional causes of airway obstruction',
+    'Select investigations to quantify severity and localise obstruction',
+    'Compare positioning, nasopharyngeal airway, tongue–lip adhesion, mandibular distraction and tracheostomy',
+    'Recognise complications and plan multidisciplinary longitudinal follow-up',
+  ];
+  pierreRobinNode.prerequisites = ['Head and neck embryology', 'Cleft palate', 'Craniofacial anatomy'];
+  pierreRobinNode.sources = [
+    { sourceId: 'essentials-qa-2023', title: 'Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 30 — Pierre Robin sequence', pages: 'p. 278', verified: true, note: 'Inspected for defining features, acute airway risk, positional care, nasopharyngeal airway and syndromic associations.' },
+    { sourceId: 'oral-board-case-review', title: 'Plastic Surgery Case Review: Oral Board Study Guide (2014)', chapter: 'Case 18: Pierre Robin Sequence', pages: 'pp. 72–74', verified: true, note: 'Inspected for airway work-up, polysomnography, endoscopy, feeding, positioning, nasopharyngeal airway, tongue–lip adhesion, mandibular distraction and complications.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', section: 'Cleft Lip / Palate and Craniofacial Surgery', pages: 'pp. 52–67', verified: true, note: 'Mapped to congenital craniofacial assessment, airway/feeding function, multidisciplinary care and distraction principles.' },
+  ];
+  pierreRobinNode.uemsCompetencies = [
+    'Assess congenital craniofacial deformity and associated functional impairment',
+    'Recognise and manage airway and feeding problems in infants with craniofacial anomalies',
+    'Plan mandibular distraction osteogenesis with multidisciplinary teams',
+    'Recognise syndromic associations and arrange genetic assessment',
+    'Manage perioperative complications and long-term growth-related follow-up',
+  ];
+  pierreRobinNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}
+
 // Cleft palate — Essentials Chapter 30 / UEMS 2024 primary repair and secondary speech surgery.
 const cleftPalateNode = curriculumRegistry.find(n => n.domain === 'Head & Neck' && n.topic === 'Cleft palate');
 if (cleftPalateNode) {

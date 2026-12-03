@@ -233,6 +233,33 @@ if (peripheralNerveNode) {
  peripheralNerveNode.contentChecklist = { ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true, operativePrinciples:true, complications:true, outcomesAndFollowUp:true, case:true, recall:true, oralPresentation:true, examinerDefence:true, spacedReview:true };
 }
 
+// Brachial plexus — Janis Chapter 93, Q&A Chapter 93 and UEMS nerve-related competencies.
+const brachialPlexusNode = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Brachial plexus');
+if (brachialPlexusNode) {
+ brachialPlexusNode.sourceStatus = 'reviewed';
+ brachialPlexusNode.objectives = [
+  'Map roots, trunks, divisions, cords and terminal branches and identify clinically important proximal branches',
+  'Localise adult traumatic plexus injuries from motor, sensory and associated root-level findings',
+  'Distinguish preganglionic root avulsion from postganglionic rupture using SNAPs, examination and imaging',
+  'Select and interpret electrodiagnostic tests and imaging with appropriate timing',
+  'Classify obstetric brachial plexus palsy and assess recovery with age-appropriate clinical scales',
+  'Choose observation, exploration, neurolysis, grafting or neurotisation according to lesion pattern and timing',
+  'Plan functional priorities and secondary shoulder, tendon, muscle and joint reconstruction',
+ ];
+ brachialPlexusNode.prerequisites = ['Hand anatomy and biomechanics','Basic hand examination','Peripheral nerve injuries','Peripheral nerve reconstruction','Nerve transfers'];
+ brachialPlexusNode.sources = [
+  {sourceId:'essentials',title:'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)',chapter:'Chapter 93: Brachial Plexus',pages:'pp. 1287–1302',verified:true,note:'Inspected plexus anatomy, root and trunk patterns, preganglionic versus postganglionic injury, clinical examination, MRC grading, electrodiagnostics, imaging, obstetric palsy, Narakas classification, timing, reconstruction, functional priorities, secondary shoulder deformity and outcomes.'},
+  {sourceId:'external-review',title:'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)',chapter:'Chapter 93: Brachial Plexus',pages:'pp. 812–822',verified:true,note:'Inspected clinical questions and explanations on anatomy, proximal branches, root avulsion, examination, obstetric palsy, shoulder management, adult injury mechanisms, investigations, reconstruction and functional priorities. PLASTQUEST questions are newly written.'},
+  {sourceId:'uems-2024',title:'UEMS European Training Requirements for PRAS, Version 2/2024',chapter:'Nerve and Nerve-related Disorders; Microsurgical Repair of the Nerves',pages:'pp. 91–92, 122–123',verified:true,note:'Mapped BASIC topographic anatomy and clinical assessment including brachial plexus; INTERMEDIATE injury mechanisms, patterns and treatment options; ADVANCED assessment of adult and obstetric plexus injury, acute and interval treatment, plexus exploration, nerve grafting and neurotisation.'},
+ ];
+ brachialPlexusNode.uemsCompetencies = [
+  'BASIC: demonstrate topographic anatomy of the peripheral nerves including the brachial plexus; clinically assess nerve-related disorders including brachial plexus; select specialist imaging such as electrophysiological investigation and ultrasound',
+  'INTERMEDIATE: understand mechanisms and patterns of brachial plexus injury and treatment options; apply clinical assessment and management algorithms',
+  'ADVANCED: clinically assess adult and obstetric brachial plexus injury including acute and interval treatment; manage brachial plexus exploration, nerve grafting and neurotisation',
+ ];
+ brachialPlexusNode.contentChecklist = { ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true, operativePrinciples:true, complications:true, outcomesAndFollowUp:true, case:true, recall:true, oralPresentation:true, examinerDefence:true, spacedReview:true };
+}
+
 // Nerve transfers — Janis Chapter 83 and UEMS advanced nerve reconstruction competencies.
 const nerveTransfersNode = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Nerve transfers');
 if (nerveTransfersNode) {

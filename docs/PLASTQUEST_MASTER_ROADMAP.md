@@ -1147,3 +1147,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Kept source review status at `inspected`; independent specialist approval remains outstanding.
 - [ ] Verify npm install, npm run build, npm run worker:check and lesson-search index validation in GitHub Actions.
 - **Next Study Room topic:** Pharyngeal and Oesophageal Reconstruction.
+
+
+## 2026-12-03 — Pharyngeal and Oesophageal Reconstruction Study Room lesson
+- [x] Inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 46: Pharyngeal and Esophageal Reconstruction, pp. 615–630.
+- [x] Inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 46: Pharyngeal and Esophageal Reconstruction, pp. 416–426.
+- [x] Inspected UEMS PRAS ETR Version 2/2024, Head and Neck Surgery — techniques and reconstruction of specific head and neck sites (pp. 96–109; specific-site competencies pp. 103–107) and Microsurgery (pp. 121–124).
+- [x] Added `src/LearningEngine/pharyngealOesophagealReconstructionLesson.ts` with 15 structured teaching sections and 15 original five-option SBA Knowledge Check questions. No separate Oral Challenge section.
+- [x] Covered anatomy and vascular supply, clinical assessment, investigations and MDT planning, Disa classification, primary closure and patch repair, partial and circumferential defects, tubed radial forearm and ALT flaps, free jejunum, gastric pull-up, colon transposition, recipient vessels, complications, rehabilitation and a defect-based algorithm.
+- [x] Integrated the lesson into Study Room routing, structured Medical Search indexing and the Head & Neck source crosswalk.
+- [x] Kept source review status at `inspected`; independent specialist approval remains outstanding. XP/mastery eligibility must not be implied.
+- [ ] Verify npm install, npm run build, npm run worker:check and lesson-search index validation in GitHub Actions.
+- **Next Study Room topic:** Facial Reanimation.

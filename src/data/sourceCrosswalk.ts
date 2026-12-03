@@ -57,7 +57,7 @@ const topicSeed: { domain: string; part: string; topics: string[] }[] = [
  {domain:'Head & Neck',part:'Part III — Head & Neck',topics:['Head and neck embryology','Surgical treatment of migraine headaches','Craniosynostosis','Craniofacial clefts','Distraction osteogenesis','Cleft lip','Cleft palate','Pierre Robin sequence','Microtia','Prominent ear','Facial trauma','Facial soft-tissue trauma','Facial fractures','Mandibular fractures','Basic oral surgery','Nasal reconstruction','Eyelid reconstruction','Ear reconstruction','Lip reconstruction','Mandibular reconstruction','Pharyngeal and oesophageal reconstruction','Facial reanimation','Nasal trauma','Principles of head and neck cancer: staging and management','Scalp and calvarial reconstruction','Cheek reconstruction','Face transplantation']},
  {domain:'Breast',part:'Part IV — Breast',topics:['Breast anatomy and embryology','Congenital breast deformities','Augmentation','Mastopexy','Augmentation-mastopexy','Breast reduction','Gynecomastia','Breast cancer','Autologous reconstruction','Implant reconstruction','Secondary reconstruction','Nipple-areola reconstruction','Breast assessment','Oncoplastic techniques']},
  {domain:'Trunk & Lower Extremity',part:'Part V — Trunk & Lower Extremity',topics:['Chest wall reconstruction','Abdominal wall reconstruction','Posterior trunk reconstruction','Perineal reconstruction','Genitourinary reconstruction','Pressure sores','Lower extremity reconstruction','Foot ulcers','Lymphedema']},
- {domain:'Hand Surgery',part:'Part VI — Hand, Wrist & Upper Extremity',topics:['Hand anatomy and biomechanics','Basic hand examination','Congenital hand anomalies','Carpal fractures','Carpal instability and dislocations','Distal radius fractures','Metacarpal and phalangeal fractures','Fingertip and nail-bed injuries','Flexor tendon injuries','Extensor tendon injuries','Peripheral nerve injuries','Peripheral nerve reconstruction','Brachial plexus','Targeted muscle reinnervation','Replantation','Dupuytren disease','Compression neuropathies','Tendon transfers','Hand infections','Upper-extremity vascular disorders']},
+ {domain:'Hand Surgery',part:'Part VI — Hand, Wrist & Upper Extremity',topics:['Hand anatomy and biomechanics','Basic hand examination','Congenital hand anomalies','Carpal fractures','Carpal instability and dislocations','Distal radius fractures','Metacarpal and phalangeal fractures','Fingertip and nail-bed injuries','Flexor tendon injuries','Extensor tendon injuries','Peripheral nerve injuries','Peripheral nerve reconstruction','Brachial plexus','Targeted muscle reinnervation','Replantation','Hand and finger amputations','Dupuytren disease','Compression neuropathies','Tendon transfers','Hand infections','Upper-extremity vascular disorders']},
  {domain:'Aesthetic',part:'Part VII — Aesthetic Surgery',topics:['Facial anatomy','Aesthetic facial anatomy','Facial analysis','Skin care','Neurotoxins','Soft-tissue fillers','Rhinoplasty','Rhinoplasty principles','Blepharoplasty','Brow and forehead','Facelift and neck lift','Fat grafting','Otoplasty','Body contouring','Aesthetic complications']},
  {domain:'Trauma',part:'Cross-cutting — Trauma & Emergency',topics:['Initial assessment and resuscitation','ABCDE primary survey','Soft-tissue trauma','Soft-tissue injuries','Open fractures and orthoplastic care','Mangled extremity and salvage decisions','Vascular injury','Facial soft-tissue trauma','Hand trauma','Compartment syndrome','Crush and degloving','Tendon and nerve injuries','Tetanus and rabies considerations','Burn assessment and TBSA','Fluid resuscitation','Inhalation injury','Escharotomy','Burn wound excision and grafting']},
 ];
@@ -315,6 +315,36 @@ if (replantationNode) {
   'CROSS-CUTTING: make structured surgical plans, recognise complications and coordinate postoperative rehabilitation',
  ];
  replantationNode.contentChecklist = { ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true, operativePrinciples:true, complications:true, outcomesAndFollowUp:true, recall:true, oralPresentation:true, examinerDefence:true, spacedReview:true };
+}
+
+ 
+// Hand and finger amputations — Janis Chapter 84 and UEMS Hand Surgery competencies.
+const handFingerAmputationsNode = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Hand and finger amputations');
+if (handFingerAmputationsNode) {
+ handFingerAmputationsNode.sourceStatus = 'reviewed';
+ handFingerAmputationsNode.objectives = [
+  'Choose between salvage, replantation and amputation using injury-specific, patient-specific and functional factors',
+  'Perform structured assessment of traumatic and elective hand amputation patients',
+  'Describe general principles of digital amputation including bone contouring, tendon management, nerve handling and flap design',
+  'Select digital amputation levels and recognise when MCP disarticulation or ray resection is preferable',
+  'Explain ray amputation technique, central-ray gap closure and functional trade-offs',
+  'Recognise neuroma, cold intolerance, lumbrical-plus deformity, quadriga and stump-related complications',
+  'Plan wrist and forearm levels with attention to joint preservation, prosthetic fitting and future TMR or transplantation',
+ ];
+ handFingerAmputationsNode.prerequisites = ['Hand anatomy and biomechanics','Basic hand examination','Fingertip and nail-bed injuries','Replantation','Targeted muscle reinnervation'];
+ handFingerAmputationsNode.sources = [
+  {sourceId:'essentials-2022-ch84',title:'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)',chapter:'Chapter 84: Hand and Finger Amputations',pages:'pp. 1175–1182',verified:true,note:'Inspected initial assessment, goals, injury/patient/disease-specific indications, general digital amputation technique, fish-mouth flaps, nail-matrix ablation, digital levels, FDP management, quadriga, lumbrical plus, thumb and multiple-digit loss, spare-parts surgery, ray amputation technique, central-ray gap closure, outcomes, wrist disarticulation, forearm levels and future TMR planning.'},
+  {sourceId:'essentials-qa-2023-ch84',title:'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)',chapter:'Chapter 84: Hand and Finger Amputations',pages:'pp. 745–749',verified:true,note:'Inspected question themes and explanations for digital terminalisation, fish-mouth flap design, neuroma, ray amputation benefits and level, metacarpal transposition, wrist/forearm amputation, lumbrical-plus deformity and quadriga. PLASTQUEST questions are original.'},
+  {sourceId:'uems-2024-hand',title:'UEMS European Training Requirements for PRAS, Version 2/2024',chapter:'Hand Surgery — All Aspects of Skin and Soft Tissue Disorders / Microsurgery / Dupuytren’s Disease',pages:'pp. 84–85',verified:true,note:'Mapped upper-limb amputation levels as INTERMEDIATE knowledge, assessment and non-operative management of the acute surgical patient, targeted hand history and examination, management algorithms, diagnostic synthesis, judgement and surgical planning.'},
+  {sourceId:'uems-2024-microsurgery',title:'UEMS European Training Requirements for PRAS, Version 2/2024',chapter:'Microsurgery — Microsurgical Repair of the Vessels',pages:'pp. 121–122',verified:true,note:'Mapped BASIC knowledge of amputated-part transfer and hand examination, INTERMEDIATE knowledge of amputation types and ability to manage minor amputations, and related principles of microvascular surgery and replantation.'},
+ ];
+ handFingerAmputationsNode.uemsCompetencies = [
+  'BASIC: perform a targeted hand history and examination, assess the acute surgical patient and understand transfer of an amputated part',
+  'INTERMEDIATE: understand upper-limb amputation levels, indications and operative principles; manage minor amputations and postoperative hand therapy',
+  'ADVANCED: synthesise mutilating hand injuries, exercise judgement in salvage-versus-amputation decisions and plan functional levels and reconstruction',
+  'CROSS-CUTTING: coordinate rehabilitation and prosthetic planning; preserve suitable nerves and viable muscle when future TMR may be considered',
+ ];
+ handFingerAmputationsNode.contentChecklist = { ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true, operativePrinciples:true, complications:true, outcomesAndFollowUp:true, recall:true, oralPresentation:true, examinerDefence:true, spacedReview:true };
 }
 
 // Nerve transfers — Janis Chapter 83 and UEMS advanced nerve reconstruction competencies.

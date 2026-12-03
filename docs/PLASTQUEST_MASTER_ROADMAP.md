@@ -810,3 +810,16 @@ At the start of any new PLASTQUEST session:
 - Source status remains inspected and questions content-inspected; AI-assisted QA is not independent specialist approval. No XP/mastery unlock.
 - Teaching plus Knowledge Check only. No separate oral challenge, learner-level selector/filter, or facial fracture content.
 - GitHub Actions validation pending.
+
+
+## 2026-12-03 — Velopharyngeal Dysfunction Study Room pilot
+- Added Essentials Chapter 31 after Cleft Palate, following the verified Part III — Head & Neck congenital chapter sequence.
+- Inspected *Essentials of Plastic Surgery*, 3rd ed., Chapter 31 (pp. 389–399), *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed., Chapter 31 (questions beginning p. 281), and UEMS ETR Version 2/2024, Secondary Speech Surgery (pp. 56–57).
+- Added 13 teaching sections covering definition, terminology, dynamic anatomy and closure patterns, causes, speech characteristics, perceptual assessment, investigations, prosthetic care, surgical decision-making, pharyngeal flap, sphincter pharyngoplasty, palatal re-repair and complications.
+- Added 15 original single-best-answer Knowledge Check questions with five options, explanations, provenance and weak-point tags.
+- Registered the exact curriculum label `Velopharyngeal dysfunction` in the Study Room pilot catalog and mapped Essentials, Q&A Companion and UEMS competencies in the source crosswalk.
+- Added item-by-item QA at `docs/content-reviews/VELOPHARYNGEAL_DYSFUNCTION_MCQ_REVIEW.md`.
+- Treatment selection is based on mechanism, closure pattern, gap, palate mobility, hearing and airway risk. Speech therapy is not represented as a correction for a structural gap; pharyngeal procedures are not selected from hypernasality alone.
+- Source status remains inspected and questions content-inspected; AI-assisted QA is not independent specialist approval. No XP/mastery unlock.
+- Teaching plus Knowledge Check only. No separate Oral Challenge, learner-level selector/filter, or facial fracture content.
+- GitHub Actions validation pending.

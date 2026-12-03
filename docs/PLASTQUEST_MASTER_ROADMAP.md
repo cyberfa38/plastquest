@@ -2097,3 +2097,18 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Lesson source status is **inspected** and all 20 questions are **content-inspected**. Independent specialist clinical approval remains outstanding; the lesson is not marked as clinically approved or XP/mastery eligible.
 - GitHub Actions validation is required on the latest integration commit. Do not mark build-verified until `npm install`, `npm run build` and `npm run worker:check` pass.
 - **Next Aesthetic Surgery topic:** Skin care. Audit existing lesson, route, search and source coverage before implementation; do not create duplicate curriculum entries.
+
+
+## 2026-12-03 — Skin Care Study Room lesson
+- Followed the user's Aesthetic Surgery curriculum order exactly: Aesthetic facial anatomy → Facial analysis → **Skin care** → Neurotoxins → Soft-tissue fillers → Chemical peels → Rhinoplasty and subsequent displayed topics. No topic was inserted or reordered.
+- Audited the repository: no dedicated Skin Care Study Room lesson file, Study Room renderer route or Medical Search lesson registration existed before this addition. The existing Aesthetic curriculum row was retained; no duplicate row was created.
+- Inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 103, pp. 1447–1455, including intrinsic/extrinsic ageing, healthy skin, KMC, medical skin care, sunscreen, tretinoin, hydroquinone, hydroxy acids, antioxidants, patient assessment and therapeutic versus maintenance regimens.
+- Inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 103, pp. 906–912, including the clinical assessment questions and explanations for KMC, pretreatment duration, moisturiser overuse, sunscreen/SPF, tretinoin, hydroquinone, hydroxy acids, Fitzpatrick limitations and therapeutic/maintenance care. All PLASTQUEST questions are newly written.
+- Mapped UEMS ETR Version 2/2024, Aesthetic Surgery, pp. 19–21 only to the stated outcomes on sun exposure and skin texture/elasticity/ageing, laser/light effects on dermis, partial-thickness facial skin healing and chemical peeling agents. Detailed topical regimens are not represented as separately named UEMS competencies.
+- Added `src/LearningEngine/skinCareLesson.ts` with 17 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- Integrated the lesson into Study Room routing, direct interactive lesson availability and Medical Search. Existing topic order is preserved.
+- Added internal Source Crosswalk mapping for the existing Skin care curriculum node. No new curriculum row or duplicate Case Arena case was created.
+- Learner-facing content and questions use direct clinical language without book, chapter, author or curriculum-source narration.
+- Lesson source status is **inspected** and all 20 questions are **content-inspected**. Independent specialist clinical approval remains outstanding; do not imply approval or XP/mastery eligibility.
+- GitHub Actions validation is required on the latest integration commit. Do not mark build-verified until `npm install`, `npm run build` and `npm run worker:check` pass.
+- **Next Aesthetic Surgery topic, following the user's displayed order:** Neurotoxins.

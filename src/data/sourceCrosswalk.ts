@@ -2308,3 +2308,33 @@ if (congenitalHandAnomaliesNode) {
   ];
   congenitalHandAnomaliesNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Carpal fractures — Janis Chapter 73, Q&A Companion Chapter 73 and UEMS 2024 Hand Surgery.
+const carpalFracturesNode = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Carpal fractures');
+if (carpalFracturesNode) {
+  carpalFracturesNode.sourceStatus = 'source-mapped';
+  carpalFracturesNode.objectives = [
+    'Describe scaphoid anatomy, vascularity and the mechanism of common fracture patterns',
+    'Assess suspected carpal fracture and select targeted radiographs, CT, MRI or bone scan',
+    'Choose treatment for nondisplaced, displaced and proximal pole scaphoid fractures',
+    'Recognise scaphoid nonunion, humpback deformity, DISI and SNAC wrist',
+    'Plan bone grafting and fixation for scaphoid nonunion according to location and vascularity',
+    'Classify triquetral fractures and assess associated ligament injury',
+    'Diagnose and manage hook and body fractures of the hamate, including neurovascular and CMC associations',
+    'Recognise fractures of the pisiform, trapezium, capitate, lunate and trapezoid',
+    'Manage carpal fracture complications, malunion and nonunion',
+  ];
+  carpalFracturesNode.prerequisites = ['Hand anatomy and biomechanics', 'Basic hand examination', 'Fractures and dislocations'];
+  carpalFracturesNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 73: Carpal Bone Fractures', pages: 'pp. 1014–1024', verified: true, note: 'Directly inspected for scaphoid anatomy and vascularity, evaluation and imaging, acute treatment, nonunion reconstruction, and fractures of the triquetrum, hamate, trapezium, capitate, lunate and trapezoid.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 73: Carpal Bone Fractures', pages: 'pp. 651–655', verified: true, note: 'Directly inspected the ten chapter questions and answer explanations covering scaphoid anatomy, diagnosis, treatment, nonunion, other carpal fractures, Kienbock disease, anvil mechanism, delayed hook of hamate presentation and wrist imaging. PLASTQUEST questions are newly written.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Hand Surgery — fractures, wrist assessment and carpal procedures', pages: 'pp. 86–87', verified: true, note: 'Mapped to BASIC clinical assessment of hand/wrist fractures and unstable wrist; INTERMEDIATE detailed management of carpal fractures and standard scaphoid fracture techniques; ADVANCED complex scaphoid fracture management, carpal ligament injury, carpal malunion/nonunion, acute and nonunion scaphoid fixation and vascularised bone grafting.' },
+  ];
+  carpalFracturesNode.uemsCompetencies = [
+    'BASIC KNOWLEDGE / CLINICAL SKILLS: assess fractures, dislocations and ligamentous injuries of the hand and wrist; assess the unstable wrist; manage common hand and wrist fractures and apply plaster splints',
+    'INTERMEDIATE KNOWLEDGE / CLINICAL SKILLS: detailed management of hand and wrist fractures including the carpus; manage complex hand/wrist fractures and distal radius and scaphoid fractures by standard techniques',
+    'ADVANCED KNOWLEDGE / CLINICAL SKILLS: assess and manage complex scaphoid fractures; manage carpal ligament injuries; manage carpal fracture malunion and nonunion; perform acute and nonunion scaphoid fixation and vascularised bone grafting for scaphoid nonunion',
+  ];
+  carpalFracturesNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

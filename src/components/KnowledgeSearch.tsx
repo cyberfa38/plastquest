@@ -23,6 +23,7 @@ const topics:Topic[]=[
   {world:"Head & Neck",title:"Lip reconstruction",description:"Reconstruction of lip defects."},
   {world:"Breast",title:"Breast anatomy and embryology",description:"Breast anatomy, development and clinical relevance."},
   {world:"Breast",title:"Congenital breast deformities",description:"Assessment and reconstruction of congenital breast, nipple and chest-wall abnormalities."},
+  {world:"Breast",title:"Breast augmentation",description:"Patient selection, implant choice, incision and pocket planning, complications and revision."},
   {world:"Breast",title:"Breast reduction",description:"Reduction mammoplasty planning and techniques."},
   {world:"Breast",title:"Gynecomastia",description:"Evaluation and treatment of gynecomastia."},
   {world:"Breast",title:"Autologous reconstruction",description:"Autologous breast reconstruction options."},

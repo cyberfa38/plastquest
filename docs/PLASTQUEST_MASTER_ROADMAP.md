@@ -2142,3 +2142,18 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Source status is **inspected** and all 20 questions are **content-inspected**. Independent specialist clinical approval remains outstanding; do not imply approval or XP/mastery eligibility.
 - GitHub Actions validation is required on the latest integration commit. Do not mark build-verified until `npm install`, `npm run build` and `npm run worker:check` pass.
 - **Next Aesthetic Surgery topic, following the user's displayed order:** Chemical peels.
+
+
+## 2026-12-04 — Chemical peels Study Room lesson
+- Continued in the exact Aesthetic Surgery order shown by the user: Aesthetic facial anatomy → Facial analysis → Skin care → Neurotoxins → Soft-tissue fillers → **Chemical peels**. No topic was inserted or reordered.
+- Audited the repository before authoring: no dedicated Chemical peels lesson file or Study Room renderer route existed. The existing Aesthetic curriculum node was retained; no duplicate curriculum row or Case Arena case was added.
+- Inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 106, pp. 1476–1485, including indications, contraindications, skin type assessment, preconditioning, analgesia, safety, depth of injury, frosting, AHA, Jessner solution, TCA, phenol/croton oil, regional planning, postprocedure care and late sequelae.
+- Inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 106, pp. 931–938, including Baker peel, phenol systemic risks, contraindications, Fitzpatrick classification, preconditioning, analgesia, depth factors, TCA endpoints and limitations, Jessner solution, AHA and croton oil. All PLASTQUEST questions are newly written.
+- Mapped UEMS ETR Version 2/2024, Aesthetic Surgery syllabus p. 19, to BASIC knowledge of the formulation and application of chemical peeling agents.
+- Added `src/LearningEngine/chemicalPeelsLesson.ts` with 21 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- Integrated the lesson into Study Room routing, direct interactive lesson availability and Medical Search. The user's curriculum order is unchanged.
+- Added internal Source Crosswalk mapping for the existing Chemical peels curriculum node. No duplicate row or Case Arena case was created.
+- Learner-facing lesson content and questions contain no book, chapter, author or curriculum-source narration. Internal provenance remains in Source Crosswalk only.
+- Source status is **inspected** and all 20 questions are **content-inspected**. Independent specialist clinical approval remains outstanding; do not imply approval or XP/mastery eligibility.
+- GitHub Actions validation is required on the latest integration commit. Do not mark build-verified until `npm install`, `npm run build` and `npm run worker:check` pass.
+- **Next Aesthetic Surgery topic, following the user's displayed order:** Rhinoplasty.

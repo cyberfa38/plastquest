@@ -74,7 +74,7 @@ export const tendonTransfersLesson: PlasticSurgeryLesson = {
  id: 'indications', title: 'Indications', kind: 'key-points', estimatedMinutes: 3,
  content: 'Nerve injury is the most common indication. Transfer may be considered when nerve repair or grafting is impossible, has failed, or when reinnervation is expected to take so long that motor endplate fibrosis may occur. Tendon injury is an indication when repair or grafting is not possible because of scarring or adhesions, or has failed. Other indications include combined nerve and tendon injury, an unrepairable muscle-belly injury, selected spastic imbalance and controlled medical disease with tendon rupture or paralysis.',
  bullets: ['Nerve injury: irreparable, failed reconstruction, delayed presentation or prolonged reinnervation distance.', 'Tendon injury: irreparable or failed repair/graft with an unsuitable tendon bed.', 'Spasticity: selected stable imbalance; results are less predictable in cerebral palsy.', 'Medical disease: examples include controlled leprosy, stable post-polio weakness and rheumatoid tendon rupture after the cause is addressed.'],
- checkpoint: { question: 'What is the most common indication for tendon transfer?', expectedAnswer: 'Nerve injury.', explanation: 'nerve injury as the most common indication.' }
+ checkpoint: { question: 'What is the most common indication for tendon transfer?', expectedAnswer: 'Nerve injury.', explanation: 'Nerve injury is the most common indication.' }
  },
  {
  id: 'contraindications', title: 'Contraindications and reasons to defer', kind: 'pitfall', estimatedMinutes: 3,
@@ -120,7 +120,7 @@ export const tendonTransfersLesson: PlasticSurgeryLesson = {
  ['Tenodesis / arthrodesis', 'Provide a stable functional position when motor reconstruction is unsuitable']
  ]
  },
- checkpoint: { question: 'What is a key advantage of primary tendon repair over tendon transfer when feasible?', expectedAnswer: 'The original muscle and tendon action is restored, so no new motor retraining is required.', explanation: 'the original muscles already have the correct power, amplitude and direction of pull.' }
+ checkpoint: { question: 'What is a key advantage of primary tendon repair over tendon transfer when feasible?', expectedAnswer: 'The original muscle and tendon action is restored, so no new motor retraining is required.', explanation: 'The original muscles already have the correct power, amplitude and direction of pull.' }
  },
  {
  id: 'median-opposition', title: 'Median nerve palsy: thumb opposition', kind: 'clinical-application', estimatedMinutes: 4,
@@ -166,7 +166,7 @@ export const tendonTransfersLesson: PlasticSurgeryLesson = {
  },
  {
  id: 'radial-combinations', title: 'Radial nerve palsy: transfer combinations', kind: 'comparison', estimatedMinutes: 3,
- content: 'several combinations. Brand uses FCR to EDC, PT to ECRB and PL to EPL. The FCU-transfer set substitutes FCU to EDC. Boyes uses middle FDS to EDC, ring FDS to EIP and EPL, and FCR to APL and EPB. Merle d’Aubigné uses FCU to EPL and EDC, PT to ECRB, and PL to APL and EPB. The best combination depends on available donors and acceptable donor-site loss.',
+ content: 'Several combinations are used. Brand uses FCR to EDC, PT to ECRB and PL to EPL. The FCU-transfer set substitutes FCU to EDC. Boyes uses middle FDS to EDC, ring FDS to EIP and EPL, and FCR to APL and EPB. Merle d’Aubigné uses FCU to EPL and EDC, PT to ECRB, and PL to APL and EPB. The best combination depends on available donors and acceptable donor-site loss.',
  table: {
  headers: ['Set', 'Transfers'],
  rows: [
@@ -204,11 +204,11 @@ export const tendonTransfersLesson: PlasticSurgeryLesson = {
  id: 'complications', title: 'Complications and their management', kind: 'complications', estimatedMinutes: 3,
  content: 'Adhesions are associated with passage through an inflamed tissue bed; management includes hand therapy and tenolysis after inflammation resolves. Transfer rupture is associated with excessive tension or inadequate immobilisation and requires prompt operative repair. Weakness may result from poor donor power, donor injury or atrophy, inadequate tension or a short moment arm. Revision may require resetting tension or moving the insertion farther from the joint axis.',
  bullets: ['Adhesions: therapy; consider tenolysis when inflammation has resolved.', 'Rupture: assess tension and immobilisation; repair promptly.', 'Weakness: reassess donor power, tension and moment arm.', 'Avoid interpreting every poor result as a technical failure; donor selection and rehabilitation matter.'],
- checkpoint: { question: 'What are two common causes of transfer weakness?', expectedAnswer: 'Poor donor power and inadequate tension; inadequate moment arm is another cause.', explanation: 'donor power, tension and moment arm as key factors.' }
+ checkpoint: { question: 'What are two common causes of transfer weakness?', expectedAnswer: 'Poor donor power and inadequate tension; inadequate moment arm is another cause.', explanation: 'Donor power, tension and moment arm are key factors.' }
  },
  {
  id: 'outcomes-and-counselling', title: 'Outcomes and counselling', kind: 'clinical-pearl', estimatedMinutes: 2,
- content: 'outcome data are limited and large comparative studies are few. Reported results are generally good or excellent in selected series, but outcomes vary by nerve distribution, procedure, donor choice and rehabilitation. Discuss the possibility of loss of some donor action, altered grip or wrist balance, adhesions, rupture, weakness and the need for retraining. Do not present a series result as a guaranteed individual outcome.',
+ content: 'Outcome data are limited, and large comparative studies are few. Reported results are generally good or excellent in selected series, but outcomes vary by nerve distribution, procedure, donor choice and rehabilitation. Discuss the possibility of loss of some donor action, altered grip or wrist balance, adhesions, rupture, weakness and the need for retraining. Do not present a series result as a guaranteed individual outcome.',
  bullets: ['Counsel about the trade-off between restored function and donor-site loss.', 'Set a realistic functional goal rather than promising normal strength.', 'Explain the importance of splinting and supervised retraining.'],
  checkpoint: { question: 'Should published series outcomes be presented as a guarantee for an individual patient?', expectedAnswer: 'No. Explain the limitations of the evidence and individual factors that affect outcome.', explanation: 'Comparative outcome data are limited.' }
  },

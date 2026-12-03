@@ -90,7 +90,7 @@ export const lipReconstructionLesson: PlasticSurgeryLesson = {
       checkpoint: { question: 'At what plane is an axial myovermilion advancement flap elevated in relation to the labial artery?', expectedAnswer: 'Deep to the labial artery, keeping the arterial supply with the flap.', explanation: 'The labial artery is the axial pedicle and must be protected.' },
     },
     {
-      id: 'primary-closure', title: 'Primary closure and wedge excision', kind: 'operative-principles', estimatedMinutes: 5,
+      id: 'primary-closure', title: 'Primary closure and wedge excision', kind: 'clinical-application', estimatedMinutes: 5,
       content: 'Primary closure is appropriate for selected small full-thickness defects when tissue laxity permits a tension-free repair without unacceptable distortion. The familiar one-third rule is a useful starting point, not an absolute threshold. Lower-lip defects are often more amenable to direct closure than central upper-lip defects. In the upper lip, direct closure can flatten Cupid’s bow or distort the philtrum; perialar crescentic excision may recruit lateral tissue and conceal a scar in the alar-facial crease.',
       bullets: [
         'Close in layers: mucosa, orbicularis oris, deep dermis and skin; align the vermilion border and white roll precisely.',

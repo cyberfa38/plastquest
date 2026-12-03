@@ -1375,7 +1375,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Directly inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 56, pp. 763–776.
 - [x] Directly inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 56, pp. 508–516.
 - [x] Inspected UEMS PRAS ETR Version 2/2024, Breast Surgery — Breast Cancer, pp. 31–34. Mapped histology/DCIS, TNM and prognostic factors, genetics, screening, systemic and surgical pathways, triple assessment, imaging, biopsy, axillary surgery, mastectomy and oncoplastic competencies.
-- [x] Added `src/LearningEngine/breastCancerLesson.ts` with 18 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Added `src/LearningEngine/breastCancerLesson.ts` with 19 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
 - [x] Kept this chapter distinct from benign breast surgery and reconstruction: cancer diagnosis, biomarkers, staging, MDT, oncologic resection, axillary management, systemic/radiation therapy and oncoplastic decision-making.
 - [x] Explicitly flagged historical source staging tables and drug regimens: use current UICC/AJCC staging and current specialist MDT guidance; do not treat older textbook regimens as current prescriptions.
 - [x] Integrated into Study Room routing, Medical Search discovery, searchable lesson indexing and Source Crosswalk.

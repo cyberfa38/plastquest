@@ -57,7 +57,7 @@ const topicSeed: { domain: string; part: string; topics: string[] }[] = [
  {domain:'Head & Neck',part:'Part III — Head & Neck',topics:['Head and neck embryology','Surgical treatment of migraine headaches','Craniosynostosis','Craniofacial clefts','Distraction osteogenesis','Cleft lip','Cleft palate','Pierre Robin sequence','Microtia','Prominent ear','Facial trauma','Facial soft-tissue trauma','Facial fractures','Mandibular fractures','Basic oral surgery','Nasal reconstruction','Eyelid reconstruction','Ear reconstruction','Lip reconstruction','Mandibular reconstruction','Pharyngeal and oesophageal reconstruction','Facial reanimation','Nasal trauma','Principles of head and neck cancer: staging and management','Scalp and calvarial reconstruction','Cheek reconstruction','Face transplantation']},
  {domain:'Breast',part:'Part IV — Breast',topics:['Breast anatomy and embryology','Congenital breast deformities','Augmentation','Mastopexy','Augmentation-mastopexy','Breast reduction','Gynecomastia','Breast cancer','Autologous reconstruction','Implant reconstruction','Secondary reconstruction','Nipple-areola reconstruction','Breast assessment','Oncoplastic techniques']},
  {domain:'Trunk & Lower Extremity',part:'Part V — Trunk & Lower Extremity',topics:['Chest wall reconstruction','Abdominal wall reconstruction','Posterior trunk reconstruction','Perineal reconstruction','Genitourinary reconstruction','Pressure sores','Lower extremity reconstruction','Foot ulcers','Lymphedema']},
- {domain:'Hand Surgery',part:'Part VI — Hand, Wrist & Upper Extremity',topics:['Hand anatomy and biomechanics','Basic hand examination','Congenital hand anomalies','Carpal fractures','Carpal instability and dislocations','Distal radius fractures','Metacarpal and phalangeal fractures','Flexor tendon injuries','Extensor tendon injuries','Tendon injuries','Peripheral nerve injuries','Peripheral nerve reconstruction','Metacarpal and phalangeal fractures','Replantation','Replantation and revascularisation','Dupuytren disease','Compression neuropathies','Tendon transfers','Hand infections','Upper-extremity vascular disorders']},
+ {domain:'Hand Surgery',part:'Part VI — Hand, Wrist & Upper Extremity',topics:['Hand anatomy and biomechanics','Basic hand examination','Congenital hand anomalies','Carpal fractures','Carpal instability and dislocations','Distal radius fractures','Metacarpal and phalangeal fractures','Fingertip and nail-bed injuries','Flexor tendon injuries','Extensor tendon injuries','Tendon injuries','Peripheral nerve injuries','Peripheral nerve reconstruction','Metacarpal and phalangeal fractures','Replantation','Replantation and revascularisation','Dupuytren disease','Compression neuropathies','Tendon transfers','Hand infections','Upper-extremity vascular disorders']},
  {domain:'Aesthetic',part:'Part VII — Aesthetic Surgery',topics:['Facial anatomy','Aesthetic facial anatomy','Facial analysis','Skin care','Neurotoxins','Soft-tissue fillers','Rhinoplasty','Rhinoplasty principles','Blepharoplasty','Brow and forehead','Facelift and neck lift','Fat grafting','Otoplasty','Body contouring','Aesthetic complications']},
  {domain:'Trauma',part:'Cross-cutting — Trauma & Emergency',topics:['Initial assessment and resuscitation','ABCDE primary survey','Soft-tissue trauma','Soft-tissue injuries','Open fractures and orthoplastic care','Mangled extremity and salvage decisions','Vascular injury','Facial soft-tissue trauma','Hand trauma','Compartment syndrome','Crush and degloving','Tendon and nerve injuries','Tetanus and rabies considerations','Burn assessment and TBSA','Fluid resuscitation','Inhalation injury','Escharotomy','Burn wound excision and grafting']},
 ];
@@ -2420,4 +2420,32 @@ if (distalRadiusNode) {
  'ADVANCED: assess and manage complex distal radius fractures and malunion/nonunion; perform or manage open fixation of complex fractures'
  ];
  distalRadiusNode.contentChecklist = { ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true, operativePrinciples:true, complications:true, outcomesAndFollowUp:true, case:true, recall:true, oralPresentation:true, examinerDefence:true, spacedReview:true };
+}
+
+
+// Fingertip and nail-bed injuries — Janis Chapters 78–79 and UEMS Hand Surgery.
+const fingertipNailBedNode = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Fingertip and nail-bed injuries');
+if (fingertipNailBedNode) {
+ fingertipNailBedNode.sourceStatus = 'reviewed';
+ fingertipNailBedNode.objectives = [
+  'Assess fingertip injury level, orientation, defect size, exposed structures and neurovascular status',
+  'Choose secondary healing, graft, local or regional flap, revision amputation or replantation',
+  'Explain the indications and limitations of Atasoy, Kutler, Moberg, cross-finger, thenar and Foucher flaps',
+  'Describe nail-unit anatomy, nail growth and Van Beek classification',
+  'Perform systematic nail-bed repair and manage associated distal phalanx fractures',
+  'Recognise Seymour fractures and prevent late nail deformities including hook nail',
+ ];
+ fingertipNailBedNode.prerequisites = ['Hand anatomy and biomechanics','Basic hand examination','Metacarpal and phalangeal fractures'];
+ fingertipNailBedNode.sources = [
+  {sourceId:'essentials',title:'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)',chapter:'Chapter 78: Fingertip Injuries',pages:'pp. 1097–1113',verified:true,note:'Inspected fingertip anatomy, assessment, injury orientation, reconstruction goals, secondary healing, dermal templates, grafts and local/regional flap options.'},
+  {sourceId:'essentials',title:'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)',chapter:'Chapter 79: Nail Bed Injuries',pages:'pp. 1114–1123',verified:true,note:'Inspected nail-unit anatomy, nail growth, Van Beek classification, repair, Seymour fractures and late nail deformities.'},
+  {sourceId:'external-review',title:'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)',chapter:'Chapters 78–79: Fingertip Injuries and Nail Bed Injuries',pages:'pp. 689–704',verified:true,note:'Inspected question themes and explanations for reconstruction choice, thumb pulp coverage, nail-bed classification, repair, Seymour fracture and hook-nail deformity. PLASTQUEST questions are original.'},
+  {sourceId:'uems-2024',title:'UEMS European Training Requirements for PRAS, Version 2/2024',chapter:'Hand Surgery — Technical Skills and Procedures',pages:'pp. 84–85',verified:true,note:'Mapped BASIC nail-bed repair, skin grafting and local flap procedures; INTERMEDIATE cross-finger, thenar, Foucher and homodigital neurovascular island fingertip reconstruction; ADVANCED flap planning and execution.'},
+ ];
+ fingertipNailBedNode.uemsCompetencies = [
+  'BASIC: targeted hand history and examination; nail-bed repair; split/full-thickness skin grafts; local transposition, rotation and island flaps',
+  'INTERMEDIATE: plan and manage fingertip reconstruction using cross-finger, thenar, Foucher and homodigital neurovascular island flaps',
+  'ADVANCED: analyse complex fingertip injuries, exercise reconstructive judgement and plan and execute flap reconstruction',
+ ];
+ fingertipNailBedNode.contentChecklist = { ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true, operativePrinciples:true, complications:true, outcomesAndFollowUp:true, case:true, recall:true, oralPresentation:true, examinerDefence:true, spacedReview:true };
 }

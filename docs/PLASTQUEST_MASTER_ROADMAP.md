@@ -1882,5 +1882,5 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Integrated the standard LessonRenderer route, direct Study Room availability, Medical Search and Source Crosswalk.
 - [x] Kept this lesson distinct from Fingertip and Nail-bed Injuries, Replantation and Targeted Muscle Reinnervation; those modules are prerequisites/cross-references, not duplicated content.
 - [x] No dedicated matching Case Arena case was found; no unrelated case was attached.
-- [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
+- [x] Verified current-HEAD GitHub Actions #1446: `npm install`, `npm run build` and `npm run worker:check` all passed.
 - **Next Study Room topic:** Hand transplantation (Janis Chapter 86) — audit existing lesson, pilot and case assets before implementation.

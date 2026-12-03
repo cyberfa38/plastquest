@@ -875,3 +875,16 @@ At the start of any new PLASTQUEST session:
 - Source status remains inspected and questions content-inspected; AI-assisted QA is not independent specialist approval. No XP/mastery unlock.
 - Teaching plus Knowledge Check only.
 - GitHub Actions validation pending.
+
+
+## 2026-12-03 — Pierre Robin Sequence Study Room pilot
+- Continued the user's congenital Head & Neck study sequence immediately after Cleft Palate.
+- Inspected the *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed., Chapter 30 (Pierre Robin sequence question and explanation, p. 278), *Plastic Surgery Case Review: Oral Board Study Guide*, Case 18 (pp. 72–74), and mapped the relevant UEMS ETR Version 2/2024 Cleft Lip / Palate and Craniofacial Surgery competencies (pp. 52–67).
+- Added 13 teaching sections covering sequence pathogenesis, airway anatomy, clinical severity, syndromic associations, airway-first stabilisation, investigations/localisation, feeding and growth, stepwise treatment, tongue–lip adhesion, mandibular distraction, tracheostomy, complications and integrated planning.
+- Added 15 original SBA Knowledge Check questions with five options, explanations, provenance and weak-point tags.
+- Registered exact Study Room label `Pierre Robin sequence` and added the source crosswalk to the existing curriculum topic seed.
+- Added item-by-item clinical quality review at `docs/content-reviews/PIERRE_ROBIN_SEQUENCE_MCQ_REVIEW.md`.
+- Airway stability is prioritised; cleft palate is not treated as mandatory for diagnosis. Treatment is matched to obstruction level and severity; fixed distraction protocols are not presented as universal.
+- Source status remains inspected and questions content-inspected; AI-assisted QA is not independent specialist approval. No XP/mastery unlock.
+- Teaching plus Knowledge Check only. No separate Oral Challenge or learner-level selector/filter.
+- GitHub Actions validation pending.

@@ -18,7 +18,7 @@ export const rheumatoidArthritisHandLesson: PlasticSurgeryLesson = {
   prerequisites: ['Hand anatomy and biomechanics', 'Basic hand examination', 'Extensor tendon injuries', 'Flexor tendon injuries', 'Compression neuropathies'],
   tags: ['rheumatoid arthritis', 'inflammatory arthritis', 'hand', 'wrist', 'synovitis', 'pannus', 'ulnar drift', 'boutonniere', 'swan neck', 'Mannerfelt lesion', 'Vaughn-Jackson syndrome', 'arthroplasty', 'arthrodesis'],
   levels: ['beginner', 'core-resident', 'advanced', 'specialist-board'],
-  estimatedMinutes: 55,
+  estimatedMinutes: 68,
   uemsCompetencies: [
     'BASIC: explain inflammatory arthritis pathophysiology and patterns; recognise DRUJ subluxation, carpal translocation, MCP subluxation and ulnar drift, boutonnière, swan-neck and thumb deformities; assess an arthritic hand and demonstrate splinting, exercises and occupational-therapy principles.',
     'INTERMEDIATE: perform a detailed inflammatory-arthritis hand examination; explain small-joint replacement biomechanics and the roles of soft-tissue reconstruction, fusion, replacement, interposition and excision arthroplasty; plan treatment priorities within an MDT.',

@@ -755,3 +755,30 @@ if (migraineSurgeryNode) {
   migraineSurgeryNode.uemsCompetencies = ['Demonstrate knowledge of the principles of migraine surgery'];
   migraineSurgeryNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Craniosynostosis — Essentials Chapter 26 / UEMS 2024.
+const craniosynostosisNode = curriculumRegistry.find(n => n.domain === 'Head & Neck' && n.topic === 'Craniosynostosis');
+if (craniosynostosisNode) {
+  craniosynostosisNode.sourceStatus = 'source-mapped';
+  craniosynostosisNode.objectives = [
+    'Explain cranial suture growth and the pathophysiology of premature fusion',
+    'Recognise common single-suture head shapes and distinguish synostotic from deformational plagiocephaly',
+    'Identify syndromic craniosynostosis patterns and associated functional risks',
+    'Assess for raised intracranial pressure and select appropriate investigations',
+    'Plan multidisciplinary treatment, timing and surgical options',
+  ];
+  craniosynostosisNode.prerequisites = ['Head and neck embryology', 'Craniofacial anatomy'];
+  craniosynostosisNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 26: Craniosynostosis', pages: 'pp. 329–345', verified: true, note: 'Chapter text inspected for cranial growth, suture-specific morphology, syndromic patterns, raised ICP, diagnostic work-up, timing and operative options.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 26: Craniosynostosis', pages: 'pp. 241–253', verified: true, note: 'Question explanations inspected for pathophysiology, differential diagnosis, syndromes, raised ICP, surgical goals and perioperative blood-loss risk. PLASTQUEST questions are newly authored.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', section: 'Craniosynostosis', pages: 'pp. 63–64', verified: true, note: 'Directly inspected for single-suture and syndromic management, phenotypes, genetics, raised ICP, MDT care, airway and globe risks, distraction and craniofacial procedures.' },
+  ];
+  craniosynostosisNode.uemsCompetencies = [
+    'Management of single-suture and syndromic craniosynostosis',
+    'Recognise elevated intracranial pressure and compromised airway',
+    'Formulate a multidisciplinary plan for surgical correction',
+    'Understand indications for distraction osteogenesis and fronto-orbital and midface procedures',
+  ];
+  craniosynostosisNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

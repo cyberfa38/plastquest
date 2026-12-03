@@ -1,3 +1,4 @@
+// CI refresh: validate current Study Room routing with the corrected Breast Reduction lesson.
 import { useEffect, useRef, useState, type ComponentType } from 'react';
 import { createAuthClient } from 'better-auth/react';
 import type { LucideProps } from 'lucide-react';

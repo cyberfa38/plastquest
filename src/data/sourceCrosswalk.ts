@@ -2014,3 +2014,35 @@ if (abdominalWallNode) {
   ];
   abdominalWallNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Posterior Trunk Reconstruction — Janis Chapter 63, Q&A Companion Chapter 63 and UEMS general soft-tissue reconstruction competencies directly inspected.
+const posteriorTrunkNode = curriculumRegistry.find(n => n.domain === 'Trunk & Lower Extremity' && n.topic.toLowerCase() === 'posterior trunk reconstruction');
+if (posteriorTrunkNode) {
+  posteriorTrunkNode.sourceStatus = 'source-mapped';
+  posteriorTrunkNode.objectives = [
+    'Assess posterior trunk defects by level, depth, hardware, spinal cord exposure, infection and CSF leak',
+    'Understand cervical, thoracic, lumbar and sacral muscular anatomy',
+    'Plan debridement and hardware preservation with the spinal surgery team',
+    'Select paraspinous muscle flaps for midline thoracic and lumbar wounds',
+    'Select trapezius, latissimus, reverse latissimus, lumbar perforator and omental flaps by defect level',
+    'Understand gluteal flaps and VRAM for sacral and pelvic defects',
+    'Plan free tissue transfer when local and regional options are inadequate',
+    'Recognise CSF leak, epidural haematoma, osteomyelitis and hardware exposure',
+    'Understand indications for vascularised bone reconstruction after major spinal or sacral resection',
+  ];
+  posteriorTrunkNode.prerequisites = ['Flap anatomy', 'Muscle flaps', 'Wound management', 'Microsurgery', 'Chest wall reconstruction'];
+  posteriorTrunkNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 63: Posterior Trunk Reconstruction', pages: 'pp. 863–871', verified: true, note: 'Directly inspected for posterior trunk anatomy, wound causes, spinal hardware assessment, lateral defects, paraspinous, trapezius, latissimus, reverse latissimus, omental, gluteal and lumbar perforator flaps, CSF leak and complications.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 63: Posterior Trunk Reconstruction', pages: 'pp. 566–571', verified: true, note: 'Directly inspected for posterior muscular anatomy, free flap recipient vessel limitations, spinal wound management, cervical flap choice, thoracolumbar paraspinous flaps and secondary reconstruction.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'General Reconstructive Techniques for Skin and Soft Tissue Surgery', pages: 'pp. 134–135, 143', verified: true, note: 'Mapped general local/regional/free flap, perforator and angiosome knowledge, donor-site assessment, defect analysis and multidisciplinary reconstruction competencies. UEMS 2024 does not define a separate posterior trunk module.' },
+  ];
+  posteriorTrunkNode.uemsCompetencies = [
+    'Understand perforator and angiosome anatomy for local, regional and distal flaps',
+    'Assess complex soft-tissue defects and select appropriate reconstructive options',
+    'Assess donor sites and plan local, regional or free flap reconstruction',
+    'Work with the spinal surgery team and other specialists for complex wounds',
+    'Demonstrate informed consent and multidisciplinary planning',
+  ];
+  posteriorTrunkNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

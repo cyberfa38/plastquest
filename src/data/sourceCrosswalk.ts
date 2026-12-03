@@ -1,3 +1,4 @@
+// CI refresh: validate the current curriculum source crosswalk.
 /**
  * PLASTQUEST source crosswalk and curriculum registry.
  * Mapping fields intentionally remain "unmapped" until checked against the actual

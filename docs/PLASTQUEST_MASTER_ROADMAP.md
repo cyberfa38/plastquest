@@ -1757,3 +1757,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Retired the old hand-fractures pilot from the active pilot catalogue and Medical Search; removed the obsolete pilot file after migrating its distinct learning content.
 - [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
 - **Next Study Room topic:** Fingertip and nail-bed injuries — inspect existing lesson files and aliases before modifying or creating content.
+
+
+## 2026-12-03 — Fingertip and Nail-bed Injuries (Janis Chapters 78–79 / UEMS Hand Surgery)
+- [x] Audited Study Room, Medical Search, pilot catalogue and Source Crosswalk before implementation; no existing active fingertip/nail-bed lesson or pilot was found.
+- [x] Confirmed this curriculum topic intentionally combines two distinct Janis chapters: **Chapter 78 Fingertip Injuries** (pp. 1097–1113) and **Chapter 79 Nail Bed Injuries** (pp. 1114–1123). The Q&A Companion likewise separates them into Chapters 78–79 (pp. 689–704).
+- [x] Inspected fingertip injury anatomy, assessment, classification by level/orientation, reconstruction goals, secondary healing, dermal templates, grafting, Atasoy, Kutler, Moberg, cross-finger, thenar, Foucher and sensate flap options.
+- [x] Inspected nail-unit anatomy, germinal/sterile matrix, Van Beek classification, nail-bed repair, Seymour fractures and late nail deformities.
+- [x] Mapped UEMS PRAS ETR Version 2/2024, Hand Surgery pp. 84–85: BASIC nail-bed repair/grafts/local flaps; INTERMEDIATE fingertip reconstruction including cross-finger, thenar, Foucher and homodigital neurovascular island flaps; ADVANCED flap planning and execution.
+- [x] Added `src/LearningEngine/fingertipNailBedLesson.ts` with 18 structured teaching sections and 20 original five-option SBA questions.
+- [x] Integrated standard LessonRenderer route, Medical Search and Source Crosswalk. Kept one canonical Study Room topic; did not create separate duplicate Fingertip and Nail-bed topic entries.
+- [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
+- **Next Study Room topic:** Flexor tendon injuries — inspect existing pilot and source mapping before converting or creating anything.

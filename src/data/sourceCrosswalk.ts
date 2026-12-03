@@ -898,3 +898,32 @@ if (cleftPalateNode) {
   ];
   cleftPalateNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Velopharyngeal dysfunction — Essentials Chapter 31 / UEMS 2024 Secondary Speech Surgery.
+const vpdNode = curriculumRegistry.find(n => n.domain === 'Head & Neck' && n.topic === 'Velopharyngeal dysfunction');
+if (vpdNode) {
+  vpdNode.sourceStatus = 'source-mapped';
+  vpdNode.objectives = [
+    'Explain normal velopharyngeal function, closure patterns and terminology',
+    'Differentiate structural insufficiency, neuromotor incompetence and speech mislearning',
+    'Recognise perceptual speech features and compensatory articulation',
+    'Perform structured clinical and perceptual speech assessment with the cleft MDT',
+    'Select and interpret nasendoscopy and other instrumental investigations',
+    'Choose nonoperative, prosthetic or surgical treatment according to anatomy, function and airway risk',
+  ];
+  vpdNode.prerequisites = ['Cleft palate', 'Palatal muscle anatomy', 'Speech development'];
+  vpdNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 31: Velopharyngeal Dysfunction', pages: 'pp. 389–399', verified: true, note: 'Chapter inspected for terminology, dynamic anatomy, closure patterns, causes, speech assessment, investigations, prosthetic and surgical management, complications and follow-up.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 31: Velopharyngeal Dysfunction', pages: 'Chapter starts p. 281; questions inspected', verified: true, note: 'Questions and explanations inspected for terminology, speech errors, investigation, closure patterns and operative selection. PLASTQUEST items are original.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', section: 'Secondary Speech Surgery', pages: 'pp. 56–57', verified: true, note: 'Directly inspected for knowledge, speech therapist consultation, nasendoscopy interpretation and performance, audiology, previously repaired palate dissection and pharyngoplasty competencies.' },
+  ];
+  vpdNode.uemsCompetencies = [
+    'Elicit speech disorders and consult with speech therapists',
+    'Interpret nasendoscopy findings and formulate a treatment plan',
+    'Interpret audiogram and tympanometry and describe brainstem evoked response audiometry',
+    'Perform nasendoscopy in the diagnosis of speech disorder',
+    'Manage dissection of a previously repaired cleft palate and pharyngoplasty at advanced level',
+  ];
+  vpdNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

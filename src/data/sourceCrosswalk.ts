@@ -1912,3 +1912,34 @@ if (breastAssessmentNode) {
   ];
   breastAssessmentNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Oncoplastic Breast Surgery — Janis Chapter 56, Q&A Companion Chapter 56 and UEMS 2024 advanced breast cancer technical competencies directly inspected.
+const oncoplasticNode = curriculumRegistry.find(n => n.domain === 'Breast' && n.topic.toLowerCase() === 'oncoplastic techniques');
+if (oncoplasticNode) {
+  oncoplasticNode.sourceStatus = 'source-mapped';
+  oncoplasticNode.objectives = [
+    'Select patients for oncoplastic breast-conserving surgery using tumour-to-breast ratio, tumour location and breast morphology',
+    'Plan tumour localisation, incision, specimen orientation and tumour-bed clips',
+    'Compare volume displacement, therapeutic mammoplasty and volume replacement',
+    'Select defect-specific local glandular rearrangement and perforator flaps',
+    'Understand LICAP, LTAP, AICAP, MICAP and TDAP options for partial breast defects',
+    'Coordinate contralateral symmetrisation and staged procedures',
+    'Protect oncologic margins and plan re-excision when required',
+    'Anticipate radiotherapy-related changes and manage fat necrosis, wound problems and contour deformity',
+  ];
+  oncoplasticNode.prerequisites = ['Breast cancer', 'Breast assessment', 'Breast reduction', 'Mastopexy', 'Autologous breast reconstruction'];
+  oncoplasticNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 56: Breast Cancer — Breast-Conserving and Oncoplastic Surgery', pages: 'pp. 768–770', verified: true, note: 'Directly inspected for breast-conserving surgery, oncoplastic principles, volume displacement, tissue redistribution, therapeutic mammoplasty and contralateral symmetry.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 56: Breast Cancer — Breast Conservation Therapy', pages: 'pp. 513–516', verified: true, note: 'Directly inspected for therapeutic mammoplasty, tumour-to-breast ratio, contraindications to breast conservation, margins and axillary principles relevant to oncoplastic planning.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Breast Surgery — Breast Cancer, Technical Skills and Procedures', pages: 'pp. 31–33', verified: true, note: 'Mapped therapeutic mammoplasty, immediate breast reconstruction and advanced oncoplastic volume displacement/replacement procedures.' },
+  ];
+  oncoplasticNode.uemsCompetencies = [
+    'Understand indications and contraindications for breast-conserving surgery and oncoplastic techniques',
+    'Plan therapeutic mammoplasty and select volume displacement or volume replacement',
+    'Understand local and regional perforator flaps for partial breast reconstruction',
+    'Orient specimens, mark tumour beds and coordinate radiotherapy planning',
+    'Manage margins, re-excision, asymmetry and complications',
+  ];
+  oncoplasticNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

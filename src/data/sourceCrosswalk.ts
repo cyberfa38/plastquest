@@ -57,7 +57,7 @@ const topicSeed: { domain: string; part: string; topics: string[] }[] = [
  {domain:'Head & Neck',part:'Part III — Head & Neck',topics:['Head and neck embryology','Surgical treatment of migraine headaches','Craniosynostosis','Craniofacial clefts','Distraction osteogenesis','Cleft lip','Cleft palate','Pierre Robin sequence','Microtia','Prominent ear','Facial trauma','Facial soft-tissue trauma','Facial fractures','Mandibular fractures','Basic oral surgery','Nasal reconstruction','Eyelid reconstruction','Ear reconstruction','Lip reconstruction','Mandibular reconstruction','Pharyngeal and oesophageal reconstruction','Facial reanimation','Nasal trauma','Principles of head and neck cancer: staging and management','Scalp and calvarial reconstruction','Cheek reconstruction','Face transplantation']},
  {domain:'Breast',part:'Part IV — Breast',topics:['Breast anatomy and embryology','Congenital breast deformities','Augmentation','Mastopexy','Augmentation-mastopexy','Breast reduction','Gynecomastia','Breast cancer','Autologous reconstruction','Implant reconstruction','Secondary reconstruction','Nipple-areola reconstruction','Breast assessment','Oncoplastic techniques']},
  {domain:'Trunk & Lower Extremity',part:'Part V — Trunk & Lower Extremity',topics:['Chest wall reconstruction','Abdominal wall reconstruction','Posterior trunk reconstruction','Perineal reconstruction','Genitourinary reconstruction','Pressure sores','Lower extremity reconstruction','Foot ulcers','Lymphedema']},
- {domain:'Hand Surgery',part:'Part VI — Hand, Wrist & Upper Extremity',topics:['Hand anatomy and biomechanics','Basic hand examination','Congenital hand anomalies','Carpal fractures','Carpal instability and dislocations','Distal radius fractures','Flexor tendon injuries','Extensor tendon injuries','Tendon injuries','Peripheral nerve injuries','Peripheral nerve reconstruction','Fractures and dislocations','Replantation','Replantation and revascularisation','Dupuytren disease','Compression neuropathies','Tendon transfers','Hand infections','Upper-extremity vascular disorders']},
+ {domain:'Hand Surgery',part:'Part VI — Hand, Wrist & Upper Extremity',topics:['Hand anatomy and biomechanics','Basic hand examination','Congenital hand anomalies','Carpal fractures','Carpal instability and dislocations','Distal radius fractures','Metacarpal and phalangeal fractures','Flexor tendon injuries','Extensor tendon injuries','Tendon injuries','Peripheral nerve injuries','Peripheral nerve reconstruction','Fractures and dislocations','Replantation','Replantation and revascularisation','Dupuytren disease','Compression neuropathies','Tendon transfers','Hand infections','Upper-extremity vascular disorders']},
  {domain:'Aesthetic',part:'Part VII — Aesthetic Surgery',topics:['Facial anatomy','Aesthetic facial anatomy','Facial analysis','Skin care','Neurotoxins','Soft-tissue fillers','Rhinoplasty','Rhinoplasty principles','Blepharoplasty','Brow and forehead','Facelift and neck lift','Fat grafting','Otoplasty','Body contouring','Aesthetic complications']},
  {domain:'Trauma',part:'Cross-cutting — Trauma & Emergency',topics:['Initial assessment and resuscitation','ABCDE primary survey','Soft-tissue trauma','Soft-tissue injuries','Open fractures and orthoplastic care','Mangled extremity and salvage decisions','Vascular injury','Facial soft-tissue trauma','Hand trauma','Compartment syndrome','Crush and degloving','Tendon and nerve injuries','Tetanus and rabies considerations','Burn assessment and TBSA','Fluid resuscitation','Inhalation injury','Escharotomy','Burn wound excision and grafting']},
 ];
@@ -286,29 +286,35 @@ if (handPilot) {
   handPilot.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, case: true, recall: true, oralPresentation: true, examinerDefence: true, spacedReview: true };
 }
 
-const handFracturesPilot = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Fractures and dislocations');
-if (handFracturesPilot) {
-  handFracturesPilot.sourceStatus = 'reviewed';
-  handFracturesPilot.objectives = [
-    'Assess hand fractures including open injury, rotation, shortening, tendon and neurovascular status',
-    'Interpret AP, lateral and oblique radiographs and request dedicated finger views',
-    'Decide nonoperative versus operative management based on alignment, stability, soft tissue and patient factors',
-    'Plan fixation and rehabilitation while prioritising early safe motion',
-    'Recognise complications including stiffness, malunion, nonunion, infection and tendon adhesions',
+const metacarpalPhalangealNode = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Metacarpal and phalangeal fractures');
+if (metacarpalPhalangealNode) {
+  metacarpalPhalangealNode.sourceStatus = 'reviewed';
+  metacarpalPhalangealNode.objectives = [
+    'Assess open injury, rotation, shortening, tendon function and neurovascular status in metacarpal and phalangeal fractures',
+    'Interpret AP, lateral and oblique hand radiographs and request dedicated finger views',
+    'Classify fracture morphology and recognise Bennett, Rolando, boxer and phalangeal fracture patterns',
+    'Select nonoperative care or fixation according to fracture geometry, stability, deformity and patient factors',
+    'Plan safe immobilisation, early protected motion and hand therapy',
+    'Recognise infection, malunion, nonunion, tendon adhesions and stiffness',
   ];
-  handFracturesPilot.sources = [{
-    sourceId: 'essentials', title: 'Essentials of Plastic Surgery', editionOrVersion: '3rd edition (2022)',
-    chapter: 'Chapter 76 — Metacarpal and Phalangeal Fractures', pages: '1068–1087',
-    verified: true, note: 'Directly inspected uploaded source. UEMS mapping pending verification.',
-  }];
-  handFracturesPilot.uemsCompetencies = ['Hand trauma assessment and management; competency crosswalk pending direct UEMS verification'];
-  handFracturesPilot.contentChecklist = {
-    coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true,
+  metacarpalPhalangealNode.prerequisites = ['Hand anatomy and biomechanics', 'Basic hand examination', 'Principles of fracture healing'];
+  metacarpalPhalangealNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 76: Metacarpal and Phalangeal Fractures', pages: 'pp. 1068–1087', verified: true, note: 'Directly inspected for fracture terminology, clinical assessment, radiographs, metacarpal and phalangeal patterns, fixation, rehabilitation and complications.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 76: Metacarpal and Phalangeal Fractures', pages: 'pp. 671–681', verified: true, note: 'Question themes and explanations inspected for fracture stability, deforming forces, fracture-specific management and fixation choices. PLASTQUEST questions are original.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Hand Surgery — Fractures and Joint Injuries including Wrist Instability', pages: 'pp. 86–87', verified: true, note: 'Directly inspected for fracture diagnosis and management objectives, BASIC/INTERMEDIATE/ADVANCED knowledge and clinical competencies, and fixation procedures.' },
+  ];
+  metacarpalPhalangealNode.uemsCompetencies = [
+    'BASIC knowledge: fracture healing including nonunion and malunion; operative and non-operative principles; MCP/PIP/DIP and thumb CMC anatomy; hand imaging including plain and stress radiographs and selected roles of MRI, bone scan, ultrasound, arthrography and arthroscopy.',
+    'BASIC clinical skills: assess hand fractures and dislocations, manage common fractures and apply plaster splints.',
+    'INTERMEDIATE knowledge and skills: detailed management of hand fractures; closed K-wiring for phalangeal/metacarpal fractures and open fixation of metacarpal fractures.',
+    'ADVANCED skills: open fixation of phalangeal fractures, operative treatment of intra-articular PIP fractures, and management of phalangeal malunion and nonunion.',
+  ];
+  metacarpalPhalangealNode.contentChecklist = {
+    ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true,
     operativePrinciples:true, complications:true, outcomesAndFollowUp:true, case:true, recall:true,
     oralPresentation:true, examinerDefence:true, spacedReview:true,
   };
 }
-
 
 // Tissue expansion: directly inspected Janis Essentials Chapter 6 and Q&A Companion Chapter 6.
 const tissueExpansionNode = curriculumRegistry.find(n => n.domain === 'Foundations' && n.topic === 'Tissue expansion');

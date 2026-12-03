@@ -1,3 +1,4 @@
+// CI refresh: validate Posterior Trunk Reconstruction source mapping.
 // CI refresh: validate Chest Wall Reconstruction source mapping.
 // CI refresh: validate Breast Assessment source mapping.
 // CI refresh: validate Nipple-Areolar Reconstruction source mapping.

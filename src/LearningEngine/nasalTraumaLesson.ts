@@ -57,7 +57,7 @@ export const nasalTraumaLesson: PlasticSurgeryLesson = {
       checkpoint: { question: 'Why is the septum important in nasal fracture management?', expectedAnswer: 'It supports the nasal dorsum and maintains airway patency; an untreated septal fracture can cause persistent obstruction and secondary deformity.', explanation: 'Reduction of nasal bones alone may not correct a displaced septum.' },
     },
     {
-      id: 'nt-history', title: 'Focused history and mechanism', kind: 'assessment', estimatedMinutes: 4,
+      id: 'nt-history', title: 'Focused history and mechanism', kind: 'key-points', estimatedMinutes: 4,
       content: 'Establish the mechanism, direction and energy of impact, exact time of injury and whether there was loss of consciousness. Ask about pre-existing nasal obstruction, previous fracture or rhinoplasty, baseline asymmetry, epistaxis, pain, altered smell and change in nasal shape. Clarify anticoagulants, bleeding disorders, relevant comorbidities and tetanus status when an open wound is present. Document pre-injury appearance where possible because pre-existing deviation can affect interpretation and consent.',
       bullets: [
         'Record mechanism and timing; high-energy mechanisms increase concern for associated injury.',

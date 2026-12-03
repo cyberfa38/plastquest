@@ -1994,3 +1994,18 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Audited `src/data/tumourCases.ts`: it contains cutaneous melanoma, DFSP of the back and oral cavity SCC, but no hand-mass case. No unrelated tumour case was linked; the Case Arena checklist remains incomplete until a dedicated hand-mass case is authored.
 - [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
 - **Next Study Room topic:** Rheumatoid arthritis of the hand. Audit existing lesson files, hand-case data, Study Room route, Medical Search and Source Crosswalk before implementation.
+
+ 
+## Permanent learner-facing editorial rule — no source narration (2026-12-03)
+- This is a hard rule for every Study Room lesson, Knowledge Check, checkpoint, answer explanation, case prompt and oral-challenge prompt, including all existing content.
+- Learners must never be asked what a named author, textbook, chapter, Q&A companion, source or syllabus says, recommends, describes, identifies or lists.
+- Forbidden learner-facing phrasing includes (but is not limited to): "According to Janis", "in the Janis chapter", "the chapter recommends", "the source states", "as described in the Q&A Companion", "the textbook says", "in the chapter data", "source-based question", and equivalent wording.
+- Rewrite the underlying clinical fact as a direct clinical teaching statement or clinical question. Example: "What is the minimum imaging investigation recommended in the Janis chapter for a suspected hand infection?" becomes "What is the minimum imaging investigation for a suspected hand infection?"
+- Never make a Knowledge Check test source recognition, book/chapter memory, author attribution or research process. It must assess clinical knowledge, interpretation, decision-making or operative principles.
+- Source titles, authors, chapter numbers, page ranges, provenance IDs and evidence notes belong only in non-learner-facing source metadata, Source Crosswalk and internal editorial records.
+- This prohibition does not remove clinically meaningful uses of words such as "source control", "source of infection" or "source of contamination"; it targets attribution to books, authors and research material.
+- Before every commit, inspect all learner-visible fields: lesson title, summary, objectives, section titles/content, tables, bullets, checkpoints, prompts, expected answers, explanations, Knowledge Check stems/options/answers/explanations, case links and oral challenges.
+- Run a case-insensitive scan for author/book/chapter/Q&A/source-attribution phrases, then manually review every match. Do not apply blind global replacement where it could alter medical meaning or grammar.
+- This rule is retrospective. Existing lessons must be corrected when encountered and may not be treated as learner-ready while source narration remains.
+- **Retrospective audit (2026-12-03):** scanned all 75 Study Room lesson files and removed identified learner-facing source narration. The cleanup included lesson prose and Knowledge Checks in Hand Infections, Hand Masses, Head and Neck Cancer, Hand Transplantation, Peripheral Nerve Injuries, Tendon Transfers, Face Transplantation, Distraction Osteogenesis, Scalp/Calvarial Reconstruction, Hand Examination, Carpal Bone Fractures, Cheek Reconstruction, Cleft Lip/Palate, Mandibular Fractures, Pharyngeal/Oesophageal Reconstruction and other affected modules. Internal source metadata was retained.
+- **Next step:** run the full CI workflow against the final cleanup commit and inspect the resulting learner-facing wording before resuming the next Study Room topic.

@@ -1712,3 +1712,11 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Added the standard lesson to the structured Medical Search index and mapped Chapter 71 / Q&A Chapter 71 / UEMS 2024 in Source Crosswalk.
 - [x] GitHub Actions verified: npm install, npm run build and npm run worker:check all passed (current lesson verification: run 47108762551; Carpal Fractures: run 47107947743).
 - **Next topic remains:** Carpal instability and dislocations (Janis Chapter 74), after this standardisation and the preceding Carpal Fractures verification are clean.
+
+
+## 2026-12-03 — Carpal Instability and Dislocations (Janis Chapter 74) — source audit started
+- [x] Confirmed no dedicated Chapter 74 lesson file exists in the current repository tree; no duplicate lesson has been created.
+- [x] Inspected Janis, Essentials of Plastic Surgery, 3rd ed. (2022), Chapter 74, pp. 1025–1051, including carpal kinematics, CID/CIND patterns, static/dynamic/predynamic instability, DISI/VISI, scapholunate and lunotriquetral injuries, perilunate injuries, TFCC/DRUJ assessment, imaging and treatment principles.
+- [x] Inspected Q&A Companion, 2nd ed. (2023), Chapter 74, including questions on wrist anatomy, instability classification, Watson testing, management of chronic scapholunate injury and Geissler arthroscopic grading.
+- [x] Inspected UEMS 2024, Hand Surgery — Fractures and Joint Injuries including Wrist Instability, pp. 86–87. BASIC: assess unstable wrist and hand/wrist ligament injuries; INTERMEDIATE: detailed carpal and DRUJ fracture/dislocation management and wrist biomechanics; ADVANCED: recognise instability patterns, select investigations and interventions, manage carpal/DRUJ ligament injuries and understand diagnostic/therapeutic arthroscopy.
+- [ ] Build a separate standard Study Room lesson after completing the source-to-objective map; do not repeat Chapter 70 anatomy, Chapter 71 examination or Chapter 73 fracture management.

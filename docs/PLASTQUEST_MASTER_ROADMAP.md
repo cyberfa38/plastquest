@@ -2112,3 +2112,18 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Lesson source status is **inspected** and all 20 questions are **content-inspected**. Independent specialist clinical approval remains outstanding; do not imply approval or XP/mastery eligibility.
 - GitHub Actions validation is required on the latest integration commit. Do not mark build-verified until `npm install`, `npm run build` and `npm run worker:check` pass.
 - **Next Aesthetic Surgery topic, following the user's displayed order:** Neurotoxins.
+
+
+## 2026-12-04 — Neurotoxins Study Room lesson
+- Continued in the exact Aesthetic Surgery order shown by the user: Aesthetic facial anatomy → Facial analysis → Skin care → **Neurotoxins** → Soft-tissue fillers. No topic was inserted or reordered.
+- Audited the repository before authoring: no dedicated Neurotoxins lesson file, Study Room renderer route or Medical Search lesson registration existed. The existing Aesthetic curriculum node was retained; no duplicate curriculum row or Case Arena case was added.
+- Inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 104, pp. 1456–1467, including mechanism and serotypes, product preparations, regulatory indications, reconstitution, precautions, immunogenicity, efficacy, upper-face, lower-face and neck treatment, complications and follow-up.
+- Inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 104, pp. 913–915, including questions and explanations on serotypes, indications, combination treatment, product-unit differences, reconstitution, forehead ptosis, target muscles, microbotox and consent. All PLASTQUEST Knowledge Check questions are newly written.
+- Mapped UEMS ETR Version 2/2024, Aesthetic Surgery syllabus p. 29, to the INTERMEDIATE competency for botulinum toxin injections to glabella, forehead, periorbital, perioral and cervical areas for targeted muscle paralysis.
+- Added `src/LearningEngine/neurotoxinsLesson.ts` with 18 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- Integrated the lesson into Study Room routing, direct interactive lesson availability and Medical Search. The user's curriculum order is unchanged.
+- Added internal Source Crosswalk mapping for the existing Neurotoxins curriculum node. No duplicate row or Case Arena case was created.
+- Learner-facing lesson content and questions contain no book, chapter, author or curriculum-source narration.
+- Source status is **inspected** and all 20 questions are **content-inspected**. Independent specialist clinical approval remains outstanding; do not imply approval or XP/mastery eligibility.
+- GitHub Actions validation is required on the latest integration commit. Do not mark build-verified until `npm install`, `npm run build` and `npm run worker:check` pass.
+- **Next Aesthetic Surgery topic, following the user's displayed order:** Soft-tissue fillers.

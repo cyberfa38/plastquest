@@ -1720,3 +1720,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Inspected Q&A Companion, 2nd ed. (2023), Chapter 74, including questions on wrist anatomy, instability classification, Watson testing, management of chronic scapholunate injury and Geissler arthroscopic grading.
 - [x] Inspected UEMS 2024, Hand Surgery — Fractures and Joint Injuries including Wrist Instability, pp. 86–87. BASIC: assess unstable wrist and hand/wrist ligament injuries; INTERMEDIATE: detailed carpal and DRUJ fracture/dislocation management and wrist biomechanics; ADVANCED: recognise instability patterns, select investigations and interventions, manage carpal/DRUJ ligament injuries and understand diagnostic/therapeutic arthroscopy.
 - [ ] Build a separate standard Study Room lesson after completing the source-to-objective map; do not repeat Chapter 70 anatomy, Chapter 71 examination or Chapter 73 fracture management.
+
+
+## 2026-12-03 — Carpal Instability and Dislocations (Janis Chapter 74 / UEMS Hand Surgery)
+- [x] Confirmed no existing dedicated Chapter 74 lesson file; retained the existing Chapter 73 Carpal Fractures lesson unchanged.
+- [x] Inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 74, pp. 1025–1051, and mapped its instability classifications, SL/LT injuries, DISI/VISI, perilunate injuries, TFCC/DRUJ, imaging, arthroscopy and treatment principles.
+- [x] Inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 74, including Watson testing, chronic scapholunate management and Geissler arthroscopic grading. All learner-facing SBA questions are original.
+- [x] Mapped UEMS PRAS ETR Version 2/2024, Hand Surgery — Fractures and Joint Injuries including Wrist Instability, pp. 86–87, across BASIC, INTERMEDIATE and ADVANCED competencies.
+- [x] Added `src/LearningEngine/carpalInstabilityLesson.ts` with 20 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Kept the lesson distinct from Chapter 70 Hand Anatomy and Biomechanics, Chapter 71 Basic Hand Examination and Chapter 73 Carpal Fractures; detailed fracture algorithms are not duplicated.
+- [x] Integrated the lesson into Study Room routing, direct-lesson availability, Medical Search indexing and Source Crosswalk.
+- [ ] Verify the current-HEAD GitHub Actions checks: `npm install`, `npm run build` and `npm run worker:check`.
+- **Next Study Room topic:** Distal Radius Fractures — audit existing lessons and curriculum aliases before creating or modifying content.

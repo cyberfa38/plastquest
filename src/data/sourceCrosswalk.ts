@@ -1816,3 +1816,33 @@ if (implantBasedBreastReconstructionNode) {
   ];
   implantBasedBreastReconstructionNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Secondary Breast Reconstruction — Janis Chapter 59, Q&A Companion Chapter 59 and UEMS advanced breast reconstruction competencies directly inspected.
+const secondaryBreastReconstructionNode = curriculumRegistry.find(n => n.domain === 'Breast' && n.topic.toLowerCase() === 'secondary reconstruction');
+if (secondaryBreastReconstructionNode) {
+  secondaryBreastReconstructionNode.sourceStatus = 'source-mapped';
+  secondaryBreastReconstructionNode.objectives = [
+    'Assess revision needs using breast footprint, soft-tissue conus and skin envelope',
+    'Correct volume excess, volume deficiency and contour irregularity with liposuction, direct excision or fat grafting',
+    'Restore the inframammary fold using flap, suture or template-based techniques',
+    'Manage major malposition, pocket distortion, skin shortage and radiation-related deformity',
+    'Select contralateral reduction, augmentation, mastopexy or differential procedures for symmetry',
+    'Plan staged refinements and nipple reconstruction after the breast mound is stable',
+    'Assess fat necrosis, imaging changes, implant problems and long-term outcomes',
+  ];
+  secondaryBreastReconstructionNode.prerequisites = ['Breast cancer', 'Autologous breast reconstruction', 'Implant-based breast reconstruction'];
+  secondaryBreastReconstructionNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 59: Secondary Breast Reconstruction', pages: 'pp. 805–811', verified: true, note: 'Directly inspected for revision assessment, footprint/conus/skin envelope, soft-tissue reduction and augmentation, fat grafting, IMF reconstruction, major malposition and contralateral symmetry.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 59: Secondary Breast Reconstruction', pages: 'pp. 534–540', verified: true, note: 'Directly inspected for revision counselling, breast framework, contour correction, fat grafting, symmetry procedures and IMF reconstruction.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Breast Reconstruction — advanced outcomes, revision, lipomodelling and secondary aesthetic correction', pages: 'pp. 38–40', verified: true, note: 'Mapped advanced correction of aesthetic deficiencies, secondary procedures, lipomodelling, flap salvage, outcomes and PROMs. UEMS does not prescribe one universal secondary revision algorithm.' },
+  ];
+  secondaryBreastReconstructionNode.uemsCompetencies = [
+    'Assess long-term clinical outcomes and patient-reported outcome measures',
+    'Identify and correct aesthetic deficiencies as secondary procedures',
+    'Understand lipomodelling indications, complications and follow-up',
+    'Understand revision options after implant, flap or radiation-related deformity',
+    'Obtain informed consent and set realistic expectations for staged reconstruction',
+  ];
+  secondaryBreastReconstructionNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

@@ -2275,3 +2275,36 @@ if (handAnatomyBiomechanicsNode) {
   ];
   handAnatomyBiomechanicsNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Congenital Hand Anomalies — Janis Chapter 72, Q&A Companion Chapter 72 and UEMS 2024 Hand Surgery.
+const congenitalHandAnomaliesNode = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic.toLowerCase() === 'congenital hand anomalies');
+if (congenitalHandAnomaliesNode) {
+  congenitalHandAnomaliesNode.sourceStatus = 'source-mapped';
+  congenitalHandAnomaliesNode.objectives = [
+    'Explain upper-limb embryology and developmental mechanisms of congenital differences',
+    'Use the IFSSH classification while recognising the need for diagnosis-specific systems',
+    'Assess function, growth, associated anomalies and family priorities in a child with a congenital hand difference',
+    'Select appropriate imaging and systemic screening according to the phenotype',
+    'Classify syndactyly and plan timing, staging, web reconstruction and complication prevention',
+    'Assess polydactyly and thumb duplication and plan a stable, aligned functional thumb',
+    'Classify thumb hypoplasia using the modified Blauth system and identify indications for pollicization',
+    'Recognise radial and ulnar longitudinal deficiencies and associated systemic conditions',
+    'Assess cleft hand, constriction band syndrome and common digital deformities',
+    'Counsel families about realistic goals, staged reconstruction, complications and long-term follow-up',
+  ];
+  congenitalHandAnomaliesNode.prerequisites = ['Hand anatomy and biomechanics', 'Basic hand examination', 'Upper-limb embryology'];
+  congenitalHandAnomaliesNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 72: Congenital Hand Anomalies', pages: 'pp. 988–1013', verified: true, note: 'Directly inspected for upper-limb embryology, IFSSH classification, syndactyly, thumb hypoplasia, polydactyly, cleft hand, constriction band syndrome, longitudinal deficiencies and digital deformities.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 72: Congenital Hand Anomalies', pages: 'pp. 639–650', verified: true, note: 'Directly inspected the chapter questions and answer explanations on general principles, embryology, classification, syndactyly, camptodactyly, clinodactyly, thumb hypoplasia, cleft hand, constriction band syndrome and pediatric trigger thumb. PLASTQUEST questions are newly written.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Hand Surgery — Congenital Hand, Vascular Disorders and Tumours', pages: 'pp. 93–94', verified: true, note: 'Mapped BASIC principles, classification, reconstructive principles, timing, embryology and growth; INTERMEDIATE simple syndactyly, polydactyly including thumb duplication and trigger digits; ADVANCED complex syndactyly, radial and ulnar dysplasia, thumb hypoplasia, arthrogryposis and constriction band syndrome.' },
+  ];
+  congenitalHandAnomaliesNode.uemsCompetencies = [
+    'BASIC KNOWLEDGE: principles of management of children’s hand disorders, classification, reconstructive principles and timing of operations for congenital differences',
+    'BASIC KNOWLEDGE: upper-limb embryology, mechanisms of malformation and normal patterns of growth and development',
+    'INTERMEDIATE KNOWLEDGE: trigger digits, polydactyly including thumb duplication, simple syndactyly and Salter–Harris epiphyseal injury',
+    'ADVANCED KNOWLEDGE: complex syndactyly including Apert hand, radial dysplasia, ulnar dysplasia, thumb hypoplasia, upper-limb malformations in arthrogryposis, Madelung deformity and constriction band syndrome',
+    'CLINICAL SKILLS: clinical assessment and non-operative management of children’s hand disorders, with appropriate classification, investigation, counselling and operative planning',
+  ];
+  congenitalHandAnomaliesNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

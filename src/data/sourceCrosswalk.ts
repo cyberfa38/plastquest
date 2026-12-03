@@ -707,3 +707,29 @@ if (nonMelanomaNode) {
     'MDT planning and reconstruction after oncologic excision',
   ];
 }
+
+
+// Head and neck embryology: Chapter 24 source and UEMS mapping.
+const headNeckEmbryologyNode = curriculumRegistry.find(n => n.domain === 'Head & Neck' && n.topic === 'Head and neck embryology');
+if (headNeckEmbryologyNode) {
+  headNeckEmbryologyNode.sourceStatus = 'source-mapped';
+  headNeckEmbryologyNode.objectives = [
+    'Relate germ layers and neural crest to craniofacial development',
+    'Describe pharyngeal arch derivatives and their nerve supply',
+    'Differentiate pharyngeal grooves and pouches and explain branchial anomalies',
+    'Explain facial prominence fusion and the embryological basis of clefts',
+    'Describe palate, tongue, thyroid and external-ear development',
+  ];
+  headNeckEmbryologyNode.prerequisites = ['Basic anatomy', 'Basic cell biology'];
+  headNeckEmbryologyNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 24: Head and Neck Embryology', pages: 'pp. 309–314', verified: true, note: 'Chapter text inspected for germ-layer derivatives, pharyngeal arches/grooves/pouches, facial prominences, cleft embryology, palate, tongue and external ear.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 24: Head and Neck Embryology', pages: 'pp. 229–232', verified: true, note: 'Answer explanations inspected for pharyngeal groove and pouch derivatives, thyroid descent, tongue innervation, craniofacial bone formation and facial prominence fusion. PLASTQUEST questions are newly authored.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', section: 'Head and Neck Surgery — Basic Sciences and Head & Neck Assessment; Craniofacial Surgery — General Principles', pages: 'pp. 60, 96', verified: true, note: 'Directly inspected requirements for head and neck embryology and pharyngeal arch development, including syndromes arising from developmental pathology.' },
+  ];
+  headNeckEmbryologyNode.uemsCompetencies = [
+    'Demonstrate knowledge of head and neck embryology',
+    'Demonstrate knowledge of pharyngeal arch development and syndromes arising from developmental pathology',
+    'Describe the embryology of the craniofacial complex',
+  ];
+  headNeckEmbryologyNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, recall: true };
+}

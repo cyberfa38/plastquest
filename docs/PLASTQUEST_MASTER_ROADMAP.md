@@ -1682,4 +1682,18 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Integrated the lesson into Study Room routing, direct-lesson availability, Medical Search indexing and Source Crosswalk.
 - [x] Checked section/question ID uniqueness, five-option structure, correct-answer index bounds and removed source-narration wording from end-user teaching content.
 - [ ] Verify current-HEAD GitHub Actions: npm install, npm run build and npm run worker:check.
-- **Next Study Room topic:** Carpal Bone Fractures (Janis Chapter 73) — inspect the existing interactive pilot, source coverage and duplication risk before editing or creating anything.
+- **Next Study Room topic:** Carpal instability and dislocations (Janis Chapter 74) — inspect existing lesson/source coverage and avoid repeating Chapter 73 fracture content.
+
+
+## 2026-12-03 — Carpal Fractures (Janis Chapter 73 / UEMS Hand Surgery)
+- [x] Audited the existing `HandFracturesPilot.tsx`: it teaches metacarpal and phalangeal fractures and is mapped to Janis Chapter 76 (pp. 1068–1087); it does not teach carpal fractures. It was retained unchanged to avoid overwriting or conflating distinct chapters.
+- [x] Confirmed the separate `Carpal fractures` curriculum topic already exists; no duplicate curriculum row was added.
+- [x] Directly inspected Janis, Essentials of Plastic Surgery, 3rd ed. (2022), Chapter 73, pp. 1014–1024.
+- [x] Directly inspected Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023), Chapter 73, pp. 651–655, including all ten question stems and answer explanations. PLASTQUEST SBA questions are newly written.
+- [x] Inspected UEMS European Training Requirements for PRAS, Version 2/2024, Hand Surgery syllabus, pp. 86–87. Mapped BASIC assessment and common fracture management, INTERMEDIATE carpal and standard scaphoid fracture management, and ADVANCED complex scaphoid fracture, carpal nonunion, fixation and vascularised bone graft competencies.
+- [x] Created `src/LearningEngine/carpalBoneFracturesLesson.ts` as a separate source-grounded lesson with 20 teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Covered scaphoid anatomy and retrograde vascularity, mechanisms, clinical assessment, five-view imaging, CT/MRI/bone scan roles, acute treatment, proximal pole/displaced fractures, nonunion, humpback deformity, DISI/SNAC, bone grafting, triquetrum, hamate, pisiform, trapezium, capitate, lunate and trapezoid.
+- [x] Integrated the lesson into Study Room routing, direct-lesson availability, Medical Search and Source Crosswalk.
+- [x] Kept the existing metacarpal/phalangeal fracture pilot unchanged and separate.
+- [ ] Verify current-HEAD GitHub Actions: npm install, npm run build and npm run worker:check.
+- **Next Study Room topic:** Carpal instability and dislocations (Janis Chapter 74) — inspect existing lesson/source coverage and avoid repeating Chapter 73 fracture content.

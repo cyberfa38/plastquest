@@ -1548,3 +1548,5 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Verified the lesson and all four integrations; every run passed `npm install`, `npm run build` and `npm run worker:check` (runs 47098888904, 47098936109, 47098944930, 47098953436, 47098966173).
 - [x] Removed the redundant “Breast cancer and MDT” topic from the Breast curriculum registry because its diagnostic and MDT content is already covered by the Breast Cancer lesson.
 - **Next Study Room topic:** Chest Wall Reconstruction — inspect existing lesson status and source mapping before creating or changing anything.
+
+- [ ] Re-run current-HEAD Chest Wall Reconstruction checks after aligning section kinds with the shared lesson schema.

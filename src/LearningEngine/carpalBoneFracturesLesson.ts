@@ -87,7 +87,7 @@ export const carpalBoneFracturesLesson: PlasticSurgeryLesson = {
  id: 'cbf-nonunion', title: 'Scaphoid nonunion and deformity', kind: 'text', estimatedMinutes: 5,
  content: 'Untreated or inadequately treated scaphoid fractures may progress to chronic pain, nonunion and degenerative wrist disease. Humpback deformity describes flexion of the distal fragment relative to the proximal fragment. Unstable nonunion may produce dorsal intercalated segment instability (DISI), with extension of the lunate and proximal scaphoid. Progressive arthritic change can lead to scaphoid nonunion advanced collapse (SNAC) wrist. SNAC is distinct from scapholunate advanced collapse (SLAC), which is usually related to untreated scapholunate ligament injury.',
  bullets: ['Do not confuse DISI with VISI in scaphoid nonunion.', 'Do not confuse SNAC with SLAC.', 'Humpback deformity may be associated with DISI but is not invariably symptomatic.', 'Early recognition and treatment of nonunion may reduce degenerative change.'],
- checkpoint: { question: 'What is the characteristic collapse pattern associated with scaphoid nonunion?', expectedAnswer: 'DISI followed by progressive degenerative change and SNAC wrist.', explanation: 'The Q&A chapter distinguishes this from SLAC, which is associated with scapholunate ligament injury.' }
+ checkpoint: { question: 'What is the characteristic collapse pattern associated with scaphoid nonunion?', expectedAnswer: 'DISI followed by progressive degenerative change and SNAC wrist.', explanation: 'SNAC describes progressive collapse and arthritis after scaphoid nonunion; SLAC follows chronic scapholunate ligament injury.' }
  },
  {
  id: 'cbf-nonunion-reconstruction', title: 'Reconstruction of scaphoid nonunion', kind: 'comparison', estimatedMinutes: 4,
@@ -115,7 +115,7 @@ export const carpalBoneFracturesLesson: PlasticSurgeryLesson = {
  },
  {
  id: 'cbf-hamate-imaging-treatment', title: 'Hamate imaging and treatment', kind: 'algorithm', estimatedMinutes: 4,
- content: 'Specialised lateral, oblique and especially carpal tunnel views may demonstrate a hook fracture; CT is often required for adequate diagnosis. Hook fractures may be treated by ORIF or excision of the fragment, with careful protection of the deep motor branch of the ulnar nerve. Nondisplaced hamate body fractures may be immobilised, but many body fractures occur with associated wrist injuries and require ORIF. Nonunion after immobilisation is common in hamate fracture patterns; the Q&A chapter highlights rates above 50% in some patterns.',
+ content: 'Specialised lateral, oblique and especially carpal tunnel views may demonstrate a hook fracture; CT is often required for adequate diagnosis. Hook fractures may be treated by ORIF or excision of the fragment, with careful protection of the deep motor branch of the ulnar nerve. Nondisplaced hamate body fractures may be immobilised, but many body fractures occur with associated wrist injuries and require ORIF. Nonunion after immobilisation is common in some hamate fracture patterns, with reported rates exceeding 50% in selected patterns.',
  bullets: ['Do not assume a normal standard PA film excludes a hook fracture.', 'Assess for fourth and fifth CMC fracture-dislocation with hamate body injury.', 'A coronal hamate body fracture may require CT and K-wire or screw fixation.', 'Treat associated CMC instability and examine ulnar nerve function.'],
  checkpoint: { question: 'What associated injury should be sought with a hamate body fracture after axial loading?', expectedAnswer: 'Fourth and fifth CMC joint fracture-dislocation or instability.', explanation: 'Hamate body fractures can occur with dorsal translation at the fourth/fifth CMC joints.' }
  },
@@ -147,7 +147,7 @@ export const carpalBoneFracturesLesson: PlasticSurgeryLesson = {
  id: 'cbf-trapezoid', title: 'Trapezoid fractures', kind: 'text', estimatedMinutes: 2,
  content: 'The trapezoid is the least commonly fractured carpal bone because it is protected by surrounding bony anatomy and strong carpal ligaments. It can still be injured in significant trauma, often with associated injuries. Displaced fractures require anatomic reduction and fixation; chronic injuries may require second CMC arthrodesis.',
  bullets: ['Do not overlook the trapezoid in high-energy wrist trauma.', 'Assess the second CMC joint and associated carpal injuries.', 'Displacement requires restoration of articular alignment.'],
- checkpoint: { question: 'Which carpal bone is least commonly fractured in the Q&A chapter?', expectedAnswer: 'The trapezoid.', explanation: 'Its protected position and strong surrounding ligaments make fracture uncommon.' }
+ checkpoint: { question: 'Which carpal bone is least commonly fractured?', expectedAnswer: 'The trapezoid.', explanation: 'Its protected position and strong surrounding ligaments make fracture uncommon.' }
  },
  {
  id: 'cbf-integrated-plan', title: 'Integrated decision-making and follow-up', kind: 'algorithm', estimatedMinutes: 4,

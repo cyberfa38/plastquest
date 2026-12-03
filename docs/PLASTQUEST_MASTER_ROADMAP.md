@@ -1652,5 +1652,5 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Covered lymphatic anatomy and physiology, ISL staging, primary and secondary disease, genetic associations, complications, clinical assessment, differential diagnosis including lipedema, lymphoscintigraphy, MR lymphangiography, ICG, CDT, Barcelona surgical decision framework, LVA, VLNT, donor-site selection and reverse mapping, interposition lymph vessel transplantation, liposuction, Charles/modified Charles/Miller procedures, prophylactic LVA and surgical complications.
 - [x] Recorded the limits of available material: detailed operative indications and steps for Homans, Thompson and Sistrunk procedures are not included in the inspected pages and are not invented.
 - [x] Integrated into Study Room routing, Medical Search indexing and Source Crosswalk; existing curriculum topic retained without duplication.
-- [ ] Verify current-HEAD GitHub Actions: npm install, npm run build and npm run worker:check.
+- [x] Verified current-HEAD GitHub Actions: npm install, npm run build and npm run worker:check all passed (run 47105253283).
 - **Next Study Room topic:** Hand anatomy and biomechanics (Janis Chapter 70) — inspect existing lesson status and source mapping before creating or changing anything.

@@ -1136,3 +1136,14 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Corrected three unsupported section-kind labels in Ear Reconstruction and corrected the same schema mismatch before integrating Lip Reconstruction.
 - [ ] Verify npm install, npm run build, npm run worker:check and lesson-search index validation in GitHub Actions.
 - **Next Study Room topic:** follow the existing Head & Neck sequence after Lip Reconstruction; inspect Mandibular Reconstruction source mapping before implementation.
+
+
+## 2026-12-03 — Mandibular Reconstruction Study Room lesson
+- [x] Inspected Janis, *Essentials of Plastic Surgery*, 3rd ed., Chapter 45: Mandibular Reconstruction, pp. 605–614.
+- [x] Inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed., Chapter 45: Mandibular Reconstruction, pp. 408–415.
+- [x] Mapped UEMS PRAS ETR v2/2024 competencies in Craniomaxillofacial and Orthognathic Surgery, Head and Neck Surgery, and Microsurgery (pp. 68–74, 96–109, 121–124). Specific mandibular reconstruction algorithms remain grounded in Janis Chapter 45.
+- [x] Added `src/LearningEngine/mandibularReconstructionLesson.ts` with 14 structured teaching sections and 15 original five-option SBA Knowledge Check questions. No separate Oral Challenge section.
+- [x] Integrated Mandibular Reconstruction into Study Room routing, direct lesson availability, structured Medical Search indexing and the Head & Neck source crosswalk.
+- [x] Kept source review status at `inspected`; independent specialist approval remains outstanding.
+- [ ] Verify npm install, npm run build, npm run worker:check and lesson-search index validation in GitHub Actions.
+- **Next Study Room topic:** Pharyngeal and Oesophageal Reconstruction.

@@ -1947,3 +1947,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Kept the lesson distinct from crush/degloving, open fractures, vascular injury and hand coverage; no unrelated Case Arena case was attached.
 - [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
 - **Next Study Room topic:** Upper Extremity Compression Syndromes (Janis Chapter 92) — audit the existing Compression neuropathies topic, lessons, routes, Medical Search, Source Crosswalk and Case Arena before deciding whether this is a distinct lesson or a consolidation.
+
+## 2026-12-03 — Upper Extremity Compression Syndromes (Janis Chapter 92)
+- [x] Audited the existing Hand & Upper Extremity curriculum topic, Study Room renderer, Medical Search registry, Source Crosswalk and Case Arena. Kept the existing learner-facing topic label "Compression neuropathies"; no duplicate curriculum row was created.
+- [x] Inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 92, pp. 1272–1286: median nerve anatomy and carpal tunnel syndrome; pronator and anterior interosseous syndromes; radial tunnel, posterior interosseous and superficial radial nerve compression; cubital tunnel syndrome; Guyon canal zones; diagnostic testing, imaging, nonoperative care, decompression options and complications.
+- [x] Inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 92, pp. 810–811, including nerve localisation, compression physiology, Wartenberg syndrome versus sign, cubital tunnel decompression and Guyon canal zones. All PLASTQUEST questions are newly written.
+- [x] Mapped UEMS PRAS ETR Version 2/2024, Nerve and Nerve-related Disorders, pp. 91–93, and Microsurgical Repair of the Nerves, pp. 122–123. The ETR explicitly includes nerve compression in the diagnostic and management competency, electrophysiological investigation and ultrasound, carpal tunnel release and simple cubital tunnel decompression.
+- [x] Added `src/LearningEngine/compressionNeuropathiesLesson.ts` with 20 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Added the standard Study Room LessonRenderer route without changing the existing curriculum label or sequence.
+- [x] Registered all lesson sections in Medical Search and populated the existing Compression neuropathies Source Crosswalk node with verified source and UEMS mapping.
+- [x] Audited Case Arena: existing combined median-ulnar palsy and ulnar claw cases are traumatic palsy/reconstruction cases, not focal entrapment cases. No unrelated case was attached.
+- [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
+- **Next Study Room topic:** Brachial Plexus (Janis Chapter 93) — audit existing lesson, route, searchable entry, Source Crosswalk and Case Arena before modifying anything.

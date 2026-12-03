@@ -3288,3 +3288,43 @@ if (chemicalPeelsNode) {
     recall: true
   };
 }
+
+
+// Rhinoplasty — source-inspected clinical mapping; independent specialist approval remains outstanding.
+const rhinoplastyNode = curriculumRegistry.find(n => n.domain === 'Aesthetic' && n.topic === 'Rhinoplasty');
+if (rhinoplastyNode) {
+  rhinoplastyNode.sourceStatus = 'source-mapped';
+  rhinoplastyNode.objectives = [
+    'Describe nasal bone, cartilage, soft-tissue structures and aesthetic units',
+    'Explain nasal vascular and sensory nerve supply and nasal physiology',
+    'Assess nasal airway function, internal and external valves and common causes of obstruction',
+    'Perform systematic preoperative analysis using frontal, lateral and basal views',
+    'Assess patient motivation, expectations and psychological suitability including body dysmorphic disorder',
+    'Compare open and closed approaches and select appropriate incisions',
+    'Plan dorsal reduction, osteotomies, septal correction, tip refinement and alar base procedures',
+    'Select graft materials and understand spreader, columellar strut, alar batten and contour grafts',
+    'Recognise complications, functional sequelae and indications for revision rhinoplasty'
+  ];
+  rhinoplastyNode.prerequisites = ['Aesthetic facial anatomy','Facial analysis'];
+  rhinoplastyNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 115: Rhinoplasty', pages: 'pp. 1612–1641', verified: true, note: 'Inspected nasal anatomy, vascularity, innervation, airway physiology and valves, preoperative analysis, open and closed approaches, incisions, dorsal reduction, osteotomies, septal work, tip techniques, grafts, alar base surgery and complications.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 115: Rhinoplasty', pages: 'pp. 1020–1035', verified: true, note: 'Inspected applied questions on nasal anatomy, airway, vascularity, innervation, grafts, approaches, septal incisions, dorsal deformities, tip refinement and surgical sequelae. All PLASTQUEST questions are newly written.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Aesthetic Surgery — Rhinoplasty and Otoplasty', pages: 'pp. 21–23', verified: true, note: 'Mapped BASIC knowledge and clinical assessment, INTERMEDIATE dorsal, osteotomy, approach, septal, alar and tip techniques, and ADVANCED functional complications and secondary rhinoplasty.' }
+  ];
+  rhinoplastyNode.uemsCompetencies = [
+    'BASIC: knowledge of nasal anatomy, blood and nerve supply, nasal physiology, facial aesthetics and psychological implications',
+    'BASIC: focused history, standard photographs, preoperative appearance and functional examination, and recognition of body dysmorphic disorder',
+    'INTERMEDIATE: dorsal hump reduction and augmentation, osteotomies, open and endonasal approaches, septal and alar cartilage management, dome suturing and grafting',
+    'ADVANCED: manage functional complications and secondary rhinoplasty'
+  ];
+  rhinoplastyNode.contentChecklist = {
+    ...emptyChecklist,
+    coreKnowledge: true,
+    anatomy: true,
+    assessmentAndClassification: true,
+    principlesAndOptions: true,
+    complications: true,
+    outcomesAndFollowUp: true,
+    recall: true
+  };
+}

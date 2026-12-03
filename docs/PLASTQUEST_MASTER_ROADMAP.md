@@ -1065,3 +1065,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Pilot content is extracted from source strings and JSX text at build time in the search-index module; copyrighted source Markdown is still excluded. Structured lessons continue to navigate to the exact matching section; pilot matches open the owning interactive lesson.
 - Extended `scripts/check-lesson-search-index.mjs` so the six pilot files and extraction path are checked during `npm run build`.
 - [x] Verified on GitHub Actions run #47065437422 (commit `20257149ba820e3e94a1d07813aa0079fa54c012`): search-index validation passed for 42 structured lesson records and the six pilot source imports; `npm run build` and `npm run worker:check` both passed.
+
+
+## Continuation update — 2026-12-03: Medical Search audit
+- [x] Confirmed the Medical Search page already searches indexed Study Room lesson-section content, not only topic metadata.
+- [x] Structured lesson indexing includes section body text, bullets, table headers/rows, Knowledge Check prompts/answers/explanations, level content, tags and source provenance.
+- [x] Search results show a contextual snippet and open the matching Study Room section where a stable section ID exists.
+- [x] Removed Facial fractures from the learner-facing Medical Search topic pathways and full-text lesson registry, consistent with the agreed PLASTQUEST scope.
+- [x] Added a CI guard so Facial fractures cannot silently re-enter the learner-facing search index.
+- [ ] Expand raw-text indexing and validation to every interactive pilot lesson not already represented by a structured lesson record.
+- [ ] Improve matching for clinical synonyms and multi-term queries; verify ranking and result navigation on mobile.
+- [ ] Audit index coverage against the visible Study Room curriculum and report indexed versus unindexed topics honestly.
+- [ ] Re-run the full build and worker dry-run after these changes.

@@ -170,7 +170,7 @@ export const pharyngealOesophagealReconstructionLesson: PlasticSurgeryLesson = {
  'Plan a reliable airway, tracheostomy strategy when indicated, feeding access and postoperative monitoring.',
  'Discuss the reconstructive lifeboat and salvage options before starting the operation.',
  ],
- checkpoint: { question: 'Why should recipient-vessel options and a backup plan be agreed before flap harvest?', expectedAnswer: 'Prior surgery and radiotherapy may damage or remove usual recipient vessels; early planning prevents delay and supports safe flap transfer.', explanation: 'UEMS expects planning, vascular assessment, microsurgical principles and flap-salvage knowledge.' },
+ checkpoint: { question: 'Why should recipient-vessel options and a backup plan be agreed before flap harvest?', expectedAnswer: 'Prior surgery and radiotherapy may damage or remove usual recipient vessels; early planning prevents delay and supports safe flap transfer.', explanation: 'Reviewing recipient vessels and backup options before harvest reduces delay and helps avoid an unsuitable pedicle or compromised anastomosis.' },
  },
  {
  id: 'complications', title: 'Complications and their management', kind: 'complications', estimatedMinutes: 7,

@@ -1586,3 +1586,5 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - **Next Study Room topic:** Perineal Reconstruction — inspect existing lesson status and source mapping before creating or changing anything.
 
 - [ ] Re-run current-HEAD Posterior Trunk Reconstruction checks after aligning section kinds with the shared lesson schema.
+
+- [ ] Re-run current-HEAD Perineal Reconstruction checks after aligning section kinds with the shared lesson schema.

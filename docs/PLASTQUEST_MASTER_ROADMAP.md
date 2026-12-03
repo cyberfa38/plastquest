@@ -1545,5 +1545,6 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Added `src/LearningEngine/oncoplasticBreastSurgeryLesson.ts` with 16 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
 - [x] Kept this lesson focused on advanced operative reconstruction after tumour excision: volume displacement/replacement, therapeutic mammoplasty, perforator flaps, margins, clips and symmetry. Cancer diagnosis and systemic treatment remain in Breast Cancer.
 - [x] Integrated into Study Room routing, Medical Search discovery, searchable lesson indexing and Source Crosswalk.
-- [ ] Verify GitHub Actions build, `npm run build` and `npm run worker:check` for the lesson and each integration commit.
-- **Next Study Room topic:** Review the remaining breast curriculum for overlap. The separate “Breast cancer and MDT” entry is already covered by Breast Cancer; do not create a duplicate lesson.
+- [x] Verified the lesson and all four integrations; every run passed `npm install`, `npm run build` and `npm run worker:check` (runs 47098888904, 47098936109, 47098944930, 47098953436, 47098966173).
+- [x] Removed the redundant “Breast cancer and MDT” topic from the Breast curriculum registry because its diagnostic and MDT content is already covered by the Breast Cancer lesson.
+- **Next Study Room topic:** Chest Wall Reconstruction — inspect existing lesson status and source mapping before creating or changing anything.

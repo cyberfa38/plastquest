@@ -34,9 +34,9 @@ import { carpalInstabilityLesson } from '../LearningEngine/carpalInstabilityLess
 import { distalRadiusFracturesLesson } from '../LearningEngine/distalRadiusFracturesLesson';
 import { metacarpalPhalangealFracturesLesson } from '../LearningEngine/metacarpalPhalangealFracturesLesson';
 import { fingertipNailBedLesson } from '../LearningEngine/fingertipNailBedLesson';
+import { flexorTendonInjuriesLesson } from '../LearningEngine/flexorTendonInjuriesLesson';
 import { basicHandExaminationLesson } from '../LearningEngine/basicHandExaminationLesson';
 import reconstructivePilotSource from '../LearningEngine/ReconstructivePrinciplesPilot.tsx?raw';
-import flexorTendonPilotSource from '../LearningEngine/FlexorTendonPilot.tsx?raw';
 import extensorTendonPilotSource from '../LearningEngine/ExtensorTendonPilot.tsx?raw';
 import peripheralNervePilotSource from '../LearningEngine/PeripheralNervePilot.tsx?raw';
 import tissueexpansionpilotPilotSource from '../LearningEngine/TissueExpansionPilot.tsx?raw';
@@ -122,7 +122,6 @@ const extractPilotText = (source: string) => {
 };
 const pilotSearchEntries: LessonSearchEntry[] = [
   {id:'pilot:reconstructive-ladder',lessonId:'pilot:reconstructive-ladder',topic:'Reconstructive ladder',world:'Foundations',sectionTitle:'Interactive pilot lesson',kind:'interactive-pilot',text:extractPilotText(reconstructivePilotSource),tags:['reconstruction','decision making','flaps'],sources:['Janis, Essentials of Plastic Surgery, 3rd ed., Chapters 2 and 4, pp. 12–20 and 32–55'],reviewStatus:'source-inspected'},
-  {id:'pilot:flexor-tendon-injuries',lessonId:'pilot:flexor-tendon-injuries',topic:'Flexor tendon injuries',world:'Hand & Upper Extremity',sectionTitle:'Interactive pilot lesson',kind:'interactive-pilot',text:extractPilotText(flexorTendonPilotSource),tags:['flexor tendon','Verdan zones','repair','rehabilitation'],sources:['Janis, Essentials of Plastic Surgery, 3rd ed., Chapter 80, pp. 1125–1138'],reviewStatus:'source-inspected'},
   {id:'pilot:extensor-tendon-injuries',lessonId:'pilot:extensor-tendon-injuries',topic:'Extensor tendon injuries',world:'Hand & Upper Extremity',sectionTitle:'Interactive pilot lesson',kind:'interactive-pilot',text:extractPilotText(extensorTendonPilotSource),tags:['extensor tendon','zones','repair','rehabilitation'],sources:['Janis, Essentials of Plastic Surgery, 3rd ed., Chapter 81, pp. 1142–1152'],reviewStatus:'source-inspected'},
   {id:'pilot:peripheral-nerve-injuries',lessonId:'pilot:peripheral-nerve-injuries',topic:'Peripheral nerve injuries',world:'Hand & Upper Extremity',sectionTitle:'Interactive pilot lesson',kind:'interactive-pilot',text:extractPilotText(peripheralNervePilotSource),tags:['peripheral nerve','Seddon','Sunderland','nerve repair'],sources:['Janis, Essentials of Plastic Surgery, 3rd ed., Chapter 94, pp. 1305–1315'],reviewStatus:'source-inspected'},
   {id:'pilot:tissue-expansion',lessonId:'pilot:tissue-expansion',topic:'Tissue expansion',world:'Foundations',sectionTitle:'Interactive pilot lesson',kind:'interactive-pilot',text:extractPilotText(tissueexpansionpilotPilotSource),tags:['tissue expansion','expansion','skin','flap','defect'],sources:['PLASTQUEST interactive pilot lesson; source mapping retained in lesson content'],reviewStatus:'source-inspected'},

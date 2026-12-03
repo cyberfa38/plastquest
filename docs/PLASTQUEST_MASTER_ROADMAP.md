@@ -1352,3 +1352,5 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Integrated the lesson into Study Room routing, Medical Search discovery, searchable lesson indexing and Source Crosswalk.
 - [ ] Verify GitHub Actions build, `npm run build` and `npm run worker:check` for the lesson and each integration commit.
 - **Next Study Room topic:** Gynecomastia — inspect the Chapter 55 source mapping and existing lesson status before creating or changing anything.
+
+- [ ] Re-run current-HEAD integration validation after the Breast Reduction lesson schema correction; older failed runs tested pre-fix commits.

@@ -1258,3 +1258,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Source review status: inspected; independent specialist approval remains outstanding.
 - [ ] Verify npm run build, npm run worker:check and deployment.
 - **Next topic in Head & Neck sequence:** Face Transplantation.
+
+
+## 2026-12-03 — Face Transplantation
+- [x] Directly inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 48, pp. 656–663.
+- [x] Directly inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 48, pp. 439–444.
+- [x] Inspected UEMS PRAS ETR Version 2/2024. Mapped only broad microsurgery, reconstructive planning and MDT competencies; no face-transplant-specific UEMS competency was identified.
+- [x] Added 15 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Integrated into Study Room routing, direct lesson availability, Medical Search and source crosswalk.
+- [x] Covered indications, FACES, contraindications, candidate workup, surgical planning, donor/recipient teams, operative sequence, immunosuppression, rejection/Banff, outcomes and ethical controversies.
+- [x] Historical outcomes and mortality data are explicitly identified as source-era data, not current global statistics.
+- [x] Source review status: inspected; independent specialist approval remains outstanding.
+- [ ] Verify npm run build, npm run worker:check and deployment.
+- **Next topic in Head & Neck sequence:** continue with the next topic in the Master Roadmap after Face Transplantation.

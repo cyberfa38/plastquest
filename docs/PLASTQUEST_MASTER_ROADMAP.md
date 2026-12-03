@@ -1006,3 +1006,10 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Routed the lesson directly in Study Room and corrected Curriculum's **Start learning** action to use a single navigation helper that sets the topic, resets the stage and exits the Curriculum detail state before opening Study Room.
 - No Oral Challenge section was added. XP/mastery eligibility remains locked until independent clinical approval. The broader XP system audit/rebalancing is intentionally deferred until the Study Room content sequence is complete, as requested.
 - Next visible Head & Neck topic after Facial trauma remains **Facial fractures**. Do not skip or duplicate the existing facial soft-tissue trauma lesson.
+
+## 2026-12-03 — Curriculum learner-facing clarity
+- Removed internal source-mapping labels (Mapped, Not mapped, Source-reviewed) and source-coverage counts from the learner-facing Curriculum UI. Source mapping/review metadata remains internal content-governance data.
+- Curriculum topic rows now show only learner-relevant availability/completion wording: interactive lesson available, learning guide in development, or completed.
+- Moved Topic Overview directly above the topic list so selecting a topic reveals its summary and learning objectives immediately, rather than below the full list.
+- Removed the redundant Oral Challenge action from the Curriculum topic panel; Study Room remains the learning destination.
+- Build verification for the UI commits is running in GitHub Actions; do not mark verified until the latest run passes.

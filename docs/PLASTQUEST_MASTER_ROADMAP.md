@@ -2032,3 +2032,19 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Lesson structure remains teaching content plus Knowledge Check only. No separate Oral Challenge, learner-level selector/filter, or new Case Arena content was added.
 - GitHub Actions validation is pending for the lesson and integration commits. Do not mark the lesson build-verified until the latest current-HEAD run passes `npm install`, `npm run build` and `npm run worker:check`.
 - **Next Hand & Upper Extremity topic:** Osteoarthritis of the hand. Inspect its existing topic, source mapping and lesson status before creating or changing anything.
+
+
+## 2026-12-03 — Osteoarthritis of the Hand Study Room lesson
+- Audited the existing Hand & Upper Extremity curriculum row. **Osteoarthritis of the hand** already existed in the learner-facing curriculum; no duplicate topic was created.
+- Confirmed there was no existing dedicated OA Study Room lesson file under the checked lesson-file naming variants, no direct Study Room renderer route, no direct interactive-lesson availability registration, and no structured Medical Search registration. The Source Crosswalk topic seed was also missing this existing curriculum topic.
+- Directly inspected the primary teaching material for hand/wrist OA (Chapter 99, pp. 1377–1388), the corresponding Q&A Companion material (Chapter 99, pp. 865–873), and UEMS ETR Version 2/2024 Hand Surgery — Osteoarthritis and Inflammatory Arthritis (pp. 88–89).
+- Added `src/LearningEngine/osteoarthritisHandLesson.ts` with 15 structured teaching sections and 20 original five-option single-best-answer Knowledge Check questions.
+- Covered primary/secondary OA, joint distribution, mechanical pain pattern, structured examination, standard and specialised radiographs (Robert’s, Eaton stress and Bett’s/Gedda’s views), Eaton CMC staging, conservative care, surgical indications, thumb CMC instability versus established arthritis, trapeziectomy and adjuncts, MCP/PIP/DIP procedures, mucous cysts, SLAC/SNAC, wrist salvage, complications and rehabilitation.
+- Kept the content distinct from the preceding Rheumatoid Arthritis lesson: no repeated teaching block on pannus, inflammatory synovitis, rheumatoid deformity mechanisms, attritional tendon rupture, systemic RA manifestations or DMARD perioperative management. RA is referenced only where a clinical differential is necessary.
+- Added the existing OA topic to the Hand Surgery Source Crosswalk seed and mapped inspected Janis/Q&A sources plus UEMS BASIC, INTERMEDIATE and ADVANCED coverage. UEMS mapping is expressed as internal competency coverage, not learner-facing curriculum/document recall.
+- Integrated the lesson into Study Room routing, interactive-lesson availability and structured Medical Search indexing. Existing curriculum order and label remain unchanged.
+- Learner-facing content contains no book, author, chapter, page, syllabus, source-attribution or competency-framework narration. Source provenance remains in internal lesson metadata and Source Crosswalk only.
+- Lesson source status is **inspected**; all 20 questions are **content-inspected**. Independent specialist clinical approval is outstanding. No XP/mastery eligibility is implied.
+- No new Case Arena case was created or linked. Dedicated OA Case Arena coverage remains a separate future audit item.
+- GitHub Actions validation is pending for the final current HEAD. Do not mark this lesson build-verified until `npm install`, `npm run build` and `npm run worker:check` pass on the latest commit.
+- **Next Hand & Upper Extremity topic:** Upper-extremity vascular disorders. Inspect the existing topic, source mapping, lesson status and case coverage before implementation; do not create a duplicate curriculum row.

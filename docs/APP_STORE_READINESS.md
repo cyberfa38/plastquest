@@ -86,3 +86,8 @@ Do not submit until all release blockers below are checked, documented, and sign
 - Apple Developer agreements/guidelines: https://developer.apple.com/support/terms/
 
 Last updated: 2026-12-01
+
+## Learner-facing source display vs internal provenance
+- [ ] Keep source bibliography, chapter/page mapping, UEMS crosswalk and editorial review-status metadata out of the learner-facing product UI unless a specific license or legal obligation requires attribution.
+- [ ] Retain complete internal source provenance and rights/permission evidence for editorial QA and App Review/legal requests.
+- [ ] Verify lesson text, MCQs, explanations, figures and other assets are original or properly licensed; removing visible source labels does not cure copyright infringement or plagiarism.

@@ -1455,6 +1455,36 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 
 
 ## 2026-12-03 — Implant-Based Breast Reconstruction (Chapter 58)
+## 2026-12-03 — Nipple-Areolar Reconstruction (Chapter 60)
+- [x] Directly inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 60, pp. 812–826.
+- [x] Directly inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 60, pp. 541–547.
+- [x] Mapped UEMS PRAS ETR Version 2/2024 advanced breast reconstruction competencies, including nipple reconstruction techniques and long-term outcomes/PROMs (pp. 38–40).
+- [x] Added `src/LearningEngine/nippleAreolarReconstructionLesson.ts` with 16 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Kept this lesson focused on NAC completion and inverted nipple correction; breast mound reconstruction and secondary mound revisions remain in separate chapters.
+- [x] Integrated into Study Room routing, Medical Search discovery, searchable lesson indexing and Source Crosswalk.
+- [ ] Verify GitHub Actions build, `npm run build` and `npm run worker:check` for the lesson and each integration commit.
+- **Next Study Room topic:** Breast Reconstruction — comprehensive assessment and decision-making. Inspect existing lesson status and source mapping before creating or changing anything.
+
+- [x] Directly inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 58, pp. 794–804.
+- [x] Directly inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 58, pp. 527–533.
+- [x] Inspected UEMS PRAS ETR Version 2/2024, Breast Reconstruction — Implant Based Techniques, pp. 37–38. Mapped indications/contraindications, device anatomy, alloplastic and dermal support materials, infection, extrusion, capsular contracture, radiotherapy effects, BIA-ALCL/BIA-SCC, consent, subpectoral pocket and staged/prepectoral techniques.
+- [x] Added `src/LearningEngine/implantBasedBreastReconstructionLesson.ts` with 17 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Kept this lesson distinct from autologous reconstruction: device choice, mastectomy-flap viability, pocket planes, expanders, ADM, device complications and implant-associated malignancy awareness.
+- [x] Integrated into Study Room routing, Medical Search discovery, searchable lesson indexing and Source Crosswalk.
+- [x] Verified the lesson and all four current-HEAD integrations; every run passed `npm install`, `npm run build` and `npm run worker:check` (runs 47096277765, 47096322832, 47096332449, 47096339031, 47096349784).
+- **Next Study Room topic:** Secondary Breast Reconstruction — inspect existing lesson status and source mapping before creating or changing anything.
+
+
+## 2026-12-03 — Nipple-Areolar Reconstruction (Chapter 60)
+- [x] Directly inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 60, pp. 812–826.
+- [x] Directly inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 60, pp. 541–547.
+- [x] Mapped UEMS PRAS ETR Version 2/2024 advanced breast reconstruction competencies, including nipple reconstruction techniques and long-term outcomes/PROMs (pp. 38–40).
+- [x] Added `src/LearningEngine/nippleAreolarReconstructionLesson.ts` with 16 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Kept this lesson focused on NAC completion and inverted nipple correction; breast mound reconstruction and secondary mound revisions remain in separate chapters.
+- [x] Integrated into Study Room routing, Medical Search discovery, searchable lesson indexing and Source Crosswalk.
+- [ ] Verify GitHub Actions build, `npm run build` and `npm run worker:check` for the lesson and each integration commit.
+- **Next Study Room topic:** Breast Reconstruction — comprehensive assessment and decision-making. Inspect existing lesson status and source mapping before creating or changing anything.
+
 - [x] Directly inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 58, pp. 794–804.
 - [x] Directly inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 58, pp. 527–533.
 - [x] Inspected UEMS PRAS ETR Version 2/2024, Breast Reconstruction — Implant Based Techniques, pp. 37–38. Mapped indications/contraindications, device anatomy, alloplastic and dermal support materials, infection, extrusion, capsular contracture, radiotherapy effects, BIA-ALCL/BIA-SCC, consent, subpectoral pocket and staged/prepectoral techniques.

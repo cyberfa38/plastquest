@@ -46,7 +46,7 @@ export type CurriculumNode = {
 const topicSeed: { domain: string; part: string; topics: string[] }[] = [
  {domain:'Foundations',part:'Part I — Foundations',topics:['Wound healing','Complex wound management','Sutures and needles','Basics of flaps','Perforator flaps','Tissue expansion','Microsurgery','Biomaterials','Negative Pressure Wound Therapy','Lasers','Anesthesia','Pain management in plastic surgery','Photography','Complication prevention','Reconstructive ladder']},
  {domain:'Skin & Soft Tissue',part:'Part II — Skin & Soft Tissue',topics:['Skin anatomy','Wound closure','Scar management','Skin grafting','Skin cancer and melanoma','Burns','Vascular anomalies','Congenital melanocytic nevi','Melanoma','Non-melanoma skin cancer','Soft-tissue sarcoma','DFSP','Benign lesions','Margins and reconstruction']},
- {domain:'Head & Neck',part:'Part III — Head & Neck',topics:['Head and neck embryology','Surgical treatment of migraine headaches','Craniosynostosis','Craniofacial clefts','Distraction osteogenesis','Cleft lip','Cleft palate','Pierre Robin sequence','Microtia','Prominent ear','Facial trauma','Facial fractures','Nasal reconstruction','Eyelid reconstruction','Ear reconstruction','Lip reconstruction','Mandibular reconstruction','Pharyngeal and oesophageal reconstruction','Facial reanimation','Nasal trauma']},
+ {domain:'Head & Neck',part:'Part III — Head & Neck',topics:['Head and neck embryology','Surgical treatment of migraine headaches','Craniosynostosis','Craniofacial clefts','Distraction osteogenesis','Cleft lip','Cleft palate','Pierre Robin sequence','Microtia','Prominent ear','Facial trauma','Facial soft-tissue trauma','Facial fractures','Nasal reconstruction','Eyelid reconstruction','Ear reconstruction','Lip reconstruction','Mandibular reconstruction','Pharyngeal and oesophageal reconstruction','Facial reanimation','Nasal trauma']},
  {domain:'Breast',part:'Part IV — Breast',topics:['Breast anatomy and embryology','Congenital breast deformities','Augmentation','Mastopexy','Augmentation-mastopexy','Breast reduction','Gynecomastia','Breast cancer','Autologous reconstruction','Implant reconstruction','Secondary reconstruction','Nipple-areola reconstruction','Breast assessment','Breast cancer and MDT','Oncoplastic techniques']},
  {domain:'Trunk & Lower Extremity',part:'Part V — Trunk & Lower Extremity',topics:['Chest wall reconstruction','Abdominal wall reconstruction','Posterior trunk reconstruction','Perineal reconstruction','Genitourinary reconstruction','Pressure sores','Lower extremity reconstruction','Lymphedema']},
  {domain:'Hand Surgery',part:'Part VI — Hand, Wrist & Upper Extremity',topics:['Hand anatomy and examination','Hand anatomy and biomechanics','Basic hand examination','Congenital hand anomalies','Carpal fractures','Carpal instability and dislocations','Flexor tendon injuries','Extensor tendon injuries','Tendon injuries','Peripheral nerve injuries','Peripheral nerve reconstruction','Fractures and dislocations','Replantation','Replantation and revascularisation','Dupuytren disease','Compression neuropathies','Tendon transfers','Hand infections','Upper-extremity vascular disorders']},
@@ -987,4 +987,35 @@ if (prominentEarNode) {
     'Plan primary and secondary otoplasty and manage postoperative complications',
   ];
   prominentEarNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}
+
+
+// Facial soft-tissue trauma — Essentials Chapter 34 / UEMS 2024 trauma assessment and technical skills.
+// Deliberately excludes facial skeletal trauma and fracture management.
+const facialSoftTissueNode = curriculumRegistry.find(n => n.domain === 'Head & Neck' && n.topic === 'Facial soft-tissue trauma');
+if (facialSoftTissueNode) {
+  facialSoftTissueNode.sourceStatus = 'source-mapped';
+  facialSoftTissueNode.objectives = [
+    'Prioritise airway, haemorrhage control and associated injuries using ATLS principles',
+    'Classify facial soft-tissue wounds and assess mechanism, contamination and tissue viability',
+    'Document facial nerve, trigeminal, ocular, lacrimal, oral and salivary duct function before anaesthesia',
+    'Perform irrigation, conservative debridement, haemostasis and anatomical layered repair',
+    'Recognise and manage bite wounds, scalp avulsions and specialised facial structure injuries',
+    'Plan follow-up and manage infection, scarring, functional deformity and nerve or duct complications',
+  ];
+  facialSoftTissueNode.prerequisites = ['ATLS and trauma assessment', 'Facial anatomy', 'Wound healing', 'Basic suturing'];
+  facialSoftTissueNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 34: Facial Soft Tissue Trauma', pages: 'pp. 430–443', verified: true, note: 'Chapter inspected for wound classification, ATLS assessment, haemostasis, irrigation/debridement, repair, bites, specialised structures, scalp/ear/lip/eyelid wounds and complications.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 34: Facial Soft Tissue Trauma', pages: 'pp. 305–311', verified: true, note: 'Questions and explanations inspected for wound care, human bites, scalp repair, perioral injury, lacrimal system, parotid duct, nerve blocks and clinical scenarios. PLASTQUEST questions are original.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', section: 'Craniomaxillofacial trauma: assessment and technical skills relevant to soft-tissue injuries', pages: 'pp. 72–73', verified: true, note: 'Mapped only to ATLS-based trauma assessment, facial soft-tissue examination and repair, nerve repair under magnification and duct stenting/repair. Facial skeletal trauma and fracture competencies are explicitly excluded from this lesson.' },
+  ];
+  facialSoftTissueNode.uemsCompetencies = [
+    'Work within a trauma team using ATLS primary and secondary survey principles',
+    'Assess facial soft-tissue wounds and examine cranial nerves and specialised structures',
+    'Perform intraoral and extraoral soft-tissue handling and suturing',
+    'Repair nerve injuries under magnification',
+    'Recognise and arrange specialist management of lacrimal and salivary duct injuries',
+    'Prioritise treatment and collaborate with ophthalmology, ENT, maxillofacial surgery and other teams',
+  ];
+  facialSoftTissueNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }

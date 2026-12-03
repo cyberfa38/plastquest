@@ -46,6 +46,7 @@ import { handFingerAmputationsLesson } from '../LearningEngine/handFingerAmputat
 import { handTransplantationLesson } from '../LearningEngine/handTransplantationLesson';
 import { handRehabilitationLesson } from '../LearningEngine/handRehabilitationLesson';
 import { thumbReconstructionLesson } from '../LearningEngine/thumbReconstructionLesson';
+import { handSoftTissueCoverageLesson } from '../LearningEngine/handSoftTissueCoverageLesson';
 import { basicHandExaminationLesson } from '../LearningEngine/basicHandExaminationLesson';
 import reconstructivePilotSource from '../LearningEngine/ReconstructivePrinciplesPilot.tsx?raw';
 import tissueexpansionpilotPilotSource from '../LearningEngine/TissueExpansionPilot.tsx?raw';

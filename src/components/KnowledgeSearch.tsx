@@ -49,10 +49,23 @@ const topics:Topic[]=[
   {world:"Trauma & Emergency",title:"Crush and degloving",description:"Crush and degloving injury topics."},
 ];
 const sourceCards=[{name:'Essentials of Plastic Surgery (2022)',role:'Core topic learning'},{name:'PRS Board Review — Pearls of Wisdom',role:'Exam-oriented review'},{name:'UEMS European Training Requirements (2024)',role:'Curriculum mapping'},{name:'Plastic Surgery Case Review — Oral Board Study Guide',role:'Clinical case practice'},{name:'Essentials Q&A Companion (2023)',role:'Active recall and questions'}];
+// Clinical synonyms and common abbreviations improve recall without changing indexed lesson text.
+const clinicalSynonyms: Record<string, string[]> = {
+  nose: ['nasal'], nasal: ['nose'], stsg: ['split thickness skin graft'], ftsg: ['full thickness skin graft'],
+  diep: ['deep inferior epigastric perforator'], tram: ['transverse rectus abdominis'], alt: ['anterolateral thigh'],
+  siea: ['superficial inferior epigastric artery'], bcc: ['basal cell carcinoma'], scc: ['squamous cell carcinoma'],
+  nmsc: ['non melanoma skin cancer'], npwt: ['negative pressure wound therapy', 'vacuum assisted closure'],
+  'negative pressure': ['npwt', 'vacuum assisted closure'], vca: ['vascularized composite allograft'],
+  keloid: ['keloidal scar'], nerve: ['neuropathy'], flap: ['flaps'], burn: ['burns'],
+};
+const searchGroups = (query: string) => query.toLocaleLowerCase().split(/[\\s,;:./()_-]+/).filter(Boolean).map(term =>
+  [term, ...(clinicalSynonyms[term] || []).flatMap(alias => alias.toLocaleLowerCase().split(/[\\s-]+/).filter(Boolean))]
+);
+
 export default function KnowledgeSearch({onOpenTopic}:{onOpenTopic:(world:string,topic:string,action?:'study'|'exam',sectionId?:string)=>void}){
  const [query,setQuery]=useState('');const [world,setWorld]=useState('All');
- const topicResults=useMemo(()=>topics.filter(t=>(world==='All'||t.world===world)&&(!query.trim()||[t.title,t.world,t.description].join(' ').toLowerCase().includes(query.trim().toLowerCase()))),[query,world]);
- const indexedResults=useMemo(()=>{if(!query.trim())return[];const terms=[...new Set(query.toLocaleLowerCase().split(/[\s,;:./()_-]+/).filter(Boolean))];return lessonSearchIndex.map(entry=>{const searchable=[entry.topic,entry.sectionTitle,entry.text,...entry.tags].join(' ').toLocaleLowerCase();const score=terms.reduce((total,term)=>total+(searchable.includes(term)?1:0),0);const phraseBonus=searchable.includes(query.trim().toLocaleLowerCase())?terms.length:0;return{entry,score,rank:score+phraseBonus}}).filter(hit=>hit.score===terms.length&&(world==='All'||hit.entry.world===world)).sort((a,b)=>b.rank-a.rank||a.entry.sectionTitle.localeCompare(b.entry.sectionTitle)).slice(0,60).map(hit=>hit.entry)},[query,world]);
+ const topicResults=useMemo(()=>{if(!query.trim())return topics.filter(t=>world==='All'||t.world===world);const groups=searchGroups(query);return topics.filter(t=>{if(world!=='All'&&t.world!==world)return false;const haystack=[t.title,t.world,t.description].join(' ').toLocaleLowerCase();return groups.every(group=>group.some(term=>haystack.includes(term)))})},[query,world]);
+ const indexedResults=useMemo(()=>{if(!query.trim())return[];const groups=searchGroups(query);return lessonSearchIndex.map(entry=>{const searchable=[entry.topic,entry.sectionTitle,entry.text,...entry.tags].join(' ').toLocaleLowerCase();const score=groups.reduce((total,group)=>total+(group.some(term=>searchable.includes(term))?1:0),0);const phraseBonus=searchable.includes(query.trim().toLocaleLowerCase())?groups.length:0;return{entry,score,rank:score+phraseBonus}}).filter(hit=>hit.score===groups.length&&(world==='All'||hit.entry.world===world)).sort((a,b)=>b.rank-a.rank||a.entry.sectionTitle.localeCompare(b.entry.sectionTitle)).slice(0,60).map(hit=>hit.entry)},[query,world]);
  const makeSnippet=(entry:LessonSearchEntry)=>{const text=entry.text;const terms=query.toLocaleLowerCase().split(/[\s,;:./()_-]+/).filter(Boolean);const lower=text.toLocaleLowerCase();const positions=terms.map(term=>lower.indexOf(term)).filter(index=>index>=0);const at=positions.length?Math.min(...positions):0;const start=Math.max(0,at-95);const end=Math.min(text.length,start+260);return (start?'…':'')+text.slice(start,end)+(end<text.length?'…':'')};
  const worldList=['All',...new Set(topics.map(t=>t.world))];
  return <div className="page knowledge-page"><section className="knowledge-hero"><div className="eyebrow"><Sparkles size={14}/> MEDICAL KNOWLEDGE ENGINE</div><h1>Search <span>Plastic Surgery</span></h1><p>Search across indexed Study Room lesson sections, including explanations, key points, tables and recall checkpoints. Original lesson text only; full copyrighted source books are not indexed.</p><div className="knowledge-searchbox"><Search size={21}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search: DIEP flap, nerve injury, burns, rhinoplasty…" autoFocus/><kbd>SEARCH</kbd></div></section>

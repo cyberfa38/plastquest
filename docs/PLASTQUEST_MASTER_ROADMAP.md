@@ -1639,5 +1639,18 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Added src/LearningEngine/footUlcersLesson.ts with 19 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
 - [x] Covered ulcer patterns and locations, diabetic neuropathy, Charcot neuroarthropathy, perfusion assessment, Meggitt-Wagner and University of Texas classifications, multidisciplinary care, off-loading/TCC, infection, osteomyelitis, debridement, revascularisation, venous and malignant ulcers, soft-tissue coverage, amputation decisions and recurrence prevention.
 - [x] Integrated into Study Room routing, Medical Search indexing and Source Crosswalk; added Foot ulcers to the curriculum topic seed.
+- [x] Verified current-HEAD GitHub Actions: npm install, npm run build and npm run worker:check all passed (five runs: 47103787848, 47103853095, 47103862985, 47103872918, 47103899100).
+- **Next Study Room topic:** Lymphedema — source inspection and new lesson implementation completed; final verification in progress.
+
+
+## 2026-12-03 — Lymphedema (Janis Chapter 69 / UEMS 2024 Lymphatics and Lymphedema)
+- [x] Confirmed no existing dedicated Lymphedema lesson file; no duplicate lesson was overwritten.
+- [x] Directly inspected Janis, Essentials of Plastic Surgery, 3rd ed. (2022), Chapter 69, pp. 942–956.
+- [x] Directly inspected Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023), Chapter 69, pp. 609–616; reviewed the 13-question chapter and answer explanations. All PLASTQUEST questions are newly written.
+- [x] Directly inspected UEMS PRAS ETR Version 2/2024, Lymphatics and Lymphedema, pp. 119–120, including BASIC, INTERMEDIATE and ADVANCED knowledge, clinical skills and technical procedures.
+- [x] Added src/LearningEngine/lymphedemaLesson.ts with 25 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Covered lymphatic anatomy and physiology, ISL staging, primary and secondary disease, genetic associations, complications, clinical assessment, differential diagnosis including lipedema, lymphoscintigraphy, MR lymphangiography, ICG, CDT, Barcelona surgical decision framework, LVA, VLNT, donor-site selection and reverse mapping, interposition lymph vessel transplantation, liposuction, Charles/modified Charles/Miller procedures, prophylactic LVA and surgical complications.
+- [x] Recorded the limits of available material: detailed operative indications and steps for Homans, Thompson and Sistrunk procedures are not included in the inspected pages and are not invented.
+- [x] Integrated into Study Room routing, Medical Search indexing and Source Crosswalk; existing curriculum topic retained without duplication.
 - [ ] Verify current-HEAD GitHub Actions: npm install, npm run build and npm run worker:check.
-- **Next Study Room topic:** Lymphedema — inspect existing lesson status and source mapping before creating or changing anything.
+- **Next Study Room topic:** Hand anatomy and biomechanics (Janis Chapter 70) — inspect existing lesson status and source mapping before creating or changing anything.

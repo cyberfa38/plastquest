@@ -1,3 +1,4 @@
+// CI refresh: validate Posterior Trunk Reconstruction search registration.
 // CI refresh: validate Chest Wall Reconstruction search registration.
 // CI refresh: validate Breast Assessment search registration.
 // CI refresh: validate Nipple-Areolar Reconstruction search registration.

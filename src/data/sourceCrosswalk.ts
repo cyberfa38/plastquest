@@ -1943,3 +1943,39 @@ if (oncoplasticNode) {
   ];
   oncoplasticNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Chest Wall Reconstruction — Janis Chapter 61, Q&A Companion Chapter 61 and UEMS 2024 Chest Wall competencies directly inspected.
+const chestWallNode = curriculumRegistry.find(n => n.domain === 'Trunk & Lower Extremity' && n.topic.toLowerCase() === 'chest wall reconstruction');
+if (chestWallNode) {
+  chestWallNode.sourceStatus = 'source-mapped';
+  chestWallNode.objectives = [
+    'Assess chest wall defects in relation to respiratory mechanics, skeletal stability and vital structures',
+    'Explain goals of reconstruction and indications for skeletal support',
+    'Classify median sternotomy wounds using Pairolero, Starzynski and Amsterdam systems',
+    'Plan staged debridement, infection control and negative-pressure wound therapy',
+    'Compare mesh, methylmethacrylate, titanium fixation and biologic support materials',
+    'Select pectoralis major, rectus abdominis, latissimus dorsi, serratus anterior and omental flaps',
+    'Assess internal mammary vessel availability and effects of previous cardiothoracic surgery',
+    'Manage dead space, empyema, bronchopleural fistula and radiation-related defects',
+    'Recognise Poland syndrome, pectus excavatum and pectus carinatum',
+    'Formulate multidisciplinary plans for complex and salvage chest wall reconstruction',
+  ];
+  chestWallNode.prerequisites = ['Flap anatomy', 'Muscle flaps', 'Wound management', 'Microsurgery'];
+  chestWallNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 61: Chest Wall Reconstruction', pages: 'pp. 833–844', verified: true, note: 'Directly inspected for reconstruction goals, partial/full-thickness defects, skeletal indications, prosthetic materials, locoregional flaps, sternotomy classifications, NPWT, complications and outcomes.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 61: Chest Wall Reconstruction', pages: 'pp. 551–555', verified: true, note: 'Directly inspected for chest wall anatomy, respiratory muscles, skeletal defect indications, sternotomy classification, flap selection, Poland syndrome and pectus deformities.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Chest Wall Reconstruction', pages: 'pp. 50–51', verified: true, note: 'Mapped anatomy and respiratory mechanics, cardiothoracic complications, skeletal reconstruction, congenital deformities, sternotomy wounds, regional flaps, prosthetic materials, radiation, dead space, BPF, omentum, free flaps, salvage and competency-level technical skills.' },
+  ];
+  chestWallNode.uemsCompetencies = [
+    'Understand chest wall anatomy, respiratory mechanics and cardiothoracic access complications',
+    'Understand indications for skeletal reconstruction and congenital chest wall deformities',
+    'Understand regional flaps, sternotomy wound classifications, prosthetic materials and radiation effects',
+    'Assess sternotomy wounds, chest wall tumours and congenital deformities',
+    'Formulate multidisciplinary plans and consent for chest wall reconstruction',
+    'Perform or manage NPWT, skin grafts and local flaps at basic level',
+    'Manage debridement and pectoralis/rectus pedicled flaps at intermediate level',
+    'Understand advanced regional/free tissue transfer, omental flaps and salvage reconstruction',
+  ];
+  chestWallNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

@@ -29,6 +29,7 @@ import HeadAndNeckEmbryologyPilot from './HeadAndNeckEmbryologyPilot';
 import MigraineSurgeryPilot from './MigraineSurgeryPilot';
 import CraniosynostosisPilot from './CraniosynostosisPilot';
 import CraniofacialCleftsPilot from './CraniofacialCleftsPilot';
+import DistractionOsteogenesisPilot from './DistractionOsteogenesisPilot';
 
 type PilotProps = { onComplete: () => void };
 type PilotComponent = ComponentType<PilotProps>;
@@ -63,6 +64,7 @@ const pilotLessonCatalog: Record<string, PilotComponent> = {
   'Surgical treatment of migraine headaches': MigraineSurgeryPilot,
   'Craniosynostosis': CraniosynostosisPilot,
   'Craniofacial clefts': CraniofacialCleftsPilot,
+  'Distraction osteogenesis': DistractionOsteogenesisPilot,
   'Basic hand examination': HandExaminationPilot,
   'Flexor tendon injuries': FlexorTendonPilot,
   'Extensor tendon injuries': ExtensorTendonPilot,

@@ -28,7 +28,7 @@ const examTests=[
  ['Hypothenar','Move small finger away from others','Hypothenar function']
 ];
 const defence=[
- {q:'A patient has severe pain with passive finger extension. What dangerous diagnoses must you consider?',a:'Ischemic compartment syndrome and suppurative flexor tenosynovitis are specifically highlighted in the chapter.'},
+ {q:'A patient has severe pain with passive finger extension. What dangerous diagnoses must you consider?',a:'Consider both acute compartment syndrome and suppurative flexor tenosynovitis; each can threaten function and requires urgent assessment.'},
  {q:'Normal capillary refill is?',a:'Less than 2 seconds.'},
  {q:'When would you use Doppler?',a:'When vascular compromise remains in question after the clinical assessment.'},
  {q:'A normal-looking finger flexion does not exclude tendon injury. Why?',a:'Adjacent tendon connections can mask injury; EDC laceration may be masked by adjacent EDC pull through juncturae tendinum. Test tendons individually.'},

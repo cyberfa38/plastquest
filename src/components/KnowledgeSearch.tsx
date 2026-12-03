@@ -26,7 +26,7 @@ const topics:Topic[]=[
   {world:"Breast",title:"Breast augmentation",description:"Patient selection, implant choice, incision and pocket planning, complications and revision."},
   {world:"Breast",title:"Mastopexy",description:"Breast ptosis classification, patient assessment, lift patterns, parenchymal support and complications."},
   {world:"Breast",title:"Augmentation-mastopexy",description:"Combined breast volume augmentation and ptosis correction, tissue-based selection, single-stage versus staged surgery and complications."},
-  {world:"Breast",title:"Breast reduction",description:"Reduction mammoplasty planning and techniques."},
+  {world:"Breast",title:"Breast reduction",description:"Symptomatic macromastia, functional assessment, resection planning, pedicle selection, NAC safety and complications."},
   {world:"Breast",title:"Gynecomastia",description:"Evaluation and treatment of gynecomastia."},
   {world:"Breast",title:"Autologous reconstruction",description:"Autologous breast reconstruction options."},
   {world:"Breast",title:"Implant reconstruction",description:"Implant-based breast reconstruction."},

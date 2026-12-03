@@ -23,6 +23,7 @@ import SkinCancerMelanomaPilot from './SkinCancerMelanomaPilot';
 import BurnsPilot from './BurnsPilot';
 import VascularAnomaliesPilot from './VascularAnomaliesPilot';
 import CongenitalMelanocyticNeviPilot from './CongenitalMelanocyticNeviPilot';
+import GiantHairyNevusPilot from './GiantHairyNevusPilot';
 import MelanomaPilot from './MelanomaPilot';
 import NonMelanomaSkinCancerPilot from './NonMelanomaSkinCancerPilot';
 import HeadAndNeckEmbryologyPilot from './HeadAndNeckEmbryologyPilot';
@@ -66,6 +67,7 @@ const pilotLessonCatalog: Record<string, PilotComponent> = {
   'Burns': BurnsPilot,
   'Vascular anomalies': VascularAnomaliesPilot,
   'Congenital melanocytic nevi': CongenitalMelanocyticNeviPilot,
+  'Giant hairy nevus': GiantHairyNevusPilot,
   'Melanoma': MelanomaPilot,
   'Non-melanoma skin cancer': NonMelanomaSkinCancerPilot,
   'Head and neck embryology': HeadAndNeckEmbryologyPilot,

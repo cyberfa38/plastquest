@@ -400,6 +400,33 @@ if (compartmentSyndromeNode) {
 
 }
 
+// Tendon transfers — Janis Chapter 82, Q&A Companion Chapter 82 and UEMS Hand Surgery tendon competencies.
+const tendonTransfersNode = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Tendon transfers');
+if (tendonTransfersNode) {
+  tendonTransfersNode.sourceStatus = 'reviewed';
+  tendonTransfersNode.objectives = [
+    'Explain the purpose of tendon transfer and distinguish restoration of function from restoration of movement alone',
+    'Apply the SPEEPS principles of single function, power, expendability, excursion, pull and synergy',
+    'Identify indications, contraindications and prerequisites for immediate or delayed tendon transfer',
+    'Assess donor availability, joint mobility, soft-tissue readiness, sensation and nerve recovery',
+    'Plan tendon transfers for median, ulnar and radial nerve palsy according to the specific functional deficit',
+    'Describe postoperative immobilisation, muscle retraining, complications and outcome counselling'
+  ];
+  tendonTransfersNode.prerequisites = ['Hand anatomy and biomechanics','Basic hand examination','Flexor tendon injuries','Extensor tendon injuries','Peripheral nerve reconstruction'];
+  tendonTransfersNode.sources = [
+    {sourceId:'essentials',title:'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)',chapter:'Chapter 82: Tendon Transfers',pages:'pp. 1153–1162',verified:true,note:'Inspected definition and goals, prerequisites, donor principles, excursion and power, synergy, alternatives, indications and contraindications, preoperative assessment, immediate/delayed timing, median/ulnar/radial nerve distribution transfers, named radial nerve combinations, postoperative protocol, complications and outcomes.'},
+    {sourceId:'external-review',title:'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)',chapter:'Chapter 82: Tendon Transfers',pages:'pp. 728–734',verified:true,note:'Inspected SPEEPS donor selection, indications and contraindications, immediate versus delayed transfer, median and ulnar palsy procedures, Bouvier test, radial nerve recovery timeline, donor morbidity, combined palsy, complications and EIP-to-EPL reconstruction. PLASTQUEST questions are newly written.'},
+    {sourceId:'uems-2024',title:'UEMS European Training Requirements for PRAS, Version 2/2024',chapter:'Hand Surgery — Tendon and Tendon-related Disorders',pages:'pp. 90–91',verified:true,note:'Direct mapping: INTERMEDIATE knowledge includes principles of tendon transfer; ADVANCED clinical skills include individualised tendon transfers for tendon loss and nerve palsy; INTERMEDIATE technical procedure explicitly includes EIP–EPL transfer; ADVANCED procedures include radial nerve set, opponensplasty, intrinsic replacement for claw hand and adductorplasty for key pinch.'}
+  ];
+  tendonTransfersNode.uemsCompetencies = [
+    'INTERMEDIATE knowledge: principles of tendon transfer and tendon biomechanics',
+    'ADVANCED clinical skill: assess complex tendon loss and nerve palsy and plan individualised tendon transfers',
+    'INTERMEDIATE technical procedure: tendon transfer (EIP–EPL)',
+    'ADVANCED technical procedures: radial nerve set, opponensplasty, intrinsic replacement for claw hand and adductorplasty for key pinch'
+  ];
+  tendonTransfersNode.contentChecklist = { ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true, operativePrinciples:true, complications:true, outcomesAndFollowUp:true, case:true, recall:true, oralPresentation:true, examinerDefence:true, spacedReview:true };
+}
+
 // Dupuytren disease — Janis Chapter 97 and explicit UEMS Hand Surgery competency.
 const dupuytrenNode = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Dupuytren disease');
 if (dupuytrenNode) {

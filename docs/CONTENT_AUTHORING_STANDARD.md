@@ -99,3 +99,14 @@ This rule applies retrospectively to every existing lesson and prospectively to 
 - Run a case-insensitive source-narration scan across all learner-visible lesson fields before each commit. Review every match manually; do not blindly replace phrases if grammar or clinical meaning changes.
 - Source IDs, chapter titles, page ranges and provenance stay in non-learner-facing metadata.
 - Apply this cleanup to all previously created topics, including Wound Healing, Wound Closure, Complex Wound Management, Sutures and Needles, Basics of Flaps and Perforator Flaps.
+
+ 
+## 10. Strict prohibition — learner-facing source narration
+- Apply the rule to every visible text field, not only lesson paragraphs and question stems. This includes summaries, objectives, section titles, tables, bullet lists, checkpoints, expected answers, explanations, Knowledge Check prompts/options/answers/explanations, cases and oral challenges.
+- Do not mention or ask about Janis, Essentials, Q&A Companion, a named author, a chapter, a book, a source, a syllabus or a page when teaching or testing a medical concept.
+- Never write attribution lead-ins such as "According to Janis", "the chapter recommends", "the source identifies", "as described in the Q&A Companion", "the textbook states", or close variants.
+- Convert the clinical content into direct teaching language and test the medical principle itself. For example: "What is the minimum imaging investigation recommended in the Janis chapter for a suspected hand infection?" must become "What is the minimum imaging investigation for a suspected hand infection?"
+- Keep provenance exclusively in non-learner-facing source metadata, Source Crosswalk and internal review records.
+- Do not remove legitimate clinical language such as "source control" or "source of contamination"; distinguish clinical meaning from attribution to educational material.
+- Manually inspect every match from the source-narration scan. Never blindly replace text if doing so could make the sentence ungrammatical, ambiguous or clinically inaccurate.
+- This is a retrospective requirement for all existing lessons and a release blocker for all future lessons.

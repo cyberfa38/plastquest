@@ -1,166 +1,166 @@
 import type { PlasticSurgeryLesson } from './lessonSchema';
 
 export const carpalInstabilityLesson: PlasticSurgeryLesson = {
-  id: 'carpal-instability-dislocations',
-  topic: 'Carpal instability and dislocations',
-  world: 'Hand & Upper Extremity',
-  summary: 'A focused clinical and operative framework for carpal instability, intrinsic ligament injuries, DISI/VISI patterns, perilunate injuries, TFCC and DRUJ instability, wrist imaging, arthroscopy and reconstruction.',
-  objectives: [
-    'Classify carpal instability as CID, CIND or combined instability and distinguish predynamic, dynamic and static patterns.',
-    'Explain the clinical meaning of DISI and VISI without repeating general carpal anatomy.',
-    'Recognise scapholunate and lunotriquetral ligament injury patterns and their consequences.',
-    'Assess suspected wrist instability and select targeted radiographs, stress views, CT, MRI, MR arthrography or arthroscopy.',
-    'Perform and interpret the Watson scaphoid shift test and selected tests for lunotriquetral and DRUJ pathology.',
-    'Classify scapholunate injury arthroscopically using the Geissler system and understand its limitations.',
-    'Recognise perilunate dislocation, lunate dislocation and greater-arc versus lesser-arc injury patterns.',
-    'Apply the Mayfield progression concept to perilunate instability.',
-    'Assess TFCC injury and DRUJ instability and relate findings to treatment selection.',
-    'Select acute repair, pinning, reconstruction or salvage strategies according to chronicity, reducibility, cartilage and functional demands.',
-    'Describe the role, setup, portals, assessment sequence and risks of diagnostic and therapeutic wrist arthroscopy.',
-    'Plan rehabilitation, surveillance and management of complications after carpal ligament and dislocation treatment.'
-  ],
-  prerequisites: ['Hand anatomy and biomechanics', 'Basic hand examination', 'Carpal fractures'],
-  tags: ['carpal instability','wrist instability','CID','CIND','DISI','VISI','scapholunate ligament','SLIL','Watson test','Geissler classification','lunotriquetral ligament','perilunate dislocation','lunate dislocation','Mayfield stages','lesser arc','greater arc','TFCC','DRUJ instability','wrist arthroscopy','SLAC wrist','carpal ligament reconstruction'],
-  levels: ['beginner','core-resident','advanced','specialist-board'],
-  estimatedMinutes: 100,
-  uemsCompetencies: [
-    'BASIC: assess an unstable wrist and identify hand/wrist ligament injuries; perform focused clinical assessment and select initial imaging.',
-    'INTERMEDIATE: demonstrate detailed understanding of carpal and DRUJ injury patterns, biomechanics, imaging and management of wrist fractures, dislocations and ligament injuries.',
-    'ADVANCED: recognise and classify carpal instability, select investigations and interventions, manage carpal and DRUJ ligament injuries, and understand diagnostic and therapeutic wrist arthroscopy.'
-  ],
-  sourceReviewStatus: 'inspected',
+ id: 'carpal-instability-dislocations',
+ topic: 'Carpal instability and dislocations',
+ world: 'Hand & Upper Extremity',
+ summary: 'A focused clinical and operative framework for carpal instability, intrinsic ligament injuries, DISI/VISI patterns, perilunate injuries, TFCC and DRUJ instability, wrist imaging, arthroscopy and reconstruction.',
+ objectives: [
+ 'Classify carpal instability as CID, CIND or combined instability and distinguish predynamic, dynamic and static patterns.',
+ 'Explain the clinical meaning of DISI and VISI without repeating general carpal anatomy.',
+ 'Recognise scapholunate and lunotriquetral ligament injury patterns and their consequences.',
+ 'Assess suspected wrist instability and select targeted radiographs, stress views, CT, MRI, MR arthrography or arthroscopy.',
+ 'Perform and interpret the Watson scaphoid shift test and selected tests for lunotriquetral and DRUJ pathology.',
+ 'Classify scapholunate injury arthroscopically using the Geissler system and understand its limitations.',
+ 'Recognise perilunate dislocation, lunate dislocation and greater-arc versus lesser-arc injury patterns.',
+ 'Apply the Mayfield progression concept to perilunate instability.',
+ 'Assess TFCC injury and DRUJ instability and relate findings to treatment selection.',
+ 'Select acute repair, pinning, reconstruction or salvage strategies according to chronicity, reducibility, cartilage and functional demands.',
+ 'Describe the role, setup, portals, assessment sequence and risks of diagnostic and therapeutic wrist arthroscopy.',
+ 'Plan rehabilitation, surveillance and management of complications after carpal ligament and dislocation treatment.'
+ ],
+ prerequisites: ['Hand anatomy and biomechanics', 'Basic hand examination', 'Carpal fractures'],
+ tags: ['carpal instability','wrist instability','CID','CIND','DISI','VISI','scapholunate ligament','SLIL','Watson test','Geissler classification','lunotriquetral ligament','perilunate dislocation','lunate dislocation','Mayfield stages','lesser arc','greater arc','TFCC','DRUJ instability','wrist arthroscopy','SLAC wrist','carpal ligament reconstruction'],
+ levels: ['beginner','core-resident','advanced','specialist-board'],
+ estimatedMinutes: 100,
+ uemsCompetencies: [
+ 'BASIC: assess an unstable wrist and identify hand/wrist ligament injuries; perform focused clinical assessment and select initial imaging.',
+ 'INTERMEDIATE: demonstrate detailed understanding of carpal and DRUJ injury patterns, biomechanics, imaging and management of wrist fractures, dislocations and ligament injuries.',
+ 'ADVANCED: recognise and classify carpal instability, select investigations and interventions, manage carpal and DRUJ ligament injuries, and understand diagnostic and therapeutic wrist arthroscopy.'
+ ],
+ sourceReviewStatus: 'inspected',
   sources: [
     { sourceId: 'essentials-2022-ch74', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 74: Carpal Instability and Dislocations', pageRange: 'pp. 1025–1051', mappingVerified: true, contentInspected: true },
     { sourceId: 'essentials-qa-2023-ch74', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 74: Carpal Instability and Dislocations', pageRange: 'Chapter 74', mappingVerified: true, contentInspected: true },
     { sourceId: 'uems-2024-wrist-instability', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Hand Surgery — Fractures and Joint Injuries, including Wrist Instability', pageRange: 'pp. 86–87', mappingVerified: true, contentInspected: true }
-  ],
-  version: '1.0.0',
-  lastReviewed: '2026-12-03',
-  sections: [
-    {
-      id:'ci-clinical-frame', title:'Clinical problem and first priorities', kind:'algorithm', estimatedMinutes:4,
-      content:'Carpal instability is a loss of normal alignment or coordinated motion between carpal bones. It may present after a clear traumatic event or as persistent pain, weakness, clicking and reduced grip after an apparently minor wrist injury. The first task is to identify a dislocation or an acutely unstable wrist that needs urgent reduction. Record the mechanism, skin condition, median and ulnar nerve function, perfusion and any associated fracture pattern. Do not delay reduction of a threatened or dislocated carpus while completing elective investigations.',
-      bullets:['Look for deformity, swelling, severe pain and loss of wrist contour.','Document median nerve symptoms because acute carpal tunnel syndrome may accompany perilunate injury.','Record perfusion, skin integrity and open injury status.','Identify associated fractures, but leave detailed fracture classification and fixation to the separate Carpal Fractures lesson.'],
-      checkpoint:{question:'What is the first priority when a patient has an obvious perilunate dislocation with threatened skin or median nerve symptoms?',expectedAnswer:'Urgent assessment and prompt reduction, with documentation of neurovascular status and definitive stabilisation planning.',explanation:'An unreduced dislocation can threaten skin, cartilage and the median nerve.'}
-    },
-    {
-      id:'ci-instability-language', title:'Classification: CID, CIND and combined instability', kind:'comparison', estimatedMinutes:5,
-      content:'Carpal instability dissociative (CID) occurs between bones within the same carpal row, classically between the scaphoid and lunate or between the lunate and triquetrum. Carpal instability non-dissociative (CIND) occurs between the proximal and distal rows or between the carpus and radius. Combined patterns contain both components. This classification describes where coordination is lost; it should not be confused with the direction of the lunate or the severity stage.',
-      table:{headers:['Pattern','Where the instability occurs','Examples'],rows:[['CID','Within one carpal row','Scapholunate or lunotriquetral dissociation'],['CIND','Between rows or at the radiocarpal interface','Midcarpal or radiocarpal instability'],['Combined','More than one level','Mixed dissociative and non-dissociative pattern']]},
-      checkpoint:{question:'A complete scapholunate ligament tear produces which broad category of carpal instability?',expectedAnswer:'Carpal instability dissociative (CID), because the abnormal motion is between two bones in the same proximal row.',explanation:'CID is an intra-row problem.'}
-    },
-    {
-      id:'ci-temporal-patterns', title:'Predynamic, dynamic and static instability', kind:'comparison', estimatedMinutes:5,
-      content:'The stage of instability depends on whether abnormal alignment is visible at rest or only under load. Predynamic injury may be symptomatic despite normal standard and stress radiographs; partial ligament injury may be present without measurable abnormal motion. Dynamic instability is not apparent on neutral radiographs but becomes visible on stress or clenched-fist views. Static instability is visible on routine neutral radiographs because the supporting restraints have failed sufficiently to permit malalignment at rest. Chronicity and reducibility must be assessed separately from this radiographic description.',
-      table:{headers:['Pattern','Neutral radiograph','Stress imaging'],rows:[['Predynamic','Usually normal','May remain normal; MRI/arthroscopy may identify injury'],['Dynamic','Normal or near-normal','Abnormal alignment appears under load'],['Static','Abnormal alignment at rest','Usually remains abnormal; assess reducibility']]},
-      checkpoint:{question:'A patient has normal neutral wrist radiographs but widening appears on clenched-fist views. How is this described?',expectedAnswer:'Dynamic carpal instability.',explanation:'The malalignment appears only when the wrist is stressed.'}
-    },
-    {
-      id:'ci-directional-patterns', title:'DISI and VISI patterns', kind:'comparison', estimatedMinutes:5,
-      content:'DISI means dorsal intercalated segment instability. The lunate is extended relative to the radius, commonly in association with scapholunate ligament disruption. VISI means volar intercalated segment instability. The lunate is flexed, often associated with lunotriquetral ligament injury or failure of secondary stabilisers. Interpret the pattern with the clinical history and imaging rather than treating an angle in isolation. Associated fracture, adaptive posture and degenerative change can alter the appearance.',
-      table:{headers:['Pattern','Lunate posture','Typical ligament association'],rows:[['DISI','Extended','Scapholunate ligament injury'],['VISI','Flexed','Lunotriquetral ligament injury / secondary stabiliser failure']]},
-      bullets:['Measure scapholunate and radiolunate alignment on a true lateral view.','A pattern is a clue to the injured restraint, not a substitute for assessing the complete carpus.','Do not confuse DISI/VISI with scaphoid fracture deformity; fracture treatment is covered separately.'],
-      checkpoint:{question:'Which lunate posture is characteristic of DISI?',expectedAnswer:'Extension of the lunate relative to the radius.',explanation:'DISI is classically associated with scapholunate ligament insufficiency.'}
-    },
-    {
-      id:'ci-scapholunate-anatomy-clinical', title:'Scapholunate ligament injury: clinical pattern', kind:'anatomy', estimatedMinutes:5,
-      content:'The scapholunate interosseous ligament has dorsal, proximal membranous and volar components. The dorsal component is the strongest and is particularly important for rotational control. Injury may cause dorsal-radial wrist pain, swelling, reduced grip, clicking and tenderness over the scapholunate interval. A fall onto an extended wrist is a common mechanism. Check for associated dorsal capsuloligamentous injury because secondary stabilisers influence whether a partial tear progresses to static dissociation.',
-      bullets:['Ask about the exact mechanism and whether pain or clicking persists after the acute event.','Localise tenderness to the dorsal scapholunate interval.','Assess grip, wrist motion and pain with loading.','Look for associated scaphoid fracture or distal radius injury without repeating their detailed management.'],
-      checkpoint:{question:'Which part of the scapholunate ligament is the strongest and most important for stability?',expectedAnswer:'The dorsal component.',explanation:'It is the principal restraint against abnormal rotation and separation.'}
-    },
-    {
-      id:'ci-watson-test', title:'Watson scaphoid shift test', kind:'algorithm', estimatedMinutes:5,
-      content:'Perform the Watson test by placing the thumb over the volar scaphoid tubercle while the wrist moves from ulnar deviation and slight extension toward radial deviation and flexion. Maintain directed pressure on the scaphoid. A painful clunk or palpable subluxation is a positive finding. Compare with the opposite wrist because asymptomatic laxity can produce a clunk. A negative test does not exclude partial injury or predynamic instability.',
-      bullets:['Explain the manoeuvre and compare both wrists.','Stabilise the scaphoid tubercle with the examiner’s thumb.','Move the wrist from ulnar deviation/extension toward radial deviation/flexion.','Record pain, clunk, laxity and side-to-side difference.'],
-      checkpoint:{question:'What constitutes a clinically meaningful positive Watson test?',expectedAnswer:'A painful clunk or subluxation as the wrist is moved under pressure on the scaphoid, interpreted against the contralateral wrist.',explanation:'A painless clunk may represent normal laxity.'}
-    },
-    {
-      id:'ci-lunotriquetral', title:'Lunotriquetral ligament injury and VISI', kind:'comparison', estimatedMinutes:5,
-      content:'The lunotriquetral ligament connects the lunate and triquetrum and has dorsal, proximal and volar components. The volar component contributes substantially to stability. Patients may report ulnar-sided wrist pain, clicking and reduced grip. Tenderness is focused over the lunotriquetral interval. A lunotriquetral shear or ballottement manoeuvre may reproduce pain or abnormal translation. Chronic complete failure can contribute to VISI; assess secondary stabilisers and midcarpal alignment before planning reconstruction.',
-      bullets:['Localise tenderness rather than relying on nonspecific ulnar-sided pain.','Compare translation and symptoms with the opposite wrist.','Look for associated TFCC and DRUJ pathology.','Do not assume every VISI pattern is caused by an isolated lunotriquetral tear.'],
-      checkpoint:{question:'Which directional carpal pattern is classically associated with lunotriquetral ligament insufficiency?',expectedAnswer:'VISI, with flexion of the lunate.',explanation:'The lunotriquetral ligament is an important restraint to lunate flexion.'}
-    },
-    {
-      id:'ci-imaging', title:'Imaging strategy for wrist instability', kind:'algorithm', estimatedMinutes:6,
-      content:'Begin with technically adequate PA and true lateral wrist radiographs, adding oblique views when required. Assess carpal alignment, scapholunate interval, scapholunate angle, radiolunate relationship and associated injuries. Stress views, including clenched-fist or ulnar-deviation views, may demonstrate dynamic instability. CT is useful for associated osseous injury, subtle malalignment and operative planning. MRI evaluates intrinsic ligaments and surrounding soft tissues; MR arthrography may improve evaluation of selected ligament and TFCC defects. Arthroscopy remains the reference method for direct assessment and grading when the result will alter management.',
-      table:{headers:['Study','Main question'],rows:[['PA and true lateral radiographs','Is there static malalignment or an obvious dislocation?'],['Stress / clenched-fist views','Does abnormal motion appear under load?'],['CT','Is there associated bone injury or subtle malalignment?'],['MRI','Is there intrinsic ligament or soft-tissue injury?'],['MR arthrography','Is a selected ligament or TFCC defect better demonstrated?'],['Arthroscopy','What is the direct grade, tissue quality and reducibility?']]},
-      checkpoint:{question:'Which imaging method can demonstrate dynamic scapholunate widening when neutral views are normal?',expectedAnswer:'Stress radiographs such as clenched-fist views.',explanation:'They apply load and may reveal dynamic dissociation.'}
-    },
-    {
-      id:'ci-geissler', title:'Wrist arthroscopy and Geissler classification', kind:'comparison', estimatedMinutes:6,
-      content:'Wrist arthroscopy permits direct inspection of the radiocarpal and midcarpal compartments, assessment of cartilage, probing of intrinsic ligaments and evaluation of reducibility. The Geissler classification grades scapholunate instability arthroscopically: grade I shows attenuation or haemorrhage without incongruity; grade II shows incongruity or step-off with limited passage; grade III permits passage of a probe through the interval; grade IV shows gross instability with passage of the arthroscope. The classification is a descriptive tool and does not replace assessment of tissue quality, secondary stabilisers, chronicity and cartilage.',
-      table:{headers:['Geissler grade','Arthroscopic appearance (simplified)'],rows:[['I','Attenuation/haemorrhage; no clear incongruity'],['II','Incongruity or step-off; probe passage limited'],['III','Probe passes through the interval'],['IV','Gross instability; arthroscope can pass']]},
-      bullets:['Use radiocarpal and midcarpal views to assess both sides of the ligament.','Document cartilage, synovitis, tissue quality and reducibility.','Avoid treating the grade alone as an automatic operation selector.'],
-      checkpoint:{question:'Which Geissler grade allows the arthroscope itself to pass through the scapholunate interval?',expectedAnswer:'Grade IV.',explanation:'Grade IV represents gross arthroscopic instability.'}
-    },
-    {
-      id:'ci-perilunate-pattern', title:'Perilunate and lunate dislocations', kind:'algorithm', estimatedMinutes:6,
-      content:'In a perilunate dislocation, the capitate and distal carpus displace around the lunate while the lunate generally remains aligned with the distal radius. In a lunate dislocation, the lunate itself loses radiolunate alignment and commonly rotates volarly. Review the lateral radiograph for the radius-lunate-capitate relationship and the PA view for disruption of Gilula arcs. These are urgent injuries: assess the median nerve, skin and perfusion, arrange prompt reduction and stabilisation, and evaluate associated ligament and osseous injuries.',
-      bullets:['Perilunate: capitate is displaced while the lunate remains aligned with the radius.','Lunate dislocation: the lunate is displaced/rotated, often into the carpal tunnel.','Document median nerve status before and after reduction.','Do not delay reduction for advanced imaging in an obvious dislocation.'],
-      checkpoint:{question:'What is the key radiographic distinction between perilunate and lunate dislocation?',expectedAnswer:'In perilunate dislocation the lunate remains aligned with the radius while the capitate is displaced; in lunate dislocation the lunate loses radiolunate alignment.',explanation:'The true lateral view is essential.'}
-    },
-    {
-      id:'ci-mayfield', title:'Mayfield stages of perilunate instability', kind:'comparison', estimatedMinutes:5,
-      content:'The Mayfield concept describes progressive failure of perilunate stabilisers, usually following an axial load through an extended wrist. Stage I begins with scapholunate ligament disruption. Stage II progresses through the capitolunate articulation. Stage III involves the lunotriquetral ligament. Stage IV is lunate dislocation with loss of radiolunate alignment. The sequence is a useful framework for understanding injury progression; actual fracture-dislocation patterns may not follow every stage cleanly.',
-      table:{headers:['Stage','Progression'],rows:[['I','Scapholunate dissociation'],['II','Capitolunate disruption'],['III','Lunotriquetral disruption'],['IV','Lunate dislocation']]},
-      checkpoint:{question:'Which structure is involved first in the classic Mayfield progression?',expectedAnswer:'The scapholunate ligament (Stage I).',explanation:'The injury progresses around the lunate through successive stabilising structures.'}
-    },
-    {
-      id:'ci-arc-patterns', title:'Lesser-arc and greater-arc injuries', kind:'comparison', estimatedMinutes:4,
-      content:'Lesser-arc injuries are predominantly ligamentous and pass through the intrinsic or extrinsic perilunate ligament pathway without a major fracture through a carpal bone. Greater-arc injuries include a transosseous fracture component, often through the scaphoid, and may include further carpal fractures. This distinction influences reduction, fixation and repair planning. Describe both the ligament pathway and each associated fracture, but use the separate Carpal Fractures content for detailed fracture-specific algorithms.',
-      table:{headers:['Pattern','Injury pathway','Planning emphasis'],rows:[['Lesser arc','Predominantly ligamentous','Reduction, ligament repair/reconstruction and temporary stabilisation'],['Greater arc','Ligament failure plus transosseous fracture','Address the fracture pattern and associated ligament injury']]},
-      checkpoint:{question:'A perilunate injury includes a trans-scaphoid fracture. Is this a lesser-arc or greater-arc injury?',expectedAnswer:'Greater-arc injury.',explanation:'The greater arc includes a fracture through the carpus.'}
-    },
-    {
-      id:'ci-tfcc-druj', title:'TFCC injury and DRUJ instability', kind:'anatomy', estimatedMinutes:6,
-      content:'The triangular fibrocartilage complex is a key stabiliser of the distal radioulnar joint and ulnar-sided wrist. Patients may describe ulnar-sided pain, clicking, loss of forearm rotation or a sense of instability. Examine the DRUJ in neutral, pronation and supination, comparing translation and endpoint with the contralateral wrist. The ballottement test assesses dorsal-volar translation of the distal ulna. MRI or MR arthrography may help define TFCC injury; arthroscopy can directly assess the central disc and peripheral/foveal attachment. Distinguish an isolated central degenerative defect from a peripheral/foveal tear associated with DRUJ instability.',
-      bullets:['Assess forearm rotation and DRUJ translation in three positions.','A soft or absent endpoint compared with the other side suggests instability.','Peripheral/foveal TFCC injury is particularly relevant to DRUJ stability.','Assess associated ulnar variance and ulnocarpal loading where appropriate.'],
-      checkpoint:{question:'Which TFCC attachment is particularly important for DRUJ stability?',expectedAnswer:'The deep foveal attachment of the radioulnar ligament.',explanation:'The foveal fibres provide an important stabilising restraint.'}
-    },
-    {
-      id:'ci-acute-treatment', title:'Acute scapholunate and lunotriquetral injury', kind:'algorithm', estimatedMinutes:6,
-      content:'Acute complete, repairable intrinsic ligament tears with demonstrable instability are generally considered for early repair, often with temporary pinning to protect the repair. Treatment is based on timing, tissue quality, reducibility, associated capsular injury and cartilage condition. Partial stable tears may be treated with immobilisation, activity modification and selected arthroscopic debridement or thermal treatment according to lesion characteristics. A complete injury should not be treated as a simple sprain when widening, abnormal kinematics or carpal malalignment is present.',
-      bullets:['Define whether the tear is partial or complete and whether instability is present.','Assess reducibility and tissue quality at surgery.','Repair acute repairable tissue and protect it with temporary stabilisation when indicated.','Reassess alignment and cartilage before finalising the procedure.'],
-      checkpoint:{question:'What is the broad preferred strategy for an acute complete repairable scapholunate tear with instability?',expectedAnswer:'Early direct ligament repair with temporary stabilisation when appropriate.',explanation:'Repairability decreases with time and tissue attenuation.'}
-    },
-    {
-      id:'ci-chronic-reconstruction', title:'Chronic instability and reconstruction choices', kind:'comparison', estimatedMinutes:6,
-      content:'Chronic injuries require a decision based on symptoms, reducibility, tissue quality, carpal alignment and cartilage. A reducible wrist with preserved cartilage may be considered for ligament reconstruction or capsulodesis; procedures include tendon-graft reconstructions and dorsal capsular augmentation. An irreducible deformity or established arthritis shifts the discussion toward salvage. Explain that reconstruction may improve pain and alignment but may not restore normal carpal kinematics or prevent later degeneration.',
-      bullets:['Evaluate reducibility, cartilage and secondary stabilisers.','Discuss direct repair only when tissue quality and timing make it realistic.','Consider reconstruction/capsulodesis in selected reducible, nonarthritic wrists.','Use salvage procedures when deformity is fixed or cartilage is substantially damaged.'],
-      checkpoint:{question:'Which three factors most strongly guide chronic scapholunate reconstruction versus salvage?',expectedAnswer:'Reducibility, cartilage condition and tissue quality, together with symptoms and functional demand.',explanation:'The operation should match the biological and mechanical state of the wrist.'}
-    },
-    {
-      id:'ci-salvage', title:'Salvage procedures and their indications', kind:'comparison', estimatedMinutes:5,
-      content:'When painful instability has progressed to degenerative change or a fixed deformity, motion-preserving salvage procedures may be considered. Options include proximal row carpectomy, four-corner fusion and other limited intercarpal fusions, selected according to cartilage status and the pattern of arthritis. Proximal row carpectomy requires a suitable capitate head and lunate fossa; four-corner fusion requires a suitable radiolunate articulation. Total wrist arthrodesis is reserved for selected advanced painful wrists. These procedures trade some motion for pain relief and stability.',
-      table:{headers:['Procedure','Key selection point'],rows:[['Proximal row carpectomy','Preserved capitate head and lunate fossa cartilage'],['Four-corner fusion','Preserved radiolunate articulation; diseased midcarpal region'],['Total wrist arthrodesis','Advanced painful disease when motion preservation is not suitable']]},
-      checkpoint:{question:'Which cartilage surfaces must be suitable for proximal row carpectomy?',expectedAnswer:'The capitate head and the lunate fossa of the distal radius.',explanation:'These become the new articulating surfaces after proximal row removal.'}
-    },
-    {
-      id:'ci-arthroscopy-principles', title:'Wrist arthroscopy: operative principles and complications', kind:'algorithm', estimatedMinutes:5,
-      content:'Wrist arthroscopy is performed with controlled traction, careful portal planning and protection of dorsal sensory branches and extensor tendons. Common portals include the 3–4 and 4–5 radiocarpal portals and selected midcarpal portals; portal selection depends on the structure being assessed. A systematic examination should inspect cartilage, synovium, scapholunate and lunotriquetral intervals, TFCC and DRUJ-related structures as indicated. Potential complications include portal-related nerve or tendon injury, cartilage injury, fluid extravasation, compartment syndrome, stiffness and infection.',
-      bullets:['Confirm indication and review imaging before arthroscopy.','Use traction and portals with explicit attention to superficial radial/sensory nerve branches and extensor tendons.','Inspect radiocarpal then midcarpal compartments in a reproducible sequence.','Document ligament grade, cartilage, reducibility and associated pathology.','Do not use arthroscopy when it will not change diagnosis or management.'],
-      checkpoint:{question:'Name two important avoidable complications of wrist arthroscopy.',expectedAnswer:'Dorsal sensory nerve or extensor tendon injury and iatrogenic cartilage injury; fluid extravasation and compartment syndrome are also recognised.',explanation:'Portal placement and controlled fluid/traction management reduce risk.'}
-    },
-    {
-      id:'ci-integrated-management', title:'Integrated treatment pathway and follow-up', kind:'algorithm', estimatedMinutes:5,
-      content:'Combine the injury pattern, time from injury, instability grade, reducibility, cartilage, patient demand and associated lesions. Reduce an acute perilunate or lunate dislocation urgently and stabilise the wrist. Repair acute repairable ligament tears; consider reconstruction for symptomatic chronic reducible instability with preserved cartilage; choose a salvage procedure for fixed deformity or advanced arthritis. Follow patients clinically and radiographically for alignment, union of associated fractures, repair integrity, range of motion, grip strength, pain and progression to SLAC or other degenerative change.',
-      bullets:['Acute dislocation: urgent reduction, neurovascular reassessment and definitive stabilisation.','Acute repairable ligament tear: early repair and protected temporary stabilisation when indicated.','Chronic reducible nonarthritic wrist: reconstruction/capsulodesis in selected patients.','Fixed deformity or arthritis: select motion-preserving salvage or arthrodesis based on cartilage.','Rehabilitation must balance protection of repair with prevention of stiffness.'],
-      checkpoint:{question:'What findings push a chronic carpal instability case toward salvage rather than ligament reconstruction?',expectedAnswer:'Fixed or irreducible deformity, significant cartilage degeneration and poor-quality ligament tissue.',explanation:'Reconstruction is unlikely to restore a stable functional wrist when deformity is fixed or articular surfaces are damaged.'}
-    },
-    {
-      id:'ci-clinical-case', title:'Clinical case: painful clicking wrist after a fall', kind:'case', estimatedMinutes:6,
-      content:'A 27-year-old right-hand-dominant patient fell onto an outstretched hand six weeks ago. Swelling has settled, but dorsal wrist pain, clicking and reduced grip persist. Neutral PA and lateral radiographs are near normal. Clenched-fist views show asymmetric widening of the scapholunate interval. The Watson test reproduces a painful clunk. MRI suggests a high-grade scapholunate injury. Present the problem as dynamic scapholunate instability, define whether the lesion is repairable and whether secondary stabilisers are intact, and plan arthroscopic or operative assessment based on the full findings.',
-      bullets:['State the likely diagnosis and why neutral radiographs did not exclude instability.','Describe the next imaging/arthroscopic assessment and the purpose of each.','Discuss repairability at six weeks, reducibility and cartilage condition.','Explain how your plan changes if the wrist is irreducible or arthritic.'],
-      checkpoint:{question:'What is the key diagnosis in this case?',expectedAnswer:'Dynamic scapholunate instability due to a high-grade scapholunate ligament injury.',explanation:'Stress radiographs and a painful Watson clunk support the diagnosis.'}
-    },
-    {
-      id:'ci-oral-summary', title:'Oral examination summary and critical errors', kind:'recall', estimatedMinutes:4,
-      content:'A clear oral answer begins by defining the level of instability, then names the pattern and whether it is predynamic, dynamic or static. Describe the clinical findings and the imaging question before discussing arthroscopy and treatment. In acute dislocation, state urgent reduction and neurovascular reassessment first. For ligament injury, separate acute repairable tissue from chronic reconstruction and from arthritic salvage. Finish with rehabilitation, complications and follow-up.',
-      bullets:['Do not call every painful wrist a scapholunate tear.','Do not diagnose dynamic instability from a neutral view alone.','Do not mistake a perilunate dislocation for a lunate dislocation.','Do not delay reduction of an obvious dislocation for MRI.','Do not recommend ligament reconstruction without discussing reducibility and cartilage.','Do not present Geissler grade as the only operative decision factor.'],
-      checkpoint:{question:'Give the order of a structured answer to a suspected carpal instability case.',expectedAnswer:'Urgency and neurovascular status; classification and clinical pattern; targeted imaging; arthroscopic or operative grading; acute repair versus chronic reconstruction or salvage; rehabilitation and complications.',explanation:'This sequence is clinically safe and easy to follow in an oral examination.'}
-    }
-  ],
-  knowledgeCheck: [
+ ],
+ version: '1.0.0',
+ lastReviewed: '2026-12-03',
+ sections: [
+ {
+ id:'ci-clinical-frame', title:'Clinical problem and first priorities', kind:'algorithm', estimatedMinutes:4,
+ content:'Carpal instability is a loss of normal alignment or coordinated motion between carpal bones. It may present after a clear traumatic event or as persistent pain, weakness, clicking and reduced grip after an apparently minor wrist injury. The first task is to identify a dislocation or an acutely unstable wrist that needs urgent reduction. Record the mechanism, skin condition, median and ulnar nerve function, perfusion and any associated fracture pattern. Do not delay reduction of a threatened or dislocated carpus while completing elective investigations.',
+ bullets:['Look for deformity, swelling, severe pain and loss of wrist contour.','Document median nerve symptoms because acute carpal tunnel syndrome may accompany perilunate injury.','Record perfusion, skin integrity and open injury status.','Identify associated fractures, but leave detailed fracture classification and fixation to the separate Carpal Fractures lesson.'],
+ checkpoint:{question:'What is the first priority when a patient has an obvious perilunate dislocation with threatened skin or median nerve symptoms?',expectedAnswer:'Urgent assessment and prompt reduction, with documentation of neurovascular status and definitive stabilisation planning.',explanation:'An unreduced dislocation can threaten skin, cartilage and the median nerve.'}
+ },
+ {
+ id:'ci-instability-language', title:'Classification: CID, CIND and combined instability', kind:'comparison', estimatedMinutes:5,
+ content:'Carpal instability dissociative (CID) occurs between bones within the same carpal row, classically between the scaphoid and lunate or between the lunate and triquetrum. Carpal instability non-dissociative (CIND) occurs between the proximal and distal rows or between the carpus and radius. Combined patterns contain both components. This classification describes where coordination is lost; it should not be confused with the direction of the lunate or the severity stage.',
+ table:{headers:['Pattern','Where the instability occurs','Examples'],rows:[['CID','Within one carpal row','Scapholunate or lunotriquetral dissociation'],['CIND','Between rows or at the radiocarpal interface','Midcarpal or radiocarpal instability'],['Combined','More than one level','Mixed dissociative and non-dissociative pattern']]},
+ checkpoint:{question:'A complete scapholunate ligament tear produces which broad category of carpal instability?',expectedAnswer:'Carpal instability dissociative (CID), because the abnormal motion is between two bones in the same proximal row.',explanation:'CID is an intra-row problem.'}
+ },
+ {
+ id:'ci-temporal-patterns', title:'Predynamic, dynamic and static instability', kind:'comparison', estimatedMinutes:5,
+ content:'The stage of instability depends on whether abnormal alignment is visible at rest or only under load. Predynamic injury may be symptomatic despite normal standard and stress radiographs; partial ligament injury may be present without measurable abnormal motion. Dynamic instability is not apparent on neutral radiographs but becomes visible on stress or clenched-fist views. Static instability is visible on routine neutral radiographs because the supporting restraints have failed sufficiently to permit malalignment at rest. Chronicity and reducibility must be assessed separately from this radiographic description.',
+ table:{headers:['Pattern','Neutral radiograph','Stress imaging'],rows:[['Predynamic','Usually normal','May remain normal; MRI/arthroscopy may identify injury'],['Dynamic','Normal or near-normal','Abnormal alignment appears under load'],['Static','Abnormal alignment at rest','Usually remains abnormal; assess reducibility']]},
+ checkpoint:{question:'A patient has normal neutral wrist radiographs but widening appears on clenched-fist views. How is this described?',expectedAnswer:'Dynamic carpal instability.',explanation:'The malalignment appears only when the wrist is stressed.'}
+ },
+ {
+ id:'ci-directional-patterns', title:'DISI and VISI patterns', kind:'comparison', estimatedMinutes:5,
+ content:'DISI means dorsal intercalated segment instability. The lunate is extended relative to the radius, commonly in association with scapholunate ligament disruption. VISI means volar intercalated segment instability. The lunate is flexed, often associated with lunotriquetral ligament injury or failure of secondary stabilisers. Interpret the pattern with the clinical history and imaging rather than treating an angle in isolation. Associated fracture, adaptive posture and degenerative change can alter the appearance.',
+ table:{headers:['Pattern','Lunate posture','Typical ligament association'],rows:[['DISI','Extended','Scapholunate ligament injury'],['VISI','Flexed','Lunotriquetral ligament injury / secondary stabiliser failure']]},
+ bullets:['Measure scapholunate and radiolunate alignment on a true lateral view.','A pattern is a clue to the injured restraint, not a substitute for assessing the complete carpus.','Do not confuse DISI/VISI with scaphoid fracture deformity; fracture treatment is covered separately.'],
+ checkpoint:{question:'Which lunate posture is characteristic of DISI?',expectedAnswer:'Extension of the lunate relative to the radius.',explanation:'DISI is classically associated with scapholunate ligament insufficiency.'}
+ },
+ {
+ id:'ci-scapholunate-anatomy-clinical', title:'Scapholunate ligament injury: clinical pattern', kind:'anatomy', estimatedMinutes:5,
+ content:'The scapholunate interosseous ligament has dorsal, proximal membranous and volar components. The dorsal component is the strongest and is particularly important for rotational control. Injury may cause dorsal-radial wrist pain, swelling, reduced grip, clicking and tenderness over the scapholunate interval. A fall onto an extended wrist is a common mechanism. Check for associated dorsal capsuloligamentous injury because secondary stabilisers influence whether a partial tear progresses to static dissociation.',
+ bullets:['Ask about the exact mechanism and whether pain or clicking persists after the acute event.','Localise tenderness to the dorsal scapholunate interval.','Assess grip, wrist motion and pain with loading.','Look for associated scaphoid fracture or distal radius injury without repeating their detailed management.'],
+ checkpoint:{question:'Which part of the scapholunate ligament is the strongest and most important for stability?',expectedAnswer:'The dorsal component.',explanation:'It is the principal restraint against abnormal rotation and separation.'}
+ },
+ {
+ id:'ci-watson-test', title:'Watson scaphoid shift test', kind:'algorithm', estimatedMinutes:5,
+ content:'Perform the Watson test by placing the thumb over the volar scaphoid tubercle while the wrist moves from ulnar deviation and slight extension toward radial deviation and flexion. Maintain directed pressure on the scaphoid. A painful clunk or palpable subluxation is a positive finding. Compare with the opposite wrist because asymptomatic laxity can produce a clunk. A negative test does not exclude partial injury or predynamic instability.',
+ bullets:['Explain the manoeuvre and compare both wrists.','Stabilise the scaphoid tubercle with the examiner’s thumb.','Move the wrist from ulnar deviation/extension toward radial deviation/flexion.','Record pain, clunk, laxity and side-to-side difference.'],
+ checkpoint:{question:'What constitutes a clinically meaningful positive Watson test?',expectedAnswer:'A painful clunk or subluxation as the wrist is moved under pressure on the scaphoid, interpreted against the contralateral wrist.',explanation:'A painless clunk may represent normal laxity.'}
+ },
+ {
+ id:'ci-lunotriquetral', title:'Lunotriquetral ligament injury and VISI', kind:'comparison', estimatedMinutes:5,
+ content:'The lunotriquetral ligament connects the lunate and triquetrum and has dorsal, proximal and volar components. The volar component contributes substantially to stability. Patients may report ulnar-sided wrist pain, clicking and reduced grip. Tenderness is focused over the lunotriquetral interval. A lunotriquetral shear or ballottement manoeuvre may reproduce pain or abnormal translation. Chronic complete failure can contribute to VISI; assess secondary stabilisers and midcarpal alignment before planning reconstruction.',
+ bullets:['Localise tenderness rather than relying on nonspecific ulnar-sided pain.','Compare translation and symptoms with the opposite wrist.','Look for associated TFCC and DRUJ pathology.','Do not assume every VISI pattern is caused by an isolated lunotriquetral tear.'],
+ checkpoint:{question:'Which directional carpal pattern is classically associated with lunotriquetral ligament insufficiency?',expectedAnswer:'VISI, with flexion of the lunate.',explanation:'The lunotriquetral ligament is an important restraint to lunate flexion.'}
+ },
+ {
+ id:'ci-imaging', title:'Imaging strategy for wrist instability', kind:'algorithm', estimatedMinutes:6,
+ content:'Begin with technically adequate PA and true lateral wrist radiographs, adding oblique views when required. Assess carpal alignment, scapholunate interval, scapholunate angle, radiolunate relationship and associated injuries. Stress views, including clenched-fist or ulnar-deviation views, may demonstrate dynamic instability. CT is useful for associated osseous injury, subtle malalignment and operative planning. MRI evaluates intrinsic ligaments and surrounding soft tissues; MR arthrography may improve evaluation of selected ligament and TFCC defects. Arthroscopy remains the reference method for direct assessment and grading when the result will alter management.',
+ table:{headers:['Study','Main question'],rows:[['PA and true lateral radiographs','Is there static malalignment or an obvious dislocation?'],['Stress / clenched-fist views','Does abnormal motion appear under load?'],['CT','Is there associated bone injury or subtle malalignment?'],['MRI','Is there intrinsic ligament or soft-tissue injury?'],['MR arthrography','Is a selected ligament or TFCC defect better demonstrated?'],['Arthroscopy','What is the direct grade, tissue quality and reducibility?']]},
+ checkpoint:{question:'Which imaging method can demonstrate dynamic scapholunate widening when neutral views are normal?',expectedAnswer:'Stress radiographs such as clenched-fist views.',explanation:'They apply load and may reveal dynamic dissociation.'}
+ },
+ {
+ id:'ci-geissler', title:'Wrist arthroscopy and Geissler classification', kind:'comparison', estimatedMinutes:6,
+ content:'Wrist arthroscopy permits direct inspection of the radiocarpal and midcarpal compartments, assessment of cartilage, probing of intrinsic ligaments and evaluation of reducibility. The Geissler classification grades scapholunate instability arthroscopically: grade I shows attenuation or haemorrhage without incongruity; grade II shows incongruity or step-off with limited passage; grade III permits passage of a probe through the interval; grade IV shows gross instability with passage of the arthroscope. The classification is a descriptive tool and does not replace assessment of tissue quality, secondary stabilisers, chronicity and cartilage.',
+ table:{headers:['Geissler grade','Arthroscopic appearance (simplified)'],rows:[['I','Attenuation/haemorrhage; no clear incongruity'],['II','Incongruity or step-off; probe passage limited'],['III','Probe passes through the interval'],['IV','Gross instability; arthroscope can pass']]},
+ bullets:['Use radiocarpal and midcarpal views to assess both sides of the ligament.','Document cartilage, synovitis, tissue quality and reducibility.','Avoid treating the grade alone as an automatic operation selector.'],
+ checkpoint:{question:'Which Geissler grade allows the arthroscope itself to pass through the scapholunate interval?',expectedAnswer:'Grade IV.',explanation:'Grade IV represents gross arthroscopic instability.'}
+ },
+ {
+ id:'ci-perilunate-pattern', title:'Perilunate and lunate dislocations', kind:'algorithm', estimatedMinutes:6,
+ content:'In a perilunate dislocation, the capitate and distal carpus displace around the lunate while the lunate generally remains aligned with the distal radius. In a lunate dislocation, the lunate itself loses radiolunate alignment and commonly rotates volarly. Review the lateral radiograph for the radius-lunate-capitate relationship and the PA view for disruption of Gilula arcs. These are urgent injuries: assess the median nerve, skin and perfusion, arrange prompt reduction and stabilisation, and evaluate associated ligament and osseous injuries.',
+ bullets:['Perilunate: capitate is displaced while the lunate remains aligned with the radius.','Lunate dislocation: the lunate is displaced/rotated, often into the carpal tunnel.','Document median nerve status before and after reduction.','Do not delay reduction for advanced imaging in an obvious dislocation.'],
+ checkpoint:{question:'What is the key radiographic distinction between perilunate and lunate dislocation?',expectedAnswer:'In perilunate dislocation the lunate remains aligned with the radius while the capitate is displaced; in lunate dislocation the lunate loses radiolunate alignment.',explanation:'The true lateral view is essential.'}
+ },
+ {
+ id:'ci-mayfield', title:'Mayfield stages of perilunate instability', kind:'comparison', estimatedMinutes:5,
+ content:'The Mayfield concept describes progressive failure of perilunate stabilisers, usually following an axial load through an extended wrist. Stage I begins with scapholunate ligament disruption. Stage II progresses through the capitolunate articulation. Stage III involves the lunotriquetral ligament. Stage IV is lunate dislocation with loss of radiolunate alignment. The sequence is a useful framework for understanding injury progression; actual fracture-dislocation patterns may not follow every stage cleanly.',
+ table:{headers:['Stage','Progression'],rows:[['I','Scapholunate dissociation'],['II','Capitolunate disruption'],['III','Lunotriquetral disruption'],['IV','Lunate dislocation']]},
+ checkpoint:{question:'Which structure is involved first in the classic Mayfield progression?',expectedAnswer:'The scapholunate ligament (Stage I).',explanation:'The injury progresses around the lunate through successive stabilising structures.'}
+ },
+ {
+ id:'ci-arc-patterns', title:'Lesser-arc and greater-arc injuries', kind:'comparison', estimatedMinutes:4,
+ content:'Lesser-arc injuries are predominantly ligamentous and pass through the intrinsic or extrinsic perilunate ligament pathway without a major fracture through a carpal bone. Greater-arc injuries include a transosseous fracture component, often through the scaphoid, and may include further carpal fractures. This distinction influences reduction, fixation and repair planning. Describe both the ligament pathway and each associated fracture, but use the separate Carpal Fractures content for detailed fracture-specific algorithms.',
+ table:{headers:['Pattern','Injury pathway','Planning emphasis'],rows:[['Lesser arc','Predominantly ligamentous','Reduction, ligament repair/reconstruction and temporary stabilisation'],['Greater arc','Ligament failure plus transosseous fracture','Address the fracture pattern and associated ligament injury']]},
+ checkpoint:{question:'A perilunate injury includes a trans-scaphoid fracture. Is this a lesser-arc or greater-arc injury?',expectedAnswer:'Greater-arc injury.',explanation:'The greater arc includes a fracture through the carpus.'}
+ },
+ {
+ id:'ci-tfcc-druj', title:'TFCC injury and DRUJ instability', kind:'anatomy', estimatedMinutes:6,
+ content:'The triangular fibrocartilage complex is a key stabiliser of the distal radioulnar joint and ulnar-sided wrist. Patients may describe ulnar-sided pain, clicking, loss of forearm rotation or a sense of instability. Examine the DRUJ in neutral, pronation and supination, comparing translation and endpoint with the contralateral wrist. The ballottement test assesses dorsal-volar translation of the distal ulna. MRI or MR arthrography may help define TFCC injury; arthroscopy can directly assess the central disc and peripheral/foveal attachment. Distinguish an isolated central degenerative defect from a peripheral/foveal tear associated with DRUJ instability.',
+ bullets:['Assess forearm rotation and DRUJ translation in three positions.','A soft or absent endpoint compared with the other side suggests instability.','Peripheral/foveal TFCC injury is particularly relevant to DRUJ stability.','Assess associated ulnar variance and ulnocarpal loading where appropriate.'],
+ checkpoint:{question:'Which TFCC attachment is particularly important for DRUJ stability?',expectedAnswer:'The deep foveal attachment of the radioulnar ligament.',explanation:'The foveal fibres provide an important stabilising restraint.'}
+ },
+ {
+ id:'ci-acute-treatment', title:'Acute scapholunate and lunotriquetral injury', kind:'algorithm', estimatedMinutes:6,
+ content:'Acute complete, repairable intrinsic ligament tears with demonstrable instability are generally considered for early repair, often with temporary pinning to protect the repair. Treatment is based on timing, tissue quality, reducibility, associated capsular injury and cartilage condition. Partial stable tears may be treated with immobilisation, activity modification and selected arthroscopic debridement or thermal treatment according to lesion characteristics. A complete injury should not be treated as a simple sprain when widening, abnormal kinematics or carpal malalignment is present.',
+ bullets:['Define whether the tear is partial or complete and whether instability is present.','Assess reducibility and tissue quality at surgery.','Repair acute repairable tissue and protect it with temporary stabilisation when indicated.','Reassess alignment and cartilage before finalising the procedure.'],
+ checkpoint:{question:'What is the broad preferred strategy for an acute complete repairable scapholunate tear with instability?',expectedAnswer:'Early direct ligament repair with temporary stabilisation when appropriate.',explanation:'Repairability decreases with time and tissue attenuation.'}
+ },
+ {
+ id:'ci-chronic-reconstruction', title:'Chronic instability and reconstruction choices', kind:'comparison', estimatedMinutes:6,
+ content:'Chronic injuries require a decision based on symptoms, reducibility, tissue quality, carpal alignment and cartilage. A reducible wrist with preserved cartilage may be considered for ligament reconstruction or capsulodesis; procedures include tendon-graft reconstructions and dorsal capsular augmentation. An irreducible deformity or established arthritis shifts the discussion toward salvage. Explain that reconstruction may improve pain and alignment but may not restore normal carpal kinematics or prevent later degeneration.',
+ bullets:['Evaluate reducibility, cartilage and secondary stabilisers.','Discuss direct repair only when tissue quality and timing make it realistic.','Consider reconstruction/capsulodesis in selected reducible, nonarthritic wrists.','Use salvage procedures when deformity is fixed or cartilage is substantially damaged.'],
+ checkpoint:{question:'Which three factors most strongly guide chronic scapholunate reconstruction versus salvage?',expectedAnswer:'Reducibility, cartilage condition and tissue quality, together with symptoms and functional demand.',explanation:'The operation should match the biological and mechanical state of the wrist.'}
+ },
+ {
+ id:'ci-salvage', title:'Salvage procedures and their indications', kind:'comparison', estimatedMinutes:5,
+ content:'When painful instability has progressed to degenerative change or a fixed deformity, motion-preserving salvage procedures may be considered. Options include proximal row carpectomy, four-corner fusion and other limited intercarpal fusions, selected according to cartilage status and the pattern of arthritis. Proximal row carpectomy requires a suitable capitate head and lunate fossa; four-corner fusion requires a suitable radiolunate articulation. Total wrist arthrodesis is reserved for selected advanced painful wrists. These procedures trade some motion for pain relief and stability.',
+ table:{headers:['Procedure','Key selection point'],rows:[['Proximal row carpectomy','Preserved capitate head and lunate fossa cartilage'],['Four-corner fusion','Preserved radiolunate articulation; diseased midcarpal region'],['Total wrist arthrodesis','Advanced painful disease when motion preservation is not suitable']]},
+ checkpoint:{question:'Which cartilage surfaces must be suitable for proximal row carpectomy?',expectedAnswer:'The capitate head and the lunate fossa of the distal radius.',explanation:'These become the new articulating surfaces after proximal row removal.'}
+ },
+ {
+ id:'ci-arthroscopy-principles', title:'Wrist arthroscopy: operative principles and complications', kind:'algorithm', estimatedMinutes:5,
+ content:'Wrist arthroscopy is performed with controlled traction, careful portal planning and protection of dorsal sensory branches and extensor tendons. Common portals include the 3–4 and 4–5 radiocarpal portals and selected midcarpal portals; portal selection depends on the structure being assessed. A systematic examination should inspect cartilage, synovium, scapholunate and lunotriquetral intervals, TFCC and DRUJ-related structures as indicated. Potential complications include portal-related nerve or tendon injury, cartilage injury, fluid extravasation, compartment syndrome, stiffness and infection.',
+ bullets:['Confirm indication and review imaging before arthroscopy.','Use traction and portals with explicit attention to superficial radial/sensory nerve branches and extensor tendons.','Inspect radiocarpal then midcarpal compartments in a reproducible sequence.','Document ligament grade, cartilage, reducibility and associated pathology.','Do not use arthroscopy when it will not change diagnosis or management.'],
+ checkpoint:{question:'Name two important avoidable complications of wrist arthroscopy.',expectedAnswer:'Dorsal sensory nerve or extensor tendon injury and iatrogenic cartilage injury; fluid extravasation and compartment syndrome are also recognised.',explanation:'Portal placement and controlled fluid/traction management reduce risk.'}
+ },
+ {
+ id:'ci-integrated-management', title:'Integrated treatment pathway and follow-up', kind:'algorithm', estimatedMinutes:5,
+ content:'Combine the injury pattern, time from injury, instability grade, reducibility, cartilage, patient demand and associated lesions. Reduce an acute perilunate or lunate dislocation urgently and stabilise the wrist. Repair acute repairable ligament tears; consider reconstruction for symptomatic chronic reducible instability with preserved cartilage; choose a salvage procedure for fixed deformity or advanced arthritis. Follow patients clinically and radiographically for alignment, union of associated fractures, repair integrity, range of motion, grip strength, pain and progression to SLAC or other degenerative change.',
+ bullets:['Acute dislocation: urgent reduction, neurovascular reassessment and definitive stabilisation.','Acute repairable ligament tear: early repair and protected temporary stabilisation when indicated.','Chronic reducible nonarthritic wrist: reconstruction/capsulodesis in selected patients.','Fixed deformity or arthritis: select motion-preserving salvage or arthrodesis based on cartilage.','Rehabilitation must balance protection of repair with prevention of stiffness.'],
+ checkpoint:{question:'What findings push a chronic carpal instability case toward salvage rather than ligament reconstruction?',expectedAnswer:'Fixed or irreducible deformity, significant cartilage degeneration and poor-quality ligament tissue.',explanation:'Reconstruction is unlikely to restore a stable functional wrist when deformity is fixed or articular surfaces are damaged.'}
+ },
+ {
+ id:'ci-clinical-case', title:'Clinical case: painful clicking wrist after a fall', kind:'case', estimatedMinutes:6,
+ content:'A 27-year-old right-hand-dominant patient fell onto an outstretched hand six weeks ago. Swelling has settled, but dorsal wrist pain, clicking and reduced grip persist. Neutral PA and lateral radiographs are near normal. Clenched-fist views show asymmetric widening of the scapholunate interval. The Watson test reproduces a painful clunk. MRI suggests a high-grade scapholunate injury. Present the problem as dynamic scapholunate instability, define whether the lesion is repairable and whether secondary stabilisers are intact, and plan arthroscopic or operative assessment based on the full findings.',
+ bullets:['State the likely diagnosis and why neutral radiographs did not exclude instability.','Describe the next imaging/arthroscopic assessment and the purpose of each.','Discuss repairability at six weeks, reducibility and cartilage condition.','Explain how your plan changes if the wrist is irreducible or arthritic.'],
+ checkpoint:{question:'What is the key diagnosis in this case?',expectedAnswer:'Dynamic scapholunate instability due to a high-grade scapholunate ligament injury.',explanation:'Stress radiographs and a painful Watson clunk support the diagnosis.'}
+ },
+ {
+ id:'ci-oral-summary', title:'Oral examination summary and critical errors', kind:'recall', estimatedMinutes:4,
+ content:'A clear oral answer begins by defining the level of instability, then names the pattern and whether it is predynamic, dynamic or static. Describe the clinical findings and the imaging question before discussing arthroscopy and treatment. In acute dislocation, state urgent reduction and neurovascular reassessment first. For ligament injury, separate acute repairable tissue from chronic reconstruction and from arthritic salvage. Finish with rehabilitation, complications and follow-up.',
+ bullets:['Do not call every painful wrist a scapholunate tear.','Do not diagnose dynamic instability from a neutral view alone.','Do not mistake a perilunate dislocation for a lunate dislocation.','Do not delay reduction of an obvious dislocation for MRI.','Do not recommend ligament reconstruction without discussing reducibility and cartilage.','Do not present Geissler grade as the only operative decision factor.'],
+ checkpoint:{question:'Give the order of a structured answer to a suspected carpal instability case.',expectedAnswer:'Urgency and neurovascular status; classification and clinical pattern; targeted imaging; arthroscopic or operative grading; acute repair versus chronic reconstruction or salvage; rehabilitation and complications.',explanation:'This sequence is clinically safe and easy to follow in an oral examination.'}
+ }
+ ],
+ knowledgeCheck: [
     {id:'ci-q01',type:'single-best-answer',difficulty:'foundational',prompt:'A ligament injury separates the scaphoid and lunate within the proximal carpal row. How is this classified?',options:['CIND','CID','DRUJ instability','Midcarpal instability only','Radiocarpal instability'],correctIndex:1,answer:'Carpal instability dissociative (CID).',explanation:'CID occurs between bones within the same carpal row.',sourceId:'essentials-qa-2023-ch74',sourceTopic:'CID and CIND',reviewStatus:'content-inspected'},
     {id:'ci-q02',type:'single-best-answer',difficulty:'core',prompt:'Neutral wrist radiographs are normal, but clenched-fist views show scapholunate widening. What is the pattern?',options:['Static instability','Dynamic instability','Predynamic instability','Fixed VISI','Normal variant in every patient'],correctIndex:1,answer:'Dynamic instability.',explanation:'The abnormal alignment appears under stress but not on neutral films.',sourceId:'essentials-2022-ch74',sourceTopic:'Instability patterns',reviewStatus:'content-inspected'},
     {id:'ci-q03',type:'single-best-answer',difficulty:'core',prompt:'Which lunate posture characterises DISI?',options:['Flexion','Extension','Neutral alignment in all cases','Radial translation only','Volar dislocation'],correctIndex:1,answer:'Extension.',explanation:'DISI is dorsal intercalated segment instability and is commonly associated with scapholunate insufficiency.',sourceId:'essentials-2022-ch74',sourceTopic:'DISI and VISI',reviewStatus:'content-inspected'},
@@ -181,5 +181,5 @@ export const carpalInstabilityLesson: PlasticSurgeryLesson = {
     {id:'ci-q18',type:'single-best-answer',difficulty:'core',prompt:'Which statement best distinguishes perilunate from lunate dislocation?',options:['They are interchangeable terms','In perilunate dislocation the lunate remains aligned with the radius; in lunate dislocation it does not','The capitate remains aligned only in lunate dislocation','Perilunate dislocation never affects the median nerve','Lunate dislocation is always chronic'],correctIndex:1,answer:'The lunate remains aligned in perilunate dislocation but loses radiolunate alignment in lunate dislocation.',explanation:'The lateral radiograph clarifies the distinction.',sourceId:'essentials-qa-2023-ch74',sourceTopic:'Perilunate and lunate dislocation',reviewStatus:'content-inspected'},
     {id:'ci-q19',type:'single-best-answer',difficulty:'advanced',prompt:'What is a key objective of follow-up after ligament repair or reconstruction?',options:['Avoid all wrist motion permanently','Assess alignment, repair integrity, grip, motion and degenerative progression','Repeat MRI every week','Remove all hardware at one week','Discontinue clinical examination after surgery'],correctIndex:1,answer:'Assess alignment, repair integrity, grip, motion and degenerative progression.',explanation:'Follow-up monitors stability, recovery and late complications.',sourceId:'essentials-2022-ch74',sourceTopic:'Follow-up',reviewStatus:'content-inspected'},
     {id:'ci-q20',type:'single-best-answer',difficulty:'advanced',prompt:'A chronic carpal instability case has a fixed deformity and advanced cartilage loss. Which principle should guide treatment?',options:['Reconstruct the original ligament regardless of tissue quality','Select an appropriate salvage operation based on the remaining cartilage surfaces','Treat with a short splint only','Perform a Watson test under anaesthesia as definitive treatment','Ignore patient demand and symptoms'],correctIndex:1,answer:'Choose salvage according to the remaining cartilage and pattern of disease.',explanation:'Fixed deformity and arthritis make anatomic ligament reconstruction unlikely to succeed.',sourceId:'essentials-2022-ch74',sourceTopic:'Salvage decision-making',reviewStatus:'content-inspected'}
-  ]
+ ]
 };

@@ -18,7 +18,6 @@ const topics:Topic[]=[
   {world:"Head & Neck",title:"Cleft lip",description:"Cleft lip evaluation and reconstruction."},
   {world:"Head & Neck",title:"Cleft palate",description:"Cleft palate assessment and treatment."},
   {world:"Head & Neck",title:"Facial trauma",description:"Structured initial assessment and prioritisation of facial injury."},
-  {world:"Head & Neck",title:"Facial fractures",description:"Fracture-pattern assessment, imaging, classification and definitive management."},
   {world:"Head & Neck",title:"Nasal reconstruction",description:"Reconstruction of nasal defects."},
   {world:"Head & Neck",title:"Eyelid reconstruction",description:"Reconstruction of eyelid defects."},
   {world:"Head & Neck",title:"Lip reconstruction",description:"Reconstruction of lip defects."},

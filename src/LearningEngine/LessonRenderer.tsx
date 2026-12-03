@@ -3,13 +3,14 @@ import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Clock3, ShieldAlert, Lig
 import type { PlasticSurgeryLesson, LessonSection } from './lessonSchema';
 import { recordLessonAnswer, getDueLessonReviews, type LessonReviewItem } from './lessonReviewQueue';
 import { lessonCompletionEligible } from './lessonSchema';
-type Props={lesson:PlasticSurgeryLesson;onComplete?:()=>void;onExit?:()=>void};
+type Props={lesson:PlasticSurgeryLesson;onComplete?:()=>void;onExit?:()=>void;initialSectionId?:string|null};
 type SavedProgress={completed:string[];answers:Record<string,number|string|undefined>;checked:Record<string,boolean>;finished:boolean;updatedAt?:string};
 const sectionIcon=(kind:LessonSection['kind'])=>kind==='clinical-pearl'?Lightbulb:kind==='pitfall'||kind==='complications'?ShieldAlert:kind==='recall'?Brain:BookOpen;
 const storageKey=(lesson:PlasticSurgeryLesson)=>'plastquest-lesson-progress:'+lesson.id+':'+lesson.version;
 const emptyProgress:SavedProgress={completed:[],answers:{},checked:{},finished:false};
-export default function LessonRenderer({lesson,onComplete,onExit}:Props){
- const [index,setIndex]=useState(0);const [revealed,setRevealed]=useState(false);const [progress,setProgress]=useState<SavedProgress>(emptyProgress);const [loaded,setLoaded]=useState(false);const [dueReviews,setDueReviews]=useState<LessonReviewItem[]>([]);
+export default function LessonRenderer({lesson,onComplete,onExit,initialSectionId}:Props){
+ const [index,setIndex]=useState(()=>Math.max(0,lesson.sections.findIndex(section=>section.id===initialSectionId)));const [revealed,setRevealed]=useState(false);const [progress,setProgress]=useState<SavedProgress>(emptyProgress);const [loaded,setLoaded]=useState(false);const [dueReviews,setDueReviews]=useState<LessonReviewItem[]>([]);
+ useEffect(()=>{if(initialSectionId){const target=lesson.sections.findIndex(section=>section.id===initialSectionId);if(target>=0)setIndex(target)}},[lesson.id,initialSectionId]);
  useEffect(()=>{setLoaded(false);try{const raw=localStorage.getItem(storageKey(lesson));setProgress(raw?{...emptyProgress,...JSON.parse(raw)}:emptyProgress)}catch{setProgress(emptyProgress)}setDueReviews(getDueLessonReviews());setLoaded(true)},[lesson.id,lesson.version]);
  useEffect(()=>{if(loaded)try{localStorage.setItem(storageKey(lesson),JSON.stringify({...progress,updatedAt:new Date().toISOString()}))}catch{}},[progress,loaded,lesson.id,lesson.version]);
  const section=lesson.sections[index];const displayContent=section?.content;const displayBullets=section?.bullets;const Icon=section?sectionIcon(section.kind):BookOpen;const pct=Math.round(progress.completed.length/Math.max(lesson.sections.length,1)*100);const questions=lesson.knowledgeCheck||[];const checked=questions.filter(q=>q.type==='single-best-answer'&&progress.checked[q.id]);const score=checked.filter(q=>progress.answers[q.id]===q.correctIndex).length;

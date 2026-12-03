@@ -1101,3 +1101,14 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Routed Nasal Reconstruction to LessonRenderer, added it to the structured Medical Search index and connected its source crosswalk node.
 - [x] Directly inspected Janis, Essentials of Plastic Surgery, 3rd ed., Chapter 41, pp. 549–565; Q&A Companion, Chapter 41, pp. 375–381 and related case questions; UEMS PRAS ETR Version 2/2024, Head and Neck Surgery — Reconstruction of specific sites, pp. 106–107.
 - [x] Verified the combined Medical Search and Nasal Reconstruction implementation on GitHub Actions run #47067976256 (commit 82d7174): npm install, npm run build and npm run worker:check all succeeded. Lesson status remains inspected; independent specialist approval is still required before it can award XP/mastery.
+
+
+## 2026-12-03 — Eyelid Reconstruction Study Room lesson
+- [x] Inspected Janis, Essentials of Plastic Surgery, 3rd ed., Chapter 40, pp. 529–547, including eyelid anatomy, defect assessment, lamellar reconstruction, grafts, primary closure, Tenzel, Cutler-Beard, Hughes, Tripier, Mustardé and canthal anchoring.
+- [x] Inspected Essentials of Plastic Surgery: Q&A Companion, 2nd ed., Chapter 40, pp. 364–371 and clinical case explanations.
+- [x] Inspected UEMS PRAS ETR Version 2/2024, Aesthetic Surgery of Face, Orbit, Forehead, Scalp, Lips & Neck, pp. 19–21.
+- [x] Added `src/LearningEngine/eyelidReconstructionLesson.ts` with 15 structured teaching sections and 15 original five-option SBA Knowledge Check questions. No separate Oral Challenge section.
+- [x] Integrated the lesson into Study Room routing, structured Medical Search indexing and the Head & Neck curriculum source crosswalk.
+- [x] Kept source review status at `inspected`; independent specialist approval remains outstanding and XP/mastery eligibility must not be implied.
+- [ ] Verify npm install, npm run build, npm run worker:check and the lesson-search index validation in GitHub Actions.
+- **Next Study Room topic:** Ear Reconstruction.

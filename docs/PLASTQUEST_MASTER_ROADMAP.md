@@ -1668,4 +1668,18 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Removed the stale `Hand anatomy and examination` curriculum alias and aligned tendon/nerve pilot prerequisites with the two distinct existing topics: Hand anatomy and biomechanics and Basic hand examination.
 - [x] Added Lymphedema and Hand anatomy and biomechanics to the direct-lesson availability registry so their curriculum rows display as available rather than `In development`.
 - [ ] Verify current-HEAD GitHub Actions: npm install, npm run build and npm run worker:check.
-- **Next Study Room topic:** Congenital hand anomalies (Janis Chapter 72) — inspect existing lesson status and source mapping before creating or changing anything. Basic Hand Examination is already an existing separate pilot lesson.
+- **Next Study Room topic:** Carpal Bone Fractures (Janis Chapter 73) — inspect existing interactive pilot, source coverage and duplication risk before editing or creating anything.
+
+
+## 2026-12-03 — Congenital Hand Anomalies (Janis Chapter 72 / UEMS Hand Surgery)
+- [x] Confirmed the existing curriculum topic is present and no dedicated Chapter 72 lesson existed; no duplicate lesson file was created.
+- [x] Directly inspected Janis, Essentials of Plastic Surgery, 3rd ed. (2022), Chapter 72, pp. 988–1013.
+- [x] Directly inspected Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023), Chapter 72, pp. 639–650, including question stems and answer explanations. PLASTQUEST questions are newly written and not copied.
+- [x] Inspected UEMS European Training Requirements for PRAS, Version 2/2024, Hand Surgery — Congenital Hand, Vascular Disorders and Tumours, pp. 93–94.
+- [x] Mapped UEMS levels accurately: BASIC principles, classification, timing, embryology and growth; INTERMEDIATE trigger digits, polydactyly/thumb duplication and simple syndactyly; ADVANCED complex syndactyly, radial/ulnar dysplasia, thumb hypoplasia, arthrogryposis and constriction band syndrome.
+- [x] Added src/LearningEngine/congenitalHandAnomaliesLesson.ts with 24 teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Covered embryology, IFSSH classification, child-centred assessment, systemic screening, timing, syndactyly, polydactyly, thumb duplication, modified Blauth classification, pollicization, radial/ulnar longitudinal deficiency, cleft hand, constriction bands, camptodactyly, clinodactyly and macrodactyly.
+- [x] Integrated the lesson into Study Room routing, direct-lesson availability, Medical Search indexing and Source Crosswalk.
+- [x] Checked section/question ID uniqueness, five-option structure, correct-answer index bounds and removed source-narration wording from end-user teaching content.
+- [ ] Verify current-HEAD GitHub Actions: npm install, npm run build and npm run worker:check.
+- **Next Study Room topic:** Carpal Bone Fractures (Janis Chapter 73) — inspect the existing interactive pilot, source coverage and duplication risk before editing or creating anything.

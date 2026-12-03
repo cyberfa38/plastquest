@@ -1739,7 +1739,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 75, pp. 1052–1067, including three-column anatomy, fracture patterns/classifications, clinical assessment, associated injuries, radiographic measurements, nonoperative/operative treatment, DRUJ/TFCC, rehabilitation and complications.
 - [x] Inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 75, pp. 669–671. All PLASTQUEST SBA questions are newly written.
 - [x] Mapped UEMS PRAS ETR Version 2/2024, Hand Surgery, pp. 86–87, across BASIC, INTERMEDIATE and ADVANCED competencies.
-- [x] Added `src/LearningEngine/distalRadiusFracturesLesson.ts` with 20 teaching sections and 20 original five-option SBA questions.
+- [x] Added `src/LearningEngine/distalRadiusFracturesLesson.ts` with 22 teaching sections and 20 original five-option SBA questions.
 - [x] Added the missing curriculum registry node without duplicating the existing Study Room navigation entry.
 - [x] Integrated Study Room routing, direct-lesson availability, Medical Search and Source Crosswalk.
 - [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.

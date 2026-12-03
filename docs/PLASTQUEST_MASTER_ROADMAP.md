@@ -1781,3 +1781,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Integrated standard LessonRenderer routing, structured Medical Search indexing and Chapter 80 source mapping; removed the Flexor Tendon pilot from active catalogue and pilot-only search indexing to prevent duplicate content.
 - [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
 - **Next Study Room topic:** Extensor tendon injuries — Janis Chapter 81; audit its existing pilot and source mapping before conversion.
+
+
+## 2026-12-03 — Extensor Tendon Injuries (Janis Chapter 81 / UEMS Hand Surgery)
+- [x] Audited the existing six-stage Extensor Tendon pilot and migrated its useful zone-based clinical content into the shared Study Room LessonRenderer architecture.
+- [x] Inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 81, pp. 1142–1152: extensor compartments, intrinsic/extrinsic anatomy, extensor mechanism, juncturae, sagittal bands, finger/thumb zones, mallet injuries, central slip, fight bite, Zone I–IX management, rehabilitation and secondary reconstruction.
+- [x] Inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 81, pp. 716–727. All PLASTQUEST Knowledge Check questions are newly written.
+- [x] Mapped UEMS PRAS ETR Version 2/2024, Hand Surgery — Tendon and Tendon-related Disorders, pp. 90–91, across BASIC, INTERMEDIATE and ADVANCED knowledge, clinical skills and procedures.
+- [x] Added `src/LearningEngine/extensorTendonInjuriesLesson.ts` with 19 structured teaching sections and 20 original five-option SBA questions.
+- [x] Integrated standard LessonRenderer routing, direct-lesson availability, Medical Search and Chapter 81 Source Crosswalk mapping.
+- [x] Retired the Extensor Tendon pilot from active pilot catalogue and pilot-only search indexing to prevent duplicate learner experiences.
+- [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
+- **Next Study Room topic:** Nerve injuries — audit the existing peripheral nerve pilot and the separate nerve reconstruction topics before implementation.

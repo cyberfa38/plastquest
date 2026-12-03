@@ -373,6 +373,32 @@ if (handTransplantationNode) {
  handTransplantationNode.contentChecklist = { ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true, operativePrinciples:true, complications:true, outcomesAndFollowUp:true, recall:true, oralPresentation:true, examinerDefence:true, spacedReview:true };
 }
 
+// Compartment syndrome — Janis Chapter 91; cross-cutting Trauma & Emergency topic.
+const compartmentSyndromeNode = curriculumRegistry.find(n => n.domain === 'Trauma' && n.topic === 'Compartment syndrome');
+if (compartmentSyndromeNode) {
+ compartmentSyndromeNode.sourceStatus = 'reviewed';
+ compartmentSyndromeNode.objectives = [
+  'Explain the pathophysiology and causes of acute compartment syndrome',
+  'Recognise early clinical findings and distinguish them from late signs',
+  'Interpret intracompartmental pressure and delta pressure in the clinical context',
+  'Identify compartments of the arm, forearm, hand, thigh, leg and foot',
+  'Plan urgent fasciotomy and postoperative management',
+  'Recognise rhabdomyolysis, delayed presentation and Volkmann ischaemic contracture',
+  'Differentiate acute compartment syndrome from chronic exertional compartment syndrome'
+ ];
+ compartmentSyndromeNode.prerequisites = ['Initial assessment and resuscitation','Hand anatomy and biomechanics','Basic hand examination','Open fractures and orthoplastic care','Vascular injury','Crush and degloving','Burns','Wound healing'];
+ compartmentSyndromeNode.sources = [
+  {sourceId:'essentials',title:'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)',chapter:'Chapter 91: Compartment Syndrome',pages:'pp. 1260–1271',verified:true,note:'Inspected definition, pathophysiology, causes, upper- and lower-extremity compartment anatomy, serial examination, pressure measurement, investigations, ATLS priorities, fasciotomy principles and approaches, rhabdomyolysis, wound closure, delayed presentation and Volkmann contracture.'},
+  {sourceId:'external-review',title:'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)',chapter:'Chapter 91: Compartment Syndrome',pages:'pp. 796–802',verified:true,note:'Inspected questions on pressure thresholds, lower-leg and forearm compartments, clinical assessment, indications for fasciotomy, delayed presentation and fasciotomy approaches. PLASTQUEST questions are newly written.'},
+  {sourceId:'uems-2024',title:'UEMS European Training Requirements for PRAS, Version 2/2024',chapter:'Hand Surgery — acute surgical assessment and clinical decision-making',pages:'pp. 84–85',verified:true,note:'Mapped indirectly to acute surgical assessment, targeted hand examination, ancillary investigations for vascular compromise and diagnostic synthesis, judgement and surgical planning. UEMS does not list compartment syndrome as a separate competency.'}
+ ];
+ compartmentSyndromeNode.uemsCompetencies = [
+  'Mapped indirectly: acute surgical assessment, serial clinical examination, targeted hand examination, ancillary investigations and diagnostic synthesis',
+  'UEMS does not specify a separate compartment syndrome or fasciotomy competency in the cited Hand Surgery section'
+ ];
+ compartmentSyndromeNode.contentChecklist = { ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true, operativePrinciples:true, complications:true, outcomesAndFollowUp:true, recall:true, oralPresentation:true, examinerDefence:true, spacedReview:true };
+}
+
 // Soft-tissue coverage of the hand and upper extremity — Janis Chapter 90 and UEMS hand/microsurgery competencies.
 const handSoftTissueCoverageNode = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Soft-tissue coverage of the hand and upper extremity');
 if (handSoftTissueCoverageNode) {

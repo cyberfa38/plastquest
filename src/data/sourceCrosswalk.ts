@@ -3144,3 +3144,40 @@ if (facialAnalysisNode) {
     recall: true
   };
 }
+
+
+// Skin care — directly inspected clinical-source mapping; independent specialist approval remains outstanding.
+const skinCareNode = curriculumRegistry.find(n => n.domain === 'Aesthetic' && n.topic === 'Skin care');
+if (skinCareNode) {
+  skinCareNode.sourceStatus = 'source-mapped';
+  skinCareNode.objectives = [
+    'Distinguish intrinsic ageing from extrinsic and ultraviolet-related skin damage',
+    'Describe clinical and histological features associated with healthy and ageing skin',
+    'Explain the keratinocyte maturation cycle and its relevance to topical treatment and skin conditioning',
+    'Perform a structured skin history and examination, including pigmentation, thickness, sebum, vascularity, elasticity, texture, rhytids and fragility',
+    'Describe the roles and limitations of sunscreens, tretinoin, hydroquinone, hydroxy acids and topical antioxidants',
+    'Differentiate therapeutic skin care from maintenance skin care and recognise common adverse effects',
+    'Use skin type and individual skin characteristics to plan cautious, patient-specific treatment'
+  ];
+  skinCareNode.prerequisites = ['Aesthetic facial anatomy','Facial analysis','Basic skin anatomy','Clinical photography'];
+  skinCareNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 103: Basics of Skin Care', pages: 'pp. 1447–1455', verified: true, note: 'Directly inspected intrinsic/extrinsic ageing, healthy-skin features, keratinocyte maturation cycle, medical skin care, sunscreens, tretinoin, hydroquinone, hydroxy acids, antioxidants, skin history/examination, skin fragility and therapeutic versus maintenance regimens.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 103: Basics of Skin Care', pages: 'pp. 906–912', verified: true, note: 'Inspected assessment questions and explanations on skin ageing, KMC, treatment duration, moisturisers, medical skin care, sunscreen/SPF, tretinoin, hydroquinone complications, hydroxy acids, Fitzpatrick limitations and treatment regimens. PLASTQUEST questions are newly written.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Aesthetic Surgery — Aesthetic Surgery of Face, Orbit, Forehead, Scalp, Lips & Neck', pages: 'pp. 19–21', verified: true, note: 'Mapped only to the stated knowledge outcomes on sun exposure and skin texture/elasticity/ageing, laser/light effects on the dermis, partial-thickness facial skin healing and chemical peeling agents. The detailed topical regimen is mapped to the inspected clinical text, not claimed as a separately named UEMS competency.' }
+  ];
+  skinCareNode.uemsCompetencies = [
+    'BASIC: explain the effect of sun exposure on skin texture and elasticity and recognise patterns of skin ageing',
+    'BASIC: understand the effects of laser/light treatments on the dermis and mechanisms of healing of partial-thickness facial skin injury',
+    'BASIC: understand formulation and application of chemical peeling agents within aesthetic skin management'
+  ];
+  skinCareNode.contentChecklist = {
+    ...emptyChecklist,
+    coreKnowledge: true,
+    anatomy: true,
+    assessmentAndClassification: true,
+    principlesAndOptions: true,
+    complications: true,
+    outcomesAndFollowUp: true,
+    recall: true
+  };
+}

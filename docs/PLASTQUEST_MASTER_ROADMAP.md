@@ -1607,4 +1607,14 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Covered embryology, genital anatomy, vascular/nerve supply, vaginal agenesis and reconstruction, acquired vaginal/vulvar defects, hypospadias, epispadias, Peyronie disease, penile reconstruction/replantation, scrotal reconstruction and Fournier gangrene.
 - [x] Integrated into Study Room routing, Medical Search discovery, searchable lesson indexing and Source Crosswalk.
 - [ ] Verify current-HEAD GitHub Actions: npm install, npm run build and npm run worker:check.
-- **Next Study Room topic:** Pressure sores — inspect existing lesson status and source mapping before creating or changing anything.
+
+
+## 2026-12-03 — Pressure Sores (Janis Chapter 66 / UEMS general skin and soft-tissue competencies)
+- [x] Directly inspected Janis, Essentials of Plastic Surgery, 3rd ed. (2022), Chapter 66, pp. 890–901.
+- [x] Directly inspected Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023), Chapter 66, pp. 585–587.
+- [x] Inspected UEMS PRAS ETR Version 2/2024 general Skin and Soft Tissue Surgery competencies, pp. 127–136; UEMS does not define a separate pressure sore module.
+- [x] Added src/LearningEngine/pressureSoresLesson.ts with 19 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Covered mechanisms, Braden scale, staging, prevention, patient assessment, osteomyelitis, wound care, NPWT, operative principles, site-specific flaps and recurrence prevention.
+- [x] Integrated into Study Room routing, Medical Search discovery, searchable lesson indexing and Source Crosswalk.
+- [ ] Verify current-HEAD GitHub Actions: npm install, npm run build and npm run worker:check.
+- **Next Study Room topic:** Lower extremity reconstruction — inspect existing lesson status and source mapping before creating or changing anything.

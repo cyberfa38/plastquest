@@ -3108,3 +3108,39 @@ if (aestheticFacialAnatomyNode) {
     recall: true
   };
 }
+
+
+// Facial analysis — directly inspected clinical-source mapping; independent specialist approval remains outstanding.
+const facialAnalysisNode = curriculumRegistry.find(n => n.domain === 'Aesthetic' && n.topic === 'Facial analysis');
+if (facialAnalysisNode) {
+  facialAnalysisNode.sourceStatus = 'source-mapped';
+  facialAnalysisNode.objectives = [
+    'Obtain a focused history and clarify patient concerns, expectations and treatment priorities',
+    'Use standardised photography and a reproducible sequence of facial views',
+    'Describe facial thirds, fifths, landmarks and profile relationships while recognising individual variation',
+    'Assess the forehead, brow, eyelids, globe, nose, cheeks, ears, lips, chin and neck',
+    'Recognise skin quality, photoageing, volume change, tissue descent and dynamic facial movement',
+    'Integrate functional findings, patient goals and anatomical causes into a realistic treatment plan'
+  ];
+  facialAnalysisNode.prerequisites = ['Aesthetic facial anatomy','Head and neck anatomy','Clinical photography'];
+  facialAnalysisNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 102: Facial Analysis', pages: 'pp. 1435–1446', verified: true, note: 'Directly inspected facial canons, frontal and lateral proportions, regional assessment of forehead/brow, eyelids, globe, nose, cheeks, ears, lips, chin and neck, skin quality and ageing.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 102: Facial Analysis', pages: 'pp. 898–903', verified: true, note: 'Inspected assessment questions and explanations on skin quality, facial proportions, frontal and lateral views, eyelid measurements, nose and ear analysis. PLASTQUEST questions are newly written.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Aesthetic Surgery — Aesthetic Surgery of Face, Orbit, Forehead, Scalp, Lips & Neck', pages: 'pp. 19–21', verified: true, note: 'Mapped the objective of aesthetic assessment and safe management, basic knowledge of facial anatomy and cosmetic units, and intermediate competence in accurate assessment and analysis of facial ageing. This is a bounded mapping, not a claim that every regional measurement is separately specified.' }
+  ];
+  facialAnalysisNode.uemsCompetencies = [
+    'BASIC: assess facial anatomy and common variants, facial aesthetic units and skin characteristics',
+    'INTERMEDIATE: accurately assess and analyse patterns of facial ageing and integrate regional findings into a safe management plan',
+    'ADVANCED: synthesise patient goals, functional findings, individual facial variation and procedural risks when planning facial rejuvenation'
+  ];
+  facialAnalysisNode.contentChecklist = {
+    ...emptyChecklist,
+    coreKnowledge: true,
+    anatomy: true,
+    assessmentAndClassification: true,
+    principlesAndOptions: true,
+    complications: true,
+    outcomesAndFollowUp: true,
+    recall: true
+  };
+}

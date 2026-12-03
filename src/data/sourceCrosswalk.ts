@@ -233,6 +233,31 @@ if (peripheralNerveNode) {
  peripheralNerveNode.contentChecklist = { ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true, operativePrinciples:true, complications:true, outcomesAndFollowUp:true, case:true, recall:true, oralPresentation:true, examinerDefence:true, spacedReview:true };
 }
 
+// Nerve transfers — Janis Chapter 83 and UEMS advanced nerve reconstruction competencies.
+const nerveTransfersNode = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Nerve transfers');
+if (nerveTransfersNode) {
+ nerveTransfersNode.sourceStatus = 'reviewed';
+ nerveTransfersNode.objectives = [
+  'Explain the biological rationale and indications for motor and sensory nerve transfers',
+  'Select a healthy, strong, synergistic and expendable donor with adequate axon supply',
+  'Choose end-to-end, end-to-side or reverse end-to-side coaptation according to recipient continuity and target',
+  'Plan transfers for shoulder function, elbow flexion, wrist and finger extension and intrinsic hand function',
+  'Describe sensory transfer goals and the role of protective sensation',
+  'Plan motor and sensory re-education and assess recovery objectively',
+ ];
+ nerveTransfersNode.prerequisites = ['Hand anatomy and biomechanics','Basic hand examination','Peripheral nerve injuries','Peripheral nerve reconstruction'];
+ nerveTransfersNode.sources = [
+  {sourceId:'essentials',title:'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)',chapter:'Chapter 83: Nerve Transfers',pages:'pp. 1163–1174',verified:true,note:'Inspected indications, donor selection, coaptation types, shoulder, elbow, wrist/digit and intrinsic hand transfers, sensory transfers, rehabilitation and outcomes.'},
+  {sourceId:'external-review',title:'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)',chapter:'Chapter 83: Nerve Transfers',pages:'pp. 737–744',verified:true,note:'Inspected clinical questions and explanations on donor selection, timing, coaptation, shoulder, elbow and distal upper-limb transfers. PLASTQUEST questions are newly written.'},
+  {sourceId:'uems-2024',title:'UEMS European Training Requirements for PRAS, Version 2/2024',chapter:'Hand Surgery — Microsurgical Repair of the Nerves',pages:'pp. 122–123',verified:true,note:'Mapped advanced knowledge of nerve reconstruction, neurotisation and muscle transfers for upper-limb reanimation.'},
+ ];
+ nerveTransfersNode.uemsCompetencies = [
+  'ADVANCED: demonstrate knowledge of techniques of nerve reconstruction, neurotisation and muscle transfers for reanimation of the upper limb',
+  'BASIC–INTERMEDIATE: assess peripheral nerve function and understand nerve regeneration, microsurgical principles and the problems of nerve recovery',
+ ];
+ nerveTransfersNode.contentChecklist = { ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true, operativePrinciples:true, complications:true, outcomesAndFollowUp:true, case:true, recall:true, oralPresentation:true, examinerDefence:true, spacedReview:true };
+}
+
 // Peripheral nerve reconstruction — focused operative source mapping.
 const peripheralNerveReconstructionNode = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Peripheral nerve reconstruction');
 if (peripheralNerveReconstructionNode) {

@@ -100,7 +100,7 @@ export const handMassesLesson: PlasticSurgeryLesson = {
  },
  {
  id: 'mpnst', title: 'Malignant peripheral nerve sheath tumour', kind: 'pitfall', estimatedMinutes: 3,
- content: 'Malignant peripheral nerve sheath tumour is an uncommon but serious malignant nerve tumour. It is associated with NF1 and previous radiation exposure. New pain in a pre-existing neurofibroma is a warning sign. Local extension and metastasis are common in the source description. Treatment is wide excision when feasible; amputation may be required when adequate clearance cannot be achieved while preserving a functional limb. Radiotherapy may be considered in selected cases.',
+ content: 'Malignant peripheral nerve sheath tumour is an uncommon but serious malignant nerve tumour. It is associated with NF1 and previous radiation exposure. New pain in a pre-existing neurofibroma is a warning sign. Local extension and metastasis are common. Treatment is wide excision when feasible; amputation may be required when adequate clearance cannot be achieved while preserving a functional limb. Radiotherapy may be considered in selected cases.',
  bullets: ['Suspect malignant change when a known neurofibroma develops new pain, rapid growth or progressive functional symptoms.', 'Obtain specialist imaging and tissue diagnosis through the appropriate tumour pathway.', 'Plan resection with the sarcoma/oncology team; do not perform an unplanned marginal excision.'],
  checkpoint: { question: 'What new symptom in a patient with NF1 should raise concern for malignant peripheral nerve sheath tumour?', expectedAnswer: 'New-onset pain in an established neurofibroma.', explanation: 'This is an important warning feature.' }
  },
@@ -120,7 +120,7 @@ export const handMassesLesson: PlasticSurgeryLesson = {
  id: 'soft-tissue-sarcoma-redflags', title: 'Soft-tissue sarcoma: red flags', kind: 'pitfall', estimatedMinutes: 4,
  content: 'Soft-tissue sarcomas of the hand are uncommon and may initially appear innocuous, resembling a ganglion or other benign lump. depth beneath the fascia, size greater than 5 cm, pain and rapid growth as concerning features; rapid growth over weeks or months is emphasised as particularly important. A painless mass with recent growth is a common presentation. A deep or enlarging mass requires a deliberate tumour work-up rather than simple office excision.',
  bullets: ['Red flags: deep to fascia, increasing size, rapid growth, pain and large size.', 'A painless mass can still be malignant.', 'Assess fixation, relation to muscle/tendon, skin changes and neurovascular structures.', 'Refer to the appropriate sarcoma service before biopsy or excision when suspicion is significant.'],
- checkpoint: { question: 'Which feature does the Q&A Companion describe as the single most important concern for a soft-tissue mass?', expectedAnswer: 'Rapid growth over weeks to months.', explanation: 'Depth, size greater than 5 cm and pain are also concerning, but rapid growth is emphasised.' }
+ checkpoint: { question: 'Which feature is the single most important concern for a soft-tissue mass?', expectedAnswer: 'Rapid growth over weeks to months.', explanation: 'Depth, size greater than 5 cm and pain are also concerning, but rapid growth is emphasised.' }
  },
  {
  id: 'sarcoma-imaging-biopsy', title: 'Sarcoma imaging and safe biopsy', kind: 'algorithm', estimatedMinutes: 5,

@@ -1830,3 +1830,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Integrated standard LessonRenderer routing, direct lesson availability, Medical Search and Source Crosswalk.
 - [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
 - **Next Study Room topic:** Brachial Plexus — audit existing curriculum routes and case assets before implementation; do not duplicate the nerve-transfer lesson.
+
+
+## 2026-12-03 — Curriculum label cleanup and Brachial Plexus
+- [x] Removed the duplicate learner-facing **Nerve injuries** topic label from Hand & Upper Extremity. The existing standalone lesson remains under the precise title **Peripheral nerve injuries**; no alias route is retained.
+- [x] Audited the existing adult traumatic and obstetric brachial plexus Case Arena assets before lesson authoring. Their case prompts remain distinct practice resources and are linked from the new lesson.
+- [x] Inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 93, pp. 1287–1302: plexus anatomy, root/trunk patterns, preganglionic versus postganglionic lesions, clinical examination, MRC grading, EMG/NCS, imaging, obstetric palsy, Narakas classification, timing, reconstruction, functional priorities, secondary shoulder deformity and outcomes.
+- [x] Inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 93, pp. 812–822. PLASTQUEST Knowledge Check questions are newly written.
+- [x] Mapped UEMS PRAS ETR Version 2/2024, Nerve and Nerve-related Disorders / Microsurgical Repair of the Nerves, pp. 91–92 and 122–123: BASIC plexus anatomy and assessment, INTERMEDIATE mechanisms and patterns, ADVANCED adult and obstetric assessment, acute/interval treatment, plexus exploration, grafting and neurotisation.
+- [x] Added `src/LearningEngine/brachialPlexusLesson.ts` with 18 structured teaching sections and 20 original five-option SBA questions.
+- [x] Integrated standard LessonRenderer routing, direct lesson availability, Medical Search and Source Crosswalk.
+- [x] Kept detailed donor-recipient nerve transfer technique in the separate Nerve Transfers lesson; this module focuses on plexus-specific localisation, timing, graft-versus-neurotisation decisions, obstetric assessment and secondary shoulder deformity.
+- [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
+- **Next Study Room topic:** Targeted muscle reinnervation — audit existing lesson routes, pilots and case assets before implementation.

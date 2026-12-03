@@ -1,7 +1,7 @@
 import type { PlasticSurgeryLesson } from './lessonSchema';
 
 export const carpalBoneFracturesLesson: PlasticSurgeryLesson = {
- id: 'Carpal-bone-fractures',
+ id: 'carpal-bone-fractures',
  topic: 'Carpal fractures',
  world: 'Hand & Upper Extremity',
  summary: 'A structured approach to carpal fractures, with emphasis on scaphoid vascularity, occult injury imaging, fracture-specific management, nonunion and the associated risks of hamate, triquetral and other carpal injuries.',
@@ -25,7 +25,7 @@ export const carpalBoneFracturesLesson: PlasticSurgeryLesson = {
  'INTERMEDIATE: demonstrate detailed management of hand and wrist fractures including carpus; manage complex fractures; manage distal radius and scaphoid fractures by standard techniques.',
  'ADVANCED: assess and manage complex scaphoid fractures; manage carpal ligament injury; manage carpal fracture malunion and nonunion; perform scaphoid fixation for acute fracture and nonunion and vascularised bone grafting for scaphoid nonunion.'
  ],
- sourceReviewStatus: 'Inspected',
+ sourceReviewStatus: 'inspected',
   sources: [
     { sourceId: 'essentials-2022-ch73', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 73: Carpal Bone Fractures', pageRange: 'pp. 1014–1024', mappingVerified: true, contentInspected: true },
     { sourceId: 'essentials-qa-2023-ch73', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 73: Carpal Bone Fractures', pageRange: 'Chapter 73, pp. 651–655', mappingVerified: true, contentInspected: true },
@@ -35,122 +35,122 @@ export const carpalBoneFracturesLesson: PlasticSurgeryLesson = {
  lastReviewed: '2026-12-03',
  sections: [
  {
- id: 'Cbf-overview', title: 'Clinical significance and first priorities', kind: 'Text', estimatedMinutes: 3,
+ id: 'cbf-overview', title: 'Clinical significance and first priorities', kind: 'text', estimatedMinutes: 3,
  content: 'Carpal fractures may occur in isolation or as part of a wider osseous and ligamentous wrist injury. A normal-looking wrist radiograph does not exclude a clinically important carpal fracture. Begin with the mechanism, precise pain location, swelling, skin condition, neurovascular examination and a search for associated instability or adjacent joint injury.',
  bullets: ['Scaphoid fractures account for approximately 70% of carpal fractures .', 'The triquetrum is the second most frequently fractured carpal bone.', 'A carpal fracture should prompt assessment for associated ligament injury, dislocation and distal radioulnar joint injury.', 'Document ulnar and median nerve function when hamate or volar wrist injury is suspected.'],
  checkpoint: { question: 'Why should a carpal fracture not be treated as an isolated radiographic finding by default?', expectedAnswer: 'Because it may be associated with ligamentous injury, carpal instability, dislocation or other carpal fractures.', explanation: 'Isolated and more global carpal bone or soft-tissue injury patterns.' }
  },
  {
- id: 'Cbf-scaphoid-anatomy', title: 'Scaphoid anatomy and vascularity', kind: 'Anatomy', estimatedMinutes: 5,
+ id: 'cbf-scaphoid-anatomy', title: 'Scaphoid anatomy and vascularity', kind: 'anatomy', estimatedMinutes: 5,
  content: 'The scaphoid is the only carpal bone that bridges the proximal and distal carpal rows. Approximately 80% of its surface is articular cartilage, leaving a narrow non-articular region around the dorsal waist for vascular entry. Two predominant vascular pedicles arise from the radial artery: branches near the scaphoid tubercle supply the distal portion, while dorsal ridge perforators supply most of the proximal portion. Intraosseous flow is predominantly retrograde, so a more proximal fracture has a greater risk of impaired perfusion.',
  bullets: ['The tubercle vessels supply approximately the distal 20%.', 'Dorsal ridge vessels supply approximately the proximal 80%.', 'There are no perforating vessels entering proximal to the waist.', 'a 13–50% avascular necrosis incidence for proximal pole fractures.'],
  checkpoint: { question: 'Why is a proximal pole scaphoid fracture at particular risk of avascular necrosis?', expectedAnswer: 'Because the scaphoid has a predominantly retrograde blood supply entering distally and around the dorsal waist, leaving the proximal pole dependent on that flow.', explanation: 'The vascular pattern also contributes to delayed union and nonunion.' }
  },
  {
- id: 'Cbf-scaphoid-mechanism', title: 'Scaphoid fracture mechanisms and biomechanics', kind: 'Text', estimatedMinutes: 4,
+ id: 'cbf-scaphoid-mechanism', title: 'Scaphoid fracture mechanisms and biomechanics', kind: 'text', estimatedMinutes: 4,
  content: 'Two principal mechanisms. Forced wrist hyperextension concentrates tensile stress at the waist where the supported and unsupported portions meet. An axial load transmitted through the second metacarpal, trapezium and trapezoid can create a volar shear force at the distal pole, also commonly producing a waist fracture. Scaphoid and scapholunate ligament function are important for coordinated motion between the carpal rows.',
  bullets: ['A fall on the outstretched hand is a common clinical history.', 'A punch or axial load through the second metacarpal is another described mechanism.', 'The dorsal component of the scapholunate ligament is stronger than the volar component.', 'An unstable fracture can alter lunate and scaphoid alignment and wrist loading.'],
  checkpoint: { question: 'Name the two mechanisms described for scaphoid waist fracture.', expectedAnswer: 'Forced wrist hyperextension and axial loading transmitted through the second metacarpal column.', explanation: 'Both mechanisms concentrate force at the scaphoid waist.' }
  },
  {
- id: 'Cbf-assessment', title: 'History and focused clinical examination', kind: 'Algorithm', estimatedMinutes: 4,
+ id: 'cbf-assessment', title: 'History and focused clinical examination', kind: 'algorithm', estimatedMinutes: 4,
  content: 'Ask about age, sex, handedness, occupation, mechanism and time since injury. Symptoms can be subtle. Examine for radial-sided wrist pain, oedema and ecchymosis, then palpate the anatomical snuffbox and scaphoid tubercle. Assess wrist motion, grip where appropriate, distal perfusion, sensation and associated carpal or ligamentous tenderness. A positive examination raises suspicion but no single sign should be treated as definitive.',
  bullets: ['Record the exact site of tenderness and compare with the opposite wrist.', 'Assess the anatomical snuffbox and volar scaphoid tubercle.', 'Look for swelling and bruising and examine the whole wrist.', 'Check median, ulnar and radial nerve function and vascular status.', 'Ask about delayed presentation because delay beyond four weeks is associated with increased nonunion and complications .'],
  checkpoint: { question: 'Does anatomical snuffbox tenderness alone confirm a scaphoid fracture?', expectedAnswer: 'No. It is a clinical sign that supports suspicion but is not sufficiently specific to confirm the diagnosis.', explanation: 'Clinical findings must be interpreted with imaging and the overall mechanism.' }
  },
  {
- id: 'Cbf-radiographs', title: 'Initial radiographic assessment', kind: 'Text', estimatedMinutes: 4,
+ id: 'cbf-radiographs', title: 'Initial radiographic assessment', kind: 'text', estimatedMinutes: 4,
  content: 'The described scaphoid series comprises five views: posteroanterior, lateral, oblique, clenched-fist posteroanterior and a scaphoid view obtained with the wrist fisted, semipronated and in ulnar deviation. The clenched-fist view extends the scaphoid and accentuates a waist fracture. A normal initial series does not reliably exclude an occult fracture.',
  table: { headers: ['View', 'Purpose / note'], rows: [['PA', 'Standard wrist alignment and fracture assessment'], ['Lateral', 'Carpal alignment and displacement'], ['Oblique', 'Additional cortical detail'], ['Clenched-fist PA', 'Extends the scaphoid and accentuates a waist fracture'], ['Scaphoid view', 'Fisted, semipronated wrist in ulnar deviation']] },
  checkpoint: { question: 'What should you do when clinical suspicion remains high but initial radiographs are normal?', expectedAnswer: 'Immobilise in a thumb-spica splint and arrange repeat assessment and radiographs after 14–21 days, or use appropriate additional imaging according to the clinical setting.', explanation: 'Normal initial films do not exclude an occult scaphoid fracture.' }
  },
  {
- id: 'Cbf-advanced-imaging', title: 'CT, MRI and bone scintigraphy', kind: 'Comparison', estimatedMinutes: 5,
+ id: 'cbf-advanced-imaging', title: 'CT, MRI and bone scintigraphy', kind: 'comparison', estimatedMinutes: 5,
  content: 'MRI can detect an acute occult scaphoid fracture that is not visible on initial radiographs. CT defines fracture architecture, displacement, angulation, humpback deformity and sclerosis, and is useful for assessing bony healing after treatment. CT as generally preferred over MRI in the nonacute setting when precise bony alignment is required. Bone scintigraphy may help when initial and repeated radiographs are normal but suspicion remains high.',
  table: { headers: ['Investigation', 'Main role '], rows: [['MRI', 'Detection of acute occult fracture'], ['CT', 'Displacement, angulation, humpback deformity, sclerosis and assessment of union'], ['Bone scan', 'Persistent suspicion after initial and repeat normal radiographs']] },
  bullets: ['Choose imaging to answer a defined clinical question.', 'CT is particularly useful when plain films suggest a fracture but do not define displacement.', 'MRI can identify occult acute injury.'],
  checkpoint: { question: 'Which modality best defines scaphoid fracture displacement and humpback deformity?', expectedAnswer: 'CT.', explanation: 'CT provides detailed assessment of bony architecture and alignment.' }
  },
  {
- id: 'Cbf-acute-nondisplaced', title: 'Acute nondisplaced scaphoid fractures', kind: 'Algorithm', estimatedMinutes: 4,
+ id: 'cbf-acute-nondisplaced', title: 'Acute nondisplaced scaphoid fractures', kind: 'algorithm', estimatedMinutes: 4,
  content: 'Nearly all nondisplaced scaphoid fractures heal with immobilisation. a 5–12% nonunion rate for nondisplaced waist fractures treated in a cast. Treatment selection also considers fracture location, delay, patient needs and the ability to tolerate immobilisation. A high-demand patient who cannot tolerate up to 12 weeks of immobilisation may be considered for internal fixation, including percutaneous cannulated screw fixation.',
  bullets: ['Confirm fracture location and displacement before choosing treatment.', 'Immobilisation remains an effective option for many nondisplaced fractures.', 'Explain the risk of nonunion and the need for follow-up imaging.', 'Consider patient demands and ability to comply with immobilisation.'],
  checkpoint: { question: 'Is internal fixation mandatory for every nondisplaced scaphoid waist fracture?', expectedAnswer: 'No. Many heal with cast immobilisation; fixation is considered in selected patients and fracture patterns.', explanation: 'Treatment should be individualised to displacement, location and patient factors.' }
  },
  {
- id: 'Cbf-displaced-proximal', title: 'Displaced and proximal pole scaphoid fractures', kind: 'Text', estimatedMinutes: 4,
+ id: 'cbf-displaced-proximal', title: 'Displaced and proximal pole scaphoid fractures', kind: 'text', estimatedMinutes: 4,
  content: 'Operative treatment for displaced scaphoid fractures and proximal pole fractures because of their higher risks of nonunion and avascular necrosis. Delay of more than four weeks from injury increases nonunion and complications; most such delayed cases should be managed operatively. Fixation options include percutaneous screw fixation for selected patterns and open reduction and internal fixation when reduction, stability or fracture configuration requires it.',
  bullets: ['Displaced fractures require operative management .', 'Proximal pole fractures are treated operatively because of the vascular risk.', 'A delay beyond four weeks is a warning for nonunion and complications.', 'Approach and fixation method depend on fracture location, displacement and reduction requirements.'],
  checkpoint: { question: 'Which two scaphoid fracture features are strong indications for operative treatment ?', expectedAnswer: 'Displacement and proximal pole location.', explanation: 'Both are associated with increased risk of nonunion; proximal pole fractures also carry increased risk of avascular necrosis.' }
  },
  {
- id: 'Cbf-nonunion', title: 'Scaphoid nonunion and deformity', kind: 'Text', estimatedMinutes: 5,
+ id: 'cbf-nonunion', title: 'Scaphoid nonunion and deformity', kind: 'text', estimatedMinutes: 5,
  content: 'Untreated or inadequately treated scaphoid fractures may progress to chronic pain, nonunion and degenerative wrist disease. Humpback deformity describes flexion of the distal fragment relative to the proximal fragment. Unstable nonunion may produce dorsal intercalated segment instability (DISI), with extension of the lunate and proximal scaphoid. Progressive arthritic change can lead to scaphoid nonunion advanced collapse (SNAC) wrist. SNAC is distinct from scapholunate advanced collapse (SLAC), which is usually related to untreated scapholunate ligament injury.',
  bullets: ['Do not confuse DISI with VISI in scaphoid nonunion.', 'Do not confuse SNAC with SLAC.', 'Humpback deformity may be associated with DISI but is not invariably symptomatic.', 'Early recognition and treatment of nonunion may reduce degenerative change.'],
  checkpoint: { question: 'What is the characteristic collapse pattern associated with scaphoid nonunion?', expectedAnswer: 'DISI followed by progressive degenerative change and SNAC wrist.', explanation: 'The Q&A chapter distinguishes this from SLAC, which is associated with scapholunate ligament injury.' }
  },
  {
- id: 'Cbf-nonunion-reconstruction', title: 'Reconstruction of scaphoid nonunion', kind: 'Comparison', estimatedMinutes: 4,
+ id: 'cbf-nonunion-reconstruction', title: 'Reconstruction of scaphoid nonunion', kind: 'comparison', estimatedMinutes: 4,
  content: 'Treatment is controversial and depends on the nonunion site. The goals are restoration of alignment and promotion of union. Many surgeons use screw fixation with bone grafting for waist and distal pole nonunions, and vascularised bone grafting with screw fixation for proximal pole nonunions. Vascularised graft options described include 1,2 ICSRA, 2,3 ICSRA, free medial femoral condyle and palmar radiocarpal artery grafts. Salvage procedures are reserved for advanced cases.',
  bullets: ['Assess deformity, sclerosis, vascularity, carpal alignment and degenerative change.', 'Waist/distal pole: screw fixation and bone grafting are commonly used approaches.', 'Proximal pole: vascularised bone grafting with screw fixation is commonly suggested.', 'Salvage options include scaphoid excision with four-corner fusion, limited intercarpal fusion or proximal row carpectomy.'],
  checkpoint: { question: 'Which reconstruction is commonly suggested for proximal pole scaphoid nonunion?', expectedAnswer: 'Vascularised bone grafting combined with screw fixation.', explanation: 'The proximal pole has a compromised retrograde blood supply.' }
  },
  {
- id: 'Cbf-triquetrum', title: 'Triquetral fractures', kind: 'Comparison', estimatedMinutes: 4,
+ id: 'cbf-triquetrum', title: 'Triquetral fractures', kind: 'comparison', estimatedMinutes: 4,
  content: 'The triquetrum is the second most commonly fractured carpal bone. Three patterns are described: dorsal cortical avulsion, body fracture and volar avulsion. Dorsal cortical fractures are the most common and may represent dorsal intercarpal or lunotriquetral ligament avulsion. Small fragments can be missed on lateral radiographs. Associated instability, dislocation and ligament injury must be sought.',
  table: { headers: ['Pattern', 'Typical mechanism / association'], rows: [['Dorsal cortical', 'Dorsal intercarpal or lunotriquetral ligament avulsion; most common pattern'], ['Body', 'Direct ulnar-sided impact, crush injury or complex wrist trauma'], ['Volar avulsion', 'Volar ulnar triquetral ligament or lunotriquetral ligament avulsion']] },
  checkpoint: { question: 'Which triquetral fracture pattern is most common?', expectedAnswer: 'Dorsal cortical avulsion fracture.', explanation: 'This as approximately 93% of triquetral fractures.' }
  },
  {
- id: 'Cbf-triquetrum-imaging-treatment', title: 'Triquetral imaging and treatment', kind: 'Algorithm', estimatedMinutes: 3,
+ id: 'cbf-triquetrum-imaging-treatment', title: 'Triquetral imaging and treatment', kind: 'algorithm', estimatedMinutes: 3,
  content: 'Obtain PA, lateral and 45-degree pronated oblique radiographs; the triquetrum is best demonstrated with the wrist partially pronated. CT can assess occult fractures. Dorsal rim fractures usually heal with four to six weeks of immobilisation in a short-arm cast or splint. Excision may be considered for painful nonunion. Displaced body fractures require open reduction and internal fixation and treatment of associated ligament injuries or dislocations.',
  bullets: ['Inspect carefully for small dorsal fragments.', 'Use CT if the fracture is occult or the pattern is unclear.', 'Treat displaced body fractures and associated instability, not just the bony fragment.'],
  checkpoint: { question: 'How is a displaced triquetral body fracture generally managed?', expectedAnswer: 'ORIF with management of associated ligamentous injury or dislocation.', explanation: 'Displacement and associated instability change the treatment.' }
  },
  {
- id: 'Cbf-hamate-hook', title: 'Hook of hamate fractures', kind: 'Anatomy', estimatedMinutes: 4,
+ id: 'cbf-hamate-hook', title: 'Hook of hamate fractures', kind: 'anatomy', estimatedMinutes: 4,
  content: 'Hook of hamate fractures may follow direct trauma while holding a racket, club or bat, or a fall on the outstretched hand. Patients may have ulnar-sided hand pain and swelling. The hook of hamate pull test can reproduce symptoms: with the wrist supinated and ulnarly deviated, force is applied through the flexor tendons of the ring and small fingers. Examine the ulnar nerve carefully, especially its deep motor branch, because direct injury or compression in Guyon canal may occur.',
  bullets: ['Ask about racket, club or bat sports and grip-related pain.', 'Examine the ulnar nerve and artery.', 'Delayed flexor tendon attrition or rupture may occur with chronic hook nonunion.', 'A dedicated carpal tunnel view is particularly useful.'],
  checkpoint: { question: 'Which nerve branch requires particular attention in a hook of hamate fracture?', expectedAnswer: 'The deep motor branch of the ulnar nerve.', explanation: 'The hook lies close to the ulnar neurovascular structures in Guyon canal.' }
  },
  {
- id: 'Cbf-hamate-imaging-treatment', title: 'Hamate imaging and treatment', kind: 'Algorithm', estimatedMinutes: 4,
+ id: 'cbf-hamate-imaging-treatment', title: 'Hamate imaging and treatment', kind: 'algorithm', estimatedMinutes: 4,
  content: 'Specialised lateral, oblique and especially carpal tunnel views may demonstrate a hook fracture; CT is often required for adequate diagnosis. Hook fractures may be treated by ORIF or excision of the fragment, with careful protection of the deep motor branch of the ulnar nerve. Nondisplaced hamate body fractures may be immobilised, but many body fractures occur with associated wrist injuries and require ORIF. Nonunion after immobilisation is common in hamate fracture patterns; the Q&A chapter highlights rates above 50% in some patterns.',
  bullets: ['Do not assume a normal standard PA film excludes a hook fracture.', 'Assess for fourth and fifth CMC fracture-dislocation with hamate body injury.', 'A coronal hamate body fracture may require CT and K-wire or screw fixation.', 'Treat associated CMC instability and examine ulnar nerve function.'],
  checkpoint: { question: 'What associated injury should be sought with a hamate body fracture after axial loading?', expectedAnswer: 'Fourth and fifth CMC joint fracture-dislocation or instability.', explanation: 'Hamate body fractures can occur with dorsal translation at the fourth/fifth CMC joints.' }
  },
  {
- id: 'Cbf-pisiform', title: 'Pisiform fractures', kind: 'Text', estimatedMinutes: 2,
+ id: 'cbf-pisiform', title: 'Pisiform fractures', kind: 'text', estimatedMinutes: 2,
  content: 'The pisiform is a sesamoid bone within the flexor carpi ulnaris tendon. It may fracture after direct trauma. Standard AP and lateral radiographs may fail to show the fracture clearly, so additional targeted views or CT may be needed when clinical suspicion persists.',
  bullets: ['Localise tenderness to the volar-ulnar wrist.', 'Remember the pisiform is embedded in the flexor carpi ulnaris tendon.', 'Consider additional imaging when standard films are unrevealing.'],
  checkpoint: { question: 'Within which tendon is the pisiform embedded?', expectedAnswer: 'Flexor carpi ulnaris.', explanation: 'The pisiform is a sesamoid bone in the FCU tendon.' }
  },
  {
- id: 'Cbf-trapezium', title: 'Trapezium fractures', kind: 'Comparison', estimatedMinutes: 3,
+ id: 'cbf-trapezium', title: 'Trapezium fractures', kind: 'comparison', estimatedMinutes: 3,
  content: 'Trapezium fractures are rarely isolated. Ridge fractures are commonly caused by avulsion from the transverse carpal ligament and may be associated with carpal tunnel syndrome. Body fractures may follow wrist extension and radial deviation, crushing the trapezium against the radial styloid, and may accompany first metacarpal base fracture or thumb CMC dislocation. Displaced body fractures are treated with ORIF.',
  bullets: ['Ridge fracture: consider transverse carpal ligament avulsion and median nerve symptoms.', 'Body fracture: assess the first metacarpal base and thumb CMC joint.', 'Nonunion of a ridge fragment may be painful and may require fragment excision.', 'Potential complications include carpal tunnel syndrome, tendonitis and FCR rupture.'],
  checkpoint: { question: 'Which associated nerve compression should be specifically excluded with a trapezium ridge fracture?', expectedAnswer: 'Carpal tunnel syndrome.', explanation: 'The transverse carpal ligament attachment and adjacent tunnel structures may be involved.' }
  },
  {
- id: 'Cbf-capitate', title: 'Capitate fractures', kind: 'Text', estimatedMinutes: 3,
+ id: 'cbf-capitate', title: 'Capitate fractures', kind: 'text', estimatedMinutes: 3,
  content: 'More than half of capitate fractures occur with other carpal injuries. The anvil mechanism describes hyperextension crushing the capitate against the radius. A transverse body fracture may be associated with 180-degree rotation of the proximal fragment. Nondisplaced fractures can be immobilised if ligamentous instability is excluded. Displaced fractures may need closed reduction and percutaneous pinning or ORIF with treatment of associated ligament injury.',
  bullets: ['Look for associated carpal fractures and ligament injury.', 'The proximal fragment has a recognised, though rare, risk of avascular necrosis.', 'Follow patients closely for late complications.'],
  checkpoint: { question: 'What is meant by the anvil mechanism in a capitate fracture?', expectedAnswer: 'Wrist hyperextension drives the capitate against the radius, producing a capitate fracture.', explanation: 'This as one mechanism of capitate body fracture.' }
  },
  {
- id: 'Cbf-lunate', title: 'Lunate fractures and Kienböck risk', kind: 'Text', estimatedMinutes: 3,
+ id: 'cbf-lunate', title: 'Lunate fractures and Kienböck risk', kind: 'text', estimatedMinutes: 3,
  content: 'Lunate fractures are rare and commonly accompany ligamentous injury or Kienböck disease. Volar pole fractures may result from avulsion of the long and short radiolunate ligaments. Dorsal pole fractures may accompany scapholunate or lunotriquetral ligament avulsion. Body fractures result from axial compression between the capitate and lunate fossa of the radius. CT is needed to assess displacement; displaced body fractures require ORIF.',
  bullets: ['Perform a meticulous examination of the carpal ligaments.', 'Promptly manage displaced body fractures because of the risk of Kienböck disease.', 'Atraumatic fracture may be seen in established Kienböck disease.', 'Treat associated ligament injuries as part of the fracture plan.'],
  checkpoint: { question: 'Which important condition may follow a lunate fracture?', expectedAnswer: 'Kienböck disease, or avascular necrosis of the lunate.', explanation: 'The increased risk and the need for prompt management.' }
  },
  {
- id: 'Cbf-trapezoid', title: 'Trapezoid fractures', kind: 'Text', estimatedMinutes: 2,
+ id: 'cbf-trapezoid', title: 'Trapezoid fractures', kind: 'text', estimatedMinutes: 2,
  content: 'The trapezoid is the least commonly fractured carpal bone because it is protected by surrounding bony anatomy and strong carpal ligaments. It can still be injured in significant trauma, often with associated injuries. Displaced fractures require anatomic reduction and fixation; chronic injuries may require second CMC arthrodesis.',
  bullets: ['Do not overlook the trapezoid in high-energy wrist trauma.', 'Assess the second CMC joint and associated carpal injuries.', 'Displacement requires restoration of articular alignment.'],
  checkpoint: { question: 'Which carpal bone is least commonly fractured in the Q&A chapter?', expectedAnswer: 'The trapezoid.', explanation: 'Its protected position and strong surrounding ligaments make fracture uncommon.' }
  },
  {
- id: 'Cbf-integrated-plan', title: 'Integrated decision-making and follow-up', kind: 'Algorithm', estimatedMinutes: 4,
+ id: 'cbf-integrated-plan', title: 'Integrated decision-making and follow-up', kind: 'algorithm', estimatedMinutes: 4,
  content: 'A safe plan links the mechanism and examination to targeted imaging, fracture pattern, displacement, vascular risk and associated ligament injury. Immobilise suspected occult scaphoid fractures while completing the diagnostic pathway. Treat displaced or proximal pole scaphoid fractures operatively; address nonunion according to site, deformity and vascularity. For other carpal fractures, base treatment on displacement, stability, associated injuries and the risk of nonunion or neurovascular compromise. Arrange follow-up to assess union, alignment, pain, motion and late collapse.',
  bullets: ['State the working diagnosis and what remains uncertain.', 'Do not discharge a high-suspicion occult scaphoid fracture without immobilisation and follow-up.', 'Assess for carpal instability and associated CMC dislocation.', 'Document neurovascular status and reassess after reduction or immobilisation.', 'Explain stiffness, nonunion, avascular necrosis, tendon attrition and post-traumatic arthritis.'],
  checkpoint: { question: 'What are the core elements of a complete carpal fracture plan?', expectedAnswer: 'Focused clinical and neurovascular assessment, appropriate imaging, fracture and associated injury classification, stability-based treatment, immobilisation or fixation, rehabilitation and follow-up for union and complications.', explanation: 'The plan must address both the fracture and the wider wrist injury.' }

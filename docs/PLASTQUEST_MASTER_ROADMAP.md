@@ -1895,5 +1895,18 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Added `src/LearningEngine/handTransplantationLesson.ts` with 20 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
 - [x] Integrated the standard LessonRenderer route, direct Study Room availability, Medical Search and Source Crosswalk.
 - [x] No dedicated Hand Transplantation Case Arena case was found; no unrelated case was attached.
+- [x] Verified current-HEAD GitHub Actions #1454: `npm install`, `npm run build` and `npm run worker:check` all passed.
+- [x] Normalized the Hand & Upper Extremity Study Room and Source Crosswalk sequence to follow Janis Chapters 84–90: Hand and Finger Amputations → Replantation → Hand Transplantation → Targeted Muscle Reinnervation → Hand Rehabilitation → Thumb Reconstruction → Soft-tissue Coverage.
+- **Next Study Room topic:** Hand Rehabilitation (Janis Chapter 88) — audited existing routes, pilot/scaffold, Medical Search, Source Crosswalk and Case Arena before implementation.
+
+
+## 2026-12-03 — Hand Rehabilitation (Janis Chapter 88 / UEMS-aligned)
+- [x] Audited the Hand & Upper Extremity curriculum, existing Study Room lesson files and scaffolds, direct routes, Medical Search, Source Crosswalk and Case Arena assets. No dedicated Hand Rehabilitation lesson or matching Case Arena case existed.
+- [x] Inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 88, pp. 1216–1229: general rehabilitation principles, intrinsic-plus safe position, static/dynamic and injury-specific orthoses, functional assessment, goniometry, sensory testing, grip/pinch strength, return-to-work planning, wrist/carpal and fracture protocols, flexor/extensor tendon rehabilitation, nerve transfers, amputation, replantation, transplantation, arthritis and soft-tissue rehabilitation.
+- [x] Inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 88, pp. 773–779: safe splinting, orthosis selection, tendon protocols, scaphoid and distal-radius rehabilitation, functional assessment, dynamometry, pinch strength and return-to-work questions. All PLASTQUEST questions are newly written.
+- [x] Mapped UEMS PRAS ETR Version 2/2024, Hand Surgery, pp. 84–85: intermediate knowledge of hand-therapy interventions for wound and scar management, swelling reduction and stiffness management, alongside postoperative complications and management algorithms.
+- [x] Added `src/LearningEngine/handRehabilitationLesson.ts` with 20 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Integrated the standard LessonRenderer route, direct Study Room availability, Medical Search and Source Crosswalk.
+- [x] Kept injury-specific operative and rehabilitation details linked to the dedicated fracture, tendon, nerve, amputation, replantation and transplant lessons rather than duplicating their full content.
 - [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
-- **Next Study Room topic:** Hand Rehabilitation (Janis Chapter 88) — audit the existing lesson, scaffold, routes, Medical Search, Source Crosswalk and Case Arena assets before implementation.
+- **Next Study Room topic:** Thumb Reconstruction (Janis Chapter 89) — audit existing lesson, pilot, route, Medical Search, Source Crosswalk and Case Arena assets before implementation.

@@ -31,7 +31,7 @@ const topics:Topic[]=[
   {world:"Breast",title:"Breast reduction",description:"Symptomatic macromastia, functional assessment, resection planning, pedicle selection, NAC safety and complications."},
   {world:"Breast",title:"Gynecomastia",description:"Male chest anatomy, true versus pseudogynecomastia, endocrine and malignancy assessment, classification, liposuction, gland excision, skin excess and complications."},
   {world:"Breast",title:"Breast cancer",description:"Triple assessment, pathology and biomarkers, staging, breast conservation, mastectomy, axillary management, systemic therapy, radiotherapy and oncoplastic planning."},
-  {world:"Breast",title:"Autologous reconstruction",description:"Autologous breast reconstruction options."},
+  {world:"Breast",title:"Autologous breast reconstruction",description:"Immediate and delayed reconstruction, latissimus dorsi, TRAM, MS-TRAM, DIEP, SIEA, TUG, PAP, SGAP and IGAP flaps, recipient vessels, flap monitoring and salvage."},
   {world:"Breast",title:"Implant reconstruction",description:"Implant-based breast reconstruction."},
   {world:"Trunk & Lower Extremity",title:"Pressure sores",description:"Pressure injury assessment and reconstruction."},
   {world:"Trunk & Lower Extremity",title:"Lower extremity reconstruction",description:"Defect assessment and reconstruction."},

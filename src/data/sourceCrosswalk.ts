@@ -46,7 +46,7 @@ export type CurriculumNode = {
 const topicSeed: { domain: string; part: string; topics: string[] }[] = [
  {domain:'Foundations',part:'Part I — Foundations',topics:['Wound healing','Complex wound management','Sutures and needles','Basics of flaps','Perforator flaps','Tissue expansion','Microsurgery','Biomaterials','Negative Pressure Wound Therapy','Lasers','Anesthesia','Pain management in plastic surgery','Photography','Complication prevention','Reconstructive ladder']},
  {domain:'Skin & Soft Tissue',part:'Part II — Skin & Soft Tissue',topics:['Skin anatomy','Wound closure','Scar management','Skin grafting','Skin cancer and melanoma','Melanoma','Non-melanoma skin cancer','Burns','Vascular anomalies','Congenital melanocytic nevi','Soft-tissue sarcoma','DFSP','Benign lesions','Margins and reconstruction']},
- {domain:'Head & Neck',part:'Part III — Head & Neck',topics:['Head and neck embryology','Surgical treatment of migraine headaches','Craniosynostosis','Craniofacial clefts','Distraction osteogenesis','Cleft lip','Cleft palate','Pierre Robin sequence','Microtia','Prominent ear','Facial trauma','Facial soft-tissue trauma','Facial fractures','Mandibular fractures','Basic oral surgery','Nasal reconstruction','Eyelid reconstruction','Ear reconstruction','Lip reconstruction','Mandibular reconstruction','Pharyngeal and oesophageal reconstruction','Facial reanimation','Nasal trauma']},
+ {domain:'Head & Neck',part:'Part III — Head & Neck',topics:['Head and neck embryology','Surgical treatment of migraine headaches','Craniosynostosis','Craniofacial clefts','Distraction osteogenesis','Cleft lip','Cleft palate','Pierre Robin sequence','Microtia','Prominent ear','Facial trauma','Facial soft-tissue trauma','Facial fractures','Mandibular fractures','Basic oral surgery','Nasal reconstruction','Eyelid reconstruction','Ear reconstruction','Lip reconstruction','Mandibular reconstruction','Pharyngeal and oesophageal reconstruction','Facial reanimation','Nasal trauma','Principles of head and neck cancer: staging and management','Scalp and calvarial reconstruction','Cheek reconstruction','Face transplantation']},
  {domain:'Breast',part:'Part IV — Breast',topics:['Breast anatomy and embryology','Congenital breast deformities','Augmentation','Mastopexy','Augmentation-mastopexy','Breast reduction','Gynecomastia','Breast cancer','Autologous reconstruction','Implant reconstruction','Secondary reconstruction','Nipple-areola reconstruction','Breast assessment','Breast cancer and MDT','Oncoplastic techniques']},
  {domain:'Trunk & Lower Extremity',part:'Part V — Trunk & Lower Extremity',topics:['Chest wall reconstruction','Abdominal wall reconstruction','Posterior trunk reconstruction','Perineal reconstruction','Genitourinary reconstruction','Pressure sores','Lower extremity reconstruction','Lymphedema']},
  {domain:'Hand Surgery',part:'Part VI — Hand, Wrist & Upper Extremity',topics:['Hand anatomy and examination','Hand anatomy and biomechanics','Basic hand examination','Congenital hand anomalies','Carpal fractures','Carpal instability and dislocations','Flexor tendon injuries','Extensor tendon injuries','Tendon injuries','Peripheral nerve injuries','Peripheral nerve reconstruction','Fractures and dislocations','Replantation','Replantation and revascularisation','Dupuytren disease','Compression neuropathies','Tendon transfers','Hand infections','Upper-extremity vascular disorders']},
@@ -1453,4 +1453,31 @@ if (headNeckCancerNode) {
     'Understand FNA/core sampling, neck dissection and reconstruction with local, regional and free flaps',
   ];
   headNeckCancerNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}
+
+
+// Scalp and calvarial reconstruction — Janis Chapter 39 and Q&A Companion Chapter 39 inspected directly.
+// UEMS 2024 includes scalp in its face/orbit/forehead/scalp aesthetic module; no separate calvarial reconstruction competency list is specified there.
+const scalpCalvarialNode = curriculumRegistry.find(n => n.domain === 'Head & Neck' && n.topic.toLowerCase() === 'scalp and calvarial reconstruction');
+if (scalpCalvarialNode) {
+  scalpCalvarialNode.sourceStatus = 'source-mapped';
+  scalpCalvarialNode.objectives = [
+    'Describe scalp layers, named vascular territories and sensory/motor innervation',
+    'Apply scalp biomechanics, undermining and galeal scoring to defect closure',
+    'Select region-specific reconstruction for anterior, parietal, occipital, vertex and near-total defects',
+    'Compare tissue expansion, skin grafts, dermal templates, local/regional flaps and free tissue transfer',
+    'Recognise indications and limitations of scalp replantation',
+    'Compare autologous bone and alloplastic materials for calvarial reconstruction',
+  ];
+  scalpCalvarialNode.prerequisites = ['Scalp and temporal region anatomy', 'Wound healing and skin biomechanics', 'Local and free flap principles', 'Bone grafts and biomaterials'];
+  scalpCalvarialNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 39: Scalp and Calvarial Reconstruction', pages: 'pp. 517–529', verified: true, note: 'Directly inspected for scalp layers, vascularity, innervation, biomechanics, regional defect algorithms, tissue expansion, grafts, free flaps, replantation and calvarial materials.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 39: Scalp and Calvarial Reconstruction', pages: 'pp. 354–363', verified: true, note: 'Directly inspected for anatomy, blood supply, innervation, Orticochea and pinwheel flaps, parietal defects, calvarial graft donor site, scalp replantation and PEEK.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Aesthetic Surgery — Aesthetic Surgery of Face, Orbit, Forehead, Scalp, Lips & Neck', pages: 'pp. 19–20', verified: true, note: 'Directly inspected. The module explicitly includes scalp within its title; the inspected UEMS pages do not specify a separate calvarial reconstruction competency list.' },
+  ];
+  scalpCalvarialNode.uemsCompetencies = [
+    'Recognise the UEMS 2024 inclusion of scalp within Aesthetic Surgery of Face, Orbit, Forehead, Scalp, Lips & Neck',
+    'Apply the scalp anatomy and reconstruction principles in the Essentials chapter; calvarial reconstruction detail is mapped to Essentials and Q&A Companion, not attributed to a separate UEMS competency',
+  ];
+  scalpCalvarialNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }

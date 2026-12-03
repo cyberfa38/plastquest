@@ -1350,7 +1350,8 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Added `src/LearningEngine/breastReductionLesson.ts` with 17 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
 - [x] Kept the chapter distinct from adjacent topics: symptomatic macromastia, functional assessment, resection planning, pedicle selection, NAC perfusion/sensation/lactation, free nipple graft decisions, reduction-specific complications and secondary reduction. Implant choice and isolated ptosis correction remain in their own chapters.
 - [x] Integrated the lesson into Study Room routing, Medical Search discovery, searchable lesson indexing and Source Crosswalk.
-- [ ] Verify GitHub Actions build, `npm run build` and `npm run worker:check` for the lesson and each integration commit.
+- [x] Verified the corrected lesson and all five current-HEAD integrations. All five runs passed `npm install`, `npm run build` and `npm run worker:check` (runs 47094039724, 47094049359, 47094057352, 47094066293, 47094076653).
 - **Next Study Room topic:** Gynecomastia — inspect the Chapter 55 source mapping and existing lesson status before creating or changing anything.
 
-- [ ] Re-run current-HEAD integration validation after the Breast Reduction lesson schema correction; older failed runs tested pre-fix commits.
+
+- [x] Breast Reduction current-HEAD validation completed successfully after correcting the lesson schema; the earlier failed runs were pre-fix commits.

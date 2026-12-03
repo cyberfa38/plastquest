@@ -5,7 +5,7 @@ import type { PlasticSurgeryLesson } from './lessonSchema';
  * specialist approval; completion does not unlock XP or mastery.
  */
 export const distractionOsteogenesisLessonScaffold: PlasticSurgeryLesson = {
- id: 'Head-neck-distraction-osteogenesis',
+ id: 'head-neck-distraction-osteogenesis',
  topic: 'Distraction osteogenesis',
  world: 'Head & Neck',
  summary: 'A practical lesson on the biology, planning, devices, indications and craniofacial applications of gradual skeletal lengthening.',
@@ -28,7 +28,7 @@ export const distractionOsteogenesisLessonScaffold: PlasticSurgeryLesson = {
  'Interpret outcome evidence and recognise complications.',
  'Understand the role of distraction in syndromic craniosynostosis and midface advancement.',
  ],
- sourceReviewStatus: 'Inspected',
+ sourceReviewStatus: 'inspected',
   sources: [
     { sourceId: 'essentials-2022-ch28', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 28: Distraction Osteogenesis', pageRange: '357–362', mappingVerified: true, contentInspected: true },
     { sourceId: 'essentials-qa-2023-ch28', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 28: Distraction Osteogenesis', pageRange: '258–261', mappingVerified: true, contentInspected: true },
@@ -36,7 +36,7 @@ export const distractionOsteogenesisLessonScaffold: PlasticSurgeryLesson = {
  ],
  sections: [
  {
- id: 'Do-definition', title: 'Definition and biological principle', kind: 'Text', estimatedMinutes: 4,
+ id: 'do-definition', title: 'Definition and biological principle', kind: 'text', estimatedMinutes: 4,
  content: 'Distraction osteogenesis (DO) creates new, vascularised bone between the ends of an osteotomy or corticotomy by gradually separating the bone segments with a fixation device. It uses controlled tensile strain to stimulate tissue generation. It is a staged process, not a single-stage lengthening procedure. Success depends on tissue vascularity and quality, stable fixation, the latency period, distraction rate and rhythm, and the underlying bone condition.',
  bullets: [
  'A gradual increase in tension stimulates bone formation and adaptation of the surrounding soft-tissue envelope.',
@@ -46,7 +46,7 @@ export const distractionOsteogenesisLessonScaffold: PlasticSurgeryLesson = {
  checkpoint: { question: 'What is the basic biological stimulus in distraction osteogenesis?', expectedAnswer: 'A controlled, gradual tensile force across the osteotomy or corticotomy.', explanation: 'Consistent moderate tension stimulates new tissue formation between the bone ends.' }
  },
  {
- id: 'Do-regenerate', title: 'Bone regenerate and histological zones', kind: 'Anatomy', estimatedMinutes: 6,
+ id: 'do-regenerate', title: 'Bone regenerate and histological zones', kind: 'anatomy', estimatedMinutes: 6,
  content: 'The new bone is called the regenerate. It is vascularised and develops normal cortical and medullary features. Its collagen fibres are organised parallel to the distraction vector. During activation, the regenerate has five zones: a central cellular proliferation zone; a transitional vasculogenesis zone; a paracentral zone where parallel collagen fibres and osteoid are produced; a transitional mineralisation front with primary mineralisation and bone spicules; and a mature bone zone with progressive calcification and cortical and cancellous elements. The pattern is mirrored on both sides of the central zone. During consolidation, the less mature central tissue matures and joins the mineralising fronts.',
  bullets: [
  'Central zone: proliferating mesenchymal cells.',
@@ -59,7 +59,7 @@ export const distractionOsteogenesisLessonScaffold: PlasticSurgeryLesson = {
  checkpoint: { question: 'Which direction do collagen fibres follow in the regenerate?', expectedAnswer: 'They are organised parallel to the distraction vector.', explanation: 'The orientation reflects the direction of the applied tensile force.' }
  },
  {
- id: 'Do-soft-tissue', title: 'Soft-tissue histogenesis', kind: 'Text', estimatedMinutes: 4,
+ id: 'do-soft-tissue', title: 'Soft-tissue histogenesis', kind: 'text', estimatedMinutes: 4,
  content: 'Gradual skeletal lengthening also places controlled mechanical load on skin, subcutaneous tissue, nerves, vessels and muscles. These tissues elongate and adapt; this response is called tissue histogenesis. The soft-tissue envelope expands gradually and maintains that expansion during consolidation. Compared with an equivalent acute advancement, gradual expansion may reduce blood loss, infection, dead space and relapse caused by soft-tissue recoil, while allowing larger advancements in selected patients.',
  bullets: [
  'The response is not limited to bone: skin, muscle, nerves and vessels must adapt.',
@@ -69,7 +69,7 @@ export const distractionOsteogenesisLessonScaffold: PlasticSurgeryLesson = {
  checkpoint: { question: 'What is tissue histogenesis in DO?', expectedAnswer: 'Gradual elongation and adaptation of the surrounding soft tissues in response to skeletal distraction.', explanation: 'The soft-tissue envelope expands along with the lengthening bone.' }
  },
  {
- id: 'Do-phases', title: 'The distraction process: five steps', kind: 'Algorithm', estimatedMinutes: 7,
+ id: 'do-phases', title: 'The distraction process: five steps', kind: 'algorithm', estimatedMinutes: 7,
  content: 'The process begins with an osteotomy or corticotomy and placement of a stable distraction device. Latency is the interval before activation. It allows precursor-cell migration, proliferation and early angiogenesis in the clot between the bone ends. Activation is the period of gradual separation and regenerate production. When the planned movement is achieved, activation stops and consolidation begins. The device remains in place as a rigid fixation device until the regenerate has adequate union. The exact protocol is age-, site- and patient-dependent.',
  table: {
  headers: ['Step', 'Meaning', 'Practical point'],
@@ -84,7 +84,7 @@ export const distractionOsteogenesisLessonScaffold: PlasticSurgeryLesson = {
  checkpoint: { question: 'Why is the distractor left in place during consolidation?', expectedAnswer: 'It acts as a rigid fixation device and maintains stability while the regenerate unites.', explanation: 'Removing fixation too early risks loss of stability and nonunion.' }
  },
  {
- id: 'Do-rate-rhythm', title: 'Latency, rate and rhythm: practical values', kind: 'Comparison', estimatedMinutes: 6,
+ id: 'do-rate-rhythm', title: 'Latency, rate and rhythm: practical values', kind: 'comparison', estimatedMinutes: 6,
  content: 'Latency is commonly 5–7 days . In neonates undergoing mandibular distraction for Pierre Robin sequence, it may range from 0 to 72 hours. The rate is the total millimetres of lengthening per day. 2–4 mm/day as tolerable in neonates and infants, and approximately 1 mm/day in patients older than 1 year. The rhythm is the number of activations per day; the daily rate is commonly divided into two to four turns. More frequent, smaller increments may improve regenerate volume and quality. These are clinical reference values, not universal prescriptions; the treating craniofacial team individualises the protocol.',
  table: {
  headers: ['Parameter', 'Typical reference value', 'If poorly selected'],
@@ -104,7 +104,7 @@ export const distractionOsteogenesisLessonScaffold: PlasticSurgeryLesson = {
  checkpoint: { question: 'What is the difference between distraction rate and rhythm?', expectedAnswer: 'Rate is millimetres per day; rhythm is how many times per day the device is activated.', explanation: 'A daily rate can be divided into several smaller activation events.' }
  },
  {
- id: 'Do-indications', title: 'Craniofacial indications and treatment goals', kind: 'Key-points', estimatedMinutes: 6,
+ id: 'do-indications', title: 'Craniofacial indications and treatment goals', kind: 'key-points', estimatedMinutes: 6,
  content: 'Craniofacial DO is used when gradual skeletal lengthening offers an advantage over acute advancement or bone grafting. Mandibular indications include hemifacial microsomia, micrognathia and selected neonatal airway compromise related to mandibular deficiency. Midface or maxillary distraction may be considered for large advancements, particularly when more than 1 cm is required and the soft-tissue envelope is relatively tight. Le Fort III or monobloc advancement may be used in selected syndromic craniosynostosis patients with severe midface hypoplasia and exorbitism. Posterior cranial vault distraction is another application in selected syndromic craniosynostosis.',
  bullets: [
  'Mandible: improve mandibular dimensions, occlusion and the relationship of the tongue base to the airway.',
@@ -116,7 +116,7 @@ export const distractionOsteogenesisLessonScaffold: PlasticSurgeryLesson = {
  checkpoint: { question: 'Why can distraction be useful when a midface advancement greater than 1 cm is needed?', expectedAnswer: 'Gradual advancement allows the soft tissues to adapt to the larger movement.', explanation: 'The gradual process expands the soft-tissue envelope rather than requiring an acute advancement.' }
  },
  {
- id: 'Do-devices', title: 'External and internal devices', kind: 'Comparison', estimatedMinutes: 5,
+ id: 'do-devices', title: 'External and internal devices', kind: 'comparison', estimatedMinutes: 5,
  content: 'External devices use percutaneous pins connected to a uniplanar or multiplanar frame; a rigid external distraction (RED) halo can be used for midface movement. They are generally easier to apply and remove and allow better segment control, multiple vectors and vector changes during distraction. Their disadvantages include visible pin sites, social stigma and possible device dislodgement. Internal devices are buried directly on bone. They reduce cutaneous scarring and are less visible and less likely to dislodge, but they are harder to apply, commit the surgeon to a single vector determined at insertion, and usually require an operation under anaesthesia for removal.',
  table: {
  headers: ['Feature', 'External device', 'Internal device'],
@@ -131,7 +131,7 @@ export const distractionOsteogenesisLessonScaffold: PlasticSurgeryLesson = {
  checkpoint: { question: 'What is the principal advantage of an external device over an internal mandibular distractor?', expectedAnswer: 'It allows multiple vectors and vector adjustment during distraction.', explanation: 'An internal device is generally committed to one vector at the time of placement.' }
  },
  {
- id: 'Do-mandible', title: 'Mandibular distraction: planning and operative principles', kind: 'Clinical-application', estimatedMinutes: 6,
+ id: 'do-mandible', title: 'Mandibular distraction: planning and operative principles', kind: 'clinical-application', estimatedMinutes: 6,
  content: 'Mandibular distraction aims to restore mandibular dimensions and occlusion and to improve the relationship of the tongue base to the airway. Transport distraction may also be used in selected mandibular reconstruction, including temporomandibular joint reconstruction. Exposure may be through a Risdon or intraoral incision. Preoperative imaging determines the osteotomy site and vector. The device is commonly secured before completing the osteotomy because a mobile ramus can make device application difficult. Osteotomy design depends on the required movement: a vertical or L-shaped ramus osteotomy can provide horizontal advancement; an oblique osteotomy can provide combined horizontal and vertical movement. Confirm the vector, and ensure bilateral vectors are collinear when appropriate.',
  bullets: [
  'Assess occlusion, mandibular asymmetry, airway, dental development and the inferior alveolar nerve.',
@@ -142,7 +142,7 @@ export const distractionOsteogenesisLessonScaffold: PlasticSurgeryLesson = {
  checkpoint: { question: 'Why is the distractor often secured before completing the mandibular osteotomy?', expectedAnswer: 'Once the ramus is mobile, accurate application and fixation of the device become more difficult.', explanation: 'Device placement is easier while the mandibular segment remains stable.' }
  },
  {
- id: 'Do-midface', title: 'Midface and maxillary distraction', kind: 'Clinical-application', estimatedMinutes: 4,
+ id: 'do-midface', title: 'Midface and maxillary distraction', kind: 'clinical-application', estimatedMinutes: 4,
  content: 'Midface or maxillary distraction aims to improve midface retrusion, achieve class I functional occlusion and improve facial balance. It is useful when a large advancement is required and gradual soft-tissue adaptation is desirable. Exposure may use a gingivobuccal incision, with a coronal approach when needed. Preoperative imaging guides the Le Fort I, II or III osteotomy level. Complete the osteotomy or disjunction and confirm segment mobility in the required planes before applying the device. Protect developing tooth buds during planning and surgery.',
  bullets: [
  'Choose the osteotomy level according to the deformity and intended movement.',
@@ -153,7 +153,7 @@ export const distractionOsteogenesisLessonScaffold: PlasticSurgeryLesson = {
  checkpoint: { question: 'What are the main goals of midface/maxillary distraction?', expectedAnswer: 'Improve midface retrusion, achieve class I functional occlusion and improve facial appearance.', explanation: 'The operation should address functional and skeletal goals, not appearance alone.' }
  },
  {
- id: 'Do-complications', title: 'Complications, prevention and follow-up', kind: 'Complications', estimatedMinutes: 6,
+ id: 'do-complications', title: 'Complications, prevention and follow-up', kind: 'complications', estimatedMinutes: 6,
  content: 'Complications include inappropriate vector, pin-site infection, hardware failure or dislodgement, premature consolidation, pain that prevents activation, fibrous union or nonunion, nerve injury and tooth-bud damage. In a 3,278-case review, inappropriate vector was reported in 8.8% with single-vector devices and 7.2% with multivector devices; pin-site infection was 5.2%. These historical figures describe that review and should not be presented as universal contemporary rates. Inappropriate vector was the most frequent complication in that review. Prevention begins with careful three-dimensional planning, stable device placement, dental and nerve protection, family education and close follow-up. If distraction fails, bone grafting may be required.',
  bullets: [
  'Before surgery: define the desired movement, vector, dental anatomy, nerve course and fixation points.',
@@ -165,7 +165,7 @@ export const distractionOsteogenesisLessonScaffold: PlasticSurgeryLesson = {
  checkpoint: { question: 'What was the most common complication in the 3,278-case review cited ?', expectedAnswer: 'Inappropriate distraction vector, particularly with single-vector devices.', explanation: 'The review reported 8.8% for single-vector and 7.2% for multivector devices.' }
  },
  {
- id: 'Do-clinical-synthesis', title: 'Clinical synthesis and decision checklist', kind: 'Recall', estimatedMinutes: 4,
+ id: 'do-clinical-synthesis', title: 'Clinical synthesis and decision checklist', kind: 'recall', estimatedMinutes: 4,
  content: 'A safe DO plan starts with the deformity and the functional problem, not with the device. Define the required skeletal movement and vector; assess the soft-tissue envelope, occlusion, airway, orbit, dental development and nerve anatomy. Compare gradual distraction with acute advancement or grafting. Select the device based on vector flexibility, visibility, removal and patient/family factors. Explain latency, rate, rhythm, activation and consolidation. Finally, plan surveillance for vector error, infection, device problems, premature consolidation, nonunion, nerve injury and tooth-bud damage.',
  bullets: [
  'Problem and indication: what function or skeletal relationship must improve?',

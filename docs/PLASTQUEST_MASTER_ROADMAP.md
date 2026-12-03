@@ -1769,3 +1769,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Integrated standard LessonRenderer route, Medical Search and Source Crosswalk. Kept one canonical Study Room topic; did not create separate duplicate Fingertip and Nail-bed topic entries.
 - [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
 - **Next Study Room topic:** Flexor tendon injuries — inspect existing pilot and source mapping before converting or creating anything.
+
+
+## 2026-12-03 — Flexor Tendon Injuries (Janis Chapter 80 / UEMS Hand Surgery)
+- [x] Audited the existing Flexor Tendon pilot and confirmed no separate standard Chapter 80 lesson existed; retained its useful clinical teaching points while replacing the bespoke six-stage UI with the shared Study Room LessonRenderer.
+- [x] Inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 80, pp. 1124–1141: flexor anatomy/innervation/nutrition, pulley system, Verdan zones, examination, imaging, timing, repair mechanics, partial injuries, Zone I–V management, rehabilitation, complications, tenolysis and reconstruction.
+- [x] Inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 80, pp. 705–715. All PLASTQUEST Knowledge Check questions are newly written.
+- [x] Mapped UEMS PRAS ETR Version 2/2024, Hand Surgery — Tendon and Tendon-related Disorders, pp. 90–91, across BASIC, INTERMEDIATE and ADVANCED knowledge, clinical skills and procedures.
+- [x] Added `src/LearningEngine/flexorTendonInjuriesLesson.ts` with 19 structured teaching sections and 20 original five-option SBA questions.
+- [x] Replaced the generic Study Room topic label **Tendon injuries** with separate chapter-aligned **Flexor tendon injuries** and **Extensor tendon injuries** entries; retained Extensor Tendon pilot unchanged for its own Chapter 81 conversion.
+- [x] Integrated standard LessonRenderer routing, structured Medical Search indexing and Chapter 80 source mapping; removed the Flexor Tendon pilot from active catalogue and pilot-only search indexing to prevent duplicate content.
+- [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
+- **Next Study Room topic:** Extensor tendon injuries — Janis Chapter 81; audit its existing pilot and source mapping before conversion.

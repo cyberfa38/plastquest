@@ -3216,3 +3216,40 @@ if (neurotoxinsNode) {
     recall: true
   };
 }
+
+
+// Soft-tissue fillers — source-inspected clinical mapping; independent specialist approval remains outstanding.
+const softTissueFillersNode = curriculumRegistry.find(n => n.domain === 'Aesthetic' && n.topic === 'Soft-tissue fillers');
+if (softTissueFillersNode) {
+  softTissueFillersNode.sourceStatus = 'source-mapped';
+  softTissueFillersNode.objectives = [
+    'Differentiate static rhytids from dynamic rhytids and identify when volume restoration or augmentation is appropriate',
+    'Compare hyaluronic acid, calcium hydroxylapatite, poly-L-lactic acid, polymethylmethacrylate and autologous fat',
+    'Explain how G prime, cohesivity, particle size, viscosity and crosslinking influence filler selection',
+    'Assess patient suitability, contraindications, expectations and relevant medical history',
+    'Select an appropriate tissue plane and injection approach for the treatment goal',
+    'Recognise high-risk facial regions and the clinical features of vascular compromise',
+    'Describe urgent management principles for suspected filler-related vascular occlusion and visual symptoms',
+    'Plan post-injection care, including consideration of antiviral prophylaxis in patients with a herpes history'
+  ];
+  softTissueFillersNode.prerequisites = ['Aesthetic facial anatomy','Facial analysis','Skin care','Neurotoxins'];
+  softTissueFillersNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 105: Soft-Tissue Fillers', pages: 'pp. 1468–1475', verified: true, note: 'Directly inspected indications, volume restoration and augmentation, contraindications, ideal filler properties, HA rheology, calcium hydroxylapatite, PLLA, PMMA, autologous fat, product indications, injection planes and techniques, facial targets, post-injection care and complications.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 105: Soft-Tissue Fillers', pages: 'pp. 922–930', verified: true, note: 'Inspected patient selection, HIV lipoatrophy, HA and PLLA properties, PMMA, Tyndall effect, injection plane and technique, visual-loss risk, aftercare, vascular complication management and lip filler selection. All PLASTQUEST questions are newly written.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Aesthetic Surgery — Aesthetic Surgery of Face, Orbit, Forehead, Scalp, Lips & Neck', pages: 'p. 19', verified: true, note: 'Mapped to INTERMEDIATE knowledge of available injectable fillers, their uses, contraindications and interactions, and the role of fillers and paralytic agents in the overall patient management plan.' }
+  ];
+  softTissueFillersNode.uemsCompetencies = [
+    'INTERMEDIATE: demonstrate knowledge of injectable fillers available, their uses, contraindications and interactions',
+    'INTERMEDIATE: understand the role of fillers and paralytic agents in the overall patient management plan'
+  ];
+  softTissueFillersNode.contentChecklist = {
+    ...emptyChecklist,
+    coreKnowledge: true,
+    anatomy: true,
+    assessmentAndClassification: true,
+    principlesAndOptions: true,
+    complications: true,
+    outcomesAndFollowUp: true,
+    recall: true
+  };
+}

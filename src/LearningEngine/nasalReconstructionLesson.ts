@@ -514,17 +514,17 @@ export const nasalReconstructionLesson: PlasticSurgeryLesson = {
  },
  {
       id: 'nr-q18', type: 'single-best-answer', sourceId: 'uems-2024', sourceTopic: 'reconstruction-planning', weakPointTags: ['multidisciplinary-planning'], difficulty: 'core', reviewStatus: 'content-inspected',
- prompt: 'Which factor belongs in the UEMS-aligned assessment before selecting a head and neck reconstructive flap?',
+ prompt: 'Which factors should be assessed before selecting a head and neck reconstructive flap?',
  options: ['Only the surgeon preference', 'Patient-related, operative and adjuvant-treatment factors', 'Only the colour of the donor skin', 'Only the hospital length of stay', 'Only the patient age'],
  correctIndex: 1, answer: 'Patient-related, operative and adjuvant-treatment factors.',
- explanation: 'UEMS emphasises factors affecting flap outcomes, preoperative planning, investigations, donor morbidity and multidisciplinary prioritisation.',
+ explanation: 'Flap selection should account for patient factors, operative requirements, adjuvant treatment, donor-site morbidity and multidisciplinary priorities.',
  },
  {
       id: 'nr-q19', type: 'single-best-answer', sourceId: 'uems-2024', sourceTopic: 'postoperative-monitoring', weakPointTags: ['flap-monitoring'], difficulty: 'core', reviewStatus: 'content-inspected',
  prompt: 'Which postoperative issue must be monitored closely after a regional flap for nasal reconstruction?',
  options: ['Hair growth on the donor site only', 'Flap perfusion and signs of vascular compromise', 'Visual acuity only', 'Serum amylase only', 'Knee range of motion'],
  correctIndex: 1, answer: 'Flap perfusion and signs of vascular compromise.',
- explanation: 'UEMS includes postoperative flap monitoring and management of complications as reconstructive competencies.',
+ explanation: 'Early recognition of vascular compromise and prompt management of complications are essential to flap survival.',
  },
  {
       id: 'nr-q20', type: 'single-best-answer', sourceId: 'essentials-2022-ch41', sourceTopic: 'outcomes-and-follow-up', weakPointTags: ['functional-outcome'], difficulty: 'board', reviewStatus: 'content-inspected',

@@ -1921,5 +1921,5 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Integrated the standard LessonRenderer route, direct Study Room availability, Medical Search and Source Crosswalk.
 - [x] Kept this topic distinct from Fingertip and Nail-bed Injuries, Replantation, Hand and Finger Amputations and Hand Rehabilitation; these are prerequisites or cross-references, not duplicate lessons.
 - [x] No dedicated matching Case Arena case was found; no unrelated case was attached.
-- [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
-- **Next Study Room topic:** Soft-tissue Coverage of the Hand and Upper Extremity (Janis Chapter 90) — audit existing lesson, route, Medical Search, Source Crosswalk and Case Arena assets before implementation.
+- [x] Verified current-HEAD GitHub Actions #1467: `npm install`, `npm run build` and `npm run worker:check` all passed.
+- **Next Study Room topic:** Soft-tissue Coverage of the Hand and Upper Extremity (Janis Chapter 90) — source and asset audit completed; dedicated lesson not yet implemented.

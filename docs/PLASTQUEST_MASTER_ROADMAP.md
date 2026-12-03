@@ -1697,3 +1697,18 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Kept the existing metacarpal/phalangeal fracture pilot unchanged and separate.
 - [ ] Verify current-HEAD GitHub Actions: npm install, npm run build and npm run worker:check.
 - **Next Study Room topic:** Carpal instability and dislocations (Janis Chapter 74) — inspect existing lesson/source coverage and avoid repeating Chapter 73 fracture content.
+
+
+## 2026-12-03 — Basic Hand Examination format standardisation (Janis Chapter 71)
+- [x] Audited the existing `HandExaminationPilot.tsx` and identified why the topic looked different: it was routed through the bespoke six-stage pilot host (LEARN / RECALL / APPLY / PRESENT / DEFEND / REVISIT), rather than the shared `LessonRenderer` used by the newer Study Room lessons.
+- [x] Inspected Janis, Essentials of Plastic Surgery, 3rd ed. (2022), Chapter 71, pp. 975–987, including the full examination sequence, motor tests, sensory tests, vascular assessment, skeletal examination, radiographs and special tests.
+- [x] Inspected Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023), Chapter 71, pp. 633–638, including question stems and answer explanations for range of motion, tendon tests, APB positioning and nerve variations.
+- [x] Mapped the relevant UEMS European Training Requirements for PRAS, Version 2/2024, Hand Surgery, pp. 84–87.
+- [x] Created `src/LearningEngine/basicHandExaminationLesson.ts` in the same `PlasticSurgeryLesson` schema and shared LessonRenderer format as the other Study Room lessons, preserving the clinically useful content from the prior pilot.
+- [x] Standardised the content as 13 teaching sections and 15 original five-option SBA Knowledge Check questions.
+- [x] Included history, initial safety priorities, inspection, general ROM, isolated flexor/extensor/intrinsic motor testing, sensory mapping and 2PD, vascular examination, skeletal examination, radiographs, special tests, integrated oral presentation, clinical case and spaced revision.
+- [x] Routed Basic Hand Examination through the shared Study Room LessonRenderer and added it to direct lesson availability.
+- [x] Removed the legacy bespoke pilot from the active pilot catalog and removed its raw-source-only search entry; the retired pilot source file is retained but no longer used as the active lesson.
+- [x] Added the standard lesson to the structured Medical Search index and mapped Chapter 71 / Q&A Chapter 71 / UEMS 2024 in Source Crosswalk.
+- [ ] Verify current-HEAD GitHub Actions: npm install, npm run build and npm run worker:check.
+- **Next topic remains:** Carpal instability and dislocations (Janis Chapter 74), after this standardisation and the preceding Carpal Fractures verification are clean.

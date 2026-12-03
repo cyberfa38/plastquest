@@ -2264,7 +2264,13 @@ export const vascularAnomaliesLessonScaffold: PlasticSurgeryLesson = {
  objectives:['Apply ISSVA terminology','Distinguish vascular tumours from malformations','Recognise syndromes and complications','Select imaging and treatment options'],
  prerequisites:['Skin anatomy','Paediatric assessment','Basic vascular anatomy'],
  tags:['vascular-anomalies','ISSVA','haemangioma','malformation','propranolol','sclerotherapy','AVM'],
- levels:['beginner','core-resident','advanced','specialist-board'],estimatedMinutes:65,uemsCompetencies:[],sourceReviewStatus:'inspected',
+ levels:['beginner','core-resident','advanced','specialist-board'],estimatedMinutes:65,uemsCompetencies:[
+ 'Classify common vascular tumours and malformations and distinguish high-flow from low-flow lesions',
+ 'Recognise associated syndromes and complications, including PHACE, Kasabach–Merritt phenomenon, Sturge–Weber, Klippel–Trenaunay and Parkes Weber',
+ 'Select and interpret ultrasound, MRI, CT and angiography according to lesion type and extent',
+ 'Explain medical, laser, sclerotherapy, embolisation and surgical treatment options and their risks',
+ 'Use handheld Doppler appropriately and coordinate multidisciplinary care',
+],sourceReviewStatus:'inspected',
  sources:[
  {sourceId:'essentials-2022-ch22',title:'Essentials of Plastic Surgery, 3rd ed. (2022)',chapter:'Chapter 22: Vascular Anomalies',pageRange:'291–300',mappingVerified:true,contentInspected:true},
  {sourceId:'essentials-qa-2023-ch22',title:'Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)',chapter:'Chapter 22: Vascular Anomalies',pageRange:'209–219',mappingVerified:true,contentInspected:true},

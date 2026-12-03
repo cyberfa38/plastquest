@@ -57,7 +57,7 @@ const topicSeed: { domain: string; part: string; topics: string[] }[] = [
  {domain:'Head & Neck',part:'Part III — Head & Neck',topics:['Head and neck embryology','Surgical treatment of migraine headaches','Craniosynostosis','Craniofacial clefts','Distraction osteogenesis','Cleft lip','Cleft palate','Pierre Robin sequence','Microtia','Prominent ear','Facial trauma','Facial soft-tissue trauma','Facial fractures','Mandibular fractures','Basic oral surgery','Nasal reconstruction','Eyelid reconstruction','Ear reconstruction','Lip reconstruction','Mandibular reconstruction','Pharyngeal and oesophageal reconstruction','Facial reanimation','Nasal trauma','Principles of head and neck cancer: staging and management','Scalp and calvarial reconstruction','Cheek reconstruction','Face transplantation']},
  {domain:'Breast',part:'Part IV — Breast',topics:['Breast anatomy and embryology','Congenital breast deformities','Augmentation','Mastopexy','Augmentation-mastopexy','Breast reduction','Gynecomastia','Breast cancer','Autologous reconstruction','Implant reconstruction','Secondary reconstruction','Nipple-areola reconstruction','Breast assessment','Oncoplastic techniques']},
  {domain:'Trunk & Lower Extremity',part:'Part V — Trunk & Lower Extremity',topics:['Chest wall reconstruction','Abdominal wall reconstruction','Posterior trunk reconstruction','Perineal reconstruction','Genitourinary reconstruction','Pressure sores','Lower extremity reconstruction','Foot ulcers','Lymphedema']},
- {domain:'Hand Surgery',part:'Part VI — Hand, Wrist & Upper Extremity',topics:['Hand anatomy and biomechanics','Basic hand examination','Congenital hand anomalies','Carpal fractures','Carpal instability and dislocations','Distal radius fractures','Metacarpal and phalangeal fractures','Fingertip and nail-bed injuries','Flexor tendon injuries','Extensor tendon injuries','Peripheral nerve injuries','Peripheral nerve reconstruction','Brachial plexus','Targeted muscle reinnervation','Metacarpal and phalangeal fractures','Replantation','Replantation and revascularisation','Dupuytren disease','Compression neuropathies','Tendon transfers','Hand infections','Upper-extremity vascular disorders']},
+ {domain:'Hand Surgery',part:'Part VI — Hand, Wrist & Upper Extremity',topics:['Hand anatomy and biomechanics','Basic hand examination','Congenital hand anomalies','Carpal fractures','Carpal instability and dislocations','Distal radius fractures','Metacarpal and phalangeal fractures','Fingertip and nail-bed injuries','Flexor tendon injuries','Extensor tendon injuries','Peripheral nerve injuries','Peripheral nerve reconstruction','Brachial plexus','Targeted muscle reinnervation','Replantation','Dupuytren disease','Compression neuropathies','Tendon transfers','Hand infections','Upper-extremity vascular disorders']},
  {domain:'Aesthetic',part:'Part VII — Aesthetic Surgery',topics:['Facial anatomy','Aesthetic facial anatomy','Facial analysis','Skin care','Neurotoxins','Soft-tissue fillers','Rhinoplasty','Rhinoplasty principles','Blepharoplasty','Brow and forehead','Facelift and neck lift','Fat grafting','Otoplasty','Body contouring','Aesthetic complications']},
  {domain:'Trauma',part:'Cross-cutting — Trauma & Emergency',topics:['Initial assessment and resuscitation','ABCDE primary survey','Soft-tissue trauma','Soft-tissue injuries','Open fractures and orthoplastic care','Mangled extremity and salvage decisions','Vascular injury','Facial soft-tissue trauma','Hand trauma','Compartment syndrome','Crush and degloving','Tendon and nerve injuries','Tetanus and rabies considerations','Burn assessment and TBSA','Fluid resuscitation','Inhalation injury','Escharotomy','Burn wound excision and grafting']},
 ];
@@ -285,6 +285,36 @@ if (targetedMuscleReinnervationNode) {
   'CROSS-CUTTING: contribute to multidisciplinary amputation care, rehabilitation and prosthetic planning',
  ];
  targetedMuscleReinnervationNode.contentChecklist = { ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true, operativePrinciples:true, complications:true, outcomesAndFollowUp:true, recall:true, oralPresentation:true, examinerDefence:true, spacedReview:true };
+}
+
+ 
+// Replantation — Janis Chapter 85 and UEMS hand surgery/microsurgery competencies.
+const replantationNode = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Replantation');
+if (replantationNode) {
+ replantationNode.sourceStatus = 'reviewed';
+ replantationNode.objectives = [
+  'Distinguish complete amputation requiring replantation from incomplete amputation requiring revascularisation',
+  'Select candidates using injury-specific, patient-specific and functional factors',
+  'Apply Tamai, Chung and Urbaniak classifications accurately',
+  'Explain amputated-part preservation, transfer, warm and cold ischemia and preoperative assessment',
+  'Describe the operative sequence, vessel assessment, microsurgical repair and special replantation strategies',
+  'Recognise arterial insufficiency, venous congestion and the need for urgent re-exploration',
+  'Counsel about survival, function, rehabilitation, complications and secondary procedures',
+ ];
+ replantationNode.prerequisites = ['Hand anatomy and biomechanics','Basic hand examination','Fingertip and nail-bed injuries','Microsurgery'];
+ replantationNode.sources = [
+  {sourceId:'essentials',title:'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)',chapter:'Chapter 85: Replantation',pages:'pp. 1183–1198',verified:true,note:'Inspected indications and contraindications, digital replant levels and classification systems, ring avulsion, paediatric replantation, transfer and preservation, ischemia, preoperative assessment, operative sequence, vessel injury signs, microsurgical repair, postoperative monitoring, pharmacological adjuncts, vascular compromise, outcomes and secondary procedures.'},
+  {sourceId:'external-review',title:'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)',chapter:'Chapter 85: Replantation',pages:'pp. 751–758',verified:true,note:'Inspected examinable themes and explanations covering indications, Tamai classification, amputated-part preservation, preoperative workup, proximal limb replantation, operative sequence, vessel injury, pharmacological adjuncts, outcomes and secondary procedures. PLASTQUEST questions are original.'},
+  {sourceId:'uems-2024',title:'UEMS European Training Requirements for PRAS, Version 2/2024',chapter:'Hand Surgery',pages:'pp. 84–85',verified:true,note:'Mapped knowledge and clinical competencies in amputation levels, principles of replantation, major replantation, patient assessment, ischemia/reperfusion injury and operative planning; advanced technical skills include revascularisation and replantation of a digit or upper-limb segment.'},
+  {sourceId:'uems-2024',title:'UEMS European Training Requirements for PRAS, Version 2/2024',chapter:'Microsurgery — Microsurgical Repair of the Vessels',pages:'pp. 121–122',verified:true,note:'Mapped transfer of the amputated part, microvascular principles, ischemia/reperfusion injury, thrombosis, clean-cut single-digit replantation, complicated replantations and vessel repair competencies.'},
+ ];
+ replantationNode.uemsCompetencies = [
+  'BASIC: perform targeted hand history and examination, prepare a patient for microsurgery and manage transfer of the amputated part',
+  'INTERMEDIATE: understand microvascular surgery, ischemia/reperfusion injury, amputation types and principles of clean-cut single-digit replantation',
+  'ADVANCED: manage complicated replantations, persistent thrombosis and no-reflow; perform or manage revascularisation and replantation of a digit or upper-limb segment',
+  'CROSS-CUTTING: make structured surgical plans, recognise complications and coordinate postoperative rehabilitation',
+ ];
+ replantationNode.contentChecklist = { ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true, operativePrinciples:true, complications:true, outcomesAndFollowUp:true, recall:true, oralPresentation:true, examinerDefence:true, spacedReview:true };
 }
 
 // Nerve transfers — Janis Chapter 83 and UEMS advanced nerve reconstruction competencies.

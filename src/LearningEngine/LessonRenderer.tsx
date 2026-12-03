@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Clock3, ShieldAlert, Lightbulb, Brain, LockKeyhole } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Clock3, ShieldAlert, Lightbulb, Brain } from 'lucide-react';
 import type { PlasticSurgeryLesson, LessonSection } from './lessonSchema';
 import { recordLessonAnswer, getDueLessonReviews, type LessonReviewItem } from './lessonReviewQueue';
 import { lessonCompletionEligible } from './lessonSchema';

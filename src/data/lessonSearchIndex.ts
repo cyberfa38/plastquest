@@ -1,4 +1,10 @@
 import type { PlasticSurgeryLesson } from '../LearningEngine/lessonSchema';
+import reconstructivePilotSource from '../LearningEngine/ReconstructivePrinciplesPilot.tsx?raw';
+import handExaminationPilotSource from '../LearningEngine/HandExaminationPilot.tsx?raw';
+import flexorTendonPilotSource from '../LearningEngine/FlexorTendonPilot.tsx?raw';
+import extensorTendonPilotSource from '../LearningEngine/ExtensorTendonPilot.tsx?raw';
+import peripheralNervePilotSource from '../LearningEngine/PeripheralNervePilot.tsx?raw';
+import handFracturesPilotSource from '../LearningEngine/HandFracturesPilot.tsx?raw';
 import { woundHealingLessonScaffold, woundClosureLessonScaffold, scarManagementLessonScaffold, complexWoundManagementLessonScaffold, suturesAndNeedlesLessonScaffold, basicsOfFlapsLessonScaffold, perforatorFlapsLessonScaffold, reconstructiveLadderLessonScaffold, tissueExpansionLessonScaffold, negativePressureWoundTherapyLessonScaffold, biomaterialsLessonScaffold, microsurgeryLessonScaffold, vcaTransplantImmunologyLessonScaffold, lasersLessonScaffold, anesthesiaLessonScaffold, painManagementLessonScaffold, photographyLessonScaffold, complicationPreventionLessonScaffold, skinAnatomyLessonScaffold, skinGraftingLessonScaffold, skinCancerMelanomaLessonScaffold, burnsLessonScaffold, vascularAnomaliesLessonScaffold, congenitalMelanocyticNeviLessonScaffold, melanomaFocusedLessonScaffold, nonMelanomaSkinCancerLessonScaffold, headAndNeckEmbryologyLessonScaffold, migraineSurgeryLessonScaffold, craniosynostosisLessonScaffold, craniofacialCleftsLessonScaffold } from '../LearningEngine/lessonSchema';
 import { basicOralSurgeryLesson } from '../LearningEngine/basicOralSurgeryLesson';
 import { cleftLipLessonScaffold } from '../LearningEngine/cleftLipLesson';
@@ -19,6 +25,28 @@ export type LessonSearchEntry = {
 };
 const lessons: PlasticSurgeryLesson[] = [facialFracturesLesson,woundHealingLessonScaffold, woundClosureLessonScaffold, scarManagementLessonScaffold, complexWoundManagementLessonScaffold, suturesAndNeedlesLessonScaffold, basicsOfFlapsLessonScaffold, perforatorFlapsLessonScaffold, reconstructiveLadderLessonScaffold, tissueExpansionLessonScaffold, negativePressureWoundTherapyLessonScaffold, biomaterialsLessonScaffold, microsurgeryLessonScaffold, vcaTransplantImmunologyLessonScaffold, lasersLessonScaffold, anesthesiaLessonScaffold, painManagementLessonScaffold, photographyLessonScaffold, complicationPreventionLessonScaffold, skinAnatomyLessonScaffold, skinGraftingLessonScaffold, skinCancerMelanomaLessonScaffold, burnsLessonScaffold, vascularAnomaliesLessonScaffold, congenitalMelanocyticNeviLessonScaffold, melanomaFocusedLessonScaffold, nonMelanomaSkinCancerLessonScaffold, headAndNeckEmbryologyLessonScaffold, migraineSurgeryLessonScaffold, craniosynostosisLessonScaffold, craniofacialCleftsLessonScaffold, basicOralSurgeryLesson, cleftLipLessonScaffold, cleftPalateLessonScaffold, distractionOsteogenesisLessonScaffold, facialSoftTissueTraumaLessonScaffold, facialTraumaLesson, giantHairyNevusLesson, microtiaLessonScaffold, pierreRobinSequenceLesson, prominentEarLessonScaffold, velopharyngealDysfunctionLessonScaffold];
 const clean = (value: string) => value.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+const extractPilotText = (source: string) => {
+  const quoted = [
+    ...[...source.matchAll(/'((?:\\\\.|[^'\\\\]){30,})'/g)].map(match => match[1]),
+    ...[...source.matchAll(/"((?:\\\\.|[^"\\\\]){30,})"/g)].map(match => match[1]),
+    ...[...source.matchAll(/\x60([^\x60]{30,})\x60/g)].map(match => match[1]),
+  ];
+  const jsxText = [...source.matchAll(/>([^<>]{30,})</g)].map(match => match[1]);
+  return [...new Set([...quoted, ...jsxText]
+    .map(value => clean(value.replace(/\\n/g, ' ').replace(/\\t/g, ' ')))
+    .filter(value => value.length >= 35 && /[a-z]{4}/i.test(value))
+    .filter(value => !/^https?:\\/\\//i.test(value))
+    .filter(value => !/^(pilot-content|pilot-header|pilot-source|secondary-action|recall-card|model-answer|case-card|learning-pilot|learning-pilot)$/i.test(value))
+  )].join(' ');
+};
+const pilotSearchEntries: LessonSearchEntry[] = [
+  {id:'pilot:reconstructive-ladder',lessonId:'pilot:reconstructive-ladder',topic:'Reconstructive ladder',world:'Foundations',sectionTitle:'Interactive pilot lesson',kind:'interactive-pilot',text:extractPilotText(reconstructivePilotSource),tags:['reconstruction','decision making','flaps'],sources:['Interactive pilot source mapping'],reviewStatus:'source-inspected'},
+  {id:'pilot:basic-hand-examination',lessonId:'pilot:basic-hand-examination',topic:'Basic hand examination',world:'Hand & Upper Extremity',sectionTitle:'Interactive pilot lesson',kind:'interactive-pilot',text:extractPilotText(handExaminationPilotSource),tags:['hand examination','tendons','nerve','vascular'],sources:['Interactive pilot source mapping'],reviewStatus:'source-inspected'},
+  {id:'pilot:flexor-tendon-injuries',lessonId:'pilot:flexor-tendon-injuries',topic:'Flexor tendon injuries',world:'Hand & Upper Extremity',sectionTitle:'Interactive pilot lesson',kind:'interactive-pilot',text:extractPilotText(flexorTendonPilotSource),tags:['flexor tendon','Verdan zones','repair','rehabilitation'],sources:['Interactive pilot source mapping'],reviewStatus:'source-inspected'},
+  {id:'pilot:extensor-tendon-injuries',lessonId:'pilot:extensor-tendon-injuries',topic:'Extensor tendon injuries',world:'Hand & Upper Extremity',sectionTitle:'Interactive pilot lesson',kind:'interactive-pilot',text:extractPilotText(extensorTendonPilotSource),tags:['extensor tendon','zones','repair','rehabilitation'],sources:['Interactive pilot source mapping'],reviewStatus:'source-inspected'},
+  {id:'pilot:peripheral-nerve-injuries',lessonId:'pilot:peripheral-nerve-injuries',topic:'Peripheral nerve injuries',world:'Hand & Upper Extremity',sectionTitle:'Interactive pilot lesson',kind:'interactive-pilot',text:extractPilotText(peripheralNervePilotSource),tags:['peripheral nerve','Seddon','Sunderland','nerve repair'],sources:['Interactive pilot source mapping'],reviewStatus:'source-inspected'},
+  {id:'pilot:hand-fractures',lessonId:'pilot:hand-fractures',topic:'Fractures and dislocations',world:'Hand & Upper Extremity',sectionTitle:'Interactive pilot lesson',kind:'interactive-pilot',text:extractPilotText(handFracturesPilotSource),tags:['hand fractures','metacarpal','phalangeal','fixation'],sources:['Interactive pilot source mapping'],reviewStatus:'source-inspected'},
+];
 export const lessonSearchIndex: LessonSearchEntry[] = lessons
   .filter(lesson => lesson.sections?.length && lesson.sourceReviewStatus !== 'unmapped')
   .flatMap(lesson => lesson.sections.map(section => {
@@ -45,4 +73,4 @@ export const lessonSearchIndex: LessonSearchEntry[] = lessons
       reviewStatus: lesson.sourceReviewStatus,
     };
   }))
-  .filter(entry => entry.text.length > 30);
+  .filter(entry => entry.text.length > 30).concat(pilotSearchEntries);

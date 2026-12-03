@@ -1056,3 +1056,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Added the lesson to Study Room routing, curriculum source crosswalk and the full-text search index. Search can navigate directly to its matched section.
 - Added item-level internal QA at `docs/content-reviews/FACIAL_FRACTURES_MCQ_REVIEW.md`. Internal review complete; independent clinical approval remains pending. Lesson source status remains **inspected** and XP/mastery eligibility remains locked.
 - Verify the latest GitHub Actions build and worker dry-run before marking the implementation validated. Next visible Head & Neck topic after this lesson: **Nasal reconstruction**.
+
+
+## 2026-12-03 — Full-text Study Room search validation and Facial fractures scope correction
+
+- Confirmed the Medical Search index is built from the structured Study Room lesson models, not the former heading-only metadata index. It searches original lesson prose, bullets, comparison tables, checkpoints, level-specific explanations, tags and source provenance; it returns contextual snippets and opens the matching lesson section.
+- Confirmed **Facial fractures** is already registered in the structured index, the Medical Search topic pathways, Curriculum availability and direct Study Room routing. The lesson is therefore searchable and reachable without creating a duplicate navigation entry.
+- Added `scripts/check-lesson-search-index.mjs` and wired it into `npm run build`. It checks that imported lesson models are registered, required content fields are included, unmapped material is excluded, and stable lesson/section IDs are retained for direct navigation.
+- Audited the existing Facial fractures draft against the user's visible sequence. Removed the five mandibular-fracture-specific teaching sections and the broad EBOPRAS synthesis section; removed mandibular-only questions and added three fracture-specific questions to retain a 15-item SBA bank.
+- Facial fractures now focuses on Chapter 35 patterns: frontal sinus, NOE, nasal, orbital, ZMC, zygomatic arch, maxillary/Le Fort and panfacial injuries. Mandibular fracture-specific anatomy, classification, fixation and condylar management remain reserved for the separate later **Mandibular fractures** topic.
+- Verified UEMS ETR Version 2/2024 Craniomaxillofacial Trauma competency material on pp. 70–72. Source mapping is recorded; the lesson remains source-inspected and independent specialist clinical approval is pending.
+- Added/updated item-by-item quality review at `docs/content-reviews/FACIAL_FRACTURES_MCQ_REVIEW.md`. No Oral Challenge section; no XP/mastery unlock.
+- Next Study Room topic after this lesson remains **Nasal reconstruction**, following the visible Head & Neck order. Do not repeat prior lessons.

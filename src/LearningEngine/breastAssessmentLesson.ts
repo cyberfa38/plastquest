@@ -106,7 +106,7 @@ export const breastAssessmentLesson: PlasticSurgeryLesson = {
       checkpoint: { question: 'What are the three components of triple assessment?', expectedAnswer: 'Clinical assessment, imaging and pathological evaluation.', explanation: 'The tests must be interpreted together, not in isolation.' },
     },
     {
-      id: 'ba-redflags', title: 'Red flags and referral before elective surgery', kind: 'decision-making', estimatedMinutes: 6,
+      id: 'ba-redflags', title: 'Red flags and referral before elective surgery', kind: 'clinical-application', estimatedMinutes: 6,
       content: 'Do not proceed with elective aesthetic breast surgery until a suspicious finding has been assessed. Red flags include a hard or irregular mass, new unilateral nipple inversion, spontaneous bloody discharge, skin tethering, peau d’orange, ulceration, unexplained unilateral breast enlargement and suspicious regional nodes. Arrange the appropriate diagnostic pathway and breast MDT review. A normal screening study does not overrule a concerning clinical examination.',
       bullets: ['Hard, irregular or fixed mass.', 'New unilateral nipple inversion or bloody discharge.', 'Skin tethering, peau d’orange or ulceration.', 'Suspicious axillary or supraclavicular nodes.', 'Unexplained rapid unilateral change.', 'Clinical-imaging discordance.'],
       checkpoint: { question: 'A patient has a suspicious palpable mass but a recent screening mammogram was reported as normal. Can you proceed with elective augmentation?', expectedAnswer: 'No. The clinical finding still requires diagnostic assessment and resolution of any discordance.', explanation: 'A normal screening test does not exclude pathology when the examination is concerning.' },

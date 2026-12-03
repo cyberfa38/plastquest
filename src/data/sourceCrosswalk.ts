@@ -1980,3 +1980,37 @@ if (chestWallNode) {
   ];
   chestWallNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Abdominal Wall Reconstruction — Janis Chapter 62, Q&A Companion Chapter 62 and UEMS 2024 abdominal wall defect competencies directly inspected.
+const abdominalWallNode = curriculumRegistry.find(n => n.domain === 'Trunk & Lower Extremity' && n.topic.toLowerCase() === 'abdominal wall reconstruction');
+if (abdominalWallNode) {
+  abdominalWallNode.sourceStatus = 'source-mapped';
+  abdominalWallNode.objectives = [
+    'Describe anterior abdominal wall myofascial layers, vascular supply and segmental innervation',
+    'Assess ventral hernia defects, muscle retraction, skin deficiency and loss of domain',
+    'Optimise modifiable patient and wound risk factors',
+    'Understand VHWG and modified risk classifications and their limitations',
+    'Compare prosthetic and biologic reinforcement materials and select a mesh plane',
+    'Compare anterior component separation, perforator-sparing approaches and posterior component separation/TAR',
+    'Preserve neurovascular bundles and abdominal wall function',
+    'Manage contamination, enterocutaneous fistula and staged reconstruction',
+    'Reconstruct donor-site defects after TRAM, MS-TRAM and DIEP harvest',
+    'Select regional/free flaps for composite abdominal wall defects',
+  ];
+  abdominalWallNode.prerequisites = ['Abdominal wall anatomy', 'Flap anatomy', 'Wound management', 'Microsurgery'];
+  abdominalWallNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 62: Abdominal Wall Reconstruction', pages: 'pp. 845–862', verified: true, note: 'Directly inspected for anterior abdominal wall anatomy, risk classification, optimisation, reinforcement materials, mesh plane, anterior/posterior component separation, TAR, skin and soft-tissue reconstruction, fistula and donor-site defects.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 62: Abdominal Wall Reconstruction', pages: 'pp. 557–565', verified: true, note: 'Directly inspected for abdominal wall anatomy and vascular supply, VHWG/Kanters classification, mesh choice and position, component separation, donor-site repair and ventral hernia management.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Soft Tissue Reconstruction and Trunk/Abdominal Wall Defects', pages: 'pp. 134, 143', verified: true, note: 'Mapped hernia repair as an intermediate technical skill and abdominal wall defect reconstruction options, donor-site assessment, local/free flap planning and multidisciplinary management as advanced reconstructive competencies.' },
+  ];
+  abdominalWallNode.uemsCompetencies = [
+    'Understand options for soft-tissue reconstruction according to defect location and analysis',
+    'Understand reconstructive options for abdominal wall defects',
+    'Assess potential donor sites and plan local or free flap reconstruction',
+    'Perform or manage hernia repair at intermediate technical competency',
+    'Formulate logical procedural plans for complex reconstructive surgery',
+    'Work within a multidisciplinary team and refer to related specialists',
+  ];
+  abdominalWallNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

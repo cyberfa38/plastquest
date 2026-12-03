@@ -757,3 +757,16 @@ At the start of any new PLASTQUEST session:
 - Source status remains inspected and questions content-inspected; AI-assisted QA is not independent specialist approval. No XP/mastery unlock.
 - Teaching plus Knowledge Check only. No separate oral challenge, learner-level selector/filter, or facial fracture content.
 - GitHub Actions validation pending.
+
+
+## 2026-12-03 — Craniofacial Clefts Study Room pilot
+- Added Essentials Chapter 27 as the next Head & Neck topic.
+- Inspected *Essentials of Plastic Surgery*, 3rd ed., Chapter 27 (pp. 346–356), *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed., Chapter 27 (pp. 252–255), and UEMS ETR Version 2/2024, Craniofacial Syndromes of Tissue Deficiency (pp. 66–67).
+- Added 12 teaching sections covering facial embryology, pathogenesis, Tessier classification, clefts 0–3, 4–6, 7–9, 10–14 and 30, associated syndromes, assessment, reconstructive goals, staged timing, growth and follow-up.
+- Added 15 original Knowledge Check questions with five options, explanations, provenance and weak-point tags.
+- Registered the exact visible curriculum topic label `Craniofacial clefts` and added the Essentials/Q&A/UEMS source crosswalk.
+- Added item-by-item QA at `docs/content-reviews/CRANIOFACIAL_CLEFTS_MCQ_REVIEW.md`.
+- Airway, nutrition, ocular protection and other vital structures are prioritised. Reconstruction is staged and growth-aware; no fixed schedule is presented as universal.
+- Source status remains inspected and questions content-inspected; AI-assisted QA is not independent specialist approval. No XP/mastery unlock.
+- Teaching plus Knowledge Check only. No separate oral challenge, learner-level selector/filter, or facial fracture content.
+- GitHub Actions validation pending.

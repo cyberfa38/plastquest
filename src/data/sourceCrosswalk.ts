@@ -733,3 +733,25 @@ if (headNeckEmbryologyNode) {
   ];
   headNeckEmbryologyNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, recall: true };
 }
+
+
+// Surgical treatment of migraine headaches — Essentials Chapter 25 / UEMS 2024.
+const migraineSurgeryNode = curriculumRegistry.find(n => n.domain === 'Head & Neck' && n.topic === 'Surgical treatment of migraine headaches');
+if (migraineSurgeryNode) {
+  migraineSurgeryNode.sourceStatus = 'source-mapped';
+  migraineSurgeryNode.objectives = [
+    'Describe migraine trigger-site anatomy involving trigeminal and upper cervical sensory nerves',
+    'Explain neurologist-led candidate selection and multidisciplinary assessment',
+    'Describe diagnostic localisation methods and principles of site-specific decompression',
+    'Discuss outcomes, complications and limitations of the evidence',
+  ];
+  migraineSurgeryNode.prerequisites = ['Head and neck anatomy', 'Peripheral nerve anatomy'];
+  migraineSurgeryNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 25: Surgical Treatment of Migraine Headaches', pages: 'pp. 315–328', verified: true, note: 'Chapter text inspected for trigger-site anatomy, selection, work-up, procedures and outcomes.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 25: Surgical Treatment of Migraine Headaches', pages: 'pp. 233–239', verified: true, note: 'Chapter questions and answer explanations inspected; PLASTQUEST assessment items are original.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', section: 'Hand Surgery — peripheral nerve knowledge', pages: 'p. 92', verified: true, note: 'UEMS explicitly includes principles of migraine surgery in the peripheral nerve knowledge syllabus.' },
+    { sourceId: 'prs-board-review', title: 'Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom', chapter: 'Chapter 53: Surgical Management of Migraine Headaches', pages: 'pp. 518–519', verified: true, note: 'Used as a supporting board-review cross-check, not as a substitute for primary-source clinical guidance.' },
+  ];
+  migraineSurgeryNode.uemsCompetencies = ['Demonstrate knowledge of the principles of migraine surgery'];
+  migraineSurgeryNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

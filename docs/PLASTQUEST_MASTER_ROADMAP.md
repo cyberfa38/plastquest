@@ -1793,3 +1793,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Retired the Extensor Tendon pilot from active pilot catalogue and pilot-only search indexing to prevent duplicate learner experiences.
 - [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
 - **Next Study Room topic:** Nerve injuries — audit the existing peripheral nerve pilot and the separate nerve reconstruction topics before implementation.
+
+
+## 2026-12-03 — Peripheral Nerve Injuries (Janis Chapter 94 / UEMS Hand Surgery)
+- [x] Audited the existing `PeripheralNervePilot.tsx`, Study Room curriculum aliases, Case Arena nerve-repair case and separate nerve reconstruction topics before implementation.
+- [x] Confirmed that **Peripheral nerve injuries**, **Peripheral nerve reconstruction**, **Nerve transfers**, **Brachial plexus** and **Tendon transfers** remain distinct curriculum topics; this lesson does not replace or duplicate their dedicated teaching.
+- [x] Inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 94, pp. 1303–1315, including nerve microanatomy, anomalous communications, Wallerian degeneration, Seddon/Sunderland classification, denervation, motor and sensory examination, electrodiagnostic timing, exploration, repair, nerve-gap options, rehabilitation and secondary procedures.
+- [x] Inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 94, pp. 823–830. All PLASTQUEST Knowledge Check questions are newly written with complete clinical explanations.
+- [x] Mapped UEMS PRAS ETR Version 2/2024, Hand Surgery syllabus, pp. 84–87. The UEMS pages are used as the competency framework; detailed operative techniques are mapped to Janis Chapter 94.
+- [x] Added `src/LearningEngine/peripheralNerveInjuriesLesson.ts` with 18 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Integrated the standard LessonRenderer route, direct lesson availability, Medical Search and Source Crosswalk.
+- [x] Retired the legacy Peripheral Nerve pilot from the active pilot catalogue and pilot-only search index; the standard lesson retains its distinct clinical teaching content.
+- [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
+- **Next Study Room topic:** audit the next Hand & Upper Extremity curriculum entry after Peripheral Nerve Injuries, preserving the separate Peripheral Nerve Reconstruction and Nerve Transfers topics.

@@ -1112,3 +1112,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Kept source review status at `inspected`; independent specialist approval remains outstanding and XP/mastery eligibility must not be implied.
 - [ ] Verify npm install, npm run build, npm run worker:check and the lesson-search index validation in GitHub Actions.
 - **Next Study Room topic:** Ear Reconstruction.
+
+
+## 2026-12-03 — Ear Reconstruction Study Room lesson
+- [x] Inspected Janis, Essentials of Plastic Surgery, 3rd ed., Chapter 43: Ear Reconstruction, pp. 577–589.
+- [x] Inspected Janis, Chapter 32: Microtia, pp. 400–414, and Chapter 33: Prominent Ear, pp. 415–429.
+- [x] Inspected Essentials of Plastic Surgery: Q&A Companion, 2nd ed., Chapter 43: Ear Reconstruction, pp. 397–405.
+- [x] Inspected UEMS PRAS ETR Version 2/2024, Ear Anomalies and Ear Reconstruction, pp. 76–77.
+- [x] Added `src/LearningEngine/earReconstructionLesson.ts` with 15 structured teaching sections and 20 original five-option SBA Knowledge Check questions. No separate Oral Challenge section.
+- [x] Integrated the lesson into Study Room routing, structured Medical Search indexing and the Head & Neck curriculum source crosswalk.
+- [x] Kept source review status at `inspected`; independent specialist approval remains outstanding.
+- [ ] Verify npm install, npm run build, npm run worker:check and lesson-search index validation in GitHub Actions.
+- **Next Study Room topic:** Lip Reconstruction.

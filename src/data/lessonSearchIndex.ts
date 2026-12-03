@@ -27,16 +27,15 @@ const lessons: PlasticSurgeryLesson[] = [facialFracturesLesson,woundHealingLesso
 const clean = (value: string) => value.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 const extractPilotText = (source: string) => {
   const quoted = [
-    ...[...source.matchAll(/'((?:\\\\.|[^'\\\\]){30,})'/g)].map(match => match[1]),
-    ...[...source.matchAll(/"((?:\\\\.|[^"\\\\]){30,})"/g)].map(match => match[1]),
-    ...[...source.matchAll(/\x60([^\x60]{30,})\x60/g)].map(match => match[1]),
+    ...[...source.matchAll(/'([^'\\]{30,})'/g)].map(match => match[1]),
+    ...[...source.matchAll(/"([^"\\]{30,})"/g)].map(match => match[1]),
   ];
   const jsxText = [...source.matchAll(/>([^<>]{30,})</g)].map(match => match[1]);
   return [...new Set([...quoted, ...jsxText]
     .map(value => clean(value.replace(/\\n/g, ' ').replace(/\\t/g, ' ')))
     .filter(value => value.length >= 35 && /[a-z]{4}/i.test(value))
-    .filter(value => !/^https?:\\/\\//i.test(value))
-    .filter(value => !/^(pilot-content|pilot-header|pilot-source|secondary-action|recall-card|model-answer|case-card|learning-pilot|learning-pilot)$/i.test(value))
+    .filter(value => !/^https?:\/\//i.test(value))
+    .filter(value => !/^(pilot-content|pilot-header|pilot-source|secondary-action|recall-card|model-answer|case-card|learning-pilot)$/i.test(value))
   )].join(' ');
 };
 const pilotSearchEntries: LessonSearchEntry[] = [

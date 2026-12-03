@@ -2208,3 +2208,37 @@ if (footUlcersNode) {
   ];
   footUlcersNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Lymphedema — Janis Chapter 69, Q&A Companion Chapter 69 and UEMS 2024 Lymphatics and Lymphedema.
+const lymphedemaNode = curriculumRegistry.find(n => n.domain === 'Trunk & Lower Extremity' && n.topic.toLowerCase() === 'lymphedema');
+if (lymphedemaNode) {
+  lymphedemaNode.sourceStatus = 'source-mapped';
+  lymphedemaNode.objectives = [
+    'Explain lymphatic anatomy, physiology and the role of lymphatic transport in tissue-fluid homeostasis',
+    'Classify primary and secondary lymphedema and recognise associated genetic syndromes',
+    'Apply ISL staging and assess limb volume, tissue composition and clinical severity',
+    'Differentiate lymphedema from lipedema, venous disease, DVT and systemic oedema',
+    'Select and interpret lymphoscintigraphy, MR lymphangiography and ICG lymphography',
+    'Prescribe and explain complete decongestive therapy and long-term conservative management',
+    'Select LVA, VLNT, liposuction and excisional procedures according to lymphatic function and tissue composition',
+    'Describe VLNT donor sites, reverse lymphatic mapping and donor-site morbidity',
+    'Recognise complications including infection, lymphangiosarcoma and surgical complications',
+    'Plan multidisciplinary care, patient counselling and long-term follow-up',
+  ];
+  lymphedemaNode.prerequisites = ['Lymphatic and vascular anatomy', 'Microsurgery', 'Breast cancer and axillary surgery', 'Wound healing', 'Lower extremity reconstruction'];
+  lymphedemaNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 69: Lymphedema', pages: 'pp. 942–956', verified: true, note: 'Directly inspected for definition, demographics, lymphatic physiology, ISL staging, primary and secondary disease, natural course and complications, clinical diagnosis, lymphoscintigraphy, MRL, ICG lymphography, conservative treatment, excisional procedures, liposuction, VLNT, lymphatic vessel transplantation, LVA, donor sites, Barcelona algorithm and complications.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 69: Lymphedema', pages: 'pp. 609–616', verified: true, note: 'Directly inspected the 13-question chapter and answer explanations covering demographics, physiology, ISL staging, primary disease, clinical presentation, Stemmer sign, imaging, breast-cancer-related lymphedema, Stewart–Treves syndrome, filariasis, CDT and the Barcelona surgical algorithm. PLASTQUEST questions are newly written.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Lymphatics and Lymphedema', pages: 'pp. 119–120', verified: true, note: 'Directly inspected the dedicated lymphatic surgery syllabus. Mapped BASIC, INTERMEDIATE and ADVANCED knowledge, clinical skills and technical procedures, including conservative treatment, liposuction, ICG fluorography, inguinal VLNT, Charles/Homans/Thompson/Sistrunk procedures, LVA, lympholymphous or lymphatic-to-node anastomosis, breast reconstruction combined with VLNT and alternative donor basins.' },
+  ];
+  lymphedemaNode.uemsCompetencies = [
+    'BASIC: demonstrate lymphatic anatomy and physiology; differentiate secondary lymphedema and lipedema; assess the patient and prescribe first-line conservative treatment',
+    'INTERMEDIATE: interpret ICG fluorography, lymphoscintigraphy and lymphoMRI; assess tissue fat and fluid; individualise long-term conservative management',
+    'ADVANCED: diagnose primary lymphatic disorders and associated syndromes and discuss surgical options',
+    'BASIC technical: conservative treatment, liposuction for lymphedema/lipedema and ICG fluorography',
+    'INTERMEDIATE technical: inguinal VLNT and Charles, Homans, Thompson and Sistrunk procedures',
+    'ADVANCED technical: LVA, lympholymphous or lymphatic-to-node anastomosis, combined breast reconstruction and VLNT, and alternative VLNT donor sites',
+  ];
+  lymphedemaNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

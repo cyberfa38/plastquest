@@ -1508,3 +1508,30 @@ if (cheekReconstructionNode) {
   ];
   cheekReconstructionNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Face Transplantation — source mapping verified against Janis Chapter 48 and Q&A Companion Chapter 48.
+const faceTransplantationNode = curriculumRegistry.find(n => n.domain === 'Head & Neck' && n.topic.toLowerCase() === 'face transplantation');
+if (faceTransplantationNode) {
+  faceTransplantationNode.sourceStatus = 'source-mapped';
+  faceTransplantationNode.objectives = [
+    'Define VCA and identify source-defined indications and contraindications for face transplantation',
+    'Apply the FACES framework while recognising that it is not formally validated',
+    'Plan medical, immunologic, psychiatric, psychosocial, imaging and rehabilitation assessment',
+    'Describe donor procurement, recipient preparation, vascular anastomoses and operative sequence',
+    'Explain nerve coaptation, induction and maintenance immunosuppression',
+    'Recognise acute/chronic rejection, Banff grading, graft loss and long-term complications',
+  ];
+  faceTransplantationNode.prerequisites = ['Microsurgery principles', 'VCA and transplant immunology', 'Facial anatomy and nerve repair', 'Head and neck reconstruction'];
+  faceTransplantationNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 48: Face Transplantation', pages: 'pp. 656–663', verified: true, note: 'Directly inspected for indications, FACES, contraindications, candidate assessment, imaging, surgical planning, donor/recipient preparation, operative sequence, immunosuppression, outcomes, rejection and controversies.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 48: Face Transplantation', pages: 'pp. 439–444', verified: true, note: 'Directly inspected for 11 SBA topics and explanations covering indications, contraindications, FACES, Karnofsky score, operative sequence, rejection, PRA and Banff classification.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'General microsurgery, reconstructive planning and multidisciplinary competencies', pages: 'No face-transplant-specific page or syllabus item identified', verified: true, note: 'UEMS 2024 was inspected. It provides broad relevant competencies but does not specify face transplantation, FACES, VCA immunosuppression or Banff rejection grading; these are not attributed to UEMS.' },
+  ];
+  faceTransplantationNode.uemsCompetencies = [
+    'Apply general UEMS microsurgical and reconstructive planning principles to a complex composite tissue reconstruction',
+    'Demonstrate multidisciplinary patient assessment, informed consent, psychosocial evaluation and long-term professional responsibility',
+    'Face transplantation-specific indications, FACES scoring, immunosuppression and Banff rejection grading are sourced to Essentials Chapter 48 and its Q&A Companion, not claimed as explicit UEMS 2024 competencies',
+  ];
+  faceTransplantationNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

@@ -1,3 +1,4 @@
+// CI refresh: validate the current Medical Search integration.
 import { useMemo, useState } from 'react';
 import { lessonSearchIndex } from '../data/lessonSearchIndex';
 import { Search, BookOpen, Layers3, ArrowUpRight, Sparkles, FileText } from 'lucide-react';

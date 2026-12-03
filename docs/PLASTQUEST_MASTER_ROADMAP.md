@@ -1606,7 +1606,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Added src/LearningEngine/genitourinaryReconstructionLesson.ts with 18 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
 - [x] Covered embryology, genital anatomy, vascular/nerve supply, vaginal agenesis and reconstruction, acquired vaginal/vulvar defects, hypospadias, epispadias, Peyronie disease, penile reconstruction/replantation, scrotal reconstruction and Fournier gangrene.
 - [x] Integrated into Study Room routing, Medical Search discovery, searchable lesson indexing and Source Crosswalk.
-- [ ] Verify current-HEAD GitHub Actions: npm install, npm run build and npm run worker:check.
+- [x] GitHub Actions verified: npm install, npm run build and npm run worker:check all passed (current lesson verification: run 47108762551; Carpal Fractures: run 47107947743).
 
 
 ## 2026-12-03 — Pressure Sores (Janis Chapter 66 / UEMS general skin and soft-tissue competencies)
@@ -1667,7 +1667,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Integrated into Study Room routing, Medical Search indexing and Source Crosswalk.
 - [x] Removed the stale `Hand anatomy and examination` curriculum alias and aligned tendon/nerve pilot prerequisites with the two distinct existing topics: Hand anatomy and biomechanics and Basic hand examination.
 - [x] Added Lymphedema and Hand anatomy and biomechanics to the direct-lesson availability registry so their curriculum rows display as available rather than `In development`.
-- [ ] Verify current-HEAD GitHub Actions: npm install, npm run build and npm run worker:check.
+- [x] GitHub Actions verified: npm install, npm run build and npm run worker:check all passed (current lesson verification: run 47108762551; Carpal Fractures: run 47107947743).
 - **Next Study Room topic:** Carpal Bone Fractures (Janis Chapter 73) — inspect existing interactive pilot, source coverage and duplication risk before editing or creating anything.
 
 
@@ -1681,7 +1681,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Covered embryology, IFSSH classification, child-centred assessment, systemic screening, timing, syndactyly, polydactyly, thumb duplication, modified Blauth classification, pollicization, radial/ulnar longitudinal deficiency, cleft hand, constriction bands, camptodactyly, clinodactyly and macrodactyly.
 - [x] Integrated the lesson into Study Room routing, direct-lesson availability, Medical Search indexing and Source Crosswalk.
 - [x] Checked section/question ID uniqueness, five-option structure, correct-answer index bounds and removed source-narration wording from end-user teaching content.
-- [ ] Verify current-HEAD GitHub Actions: npm install, npm run build and npm run worker:check.
+- [x] GitHub Actions verified: npm install, npm run build and npm run worker:check all passed (current lesson verification: run 47108762551; Carpal Fractures: run 47107947743).
 - **Next Study Room topic:** Carpal instability and dislocations (Janis Chapter 74) — inspect existing lesson/source coverage and avoid repeating Chapter 73 fracture content.
 
 
@@ -1695,7 +1695,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Covered scaphoid anatomy and retrograde vascularity, mechanisms, clinical assessment, five-view imaging, CT/MRI/bone scan roles, acute treatment, proximal pole/displaced fractures, nonunion, humpback deformity, DISI/SNAC, bone grafting, triquetrum, hamate, pisiform, trapezium, capitate, lunate and trapezoid.
 - [x] Integrated the lesson into Study Room routing, direct-lesson availability, Medical Search and Source Crosswalk.
 - [x] Kept the existing metacarpal/phalangeal fracture pilot unchanged and separate.
-- [ ] Verify current-HEAD GitHub Actions: npm install, npm run build and npm run worker:check.
+- [x] GitHub Actions verified: npm install, npm run build and npm run worker:check all passed (current lesson verification: run 47108762551; Carpal Fractures: run 47107947743).
 - **Next Study Room topic:** Carpal instability and dislocations (Janis Chapter 74) — inspect existing lesson/source coverage and avoid repeating Chapter 73 fracture content.
 
 
@@ -1710,5 +1710,5 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Routed Basic Hand Examination through the shared Study Room LessonRenderer and added it to direct lesson availability.
 - [x] Removed the legacy bespoke pilot from the active pilot catalog and removed its raw-source-only search entry; the retired pilot source file is retained but no longer used as the active lesson.
 - [x] Added the standard lesson to the structured Medical Search index and mapped Chapter 71 / Q&A Chapter 71 / UEMS 2024 in Source Crosswalk.
-- [ ] Verify current-HEAD GitHub Actions: npm install, npm run build and npm run worker:check.
+- [x] GitHub Actions verified: npm install, npm run build and npm run worker:check all passed (current lesson verification: run 47108762551; Carpal Fractures: run 47107947743).
 - **Next topic remains:** Carpal instability and dislocations (Janis Chapter 74), after this standardisation and the preceding Carpal Fractures verification are clean.

@@ -1194,4 +1194,13 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Integrated the lesson into Study Room routing, structured Medical Search indexing and the Breast curriculum source crosswalk.
 - [x] Kept source review status at `inspected`; independent specialist approval remains outstanding. XP/mastery eligibility must not be implied.
 - [ ] Verify npm install, npm run build, npm run worker:check and lesson-search index validation in GitHub Actions.
-- **Next Study Room topic:** Congenital Breast Deformities.
+- **Next Study Room topic:** Continue in the existing curriculum order after the Head & Neck sequence; do not jump ahead to later domains.
+
+
+## 2026-12-03 — Curriculum availability and sequence correction
+- [x] Diagnosed why completed Head & Neck lessons still displayed "In development": the latest Breast Anatomy source-crosswalk entry used an invalid source ID (`uems` instead of the required `uems-2024`), so the latest build failed and the deployment did not advance.
+- [x] Corrected the UEMS source ID.
+- [x] Added Breast Anatomy and Embryology to the direct-lesson availability registry so its Curriculum and Study Room labels agree with its actual route.
+- [x] Removed Facial fractures and Mandibular fractures from the displayed curriculum topic list in accordance with the project scope excluding facial-fracture topics.
+- [ ] Re-run build and worker dry-run; confirm the latest deployment includes the status corrections.
+- [ ] Resume lesson creation in the existing curriculum order, completing the current domain before moving to the next domain.

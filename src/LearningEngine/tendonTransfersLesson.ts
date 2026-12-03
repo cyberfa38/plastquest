@@ -44,7 +44,7 @@ export const tendonTransfersLesson: PlasticSurgeryLesson = {
  },
  {
  id: 'donor-principles', title: 'Donor selection: SPEEPS', kind: 'comparison', estimatedMinutes: 4,
- content: 'The Q&A Companion summarises six donor principles as SPEEPS: Single function, Power, Expendable, Excursion, Pull and Synergistic action. A donor should ideally have MRC grade V power; grade IV may be adequate. Its excursion should be similar to the recipient, its line of pull should reproduce the desired vector, and its original action must be expendable. A donor and recipient that normally work together are easier to retrain.',
+ content: 'Six donor principles can be remembered as SPEEPS: Single function, Power, Expendable, Excursion, Pull and Synergistic action. A donor should ideally have MRC grade V power; grade IV may be adequate. Its excursion should be similar to the recipient, its line of pull should reproduce the desired vector, and its original action must be expendable. A donor and recipient that normally work together are easier to retrain.',
  table: {
  headers: ['Principle', 'Clinical meaning'],
  rows: [
@@ -62,11 +62,11 @@ export const tendonTransfersLesson: PlasticSurgeryLesson = {
  id: 'excursion-and-power', title: 'Excursion, power and the line of pull', kind: 'anatomy', estimatedMinutes: 3,
  content: 'The transferred unit should provide an excursion and force comparable to the function being replaced. relative excursion values for common muscle–tendon units and describes a practical 3–5–7 rule: approximately 3.3 cm at wrist level, 5 cm at the MCP level and 7 cm at the fingertips. These are guides rather than substitutes for assessing the actual donor and recipient. A tendon may be rerouted to reproduce the required vector.',
  bullets: ['Do not choose a donor solely because it is anatomically nearby.', 'Consider muscle power, excursion and moment arm together.', 'A poor vector can make an otherwise strong donor ineffective.', 'Preserve at least one functioning wrist flexor and one functioning wrist extensor.'],
- checkpoint: { question: 'What does the 3–5–7 rule describe?', expectedAnswer: 'Approximate tendon excursion requirements at wrist, MCP and fingertip levels.', explanation: 'The source gives approximately 3.3 cm, 5 cm and 7 cm, respectively.' }
+ checkpoint: { question: 'What does the 3–5–7 rule describe?', expectedAnswer: 'Approximate tendon excursion requirements at wrist, MCP and fingertip levels.', explanation: 'The approximate values are 3.3 cm, 5 cm and 7 cm, respectively.' }
  },
  {
  id: 'synergy-and-retraining', title: 'Synergy and motor retraining', kind: 'clinical-application', estimatedMinutes: 2,
- content: 'Two groups of tendon actions tend to work together. The source groups supination, wrist flexion, finger extension and adduction together; and pronation, wrist extension, finger flexion and abduction together. Transfers within a synergistic group are easier to retrain. Rehabilitation must teach the patient to activate the donor for its new task.',
+ content: 'Two groups of tendon actions tend to work together. Supination, wrist flexion, finger extension and adduction tend to work together; pronation, wrist extension, finger flexion and abduction form the opposing group. Transfers within a synergistic group are easier to retrain. Rehabilitation must teach the patient to activate the donor for its new task.',
  bullets: ['Explain the new action before surgery.', 'Assess the patient’s motivation and ability to participate in retraining.', 'Do not assume that a technically successful transfer automatically produces a useful learned movement.'],
  checkpoint: { question: 'Why is synergy useful when choosing a donor?', expectedAnswer: 'The patient can more easily retrain a donor whose original action naturally works with the new action.', explanation: 'Synergistic muscle groups tend to act together.' }
  },
@@ -186,7 +186,7 @@ export const tendonTransfersLesson: PlasticSurgeryLesson = {
  },
  {
  id: 'postoperative-care', title: 'Postoperative care and rehabilitation', kind: 'algorithm', estimatedMinutes: 3,
- content: 'The chapter’s protocol begins with a bulky splint in the operating room, holding the transferred tendon at a no-tension length. At 1–2 weeks, review the wounds and change the splint. At 4 weeks, begin gentle active range of motion in a thermoplastic splint. At 6 weeks, begin muscle retraining. At 8 weeks, start strengthening and wean the splint. Full activity is listed at 12 weeks. Individual protocols must follow the operation and treating hand-therapy team.',
+ content: 'Use a bulky splint in the operating room, holding the transferred tendon at a no-tension length. At 1–2 weeks, review the wounds and change the splint. At 4 weeks, begin gentle active range of motion in a thermoplastic splint. At 6 weeks, begin muscle retraining. At 8 weeks, start strengthening and wean the splint. Full activity is listed at 12 weeks. Individual protocols must follow the operation and treating hand-therapy team.',
  table: {
  headers: ['Time', 'Source protocol'],
  rows: [
@@ -198,7 +198,7 @@ export const tendonTransfersLesson: PlasticSurgeryLesson = {
  ['12 weeks', 'Full activity']
  ]
  },
- checkpoint: { question: 'When does the chapter begin muscle retraining?', expectedAnswer: 'At approximately 6 weeks.', explanation: 'The source protocol starts muscle retraining at 6 weeks.' }
+ checkpoint: { question: 'When does the chapter begin muscle retraining?', expectedAnswer: 'At approximately 6 weeks.', explanation: 'Begin muscle retraining at approximately 6 weeks.' }
  },
  {
  id: 'complications', title: 'Complications and their management', kind: 'complications', estimatedMinutes: 3,

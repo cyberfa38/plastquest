@@ -49,7 +49,7 @@ const pilotCatalog = fs.readFileSync(pilotCatalogPath, 'utf8');
 const pilotLines = pilotCatalog.split('\n');
 const pilotImports = pilotLines
   .filter(line => line.startsWith('import '))
-  .map(line => line.split("from './")[1]?.split("'")[0])
+  .map(line => { const moduleName = line.split("from './")[1]?.split("'")[0]; return moduleName ? moduleName + '.tsx' : undefined; })
   .filter(Boolean);
 const pilotTopics = pilotLines
   .map(line => line.trim())

@@ -1355,3 +1355,14 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 
 
 - [x] Breast Reduction current-HEAD validation completed successfully after correcting the lesson schema; the earlier failed runs were pre-fix commits.
+
+
+## 2026-12-03 — Gynecomastia (Chapter 55)
+- [x] Directly inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 55, pp. 753–762.
+- [x] Directly inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 55, pp. 499–507.
+- [x] Inspected UEMS PRAS ETR Version 2/2024, Breast Surgery, pp. 34–37. Mapped presentation, aetiology, management and complications; focused breast history and examination; investigations and diagnostic synthesis; and excision incorporating appropriate liposuction.
+- [x] Added `src/LearningEngine/gynecomastiaLesson.ts` with 16 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Kept the topic distinct from female breast reduction and mastopexy: male chest anatomy, pseudogynecomastia, endocrine/drug causes, testicular assessment, malignancy red flags, male-specific classification, inframammary fold contouring and subareolar saucer prevention.
+- [x] Integrated into Study Room routing, Medical Search discovery, searchable lesson indexing and Source Crosswalk.
+- [ ] Verify GitHub Actions build, `npm run build` and `npm run worker:check` for the lesson and each integration commit.
+- **Next Study Room topic:** Breast Cancer — inspect existing source mapping and lesson status before creating or changing anything.

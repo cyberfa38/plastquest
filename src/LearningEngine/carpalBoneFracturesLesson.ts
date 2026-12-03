@@ -2,7 +2,7 @@ import type { PlasticSurgeryLesson } from './lessonSchema';
 
 export const carpalBoneFracturesLesson: PlasticSurgeryLesson = {
   id: 'carpal-bone-fractures',
-  topic: 'Carpal Bone Fractures',
+  topic: 'Carpal fractures',
   world: 'Hand & Upper Extremity',
   summary: 'A structured approach to carpal fractures, with emphasis on scaphoid vascularity, occult injury imaging, fracture-specific management, nonunion and the associated risks of hamate, triquetral and other carpal injuries.',
   objectives: [

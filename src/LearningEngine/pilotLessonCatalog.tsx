@@ -3,7 +3,6 @@ import ReconstructivePrinciplesPilot from './ReconstructivePrinciplesPilot';
 import FlexorTendonPilot from './FlexorTendonPilot';
 import ExtensorTendonPilot from './ExtensorTendonPilot';
 import PeripheralNervePilot from './PeripheralNervePilot';
-import HandFracturesPilot from './HandFracturesPilot';
 import TissueExpansionPilot from './TissueExpansionPilot';
 import VcaTransplantImmunologyPilot from './VcaTransplantImmunologyPilot';
 import MicrosurgeryPilot from './MicrosurgeryPilot';
@@ -83,7 +82,6 @@ const pilotLessonCatalog: Record<string, PilotComponent> = {
   'Flexor tendon injuries': FlexorTendonPilot,
   'Extensor tendon injuries': ExtensorTendonPilot,
   'Peripheral nerve injuries': PeripheralNervePilot,
-  'Fractures and dislocations': HandFracturesPilot,
 };
 
 export function getPilotLessonComponent(topic: string): PilotComponent | undefined {

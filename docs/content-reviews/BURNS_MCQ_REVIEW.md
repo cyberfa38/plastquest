@@ -32,7 +32,7 @@ Each original item was checked for source consistency, answer-key correctness, d
 | burn-q19 | Nutrition | Correct; enteral nutrition is preferred when feasible. | Other options are inappropriate in major burns. Clear. | High |
 | burn-q20 | Rehabilitation | Correct; early mobilisation, positioning and splinting preserve function. | Distractors represent harmful delays. Clear. | High |
 
-## Structural validation
+## Additional UEMS coverage audit\n- Paediatric burns: age-adjusted TBSA, fluid requirements, temperature/glucose monitoring and developmental needs.\n- Safeguarding: recognition of possible non-accidental injury, objective documentation and local safeguarding referral.\n- Psychosocial recovery: disfigurement, body image, family impact, school/social reintegration and multidisciplinary support.\n- These topics are now explicit in the lesson and aligned with UEMS ETR Version 2/2024, pp. 41–45.\n\n## Structural validation
 - 20 unique IDs: burn-q1 through burn-q20.
 - Five options per question.
 - Correct-answer indices are within option bounds.

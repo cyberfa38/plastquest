@@ -888,3 +888,14 @@ At the start of any new PLASTQUEST session:
 - Source status remains inspected and questions content-inspected; AI-assisted QA is not independent specialist approval. No XP/mastery unlock.
 - Teaching plus Knowledge Check only. No separate Oral Challenge or learner-level selector/filter.
 - GitHub Actions validation pending.
+
+
+## 2026-12-03 — Giant Hairy Nevus (Case 21) Study Room pilot
+- Continued the user's EBOPRAS case sequence after Pierre Robin Sequence (Case 18), Prominent Ear (Case 19) and Microtia (Case 20).
+- Inspected *Essentials of Plastic Surgery*, 3rd ed., Chapter 23 (pp. 301–306), *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed., Chapter 23 (pp. 218–221), UEMS ETR Version 2/2024 Skin and Soft Tissue Surgery (pp. 127–128), and the user's Case 21 rapid-recall source.
+- Added 12 teaching sections and 15 original five-option SBA Knowledge Check questions.
+- Covered projected adult size classification, phenotype, melanoma risk and uncertainty, warning signs, examination, neurocutaneous melanosis, MRI, targeted biopsy, treatment indications, excision planning, reconstruction and long-term surveillance.
+- Registered exact Study Room label `Giant hairy nevus`, added the source crosswalk and item-by-item clinical quality review at `docs/content-reviews/GIANT_HAIRY_NEVUS_MCQ_REVIEW.md`.
+- Tissue expansion is presented as one option rather than a universal requirement. Excision is not described as eliminating all melanoma risk. Timing is individualised; suspicious nodules require prompt biopsy.
+- Source status remains inspected and questions content-inspected; independent specialist approval remains pending. No XP/mastery unlock. Teaching plus Knowledge Check only.
+- The Pierre Robin Sequence CI failure was traced to a missing required lesson version and two unsupported source identifiers in the crosswalk; both have been corrected. Final validation pending.

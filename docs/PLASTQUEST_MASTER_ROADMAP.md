@@ -1923,3 +1923,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] No dedicated matching Case Arena case was found; no unrelated case was attached.
 - [x] Verified current-HEAD GitHub Actions #1467: `npm install`, `npm run build` and `npm run worker:check` all passed.
 - **Next Study Room topic:** Soft-tissue Coverage of the Hand and Upper Extremity (Janis Chapter 90) — source and asset audit completed; dedicated lesson not yet implemented.
+
+
+## 2026-12-03 — Soft-tissue Coverage of the Hand and Upper Extremity (Janis Chapter 90 / UEMS-aligned)
+- [x] Audited the Hand & Upper Extremity curriculum, existing Study Room lessons and scaffolds, direct routes, Medical Search, Source Crosswalk and Case Arena. No dedicated lesson existed. The existing `hand-degloving` Case Arena case is directly relevant and is linked to this lesson.
+- [x] Inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 90, pp. 1246–1259: functional dorsal and volar skin, prerequisites for coverage, secondary healing, NPWT, skin grafts, dermal matrices, tissue expansion, local digital flaps, Quaba and Kite flaps, radial forearm and reverse radial forearm flaps, reverse posterior interosseous flap, elbow flaps, lateral arm, groin and free tissue transfer options.
+- [x] Inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 90, pp. 788–795: skin grafting, local finger and thumb flaps, dorsal hand coverage, radial forearm flap, reverse posterior interosseous flap, elbow coverage and free-flap vascular anatomy. All PLASTQUEST questions are newly written.
+- [x] Mapped UEMS PRAS ETR Version 2/2024, Hand Surgery, pp. 84–85: wound and soft-tissue assessment, VAC, local and distant flaps, complex wound management, flap planning and execution. Mapped Microsurgery, pp. 121–122: free tissue transfer, microsurgical vessel repair and composite tissue transfer.
+- [x] Added `src/LearningEngine/handSoftTissueCoverageLesson.ts` with 20 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Integrated the standard LessonRenderer route, direct Study Room availability, Medical Search and Source Crosswalk.
+- [x] Linked the directly relevant `hand-degloving` Case Arena case; did not attach unrelated hand cases.
+- [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
+- **Next Study Room topic:** Compartment Syndrome (Janis Chapter 91) — check whether it belongs in the existing trauma/hand curriculum before creating a new lesson, and audit existing routes and Case Arena cases first.

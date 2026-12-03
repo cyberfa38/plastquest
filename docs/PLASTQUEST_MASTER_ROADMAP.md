@@ -1013,3 +1013,9 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Moved Topic Overview directly above the topic list so selecting a topic reveals its summary and learning objectives immediately, rather than below the full list.
 - Removed the redundant Oral Challenge action from the Curriculum topic panel; Study Room remains the learning destination.
 - Build verification for the UI commits is running in GitHub Actions; do not mark verified until the latest run passes.
+
+## 2026-12-03 — Direct AI challenge from Curriculum
+- Added a secondary “Challenge with AI” action beside “Start lesson” in the selected Curriculum topic overview.
+- The action opens AI Oral Exam directly with the selected topic preloaded; it does not alter Study Room completion or XP by itself.
+- The existing Start lesson route remains unchanged.
+- Verify the app build and worker check in GitHub Actions before marking this UI change validated.

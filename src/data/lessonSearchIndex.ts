@@ -46,7 +46,8 @@ const pilotSearchEntries: LessonSearchEntry[] = [
   {id:'pilot:peripheral-nerve-injuries',lessonId:'pilot:peripheral-nerve-injuries',topic:'Peripheral nerve injuries',world:'Hand & Upper Extremity',sectionTitle:'Interactive pilot lesson',kind:'interactive-pilot',text:extractPilotText(peripheralNervePilotSource),tags:['peripheral nerve','Seddon','Sunderland','nerve repair'],sources:['Janis, Essentials of Plastic Surgery, 3rd ed., Chapter 94, pp. 1305–1315'],reviewStatus:'source-inspected'},
   {id:'pilot:hand-fractures',lessonId:'pilot:hand-fractures',topic:'Fractures and dislocations',world:'Hand & Upper Extremity',sectionTitle:'Interactive pilot lesson',kind:'interactive-pilot',text:extractPilotText(handFracturesPilotSource),tags:['hand fractures','metacarpal','phalangeal','fixation'],sources:['Janis, Essentials of Plastic Surgery, 3rd ed., Chapter 76, pp. 1068–1087'],reviewStatus:'source-inspected'},
 ];
-export const lessonSearchIndex: LessonSearchEntry[] = lessons
+export const lessonSearchIndex: LessonSearchEntry[] = [
+  ...lessons
   .filter(lesson => lesson.sections?.length && lesson.sourceReviewStatus !== 'unmapped')
   .flatMap(lesson => lesson.sections.map(section => {
     const textParts = [
@@ -72,4 +73,6 @@ export const lessonSearchIndex: LessonSearchEntry[] = lessons
       reviewStatus: lesson.sourceReviewStatus,
     };
   }))
-  .filter(entry => entry.text.length > 30).concat(pilotSearchEntries);
+  .filter(entry => entry.text.length > 30),
+  ...pilotSearchEntries,
+];

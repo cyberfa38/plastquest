@@ -2322,7 +2322,13 @@ export const congenitalMelanocyticNeviLessonScaffold: PlasticSurgeryLesson = {
  objectives:['Classify CMN by projected adult size and distribution','Assess melanoma and neurocutaneous risk','Recognise red flags and plan investigations','Discuss surveillance and individualised treatment','Plan excision and reconstruction with realistic counselling'],
  prerequisites:['Skin anatomy','Skin cancer and melanoma','Paediatric assessment'],
  tags:['congenital-melanocytic-nevi','CMN','giant-CMN','melanoma-risk','neurocutaneous-melanosis','reconstruction'],
- levels:['beginner','core-resident','advanced','specialist-board'], estimatedMinutes:70, uemsCompetencies:[], sourceReviewStatus:'inspected',
+ levels:['beginner','core-resident','advanced','specialist-board'], estimatedMinutes:70, uemsCompetencies:[
+ 'Classify congenital melanocytic naevi by projected adult size, distribution and clinical phenotype',
+ 'Assess melanoma risk, recognise suspicious cutaneous change and select appropriate biopsy',
+ 'Recognise neurocutaneous melanosis risk and coordinate appropriate CNS imaging and specialist review',
+ 'Discuss surveillance, prophylactic excision limitations and individualised treatment decisions',
+ 'Plan staged excision and reconstruction while counselling about residual risk, morbidity and psychosocial impact',
+], sourceReviewStatus:'inspected',
  sources:[
  {sourceId:'essentials-2022-ch23',title:'Essentials of Plastic Surgery, 3rd ed. (2022)',chapter:'Chapter 23: Congenital Melanocytic Nevi',pageRange:'301–306',mappingVerified:true,contentInspected:true},
  {sourceId:'essentials-qa-2023-ch23',title:'Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)',chapter:'Chapter 23: Congenital Melanocytic Nevi',pageRange:'217–220',mappingVerified:true,contentInspected:true},

@@ -57,7 +57,7 @@ const topicSeed: { domain: string; part: string; topics: string[] }[] = [
  {domain:'Head & Neck',part:'Part III — Head & Neck',topics:['Head and neck embryology','Surgical treatment of migraine headaches','Craniosynostosis','Craniofacial clefts','Distraction osteogenesis','Cleft lip','Cleft palate','Pierre Robin sequence','Microtia','Prominent ear','Facial trauma','Facial soft-tissue trauma','Facial fractures','Mandibular fractures','Basic oral surgery','Nasal reconstruction','Eyelid reconstruction','Ear reconstruction','Lip reconstruction','Mandibular reconstruction','Pharyngeal and oesophageal reconstruction','Facial reanimation','Nasal trauma','Principles of head and neck cancer: staging and management','Scalp and calvarial reconstruction','Cheek reconstruction','Face transplantation']},
  {domain:'Breast',part:'Part IV — Breast',topics:['Breast anatomy and embryology','Congenital breast deformities','Augmentation','Mastopexy','Augmentation-mastopexy','Breast reduction','Gynecomastia','Breast cancer','Autologous reconstruction','Implant reconstruction','Secondary reconstruction','Nipple-areola reconstruction','Breast assessment','Oncoplastic techniques']},
  {domain:'Trunk & Lower Extremity',part:'Part V — Trunk & Lower Extremity',topics:['Chest wall reconstruction','Abdominal wall reconstruction','Posterior trunk reconstruction','Perineal reconstruction','Genitourinary reconstruction','Pressure sores','Lower extremity reconstruction','Foot ulcers','Lymphedema']},
- {domain:'Hand Surgery',part:'Part VI — Hand, Wrist & Upper Extremity',topics:['Hand anatomy and biomechanics','Basic hand examination','Congenital hand anomalies','Carpal fractures','Carpal instability and dislocations','Flexor tendon injuries','Extensor tendon injuries','Tendon injuries','Peripheral nerve injuries','Peripheral nerve reconstruction','Fractures and dislocations','Replantation','Replantation and revascularisation','Dupuytren disease','Compression neuropathies','Tendon transfers','Hand infections','Upper-extremity vascular disorders']},
+ {domain:'Hand Surgery',part:'Part VI — Hand, Wrist & Upper Extremity',topics:['Hand anatomy and biomechanics','Basic hand examination','Congenital hand anomalies','Carpal fractures','Carpal instability and dislocations','Distal radius fractures','Flexor tendon injuries','Extensor tendon injuries','Tendon injuries','Peripheral nerve injuries','Peripheral nerve reconstruction','Fractures and dislocations','Replantation','Replantation and revascularisation','Dupuytren disease','Compression neuropathies','Tendon transfers','Hand infections','Upper-extremity vascular disorders']},
  {domain:'Aesthetic',part:'Part VII — Aesthetic Surgery',topics:['Facial anatomy','Aesthetic facial anatomy','Facial analysis','Skin care','Neurotoxins','Soft-tissue fillers','Rhinoplasty','Rhinoplasty principles','Blepharoplasty','Brow and forehead','Facelift and neck lift','Fat grafting','Otoplasty','Body contouring','Aesthetic complications']},
  {domain:'Trauma',part:'Cross-cutting — Trauma & Emergency',topics:['Initial assessment and resuscitation','ABCDE primary survey','Soft-tissue trauma','Soft-tissue injuries','Open fractures and orthoplastic care','Mangled extremity and salvage decisions','Vascular injury','Facial soft-tissue trauma','Hand trauma','Compartment syndrome','Crush and degloving','Tendon and nerve injuries','Tetanus and rabies considerations','Burn assessment and TBSA','Fluid resuscitation','Inhalation injury','Escharotomy','Burn wound excision and grafting']},
 ];
@@ -2384,4 +2384,34 @@ if (carpalInstabilityNode) {
     'ADVANCED: recognise instability patterns, select investigations and interventions, manage carpal and DRUJ ligament injuries, and understand diagnostic and therapeutic wrist arthroscopy',
   ];
   carpalInstabilityNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, case: true, recall: true, oralPresentation: true, examinerDefence: true, spacedReview: true };
+}
+
+
+// Distal Radius Fractures — Janis Chapter 75, Q&A Companion Chapter 75 and UEMS 2024.
+const distalRadiusNode = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Distal radius fractures');
+if (distalRadiusNode) {
+ distalRadiusNode.sourceStatus = 'source-mapped';
+ distalRadiusNode.objectives = [
+ 'Assess mechanism, patient factors, skin and neurovascular status including median nerve',
+ 'Describe three-column anatomy and common fracture morphologies',
+ 'Apply Mayo, Frykman, Melone, AO and Fernandez classifications',
+ 'Interpret radiographs and measure radial height, inclination, volar tilt, ulnar variance and step-off',
+ 'Identify associated scapholunate, TFCC, DRUJ, carpal tunnel and compartment injuries',
+ 'Select nonoperative care, closed reduction, pinning, external fixation or ORIF',
+ 'Describe volar/dorsal approaches, plate mechanics and fragment-specific fixation',
+ 'Assess DRUJ after fixation and manage TFCC or ulnar styloid injury',
+ 'Plan rehabilitation, follow-up and complication management'
+ ];
+ distalRadiusNode.prerequisites = ['Hand anatomy and biomechanics','Basic hand examination','Carpal fractures','Carpal instability and dislocations'];
+ distalRadiusNode.sources = [
+ {sourceId:'essentials',title:'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)',chapter:'Chapter 75: Distal Radius Fractures',pages:'pp. 1052–1067',verified:true,note:'Inspected anatomy, fracture patterns/classifications, assessment, associated injuries, radiographic parameters, nonoperative and operative treatment, DRUJ/TFCC, rehabilitation, complications and outcomes.'},
+ {sourceId:'external-review',title:'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)',chapter:'Chapter 75: Distal Radius Fractures',pages:'pp. 669–671',verified:true,note:'Inspected nomenclature, imaging, nonoperative management, external fixation, internal fixation and complications. PLASTQUEST questions are newly written.'},
+ {sourceId:'uems-2024',title:'UEMS European Training Requirements for PRAS, Version 2/2024',chapter:'Hand Surgery — Fractures and Joint Injuries including Wrist Instability',pages:'pp. 86–87',verified:true,note:'Mapped BASIC assessment and splinting; INTERMEDIATE reduction, pinning and uncomplicated fixation; ADVANCED complex distal radius fixation and malunion/nonunion management.'}
+ ];
+ distalRadiusNode.uemsCompetencies = [
+ 'BASIC: assess hand/wrist fractures and neurovascular status, interpret plain/stress radiographs and apply splints/casts',
+ 'INTERMEDIATE: manage distal radius fractures with closed reduction, pins-and-plaster and open fixation of uncomplicated fractures',
+ 'ADVANCED: assess and manage complex distal radius fractures and malunion/nonunion; perform or manage open fixation of complex fractures'
+ ];
+ distalRadiusNode.contentChecklist = { ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true, operativePrinciples:true, complications:true, outcomesAndFollowUp:true, case:true, recall:true, oralPresentation:true, examinerDefence:true, spacedReview:true };
 }

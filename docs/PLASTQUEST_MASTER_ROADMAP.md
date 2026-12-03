@@ -705,7 +705,7 @@ At the start of any new PLASTQUEST session:
 - Current AJCC and national/local melanoma guidelines take precedence; excision margins, SLNB thresholds, imaging and nodal management are individualised. Contemporary immunotherapy/targeted therapy is taught without treating older systemic regimens as current standards.
 - Source status remains inspected and questions content-inspected; AI-assisted QA is not independent specialist approval. No XP/mastery unlock.
 - Teaching plus Knowledge Check only. No separate oral challenge, learner-level selector/filter, or facial fracture content.
-- GitHub Actions validation pending.
+- GitHub Actions validation passed for implementation commit `f116f715cf7ece57dc47283bc44a287c643b6567`: `npm install`, `npm run build`, and `npm run worker:check` all successful (workflow run #857).
 
 
 ## 2026-12-02 — Non-melanoma Skin Cancer Study Room pilot

@@ -1392,3 +1392,63 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Integrated into Study Room routing, Medical Search discovery, searchable lesson indexing and Source Crosswalk.
 - [ ] Verify GitHub Actions build, `npm run build` and `npm run worker:check` for the lesson and each integration commit.
 - **Next Study Room topic:** Implant-Based Breast Reconstruction — inspect existing lesson status and source mapping before creating or changing anything.
+
+## FUTURE PLATFORM EXPANSION — BILINGUAL WEB & iOS
+
+**Product direction:** Complete the English web product first. After the web experience, educational content, progression systems, account features and monetization foundations are complete and verified, deliver full English/Turkish localization, then package and release the product as a native iOS app. This workstream must not interrupt, reorder, or reduce the quality requirements of the active Study Room curriculum.
+
+### Phase 1 — Complete and stabilize the English web product
+- [ ] Complete the planned English curriculum, Study Lessons, Knowledge Checks, MCQ banks, Case Arena and all other approved learning features.
+- [ ] Complete and verify XP, levels, quests, achievements, streaks, weak-point tracking, mastery and user progress persistence.
+- [ ] Complete account, authentication, authorization and cross-device progress behavior; verify all user-owned data is scoped securely.
+- [ ] Complete AI learning, search, assessment and feedback workflows, including error handling and usage controls.
+- [ ] Complete Free/Premium product definitions and server-side entitlement foundations before commercial launch.
+- [ ] Run end-to-end regression, accessibility, security, performance and deployment checks. Do not mark a feature complete without passing its required checks.
+
+### Phase 2 — English/Turkish localization (after English content freeze)
+- [ ] Add a centralized localization architecture; UI components must not accumulate hard-coded user-facing strings.
+- [ ] Store interface translations in maintained locale resources (initial locales: English and Turkish).
+- [ ] Add a persistent, clearly visible language selector in the top navigation: 🇬🇧 EN | 🇹🇷 TR.
+- [ ] Translate every user-visible surface: navigation, dashboard, buttons, labels, forms, lessons, questions, answer explanations, cases, AI feedback, search results, quests, achievements, notifications, validation messages, errors, emails and subscription/paywall text.
+- [ ] Localize AI system instructions, prompts, responses, evaluation rubrics and feedback according to the selected user language.
+- [ ] Preserve standardized medical terminology and clinical meaning; retain English terms in parentheses where this improves precision. Require human clinical and linguistic review.
+- [ ] Use stable, language-independent IDs for lessons, sections, questions, cases, achievements and learning activities. Translations must be alternate localized representations of the same content, not duplicate learning objects.
+- [ ] Keep XP, scores, completion, mastery, streaks, entitlements and history attached to stable user/content IDs so switching languages never resets or duplicates progress.
+- [ ] Persist language preference per account, synchronize it across devices, and use device-language detection only as an initial suggestion.
+- [ ] Add localization completeness checks to CI to detect missing keys, fallback leaks and untranslated user-facing strings.
+- [ ] Complete bilingual regression and medical-content QA before enabling Turkish for all users.
+
+### Phase 3 — Mobile and PWA readiness
+- [ ] Maintain responsive layouts across phone, tablet and desktop; use touch-friendly controls and mobile-safe navigation.
+- [ ] Keep core business logic, authentication, AI calls, progress, XP and entitlement checks in reusable services/API layers rather than coupling them to web-only UI components.
+- [ ] Keep secrets and privileged operations server-side; never rely on client-side feature locks or XP calculations as the source of truth.
+- [ ] Audit microphone, audio recording, transcription, camera/file upload and browser permission flows on iOS Safari.
+- [ ] Define loading, offline/poor-network, retry, session-expiry and interrupted-task behavior.
+- [ ] Evaluate PWA installation and caching where appropriate; do not cache sensitive account or medical learning data insecurely.
+- [ ] Prepare push-notification and deep-link requirements without introducing native-only dependencies into the web product prematurely.
+
+### Phase 4 — iOS application packaging and native integration
+- [ ] Evaluate and adopt Capacitor as the preferred first implementation path, subject to a technical proof of concept; avoid an unnecessary full rewrite if the web architecture remains suitable.
+- [ ] Create and maintain the native iOS project, bundle identifiers, signing configuration, app icons, launch assets and environment separation.
+- [ ] Implement and test native permission handling, microphone/audio workflows, push notifications, deep links and file handling where required.
+- [ ] Verify authentication/session continuity and secure account behavior between web and iOS.
+- [ ] Test on physical iPhone and iPad devices and supported iOS versions; use TestFlight for internal and external beta testing.
+- [ ] Confirm the app provides a robust app experience and is not merely a thin, non-functional website wrapper.
+
+### Phase 5 — Paid subscriptions and commercial release
+- [ ] Finalize Free and Premium entitlements, feature boundaries, pricing, billing periods, trials (if any), renewal and cancellation disclosures.
+- [ ] Implement web billing and iOS digital-purchase flows according to the rules applicable to each storefront and territory.
+- [ ] Use Apple In-App Purchase for iOS digital content/features when required; assess applicable regional programs and exceptions at implementation time.
+- [ ] Validate purchases, receipts and subscription status on the backend; never grant premium access based only on client-side state.
+- [ ] Support restore purchases, renewal, expiration, cancellation, refund/revocation handling and cross-device entitlement synchronization.
+- [ ] Provide transparent paywalls, terms, privacy links, support and App Review access/demo credentials.
+- [ ] Complete the existing `docs/APP_STORE_READINESS.md` release gates, including intellectual-property/source permissions, medical safety, privacy, security, accessibility, age rating, metadata and review evidence.
+- [ ] Complete legal, tax, consumer-protection and payment-provider checks for target launch territories before accepting payments.
+- [ ] Launch only after TestFlight feedback, purchase testing, release QA and operational support readiness are signed off.
+
+### Non-negotiable sequencing and data rules
+- The active English Study Room curriculum remains the immediate development priority; this future workstream does not change its topic order.
+- Do not begin bulk Turkish translation while English source content is still changing materially. Freeze and quality-review the English release scope first.
+- Do not create separate XP/progress records for English and Turkish versions of the same learning object.
+- Do not claim iOS, bilingual, subscription or App Store readiness until implementation and end-to-end tests have verified it.
+- Keep the detailed legal and submission checklist in `docs/APP_STORE_READINESS.md`; this section defines product sequencing and architecture requirements.

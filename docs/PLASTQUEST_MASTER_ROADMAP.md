@@ -1806,3 +1806,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Retired the legacy Peripheral Nerve pilot from the active pilot catalogue and pilot-only search index; the standard lesson retains its distinct clinical teaching content.
 - [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
 - **Next Study Room topic:** audit the next Hand & Upper Extremity curriculum entry after Peripheral Nerve Injuries, preserving the separate Peripheral Nerve Reconstruction and Nerve Transfers topics.
+
+
+## 2026-12-03 — Peripheral Nerve Reconstruction
+- [x] Confirmed this is the next Study Room topic after Peripheral Nerve Injuries in the Hand & Upper Extremity learning path.
+- [x] Kept the scope distinct from Peripheral Nerve Injuries (diagnosis, classification and initial repair decisions) and from the separate Nerve Transfers and Brachial Plexus lessons.
+- [x] Inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 94, pp. 1311–1312: autograft donor selection, sural/lateral and medial antebrachial cutaneous/PIN donors, vascularised nerve grafts, vein grafts, processed nerve allografts and synthetic conduits.
+- [x] Inspected Q&A Companion, 2nd ed. (2023), Chapter 94, pp. 823–830, for nerve-gap and graft-selection clinical scenarios. PLASTQUEST questions are original.
+- [x] Mapped UEMS PRAS ETR Version 2/2024, Hand Surgery — Microsurgical Repair of the Nerves, pp. 122–123: BASIC nerve graft harvest, INTERMEDIATE segmental nerve grafting and ADVANCED graft/conduit selection and nerve reconstruction.
+- [x] Added `src/LearningEngine/peripheralNerveReconstructionLesson.ts` with 15 focused teaching sections and 15 original five-option SBA questions.
+- [x] Integrated standard LessonRenderer routing, direct lesson availability, Medical Search and Source Crosswalk.
+- [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
+- **Next Study Room topic:** Nerve Transfers — audit the current curriculum and source mapping before implementation.

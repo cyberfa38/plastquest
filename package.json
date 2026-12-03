@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/check-case-routing.mjs && node scripts/check-case-review-index.mjs && node scripts/check-wound-healing-quality.mjs && tsc -b && tsc -p tsconfig.worker.json && vite build",
+    "build": "node scripts/check-case-routing.mjs && node scripts/check-case-review-index.mjs && node scripts/check-wound-healing-quality.mjs && node scripts/check-lesson-search-index.mjs && tsc -b && tsc -p tsconfig.worker.json && vite build",
     "preview": "vite preview",
     "deploy": "npm run build && wrangler deploy",
     "dev:worker": "npm run build && wrangler dev",

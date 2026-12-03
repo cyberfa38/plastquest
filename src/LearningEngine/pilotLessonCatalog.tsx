@@ -34,6 +34,7 @@ import CleftLipPilot from './CleftLipPilot';
 import CleftPalatePilot from './CleftPalatePilot';
 import VelopharyngealDysfunctionPilot from './VelopharyngealDysfunctionPilot';
 import MicrotiaPilot from './MicrotiaPilot';
+import ProminentEarPilot from './ProminentEarPilot';
 
 type PilotProps = { onComplete: () => void };
 type PilotComponent = ComponentType<PilotProps>;
@@ -73,6 +74,7 @@ const pilotLessonCatalog: Record<string, PilotComponent> = {
   'Cleft palate': CleftPalatePilot,
   'Velopharyngeal dysfunction': VelopharyngealDysfunctionPilot,
   'Microtia': MicrotiaPilot,
+  'Prominent ear': ProminentEarPilot,
   'Basic hand examination': HandExaminationPilot,
   'Flexor tendon injuries': FlexorTendonPilot,
   'Extensor tendon injuries': ExtensorTendonPilot,

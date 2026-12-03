@@ -1364,7 +1364,8 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Added `src/LearningEngine/gynecomastiaLesson.ts` with 16 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
 - [x] Kept the topic distinct from female breast reduction and mastopexy: male chest anatomy, pseudogynecomastia, endocrine/drug causes, testicular assessment, malignancy red flags, male-specific classification, inframammary fold contouring and subareolar saucer prevention.
 - [x] Integrated into Study Room routing, Medical Search discovery, searchable lesson indexing and Source Crosswalk.
-- [ ] Verify GitHub Actions build, `npm run build` and `npm run worker:check` for the lesson and each integration commit.
+- [x] Verified the corrected lesson and all five current-HEAD integrations; every run passed `npm install`, `npm run build` and `npm run worker:check` (runs 47094669814, 47094688669, 47094699938, 47094708612, 47094718181).
 - **Next Study Room topic:** Breast Cancer — inspect existing source mapping and lesson status before creating or changing anything.
 
-- [ ] Re-run current-HEAD Gynecomastia lesson and integration checks after aligning section kinds with the shared lesson schema.
+
+- [x] Gynecomastia lesson and all five integrations passed current-HEAD validation after the lesson schema correction; the earlier failed runs were pre-fix commits.

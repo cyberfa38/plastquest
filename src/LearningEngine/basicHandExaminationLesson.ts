@@ -87,7 +87,7 @@ export const basicHandExaminationLesson: PlasticSurgeryLesson = {
  id: 'Bhe-vascular', title: 'Vascular examination', kind: 'Algorithm', estimatedMinutes: 4,
  content: 'Palpate radial and ulnar pulses. Capillary refill should occur in less than two seconds. Allen’s test can be performed on the hand and on individual digits. Perform Doppler assessment whenever vascular compromise remains in question after clinical examination. Record the findings and reassess after reduction, wound treatment or other intervention.',
  bullets: ['Palpate radial and ulnar pulses.', 'Capillary refill should be less than 2 seconds.', 'Allen’s test can assess the hand or individual digits.', 'Use Doppler when any question of vascular compromise remains.'],
- checkpoint: { question: 'When does the chapter recommend Doppler assessment?', expectedAnswer: 'When any question of vascular compromise remains after clinical assessment.', explanation: 'Doppler is a targeted adjunct, not a replacement for the clinical examination.' }
+ checkpoint: { question: 'When is Doppler assessment indicated?', expectedAnswer: 'When any question of vascular compromise remains after clinical assessment.', explanation: 'Doppler is a targeted adjunct, not a replacement for the clinical examination.' }
  },
  {
  id: 'Bhe-skeleton-imaging', title: 'Skeletal examination and radiographs', kind: 'Algorithm', estimatedMinutes: 4,

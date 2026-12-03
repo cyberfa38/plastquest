@@ -810,3 +810,32 @@ if (craniofacialCleftsNode) {
   ];
   craniofacialCleftsNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Distraction osteogenesis — Essentials Chapter 28 / UEMS 2024 craniofacial competencies.
+const distractionOsteogenesisNode = curriculumRegistry.find(n => n.domain === 'Head & Neck' && n.topic === 'Distraction osteogenesis');
+if (distractionOsteogenesisNode) {
+  distractionOsteogenesisNode.sourceStatus = 'source-mapped';
+  distractionOsteogenesisNode.objectives = [
+    'Explain the biology and histological zones of the distraction regenerate',
+    'Describe soft-tissue histogenesis and the phases of distraction',
+    'Differentiate latency, rate, rhythm, activation and consolidation',
+    'Compare external and internal distraction devices and their trade-offs',
+    'Identify craniofacial indications and plan mandibular and midface distraction',
+    'Prevent, recognise and manage technical errors and complications',
+  ];
+  distractionOsteogenesisNode.prerequisites = ['Craniofacial anatomy', 'Craniosynostosis', 'Craniofacial clefts', 'Bone healing'];
+  distractionOsteogenesisNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 28: Distraction Osteogenesis', pages: 'pp. 357–362', verified: true, note: 'Chapter directly inspected for definition, regenerate histology, soft-tissue histogenesis, distraction protocol, indications, device comparison, mandibular and midface techniques, and complications.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 28: Distraction Osteogenesis', pages: 'pp. 258–261', verified: true, note: 'Questions and explanations inspected for biological principle, regenerate zones, latency/rate/rhythm, device choice, mandibular indications and complications. PLASTQUEST items are newly authored.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', section: 'Craniofacial Surgery / Craniosynostosis', pages: 'pp. 63–64', verified: true, note: 'Directly inspected for distraction osteogenesis of the craniofacial skeleton, indications versus traditional techniques, device selection/application at all craniofacial levels and outcome-study knowledge.' },
+  ];
+  distractionOsteogenesisNode.uemsCompetencies = [
+    'Explain distraction osteogenesis of the craniofacial skeleton',
+    'Compare indications for distraction with traditional techniques',
+    'Select and apply distraction devices at all levels of the craniofacial skeleton',
+    'Demonstrate knowledge of outcomes and complications',
+    'Understand distraction options in syndromic craniosynostosis and midface advancement',
+  ];
+  distractionOsteogenesisNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

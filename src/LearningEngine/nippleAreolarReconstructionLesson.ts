@@ -89,7 +89,7 @@ export const nippleAreolarReconstructionLesson: PlasticSurgeryLesson = {
       checkpoint: { question: 'Which local flap is particularly useful when a scar crosses the planned nipple position?', expectedAnswer: 'The S flap.', explanation: 'Its design can be adapted around the existing scar.' },
     },
     {
-      id: 'nac-nipple-sharing', title: 'Nipple sharing', kind: 'decision-making', estimatedMinutes: 6,
+      id: 'nac-nipple-sharing', title: 'Nipple sharing', kind: 'clinical-application', estimatedMinutes: 6,
       content: 'Nipple sharing uses a composite graft from the contralateral nipple. It can provide an excellent match in colour and texture and may be useful when local skin is irradiated or has poor vascularity. The donor nipple is reduced, often by removing part of its distal projection, and the graft is transferred to the reconstructed side. The trade-off is morbidity to the native nipple, including reduced projection, altered sensation, pain, duct injury and possible impairment of future breastfeeding.',
       bullets: ['Consider when the contralateral nipple has sufficient projection.', 'Provides good colour and texture match.', 'May be useful when local irradiated skin is unsuitable for a flap.', 'Discuss donor nipple reduction, sensation and lactation consequences.', 'The patient must accept morbidity to the native nipple.'],
       checkpoint: { question: 'What is the main disadvantage of nipple sharing?', expectedAnswer: 'It creates morbidity in the contralateral donor nipple, including reduced projection, altered sensation and possible lactation impairment.', explanation: 'The donor-side trade-off must be discussed before consent.' },

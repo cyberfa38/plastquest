@@ -1616,5 +1616,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Added src/LearningEngine/pressureSoresLesson.ts with 19 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
 - [x] Covered mechanisms, Braden scale, staging, prevention, patient assessment, osteomyelitis, wound care, NPWT, operative principles, site-specific flaps and recurrence prevention.
 - [x] Integrated into Study Room routing, Medical Search discovery, searchable lesson indexing and Source Crosswalk.
+- [x] Verified current-HEAD GitHub Actions: five consecutive runs completed successfully; npm install, npm run build and npm run worker:check passed.
+- **Next Study Room topic:** Lower extremity reconstruction — a new lesson was created after confirming no existing lesson file; source mapping and integrations are being completed.
+
+
+## 2026-12-03 — Lower Extremity Reconstruction (Janis Chapter 67 / UEMS Lower Limb)
+- [x] Confirmed no existing dedicated lower-extremity reconstruction lesson file; no duplicate lesson was overwritten.
+- [x] Directly inspected Janis, Essentials of Plastic Surgery, 3rd ed. (2022), Chapter 67, pp. 902–921.
+- [x] Directly inspected Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023), Chapter 67, pp. 593–600.
+- [x] Directly inspected UEMS PRAS ETR Version 2/2024, Lower Limb module, pp. 110–117.
+- [x] Added src/LearningEngine/lowerExtremityReconstructionLesson.ts with 20 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Covered ATLS assessment, Gustilo-Anderson and Byrd classifications, orthoplastic debridement/stabilisation, early coverage, tibial blood supply, compartment syndrome, regional/free flaps, chronic ulcers, osteomyelitis, vascular injury, amputation and rehabilitation.
+- [x] Integrated into Study Room routing, Medical Search indexing and Source Crosswalk.
 - [ ] Verify current-HEAD GitHub Actions: npm install, npm run build and npm run worker:check.
-- **Next Study Room topic:** Lower extremity reconstruction — inspect existing lesson status and source mapping before creating or changing anything.
+- **Next Study Room topic:** Foot ulcers — inspect existing lesson status and source mapping before creating or changing anything.

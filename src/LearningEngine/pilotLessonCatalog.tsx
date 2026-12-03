@@ -1,6 +1,5 @@
 import type { ComponentType } from 'react';
 import ReconstructivePrinciplesPilot from './ReconstructivePrinciplesPilot';
-import HandExaminationPilot from './HandExaminationPilot';
 import FlexorTendonPilot from './FlexorTendonPilot';
 import ExtensorTendonPilot from './ExtensorTendonPilot';
 import PeripheralNervePilot from './PeripheralNervePilot';
@@ -81,7 +80,6 @@ const pilotLessonCatalog: Record<string, PilotComponent> = {
   'Prominent ear': ProminentEarPilot,
   'Facial soft-tissue trauma': FacialSoftTissueTraumaPilot,
   'Basic oral surgery': BasicOralSurgeryPilot,
-  'Basic hand examination': HandExaminationPilot,
   'Flexor tendon injuries': FlexorTendonPilot,
   'Extensor tendon injuries': ExtensorTendonPilot,
   'Peripheral nerve injuries': PeripheralNervePilot,

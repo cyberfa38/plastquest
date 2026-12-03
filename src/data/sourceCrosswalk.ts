@@ -1481,3 +1481,30 @@ if (scalpCalvarialNode) {
   ];
   scalpCalvarialNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Cheek Reconstruction — source mapping verified against Janis Chapter 42, Q&A Chapter 42 and UEMS 2024 Head & Neck Surgery.
+const cheekReconstructionNode = curriculumRegistry.find(n => n.domain === 'Head & Neck' && n.topic.toLowerCase() === 'cheek reconstruction');
+if (cheekReconstructionNode) {
+  cheekReconstructionNode.sourceStatus = 'source-mapped';
+  cheekReconstructionNode.objectives = [
+    'Describe cheek aesthetic units, SMAS, fat compartments, vascularity and innervation',
+    'Assess defect depth, subunit, adjacent structures, skin laxity and previous scars',
+    'Select secondary intention, primary closure, grafts and local flaps for small defects',
+    'Plan cervicofacial and cervicopectoral flaps while protecting facial nerve and lower eyelid',
+    'Reconstruct full-thickness cheek defects with intraoral lining and external cover',
+    'Select regional and free flaps and plan contour refinement',
+  ];
+  cheekReconstructionNode.prerequisites = ['Facial anatomy and SMAS', 'Local flap principles', 'Facial nerve anatomy', 'Free tissue transfer and intraoral reconstruction'];
+  cheekReconstructionNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 42: Cheek Reconstruction', pages: 'pp. 568–576', verified: true, note: 'Directly inspected for cheek anatomy, aesthetic units, reconstructive options, local and cervicofacial flaps, tissue expansion, lining, salvage flaps, free tissue transfer, contour and revision.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 42: Cheek Reconstruction', pages: 'pp. 383–391', verified: true, note: 'Directly inspected for 11 source questions and explanations covering anatomy, grafts, local flaps, cervicofacial flap, expansion, intraoral lining, salvage and free flap reconstruction.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Head and Neck Surgery', pages: 'pp. 96–99', verified: true, note: 'Directly inspected. Includes head and neck anatomy, aesthetic units, and intermediate/advanced knowledge and skills for soft-tissue defect reconstruction; does not specify a cheek-specific flap algorithm.' },
+  ];
+  cheekReconstructionNode.uemsCompetencies = [
+    'Apply UEMS head and neck anatomy, vascular/neural/lymphatic knowledge and aesthetic-unit assessment to cheek defects',
+    'Demonstrate knowledge of indications and principles of head and neck soft-tissue defect reconstruction and advanced flap/tissue selection',
+    'Formulate a surgical plan and interpret relevant head and neck imaging; UEMS does not prescribe a cheek-specific flap algorithm',
+  ];
+  cheekReconstructionNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

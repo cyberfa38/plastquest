@@ -1019,3 +1019,13 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - The action opens AI Oral Exam directly with the selected topic preloaded; it does not alter Study Room completion or XP by itself.
 - The existing Start lesson route remains unchanged.
 - Verify the app build and worker check in GitHub Actions before marking this UI change validated.
+
+
+## Continuation update — 2026-12-03: Global knowledge search entry point
+- [x] Replaced the unexplained top-bar flame/day-streak counter with a persistent search icon that opens Medical Search; the streak remains tracked in progression/dashboard rather than occupying the global header.
+- [x] Confirmed the existing Knowledge Search currently searches curriculum topic metadata and a curated source-heading index only; it does not yet search full lesson prose or the complete five source files. The UI must not imply full-text coverage until an actual content index exists.
+- [ ] Upgrade the search index to include published Study Room lesson content at section level (title, world/topic, section heading, searchable body text, tags, source provenance), with highlighted snippets and direct navigation to the matching lesson section.
+- [ ] Audit the five source Markdown files and available licensing/ownership constraints before indexing their full text. Do not expose copyrighted source passages; search results should show concise snippets only where permitted and otherwise return source/title/page metadata plus PLASTQUEST-authored lesson explanations.
+- [ ] Keep Case Arena content separate from Study Room search unless a dedicated filter is explicitly selected; preserve the rule that case-book material belongs to Case Arena.
+- [ ] Add automated index validation: every indexed lesson must map to an existing topic/section; no placeholder/scaffold text or unreviewed source excerpts should be presented as approved teaching content.
+- [ ] Verify npm run build and npm run worker:check after implementation.

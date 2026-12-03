@@ -1394,6 +1394,34 @@ if (breastAnatomyNode) {
 }
 
 
+// Congenital Breast Deformities — Janis Chapter 50, Q&A Companion Chapter 50 and UEMS 2024 Breast Surgery basic-sciences competencies directly inspected.
+const congenitalBreastNode = curriculumRegistry.find(n => n.domain === 'Breast' && n.topic.toLowerCase() === 'congenital breast deformities');
+if (congenitalBreastNode) {
+  congenitalBreastNode.sourceStatus = 'source-mapped';
+  congenitalBreastNode.objectives = [
+    'Classify congenital breast and nipple abnormalities and distinguish athelia, amastia and amazia',
+    'Recognise the spectrum of Poland syndrome and assess associated chest-wall and upper-limb abnormalities',
+    'Assess polythelia and polymastia, including indications for renal ultrasound and anatomical imaging',
+    'Evaluate hypomastia and asymmetry and identify when endocrine assessment is required',
+    'Describe tuberous breast morphology and apply the Meara grading components',
+    'Plan individualized and potentially staged correction of tuberous breast and breast absence',
+    'Assess congenital nipple inversion and synmastia and counsel about complications and recurrence',
+  ];
+  congenitalBreastNode.prerequisites = ['Breast anatomy and embryology', 'Thoracic wall anatomy', 'Breast assessment'];
+  congenitalBreastNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 50: Congenital Breast Deformities', pages: 'pp. 678–685', verified: true, note: 'Directly inspected for general counselling, Poland syndrome, Kajava classification, polythelia/polymastia, athelia/amastia/amazia, hypomastia, nipple abnormalities, tuberous breast and synmastia.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 50: Congenital Breast Deformities', pages: 'pp. 456–462', verified: true, note: 'Directly inspected for nine clinical SBA topics and explanations covering definitions, Poland syndrome, accessory tissue, endocrine work-up, tuberous breast, inverted nipple and synmastia.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Breast Surgery — Basic Sciences and Breast Assessment', pages: 'p. 30', verified: true, note: 'Directly inspected for developmental abnormalities, accessory nipples/tissue, Poland syndrome, hypoplastic breast syndromes, chest-wall and limb abnormalities, clinical assessment and surgical planning competencies.' },
+  ];
+  congenitalBreastNode.uemsCompetencies = [
+    'Demonstrate knowledge of developmental breast abnormalities, including accessory nipples and accessory breast tissue',
+    'Assess breast asymmetry, hypoplastic breast syndromes including Poland syndrome, chest-wall deformities and associated limb abnormalities',
+    'Take a focused history, examine the breast and axilla, document findings and arrange appropriate investigations',
+    'Apply clinical judgement and surgical planning to congenital breast conditions; UEMS does not prescribe a specific operative algorithm for each deformity',
+  ];
+  congenitalBreastNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}
+
 // Mandibular fractures — Janis Chapter 36, Q&A Companion Chapter 36 and UEMS 2024 Craniomaxillofacial Trauma directly inspected.
 const mandibularFracturesNode = curriculumRegistry.find(n => n.domain === 'Head & Neck' && n.topic.toLowerCase() === 'mandibular fractures');
 if (mandibularFracturesNode) {

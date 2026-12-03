@@ -885,8 +885,8 @@ if (pierreRobinNode) {
   ];
   pierreRobinNode.prerequisites = ['Head and neck embryology', 'Cleft palate', 'Craniofacial anatomy'];
   pierreRobinNode.sources = [
-    { sourceId: 'essentials-qa-2023', title: 'Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 30 — Pierre Robin sequence', pages: 'p. 278', verified: true, note: 'Inspected for defining features, acute airway risk, positional care, nasopharyngeal airway and syndromic associations.' },
-    { sourceId: 'oral-board-case-review', title: 'Plastic Surgery Case Review: Oral Board Study Guide (2014)', chapter: 'Case 18: Pierre Robin Sequence', pages: 'pp. 72–74', verified: true, note: 'Inspected for airway work-up, polysomnography, endoscopy, feeding, positioning, nasopharyngeal airway, tongue–lip adhesion, mandibular distraction and complications.' },
+    { sourceId: 'external-review', title: 'Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 30 — Pierre Robin sequence', pages: 'p. 278', verified: true, note: 'Inspected for defining features, acute airway risk, positional care, nasopharyngeal airway and syndromic associations.' },
+    { sourceId: 'case-bank', title: 'Plastic Surgery Case Review: Oral Board Study Guide (2014)', chapter: 'Case 18: Pierre Robin Sequence', pages: 'pp. 72–74', verified: true, note: 'Inspected for airway work-up, polysomnography, endoscopy, feeding, positioning, nasopharyngeal airway, tongue–lip adhesion, mandibular distraction and complications.' },
     { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', section: 'Cleft Lip / Palate and Craniofacial Surgery', pages: 'pp. 52–67', verified: true, note: 'Mapped to congenital craniofacial assessment, airway/feeding function, multidisciplinary care and distraction principles.' },
   ];
   pierreRobinNode.uemsCompetencies = [

@@ -927,3 +927,33 @@ if (vpdNode) {
   ];
   vpdNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Microtia — Essentials Chapter 32 / UEMS 2024 Ear Anomalies and Ear Reconstruction.
+const microtiaNode = curriculumRegistry.find(n => n.domain === 'Head & Neck' && n.topic === 'Microtia');
+if (microtiaNode) {
+  microtiaNode.sourceStatus = 'source-mapped';
+  microtiaNode.objectives = [
+    'Describe external ear embryology, microtia pathoanatomy and classification',
+    'Assess hearing, canal status, middle ear, mandible, facial nerve and syndromic features',
+    'Plan timing and sequencing of hearing rehabilitation and auricular reconstruction',
+    'Compare autologous costal cartilage, porous polyethylene and osseointegrated prosthetic reconstruction',
+    'Plan skin envelope, tissue expansion, temporoparietal fascia and local/regional flap coverage',
+    'Recognise complications and coordinate long-term multidisciplinary follow-up',
+  ];
+  microtiaNode.prerequisites = ['External ear anatomy', 'Craniofacial embryology', 'Local and regional flaps'];
+  microtiaNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 32: Microtia', pages: 'pp. 400–414', verified: true, note: 'Chapter mapping verified; lesson covers embryology, classification, hearing, timing, autologous and alloplastic reconstruction, prostheses and complications.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 32: Microtia', pages: 'approximately pp. 289–292', verified: true, note: 'Demographics, embryology, classification, Nagata, porous polyethylene, hearing and complications reviewed; PLASTQUEST questions are original.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', section: 'Ear Anomalies and Ear Reconstruction', pages: 'pp. 75–77', verified: true, note: 'Direct mapping to basic, intermediate and advanced knowledge, clinical skills, autologous/prosthetic selection, MDT planning and technical reconstruction skills.' },
+  ];
+  microtiaNode.uemsCompetencies = [
+    'Assess ear deformities, classify anatomical deficiencies and identify syndromic features',
+    'Assess facial nerve function, mandibular deformity and dental occlusion',
+    'Assess suitability for autogenous versus prosthetic reconstruction',
+    'Plan soft-tissue cover, tissue expansion and local/regional flaps',
+    'Coordinate reconstruction timeline with the multidisciplinary team',
+    'Harvest rib cartilage, carve framework and raise temporoparietal fascial and local cover flaps',
+  ];
+  microtiaNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

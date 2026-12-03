@@ -1024,8 +1024,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 ## Continuation update — 2026-12-03: Global knowledge search entry point
 - [x] Replaced the unexplained top-bar flame/day-streak counter with a persistent search icon that opens Medical Search; the streak remains tracked in progression/dashboard rather than occupying the global header.
 - [x] Confirmed the existing Knowledge Search currently searches curriculum topic metadata and a curated source-heading index only; it does not yet search full lesson prose or the complete five source files. The UI must not imply full-text coverage until an actual content index exists.
-- [ ] Upgrade the search index to include published Study Room lesson content at section level (title, world/topic, section heading, searchable body text, tags, source provenance), with highlighted snippets and direct navigation to the matching lesson section.
-- [ ] Audit the five source Markdown files and available licensing/ownership constraints before indexing their full text. Do not expose copyrighted source passages; search results should show concise snippets only where permitted and otherwise return source/title/page metadata plus PLASTQUEST-authored lesson explanations.
-- [ ] Keep Case Arena content separate from Study Room search unless a dedicated filter is explicitly selected; preserve the rule that case-book material belongs to Case Arena.
-- [ ] Add automated index validation: every indexed lesson must map to an existing topic/section; no placeholder/scaffold text or unreviewed source excerpts should be presented as approved teaching content.
-- [ ] Verify npm run build and npm run worker:check after implementation.
+- [x] Replaced the heading-only search with a runtime index over 41 structured Study Room lesson models; each section indexes its original teaching prose, bullets, table cells, checkpoints, level-specific content, topic/world, tags and source provenance. Search returns concise snippets and opens the exact matching section in Study Room.
+- [x] Kept the five source pillars as provenance/teaching references only. The full text of copyrighted source books is not copied into the index; search indexes PLASTQUEST-authored lesson content and displays source title/chapter/page metadata.
+- [x] Kept Case Arena case-book content out of the Study Room index.
+- [x] Search entries are generated directly from existing lesson objects and their actual sections (no manually duplicated heading list); review status is retained and displayed with each hit. Unreviewed source excerpts are not indexed.
+- [ ] Verify npm run build and npm run worker:check after implementation; GitHub Actions verification is pending for the latest search integration commits.
+
+
+## 2026-12-03 — Full-text Study Room search implementation
+- Added `src/data/lessonSearchIndex.ts`, which builds section-level search records from 41 structured Study Room lesson models already used by Study Room. Indexed fields include original section prose, bullets, table headers/cells, checkpoints, level-specific content, tags, topic/world and source provenance.
+- Replaced the static `public/knowledge-index.json` heading-only fetch in Medical Search with the lesson-content index. Search uses all query terms, respects the selected world, shows a short matching excerpt and review/source metadata, and is capped to the best 60 section matches.
+- Added direct section navigation: a result opens the owning Study Room topic at the matched section. Case Arena case-book material and full copyrighted source-book text are not indexed; the five source pillars remain source/provenance references.
+- Added **Head & Neck → Facial fractures** to the search topic pathways. This is the next lesson after Facial trauma; it is not marked as an existing completed lesson.
+- Build verification must be based on the latest GitHub Actions run, not earlier intermediate commits.

@@ -961,3 +961,13 @@ At the start of any new PLASTQUEST session:
 - Case-book cases remain in Case Arena only. The Case 21 Giant Hairy Nevus draft is not a Study Room topic and does not alter the chapter sequence.
 - The Pierre Robin Sequence syntax error was fixed. GitHub Actions run #935 completed successfully: `npm install`, `npm run build`, and `npm run worker:check` all passed.
 - Next Study Room continuation point: Chapter 24 — Head and Neck Embryology. Its existing lesson and 15-question QA review are present; audit/deepen this existing module before moving to Chapter 25. Do not create a duplicate.
+
+
+## 2026-12-03 — Study Room visible-order source of truth and availability correction
+- The actual navigation order in `src/App.tsx` is the authoritative Study Room sequence. Do not reorder the user's Study Room based on Essentials chapter numbers, Case Arena case order, or the source crosswalk.
+- Restored the exact Foundations order confirmed by the user: Wound healing → Complex wound management → Sutures and needles → Basics of flaps → Perforator flaps → Tissue expansion → Microsurgery → Biomaterials → Negative Pressure Wound Therapy → Lasers → Anesthesia → Pain management in plastic surgery → Photography → Complication prevention → Reconstructive ladder.
+- Fixed `lessonAvailability()`: topics rendered directly through existing lesson scaffolds (Complex wound management, Sutures and needles, Basics of flaps, Perforator flaps, Reconstructive ladder, Wound closure and Scar management, as well as Wound healing) must display **Interactive lesson**, not **In development**. Existing pilot-catalog lessons continue to display Interactive lesson.
+- Do not recreate or re-review already implemented lessons merely because the status label was wrong. Check both direct `LessonRenderer` branches and `pilotLessonCatalog` before classifying a topic.
+- The next unfinished visible Head & Neck item in the user's current sequence is **Facial trauma**. It is not the same curriculum label as the existing **Facial soft-tissue trauma** pilot; do not treat that existing pilot as completion of Facial trauma.
+- No new Study Room lesson was created in this correction. Next task when the user resumes: start the exact visible **Facial trauma** topic, after inspecting its intended scope and confirming existing content; do not repeat completed Foundations, Skin & Soft Tissue, or preceding Head & Neck lessons.
+- Product boundary remains unchanged: Case Arena cases stay in Case Arena; Study Room follows the user's visible topic order.

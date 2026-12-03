@@ -1394,6 +1394,35 @@ if (breastAnatomyNode) {
 }
 
 
+// Breast Augmentation — Janis Chapter 51, Q&A Companion Chapter 51 and UEMS 2024 Breast Surgery pages 30–31 directly inspected.
+const breastAugmentationNode = curriculumRegistry.find(n => n.domain === 'Breast' && n.topic.toLowerCase() === 'breast augmentation');
+if (breastAugmentationNode) {
+  breastAugmentationNode.sourceStatus = 'source-mapped';
+  breastAugmentationNode.objectives = [
+    'Assess motivation, psychological suitability, breast history, cancer risk and expectations before augmentation',
+    'Perform and document breast, chest-wall and soft-tissue measurements that guide implant selection',
+    'Compare implant fillers, surfaces, shapes, profiles and dimensions',
+    'Select an incision and implant pocket based on anatomy, tissue coverage, activity and patient priorities',
+    'Explain dual-plane I, II and III augmentation and the rationale for each',
+    'Describe safe pocket creation, implant handling and postoperative care',
+    'Recognise and manage capsular contracture, rupture, malposition, double bubble and BIA-ALCL warning symptoms',
+  ];
+  breastAugmentationNode.prerequisites = ['Breast anatomy and embryology', 'Congenital breast deformities', 'Breast assessment'];
+  breastAugmentationNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 51: Breast Augmentation', pages: 'pp. 686–709', verified: true, note: 'Directly inspected for indications, contraindications, assessment, measurements, implant selection, incision, pocket planes, dual plane, operative technique, postoperative care, complications, rupture, imaging and BIA-ALCL.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 51: Breast Augmentation', pages: 'pp. 462–465', verified: true, note: 'Directly inspected for 16 SBA themes covering implant history, assessment, implant and plane selection, incision, dual plane, operative approach, Baker grading, contracture, double bubble, rupture imaging, counselling and revision.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Breast Surgery — Basic Sciences and Breast Assessment; Surgery of the Breast', pages: 'pp. 30–31', verified: true, note: 'Mapped breast aesthetic analysis, measurements, breast history and examination, clinical judgement and surgical planning. UEMS does not specify a single augmentation implant/plane algorithm.' },
+  ];
+  breastAugmentationNode.uemsCompetencies = [
+    'Apply breast aesthetic analysis and accurate breast measurements to clinical assessment and surgical planning',
+    'Take a focused breast history and examine the breast and axilla, including aesthetic considerations',
+    'Demonstrate judgement in patient selection, consent, operative planning and management of complications',
+    'Understand psychological and psychosexual dimensions of aesthetic breast surgery, including features of body dysmorphic disorder',
+    'UEMS provides broad breast assessment and surgical-planning competencies and does not prescribe a single implant, incision or pocket algorithm',
+  ];
+  breastAugmentationNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}
+
 // Congenital Breast Deformities — Janis Chapter 50, Q&A Companion Chapter 50 and UEMS 2024 Breast Surgery basic-sciences competencies directly inspected.
 const congenitalBreastNode = curriculumRegistry.find(n => n.domain === 'Breast' && n.topic.toLowerCase() === 'congenital breast deformities');
 if (congenitalBreastNode) {

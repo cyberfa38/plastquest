@@ -1324,5 +1324,6 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Integrated into Study Room routing, Medical Search topic discovery, searchable lesson indexing and source crosswalk.
 - [x] Preserved source boundaries: no single UEMS-prescribed mastopexy technique/pedicle is claimed; historical source-era figures are not used as current practice recommendations.
 - [x] Source review status: inspected; independent specialist approval remains outstanding.
-- [ ] Verify GitHub Actions build, `npm run build` and `npm run worker:check` for all integration commits.
-- **Next Study Room topic:** Augmentation-Mastopexy — Chapter 53.
+- [x] Verified all six GitHub Actions workflows: lesson plus five integration commits; each passed `npm install`, `npm run build` and `npm run worker:check` (runs 47090408795, 47090489781, 47090495704, 47090502195, 47090511035, 47090514879).
+- [x] Build and worker checks passed for every Mastopexy integration commit.
+- **Next Study Room topic:** Inspect the existing curriculum sequence after Mastopexy; do not infer the next topic from textbook chapter numbering alone.

@@ -2080,3 +2080,20 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Lesson source status is **inspected** and all 20 questions are **content-inspected**. Independent specialist clinical approval remains outstanding. Do not imply clinical approval or XP/mastery eligibility.
 - GitHub Actions validation is pending for the latest integration commit. Do not mark the lesson build-verified until `npm install`, `npm run build` and `npm run worker:check` pass on current HEAD.
 - **Next Aesthetic Surgery topic:** Facial analysis. Audit existing lesson, route, search and source coverage before implementation.
+
+
+## 2026-12-03 — Facial Analysis Study Room lesson
+- Confirmed **Facial analysis** was already present as the next Aesthetic Surgery curriculum topic after Aesthetic facial anatomy. No duplicate curriculum row was created.
+- Audited the repository for an existing dedicated lesson, Study Room route, direct lesson availability and Medical Search registration. No active Facial Analysis lesson or route/index registration existed.
+- Inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 102, pp. 1435–1446, including facial canons, frontal and lateral proportions, regional assessment of the forehead/brow, eyelids, globe, nose, cheeks, ears, lips, chin and neck, skin quality and ageing.
+- Inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 102, pp. 898–903, including assessment themes on skin quality, facial proportions, frontal and lateral views, eyelid measurements, nasal analysis and external ear assessment. All PLASTQUEST Knowledge Check questions are newly written.
+- Mapped UEMS ETR Version 2/2024, Aesthetic Surgery — Aesthetic Surgery of Face, Orbit, Forehead, Scalp, Lips & Neck, pp. 19–21. The mapping is bounded to aesthetic assessment, normal anatomy and variants, cosmetic units, skin characteristics and accurate analysis of facial ageing; no unsupported separate competency is claimed.
+- Added `src/LearningEngine/facialAnalysisLesson.ts` with 18 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- Covered patient goals and suitability, standardised photography, examination sequence, facial thirds and fifths, classical canons and their limitations, profile and skeletal relationships, static/dynamic symmetry, forehead/brow, eyelids and orbital vector, nose, cheek/midface, ears, lips/chin/occlusion, neck, skin quality/ageing, individual variation and treatment planning.
+- Integrated the lesson into Study Room routing, direct interactive-lesson availability and Medical Search indexing. The existing curriculum topic and sequence remain unchanged.
+- Added the existing Facial analysis curriculum node to Source Crosswalk with inspected clinical-source mapping and bounded UEMS coverage.
+- No Facial Analysis-specific Case Arena case was created; the lesson’s case-link list remains empty pending a clear non-duplicative case need.
+- Learner-facing content and Knowledge Check questions use direct clinical language. Book names, author names, chapter/page details and source narration remain internal only.
+- Lesson source status is **inspected** and all 20 questions are **content-inspected**. Independent specialist clinical approval remains outstanding; the lesson is not marked as clinically approved or XP/mastery eligible.
+- GitHub Actions validation is required on the latest integration commit. Do not mark build-verified until `npm install`, `npm run build` and `npm run worker:check` pass.
+- **Next Aesthetic Surgery topic:** Skin care. Audit existing lesson, route, search and source coverage before implementation; do not create duplicate curriculum entries.

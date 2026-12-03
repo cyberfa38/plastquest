@@ -57,7 +57,7 @@ const topicSeed: { domain: string; part: string; topics: string[] }[] = [
  {domain:'Head & Neck',part:'Part III — Head & Neck',topics:['Head and neck embryology','Surgical treatment of migraine headaches','Craniosynostosis','Craniofacial clefts','Distraction osteogenesis','Cleft lip','Cleft palate','Pierre Robin sequence','Microtia','Prominent ear','Facial trauma','Facial soft-tissue trauma','Facial fractures','Mandibular fractures','Basic oral surgery','Nasal reconstruction','Eyelid reconstruction','Ear reconstruction','Lip reconstruction','Mandibular reconstruction','Pharyngeal and oesophageal reconstruction','Facial reanimation','Nasal trauma','Principles of head and neck cancer: staging and management','Scalp and calvarial reconstruction','Cheek reconstruction','Face transplantation']},
  {domain:'Breast',part:'Part IV — Breast',topics:['Breast anatomy and embryology','Congenital breast deformities','Augmentation','Mastopexy','Augmentation-mastopexy','Breast reduction','Gynecomastia','Breast cancer','Autologous reconstruction','Implant reconstruction','Secondary reconstruction','Nipple-areola reconstruction','Breast assessment','Oncoplastic techniques']},
  {domain:'Trunk & Lower Extremity',part:'Part V — Trunk & Lower Extremity',topics:['Chest wall reconstruction','Abdominal wall reconstruction','Posterior trunk reconstruction','Perineal reconstruction','Genitourinary reconstruction','Pressure sores','Lower extremity reconstruction','Foot ulcers','Lymphedema']},
- {domain:'Hand Surgery',part:'Part VI — Hand, Wrist & Upper Extremity',topics:['Hand anatomy and biomechanics','Basic hand examination','Congenital hand anomalies','Carpal fractures','Carpal instability and dislocations','Distal radius fractures','Metacarpal and phalangeal fractures','Fingertip and nail-bed injuries','Flexor tendon injuries','Extensor tendon injuries','Peripheral nerve injuries','Peripheral nerve reconstruction','Brachial plexus','Metacarpal and phalangeal fractures','Replantation','Replantation and revascularisation','Dupuytren disease','Compression neuropathies','Tendon transfers','Hand infections','Upper-extremity vascular disorders']},
+ {domain:'Hand Surgery',part:'Part VI — Hand, Wrist & Upper Extremity',topics:['Hand anatomy and biomechanics','Basic hand examination','Congenital hand anomalies','Carpal fractures','Carpal instability and dislocations','Distal radius fractures','Metacarpal and phalangeal fractures','Fingertip and nail-bed injuries','Flexor tendon injuries','Extensor tendon injuries','Peripheral nerve injuries','Peripheral nerve reconstruction','Brachial plexus','Targeted muscle reinnervation','Metacarpal and phalangeal fractures','Replantation','Replantation and revascularisation','Dupuytren disease','Compression neuropathies','Tendon transfers','Hand infections','Upper-extremity vascular disorders']},
  {domain:'Aesthetic',part:'Part VII — Aesthetic Surgery',topics:['Facial anatomy','Aesthetic facial anatomy','Facial analysis','Skin care','Neurotoxins','Soft-tissue fillers','Rhinoplasty','Rhinoplasty principles','Blepharoplasty','Brow and forehead','Facelift and neck lift','Fat grafting','Otoplasty','Body contouring','Aesthetic complications']},
  {domain:'Trauma',part:'Cross-cutting — Trauma & Emergency',topics:['Initial assessment and resuscitation','ABCDE primary survey','Soft-tissue trauma','Soft-tissue injuries','Open fractures and orthoplastic care','Mangled extremity and salvage decisions','Vascular injury','Facial soft-tissue trauma','Hand trauma','Compartment syndrome','Crush and degloving','Tendon and nerve injuries','Tetanus and rabies considerations','Burn assessment and TBSA','Fluid resuscitation','Inhalation injury','Escharotomy','Burn wound excision and grafting']},
 ];
@@ -258,6 +258,33 @@ if (brachialPlexusNode) {
   'ADVANCED: clinically assess adult and obstetric brachial plexus injury including acute and interval treatment; manage brachial plexus exploration, nerve grafting and neurotisation',
  ];
  brachialPlexusNode.contentChecklist = { ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true, operativePrinciples:true, complications:true, outcomesAndFollowUp:true, case:true, recall:true, oralPresentation:true, examinerDefence:true, spacedReview:true };
+}
+
+// Targeted muscle reinnervation — Janis Chapter 87 and relevant UEMS competencies.
+const targetedMuscleReinnervationNode = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Targeted muscle reinnervation');
+if (targetedMuscleReinnervationNode) {
+ targetedMuscleReinnervationNode.sourceStatus = 'reviewed';
+ targetedMuscleReinnervationNode.objectives = [
+  'Explain the rationale of targeted muscle reinnervation and its role in myoelectric prosthetic control and neuroma-related pain',
+  'Distinguish primary TMR at amputation from secondary TMR for established symptomatic neuroma',
+  'Assess residual-limb pain using history, examination, Tinel sign, ultrasound and diagnostic local anaesthetic block',
+  'Select donor nerves and recipient motor targets according to the amputation level',
+  'Describe motor-branch identification, denervation and tension-free end-to-end epineurial coaptation',
+  'Counsel patients about pain outcomes, phantom limb sensation, prosthetic use and multidisciplinary rehabilitation',
+ ];
+ targetedMuscleReinnervationNode.prerequisites = ['Peripheral nerve injuries','Peripheral nerve reconstruction','Nerve transfers','Brachial plexus'];
+ targetedMuscleReinnervationNode.sources = [
+  {sourceId:'essentials',title:'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)',chapter:'Chapter 87: Targeted Muscle Reinnervation',pages:'pp. 1209–1215',verified:true,note:'Inspected rationale, anatomy and amputation levels, primary and secondary indications, contraindications, preoperative assessment, ultrasound and diagnostic block, operative technique, donor-to-target combinations for below-knee, above-knee, forequarter, transhumeral and transradial amputation, postoperative care and outcomes.'},
+  {sourceId:'external-review',title:'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)',chapter:'Chapter 87: Targeted Muscle Reinnervation',pages:'pp. 766–770',verified:true,note:'Inspected clinical questions and explanations on indications, preoperative block, operative technique, outcomes and below-knee target selection. PLASTQUEST questions are newly written.'},
+  {sourceId:'uems-2024',title:'UEMS European Training Requirements for PRAS, Version 2/2024',chapter:'Nerve and Nerve-related Disorders; Lower Limb Assessment and Primary Management; Microsurgical Repair of the Nerves',pages:'pp. 14–15, 91–92, 122–123',verified:true,note:'Mapped relevant competencies in nerve-related pain, nerve reconstruction/neurotisation, amputation care, specialist assessment, ultrasound, functional rehabilitation and multidisciplinary management. TMR is not named as a separate UEMS procedure.'},
+ ];
+ targetedMuscleReinnervationNode.uemsCompetencies = [
+  'BASIC: assess nerve-related disorders and select relevant specialist imaging, including ultrasound',
+  'INTERMEDIATE: apply clinical assessment and management principles to neuropathic pain and nerve-related conditions',
+  'ADVANCED: understand nerve reconstruction and neurotisation principles and integrate them into functional reconstruction',
+  'CROSS-CUTTING: contribute to multidisciplinary amputation care, rehabilitation and prosthetic planning',
+ ];
+ targetedMuscleReinnervationNode.contentChecklist = { ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true, operativePrinciples:true, complications:true, outcomesAndFollowUp:true, recall:true, oralPresentation:true, examinerDefence:true, spacedReview:true };
 }
 
 // Nerve transfers — Janis Chapter 83 and UEMS advanced nerve reconstruction competencies.

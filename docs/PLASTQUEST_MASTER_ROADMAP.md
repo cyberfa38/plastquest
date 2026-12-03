@@ -1310,5 +1310,6 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Added source mapping, objectives, prerequisites and UEMS competency boundaries to the curriculum crosswalk.
 - [x] Historical regulatory statements and numerical complication/risk rates from the 2022 textbook are not presented as current universal recommendations.
 - [x] Source review status: inspected; independent specialist approval remains outstanding.
-- [ ] Verify GitHub Actions build, `npm run build` and `npm run worker:check` for all integration commits.
-- **Next Study Room topic:** Mastopexy — Chapter 52.
+- [x] Verified all six GitHub Actions workflows for the lesson and integrations; each passed `npm install`, `npm run build` and `npm run worker:check` (runs 47088965637, 47089042803, 47089048283, 47089054813, 47089061528, 47089069280).
+- [x] Build/worker checks passed for every Breast Augmentation integration commit.
+- **Next Study Room topic:** Mastopexy — Chapter 52; inspect existing topic/lesson status before creating anything.

@@ -43,6 +43,10 @@ Do not force irrelevant headings into a topic. Preserve the chapter's distinctiv
 - Audit every question for factual accuracy, answer-key correctness, ambiguity, distractor quality, source consistency and clinical relevance.
 - Never use a question merely to test a page number, author, book title or source-specific phrasing.
 
+- Every answer and explanation must be a complete, grammatically finished sentence. Never use shorthand fragments, unfinished comparisons or compressed definitions such as “a simple fracture has two”. State exactly what the number refers to (for example, “a simple fracture has one fracture line and divides the bone into two main fragments”).
+- The explanation must teach the defining principle in context, not merely repeat the answer or restate the stem. Where a contrast is used, define both sides accurately and explain the clinical relevance or limitation when useful.
+- Before release, read every answer and explanation aloud as a learner would encounter it. Check sentence completeness, referents, terminology, punctuation and whether the explanation would still make sense without the stem.
+
 ## 5. Learner-facing language and presentation
 - Write directly to the learner as a high-quality plastic surgery teaching resource.
 - Learner-facing lesson prose must read like a polished textbook, not a literature review or research log. Do not mention “Q&A chapter”, “Q&A material”, “the source”, “the chapter”, “the book”, or authors when explaining a medical fact. Avoid these phrases anywhere in lesson content, checkpoint questions/answers, MCQ stems/options/answers/explanations, case prompts and oral challenges. State the concept directly (e.g. write “Venous insufficiency is the commonest primary cause of early flap failure” rather than “The Q&A chapter identifies venous insufficiency…”). Preserve source traceability only in source metadata, source crosswalks and internal audit documents.

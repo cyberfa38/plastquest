@@ -2065,3 +2065,18 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Lesson source status is **inspected** and all 20 questions are **content-inspected**. Independent specialist clinical approval remains outstanding. No XP/mastery eligibility is implied.
 - GitHub Actions validation is pending for the latest integration commit. Do not mark this lesson build-verified until `npm install`, `npm run build` and `npm run worker:check` pass on current HEAD.
 - **Next Hand & Upper Extremity topic:** audit the next curriculum item in sequence before implementation; do not assume a chapter or create a duplicate lesson.
+
+
+## 2026-12-03 — Aesthetic Facial Anatomy Study Room lesson
+- Confirmed the next active Aesthetic Surgery curriculum item is **Aesthetic facial anatomy**. The existing learner-facing curriculum already uses this exact title; no duplicate lesson or curriculum entry was created.
+- Audited the repository for existing facial-anatomy lesson files, Study Room routes and Medical Search entries. No dedicated Aesthetic Facial Anatomy lesson or active route/index entry existed.
+- Inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 101, pp. 1417–1434, including facial soft-tissue layers, SMAS and temporal fascia, superficial/deep fat compartments, retaining ligaments, mimetic muscles, facial arterial supply, sensory nerves, facial nerve branches and surgical danger zones.
+- Inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 101, pp. 888–897, including explanations on facial layers, SMAS, retaining ligaments, fat compartments, facial nerve anatomy, sensory nerve injury and postoperative motor deficits. All PLASTQUEST questions are newly written.
+- Mapped UEMS ETR Version 2/2024, Aesthetic Surgery — Aesthetic Surgery of Face, Orbit, Forehead, Scalp, Lips & Neck, pp. 19–21. Coverage includes normal facial anatomy and variants, blood supply, sensory/motor innervation, facial musculature, facial nerve, fascial planes and facial fat compartments, with intermediate/advanced clinical application.
+- Added `src/LearningEngine/aestheticFacialAnatomyLesson.ts` with 18 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- Integrated the lesson into Study Room routing, interactive lesson availability and Medical Search.
+- Added the existing Aesthetic facial anatomy curriculum node to Source Crosswalk. Removed the redundant generic **Facial anatomy** seed row so the learner-facing curriculum does not show two overlapping facial-anatomy entries; the active topic label remains **Aesthetic facial anatomy**.
+- Learner-facing teaching and Knowledge Check content use direct clinical language. Book names, author names, chapter/page details and curriculum-source narration remain internal only.
+- Lesson source status is **inspected** and all 20 questions are **content-inspected**. Independent specialist clinical approval remains outstanding. Do not imply clinical approval or XP/mastery eligibility.
+- GitHub Actions validation is pending for the latest integration commit. Do not mark the lesson build-verified until `npm install`, `npm run build` and `npm run worker:check` pass on current HEAD.
+- **Next Aesthetic Surgery topic:** Facial analysis. Audit existing lesson, route, search and source coverage before implementation.

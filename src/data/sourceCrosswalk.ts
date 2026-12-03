@@ -1847,3 +1847,34 @@ if (secondaryBreastReconstructionNode) {
   ];
   secondaryBreastReconstructionNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Nipple-Areolar Reconstruction — Janis Chapter 60, Q&A Companion Chapter 60 and UEMS 2024 advanced breast reconstruction competencies directly inspected.
+const nippleAreolarReconstructionNode = curriculumRegistry.find(n => n.domain === 'Breast' && n.topic.toLowerCase() === 'nipple-areola reconstruction');
+if (nippleAreolarReconstructionNode) {
+  nippleAreolarReconstructionNode.sourceStatus = 'source-mapped';
+  nippleAreolarReconstructionNode.objectives = [
+    'Select appropriate timing after stable breast mound reconstruction and completion of adjuvant treatment',
+    'Mark nipple position with the patient standing and optimise symmetry',
+    'Compare C-V, skate, modified skate, star, Bell, fishtail, S and MDOT local flaps',
+    'Understand nipple sharing and donor nipple morbidity',
+    'Select tattooing or skin grafting for areolar reconstruction',
+    'Counsel about projection loss, scar stretch, pigment fading and possible touch-up',
+    'Recognise radiotherapy-related wound risk and flap necrosis',
+    'Assess inverted nipples, exclude malignancy and select duct-preserving or duct-dividing correction',
+  ];
+  nippleAreolarReconstructionNode.prerequisites = ['Breast cancer', 'Autologous breast reconstruction', 'Implant-based breast reconstruction', 'Secondary breast reconstruction'];
+  nippleAreolarReconstructionNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 60: Nipple-Areolar Reconstruction', pages: 'pp. 812–826', verified: true, note: 'Directly inspected for indications, timing, positioning, local flap techniques, nipple sharing, areolar tattooing and grafts, projection loss, complications, radiotherapy and inverted nipple correction.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 60: Nipple-Areolar Reconstruction', pages: 'pp. 541–547', verified: true, note: 'Directly inspected for timing, positioning, skate/C-V/Bell/star/fishtail/S flaps, projection loss, inverted nipple causes and grading.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Breast Reconstruction — advanced nipple reconstruction techniques and outcomes', pages: 'pp. 38–40', verified: true, note: 'Mapped nipple reconstruction as an advanced breast reconstruction technical competency and long-term outcome/PROM assessment.' },
+  ];
+  nippleAreolarReconstructionNode.uemsCompetencies = [
+    'Understand indications and timing for nipple reconstruction after breast mound reconstruction',
+    'Understand local flap and nipple-sharing techniques and their limitations',
+    'Understand areolar tattooing, projection loss and long-term outcomes',
+    'Recognise complications and the increased risk associated with radiotherapy',
+    'Demonstrate informed consent and patient participation in positioning',
+  ];
+  nippleAreolarReconstructionNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

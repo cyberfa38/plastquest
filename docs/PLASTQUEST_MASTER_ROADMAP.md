@@ -1482,3 +1482,5 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [ ] Treat hiding source labels as a presentation decision only; it does not reduce copyright, licensing, attribution or App Store review obligations.
 - [ ] Internal quality gates may continue to control publication, XP and mastery, but do not expose internal editorial status labels to learners.
 - [ ] Audit previously created lessons and pilot modules for visible source labels and remove them without deleting internal provenance metadata.
+
+- [ ] Re-run current-HEAD Secondary Breast Reconstruction checks after aligning section kinds with the shared lesson schema.

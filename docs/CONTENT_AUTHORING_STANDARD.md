@@ -3,9 +3,10 @@
 This document is the permanent editorial and educational standard for every PLASTQUEST lesson. Follow it for every new topic and every major rewrite. Do not require the user to restate these rules.
 
 ## 1. Curriculum order
-- Follow the topic order already displayed in Study Room, within the book's sequence.
-- Complete one topic to the agreed quality standard before moving to the next.
-- The Essentials of Plastic Surgery topic/chapter sequence is the primary navigation spine. Do not reorder topics for convenience.
+- The visible Study Room navigation order is the authoritative learner-facing sequence. Preserve it when continuing work.
+- Essentials of Plastic Surgery, 3rd edition is the primary source and chapter-level coverage reference; use it to identify missing topics and map existing umbrella topics, but do not silently replace the agreed visible order.
+- When an Essentials chapter is missing, add it at the appropriate position in the relevant Study Room world, mark it as framework-only until a complete lesson is built, and record the mapping in the roadmap.
+- Complete one topic to the agreed quality standard before moving to the next. Do not skip ahead because another chapter is easier or has a pre-existing pilot.
 - Existing pilot content (including Reconstructive Ladder) is not automatically accepted as finished. Rebuild it when its turn arrives if it does not meet this standard.
 
 ## 2. Source hierarchy

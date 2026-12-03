@@ -46,7 +46,7 @@ export type CurriculumNode = {
 const topicSeed: { domain: string; part: string; topics: string[] }[] = [
  {domain:'Foundations',part:'Part I — Foundations',topics:['Wound healing','Complex wound management','Sutures and needles','Basics of flaps','Perforator flaps','Tissue expansion','Microsurgery','Biomaterials','Negative Pressure Wound Therapy','Lasers','Anesthesia','Pain management in plastic surgery','Photography','Complication prevention','Reconstructive ladder']},
  {domain:'Skin & Soft Tissue',part:'Part II — Skin & Soft Tissue',topics:['Skin anatomy','Wound closure','Scar management','Skin grafting','Skin cancer and melanoma','Burns','Vascular anomalies','Congenital melanocytic nevi','Melanoma','Non-melanoma skin cancer','Soft-tissue sarcoma','DFSP','Benign lesions','Margins and reconstruction']},
- {domain:'Head & Neck',part:'Part III — Head & Neck',topics:['Head and neck embryology','Surgical treatment of migraine headaches','Craniosynostosis','Craniofacial clefts','Distraction osteogenesis','Cleft lip','Cleft palate','Pierre Robin sequence','Microtia','Prominent ear','Facial trauma','Facial soft-tissue trauma','Facial fractures','Nasal reconstruction','Eyelid reconstruction','Ear reconstruction','Lip reconstruction','Mandibular reconstruction','Pharyngeal and oesophageal reconstruction','Facial reanimation','Nasal trauma']},
+ {domain:'Head & Neck',part:'Part III — Head & Neck',topics:['Head and neck embryology','Surgical treatment of migraine headaches','Craniosynostosis','Craniofacial clefts','Distraction osteogenesis','Cleft lip','Cleft palate','Pierre Robin sequence','Microtia','Prominent ear','Facial trauma','Facial soft-tissue trauma','Facial fractures','Basic oral surgery','Nasal reconstruction','Eyelid reconstruction','Ear reconstruction','Lip reconstruction','Mandibular reconstruction','Pharyngeal and oesophageal reconstruction','Facial reanimation','Nasal trauma']},
  {domain:'Breast',part:'Part IV — Breast',topics:['Breast anatomy and embryology','Congenital breast deformities','Augmentation','Mastopexy','Augmentation-mastopexy','Breast reduction','Gynecomastia','Breast cancer','Autologous reconstruction','Implant reconstruction','Secondary reconstruction','Nipple-areola reconstruction','Breast assessment','Breast cancer and MDT','Oncoplastic techniques']},
  {domain:'Trunk & Lower Extremity',part:'Part V — Trunk & Lower Extremity',topics:['Chest wall reconstruction','Abdominal wall reconstruction','Posterior trunk reconstruction','Perineal reconstruction','Genitourinary reconstruction','Pressure sores','Lower extremity reconstruction','Lymphedema']},
  {domain:'Hand Surgery',part:'Part VI — Hand, Wrist & Upper Extremity',topics:['Hand anatomy and examination','Hand anatomy and biomechanics','Basic hand examination','Congenital hand anomalies','Carpal fractures','Carpal instability and dislocations','Flexor tendon injuries','Extensor tendon injuries','Tendon injuries','Peripheral nerve injuries','Peripheral nerve reconstruction','Fractures and dislocations','Replantation','Replantation and revascularisation','Dupuytren disease','Compression neuropathies','Tendon transfers','Hand infections','Upper-extremity vascular disorders']},
@@ -1018,4 +1018,35 @@ if (facialSoftTissueNode) {
     'Prioritise treatment and collaborate with ophthalmology, ENT, maxillofacial surgery and other teams',
   ];
   facialSoftTissueNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}
+
+
+// Basic oral surgery — Essentials Chapter 37.
+const basicOralSurgeryNode = curriculumRegistry.find(n => n.domain === 'Head & Neck' && n.topic === 'Basic oral surgery');
+if (basicOralSurgeryNode) {
+  basicOralSurgeryNode.sourceStatus = 'source-mapped';
+  basicOralSurgeryNode.objectives = [
+    'Describe skull base foramina, oral cavity anatomy, cranial nerves and masticatory muscles',
+    'Interpret dentition, eruption, tooth numbering and occlusal relationships',
+    'Use cephalometric landmarks in dentofacial assessment',
+    'Select sensory nerve blocks for common facial and oral territories',
+    'Recognise odontogenic infection, fascial-space spread and airway warning signs',
+    'Differentiate common odontogenic cysts and tumours and outline management',
+    'Assess temporomandibular disorders and jaw osteonecrosis',
+    'Understand basic principles of maxillomandibular fixation and multidisciplinary oral surgery care',
+  ];
+  basicOralSurgeryNode.prerequisites = ['Head and neck anatomy', 'Cranial nerve examination', 'Dental and oral cavity examination'];
+  basicOralSurgeryNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 37: Basic Oral Surgery', pages: 'pp. 486–504', verified: true, note: 'Chapter inspected for anatomy, dentition, occlusion, cephalometry, nerve blocks, odontogenic infection, cysts/tumours, TMJ, osteonecrosis and maxillomandibular fixation.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 37: Basic Oral Surgery', pages: 'pp. 332–343', verified: true, note: 'Question themes inspected for cranial nerve foramina, oral anatomy, dentition, occlusion, nerve blocks, odontogenic infection, jaw lesions and TMJ. PLASTQUEST questions are original.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', section: 'Head and neck clinical assessment and multidisciplinary management', verified: true, note: 'Curriculum mapping is limited to relevant oral examination, cranial nerve assessment, recognition of oral pathology and multidisciplinary surgical planning.' },
+  ];
+  basicOralSurgeryNode.uemsCompetencies = [
+    'Perform a structured oral cavity, dental and cranial nerve examination',
+    'Recognise common oral and maxillofacial pathology and identify urgent infection',
+    'Identify indications for dental, oral surgery and maxillofacial specialist referral',
+    'Contribute to multidisciplinary planning for dentofacial deformity and jaw pathology',
+    'Recognise complications related to radiotherapy and antiresorptive medication',
+  ];
+  basicOralSurgeryNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }

@@ -1716,3 +1716,36 @@ if (gynecomastiaNode) {
   ];
   gynecomastiaNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Breast Cancer — Janis Chapter 56, Q&A Companion Chapter 56 and UEMS 2024 Breast Cancer competencies directly inspected.
+const breastCancerNode = curriculumRegistry.find(n => n.domain === 'Breast' && n.topic.toLowerCase() === 'breast cancer');
+if (breastCancerNode) {
+  breastCancerNode.sourceStatus = 'source-mapped';
+  breastCancerNode.objectives = [
+    'Perform triple assessment and ensure clinical, imaging and pathology findings are concordant',
+    'Interpret histology, grade, ER, PR and HER2 biomarkers',
+    'Understand anatomic and prognostic staging and use the current UICC/AJCC edition',
+    'Assess inherited risk and indications for genetic counselling or testing',
+    'Compare breast conservation, mastectomy and axillary staging options',
+    'Understand neoadjuvant and adjuvant systemic therapy and radiotherapy principles',
+    'Plan oncoplastic volume displacement or replacement without compromising oncologic margins',
+    'Coordinate immediate or delayed reconstruction with the breast MDT and likely radiotherapy',
+  ];
+  breastCancerNode.prerequisites = ['Breast anatomy and embryology', 'Breast assessment', 'Breast reduction', 'Gynecomastia'];
+  breastCancerNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 56: Breast Cancer', pages: 'pp. 763–776', verified: true, note: 'Directly inspected for detection, triple assessment, imaging, pathology, biomarkers, staging, breast-conserving surgery, mastectomy, axillary management, systemic therapy, radiotherapy and oncoplastic surgery.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 56: Breast Cancer', pages: 'pp. 508–516', verified: true, note: 'Directly inspected for risk factors, triple assessment, imaging, pathology, biomarkers, staging, breast conservation, mastectomy, axillary surgery, systemic treatment and reconstruction considerations.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Breast Surgery — Breast Cancer', pages: 'pp. 31–34', verified: true, note: 'Mapped histology and DCIS, TNM and prognostic factors, genetics, screening, medical and surgical treatment, MDT, triple assessment, imaging, biopsy, axillary surgery, mastectomy, therapeutic mammoplasty and volume displacement/replacement.' },
+  ];
+  breastCancerNode.uemsCompetencies = [
+    'Understand epidemiology, histological classification, invasive subtypes and DCIS',
+    'Understand UICC-TNM staging, prognostic factors and the breast cancer MDT dataset',
+    'Understand screening, male breast cancer, genetic risk, systemic therapy and radiotherapy',
+    'Take a focused breast history, examine breast and nodal basins and initiate triple assessment',
+    'Interpret imaging and pathology and develop a documented management plan',
+    'Understand breast conservation, mastectomy, sentinel node biopsy and axillary dissection',
+    'Understand therapeutic mammoplasty, immediate reconstruction and oncoplastic volume displacement/replacement',
+  ];
+  breastCancerNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

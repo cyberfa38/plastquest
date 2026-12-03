@@ -373,6 +373,31 @@ if (handTransplantationNode) {
  handTransplantationNode.contentChecklist = { ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true, operativePrinciples:true, complications:true, outcomesAndFollowUp:true, recall:true, oralPresentation:true, examinerDefence:true, spacedReview:true };
 }
 
+// Thumb reconstruction — Janis Chapter 89 and UEMS advanced hand microsurgery competencies.
+const thumbReconstructionNode = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Thumb reconstruction');
+if (thumbReconstructionNode) {
+ thumbReconstructionNode.sourceStatus = 'reviewed';
+ thumbReconstructionNode.objectives = [
+  'Classify thumb loss by distal, middle and proximal thirds and select a reconstructive pathway',
+  'Choose local and regional coverage according to defect size, depth, sensibility and exposed structures',
+  'Plan first-web-space deepening and skeletal lengthening when effective or absolute thumb length is inadequate',
+  'Compare heterotopic digit transfer, osteoplastic reconstruction, pollicization and free toe transfer',
+  'Select great-toe, second-toe, trimmed-toe or wraparound transfer according to defect and patient priorities',
+  'Counsel patients about donor-site morbidity, rehabilitation, function and aesthetic outcomes',
+ ];
+ thumbReconstructionNode.prerequisites = ['Hand anatomy and biomechanics','Basic hand examination','Fingertip and nail-bed injuries','Replantation','Hand and finger amputations','Hand rehabilitation','Soft-tissue coverage of the hand and upper extremity'];
+ thumbReconstructionNode.sources = [
+  {sourceId:'essentials',title:'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)',chapter:'Chapter 89: Thumb Reconstruction',pages:'pp. 1230–1245',verified:true,note:'Inspected thumb function and goals, classification by thirds, replantation, distal pulp coverage, secondary healing and grafting, Moberg flap, homodigital and heterodigital flaps, Littler flap, dorsal metacarpal artery flap, first-web-space deepening, skeletal lengthening, on-top plasty, osteoplastic reconstruction, toe transfers, pollicization and outcomes.'},
+  {sourceId:'external-review',title:'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)',chapter:'Chapter 89: Thumb Reconstruction',pages:'pp. 781–787',verified:true,note:'Inspected questions on thumb amputation, local flaps, Moberg advancement, first-web-space release, heterotopic digit transfer, metacarpal lengthening, pollicization, free toe transfer and transfer selection. PLASTQUEST questions are newly written.'},
+  {sourceId:'uems-2024',title:'UEMS European Training Requirements for PRAS, Version 2/2024',chapter:'Hand Surgery — clinical and advanced technical skills',pages:'pp. 84–85',verified:true,note:'Mapped assessment and surgical planning for traumatic thumb loss, microsurgical free tissue transfer and advanced technical skills including second-toe transfer. UEMS lists these as general competencies rather than a specific thumb reconstruction algorithm.'},
+ ];
+ thumbReconstructionNode.uemsCompetencies = [
+  'BASIC/INTERMEDIATE: assess traumatic thumb loss, define functional requirements and plan reconstruction and rehabilitation',
+  'ADVANCED technical skills: elevation of free tissue transfers including second-toe transfer; microsurgical free tissue transfer and revascularisation'
+ ];
+ thumbReconstructionNode.contentChecklist = { ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true, operativePrinciples:true, complications:true, outcomesAndFollowUp:true, recall:true, oralPresentation:true, examinerDefence:true, spacedReview:true };
+}
+
 // Hand rehabilitation — Janis Chapter 88 and UEMS Hand Surgery therapy competencies.
 const handRehabilitationNode = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Hand rehabilitation');
 if (handRehabilitationNode) {

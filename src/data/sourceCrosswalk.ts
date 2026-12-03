@@ -46,7 +46,7 @@ export type CurriculumNode = {
 const topicSeed: { domain: string; part: string; topics: string[] }[] = [
  {domain:'Foundations',part:'Part I — Foundations',topics:['Wound healing','Complex wound management','Sutures and needles','Basics of flaps','Perforator flaps','Tissue expansion','Microsurgery','Biomaterials','Negative Pressure Wound Therapy','Lasers','Anesthesia','Pain management in plastic surgery','Photography','Complication prevention','Reconstructive ladder']},
  {domain:'Skin & Soft Tissue',part:'Part II — Skin & Soft Tissue',topics:['Skin anatomy','Wound closure','Scar management','Skin grafting','Skin cancer and melanoma','Burns','Vascular anomalies','Congenital melanocytic nevi','Melanoma','Non-melanoma skin cancer','Soft-tissue sarcoma','DFSP','Benign lesions','Margins and reconstruction']},
- {domain:'Head & Neck',part:'Part III — Head & Neck',topics:['Head and neck embryology','Surgical treatment of migraine headaches','Craniosynostosis','Craniofacial clefts','Distraction osteogenesis','Cleft lip','Cleft palate','Pierre Robin sequence','Facial trauma','Facial fractures','Nasal reconstruction','Eyelid reconstruction','Ear reconstruction','Lip reconstruction','Mandibular reconstruction','Pharyngeal and oesophageal reconstruction','Facial reanimation','Nasal trauma']},
+ {domain:'Head & Neck',part:'Part III — Head & Neck',topics:['Head and neck embryology','Surgical treatment of migraine headaches','Craniosynostosis','Craniofacial clefts','Distraction osteogenesis','Cleft lip','Cleft palate','Pierre Robin sequence','Microtia','Prominent ear','Facial trauma','Facial fractures','Nasal reconstruction','Eyelid reconstruction','Ear reconstruction','Lip reconstruction','Mandibular reconstruction','Pharyngeal and oesophageal reconstruction','Facial reanimation','Nasal trauma']},
  {domain:'Breast',part:'Part IV — Breast',topics:['Breast anatomy and embryology','Congenital breast deformities','Augmentation','Mastopexy','Augmentation-mastopexy','Breast reduction','Gynecomastia','Breast cancer','Autologous reconstruction','Implant reconstruction','Secondary reconstruction','Nipple-areola reconstruction','Breast assessment','Breast cancer and MDT','Oncoplastic techniques']},
  {domain:'Trunk & Lower Extremity',part:'Part V — Trunk & Lower Extremity',topics:['Chest wall reconstruction','Abdominal wall reconstruction','Posterior trunk reconstruction','Perineal reconstruction','Genitourinary reconstruction','Pressure sores','Lower extremity reconstruction','Lymphedema']},
  {domain:'Hand Surgery',part:'Part VI — Hand, Wrist & Upper Extremity',topics:['Hand anatomy and examination','Hand anatomy and biomechanics','Basic hand examination','Congenital hand anomalies','Carpal fractures','Carpal instability and dislocations','Flexor tendon injuries','Extensor tendon injuries','Tendon injuries','Peripheral nerve injuries','Peripheral nerve reconstruction','Fractures and dislocations','Replantation','Replantation and revascularisation','Dupuytren disease','Compression neuropathies','Tendon transfers','Hand infections','Upper-extremity vascular disorders']},
@@ -956,4 +956,35 @@ if (microtiaNode) {
     'Harvest rib cartilage, carve framework and raise temporoparietal fascial and local cover flaps',
   ];
   microtiaNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}
+
+
+// Prominent ear — Essentials Chapter 33 / UEMS 2024 Otoplasty and Ear Anomalies.
+const prominentEarNode = curriculumRegistry.find(n => n.domain === 'Head & Neck' && n.topic === 'Prominent ear');
+if (prominentEarNode) {
+  prominentEarNode.sourceStatus = 'source-mapped';
+  prominentEarNode.objectives = [
+    'Describe external ear anatomy, growth, vascularity and sensory innervation relevant to otoplasty',
+    'Analyse antihelical, conchal, lobular and associated deformities',
+    'Perform clinical assessment, measurements, photography and psychosocial evaluation',
+    'Explain neonatal ear moulding and individualised timing of otoplasty',
+    'Select and combine Mustarde, Furnas, cartilage scoring, breaking and resection techniques',
+    'Recognise early and late complications and plan revision when required',
+  ];
+  prominentEarNode.prerequisites = ['External ear anatomy', 'Microtia', 'Local anaesthesia and basic suturing'];
+  prominentEarNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 33: Prominent Ear', pages: 'pp. 415–429', verified: true, note: 'Chapter inspected for anatomy, growth, deformity analysis, moulding, timing, technique selection, Mustarde, Furnas, scoring, resection, postoperative care and complications.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 33: Prominent Ear', pages: 'pp. 296–303', verified: true, note: 'Questions and explanations inspected for anatomy, assessment, Mustarde/Furnas, Gibson principle, technique and complications. PLASTQUEST items are original.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', section: 'Otoplasty; Ear Anomalies and Ear Reconstruction', pages: 'pp. 22–23, 75–76', verified: true, note: 'Direct mapping to anatomy, growth, vascularity, innervation, moulding, timing, prominent-ear classification, surgical techniques, dressings, complications, assessment, consent and primary/secondary otoplasty.' },
+  ];
+  prominentEarNode.uemsCompetencies = [
+    'Assess the external ear and identify anatomical variations',
+    'Classify prominent ears and recognise cup, lop and Stahl deformities',
+    'Understand age-related timing, cartilage maturation and neonatal moulding',
+    'Plan prominent ear correction using cartilage scoring and modified Mustarde techniques',
+    'Select dressings and recognise infection, skin necrosis and cartilage necrosis',
+    'Obtain consent and communicate appropriately with paediatric patients',
+    'Plan primary and secondary otoplasty and manage postoperative complications',
+  ];
+  prominentEarNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }

@@ -1111,34 +1111,30 @@ if (facialTraumaNode) {
 }
 
 
-// Facial fractures — directly inspected Janis Chapters 35–36, Q&A Chapters 35–36,
-// and UEMS 2024 Craniomaxillofacial Trauma competencies.
+// Facial fractures — Chapter 35 scope only. Mandibular fractures remain a separate Study Room topic.
 const facialFracturesNode = curriculumRegistry.find(n => n.domain === 'Head & Neck' && n.topic === 'Facial fractures');
 if (facialFracturesNode) {
   facialFracturesNode.sourceStatus = 'source-mapped';
   facialFracturesNode.objectives = [
-    'Classify frontal sinus, NOE, nasal, orbital, zygomatic, maxillary, panfacial and mandibular fractures',
+    'Classify frontal sinus, NOE, nasal, orbital, zygomatic, maxillary, Le Fort and panfacial fractures',
     'Interpret CT findings and define displacement, comminution, orbital volume and occlusal disturbance',
     'Select observation, closed reduction, MMF or ORIF according to the fracture pattern',
     'Restore premorbid occlusion, orbital volume and three-dimensional facial form',
     'Plan fixation strategy, multidisciplinary care and follow-up',
-    'Recognise and manage early and late complications of facial fractures',
+    'Recognise and manage early and late complications of facial skeletal fractures',
   ];
   facialFracturesNode.prerequisites = ['Facial trauma: structured initial assessment', 'Craniofacial skeletal anatomy', 'Dental occlusion and basic fracture healing'];
   facialFracturesNode.sources = [
-    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 35: Facial Skeletal Trauma', pages: 'pp. 444–471', verified: true, note: 'Directly inspected for frontal sinus, NOE, nasal, orbital, ZMC, zygomatic arch, maxillary, Le Fort and panfacial fracture patterns, imaging, operative planning and complications.' },
-    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 36: Mandibular Fractures', pages: 'pp. 472–485', verified: true, note: 'Directly inspected for mandibular anatomy, classification, examination, imaging, open fracture principles, MMF, ORIF, fixation biomechanics, condylar fractures and complications.' },
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 35: Facial Skeletal Trauma', pages: 'pp. 444–471', verified: true, note: 'Directly inspected for frontal sinus, NOE, nasal, orbital, ZMC, zygomatic arch, maxillary, Le Fort and panfacial fracture patterns, imaging, operative planning and complications. Chapter 36 mandibular fracture content is reserved for the separate Mandibular fractures topic.' },
     { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 35: Facial Skeletal Trauma', pages: 'pp. 315–324', verified: true, note: 'Question themes inspected for facial fracture patterns, imaging, orbital injuries, Le Fort and zygomatic fracture management. PLASTQUEST questions are original.' },
-    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 36: Mandibular Fractures', pages: 'pp. 325–328', verified: true, note: 'Question themes inspected for mandibular anatomy, fracture sites, occlusion, imaging, teeth in the fracture line, Champy fixation and condylar management. PLASTQUEST questions are original.' },
-    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', section: 'Craniomaxillofacial trauma', pages: 'pp. 70–72', verified: true, note: 'Directly inspected for fracture patterns, classification, investigations, orbital emergencies, fixation principles, operative skills, complications and referral competencies.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', section: 'Craniomaxillofacial trauma', pages: 'pp. 70–72', verified: true, note: 'Directly inspected for midface and orbital fracture patterns, classification, investigations, orbital emergencies, fixation principles, operative skills, complications and referral competencies.' },
   ];
   facialFracturesNode.uemsCompetencies = [
-    'Understand fracture patterns of the mandible, middle third of the face and orbits, including multiple fractures',
+    'Understand fracture patterns of the middle third of the face and orbits, including multiple fractures',
     'Classify craniofacial fractures and formulate an investigation and management plan',
     'Interpret relevant radiographic imaging of craniofacial fractures',
     'Understand principles of intermaxillary fixation, external fixation and plate osteosynthesis',
     'Manage time-critical orbital conditions and recognise changes in orbital volume',
-    'Manage complications including malunion and non-union of mandibular fractures',
   ];
   facialFracturesNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }

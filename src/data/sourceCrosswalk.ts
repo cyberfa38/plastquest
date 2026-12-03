@@ -3253,3 +3253,38 @@ if (softTissueFillersNode) {
     recall: true
   };
 }
+
+
+// Chemical peels — source-inspected clinical mapping; independent specialist approval remains outstanding.
+const chemicalPeelsNode = curriculumRegistry.find(n => n.domain === 'Aesthetic' && n.topic === 'Chemical peels');
+if (chemicalPeelsNode) {
+  chemicalPeelsNode.sourceStatus = 'source-mapped';
+  chemicalPeelsNode.objectives = [
+    'Identify common indications and absolute and relative contraindications for chemical resurfacing',
+    'Classify superficial, medium-depth and deep peels by the level of tissue injury',
+    'Explain how agent, concentration, contact time, number of coats, preparation and occlusion affect peel depth',
+    'Assess Fitzpatrick skin type, pigmentary risk and the need for preconditioning',
+    'Compare alpha-hydroxy acids, Jessner solution, trichloroacetic acid and phenol-croton oil preparations',
+    'Recognise frosting endpoints and relate their appearance to the depth of injury',
+    'Plan analgesia, safe application, postprocedure care and management of late sequelae',
+    'Recognise systemic risks associated with phenol and the importance of cardiac monitoring'
+  ];
+  chemicalPeelsNode.prerequisites = ['Aesthetic facial anatomy','Facial analysis','Skin care'];
+  chemicalPeelsNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 106: Chemical Peels', pages: 'pp. 1476–1485', verified: true, note: 'Inspected indications, contraindications, skin types, preconditioning, analgesia, safety and technique, depth endpoints, AHA, Jessner solution, TCA, phenol/croton oil, regional planning, aftercare and late sequelae.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 106: Chemical Peels', pages: 'pp. 931–938', verified: true, note: 'Inspected Baker peel, phenol systemic risks, contraindications, Fitzpatrick classification, preconditioning, analgesia, depth factors, TCA endpoints and limitations, Jessner solution, AHA and croton oil questions. All PLASTQUEST questions are newly written.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Aesthetic Surgery — Aesthetic Surgery of Face, Orbit, Forehead, Scalp, Lips & Neck', pages: 'p. 19', verified: true, note: 'Mapped to BASIC knowledge of the formulation and application of chemical peeling agents.' }
+  ];
+  chemicalPeelsNode.uemsCompetencies = [
+    'BASIC: demonstrate knowledge of the formulation and application of chemical peeling agents'
+  ];
+  chemicalPeelsNode.contentChecklist = {
+    ...emptyChecklist,
+    coreKnowledge: true,
+    assessmentAndClassification: true,
+    principlesAndOptions: true,
+    complications: true,
+    outcomesAndFollowUp: true,
+    recall: true
+  };
+}

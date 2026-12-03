@@ -1987,4 +1987,10 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Updated the existing Hand infections Source Crosswalk node. UEMS mapping is explicitly indirect: the curriculum includes soft-tissue infection microbiology/pathology/spread, acute hand assessment, management algorithms and limb-/life-threatening infection investigations, but does not name a separate hand-infection module.
 - [x] Audited Case Arena hand-case data. No dedicated hand-infection case was found; no unrelated trauma or tendon case was attached.
 - [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
-- **Next Study Room topic:** Benign and malignant masses of the hand. Audit existing lessons, tumour cases, Study Room route, Medical Search and Source Crosswalk before implementation.
+- [x] Inspected Janis, *Essentials of Plastic Surgery*, 3rd ed., Chapter 96, pp. 1337–1353; Q&A Companion, 2nd ed., Chapter 96, pp. 841–849; and UEMS 2024 Hand Surgery tumour competencies, pp. 93–95.
+- [x] Added `src/LearningEngine/handMassesLesson.ts` with 29 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Integrated the lesson into the standard Study Room route and direct lesson availability; registered all lesson sections in Medical Search.
+- [x] Added the missing Hand Surgery curriculum registry node and populated its Source Crosswalk with directly inspected Janis/Q&A sources and explicit UEMS BASIC, INTERMEDIATE and ADVANCED competencies.
+- [x] Audited `src/data/tumourCases.ts`: it contains cutaneous melanoma, DFSP of the back and oral cavity SCC, but no hand-mass case. No unrelated tumour case was linked; the Case Arena checklist remains incomplete until a dedicated hand-mass case is authored.
+- [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
+- **Next Study Room topic:** Rheumatoid arthritis of the hand. Audit existing lesson files, hand-case data, Study Room route, Medical Search and Source Crosswalk before implementation.

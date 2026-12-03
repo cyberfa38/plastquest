@@ -145,7 +145,7 @@ export const perinealReconstructionLesson: PlasticSurgeryLesson = {
       checkpoint: { question: 'Which nerves may be coapted to provide sensation in radial forearm phalloplasty?', expectedAnswer: 'Antebrachial cutaneous nerves in the flap to the pudendal nerve.', explanation: 'Sensory coaptation is part of functional reconstruction.' },
     },
     {
-      id: 'pr-free-flaps', title: 'Free flaps and major pelvic defects', kind: 'decision-making', estimatedMinutes: 6,
+      id: 'pr-free-flaps', title: 'Free flaps and major pelvic defects', kind: 'clinical-application', estimatedMinutes: 6,
       content: 'Free flaps are not required for most perineal defects because local and regional options are available. They may be necessary for major composite defects, depleted local tissue, previous flap failure or extensive pelvic exenteration. Recipient vessels and the need for vein grafts must be assessed. The free jejunal flap has been used to reconstruct a vaginal tube in selected cases. Choose the flap according to the required lining, bulk, length, sensation and donor-site cost.',
       bullets: ['Free flaps are reserved for major defects or when local options are exhausted.', 'Assess recipient vessels and previous pelvic surgery.', 'Vein grafts may be required.', 'Free jejunum is an option for selected vaginal tube reconstruction.', 'Plan the required lining, bulk and function.'],
       checkpoint: { question: 'Why are free flaps relatively uncommon in routine perineal reconstruction?', expectedAnswer: 'Many defects can be reconstructed with reliable local or regional flaps.', explanation: 'Free tissue transfer is reserved for major or complex defects.' },

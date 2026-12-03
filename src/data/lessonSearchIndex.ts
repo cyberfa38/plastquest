@@ -1,3 +1,4 @@
+// CI refresh: validate the current searchable lesson registry.
 import type { PlasticSurgeryLesson } from '../LearningEngine/lessonSchema';
 import { mastopexyLesson } from '../LearningEngine/mastopexyLesson';
 import { augmentationMastopexyLesson } from '../LearningEngine/augmentationMastopexyLesson';

@@ -1077,3 +1077,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [ ] Improve matching for clinical synonyms and multi-term queries; verify ranking and result navigation on mobile.
 - [ ] Audit index coverage against the visible Study Room curriculum and report indexed versus unindexed topics honestly.
 - [ ] Re-run the full build and worker dry-run after these changes.
+
+
+## 2026-12-03 — Medical Search continuation and next Study Room topic
+- [x] Verified commit `d28c44a` Build check completed successfully (GitHub Actions run #1007).
+- [x] Removed Facial Fractures from the Medical Search topic pathways and structured lesson index; CI guard prevents its reintroduction.
+- [x] Audited structured full-text indexing: prose, bullets, tables, checkpoints, level variants, tags and source metadata are indexed with direct section IDs.
+- [x] Confirmed pilot coverage is incomplete: six interactive pilots are currently indexed as raw searchable text; other pilot components remain to be audited and added where appropriate.
+- [x] Added initial clinical synonym/abbreviation expansion in commit `8890a5e` (nasal/nose, STSG, FTSG, DIEP, TRAM, ALT, SIEA, BCC/SCC, NPWT and VCA). CI verification is pending.
+- [ ] Expand searchable text coverage to all intended interactive pilot lessons without indexing Facial Fractures or unmapped/unpublished content.
+- [ ] Extend synonym coverage and validate relevance, mobile behaviour, snippets, world filters and direct navigation.
+- [ ] Verify npm run build and npm run worker:check.
+- **Next Study Room content topic after Medical Search is verified: Nasal Reconstruction.** Verify existing topic/lesson status and source mapping before editing; follow the Essentials chapter sequence and do not use Case Arena case order.

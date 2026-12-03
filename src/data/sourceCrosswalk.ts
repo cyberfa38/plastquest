@@ -400,6 +400,35 @@ if (compartmentSyndromeNode) {
 
 }
 
+// Dupuytren disease — Janis Chapter 97 and explicit UEMS Hand Surgery competency.
+const dupuytrenNode = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Dupuytren disease');
+if (dupuytrenNode) {
+  dupuytrenNode.sourceStatus = 'reviewed';
+  dupuytrenNode.objectives = [
+    'Explain the natural history, pathological phases and recognised associations of Dupuytren disease',
+    'Identify the palmar and digital fascial structures that form pathological cords',
+    'Recognise spiral cord displacement of the digital neurovascular bundle',
+    'Perform a structured examination and document MCP, PIP and DIP contractures',
+    'Select observation, percutaneous release, collagenase treatment, fasciectomy or dermofasciectomy',
+    'Plan safe correction of PIP contractures and manage skin deficiency',
+    'Counsel about recurrence, complications, rehabilitation and realistic outcomes'
+  ];
+  dupuytrenNode.prerequisites = ['Hand anatomy and biomechanics', 'Basic hand examination', 'Hand rehabilitation'];
+  dupuytrenNode.sources = [
+    {sourceId:'essentials',title:'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)',chapter:'Chapter 97: Dupuytren’s Disease',pages:'pp. 1353–1362',verified:true,note:'Inspected definition and natural history, epidemiology and associations, Dupuytren diathesis, pathological phases, palmar and digital fascial anatomy, pathological cords, spiral cord displacement, clinical examination, indications, nonoperative and operative treatment, PIP correction limits, complications, recurrence and outcomes.'},
+    {sourceId:'external-review',title:'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)',chapter:'Chapter 97: Dupuytren’s Disease',pages:'pp. 853–856',verified:true,note:'Inspected questions on PIP contracture and neurovascular bundle tolerance, treatment selection, recurrence trade-offs, safe fasciectomy dissection, skin and wound management, and postoperative flare. PLASTQUEST questions are newly written.'},
+    {sourceId:'uems-2024',title:'UEMS European Training Requirements for PRAS, Version 2/2024',chapter:'Hand Surgery: All aspects of skin and soft tissue disorders / microsurgery / Dupuytren’s disease',pages:'pp. 84–85',verified:true,note:'Direct explicit competency: acquire competence in all aspects of care of Dupuytren’s disease. BASIC knowledge includes surgical and pathological anatomy in palm and digits and assessment of eligibility for surgery; INTERMEDIATE knowledge includes pathogenesis, indications and principles of operations, postoperative complications and their management.'}
+  ];
+  dupuytrenNode.uemsCompetencies = [
+    'UEMS objective: acquire competence in all aspects of care of Dupuytren’s disease',
+    'BASIC knowledge: surgical and pathological anatomy of Dupuytren disease in the palm and digits',
+    'BASIC knowledge: assess eligibility for surgery, including general and psychosocial health and contraindications',
+    'INTERMEDIATE knowledge: pathogenesis of Dupuytren disease',
+    'INTERMEDIATE knowledge: indications and principles of operations and postoperative complications and their management'
+  ];
+  dupuytrenNode.contentChecklist = { ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true, operativePrinciples:true, complications:true, outcomesAndFollowUp:true, recall:true, oralPresentation:true, examinerDefence:true, spacedReview:true };
+}
+
 // Upper-extremity compression neuropathies — Janis Chapter 92 and UEMS nerve-related disorders competencies.
 const compressionNeuropathiesNode = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Compression neuropathies');
 if (compressionNeuropathiesNode) {

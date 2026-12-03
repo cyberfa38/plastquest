@@ -373,6 +373,32 @@ if (handTransplantationNode) {
  handTransplantationNode.contentChecklist = { ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true, operativePrinciples:true, complications:true, outcomesAndFollowUp:true, recall:true, oralPresentation:true, examinerDefence:true, spacedReview:true };
 }
 
+// Hand rehabilitation — Janis Chapter 88 and UEMS Hand Surgery therapy competencies.
+const handRehabilitationNode = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Hand rehabilitation');
+if (handRehabilitationNode) {
+ handRehabilitationNode.sourceStatus = 'reviewed';
+ handRehabilitationNode.objectives = [
+  'Explain the goals and principles of hand rehabilitation and individualised protocols',
+  'Select static, dynamic and injury-specific orthoses including the intrinsic-plus safe position',
+  'Measure range of motion, oedema, sensation, muscle strength, grip and pinch strength',
+  'Plan rehabilitation after wrist, hand, tendon, nerve and soft-tissue injuries',
+  'Relate tendon repair strength and fixation stability to safe mobilisation',
+  'Adapt rehabilitation after nerve transfer, amputation, replantation and hand transplantation',
+  'Use functional outcome measures and plan return to work',
+ ];
+ handRehabilitationNode.prerequisites = ['Hand anatomy and biomechanics','Basic hand examination','Flexor tendon injuries','Extensor tendon injuries','Hand and finger amputations','Replantation','Hand transplantation'];
+ handRehabilitationNode.sources = [
+  {sourceId:'essentials',title:'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)',chapter:'Chapter 88: Hand Rehabilitation',pages:'pp. 1216–1229',verified:true,note:'Inspected general principles, splinting, intrinsic-plus position, finger/hand/forearm orthoses, functional assessment, goniometry, sensory testing, grip and pinch strength, return-to-work planning, wrist and fracture protocols, flexor and extensor tendon rehabilitation, nerve transfers, amputation, replantation, transplantation, arthritis and soft-tissue rehabilitation.'},
+  {sourceId:'external-review',title:'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)',chapter:'Chapter 88: Hand Rehabilitation',pages:'pp. 773–779',verified:true,note:'Inspected questions on intrinsic-plus splinting, orthosis selection, flexor and extensor tendon protocols, scaphoid and distal-radius rehabilitation, functional assessment, dynamometry, pinch strength and return to work. PLASTQUEST questions are newly written.'},
+  {sourceId:'uems-2024',title:'UEMS European Training Requirements for PRAS, Version 2/2024',chapter:'Hand Surgery — Clinical Skills and Attitudes; hand therapy interventions',pages:'pp. 84–85',verified:true,note:'Mapped intermediate knowledge of hand therapy interventions for wound and scar management, reduction of swelling and management of stiffness, alongside postoperative complications and management algorithms.'},
+ ];
+ handRehabilitationNode.uemsCompetencies = [
+  'INTERMEDIATE knowledge: hand therapy interventions for wound and scar management, reduction of swelling and management of stiffness; postoperative complications and their management',
+  'BASIC/INTERMEDIATE clinical skills: assess the hand, apply structured management algorithms and coordinate postoperative care'
+ ];
+ handRehabilitationNode.contentChecklist = { ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true, operativePrinciples:true, complications:true, outcomesAndFollowUp:true, recall:true, oralPresentation:true, examinerDefence:true, spacedReview:true };
+}
+
 // Nerve transfers — Janis Chapter 83 and UEMS advanced nerve reconstruction competencies.
 const nerveTransfersNode = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Nerve transfers');
 if (nerveTransfersNode) {

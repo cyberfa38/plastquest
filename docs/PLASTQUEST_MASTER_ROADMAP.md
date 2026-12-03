@@ -1064,4 +1064,4 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Extended Medical Search to include learner-facing prose, recall prompts/answers, clinical cases and defence prompts from the six substantive standalone React pilots: Reconstructive Principles, Basic Hand Examination, Flexor Tendon Injuries, Extensor Tendon Injuries, Peripheral Nerve Injuries and Hand Fractures.
 - Pilot content is extracted from source strings and JSX text at build time in the search-index module; copyrighted source Markdown is still excluded. Structured lessons continue to navigate to the exact matching section; pilot matches open the owning interactive lesson.
 - Extended `scripts/check-lesson-search-index.mjs` so the six pilot files and extraction path are checked during `npm run build`.
-- Validate this final search-coverage extension in GitHub Actions before calling the search work complete.
+- [x] Verified on GitHub Actions run #47065437422 (commit `20257149ba820e3e94a1d07813aa0079fa54c012`): search-index validation passed for 42 structured lesson records and the six pilot source imports; `npm run build` and `npm run worker:check` both passed.

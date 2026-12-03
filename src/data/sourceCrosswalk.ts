@@ -2112,3 +2112,34 @@ if (genitourinaryNode) {
   ];
   genitourinaryNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Pressure Sores — Janis Chapter 66 and Q&A Companion Chapter 66; UEMS general skin/soft-tissue competencies mapped.
+const pressureSoresNode = curriculumRegistry.find(n => n.domain === 'Trunk & Lower Extremity' && n.topic.toLowerCase() === 'pressure sores');
+if (pressureSoresNode) {
+  pressureSoresNode.sourceStatus = 'source-mapped';
+  pressureSoresNode.objectives = [
+    'Explain extrinsic and intrinsic pressure injury mechanisms and assess risk with the Braden scale',
+    'Stage pressure injuries and recognise unstageable wounds and deep tissue injury',
+    'Plan prevention, pressure redistribution and multidisciplinary optimisation',
+    'Assess chronic wounds and investigate osteomyelitis and possible malignant transformation',
+    'Select medical wound care, debridement and negative-pressure therapy appropriately',
+    'Apply operative principles including pseudobursa excision, ostectomy and dead-space obliteration',
+    'Select sacral, ischial and trochanteric flaps according to defect and ambulatory status',
+    'Plan postoperative off-loading, seating, rehabilitation and recurrence prevention',
+  ];
+  pressureSoresNode.prerequisites = ['Wound healing', 'Wound closure', 'Flap anatomy', 'Perineal reconstruction', 'Posterior trunk reconstruction'];
+  pressureSoresNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 66: Pressure Sores', pages: 'pp. 890–901', verified: true, note: 'Directly inspected for epidemiology, sites, extrinsic/intrinsic factors, Braden scale, NPUAP staging, prevention, patient evaluation, osteomyelitis, medical management, NPWT, operative goals and site-specific flap reconstruction.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 66: Pressure Sores', pages: 'pp. 585–587', verified: true, note: 'Directly inspected for common sites, risk factors, Braden scale, staging, pressure values, prevention, osteomyelitis diagnosis and operative reconstruction decisions.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Skin and Soft Tissue Surgery — general wound, graft and flap competencies', pages: 'pp. 127–136', verified: true, note: 'Mapped general wound assessment, skin grafting, local flap and pedicled flap competencies. UEMS 2024 does not define a separate pressure sore module.' },
+  ];
+  pressureSoresNode.uemsCompetencies = [
+    'Assess skin and soft-tissue defects and plan appropriate wound management',
+    'Demonstrate knowledge of skin grafting and local flap options',
+    'Understand raising and inset of pedicled autologous flaps',
+    'Assess donor sites and preserve reconstructive options',
+    'Work with rehabilitation, nursing and other disciplines for complex wound care',
+  ];
+  pressureSoresNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

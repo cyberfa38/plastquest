@@ -835,3 +835,16 @@ At the start of any new PLASTQUEST session:
 - Source status remains inspected and questions content-inspected; AI-assisted QA is not independent specialist approval. No XP/mastery unlock.
 - Teaching plus Knowledge Check only. No separate Oral Challenge, learner-level selector/filter, or facial fracture content.
 - GitHub Actions validation pending.
+
+
+## 2026-12-03 — Prominent Ear Study Room pilot
+- Added Essentials Chapter 33 as the next verified Head & Neck congenital ear topic after Microtia.
+- Inspected *Essentials of Plastic Surgery*, 3rd ed., Chapter 33 (pp. 415–429), *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed., Chapter 33 (pp. 296–303), and UEMS ETR Version 2/2024 Otoplasty / Ear Anomalies and Ear Reconstruction competencies (pp. 22–23, 75–76).
+- Added 13 teaching sections covering external ear anatomy and growth, deformity mechanisms, structured assessment, measurements and aesthetic goals, psychosocial assessment and consent, neonatal moulding, timing, operative principles, Mustarde, Furnas, cartilage scoring, associated deformities, postoperative care and complications.
+- Added 15 original single-best-answer Knowledge Check questions with five options, explanations, source/topic provenance and weak-point tags.
+- Registered exact Study Room label `Prominent ear`; added source crosswalk and item-by-item QA at `docs/content-reviews/PROMINENT_EAR_MCQ_REVIEW.md`.
+- Corrected the curriculum seed so both Microtia and Prominent ear exist as Head & Neck nodes; this also activates the previously appended Microtia source-crosswalk mapping.
+- Age and measurements are presented as reference ranges, not universal rules. Technique selection follows the actual anatomical deficiency; canal narrowing, skin injury, haematoma, chondritis, recurrence and overcorrection are explicit safety points.
+- Source status remains inspected and questions content-inspected; AI-assisted QA is not independent specialist approval. No XP/mastery unlock.
+- Teaching plus Knowledge Check only. No separate Oral Challenge, learner-level selector/filter, or facial fracture content.
+- GitHub Actions validation pending.

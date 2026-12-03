@@ -58,7 +58,7 @@ const topicSeed: { domain: string; part: string; topics: string[] }[] = [
  {domain:'Breast',part:'Part IV — Breast',topics:['Breast anatomy and embryology','Congenital breast deformities','Augmentation','Mastopexy','Augmentation-mastopexy','Breast reduction','Gynecomastia','Breast cancer','Autologous reconstruction','Implant reconstruction','Secondary reconstruction','Nipple-areola reconstruction','Breast assessment','Oncoplastic techniques']},
  {domain:'Trunk & Lower Extremity',part:'Part V — Trunk & Lower Extremity',topics:['Chest wall reconstruction','Abdominal wall reconstruction','Posterior trunk reconstruction','Perineal reconstruction','Genitourinary reconstruction','Pressure sores','Lower extremity reconstruction','Foot ulcers','Lymphedema']},
  {domain:'Hand Surgery',part:'Part VI — Hand, Wrist & Upper Extremity',topics:['Hand anatomy and biomechanics','Basic hand examination','Congenital hand anomalies','Carpal fractures','Carpal instability and dislocations','Distal radius fractures','Metacarpal and phalangeal fractures','Fingertip and nail-bed injuries','Flexor tendon injuries','Extensor tendon injuries','Peripheral nerve injuries','Peripheral nerve reconstruction','Brachial plexus','Hand and finger amputations','Replantation','Hand transplantation','Targeted muscle reinnervation','Hand rehabilitation','Thumb reconstruction','Soft-tissue coverage of the hand and upper extremity','Dupuytren disease','Compression neuropathies','Tendon transfers','Hand infections','Benign and malignant masses of the hand','Rheumatoid arthritis of the hand','Osteoarthritis of the hand','Upper-extremity vascular disorders']},
- {domain:'Aesthetic',part:'Part VII — Aesthetic Surgery',topics:['Facial anatomy','Aesthetic facial anatomy','Facial analysis','Skin care','Neurotoxins','Soft-tissue fillers','Rhinoplasty','Rhinoplasty principles','Blepharoplasty','Brow and forehead','Facelift and neck lift','Fat grafting','Otoplasty','Body contouring','Aesthetic complications']},
+ {domain:'Aesthetic',part:'Part VII — Aesthetic Surgery',topics:['Aesthetic facial anatomy','Facial analysis','Skin care','Neurotoxins','Soft-tissue fillers','Rhinoplasty','Rhinoplasty principles','Blepharoplasty','Brow and forehead','Facelift and neck lift','Fat grafting','Otoplasty','Body contouring','Aesthetic complications']},
  {domain:'Trauma',part:'Cross-cutting — Trauma & Emergency',topics:['Initial assessment and resuscitation','ABCDE primary survey','Soft-tissue trauma','Soft-tissue injuries','Open fractures and orthoplastic care','Mangled extremity and salvage decisions','Vascular injury','Facial soft-tissue trauma','Hand trauma','Compartment syndrome','Crush and degloving','Tendon and nerve injuries','Tetanus and rabies considerations','Burn assessment and TBSA','Fluid resuscitation','Inhalation injury','Escharotomy','Burn wound excision and grafting']},
 ];
 const emptyChecklist = {
@@ -3058,6 +3058,45 @@ if (upperExtremityVascularNode) {
     'ADVANCED: coordinate complex vascular and microsurgical care, select revascularisation or salvage strategies and manage vascular anomalies with a multidisciplinary team'
   ];
   upperExtremityVascularNode.contentChecklist = {
+    ...emptyChecklist,
+    coreKnowledge: true,
+    anatomy: true,
+    assessmentAndClassification: true,
+    principlesAndOptions: true,
+    operativePrinciples: true,
+    complications: true,
+    outcomesAndFollowUp: true,
+    recall: true
+  };
+}
+
+
+// Aesthetic facial anatomy — directly inspected clinical-source mapping; independent specialist approval remains outstanding.
+const aestheticFacialAnatomyNode = curriculumRegistry.find(n => n.domain === 'Aesthetic' && n.topic === 'Aesthetic facial anatomy');
+if (aestheticFacialAnatomyNode) {
+  aestheticFacialAnatomyNode.sourceStatus = 'source-mapped';
+  aestheticFacialAnatomyNode.objectives = [
+    'Describe the layered anatomy of the face and identify the principal neurovascular plane',
+    'Explain the continuity and regional differences of the SMAS, temporoparietal fascia and platysma',
+    'Identify superficial and deep facial fat compartments and relate them to facial ageing',
+    'Describe facial retaining ligaments, their attachments and their role in soft-tissue support',
+    'Explain facial mimetic muscle layers and motor nerve entry surfaces',
+    'Describe arterial supply and sensory innervation of the face, scalp and neck',
+    'Trace the major facial nerve branches and identify surgical danger zones',
+    'Apply anatomy to safe facelift, brow, temple and neck dissection'
+  ];
+  aestheticFacialAnatomyNode.prerequisites = ['Head and neck anatomy','Facial nerve anatomy','Basic aesthetic facial analysis'];
+  aestheticFacialAnatomyNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 101: Aesthetic Facial Anatomy', pages: 'pp. 1417–1434', verified: true, note: 'Directly inspected facial layers, SMAS continuity and temporal fascia, superficial and deep fat compartments, retaining ligaments, mimetic muscles, facial blood supply, sensory nerves, facial nerve course and surgical danger zones.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 101: Aesthetic Facial Anatomy', pages: 'pp. 888–897', verified: true, note: 'Inspected assessment questions and explanatory answers on facial layers, SMAS, fat compartments, retaining ligaments, mimetic muscle innervation, vascular supply, sensory nerve injury and motor deficits. PLASTQUEST questions are newly written.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Aesthetic Surgery — Aesthetic Surgery of Face, Orbit, Forehead, Scalp, Lips & Neck', pages: 'pp. 19–21', verified: true, note: 'Mapped the BASIC knowledge requirements for normal facial anatomy, vascularity, sensory and motor innervation, facial musculature, facial nerve, fascial planes and facial compartments, plus intermediate application to SMAS and facial fat pads.' }
+  ];
+  aestheticFacialAnatomyNode.uemsCompetencies = [
+    'BASIC: demonstrate knowledge of normal facial anatomy and variants, facial blood supply, sensory and motor innervation, facial musculature, facial nerve course, fascial planes and facial fat compartments',
+    'INTERMEDIATE: apply SMAS anatomy, facial fat-pad anatomy and ageing patterns to assessment and planning of facial rejuvenation',
+    'ADVANCED: integrate facial anatomy into safe surgical planning, risk-benefit analysis, counselling and avoidance of neurovascular injury'
+  ];
+  aestheticFacialAnatomyNode.contentChecklist = {
     ...emptyChecklist,
     coreKnowledge: true,
     anatomy: true,

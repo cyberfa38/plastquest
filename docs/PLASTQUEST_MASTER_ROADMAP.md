@@ -1089,3 +1089,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [ ] Extend synonym coverage and validate relevance, mobile behaviour, snippets, world filters and direct navigation.
 - [ ] Verify npm run build and npm run worker:check.
 - **Next Study Room content topic after Medical Search is verified: Nasal Reconstruction.** Verify existing topic/lesson status and source mapping before editing; follow the Essentials chapter sequence and do not use Case Arena case order.
+
+
+## 2026-12-03 — Medical Search coverage expansion and Nasal Reconstruction lesson
+- [x] Expanded raw-text indexing from the initial six standalone pilots to every component registered in pilotLessonCatalog.tsx (39 interactive pilots total). The build-time index extracts learner-facing strings and JSX text; structured lessons retain exact section navigation and pilot matches open the owning lesson.
+- [x] Strengthened scripts/check-lesson-search-index.mjs to compare the full pilot catalog against raw imports and searchable topic entries, validate required structured lesson fields, and protect the search normalization/synonym layer.
+- [x] Corrected search normalization to handle real whitespace and punctuation consistently; multi-word clinical aliases are matched as phrases rather than split into unrelated single-word alternatives.
+- [x] Added clinical synonym expansion for common abbreviations and equivalent terms, including STSG, FTSG, DIEP, TRAM, ALT, SIEA, BCC, SCC, NPWT and VCA, plus nasal/nose.
+- [x] Verified the all-pilot search-index coverage gate and full build on GitHub Actions run #47067472938 (commit fdd7861). The later search UI and lesson integration commits have their own CI checks in progress; verify the latest default-branch run before declaring the combined change complete.
+- [x] Added src/LearningEngine/nasalReconstructionLesson.ts: 15 substantive teaching sections and 20 original five-option SBA Knowledge Check questions. No separate Oral Challenge section was added.
+- [x] Routed Nasal Reconstruction to LessonRenderer, added it to the structured Medical Search index and connected its source crosswalk node.
+- [x] Directly inspected Janis, Essentials of Plastic Surgery, 3rd ed., Chapter 41, pp. 549–565; Q&A Companion, Chapter 41, pp. 375–381 and related case questions; UEMS PRAS ETR Version 2/2024, Head and Neck Surgery — Reconstruction of specific sites, pp. 106–107.
+- [ ] Complete the latest GitHub Actions build and worker dry-run for the combined Nasal Reconstruction integration. Lesson status remains inspected; independent specialist approval is still required before it can award XP/mastery.

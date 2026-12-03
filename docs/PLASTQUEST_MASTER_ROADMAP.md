@@ -1908,5 +1908,5 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Added `src/LearningEngine/handRehabilitationLesson.ts` with 20 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
 - [x] Integrated the standard LessonRenderer route, direct Study Room availability, Medical Search and Source Crosswalk.
 - [x] Kept injury-specific operative and rehabilitation details linked to the dedicated fracture, tendon, nerve, amputation, replantation and transplant lessons rather than duplicating their full content.
-- [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
+- [x] Verified current-HEAD GitHub Actions #1460: `npm install`, `npm run build` and `npm run worker:check` all passed.
 - **Next Study Room topic:** Thumb Reconstruction (Janis Chapter 89) — audit existing lesson, pilot, route, Medical Search, Source Crosswalk and Case Arena assets before implementation.

@@ -1578,10 +1578,11 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Directly inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 63, pp. 863–871.
 - [x] Directly inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 63, pp. 566–571.
 - [x] Mapped UEMS PRAS ETR Version 2/2024 general reconstructive technique competencies for perforator/angiosome anatomy, defect assessment, donor-site evaluation, local/regional/free flap planning and multidisciplinary care (pp. 134–135, 143). UEMS does not define a separate posterior trunk module.
-- [x] Added `src/LearningEngine/posteriorTrunkReconstructionLesson.ts` with 18 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Added `src/LearningEngine/posteriorTrunkReconstructionLesson.ts` with 16 structured teaching sections and 20 original five-option SBA Knowledge Check questions; verified the actual section count against the lesson file.
 - [x] Kept this lesson distinct from Chest Wall Reconstruction: posterior spinal wounds, hardware preservation, paraspinous/trapezius/latissimus flaps, sacral defects, CSF leak and spinal complications.
 - [x] Integrated into Study Room routing, Medical Search discovery, searchable lesson indexing and Source Crosswalk.
 - [ ] Verify GitHub Actions build, `npm run build` and `npm run worker:check` for the lesson and each integration commit.
+- [x] Corrected visible Breast curriculum aliases so Autologous reconstruction, Implant reconstruction and Secondary reconstruction open their matching full lessons rather than falling through to the generic study framework.
 - **Next Study Room topic:** Perineal Reconstruction — inspect existing lesson status and source mapping before creating or changing anything.
 
 - [ ] Re-run current-HEAD Posterior Trunk Reconstruction checks after aligning section kinds with the shared lesson schema.

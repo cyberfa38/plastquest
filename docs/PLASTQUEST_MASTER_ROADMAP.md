@@ -1210,3 +1210,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Restored **Facial fractures** and **Mandibular fractures** in the Head & Neck curriculum list.
 - [x] Restored the existing direct-lesson availability mapping for Facial fractures; Mandibular fractures remains visible and is labelled according to its actual implementation status.
 - [x] Confirmed that curriculum coverage follows Essentials and UEMS source scope; user study preferences must not remove source-book topics.
+
+
+## 2026-12-03 — Mandibular Fractures Study Room lesson and sequence audit
+- [x] Directly inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 36: Mandibular Fractures, pp. 472–485.
+- [x] Directly inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 36, pp. 325–331.
+- [x] Directly inspected UEMS PRAS ETR Version 2/2024, Craniomaxillofacial Trauma, pp. 70–71.
+- [x] Added `src/LearningEngine/mandibularFracturesLesson.ts` with 14 structured teaching sections and 15 original five-option SBA Knowledge Check questions.
+- [x] Integrated Mandibular Fractures into Study Room routing, the Head & Neck topic list, Medical Search and the UEMS/source crosswalk.
+- [x] Added Nasal Trauma to the visible Head & Neck topic list; its existing Study Room route and searchable lesson are retained.
+- [x] Kept source review status at `inspected`; independent specialist approval remains outstanding.
+- [ ] Verify npm install, npm run build, npm run worker:check and deployment.
+- **Current progression point:** Breast Anatomy and Embryology. Resume after the sequence/status audit confirms the completed lessons display correctly.

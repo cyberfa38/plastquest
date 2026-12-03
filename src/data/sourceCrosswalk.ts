@@ -1423,6 +1423,36 @@ if (breastAugmentationNode) {
   breastAugmentationNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
 
+// Mastopexy — Janis Chapter 52, Q&A Companion Chapter 52 and UEMS 2024 Breast Surgery pages 30–31 directly inspected.
+const mastopexyNode = curriculumRegistry.find(n => n.domain === 'Breast' && n.topic.toLowerCase() === 'mastopexy');
+if (mastopexyNode) {
+  mastopexyNode.sourceStatus = 'source-mapped';
+  mastopexyNode.objectives = [
+    'Explain breast ptosis aetiology and distinguish pseudoptosis from true NAC descent using Regnault classification',
+    'Perform structured breast history, examination, measurements and photographic assessment',
+    'Set realistic goals for NAC position, breast shape, volume, symmetry and scars',
+    'Compare periareolar, vertical and inverted-T mastopexy patterns and select them for the deformity',
+    'Describe pedicle choice, parenchymal pillar closure, internal shaping and autoaugmentation principles',
+    'Recognise wound problems, T-junction breakdown, asymmetry, high-riding nipple and recurrent ptosis',
+    'Plan mastopexy in massive weight loss, after explantation and with selected augmentation scenarios',
+  ];
+  mastopexyNode.prerequisites = ['Breast anatomy and embryology', 'Congenital breast deformities', 'Breast augmentation', 'Breast assessment'];
+  mastopexyNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 52: Mastopexy', pages: 'pp. 710–727', verified: true, note: 'Directly inspected for ptosis aetiology and Regnault classification, preoperative evaluation, measurements, skin patterns, periareolar/vertical/Wise techniques, parenchymal support, massive-weight-loss planning, complications and outcomes.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 52: Mastopexy', pages: 'pp. 476–480', verified: true, note: 'Directly inspected for SBA themes covering ptosis classification, pseudoptosis, skin-pattern selection, measurements, post-weight-loss planning and complications.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Breast Surgery — Basic Sciences and Breast Assessment; Surgery of the Breast', pages: 'pp. 30–31', verified: true, note: 'Mapped breast aesthetic analysis, measurement, psychological suitability, surgical planning, consent and knowledge of different breast reduction and mastopexy patterns. UEMS does not prescribe one universal mastopexy technique or pedicle.' },
+  ];
+  mastopexyNode.uemsCompetencies = [
+    'Demonstrate knowledge of breast aesthetic analysis, measurements and asymmetry',
+    'Take a focused breast history and examine the breast and axilla; arrange investigations when indicated',
+    'Understand different designs and patterns of breast reduction and mastopexy and their applications',
+    'Demonstrate advanced judgement, diagnostic synthesis and surgical planning for aesthetic breast interventions',
+    'Explain and obtain consent, assess psychological suitability and manage postoperative dissatisfaction',
+    'UEMS does not prescribe one universal mastopexy skin pattern, pedicle or autoaugmentation technique',
+  ];
+  mastopexyNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}
+
 // Congenital Breast Deformities — Janis Chapter 50, Q&A Companion Chapter 50 and UEMS 2024 Breast Surgery basic-sciences competencies directly inspected.
 const congenitalBreastNode = curriculumRegistry.find(n => n.domain === 'Breast' && n.topic.toLowerCase() === 'congenital breast deformities');
 if (congenitalBreastNode) {

@@ -1742,7 +1742,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Added `src/LearningEngine/distalRadiusFracturesLesson.ts` with 22 teaching sections and 20 original five-option SBA questions.
 - [x] Added the missing curriculum registry node without duplicating the existing Study Room navigation entry.
 - [x] Integrated Study Room routing, direct-lesson availability, Medical Search and Source Crosswalk.
-- [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
+- [x] Verified lesson and integration commit in GitHub Actions #1474: `npm install`, `npm run build` and `npm run worker:check` all passed.
 - **Next Study Room topic:** Fractures and dislocations — inspect existing pilot and topic aliases before changing or creating content.
 
 

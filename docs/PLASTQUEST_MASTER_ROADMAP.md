@@ -731,3 +731,16 @@ At the start of any new PLASTQUEST session:
 - Source status remains inspected and questions content-inspected; AI-assisted QA is not independent specialist approval. No XP/mastery unlock.
 - Teaching plus Knowledge Check only. No separate oral challenge, learner-level selector/filter, or facial fracture content.
 - GitHub Actions validation pending.
+
+
+## 2026-12-03 — Surgical Treatment of Migraine Headaches Study Room pilot
+- Added the next Part III — Head & Neck topic, following the verified Essentials Chapter 25 sequence.
+- Inspected *Essentials of Plastic Surgery*, 3rd ed., Chapter 25 (pp. 315–328), *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed., Chapter 25 (pp. 233–239), UEMS ETR Version 2/2024 peripheral nerve knowledge (p. 92), and *Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom*, Chapter 53 (pp. 518–519) as a supporting cross-check.
+- Added 11 teaching sections on migraine diagnosis, medical treatment, peripheral trigger hypothesis, frontal/temporal/occipital/intranasal anatomy, selection, work-up, operative principles, outcomes and evidence limitations.
+- Added 15 original Knowledge Check questions with five options, explanations, provenance and weak-point tags.
+- Registered the exact topic label `Surgical treatment of migraine headaches` in the Head & Neck curriculum seed and Study Room pilot catalog; added the source/UEMS crosswalk.
+- Added question-by-question QA at `docs/content-reviews/MIGRAINE_SURGERY_MCQ_REVIEW.md`.
+- Safety framing: migraine surgery is a selected adjunct, not routine first-line care. Neurologist-led diagnosis, multidisciplinary assessment, variable outcomes, evidence limitations and sensory nerve complications are explicit. No guaranteed success rate is taught.
+- Source status remains inspected and questions content-inspected; AI-assisted QA is not independent specialist approval. No XP/mastery unlock.
+- Teaching plus Knowledge Check only. No separate oral challenge, learner-level selector/filter, or facial fracture content.
+- GitHub Actions validation pending.

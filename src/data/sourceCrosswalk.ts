@@ -868,3 +868,33 @@ if (cleftLipNode) {
   ];
   cleftLipNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Cleft palate — Essentials Chapter 30 / UEMS 2024 primary repair and secondary speech surgery.
+const cleftPalateNode = curriculumRegistry.find(n => n.domain === 'Head & Neck' && n.topic === 'Cleft palate');
+if (cleftPalateNode) {
+  cleftPalateNode.sourceStatus = 'source-mapped';
+  cleftPalateNode.objectives = [
+    'Explain primary and secondary palate development and classify cleft palate',
+    'Describe normal and cleft palatal muscle anatomy and vascular supply',
+    'Assess airway, feeding, growth, hearing and associated syndromes in an infant',
+    'Compare timing and accepted techniques for primary palatoplasty',
+    'Recognise postoperative complications and plan longitudinal surveillance',
+    'Assess velopharyngeal dysfunction and outline secondary speech surgery options',
+  ];
+  cleftPalateNode.prerequisites = ['Head and neck embryology', 'Cleft lip', 'Craniofacial anatomy'];
+  cleftPalateNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 30: Cleft Palate', pages: 'pp. 376–388', verified: true, note: 'Chapter inspected for embryology, normal and abnormal palatal anatomy, classification, initial assessment, feeding, airway, timing, primary repair techniques, postoperative care, complications and secondary speech management.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 30: Cleft Palate', pages: 'pp. 271–274', verified: true, note: 'Questions and explanations inspected for embryology, muscle anatomy, submucous cleft, feeding, Pierre Robin sequence, palatoplasty techniques, postoperative care and complications. PLASTQUEST items are original.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', section: 'Primary Repair of Cleft Palate; Secondary Speech Surgery', pages: 'pp. 55–57', verified: true, note: 'Directly inspected for knowledge, pre/postoperative care, marking and technical repair, speech assessment, nasendoscopy, audiogram/tympanometry and secondary speech surgery competencies.' },
+  ];
+  cleftPalateNode.uemsCompetencies = [
+    'Demonstrate knowledge of palate anatomy, embryology, genetics and sequencing of procedures',
+    'Manage the preoperative and postoperative cleft palate patient including nasopharyngeal airway care',
+    'Mark and perform palatal repair with safe muscle dissection and vascular pedicle awareness',
+    'Elicit speech disorders and consult speech therapists',
+    'Interpret nasendoscopy, audiogram and tympanometry and formulate a treatment plan',
+    'Describe and manage secondary speech surgery including pharyngoplasty',
+  ];
+  cleftPalateNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

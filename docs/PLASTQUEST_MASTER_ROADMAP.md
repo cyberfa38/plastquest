@@ -1514,3 +1514,5 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [ ] Audit previously created lessons and pilot modules for visible source labels and remove them without deleting internal provenance metadata.
 
 - [ ] Re-run current-HEAD Secondary Breast Reconstruction checks after aligning section kinds with the shared lesson schema.
+
+- [ ] Re-run current-HEAD Nipple-Areolar Reconstruction checks after aligning section kinds with the shared lesson schema.

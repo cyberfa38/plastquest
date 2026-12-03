@@ -1482,7 +1482,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Added `src/LearningEngine/nippleAreolarReconstructionLesson.ts` with 16 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
 - [x] Kept this lesson focused on NAC completion and inverted nipple correction; breast mound reconstruction and secondary mound revisions remain in separate chapters.
 - [x] Integrated into Study Room routing, Medical Search discovery, searchable lesson indexing and Source Crosswalk.
-- [ ] Verify GitHub Actions build, `npm run build` and `npm run worker:check` for the lesson and each integration commit.
+- [x] Verified the corrected lesson and all five integrations; each final validation passed `npm install`, `npm run build` and `npm run worker:check` (lesson run 47099797605; Study Room 47099666173; search index 47099673902; Medical Search 47099682422; Source Crosswalk 47099693253; roadmap integration 47099703088; roadmap record 47099786008).
 - **Next Study Room topic:** Breast Reconstruction — comprehensive assessment and decision-making. Inspect existing lesson status and source mapping before creating or changing anything.
 
 - [x] Directly inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 58, pp. 794–804.

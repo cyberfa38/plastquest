@@ -43,6 +43,7 @@ const topics:Topic[]=[
   {world:"Trunk & Lower Extremity",title:"Pressure sores",description:"Pressure injury assessment and reconstruction."},
   {world:"Trunk & Lower Extremity",title:"Lower extremity reconstruction",description:"Defect assessment and reconstruction."},
   {world:"Trunk & Lower Extremity",title:"Abdominal wall reconstruction",description:"Abdominal wall defects and reconstruction."},
+  {world:"Trunk & Lower Extremity",title:"Chest wall reconstruction",description:"Respiratory mechanics, skeletal stability, sternotomy wound classifications, debridement, prosthetic materials, regional flaps, dead space and bronchopleural fistula."},
   {world:"Hand & Upper Extremity",title:"Basic hand examination",description:"Structured hand assessment."},
   {world:"Hand & Upper Extremity",title:"Tendon injuries",description:"Flexor and extensor tendon injury topics."},
   {world:"Hand & Upper Extremity",title:"Nerve injuries",description:"Peripheral nerve injury assessment and reconstruction."},

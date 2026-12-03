@@ -1935,3 +1935,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Linked the directly relevant `hand-degloving` Case Arena case; did not attach unrelated hand cases.
 - [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
 - **Next Study Room topic:** Compartment Syndrome (Janis Chapter 91) — check whether it belongs in the existing trauma/hand curriculum before creating a new lesson, and audit existing routes and Case Arena cases first.
+
+
+## 2026-12-03 — Compartment Syndrome (Janis Chapter 91 / UEMS-aligned)
+- [x] Audited the Trauma & Emergency curriculum, Study Room routes, Medical Search, Source Crosswalk and Case Arena. The curriculum topic already existed in Trauma & Emergency, but no dedicated lesson, route or searchable lesson was present.
+- [x] Inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 91, pp. 1260–1271: definition and pathophysiology, causes, upper- and lower-extremity compartment anatomy, serial examination, pressure measurement, investigations, ATLS priorities, fasciotomy principles and approaches, rhabdomyolysis, wound closure, delayed presentation, outcomes and Volkmann contracture.
+- [x] Inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 91, pp. 796–802: pressure thresholds, leg and forearm compartments, clinical assessment, fasciotomy indications, delayed presentation and operative approaches. All PLASTQUEST questions are newly written.
+- [x] Mapped UEMS PRAS ETR Version 2/2024, Hand Surgery, pp. 84–85, indirectly to acute surgical assessment, targeted hand examination, ancillary investigations, diagnostic synthesis and surgical planning. UEMS does not list compartment syndrome as a separate competency.
+- [x] Added `src/LearningEngine/compartmentSyndromeLesson.ts` with 20 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Integrated the standard LessonRenderer route, direct Study Room availability, Medical Search and Source Crosswalk under the existing Trauma & Emergency curriculum topic.
+- [x] Kept the lesson distinct from crush/degloving, open fractures, vascular injury and hand coverage; no unrelated Case Arena case was attached.
+- [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
+- **Next Study Room topic:** Upper Extremity Compression Syndromes (Janis Chapter 92) — audit the existing Compression neuropathies topic, lessons, routes, Medical Search, Source Crosswalk and Case Arena before deciding whether this is a distinct lesson or a consolidation.

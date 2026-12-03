@@ -866,6 +866,33 @@ if (lipReconstructionNode) {
   lipReconstructionNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
 
+// Mandibular reconstruction — Essentials Chapter 45 / Q&A Companion Chapter 45.
+const mandibularReconstructionNode = curriculumRegistry.find(n => n.domain === 'Head & Neck' && n.topic === 'Mandibular reconstruction');
+if (mandibularReconstructionNode) {
+  mandibularReconstructionNode.sourceStatus = 'source-mapped';
+  mandibularReconstructionNode.objectives = [
+    'Assess mandibular defects by location, length, continuity, soft-tissue loss and expected adjuvant treatment',
+    'Compare defect collapse, reconstruction plates, nonvascularised grafts and vascularised bone flaps',
+    'Select fibula, iliac crest or scapular osseous free flaps according to bone and soft-tissue requirements',
+    'Plan recipient vessels, composite reconstruction and dental rehabilitation',
+    'Recognise flap, donor-site, bony union, hardware and functional complications',
+    'Apply virtual planning and CAD/CAM to complex mandibular reconstruction',
+  ];
+  mandibularReconstructionNode.prerequisites = ['Head and neck anatomy', 'Basic oral surgery and occlusion', 'Microsurgery principles', 'Free flap monitoring', 'Head and neck oncology'];
+  mandibularReconstructionNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 45: Mandibular Reconstruction', pages: 'pp. 605–614', verified: true, note: 'Chapter directly inspected for defect assessment, collapse, plates, soft-tissue flaps, nonvascularised grafts, vascularised bone, fibula, DCIA, scapular and radial forearm flaps, CAD/CAM and key points.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 45: Mandibular Reconstruction', pages: 'pp. 408–415', verified: true, note: 'Question explanations inspected for principles, defect collapse, reconstruction plates, soft-tissue flaps, donor-flap comparison, fibula, DCIA, scapula and CAD/CAM. PLASTQUEST questions are newly authored.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', section: 'Head and Neck Surgery; Craniomaxillofacial and Orthognathic Surgery; Microsurgery', pages: 'pp. 68–74, 96–109, 121–124', verified: true, note: 'Mapped to head and neck assessment, diagnostic imaging, mandibular anatomy, reconstruction and microsurgical competencies; specific mandibular flap algorithms are grounded in Janis Chapter 45.' },
+  ];
+  mandibularReconstructionNode.uemsCompetencies = [
+    'Assess head and neck disorders and select appropriate diagnostic imaging',
+    'Plan reconstruction of complex head and neck defects using local, regional and free tissue transfer',
+    'Demonstrate knowledge of vascularised bone transfer and microsurgical reconstruction',
+    'Coordinate oncologic, dental, speech and swallowing rehabilitation',
+  ];
+  mandibularReconstructionNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}
+
 // Cleft lip — Essentials Chapter 29 / UEMS 2024 Cleft Lip and Palate syllabus.
 const cleftLipNode = curriculumRegistry.find(n => n.domain === 'Head & Neck' && n.topic === 'Cleft lip');
 if (cleftLipNode) {

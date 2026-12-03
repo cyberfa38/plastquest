@@ -1982,4 +1982,9 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Populated the existing Tendon transfers Source Crosswalk node with inspected Janis, Q&A Companion and explicit UEMS mapping.
 - [x] Audited Case Arena: the existing `hand-tendon-transfer` radial nerve palsy case is already listed and routed to DetailedTraumaCase; the existing median opponensplasty and ulnar claw cases also cover the relevant functional reconstructions. No duplicate case was created.
 - [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
-- **Next Study Room topic:** Hand infections. Audit existing lesson files, Study Room route, Medical Search, Source Crosswalk and Case Arena before implementation; avoid repeating hand anatomy, tendon injury repair or tendon transfer content.
+- [x] Added `src/LearningEngine/handInfectionsLesson.ts` with 20 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Integrated the lesson into the standard Study Room route and interactive-lesson availability; registered all lesson sections in Medical Search.
+- [x] Updated the existing Hand infections Source Crosswalk node. UEMS mapping is explicitly indirect: the curriculum includes soft-tissue infection microbiology/pathology/spread, acute hand assessment, management algorithms and limb-/life-threatening infection investigations, but does not name a separate hand-infection module.
+- [x] Audited Case Arena hand-case data. No dedicated hand-infection case was found; no unrelated trauma or tendon case was attached.
+- [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
+- **Next Study Room topic:** Benign and malignant masses of the hand. Audit existing lessons, tumour cases, Study Room route, Medical Search and Source Crosswalk before implementation.

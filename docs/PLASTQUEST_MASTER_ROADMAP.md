@@ -2018,3 +2018,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Re-scanned all learner-facing fields and source-attribution phrases after the edits; remaining matches are clinical terms (e.g. source control) or internal-only provenance metadata not rendered to learners.
 - [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
 - **Next step:** run the full CI workflow against the final cleanup commit and inspect the resulting learner-facing wording before resuming the next Study Room topic.
+
+
+## 2026-12-03 — Rheumatoid Arthritis of the Hand Study Room lesson
+- Continued the existing Hand & Upper Extremity sequence at **Rheumatoid arthritis of the hand**. The curriculum topic already existed; it was converted into a structured interactive lesson rather than duplicated.
+- Directly inspected the primary teaching material for the rheumatoid hand and wrist, the corresponding original-question/explanation themes, and UEMS ETR Version 2/2024 Hand Surgery — Osteoarthritis and Inflammatory Arthritis competencies (pp. 88–89).
+- Added `src/LearningEngine/rheumatoidArthritisHandLesson.ts` with 16 substantive teaching sections and 20 original five-option single-best-answer Knowledge Check questions.
+- Covered synovial pathophysiology and pannus, clinical assessment and investigations, wrist/DRUJ disease, MCP ulnar drift and volar subluxation, boutonnière and swan-neck deformities, rheumatoid thumb, tendon attrition (Mannerfelt and Vaughn-Jackson), trigger digit, carpal tunnel syndrome, systemic/preoperative risks, medical optimisation, surgical indications, tendon/nerve procedures, digital balancing, arthrodesis/arthroplasty and wrist salvage.
+- Added verified UEMS BASIC, INTERMEDIATE and ADVANCED knowledge/clinical competency mapping. Medication interruption is presented as an individualised multidisciplinary decision rather than a universal biologic-DMARD withholding interval.
+- Integrated the lesson into Study Room routing, interactive-lesson availability, the Hand Surgery curriculum crosswalk and structured Medical Search indexing. Existing Hand Infections and Hand Masses lessons were not duplicated or altered.
+- Learner-facing content contains no book, author, chapter, page, syllabus or source-attribution narration. Source provenance remains in internal lesson metadata and the Source Crosswalk only; Medical Search must not display source names, source IDs, provenance labels or review-status strings.
+- Lesson source status remains **inspected**; all 20 questions remain **content-inspected**. Independent specialist clinical approval is outstanding. No XP/mastery eligibility is implied.
+- Lesson structure remains teaching content plus Knowledge Check only. No separate Oral Challenge, learner-level selector/filter, or new Case Arena content was added.
+- GitHub Actions validation is pending for the lesson and integration commits. Do not mark the lesson build-verified until the latest current-HEAD run passes `npm install`, `npm run build` and `npm run worker:check`.
+- **Next Hand & Upper Extremity topic:** Osteoarthritis of the hand. Inspect its existing topic, source mapping and lesson status before creating or changing anything.

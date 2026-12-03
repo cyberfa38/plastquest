@@ -1474,3 +1474,11 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Integrated into Study Room routing, Medical Search discovery, searchable lesson indexing and Source Crosswalk.
 - [ ] Verify GitHub Actions build, `npm run build` and `npm run worker:check` for the lesson and each integration commit.
 - **Next Study Room topic:** Nipple-Areolar Reconstruction — inspect existing lesson status and source mapping before creating or changing anything.
+
+## Learner-facing source-label policy
+- [ ] Remove source bibliography/status panels from all learner-facing lessons, question banks, cases and study-framework screens, including book titles, editions, chapter/page mapping, UEMS mapping, “mapping verified/pending”, “source-verified”, “source readiness” and internal review-state labels.
+- [ ] Keep detailed source provenance, mapping evidence, reviewer status, version history and licensing records in internal metadata/editorial documentation for QA and audit.
+- [ ] Ensure all learner-facing lesson prose, MCQs, answer options and explanations are original PLASTQUEST content; do not reproduce copyrighted textbook or Q&A wording, figures, tables or question-bank items without explicit rights.
+- [ ] Treat hiding source labels as a presentation decision only; it does not reduce copyright, licensing, attribution or App Store review obligations.
+- [ ] Internal quality gates may continue to control publication, XP and mastery, but do not expose internal editorial status labels to learners.
+- [ ] Audit previously created lessons and pilot modules for visible source labels and remove them without deleting internal provenance metadata.

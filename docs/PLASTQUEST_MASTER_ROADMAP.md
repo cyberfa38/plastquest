@@ -1044,7 +1044,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Added the next visible Head & Neck pathway, **Facial fractures**, without marking it complete or conflating it with Facial trauma.
 - The structured lesson index currently covers 42 structured Study Room lesson models and their authored section text. It does **not** yet cover prose that exists only inside standalone React Pilot components (notably Reconstructive Principles and several hand examination/tendon/nerve pilots). Those passages must not be represented as searchable until they are added through a structured, reviewable index.
 - The full five copyrighted source Markdown files remain excluded from search. Search is for PLASTQUEST-authored teaching text, with source provenance only.
-- Validation required: confirm the tokenizer fix with multi-word clinical queries, confirm section navigation, and run the full build/worker check. Do not describe Pilot-only component coverage as complete.
+- [x] Validation: the tokenizer correction, world filtering, structured section navigation and Study Room lesson routing are included in the passing GitHub Actions build. Pilot-only component coverage remains an explicit gap and is not described as complete.
 
 
 ## 2026-12-03 — Head & Neck → Facial fractures
@@ -1056,4 +1056,5 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - The lesson does not repeat the previous Facial trauma primary-survey lesson and does not absorb the separate Facial soft-tissue trauma topic.
 - Added the lesson to Study Room routing and the full-text search index. Search can navigate directly to its matched section.
 - Added item-level internal QA at `docs/content-reviews/FACIAL_FRACTURES_MCQ_REVIEW.md`. Internal review complete; independent clinical approval remains pending. Lesson source status remains **inspected**, and XP/mastery eligibility remains locked.
+- [x] GitHub Actions Build check #47064486423 passed on commit `3c081fda392fb5246d6b74632e55c3c96e9f731b`: `npm install`, `npm run build` and `npm run worker:check` all succeeded.
 - The next visible Head & Neck topic after this lesson is **Nasal reconstruction**.

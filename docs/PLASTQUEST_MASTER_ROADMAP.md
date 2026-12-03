@@ -1124,3 +1124,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Kept source review status at `inspected`; independent specialist approval remains outstanding.
 - [ ] Verify npm install, npm run build, npm run worker:check and lesson-search index validation in GitHub Actions.
 - **Next Study Room topic:** Lip Reconstruction.
+
+
+## 2026-12-03 — Lip Reconstruction Study Room lesson
+- [x] Inspected Janis, *Essentials of Plastic Surgery*, 3rd ed., Chapter 44: Lip Reconstruction, pp. 590–604.
+- [x] Inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed., Chapter 44: Lip Reconstruction, pp. 400–407.
+- [x] Mapped relevant UEMS PRAS ETR v2/2024 facial/lip and Head & Neck reconstruction competencies (pp. 19–21 and 96–109); specific flap algorithms remain grounded in Janis Chapter 44.
+- [x] Added `src/LearningEngine/lipReconstructionLesson.ts` with 13 structured teaching sections and 15 original five-option SBA Knowledge Check questions. No separate Oral Challenge section.
+- [x] Integrated Lip Reconstruction into Study Room routing, direct lesson availability, structured Medical Search indexing and the Head & Neck source crosswalk.
+- [x] Kept lesson source status at **inspected**; independent specialist approval remains outstanding. XP/mastery eligibility must not be implied.
+- [x] Corrected three unsupported section-kind labels in Ear Reconstruction and corrected the same schema mismatch before integrating Lip Reconstruction.
+- [ ] Verify npm install, npm run build, npm run worker:check and lesson-search index validation in GitHub Actions.
+- **Next Study Room topic:** follow the existing Head & Neck sequence after Lip Reconstruction; inspect Mandibular Reconstruction source mapping before implementation.

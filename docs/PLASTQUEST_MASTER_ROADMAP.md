@@ -1533,7 +1533,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Added `src/LearningEngine/breastAssessmentLesson.ts` with 16 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
 - [x] Kept the scope distinct from Breast Cancer: general breast history, examination, measurements, aesthetic analysis, asymmetry, red flags, investigation selection, documentation and diagnostic synthesis; detailed oncologic treatment remains in the Breast Cancer lesson.
 - [x] Integrated into Study Room routing, Medical Search discovery, searchable lesson indexing and Source Crosswalk.
-- [ ] Verify GitHub Actions build, `npm run build` and `npm run worker:check` for the lesson and each integration commit.
+- [x] Verified the corrected lesson and all four current-HEAD integrations; every run passed `npm install`, `npm run build` and `npm run worker:check` (runs 47098538979, 47098558951, 47098569526, 47098577758, 47098588442).
 - **Next Study Room topic:** Oncoplastic Breast Surgery — inspect existing lesson status and source mapping; build a focused advanced technique lesson without repeating the Breast Cancer overview.
 
-- [ ] Re-run current-HEAD Breast Assessment checks after aligning section kinds with the shared lesson schema.
+
+
+## 2026-12-03 — Oncoplastic Breast Surgery (Chapter 56 focused expansion)
+- [x] Directly inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 56, pp. 768–770.
+- [x] Directly inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 56, pp. 513–516.
+- [x] Inspected UEMS PRAS ETR Version 2/2024, Breast Surgery — Breast Cancer, Technical Skills and Procedures, pp. 31–33.
+- [x] Added `src/LearningEngine/oncoplasticBreastSurgeryLesson.ts` with 16 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Kept this lesson focused on advanced operative reconstruction after tumour excision: volume displacement/replacement, therapeutic mammoplasty, perforator flaps, margins, clips and symmetry. Cancer diagnosis and systemic treatment remain in Breast Cancer.
+- [x] Integrated into Study Room routing, Medical Search discovery, searchable lesson indexing and Source Crosswalk.
+- [ ] Verify GitHub Actions build, `npm run build` and `npm run worker:check` for the lesson and each integration commit.
+- **Next Study Room topic:** Review the remaining breast curriculum for overlap. The separate “Breast cancer and MDT” entry is already covered by Breast Cancer; do not create a duplicate lesson.

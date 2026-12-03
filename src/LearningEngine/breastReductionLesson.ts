@@ -30,6 +30,7 @@ export const breastReductionLesson: PlasticSurgeryLesson = {
     'UEMS 2024 describes the required knowledge, clinical judgement and technical competencies; it does not mandate one universal pedicle or resection algorithm.',
   ],
   sourceReviewStatus: 'inspected',
+  version: '1.0.0',
   sources: [
     { sourceId: 'essentials-2022-ch54', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 54: Breast Reduction', pageRange: 'pp. 735–752', mappingVerified: true, contentInspected: true },
     { sourceId: 'essentials-qa-2023-ch54', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 54: Breast Reduction', pageRange: 'pp. 493–500', mappingVerified: true, contentInspected: true },
@@ -109,7 +110,7 @@ export const breastReductionLesson: PlasticSurgeryLesson = {
       checkpoint: { question: 'Why is liposuction alone unsuitable for many patients with severe ptosis and skin excess?', expectedAnswer: 'It reduces fat but does not reliably remove redundant skin or reposition the NAC.', explanation: 'The operation must correct the actual skin and parenchymal deformity.' },
     },
     {
-      id: 'br-free-nipple-graft', title: 'Free nipple graft: indications and trade-offs', kind: 'decision-making', estimatedMinutes: 6,
+      id: 'br-free-nipple-graft', title: 'Free nipple graft: indications and trade-offs', kind: 'clinical-application', estimatedMinutes: 6,
       content: 'A free nipple graft completely detaches the NAC and repositions it as a full-thickness skin graft. It may be considered when the planned transposition or resection would make pedicled NAC survival unsafe. It reduces reliance on a long pedicle but sacrifices the normal ductal connection and usually causes loss of normal nipple sensation and breastfeeding ability. The decision should be individualised and discussed before surgery, with intraoperative reassessment if perfusion becomes doubtful.',
       bullets: ['Consider when a safe pedicled transfer is not achievable.', 'Explain loss of lactation potential and usually reduced or absent sensation.', 'Pigment, projection and graft take may be altered.', 'Do not use a numerical resection weight alone as an automatic indication.', 'Document the discussion and obtain informed consent for possible conversion.'],
       checkpoint: { question: 'What major functions are sacrificed by a free nipple graft?', expectedAnswer: 'Normal ductal continuity and usually meaningful nipple sensation and breastfeeding potential.', explanation: 'The NAC is transferred as a graft rather than remaining attached to its neurovascular pedicle.' },
@@ -139,7 +140,7 @@ export const breastReductionLesson: PlasticSurgeryLesson = {
       checkpoint: { question: 'Does breast reduction remove the need for future breast cancer screening?', expectedAnswer: 'No. Screening should continue according to age and individual risk.', explanation: 'Reduction changes breast anatomy but does not eliminate future breast cancer risk.' },
     },
     {
-      id: 'br-secondary-reduction', title: 'Recurrent hypertrophy and secondary reduction', kind: 'decision-making', estimatedMinutes: 6,
+      id: 'br-secondary-reduction', title: 'Recurrent hypertrophy and secondary reduction', kind: 'clinical-application', estimatedMinutes: 6,
       content: 'Recurrent or residual hypertrophy may follow inadequate primary resection, weight change, pregnancy, hormonal changes or ageing. Begin with history, examination, imaging when indicated and review of the original operative report. Exclude malignancy if symptoms or examination are suspicious. Identify the original pedicle because preserving it may be safest when its design is known. The revision plan should address the actual deformity and may include resection, liposuction, skin adjustment or a different reconstructive strategy.',
       bullets: ['Review the original operative note and pedicle design.', 'Exclude a new breast pathology when clinically indicated.', 'Assess recurrent volume, ptosis, asymmetry and fold position.', 'Plan carefully around altered vascular anatomy and scars.', 'Discuss increased uncertainty and revision risk.'],
       checkpoint: { question: 'What is the most important document to obtain before secondary reduction?', expectedAnswer: 'The original operative report, especially the pedicle design and resection pattern.', explanation: 'Knowledge of the original pedicle helps protect the NAC blood supply during revision.' },

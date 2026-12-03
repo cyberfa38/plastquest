@@ -1138,3 +1138,31 @@ if (facialFracturesNode) {
   ];
   facialFracturesNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Nasal reconstruction — Janis Chapter 41 and UEMS 2024 specific-site competencies directly inspected.
+const nasalReconstructionNode = curriculumRegistry.find(n => n.domain === 'Head & Neck' && n.topic === 'Nasal reconstruction');
+if (nasalReconstructionNode) {
+  nasalReconstructionNode.sourceStatus = 'source-mapped';
+  nasalReconstructionNode.objectives = [
+    'Assess nasal defects by subunit, size, depth and missing tissue layers',
+    'Plan restoration of lining, structural support and external cover',
+    'Select local, regional or free tissue options according to defect and patient factors',
+    'Reconstruct dorsal, alar, tip, soft-triangle and columellar defects while protecting airway function',
+    'Recognise complications, donor-site morbidity and the need for staged refinement',
+  ];
+  nasalReconstructionNode.prerequisites = ['Nasal and facial anatomy', 'Local and regional flap principles', 'Skin and cartilage grafting'];
+  nasalReconstructionNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 41: Nasal Reconstruction', pages: 'pp. 549–565', verified: true, note: 'Directly inspected for nasal anatomy, defect analysis, aesthetic subunits, lining, framework support, local and regional flaps, forehead flap, alar and soft-triangle reconstruction, total nasal reconstruction and rhinophyma. Lesson content is an original synthesis.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 41: Nasal Reconstruction', pages: 'pp. 375–381 and related case questions', verified: true, note: 'Directly inspected for nasal blood supply, sensory innervation, subunit debate, lining flaps, structural grafts, forehead flap staging and clinical defect scenarios. PLASTQUEST questions are original.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Head and Neck Surgery — Reconstruction of specific head and neck sites', pages: 'pp. 106–107', verified: true, note: 'Directly inspected for specific-site defect assessment, local/regional/free flap selection, vascular anatomy, patient and adjuvant-treatment factors, investigations, complications, flap monitoring and multidisciplinary planning.' },
+  ];
+  nasalReconstructionNode.uemsCompetencies = [
+    'Assess specific head and neck defects and plan reconstruction of the nose',
+    'Understand the anatomy and vascular supply of tissues used for specific-site reconstruction',
+    'Select appropriate local, regional and free flaps and explain their advantages and disadvantages',
+    'Plan relevant investigations, informed consent and multidisciplinary treatment',
+    'Recognise complications, monitor flaps and plan salvage or revision',
+  ];
+  nasalReconstructionNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

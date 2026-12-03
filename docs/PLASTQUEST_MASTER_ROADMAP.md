@@ -1463,7 +1463,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Kept this lesson focused on NAC completion and inverted nipple correction; breast mound reconstruction and secondary mound revisions remain in separate chapters.
 - [x] Integrated into Study Room routing, Medical Search discovery, searchable lesson indexing and Source Crosswalk.
 - [x] Verified the corrected lesson and all four current-HEAD integrations; every run passed `npm install`, `npm run build` and `npm run worker:check` (runs 47097617959, 47097634336, 47097643903, 47097652755, 47097663255).
-- **Next Study Room topic:** Breast Reconstruction — comprehensive assessment and decision-making. Inspect existing lesson status and source mapping before creating or changing anything.
+- **Next Study Room topic:** Breast Assessment — inspect the UEMS clinical assessment competencies and existing breast lessons first; keep it focused on general clinical assessment and avoid repeating breast cancer treatment algorithms.
 
 - [x] Directly inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 58, pp. 794–804.
 - [x] Directly inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 58, pp. 527–533.
@@ -1515,3 +1515,12 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 
 - [ ] Re-run current-HEAD Secondary Breast Reconstruction checks after aligning section kinds with the shared lesson schema.
 
+
+
+## 2026-12-03 — Breast curriculum availability audit
+- [x] Confirmed Breast Anatomy and Embryology already has a complete lesson, 20 SBA questions, Study Room route, search index and Source Crosswalk mapping.
+- [x] Confirmed Congenital Breast Deformities already has a complete lesson, 20 SBA questions, Study Room route, search index and Source Crosswalk mapping.
+- [x] Found that both existing lessons were omitted from the `directLessonTopics` availability set, causing a misleading `In development` label despite the content being present.
+- [x] Added `breast anatomy and embryology` and `congenital breast deformities` to the direct lesson availability set. No duplicate lessons were created.
+- [ ] Verify the availability-list correction with GitHub Actions.
+- **Next topic:** Breast Assessment — distinct focus on general clinical history, examination, measurement, investigation, interpretation, documentation and diagnostic synthesis; breast cancer treatment and oncologic algorithms remain in the Breast Cancer lesson.

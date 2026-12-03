@@ -44,6 +44,20 @@ if (!source.includes("lesson.sourceReviewStatus !== 'unmapped'")) {
 if (!source.includes("lesson.id + ':' + section.id")) {
   errors.push('Search records must retain stable lesson/section identifiers for direct navigation.');
 }
+const pilotFiles = [
+  'ReconstructivePrinciplesPilot.tsx',
+  'HandExaminationPilot.tsx',
+  'FlexorTendonPilot.tsx',
+  'ExtensorTendonPilot.tsx',
+  'PeripheralNervePilot.tsx',
+  'HandFracturesPilot.tsx',
+];
+for (const file of pilotFiles) {
+  if (!source.includes(file + '?raw')) errors.push('Standalone pilot content is missing from search index: ' + file);
+}
+if (!source.includes("kind:'interactive-pilot'") || !source.includes('extractPilotText')) {
+  errors.push('Standalone pilot content extraction is not registered in the search index.');
+}
 if (errors.length) {
   console.error('Lesson search index validation failed:');
   for (const error of errors) console.error(' - ' + error);

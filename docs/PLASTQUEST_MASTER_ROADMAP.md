@@ -784,3 +784,16 @@ At the start of any new PLASTQUEST session:
 - Source status remains inspected and questions content-inspected; AI-assisted QA is not independent specialist approval. No XP or mastery unlock.
 - Teaching plus Knowledge Check only. No separate oral challenge, learner-level selector/filter, or facial fracture content.
 - GitHub Actions validation pending.
+
+
+## 2026-12-03 — Cleft Lip Study Room pilot
+- Added Essentials Chapter 29 as the next Head & Neck topic after Distraction Osteogenesis.
+- Inspected *Essentials of Plastic Surgery*, 3rd ed., Chapter 29 (pp. 363–375), *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed., Chapter 29 (pp. 262–267), and UEMS ETR Version 2/2024, Cleft Lip / Palate — Primary and Secondary Management of Cleft Lip and Nose (pp. 52–54).
+- Added 12 teaching sections covering classification, normal and pathological lip/nasal anatomy, embryology and associated anomalies, feeding, assessment, presurgical orthopedics, timing, unilateral and bilateral repair, primary nasal correction, postoperative complications and secondary cleft management.
+- Added 15 original single-best-answer Knowledge Check questions with five options, valid answer indexes, explanations, source/topic provenance and weak-point tags.
+- Registered the exact curriculum label `Cleft lip` in the Study Room pilot catalog and mapped Essentials, Q&A Companion and UEMS competencies in the source crosswalk.
+- Added item-by-item QA at `docs/content-reviews/CLEFT_LIP_MCQ_REVIEW.md`.
+- Timing and presurgical orthopedics are presented as individualised options; NAM, Latham and lip adhesion are not described as mandatory. Primary nasal correction is protocol-dependent and does not guarantee a definitive adult nasal result.
+- Source status remains inspected and questions content-inspected; AI-assisted QA is not independent specialist approval. No XP/mastery unlock.
+- Teaching plus Knowledge Check only. No separate oral challenge, learner-level selector/filter, or facial fracture content.
+- GitHub Actions validation pending.

@@ -1,3 +1,4 @@
+// CI refresh: validate Posterior Trunk Reconstruction routing after schema correction.
 // CI refresh: validate Abdominal Wall Reconstruction current-HEAD routing.
 // CI refresh: validate Chest Wall Reconstruction routing after schema correction.
 // CI refresh: validate Breast Assessment routing after schema correction.

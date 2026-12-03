@@ -2127,3 +2127,18 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Source status is **inspected** and all 20 questions are **content-inspected**. Independent specialist clinical approval remains outstanding; do not imply approval or XP/mastery eligibility.
 - GitHub Actions validation is required on the latest integration commit. Do not mark build-verified until `npm install`, `npm run build` and `npm run worker:check` pass.
 - **Next Aesthetic Surgery topic, following the user's displayed order:** Soft-tissue fillers.
+
+
+## 2026-12-04 — Soft-tissue fillers Study Room lesson
+- Continued in the exact Aesthetic Surgery order shown by the user: Aesthetic facial anatomy → Facial analysis → Skin care → Neurotoxins → **Soft-tissue fillers** → Chemical peels. No topic was inserted or reordered.
+- Audited the repository before authoring: no dedicated Soft-tissue fillers lesson file or Study Room renderer route existed. The existing Aesthetic curriculum node was retained; no duplicate curriculum row or Case Arena case was added.
+- Inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 105, pp. 1468–1475, including indications, restoration versus augmentation, contraindications, ideal filler properties, HA rheology, calcium hydroxylapatite, PLLA, PMMA, autologous fat, product indications, injection depth and patterns, facial targets, post-injection care and complications.
+- Inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 105, pp. 922–930, including patient selection, HIV lipoatrophy, HA and PLLA properties, PMMA, Tyndall effect, injection plane and technique, visual-loss risk, aftercare, vascular complication management and lip filler selection. All PLASTQUEST questions are newly written.
+- Mapped UEMS ETR Version 2/2024, Aesthetic Surgery syllabus p. 19, to INTERMEDIATE knowledge of injectable fillers, their uses, contraindications and interactions, and their role with paralytic agents in the overall patient management plan.
+- Added `src/LearningEngine/softTissueFillersLesson.ts` with 20 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- Integrated the lesson into Study Room routing, direct interactive lesson availability and Medical Search. The user's curriculum order is unchanged.
+- Added internal Source Crosswalk mapping for the existing Soft-tissue fillers curriculum node. No duplicate row or Case Arena case was created.
+- Learner-facing lesson content and questions contain no book, chapter, author or curriculum-source narration. Internal provenance remains in Source Crosswalk only.
+- Source status is **inspected** and all 20 questions are **content-inspected**. Independent specialist clinical approval remains outstanding; do not imply approval or XP/mastery eligibility.
+- GitHub Actions validation is required on the latest integration commit. Do not mark build-verified until `npm install`, `npm run build` and `npm run worker:check` pass.
+- **Next Aesthetic Surgery topic, following the user's displayed order:** Chemical peels.

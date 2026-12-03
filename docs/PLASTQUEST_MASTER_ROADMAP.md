@@ -1625,7 +1625,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Directly inspected Janis, Essentials of Plastic Surgery, 3rd ed. (2022), Chapter 67, pp. 902–921.
 - [x] Directly inspected Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023), Chapter 67, pp. 593–600.
 - [x] Directly inspected UEMS PRAS ETR Version 2/2024, Lower Limb module, pp. 110–117.
-- [x] Added src/LearningEngine/lowerExtremityReconstructionLesson.ts with 20 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Added src/LearningEngine/lowerExtremityReconstructionLesson.ts with 21 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
 - [x] Covered ATLS assessment, Gustilo-Anderson and Byrd classifications, orthoplastic debridement/stabilisation, early coverage, tibial blood supply, compartment syndrome, regional/free flaps, chronic ulcers, osteomyelitis, vascular injury, amputation and rehabilitation.
 - [x] Integrated into Study Room routing, Medical Search indexing and Source Crosswalk.
 - [x] Verified current-HEAD GitHub Actions: npm install, npm run build and npm run worker:check all passed (run 47103220668).

@@ -1783,3 +1783,36 @@ if (autologousBreastReconstructionNode) {
   ];
   autologousBreastReconstructionNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Implant-Based Breast Reconstruction — Janis Chapter 58, Q&A Companion Chapter 58 and UEMS 2024 implant-based reconstruction competencies directly inspected.
+const implantBasedBreastReconstructionNode = curriculumRegistry.find(n => n.domain === 'Breast' && n.topic.toLowerCase() === 'implant reconstruction');
+if (implantBasedBreastReconstructionNode) {
+  implantBasedBreastReconstructionNode.sourceStatus = 'source-mapped';
+  implantBasedBreastReconstructionNode.objectives = [
+    'Select suitable patients and optimise smoking, systemic disease and other modifiable risks',
+    'Assess mastectomy skin-flap thickness and perfusion before device placement',
+    'Compare direct-to-implant and two-stage expander-to-implant reconstruction',
+    'Compare subpectoral, dual-plane and prepectoral pockets and their specific risks',
+    'Understand implant dimensions, ADM/dermal support materials and tissue interface',
+    'Recognise and manage infection, seroma, exposure, extrusion, malposition and capsular contracture',
+    'Recognise late seroma or mass presentations requiring assessment for BIA-ALCL or BIA-SCC',
+    'Plan long-term surveillance, revision and informed consent',
+  ];
+  implantBasedBreastReconstructionNode.prerequisites = ['Breast cancer', 'Autologous breast reconstruction', 'Breast anatomy and embryology'];
+  implantBasedBreastReconstructionNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 58: Implant-Based Breast Reconstruction', pages: 'pp. 794–804', verified: true, note: 'Directly inspected for implant versus autologous comparison, ADM, device selection, mastectomy flap viability, two-stage and direct-to-implant procedures, pocket planes, infection/exposure, radiotherapy and long-term outcomes.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 58: Implant-Based Breast Reconstruction', pages: 'pp. 527–533', verified: true, note: 'Directly inspected for ADM, prepectoral reconstruction, two-stage expansion, mastectomy flap viability, patient selection, radiotherapy and early complications.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Breast Reconstruction — Implant Based Techniques', pages: 'pp. 37–38', verified: true, note: 'Mapped indications and contraindications, implant/expander anatomy, alloplastic and dermal materials, infection, extrusion, capsular contracture, radiotherapy, BIA-ALCL, BIA-SCC, consent, subpectoral pocket and staged/prepectoral reconstruction.' },
+  ];
+  implantBasedBreastReconstructionNode.uemsCompetencies = [
+    'Understand indications, contraindications, device anatomy and tissue interface',
+    'Understand alloplastic materials, dermal xenografts and device options',
+    'Understand implant infection, extrusion, capsular contracture and radiotherapy effects',
+    'Recognise BIA-ALCL and BIA-SCC and understand the need for diagnostic assessment',
+    'Assess patient suitability and optimise smoking and systemic disease',
+    'Obtain informed consent and set realistic expectations',
+    'Understand subpectoral pocket creation, expander exchange and advanced prepectoral techniques',
+  ];
+  implantBasedBreastReconstructionNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

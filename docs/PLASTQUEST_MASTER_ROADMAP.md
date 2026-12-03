@@ -994,3 +994,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Added entries are navigation/framework entries only. Do not label them interactive or lesson-complete until the lesson content, MCQ review and independent clinical review are complete.
 - Chapter coverage is a mapping aid, not a claim that every chapter has a complete lesson. Face transplantation, hand transplantation, gender affirmation and other specialist chapters should be taught at appropriate depth with explicit scope and multidisciplinary context.
 - Next unfinished topic remains **Head & Neck → Facial trauma**, after the user’s previously established visible sequence. The added entries do not authorize skipping the agreed next lesson.
+
+
+## 2026-12-03 — Study Room Facial trauma and Curriculum-to-Study Room routing
+
+- Implemented the exact visible topic **Head & Neck → Facial trauma**. Scope is the structured initial assessment and prioritisation of facial trauma: ATLS, airway, haemorrhage, neurological protection, focused history, external/intraoral/ocular/cranial nerve examination, imaging, time-critical ocular/skull-base signs and multidisciplinary sequencing.
+- Deliberately separated the scope from the next **Facial fractures** topic (fracture-pattern-specific assessment and management) and the existing **Facial soft-tissue trauma** topic (wound classification and repair). Do not mark either neighbouring topic complete because this lesson exists.
+- Primary source directly inspected: Janis, *Essentials of Plastic Surgery*, 3rd ed., Chapter 35, pp. 444–449. Q&A Companion Chapter 35, pp. 315–324 inspected for examinable angles. Source crosswalk records verified chapter mapping; UEMS mapping is still pending direct verification.
+- Added `src/LearningEngine/facialTraumaLesson.ts`: 13 substantive teaching sections and 15 original five-option SBA Knowledge Check questions. Lesson source status is **inspected**, not clinically approved. Questions are content-inspected only.
+- Added item-by-item QA at `docs/content-reviews/FACIAL_TRAUMA_MCQ_REVIEW.md`. All 15 items passed internal source-consistency, answer-key, distractor, accuracy and ambiguity review. Independent specialist approval remains pending.
+- Routed the lesson directly in Study Room and corrected Curriculum's **Start learning** action to use a single navigation helper that sets the topic, resets the stage and exits the Curriculum detail state before opening Study Room.
+- No Oral Challenge section was added. XP/mastery eligibility remains locked until independent clinical approval. The broader XP system audit/rebalancing is intentionally deferred until the Study Room content sequence is complete, as requested.
+- Next visible Head & Neck topic after Facial trauma remains **Facial fractures**. Do not skip or duplicate the existing facial soft-tissue trauma lesson.

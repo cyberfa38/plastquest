@@ -971,3 +971,26 @@ At the start of any new PLASTQUEST session:
 - The next unfinished visible Head & Neck item in the user's current sequence is **Facial trauma**. It is not the same curriculum label as the existing **Facial soft-tissue trauma** pilot; do not treat that existing pilot as completion of Facial trauma.
 - No new Study Room lesson was created in this correction. Next task when the user resumes: start the exact visible **Facial trauma** topic, after inspecting its intended scope and confirming existing content; do not repeat completed Foundations, Skin & Soft Tissue, or preceding Head & Neck lessons.
 - Product boundary remains unchanged: Case Arena cases stay in Case Arena; Study Room follows the user's visible topic order.
+
+
+## Essentials 3rd-edition Study Room coverage audit — 2026-12-03
+
+The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown table of contents was inspected directly (127 chapters, Parts I–VII). The visible Study Room navigation remains the learner-facing sequence; additions below fill chapter-level coverage gaps without moving Case Arena content into Study Room.
+
+### Added to Study Room navigation (framework topics; lessons not yet authored)
+
+- **Foundations:** Vascularized composite allografts and transplant immunology (Chapter 7).
+- **Head & Neck:** Surgical treatment of migraine headaches (25); velopharyngeal dysfunction (31); microtia (32); prominent ear (33); mandibular fractures (36); basic oral surgery (37); principles of head and neck cancer staging and management (38); scalp and calvarial reconstruction (39); blepharoptosis (additional aesthetic/functional eyelid topic, Chapter 111 is in Part VII); cheek reconstruction (42); face transplantation (48).
+- **Trunk & Lower Extremity:** Foot ulcers (68).
+- **Hand & Upper Extremity:** Distal radius fractures (75); fingertip and nail-bed injuries (78–79); nerve transfers (83); hand and finger amputations (84); hand transplantation (86); targeted muscle reinnervation (87); hand rehabilitation (88); thumb reconstruction (89); soft-tissue coverage of the hand and upper extremity (90); brachial plexus (93); benign and malignant masses of the hand (96); rheumatoid arthritis (98); osteoarthritis (99).
+- **Aesthetic Surgery:** Chemical peels (106); hair transplantation (108); blepharoptosis (111); perioral rejuvenation (114); genioplasty (117); liposuction (118); brachioplasty (119); abdominoplasty (120); medial thigh lift (121); body contouring after massive weight loss (122); buttock augmentation (123); male aesthetic plastic surgery (124); female aesthetic genital plastic surgery (125); gender affirmation surgery (126); noninvasive body contouring (127).
+
+### Coverage notes
+
+- Existing broader topics continue to cover their related chapter groups (e.g. breast topics 49–60, core skin topics 16–23, and several hand injury/reconstruction topics). The audit does not create duplicate entries where an existing topic is an appropriate chapter-level umbrella.
+- Facial skeletal trauma and mandibular fracture content are separated in the navigation so the latter is not lost inside a generic facial-fracture label.
+- Existing pilot implementations for migraine surgery, velopharyngeal dysfunction, microtia, prominent ear and basic oral surgery were not recreated; they are now surfaced in the visible Study Room navigation.
+- Existing **Facial soft-tissue trauma** remains in the Trauma & Emergency pathway. It is not treated as completion of the separate visible **Facial trauma** topic.
+- Added entries are navigation/framework entries only. Do not label them interactive or lesson-complete until the lesson content, MCQ review and independent clinical review are complete.
+- Chapter coverage is a mapping aid, not a claim that every chapter has a complete lesson. Face transplantation, hand transplantation, gender affirmation and other specialist chapters should be taught at appropriate depth with explicit scope and multidisciplinary context.
+- Next unfinished topic remains **Head & Neck → Facial trauma**, after the user’s previously established visible sequence. The added entries do not authorize skipping the agreed next lesson.

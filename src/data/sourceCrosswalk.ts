@@ -1079,3 +1079,33 @@ if (basicOralSurgeryNode) {
   ];
   basicOralSurgeryNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Facial trauma — Essentials Chapter 35, initial assessment and prioritisation.
+// Detailed fracture patterns remain in the following "Facial fractures" topic;
+// facial soft-tissue wound repair is taught separately.
+const facialTraumaNode = curriculumRegistry.find(n => n.domain === 'Head & Neck' && n.topic === 'Facial trauma');
+if (facialTraumaNode) {
+  facialTraumaNode.sourceStatus = 'source-mapped';
+  facialTraumaNode.objectives = [
+    'Prioritise life-threatening injuries using ATLS principles',
+    'Recognise airway, haemorrhage, cervical spine and neurological threats',
+    'Take a mechanism-focused history and identify symptoms that localise injury',
+    'Perform systematic external, intraoral, ocular and cranial nerve examination',
+    'Select appropriate imaging and coordinate multidisciplinary care',
+    'Prevent secondary injury and individualise timing of definitive treatment',
+  ];
+  facialTraumaNode.prerequisites = ['ATLS and primary survey', 'Head and neck anatomy', 'Cranial nerve examination'];
+  facialTraumaNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 35: Facial Skeletal Trauma', pages: 'pp. 444–449', verified: true, note: 'Directly inspected for clinical significance, polytrauma priorities, history, airway and haemorrhage threats, neurological risk, systematic examination, cranial nerves and CT imaging.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 35: Facial Skeletal Trauma', pages: 'pp. 315–324', verified: true, note: 'Question themes inspected for CSF leak confirmation, injury pattern recognition, temporal bone warning signs and ocular complications. PLASTQUEST questions are original.' },
+  ];
+  facialTraumaNode.uemsCompetencies = [
+    'Assess and manage the injured patient using structured trauma principles',
+    'Recognise life-threatening maxillofacial injury and associated systemic trauma',
+    'Perform and document a systematic craniofacial examination',
+    'Select and interpret appropriate imaging in the context of clinical findings',
+    'Coordinate multidisciplinary care and prevent secondary injury',
+  ];
+  facialTraumaNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, complications: true, outcomesAndFollowUp: true, case: true, recall: true };
+}

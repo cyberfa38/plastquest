@@ -57,7 +57,7 @@ const topicSeed: { domain: string; part: string; topics: string[] }[] = [
  {domain:'Head & Neck',part:'Part III — Head & Neck',topics:['Head and neck embryology','Surgical treatment of migraine headaches','Craniosynostosis','Craniofacial clefts','Distraction osteogenesis','Cleft lip','Cleft palate','Pierre Robin sequence','Microtia','Prominent ear','Facial trauma','Facial soft-tissue trauma','Facial fractures','Mandibular fractures','Basic oral surgery','Nasal reconstruction','Eyelid reconstruction','Ear reconstruction','Lip reconstruction','Mandibular reconstruction','Pharyngeal and oesophageal reconstruction','Facial reanimation','Nasal trauma','Principles of head and neck cancer: staging and management','Scalp and calvarial reconstruction','Cheek reconstruction','Face transplantation']},
  {domain:'Breast',part:'Part IV — Breast',topics:['Breast anatomy and embryology','Congenital breast deformities','Augmentation','Mastopexy','Augmentation-mastopexy','Breast reduction','Gynecomastia','Breast cancer','Autologous reconstruction','Implant reconstruction','Secondary reconstruction','Nipple-areola reconstruction','Breast assessment','Oncoplastic techniques']},
  {domain:'Trunk & Lower Extremity',part:'Part V — Trunk & Lower Extremity',topics:['Chest wall reconstruction','Abdominal wall reconstruction','Posterior trunk reconstruction','Perineal reconstruction','Genitourinary reconstruction','Pressure sores','Lower extremity reconstruction','Foot ulcers','Lymphedema']},
- {domain:'Hand Surgery',part:'Part VI — Hand, Wrist & Upper Extremity',topics:['Hand anatomy and biomechanics','Basic hand examination','Congenital hand anomalies','Carpal fractures','Carpal instability and dislocations','Distal radius fractures','Metacarpal and phalangeal fractures','Fingertip and nail-bed injuries','Flexor tendon injuries','Extensor tendon injuries','Tendon injuries','Peripheral nerve injuries','Peripheral nerve reconstruction','Metacarpal and phalangeal fractures','Replantation','Replantation and revascularisation','Dupuytren disease','Compression neuropathies','Tendon transfers','Hand infections','Upper-extremity vascular disorders']},
+ {domain:'Hand Surgery',part:'Part VI — Hand, Wrist & Upper Extremity',topics:['Hand anatomy and biomechanics','Basic hand examination','Congenital hand anomalies','Carpal fractures','Carpal instability and dislocations','Distal radius fractures','Metacarpal and phalangeal fractures','Fingertip and nail-bed injuries','Flexor tendon injuries','Extensor tendon injuries','Peripheral nerve injuries','Peripheral nerve reconstruction','Metacarpal and phalangeal fractures','Replantation','Replantation and revascularisation','Dupuytren disease','Compression neuropathies','Tendon transfers','Hand infections','Upper-extremity vascular disorders']},
  {domain:'Aesthetic',part:'Part VII — Aesthetic Surgery',topics:['Facial anatomy','Aesthetic facial anatomy','Facial analysis','Skin care','Neurotoxins','Soft-tissue fillers','Rhinoplasty','Rhinoplasty principles','Blepharoplasty','Brow and forehead','Facelift and neck lift','Fat grafting','Otoplasty','Body contouring','Aesthetic complications']},
  {domain:'Trauma',part:'Cross-cutting — Trauma & Emergency',topics:['Initial assessment and resuscitation','ABCDE primary survey','Soft-tissue trauma','Soft-tissue injuries','Open fractures and orthoplastic care','Mangled extremity and salvage decisions','Vascular injury','Facial soft-tissue trauma','Hand trauma','Compartment syndrome','Crush and degloving','Tendon and nerve injuries','Tetanus and rabies considerations','Burn assessment and TBSA','Fluid resuscitation','Inhalation injury','Escharotomy','Burn wound excision and grafting']},
 ];
@@ -2448,4 +2448,32 @@ if (fingertipNailBedNode) {
   'ADVANCED: analyse complex fingertip injuries, exercise reconstructive judgement and plan and execute flap reconstruction',
  ];
  fingertipNailBedNode.contentChecklist = { ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true, operativePrinciples:true, complications:true, outcomesAndFollowUp:true, case:true, recall:true, oralPresentation:true, examinerDefence:true, spacedReview:true };
+}
+
+
+// Flexor tendon injuries — Janis Chapter 80, Q&A Companion Chapter 80 and UEMS tendon competencies.
+const flexorTendonNode = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Flexor tendon injuries');
+if (flexorTendonNode) {
+ flexorTendonNode.sourceStatus = 'reviewed';
+ flexorTendonNode.objectives = [
+  'Explain FDS, FDP and FPL anatomy, innervation, nutrition and the digital pulley system',
+  'Perform a structured examination, including isolated FDS/FDP testing, neurovascular assessment and recognition of partial injuries',
+  'Classify finger and thumb flexor injuries by Verdan zones and select appropriate investigations including ultrasound',
+  'Choose primary, delayed primary or secondary repair according to timing, contamination and tissue condition',
+  'Describe multistrand core and epitendinous repair principles, pulley preservation and zone-specific decisions',
+  'Select Duran–Houser, Kleinert or early active motion rehabilitation according to repair strength and compliance',
+  'Recognise rupture, adhesions, quadriga, bowstringing and stiffness; plan tenolysis or staged reconstruction',
+ ];
+ flexorTendonNode.prerequisites = ['Hand anatomy and biomechanics','Basic hand examination','Fingertip and nail-bed injuries'];
+ flexorTendonNode.sources = [
+  {sourceId:'essentials',title:'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)',chapter:'Chapter 80: Flexor Tendon Injuries',pages:'pp. 1124–1141',verified:true,note:'Inspected flexor muscle/tendon anatomy, innervation, nutrition, pulleys, Verdan zones, examination, imaging, timing, repair mechanics, partial injuries, zone-specific management, rehabilitation, complications and reconstruction.'},
+  {sourceId:'external-review',title:'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)',chapter:'Chapter 80: Flexor Tendon Injuries',pages:'pp. 705–715',verified:true,note:'Inspected anatomy, pulley preservation, nutrition, zones, partial injuries, jersey finger, delayed primary repair, postoperative care and complications. PLASTQUEST questions are newly written.'},
+  {sourceId:'uems-2024',title:'UEMS European Training Requirements for PRAS, Version 2/2024',chapter:'Hand Surgery — Tendon and Tendon-related Disorders',pages:'pp. 90–91',verified:true,note:'Mapped BASIC tendon injury/healing knowledge, clinical assessment and specialist imaging including ultrasound, and Zones III–V repair; INTERMEDIATE pulley biomechanics, multistrand repair, rehabilitation, Zones I–II repair and tenolysis; ADVANCED tendon repair evidence, complex reconstruction and therapy modification.'},
+ ];
+ flexorTendonNode.uemsCompetencies = [
+  'BASIC: explain tendon injury and healing; assess injured tendons; select specialist imaging such as ultrasound; perform or manage flexor tendon repair in Zones III–V',
+  'INTERMEDIATE: understand tendon/sheath/pulley biomechanics, multistrand repair and rehabilitation; perform or manage multistrand flexor tendon repair in Zones I–II and flexor tenolysis',
+  'ADVANCED: understand evidence informing tendon repair and rehabilitation, intrinsic muscle contribution, complex tendon reconstruction and individualised therapy modification',
+ ];
+ flexorTendonNode.contentChecklist = { ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true, operativePrinciples:true, complications:true, outcomesAndFollowUp:true, case:true, recall:true, oralPresentation:true, examinerDefence:true, spacedReview:true };
 }

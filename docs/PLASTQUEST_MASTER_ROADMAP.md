@@ -1341,3 +1341,14 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Corrected the Study Room catalogue: `Augmentation` is now labelled `Breast augmentation` to match Essentials Chapter 51 and its existing complete lesson; Breast Augmentation, Mastopexy and Augmentation-Mastopexy are all recognised as interactive lessons instead of being incorrectly labelled `In development` (App fix commit `f670bc4a52b2a737474a1f0f7fc434905fcba113`; workflow 47092718178 passed all three checks).
 - [x] Clarified non-duplicate chapter scope: Chapter 51 = implant-based volume augmentation; Chapter 52 = ptosis correction and breast reshaping without an implant as the defining objective; Chapter 53 = combined volume augmentation and ptosis correction; Chapter 54 = reduction for symptomatic/macromastic breast volume, with resection, pedicle/NAC preservation and functional outcomes as the central focus.
 - **Next Study Room topic:** Breast Reduction — Chapter 54. Keep its teaching and question bank distinct from the augmentation and mastopexy chapters.
+
+
+## 2026-12-03 — Breast Reduction (Chapter 54)
+- [x] Directly inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 54, pp. 735–752.
+- [x] Directly inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 54, pp. 493–500.
+- [x] Inspected UEMS PRAS ETR Version 2/2024, Breast Surgery, pp. 30–37. Mapped knowledge of reduction patterns and complications, focused breast history and examination, investigations, clinical judgement, Wise-pattern and vertical-pattern reduction, and asymmetric reduction competencies. UEMS does not mandate one universal pedicle.
+- [x] Added `src/LearningEngine/breastReductionLesson.ts` with 17 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Kept the chapter distinct from adjacent topics: symptomatic macromastia, functional assessment, resection planning, pedicle selection, NAC perfusion/sensation/lactation, free nipple graft decisions, reduction-specific complications and secondary reduction. Implant choice and isolated ptosis correction remain in their own chapters.
+- [x] Integrated the lesson into Study Room routing, Medical Search discovery, searchable lesson indexing and Source Crosswalk.
+- [ ] Verify GitHub Actions build, `npm run build` and `npm run worker:check` for the lesson and each integration commit.
+- **Next Study Room topic:** Gynecomastia — inspect the Chapter 55 source mapping and existing lesson status before creating or changing anything.

@@ -1958,4 +1958,5 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Registered all lesson sections in Medical Search and populated the existing Compression neuropathies Source Crosswalk node with verified source and UEMS mapping.
 - [x] Audited Case Arena: existing combined median-ulnar palsy and ulnar claw cases are traumatic palsy/reconstruction cases, not focal entrapment cases. No unrelated case was attached.
 - [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
-- **Next Study Room topic:** Brachial Plexus (Janis Chapter 93) — audit existing lesson, route, searchable entry, Source Crosswalk and Case Arena before modifying anything.
+- [x] Corrected next-topic selection: Brachial Plexus (Janis Chapter 93) already has a dedicated lesson and is positioned earlier in the Hand & Upper Extremity sequence; do not recreate it.
+- **Next Study Room topic:** Dupuytren disease — the next item after Soft-tissue coverage of the hand and upper extremity in the live curriculum. Audit existing lesson files, Study Room route, Medical Search, Source Crosswalk and Case Arena before implementation; do not create duplicate curriculum entries.

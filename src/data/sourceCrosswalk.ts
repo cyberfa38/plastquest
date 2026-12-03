@@ -56,7 +56,7 @@ const topicSeed: { domain: string; part: string; topics: string[] }[] = [
  {domain:'Skin & Soft Tissue',part:'Part II — Skin & Soft Tissue',topics:['Skin anatomy','Wound closure','Scar management','Skin grafting','Skin cancer and melanoma','Melanoma','Non-melanoma skin cancer','Burns','Vascular anomalies','Congenital melanocytic nevi','Soft-tissue sarcoma','DFSP','Benign lesions','Margins and reconstruction']},
  {domain:'Head & Neck',part:'Part III — Head & Neck',topics:['Head and neck embryology','Surgical treatment of migraine headaches','Craniosynostosis','Craniofacial clefts','Distraction osteogenesis','Cleft lip','Cleft palate','Pierre Robin sequence','Microtia','Prominent ear','Facial trauma','Facial soft-tissue trauma','Facial fractures','Mandibular fractures','Basic oral surgery','Nasal reconstruction','Eyelid reconstruction','Ear reconstruction','Lip reconstruction','Mandibular reconstruction','Pharyngeal and oesophageal reconstruction','Facial reanimation','Nasal trauma','Principles of head and neck cancer: staging and management','Scalp and calvarial reconstruction','Cheek reconstruction','Face transplantation']},
  {domain:'Breast',part:'Part IV — Breast',topics:['Breast anatomy and embryology','Congenital breast deformities','Augmentation','Mastopexy','Augmentation-mastopexy','Breast reduction','Gynecomastia','Breast cancer','Autologous reconstruction','Implant reconstruction','Secondary reconstruction','Nipple-areola reconstruction','Breast assessment','Oncoplastic techniques']},
- {domain:'Trunk & Lower Extremity',part:'Part V — Trunk & Lower Extremity',topics:['Chest wall reconstruction','Abdominal wall reconstruction','Posterior trunk reconstruction','Perineal reconstruction','Genitourinary reconstruction','Pressure sores','Lower extremity reconstruction','Lymphedema']},
+ {domain:'Trunk & Lower Extremity',part:'Part V — Trunk & Lower Extremity',topics:['Chest wall reconstruction','Abdominal wall reconstruction','Posterior trunk reconstruction','Perineal reconstruction','Genitourinary reconstruction','Pressure sores','Lower extremity reconstruction','Foot ulcers','Lymphedema']},
  {domain:'Hand Surgery',part:'Part VI — Hand, Wrist & Upper Extremity',topics:['Hand anatomy and examination','Hand anatomy and biomechanics','Basic hand examination','Congenital hand anomalies','Carpal fractures','Carpal instability and dislocations','Flexor tendon injuries','Extensor tendon injuries','Tendon injuries','Peripheral nerve injuries','Peripheral nerve reconstruction','Fractures and dislocations','Replantation','Replantation and revascularisation','Dupuytren disease','Compression neuropathies','Tendon transfers','Hand infections','Upper-extremity vascular disorders']},
  {domain:'Aesthetic',part:'Part VII — Aesthetic Surgery',topics:['Facial anatomy','Aesthetic facial anatomy','Facial analysis','Skin care','Neurotoxins','Soft-tissue fillers','Rhinoplasty','Rhinoplasty principles','Blepharoplasty','Brow and forehead','Facelift and neck lift','Fat grafting','Otoplasty','Body contouring','Aesthetic complications']},
  {domain:'Trauma',part:'Cross-cutting — Trauma & Emergency',topics:['Initial assessment and resuscitation','ABCDE primary survey','Soft-tissue trauma','Soft-tissue injuries','Open fractures and orthoplastic care','Mangled extremity and salvage decisions','Vascular injury','Facial soft-tissue trauma','Hand trauma','Compartment syndrome','Crush and degloving','Tendon and nerve injuries','Tetanus and rabies considerations','Burn assessment and TBSA','Fluid resuscitation','Inhalation injury','Escharotomy','Burn wound excision and grafting']},
@@ -2175,4 +2175,36 @@ if (lowerExtremityNode) {
     'Recognise and manage bone, soft-tissue and flap complications',
   ];
   lowerExtremityNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}
+
+
+// Foot Ulcers — Janis Chapter 68; UEMS 2024 is mapped only for relevant lower-limb competencies.
+const footUlcersNode = curriculumRegistry.find(n => n.domain === 'Trunk & Lower Extremity' && n.topic.toLowerCase() === 'foot ulcers');
+if (footUlcersNode) {
+  footUlcersNode.sourceStatus = 'source-mapped';
+  footUlcersNode.objectives = [
+    'Differentiate diabetic, neuropathic, arterial, venous, malignant and infective foot ulcers',
+    'Explain sensory, motor and autonomic neuropathy and the effects of foot deformity and repetitive trauma',
+    'Assess protective sensation, perfusion, infection and wound depth',
+    'Apply Meggitt-Wagner and University of Texas classification systems and explain their limitations',
+    'Plan multidisciplinary care and pressure off-loading, including appropriate use of total contact casting',
+    'Diagnose infection and osteomyelitis and plan debridement',
+    'Plan vascular assessment, revascularisation and aetiology-specific ulcer management',
+    'Select skin grafts, local flaps and free flaps according to the foot subunit and functional demands',
+    'Recognise malignant and atypical ulcers and prevent recurrence',
+    'Discuss limb preservation versus amputation and functional outcome',
+  ];
+  footUlcersNode.prerequisites = ['Wound healing', 'Wound closure', 'Pressure sores', 'Lower extremity reconstruction', 'Skin grafting', 'Flap anatomy'];
+  footUlcersNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 68: Foot Ulcers', pages: 'pp. 922–941', verified: true, note: 'Directly inspected for ulcer patterns and locations, diabetic neuropathy, Charcot arthropathy, vascular assessment, Meggitt-Wagner and University of Texas classification, multidisciplinary treatment, off-loading, infection, osteomyelitis, debridement, revascularisation, soft-tissue coverage, arterial/venous/malignant ulcers and recurrence prevention.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 68: Foot Ulcers', pages: 'pp. 601–608', verified: true, note: 'Directly inspected the question and answer material covering epidemiology, risk factors, classification, off-loading, Charcot foot, total contact casting, debridement, arterial versus venous ulcers and biopsy of suspicious ulcers. Questions in PLASTQUEST are newly written.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Lower Limb', pages: 'pp. 110–117', verified: true, note: 'No dedicated foot-ulcer syllabus is provided. Mapped only relevant transferable competencies: lower-limb wound and vascular assessment, multidisciplinary planning, debridement, soft-tissue reconstruction, vascular injury, amputation and rehabilitation.' },
+  ];
+  footUlcersNode.uemsCompetencies = [
+    'Assess lower-limb wounds and vascular status and recognise the need for specialist input',
+    'Plan debridement and soft-tissue reconstruction in a multidisciplinary setting',
+    'Select appropriate local and free-flap coverage for the defect and functional requirements',
+    'Understand amputation decision-making, level selection and rehabilitation',
+  ];
+  footUlcersNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }

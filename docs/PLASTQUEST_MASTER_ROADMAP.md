@@ -1290,7 +1290,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Directly inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 50, pp. 678–685.
 - [x] Directly inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 50, pp. 456–462.
 - [x] Directly inspected UEMS PRAS ETR Version 2/2024, Breast Surgery — Basic Sciences and Breast Assessment, p. 30. Mapped developmental abnormalities, accessory tissue, Poland syndrome, chest-wall/limb abnormalities and general assessment competencies without inventing a UEMS-specific operative algorithm.
-- [x] Added `src/LearningEngine/congenitalBreastDeformitiesLesson.ts` with 18 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Added `src/LearningEngine/congenitalBreastDeformitiesLesson.ts` with 19 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
 - [x] Covered counselling, assessment, Poland syndrome, Kajava classification, polythelia, polymastia, athelia/amastia/amazia, Trier classification, hypomastia, tuberous breast/Meara grading, nipple inversion and synmastia.
 - [x] Integrated the lesson into Study Room routing, Medical Search topic discovery and searchable lesson indexing.
 - [x] Added source mapping, objectives, prerequisites and UEMS competency boundaries to the curriculum crosswalk.
@@ -1597,4 +1597,14 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Kept this lesson focused on perineal defects, pelvic dead space, APR, Fournier’s gangrene, VRAM/gracilis/ALT/Singapore/posterior thigh flaps, vaginal defect classification and functional reconstruction. Detailed phalloplasty remains a separate advanced subject.
 - [x] Integrated into Study Room routing, Medical Search discovery, searchable lesson indexing and Source Crosswalk.
 - [ ] Verify GitHub Actions build, `npm run build` and `npm run worker:check` for the lesson and each integration commit.
-- **Next Study Room topic:** Pressure Injury Reconstruction — inspect existing lesson status and source mapping before creating or changing anything.
+
+
+## 2026-12-03 — Genitourinary Reconstruction (Janis Chapter 65 / UEMS genital reconstruction)
+- [x] Directly inspected Janis, Essentials of Plastic Surgery, 3rd ed. (2022), Chapter 65, pp. 880–889.
+- [x] Directly inspected Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023), Chapter 65, pp. 578–584.
+- [x] Inspected UEMS PRAS ETR Version 2/2024, Epispadias, Anomalies of Female Genitalia, Ambiguous Genitalia and Acquired Perineal Defects, p. 80.
+- [x] Added src/LearningEngine/genitourinaryReconstructionLesson.ts with 18 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Covered embryology, genital anatomy, vascular/nerve supply, vaginal agenesis and reconstruction, acquired vaginal/vulvar defects, hypospadias, epispadias, Peyronie disease, penile reconstruction/replantation, scrotal reconstruction and Fournier gangrene.
+- [x] Integrated into Study Room routing, Medical Search discovery, searchable lesson indexing and Source Crosswalk.
+- [ ] Verify current-HEAD GitHub Actions: npm install, npm run build and npm run worker:check.
+- **Next Study Room topic:** Pressure sores — inspect existing lesson status and source mapping before creating or changing anything.

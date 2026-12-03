@@ -841,6 +841,31 @@ if (distractionOsteogenesisNode) {
 }
 
 
+// Lip reconstruction — Essentials Chapter 44 / Q&A Companion Chapter 44.
+const lipReconstructionNode = curriculumRegistry.find(n => n.domain === 'Head & Neck' && n.topic === 'Lip reconstruction');
+if (lipReconstructionNode) {
+  lipReconstructionNode.sourceStatus = 'source-mapped';
+  lipReconstructionNode.objectives = [
+    'Assess lip defects by site, width, depth, commissure involvement and functional impact',
+    'Restore oral competence, sphincter continuity, sensation and aesthetic landmarks',
+    'Select primary closure, vermilion flaps, Abbe, Estlander, Karapandzic and cheek advancement techniques',
+    'Plan subtotal and total lip reconstruction, including free tissue transfer and sphincter support',
+    'Recognise microstomia, oral incompetence and other complications',
+  ];
+  lipReconstructionNode.prerequisites = ['Facial anatomy', 'Local flap principles', 'Wound closure', 'Head and neck cancer principles'];
+  lipReconstructionNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 44: Lip Reconstruction', pages: 'pp. 590–604', verified: true, note: 'Inspected for lip anatomy, defect assessment, vermilion reconstruction, primary closure, Abbe, Estlander, Karapandzic, Bernard–Burow–Webster and large/total defects.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 44: Lip Reconstruction', pages: 'pp. 400–407', verified: true, note: 'Inspected for clinical decision-making, flap indications, staging, complications and case-based reconstruction choices.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', section: 'Aesthetic Surgery of Face, Orbit, Forehead, Scalp, Lips & Neck; Head and Neck Surgery', pages: 'pp. 19–21, 96–109', verified: true, note: 'Mapped to facial/lip assessment, reconstructive planning and head-and-neck soft-tissue reconstruction competencies; the specific lip flap algorithms are sourced to Janis Chapter 44.' },
+  ];
+  lipReconstructionNode.uemsCompetencies = [
+    'Assess facial and perioral defects and formulate a patient-specific reconstructive plan',
+    'Restore function and form using appropriate local, regional or free tissue transfer',
+    'Manage complications and coordinate multidisciplinary care',
+  ];
+  lipReconstructionNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}
+
 // Cleft lip — Essentials Chapter 29 / UEMS 2024 Cleft Lip and Palate syllabus.
 const cleftLipNode = curriculumRegistry.find(n => n.domain === 'Head & Neck' && n.topic === 'Cleft lip');
 if (cleftLipNode) {

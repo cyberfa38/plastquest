@@ -1691,7 +1691,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Directly inspected Janis, Essentials of Plastic Surgery, 3rd ed. (2022), Chapter 73, pp. 1014–1024.
 - [x] Directly inspected Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023), Chapter 73, pp. 651–655, including all ten question stems and answer explanations. PLASTQUEST SBA questions are newly written.
 - [x] Inspected UEMS European Training Requirements for PRAS, Version 2/2024, Hand Surgery syllabus, pp. 86–87. Mapped BASIC assessment and common fracture management, INTERMEDIATE carpal and standard scaphoid fracture management, and ADVANCED complex scaphoid fracture, carpal nonunion, fixation and vascularised bone graft competencies.
-- [x] Created `src/LearningEngine/carpalBoneFracturesLesson.ts` as a separate source-grounded lesson with 20 teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Created `src/LearningEngine/carpalBoneFracturesLesson.ts` as a separate source-grounded lesson with 22 teaching sections and 20 original five-option SBA Knowledge Check questions.
 - [x] Covered scaphoid anatomy and retrograde vascularity, mechanisms, clinical assessment, five-view imaging, CT/MRI/bone scan roles, acute treatment, proximal pole/displaced fractures, nonunion, humpback deformity, DISI/SNAC, bone grafting, triquetrum, hamate, pisiform, trapezium, capitate, lunate and trapezoid.
 - [x] Integrated the lesson into Study Room routing, direct-lesson availability, Medical Search and Source Crosswalk.
 - [x] Kept the existing metacarpal/phalangeal fracture pilot unchanged and separate.

@@ -33,7 +33,7 @@
 | cmn-q19 | Prophylactic excision decision | Retain. Reinforces individualised shared decision-making rather than a universal rule. |
 | cmn-q20 | Melanoma treatment pathway | Retain. Once melanoma is diagnosed, contemporary staging and MDT pathways apply. |
 
-## Structural and quality checks
+## UEMS coverage audit\n- CMN classification and projected adult size.\n- Malignant potential, red-flag change and diagnostic biopsy.\n- Neurocutaneous melanosis risk and specialist-directed MRI.\n- Individualised surveillance and treatment, including the limitations of prophylactic excision.\n- Reconstruction, long-term follow-up and psychosocial counselling.\n- Mapped to UEMS ETR Version 2/2024 Skin and Soft Tissue requirements, pp. 127 and 130–131.\n\n## Structural and quality checks
 - 20 unique question IDs: `cmn-q1` through `cmn-q20`.
 - Exactly five options per question.
 - All correct-answer indexes are valid.

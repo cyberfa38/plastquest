@@ -24,3 +24,11 @@ Verified against the uploaded Janis 3rd edition:
 - Chapter 4, *Basics of Flaps*, pp. 32–55; flap choice and defect analysis around pp. 47–49.
 
 The exact content sections used by the pilot are mapped; UEMS competency mapping remains pending.
+
+## Learner-facing source and provenance policy
+
+- Do not display bibliography panels, textbook titles/editions, chapter/page mappings, UEMS mapping labels, source-verification badges, source-readiness states, or internal editorial/quality-status labels in the learner-facing lesson or question experience.
+- Keep source IDs, source records, mapping evidence, review status, reviewer details, and version history in internal metadata and editorial tooling for quality assurance, correction, licensing checks, and auditability.
+- Learner-facing lessons and questions must be original PLASTQUEST educational writing. Do not reproduce textbook paragraphs, figures, tables, or proprietary question-bank items; hiding attribution is never a substitute for permission or original authorship.
+- This display policy does not override attribution obligations in a third-party license or legal requirement. If a license requires public attribution, obtain appropriate permission or do not use that material.
+- Do not describe a lesson as clinically approved or source-verified to learners. Internal review gates may still control publication, XP, mastery, and other rewards without exposing editorial workflow labels.

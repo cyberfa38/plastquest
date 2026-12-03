@@ -1971,4 +1971,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Updated curriculum lesson availability so both Dupuytren disease and the already-created Compression neuropathies lesson display as interactive lessons rather than "In development".
 - [x] Audited Case Arena data: no Dupuytren-specific case was found; no unrelated case was attached.
 - [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
-- **Next Study Room topic:** Compression neuropathies (Janis Chapter 92) is already implemented; next new topic is Tendon transfers. Audit existing lesson files, Study Room route, Medical Search, Source Crosswalk and Case Arena before creating or changing content.
+
+## 2026-12-03 — Tendon Transfers (Janis Chapter 82)
+- [x] Audited Hand & Upper Extremity sequence and confirmed Tendon transfers is the next topic after Compression neuropathies; no duplicate curriculum row was created.
+- [x] Inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 82, pp. 1153–1162: definition and functional goal, prerequisites, donor selection, excursion/power/vector/synergy, alternatives, indications/contraindications, preoperative evaluation, timing, median/ulnar/radial nerve distribution transfers, Brand/Boyes/Merle d’Aubigné combinations, postoperative care, complications and outcomes.
+- [x] Inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 82, pp. 728–734: SPEEPS, donor power and expendability, indication selection, immediate versus delayed transfer, opponensplasty, claw correction and Bouvier test, radial nerve recovery, donor morbidity, combined palsy and EIP-to-EPL. All PLASTQUEST questions are newly written.
+- [x] Mapped UEMS PRAS ETR Version 2/2024, Hand Surgery — Tendon and Tendon-related Disorders, pp. 90–91. INTERMEDIATE includes tendon-transfer principles and EIP–EPL procedure; ADVANCED includes individualised tendon transfers for tendon loss/nerve palsy, radial nerve set, opponensplasty, intrinsic replacement and adductorplasty.
+- [x] Added `src/LearningEngine/tendonTransfersLesson.ts` with 20 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Added the standard Study Room LessonRenderer route and registered the lesson in Medical Search.
+- [x] Populated the existing Tendon transfers Source Crosswalk node with inspected Janis, Q&A Companion and explicit UEMS mapping.
+- [x] Audited Case Arena: the existing `hand-tendon-transfer` radial nerve palsy case is already listed and routed to DetailedTraumaCase; the existing median opponensplasty and ulnar claw cases also cover the relevant functional reconstructions. No duplicate case was created.
+- [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
+- **Next Study Room topic:** Hand infections. Audit existing lesson files, Study Room route, Medical Search, Source Crosswalk and Case Arena before implementation; avoid repeating hand anatomy, tendon injury repair or tendon transfer content.

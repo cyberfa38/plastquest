@@ -1327,3 +1327,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Verified all six GitHub Actions workflows: lesson plus five integration commits; each passed `npm install`, `npm run build` and `npm run worker:check` (runs 47090408795, 47090489781, 47090495704, 47090502195, 47090511035, 47090514879).
 - [x] Build and worker checks passed for every Mastopexy integration commit.
 - **Next Study Room topic:** Inspect the existing curriculum sequence after Mastopexy; do not infer the next topic from textbook chapter numbering alone.
+
+
+## 2026-12-03 — Augmentation-Mastopexy (Chapter 53)
+- [x] Directly inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 53, pp. 728–734.
+- [x] Directly inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 53, pp. 487–492.
+- [x] Inspected UEMS PRAS ETR Version 2/2024, Breast Surgery, pp. 30–31. Mapped aesthetic assessment, measurements, diagnostic synthesis and surgical planning; no UEMS-specific staging algorithm is claimed.
+- [x] Added `src/LearningEngine/augmentationMastopexyLesson.ts` with 15 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Covered indications and alternatives, Regnault/pseudoptosis, tissue-based triad, one-stage versus staged surgery, skin pattern selection, implant and pocket planning, implant-first tailoring, complications, explantation and tuberous breast considerations.
+- [x] Integrated into Study Room routing, Medical Search topic discovery, searchable lesson indexing and source crosswalk.
+- [x] Historical revision-rate figures are contextual source data, not presented as a guaranteed current individual risk.
+- [ ] Verify GitHub Actions build, `npm run build` and `npm run worker:check` for all integration commits.
+- **Next Study Room topic:** Breast Reduction — Chapter 54, following the breast curriculum chapter sequence.

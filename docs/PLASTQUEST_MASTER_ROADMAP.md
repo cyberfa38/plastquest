@@ -1271,3 +1271,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Source review status: inspected; independent specialist approval remains outstanding.
 - [ ] Verify npm run build, npm run worker:check and deployment.
 - **Next topic in Head & Neck sequence:** continue with the next topic in the Master Roadmap after Face Transplantation.
+
+
+## 2026-12-03 — Breast Anatomy and Embryology sequence audit after Face Transplantation
+- [x] Confirmed the authoritative Study Room sequence: Face Transplantation (Chapter 48) is followed by Breast Anatomy and Embryology (Chapter 49), then Congenital Breast Deformities (Chapter 50).
+- [x] Reused the existing `src/LearningEngine/breastAnatomyEmbryologyLesson.ts`; no duplicate lesson was created.
+- [x] Reconfirmed the mapped source records: Janis, *Essentials of Plastic Surgery*, 3rd ed., Chapter 49, pp. 667–677; Q&A Companion, 2nd ed., Chapter 49, pp. 447–455; UEMS PRAS ETR Version 2/2024, Breast Surgery — Basic Sciences and Breast Assessment, p. 30.
+- [x] Audited the existing lesson structure: 15 teaching sections and 20 original five-option SBA questions.
+- [x] Confirmed Study Room routing, curriculum crosswalk entry and Medical Search topic entry.
+- [x] Removed learner-facing source narration and changed the UEMS-recall question into a clinically framed anatomy/application question.
+- [x] Removed an unsupported frequency ranking for polythelia because the Q&A text is internally inconsistent on that ranking; retained the clinically useful developmental point without asserting a prevalence order.
+- [x] Preserved source status as `inspected`; independent specialist approval remains outstanding.
+- [ ] Verify GitHub Actions for the editorial correction and confirm build/worker checks.
+- **Next new Study Room topic:** Congenital Breast Deformities — Chapter 50.

@@ -936,3 +936,11 @@ At the start of any new PLASTQUEST session:
 - Updated `docs/content-reviews/BURNS_MCQ_REVIEW.md` with a separate UEMS coverage audit. Existing 20 MCQs retained; no oral challenge added.
 - Source status remains inspected and questions content-inspected; independent specialist approval remains pending. No XP/mastery unlock.
 - Next Essentials chapter after Burns is Chapter 22 — Vascular Anomalies; its existing Study Room lesson is to be audited before deciding whether to deepen it or proceed to Chapter 23.
+
+
+## 2026-12-03 — Study Room Chapter 22 Vascular Anomalies UEMS alignment
+- Followed the Essentials chapter sequence after Chapter 21 Burns. Chapter 22 Vascular Anomalies already existed as a 15-section lesson with 20 original five-option Knowledge Check questions and item-by-item review; no duplicate module was created.
+- Added explicit lesson-level UEMS competencies for classification, flow assessment, syndromic associations, imaging, medical/laser/interventional/surgical treatment, handheld Doppler and MDT care.
+- Updated `docs/content-reviews/VASCULAR_ANOMALIES_MCQ_REVIEW.md` with a UEMS coverage audit mapped to ETR Version 2/2024, pp. 145–146.
+- Lesson source status remains inspected; question status remains content-inspected. Independent specialist clinical approval remains pending. No XP/mastery unlock. Teaching plus Knowledge Check only.
+- Chapter 23 — Congenital Melanocytic Nevi is the next Essentials chapter. Its existing Study Room lesson must be audited for completeness before moving to Chapter 24.

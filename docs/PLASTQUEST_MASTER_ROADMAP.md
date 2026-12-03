@@ -1843,3 +1843,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Kept detailed donor-recipient nerve transfer technique in the separate Nerve Transfers lesson; this module focuses on plexus-specific localisation, timing, graft-versus-neurotisation decisions, obstetric assessment and secondary shoulder deformity.
 - [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
 - **Next Study Room topic:** Targeted muscle reinnervation — audit existing lesson routes, pilots and case assets before implementation.
+
+
+## 2026-12-03 — Targeted Muscle Reinnervation (Janis Chapter 87 / UEMS-aligned)
+- [x] Audited Study Room routes, direct-lesson availability, Medical Search, Source Crosswalk, curriculum order and Case Arena assets. No existing TMR lesson or dedicated TMR Case Arena asset was found; no unrelated case was linked.
+- [x] Inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 87, pp. 1209–1215: rationale and organised nerve regeneration, amputation levels, primary and secondary indications, contraindications, preoperative examination, Tinel sign, ultrasound, diagnostic local anaesthetic block, primary/secondary technique, donor-to-target combinations for below-knee, above-knee, forequarter, transhumeral and transradial amputation, postoperative care and outcomes.
+- [x] Inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 87, pp. 766–770. PLASTQUEST Knowledge Check questions are original and clinically rewritten.
+- [x] Mapped relevant UEMS PRAS ETR Version 2/2024 competencies in Nerve and Nerve-related Disorders, Lower Limb Assessment and Primary Management, specialist imaging, nerve reconstruction/neurotisation and rehabilitation. TMR is not presented as a separately named UEMS procedure.
+- [x] Added `src/LearningEngine/targetedMuscleReinnervationLesson.ts` with 20 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Integrated standard LessonRenderer routing, direct lesson availability, Medical Search and Source Crosswalk.
+- [x] Kept TMR distinct from Nerve Transfers and Brachial Plexus. Added a concise TMR–RPNI comparison without expanding RPNI beyond the TMR chapter.
+- [x] No TMR-specific Case Arena case was present; no unrelated case was attached.
+- [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
+- **Next Study Room topic:** Replantation — audit the existing lesson, pilot and case assets before implementation.

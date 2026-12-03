@@ -200,7 +200,7 @@ export const dupuytrenDiseaseLesson: PlasticSurgeryLesson = {
     {
       id: 'skin-incisions',
       title: 'Skin incision and wound planning',
-      kind: 'operative',
+      kind: 'clinical-application',
       estimatedMinutes: 5,
       content: 'Incision planning must allow safe identification of the cords and neurovascular structures while preserving viable skin flaps. Options include zig-zag digital incisions, Bruner-type incisions, longitudinal incisions with Z-plasties and transverse open-palm approaches. Skin may be adherent to the cord or deficient after correction. Plan in advance whether the wound can be closed, left partially open, allowed to heal by secondary intention or covered with a full-thickness skin graft. Avoid an incision design that leaves an unmanageable skin deficit.',
       bullets: ['Elevate skin flaps carefully and preserve their vascularity.', 'Do not leave diseased fascia attached to skin when this compromises complete release.', 'The open-palm technique may be useful for selected palmar wounds.', 'Have a skin-graft or local coverage plan when full extension creates a defect.'],
@@ -209,7 +209,7 @@ export const dupuytrenDiseaseLesson: PlasticSurgeryLesson = {
     {
       id: 'safe-dissection',
       title: 'Safe fasciectomy and neurovascular protection',
-      kind: 'operative',
+      kind: 'clinical-application',
       estimatedMinutes: 5,
       content: 'A safe dissection identifies normal anatomy before entering distorted digital tissue. Dissection commonly begins in the palm, where the neurovascular bundles can be identified in a more predictable location, and proceeds distally with the structures under direct vision. In the digit, the bundle may be displaced by a spiral cord and can be closely adherent to diseased fascia. Use careful sharp dissection, maintain visual control and avoid traction that could injure the artery or nerve.',
       bullets: ['Identify the neurovascular bundle in normal tissue first.', 'Trace the bundle distally under direct vision.', 'Expect abnormal position in spiral cord disease and revision surgery.', 'Check digit perfusion after release and before final closure.'],
@@ -218,7 +218,7 @@ export const dupuytrenDiseaseLesson: PlasticSurgeryLesson = {
     {
       id: 'pip-contracture',
       title: 'PIP joint contracture and correction limits',
-      kind: 'operative',
+      kind: 'clinical-application',
       estimatedMinutes: 5,
       content: 'Long-standing PIP contracture may include secondary capsuloligamentous shortening and central slip attenuation. Even after cord release, full extension may not be achievable or maintainable. The neurovascular bundles may be shortened or tethered and may not tolerate forced correction. Gentle sequential release of selected accessory collateral structures or volar plate may be considered in selected cases, but aggressive capsulotomy can compromise stability or flexion. Preserving useful flexion may be more important than obtaining a straight but stiff finger.',
       bullets: ['Set realistic expectations for severe, long-standing PIP deformity.', 'Avoid forceful correction that threatens digital perfusion.', 'Assess extensor mechanism integrity before and after correction.', 'Do not sacrifice useful flexion for an unsafe pursuit of full extension.'],
@@ -227,7 +227,7 @@ export const dupuytrenDiseaseLesson: PlasticSurgeryLesson = {
     {
       id: 'dermofasciectomy',
       title: 'Dermofasciectomy and skin grafting',
-      kind: 'operative',
+      kind: 'clinical-application',
       estimatedMinutes: 4,
       content: 'Dermofasciectomy removes diseased fascia together with involved overlying skin. It may be considered when skin is extensively involved, in selected recurrent disease or in patients with an aggressive diathesis. The resulting defect is commonly covered with a full-thickness skin graft or managed by an appropriate open-wound strategy. The operation increases wound burden and does not guarantee freedom from recurrence elsewhere.',
       bullets: ['Consider when the overlying skin is diseased or inseparable from the cord.', 'May be selected for recurrent or aggressive disease.', 'A full-thickness skin graft is a common coverage option.', 'Explain graft healing, scar management and rehabilitation.'],
@@ -283,6 +283,6 @@ export const dupuytrenDiseaseLesson: PlasticSurgeryLesson = {
     { id: 'dupuytren-q19', type: 'single-best-answer', prompt: 'Which statement best describes the goal of surgery?', options: ['Permanent cure of the fibroproliferative tendency', 'Complete removal of all normal palmar fascia', 'Improvement of contracture and function without promising cure', 'Prevention of all future nodules', 'Restoration of normal sensation in every patient'], correctIndex: 2, answer: 'Improvement of contracture and function without promising cure.', explanation: 'Surgery treats the current deformity but does not remove the biological predisposition to recurrence or new disease.', sourceTopic: 'recurrence-outcomes', weakPointTags: ['counselling', 'recurrence'], difficulty: 'core', reviewStatus: 'content-inspected' },
     { id: 'dupuytren-q20', type: 'single-best-answer', prompt: 'Which postoperative measure is central to recovery after fasciectomy?', options: ['Prolonged immobilisation for every patient', 'Early appropriate hand therapy for swelling, scar and motion', 'Routine antibiotics for six weeks', 'Avoidance of all finger movement', 'Immediate heavy strengthening'], correctIndex: 1, answer: 'Early appropriate hand therapy for swelling, scar and motion.', explanation: 'Hand therapy supports scar management, oedema control and recovery of useful movement; splinting is individualised.', sourceTopic: 'postoperative-rehabilitation', weakPointTags: ['rehabilitation'], difficulty: 'core', reviewStatus: 'content-inspected' }
   ],
-  version: 1,
+  version: '1.0',
   lastReviewed: '2026-12-03'
 };

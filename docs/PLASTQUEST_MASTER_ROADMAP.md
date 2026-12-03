@@ -1581,10 +1581,20 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Added `src/LearningEngine/posteriorTrunkReconstructionLesson.ts` with 16 structured teaching sections and 20 original five-option SBA Knowledge Check questions; verified the actual section count against the lesson file.
 - [x] Kept this lesson distinct from Chest Wall Reconstruction: posterior spinal wounds, hardware preservation, paraspinous/trapezius/latissimus flaps, sacral defects, CSF leak and spinal complications.
 - [x] Integrated into Study Room routing, Medical Search discovery, searchable lesson indexing and Source Crosswalk.
-- [ ] Verify GitHub Actions build, `npm run build` and `npm run worker:check` for the lesson and each integration commit.
+- [x] Verified the corrected lesson and all four current-HEAD integrations; every run passed `npm install`, `npm run build` and `npm run worker:check` (runs 47100738940, 47100758661, 47100768382, 47100778742, 47100789308).
 - [x] Corrected visible Breast curriculum aliases so Autologous reconstruction, Implant reconstruction and Secondary reconstruction open their matching full lessons rather than falling through to the generic study framework.
 - **Next Study Room topic:** Perineal Reconstruction — inspect existing lesson status and source mapping before creating or changing anything.
 
-- [ ] Re-run current-HEAD Posterior Trunk Reconstruction checks after aligning section kinds with the shared lesson schema.
 
 - [ ] Re-run current-HEAD Perineal Reconstruction checks after aligning section kinds with the shared lesson schema.
+
+
+## 2026-12-03 — Perineal Reconstruction (Janis Chapter 64 / UEMS Perineal Defects)
+- [x] Directly inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 64, pp. 872–879.
+- [x] Directly inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 64, pp. 572–577.
+- [x] Inspected UEMS PRAS ETR Version 2/2024, Perineal Defects and Genital Reconstruction, pp. 81–82.
+- [x] Added `src/LearningEngine/perinealReconstructionLesson.ts` with 18 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Kept this lesson focused on perineal defects, pelvic dead space, APR, Fournier’s gangrene, VRAM/gracilis/ALT/Singapore/posterior thigh flaps, vaginal defect classification and functional reconstruction. Detailed phalloplasty remains a separate advanced subject.
+- [x] Integrated into Study Room routing, Medical Search discovery, searchable lesson indexing and Source Crosswalk.
+- [ ] Verify GitHub Actions build, `npm run build` and `npm run worker:check` for the lesson and each integration commit.
+- **Next Study Room topic:** Pressure Injury Reconstruction — inspect existing lesson status and source mapping before creating or changing anything.

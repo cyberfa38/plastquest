@@ -64,7 +64,7 @@ for (const topic of pilotTopics) {
 }
 const searchUiPath = path.join(root, 'src/components/KnowledgeSearch.tsx');
 const searchUi = fs.readFileSync(searchUiPath, 'utf8');
-if (!searchUi.includes('const normalizeSearchText') || !searchUi.includes('replace(/') || !searchUi.includes("split(' ')")) {
+if (!searchUi.includes('const normalizeSearchText') || !searchUi.includes('replace(/') || !searchUi.includes("split(' ')") || !searchUi.includes('const searchable=normalizeSearchText') || !searchUi.includes('const haystack=normalizeSearchText')) {
   errors.push('Medical Search must normalize punctuation and whitespace before matching.');
 }
 for (const synonym of ['stsg', 'ftsg', 'diep', 'tram', 'alt', 'siea', 'bcc', 'scc', 'npwt', 'vca']) {

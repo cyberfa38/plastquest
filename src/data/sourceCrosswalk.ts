@@ -1422,3 +1422,35 @@ if (mandibularFracturesNode) {
   ];
   mandibularFracturesNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Head and neck cancer — Janis Chapter 38, Q&A Companion Chapter 38 and UEMS 2024 Head and Neck Surgery directly inspected.
+const headNeckCancerNode = curriculumRegistry.find(n => n.domain === 'Head & Neck' && n.topic.toLowerCase() === 'principles of head and neck cancer: staging and management');
+if (headNeckCancerNode) {
+  headNeckCancerNode.sourceStatus = 'source-mapped';
+  headNeckCancerNode.objectives = [
+    'Recognise epidemiology, risk factors and common histological types of head and neck malignancy',
+    'Perform a complete examination and select tissue diagnosis and imaging',
+    'Apply site-specific TNM staging and describe cervical lymph node levels',
+    'Compare radical, modified radical, selective and extended neck dissections',
+    'Explain primary treatment, neck management and adjuvant therapy',
+    'Recognise common benign and malignant salivary tumours',
+    'Plan reconstruction and perioperative care within the head and neck MDT',
+  ];
+  headNeckCancerNode.prerequisites = ['Head and neck anatomy', 'Cervical lymph node anatomy', 'Basic oncology and pathology', 'Reconstructive principles'];
+  headNeckCancerNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 38: Principles of Head and Neck Cancer: Staging and Management', pages: 'pp. 505–516', verified: true, note: 'Directly inspected for epidemiology, presentation, work-up, cervical node levels, TNM staging, neck management, neck dissection, salivary tumours and perioperative considerations.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 38: Principles of Head and Neck Cancer: Staging and Management', pages: 'pp. 344–353', verified: true, note: 'Directly inspected for work-up of a neck mass, nodal levels, neck dissection types, AJCC 8th edition staging and salivary tumour questions. PLASTQUEST questions are original.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Head and Neck Surgery — Non-skin-related Neoplasia of the Head & Neck', pages: 'pp. 102–103', verified: true, note: 'Directly inspected for epidemiology, tumour types, TNM, prognostic factors, MDT, investigations, communication, biopsy, neck dissection and reconstructive competencies.' },
+  ];
+  headNeckCancerNode.uemsCompetencies = [
+    'Understand epidemiology and types of oral cavity, nasopharyngeal, oropharyngeal, laryngeal, maxillary and mandibular tumours',
+    'Understand TNM staging, prognostic factors, cancer network guidance and the head and neck MDT',
+    'Take a focused history and examine the oral cavity, pharynx, larynx and cervical lymphadenopathy',
+    'Initiate and interpret appropriate investigations including CT, MRI and PET',
+    'Develop, document and communicate a patient-specific management plan',
+    'Understand non-surgical and adjuvant treatments including chemotherapy, radiotherapy and biological therapies',
+    'Understand FNA/core sampling, neck dissection and reconstruction with local, regional and free flaps',
+  ];
+  headNeckCancerNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

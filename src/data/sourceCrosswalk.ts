@@ -400,6 +400,34 @@ if (compartmentSyndromeNode) {
 
 }
 
+// Hand infections — Janis Chapter 95, Q&A Companion Chapter 95 and mapped UEMS Hand Surgery competencies.
+const handInfectionsNode = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Hand infections');
+if (handInfectionsNode) {
+  handInfectionsNode.sourceStatus = 'reviewed';
+  handInfectionsNode.objectives = [
+    'Identify patient and injury factors that increase the risk and severity of hand infection',
+    'Perform a structured history, examination and investigation plan for an infected hand',
+    'Distinguish superficial infection from tendon-sheath, deep-space, joint, bone and necrotising infection',
+    'Recognise paronychia, felon, herpetic whitlow, Kanavel signs, horseshoe abscess and collar-button abscess',
+    'Plan source control, cultures, antimicrobial treatment, wound care and early rehabilitation',
+    'Recognise complications including tendon damage, joint destruction, osteomyelitis, stiffness and amputation'
+  ];
+  handInfectionsNode.prerequisites = ['Hand anatomy and biomechanics','Basic hand examination','Fingertip and nail-bed injuries','Flexor tendon injuries','Hand rehabilitation'];
+  handInfectionsNode.sources = [
+    {sourceId:'essentials',title:'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)',chapter:'Chapter 95: Hand Infections',pages:'pp. 1316–1336',verified:true,note:'Inspected risk factors, history, examination, radiology, surgical principles, cellulitis, paronychia, felon, herpetic whitlow, deep-space abscesses, flexor tenosynovitis, bite wounds, septic arthritis, osteomyelitis, atypical infections and necrotising infection.'},
+    {sourceId:'external-review',title:'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)',chapter:'Chapter 95: Hand Infections',pages:'pp. 834–836',verified:true,note:'Inspected surgical principles, paronychia, herpetic whitlow, deep-space abscesses, horseshoe abscess, Kanavel signs and flexor tenosynovitis. All PLASTQUEST questions are newly written.'},
+    {sourceId:'uems-2024',title:'UEMS European Training Requirements for PRAS, Version 2/2024',chapter:'Hand Surgery — Skin and Soft Tissue Disorders; Osteoarthritis and Inflammatory Arthritis',pages:'pp. 84–85, 88',verified:true,note:'Mapped indirectly, not as a separately named hand-infection competency: BASIC knowledge includes organisms causing soft-tissue infection, microbiology, surgical pathology and spread; BASIC clinical skills include acute patient assessment and targeted hand examination; INTERMEDIATE clinical skills include management algorithms; ADVANCED knowledge includes ancillary investigations for limb- or life-threatening infection. Page 88 includes septic arthritis pathophysiology.'}
+  ];
+  handInfectionsNode.uemsCompetencies = [
+    'UEMS pp. 84–85 — BASIC knowledge: organisms causing soft-tissue infection, microbiology, surgical pathology and spread of infection',
+    'UEMS p. 85 — BASIC clinical skill: acute surgical assessment with targeted hand history and examination',
+    'UEMS p. 85 — INTERMEDIATE clinical skill: devise management algorithms for conditions covered in Hand Surgery',
+    'UEMS p. 84 — ADVANCED knowledge: ancillary investigations pertinent to limb- or life-threatening infections',
+    'UEMS p. 88 — BASIC knowledge: pathophysiology of septic arthritis, within Osteoarthritis and Inflammatory Arthritis'
+  ];
+  handInfectionsNode.contentChecklist = { ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true, operativePrinciples:true, complications:true, outcomesAndFollowUp:true, recall:true, oralPresentation:true, examinerDefence:true, spacedReview:true };
+}
+
 // Tendon transfers — Janis Chapter 82, Q&A Companion Chapter 82 and UEMS Hand Surgery tendon competencies.
 const tendonTransfersNode = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Tendon transfers');
 if (tendonTransfersNode) {

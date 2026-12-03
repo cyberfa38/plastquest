@@ -1392,3 +1392,33 @@ if (breastAnatomyNode) {
   ];
   breastAnatomyNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Mandibular fractures — Janis Chapter 36, Q&A Companion Chapter 36 and UEMS 2024 Craniomaxillofacial Trauma directly inspected.
+const mandibularFracturesNode = curriculumRegistry.find(n => n.domain === 'Head & Neck' && n.topic.toLowerCase() === 'mandibular fractures');
+if (mandibularFracturesNode) {
+  mandibularFracturesNode.sourceStatus = 'source-mapped';
+  mandibularFracturesNode.objectives = [
+    'Describe mandibular anatomy, inferior alveolar neurovascular anatomy and fracture biomechanics',
+    'Assess occlusion, dentition, mandibular mobility, condylar function and associated injuries',
+    'Select CT and panoramic imaging appropriately',
+    'Classify mandibular fractures by site, displacement, favourability and open status',
+    'Apply antibiotic, tooth-preservation, MMF and ORIF principles',
+    'Compare Champy fixation, AO fixation and load-bearing reconstruction plates',
+    'Manage condylar fractures and recognise complications',
+  ];
+  mandibularFracturesNode.prerequisites = ['ATLS', 'Head and neck anatomy', 'Dental occlusion', 'Basic fracture fixation'];
+  mandibularFracturesNode.sources = [
+    { sourceId: 'essentials-2022-ch36', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 36: Mandibular Fractures', pages: 'pp. 472–485', verified: true, note: 'Directly inspected for anatomy, examination, imaging, classification, antibiotics, teeth in fracture line, MMF, osteosynthesis and fracture-specific management.' },
+    { sourceId: 'essentials-qa-2023-ch36', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 36: Mandibular Fractures', pages: 'pp. 325–331', verified: true, note: 'Directly inspected for clinical assessment, imaging, Champy system, condylar management and complications.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Craniomaxillofacial Trauma', pages: 'pp. 70–71', verified: true, note: 'Directly inspected for mandibular fracture patterns, dental occlusion, TMJ, fixation, bone healing and complications.' },
+  ];
+  mandibularFracturesNode.uemsCompetencies = [
+    'Assess patients with craniomaxillofacial trauma and formulate an investigation and management plan',
+    'Understand mandibular fracture patterns and TMJ anatomy',
+    'Understand dental occlusion and dentoalveolar integrity',
+    'Understand MMF, plate osteosynthesis and bone healing',
+    'Recognise and manage mandibular fracture complications including malunion and nonunion',
+  ];
+  mandibularFracturesNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

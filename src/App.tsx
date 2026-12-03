@@ -1,3 +1,4 @@
+// CI refresh: validate Breast Assessment routing after schema correction.
 // CI refresh: validate Nipple-Areolar Reconstruction routing after schema correction.
 // CI refresh: validate current Secondary Breast Reconstruction routing after schema correction.
 // CI refresh: validate current Gynecomastia Study Room routing.

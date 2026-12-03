@@ -1755,7 +1755,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Added `src/LearningEngine/metacarpalPhalangealFracturesLesson.ts` with 22 structured teaching sections and 20 original five-option SBA questions.
 - [x] Integrated the standard LessonRenderer route, direct lesson availability, Medical Search and Source Crosswalk.
 - [x] Retired the old hand-fractures pilot from the active pilot catalogue and Medical Search; removed the obsolete pilot file after migrating its distinct learning content.
-- [x] Final cleanup verification passed in [GitHub Actions #1669](https://github.com/cyberfa38/plastquest/actions/runs/47169208147): `npm install`, `npm run build` and `npm run worker:check` all succeeded.
+- [x] Final cleanup verification passed in [GitHub Actions #1671](https://github.com/cyberfa38/plastquest/actions/runs/47169689297): `npm install`, `npm run build` and `npm run worker:check` all succeeded.
 - **Next Study Room topic:** Fingertip and nail-bed injuries — inspect existing lesson files and aliases before modifying or creating content.
 
 

@@ -39,6 +39,7 @@ const topics:Topic[]=[
   {world:"Breast",title:"Secondary breast reconstruction",description:"Revision assessment, footprint/conus/skin-envelope analysis, contour and volume correction, fat grafting, inframammary fold reconstruction and contralateral symmetry."},
   {world:"Breast",title:"Nipple-areolar reconstruction",description:"Timing, patient-led positioning, local flap design, nipple sharing, areolar tattooing, projection loss, complications and inverted nipple correction."},
   {world:"Breast",title:"Breast assessment",description:"Focused history, breast and axillary examination, measurements, aesthetic analysis, asymmetry, investigations, red flags and clinical documentation."},
+  {world:"Breast",title:"Oncoplastic breast surgery",description:"Therapeutic mammoplasty, volume displacement and replacement, defect-specific planning, perforator flaps, specimen orientation, tumour-bed clips and contralateral symmetry."},
   {world:"Trunk & Lower Extremity",title:"Pressure sores",description:"Pressure injury assessment and reconstruction."},
   {world:"Trunk & Lower Extremity",title:"Lower extremity reconstruction",description:"Defect assessment and reconstruction."},
   {world:"Trunk & Lower Extremity",title:"Abdominal wall reconstruction",description:"Abdominal wall defects and reconstruction."},

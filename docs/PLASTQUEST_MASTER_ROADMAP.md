@@ -1171,3 +1171,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Kept source review status at `inspected`; independent specialist approval remains outstanding. XP/mastery eligibility must not be implied.
 - [ ] Verify npm install, npm run build, npm run worker:check and lesson-search index validation in GitHub Actions.
 - **Next Study Room topic:** Nasal Trauma.
+
+
+## 2026-12-03 — Nasal Trauma Study Room lesson
+- [x] Inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 35: Facial Skeletal Trauma — Nasal Fractures, pp. 455–456.
+- [x] Inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 35: Management of Nasal Fractures, pp. 317–318.
+- [x] Inspected UEMS PRAS ETR Version 2/2024, Craniomaxillofacial and Orthognathic Surgery facial trauma competencies and technical skills, pp. 71–73.
+- [x] Added `src/LearningEngine/nasalTraumaLesson.ts` with 14 structured teaching sections and 18 original five-option SBA Knowledge Check questions. No separate Oral Challenge section.
+- [x] Covered ATLS priorities, nasal anatomy, history, external and internal examination, septal haematoma, Rohrich–Adams classification, imaging, timing, closed and open reduction, open wounds, paediatric trauma, complications and follow-up.
+- [x] Integrated Nasal Trauma into Study Room routing, direct lesson availability, Medical Search indexing and the Head & Neck source crosswalk.
+- [x] Kept source review status at `inspected`; independent specialist approval remains outstanding. XP/mastery eligibility must not be implied.
+- [ ] Verify npm install, npm run build, npm run worker:check and lesson-search index validation in GitHub Actions.
+- **Next Study Room topic:** Breast Anatomy and Embryology.

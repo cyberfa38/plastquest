@@ -1749,3 +1749,37 @@ if (breastCancerNode) {
   ];
   breastCancerNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Autologous Breast Reconstruction — Janis Chapter 57, Q&A Companion Chapter 57 and UEMS 2024 autologous reconstruction competencies directly inspected.
+const autologousBreastReconstructionNode = curriculumRegistry.find(n => n.domain === 'Breast' && n.topic.toLowerCase() === 'autologous reconstruction');
+if (autologousBreastReconstructionNode) {
+  autologousBreastReconstructionNode.sourceStatus = 'source-mapped';
+  autologousBreastReconstructionNode.objectives = [
+    'Select immediate, delayed-immediate or delayed reconstruction according to radiotherapy, patient factors and oncologic priorities',
+    'Assess donor sites, comorbidities, previous operations, scars and donor-site function',
+    'Compare pedicled LD, TRAM, MS-TRAM, DIEP and SIEA flaps',
+    'Understand perforator anatomy, angiosomes, venous drainage and preoperative CTA/MRA',
+    'Compare TUG, PAP, SGAP and IGAP flaps for patients unsuitable for abdominal tissue transfer',
+    'Select recipient vessels and formulate a microsurgical back-up plan',
+    'Monitor free flaps and recognise arterial or venous compromise',
+    'Prevent and manage flap loss, seroma, fat necrosis, wound problems and donor-site morbidity',
+    'Assess long-term outcomes and patient-reported outcome measures',
+  ];
+  autologousBreastReconstructionNode.prerequisites = ['Breast cancer', 'Microsurgery', 'Perforator flaps'];
+  autologousBreastReconstructionNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 57: Autologous Breast Reconstruction', pages: 'pp. 777–793', verified: true, note: 'Directly inspected for timing, contraindications, LD flap, abdominal TRAM/MS-TRAM/DIEP/SIEA options, thigh TUG/PAP, gluteal SGAP/IGAP, recipient vessels, postoperative care, complications and outcomes.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 57: Autologous Breast Reconstruction', pages: 'pp. 517–526', verified: true, note: 'Directly inspected for timing, LD flap, abdominal donor-site contraindications, CTA/MRA, venous outflow, thigh and gluteal flaps and recipient vessel selection.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Breast Reconstruction — Autologous Tissue Based Techniques', pages: 'pp. 39–40', verified: true, note: 'Mapped flap classification, donor-site and microsurgical principles, LD/abdominal/GAP/TUG/TDAP anatomy, immediate versus delayed reconstruction, radiotherapy effects, investigations, complications, PROMs, monitoring, free-flap techniques and salvage.' },
+  ];
+  autologousBreastReconstructionNode.uemsCompetencies = [
+    'Understand flap classification, flap outcome factors, donor-site considerations and microsurgery',
+    'Understand LD, abdominal wall, I/S GAP, TUG and TDAP anatomy and angiosomes',
+    'Assess immediate versus delayed reconstruction, radiotherapy effects and preoperative investigations',
+    'Obtain informed consent and set realistic expectations',
+    'Assess and monitor free flaps and plan management of complications',
+    'Understand flap salvage, microvascular anastomosis, flap shaping and lipomodelling',
+    'Assess long-term clinical outcomes and PROMs',
+  ];
+  autologousBreastReconstructionNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

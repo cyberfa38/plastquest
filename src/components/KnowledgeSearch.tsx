@@ -8,7 +8,7 @@
 // CI refresh: validate the current Medical Search integration.
 import { useMemo, useState } from 'react';
 import { lessonSearchIndex } from '../data/lessonSearchIndex';
-import { Search, BookOpen, Layers3, ArrowUpRight, Sparkles, FileText } from 'lucide-react';
+import { Search, BookOpen, ArrowUpRight, Sparkles, FileText } from 'lucide-react';
 
 type Topic = {world:string;title:string;description:string};
 type LessonSearchEntry = typeof lessonSearchIndex[number];

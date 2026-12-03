@@ -1909,4 +1909,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Integrated the standard LessonRenderer route, direct Study Room availability, Medical Search and Source Crosswalk.
 - [x] Kept injury-specific operative and rehabilitation details linked to the dedicated fracture, tendon, nerve, amputation, replantation and transplant lessons rather than duplicating their full content.
 - [x] Verified current-HEAD GitHub Actions #1460: `npm install`, `npm run build` and `npm run worker:check` all passed.
-- **Next Study Room topic:** Thumb Reconstruction (Janis Chapter 89) — audit existing lesson, pilot, route, Medical Search, Source Crosswalk and Case Arena assets before implementation.
+- **Next Study Room topic:** Thumb Reconstruction (Janis Chapter 89) — source and asset audit completed; dedicated lesson added below.
+
+
+## 2026-12-03 — Thumb Reconstruction (Janis Chapter 89 / UEMS-aligned)
+- [x] Audited the Hand & Upper Extremity curriculum, existing lesson files, Study Room routes, Medical Search, Source Crosswalk and Case Arena. No dedicated Thumb Reconstruction lesson or matching Case Arena case existed.
+- [x] Inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 89, pp. 1230–1245: thumb function and goals, classification by thirds, replantation, distal pulp reconstruction, secondary healing and grafting, Moberg flap, homodigital and heterodigital flaps, Littler flap, dorsal metacarpal artery flap, first-web-space deepening, skeletal lengthening, on-top plasty, osteoplastic reconstruction, toe transfers and pollicization.
+- [x] Inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 89, pp. 781–787: thumb amputation decision-making, local flaps, Moberg advancement, web-space release, heterotopic digit transfer, metacarpal lengthening, pollicization and free toe transfer. All PLASTQUEST questions are newly written.
+- [x] Mapped UEMS PRAS ETR Version 2/2024, Hand Surgery, pp. 84–85: assessment and surgical planning for traumatic thumb loss, microsurgical free tissue transfer and advanced technical skills including second-toe transfer. UEMS does not prescribe a single thumb reconstruction algorithm.
+- [x] Added `src/LearningEngine/thumbReconstructionLesson.ts` with 20 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Integrated the standard LessonRenderer route, direct Study Room availability, Medical Search and Source Crosswalk.
+- [x] Kept this topic distinct from Fingertip and Nail-bed Injuries, Replantation, Hand and Finger Amputations and Hand Rehabilitation; these are prerequisites or cross-references, not duplicate lessons.
+- [x] No dedicated matching Case Arena case was found; no unrelated case was attached.
+- [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
+- **Next Study Room topic:** Soft-tissue Coverage of the Hand and Upper Extremity (Janis Chapter 90) — audit existing lesson, route, Medical Search, Source Crosswalk and Case Arena assets before implementation.

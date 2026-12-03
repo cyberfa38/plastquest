@@ -58,6 +58,9 @@ for (const file of pilotFiles) {
 if (!source.includes("kind:'interactive-pilot'") || !source.includes('extractPilotText')) {
   errors.push('Standalone pilot content extraction is not registered in the search index.');
 }
+if (source.includes('facialFracturesLesson') || source.includes('Facial fractures')) {
+  errors.push('Facial fractures must remain excluded from the PLASTQUEST learner-facing search index.');
+}
 if (errors.length) {
   console.error('Lesson search index validation failed:');
   for (const error of errors) console.error(' - ' + error);

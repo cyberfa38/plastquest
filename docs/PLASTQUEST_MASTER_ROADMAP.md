@@ -1222,3 +1222,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Kept source review status at `inspected`; independent specialist approval remains outstanding.
 - [ ] Verify npm install, npm run build, npm run worker:check and deployment.
 - **Current progression point:** Breast Anatomy and Embryology. Resume after the sequence/status audit confirms the completed lessons display correctly.
+
+
+## 2026-12-03 — Principles of Head and Neck Cancer: Staging and Management
+- [x] Directly inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 38, pp. 505–516.
+- [x] Directly inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 38, pp. 344–353.
+- [x] Directly inspected UEMS PRAS ETR Version 2/2024, Head and Neck Surgery — Non-skin-related Neoplasia, pp. 102–103.
+- [x] Added 14 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Integrated the lesson into Study Room routing, direct lesson availability, Medical Search and source crosswalk.
+- [x] Preserved source distinctions: AJCC 8th edition content is identified as the chapter's framework; staging is site-specific. Current local cancer network/MDT guidance remains necessary.
+- [x] Source review status: inspected; independent specialist approval remains outstanding.
+- [ ] Verify npm run build, npm run worker:check and deployment.
+- **Next topic in Head & Neck sequence:** Scalp and Calvarial Reconstruction.

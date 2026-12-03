@@ -2338,3 +2338,19 @@ if (carpalFracturesNode) {
   ];
   carpalFracturesNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+ 
+// Basic Hand Examination — Janis Chapter 71, Q&A Companion Chapter 71 and UEMS 2024.
+const basicHandExaminationNode = curriculumRegistry.find(n => n.domain === 'Hand Surgery' && n.topic === 'Basic hand examination');
+if (basicHandExaminationNode) {
+  basicHandExaminationNode.sourceStatus = 'source-mapped';
+  basicHandExaminationNode.objectives = ['Obtain a focused traumatic or non-traumatic hand history','Identify immediate threats to hand viability and function','Perform structured inspection and range-of-motion examination','Isolate flexor, extensor and intrinsic muscle-tendon units','Map sensory territories and select appropriate sensory tests','Assess perfusion using pulses, capillary refill, Allen testing and Doppler when indicated','Examine bones, joints, ligament and tendon insertion points','Perform and interpret selected clinical signs and provocative tests','Select and interpret appropriate initial radiographs','Present findings in a clear, reproducible clinical sequence'];
+  basicHandExaminationNode.prerequisites = ['Hand anatomy and biomechanics','Basic upper-limb neurovascular anatomy'];
+  basicHandExaminationNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 71: Basic Hand Examination', pages: 'pp. 975–987', verified: true, note: 'Directly inspected for history, initial safety assessment, skin, motor, sensory, vascular and skeletal examination, radiographs, specific tendon tests and clinical signs.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 71: Basic Hand Examination', pages: 'pp. 633–638', verified: true, note: 'Directly inspected for normal range of motion, flexor and extensor testing, APB position, injury examination and anatomical nerve variations.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Hand Surgery', pages: 'pp. 84–87', verified: true, note: 'Mapped to BASIC hand history and examination, skin and soft-tissue anatomy, vascular assessment and initial diagnostic skills; selected imaging modalities are used according to the clinical question.' },
+  ];
+  basicHandExaminationNode.uemsCompetencies = ['BASIC KNOWLEDGE: skin and soft-tissue anatomy, blood supply and flow, wound healing and principles relevant to hand examination','BASIC CLINICAL SKILLS: targeted hand history, structured examination, assessment of common hand/wrist conditions and appropriate initial imaging','INTERMEDIATE CLINICAL SKILLS: interpretation of radiographs and selected ultrasound, MRI, bone scan, arthrography or arthroscopy according to the clinical question'];
+  basicHandExaminationNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

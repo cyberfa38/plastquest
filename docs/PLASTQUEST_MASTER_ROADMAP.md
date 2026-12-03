@@ -953,3 +953,11 @@ At the start of any new PLASTQUEST session:
 - The separately drafted Giant Hairy Nevus Case 21 remains Case Arena material and does not replace or reorder this Essentials Chapter 23 Study Room topic.
 - Lesson source status remains inspected; questions remain content-inspected. Independent specialist clinical approval remains pending. No XP/mastery unlock.
 - Chapter 24 — Head and Neck Embryology is next in the Essentials sequence; an existing lesson and 15-question review are present and should be audited, not duplicated.
+
+
+## 2026-12-03 — Study Room sequence integrity: Essentials Chapters 16–24
+- Corrected the Skin & Soft Tissue curriculum topic ordering so Chapter 20's two focused reinforcement lessons (Melanoma and Non-melanoma Skin Cancer) are grouped directly under/after the combined Chapter 20 topic and BEFORE Chapter 21 Burns. They are not independent Essentials chapters.
+- Canonical sequence is now: Ch16 Skin Anatomy → Ch17 Wound Closure → Ch18 Scar Management → Ch19 Skin Grafting → Ch20 Skin Cancer and Melanoma (with Melanoma and Non-melanoma Skin Cancer deep dives) → Ch21 Burns → Ch22 Vascular Anomalies → Ch23 Congenital Melanocytic Nevi → Part III Ch24 Head and Neck Embryology.
+- Case-book cases remain in Case Arena only. The Case 21 Giant Hairy Nevus draft is not a Study Room topic and does not alter the chapter sequence.
+- The Pierre Robin Sequence syntax error was fixed. GitHub Actions run #935 completed successfully: `npm install`, `npm run build`, and `npm run worker:check` all passed.
+- Next Study Room continuation point: Chapter 24 — Head and Neck Embryology. Its existing lesson and 15-question QA review are present; audit/deepen this existing module before moving to Chapter 25. Do not create a duplicate.

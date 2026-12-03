@@ -1744,3 +1744,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Integrated Study Room routing, direct-lesson availability, Medical Search and Source Crosswalk.
 - [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
 - **Next Study Room topic:** Fractures and dislocations — inspect existing pilot and topic aliases before changing or creating content.
+
+
+## 2026-12-03 — Metacarpal and Phalangeal Fractures (Janis Chapter 76 / UEMS Hand Surgery)
+- [x] Audited the existing `HandFracturesPilot.tsx`: retained its clinically useful assessment, rotation, imaging, safe-position, fixation, rehabilitation and examiner-defence content in the standard lesson architecture.
+- [x] Replaced the generic curriculum label **Fractures and dislocations** with the specific canonical topic **Metacarpal and phalangeal fractures**; kept a legacy route alias only for previously saved study sessions.
+- [x] Inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 76, pp. 1068–1087, including fracture terminology, assessment, imaging, metacarpal head/neck/shaft/base patterns, Bennett and Rolando fractures, phalangeal deforming forces, proximal/middle/distal phalanx patterns, fixation, rehabilitation and complications.
+- [x] Inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 76, pp. 671–681. Learner-facing PLASTQUEST SBA questions are original.
+- [x] Mapped UEMS PRAS ETR Version 2/2024, Hand Surgery — Fractures and Joint Injuries including Wrist Instability, pp. 86–87, across BASIC, INTERMEDIATE and ADVANCED knowledge, clinical skills and technical procedures.
+- [x] Added `src/LearningEngine/metacarpalPhalangealFracturesLesson.ts` with 22 structured teaching sections and 20 original five-option SBA questions.
+- [x] Integrated the standard LessonRenderer route, direct lesson availability, Medical Search and Source Crosswalk.
+- [x] Retired the old hand-fractures pilot from the active pilot catalogue and Medical Search; removed the obsolete pilot file after migrating its distinct learning content.
+- [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
+- **Next Study Room topic:** Fingertip and nail-bed injuries — inspect existing lesson files and aliases before modifying or creating content.

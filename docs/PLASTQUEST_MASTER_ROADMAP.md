@@ -1818,3 +1818,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Integrated standard LessonRenderer routing, direct lesson availability, Medical Search and Source Crosswalk.
 - [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
 - **Next Study Room topic:** Nerve Transfers — audit the current curriculum and source mapping before implementation.
+
+
+## 2026-12-03 — Nerve Transfers
+- [x] Confirmed the Hand & Upper Extremity curriculum order: Peripheral Nerve Injuries → Peripheral Nerve Reconstruction → Nerve Transfers → Brachial Plexus.
+- [x] Kept the lesson focused on nerve-transfer principles and upper-limb donor/recipient choices; the separate Brachial Plexus lesson remains responsible for comprehensive plexus assessment and reconstruction planning.
+- [x] Inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 83, pp. 1163–1174: indications, donor selection, motor and sensory transfers, coaptation configurations, shoulder, elbow, wrist/digit and intrinsic hand targets, rehabilitation and outcomes.
+- [x] Inspected Q&A Companion, 2nd ed. (2023), Chapter 83, pp. 737–744, including clinical scenarios on timing, donor selection, coaptation, shoulder, elbow and distal upper-limb transfers. PLASTQUEST questions are newly written.
+- [x] Mapped UEMS PRAS ETR Version 2/2024, Hand Surgery — Microsurgical Repair of the Nerves, pp. 122–123, including advanced knowledge of neurotisation and muscle transfers for upper-limb reanimation.
+- [x] Added `src/LearningEngine/nerveTransfersLesson.ts` with 15 teaching sections and 15 original five-option SBA Knowledge Check questions.
+- [x] Integrated standard LessonRenderer routing, direct lesson availability, Medical Search and Source Crosswalk.
+- [ ] Verify current-HEAD GitHub Actions: `npm install`, `npm run build`, `npm run worker:check`.
+- **Next Study Room topic:** Brachial Plexus — audit existing curriculum routes and case assets before implementation; do not duplicate the nerve-transfer lesson.

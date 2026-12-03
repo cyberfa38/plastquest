@@ -1275,3 +1275,31 @@ if (earReconstructionNode) {
   ];
   earReconstructionNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Pharyngeal and oesophageal reconstruction — Janis Chapter 46 and UEMS 2024 head and neck reconstruction competencies inspected.
+const pharyngealOesophagealNode = curriculumRegistry.find(n => n.domain === 'Head & Neck' && n.topic === 'Pharyngeal and oesophageal reconstruction');
+if (pharyngealOesophagealNode) {
+  pharyngealOesophagealNode.sourceStatus = 'source-mapped';
+  pharyngealOesophagealNode.objectives = [
+    'Assess pharyngeal, hypopharyngeal and cervical oesophageal defects by level, length, circumference and tissue quality',
+    'Apply the Disa classification and select primary closure, patch or circumferential reconstruction',
+    'Compare radial forearm, ALT, jejunal, regional, gastric and colonic conduit options',
+    'Plan recipient vessels, airway, nutrition and multidisciplinary care',
+    'Recognise fistula, stenosis, aspiration, flap compromise and long-term functional problems',
+  ];
+  pharyngealOesophagealNode.prerequisites = ['Head and neck anatomy', 'Head and neck oncology', 'Microsurgery', 'Airway management'];
+  pharyngealOesophagealNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 46: Pharyngeal and Esophageal Reconstruction', pages: 'pp. 615–630', verified: true, note: 'Directly inspected for pharyngeal anatomy, defect classification, partial and circumferential reconstruction, radial forearm and ALT flaps, free jejunum, gastric pull-up, colon transposition, complications and rehabilitation. Lesson content is an original synthesis.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 46: Pharyngeal and Esophageal Reconstruction', pages: 'pp. 416–426', verified: true, note: 'Directly inspected for anatomy, vascular supply, clinical assessment, tumour work-up and reconstruction decisions. PLASTQUEST questions are original.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Head and Neck Surgery — Techniques and reconstruction of specific head and neck sites; Microsurgery', pages: 'pp. 96–109, 121–124 (specific-site reconstruction competencies include pp. 103–107)', verified: true, note: 'Inspected for head and neck defect assessment, local/regional/free flap selection, vascular investigations, microsurgery, airway management, flap monitoring, salvage and MDT planning.' },
+  ];
+  pharyngealOesophagealNode.uemsCompetencies = [
+    'Assess non-skin-related head and neck neoplasia and plan reconstruction of specific head and neck sites',
+    'Plan and manage appropriate soft-tissue reconstruction using local, regional and free flaps',
+    'Understand flap vascular anatomy, preoperative investigations and angiographic abnormalities',
+    'Plan airway management and treatment within the head and neck MDT',
+    'Monitor free flaps, assess outcomes and plan salvage following flap failure',
+  ];
+  pharyngealOesophagealNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

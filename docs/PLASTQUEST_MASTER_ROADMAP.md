@@ -1524,3 +1524,14 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Added `breast anatomy and embryology` and `congenital breast deformities` to the direct lesson availability set. No duplicate lessons were created.
 - [ ] Verify the availability-list correction with GitHub Actions.
 - **Next topic:** Breast Assessment — distinct focus on general clinical history, examination, measurement, investigation, interpretation, documentation and diagnostic synthesis; breast cancer treatment and oncologic algorithms remain in the Breast Cancer lesson.
+
+
+## 2026-12-03 — Breast Assessment (UEMS 2024 Basic Sciences and Breast Assessment)
+- [x] Inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 49, pp. 667–677.
+- [x] Inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 49, pp. 447–455.
+- [x] Inspected UEMS PRAS ETR Version 2/2024, Breast Surgery — Basic Sciences and Breast Assessment, pp. 30–31.
+- [x] Added `src/LearningEngine/breastAssessmentLesson.ts` with 16 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Kept the scope distinct from Breast Cancer: general breast history, examination, measurements, aesthetic analysis, asymmetry, red flags, investigation selection, documentation and diagnostic synthesis; detailed oncologic treatment remains in the Breast Cancer lesson.
+- [x] Integrated into Study Room routing, Medical Search discovery, searchable lesson indexing and Source Crosswalk.
+- [ ] Verify GitHub Actions build, `npm run build` and `npm run worker:check` for the lesson and each integration commit.
+- **Next Study Room topic:** Oncoplastic Breast Surgery — inspect existing lesson status and source mapping; build a focused advanced technique lesson without repeating the Breast Cancer overview.

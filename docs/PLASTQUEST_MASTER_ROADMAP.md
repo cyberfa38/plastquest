@@ -926,3 +926,13 @@ At the start of any new PLASTQUEST session:
 - Tissue expansion is presented as one option rather than a universal requirement. Excision is not described as eliminating all melanoma risk. Timing is individualised; suspicious nodules require prompt biopsy.
 - Do not publish this as a Study Room topic. Reassess and adapt it as Case Arena Case 21 when Case Arena work begins; independent specialist approval remains pending. No XP/mastery unlock.
 - The Pierre Robin Sequence CI failure was traced to a missing required lesson version and two unsupported source identifiers in the crosswalk; both have been corrected. Final validation pending.
+
+
+## 2026-12-03 — Study Room Chapter 21 Burns UEMS coverage completion
+- Reconfirmed the Study Room sequence: Chapter 20 (BCC, cSCC and melanoma) is one Essentials chapter with related teaching subtopics; the latest in-progress subtopic was Non-melanoma Skin Cancer. Case-book order is not used.
+- Chapter 21 Burns already existed as a 13-section lesson with 20 original five-option Knowledge Check questions and an item-by-item review. No duplicate lesson was created.
+- Expanded the lesson to 14 sections by adding explicit paediatric burns, age-specific resuscitation, safeguarding / non-accidental injury, and psychosocial recovery content.
+- Populated lesson-level UEMS competencies aligned to UEMS ETR Version 2/2024, Burns pages 41–45, including primary assessment/transfer, resuscitation/critical care, early surgery, technical skills, paediatric care, safeguarding, rehabilitation and recovery.
+- Updated `docs/content-reviews/BURNS_MCQ_REVIEW.md` with a separate UEMS coverage audit. Existing 20 MCQs retained; no oral challenge added.
+- Source status remains inspected and questions content-inspected; independent specialist approval remains pending. No XP/mastery unlock.
+- Next Essentials chapter after Burns is Chapter 22 — Vascular Anomalies; its existing Study Room lesson is to be audited before deciding whether to deepen it or proceed to Chapter 23.

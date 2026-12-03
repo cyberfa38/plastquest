@@ -1234,3 +1234,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Source review status: inspected; independent specialist approval remains outstanding.
 - [ ] Verify npm run build, npm run worker:check and deployment.
 - **Next topic in Head & Neck sequence:** Scalp and Calvarial Reconstruction.
+
+
+## 2026-12-03 — Scalp and Calvarial Reconstruction
+- [x] Directly inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 39, pp. 517–529.
+- [x] Directly inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 39, pp. 354–363.
+- [x] Directly inspected UEMS PRAS ETR Version 2/2024, Aesthetic Surgery of Face, Orbit, Forehead, Scalp, Lips & Neck, pp. 19–20. The UEMS module includes scalp; it does not provide a separate calvarial reconstruction competency list.
+- [x] Added 16 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Integrated into Study Room routing, direct lesson availability, Medical Search and source crosswalk.
+- [x] Preserved Essentials chapter algorithms and distinctions for anterior, parietal, occipital, vertex and near-total defects.
+- [x] Source review status: inspected; independent specialist approval remains outstanding.
+- [ ] Verify npm run build, npm run worker:check and deployment.
+- **Next topic in Head & Neck sequence:** Cheek Reconstruction.

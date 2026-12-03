@@ -1333,3 +1333,33 @@ if (facialReanimationNode) {
   ];
   facialReanimationNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
+
+
+// Nasal trauma — directly inspected Janis Chapter 35, Q&A Companion Chapter 35 and UEMS 2024 facial trauma competencies.
+const nasalTraumaNode = curriculumRegistry.find(n => n.domain === 'Head & Neck' && n.topic === 'Nasal trauma');
+if (nasalTraumaNode) {
+  nasalTraumaNode.sourceStatus = 'source-mapped';
+  nasalTraumaNode.objectives = [
+    'Prioritise life-threatening injuries and apply ATLS principles in significant facial trauma',
+    'Perform systematic external and internal nasal examination and identify septal haematoma',
+    'Recognise isolated nasal fractures and injuries associated with naso-orbito-ethmoid trauma',
+    'Select imaging appropriately and avoid unnecessary imaging for isolated nasal fractures',
+    'Classify nasal injuries and choose observation, closed reduction or open treatment',
+    'Reduce both nasal bones and septum and prevent secondary deformity',
+  ];
+  nasalTraumaNode.prerequisites = ['ATLS principles', 'Nasal anatomy', 'Facial skeletal anatomy', 'Wound assessment'];
+  nasalTraumaNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 35: Facial Skeletal Trauma — Nasal Fractures', pages: 'pp. 455–456', verified: true, note: 'Directly inspected for nasal fracture presentation, internal examination, septal haematoma, imaging, classification and reduction algorithm.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 35: Facial Skeletal Trauma — Management of Nasal Fractures', pages: 'pp. 317–318', verified: true, note: 'Directly inspected for closed reduction timing, management of swelling, septal reduction and CT indications for suspected NOE injury.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Craniomaxillofacial and Orthognathic Surgery — facial trauma competencies and technical skills', pages: 'pp. 71–73', verified: true, note: 'Directly inspected for ATLS, nasal bone/cartilage/septum assessment, epistaxis and septal haematoma management, imaging selection, manipulation of nasal bones and septum, packing and splintage.' },
+  ];
+  nasalTraumaNode.uemsCompetencies = [
+    'Work within a trauma team using ATLS primary and secondary survey principles',
+    'Assess nasal bones, cartilages and septum after facial trauma',
+    'Recognise and manage epistaxis and septal haematoma',
+    'Select and interpret imaging for suspected craniofacial fractures',
+    'Perform manipulation of nasal bones and septum, nasal packing and splintage',
+    'Coordinate treatment with ENT, ophthalmology, neurosurgery and maxillofacial teams when indicated',
+  ];
+  nasalTraumaNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

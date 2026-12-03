@@ -30,6 +30,7 @@ const topics:Topic[]=[
   {world:"Breast",title:"Augmentation-mastopexy",description:"Combined breast volume augmentation and ptosis correction, tissue-based selection, single-stage versus staged surgery and complications."},
   {world:"Breast",title:"Breast reduction",description:"Symptomatic macromastia, functional assessment, resection planning, pedicle selection, NAC safety and complications."},
   {world:"Breast",title:"Gynecomastia",description:"Male chest anatomy, true versus pseudogynecomastia, endocrine and malignancy assessment, classification, liposuction, gland excision, skin excess and complications."},
+  {world:"Breast",title:"Breast cancer",description:"Triple assessment, pathology and biomarkers, staging, breast conservation, mastectomy, axillary management, systemic therapy, radiotherapy and oncoplastic planning."},
   {world:"Breast",title:"Autologous reconstruction",description:"Autologous breast reconstruction options."},
   {world:"Breast",title:"Implant reconstruction",description:"Implant-based breast reconstruction."},
   {world:"Trunk & Lower Extremity",title:"Pressure sores",description:"Pressure injury assessment and reconstruction."},

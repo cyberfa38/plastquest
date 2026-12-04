@@ -125,6 +125,28 @@ if (complexWoundNode) {
   ];
 }
 
+// Basics of Flaps: chapter mapping and UEMS competency statements directly inspected.
+// The node remains source-mapped; this is not independent clinical approval.
+const basicsOfFlapsNode = curriculumRegistry.find(n => n.domain === 'Foundations' && n.topic === 'Basics of flaps');
+if (basicsOfFlapsNode) {
+  basicsOfFlapsNode.sourceStatus = 'source-mapped';
+  basicsOfFlapsNode.objectives = [
+    'Explain cutaneous vascular plexuses, angiosomes and choke vessels',
+    'Classify flaps by vascular supply, perforator anatomy, tissue composition and movement',
+    'Compare the indications, advantages and limitations of local, regional and free flaps',
+    'Explain flap physiology, surgical delay and factors influencing survival',
+    'Recognise arterial insufficiency and venous congestion and outline postoperative monitoring',
+    'Select a flap using defect requirements, patient factors, donor-site morbidity and reconstructive goals',
+  ];
+  basicsOfFlapsNode.prerequisites = ['Wound healing', 'Complex wound management', 'Sutures and needles'];
+  basicsOfFlapsNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 4: Basics of Flaps', pages: 'pp. 33–55', verified: true, note: 'Directly inspected for cutaneous circulation, angiosomes, vascular and tissue classification, local flap design, flap physiology, delay, selection, survival and monitoring.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 4: Basics of Flaps', pages: 'pp. 29–45', verified: true, note: 'Directly inspected for vascular classification, perforator and venous flaps, Mathes–Nahai, flap selection, Z-plasty, physiology, delay, antithrombotic strategy and monitoring.' },
+    { sourceId: 'uems-2024', title: 'UEMS 2024.31 Revised ETR: Plastic, Reconstructive and Aesthetic Surgery', chapter: 'Reconstructive techniques for skin and soft tissue surgery; techniques for reconstruction of the head and neck', pages: 'pp. 104–105, 134–135', verified: true, note: 'Directly inspected for flap classification, perforator and angiosome anatomy, local/regional/free flap selection, donor-site considerations, factors affecting outcome and postoperative monitoring.' },
+  ];
+  basicsOfFlapsNode.uemsCompetencies = [];
+}
+
 // Wound closure: directly inspected source mapping; full lesson is content-inspected, not clinically approved.
 const woundClosureNode = curriculumRegistry.find(n => n.domain === 'Skin & Soft Tissue' && n.topic === 'Wound closure');
 if (woundClosureNode) {

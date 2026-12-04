@@ -2515,3 +2515,11 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - sourceReviewStatus is reviewed. The Study Room component is already imported and routed; direct Interactive availability is pending CI success.
 - Do not expose book names, chapter numbers, page references or source-attribution wording in learner-facing lesson text or question stems. Source mapping stays internal.
 - Technical release is pending current GitHub Actions build and worker checks. Final mobile/desktop visual acceptance remains a project-wide end-stage task.
+
+
+## 2026-12-04 — Perioral Rejuvenation CI passed and lesson released
+
+- Latest lesson code verification run `47304438217` passed: `npm install`, `npm run build`, and `npm run worker:check`.
+- Added `perioral rejuvenation` to direct Study Room availability in `src/App.tsx`. Source review is marked reviewed and the lesson is eligible for Interactive status.
+- The next curriculum topic remains **Genioplasty** in the established sequence. Do not skip or add duplicate topic entries.
+- Final mobile/desktop visual acceptance remains a batch task after the curriculum is complete.

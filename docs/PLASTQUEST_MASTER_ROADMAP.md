@@ -2294,3 +2294,22 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Integrated the lesson into Study Room routing and Medical Search; added internal-only Source Crosswalk mapping. Source details remain hidden from learners.
 - Applied the mandatory active-recall and empty-value rendering quality gate; checkpoint answers are not copied verbatim from the teaching text.
 - **Next Aesthetic Surgery topic:** Brachioplasty (Chapter 119). Audit the existing lesson, route, search entry and source mapping before implementation.
+
+
+## 2026-12-04 — Brachioplasty Study Room lesson and lesson-rendering quality gate
+
+- Audited the existing Aesthetic Surgery curriculum and repository. Reused the existing Brachioplasty topic; no duplicate curriculum row, lesson or Case Arena case was present.
+- Directly inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 119, pp. 1677–1690; Jones & Janis, *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 119, pp. 1062–1070; and UEMS PRAS ETR Version 2/2024, Body Contouring, Liposuction and Fat Grafting, pp. 25–27.
+- Added `src/LearningEngine/brachioplastyLesson.ts` with 20 structured teaching sections and 20 original five-option single-best-answer Knowledge Check questions.
+- Covered upper-arm fascial anatomy, MABC nerve risk, deformity classification, contraindications, consent, liposuction, mini/standard/extended brachioplasty, skin-excision vectors, posterior/avulsion approaches, operative plane, postoperative care and complications.
+- Integrated Study Room routing, Medical Search and internal-only Source Crosswalk. UEMS brachioplasty is mapped to its explicit ADVANCED technical skill listing.
+- **Next Aesthetic Surgery topic:** Thigh Lift. Audit existing lesson, route, search entry and source mapping before implementation.
+
+### Mandatory Study Room rendering and active-recall quality gate (applies to every existing and future lesson)
+
+- Never render raw numeric placeholders such as `0`, `null`, `undefined`, empty array counts or empty metadata labels as visible section content. A missing optional value must be omitted or replaced with meaningful UI copy; do not print a zero merely because an optional field or list is empty.
+- A section's Knowledge Checkpoint prompt, answer and explanation must serve distinct purposes. The revealed answer must not simply repeat the same sentence already shown in the section body or repeat the prompt verbatim. It should add a concise, clinically useful response or reasoning step.
+- Reveal/Hide Answer must toggle visibility only; it must not create duplicate copies of the same answer in the checkpoint card.
+- Before marking any lesson complete, inspect the rendered lesson from first section through Knowledge Check. Check every section boundary, optional field, list count, checkpoint reveal state, mobile layout and empty-state rendering.
+- Audit existing lessons for the same defects and fix them; this is a repository-wide quality requirement, not a rule limited to the lesson currently being authored.
+- Do not add source-recall phrasing or source names to learner-facing lesson text or questions. Keep source mapping internal.

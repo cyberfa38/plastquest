@@ -130,9 +130,10 @@ export const eyelidOcularEmergenciesLesson: PlasticSurgeryLesson = {
       title: '7. Posterior segment injury and traumatic optic neuropathy',
       kind: 'clinical-application',
       estimatedMinutes: 6,
-      content: 'Vitreous haemorrhage, retinal detachment, scleral rupture and optic nerve injury may cause visual loss with limited external signs. Traumatic optic neuropathy can present with reduced vision and a relative afferent pupillary defect despite an initially unremarkable globe and fundus examination. It may occur with or without a facial fracture. Arrange urgent ophthalmology assessment and appropriate imaging when optic nerve or posterior segment injury is suspected. Treatment decisions, including observation or any proposed medical or surgical intervention, require specialist assessment; do not start high-dose steroids routinely without an agreed specialist indication.',
+      content: 'Vitreous haemorrhage, retinal detachment, scleral rupture, retinal arterial occlusion and optic nerve injury may cause visual loss with limited external signs. Traumatic optic neuropathy can present with reduced vision and a relative afferent pupillary defect despite an initially unremarkable globe and fundus examination. It may occur with or without a facial fracture. Sudden severe monocular visual loss may indicate central retinal artery occlusion and requires immediate ophthalmology and stroke-pathway assessment. Arrange urgent ophthalmology assessment and appropriate imaging when optic nerve or posterior segment injury is suspected. Treatment decisions, including observation or any proposed medical or surgical intervention, require specialist assessment; do not start high-dose steroids routinely without an agreed specialist indication.',
       bullets: [
         'Reduced vision with RAPD and little external injury should raise concern for traumatic optic neuropathy.',
+        'Sudden severe monocular visual loss may be retinal arterial occlusion and needs immediate assessment.',
         'Consider retinal, vitreous, scleral and optic nerve injury when visual loss is unexplained.',
         'Urgent ophthalmology assessment is required.',
         'Do not assume steroids or optic canal decompression are routine treatments for every suspected traumatic optic neuropathy.'
@@ -263,6 +264,15 @@ export const eyelidOcularEmergenciesLesson: PlasticSurgeryLesson = {
       answer: 'Proptosis, chemosis, ocular bruit and ophthalmoplegia',
       explanation: 'A carotid-cavernous fistula may present with progressive orbital congestion, bruit and cranial nerve dysfunction. It requires urgent specialist and vascular imaging assessment.',
       sourceTopic: 'Delayed orbital vascular injury', weakPointTags: ['carotid-cavernous-fistula','orbital-trauma'], difficulty: 'advanced', reviewStatus: 'content-inspected', sourceId: 'essentials-2022-ch35'
+    },
+    {
+      id: 'oe-q11', type: 'single-best-answer',
+      prompt: 'A patient develops sudden severe monocular visual loss after facial trauma. The external eye appears relatively normal. Which time-critical diagnosis must be considered?',
+      options: ['Chalazion', 'Central retinal artery occlusion', 'Uncomplicated blepharitis', 'Simple eyelid abrasion', 'Chronic dry eye'],
+      correctIndex: 1,
+      answer: 'Central retinal artery occlusion',
+      explanation: 'Acute retinal arterial occlusion can cause profound visual loss with limited external signs. It requires immediate specialist and stroke-pathway assessment; no single treatment is universally proven.',
+      sourceTopic: 'Retinal vascular emergency', weakPointTags: ['retinal-artery-occlusion','acute-visual-loss'], difficulty: 'advanced', reviewStatus: 'content-inspected', sourceId: 'essentials-qa-2023-ch35'
     },
     {
       id: 'oe-q10', type: 'single-best-answer',

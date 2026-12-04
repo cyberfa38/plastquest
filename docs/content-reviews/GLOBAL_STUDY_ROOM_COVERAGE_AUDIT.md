@@ -27,11 +27,10 @@
 
 ## 4. Knowledge Search audit
 
-- The Knowledge Search topic catalogue contains **55 topic cards**, substantially fewer than the 144 visible Study Room topics.
-- The topic catalogue contains **two Abdominal wall reconstruction cards** with different descriptions. Consolidate these into one card.
-- The catalogue still contains broad/legacy labels that do not exactly match the current curriculum, including **Tendon injuries, Nerve injuries, Hand fractures, and Facelift and neck lift**. These should be mapped to the current canonical topics or removed; do not route users to nonexistent or ambiguous topics.
-- The catalogue does not currently expose several visible topics, including **Fat grafting, Hair transplantation, Melanoma, Non-melanoma skin cancer, Nasal and ear trauma, Eyelid and ocular emergencies, Hand trauma, Tetanus and rabies considerations, and Crush and degloving**.
-- The full-text index currently contains **35 indexed sections**, all registered as interactive-pilot entries. This is not yet comprehensive full-text coverage of the Study Room lesson library. Do not describe it as a complete search across every lesson until all eligible lesson sections are indexed.
+- The Knowledge Search topic catalogue initially contained 55 cards. It has now been rebuilt from the eight canonical Study Room world lists and contains **144 topic cards**, one for each visible topic.
+- The rebuild removed the duplicate **Abdominal wall reconstruction** card and stale/ambiguous labels including **Tendon injuries, Nerve injuries, Hand fractures, and Facelift and neck lift**. Current canonical topic names now drive Study and AI Exam actions.
+- The full-text index is generated from the `lessons` array (all included lesson sections with meaningful text) plus **35 interactive-pilot entries**. The 35 count refers only to pilot entries, not the total full-text index. Two newly created lessons, Fat Grafting and Hair Transplantation, have now been added to the full-text lesson registry.
+- Full-text search remains dependent on ensuring every eligible lesson is included in the `lessons` array and that section IDs resolve correctly. Continue auditing this registry rather than describing the 35 pilot entries as the entire search index.
 - Search topic cards and full-text entries should resolve to canonical world/topic names and valid lesson routes.
 
 ## 5. Duplicate and overlap review
@@ -43,10 +42,10 @@
 
 ## 6. Remediation order
 
-1. Create and integrate source-grounded **Fat Grafting** and **Hair Transplantation** lessons. Source mappings already identify Janis Essentials Chapters 107 and 108 and their Q&A Companion chapters. Inspect the actual source files before authoring.
+1. Source-grounded **Fat Grafting** and **Hair Transplantation** lessons have been created and integrated into Study Room routes and the full-text lesson registry. Verify their CI and review their search routing.
 2. Resolve the Skin & Soft Tissue tumour umbrella/focused-lesson overlap and decide the four hidden registry-only tumour entries.
-3. Rebuild Knowledge Search topic cards from the canonical visible curriculum or otherwise align the catalogue to all 144 topics; remove duplicate and stale aliases.
-4. Expand full-text indexing beyond the current 35 interactive-pilot sections, with stable canonical lesson IDs and valid open-section routing.
+3. Knowledge Search topic cards have been rebuilt to all 144 visible topics; verify exact canonical names, no duplicates, and working Study/AI Exam actions.
+4. Continue auditing full-text indexing for all lesson sections and stable open-section routing.
 5. Re-run the global route/source/duplicate audit and all three CI checks: `npm install`, `npm run build`, `npm run worker:check`.
 
 ## Release gates

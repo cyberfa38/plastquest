@@ -2200,3 +2200,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Source-inspected status is internal only. Independent specialist clinical approval remains outstanding; do not imply clinical approval or XP/mastery eligibility.
 - Validate the new commit with `npm install`, `npm run build` and `npm run worker:check` before marking it build-verified.
 - **Next Aesthetic Surgery topic:** Blepharoptosis. Audit the existing lesson, route, search and source mapping before creating or changing anything.
+
+
+## 2026-12-04 — Blepharoptosis Study Room lesson
+- Confirmed the Blepharoplasty correction commit passed all three GitHub Actions stages: `npm install`, `npm run build` and `npm run worker:check` (workflow run 47272310922).
+- Continued after Blepharoplasty with a distinct Blepharoptosis lesson. Added Blepharoptosis as one curriculum topic immediately after Blepharoplasty; no duplicate topic was created and no existing topic was removed or reordered.
+- Directly inspected Janis, `Essentials of Plastic Surgery`, 3rd ed. (2022), Chapter 111, pp. 1546–1559, including classification, MRD1 and levator excursion, ocular examination, Bell phenomenon, Hering law/test, operative selection, levator advancement, MMCR, Fasanella–Servat, frontalis suspension and complications.
+- Directly inspected `Essentials of Plastic Surgery: Q&A Companion`, 2nd ed. (2023), Chapter 111, pp. 980–987, including ptosis repair, Hering law, frontalis suspension, Fasanella–Servat and postoperative problems. All PLASTQUEST Knowledge Check questions are newly written.
+- Mapped UEMS ETR Version 2/2024 only to the broader eyelid/periorbital aesthetic surgery scope. No separate named blepharoptosis competency is claimed.
+- Added `src/LearningEngine/blepharoptosisLesson.ts` with 17 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- Integrated the lesson into Study Room routing and Medical Search. Added the curriculum row and internal Source Crosswalk mapping. No Case Arena case was created.
+- Learner-facing content contains no textbook, author, chapter, page, curriculum or source-recall prompts. Provenance remains internal.
+- Source-inspected status is internal only. Independent specialist clinical approval remains outstanding; do not imply clinical approval or XP/mastery eligibility.
+- Validate the latest integration commit with `npm install`, `npm run build` and `npm run worker:check` before marking it build-verified.
+- **Next Aesthetic Surgery topic:** Brow and forehead. Audit the existing lesson, route, search and source mapping before creating or changing anything.

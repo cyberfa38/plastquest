@@ -40,6 +40,7 @@ import { neckLiftLesson } from './LearningEngine/neckLiftLesson';
 import { perioralRejuvenationLesson } from './LearningEngine/perioralRejuvenationLesson';
 import { genioplastyLesson } from './LearningEngine/genioplastyLesson';
 import { liposuctionLesson } from './LearningEngine/liposuctionLesson';
+import { brachioplastyLesson } from './LearningEngine/brachioplastyLesson';
 import { nasalTraumaLesson } from './LearningEngine/nasalTraumaLesson';
 import { mandibularFracturesLesson } from './LearningEngine/mandibularFracturesLesson';
 import { headNeckCancerLesson } from './LearningEngine/headNeckCancerLesson';

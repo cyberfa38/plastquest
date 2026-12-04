@@ -2589,3 +2589,12 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - `sourceReviewStatus` is now reviewed. Existing Study Room import, route and direct availability entry were confirmed in `src/App.tsx`; no duplicate topic or route was added.
 - Latest lesson edits require fresh GitHub Actions verification. Do not treat the lesson as released until `npm install`, `npm run build` and `npm run worker:check` pass.
 - Preserve the established LessonRenderer regression fixes: no section-end zero and no repeated Reveal Answer content. Mobile/desktop visual acceptance remains a project-wide end-stage task.
+
+
+## 2026-12-04 — Medial Thigh Lift CI passed and lesson released
+
+- GitHub Actions run `47334798657` completed successfully. `npm install`, `npm run build` and `npm run worker:check` all passed.
+- The lesson has 22 unique teaching sections and 20 unique five-option Knowledge Check questions. The source review is complete, question IDs and section IDs are unique, and the source-attribution question was replaced with a patient-selection and consent scenario.
+- Existing Study Room route and direct Interactive availability were confirmed; no App.tsx routing change or duplicate topic was needed.
+- Medial Thigh Lift is eligible for Interactive status. Final mobile/desktop visual acceptance remains a project-wide end-stage task.
+- **Next Aesthetic Surgery topic: Body Contouring After Massive Weight Loss.** Inspect the existing lesson and its source mapping before editing; do not create a duplicate lesson.

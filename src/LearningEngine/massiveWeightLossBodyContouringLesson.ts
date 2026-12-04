@@ -23,7 +23,7 @@ export const massiveWeightLossBodyContouringLesson: PlasticSurgeryLesson = {
   id: 'body-contouring-massive-weight-loss',
   topic: 'Body contouring after massive weight loss',
   world: 'Aesthetic Surgery',
-  version: '0.1.0',
+  version: '0.1.1',
   summary: 'Assess the post-bariatric patient, optimise timing and nutrition, plan staged regional correction, select trunk and lower-body lifting patterns, and prevent major perioperative complications.',
   objectives: [
     'Explain how bariatric procedures and massive weight loss produce circumferential skin and soft-tissue excess',

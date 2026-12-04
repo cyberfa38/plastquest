@@ -2503,3 +2503,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Added `neck lift` to the direct Study Room availability list in `src/App.tsx`. Neck Lift is now eligible for the Interactive status; source review is marked reviewed.
 - The next curriculum topic in the existing sequence is **Perioral Rejuvenation**. Do not skip it or move directly to Genioplasty.
 - Final mobile/desktop visual acceptance remains a batch task after completion of the curriculum.
+
+
+## 2026-12-04 — Perioral Rejuvenation (Chapter 114) source/content review
+
+- Continued in sequence after Neck Lift. Reviewed Janis, Essentials of Plastic Surgery, 3rd ed., Chapter 114, pp. 1602–1611, the Q&A Companion Chapter 114 (pp. 1012–1020), and UEMS 2024 pp. 19–20 for broad aesthetic facial rejuvenation curriculum alignment only. No unsupported UEMS perioral-specific competency was claimed.
+- Audited and revised the existing lesson: 23 unique teaching sections and 22 unique five-option Knowledge Check questions, with valid answer indices and no duplicate question or section IDs.
+- Added focused teaching on depressor septi nasi anatomy and dynamic action, and the distinction between subnasal and vermilion-border lip-lift selection and trade-offs.
+- Rebuilt the Knowledge Check explanations to include anatomical, selection, or clinical rationale. Included source-supported detail on age-related lip changes, proportion and incisal display, resurfacing preparation/antiviral prophylaxis, conservative perioral toxin dosing and oral competence, inverted-cone nasolabial fold injection, commissure lift trade-offs, and lip-lift planning.
+- Corrected/clarified the examination focus: assessment at rest and during speech/animation; upper/lower lip surface area ratio 2:3; incisal display 3–4 mm in women and 2–3 mm in men.
+- sourceReviewStatus is reviewed. The Study Room component is already imported and routed; direct Interactive availability is pending CI success.
+- Do not expose book names, chapter numbers, page references or source-attribution wording in learner-facing lesson text or question stems. Source mapping stays internal.
+- Technical release is pending current GitHub Actions build and worker checks. Final mobile/desktop visual acceptance remains a project-wide end-stage task.

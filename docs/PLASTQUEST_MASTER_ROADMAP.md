@@ -3006,3 +3006,19 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Internal audit: `docs/content-reviews/GLOBAL_STUDY_ROOM_COVERAGE_AUDIT.md`.
 - **Next exact step:** inspect the actual Janis Essentials Chapters 107 and 108 and corresponding Q&A Companion source files, then create and integrate Fat Grafting and Hair Transplantation lessons. Do not invent details or rely on chapter/page metadata alone.
 - Global audit remains open until tumour overlap, Knowledge Search coverage, route alignment, and final CI are resolved.
+
+
+## 2026-12-04 — Fat Grafting and Hair Transplantation lessons integrated
+
+- Inspected Janis Essentials Chapter 107 (Fat Grafting, pp. 1486–1499) and Chapter 108 (Hair Transplantation, pp. 1500–1512), plus Q&A Companion Chapters 107 (pp. 939–946) and 108 (pp. 947–954). UEMS 2024 aesthetic surgery mapping was retained for Fat Grafting; no standalone hair-transplantation competency was invented.
+- Created `src/LearningEngine/fatGraftingLesson.ts`: 10 teaching sections, 12 original Knowledge Check questions and an oral challenge. Includes graft biology, indications, patient selection, harvest, processing, injection, facial/breast/gluteal safety, aftercare and complications.
+- Created `src/LearningEngine/hairTransplantationLesson.ts`: 10 teaching sections, 12 original Knowledge Check questions and an oral challenge. Includes follicular anatomy, growth cycle, candidate selection, Norwood/Ludwig classification, donor planning, FUT/FUE, graft handling, hairline design, aftercare and complications.
+- Both lessons are marked `inspected`, not independently clinically approved. No repeated section-level checkpoint reveal has been added; clinical reasoning is tested in the final Knowledge Checks.
+- Added both lessons to Study Room imports, direct rendering and availability in `src/App.tsx`.
+- Added both lessons to the generated full-text search lesson registry in `src/data/lessonSearchIndex.ts`.
+- Rebuilt Knowledge Search topic cards to include all **144 canonical visible Study Room topics**, removing the duplicate Abdominal Wall Reconstruction card and stale aliases.
+- Internal reviews: `docs/content-reviews/FAT_GRAFTING_REVIEW.md` and `docs/content-reviews/HAIR_TRANSPLANTATION_REVIEW.md`.
+- Commits: Fat lesson `849f3a1f3af127ac7042d3e56371be53217ee046`; Hair lesson `020af106ad36f93d29526de44a07ea12c134ee0b`; App routes `394616554659645fd0eee8ee188576a58e28c589`; search registry `edaaceaee14c873d345d45eb9d80a8eb494a54cf`; Knowledge Search catalogue `843be2ce40225b015a9a7a91b21b4eef9a918b18`.
+- CI for lesson files, routes and search changes is pending verification.
+- **Next exact step:** verify CI, then audit the Skin & Soft Tissue tumour umbrella against the focused Melanoma and Non-melanoma Skin Cancer lessons. Decide whether to retain a distinct introductory lesson or merge/remove duplicate content; then resolve the four registry-only tumour rows.
+- Global Study Room Coverage Audit remains open.

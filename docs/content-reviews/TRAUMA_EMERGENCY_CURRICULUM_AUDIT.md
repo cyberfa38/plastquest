@@ -147,3 +147,14 @@ This is an audit document, not a lesson release. Trauma & Emergency remains unde
 - Clinical safeguards: no pressure/tonometry for suspected open globe; no delay to irrigation for chemical injury or decompression for clear orbital compartment syndrome; traumatic optic neuropathy treatment is specialist-led; no routine high-dose steroid recommendation.
 - Source status is `inspected`, not independently clinically approved. Latest CI for all code changes is pending verification.
 - Next exact topic: **Hand trauma**, starting with an audit of existing hand injury modules to avoid duplication.
+
+
+## 2026-12-04 — Hand trauma implementation
+
+- Audited existing Basic Hand Examination, carpal/distal radius/metacarpal/phalangeal fracture, flexor/extensor tendon, peripheral nerve, fingertip/nail-bed, amputation, replantation, infection, vascular and compartment syndrome lessons.
+- Created one integrated Trauma lesson, `src/LearningEngine/handTraumaLesson.ts`, with 9 teaching sections, 10 original Knowledge Check questions and an oral challenge.
+- Scope is acute first-contact triage, safe initial care, pre-anaesthetic examination, targeted imaging, high-risk patterns and referral. It links to existing specialist lessons rather than duplicating their detailed classifications or operative techniques.
+- Integrated direct Study Room route and source mapping. Sources: Janis Essentials Chapter 71 (pp. 975–987), Q&A Companion Chapter 71 (pp. 633–638), Janis Chapters 85/91/95, and UEMS 2024 Hand Surgery (pp. 84–95) and critical conditions/index procedures (pp. 151–152).
+- Internal review: `docs/content-reviews/HAND_TRAUMA_REVIEW.md`.
+- Source status `inspected`; independent clinical/editorial approval pending. CI for the latest hand trauma code commits is pending verification.
+- Next exact topic: **Compartment syndrome**. Audit the existing lesson; do not create a duplicate.

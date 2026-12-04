@@ -159,6 +159,7 @@ if (woundClosureNode) {
     'Prepare the wound bed with appropriate debridement and irrigation',
   ];
   woundClosureNode.prerequisites = ['Wound healing', 'Sutures and needles', 'Basic skin anatomy'];
+  woundClosureNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
   woundClosureNode.sources = [
     { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 17: Basics of Plastic Surgery: Wound Closure', pages: 'pp. 225–237', verified: true, note: 'Directly inspected in the uploaded source: wound assessment, debridement, irrigation, closure principles, suture materials and techniques, staples, adhesives, complications and key points.' },
     { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 17: Basics of Plastic Surgery Wound Closure', pages: 'pp. 158–167', verified: true, note: 'Directly inspected for source-aligned question and explanation coverage; source mapping is not formal clinical approval.' },

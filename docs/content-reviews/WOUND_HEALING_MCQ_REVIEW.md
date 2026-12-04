@@ -41,10 +41,11 @@ Scope: Original PLASTQUEST questions reviewed for source-concept consistency, an
 
 ## 2026-12-04 — Lesson implementation quality pass
 - Inspected the live Study Room scaffold in `src/LearningEngine/lessonSchema.ts` against the directly retrieved Chapter 1 teaching text and Q&A answer explanations.
-- Expanded the systemic/local factor section to include source-supported comorbidities, oxygen delivery, infection and biofilm behaviour, smoking constituents and cessation, cotinine interpretation, corticosteroids, selected vitamin deficiencies, antineoplastic timing caveats and lathyrogens.
+- Expanded the systemic/local factor section to include source-supported comorbidities, oxygen delivery, infection and biofilm behaviour, smoking constituents and cessation, cotinine interpretation, corticosteroids, selected vitamin deficiencies, antineoplastic timing caveats, lathyrogens and abnormal-scar distinctions/management.
 - Removed all 10 inline checkpoints from this scaffold because each answer was already disclosed in its own visible teaching section. The 20-question end-of-lesson bank remains the recall assessment.
 - Removed learner-facing source-attribution wording from the lesson.
 - Added a fifth option to each of the 20 original Knowledge Checks; all answer indices were retained and each item still has one intended best answer.
 - Verification: the Wound Healing record contains 10 teaching sections and 20 Knowledge Checks, each with five options. This is a code/content consistency check, not clinical validation.
 - Status remains `inspected` / `content-inspected`. No UEMS competency code was added because a directly verified topic-specific mapping was not available in the inspected excerpt. Independent specialist clinical review remains outstanding; XP/mastery must remain locked.
-- CI run triggered by the code change: `47418900453` (in progress at the time this record was written).
+- Initial CI run `47418900453` failed at the Wound Healing quality gate because the script still required four options after the lesson was correctly updated to five. `npm install` passed; build stopped at the explicit option-count assertion, so `worker:check` was skipped.
+- Updated `scripts/check-wound-healing-quality.mjs` to require five non-empty options and report the five-option standard. Follow-up CI run `47419082256` was in progress at the time this record was written. A subsequent lesson content refinement added source-supported hypertrophic-scar/keloid teaching; verify CI against the latest `main` commit before recording technical success.

@@ -47,8 +47,8 @@ for (const [index, question] of questions.entries()) {
 
   if (question.type !== 'single-best-answer') errors.push(`${label}: unsupported question type.`);
   if (!question.prompt?.trim()) errors.push(`${label}: missing prompt.`);
-  if (!Array.isArray(question.options) || question.options.length !== 4 || question.options.some(option => typeof option !== 'string' || !option.trim())) {
-    errors.push(`${label}: expected exactly four non-empty options.`);
+  if (!Array.isArray(question.options) || question.options.length !== 5 || question.options.some(option => typeof option !== 'string' || !option.trim())) {
+    errors.push(`${label}: expected exactly five non-empty options.`);
   }
   if (!Number.isInteger(question.correctIndex) || question.correctIndex < 0 || question.correctIndex >= (question.options?.length ?? 0)) {
     errors.push(`${label}: correctIndex is outside the option range.`);
@@ -92,4 +92,4 @@ if (errors.length) {
   for (const error of errors) console.error(`- ${error}`);
   process.exit(1);
 }
-console.log(`Wound Healing quality gate passed: ${questions.length} questions, unique IDs, four options, valid answer indexes, explanations, source metadata and lesson/source status consistency. Lesson review status: ${lessonStatus}.`);
+console.log(`Wound Healing quality gate passed: ${questions.length} questions, unique IDs, five options, valid answer indexes, explanations, source metadata and lesson/source status consistency. Lesson review status: ${lessonStatus}.`);

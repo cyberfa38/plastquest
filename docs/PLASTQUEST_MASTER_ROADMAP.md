@@ -2282,3 +2282,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Integrated the lesson into Study Room routing and Medical Search; added internal-only Source Crosswalk mapping. Source details remain hidden from learners.
 - Applied the mandatory lesson-rendering and active-recall quality gate: no unsupported section kinds, no answer duplication in checkpoints, and explicit empty-list rendering checks.
 - **Next Aesthetic Surgery topic:** Liposuction (Chapter 118). Audit the existing lesson, route, search entry and source mapping before implementation.
+
+
+## 2026-12-04 — Liposuction Study Room lesson
+
+- Audited the existing Aesthetic Surgery curriculum entry and repository. The curriculum topic existed, but no dedicated Liposuction lesson file, Study Room route or Medical Search registration was present. Reused the existing topic; no duplicate curriculum row or Case Arena case was created.
+- Directly inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 118, pp. 1663–1676, and Jones & Janis, *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 118, pp. 1052–1061.
+- Inspected UEMS PRAS ETR Version 2/2024, **Body Contouring, Liposuction and Fat Grafting**, pp. 25–26. Mapped the BASIC, INTERMEDIATE and ADVANCED knowledge, clinical skills and technical scope without claiming a separately named standalone liposuction competency.
+- Added `src/LearningEngine/liposuctionLesson.ts` with 20 structured teaching sections and 20 original five-option single-best-answer Knowledge Check questions.
+- Covered fat layers and zones of adherence, cellulite and skin laxity, patient selection, examination, cannula physics, SAL, UAL, PAL, SAFE, laser-assisted techniques, wetting solutions, infiltration ratios, lidocaine/epinephrine safety, fluid management, operative sequence, regional contouring, compression, large-volume monitoring and LAST.
+- Integrated the lesson into Study Room routing and Medical Search; added internal-only Source Crosswalk mapping. Source details remain hidden from learners.
+- Applied the mandatory active-recall and empty-value rendering quality gate; checkpoint answers are not copied verbatim from the teaching text.
+- **Next Aesthetic Surgery topic:** Brachioplasty (Chapter 119). Audit the existing lesson, route, search entry and source mapping before implementation.

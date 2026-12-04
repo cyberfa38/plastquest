@@ -57,7 +57,7 @@ const pilotLessonCatalog: Record<string, PilotComponent> = {
   'Wound closure': WoundClosurePilot,
   'Scar management': ScarManagementPilot,
   'Skin grafting': SkinGraftingPilot,
-  'Skin cancer and melanoma': SkinCancerMelanomaPilot,
+  'Benign and Premalignant Skin Lesions': SkinCancerMelanomaPilot,
   'Burns': BurnsPilot,
   'Vascular anomalies': VascularAnomaliesPilot,
   'Congenital melanocytic nevi': CongenitalMelanocyticNeviPilot,

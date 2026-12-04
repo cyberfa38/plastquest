@@ -1,6 +1,6 @@
 # PLASTQUEST Master Product Roadmap
 **Status:** Living roadmap — authoritative continuation point  
-**Last updated:** 2026-12-03  
+**Last updated:** 2026-12-04  
 **North star:** Become the most useful plastic surgery learning platform across the learner journey—from first exposure to plastic surgery through residency, fellowship, specialist practice, and board preparation.
 
 > PLASTQUEST is a knowledge and clinical-reasoning platform first, an exam simulator second, and a game that makes consistent learning rewarding throughout.
@@ -61,6 +61,14 @@ This separation is authoritative and must be checked before every content task.
 - External research is explicitly labelled as supplementary and used for updates, verification, or identified gaps.
 - Topic metadata should track: source located, content inspected, chapter mapping verified, page mapping verified, UEMS mapping verified, review status, reviewer, version, last-reviewed date.
 - Copyright-aware implementation: create original summaries, explanations, teaching structures, quizzes, and feedback; do not expose large verbatim copyrighted passages or reproduce source question banks wholesale.
+
+## 2.0. Lesson rendering and active-recall quality gate (mandatory)
+Before publishing or modifying any Study Room lesson, verify the shared renderer and representative lessons on desktop and mobile. This is a platform-wide rule, not a lesson-specific styling preference.
+- Never allow conditional JSX expressions based on array lengths (for example, `items.length && ...`) to render a bare numeric `0` when the collection is empty. Use an explicit boolean condition.
+- A Knowledge checkpoint must test recall, not repeat the teaching text. Its prompt must be a genuine question or cue, and its expected answer must add information rather than duplicate the prompt or content already visible in that section.
+- Do not render a checkpoint when its answer is identical to, or already disclosed in, the section content or bullets. Keep a single clear answer reveal; do not display the same answer both before and after reveal.
+- Audit every existing lesson that uses the shared renderer, not only the lesson currently being authored. Check empty bullets, optional arrays, checkpoint prompt/answer duplication, section transitions and mobile layout.
+- Add or maintain automated regression checks for empty-list rendering and duplicate/disclosed checkpoint answers. A lesson change is not complete until `npm install`, `npm run build` and `npm run worker:check` pass.
 
 ## 2. Learning architecture
 Every curriculum topic should eventually provide:

@@ -2,9 +2,9 @@ import type { PlasticSurgeryLesson } from './lessonSchema';
 
 export const nasalTraumaLesson: PlasticSurgeryLesson = {
  id: 'head-neck-nasal-trauma',
- topic: 'Nasal Trauma',
+ topic: 'Nasal and ear trauma',
  world: 'Trauma & Emergency',
- summary: 'A practical pathway for acute nasal injuries: trauma assessment, nasal and septal examination, septal haematoma drainage, imaging selection, fracture classification, reduction timing and prevention of secondary deformity.',
+ summary: 'A combined pathway for acute nasal and auricular injuries, including septal haematoma, nasal fracture assessment and reduction, pinna haematoma, ear lacerations, canal injury and traumatic ear amputation.',
  objectives: [
  'Prioritise life-threatening injuries and apply ATLS principles in significant facial trauma.',
  'Perform a systematic external and internal nasal examination and identify septal haematoma.',
@@ -29,6 +29,8 @@ export const nasalTraumaLesson: PlasticSurgeryLesson = {
   sources: [
     { sourceId: 'essentials-2022-ch35', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 35: Facial Skeletal Trauma — Nasal Fractures', pageRange: 'pp. 455–456', mappingVerified: true, contentInspected: true },
     { sourceId: 'essentials-qa-2023-ch35', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 35: Facial Skeletal Trauma — Management of Nasal Fractures', pageRange: 'pp. 317–318', mappingVerified: true, contentInspected: true },
+    { sourceId: 'essentials-2022-ch34-ear', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 34: Facial Soft Tissue Trauma — Ear', pageRange: 'pp. 438–440', mappingVerified: true, contentInspected: true },
+    { sourceId: 'essentials-qa-2023-ch43-ear', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 43: Ear Reconstruction — Acute Injuries to the Ear', pageRange: 'pp. 395–396', mappingVerified: true, contentInspected: true },
     { sourceId: 'uems-2024-facial-trauma', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Craniomaxillofacial and Orthognathic Surgery — facial trauma competencies', pageRange: 'pp. 71–73', mappingVerified: true, contentInspected: true },
  ],
  sections: [
@@ -224,6 +226,32 @@ export const nasalTraumaLesson: PlasticSurgeryLesson = {
  ],
  checkpoint: { question: 'What are the three most important steps to prevent a poor long-term outcome after nasal trauma?', expectedAnswer: 'Perform a thorough external and internal examination, urgently drain any septal haematoma, and achieve accurate reduction of both nasal bones and septum when indicated.', explanation: 'These steps address the major causes of preventable obstruction and secondary deformity.' },
  },
+
+ {
+ id: 'nt-ear-assessment', title: 'Auricular trauma: assessment and injury patterns', kind: 'clinical-application', estimatedMinutes: 6,
+ content: 'Examine the pinna, postauricular skin and external auditory canal. Identify lacerations, skin loss, exposed or devascularised cartilage, subperichondrial haematoma, bite injury, burn or frostbite, and partial or complete amputation. Assess hearing symptoms, vertigo, facial nerve function and associated head injury; involve ENT when the external auditory canal, middle or inner ear, or complex temporal bone injury may be involved. A blunt injury with a fluctuant swelling over the cartilage is an auricular haematoma until proven otherwise.',
+ bullets: [
+ 'Inspect both surfaces of the pinna and the postauricular sulcus.',
+ 'Look for a fluctuant subperichondrial collection after blunt trauma.',
+ 'Assess cartilage viability and whether perichondrium remains attached.',
+ 'Inspect the external auditory canal; circumferential injury can scar and stenose.',
+ 'Check facial nerve function and ask about hearing loss, tinnitus and vertigo.',
+ 'Identify partial or complete amputation early and contact a microsurgical team.'
+ ]
+ },
+ {
+ id: 'nt-ear-management', title: 'Auricular haematoma, laceration and tissue loss', kind: 'algorithm', estimatedMinutes: 7,
+ content: 'An auricular haematoma should be drained promptly to reappose the perichondrium to cartilage and reduce the risk of cartilage necrosis and cauliflower-ear deformity. Apply a secure bolster or pressure dressing and arrange early review for recurrence. For lacerations, irrigate, remove clearly nonviable tissue conservatively and restore the contour without tension or notching. Repair viable structural cartilage when needed for support; cartilage stripped of its perichondrium and clearly nonviable should be debrided. Circumferential external auditory canal lacerations may require stenting to reduce stenosis. With a clean traumatic amputation, preserve the part appropriately and seek urgent microsurgical advice; early replantation may offer the best aesthetic result in selected patients.',
+ bullets: [
+ 'Drain auricular haematoma early and use a bolster or pressure dressing.',
+ 'Review early for recurrent collection and infection.',
+ 'Preserve viable skin and cartilage; debride only nonviable tissue.',
+ 'Restore the natural folds and avoid skin closure under tension.',
+ 'Consider external auditory canal stenting for circumferential laceration.',
+ 'For ear amputation, protect and transfer the part and obtain urgent microsurgical assessment.',
+ 'Thermal burns are generally managed conservatively initially; frostbite requires controlled rapid rewarming and specialist assessment.'
+ ]
+ },
  ],
  knowledgeCheck: [
     { id: 'nt-q01', type: 'single-best-answer', sourceId: 'uems-2024-facial-trauma', sourceTopic: 'initial-assessment', weakPointTags: ['atls-trauma'], difficulty: 'foundational', reviewStatus: 'content-inspected', prompt: 'A patient presents after high-energy facial trauma with nasal deformity. What is the first priority?', options: ['Order nasal radiographs', 'Perform an ATLS primary survey', 'Arrange immediate closed reduction', 'Start oral antibiotics', 'Take photographs'], correctIndex: 1, answer: 'Perform an ATLS primary survey.', explanation: 'Airway, breathing, circulation and associated life-threatening injuries take priority.' },
@@ -244,7 +272,13 @@ export const nasalTraumaLesson: PlasticSurgeryLesson = {
     { id: 'nt-q16', type: 'single-best-answer', sourceId: 'essentials-2022-ch35', sourceTopic: 'septal-haematoma', weakPointTags: ['septal-abscess'], difficulty: 'advanced', reviewStatus: 'content-inspected', prompt: 'A septal haematoma is drained. Which measure helps prevent re-accumulation?', options: ['No further assessment', 'Quilting sutures or appropriate drainage/packing with early review', 'Immediate elective rhinoplasty', 'Routine nasal bone osteotomy', 'Avoid all follow-up'], correctIndex: 1, answer: 'Quilting sutures or appropriate drainage/packing with early review.', explanation: 'Re-accumulation can cause recurrent cartilage compromise and infection.' },
     { id: 'nt-q17', type: 'single-best-answer', sourceId: 'uems-2024-facial-trauma', sourceTopic: 'multidisciplinary-care', weakPointTags: ['noe-team-care'], difficulty: 'core', reviewStatus: 'content-inspected', prompt: 'A patient has telecanthus, central nasal comminution and orbital findings. What is the best next step?', options: ['Treat as a simple isolated fracture', 'Obtain appropriate CT and coordinate multidisciplinary assessment', 'Perform blind closed reduction in clinic', 'Use nasal strips only', 'Discharge without review'], correctIndex: 1, answer: 'Obtain appropriate CT and coordinate multidisciplinary assessment.', explanation: 'Suspected NOE injury requires assessment of the medial canthal tendon and associated orbital and midface structures.' },
     { id: 'nt-q18', type: 'single-best-answer', sourceId: 'essentials-qa-2023-ch35', sourceTopic: 'outcomes', weakPointTags: ['long-term-outcome'], difficulty: 'board', reviewStatus: 'content-inspected', prompt: 'Which combination best predicts a careful long-term assessment after nasal fracture treatment?', options: ['External appearance only', 'Airway patency, septal alignment, dorsal contour, valve function and patient-reported concerns', 'Radiograph alone', 'Pain score on day one only', 'Nasal tip projection alone'], correctIndex: 1, answer: 'Airway patency, septal alignment, dorsal contour, valve function and patient-reported concerns.', explanation: 'Functional and aesthetic outcomes should both be reviewed.' },
+
+    { id: 'nt-q19', type: 'single-best-answer', sourceId: 'essentials-2022-ch34-ear', sourceTopic: 'auricular-haematoma', weakPointTags: ['ear-trauma','auricular-haematoma'], difficulty: 'foundational', reviewStatus: 'content-inspected', prompt: 'A patient presents with a fluctuant swelling over the pinna after blunt trauma. What is the most appropriate management?', options: ['Observe until the swelling resolves', 'Prompt evacuation and a secure bolster or pressure dressing', 'Apply topical antibiotic only', 'Perform immediate cartilage excision', 'Close the skin over the collection'], correctIndex: 1, answer: 'Prompt evacuation and a secure bolster or pressure dressing.', explanation: 'A subperichondrial haematoma separates the perichondrium from cartilage. Early drainage and compression help prevent cartilage ischaemia, fibrosis and cauliflower-ear deformity.' },
+    { id: 'nt-q20', type: 'single-best-answer', sourceId: 'essentials-2022-ch34-ear', sourceTopic: 'auricular-laceration', weakPointTags: ['ear-trauma','cartilage-viability'], difficulty: 'core', reviewStatus: 'content-inspected', prompt: 'During repair of an auricular laceration, a small area of cartilage is stripped of perichondrium and is clearly nonviable. What should be done?', options: ['Leave all nonviable cartilage in place', 'Conservatively debride the nonviable cartilage and preserve viable tissue', 'Excise the entire pinna', 'Apply a skin graft directly over infected cartilage', 'Close the wound under maximal tension'], correctIndex: 1, answer: 'Conservatively debride the nonviable cartilage and preserve viable tissue.', explanation: 'Cartilage without viable perichondrial support may remain devitalised. Remove clearly nonviable tissue while preserving the maximum viable framework and skin.' },
+    { id: 'nt-q21', type: 'single-best-answer', sourceId: 'essentials-2022-ch34-ear', sourceTopic: 'external-auditory-canal', weakPointTags: ['ear-trauma','canal-stenosis'], difficulty: 'advanced', reviewStatus: 'content-inspected', prompt: 'A circumferential laceration involves the external auditory canal. What complication should the repair plan specifically aim to prevent?', options: ['Septal perforation', 'Canal stenosis', 'Cauliflower ear', 'Nasal valve collapse', 'Parotid fistula'], correctIndex: 1, answer: 'Canal stenosis.', explanation: 'Circumferential canal wounds can heal with concentric scar contracture. Stenting may be required to maintain the lumen during healing.' },
+    { id: 'nt-q22', type: 'single-best-answer', sourceId: 'essentials-qa-2023-ch43-ear', sourceTopic: 'ear-amputation', weakPointTags: ['ear-trauma','replantation'], difficulty: 'advanced', reviewStatus: 'content-inspected', prompt: 'A young healthy patient sustains a clean guillotine amputation of the superior two-thirds of the ear. Which option should be considered urgently?', options: ['Immediate prosthetic reconstruction', 'Early microsurgical replantation attempt', 'Discard the amputated part', 'Wait six months before any assessment', 'Use a skin graft as the first-line replacement'], correctIndex: 1, answer: 'Early microsurgical replantation attempt.', explanation: 'In selected clean amputations, early replantation can provide a superior aesthetic result. Contact the microsurgical team promptly and preserve the part during transfer.' },
+    { id: 'nt-q23', type: 'single-best-answer', sourceId: 'essentials-qa-2023-ch43-ear', sourceTopic: 'ear-burn-and-frostbite', weakPointTags: ['ear-trauma','thermal-injury'], difficulty: 'core', reviewStatus: 'content-inspected', prompt: 'Which initial principle is appropriate for frostbite of the external ear?', options: ['Rub the tissue vigorously', 'Rapid controlled rewarming with warm saline-soaked dressings', 'Immediate aggressive excision of all affected tissue', 'Apply ice packs', 'Perform immediate cartilage grafting'], correctIndex: 1, answer: 'Rapid controlled rewarming with warm saline-soaked dressings.', explanation: 'Rewarming should be controlled and prompt. Avoid friction and premature excision before tissue viability is assessed.' },
  ],
  version: '1.0.0',
- lastReviewed: '2026-12-03',
+ lastReviewed: '2026-12-04',
 };

@@ -93,11 +93,10 @@ export const woundHealingLessonScaffold: PlasticSurgeryLesson = {
         'A wound that remains in prolonged inflammation may fail to progress normally.',
         'Clinical decisions must also account for local tissue quality and patient-related factors.'
       ],
-      checkpoint: { question: 'Are the phases of wound healing separate, non-overlapping stages?', expectedAnswer: 'No. They overlap in time.', explanation: 'The Essentials chapter explicitly highlights overlapping phases and their different durations.' }
     },
     {
       id: 'phases', title: 'The three phases and their timeline', kind: 'comparison', estimatedMinutes: 5,
-      content: 'Essentials describes three overlapping phases. The inflammatory phase extends from day 1 to day 6. The fibroproliferative phase begins around day 4 and continues to week 3. The maturation or remodelling phase begins around week 3 and may continue to 1 year. These ranges overlap and should not be memorised as rigid boundaries.',
+      content: 'Normal cutaneous wound healing is commonly described in three overlapping phases. The inflammatory phase extends from day 1 to day 6. The fibroproliferative phase begins around day 4 and continues to week 3. The maturation or remodelling phase begins around week 3 and may continue to 1 year. These ranges overlap and should not be memorised as rigid boundaries.',
       table: {
         headers: ['Phase', 'Approximate timing', 'Main events'],
         rows: [
@@ -106,7 +105,6 @@ export const woundHealingLessonScaffold: PlasticSurgeryLesson = {
           ['Maturation / remodelling', 'Week 3–1 year', 'Collagen reorganisation, cross-linking and changing tissue strength']
         ]
       },
-      checkpoint: { question: 'A wound is on day 5. Which phases may be active?', expectedAnswer: 'The inflammatory and fibroproliferative phases overlap at this time.', explanation: 'The stated timelines overlap from approximately day 4 to day 6.' }
     },
     {
       id: 'inflammation', title: 'Haemostasis and inflammatory response', kind: 'anatomy', estimatedMinutes: 6,
@@ -118,7 +116,6 @@ export const woundHealingLessonScaffold: PlasticSurgeryLesson = {
         'Macrophages: about 48–96 hours; become the dominant population and are described as the most critical coordinators of growth-factor signalling.',
         'Lymphocytes: about days 5–7; their role in normal healing is less clearly defined.'
       ],
-      checkpoint: { question: 'Which cell population becomes dominant at approximately 48–96 hours?', expectedAnswer: 'Macrophages.', explanation: 'They coordinate the transition toward fibroproliferation through growth-factor signalling.' }
     },
     {
       id: 'fibroproliferation', title: 'Fibroplasia, matrix and angiogenesis', kind: 'text', estimatedMinutes: 6,
@@ -132,7 +129,6 @@ export const woundHealingLessonScaffold: PlasticSurgeryLesson = {
         'PDGF: proliferation and chemotaxis of several cell types and production of extracellular matrix proteins.',
         'EGF: keratinocyte and fibroblast division and migration.'
       ],
-      checkpoint: { question: 'Which growth factor is strongly associated with angiogenesis?', expectedAnswer: 'VEGF.', explanation: 'VEGF promotes endothelial-cell proliferation and migration.' }
     },
     {
       id: 'epithelialization-contraction', title: 'Epithelialisation and wound contraction', kind: 'text', estimatedMinutes: 5,
@@ -144,7 +140,6 @@ export const woundHealingLessonScaffold: PlasticSurgeryLesson = {
         'Full-thickness skin grafts undergo less secondary contraction than split-thickness skin grafts.',
         'Myofibroblasts are also implicated in Dupuytren contracture.'
       ],
-      checkpoint: { question: 'Which cell is chiefly responsible for reducing the surface area of a granulating wound?', expectedAnswer: 'The myofibroblast.', explanation: 'Its contractile elements help contract the wound bed.' }
     },
     {
       id: 'remodelling-strength', title: 'Collagen remodelling and tensile strength', kind: 'comparison', estimatedMinutes: 6,
@@ -158,7 +153,6 @@ export const woundHealingLessonScaffold: PlasticSurgeryLesson = {
         'Type III collagen is found in vessel and bowel walls, uterus and skin.',
         'Matrix remodelling and collagen deposition influence the timing of postoperative activity and the duration of suture support.'
       ],
-      checkpoint: { question: 'What tensile strength can a healed wound reach at approximately 3 months?', expectedAnswer: 'Approximately 80% of pre-injury strength.', explanation: 'A healed wound does not regain 100% of its original tensile strength.' }
     },
     {
       id: 'healing-types', title: 'Primary, secondary and delayed primary healing', kind: 'comparison', estimatedMinutes: 4,
@@ -171,18 +165,20 @@ export const woundHealingLessonScaffold: PlasticSurgeryLesson = {
           ['Delayed primary', 'Debridement of a subacute/chronic wound, then primary closure']
         ]
       },
-      checkpoint: { question: 'What is the key factor that distinguishes primary from secondary healing in a cutaneous wound?', expectedAnswer: 'How closely the wound edges are apposed.', explanation: 'The degree of wound-edge approximation determines the healing pathway.' }
     },
     {
-      id: 'clinical-factors', title: 'Factors affecting healing and clinical translation', kind: 'key-points', estimatedMinutes: 7,
-      content: 'Genetic and patient-related factors, skin characteristics and age influence healing. Some patients have a predisposition to hypertrophic or keloid scarring, and inherited connective-tissue conditions may affect tissue quality. Age affects all stages of healing. Chronic wounds may remain in a prolonged inflammatory state; debridement aims to remove inflammatory mediators and senescent cells and help reset the wound-healing process.',
+      id: 'clinical-factors', title: 'Factors that impair healing and clinical translation', kind: 'key-points', estimatedMinutes: 7,
+      content: 'Wound healing is influenced by systemic health, local tissue conditions, medications and behaviour. Systemic risks include diabetes, atherosclerotic disease, renal failure, immunodeficiency and nutritional deficiencies. Local oxygen delivery is central: poor perfusion and tissue hypoxia are major contributors to failure to heal and wound infection. Clinical infection lowers tissue oxygen tension and pH, increases collagenase activity, delays epithelialisation and angiogenesis, and prolongs inflammation and oedema. Biofilm is a protected bacterial state within an extracellular matrix; it can evade host immunity and standard therapies, may not be detected by routine cultures, and can recur after debridement.',
       bullets: [
-        'Assess scar predisposition, skin pigmentation, elasticity, thickness, sebaceous quality and anatomical location.',
-        'Ehlers–Danlos syndrome may involve joint hypermobility, fragile and hyperextensible skin, and easy bruising; surgical intervention requires careful individual assessment.',
-        'Chronic wounds may remain in prolonged inflammation; debridement can remove inflammatory mediators and senescent cells.',
-        'Local and systemic modifiers influence healing; the specific implications should be considered in the relevant clinical context rather than reduced to a single universal rule.'
-      ],
-      checkpoint: { question: 'What is the biological aim of debridement in a chronic wound?', expectedAnswer: 'To remove inflammatory mediators and senescent cells and help convert the chronic wound environment toward an acute healing response.', explanation: 'This describes the biological aim of resetting the chronic wound environment.' }
+        'Optimise relevant medical comorbidities and correct nutritional deficiencies when present; routine supplementation is not a substitute for identifying a deficiency.',
+        'Nicotine causes vasoconstriction and increases platelet adhesiveness; carbon monoxide reduces oxygen delivery by binding haemoglobin, while hydrogen cyanide inhibits oxygen transport.',
+        'A four-week smoking-cessation period before elective surgery is a commonly recommended target. Urine cotinine can help assess recent nicotine exposure, but it does not distinguish tobacco use from nicotine-replacement therapy.',
+        'Corticosteroids reduce inflammation, inhibit epithelialisation and decrease collagen production; chronic use also thins the dermis.',
+        'Vitamin A may reverse some steroid-associated delay in wound healing. Vitamin C is required for collagen hydroxylation; vitamin C deficiency reduces tensile strength.',
+        'Clinical reports have not consistently substantiated the early concern that antineoplastic agents impair healing. When clinically appropriate, delaying administration for approximately 10–14 days after closure may reduce early wound-healing effects; oncology urgency and the individual wound must guide decisions.',
+        'Lathyrogens inhibit collagen cross-linking and reduce tensile strength. Anti-inflammatory drugs may decrease collagen synthesis.',
+        'Assess perfusion, infection, tissue viability and systemic disease rather than attributing delayed healing to one isolated factor.'
+      ]
     },
     {
       id: 'exam-synthesis', title: 'EBOPRAS synthesis: explain the process', kind: 'recall', estimatedMinutes: 4,
@@ -193,30 +189,29 @@ export const woundHealingLessonScaffold: PlasticSurgeryLesson = {
         'Do not claim that a healed wound reaches 100% of normal tensile strength.',
         'Use the three tensile-strength figures accurately: 3% at 1 week, 30% at 3 weeks and 80% at 3 months.'
       ],
-      checkpoint: { question: 'Give the three phases, their timing and one key event in each.', expectedAnswer: 'Inflammatory (days 1–6): clot and inflammatory cells; fibroproliferative (day 4–week 3): fibroblasts and matrix; maturation/remodelling (week 3–1 year): collagen organisation and cross-linking.', explanation: 'The time ranges overlap.' }
     }
   ],
   knowledgeCheck: [
-    {"id":"wh-q1","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"phases","weakPointTags":["phases","timing"],"difficulty":"core","reviewStatus":"content-inspected","prompt":"Which statement about normal wound healing is correct?","options":["It consists of five distinct phases","The phases overlap and vary in duration","Vasodilation is the initial vascular response","Fetal wound healing differs from adult healing"],"correctIndex":1,"answer":"The phases overlap and have different durations.","explanation":"Wound healing is a continuous, overlapping process; phases are not distinct or equal in duration."},
-    {"id":"wh-q2","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"inflammation","weakPointTags":["inflammation","cellular-response"],"difficulty":"core","reviewStatus":"content-inspected","prompt":"Which cell type is dominant in the first 24 hours after a soft-tissue injury?","options":["Macrophage","Fibroblast","Neutrophil","Myofibroblast"],"correctIndex":2,"answer":"Neutrophil.","explanation":"Neutrophils are the early dominant leukocytes; macrophages become dominant after roughly 48 hours and coordinate repair."},
-    {"id":"wh-q3","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"collagen","weakPointTags":["collagen","skin-matrix"],"difficulty":"core","reviewStatus":"content-inspected","prompt":"Which collagen type makes up the largest proportion of collagen in normal skin?","options":["Type II","Type III","Type IV","Type I"],"correctIndex":3,"answer":"Type I collagen.","explanation":"Type I is the major collagen type in skin and constitutes most collagen in the body."},
-    {"id":"wh-q4","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"remodeling","weakPointTags":["remodeling","matrix-turnover"],"difficulty":"core","reviewStatus":"content-inspected","prompt":"At around six weeks after injury, which remodeling feature is expected?","options":["Collagen synthesis greatly exceeds breakdown","Net collagen amount is approximately stable while fibers remodel","Vascularity and cellularity continue to rise","Glycosaminoglycan production reaches its peak"],"correctIndex":1,"answer":"Net collagen amount is approximately stable while fibers remodel.","explanation":"Remodeling includes a balance of collagen synthesis and degradation, while organization and cross-linking continue."},
-    {"id":"wh-q5","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"collagen","weakPointTags":["collagen","remodeling"],"difficulty":"core","reviewStatus":"content-inspected","prompt":"Which collagen type is relatively predominant in an early healing wound around three weeks?","options":["Type I","Type III","Type IV","Type VII"],"correctIndex":1,"answer":"Type III collagen.","explanation":"Type III is produced early and is gradually replaced by type I during maturation."},
-    {"id":"wh-q6","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"tensile-strength","weakPointTags":["tensile-strength","timeline"],"difficulty":"core","reviewStatus":"content-inspected","prompt":"After 10 weeks of direct closure of a forearm wound, what proportion of pre-injury tensile strength can be expected across the scar?","options":["20%","40%","60%","80%"],"correctIndex":3,"answer":"Approximately 80% of pre-injury tensile strength at best.","explanation":"A completely healed wound may reach around 80% of pre-injury tensile strength, typically around 90 days (reported range 60 days to 1 year). It cites animal data; this is an approximate teaching estimate, not a guarantee for an individual wound."},
-    {"id":"wh-q7","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"growth-factors","weakPointTags":["growth-factors","cell-signaling"],"difficulty":"core","reviewStatus":"content-inspected","prompt":"Which growth factor action is correctly paired?","options":["TGF-β — promotes fibroblast migration and proliferation","VEGF — suppresses endothelial proliferation","EGF — mainly stimulates endothelial cell division","PDGF — primarily stimulates keratinocyte proliferation"],"correctIndex":0,"answer":"TGF-β promotes fibroblast migration and proliferation.","explanation":"FGF supports fibroblast and keratinocyte proliferation; VEGF promotes endothelial growth; EGF supports epithelial/fibroblast activity; PDGF affects fibroblasts, endothelial and smooth-muscle cells."},
-    {"id":"wh-q8","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"wound-contraction","weakPointTags":["wound-contraction","myofibroblast"],"difficulty":"core","reviewStatus":"content-inspected","prompt":"Which cell is most directly responsible for contraction of a granulating wound?","options":["Keratinocyte","Neutrophil","Myofibroblast","Lymphocyte"],"correctIndex":2,"answer":"Myofibroblast.","explanation":"Myofibroblasts possess contractile elements and reduce wound surface area during repair."},
-    {"id":"wh-q9","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"epithelialization","weakPointTags":["epithelialization","keratinocyte"],"difficulty":"core","reviewStatus":"content-inspected","prompt":"Which cellular process facilitates keratinocyte mobilization during healing of a split-thickness skin-graft donor site?","options":["Permanent loss of basement membrane","Loss of contact inhibition","Leukocyte margination","Fibroblast apoptosis"],"correctIndex":1,"answer":"Loss of contact inhibition.","explanation":"Keratinocytes mobilize and migrate after contact inhibition is released; cells behind the migrating front proliferate."},
-    {"id":"wh-q10","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"wound-closure","weakPointTags":["wound-closure","healing-types"],"difficulty":"foundational","reviewStatus":"content-inspected","prompt":"What is the key feature that distinguishes primary from secondary healing in a skin wound?","options":["Whether the injury was caused by sharp trauma","Whether wound edges are closely approximated","Whether antibiotics were given","Whether the wound is on the limb"],"correctIndex":1,"answer":"The degree of wound-edge approximation.","explanation":"Close approximation permits primary healing; a gap is filled by secondary healing, involving contraction and epithelialization."},
-    {"id":"wh-q11","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"connective-tissue-disorders","weakPointTags":["connective-tissue-disorders","healing"],"difficulty":"core","reviewStatus":"content-inspected","prompt":"Which connective-tissue disorder is classically associated with lax skin but may have relatively normal wound healing?","options":["Ehlers–Danlos syndrome","Werner syndrome","Cutis laxa","Hutchinson–Gilford progeria"],"correctIndex":2,"answer":"Cutis laxa.","explanation":"Cutis laxa may be associated with relatively normal wound healing, whereas Ehlers–Danlos syndrome, progeria and Werner syndrome may impair healing."},
-    {"id":"wh-q12","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"steroids","weakPointTags":["steroids","vitamin-a","healing-factors"],"difficulty":"core","reviewStatus":"content-inspected","prompt":"Which vitamin may help counter steroid-associated impairment of wound healing?","options":["Vitamin C","Vitamin D","Vitamin K","Vitamin A"],"correctIndex":3,"answer":"Vitamin A.","explanation":"Vitamin A may improve epithelialization and help reverse some steroid-related impairment; benefits are not expected in every patient."},
-    {"id":"wh-q13","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"smoking-cessation","weakPointTags":["smoking-cessation","cotinine"],"difficulty":"core","reviewStatus":"content-inspected","prompt":"A patient reports stopping tobacco before elective surgery. Which test is most useful to assess recent tobacco exposure?","options":["Platelet count","Urine cotinine","Serum nicotine only","Exhaled carbon dioxide"],"correctIndex":1,"answer":"Urine cotinine.","explanation":"Urine cotinine is a useful biomarker of recent nicotine exposure and is more informative than measuring nicotine alone. Clinical interpretation note: cotinine also reflects nicotine exposure from nicotine-replacement products, so it cannot by itself distinguish tobacco use from nicotine replacement."},
-    {"id":"wh-q14","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"nicotine-effects","weakPointTags":["nicotine","perfusion"],"difficulty":"advanced","reviewStatus":"content-inspected","prompt":"Which mechanism most directly links nicotine exposure to impaired skin-wound healing?","options":["Vasodilation with increased tissue perfusion","Reduced platelet adhesiveness","Vasoconstriction and reduced local blood supply","Increased collagen cross-linking"],"correctIndex":2,"answer":"Vasoconstriction and reduced local blood supply.","explanation":"Nicotine can constrict vessels and impair nutritive perfusion; tobacco smoke also has other harmful components."},
-    {"id":"wh-q15","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"chemotherapy-timing","weakPointTags":["chemotherapy","timing"],"difficulty":"advanced","reviewStatus":"content-inspected","prompt":"A patient requires chemotherapy after direct closure of a soft-tissue wound. What interval after closure is generally suggested to reduce the risk of impairing early wound healing?","options":["Within 24 hours","After approximately 10–14 days","Only after 3 months","Only after complete scar maturation"],"correctIndex":1,"answer":"After about 10–14 days, when clinically appropriate.","explanation":"Chemotherapy may have less impact on early wound healing when started after approximately 10–14 days, although timing must be individualised. This is a source-specific teaching point, not a universal instruction: wound status, regimen, cancer urgency and the oncology team’s plan must guide an individual decision."},
-    {"id":"wh-q16","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"biofilm","weakPointTags":["biofilm","implant-infection"],"difficulty":"advanced","reviewStatus":"content-inspected","prompt":"Which statement best describes a property of an implant-associated biofilm?","options":["It is always visible on routine imaging","It reliably responds to systemic antibiotics alone","It can evade the host immune response","It forms only in sterile tissue"],"correctIndex":2,"answer":"It can evade host immunity and recur after treatment.","explanation":"Biofilms are difficult to detect and treat, may resist systemic antimicrobials, and can recur after debridement."},
-    {"id":"wh-q17","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"abnormal-scarring","weakPointTags":["keloid","hypertrophic-scar"],"difficulty":"foundational","reviewStatus":"content-inspected","prompt":"A raised scar progressively extends onto skin beyond the original injury. Which diagnosis best fits this behavior?","options":["Hypertrophic scar","Keloid","Atrophic scar","Widened mature scar"],"correctIndex":1,"answer":"Keloid.","explanation":"Extension beyond the original wound boundary is the defining clinical distinction from a hypertrophic scar."},
-    {"id":"wh-q18","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"keloid-treatment","weakPointTags":["keloid","recurrence","multimodal-treatment"],"difficulty":"advanced","reviewStatus":"content-inspected","prompt":"For an auricular keloid, which general treatment approach is recommended to reduce recurrence?","options":["Excision alone in every case","Combination or multimodal treatment","Observation only regardless of symptoms","Immediate silicone before epithelialization"],"correctIndex":1,"answer":"Combination or multimodality treatment.","explanation":"Recurrence is high with many single-modality keloid treatments; combination or multimodality therapy is generally preferred. It gives examples including steroid injection with excision/debulking, silicone or pressure, and selected excision with radiotherapy."},
-    {"id":"wh-q19","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"failure-to-heal","weakPointTags":["hypoxia","perfusion","chronic-wound"],"difficulty":"foundational","reviewStatus":"content-inspected","prompt":"Which factor is the single most common reason for a wound to fail to heal?","options":["Tissue hypoxia","A moist wound environment","Mild sensory loss alone","Normal collagen turnover"],"correctIndex":0,"answer":"Tissue hypoxia.","explanation":"Poor oxygen delivery can result from inadequate perfusion, smoking, prior injury, radiation, or other causes and impairs repair."},
-    {"id":"wh-q20","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"smoking-impact","weakPointTags":["smoking","oxygenation","collagen-synthesis"],"difficulty":"advanced","reviewStatus":"content-inspected","prompt":"A patient continues to smoke after surgery. Which combination of effects most directly explains the increased risk of impaired wound healing?","options":["Improved tissue oxygenation and accelerated collagen deposition","Reduced tissue oxygenation with attenuation of inflammatory and proliferative activity","Increased angiogenesis without cellular effects","No measurable effect after a single exposure"],"correctIndex":1,"answer":"Reduced tissue oxygenation with attenuation of inflammatory and proliferative activity.","explanation":"Smoking is associated with reduced tissue oxygenation and impaired healing; cessation before surgery can reverse some, but not all, effects."}
+{"id":"wh-q1","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"phases","weakPointTags":["phases","timing"],"difficulty":"core","reviewStatus":"content-inspected","prompt":"Which statement about normal wound healing is correct?","options":["It consists of five distinct phases","The phases overlap and vary in duration","Vasodilation is the initial vascular response","Fetal wound healing differs from adult healing","The inflammatory phase always ends before fibroplasia begins."],"correctIndex":1,"answer":"The phases overlap and have different durations.","explanation":"Wound healing is a continuous, overlapping process; phases are not distinct or equal in duration."},
+{"id":"wh-q2","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"inflammation","weakPointTags":["inflammation","cellular-response"],"difficulty":"core","reviewStatus":"content-inspected","prompt":"Which cell type is dominant in the first 24 hours after a soft-tissue injury?","options":["Macrophage","Fibroblast","Neutrophil","Myofibroblast","Lymphocyte"],"correctIndex":2,"answer":"Neutrophil.","explanation":"Neutrophils are the early dominant leukocytes; macrophages become dominant after roughly 48 hours and coordinate repair."},
+{"id":"wh-q3","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"collagen","weakPointTags":["collagen","skin-matrix"],"difficulty":"core","reviewStatus":"content-inspected","prompt":"Which collagen type makes up the largest proportion of collagen in normal skin?","options":["Type II","Type III","Type IV","Type I","Type V"],"correctIndex":3,"answer":"Type I collagen.","explanation":"Type I is the major collagen type in skin and constitutes most collagen in the body."},
+{"id":"wh-q4","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"remodeling","weakPointTags":["remodeling","matrix-turnover"],"difficulty":"core","reviewStatus":"content-inspected","prompt":"At around six weeks after injury, which remodeling feature is expected?","options":["Collagen synthesis greatly exceeds breakdown","Net collagen amount is approximately stable while fibers remodel","Vascularity and cellularity continue to rise","Glycosaminoglycan production reaches its peak","Type III collagen continues to replace type I collagen throughout the wound."],"correctIndex":1,"answer":"Net collagen amount is approximately stable while fibers remodel.","explanation":"Remodeling includes a balance of collagen synthesis and degradation, while organization and cross-linking continue."},
+{"id":"wh-q5","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"collagen","weakPointTags":["collagen","remodeling"],"difficulty":"core","reviewStatus":"content-inspected","prompt":"Which collagen type is relatively predominant in an early healing wound around three weeks?","options":["Type I","Type III","Type IV","Type VII","Type II"],"correctIndex":1,"answer":"Type III collagen.","explanation":"Type III is produced early and is gradually replaced by type I during maturation."},
+{"id":"wh-q6","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"tensile-strength","weakPointTags":["tensile-strength","timeline"],"difficulty":"core","reviewStatus":"content-inspected","prompt":"After 10 weeks of direct closure of a forearm wound, what proportion of pre-injury tensile strength can be expected across the scar?","options":["20%","40%","60%","80%","100%"],"correctIndex":3,"answer":"Approximately 80% of pre-injury tensile strength at best.","explanation":"A completely healed wound may reach around 80% of pre-injury tensile strength, typically around 90 days (reported range 60 days to 1 year). It cites animal data; this is an approximate teaching estimate, not a guarantee for an individual wound."},
+{"id":"wh-q7","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"growth-factors","weakPointTags":["growth-factors","cell-signaling"],"difficulty":"core","reviewStatus":"content-inspected","prompt":"Which growth factor action is correctly paired?","options":["TGF-β — promotes fibroblast migration and proliferation","VEGF — suppresses endothelial proliferation","EGF — mainly stimulates endothelial cell division","PDGF — primarily stimulates keratinocyte proliferation","PDGF — inhibits fibroblast migration."],"correctIndex":0,"answer":"TGF-β promotes fibroblast migration and proliferation.","explanation":"FGF supports fibroblast and keratinocyte proliferation; VEGF promotes endothelial growth; EGF supports epithelial/fibroblast activity; PDGF affects fibroblasts, endothelial and smooth-muscle cells."},
+{"id":"wh-q8","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"wound-contraction","weakPointTags":["wound-contraction","myofibroblast"],"difficulty":"core","reviewStatus":"content-inspected","prompt":"Which cell is most directly responsible for contraction of a granulating wound?","options":["Keratinocyte","Neutrophil","Myofibroblast","Lymphocyte","Fibroblast"],"correctIndex":2,"answer":"Myofibroblast.","explanation":"Myofibroblasts possess contractile elements and reduce wound surface area during repair."},
+{"id":"wh-q9","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"epithelialization","weakPointTags":["epithelialization","keratinocyte"],"difficulty":"core","reviewStatus":"content-inspected","prompt":"Which cellular process facilitates keratinocyte mobilization during healing of a split-thickness skin-graft donor site?","options":["Permanent loss of basement membrane","Loss of contact inhibition","Leukocyte margination","Fibroblast apoptosis","Diapedesis"],"correctIndex":1,"answer":"Loss of contact inhibition.","explanation":"Keratinocytes mobilize and migrate after contact inhibition is released; cells behind the migrating front proliferate."},
+{"id":"wh-q10","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"wound-closure","weakPointTags":["wound-closure","healing-types"],"difficulty":"foundational","reviewStatus":"content-inspected","prompt":"What is the key feature that distinguishes primary from secondary healing in a skin wound?","options":["Whether the injury was caused by sharp trauma","Whether wound edges are closely approximated","Whether antibiotics were given","Whether the wound is on the limb","Whether the wound was closed with sutures rather than adhesive."],"correctIndex":1,"answer":"The degree of wound-edge approximation.","explanation":"Close approximation permits primary healing; a gap is filled by secondary healing, involving contraction and epithelialization."},
+{"id":"wh-q11","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"connective-tissue-disorders","weakPointTags":["connective-tissue-disorders","healing"],"difficulty":"core","reviewStatus":"content-inspected","prompt":"Which connective-tissue disorder is classically associated with lax skin but may have relatively normal wound healing?","options":["Ehlers–Danlos syndrome","Werner syndrome","Cutis laxa","Hutchinson–Gilford progeria","Osteogenesis imperfecta"],"correctIndex":2,"answer":"Cutis laxa.","explanation":"Cutis laxa may be associated with relatively normal wound healing, whereas Ehlers–Danlos syndrome, progeria and Werner syndrome may impair healing."},
+{"id":"wh-q12","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"steroids","weakPointTags":["steroids","vitamin-a","healing-factors"],"difficulty":"core","reviewStatus":"content-inspected","prompt":"Which vitamin may help counter steroid-associated impairment of wound healing?","options":["Vitamin C","Vitamin D","Vitamin K","Vitamin A","Vitamin B12"],"correctIndex":3,"answer":"Vitamin A.","explanation":"Vitamin A may improve epithelialization and help reverse some steroid-related impairment; benefits are not expected in every patient."},
+{"id":"wh-q13","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"smoking-cessation","weakPointTags":["smoking-cessation","cotinine"],"difficulty":"core","reviewStatus":"content-inspected","prompt":"A patient reports stopping tobacco before elective surgery. Which test is most useful to assess recent tobacco exposure?","options":["Platelet count","Urine cotinine","Serum nicotine only","Exhaled carbon dioxide","Exhaled carbon monoxide"],"correctIndex":1,"answer":"Urine cotinine.","explanation":"Urine cotinine is a useful biomarker of recent nicotine exposure and is more informative than measuring nicotine alone. Clinical interpretation note: cotinine also reflects nicotine exposure from nicotine-replacement products, so it cannot by itself distinguish tobacco use from nicotine replacement."},
+{"id":"wh-q14","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"nicotine-effects","weakPointTags":["nicotine","perfusion"],"difficulty":"advanced","reviewStatus":"content-inspected","prompt":"Which mechanism most directly links nicotine exposure to impaired skin-wound healing?","options":["Vasodilation with increased tissue perfusion","Reduced platelet adhesiveness","Vasoconstriction and reduced local blood supply","Increased collagen cross-linking","Increased collagen cross-linking"],"correctIndex":2,"answer":"Vasoconstriction and reduced local blood supply.","explanation":"Nicotine can constrict vessels and impair nutritive perfusion; tobacco smoke also has other harmful components."},
+{"id":"wh-q15","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"chemotherapy-timing","weakPointTags":["chemotherapy","timing"],"difficulty":"advanced","reviewStatus":"content-inspected","prompt":"A patient requires chemotherapy after direct closure of a soft-tissue wound. What interval after closure is generally suggested to reduce the risk of impairing early wound healing?","options":["Within 24 hours","After approximately 10–14 days","Only after 3 months","Only after complete scar maturation","After approximately 3–5 days"],"correctIndex":1,"answer":"After about 10–14 days, when clinically appropriate.","explanation":"Chemotherapy may have less impact on early wound healing when started after approximately 10–14 days, although timing must be individualised. This is a source-specific teaching point, not a universal instruction: wound status, regimen, cancer urgency and the oncology team’s plan must guide an individual decision."},
+{"id":"wh-q16","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"biofilm","weakPointTags":["biofilm","implant-infection"],"difficulty":"advanced","reviewStatus":"content-inspected","prompt":"Which statement best describes a property of an implant-associated biofilm?","options":["It is always visible on routine imaging","It reliably responds to systemic antibiotics alone","It can evade the host immune response","It forms only in sterile tissue","It is reliably eradicated by systemic antibiotics alone."],"correctIndex":2,"answer":"It can evade host immunity and recur after treatment.","explanation":"Biofilms are difficult to detect and treat, may resist systemic antimicrobials, and can recur after debridement."},
+{"id":"wh-q17","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"abnormal-scarring","weakPointTags":["keloid","hypertrophic-scar"],"difficulty":"foundational","reviewStatus":"content-inspected","prompt":"A raised scar progressively extends onto skin beyond the original injury. Which diagnosis best fits this behavior?","options":["Hypertrophic scar","Keloid","Atrophic scar","Widened mature scar","Hypertrophic scar"],"correctIndex":1,"answer":"Keloid.","explanation":"Extension beyond the original wound boundary is the defining clinical distinction from a hypertrophic scar."},
+{"id":"wh-q18","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"keloid-treatment","weakPointTags":["keloid","recurrence","multimodal-treatment"],"difficulty":"advanced","reviewStatus":"content-inspected","prompt":"For an auricular keloid, which general treatment approach is recommended to reduce recurrence?","options":["Excision alone in every case","Combination or multimodal treatment","Observation only regardless of symptoms","Immediate silicone before epithelialization","Excision alone as a universal first-line approach"],"correctIndex":1,"answer":"Combination or multimodality treatment.","explanation":"Recurrence is high with many single-modality keloid treatments; combination or multimodality therapy is generally preferred. It gives examples including steroid injection with excision/debulking, silicone or pressure, and selected excision with radiotherapy."},
+{"id":"wh-q19","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"failure-to-heal","weakPointTags":["hypoxia","perfusion","chronic-wound"],"difficulty":"foundational","reviewStatus":"content-inspected","prompt":"Which factor is the single most common reason for a wound to fail to heal?","options":["Tissue hypoxia","A moist wound environment","Mild sensory loss alone","Normal collagen turnover","Mild sensory loss without tissue injury"],"correctIndex":0,"answer":"Tissue hypoxia.","explanation":"Poor oxygen delivery can result from inadequate perfusion, smoking, prior injury, radiation, or other causes and impairs repair."},
+{"id":"wh-q20","type":"single-best-answer","sourceId":"essentials-qa-2023-ch1","sourceTopic":"smoking-impact","weakPointTags":["smoking","oxygenation","collagen-synthesis"],"difficulty":"advanced","reviewStatus":"content-inspected","prompt":"A patient continues to smoke after surgery. Which combination of effects most directly explains the increased risk of impaired wound healing?","options":["Improved tissue oxygenation and accelerated collagen deposition","Reduced tissue oxygenation with attenuation of inflammatory and proliferative activity","Increased angiogenesis without cellular effects","No measurable effect after a single exposure","Increased tissue oxygenation with accelerated collagen synthesis."],"correctIndex":1,"answer":"Reduced tissue oxygenation with attenuation of inflammatory and proliferative activity.","explanation":"Smoking is associated with reduced tissue oxygenation and impaired healing; cessation before surgery can reverse some, but not all, effects."}
   ],
   caseLinks: [],
   oralChallenge: 'Explain wound healing and discuss factors that may impair it.',
@@ -258,7 +253,6 @@ export const woundClosureLessonScaffold: PlasticSurgeryLesson = {
         'Avoid crushing tissue with forceps and repeated unnecessary needle passes.',
         'Do not close simply because the skin edges can be brought together: assess whether closure threatens perfusion or seals an unsuitable wound.'
       ],
-      checkpoint: { question: 'Name the main wound-specific factors that influence closure material and technique.', expectedAnswer: 'Tension, haemostasis requirement, repair type, wound location and characteristics, plus patient selection.', explanation: 'These are the decision factors highlighted in the Essentials chapter.' }
     },
     {
       id: 'wound-bed', title: '2. Wound-bed preparation: debridement and irrigation', kind: 'algorithm', estimatedMinutes: 8,
@@ -270,7 +264,6 @@ export const woundClosureLessonScaffold: PlasticSurgeryLesson = {
         'Irrigation removes gross contamination and foreign bodies; adequate technique and volume are more important than choosing a supposedly superior fluid.',
         'Irrigation does not replace debridement when necrotic tissue or biofilm is present.'
       ],
-      checkpoint: { question: 'Why should monopolar diathermy be avoided during initial debridement assessment?', expectedAnswer: 'It can obscure wound-edge bleeding used to assess viability and cause additional thermal tissue injury.', explanation: 'Sharp progressive debridement allows repeated assessment of tissue viability; use cautery for haemostasis after this assessment.' }
     },
     {
       id: 'closure-strategies', title: '3. Primary, delayed primary and secondary closure', kind: 'comparison', estimatedMinutes: 7,
@@ -289,7 +282,6 @@ export const woundClosureLessonScaffold: PlasticSurgeryLesson = {
         'Beware distortion in anatomically sensitive areas: secondary healing can cause lower-eyelid ectropion or nasal alar/nostril distortion.',
         'Secondary healing may take at least 6–8 weeks, depending on the anatomical site and defect size.'
       ],
-      checkpoint: { question: 'A contaminated wound is swollen at presentation. What closure strategy may be considered after debridement and reassessment?', expectedAnswer: 'Delayed primary closure, if contamination/infection has settled, tissues are viable and sufficiently lax, and direct closure is safe.', explanation: 'Oedematous, contaminated and recently infected wounds may be considered for delayed primary closure after reassessment.' }
     },
     {
       id: 'suture-principles', title: '4. Suture principles and material selection', kind: 'text', estimatedMinutes: 8,
@@ -302,7 +294,6 @@ export const woundClosureLessonScaffold: PlasticSurgeryLesson = {
         'Avoid braided sutures in contaminated wounds; monofilament material may be preferred.',
         'Deep sutures support the wound while superficial sutures are removed according to site and clinical context.'
       ],
-      checkpoint: { question: 'What is the governing principle when setting suture tension?', expectedAnswer: 'Provide enough support to offset tension while avoiding strangulation and perfusion compromise.', explanation: 'More sutures or tighter sutures are not automatically better.' }
     },
     {
       id: 'suture-techniques', title: '5. Suture techniques, eversion and special patterns', kind: 'comparison', estimatedMinutes: 8,
@@ -324,7 +315,6 @@ export const woundClosureLessonScaffold: PlasticSurgeryLesson = {
         'Avoid excessive mattress-suture compression and tissue strangulation.',
         'A figure-of-eight suture can secure fascia, muscle or tendon and help haemostasis, but it is not appropriate for skin closure.'
       ],
-      checkpoint: { question: 'Which suture pattern is described for reducing a circular defect before grafting or secondary healing?', expectedAnswer: 'Purse-string suture.', explanation: 'It reduces the defect circumference before definitive coverage or secondary healing.' }
     },
     {
       id: 'staples-adhesives', title: '6. Staples, tissue adhesives and strips', kind: 'comparison', estimatedMinutes: 6,
@@ -336,7 +326,6 @@ export const woundClosureLessonScaffold: PlasticSurgeryLesson = {
         'Tissue adhesives provide a waterproof seal and reduce wound-care burden; local hypersensitivity reactions are uncommon but reported.',
         'Surgical strips can support a sutured wound or close selected low-tension wounds.'
       ],
-      checkpoint: { question: 'Can tissue adhesive replace deep dermal approximation in a high-tension wound?', expectedAnswer: 'No. Tissue adhesive is not a substitute for good suture approximation in deep or high-tension wounds.', explanation: 'Adhesives are for appropriately selected superficial, well-approximated low-tension wounds.' }
     },
     {
       id: 'suture-removal-complications', title: '7. Suture removal, complications and final checklist', kind: 'key-points', estimatedMinutes: 6,
@@ -356,7 +345,6 @@ export const woundClosureLessonScaffold: PlasticSurgeryLesson = {
         'Check for haematoma/seroma, infection, edge ischaemia or necrosis, dehiscence and evolving scar problems.',
         'Reassess the patient, wound and closure choice rather than applying a fixed rule to every anatomical site.'
       ],
-      checkpoint: { question: 'What are the main complications of wound closure?', expectedAnswer: 'Seroma, infection, dehiscence, necrosis and scar problems.', explanation: 'These complications include seroma, infection, dehiscence, necrosis and scar problems.' }
     }
   ],
   knowledgeCheck: [
@@ -1597,7 +1585,6 @@ export const skinAnatomyLessonScaffold: PlasticSurgeryLesson = {
         'Hypodermis: adipose and connective tissue providing insulation, energy storage and mobility over deeper structures.',
         'Skin thickness varies by anatomical site; this matters when planning incision, graft and flap procedures.'
       ],
-      checkpoint: { question: 'Which two layers constitute the skin proper?', expectedAnswer: 'The epidermis and dermis. The hypodermis lies deep to the dermis.', explanation: 'The subcutaneous layer is closely related to the skin but is not counted as one of its two principal layers.' }
     },
     {
       id: 'embryology',
@@ -1614,7 +1601,6 @@ export const skinAnatomyLessonScaffold: PlasticSurgeryLesson = {
           ['Langerhans cell', 'Bone-marrow-derived precursor; mesenchymal lineage']
         ]
       },
-      checkpoint: { question: 'What is the embryological origin of melanocytes?', expectedAnswer: 'Neural crest.', explanation: 'Melanocytes migrate from the neural crest into the developing skin.' }
     },
     {
       id: 'epidermal-layers',
@@ -1638,7 +1624,6 @@ export const skinAnatomyLessonScaffold: PlasticSurgeryLesson = {
         'The stratum corneum contributes substantially to the thickness of glabrous skin.',
         'The epidermis has no intrinsic blood vessels; nutrients diffuse from the underlying dermal vascular network.'
       ],
-      checkpoint: { question: 'Which epidermal layer is characteristic of thick glabrous skin of the palms and soles?', expectedAnswer: 'Stratum lucidum.', explanation: 'The stratum lucidum is the additional translucent layer found in thick glabrous skin.' }
     },
     {
       id: 'epidermal-cells',
@@ -1658,7 +1643,6 @@ export const skinAnatomyLessonScaffold: PlasticSurgeryLesson = {
           ['Macrophage', 'Dermis', 'Phagocytosis and scavenging']
         ]
       },
-      checkpoint: { question: 'Which epidermal cell is responsible for antigen presentation?', expectedAnswer: 'The Langerhans cell.', explanation: 'Langerhans cells are antigen-presenting cells involved in cutaneous immune surveillance.' }
     },
     {
       id: 'dermal-architecture',
@@ -1680,7 +1664,6 @@ export const skinAnatomyLessonScaffold: PlasticSurgeryLesson = {
         'Eyelid skin is among the thinnest; scalp and back skin are among the thickest.',
         'The dermal–epidermal junction provides the interface between epithelial and connective-tissue compartments.'
       ],
-      checkpoint: { question: 'Which dermal layer contains most of the thick type I collagen bundles?', expectedAnswer: 'The reticular dermis.', explanation: 'The reticular dermis forms most of the dermal thickness and contains large type I collagen bundles.' }
     },
     {
       id: 'dermal-matrix',
@@ -1705,7 +1688,6 @@ export const skinAnatomyLessonScaffold: PlasticSurgeryLesson = {
         'Elastin fibres decrease with ageing and contribute to reduced recoil.',
         'Vitamin C and iron are required for normal collagen hydroxylation; deficiencies can impair collagen formation.'
       ],
-      checkpoint: { question: 'What is the approximate type I:type III collagen ratio in adult skin?', expectedAnswer: 'Approximately 4:1.', explanation: 'Type I collagen is the predominant collagen in normal adult skin.' }
     },
     {
       id: 'appendages-hypodermis',
@@ -1724,7 +1706,6 @@ export const skinAnatomyLessonScaffold: PlasticSurgeryLesson = {
           ['Hypodermal adipocyte', 'Energy storage, insulation and contour']
         ]
       },
-      checkpoint: { question: 'Which sweat gland is most directly involved in whole-body thermoregulation?', expectedAnswer: 'The eccrine sweat gland.', explanation: 'Eccrine glands are widely distributed and contribute to evaporative cooling.' }
     },
     {
       id: 'sensory-receptors',
@@ -1748,7 +1729,6 @@ export const skinAnatomyLessonScaffold: PlasticSurgeryLesson = {
         'Static two-point discrimination: sustained stimulus; classically linked to Merkel cell complexes.',
         'Use the receptor terminology in context; sensory testing also depends on nerve integrity and anatomical site.'
       ],
-      checkpoint: { question: 'Which receptor is classically associated with vibration and deep pressure?', expectedAnswer: 'The Pacinian corpuscle.', explanation: 'Pacinian corpuscles are rapidly adapting mechanoreceptors for vibration and deep pressure.' }
     },
     {
       id: 'cutaneous-circulation',
@@ -1763,7 +1743,6 @@ export const skinAnatomyLessonScaffold: PlasticSurgeryLesson = {
         'Skin perfusion is clinically relevant to incision placement, flap elevation, undermining, graft-bed assessment and wound healing.',
         'UEMS also expects knowledge of regional vascular, neuronal and lymphatic supply/drainage of the head and neck, trunk and limbs; those regional maps are covered in the relevant anatomical and reconstructive topics rather than inferred from this basic skin chapter.'
       ],
-      checkpoint: { question: 'How does the avascular epidermis receive oxygen and nutrients?', expectedAnswer: 'By diffusion from the underlying dermal vascular plexus.', explanation: 'The epidermis does not contain its own blood vessels.' }
     },
     {
       id: 'ageing-inherited-disorders',
@@ -1788,7 +1767,6 @@ export const skinAnatomyLessonScaffold: PlasticSurgeryLesson = {
         'Do not assume all inherited skin-laxity disorders have the same wound-healing behaviour.',
         'Elective aesthetic surgery requires individual assessment of tissue quality, vascular status, comorbidities and expected benefit.'
       ],
-      checkpoint: { question: 'Which inherited disorder is associated with hypermobile joints, fragile hyperextensible skin and easy bruising?', expectedAnswer: 'Ehlers–Danlos syndrome.', explanation: 'These are characteristic connective-tissue findings described in the chapter.' }
     }
   ],
   knowledgeCheck: [
@@ -1853,7 +1831,6 @@ export const skinGraftingLessonScaffold: PlasticSurgeryLesson = {
         'Composite graft: contains more than one tissue type, for example skin with cartilage.',
         'Alloplast: a synthetic material; it does not biologically integrate like living tissue.'
       ],
-      checkpoint: { question: 'A cadaveric split-thickness skin graft is applied temporarily to a burn wound. How is it classified?', expectedAnswer: 'An allograft.', explanation: 'The donor and recipient are different individuals of the same species.' }
     },
     {
       id: 'indications-bed', title: '2. Indications and recipient-bed requirements', kind: 'algorithm', estimatedMinutes: 7,
@@ -1867,7 +1844,6 @@ export const skinGraftingLessonScaffold: PlasticSurgeryLesson = {
         'Assess nicotine exposure, anticoagulation, previous radiotherapy and other comorbidities that may affect graft or donor-site healing.',
         'Consider biofilm as a cause of graft loss. If infection is suspected or there is a relevant infection history, perform careful debridement and consider post-debridement tissue culture; interpret results with the clinical picture and local protocol.'
       ],
-      checkpoint: { question: 'Can a skin graft reliably take directly on an exposed tendon without paratenon?', expectedAnswer: 'No. The recipient bed is avascular and cannot support reliable graft take.', explanation: 'A vascularised covering such as intact paratenon or healthy granulation tissue is needed.' }
     },
     {
       id: 'graft-types', title: '3. STSG versus FTSG', kind: 'comparison', estimatedMinutes: 8,
@@ -1891,7 +1867,6 @@ export const skinGraftingLessonScaffold: PlasticSurgeryLesson = {
         'FTSG transfers more dermal appendages and may transfer hair from the donor site; choose the donor site carefully.',
         'STSG generally has faster reinnervation; FTSG may provide more robust sensory recovery.'
       ],
-      checkpoint: { question: 'Which graft generally has less secondary contraction?', expectedAnswer: 'A full-thickness skin graft.', explanation: 'The greater dermal content is associated with less secondary contraction.' }
     },
     {
       id: 'contraction-donor', title: '4. Graft contraction and donor-site selection', kind: 'comparison', estimatedMinutes: 6,
@@ -1909,7 +1884,6 @@ export const skinGraftingLessonScaffold: PlasticSurgeryLesson = {
         'Choose donor skin with a suitable colour, texture, thickness and hair pattern for the recipient site.',
         'The scalp can be a useful STSG donor site in selected head and neck reconstruction, including burns: it may offer colour match, rapid healing and hair camouflage.'
       ],
-      checkpoint: { question: 'Which graft type has greater secondary contraction: STSG or FTSG?', expectedAnswer: 'STSG.', explanation: 'A thinner graft contains less dermis and is more prone to secondary contraction.' }
     },
     {
       id: 'graft-take', title: '5. The stages of graft take', kind: 'algorithm', estimatedMinutes: 8,
@@ -1928,7 +1902,6 @@ export const skinGraftingLessonScaffold: PlasticSurgeryLesson = {
         'A haematoma or seroma separates the graft from its bed and interferes with nutrient transfer and vascular connection.',
         'Secure fixation and an appropriate dressing help maintain uniform contact.'
       ],
-      checkpoint: { question: 'What is the correct sequence of skin graft take?', expectedAnswer: 'Fibrin adherence, plasmatic imbibition, inosculation, then revascularisation.', explanation: 'This is the sequence from initial attachment to establishment of a vascular supply.' }
     },
     {
       id: 'harvest-application', title: '6. Harvest, meshing and fixation', kind: 'comparison', estimatedMinutes: 8,
@@ -1947,7 +1920,6 @@ export const skinGraftingLessonScaffold: PlasticSurgeryLesson = {
         'A tie-over bolster provides even pressure and reduces shear and fluid collection.',
         'Negative pressure wound therapy can help secure grafts in difficult locations and large wounds; avoid routine bolster or NPWT use over a free or pedicled muscle flap when it would compromise flap pressure or monitoring.'
       ],
-      checkpoint: { question: 'Which graft is generally preferred over a hand joint when cosmetic and functional outcomes are important?', expectedAnswer: 'A sheet graft.', explanation: 'Meshing may worsen the cosmetic and functional result around a joint.' }
     },
     {
       id: 'ftsg-donor-care', title: '7. FTSG application and donor-site care', kind: 'text', estimatedMinutes: 6,
@@ -1960,7 +1932,6 @@ export const skinGraftingLessonScaffold: PlasticSurgeryLesson = {
         'A moist donor-site environment supports re-epithelialisation. Non-adherent dressings with an appropriate protective or occlusive layer are commonly used.',
         'Donor-site dressing choice and change frequency depend on wound characteristics and local practice.'
       ],
-      checkpoint: { question: 'Why can an STSG donor site re-epithelialise without primary closure?', expectedAnswer: 'Because dermal appendages remain in the donor bed and provide epithelial cells.', explanation: 'Hair follicles and other retained appendages support re-epithelialisation.' }
     },
     {
       id: 'failure-complications', title: '8. Graft failure and postoperative assessment', kind: 'algorithm', estimatedMinutes: 7,
@@ -1973,7 +1944,6 @@ export const skinGraftingLessonScaffold: PlasticSurgeryLesson = {
         'Smoking, anticoagulation and systemic comorbidities may increase risk.',
         'For a radial forearm flap donor site graft, retain paratenon over the flexor tendons and immobilise the wrist and hand during early graft take; a period of 1–2 weeks is commonly used.'
       ],
-      checkpoint: { question: 'A graft is pale and mobile on postoperative day 2 with a fluid collection beneath it. What is the likely problem?', expectedAnswer: 'Early graft separation due to a haematoma or seroma, with impaired adherence and take.', explanation: 'Fluid beneath the graft prevents close contact with the vascular recipient bed.' }
     }
   ],
   knowledgeCheck: [
@@ -2048,7 +2018,6 @@ export const skinCancerMelanomaLessonScaffold: PlasticSurgeryLesson = {
         'Photograph and measure lesions when monitoring is appropriate; obtain consent and document the comparison point.',
         'Use dermoscopy when trained, but do not let a reassuring dermoscopic impression override a concerning clinical history.'
       ],
-      checkpoint: { question: 'What is the first step when assessing an unfamiliar skin lesion?', expectedAnswer: 'Take a focused history and describe the lesion systematically before deciding on a diagnosis.', explanation: 'A structured description prevents premature closure and helps identify lesions that need histology.' }
     },
     {
       id: 'pigmented-naevi',
@@ -2072,7 +2041,6 @@ export const skinCancerMelanomaLessonScaffold: PlasticSurgeryLesson = {
         'A Spitz naevus may be a smooth, dome-shaped pink or red papule, often in children or young adults; rapid change still requires careful assessment.',
         'A patient with numerous or atypical naevi needs an individualised skin surveillance plan.'
       ],
-      checkpoint: { question: 'Which benign naevus is classically a small, stable, blue-black lesion?', expectedAnswer: 'Blue naevus.', explanation: 'The typical lesion is small and blue-black; a changing or atypical lesion should not be assumed benign.' }
     },
     {
       id: 'pigmented-mimics',
@@ -2094,7 +2062,6 @@ export const skinCancerMelanomaLessonScaffold: PlasticSurgeryLesson = {
         'Evolution or a clear difference from the patient’s other lesions should prompt further assessment.',
         'If melanoma cannot be confidently excluded, arrange appropriate biopsy rather than destructive treatment.'
       ],
-      checkpoint: { question: 'Why should a pigmented seborrhoeic keratosis be assessed carefully?', expectedAnswer: 'Because it can clinically mimic melanoma.', explanation: 'A benign label should not be assigned solely from pigmentation or a superficially familiar appearance.' }
     },
     {
       id: 'cysts',
@@ -2109,7 +2076,6 @@ export const skinCancerMelanomaLessonScaffold: PlasticSurgeryLesson = {
         'When inflamed or infected, control the acute process first; definitive cyst-wall removal is needed to reduce recurrence.',
         'Send excised tissue for histopathology when the diagnosis is uncertain or the lesion is atypical.'
       ],
-      checkpoint: { question: 'What is the main reason an epidermal inclusion cyst recurs after incomplete excision?', expectedAnswer: 'Residual cyst wall continues to produce keratin.', explanation: 'Complete removal of the cyst wall is important when definitive excision is undertaken.' }
     },
     {
       id: 'lipoma',
@@ -2124,7 +2090,6 @@ export const skinCancerMelanomaLessonScaffold: PlasticSurgeryLesson = {
         'Do not perform an unplanned excision of a potentially malignant soft-tissue tumour.',
         'Plan biopsy and definitive treatment with the team responsible for the oncological procedure when sarcoma is suspected.'
       ],
-      checkpoint: { question: 'Which feature should make you question a routine diagnosis of lipoma?', expectedAnswer: 'A deep, fixed or rapidly enlarging mass.', explanation: 'These features warrant imaging and a planned diagnostic pathway rather than simple office excision.' }
     },
     {
       id: 'dermatofibroma-pilomatrixoma',
@@ -2146,7 +2111,6 @@ export const skinCancerMelanomaLessonScaffold: PlasticSurgeryLesson = {
         'Explain scar location and recurrence or diagnostic uncertainty before excision.',
         'Histopathology confirms the diagnosis when the lesion is removed.'
       ],
-      checkpoint: { question: 'What clinical sign may be seen when a dermatofibroma is compressed from the sides?', expectedAnswer: 'A central dimple or depression.', explanation: 'The dimple sign is a useful clue, but it does not replace histology when the lesion is atypical.' }
     },
     {
       id: 'vascular-and-reactive',
@@ -2161,7 +2125,6 @@ export const skinCancerMelanomaLessonScaffold: PlasticSurgeryLesson = {
         'Persistent or atypical lesions should not be repeatedly cauterised without establishing the diagnosis.',
         'Consider other vascular lesions and malignant mimics when the clinical pattern is not classic.'
       ],
-      checkpoint: { question: 'What is the characteristic symptom of a pyogenic granuloma?', expectedAnswer: 'Easy or recurrent bleeding from a friable red lesion.', explanation: 'Its superficial vascular structure makes it bleed readily, often after minor contact.' }
     },
     {
       id: 'premalignant',
@@ -2183,7 +2146,6 @@ export const skinCancerMelanomaLessonScaffold: PlasticSurgeryLesson = {
         'Biopsy is indicated when the diagnosis is uncertain, the lesion is atypical, treatment fails or invasive disease is suspected.',
         'Discuss sun protection and surveillance of chronically sun-damaged skin.'
       ],
-      checkpoint: { question: 'What is Bowen disease?', expectedAnswer: 'Squamous cell carcinoma in situ.', explanation: 'It is an intraepidermal squamous malignancy without dermal invasion.' }
     },
     {
       id: 'biopsy',
@@ -2198,7 +2160,6 @@ export const skinCancerMelanomaLessonScaffold: PlasticSurgeryLesson = {
         'For an indeterminate soft-tissue mass, image first when appropriate and plan the biopsy tract with the definitive treatment team.',
         'Provide the pathologist with the clinical differential and relevant site information; correlate histology with the clinical picture.'
       ],
-      checkpoint: { question: 'Why should an uncertain pigmented lesion not be destroyed with cautery or laser before diagnosis?', expectedAnswer: 'Destruction removes the tissue needed for histopathological diagnosis and may delay recognition of melanoma.', explanation: 'A suspicious lesion needs an appropriate diagnostic biopsy.' }
     },
     {
       id: 'management-followup',
@@ -2213,7 +2174,6 @@ export const skinCancerMelanomaLessonScaffold: PlasticSurgeryLesson = {
         'Review histopathology and communicate the result and any further treatment clearly.',
         'Safety-net: return for rapid growth, colour or shape change, ulceration, spontaneous bleeding, persistent pain or a new regional node.'
       ],
-      checkpoint: { question: 'What must happen after excision of a lesion performed because its diagnosis was uncertain?', expectedAnswer: 'The histopathology result must be reviewed and communicated, with further management arranged if needed.', explanation: 'Excision is not complete care until the pathology result has been checked and acted on.' }
     }
   ],
   knowledgeCheck: [

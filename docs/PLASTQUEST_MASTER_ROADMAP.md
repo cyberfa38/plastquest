@@ -2523,3 +2523,10 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Added `perioral rejuvenation` to direct Study Room availability in `src/App.tsx`. Source review is marked reviewed and the lesson is eligible for Interactive status.
 - The next curriculum topic remains **Genioplasty** in the established sequence. Do not skip or add duplicate topic entries.
 - Final mobile/desktop visual acceptance remains a batch task after the curriculum is complete.
+
+
+## 2026-12-04 — Perioral Rejuvenation direct availability CI confirmation
+
+- The follow-up CI run `47304593617`, covering the `src/App.tsx` direct availability change, completed successfully. `npm install`, `npm run build`, and `npm run worker:check` all passed.
+- Perioral Rejuvenation is confirmed in the direct Study Room availability list and is eligible for Interactive status.
+- Work now proceeds to the next existing roadmap topic, **Genioplasty (Chapter 117)**.

@@ -4064,3 +4064,29 @@ if (crushDeglovingNode) {
   ];
   crushDeglovingNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true, oralPresentation: true };
 }
+
+
+// Tetanus and rabies considerations — exposure-based prophylaxis and public-health referral.
+const tetanusRabiesNode = curriculumRegistry.find(n => n.domain === 'Trauma' && n.topic === 'Tetanus and rabies considerations');
+if (tetanusRabiesNode) {
+  tetanusRabiesNode.sourceStatus = 'source-mapped';
+  tetanusRabiesNode.objectives = [
+    'Classify wounds by tetanus risk and obtain a reliable immunisation history',
+    'Recognise when tetanus vaccine and immunoglobulin assessment is required',
+    'Assess potential rabies exposure using animal species, health, availability for observation/testing and local epidemiology',
+    'Initiate immediate wound cleansing and arrange urgent public-health assessment',
+    'Distinguish tetanus prophylaxis from rabies post-exposure prophylaxis',
+    'Use current local guidance rather than outdated or universal vaccine schedules'
+  ];
+  tetanusRabiesNode.prerequisites = ['Initial assessment and resuscitation', 'Soft-tissue trauma', 'Hand infections', 'Facial soft-tissue trauma'];
+  tetanusRabiesNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 34: Facial Soft Tissue Trauma — Tetanus and Rabies', pages: 'pp. 431–434', verified: true, note: 'Tetanus risk factors, wound classification, vaccine history and animal exposure/rabies assessment.' },
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 95: Hand Infections — Human and Animal Bites', pages: 'pp. 1326–1327', verified: true, note: 'Bite-wound assessment, tetanus status and rabies exposure considerations.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 34: Facial Soft Tissue Trauma — Tetanus and Bite Wounds', pages: 'pp. 306–307', verified: true, note: 'Tetanus history and bite-wound assessment; historical prophylaxis schedules are not reproduced.' }
+  ];
+  tetanusRabiesNode.uemsCompetencies = [
+    'No standalone tetanus or rabies prophylaxis competency is specified in the cited UEMS PRAS curriculum.',
+    'This topic supports safe acute wound assessment, contamination-risk evaluation, infection prevention and appropriate public-health referral.'
+  ];
+  tetanusRabiesNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, assessmentAndClassification: true, principlesAndOptions: true, complications: true, outcomesAndFollowUp: true, recall: true, oralPresentation: true };
+}

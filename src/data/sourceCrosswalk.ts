@@ -3721,3 +3721,39 @@ if (maleAestheticPlasticSurgeryNode) {
     'Non-surgical rejuvenation: patient assessment, treatment planning, injectables, botulinum toxin and complication management.'
   ];
 }
+
+
+// Female Aesthetic Genital Plastic Surgery — directly inspected Chapter 125 source mapping.
+const femaleAestheticGenitalPlasticSurgeryNode = curriculumRegistry.find(n => n.domain === 'Aesthetic' && n.topic === 'Female aesthetic genital surgery');
+if (femaleAestheticGenitalPlasticSurgeryNode) {
+  femaleAestheticGenitalPlasticSurgeryNode.sourceStatus = 'source-mapped';
+  femaleAestheticGenitalPlasticSurgeryNode.objectives = [
+    'Describe vulvar anatomy, labial arterial supply and pudendal sensory innervation',
+    'Conduct a sensitive consultation and focused gynaecologic history with appropriate chaperone use',
+    'Assess aesthetic, functional, psychosocial and sexual motivations and identify contraindications',
+    'Compare edge excision, wedge resection, W-plasty and central de-epithelialisation labiaplasty',
+    'Protect the clitoral glans and dorsal clitoral nerves during hood reduction',
+    'Select labia majora augmentation or reduction according to skin and subcutaneous tissue',
+    'Distinguish vaginoplasty from perineoplasty and recognise bladder and rectal risks',
+    'Explain hymenoplasty limitations and preserve an adequate vaginal opening',
+    'Select mons pubis liposuction or monsplasty and protect the clitoral complex',
+    'Recognise vaginismus and describe the conservative treatment options'
+  ];
+  femaleAestheticGenitalPlasticSurgeryNode.prerequisites = [
+    'Female genital anatomy and embryology',
+    'Wound healing',
+    'Patient assessment and informed consent',
+    'Basic aesthetic surgery principles'
+  ];
+  femaleAestheticGenitalPlasticSurgeryNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 125: Female Aesthetic Genital Plastic Surgery', pages: '1762–1773', verified: true, note: 'Complete chapter inspected: anatomy, preoperative assessment, indications and contraindications, labiaplasty techniques, clitoral hood, labia majora, vaginoplasty, perineoplasty, hymenoplasty, mons pubis and vaginismus.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 125: Female Aesthetic Genital Plastic Surgery', pages: '1118–1125', verified: true, note: 'Inspected chapter question set and explanations. PLASTQUEST Knowledge Check questions are newly authored and not copied.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Genitourinary Surgery: Epispadias, anomalies of female genitalia, ambiguous genitalia and acquired perineal defects', pages: '81–82', verified: true, note: 'Mapped relevant anatomy, psychological and MDT principles, congenital/acquired defects and reconstructive competencies. UEMS does not define a separate elective female genital aesthetic surgery competency tier.' }
+  ];
+  femaleAestheticGenitalPlasticSurgeryNode.uemsCompetencies = [
+    'UEMS 2024 does not provide a dedicated elective female genital aesthetic surgery competency tier; its relevant module addresses genital anomalies and acquired defects.',
+    'BASIC knowledge: normal external genital anatomy and variation, psychological management, MDT approach, congenital and acquired defects and their causes.',
+    'INTERMEDIATE knowledge and skills: principles of vaginal reconstruction for congenital absence, acquired genital defects, local flap reconstruction of vagina/labia, and simple scar or labial adhesion release.',
+    'ADVANCED knowledge and skills: methods of female genital reconstruction after acquired defects and surgical correction of female genital anomalies. Do not relabel these reconstructive competencies as labiaplasty skill levels.'
+  ];
+}

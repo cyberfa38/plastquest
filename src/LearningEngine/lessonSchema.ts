@@ -688,7 +688,8 @@ export const perforatorFlapsLessonScaffold: PlasticSurgeryLesson = {
  sourceReviewStatus:'inspected',
  sources:[
   {sourceId:'essentials-2022-ch5',title:'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)',chapter:'Chapter 5: Perforator Flaps',pageRange:'pp. 57–68',mappingVerified:true,contentInspected:true},
-  {sourceId:'essentials-qa-2023-ch5',title:'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)',chapter:'Chapter 5: Perforator Flaps',pageRange:'pp. 46–53',mappingVerified:true,contentInspected:true}
+  {sourceId:'essentials-qa-2023-ch5',title:'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)',chapter:'Chapter 5: Perforator Flaps',pageRange:'pp. 46–53',mappingVerified:true,contentInspected:true},
+  {sourceId:'uems-2024',title:'UEMS European Training Requirements for PRAS, Version 2/2024',chapter:'Reconstructive Techniques for Skin and Soft Tissue Surgery',pageRange:'pp. 134–135',mappingVerified:true,contentInspected:true}
  ],
  sections:[
   {id:'pf-definition-anatomy',title:'1. Definition and vascular anatomy',kind:'anatomy',estimatedMinutes:10,

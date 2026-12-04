@@ -1,6 +1,6 @@
 # Abdominoplasty — Internal Content Review
 
-**Status:** Source review completed; technical CI pending.
+**Status:** Source review completed; technical CI passed (run `47417673086`).
 
 ## Source basis
 - Jeffrey E. Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 120, pp. 1693–1709.
@@ -38,7 +38,7 @@
 - [x] UEMS 2024 body-contouring module inspected.
 - [x] Section and question IDs audited.
 - [x] Knowledge Check explanations expanded.
-- [ ] Latest `npm install`, `npm run build`, `npm run worker:check` CI success.
+- [x] Latest `npm install`, `npm run build`, `npm run worker:check` CI success (run `47417673086`).
 - [ ] Final project-wide mobile/desktop visual acceptance after curriculum completion.
 
 ## Learner-facing editorial rule

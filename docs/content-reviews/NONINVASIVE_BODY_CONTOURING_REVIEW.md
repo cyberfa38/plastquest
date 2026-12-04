@@ -16,7 +16,7 @@
 - PAH: persistent paradoxical enlargement after cryolipolysis, unlikely spontaneous resolution and delayed correction after tissue softening, commonly with liposuction and/or excisional surgery.
 
 ### Q&A Companion Chapter 127
-- Inspected all nine question themes and answer explanations: treatment expectations and repeat sessions; modality mechanisms; cryolipolysis effects and evidence; HIFU mechanism, patient selection and response timing; LLLT mechanism, session pattern and skin injury; PAH diagnosis and management.
+- Inspected all ten question themes and answer explanations: treatment expectations and repeat sessions; modality mechanisms; cryolipolysis effects and evidence; HIFU mechanism, patient selection and response timing; LLLT mechanism, session pattern and skin injury; PAH diagnosis and management.
 - PLASTQUEST questions are original, clinically framed single-best-answer items. No source question or answer wording has been copied into the learner-facing bank.
 
 ### UEMS 2024
@@ -46,7 +46,7 @@
 - Section-level answer reveals are omitted where the answer would repeat visible teaching; the end-of-lesson Knowledge Check provides the active-recall assessment.
 - Existing Study Room topic was reused; no duplicate curriculum node was created.
 - App import, direct lesson availability and Study Room renderer route have been added.
-- Technical CI is pending; do not mark the lesson released until all three gates pass.
+- Technical CI is complete: GitHub Actions run `47340763200` passed `npm install`, `npm run build` and `npm run worker:check`.
 
 ## Release gate
 - `sourceReviewStatus` is reviewed.

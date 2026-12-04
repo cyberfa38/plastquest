@@ -2568,3 +2568,13 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Final mobile/desktop visual acceptance remains a project-wide end-stage task.
 
 - Editorial compliance pass: removed learner-facing UEMS/source-attribution wording from the professional-judgement section and question stem. Replaced it with a clinically useful psychological-suitability and realistic-expectations question; source-level mapping remains internal only.
+
+
+## 2026-12-04 — Abdominoplasty (Chapter 120) source/content review
+
+- Continued the established sequence after Brachioplasty. Reviewed Janis, Essentials of Plastic Surgery, 3rd ed., Chapter 120, pp. 1693–1709; Q&A Companion, 2nd ed., Chapter 120, pp. 1069–1081; UEMS ETR PRAS Version 2/2024, Body Contouring, Liposuction and Fat Grafting module, pp. 25–27.
+- Existing lesson contains 21 unique teaching sections. Audited all 20 existing Knowledge Check items; expanded 18 explanations and added one distinct scenario question (21 total) on modified abdominoplasty in the presence of unfavourable abdominal scarring.
+- Key source-grounded content reinforced: superficial versus deep fat vascularity; Huger zones and residual zone III perfusion; T7–T12 sensory anatomy; umbilical blood supply; procedure selection; subcostal scar risk; hernia examination and CT when uncertain; diver’s and pinch tests; striae counselling; umbilical stalk preservation; rectus plication material and xiphoid start; progressive tension sutures; selective undermining and lymphatic/perforator preservation; fleur-de-lis scar trade-off; postoperative flexion/early ambulation; seroma and VTE/PE response.
+- UEMS 2024 lists various abdominoplasty patterns, correction of lax abdominal musculature, regional liposuction and dog-ear scar revision as INTERMEDIATE technical procedures; modified abdominoplasty with unfavourable abdominal scarring is ADVANCED. The general body-contouring module separately requires psychological suitability assessment, risk-benefit analysis, counselling/consent and explanation of secondary effects. No source attribution should appear in learner-facing content.
+- `sourceReviewStatus` set to reviewed. Lesson CI is pending; do not mark final release verified until all technical checks pass.
+- Final mobile/desktop visual acceptance remains a project-wide end-stage task.

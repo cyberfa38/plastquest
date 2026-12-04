@@ -2387,3 +2387,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - If a supporting source does not cover a topic, record that transparently; do not claim it was inspected. Keep source metadata internal and learner-facing explanations free of source-recall language.
 - The next Study Room chapter after Chapter 124 is Chapter 125, Female Aesthetic Genital Plastic Surgery. The Essentials source is pp. 1762–1774; the Companion table of contents maps Chapter 125 to pp. 1118 onward. Inspect the actual text before writing the lesson.
 - Status of this fix: code committed; CI verification pending at time of roadmap update.
+
+## 2026-12-04 — Female Aesthetic Genital Plastic Surgery (Chapter 125) added
+
+- Directly inspected the complete Essentials of Plastic Surgery, 3rd ed. (2022), Chapter 125, pp. 1762–1773.
+- Inspected the corresponding Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023), Chapter 125, pp. 1118–1125. Questions in PLASTQUEST are newly authored and are not copied.
+- Inspected UEMS European Training Requirements for PRAS, Version 2/2024, Genitourinary Surgery module, pp. 81–82. UEMS addresses normal genital anatomy and variation, psychological and MDT principles, congenital/acquired genital defects and reconstruction. It does not define a separate elective female genital aesthetic surgery competency tier.
+- Searched the Plastic Surgery Board Review: Pearls of Wisdom source for labiaplasty, female genital aesthetic surgery and monsplasty; no directly relevant chapter or question set was identified. A separate vaginoplasty search result concerned gender affirmation surgery and was not used for this lesson.
+- Added `src/LearningEngine/femaleAestheticGenitalPlasticSurgeryLesson.ts` with 24 teaching sections, 20 original five-option single-best-answer Knowledge Check questions and one oral challenge.
+- Integrated the lesson into Study Room routing, Curriculum availability, Medical Search and the internal Source Crosswalk.
+- Core safety themes include respectful language and voluntary decision-making, chaperone use, labial arterial preservation, conservative clitoral hood reduction and dorsal clitoral nerve protection, avoidance of labia majora over-resection, bladder/rectal risk awareness, preservation of the pubic symphysis boundary during monsplasty, and counselling about hymenoplasty limitations.
+- Learner-facing content must not expose source titles, chapter/page references, source-recall language or bibliographic metadata.
+- Status: source-inspected, not clinically approved. Mandatory quality gate: exactly five options and one valid correct index per Knowledge Check; no empty/null/zero placeholders; checkpoint and reveal explanations add distinct value; mobile review and all CI checks required before completion.

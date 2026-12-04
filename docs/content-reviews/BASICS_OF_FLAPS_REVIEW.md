@@ -8,7 +8,7 @@
 
 ## Review scope
 
-The existing `basicsOfFlapsLessonScaffold` was reviewed in place. No duplicate lesson was created. The existing Study Room route and Foundations topic registration were retained.
+The existing `basicsOfFlapsLessonScaffold` was reviewed in place. No duplicate lesson was created. The existing Study Room route in `src/App.tsx`, Medical Search topic in `src/components/KnowledgeSearch.tsx`, automatic full-text registration through `src/data/lessonSearchIndex.ts`, and Foundations topic registration were verified and retained.
 
 ## Implementation QA changes
 
@@ -22,7 +22,8 @@ The existing `basicsOfFlapsLessonScaffold` was reviewed in place. No duplicate l
 - Clarified the physical flap-survival measures of maintaining moisture at flap edges and avoiding local hypothermia.
 - Removed learner-facing source-attribution wording from the flap-survival section.
 - Strengthened explanations so they provide the clinical rationale rather than merely repeating the correct option.
-- Corrected the Q&A Companion page mapping to pp. 29–45 and recorded the relevant UEMS curriculum pages. No numeric UEMS competency code was invented; `uemsCompetencies` remains empty.
+- Corrected the Q&A Companion page mapping to pp. 29–45 and recorded the relevant UEMS curriculum pages. The `sourceCrosswalk.ts` node is now `source-mapped` with verified Janis, Q&A Companion and UEMS source records. No numeric UEMS competency code was invented; `uemsCompetencies` remains empty.
+- Updated lesson metadata to version `0.1.1` and `lastReviewed: 2026-12-04`.
 
 ## Validation
 
@@ -33,6 +34,9 @@ The existing `basicsOfFlapsLessonScaffold` was reviewed in place. No duplicate l
 - No malformed Mathes–Nahai checkpoint remains.
 - No learner-facing source-attribution phrase remains in the lesson content.
 - Source review status remains `inspected`.
+- Study Room route, Medical Search topic and full-text search index registration verified.
+- Source Crosswalk status is `source-mapped`; content is not `reviewed` or `learning-ready`.
+- CI run `47423554681` passed `npm install`, `npm run build` and `npm run worker:check`.
 
 ## Status and limitations
 

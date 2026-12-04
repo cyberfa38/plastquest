@@ -37,3 +37,14 @@ Scope: Original PLASTQUEST questions reviewed for source-concept consistency, an
 - Human reviewer should confirm question keys, language, clinical nuance, and exam appropriateness before setting any item to `clinically-reviewed` or `approved`.
 - XP/mastery remain disabled while the lesson's source-review status is scaffold/unreviewed.
 - Wrong-answer weak-point and spaced-review tracking is local-device persistence, not account/cloud sync yet.
+
+
+## 2026-12-04 — Lesson implementation quality pass
+- Inspected the live Study Room scaffold in `src/LearningEngine/lessonSchema.ts` against the directly retrieved Chapter 1 teaching text and Q&A answer explanations.
+- Expanded the systemic/local factor section to include source-supported comorbidities, oxygen delivery, infection and biofilm behaviour, smoking constituents and cessation, cotinine interpretation, corticosteroids, selected vitamin deficiencies, antineoplastic timing caveats and lathyrogens.
+- Removed all 10 inline checkpoints from this scaffold because each answer was already disclosed in its own visible teaching section. The 20-question end-of-lesson bank remains the recall assessment.
+- Removed learner-facing source-attribution wording from the lesson.
+- Added a fifth option to each of the 20 original Knowledge Checks; all answer indices were retained and each item still has one intended best answer.
+- Verification: the Wound Healing record contains 10 teaching sections and 20 Knowledge Checks, each with five options. This is a code/content consistency check, not clinical validation.
+- Status remains `inspected` / `content-inspected`. No UEMS competency code was added because a directly verified topic-specific mapping was not available in the inspected excerpt. Independent specialist clinical review remains outstanding; XP/mastery must remain locked.
+- CI run triggered by the code change: `47418900453` (in progress at the time this record was written).

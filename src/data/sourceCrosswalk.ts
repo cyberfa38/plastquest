@@ -1033,6 +1033,45 @@ if (skinCancerNode) {
   skinCancerNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
 
+ 
+// Soft-tissue sarcoma: Janis Chapter 96 and UEMS 2024 Sarcoma syllabus directly inspected.
+const softTissueSarcomaNode = curriculumRegistry.find(n => n.domain === 'Skin & Soft Tissue' && n.topic === 'Soft-tissue sarcoma');
+if (softTissueSarcomaNode) {
+  softTissueSarcomaNode.sourceStatus = 'source-mapped';
+  softTissueSarcomaNode.objectives = [
+    'Recognise clinical warning features of soft-tissue sarcoma and distinguish suspicious masses from common benign mimics',
+    'Plan focused history, examination and neurovascular assessment',
+    'Select appropriate imaging and histological diagnostic methods',
+    'Understand classification, grading, staging and patterns of spread',
+    'Plan biopsy access so the tract can be removed with definitive resection',
+    'Discuss marginal, wide and compartmental resection, limb preservation and MDT treatment',
+    'Plan reconstruction and follow-up according to the defect and adjuvant treatment',
+  ];
+  softTissueSarcomaNode.prerequisites = ['Soft-tissue anatomy', 'Wound healing', 'Flap principles'];
+  softTissueSarcomaNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 96: Benign and Malignant Masses of the Hand', pages: 'pp. 1337–1353', verified: true, note: 'Content inspected for hand soft-tissue sarcoma presentation, imaging, biopsy principles, histological subtypes and management.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 96: Benign and Malignant Masses of the Hand', pages: 'pp. 846–848', verified: true, note: 'Answer explanations inspected for red flags, MRI, core needle biopsy, biopsy-tract planning and sarcoma treatment principles. Learner-facing questions are original.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Sarcoma', pages: 'pp. 142–144', verified: true, note: 'Directly inspected for sarcoma classification, grading, staging, imaging, biopsy access, resection options, limb preservation, radiotherapy, chemotherapy, reconstruction and follow-up.' },
+  ];
+  softTissueSarcomaNode.uemsCompetencies = [
+    'Sarcoma: diagnosis and management of all forms of soft-tissue sarcoma',
+    'Clinical features, differential diagnosis, classification, grading, staging and patterns of spread',
+    'Imaging modalities and methods for obtaining histological diagnosis; correct positioning of biopsy access',
+    'Resection options, limb-preserving surgery and adjuvant radiotherapy',
+    'Reconstruction options according to anatomical site and defect analysis',
+    'MDT management, systemic therapy and follow-up',
+  ];
+  softTissueSarcomaNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}
+
+// DFSP remains a crosswalk-only subtype node until a directly inspected Study Room source supports subtype-specific teaching.
+const dfspNode = curriculumRegistry.find(n => n.domain === 'Skin & Soft Tissue' && n.topic === 'DFSP');
+if (dfspNode) {
+  dfspNode.sourceStatus = 'unmapped';
+  dfspNode.prerequisites = ['Benign and Premalignant Skin Lesions', 'Soft-tissue sarcoma'];
+  dfspNode.objectives = ['Subtype-specific DFSP teaching is deferred pending direct inspection of an approved Study Room source.'];
+}
+
 
 // Burns: Chapter 21 and UEMS 2024 pages 41–44 directly inspected; source-inspected, not clinically approved.
 const burnsNode = curriculumRegistry.find(n => n.domain === 'Skin & Soft Tissue' && n.topic === 'Burns');

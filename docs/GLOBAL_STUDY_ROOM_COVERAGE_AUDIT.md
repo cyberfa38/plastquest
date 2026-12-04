@@ -2,17 +2,17 @@
 
 **Audit date:** 2026-12-04  
 **Scope:** All visible Study Room worlds, topic registry, source crosswalk, direct/pilot routing, Medical Search registration and known duplicate/placeholder decisions.  
-**Status:** Navigation and source-mapping alignment completed; final CI verification pending. Content completeness gaps are recorded below and remain open.
+**Status:** Skin & Soft Tissue tumour remediation implemented; current CI passed. Global audit remains open for the DFSP source gap and final search/route reconciliation.
 
 ## Executive inventory
 
 - **8 Study Room worlds** are registered.
-- **144 visible topics** are present across the eight worlds.
-- **149 curriculum registry entries** are present; five are internal crosswalk-only entries rather than visible navigation topics.
+- **145 visible topics** are present across the eight worlds.
+- **148 curriculum registry entries** are present; three are internal crosswalk-only entries rather than visible navigation topics.
 - No duplicate topic labels were found within a visible world.
-- After the navigation/crosswalk corrections in this audit, all 144 visible topics have matching curriculum registry names and source mappings.
-- Current visible-topic source statuses: **118 source-mapped** and **26 reviewed**. No topic is marked learning-ready; independent clinical/editorial approval remains a separate gate.
-- **Two visible Aesthetic topics still lack a learner-facing lesson/route:** Fat grafting and Hair transplantation. Their primary and Q&A sources are identified and their crosswalk entries are mapped; dedicated interactive lessons remain to be created.
+- After the navigation/crosswalk corrections in this audit, all 145 visible topics have matching curriculum registry names and source mappings.
+- Current visible-topic source statuses: **119 source-mapped** and **26 reviewed**. No topic is marked learning-ready; independent clinical/editorial approval remains a separate gate.
+- Fat Grafting and Hair Transplantation now have dedicated learner-facing lessons and direct Study Room routes.
 
 ## Navigation and routing corrections completed
 
@@ -37,14 +37,14 @@
 | Breast | 14 | Breast Assessment and Oncoplastic Techniques added; Breast Augmentation label aligned. |
 | Trunk & Lower Extremity | 9 | Visible topics align with the registry and existing lesson routes. |
 | Hand & Upper Extremity | 28 | Nerve Transfers mapped; Peripheral Nerve Injuries remains out of navigation by prior decision while its search record is retained. |
-| Aesthetic Surgery | 28 | Aesthetic Complications removed; Otoplasty reuses Prominent Ear; Fat Grafting and Hair Transplantation still need dedicated lessons. |
+| Aesthetic Surgery | 28 | Aesthetic Complications removed; Otoplasty reuses Prominent Ear; Fat Grafting and Hair Transplantation have dedicated lessons. |
 | Trauma & Emergency | 12 | All 12 topics have been implemented/audited; final topic CI and documentation checks are being closed. |
 
 ## Internal crosswalk-only entries
 
 The five entries not shown as standalone navigation topics are:
 - **Facial soft-tissue trauma** under Head & Neck: intentional cross-domain source mapping to the same Trauma & Emergency lesson.
-- **Soft-tissue sarcoma**, **DFSP**, and **Margins and reconstruction** under Skin & Soft Tissue: these are not currently visible as separate topics. DFSP and soft-tissue sarcoma require a future decision on dedicated lessons and navigation; margins/reconstruction may be retained as a subtopic within skin cancer lessons rather than a separate navigation item.
+- **DFSP** and **Margins and reconstruction** under Skin & Soft Tissue: DFSP remains internal pending a directly inspected subtype-specific source; margins/reconstruction are integrated into relevant tumour lessons. Soft-tissue Sarcoma is now a visible independent lesson.
 
 ## Remaining content gaps and next work
 
@@ -65,6 +65,6 @@ The five entries not shown as standalone navigation topics are:
 
 ## CI and release gate
 
-- Latest CI must be re-run after the Skin & Soft Tissue lesson refactor and registry updates.
+- Latest CI run `47415775089` passed `npm install`, `npm run build` and `npm run worker:check` after the sarcoma route, lesson and Knowledge Search updates. The full-text lesson index validated 133 imported lesson records.
 - Do not mark this audit complete until `npm install`, `npm run build` and `npm run worker:check` all pass on the final code state.
 - Do not mark source-mapped lessons learning-ready until independent clinical/editorial approval is recorded.

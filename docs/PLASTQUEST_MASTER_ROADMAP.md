@@ -2365,3 +2365,14 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - UEMS distinction: buttock lift is listed as an ADVANCED technical procedure. Buttock augmentation is not separately assigned a technical skill level in the cited list; do not conflate the two.
 - Keep source names, chapter/page references and source-recall wording out of learner-facing content. All Knowledge Check questions are newly authored.
 - Status: source-inspected, not clinically approved. Mandatory quality gate: exactly five options and one valid correct index per question; no empty/null/zero placeholders; checkpoint and reveal explanations add distinct value; mobile review and CI required before completion.
+
+## 2026-12-04 — Male Aesthetic Plastic Surgery (Chapter 124) added
+
+- Directly inspected the complete Essentials of Plastic Surgery, 3rd ed. (2022), Chapter 124, pp. 1747–1761.
+- Inspected relevant Q&A Companion material covering male lower-lid blepharoplasty, hairline planning and expected postoperative shedding, male chest aesthetics and male rhinoplasty anatomy. The dedicated Gynecomastia chapter remains the deeper source for full gynecomastia assessment and grading; this lesson covers its male-aesthetic context without duplicating that full lesson.
+- Checked UEMS European Training Requirements for PRAS, Version 2/2024, Aesthetic Surgery syllabus and competency tables, pp. 19–29. UEMS does not define a separate male-aesthetic procedural competency tier; map skills to the general facial rejuvenation, rhinoplasty, body-contouring and non-surgical rejuvenation domains.
+- Added `src/LearningEngine/maleAestheticPlasticSurgeryLesson.ts` with 24 teaching sections, 20 original five-option single-best-answer Knowledge Check questions and one oral challenge.
+- Integrated the lesson into Study Room routing, Curriculum availability, Medical Search and the internal Source Crosswalk.
+- Source topics include male facelift and haematoma prevention, upper/lower blepharoplasty, male rhinoplasty anatomy and goals, hair transplantation, gynecomastia overview and male chest contour, abdominoplasty, liposuction and abdominal etching, male buttock augmentation, injectables, botulinum toxin, fillers, nonsurgical fat reduction and hair removal.
+- Learner-facing content must not expose source titles, chapter/page references, source recall language or bibliographic metadata. Questions are newly authored and explanations must add clinical reasoning rather than repeat the answer.
+- Status: source-inspected, not clinically approved. Mandatory quality gate: exactly five options and one valid correct index per Knowledge Check; no empty/null/zero placeholders; distinct checkpoint and reveal explanations; mobile review and all CI checks required before completion.

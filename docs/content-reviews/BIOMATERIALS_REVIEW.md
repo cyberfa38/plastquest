@@ -15,8 +15,9 @@ The existing `biomaterialsLessonScaffold` was reviewed and revised in place. The
 - Preserved all seven teaching sections and all seven section-level Knowledge Check checkpoints.
 - Preserved learner-controlled **Reveal Answer** behaviour; expected answers and explanations remain hidden until the learner requests them.
 - Kept section checkpoints separate from the scored end-of-lesson Knowledge Check.
-- Added the clinical application of the foreign body response in two-stage flexor tendon reconstruction: formation of a pseudosheath that facilitates tendon graft gliding.
+- Added the clinical application of the foreign body response in two-stage flexor tendon reconstruction: a silicone Hunter rod forms a smooth circumferential pseudosheath for tendon graft gliding; the second stage follows sheath maturation, commonly around 3 months depending on the clinical situation.
 - Refined the mesh discussion so biologic matrices are presented as a possible option in selected contaminated/high-risk fields, not as a universal infection-proof solution.
+- Expanded the ADM cross-linking discussion: increased strength/stiffness, prolonged lifespan and reduced antigenicity are balanced against delayed incorporation, prolonged inflammation, increased infection risk and bowel adhesion formation.
 - Removed learner-facing textbook attribution from the silicone implant imaging paragraph. The lesson now directs learners to current local regulatory/manufacturer surveillance guidance rather than presenting a dated schedule as universally current.
 
 ## Knowledge Check changes
@@ -25,7 +26,7 @@ The existing `biomaterialsLessonScaffold` was reviewed and revised in place. The
 - Standardised all 18 questions to five options.
 - Preserved the original 12 question IDs and correct-answer indices.
 - Added six original questions covering:
-  - cross-linking of ADM and material strength/stiffness;
+  - cross-linking of ADM, material strength/stiffness and the trade-offs of delayed incorporation, inflammation, infection and bowel adhesions;
   - ADM use and capsular contracture;
   - the decellularized nature of human ADM;
   - the pseudosheath mechanism in staged flexor tendon reconstruction;

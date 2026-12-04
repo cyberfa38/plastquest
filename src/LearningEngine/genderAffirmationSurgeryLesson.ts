@@ -22,7 +22,7 @@ export const genderAffirmationSurgeryLesson:PlasticSurgeryLesson={
   'Compare metoidioplasty and phalloplasty according to patient goals and reconstructive possibilities',
   'Describe phalloplasty components, flap options, urethral reconstruction and major complications',
   'Explain transfeminine genital reconstruction options and the importance of dilation and long-term follow-up',
-  'Map knowledge, clinical skills and technical procedures to the UEMS competency framework'
+  'Relate clinical knowledge, patient management and operative skills to the relevant competency framework'
  ],
  prerequisites:['Facial skeletal and soft-tissue anatomy','Breast anatomy and reconstruction','Microsurgery and flap principles','Urethral and perineal anatomy','Patient assessment and informed consent'],
  tags:['gender affirmation surgery','gender dysphoria','facial feminization','facial masculinization','breast augmentation','chest masculinization','metoidioplasty','phalloplasty','vaginoplasty','multidisciplinary care'],
@@ -53,7 +53,7 @@ export const genderAffirmationSurgeryLesson:PlasticSurgeryLesson={
    ['Assess medical and surgical history, medications, hormone therapy, smoking and relevant thromboembolic or anaesthetic risks.','Assess psychological state and available support without assuming that gender identity is a mental disorder.','Use current national and international guidance and local pathways; requirements may differ by procedure and jurisdiction.','Discuss timing, staging, alternatives and the possibility that not all goals can be achieved surgically.'],
    'What is the core role of the multidisciplinary team?',
    'To coordinate assessment and psychosocial support, clarify goals and help the patient make an informed, realistic decision.',
-   'The UEMS framework explicitly expects MDT working and assessment of the patient’s psychological state.'),
+   'Multidisciplinary assessment includes medical coordination, psychosocial support and evaluation of the patient’s psychological state.'),
   section('consent-and-expectations','Informed consent and realistic expectations','pitfall',
    'Consent must be specific to the planned procedure and include functional as well as aesthetic outcomes. Discuss scars, sensation, sexual function, urinary function, donor-site morbidity, staged procedures, revision risk and the possibility of complications that may require further surgery. Do not promise a particular social, psychological or sexual outcome.',
    ['Clarify which outcomes are priorities for the patient.','Explain what a procedure cannot achieve as clearly as what it can achieve.','Document alternatives, staging, limitations and the patient’s understanding.','Use current local standards rather than treating older published eligibility checklists as universal rules.'],

@@ -58,7 +58,7 @@ const topicSeed: { domain: string; part: string; topics: string[] }[] = [
  {domain:'Breast',part:'Part IV — Breast',topics:['Breast anatomy and embryology','Congenital breast deformities','Augmentation','Mastopexy','Augmentation-mastopexy','Breast reduction','Gynecomastia','Breast cancer','Autologous reconstruction','Implant reconstruction','Secondary reconstruction','Nipple-areola reconstruction','Breast assessment','Oncoplastic techniques']},
  {domain:'Trunk & Lower Extremity',part:'Part V — Trunk & Lower Extremity',topics:['Chest wall reconstruction','Abdominal wall reconstruction','Posterior trunk reconstruction','Perineal reconstruction','Genitourinary reconstruction','Pressure sores','Lower extremity reconstruction','Foot ulcers','Lymphedema']},
  {domain:'Hand Surgery',part:'Part VI — Hand, Wrist & Upper Extremity',topics:['Hand anatomy and biomechanics','Basic hand examination','Congenital hand anomalies','Carpal fractures','Carpal instability and dislocations','Distal radius fractures','Metacarpal and phalangeal fractures','Fingertip and nail-bed injuries','Flexor tendon injuries','Extensor tendon injuries','Peripheral nerve injuries','Peripheral nerve reconstruction','Brachial plexus','Hand and finger amputations','Replantation','Hand transplantation','Targeted muscle reinnervation','Hand rehabilitation','Thumb reconstruction','Soft-tissue coverage of the hand and upper extremity','Dupuytren disease','Compression neuropathies','Tendon transfers','Hand infections','Benign and malignant masses of the hand','Rheumatoid arthritis of the hand','Osteoarthritis of the hand','Upper-extremity vascular disorders']},
- {domain:'Aesthetic',part:'Part VII — Aesthetic Surgery',topics:['Aesthetic facial anatomy','Facial analysis','Skin care','Neurotoxins','Soft-tissue fillers','Rhinoplasty','Secondary Rhinoplasty','Rhinoplasty principles','Blepharoplasty','Brow and forehead','Facelift and neck lift','Fat grafting','Otoplasty','Body contouring','Aesthetic complications']},
+ {domain:'Aesthetic',part:'Part VII — Aesthetic Surgery',topics:['Aesthetic facial anatomy','Facial analysis','Skin care','Neurotoxins','Soft-tissue fillers','Rhinoplasty','Secondary Rhinoplasty','Rhinoplasty principles','Blepharoplasty','Blepharoptosis','Brow and forehead','Facelift and neck lift','Fat grafting','Otoplasty','Body contouring','Aesthetic complications']},
  {domain:'Trauma',part:'Cross-cutting — Trauma & Emergency',topics:['Initial assessment and resuscitation','ABCDE primary survey','Soft-tissue trauma','Soft-tissue injuries','Open fractures and orthoplastic care','Mangled extremity and salvage decisions','Vascular injury','Facial soft-tissue trauma','Hand trauma','Compartment syndrome','Crush and degloving','Tendon and nerve injuries','Tetanus and rabies considerations','Burn assessment and TBSA','Fluid resuscitation','Inhalation injury','Escharotomy','Burn wound excision and grafting']},
 ];
 const emptyChecklist = {
@@ -3398,4 +3398,27 @@ if (blepharoplastyNode) {
     'ADVANCED: understand applications, indications, limitations and complications of blepharoplasty alone and in combination with other techniques'
   ];
   blepharoplastyNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}
+
+
+// Blepharoptosis: source mapping based on direct inspection of the dedicated eyelid ptosis chapter.
+const blepharoptosisNode = curriculumRegistry.find(n => n.domain === 'Aesthetic' && n.topic === 'Blepharoptosis');
+if (blepharoptosisNode) {
+  blepharoptosisNode.sourceStatus = 'source-mapped';
+  blepharoptosisNode.objectives = [
+    'Distinguish true blepharoptosis from pseudoptosis and dermatochalasis',
+    'Classify congenital and acquired ptosis by cause',
+    'Measure MRD1, palpebral fissure and levator excursion',
+    'Assess pupils, ocular motility, Bell phenomenon and ocular surface',
+    'Recognise urgent neurogenic and neuromuscular causes',
+    'Apply Hering law and select an operation according to levator function',
+    'Prevent and manage lagophthalmos and corneal exposure'
+  ];
+  blepharoptosisNode.prerequisites = ['Aesthetic facial anatomy', 'Facial analysis', 'Blepharoplasty'];
+  blepharoptosisNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 111: Blepharoptosis', pages: 'pp. 1546–1559', verified: true, note: 'Directly inspected eyelid anatomy, classification, measurements, levator function, ocular examination, Hering law, operative selection and complications.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 111: Blepharoptosis', pages: 'pp. 980–987', verified: true, note: 'Directly inspected applied clinical questions and explanations on ptosis surgery, Hering law, frontalis suspension and complications. PLASTQUEST questions are newly written.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Aesthetic Surgery of Face, Orbit, Forehead, Scalp, Lips & Neck', pages: 'pp. 19–20', verified: true, note: 'Mapped only to the broader eyelid and periorbital aesthetic surgery scope; no separate named blepharoptosis competency is claimed.' }
+  ];
+  blepharoptosisNode.uemsCompetencies = [];
 }

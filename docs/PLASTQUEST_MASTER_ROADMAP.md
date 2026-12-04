@@ -1,6 +1,6 @@
 # PLASTQUEST Master Product Roadmap
 **Status:** Living roadmap — authoritative continuation point  
-**Last updated:** 2026-12-04  
+**Last updated:** 2026-12-04 — continuation protocol and Gender Affirmation Surgery integration  
 **North star:** Become the most useful plastic surgery learning platform across the learner journey—from first exposure to plastic surgery through residency, fellowship, specialist practice, and board preparation.
 
 > PLASTQUEST is a knowledge and clinical-reasoning platform first, an exam simulator second, and a game that makes consistent learning rewarding throughout.
@@ -42,6 +42,48 @@ This separation is authoritative and must be checked before every content task.
 3. If Case Arena: use the case-book sequence and case-specific source material.
 4. Update only the relevant product-area status and cross-links; never merge the two sequences.
 5. If a source case also represents a textbook topic, teach the topic in Study Room according to Essentials and place the case scenario in Case Arena.
+
+## 0.2. Continuation, working method & chat handoff protocol (authoritative)
+
+This section is mandatory at the beginning and end of every PLASTQUEST work session. The roadmap is the durable source of truth; a new ChatGPT conversation must resume from this file and the GitHub repository, not from conversational guesswork.
+
+### How to resume after a chat limit or in a new conversation
+1. Fetch and read this roadmap, especially the latest dated work-log entry and the next-topic instruction.
+2. Confirm the current repository state from GitHub. Never assume the previous conversation's last edit was saved or that a CI run passed.
+3. Identify the product area. The active workstream here is **Study Room → Essentials chapter order → Aesthetic Surgery**; do not use Case Arena case order.
+4. Confirm the next Essentials chapter and search the repository for an existing lesson/topic before creating anything. If a lesson exists, audit and revise it; if it does not exist, create one and integrate it into the existing Study Room tree.
+5. Reopen the exact relevant user-library sources before writing: Janis Essentials (primary), Q&A Companion and Pearls (reinforcement), UEMS 2024 (competency mapping). Do not use web research for ordinary lesson writing. If external verification is specifically requested or a source gap is identified, label it separately and do not silently blend it into source-derived content.
+6. Review the relevant source chapter and Q&A explanations, then map UEMS coverage. Never invent page ranges, competencies or source facts. If a point is absent, state that internally rather than filling the gap.
+7. Create original learner-facing teaching and original MCQs. Keep the source's scope, terminology and framing. Do not copy source questions or long passages.
+8. Audit every section and every question: unique stable IDs, supported section kinds, no duplicate content, five options, valid answer index, meaningful explanation, and a genuine checkpoint that is not already revealed in the teaching text.
+9. Remove learner-facing source attribution ("according to Janis", "the chapter says", "which item is in UEMS", page/chapter references). Source mapping and provenance belong in `docs/content-reviews/*.md` and internal lesson metadata only.
+10. Check `src/App.tsx`: import, Study Room renderer route and direct availability entry. Avoid duplicate imports, routes or curriculum topics.
+11. Update the lesson, internal content-review document and this roadmap in GitHub. Fetch the latest SHA before every file update.
+12. Run and verify all three CI gates: `npm install`, `npm run build`, `npm run worker:check`. Inspect job steps/logs if anything fails; fix and rerun. Do not mark Interactive/released until all three pass.
+13. Defer per-lesson visual QA. Mobile/desktop visual acceptance and shared-renderer regression review are project-wide final-stage tasks, unless a specific functional bug is reported.
+14. End the session by recording: files changed, source mapping, section/question counts, App integration status, CI run ID and exact result, current release status, and the next chapter/topic.
+
+### Content and product rules that must survive conversation changes
+- Study Room order follows Janis Essentials, not the order of oral-board cases or Q&A questions.
+- The five user-library Markdown sources are the agreed content basis; Janis is primary, Q&A/Pearls reinforce, Case Review belongs in Case Arena, and UEMS maps competencies.
+- Learner-facing content is English. User-facing project discussion and implementation updates are Turkish.
+- One standard learner path; no Beginner/Core/Advanced content-level selector.
+- No duplicate topic names or repeated lesson content; inspect existing topic tree first.
+- No source-attribution phrasing in learner-visible prose, prompts or questions.
+- Knowledge Check explanations must teach clinical reasoning, not merely restate the answer.
+- Never leave a topic as "In development" when it is meant to be a released Study Room lesson; don't hide unresolved content gaps.
+- Keep LessonRenderer regression requirements: no stray numeric zero at section end, no repeated Reveal Answer, and no checkpoint answer duplicated in the visible teaching text.
+- Visual review remains deferred to the project-wide end-stage gate.
+
+### Session handoff block — update this at every session end
+- **Active product area:** Study Room.
+- **Active curriculum sequence:** Essentials, Part VII — Aesthetic Surgery.
+- **Last fully released topic:** Female Aesthetic Genital Plastic Surgery, Chapter 125; CI run `47337262036` passed.
+- **Current topic in progress:** Gender Affirmation Surgery, Chapter 126.
+- **Current implementation:** lesson file created; Study Room import, direct availability and route integrated; internal source review created; source/content audit completed; CI pending.
+- **Current files:** `src/LearningEngine/genderAffirmationSurgeryLesson.ts`; `src/App.tsx`; `docs/content-reviews/GENDER_AFFIRMATION_SURGERY_REVIEW.md`; this roadmap.
+- **Next action:** verify the latest GitHub Actions run for the Gender Affirmation Surgery integration. If successful, mark it released in the review doc and roadmap. If failed, inspect logs, fix and rerun.
+- **Next curriculum topic after Chapter 126:** confirm Chapter 127 from Janis and the existing curriculum tree before proceeding; do not guess the title.
 
 ## 1. Source library & hierarchy
 ### Primary teaching source
@@ -2691,3 +2733,20 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Female Aesthetic Genital Plastic Surgery is eligible for Interactive status.
 - **Next Aesthetic Surgery topic: Gender Affirmation Surgery.** Inspect the existing lesson and source mapping before editing; preserve the established order.
 - Mobile/desktop visual acceptance remains a project-wide end-stage task.
+
+
+## 2026-12-04 — Gender Affirmation Surgery (Chapter 126) implementation and session handoff
+
+- Resumed from the roadmap's explicit next-topic instruction after Female Aesthetic Genital Plastic Surgery (Chapter 125). Confirmed the Study Room topic already existed in the curriculum tree but had no lesson file/renderer integration; did not create a duplicate topic.
+- Inspected Janis, *Essentials of Plastic Surgery*, 3rd ed., Chapter 126, pp. 1775–1796; Q&A Companion, 2nd ed., Chapter 126, pp. 1126–1137; and UEMS ETR PRAS Version 2/2024, Genitourinary Surgery — Gender Reassignment Surgery, pp. 82–83.
+- Created `src/LearningEngine/genderAffirmationSurgeryLesson.ts` with 23 unique teaching sections and 20 original five-option Knowledge Check questions. All question IDs are unique, all five options parse, all answer indices are valid and all explanations pass the minimum-length check.
+- Coverage includes multidisciplinary assessment, informed consent, hormone therapy, facial gender analysis and imaging, forehead/facial feminisation, hairline, facial masculinisation, thyroid cartilage reduction, transfeminine breast augmentation, transmasculine chest surgery, metoidioplasty, phalloplasty, flap choices, urethral reconstruction, complications, transfeminine genital reconstruction and dilation.
+- UEMS competency mapping is internal only. BASIC, INTERMEDIATE and ADVANCED knowledge, clinical skill and technical procedure domains are mapped to pp. 82–83.
+- Editorial safeguard: Janis/Q&A contain older WPATH SOC 7-era descriptions. The learner-facing lesson does not reproduce historic letter-count or fixed waiting-period requirements as universal current rules; it directs clinicians to current local/national guidance and multidisciplinary pathways.
+- Removed learner-facing source/curriculum attribution and replaced the UEMS recall question with a clinically relevant operative-readiness question.
+- Integrated the new lesson into `src/App.tsx`: import, direct availability and Study Room renderer route. Confirmed the existing curriculum topic is reused.
+- Internal review: `docs/content-reviews/GENDER_AFFIRMATION_SURGERY_REVIEW.md`.
+- **Current release state:** source/content audit completed; technical CI pending. Do not mark released until `npm install`, `npm run build` and `npm run worker:check` all pass.
+- **Next action:** verify the latest GitHub Actions run; if green, update the internal review and roadmap to released. If red, inspect logs, fix and rerun.
+- **Next topic:** confirm Chapter 127 and existing topic mapping from Janis before proceeding.
+- The permanent continuation and chat handoff protocol in Section 0.2 must be followed at every new chat and session end. Visual QA remains a project-wide final-stage task.

@@ -2411,7 +2411,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Updated operative teaching to distinguish advancement from resection, preserve the tarsus in MMCR, and accurately describe the tissues involved in Fasanella–Servat. The commonly described levator-advancement planning estimate is presented as a guide, not a universal fixed rule.
 - Added one integrated clinical-application case for involutional aponeurotic ptosis, without linking an unrelated Case Arena case.
 - Added internal review record at `docs/content-reviews/BLEPHAROPTOSIS_REVIEW.md`. Source and review metadata remain internal; learner-facing questions and prose contain no textbook, chapter, author or curriculum recall.
-- Automated inspection: 24 unique section IDs, 26 unique question IDs, five options and valid answer index for every MCQ. Build run for the first expansion commit passed; the subsequent operative-detail commit and review-document commit require their own CI verification.
+- Automated inspection: 24 unique section IDs, 26 unique question IDs, five options and valid answer index for every MCQ. Latest corrected commit `fd102763ff68d827797ccb24b367cc6f8b1f9549` passed `npm install`, `npm run build`, and `npm run worker:check`. The missing separator that caused the intervening failures is fixed.
 - Lesson status remains `inspected`, not clinically approved. **Keep Blepharoptosis In development until the latest CI run and rendered mobile/desktop lesson review pass.** Only then add it to the interactive availability registry. Do not award XP/mastery or claim independent clinical approval based solely on compilation or AI-assisted inspection.
 - Next task remains Blepharoptosis quality completion. After it passes the publication gate, continue to Face Lift; do not jump over it.
 
@@ -2422,3 +2422,6 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Five checkpoints were hidden because their expected answers already appeared in the corresponding section text. Rewrote those answers so the reveal adds distinct clinical reasoning and passes the renderer's duplicate-content guard.
 - Rechecked all 24 section checkpoints against the exact renderer rule: **0 hidden checkpoints**.
 - Keep this as a required lesson QA step: calculate checkpoint visibility using the renderer's actual predicate before publishing any lesson; do not assume a checkpoint exists simply because it is present in the lesson data.
+
+### Final manual UI acceptance still pending
+- CI and automated lesson checks are now green. Do not mark Blepharoptosis Interactive until the deployed mobile and desktop Study Room views are checked for navigation, checkpoint reveal, Knowledge Check feedback, and completion/XP behaviour.

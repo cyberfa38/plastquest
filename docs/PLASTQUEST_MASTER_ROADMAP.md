@@ -2900,3 +2900,19 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Commits: lesson `35d3f72cdc4967c2e38e42aaea3dff4fd5df8568`; App `86ba2a6068331810fa78549acb1ce7a36106f416`; upper-extremity vascular scope separation `7367a4fe1e815a31fbac7f223fb8643dc6ac12bb`; crosswalk `991247276f8d8daeb207d1fea644491265a5f4b9`; review `ac60bef29a7a36f3fed2198f675aaad726b025d3`.
 - **Next exact step:** verify CI for the vascular lesson, App integration, upper-extremity vascular separation and crosswalk. Then proceed to Trauma topic 6, **Facial soft-tissue trauma**, beginning with an audit of the existing lesson and pilot approval state; do not duplicate its content.
 - Global Study Room Coverage Audit remains paused until Trauma & Emergency is complete.
+
+
+## 2026-12-04 — Facial soft-tissue audit complete; Nasal and ear trauma integrated
+
+- Vascular Injury final code verification run `47348846420` passed all three gates: `npm install`, `npm run build`, and `npm run worker:check`.
+- Facial soft-tissue source-attribution correction run `47349068763` passed all three gates. The lesson remains source-inspected and awaiting independent specialist approval.
+- Audited the existing `facialSoftTissueTraumaLesson.ts`: 12 teaching sections, 15 original Knowledge Check questions, and a registered interactive pilot component. No duplicate lesson was created. Removed its one learner-facing source attribution and clarified that detailed septal/auricular haematoma management belongs in the dedicated Nasal and ear trauma module.
+- Extended the existing `nasalTraumaLesson.ts` rather than creating a second lesson. It now covers the combined visible Trauma topic **Nasal and ear trauma**, with two new auricular trauma sections and five original Knowledge Check questions. Existing nasal fracture pathway and questions are retained.
+- Sources inspected: Janis Essentials Chapter 35 (pp. 455–456) and Chapter 34 (pp. 438–440); Q&A Companion Chapter 35 (pp. 317–318) and Chapter 43 (pp. 395–396); UEMS 2024 Craniomaxillofacial trauma (pp. 71–73).
+- Added the `Nasal and ear trauma` Study Room alias/renderer route in `src/App.tsx` and source mapping in `src/data/sourceCrosswalk.ts`.
+- Internal review: `docs/content-reviews/NASAL_AND_EAR_TRAUMA_REVIEW.md`; Trauma audit updated in `docs/content-reviews/TRAUMA_EMERGENCY_CURRICULUM_AUDIT.md`.
+- Duplication boundaries: Facial soft-tissue trauma keeps general facial wound care and recognition; Nasal and ear trauma owns nasal fracture/septal haematoma and specific auricular haematoma, canal injury, cartilage viability and traumatic ear amputation. Later Eyelid and ocular emergencies should go deeper into globe-threatening injury and complex eyelid structures.
+- Source status remains `inspected`, not independently clinically approved.
+- Commits: nasal/ear lesson `9dfbabbff3a16b1a1df88cce878b73fd26fb6d2f`; App `4192e63a71d7079b8015fec89d13e0ec9634e80f`; crosswalk `d8d79b0bd071edc3db337f6ea31d56e30cf59f18`; FST boundary `70647fd2f26f263969fffb456414e3a581ba0876`; internal review `61c408349776e0ee7faa2bf4ead07ed7dc5f5146`.
+- **Next exact step:** verify CI for the Nasal and ear lesson, App route, crosswalk and Facial Soft-Tissue overlap clarification. Then proceed to Trauma topic 8, **Eyelid and ocular emergencies**, by auditing existing eyelid/ocular content before authoring. Do not duplicate routine eyelid reconstruction or the basic recognition already present in Facial Soft-Tissue Trauma.
+- Global Study Room Coverage Audit remains paused until Trauma & Emergency is complete.

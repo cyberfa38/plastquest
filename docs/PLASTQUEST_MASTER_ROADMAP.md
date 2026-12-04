@@ -2467,3 +2467,12 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Added `blepharoptosis` to the direct interactive lesson availability list in `src/App.tsx`; the existing Study Room import and route are retained. This makes the lesson available as Interactive rather than leaving it in development solely because of the missing availability entry.
 - Batch mobile/desktop UI acceptance remains a final project-wide task, not a per-lesson blocker. Preserve the existing LessonRenderer regression fix for duplicate checkpoint reveals and empty-list zero rendering.
 - **Next Study Room topic: Face Lift (Essentials Chapter 112).** Its lesson file and Study Room route already exist. Audit and complete that lesson next; do not skip ahead to Neck Lift.
+
+
+## 2026-12-04 — Face Lift content review and release
+
+- User confirmed that mobile/desktop UI acceptance will be performed once all topics are complete; it is no longer a per-lesson blocker.
+- Face Lift (Essentials Chapter 112) source review completed against Janis 3rd ed. pp. 1561–1576 and Q&A Companion 2nd ed. pp. 989–999; UEMS 2024 pp. 19–20 retained as broad curriculum alignment only.
+- Existing lesson contains 22 teaching sections and 20 unique Knowledge Check questions. All 20 explanations were expanded to provide clinical rationale rather than repeating the answer.
+- Added Face Lift to direct interactive lesson availability and set source review status to reviewed.
+- Technical release remains subject to build and worker CI. Next curriculum topic remains Neck Lift; do not skip it.

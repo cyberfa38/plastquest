@@ -2657,3 +2657,14 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - `sourceReviewStatus` is set to reviewed. Existing Study Room import, route and direct availability were confirmed in `src/App.tsx`; no duplicate topic or route was created.
 - Latest lesson edits require fresh GitHub Actions verification. Do not mark the lesson released until `npm install`, `npm run build` and `npm run worker:check` all pass.
 - Preserve the final project-wide mobile/desktop visual acceptance gate.
+
+
+## 2026-12-04 — Male Aesthetic Plastic Surgery CI passed and lesson released
+
+- GitHub Actions run `47336744326` completed successfully: `npm install`, `npm run build` and `npm run worker:check` all passed.
+- Final audit: 24 unique teaching sections and 20 unique five-option Knowledge Check questions, with valid answer indices and no duplicate IDs. All explanations provide clinical rationale.
+- Learner-facing source-attribution wording was removed. Internal source mapping distinguishes Janis Chapter 124, Q&A Companion Chapter 124 and the dedicated Gynecomastia Q&A Chapter 55 cross-reference.
+- Existing Study Room import, route and direct Interactive availability were confirmed; no duplicate route or topic was added. Source review is marked reviewed.
+- Male Aesthetic Plastic Surgery is eligible for Interactive status.
+- **Next Aesthetic Surgery topic: Female Aesthetic Genital Plastic Surgery.** Inspect the existing lesson and source mapping before editing; preserve the established order.
+- Mobile/desktop visual acceptance remains a project-wide end-stage task.

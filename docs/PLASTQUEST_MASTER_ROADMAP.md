@@ -2494,3 +2494,12 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 
 - The latest Face Lift verification run `47302370962` completed successfully. `npm install`, `npm run build`, and `npm run worker:check` all passed.
 - Face Lift has completed its source/content review, is present in the direct Study Room availability list, and is eligible to remain Interactive. The next curriculum topic is Neck Lift (Chapter 113), currently under source/content review and awaiting its own latest CI result.
+
+
+## 2026-12-04 — Neck Lift CI passed and lesson released
+
+- Corrected the unsupported lesson section kind (`safety` → `text`) after inspecting the failed CI log.
+- GitHub Actions run `47303840342` passed all required checks: `npm install`, `npm run build`, and `npm run worker:check`.
+- Added `neck lift` to the direct Study Room availability list in `src/App.tsx`. Neck Lift is now eligible for the Interactive status; source review is marked reviewed.
+- The next curriculum topic in the existing sequence is **Perioral Rejuvenation**. Do not skip it or move directly to Genioplasty.
+- Final mobile/desktop visual acceptance remains a batch task after completion of the curriculum.

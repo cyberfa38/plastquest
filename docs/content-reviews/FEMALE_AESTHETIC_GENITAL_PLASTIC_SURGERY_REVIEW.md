@@ -1,6 +1,6 @@
 # Female Aesthetic Genital Plastic Surgery — Internal Content Review
 
-**Status:** Source review completed; technical CI pending  
+**Status:** Source review and technical CI completed; eligible for Interactive release  
 **Lesson:** `src/LearningEngine/femaleAestheticGenitalPlasticSurgeryLesson.ts`  
 **Source mapping:** Janis, *Essentials of Plastic Surgery*, 3rd ed., Chapter 125, pp. 1762–1774; Q&A Companion, 2nd ed., Chapter 125, pp. 1118–1125; UEMS ETR PRAS Version 2/2024, Genitourinary Surgery module, pp. 80–82.
 
@@ -38,5 +38,5 @@ UEMS does not provide a dedicated elective female genital aesthetic surgery comp
 - Existing Study Room import, route and direct availability must be confirmed before release; do not add duplicate entries.
 - `sourceReviewStatus` is set to reviewed.
 - Unique IDs, five-option questions, answer indices and explanation quality have been audited.
-- Release requires successful `npm install`, `npm run build` and `npm run worker:check`.
+- GitHub Actions run `47337262036` passed `npm install`, `npm run build` and `npm run worker:check`.
 - Mobile/desktop visual acceptance remains a project-wide end-stage task.

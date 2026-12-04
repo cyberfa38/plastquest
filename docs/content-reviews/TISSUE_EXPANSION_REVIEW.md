@@ -8,7 +8,7 @@
 
 ## Review scope
 
-The existing `tissueExpansionLessonScaffold` was revised in place. The seven existing section-level Knowledge Check checkpoints were preserved. No duplicate lesson or route was created.
+The existing `tissueExpansionLessonScaffold` was revised in place. The seven existing section-level Knowledge Check checkpoints were preserved. The existing scaffold was connected to the Study Room renderer and direct-lesson topic registry; no duplicate lesson or route was created.
 
 ## Implementation QA changes
 
@@ -22,7 +22,7 @@ The existing `tissueExpansionLessonScaffold` was revised in place. The seven exi
 - Strengthened answer explanations to explain the clinical rationale rather than merely repeat the correct option.
 - Added the lower-limb complication-risk question, consistent with the Q&A Companion discussion.
 - Added UEMS 2024 mapping for the basic knowledge objective “principles of tissue expansion” and the intermediate technical skill “tissue expansion in the head and neck.”
-- Retained the existing Foundations topic order and Knowledge Search registration.
+- Added the existing scaffold to the Study Room import and renderer branch, and to the direct-lesson topic registry. Verified the existing Foundations topic order and Knowledge Search registration without creating duplicates.
 
 ## Validation
 

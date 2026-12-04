@@ -8,7 +8,7 @@ const question=(id:string,prompt:string,options:string[],correctIndex:number,ans
 });
 
 export const maleAestheticPlasticSurgeryLesson:PlasticSurgeryLesson={
- id:'male-aesthetic-plastic-surgery',topic:'Male aesthetic plastic surgery',world:'Aesthetic Surgery',version:'0.1.0',
+ id:'male-aesthetic-plastic-surgery',topic:'Male aesthetic plastic surgery',world:'Aesthetic Surgery',version:'0.1.1',
  summary:'Plan male aesthetic procedures around individual anatomy, masculine proportions, realistic expectations, safe perioperative care and preservation of natural facial and body characteristics.',
  objectives:[
   'Describe male facial, nasal, chest and body characteristics relevant to aesthetic planning',
@@ -34,7 +34,7 @@ export const maleAestheticPlasticSurgeryLesson:PlasticSurgeryLesson={
  sourceReviewStatus:'reviewed',
  sources:[
   {sourceId:'essentials',title:'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)',chapter:'Chapter 124: Male Aesthetic Plastic Surgery',pageRange:'1747–1761',mappingVerified:true,contentInspected:true},
-  {sourceId:'external-review',title:'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)',chapter:'Male aesthetic surgery question set and Chapter 55 Gynecomastia cross-reference',pageRange:'1115–1117',mappingVerified:true,contentInspected:true},
+  {sourceId:'external-review',title:'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)',chapter:'Male aesthetic surgery question set and Chapter 55 Gynecomastia cross-reference',pageRange:'500–505; 1110–1117',mappingVerified:true,contentInspected:true},
   {sourceId:'uems-2024',title:'UEMS European Training Requirements for PRAS, Version 2/2024',chapter:'Aesthetic Surgery; Rhinoplasty and Otoplasty; Body Contouring, Liposuction and Fat Grafting; Non-Surgical Rejuvenation',pageRange:'19–29',mappingVerified:true,contentInspected:true}
  ],
  sections:[
@@ -85,5 +85,6 @@ export const maleAestheticPlasticSurgeryLesson:PlasticSurgeryLesson={
   question('ma-q19','Which agent is identified for treatment of hyaluronic-acid filler vascular compromise?',['Steroid cream','Hyaluronidase','Oral antihistamine only','Saline massage only','Botulinum toxin'],1,'Hyaluronidase','Hyaluronidase breaks down hyaluronic-acid filler and is used in protocol-based management of suspected HA-related vascular compromise; urgent recognition and escalation are essential.',['fillers','vascular-compromise'],'advanced'),
   question('ma-q20','Which type of fat cannot be treated by nonsurgical fat-reduction technologies?',['Subcutaneous flank fat','Pre-axillary fat','Intra-abdominal visceral fat','Subcutaneous abdominal fat','Chest subcutaneous fat'],2,'Intra-abdominal visceral fat','These devices act on subcutaneous tissue and cannot reach intra-abdominal visceral fat; a prominent visceral abdomen therefore requires weight and medical management rather than nonsurgical subcutaneous fat reduction.',['nonsurgical-fat-reduction'])
  ],
+ lastReviewed:'2026-12-04',
  oralChallenge:'A 42-year-old man requests facial rejuvenation, abdominal definition and correction of chest fullness. Structure your consultation, medical work-up and aesthetic analysis. Explain how you would preserve masculine facial and body proportions, select procedures according to the physical findings, and counsel about the principal risks and limitations.'
 };

@@ -815,7 +815,7 @@ if (tissueExpansionNode) {
 // NPWT: directly inspected Janis Chapter 10 and Q&A Companion Chapter 10.
 const npwtNode = curriculumRegistry.find(n => n.domain === 'Foundations' && n.topic === 'Negative Pressure Wound Therapy');
 if (npwtNode) {
-  npwtNode.sourceStatus = 'reviewed';
+  npwtNode.sourceStatus = 'source-mapped';
   npwtNode.objectives = [
     'Define NPWT and explain fluid-based and mechanical mechanisms',
     'Differentiate macrostrain and microstrain',

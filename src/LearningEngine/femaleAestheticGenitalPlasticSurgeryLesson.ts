@@ -11,7 +11,7 @@ export const femaleAestheticGenitalPlasticSurgeryLesson:PlasticSurgeryLesson={
  id:'female-aesthetic-genital-plastic-surgery',
  topic:'Female aesthetic genital surgery',
  world:'Aesthetic Surgery',
- version:'0.1.0',
+ version:'0.1.1',
  summary:'Assess vulvar anatomy, patient motivation and psychological suitability; select conservative procedures for the labia, clitoral hood, vagina, perineum and mons while protecting function and sensitive structures.',
  objectives:[
   'Describe the external genital anatomy, arterial supply and sensory innervation relevant to aesthetic procedures',
@@ -39,7 +39,7 @@ export const femaleAestheticGenitalPlasticSurgeryLesson:PlasticSurgeryLesson={
  sources:[
   {sourceId:'essentials',title:'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)',chapter:'Chapter 125: Female Aesthetic Genital Plastic Surgery',pageRange:'1762–1773',mappingVerified:true,contentInspected:true},
   {sourceId:'external-review',title:'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)',chapter:'Chapter 125: Female Aesthetic Genital Plastic Surgery',pageRange:'1118–1125',mappingVerified:true,contentInspected:true},
-  {sourceId:'uems-2024',title:'UEMS European Training Requirements for PRAS, Version 2/2024',chapter:'Genitourinary Surgery: Epispadias, anomalies of female genitalia, ambiguous genitalia and acquired perineal defects',pageRange:'81–82',mappingVerified:true,contentInspected:true}
+  {sourceId:'uems-2024',title:'UEMS European Training Requirements for PRAS, Version 2/2024',chapter:'Genitourinary Surgery: Epispadias, anomalies of female genitalia, ambiguous genitalia and acquired perineal defects',pageRange:'80–82',mappingVerified:true,contentInspected:true}
  ],
  sections:[
   section('scope-and-terminology','Scope and respectful terminology','text',

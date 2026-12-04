@@ -51,7 +51,7 @@ The existing Anesthesia lesson scaffold and pilot integration were reviewed in p
 - Curriculum crosswalk status remains source-mapped, not reviewed or learning-ready.
 - Independent clinical approval and XP/mastery eligibility are not granted.
 
-**Implementation QA:** Content and integration review completed; CI verification is pending.  
+**Implementation QA:** Content and integration review completed. CI passed: `npm install`, `npm run build` and `npm run worker:check` succeeded in code run `47433712070`; source-crosswalk, review-record and roadmap commits also passed (`47433770256`, `47433836919`, `47433861891`).  
 **Independent clinical approval:** Pending.  
 **Learning-ready / XP / mastery eligibility:** Not granted.
 

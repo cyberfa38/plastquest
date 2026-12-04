@@ -1,6 +1,6 @@
 # Gender Affirmation Surgery — Internal Content Review
 
-**Status:** Source review completed; technical CI pending  
+**Status:** Source review and technical CI completed; eligible for Interactive release  
 **Lesson:** `src/LearningEngine/genderAffirmationSurgeryLesson.ts`  
 **Study Room sequence:** Aesthetic Surgery, Chapter 126  
 **Source mapping:** Janis, *Essentials of Plastic Surgery*, 3rd ed., Chapter 126, pp. 1775–1796; Q&A Companion, 2nd ed., Chapter 126, pp. 1126–1137; UEMS ETR PRAS Version 2/2024, Genitourinary Surgery — Gender Reassignment Surgery, pp. 82–83.
@@ -42,10 +42,10 @@
 - All 20 questions parse with five options and valid answer indices.
 - All explanations exceed the minimum quality-length check and provide clinical rationale.
 - Study Room topic already existed in the curriculum tree. New lesson file and renderer integration were added without creating a duplicate topic.
-- Import, direct availability and route integration are present in `src/App.tsx`.
+- Import, direct availability and route integration are present in `src/App.tsx`. All three CI gates passed.
 
 ## Release gate
 - `sourceReviewStatus` is reviewed.
-- Release is pending successful `npm install`, `npm run build` and `npm run worker:check`.
+- GitHub Actions run `47338972866` passed `npm install`, `npm run build` and `npm run worker:check`.
 - Do not mark the lesson released until all three checks pass.
 - Mobile/desktop visual acceptance remains a project-wide end-stage task.

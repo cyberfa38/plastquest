@@ -2978,3 +2978,18 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - CI for the crush/degloving lesson, App integration and crosswalk is pending verification.
 - **Next exact step after CI:** Trauma topic 12, **Tetanus and rabies considerations**. Audit existing bite/wound and infection lessons first; build only a concise prophylaxis/exposure decision lesson and do not reproduce dated vaccine or immunoglobulin schedules. Use current local public-health guidance for schedules and dosing.
 - Global Study Room Coverage Audit remains paused until Trauma & Emergency is complete.
+
+
+## 2026-12-04 — Crush/degloving CI verified; Tetanus and rabies lesson implemented
+
+- Verified Crush and Degloving code and documentation runs `47351883289`, `47351910888`, `47351957990`, `47352016717`, `47352060754` and `47352093748`; all completed successfully with `npm install`, `npm run build` and `npm run worker:check`.
+- Created `src/LearningEngine/tetanusRabiesLesson.ts` with 7 concise teaching sections, 8 original Knowledge Check questions and an oral challenge.
+- Integrated the final Trauma topic into direct Study Room availability and rendering in `src/App.tsx`; added source mapping in `src/data/sourceCrosswalk.ts`.
+- Audited and cross-linked `handInfectionsLesson.ts`, `facialSoftTissueTraumaLesson.ts` and `softTissueTraumaLesson.ts` so they retain bite/wound treatment while the new module owns tetanus and rabies exposure/prophylaxis decisions.
+- Sources inspected: Janis Essentials Chapter 34 (pp. 431–434), Chapter 95 (pp. 1326–1327), Q&A Companion Chapter 34 (pp. 306–307). No standalone tetanus/rabies competency is specified in the cited UEMS PRAS curriculum; this is documented rather than inventing a competency mapping.
+- Clinical safeguard: no old fixed vaccine schedule, dose or immunoglobulin regimen is reproduced. Exact timing and dosing are referred to current national/local public-health guidance; healthy animal observation is not treated as a universal rule.
+- Internal review: `docs/content-reviews/TETANUS_RABIES_REVIEW.md`.
+- Source status: `inspected`, not independently clinically approved.
+- Commits: lesson `922fe9f0f6f1857f2f1e2543a0b82e2f0e593855`; App `86bc99bc1dde23e4174c971c4bc170364555cafb`; crosswalk `8ed86ef3efe0220b1f53f97eec79dc996183ea5b`; Hand Infection link `5585c69e5748dee6b5b80379affaef507d0a905b`; Facial Soft-Tissue link `ba35d0c271d23fd99993f14a8f4f1694021eb4f4`; Soft-Tissue link `64db0ea901dbdf81f42c386a40ac036646b51505`; review `4824fa097cc57383f36b5c0f91fe88760948b3de`.
+- CI for the Tetanus/Rabies lesson, App, crosswalk and three related lesson links is pending verification.
+- **Next exact step after CI:** Trauma & Emergency has reached its final topic. Resume the previously paused **Global Study Room Coverage Audit**, checking all domains for missing lessons, duplicates, source mapping, question quality, learner-facing source references and route/availability mismatches. Do not start a new curriculum domain before this audit is complete.

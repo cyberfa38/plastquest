@@ -3757,3 +3757,31 @@ if (femaleAestheticGenitalPlasticSurgeryNode) {
     'ADVANCED knowledge and skills: methods of female genital reconstruction after acquired defects and surgical correction of female genital anomalies. Do not relabel these reconstructive competencies as labiaplasty skill levels.'
   ];
 }
+
+
+// Noninvasive Body Contouring — Chapter 127; directly inspected source mapping.
+const noninvasiveBodyContouringNode = curriculumRegistry.find(n => n.domain === 'Aesthetic' && n.topic === 'Noninvasive body contouring');
+if (noninvasiveBodyContouringNode) {
+  noninvasiveBodyContouringNode.sourceStatus = 'source-mapped';
+  noninvasiveBodyContouringNode.objectives = [
+    'Distinguish localised subcutaneous adiposity from obesity, visceral fat and skin laxity',
+    'Assess weight stability, local fat thickness, skin elasticity, patient goals and contraindications',
+    'Compare cryolipolysis, high-intensity focused ultrasound and low-level laser therapy by mechanism and indication',
+    'Counsel about modest and delayed effects, repeat sessions, sensory changes and contour irregularity',
+    'Recognise paradoxical adipose hyperplasia and plan appropriate delayed surgical correction',
+    'Select energy-based devices according to patient anatomy, efficacy and potential complications'
+  ];
+  noninvasiveBodyContouringNode.prerequisites = ['Aesthetic patient assessment', 'Liposuction', 'Body contouring after massive weight loss', 'Adipose tissue anatomy', 'Energy-based device principles'];
+  noninvasiveBodyContouringNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 127: Noninvasive Body Contouring', pages: '1797–1803', verified: true, note: 'Directly inspected preoperative assessment, consent, cryolipolysis, HIFU, LLLT, indications, contraindications, technique, expected effects and complications including PAH.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 127: Noninvasive Body Contouring', pages: '1138–1143', verified: true, note: 'Inspected all nine chapter questions and answer explanations across treatment selection, cryolipolysis, HIFU, LLLT, skin injury and PAH. PLASTQUEST questions are newly authored.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Technology — Energy-Based Devices', pages: '147', verified: true, note: 'Mapped working principles, differences in mechanisms, indication-based device selection, skin/fat assessment, treatment planning and complication management. The framework is general and does not confer a separate competency tier for every commercial body-contouring device.' }
+  ];
+  noninvasiveBodyContouringNode.uemsCompetencies = [
+    'BASIC knowledge: working principles of energy-based devices.',
+    'INTERMEDIATE knowledge: differences and mechanisms of action of energy-based devices.',
+    'ADVANCED knowledge: selection of devices for different indications, including laser physics and types, radiofrequency and HIFU.',
+    'BASIC clinical skills: assess skin type, elasticity and subcutaneous fat thickness. INTERMEDIATE: select an appropriate device for patient needs. ADVANCED: plan treatment and manage potential complications.',
+    'INTERMEDIATE technical skills: radiofrequency, plasma and polarisation technologies for selected patients. ADVANCED: select lasers for indications including laser lipolysis.'
+  ];
+}

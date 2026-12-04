@@ -3481,3 +3481,25 @@ if (neckLiftNode) {
   ];
   neckLiftNode.uemsCompetencies = [];
 }
+
+
+// Perioral Rejuvenation — internal source mapping based on direct inspection of the dedicated chapter.
+const perioralRejuvenationNode = curriculumRegistry.find(n => n.domain === 'Aesthetic' && n.topic === 'Perioral rejuvenation');
+if (perioralRejuvenationNode) {
+  perioralRejuvenationNode.sourceStatus = 'source-mapped';
+  perioralRejuvenationNode.objectives = [
+    'Describe perioral anatomy, lip landmarks and muscles of expression',
+    'Assess static and dynamic rhytids, lip proportions, function and dental display',
+    'Recognise age-related changes and contributors to nasolabial and marionette folds',
+    'Select resurfacing, neuromodulators, fillers, fat grafting and surgical treatments',
+    'Plan lip lift and commissure lift in appropriately selected patients',
+    'Prevent and manage treatment-specific complications'
+  ];
+  perioralRejuvenationNode.prerequisites = ['Aesthetic facial anatomy', 'Facial analysis', 'Face Lift', 'Neck Lift'];
+  perioralRejuvenationNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 114: Perioral Rejuvenation', pages: 'pp. 1602–1612', verified: true, note: 'Directly inspected perioral anatomy, evaluation, ageing, skin resurfacing, neuromodulators, lip volume and architecture, nasolabial and marionette folds, commissure lift and subnasal lip lift.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 114: Perioral Rejuvenation', pages: 'pp. 1015–1020', verified: true, note: 'Inspected applied questions and explanations on examination, lip ageing, resurfacing, fillers, folds and commissure procedures. PLASTQUEST questions are newly written.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Aesthetic Surgery of Face, Orbit, Forehead, Scalp, Lips & Neck', pages: 'pp. 19–20', verified: true, note: 'Mapped only to the broader aesthetic face and lips scope; no separate named perioral rejuvenation competency is claimed.' }
+  ];
+  perioralRejuvenationNode.uemsCompetencies = [];
+}

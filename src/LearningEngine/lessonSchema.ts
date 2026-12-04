@@ -1643,7 +1643,7 @@ export const skinAnatomyLessonScaffold: PlasticSurgeryLesson = {
       title: '3. Epidermis: five strata',
       kind: 'anatomy',
       estimatedMinutes: 7,
-      content: 'The epidermis is an avascular stratified squamous epithelium. It accounts for approximately 5% of full-thickness skin depth in the chapter description. Keratinocytes are the predominant cells. They proliferate in the basal layer, differentiate as they migrate toward the surface and become corneocytes in the stratum corneum. The process of keratinocyte differentiation takes approximately 28–45 days. From deep to superficial, the five strata are basale, spinosum, granulosum, lucidum and corneum. The stratum lucidum is present in thick glabrous skin, especially the palms and soles.',
+      content: 'The epidermis is an avascular stratified squamous epithelium. It accounts for approximately 5% of full-thickness skin depth. Keratinocytes are the predominant cells. They proliferate in the basal layer, differentiate as they migrate toward the surface and become corneocytes in the stratum corneum. The process of keratinocyte differentiation takes approximately 28–45 days. From deep to superficial, the five strata are basale, spinosum, granulosum, lucidum and corneum. The stratum lucidum is present in thick glabrous skin, especially the palms and soles.',
       table: {
         headers: ['Layer (deep → superficial)', 'Key feature'],
         rows: [
@@ -1693,7 +1693,7 @@ export const skinAnatomyLessonScaffold: PlasticSurgeryLesson = {
         rows: [
           ['Position', 'Superficial; immediately below epidermis', 'Deep; extends toward hypodermis'],
           ['Collagen', 'Relatively more type III', 'Predominantly type I in thick bundles'],
-          ['Elastic fibres', 'Mature elastic fibres absent in the chapter description', 'Large, mature elastic fibres present'],
+          ['Elastic fibres', 'Mature elastic fibres are generally absent ', 'Large, mature elastic fibres present'],
           ['Structure', 'Fine connective tissue and superficial vascular loops', 'Dense irregular connective tissue; bulk of dermis']
         ]
       },
@@ -1753,7 +1753,7 @@ export const skinAnatomyLessonScaffold: PlasticSurgeryLesson = {
       title: '8. Cutaneous sensation and receptors',
       kind: 'comparison',
       estimatedMinutes: 6,
-      content: 'Cutaneous sensation is mediated by free nerve endings and specialised sensory receptors. Receptors detect touch, pressure, vibration, stretch, temperature and potentially harmful stimuli. Free nerve endings are important for pain and temperature. Meissner corpuscles are associated with light touch and dynamic two-point discrimination. Merkel cells contribute to constant touch and static pressure. Pacinian corpuscles detect vibration and deep pressure. Ruffini endings respond to sustained pressure and skin stretch. The bulb of Krause is classically associated with cold sensation in the chapter table.',
+      content: 'Cutaneous sensation is mediated by free nerve endings and specialised sensory receptors. Receptors detect touch, pressure, vibration, stretch, temperature and potentially harmful stimuli. Free nerve endings are important for pain and temperature. Meissner corpuscles are associated with light touch and dynamic two-point discrimination. Merkel cells contribute to constant touch and static pressure. Pacinian corpuscles detect vibration and deep pressure. Ruffini endings respond to sustained pressure and skin stretch. The bulb of Krause is classically associated with cold sensation in classical descriptions.',
       table: {
         headers: ['Receptor', 'Sensation / test association'],
         rows: [
@@ -1761,8 +1761,8 @@ export const skinAnatomyLessonScaffold: PlasticSurgeryLesson = {
           ['Meissner corpuscle', 'Light touch; dynamic two-point discrimination'],
           ['Merkel cell / tactile complex', 'Constant touch, pressure and static two-point discrimination'],
           ['Pacinian corpuscle', 'Vibration and deep pressure'],
-          ['Ruffini ending', 'Sustained pressure and skin stretch; warmth in the chapter table'],
-          ['Bulb of Krause', 'Cold sensation in the chapter table']
+          ['Ruffini ending', 'Sustained pressure and skin stretch; classically associated with warmth'],
+          ['Bulb of Krause', 'Classically associated with cold sensation']
         ]
       },
       bullets: [
@@ -1777,13 +1777,13 @@ export const skinAnatomyLessonScaffold: PlasticSurgeryLesson = {
       title: '9. Cutaneous circulation and clinical relevance',
       kind: 'anatomy',
       estimatedMinutes: 6,
-      content: 'The skin has interconnected vascular plexuses arranged at different tissue levels. The chapter illustrates dermal, subpapillary, subdermal and subcutaneous vascular networks, with papillary capillary loops extending toward the epidermis. The epidermis is avascular and receives nutrients by diffusion from the dermal circulation. These communicating networks support skin viability and help explain why vascularity, tissue handling and flap design matter in plastic surgery. The detailed regional arterial territories and perforator anatomy are developed further in flap and regional anatomy topics.',
+      content: 'The skin has interconnected vascular plexuses arranged at different tissue levels. Dermal, subpapillary, subdermal and subcutaneous vascular networks are interconnected, with papillary capillary loops extending toward the epidermis. The epidermis is avascular and receives nutrients by diffusion from the dermal circulation. These communicating networks support skin viability and help explain why vascularity, tissue handling and flap design matter in plastic surgery. The detailed regional arterial territories and perforator anatomy are developed further in flap and regional anatomy topics.',
       bullets: [
         'The epidermis has no intrinsic blood vessels.',
         'Papillary capillary loops lie close to the epidermis and support diffusion.',
         'Dermal and subdermal plexuses are interconnected with deeper vascular networks.',
         'Skin perfusion is clinically relevant to incision placement, flap elevation, undermining, graft-bed assessment and wound healing.',
-        'UEMS also expects knowledge of regional vascular, neuronal and lymphatic supply/drainage of the head and neck, trunk and limbs; those regional maps are covered in the relevant anatomical and reconstructive topics rather than inferred from this basic skin chapter.'
+        'Regional vascular, neuronal and lymphatic supply and drainage of the head and neck, trunk and limbs should be studied alongside the relevant regional anatomy and reconstructive topics.'
       ],
       checkpoint: { question: "Why is the epidermis dependent on the dermal circulation despite having no intrinsic blood vessels?", expectedAnswer: "The epidermis is avascular, so oxygen and nutrients diffuse from the underlying dermal vascular network. Papillary capillary loops bring blood close to the epidermal–dermal junction.", explanation: "The interconnected dermal and subdermal plexuses support skin viability and are clinically important during incision, undermining, grafting and flap elevation." },
     },
@@ -1792,7 +1792,7 @@ export const skinAnatomyLessonScaffold: PlasticSurgeryLesson = {
       title: '10. Ageing skin and inherited connective-tissue disorders',
       kind: 'comparison',
       estimatedMinutes: 8,
-      content: 'Intrinsic ageing produces epidermal and dermal atrophy, flattening of the dermal–epidermal junction, reduced cellular activity and fewer sensory receptors. Photoageing is driven mainly by chronic ultraviolet exposure and is associated with wrinkles, laxity, pigmentary mottling, dermal elastosis and collagen fragmentation. The chapter also reviews inherited disorders that alter skin elasticity and surgical tissue quality. Ehlers–Danlos syndrome is associated with abnormal collagen structure or processing, hypermobile joints, fragile hyperextensible skin and easy bruising. Cutis laxa results from abnormal elastic fibres and causes reduced recoil; wound healing may be relatively normal. Pseudoxanthoma elasticum causes calcification and fragmentation of elastic fibres with characteristic yellowish cobblestone plaques and possible ocular and cardiovascular involvement. Progeria has premature-ageing features and poor wound healing. Werner syndrome has premature-ageing features, scleroderma-like skin and microangiopathy; elective surgery should generally be avoided in this setting.',
+      content: 'Intrinsic ageing produces epidermal and dermal atrophy, flattening of the dermal–epidermal junction, reduced cellular activity and fewer sensory receptors. Photoageing is driven mainly by chronic ultraviolet exposure and is associated with wrinkles, laxity, pigmentary mottling, dermal elastosis and collagen fragmentation. Several inherited disorders alter skin elasticity and surgical tissue quality. Ehlers–Danlos syndrome is associated with abnormal collagen structure or processing, hypermobile joints, fragile hyperextensible skin and easy bruising. Cutis laxa results from abnormal elastic fibres and causes reduced recoil; wound healing may be relatively normal. Pseudoxanthoma elasticum causes calcification and fragmentation of elastic fibres with characteristic yellowish cobblestone plaques and possible ocular and cardiovascular involvement. Progeria has premature-ageing features and poor wound healing. Werner syndrome has premature-ageing features, scleroderma-like skin and microangiopathy; elective surgery should generally be avoided in this setting.',
       table: {
         headers: ['Condition / process', 'Key skin feature', 'Surgical relevance'],
         rows: [
@@ -1811,6 +1811,24 @@ export const skinAnatomyLessonScaffold: PlasticSurgeryLesson = {
         'Elective aesthetic surgery requires individual assessment of tissue quality, vascular status, comorbidities and expected benefit.'
       ],
       checkpoint: { question: "How does photoageing differ from intrinsic skin ageing?", expectedAnswer: "Intrinsic ageing is associated with epidermal and dermal atrophy, flattening of the dermal–epidermal junction and reduced cellular activity. Photoageing is driven mainly by chronic ultraviolet exposure and is associated with wrinkles, laxity, mottled pigmentation, dermal elastosis and collagen fragmentation.", explanation: "Both processes may coexist. Assess cumulative sun exposure and tissue quality when planning aesthetic or reconstructive surgery." },
+    },
+    {
+      id: 'clinical-application',
+      title: '11. Clinical application: assessing skin quality before reconstruction',
+      kind: 'clinical-application',
+      estimatedMinutes: 4,
+      content: 'Before planning an incision, graft or flap, assess the skin at the proposed operative site rather than treating skin as a uniform covering. Consider anatomical thickness, dermal quality, elasticity, appendageal involvement, vascularity, sensory function and the mobility of the hypodermis. In older or chronically sun-exposed skin, look for atrophy, laxity, pigmentary change and dermal elastosis. A history of easy bruising, abnormal scars or poor wound healing should prompt consideration of an inherited connective-tissue disorder and a more cautious assessment of tissue handling and operative risk.',
+      bullets: [
+        'Compare the thickness and laxity of the skin at the operative site with adjacent and donor sites.',
+        'Assess actinic damage, skin fragility, recoil, scars and the history of wound healing.',
+        'Consider how undermining and dissection may affect the cutaneous vascular plexuses.',
+        'Do not assume that all inherited disorders associated with lax skin have the same effect on wound healing.'
+      ],
+      checkpoint: {
+        question: 'Which skin characteristics should be assessed before choosing an incision, graft or flap?',
+        expectedAnswer: 'Assess anatomical thickness, dermal quality, elasticity, vascularity, sensory function, appendageal involvement, hypodermal mobility, actinic damage and any history of fragility or abnormal wound healing.',
+        explanation: 'Skin quality varies by site and patient. These features influence tissue handling, incision planning, donor-site selection and the risk of wound complications.'
+      }
     }
   ],
   knowledgeCheck: [
@@ -1818,11 +1836,11 @@ export const skinAnatomyLessonScaffold: PlasticSurgeryLesson = {
     { id:'skin-q2', type:'single-best-answer', sourceId:'essentials-qa-2023-ch16', sourceTopic:'melanocytes', weakPointTags:['epidermis','pigmentation'], difficulty:'foundational', reviewStatus:'content-inspected', prompt:'Which cell produces melanin and transfers it to keratinocytes?', options:['Fibroblast','Melanocyte','Merkel cell','Langerhans cell','Mast cell'], correctIndex:1, answer:'Melanocyte.', explanation:'Melanocytes are neural-crest-derived cells that produce melanin in melanosomes.' },
     { id:'skin-q3', type:'single-best-answer', sourceId:'essentials-qa-2023-ch16', sourceTopic:'epidermal-strata', weakPointTags:['epidermis','histology'], difficulty:'foundational', reviewStatus:'content-inspected', prompt:'Which sequence lists the epidermal strata from deep to superficial?', options:['Spinosum, basale, granulosum, corneum, lucidum','Basale, spinosum, granulosum, lucidum, corneum','Basale, granulosum, spinosum, corneum, lucidum','Corneum, lucidum, granulosum, spinosum, basale','Basale, lucidum, spinosum, granulosum, corneum'], correctIndex:1, answer:'Basale → spinosum → granulosum → lucidum → corneum.', explanation:'Remember the order from the basement membrane toward the skin surface.' },
     { id:'skin-q4', type:'single-best-answer', sourceId:'essentials-qa-2023-ch16', sourceTopic:'stratum-lucidum', weakPointTags:['epidermis','glabrous-skin'], difficulty:'foundational', reviewStatus:'content-inspected', prompt:'Where is the stratum lucidum normally present?', options:['Thin eyelid skin','Hair-bearing scalp','Palms and soles','Axilla only','All body sites'], correctIndex:2, answer:'Palms and soles.', explanation:'The stratum lucidum is characteristic of thick glabrous skin.' },
-    { id:'skin-q5', type:'single-best-answer', sourceId:'essentials-qa-2023-ch16', sourceTopic:'epidermal-thickness', weakPointTags:['epidermis','skin-thickness'], difficulty:'core', reviewStatus:'content-inspected', prompt:'Approximately what proportion of full-thickness skin depth is represented by the epidermis in the chapter summary?', options:['5%','15%','25%','50%','75%'], correctIndex:0, answer:'Approximately 5%.', explanation:'The dermis accounts for most of the full-thickness skin depth.' },
+    { id:'skin-q5', type:'single-best-answer', sourceId:'essentials-qa-2023-ch16', sourceTopic:'epidermal-thickness', weakPointTags:['epidermis','skin-thickness'], difficulty:'core', reviewStatus:'content-inspected', prompt:'Approximately what proportion of full-thickness skin depth is represented by the epidermis ?', options:['5%','15%','25%','50%','75%'], correctIndex:0, answer:'Approximately 5%.', explanation:'The dermis accounts for most of the full-thickness skin depth.' },
     { id:'skin-q6', type:'single-best-answer', sourceId:'essentials-qa-2023-ch16', sourceTopic:'dermal-thickness', weakPointTags:['dermis','anatomical-variation'], difficulty:'core', reviewStatus:'content-inspected', prompt:'Which anatomical site has particularly thin skin?', options:['Upper back','Scalp','Eyelid','Sole','Posterior trunk'], correctIndex:2, answer:'Eyelid.', explanation:'The eyelids have among the thinnest skin; the scalp, back and feet are thicker.' },
     { id:'skin-q7', type:'single-best-answer', sourceId:'essentials-qa-2023-ch16', sourceTopic:'papillary-dermis', weakPointTags:['dermis','collagen'], difficulty:'core', reviewStatus:'content-inspected', prompt:'Which collagen type is relatively more abundant in the papillary dermis?', options:['Type I','Type II','Type III','Type IV','Type V'], correctIndex:2, answer:'Type III collagen.', explanation:'The papillary dermis contains relatively more type III collagen than the reticular dermis.' },
     { id:'skin-q8', type:'single-best-answer', sourceId:'essentials-qa-2023-ch16', sourceTopic:'reticular-dermis', weakPointTags:['dermis','collagen'], difficulty:'core', reviewStatus:'content-inspected', prompt:'Which feature best describes the reticular dermis?', options:['It is avascular epithelium','It contains the bulk of the dermis and thick type I collagen bundles','It contains no elastic fibres','It is composed mainly of adipocytes','It is found only in glabrous skin'], correctIndex:1, answer:'It contains the bulk of the dermis and thick type I collagen bundles.', explanation:'The reticular dermis is the deeper, thicker connective-tissue layer.' },
-    { id:'skin-q9', type:'single-best-answer', sourceId:'essentials-qa-2023-ch16', sourceTopic:'collagen-ratio', weakPointTags:['dermal-matrix','collagen','scar-biology'], difficulty:'advanced', reviewStatus:'content-inspected', prompt:'A patient with a keloid is being reviewed for abnormal dermal matrix composition. Which type I:type III collagen ratio is described for keloid tissue?', options:['1:3','1:1','2:1','3:1','4:1'], correctIndex:3, answer:'Approximately 3:1.', explanation:'The chapter lists approximately 4:1 in adult skin, 2:1 in immature and hypertrophic scars, 3:1 in keloids and 1:3 in fetal wounds. These are teaching ratios, not standalone diagnostic tests.' },
+    { id:'skin-q9', type:'single-best-answer', sourceId:'essentials-qa-2023-ch16', sourceTopic:'collagen-ratio', weakPointTags:['dermal-matrix','collagen','scar-biology'], difficulty:'advanced', reviewStatus:'content-inspected', prompt:'A patient with a keloid is being reviewed for abnormal dermal matrix composition. Which type I:type III collagen ratio is described for keloid tissue?', options:['1:3','1:1','2:1','3:1','4:1'], correctIndex:3, answer:'Approximately 3:1.', explanation:'Typical teaching ratios are approximately 4:1 in adult skin, 2:1 in immature and hypertrophic scars, 3:1 in keloids and 1:3 in fetal wounds. These ratios are not standalone diagnostic tests.' },
     { id:'skin-q10', type:'single-best-answer', sourceId:'essentials-qa-2023-ch16', sourceTopic:'collagen-type-ii', weakPointTags:['dermal-matrix','collagen-types'], difficulty:'core', reviewStatus:'content-inspected', prompt:'Type II collagen is most characteristically associated with which tissue?', options:['Skin','Hyaline cartilage','Vessel wall','Dermal basement membrane','Tendon'], correctIndex:1, answer:'Hyaline cartilage.', explanation:'Type II collagen is the principal collagen type in hyaline cartilage.' },
     { id:'skin-q11', type:'single-best-answer', sourceId:'essentials-qa-2023-ch16', sourceTopic:'ground-substance', weakPointTags:['dermal-matrix','glycosaminoglycans'], difficulty:'core', reviewStatus:'content-inspected', prompt:'What is a principal function of dermal ground substance?', options:['Generating action potentials','Providing a medium for metabolite diffusion','Producing melanin','Forming keratin','Creating sweat'], correctIndex:1, answer:'Providing a medium for metabolite diffusion.', explanation:'Ground substance is a hydrated gel containing glycosaminoglycans and proteoglycans.' },
     { id:'skin-q12', type:'single-best-answer', sourceId:'essentials-qa-2023-ch16', sourceTopic:'skin-appendages', weakPointTags:['appendages','glands'], difficulty:'foundational', reviewStatus:'content-inspected', prompt:'Which skin appendage has the main role in thermoregulation?', options:['Sebaceous gland','Apocrine gland','Eccrine sweat gland','Hair follicle','Arrector pili muscle'], correctIndex:2, answer:'Eccrine sweat gland.', explanation:'Eccrine glands are widely distributed and contribute to evaporative cooling.' },
@@ -1834,6 +1852,7 @@ export const skinAnatomyLessonScaffold: PlasticSurgeryLesson = {
     { id:'skin-q18', type:'single-best-answer', sourceId:'essentials-qa-2023-ch16', sourceTopic:'connective-tissue-disorders', weakPointTags:['inherited-disorders','elastic-fibres','surgical-planning'], difficulty:'advanced', reviewStatus:'content-inspected', prompt:'A patient has marked redundant, poorly elastic skin with reduced recoil and a premature-ageing appearance. There is no history of abnormal wound healing. Which diagnosis is most consistent with these findings?', options:['Ehlers–Danlos syndrome','Cutis laxa','Werner syndrome','Hutchinson–Gilford progeria','Morphea'], correctIndex:1, answer:'Cutis laxa.', explanation:'Cutis laxa is caused by degeneration of dermal elastic fibres, producing loose skin with poor recoil. Wound healing is generally described as normal, so surgery may be considered after assessment of associated systemic disease.' }
   ],
   caseLinks: [],
+  oralChallenge: 'A patient with thin, photodamaged skin is being considered for elective facial reconstruction. Describe how you assess skin quality, explain the relevant layers and vascular supply, and identify features that may alter tissue handling and wound-healing risk.',
   version: '0.1.0'
 };
 

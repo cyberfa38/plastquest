@@ -1563,6 +1563,34 @@ for (const facialSoftTissueNode of facialSoftTissueNodes) {
 }
 
 
+// Initial trauma assessment and resuscitation — cross-cutting UEMS competencies.
+const initialTraumaNode = curriculumRegistry.find(n => n.domain === 'Trauma' && n.topic === 'Initial assessment and resuscitation');
+if (initialTraumaNode) {
+  initialTraumaNode.sourceStatus = 'source-mapped';
+  initialTraumaNode.objectives = [
+    'Prioritise whole-patient assessment and life-threatening problems before definitive reconstruction',
+    'Work within a trauma team using ATLS primary and secondary survey principles',
+    'Recognise airway, breathing and circulation threats and initiate immediate escalation',
+    'Select focused monitoring and investigations without delaying urgent treatment',
+    'Perform a systematic secondary survey and document neurovascular findings',
+    'Reassess after interventions and communicate a prioritised handover'
+  ];
+  initialTraumaNode.prerequisites = ['Basic clinical examination', 'Basic anatomy and physiology'];
+  initialTraumaNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 34: Facial Soft Tissue Trauma', pages: 'pp. 430–443', verified: true, note: 'Used for ATLS-first prioritisation in facial trauma and the principle that detailed facial wound assessment follows initial stabilisation; not treated as a general ATLS manual.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 34: Facial Soft Tissue Trauma', pages: 'pp. 305–311', verified: true, note: 'Supporting questions and explanations for trauma assessment priorities and facial injury evaluation.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', section: 'Craniomaxillofacial trauma — ATLS primary/secondary survey and immediate management', pages: 'pp. 72–73', verified: true, note: 'Directly supports trauma-team work, primary and secondary survey, airway management and immediate management.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', section: 'Lower Limb — Assessment and Primary Management of Injuries', pages: 'pp. 110–111', verified: true, note: 'Directly supports ATLS resuscitation principles, recognition of life-threatening injury, assessment of severity and combined emergency management.' }
+  ];
+  initialTraumaNode.uemsCompetencies = [
+    'Work within a trauma team using ATLS primary and secondary survey principles',
+    'Recognise and prioritise life-threatening injuries',
+    'Understand ATLS resuscitation principles in the initial management of open lower-limb injuries',
+    'Assess injury severity and communicate with the multidisciplinary trauma team'
+  ];
+  initialTraumaNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, assessmentAndClassification: true, principlesAndOptions: true, complications: true, outcomesAndFollowUp: true, recall: true, oralPresentation: true };
+}
+
 // Basic oral surgery — Essentials Chapter 37.
 const basicOralSurgeryNode = curriculumRegistry.find(n => n.domain === 'Head & Neck' && n.topic === 'Basic oral surgery');
 if (basicOralSurgeryNode) {

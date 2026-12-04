@@ -55,7 +55,7 @@ This section is mandatory at the beginning and end of every PLASTQUEST work sess
 5. Reopen the exact relevant user-library sources before writing: Janis Essentials (primary), Q&A Companion and Pearls (reinforcement), UEMS 2024 (competency mapping). Do not use web research for ordinary lesson writing. If external verification is specifically requested or a source gap is identified, label it separately and do not silently blend it into source-derived content.
 6. Review the relevant source chapter and Q&A explanations, then map UEMS coverage. Never invent page ranges, competencies or source facts. If a point is absent, state that internally rather than filling the gap.
 7. Create original learner-facing teaching and original MCQs. Keep the source's scope, terminology and framing. Do not copy source questions or long passages.
-8. Audit every section and every question: unique stable IDs, supported section kinds, no duplicate content, five options, valid answer index, meaningful explanation, and a genuine checkpoint that is not already revealed in the teaching text.
+8. Audit every section and every question: unique stable IDs, supported section kinds, no duplicate content, five options, valid answer index, meaningful explanation, and a valid section checkpoint with its answer hidden until the learner requests reveal; related concepts may appear in the teaching text and are not a reason to remove or suppress the checkpoint.
 9. Remove learner-facing source attribution ("according to Janis", "the chapter says", "which item is in UEMS", page/chapter references). Source mapping and provenance belong in `docs/content-reviews/*.md` and internal lesson metadata only.
 10. Check `src/App.tsx`: import, Study Room renderer route and direct availability entry. Avoid duplicate imports, routes or curriculum topics.
 11. Update the lesson, internal content-review document and this roadmap in GitHub. Fetch the latest SHA before every file update.
@@ -72,7 +72,7 @@ This section is mandatory at the beginning and end of every PLASTQUEST work sess
 - No source-attribution phrasing in learner-visible prose, prompts or questions.
 - Knowledge Check explanations must teach clinical reasoning, not merely restate the answer.
 - Never leave a topic as "In development" when it is meant to be a released Study Room lesson; don't hide unresolved content gaps.
-- Keep LessonRenderer regression requirements: no stray numeric zero at section end, no repeated Reveal Answer, and no checkpoint answer duplicated in the visible teaching text.
+- Keep LessonRenderer regression requirements: no stray numeric zero at section end, no repeated Reveal Answer, and valid section checkpoints remain visible even when related concepts appear in the teaching text, with answers hidden until reveal.
 - Visual review remains deferred to the project-wide end-stage gate.
 
 ### Session handoff block — update this at every session end

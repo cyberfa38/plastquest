@@ -3934,3 +3934,36 @@ if (vascularInjuryNode) {
   ];
   vascularInjuryNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true, oralPresentation: true };
 }
+
+
+// Nasal and ear trauma — combined acute nasal and auricular injury pathway.
+const nasalEarTraumaNode = curriculumRegistry.find(n => n.domain === 'Trauma' && n.topic === 'Nasal and ear trauma');
+if (nasalEarTraumaNode) {
+  nasalEarTraumaNode.sourceStatus = 'source-mapped';
+  nasalEarTraumaNode.objectives = [
+    'Perform a focused external and internal nasal examination after trauma',
+    'Recognise and urgently drain septal haematoma',
+    'Classify nasal fractures and select appropriate imaging and reduction strategy',
+    'Assess open nasal wounds across skin, framework and internal lining',
+    'Recognise auricular haematoma and prevent cauliflower-ear deformity',
+    'Assess ear laceration, cartilage viability and external auditory canal injury',
+    'Recognise traumatic ear amputation and arrange urgent microsurgical assessment',
+    'Prevent late nasal obstruction, deformity, canal stenosis and auricular contour loss'
+  ];
+  nasalEarTraumaNode.prerequisites = ['Initial assessment and resuscitation', 'Facial soft-tissue trauma', 'Nasal anatomy', 'Ear anatomy'];
+  nasalEarTraumaNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 35: Facial Skeletal Trauma — Nasal Fractures', pages: 'pp. 455–456', verified: true, note: 'Nasal fracture assessment, septal haematoma, imaging and reduction principles.' },
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 34: Facial Soft Tissue Trauma — Ear and Nose', pages: 'pp. 438–440', verified: true, note: 'Auricular cartilage injury, haematoma, external auditory canal injury and nasal soft-tissue trauma.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 35: Facial Skeletal Trauma — Management of Nasal Fractures', pages: 'pp. 317–318', verified: true, note: 'Nasal fracture management and septal injury review.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 43: Ear Reconstruction — Acute Injuries to the Ear', pages: 'pp. 395–396', verified: true, note: 'Auricular haematoma, laceration, frostbite, burns and traumatic ear amputation.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', section: 'Craniomaxillofacial trauma competencies', pages: 'pp. 71–73', verified: true, note: 'Assessment of nasal bones, cartilage, septum, ears, septal haematoma and multidisciplinary trauma management.' }
+  ];
+  nasalEarTraumaNode.uemsCompetencies = [
+    'Assess nasal bones, cartilages and septum after trauma',
+    'Recognise and manage epistaxis and septal haematoma',
+    'Examine ears, orbit, eyelids and lacrimal apparatus in facial trauma',
+    'Select investigations and prioritise treatment with the trauma team',
+    'Coordinate with ENT, ophthalmology and maxillofacial surgery when indicated'
+  ];
+  nasalEarTraumaNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true, oralPresentation: true };
+}

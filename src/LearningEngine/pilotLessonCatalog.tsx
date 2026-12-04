@@ -74,6 +74,7 @@ const pilotLessonCatalog: Record<string, PilotComponent> = {
   'Velopharyngeal dysfunction': VelopharyngealDysfunctionPilot,
   'Microtia': MicrotiaPilot,
   'Prominent ear': ProminentEarPilot,
+  'Otoplasty': ProminentEarPilot,
   'Facial soft-tissue trauma': FacialSoftTissueTraumaPilot,
   'Basic oral surgery': BasicOralSurgeryPilot,
 };

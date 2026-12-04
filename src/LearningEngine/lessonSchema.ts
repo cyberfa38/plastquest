@@ -1575,6 +1575,37 @@ export const complicationPreventionLessonScaffold: PlasticSurgeryLesson = {
     {id:'comp-prev-mcq-16',type:'single-best-answer',difficulty:'advanced',prompt:'For which procedure does the chapter describe perioperative corticosteroids as reducing postoperative oedema and ecchymosis?',options:['Otoplasty','Facelift','Rhinoplasty','Blepharoplasty','Abdominoplasty'],correctIndex:2,answer:'Rhinoplasty.',explanation:'The source describes benefit after rhinoplasty, with preoperative and extended dosing appearing more effective. Routine use after facelift is not supported by the same evidence and risks must be considered.',sourceTopic:'Postoperative adjuncts',reviewStatus:'content-inspected',sourceId:'essentials-qa-2023-ch15'},
     {id:'comp-prev-mcq-17',type:'single-best-answer',difficulty:'advanced',prompt:'A patient with previous hypertrophic scarring undergoes breast reduction. When should silicone gel sheeting generally be started?',options:['Before skin closure','Immediately over a non-epithelialised wound','After the incision is fully epithelialised','Only after one year','Only if infection develops'],correctIndex:2,answer:'After the incision is fully epithelialised.',explanation:'Silicone is used in high-risk scars after epithelialisation and is generally continued for at least one month according to the source guidance.',sourceTopic:'Scar management',reviewStatus:'content-inspected',sourceId:'essentials-qa-2023-ch15'},
     {id:'comp-prev-mcq-18',type:'single-best-answer',difficulty:'core',prompt:'What core temperature threshold defines perioperative hypothermia in the chapter?',options:['Below 34°C','Below 35°C','Below 36°C','Below 37°C','Below 38°C'],correctIndex:2,answer:'Below 36°C.',explanation:'The chapter defines hypothermia as a core temperature below 36°C and links it to increased wound infection and other perioperative risks.',sourceTopic:'Normothermia',reviewStatus:'content-inspected',sourceId:'essentials-2022-ch15'}
+  ],
+  caseLinks:[],
+  version:'0.1.1'
+};
+
+
+// Skin anatomy: source-inspected Skin & Soft Tissue lesson (Chapter 16).
+export const skinAnatomyLessonScaffold: PlasticSurgeryLesson = {
+  id: 'skin-soft-tissue-skin-anatomy',
+  topic: 'Skin anatomy',
+  world: 'Skin & Soft Tissue',
+  summary: 'A structured review of skin layers, cellular components, dermal matrix, appendages, sensory receptors, cutaneous circulation, ageing and inherited connective-tissue disorders.',
+  objectives: [
+    'Describe the functions, embryological origins and major layers of the skin.',
+    'Identify the five epidermal strata and the principal cells within the epidermis.',
+    'Compare papillary and reticular dermis and explain the roles of collagen, elastin and ground substance.',
+    'Describe cutaneous appendages, hypodermis and the principal sensory receptors.',
+    'Explain the organisation of cutaneous vascular plexuses and the clinical relevance of skin thickness and blood supply.',
+    'Recognise major histological changes of intrinsic ageing, photoageing and selected inherited connective-tissue disorders.'
+  ],
+  prerequisites: ['Basic cell biology', 'Wound healing'],
+  tags: ['skin', 'epidermis', 'dermis', 'skin-anatomy', 'appendages', 'cutaneous-circulation', 'foundations'],
+  levels: ['beginner', 'core-resident', 'advanced', 'specialist-board'],
+  estimatedMinutes: 58,
+  uemsCompetencies: ['Skin and Soft Tissue Surgery: Basic Sciences and Skin Assessment — development, anatomy and physiology of skin; appendageal structures; histopathology; body-surface anatomy; vascular, neuronal and lymphatic supply/drainage'],
+  sourceReviewStatus: 'inspected',
+  sources: [
+    { sourceId: 'essentials-2022-ch16', title: 'Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 16: The Basics of Skin', pageRange: '215–222', mappingVerified: true, contentInspected: true },
+    { sourceId: 'essentials-qa-2023-ch16', title: 'Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 16: The Basics of Skin', pageRange: '151–157', mappingVerified: true, contentInspected: true },
+    { sourceId: 'uems-2024-skin-soft-tissue', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Skin and Soft Tissue Surgery — Basic Sciences and Skin Assessment', pageRange: '127', mappingVerified: true, contentInspected: true }
+  ],
     { sourceId: 'essentials-qa-2023-ch16', title: 'Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 16: The Basics of Skin', pageRange: '151–157', mappingVerified: true, contentInspected: true },
     { sourceId: 'uems-2024-skin-soft-tissue', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Skin and Soft Tissue Surgery — Basic Sciences and Skin Assessment', pageRange: '127', mappingVerified: true, contentInspected: true }
   ],

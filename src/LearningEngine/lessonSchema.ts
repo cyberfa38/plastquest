@@ -665,7 +665,7 @@ export const basicsOfFlapsLessonScaffold: PlasticSurgeryLesson = {
  ],
  caseLinks:[],
  oralChallenge:'You are asked to reconstruct a complex lower-limb defect with exposed tendon and bone. Present a structured flap plan. Describe the defect and recipient bed, choose the tissue components required, compare local/regional/free options, explain vascular anatomy and perforator classification, assess donor morbidity, and outline postoperative flap monitoring. Then interpret a flap that becomes dusky, swollen and has brisk capillary refill.',
- version:'0.1.0'
+ version:'0.1.1',lastReviewed:'2026-12-04'
 };
 
 

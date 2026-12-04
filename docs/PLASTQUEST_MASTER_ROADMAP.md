@@ -3194,7 +3194,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Existing Study Room topic, pilot registration, renderer integration and Foundations sequence were preserved; no duplicate route or topic was created.
 - Updated lesson version to `0.1.1`, added `docs/content-reviews/NPWT_REVIEW.md`, and kept lesson status `inspected` / crosswalk status `source-mapped`. No NPWT-specific UEMS competency code was verified; none was invented. Independent clinical approval and learning-ready/XP/mastery eligibility remain pending.
 - **Next existing Foundations topic:** Lasers. Continue the current order; do not create a duplicate lesson or change Study Room navigation.
-- CI verification for this implementation pass is pending.
+- Latest code CI run `47433101980` completed successfully: `npm install`, `npm run build` and `npm run worker:check` all passed. Review-record and roadmap commits also passed CI (`47433050099`, `47433057057`).
 
 
 ## 2026-12-05 — Lasers implementation quality pass

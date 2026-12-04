@@ -59,7 +59,7 @@ const topicSeed: { domain: string; part: string; topics: string[] }[] = [
  {domain:'Trunk & Lower Extremity',part:'Part V — Trunk & Lower Extremity',topics:['Chest wall reconstruction','Abdominal wall reconstruction','Posterior trunk reconstruction','Perineal reconstruction','Genitourinary reconstruction','Pressure sores','Lower extremity reconstruction','Foot ulcers','Lymphedema']},
  {domain:'Hand Surgery',part:'Part VI — Hand, Wrist & Upper Extremity',topics:['Hand anatomy and biomechanics','Basic hand examination','Congenital hand anomalies','Carpal fractures','Carpal instability and dislocations','Distal radius fractures','Metacarpal and phalangeal fractures','Fingertip and nail-bed injuries','Flexor tendon injuries','Extensor tendon injuries','Peripheral nerve injuries','Peripheral nerve reconstruction','Brachial plexus','Hand and finger amputations','Replantation','Hand transplantation','Targeted muscle reinnervation','Hand rehabilitation','Thumb reconstruction','Soft-tissue coverage of the hand and upper extremity','Dupuytren disease','Compression neuropathies','Tendon transfers','Hand infections','Benign and malignant masses of the hand','Rheumatoid arthritis of the hand','Osteoarthritis of the hand','Upper-extremity vascular disorders']},
  {domain:'Aesthetic',part:'Part VII — Aesthetic Surgery',topics:['Aesthetic facial anatomy','Facial analysis','Skin care','Neurotoxins','Soft-tissue fillers','Rhinoplasty','Secondary Rhinoplasty','Rhinoplasty principles','Brow Lift','Blepharoplasty','Blepharoptosis','Face Lift','Neck Lift','Perioral rejuvenation','Fat grafting','Otoplasty','Liposuction','Brachioplasty','Abdominoplasty','Medial thigh lift','Body contouring after massive weight loss','Buttock augmentation','Male aesthetic plastic surgery','Female aesthetic genital surgery','Gender affirmation surgery','Noninvasive body contouring']},
- {domain:'Trauma',part:'Cross-cutting — Trauma & Emergency',topics:['Initial assessment and resuscitation','ABCDE primary survey','Soft-tissue trauma','Soft-tissue injuries','Open fractures and orthoplastic care','Mangled extremity and salvage decisions','Vascular injury','Facial soft-tissue trauma','Hand trauma','Compartment syndrome','Crush and degloving','Tendon and nerve injuries','Tetanus and rabies considerations','Burn assessment and TBSA','Fluid resuscitation','Inhalation injury','Escharotomy','Burn wound excision and grafting']},
+ {domain:'Trauma',part:'Cross-cutting — Trauma & Emergency',topics:['Initial assessment and resuscitation','Soft-tissue trauma','Open fractures and orthoplastic care','Mangled extremity and salvage decisions','Vascular injury','Facial soft-tissue trauma','Nasal and ear trauma','Eyelid and ocular emergencies','Hand trauma','Compartment syndrome','Crush and degloving','Tetanus and rabies considerations']},
 ];
 const emptyChecklist = {
   coreKnowledge: false, anatomy: false, assessmentAndClassification: false,
@@ -1534,8 +1534,8 @@ if (prominentEarNode) {
 
 // Facial soft-tissue trauma — Essentials Chapter 34 / UEMS 2024 trauma assessment and technical skills.
 // Deliberately excludes facial skeletal trauma and fracture management.
-const facialSoftTissueNode = curriculumRegistry.find(n => n.domain === 'Head & Neck' && n.topic === 'Facial soft-tissue trauma');
-if (facialSoftTissueNode) {
+const facialSoftTissueNodes = curriculumRegistry.filter(n => (n.domain === 'Head & Neck' || n.domain === 'Trauma') && n.topic === 'Facial soft-tissue trauma');
+for (const facialSoftTissueNode of facialSoftTissueNodes) {
   facialSoftTissueNode.sourceStatus = 'source-mapped';
   facialSoftTissueNode.objectives = [
     'Prioritise airway, haemorrhage control and associated injuries using ATLS principles',

@@ -20,7 +20,7 @@
 2. Removed the **Rhinoplasty principles** crosswalk-only duplicate; Rhinoplasty and Secondary Rhinoplasty remain separate.
 3. Removed **Peripheral nerve injuries** from visible navigation and the topic registry, preserving its lesson file and Medical Search record. **Nerve transfers** remains visible and is now source-mapped.
 4. Added **Breast assessment** and **Oncoplastic techniques** to the visible Breast world, matching their existing lessons and source mappings.
-5. Added the focused **Melanoma** and **Non-melanoma skin cancer** topics alongside the parent **Skin cancer and melanoma** overview. The parent remains the overview; the two focused pilots remain distinct deep dives.
+5. Replaced the overlapping **Skin cancer and melanoma** overview with **Benign and Premalignant Skin Lesions**. Melanoma and Non-melanoma skin cancer remain independent deep dives; the new parent lesson focuses on benign pigmented/non-pigmented lesions, premalignant lesions, diagnostic safety and follow-up.
 6. Added an **Otoplasty** pilot/search alias to the existing **Prominent ear** lesson. This reuses the same clinical content rather than creating a duplicate lesson.
 7. Normalised the Breast registry label from **Augmentation** to **Breast augmentation**.
 8. Added/activated source mappings for Vascularized Composite Allografts and Transplant Immunology, Velopharyngeal Dysfunction, Chemical Peels, Genioplasty, Otoplasty, Hair Transplantation, Fat Grafting, Gender Affirmation Surgery, Nerve Transfers, Wound Healing, Sutures and Needles, Basics of Flaps and Perforator Flaps.
@@ -51,7 +51,7 @@ The five entries not shown as standalone navigation topics are:
 1. **Fat grafting:** Janis Essentials Chapter 107 (pp. 1486–1499), Q&A Companion Chapter 107 (pp. 939–946), UEMS 2024 Aesthetic Surgery (pp. 25–26). Build the dedicated interactive lesson next in the Aesthetic sequence.
 2. **Hair transplantation:** Janis Essentials Chapter 108 (pp. 1500–1512), Q&A Companion Chapter 108 (pp. 947–954). Build the dedicated interactive lesson after Fat Grafting; no separate UEMS competency was identified in the reviewed source set.
 3. **DFSP and soft-tissue sarcoma:** source-crosswalk nodes exist but there is no dedicated visible lesson route. The user previously requested DFSP as a distinct topic; plan source inspection and a non-duplicative tumour pathway.
-4. **Benign skin lesions:** currently an internal crosswalk-only node; decide whether to integrate into a broader skin lesion lesson or create a dedicated module after source audit.
+4. **Benign and premalignant skin lesions:** a dedicated 10-section lesson with 12 original Knowledge Checks is now implemented; learner-facing route and CI validation are being closed.
 5. **Margins and reconstruction:** keep as an internal competency/subtopic unless the source audit demonstrates a distinct non-duplicative lesson is needed.
 
 ## Medical Search and learner-facing editorial rules
@@ -65,6 +65,6 @@ The five entries not shown as standalone navigation topics are:
 
 ## CI and release gate
 
-- Latest CI is pending after Otoplasty Medical Search alias and crosswalk duplicate-declaration corrections.
+- Latest CI must be re-run after the Skin & Soft Tissue lesson refactor and registry updates.
 - Do not mark this audit complete until `npm install`, `npm run build` and `npm run worker:check` all pass on the final code state.
 - Do not mark source-mapped lessons learning-ready until independent clinical/editorial approval is recorded.

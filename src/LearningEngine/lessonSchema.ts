@@ -835,7 +835,7 @@ export const reconstructiveLadderLessonScaffold: PlasticSurgeryLesson = {
  ],
  caseLinks:[],
  oralChallenge:'A patient has a complex lower-limb defect with exposed tendon and bone after tumour resection. Present your reconstructive plan in English. Define the defect after debridement, assess the recipient bed and patient, explain the reconstructive ladder and elevator, compare local, regional and free options, justify your choice and discuss donor-site morbidity, monitoring and contingency planning.',
- version:'0.1.1'
+ version:'0.1.0'
 };
 
 
@@ -921,7 +921,7 @@ export const tissueExpansionLessonScaffold: PlasticSurgeryLesson = {
  ],
  caseLinks:[],
  oralChallenge:'A 20-year-old patient has a large congenital nevus of the occipital scalp. Plan tissue expansion and present your answer in English. Discuss patient selection, expander shape and size, pocket plane, incision orientation, timing and frequency of filling, how you estimate tissue gain, the reconstruction and the complications you will monitor.',
- version:'0.1.0'
+ version:'0.1.1'
 };
 
 

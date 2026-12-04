@@ -3525,3 +3525,29 @@ if (genioplastyNode) {
   ];
   genioplastyNode.uemsCompetencies = [];
 }
+
+
+// Liposuction — internal source mapping from the dedicated chapter and UEMS body-contouring module.
+const liposuctionNode = curriculumRegistry.find(n => n.domain === 'Aesthetic' && n.topic === 'Liposuction');
+if (liposuctionNode) {
+  liposuctionNode.sourceStatus = 'source-mapped';
+  liposuctionNode.objectives = [
+    'Assess localised fat excess, skin laxity, body contour and patient suitability',
+    'Describe subcutaneous fat layers and zones of adherence',
+    'Compare SAL, UAL, PAL, SAFE and laser-assisted liposuction',
+    'Select wetting solutions and calculate infiltration-to-aspirate ratios',
+    'Plan temperature control, thromboprophylaxis, fluid management and postoperative monitoring',
+    'Recognise contour deformity, seroma, thermal injury, thromboembolism and local anaesthetic systemic toxicity'
+  ];
+  liposuctionNode.prerequisites = ['Skin and subcutaneous anatomy', 'Wound healing', 'Aesthetic patient assessment', 'Body contouring'];
+  liposuctionNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 118: Liposuction', pages: 'pp. 1663–1676', verified: true, note: 'Directly inspected for subcutaneous layers, cellulite, zones of adherence, patient selection, preoperative assessment, cannula physics, wetting solutions, SAL, UAL, PAL, SAFE, laser-assisted techniques, fluid management, operative sequence, regional contouring, postoperative care and complications.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 118: Liposuction', pages: 'pp. 1052–1061', verified: true, note: 'Directly inspected applied questions and explanations on patient selection, zones of adherence, cannula diameter, infiltration ratios, epinephrine, devices, complications and clinical decision-making. PLASTQUEST questions are newly written.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Body Contouring, Liposuction and Fat Grafting', pages: 'pp. 25–26', verified: true, note: 'Directly inspected BASIC, INTERMEDIATE and ADVANCED knowledge, clinical skills and technical procedures for body contouring, liposuction and fat grafting.' }
+  ];
+  liposuctionNode.uemsCompetencies = [
+    'BASIC: demonstrate knowledge of skin and subcutis anatomy, regional blood and nerve supply, relaxed skin tension lines, thromboembolic disease and prophylaxis, and prophylactic antibiotics',
+    'INTERMEDIATE: understand liposuction principles and devices with their relative risks and benefits; assess body contour and translate complaints into an appropriate intervention plan',
+    'ADVANCED: recognise lipodystrophies and lipedema, specific complications of liposuction techniques, psychological suitability and risk-benefit considerations'
+  ];
+}

@@ -3195,3 +3195,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Updated lesson version to `0.1.1`, added `docs/content-reviews/NPWT_REVIEW.md`, and kept lesson status `inspected` / crosswalk status `source-mapped`. No NPWT-specific UEMS competency code was verified; none was invented. Independent clinical approval and learning-ready/XP/mastery eligibility remain pending.
 - **Next existing Foundations topic:** Lasers. Continue the current order; do not create a duplicate lesson or change Study Room navigation.
 - CI verification for this implementation pass is pending.
+
+
+## 2026-12-05 — Lasers implementation quality pass
+
+- Reviewed the existing Foundations → Lasers lesson in place against Janis Essentials Chapter 11 (pp. 131–142), Q&A Companion Chapter 11, and the UEMS 2024 Technology domain (pp. 14–15).
+- Preserved all eight teaching sections and eight section-level Knowledge Check checkpoints. Learner-controlled Reveal Answer remains separate from the final scored Knowledge Check.
+- Corrected the vascular-lesion checkpoint to distinguish pulsed dye laser for superficial capillary vascular malformations / port-wine stains from KTP use for selected facial telangiectasias.
+- Expanded the final Knowledge Check from 16 to 18 original five-option MCQs; all correct-answer indices were validated. Preserved all existing question IDs and correct-answer indices.
+- Added assessment of herpes simplex reactivation after facial resurfacing and the evidence limitations of laser-assisted liposuction; expanded complication teaching to include periocular eyelid malposition and paradoxical tattoo darkening.
+- Rechecked laser physics, selective photothermolysis, device settings, eye/fire/plume safety, cooling, vascular and pigmented lesions, hair and tattoo removal, scar treatment, resurfacing and laser-assisted liposuction.
+- Existing Study Room topic, pilot registration, renderer integration and Foundations order were preserved; no duplicate topic or route was created.
+- Updated lesson version to `0.1.1`, added `docs/content-reviews/LASERS_REVIEW.md`, and retained lesson status `inspected` / crosswalk status `source-mapped`. No laser-specific UEMS competency code was verified; none was invented. Independent clinical approval and learning-ready/XP/mastery eligibility remain pending.
+- **Next existing Foundations topic:** Anesthesia. Continue the current order; do not create a duplicate lesson or change Study Room navigation.
+- CI verification for this implementation pass is pending.

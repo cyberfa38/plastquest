@@ -2239,3 +2239,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Lesson status is source-inspected; independent specialist clinical approval remains outstanding. Do not imply clinical approval or XP/mastery eligibility.
 - Validate current HEAD with `npm install`, `npm run build` and `npm run worker:check` before marking build-verified.
 - **Next Aesthetic Surgery topic:** Neck Lift. Audit its existing lesson, route, search and source mapping before implementation.
+
+
+## 2026-12-04 — Neck Lift Study Room lesson
+- Audited the next primary-source chapter after Face Lift: Chapter 113, Neck Lift. Confirmed the dedicated topic and existing curriculum slot; no duplicate topic was created.
+- Directly inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 113, pp. 1580–1601, including cervical layers, platysma, nerve anatomy, fat compartments, assessment, procedure selection, platysmaplasty, skin redraping and complications.
+- Inspected the aligned Q&A Companion Chapter 113 and its applied questions and answer explanations. All PLASTQUEST Knowledge Check questions are newly written.
+- Added `src/LearningEngine/neckLiftLesson.ts` with 20 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- Integrated separate Face Lift and Neck Lift Study Room routes, added Neck Lift to Medical Search and recorded internal source mapping. No Case Arena content was created.
+- Learner-facing content and questions contain no book, author, chapter/page, curriculum or source-recall narration. Provenance remains internal.
+- Lesson status is source-inspected; independent specialist clinical approval remains outstanding. Do not imply clinical approval or XP/mastery eligibility.
+- Validate current HEAD with `npm install`, `npm run build` and `npm run worker:check` before marking build-verified.
+- **Next Aesthetic Surgery topic:** Perioral Rejuvenation (Chapter 114). Audit existing lesson, route, search entry and source mapping before implementation.

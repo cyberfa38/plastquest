@@ -77,12 +77,12 @@ This section is mandatory at the beginning and end of every PLASTQUEST work sess
 
 ### Session handoff block — update this at every session end
 - **Active product area:** Study Room.
-- **Active workstream:** Global Study Room Coverage Audit, currently resolving Skin & Soft Tissue tumour overlap, source mapping and route/search consistency. Trauma & Emergency's 12-topic pathway is complete and is not the active sequence.
+- **Active workstream:** Global Study Room Coverage Audit. The 145-topic navigation, Knowledge Search and route reconciliation now pass; the only remaining curriculum-source gap is DFSP-specific teaching. Trauma & Emergency's 12-topic pathway is complete and is not the active sequence.
 - **Last completed Essentials chapter:** Noninvasive Body Contouring, Chapter 127. The active Global Audit is a cross-cutting remediation pass after the final Essentials chapter; it does not reorder the textbook sequence.
 - **Current topic in progress:** Skin & Soft Tissue tumour pathway. Benign and Premalignant Skin Lesions and Soft-tissue Sarcoma are implemented; focused Melanoma and Non-melanoma Skin Cancer lessons remain separate. DFSP subtype-specific teaching is deferred because the approved Study Room sources inspected so far do not provide enough direct detail.
 - **Current implementation:** Benign and Premalignant Skin Lesions has 10 sections and 12 Knowledge Checks. Soft-tissue Sarcoma has 10 sections, 12 Knowledge Checks and an oral challenge. Both have direct Study Room routes, full-text search registration, source crosswalks and internal review files. Source status remains `inspected`, not approved.
 - **Current files:** `src/LearningEngine/lessonSchema.ts`; `src/LearningEngine/softTissueSarcomaLesson.ts`; `src/App.tsx`; `src/components/KnowledgeSearch.tsx`; `src/data/lessonSearchIndex.ts`; `src/data/sourceCrosswalk.ts`; `docs/content-reviews/BENIGN_PREMALIGNANT_SKIN_LESIONS_REVIEW.md`; `docs/content-reviews/SOFT_TISSUE_SARCOMA_REVIEW.md`; this roadmap.
-- **Next action:** complete the remaining Global Study Room audit, especially DFSP source-gap disposition and canonical Knowledge Search coverage. Do not add DFSP treatment detail until an approved Study Room source is directly inspected. Do not move to another curriculum domain until the tumour audit is closed.
+- **Next action:** resolve DFSP source-gap disposition only. Library search surfaced DFSP-specific material in Case Arena, which is not an approved Study Room teaching source and must not be imported. Keep DFSP internal/unmapped until a directly inspected approved source is available. Knowledge Search and route coverage are reconciled; do not move to another curriculum domain until the DFSP disposition is documented and the audit is closed.
 - **Last completed Essentials chapter:** Noninvasive Body Contouring (Chapter 127, Janis pp. 1797–1803; Q&A pp. 1138–1143; UEMS Energy-Based Devices p. 147).
 
 ## 1. Source library & hierarchy
@@ -3057,3 +3057,14 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Global audit counts updated: 145 visible topics, 148 curriculum registry entries, three internal crosswalk-only entries; 145/145 visible topics now resolve to direct/pilot routes. Fat Grafting and Hair Transplantation gaps are closed.
 - CI run `47415775089` passed `npm install`, `npm run build` and `npm run worker:check`; the full-text lesson index validated 133 imported lesson records. This run includes the lesson, route, source crosswalk and Knowledge Search changes. Documentation handoff updates follow.
 - Source status remains `inspected`, not independent clinical approval. The Global Study Room Coverage Audit remains open for final Knowledge Search reconciliation and DFSP source-gap disposition.
+
+
+## 2026-12-04 — Global topic, Knowledge Search and route reconciliation
+- Recounted the current Study Room navigation directly from `src/App.tsx`: 8 worlds and 145 visible topics. Corrected the Skin & Soft Tissue world count from 10 to 11; domain counts now sum to 145 (Foundations 16, Skin & Soft Tissue 11, Head & Neck 27, Breast 14, Trunk & Lower Extremity 9, Hand & Upper Extremity 28, Aesthetic Surgery 28, Trauma & Emergency 12).
+- Compared the 145 visible topics against the Knowledge Search topic cards: exact 1:1 coverage, no missing cards, stale extra cards or duplicate cards.
+- Reconciled route registration: 0 uncovered visible topics. All 145 topics resolve through a direct route or registered pilot lesson; shared routes and aliases are intentional.
+- Full-text lesson search has 133 imported lesson records according to the CI validation output. This is distinct from the 145 curriculum topic cards; not every pilot topic is a multi-section lesson record.
+- Confirmed 148 curriculum registry entries: 145 visible topics plus three internal crosswalk-only entries (Facial soft-tissue trauma, DFSP, Margins and reconstruction). Current status counts remain 119 source-mapped, 26 reviewed and three unmapped/internal; no topic is learning-ready pending independent approval.
+- DFSP source review: library search surfaced DFSP-specific content in Case Arena only. This material is not approved for Study Room teaching and must not be copied into Study Room. Keep DFSP internal and unmapped pending direct inspection of an approved source-book section.
+- Updated `docs/GLOBAL_STUDY_ROOM_COVERAGE_AUDIT.md` with corrected inventory, verified route/search coverage, current CI and the remaining DFSP-only content gap.
+- Latest code+audit CI before this roadmap-only update: run `47416082673`, success; `npm install`, `npm run build`, `npm run worker:check` passed. Roadmap documentation update triggers a fresh CI check.

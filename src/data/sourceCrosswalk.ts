@@ -58,7 +58,7 @@ const topicSeed: { domain: string; part: string; topics: string[] }[] = [
  {domain:'Breast',part:'Part IV — Breast',topics:['Breast anatomy and embryology','Congenital breast deformities','Augmentation','Mastopexy','Augmentation-mastopexy','Breast reduction','Gynecomastia','Breast cancer','Autologous reconstruction','Implant reconstruction','Secondary reconstruction','Nipple-areola reconstruction','Breast assessment','Oncoplastic techniques']},
  {domain:'Trunk & Lower Extremity',part:'Part V — Trunk & Lower Extremity',topics:['Chest wall reconstruction','Abdominal wall reconstruction','Posterior trunk reconstruction','Perineal reconstruction','Genitourinary reconstruction','Pressure sores','Lower extremity reconstruction','Foot ulcers','Lymphedema']},
  {domain:'Hand Surgery',part:'Part VI — Hand, Wrist & Upper Extremity',topics:['Hand anatomy and biomechanics','Basic hand examination','Congenital hand anomalies','Carpal fractures','Carpal instability and dislocations','Distal radius fractures','Metacarpal and phalangeal fractures','Fingertip and nail-bed injuries','Flexor tendon injuries','Extensor tendon injuries','Peripheral nerve injuries','Peripheral nerve reconstruction','Brachial plexus','Hand and finger amputations','Replantation','Hand transplantation','Targeted muscle reinnervation','Hand rehabilitation','Thumb reconstruction','Soft-tissue coverage of the hand and upper extremity','Dupuytren disease','Compression neuropathies','Tendon transfers','Hand infections','Benign and malignant masses of the hand','Rheumatoid arthritis of the hand','Osteoarthritis of the hand','Upper-extremity vascular disorders']},
- {domain:'Aesthetic',part:'Part VII — Aesthetic Surgery',topics:['Aesthetic facial anatomy','Facial analysis','Skin care','Neurotoxins','Soft-tissue fillers','Rhinoplasty','Rhinoplasty principles','Blepharoplasty','Brow and forehead','Facelift and neck lift','Fat grafting','Otoplasty','Body contouring','Aesthetic complications']},
+ {domain:'Aesthetic',part:'Part VII — Aesthetic Surgery',topics:['Aesthetic facial anatomy','Facial analysis','Skin care','Neurotoxins','Soft-tissue fillers','Rhinoplasty','Secondary Rhinoplasty','Rhinoplasty principles','Blepharoplasty','Brow and forehead','Facelift and neck lift','Fat grafting','Otoplasty','Body contouring','Aesthetic complications']},
  {domain:'Trauma',part:'Cross-cutting — Trauma & Emergency',topics:['Initial assessment and resuscitation','ABCDE primary survey','Soft-tissue trauma','Soft-tissue injuries','Open fractures and orthoplastic care','Mangled extremity and salvage decisions','Vascular injury','Facial soft-tissue trauma','Hand trauma','Compartment syndrome','Crush and degloving','Tendon and nerve injuries','Tetanus and rabies considerations','Burn assessment and TBSA','Fluid resuscitation','Inhalation injury','Escharotomy','Burn wound excision and grafting']},
 ];
 const emptyChecklist = {
@@ -3323,6 +3323,46 @@ if (rhinoplastyNode) {
     anatomy: true,
     assessmentAndClassification: true,
     principlesAndOptions: true,
+    complications: true,
+    outcomesAndFollowUp: true,
+    recall: true
+  };
+}
+
+// Secondary Rhinoplasty — advanced competency mapping; independent specialist clinical approval remains outstanding.
+const secondaryRhinoplastyNode = curriculumRegistry.find(n => n.domain === 'Aesthetic' && n.topic === 'Secondary Rhinoplasty');
+if (secondaryRhinoplastyNode) {
+  secondaryRhinoplastyNode.sourceStatus = 'source-mapped';
+  secondaryRhinoplastyNode.objectives = [
+    'Identify the causes of an unsatisfactory primary rhinoplasty result',
+    'Take a focused history of previous nasal operations, approaches, grafts, implants and complications',
+    'Assess patient priorities, psychological suitability and realistic expectations',
+    'Examine the external nose, skin envelope, scars, septum, nasal valves and airway',
+    'Recognise common postoperative deformities and relate them to structural causes',
+    'Evaluate potential graft donor sites and select appropriate reconstructive materials',
+    'Choose an open or closed approach according to the deformity and required correction',
+    'Counsel patients about uncertainty, complications, limitations and when surgery is not in their best interests'
+  ];
+  secondaryRhinoplastyNode.prerequisites = ['Aesthetic facial anatomy','Facial analysis','Rhinoplasty'];
+  secondaryRhinoplastyNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 116: Secondary Rhinoplasty', pages: 'pp. 1642–1649', verified: true, note: 'Inspected causes of primary rhinoplasty failure, patient selection, expectations, psychological suitability, airway assessment, external and internal examination, common deformities, donor sites, graft materials, open and closed approaches, fillers and vascular risks.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 116: Secondary Rhinoplasty', pages: 'pp. 1036–1044', verified: true, note: 'Inspected applied questions and explanations on revision rates, patient selection, airway problems, counselling, deformity recognition, donor-site examination, digital simulation, surgical approach and scar management. All PLASTQUEST questions are newly written.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Aesthetic Surgery — Rhinoplasty and Otoplasty', pages: 'pp. 22–23', verified: true, note: 'Mapped only to the ADVANCED outcomes for assessment of appearance and function, postoperative dissatisfaction, secondary rhinoplasty planning, counselling and consent, recognition of unrealistic patients, and explaining when surgery is not in the patient’s best interests.' }
+  ];
+  secondaryRhinoplastyNode.uemsCompetencies = [
+    'ADVANCED: examine the nose with reference to appearance and function, including preoperative analysis',
+    'ADVANCED: deal with disappointment and postoperative dissatisfaction',
+    'ADVANCED: make a surgical plan for secondary rhinoplasty using clinical judgement',
+    'ADVANCED: counsel and consent patients needing secondary rhinoplasty',
+    'ADVANCED: recognise and counsel unrealistic patients and explain when rhinoplasty is not in the patient’s best interests'
+  ];
+  secondaryRhinoplastyNode.contentChecklist = {
+    ...emptyChecklist,
+    coreKnowledge: true,
+    anatomy: true,
+    assessmentAndClassification: true,
+    principlesAndOptions: true,
+    operativePrinciples: true,
     complications: true,
     outcomesAndFollowUp: true,
     recall: true

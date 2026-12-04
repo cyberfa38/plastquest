@@ -2172,3 +2172,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Source status is **inspected** and all 20 questions are **content-inspected**. Independent specialist clinical approval remains outstanding; do not imply approval or XP/mastery eligibility.
 - GitHub Actions validation is required on the latest integration commit. Do not mark build-verified until `npm install`, `npm run build` and `npm run worker:check` pass.
 - **Next Aesthetic Surgery topic, following the user's displayed order:** Secondary rhinoplasty.
+
+## 2026-12-04 — Secondary Rhinoplasty Study Room lesson
+- Continued in the exact Aesthetic Surgery order already displayed in the app: Rhinoplasty → **Secondary Rhinoplasty** → Blepharoplasty. No curriculum item was inserted, removed or reordered.
+- Audited the existing Rhinoplasty lesson, Study Room route, direct lesson availability, Medical Search index and Source Crosswalk. Kept the primary Rhinoplasty lesson unchanged and created a separate Secondary Rhinoplasty lesson.
+- Directly inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 116, pp. 1642–1649, including causes of primary rhinoplasty failure, patient selection, realistic expectations, psychological suitability, nasal airway assessment, external/internal examination, common deformities, donor-site assessment, graft materials, open/closed approaches, soft-tissue fillers and vascular risks.
+- Directly inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 116, pp. 1036–1044, including revision rates, patient selection, airway causes, counselling, deformity recognition, donor-site examination, digital simulation, approach selection and scar management. All PLASTQUEST Knowledge Check questions are newly written.
+- Mapped UEMS ETR Version 2/2024, Aesthetic Surgery — Rhinoplasty and Otoplasty, pp. 22–23, strictly to ADVANCED outcomes: assessment of appearance and function, postoperative dissatisfaction, secondary rhinoplasty planning, counselling and consent, recognition of unrealistic patients, and explaining when surgery is not in the patient’s best interests.
+- Added `src/LearningEngine/secondaryRhinoplastyLesson.ts` with 20 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- Integrated the lesson into Study Room routing, direct lesson availability and Medical Search indexing. Added the existing Secondary Rhinoplasty curriculum node to Source Crosswalk; the Aesthetic Surgery sequence remains unchanged.
+- Kept the lesson separate from primary Rhinoplasty and did not create a duplicate Case Arena case.
+- Learner-facing lesson and Knowledge Check content use direct clinical language. Book names, authors, chapter/page details and source narration remain internal only.
+- Lesson source status is **inspected** and all 20 questions are **content-inspected**. Independent specialist clinical approval remains outstanding; do not imply clinical approval or XP/mastery eligibility.
+- GitHub Actions validation is required on the new integration commit. Do not mark build-verified until `npm install`, `npm run build` and `npm run worker:check` pass on current HEAD.
+- **Next Aesthetic Surgery topic:** Blepharoplasty. Audit the existing lesson, route, search and source mapping before creating or changing anything.

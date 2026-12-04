@@ -2,7 +2,7 @@
 
 **Audit date:** 2026-12-04  
 **Scope:** All visible Study Room worlds, topic registry, source crosswalk, direct/pilot routing, Medical Search registration and known duplicate/placeholder decisions.  
-**Status:** Navigation, Knowledge Search and route reconciliation verified; current CI passed. Global audit remains open only for the DFSP source gap. Independent clinical/editorial approval remains a separate release gate.
+**Status:** Global Study Room Coverage Audit complete. Navigation, Knowledge Search and route reconciliation are verified. DFSP is intentionally deferred as an internal, unmapped node because no approved Study Room source inspected to date supports a dedicated DFSP pathway. Independent clinical/editorial approval remains a separate release gate.
 
 ## Executive inventory
 
@@ -46,11 +46,11 @@ The three entries not shown as standalone navigation topics are:
 - **Facial soft-tissue trauma** under Head & Neck: intentional cross-domain source mapping to the same Trauma & Emergency lesson.
 - **DFSP** and **Margins and reconstruction** under Skin & Soft Tissue: DFSP remains internal pending a directly inspected subtype-specific source; margins/reconstruction are integrated into relevant tumour lessons. Soft-tissue Sarcoma is now a visible independent lesson.
 
-## Remaining content gaps and next work
+## Final disposition and release gates
 
-1. **DFSP subtype detail:** Soft-tissue Sarcoma is a visible independent lesson, but the approved Study Room sources inspected so far do not provide enough DFSP-specific material for a dedicated clinical pathway. Library search surfaced DFSP detail only in Case Arena material, which must not be imported into Study Room. Keep DFSP internal and unmapped until a directly inspected approved Study Room source is available.
-2. **Margins and reconstruction:** keep integrated into the relevant tumour lessons; do not create a separate duplicate module without a source-backed gap.
-3. **Independent clinical/editorial approval:** all AI-assisted source mapping and lesson content remain at inspected/source-mapped status; no topic should be marked learning-ready until the independent review gate is completed.
+1. **DFSP — intentionally deferred, not an untracked gap:** direct inspection of the approved Essentials Chapter 96 and Q&A Chapter 96 material, the relevant UEMS 2024 Sarcoma syllabus pages, and Library search results did not identify sufficient approved DFSP-specific Study Room teaching content. Search surfaced DFSP-specific detail in Case Arena material only; this is outside the Study Room source hierarchy and is not imported. DFSP remains internal and `unmapped`. Reopen only when an approved Study Room source is directly inspected. Do not invent DFSP margins, molecular details, systemic therapy or Mohs indications.
+2. **Margins and reconstruction:** disposition complete; keep these principles integrated into relevant tumour lessons rather than creating a duplicate visible topic.
+3. **Independent clinical/editorial approval:** this is a separate release gate, not a navigation/coverage audit blocker. All AI-assisted source mapping and lesson content remain at inspected/source-mapped status until an independent specialist review is recorded.
 
 ## Medical Search and learner-facing editorial rules
 
@@ -64,5 +64,5 @@ The three entries not shown as standalone navigation topics are:
 ## CI and release gate
 
 - Latest CI run `47416082673` passed `npm install`, `npm run build` and `npm run worker:check` on commit `39b1fa56bcc42a60d56f54eda2146dd85ae98e7e`. The CI validator confirmed 133 imported lesson records.
-- Current CI is green on the latest audit/documentation commit. Re-run all three checks after any further code change.
+- Latest roadmap/audit reconciliation commit will trigger a fresh CI run; confirm it passes before considering this documentation change complete.
 - Do not mark source-mapped lessons learning-ready until independent clinical/editorial approval is recorded.

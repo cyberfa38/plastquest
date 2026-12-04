@@ -28,6 +28,10 @@ export const handTraumaLesson: PlasticSurgeryLesson = {
   sources: [
     { sourceId: 'essentials-2022-ch71', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 71: Basic Hand Examination', pageRange: 'pp. 975–987', mappingVerified: true, contentInspected: true },
     { sourceId: 'essentials-qa-2023-ch71', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 71: Basic Hand Examination', pageRange: 'pp. 633–638', mappingVerified: true, contentInspected: true },
+    { sourceId: 'essentials-2022-ch85', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 85: Replantation', pageRange: 'pp. 1183–1198', mappingVerified: true, contentInspected: true },
+    { sourceId: 'essentials-qa-2023-ch85', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 85: Replantation', pageRange: 'pp. 751–758', mappingVerified: true, contentInspected: true },
+    { sourceId: 'essentials-2022-ch91', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 91: Compartment Syndrome', pageRange: 'pp. 1260–1271', mappingVerified: true, contentInspected: true },
+    { sourceId: 'essentials-2022-ch95', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 95: Hand Infections', pageRange: 'pp. 1316–1336', mappingVerified: true, contentInspected: true },
     { sourceId: 'uems-2024-hand', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Hand Surgery', pageRange: 'pp. 84–95', mappingVerified: true, contentInspected: true },
     { sourceId: 'uems-2024-critical-conditions', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Critical conditions and emergency index procedures', pageRange: 'pp. 151–152', mappingVerified: true, contentInspected: true }
   ],
@@ -198,7 +202,7 @@ export const handTraumaLesson: PlasticSurgeryLesson = {
       correctIndex: 1,
       answer: 'A possible fight bite with joint or extensor mechanism penetration',
       explanation: 'The skin may move relative to the deeper structures when the fist is opened. A small wound can conceal joint and tendon contamination and needs urgent specialist assessment.',
-      sourceTopic: 'High-risk wound patterns', weakPointTags: ['fight-bite','hand-infection'], difficulty: 'core', reviewStatus: 'content-inspected', sourceId: 'essentials-2022-ch71'
+      sourceTopic: 'High-risk wound patterns', weakPointTags: ['fight-bite','hand-infection'], difficulty: 'core', reviewStatus: 'content-inspected', sourceId: 'essentials-2022-ch95'
     },
     {
       id: 'ht-q04', type: 'single-best-answer',
@@ -225,7 +229,7 @@ export const handTraumaLesson: PlasticSurgeryLesson = {
       correctIndex: 1,
       answer: 'Wrap it in moist sterile gauze, seal it in a bag and cool the bag without direct ice contact',
       explanation: 'Appropriate preservation reduces tissue damage while the patient is transferred for replantation assessment. Direct ice or immersion can damage the part.',
-      sourceTopic: 'Amputation and transfer', weakPointTags: ['replantation','amputated-part-preservation'], difficulty: 'core', reviewStatus: 'content-inspected', sourceId: 'essentials-2022-ch71'
+      sourceTopic: 'Amputation and transfer', weakPointTags: ['replantation','amputated-part-preservation'], difficulty: 'core', reviewStatus: 'content-inspected', sourceId: 'essentials-2022-ch85'
     },
     {
       id: 'ht-q07', type: 'single-best-answer',
@@ -243,7 +247,7 @@ export const handTraumaLesson: PlasticSurgeryLesson = {
       correctIndex: 1,
       answer: 'Compartment syndrome',
       explanation: 'Progressive pain, tense swelling and pain on passive stretch are concerning for raised compartment pressure. Urgent assessment and treatment are required.',
-      sourceTopic: 'High-risk injury patterns', weakPointTags: ['compartment-syndrome','crush-injury'], difficulty: 'advanced', reviewStatus: 'content-inspected', sourceId: 'essentials-2022-ch71'
+      sourceTopic: 'High-risk injury patterns', weakPointTags: ['compartment-syndrome','crush-injury'], difficulty: 'advanced', reviewStatus: 'content-inspected', sourceId: 'essentials-2022-ch91'
     },
     {
       id: 'ht-q09', type: 'single-best-answer',

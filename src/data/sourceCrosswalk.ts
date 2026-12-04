@@ -4032,3 +4032,35 @@ if (handTraumaNode) {
   ];
   handTraumaNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, complications: true, outcomesAndFollowUp: true, recall: true, oralPresentation: true };
 }
+
+
+// Crush and degloving — specific injury-pattern and systemic crush pathway.
+const crushDeglovingNode = curriculumRegistry.find(n => n.domain === 'Trauma' && n.topic === 'Crush and degloving');
+if (crushDeglovingNode) {
+  crushDeglovingNode.sourceStatus = 'source-mapped';
+  crushDeglovingNode.objectives = [
+    'Distinguish crush injury, open degloving and closed internal degloving',
+    'Recognise systemic crush syndrome and its metabolic and renal complications',
+    'Assess the zone of injury, tissue viability and associated vascular, skeletal and nerve damage',
+    'Describe circumferential and multiplanar degloving patterns',
+    'Select investigations and serial reassessment strategies',
+    'Plan staged tissue preservation, debridement and reconstruction with the orthoplastic team',
+    'Recognise when compartment syndrome or limb salvage decisions require dedicated pathways'
+  ];
+  crushDeglovingNode.prerequisites = ['Initial assessment and resuscitation', 'Soft-tissue trauma', 'Open fractures and orthoplastic care', 'Compartment syndrome', 'Mangled extremity and salvage decisions'];
+  crushDeglovingNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 67: Lower Extremity Reconstruction', pages: 'pp. 902–905, 915–916', verified: true, note: 'Byrd injury classification, severe crush/degloving patterns, tissue loss, amputation-associated factors and temporary wound management.' },
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 17: Basics of Plastic Surgery — Wound Closure and Injury Patterns', pages: 'pp. 236–237', verified: true, note: 'Definitions and clinical implications of crush and avulsion injury patterns.' },
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 91: Compartment Syndrome', pages: 'pp. 1260–1271', verified: true, note: 'Rhabdomyolysis, systemic consequences and compartment syndrome risk associated with severe crush injury.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 67: Lower Extremity Reconstruction', pages: 'pp. 595–596', verified: true, note: 'Byrd classification and prognostic implications of crush/degloving mechanisms in severe lower-limb injury.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', section: 'Lower Limb — Assessment and Primary Management of Lower Limb Injuries', pages: 'pp. 110–112', verified: true, note: 'Direct competencies for degloving pathophysiology and classification, management of crush and degloving injuries, tissue preservation and multiplanar degloving treatment planning.' }
+  ];
+  crushDeglovingNode.uemsCompetencies = [
+    'Understand the pathophysiology and classification of degloving injuries',
+    'Manage specific injuries including crush and degloving',
+    'Assess injury severity, tissue viability and vascular status',
+    'Formulate treatment plans for multiplanar degloving injuries',
+    'Coordinate soft-tissue reconstruction with orthopaedic and multidisciplinary teams'
+  ];
+  crushDeglovingNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true, oralPresentation: true };
+}

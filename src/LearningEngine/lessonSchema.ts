@@ -66,7 +66,25 @@ export function lessonCompletionEligible(lesson: PlasticSurgeryLesson): boolean 
 }
 
 /** Placeholder lesson record: intentionally not eligible for XP or mastery completion. */
-
+export const woundHealingLessonScaffold: PlasticSurgeryLesson = {
+  id: 'foundations-wound-healing',
+  topic: 'Wound Healing',
+  world: 'Foundations',
+  summary: 'A source-based lesson on the overlapping phases of wound repair, cellular response, matrix formation, epithelialisation, contraction, remodelling and clinical implications.',
+  objectives: [
+    'Explain the phases of wound healing and how they overlap.',
+    'Describe the main cellular and extracellular matrix events in repair.',
+    'Identify local and systemic factors that impair healing.',
+    'Recognise common abnormal healing outcomes and their clinical implications.',
+  ],
+  prerequisites: ['Skin anatomy', 'Basic cell biology'],
+  tags: ['wound', 'healing', 'biology', 'scar', 'foundations'],
+  levels: ['beginner', 'core-resident', 'advanced', 'specialist-board'],
+  estimatedMinutes: 46,
+  uemsCompetencies: [],
+  sourceReviewStatus: 'inspected',
+  sources: [{ sourceId: 'essentials-2022-ch1', title: 'Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 1: Wound Healing', pageRange: '3–11', mappingVerified: true, contentInspected: true }, { sourceId: 'essentials-qa-2023-ch1', title: 'Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 1: Wound Healing', pageRange: '3–12', mappingVerified: true, contentInspected: true }],
+  sections: [
     {
       id: 'orientation', title: 'Why wound biology matters', kind: 'text', estimatedMinutes: 3,
       content: 'Wound healing is a coordinated biological response that restores tissue continuity and the skin barrier. In plastic surgery, it affects the timing and method of closure, the choice of suture, postoperative activity, graft behaviour and scar quality. The phases overlap; they are a framework for understanding events, not isolated compartments.',
@@ -457,7 +475,30 @@ export const scarManagementLessonScaffold: PlasticSurgeryLesson = {
 
 
 /** Source-inspected lesson scaffold; not clinically approved. */
-
+export const complexWoundManagementLessonScaffold: PlasticSurgeryLesson = {
+ id:'foundations-complex-wound-management',
+ topic:'Complex wound management',
+ world:'Foundations',
+ summary:'Comprehensive evaluation and optimisation of the patient and wound, diagnostic work-up, wound-bed preparation, reconstruction planning and adjunctive wound therapies.',
+ objectives:[
+  'Perform a systematic assessment of the patient and complex wound.',
+  'Identify systemic and local factors that impair healing and optimise modifiable risks.',
+  'Select and interpret laboratory tests, imaging and vascular investigations.',
+  'Assess wound viability, obtain appropriate cultures and plan debridement.',
+  'Select a reconstructive strategy based on defect, patient, donor-site morbidity and available resources.',
+  'Explain the role, benefits and contraindications of NPWT, dermal matrices and wound adjuncts.'
+ ],
+ prerequisites:['Wound healing','Skin and soft-tissue anatomy'],
+ tags:['complex-wounds','chronic-wounds','wound-assessment','debridement','NPWT','reconstruction'],
+ levels:['beginner','core-resident','advanced','specialist-board'],
+ estimatedMinutes:68,
+ uemsCompetencies:[],
+ sourceReviewStatus:'inspected',
+ sources:[
+  {sourceId:'essentials-2022-ch2',title:'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)',chapter:'Chapter 2: General Management of Complex Wounds',pageRange:'pp. 12–19',mappingVerified:true,contentInspected:true},
+  {sourceId:'essentials-qa-2023-ch2',title:'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)',chapter:'Chapter 2: General Management of Complex Wounds',pageRange:'pp. 13–19',mappingVerified:true,contentInspected:true}
+ ],
+ sections:[
   {id:'cwm-framework',title:'A systematic framework for complex wounds',kind:'algorithm',estimatedMinutes:5,
    content:'Complex wound management begins with a comprehensive evaluation of the patient, followed by examination of the wound, targeted laboratory tests and imaging, and then a working diagnosis, treatment plan and execution. A technically successful closure can still fail if the underlying cause, perfusion, nutrition, glycaemic control or functional needs are ignored. Establish the goal of treatment before choosing a dressing or reconstructive procedure.',
    bullets:['Evaluate the patient and comorbidities.','Define wound cause, chronicity, extent and tissue involvement.','Investigate perfusion, infection, bone involvement and systemic optimisation needs.','Set measurable goals and monitoring parameters before reconstruction.'],checkpoint:{question:"What is the first step in a systematic approach to a complex wound?",expectedAnswer:"Assess the patient and the wound comprehensively, identify the cause and define treatment goals before choosing a dressing or reconstruction.",explanation:"A technically successful closure may fail if perfusion, infection, nutrition or the underlying cause is not addressed."}},
@@ -540,7 +581,15 @@ export const scarManagementLessonScaffold: PlasticSurgeryLesson = {
  version:'0.2.0'
 };
 
-
+export const suturesAndNeedlesLessonScaffold: PlasticSurgeryLesson = {
+ id:'foundations-sutures-and-needles',topic:'Sutures and needles',world:'Foundations',
+ summary:'A practical guide to suture material selection, mechanical properties, needle geometry, tissue-specific choices, microsutures and closure adjuncts.',
+ objectives:['Explain the biological response to absorbable and nonabsorbable sutures.','Compare monofilament, braided, barbed and mesh configurations.','Interpret knot security, elasticity, memory, fluid absorption and capillarity.','Select materials according to tissue, tension, contamination and healing time.','Choose needle point, curvature and size for specific tissues.','Apply microsuture selection principles and recognise closure adjuncts and their limitations.'],
+ prerequisites:['Wound healing','Wound closure'],tags:['sutures','needles','wound-closure','microsurgery','suture-materials'],levels:['beginner','core-resident','advanced','specialist-board'],estimatedMinutes:72,uemsCompetencies:[],sourceReviewStatus:'inspected',
+ sources:[
+ {sourceId:'essentials-2022-ch3',title:'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)',chapter:'Chapter 3: Sutures and Needles',pageRange:'pp. 21–31',mappingVerified:true,contentInspected:true},
+ {sourceId:'essentials-qa-2023-ch3',title:'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)',chapter:'Chapter 3: Sutures and Needles',pageRange:'pp. 20–28',mappingVerified:true,contentInspected:true}],
+ sections:[
  {id:'sn-principles',title:'How to choose a suture',kind:'algorithm',estimatedMinutes:6,content:'Suture choice balances the strength required, the duration of support, tissue type, wound tension, contamination, patient factors and handling. The material should retain sufficient strength until healing tissue can tolerate the load. Use the smallest calibre that provides adequate strength. Permanent sutures are appropriate when long-term tension must be borne, such as tendon, ligament or bone anchoring. Absorbable material is appropriate when support is temporary and strength loss can be matched to wound healing. Needle geometry must also suit the tissue: cutting points penetrate tough tissue, while taper points spread rather than cut it.',bullets:['Define the tissue and forces acting on it.','Estimate how long the repair needs mechanical support.','Consider infection risk, tissue reactivity, knot security and handling.','Select the smallest adequate calibre and an appropriate needle point.'],checkpoint:{question:"What determines the choice of suture material?",expectedAnswer:"Required strength, duration of support, tissue type, wound tension, contamination, patient factors and handling characteristics.",explanation:"The material should retain adequate strength until healing tissue can tolerate the load."}},
  {id:'sn-response',title:'Absorbable and nonabsorbable sutures: tissue response',kind:'comparison',estimatedMinutes:7,content:'Absorbable sutures progressively lose tensile strength and are eventually absorbed. Synthetic absorbable sutures are degraded mainly by hydrolysis, producing a relatively predictable process and minimal inflammation. Natural gut is degraded by proteolytic enzymatic activity and produces more inflammation and scarring around the suture tract. Nonabsorbable sutures persist and induce a cell-mediated reaction until encapsulation. Infection accelerates suture absorption, so expected support may be shortened in an infected wound.',table:{headers:['Class','Mechanism / response','Clinical implication'],rows:[['Synthetic absorbable','Hydrolysis; minimal inflammation','Relatively predictable absorption'],['Natural gut','Proteolysis; greater inflammation','More inflammation and scarring'],['Nonabsorbable','Cell-mediated reaction and encapsulation','Persistent support']]},bullets:['Absorbability and configuration are separate properties.','Gut behaves more like a monofilament, although it does not fit neatly into either configuration category.','Infection can accelerate absorption.'],checkpoint:{question:"How are most synthetic absorbable sutures degraded?",expectedAnswer:"By hydrolysis.",explanation:"Hydrolysis is relatively predictable and generally causes less tissue inflammation than enzymatic degradation of natural gut."}},
  {id:'sn-configurations',title:'Suture configurations and mechanical properties',kind:'comparison',estimatedMinutes:9,content:'Monofilament sutures pass through tissue with less frictional damage and are less likely to harbour infective organisms. Multifilament sutures, twisted or braided, are generally stronger, more pliable and less sensitive to crimping or crushing, but their increased surface area and capillarity may favour bacterial adherence. Barbed sutures use one-way barbs to distribute and maintain tension without conventional knots. They can be deployed quickly but cannot readily be backtracked and may trap fibres from laparotomy sponges or drapes. Mesh sutures are macroporous polypropylene constructs designed to distribute force over a broader surface and reduce pull-through in selected high-tension internal repairs.',table:{headers:['Configuration','Advantages','Limitations'],rows:[['Monofilament','Less tissue friction; less likely to harbour organisms','Generally lower knot security; may have greater memory'],['Braided / multifilament','Pliable, strong, better knot security','Greater capillarity and surface area may favour bacterial adherence'],['Barbed','Knotless tension distribution; faster deployment','Cannot readily backtrack; may trap fibres'],['Mesh','Distributes force over a wider area; reduces pull-through','Selected high-tension internal repairs, not routine skin closure']]},bullets:['Prefer monofilament in contaminated or infected wounds.','Braided materials generally provide better knot security.','Mesh pores greater than 1 mm are described as producing the most biocompatible tissue response.','Barbed suture is not automatically superior; inability to reverse placement matters.'],checkpoint:{question:"What is the main advantage and limitation of a monofilament suture?",expectedAnswer:"It causes less tissue friction and is less likely to harbour bacteria, but may have greater memory and lower knot security.",explanation:"Configuration affects handling, tissue passage and bacterial adherence."}},
@@ -965,7 +1014,7 @@ export const microsurgeryLessonScaffold: PlasticSurgeryLesson = {
  objectives:['Select patients for free tissue transfer and identify relative contraindications.','Describe microsurgical equipment and safe vessel handling.','Compare anastomotic options and manage vessel size discrepancy.','Recognise arterial and venous compromise and plan flap monitoring.','Explain urgent flap salvage, anticoagulation and tension-free nerve repair.'],
  prerequisites:['Basics of flaps','Perforator flaps','Reconstructive ladder','Vascular anatomy'],
  tags:['microsurgery','free-flap','microvascular-anastomosis','monitoring','foundations'],
- levels:['beginner','core-resident','advanced','specialist-board'],estimatedMinutes:88,uemsCompetencies:['Basic knowledge: anatomy, embryology and physiology of skin; blood circulation of skin, soft tissues and bone; microcirculation; coagulation pathophysiology; microsurgical suture materials; magnification systems and amputated-part transfer.','Intermediate knowledge: principles of microvascular surgery; microsurgical suture selection; operating-room setup; microscope and loupe optics; ischaemia-reperfusion injury; thrombosis and thrombolytic agents; amputation types and replantation principles.','Advanced knowledge: ischaemia-reperfusion injury, no-reflow management, complicated replantation and techniques for free tissue transfer.','Basic clinical skill: prepare a patient for free tissue transfer.','Intermediate clinical skill: manage thrombosis and use thrombolytic agents when indicated.'],sourceReviewStatus:'inspected',
+ levels:['beginner','core-resident','advanced','specialist-board'],estimatedMinutes:88,uemsCompetencies:['Basic knowledge: microcirculation, coagulation pathophysiology, microsurgical suture materials, magnification systems and amputated-part transfer.','Intermediate knowledge: principles of microvascular surgery; microsurgical suture selection; operating-room setup; microscope and loupe optics; ischaemia-reperfusion injury; thrombosis and thrombolytic agents; amputation types and replantation principles.','Advanced knowledge: ischaemia-reperfusion injury, no-reflow management, complicated replantation and techniques for free tissue transfer.','Basic clinical skill: prepare a patient for free tissue transfer.','Intermediate clinical skill: manage thrombosis and use thrombolytic agents when indicated.'],sourceReviewStatus:'inspected',
  sources:[
  {sourceId:'essentials-2022-ch8',title:'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)',chapter:'Chapter 8: Basics of Microsurgery',pageRange:'pp. 88–104',mappingVerified:true,contentInspected:true},
  {sourceId:'essentials-qa-2023-ch8',title:'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)',chapter:'Chapter 8: Basics of Microsurgery',pageRange:'pp. 69–78',mappingVerified:true,contentInspected:true},

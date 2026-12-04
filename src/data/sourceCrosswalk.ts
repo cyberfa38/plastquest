@@ -3503,3 +3503,25 @@ if (perioralRejuvenationNode) {
   ];
   perioralRejuvenationNode.uemsCompetencies = [];
 }
+
+
+// Genioplasty — internal source mapping based on direct inspection of the dedicated chapter.
+const genioplastyNode = curriculumRegistry.find(n => n.domain === 'Aesthetic' && n.topic === 'Genioplasty');
+if (genioplastyNode) {
+  genioplastyNode.sourceStatus = 'source-mapped';
+  genioplastyNode.objectives = [
+    'Assess chin projection, vertical height, symmetry, soft-tissue pad and occlusion',
+    'Select appropriate imaging and evaluate maxillomandibular relationships',
+    'Differentiate alloplastic augmentation from osseous genioplasty',
+    'Choose reduction, sliding, jumping, vertical lengthening and centralising osteotomies',
+    'Protect the mental nerves and restore mentalis support',
+    'Prevent and manage sensory change, asymmetry and soft-tissue ptosis'
+  ];
+  genioplastyNode.prerequisites = ['Aesthetic facial anatomy', 'Facial analysis', 'Perioral rejuvenation'];
+  genioplastyNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 117: Genioplasty', pages: 'pp. 1650–1662', verified: true, note: 'Directly inspected chin anatomy, examination, occlusion, imaging, alloplastic augmentation, osseous techniques, implant positioning, fixation and complications.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 117: Genioplasty', pages: 'pp. 1045–1051', verified: true, note: 'Inspected applied questions and explanations on mentalis repair, mental nerve injury, occlusion, chin assessment, osseous and implant techniques, approaches and complications. PLASTQUEST questions are newly written.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Aesthetic Surgery of Face, Orbit, Forehead, Scalp, Lips & Neck', pages: 'pp. 19–20', verified: true, note: 'Mapped only to the broader aesthetic facial surgery scope; no separately named genioplasty competency is claimed.' }
+  ];
+  genioplastyNode.uemsCompetencies = [];
+}

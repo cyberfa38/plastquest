@@ -442,7 +442,7 @@ if (handMassesNode) {
     'Describe oncologic treatment principles for skin malignancy, soft-tissue sarcoma and malignant bone tumours',
     'Plan functional reconstruction after tumour excision without compromising oncologic clearance'
   ];
-  handMassesNode.prerequisites = ['Hand anatomy and biomechanics','Basic hand examination','Fingertip and nail-bed injuries','Skin cancer and melanoma','Upper-extremity vascular disorders'];
+  handMassesNode.prerequisites = ['Hand anatomy and biomechanics','Basic hand examination','Fingertip and nail-bed injuries','Benign and Premalignant Skin Lesions','Upper-extremity vascular disorders'];
   handMassesNode.sources = [
     {sourceId:'essentials',title:'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)',chapter:'Chapter 96: Benign and Malignant Masses of the Hand',pages:'pp. 1337–1353',verified:true,note:'Inspected benign soft-tissue tumours (ganglia, GCTTS, epidermal inclusion cyst), vascular lesions, glomus tumour, ulnar artery aneurysm, peripheral nerve tumours, cutaneous malignancies, soft-tissue sarcoma, benign bone tumours and malignant bone tumours.'},
     {sourceId:'external-review',title:'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)',chapter:'Chapter 96: Benign and Malignant Masses of the Hand',pages:'pp. 841–849',verified:true,note:'Inspected questions and explanations on ganglia, GCTTS, fingertip lesions, mucous cyst, ulnar artery aneurysm, glomus tumour, sarcoma red flags, core biopsy, imaging, biopsy tract, bone tumours and chondrosarcoma. PLASTQUEST questions are newly written.'},
@@ -1006,29 +1006,29 @@ if (skinAnatomyNode) {
 }
 
 
-// Skin cancer and melanoma: Chapter 20 mapping directly inspected; lesson is source-inspected, not clinically approved.
-const skinCancerNode = curriculumRegistry.find(n => n.domain === 'Skin & Soft Tissue' && n.topic === 'Skin cancer and melanoma');
+// Benign and Premalignant Skin Lesions: Chapter 20 mapping directly inspected; lesson is source-inspected, not clinically approved.
+const skinCancerNode = curriculumRegistry.find(n => n.domain === 'Skin & Soft Tissue' && n.topic === 'Benign and Premalignant Skin Lesions');
 if (skinCancerNode) {
   skinCancerNode.sourceStatus = 'source-mapped';
   skinCancerNode.objectives = [
-    'Assess suspicious pigmented and non-pigmented lesions using focused history and examination',
-    'Differentiate BCC, cSCC and melanoma and recognise high-risk features',
-    'Select an appropriate biopsy method and interpret key histopathological findings',
-    'Apply melanoma Breslow thickness, staging, excision margins and SLNB principles',
-    'Plan oncologic excision and reconstruction through multidisciplinary decision-making',
+    'Assess benign and suspicious skin lesions using focused history and systematic examination',
+    'Recognise common melanocytic naevi and benign pigmented mimics of melanoma',
+    'Differentiate common benign non-pigmented lesions including cysts, lipomas and dermatofibroma',
+    'Recognise actinic keratosis, Bowen disease and lesions with malignant potential',
+    'Select appropriate diagnostic assessment, biopsy and follow-up for uncertain lesions',
   ];
   skinCancerNode.prerequisites = ['Skin anatomy', 'Wound closure', 'Scar management', 'Skin grafting'];
   skinCancerNode.sources = [
-    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 20: Basal Cell Carcinoma, Squamous Cell Carcinoma, and Melanoma', pages: 'pp. 255–275', verified: true, note: 'Chapter and page mapping verified; content inspected for BCC, cSCC, premalignant lesions, melanoma pathology, biopsy, staging, excision, nodal management and reconstruction.' },
-    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 20: Basal Cell Carcinoma, Squamous Cell Carcinoma, and Melanoma', pages: 'pp. 181–197', verified: true, note: 'Chapter and page mapping verified; assessment concepts inspected for BCC risk/Mohs, cSCC risk, melanoma subtypes, biopsy, staging, margins and advanced disease.' },
-    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Skin and Soft Tissue Surgery; Skin-related Neoplasia of the Head & Neck; Primary Treatment of Skin-related Neoplasia', pages: 'pp. 127, 130–131', verified: true, note: 'Directly inspected for suspicious lesion diagnosis and imaging, histological classification, staging, prognostic factors, margins, MDT, biopsy, nodal assessment, SLNB, imaging interpretation and reconstruction.' },
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 20: Basal Cell Carcinoma, Squamous Cell Carcinoma, and Melanoma — benign pigmented mimics and premalignant lesions', pages: 'pp. 255–265', verified: true, note: 'Content inspected for benign pigmented lesions that may mimic melanoma and the premalignant keratinocytic lesion context; focused BCC/cSCC and melanoma management is covered in separate lessons.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 20: Basal Cell Carcinoma, Squamous Cell Carcinoma, and Melanoma', pages: 'pp. 181–197', verified: true, note: 'Chapter mapping inspected for aligned clinical assessment and differential-diagnosis reinforcement; no source question text is reproduced.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Skin and Soft Tissue Surgery — Basic Sciences and Skin Assessment', pages: 'pp. 127–128', verified: true, note: 'Directly inspected for benign pigmented/non-pigmented lesions, naevi, epidermal cysts, lipomas, dermatofibroma, keratoacanthoma, pilomatrixoma, actinic keratosis, Bowen disease and pyogenic granuloma.' },
   ];
   skinCancerNode.uemsCompetencies = [
-    'Skin and Soft Tissue Surgery: diagnosis, imaging and management of suspicious skin lesions',
-    'Primary treatment of skin-related neoplasia: histological classification, staging, prognostic factors and excision margins',
-    'Skin-related neoplasia of the head and neck: focused history, examination, nodal assessment, investigations and MDT planning',
-    'Biopsy of skin lesions, lymph-node FNA/core sampling, local flap and skin-graft reconstruction',
-    'Sentinel lymph node biopsy: indications, technique and interpretation',
+    'Focused history and diagnostic features of benign pigmented and non-pigmented skin lesions',
+    'Clinical recognition of melanocytic naevi, lentigines and benign pigmented mimics',
+    'Recognition of epidermal cysts, lipomas, dermatofibroma, keratoacanthoma and pilomatrixoma',
+    'Recognition of actinic keratosis, Bowen disease and chronic lesions with malignant potential',
+    'Appropriate use and limitations of dermoscopy, imaging and diagnostic biopsy',
   ];
   skinCancerNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
@@ -1101,7 +1101,7 @@ if (congenitalMelanocyticNeviNode) {
     'Discuss surveillance, indications for treatment and reconstructive options',
     'Provide individualised counselling and coordinate multidisciplinary care',
   ];
-  congenitalMelanocyticNeviNode.prerequisites = ['Skin anatomy', 'Skin cancer and melanoma', 'Paediatric assessment'];
+  congenitalMelanocyticNeviNode.prerequisites = ['Skin anatomy', 'Benign and Premalignant Skin Lesions', 'Paediatric assessment'];
   congenitalMelanocyticNeviNode.sources = [
     { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 23: Congenital Melanocytic Nevi', pages: 'pp. 301–306', verified: true, note: 'Chapter and page mapping verified; content inspected for classification, histology, natural history, neurocutaneous melanosis, melanoma risk, surveillance and surgical reconstruction.' },
     { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 23: Congenital Melanocytic Nevi', pages: 'pp. 217–220', verified: true, note: 'Chapter mapping and answer explanations inspected for giant CMN, histology, malignant transformation, surveillance, management and neurocutaneous melanosis.' },
@@ -1129,7 +1129,7 @@ if (melanomaFocusedNode) {
     'Coordinate regional and advanced disease management with the melanoma MDT',
     'Plan reconstruction without compromising oncologic clearance',
   ];
-  melanomaFocusedNode.prerequisites = ['Skin anatomy', 'Skin cancer and melanoma', 'Congenital melanocytic nevi'];
+  melanomaFocusedNode.prerequisites = ['Skin anatomy', 'Benign and Premalignant Skin Lesions', 'Congenital melanocytic nevi'];
   melanomaFocusedNode.sources = [
     { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 20: Basal Cell Carcinoma, Squamous Cell Carcinoma, and Melanoma', pages: 'pp. 255–275', verified: true, note: 'Chapter and page mapping verified; content inspected for melanoma biology, subtypes, diagnostic biopsy, Breslow thickness, staging, excision, SLNB, advanced disease and reconstruction.' },
     { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 20: Basal Cell Carcinoma, Squamous Cell Carcinoma, and Melanoma', pages: 'pp. 181–197', verified: true, note: 'Chapter mapping and answer explanations inspected for melanoma subtypes, prognostic factors, AJCC staging, surgical margins, nodal staging, advanced therapy and follow-up.' },
@@ -1155,7 +1155,7 @@ if (nonMelanomaNode) {
     'Choose standard excision, Mohs or staged margin control',
     'Plan reconstruction without compromising oncologic clearance',
   ];
-  nonMelanomaNode.prerequisites = ['Skin anatomy', 'Skin cancer and melanoma', 'Wound closure', 'Skin grafting'];
+  nonMelanomaNode.prerequisites = ['Skin anatomy', 'Benign and Premalignant Skin Lesions', 'Wound closure', 'Skin grafting'];
   nonMelanomaNode.sources = [
     { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 20: Basal Cell Carcinoma, Squamous Cell Carcinoma, and Melanoma', pages: 'pp. 255–275', verified: true, note: 'Chapter text inspected for BCC and cSCC biology, histological subtypes, recurrence risk, surgery, margin control, nodal assessment and reconstruction.' },
     { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 20: Basal Cell Carcinoma, Squamous Cell Carcinoma, and Melanoma', pages: 'pp. 181–197', verified: true, note: 'Question explanations inspected for BCC risk stratification, Mohs indications, excision and cSCC high-risk features. Original PLASTQUEST questions are newly authored.' },

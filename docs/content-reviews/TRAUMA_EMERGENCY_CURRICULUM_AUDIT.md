@@ -181,3 +181,16 @@ This is an audit document, not a lesson release. Trauma & Emergency remains unde
 - Internal review: `docs/content-reviews/CRUSH_AND_DEGLOVING_REVIEW.md`.
 - Source status `inspected`; independent clinical/editorial approval pending. CI for current code changes is pending.
 - Next exact topic: **Tetanus and rabies considerations**; audit existing bite and infection lessons before creating a concise exposure/prophylaxis pathway. Do not copy dated vaccine schedules.
+
+
+## 2026-12-04 — Tetanus and rabies considerations implemented; Trauma sequence complete
+
+- Audited Soft-tissue trauma, Hand infections and Facial soft-tissue trauma. Existing modules mention tetanus status and rabies risk but do not provide a complete exposure-based prophylaxis pathway.
+- Created `src/LearningEngine/tetanusRabiesLesson.ts` with 7 concise teaching sections, 8 original Knowledge Check questions and an oral challenge.
+- Added direct Study Room routing and source mapping. Sources: Janis Essentials Chapter 34 (pp. 431–434), Chapter 95 (pp. 1326–1327), and Q&A Companion Chapter 34 (pp. 306–307).
+- No standalone tetanus/rabies prophylaxis competency was identified in the cited UEMS PRAS curriculum; the source crosswalk records this explicitly rather than inventing one.
+- Updated Hand Infections, Facial Soft-Tissue Trauma and Soft-Tissue Trauma with cross-links. They retain bite infection, debridement, antibiotic and wound closure teaching; the new module owns the separate tetanus/rabies exposure decision.
+- No historical vaccine schedules, doses or immunoglobulin regimens are copied. Exact prophylaxis follows current local public-health guidance.
+- Internal review: `docs/content-reviews/TETANUS_RABIES_REVIEW.md`.
+- Source status `inspected`; independent clinical/editorial approval pending. CI for the latest Tetanus/Rabies code changes is pending verification.
+- **Trauma & Emergency 12-topic sequence is now implemented/audited.** After CI, resume the paused Global Study Room Coverage Audit as recorded in the master roadmap.

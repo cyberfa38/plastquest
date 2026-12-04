@@ -2213,7 +2213,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Learner-facing content contains no textbook, author, chapter, page, curriculum or source-recall prompts. Provenance remains internal.
 - Source-inspected status is internal only. Independent specialist clinical approval remains outstanding; do not imply clinical approval or XP/mastery eligibility.
 - Validate the latest integration commit with `npm install`, `npm run build` and `npm run worker:check` before marking it build-verified.
-- **Next Aesthetic Surgery topic:** Brow and forehead. Audit the existing lesson, route, search and source mapping before creating or changing anything.
+- **Sequence correction:** The canonical next chapter was Brow Lift; see the 2026-12-04 correction and implementation entry below. Do not create a separate 'Brow and forehead' topic.
 
 
 ## 2026-12-04 — Brow Lift Study Room lesson

@@ -51,4 +51,4 @@ No new standalone curriculum topic was created. The existing Study Room topic an
 - Options per Knowledge Check: 5
 - Inline checkpoints: 0
 - Existing App import/use and Foundations topic registry entry: retained
-- CI: pending at time of this review document creation
+- CI run `47421216424` passed all three gates: `npm install`, `npm run build`, and `npm run worker:check`.

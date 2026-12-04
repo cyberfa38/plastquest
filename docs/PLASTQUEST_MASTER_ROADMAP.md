@@ -3292,3 +3292,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Lesson version updated to 0.1.1. Source status remains inspected; independent clinical approval and learning-ready/XP/mastery eligibility are not granted.
 - **Next existing Skin & Soft Tissue topic:** Scar management. Continue the actual Study Room order in src/App.tsx; do not duplicate Wound Closure.
 - Automated CI verification for the lesson, crosswalk, review record and roadmap commits pending.
+
+## 2026-12-05 — Scar Management editorial and checkpoint-independence pass
+
+- Continued the actual Study Room order after Wound Closure: Scar management. Preserved the existing lesson, route, topic key and seven-section structure.
+- Confirmed that the existing Scar Management lesson already had seven section checkpoints and 15 final MCQs; did not add duplicate sections or questions.
+- Found and corrected an awkward/incorrectly constructed opening paragraph on fetal versus adult wound healing, an incomplete keloid-treatment explanation and a malformed PDL evidence question stem.
+- Rewrote the seven section checkpoints to avoid direct repetition of final MCQ stems. New checkpoint emphasis: fetal/adult wound-healing biology, typical scar distribution, VSS/POSAS components, tension reduction and edge eversion, intralesional-agent adverse effects, IPL/fat-grafting applications, and counselling before multimodal keloid treatment.
+- Preserved all 15 final MCQ IDs and five-option format; validated every answer index.
+- Confirmed learner-facing lesson and question wording contains no book, author, chapter, source-file or curriculum-reference narration.
+- Retained Essentials Chapter 18 and Q&A Companion Chapter 18 source mapping. Updated the Scar Management curriculum content checklist and added docs/content-reviews/SCAR_MANAGEMENT_REVIEW.md.
+- Lesson version updated to 0.1.1. Source status remains inspected; independent clinical approval and learning-ready/XP/mastery eligibility remain pending.
+- **Next existing Skin & Soft Tissue topic:** Skin grafting. Continue the visible Study Room order; audit the existing lesson before making changes.
+- Automated CI verification for the Wound Closure and Scar Management commits is pending.

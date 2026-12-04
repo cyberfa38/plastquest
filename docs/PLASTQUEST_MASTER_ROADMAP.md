@@ -2530,3 +2530,13 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - The follow-up CI run `47304593617`, covering the `src/App.tsx` direct availability change, completed successfully. `npm install`, `npm run build`, and `npm run worker:check` all passed.
 - Perioral Rejuvenation is confirmed in the direct Study Room availability list and is eligible for Interactive status.
 - Work now proceeds to the next existing roadmap topic, **Genioplasty (Chapter 117)**.
+
+
+## 2026-12-04 — Genioplasty (Chapter 117) source/content review
+
+- Began the next roadmap topic after Perioral Rejuvenation: Genioplasty. Reviewed Janis, Essentials of Plastic Surgery, 3rd ed., Chapter 117, pp. 1650–1662; Q&A Companion Chapter 117, pp. 1045–1051; and UEMS 2024 Craniomaxillofacial and Orthognathic Surgery syllabus, pp. 68–75.
+- Existing lesson has 23 unique teaching sections. Revised all 20 existing Knowledge Check explanations and added a 21st question on the minimum safe osteotomy distance below the mental foramen.
+- Confirmed source-supported technical points: osteotomy 5–6 mm below mental foramen; mental nerve risk; 3D CT as gold standard for surgical planning; implant indication limited to mild isolated horizontal deficiency with a shallow labiomental fold; sliding genioplasty as standard horizontal-deficiency osteotomy; jumping genioplasty for horizontal deficiency with minor vertical excess; centralising osteotomy for horizontal asymmetry; 0.8–0.9:1 soft-tissue/bone movement ratio for osteotomy and alloplastic augmentation; and mentalis resuspension to prevent witch’s chin.
+- Clarified that isolated genioplasty does not correct dental-arch malocclusion and that Angle class II/III cases require orthognathic assessment. UEMS specifically lists chin augmentation with alloplastic material at intermediate level and sliding genioplasty with fixation at advanced level.
+- sourceReviewStatus is reviewed. Direct Study Room availability and release are pending CI; do not mark Interactive until all technical checks pass.
+- Preserve final project-wide mobile/desktop visual acceptance for the end of curriculum completion.

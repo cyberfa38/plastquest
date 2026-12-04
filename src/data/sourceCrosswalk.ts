@@ -3368,3 +3368,34 @@ if (secondaryRhinoplastyNode) {
     recall: true
   };
 }
+
+
+// Blepharoplasty — internal source and competency mapping.
+const blepharoplastyNode = curriculumRegistry.find(n => n.domain === 'Aesthetic' && n.topic === 'Blepharoplasty');
+if (blepharoplastyNode) {
+  blepharoplastyNode.sourceStatus = 'source-mapped';
+  blepharoplastyNode.objectives = [
+    'Describe eyelid lamellar anatomy and structures responsible for eyelid closure and elevation',
+    'Differentiate dermatochalasis, steatoblepharon, blepharoptosis and pseudoblepharoptosis',
+    'Assess ocular history, brow, eyelids, canthal support, globe position and ocular surface',
+    'Select appropriate ocular investigations and ophthalmology input',
+    'Plan upper blepharoplasty while preserving eyelid closure and levator function',
+    'Compare lower eyelid approaches and select fat management strategies',
+    'Recognise lower eyelid laxity and select canthal support',
+    'Prevent and manage complications including retrobulbar haematoma'
+  ];
+  blepharoplastyNode.prerequisites = ['Aesthetic facial anatomy','Facial analysis','Periorbital anatomy'];
+  blepharoplastyNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 110: Blepharoplasty', pages: 'pp. 1525–1545', verified: true, note: 'Inspected eyelid anatomy, patient selection, ocular history and examination, brow and eyelid assessment, upper and lower blepharoplasty, fat management, canthal support and complications.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 110: Blepharoplasty', pages: 'pp. 966–979', verified: true, note: 'Inspected applied anatomy, examination, techniques and complications. PLASTQUEST questions are newly written.' },
+    { sourceId: 'board-review', title: 'Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom', chapter: 'Chapter 3: Periorbital Region and Blepharoplasty', pages: 'pp. 17–26', verified: true, note: 'Inspected periorbital assessment and complications including chemosis, retrobulbar haematoma, diplopia, lower lid malposition and ectropion.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Aesthetic Surgery of Face, Orbit, Forehead, Scalp, Lips & Neck', pages: 'pp. 19–20', verified: true, note: 'Mapped BASIC eyelid anatomy; INTERMEDIATE upper/lower blepharoplasty designs and complication management; ADVANCED applications, indications, limitations and complications alone or combined.' }
+  ];
+  blepharoplastyNode.uemsCompetencies = [
+    'BASIC: demonstrate knowledge of eyelid anatomy',
+    'INTERMEDIATE: understand assessment of facial ageing and designs and variations of upper and lower blepharoplasty',
+    'INTERMEDIATE: understand management of complications of rejuvenation surgery',
+    'ADVANCED: understand applications, indications, limitations and complications of blepharoplasty alone and in combination with other techniques'
+  ];
+  blepharoplastyNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}

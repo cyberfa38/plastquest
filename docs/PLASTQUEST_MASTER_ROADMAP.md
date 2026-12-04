@@ -2186,3 +2186,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Lesson source status is **inspected** and all 20 questions are **content-inspected**. Independent specialist clinical approval remains outstanding; do not imply clinical approval or XP/mastery eligibility.
 - GitHub Actions validation is required on the new integration commit. Do not mark build-verified until `npm install`, `npm run build` and `npm run worker:check` pass on current HEAD.
 - **Next Aesthetic Surgery topic:** Blepharoplasty. Audit the existing lesson, route, search and source mapping before creating or changing anything.
+
+## 2026-12-04 — Blepharoplasty Study Room lesson
+- Continued in the existing Aesthetic Surgery order: Rhinoplasty → Secondary Rhinoplasty → **Blepharoplasty**. No topic was inserted, removed or reordered.
+- Audited the app first. No dedicated Blepharoplasty lesson, Study Room route or Medical Search entry existed. The existing curriculum row was retained; no duplicate topic or Case Arena case was created.
+- Inspected the uploaded Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 110, pp. 1525–1545, including eyelid anatomy, ageing, patient selection, ocular history and examination, upper/lower eyelid assessment, surgical approaches, fat management, canthal support and complications.
+- Inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 110, pp. 966–979, including applied anatomy, examination, techniques and complications. All PLASTQUEST questions are newly written.
+- Inspected *Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom*, Chapter 3, pp. 17–26, for periorbital assessment and complications including chemosis, retrobulbar haematoma, diplopia, lower lid malposition and ectropion.
+- Mapped UEMS ETR Version 2/2024, Aesthetic Surgery of Face, Orbit, Forehead, Scalp, Lips & Neck, pp. 19–20: BASIC eyelid anatomy; INTERMEDIATE upper/lower blepharoplasty designs and complication management; ADVANCED applications, indications, limitations and complications alone or combined.
+- Added `src/LearningEngine/blepharoplastyLesson.ts` with 19 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- Integrated the lesson into Study Room routing, direct lesson availability and Medical Search. Existing curriculum order remains unchanged.
+- Learner-facing content contains no textbook, chapter, author, curriculum or source-recall prompts. Provenance remains internal in Source Crosswalk.
+- Source-inspected status is internal only. Independent specialist clinical approval remains outstanding; do not imply clinical approval or XP/mastery eligibility.
+- Validate the new commit with `npm install`, `npm run build` and `npm run worker:check` before marking it build-verified.
+- **Next Aesthetic Surgery topic:** Blepharoptosis. Audit the existing lesson, route, search and source mapping before creating or changing anything.

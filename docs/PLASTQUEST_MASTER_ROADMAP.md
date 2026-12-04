@@ -77,13 +77,13 @@ This section is mandatory at the beginning and end of every PLASTQUEST work sess
 
 ### Session handoff block — update this at every session end
 - **Active product area:** Study Room.
-- **Active curriculum sequence:** Trauma & Emergency — user-specified 12-topic cross-cutting pathway (separate from Essentials chapter order).
-- **Last fully released Essentials chapter:** Noninvasive Body Contouring, Chapter 127. Trauma pathway lessons added in this workstream remain `inspected` until clinical review and release gates are complete.
-- **Current topic in progress:** Trauma & Emergency. Initial assessment and resuscitation and Soft-tissue trauma lessons are implemented and awaiting current CI/review gates. Next: Open fractures and orthoplastic care.
-- **Current implementation:** Essentials Chapter 127 remains the final Janis chapter. Trauma pathway registry is normalised to 12 topics. Initial assessment and resuscitation and Soft-tissue trauma lesson files, Study Room routes and source mappings are committed; their source status is `inspected`, not approved.
-- **Current files:** `src/LearningEngine/noninvasiveBodyContouringLesson.ts`; `src/App.tsx`; `src/data/sourceCrosswalk.ts`; `docs/content-reviews/NONINVASIVE_BODY_CONTOURING_REVIEW.md`; this roadmap.
-- **Next action:** continue with Trauma & Emergency topic 3, Open fractures and orthoplastic care, after checking the latest CI runs and inspecting its exact Janis/Q&A/UEMS source sections.
-- **Last released topic:** Noninvasive Body Contouring (Chapter 127, Janis pp. 1797–1803; Q&A pp. 1138–1143; UEMS Energy-Based Devices p. 147).
+- **Active workstream:** Global Study Room Coverage Audit, currently resolving Skin & Soft Tissue tumour overlap, source mapping and route/search consistency. Trauma & Emergency's 12-topic pathway is complete and is not the active sequence.
+- **Last completed Essentials chapter:** Noninvasive Body Contouring, Chapter 127. The active Global Audit is a cross-cutting remediation pass after the final Essentials chapter; it does not reorder the textbook sequence.
+- **Current topic in progress:** Skin & Soft Tissue tumour pathway. Benign and Premalignant Skin Lesions and Soft-tissue Sarcoma are implemented; focused Melanoma and Non-melanoma Skin Cancer lessons remain separate. DFSP subtype-specific teaching is deferred because the approved Study Room sources inspected so far do not provide enough direct detail.
+- **Current implementation:** Benign and Premalignant Skin Lesions has 10 sections and 12 Knowledge Checks. Soft-tissue Sarcoma has 10 sections, 12 Knowledge Checks and an oral challenge. Both have direct Study Room routes, full-text search registration, source crosswalks and internal review files. Source status remains `inspected`, not approved.
+- **Current files:** `src/LearningEngine/lessonSchema.ts`; `src/LearningEngine/softTissueSarcomaLesson.ts`; `src/App.tsx`; `src/components/KnowledgeSearch.tsx`; `src/data/lessonSearchIndex.ts`; `src/data/sourceCrosswalk.ts`; `docs/content-reviews/BENIGN_PREMALIGNANT_SKIN_LESIONS_REVIEW.md`; `docs/content-reviews/SOFT_TISSUE_SARCOMA_REVIEW.md`; this roadmap.
+- **Next action:** complete the remaining Global Study Room audit, especially DFSP source-gap disposition and canonical Knowledge Search coverage. Do not add DFSP treatment detail until an approved Study Room source is directly inspected. Do not move to another curriculum domain until the tumour audit is closed.
+- **Last completed Essentials chapter:** Noninvasive Body Contouring (Chapter 127, Janis pp. 1797–1803; Q&A pp. 1138–1143; UEMS Energy-Based Devices p. 147).
 
 ## 1. Source library & hierarchy
 ### Primary teaching source
@@ -3045,3 +3045,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Source status remains `inspected`; Knowledge Checks remain `content-inspected`. This is not independent specialist approval. Build and Worker validation pending.
 
 **Next:** implement the separate Soft-tissue Sarcoma lesson, with DFSP covered as a distinct subtype/clinical pathway within it. Keep margins and reconstruction integrated into the relevant tumour lessons unless a source-backed gap justifies a separate module.
+
+
+## 2026-12-04 — Soft-tissue Sarcoma lesson integrated; Skin & Soft Tissue audit updated
+- Added `src/LearningEngine/softTissueSarcomaLesson.ts` with 10 teaching sections, 12 original single-best-answer Knowledge Checks and an oral challenge.
+- Coverage: suspicious mass red flags, focused history/examination, imaging, biopsy and tract planning, classification/grading/staging, selected hand/extremity sarcoma patterns, resection, MDT/adjuvant treatment, reconstruction and follow-up.
+- Inspected Essentials of Plastic Surgery, 3rd ed., Chapter 96 (pp. 1337–1353); Q&A Companion, 2nd ed., Chapter 96 (pp. 846–848); and UEMS 2024 Sarcoma syllabus (pp. 142–144).
+- DFSP remains an internal crosswalk-only node. The directly inspected Essentials/Q&A and UEMS excerpts do not support a sufficiently detailed DFSP-specific pathway. Do not import Case Arena material into Study Room or invent subtype-specific margins, molecular details or systemic treatment.
+- Integrated Soft-tissue Sarcoma into `src/App.tsx`, the Study Room topic list, direct LessonRenderer route, `src/data/lessonSearchIndex.ts`, `src/components/KnowledgeSearch.tsx` and `src/data/sourceCrosswalk.ts`.
+- Added internal QA: `docs/content-reviews/SOFT_TISSUE_SARCOMA_REVIEW.md`. Benign and Premalignant Skin Lesions QA remains at `docs/content-reviews/BENIGN_PREMALIGNANT_SKIN_LESIONS_REVIEW.md`.
+- Global audit counts updated: 145 visible topics, 148 curriculum registry entries, three internal crosswalk-only entries; 145/145 visible topics now resolve to direct/pilot routes. Fat Grafting and Hair Transplantation gaps are closed.
+- CI run `47415775089` passed `npm install`, `npm run build` and `npm run worker:check`; the full-text lesson index validated 133 imported lesson records. This run includes the lesson, route, source crosswalk and Knowledge Search changes. Documentation handoff updates follow.
+- Source status remains `inspected`, not independent clinical approval. The Global Study Room Coverage Audit remains open for final Knowledge Search reconciliation and DFSP source-gap disposition.

@@ -3033,3 +3033,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - The four registry-only Skin & Soft Tissue rows (Soft-tissue sarcoma, DFSP, Benign lesions, Margins and reconstruction) need an explicit disposition. UEMS 2024 has a separate Sarcoma syllabus (pp. 142–143), so sarcoma knowledge must not be silently discarded.
 - **Next exact step:** inspect the Janis Essentials and Q&A Companion sections for benign skin lesions, BCC/cSCC, melanoma, DFSP and soft-tissue sarcoma, then design one non-overlapping general skin-tumour/sarcoma pathway alongside the focused melanoma and NMSC lessons. Confirm which of the four registry-only rows should be merged, renamed, or exposed as distinct learner topics.
 - Global Study Room Coverage Audit remains open until the skin tumour pathway, remaining crosswalk gaps and full-text search completeness are resolved.
+
+
+## 2026-12-04 — Benign and Premalignant Skin Lesions refactor
+- Replaced the overlapping combined Skin Cancer and Melanoma parent scaffold with a focused **Benign and Premalignant Skin Lesions** lesson; dedicated Melanoma and Non-melanoma Skin Cancer lessons remain separate.
+- Added 10 teaching sections: structured lesion assessment; melanocytic naevi; benign pigmented mimics; epidermal inclusion cysts; lipoma and soft-tissue mass red flags; dermatofibroma and pilomatrixoma; pyogenic granuloma; actinic keratosis and Bowen disease; diagnostic biopsy; treatment and follow-up.
+- Added 12 original clinical single-best-answer Knowledge Checks with explanations and weak-point tags, plus an oral challenge.
+- Reused the existing learner-facing pilot route and updated Study Room navigation, pilot registry, Medical Search text registry and source crosswalk to the new title. No duplicate topic route was created.
+- Sources inspected: Essentials of Plastic Surgery, 3rd ed., Chapter 20 (benign pigmented mimics and premalignant lesions); UEMS 2024 Skin and Soft Tissue Surgery, pp. 127–128. The UEMS scope includes epidermal cysts, lipomas, benign pigmented/non-pigmented lesions, dermatofibroma, keratoacanthoma, pilomatrixoma, actinic keratosis, Bowen disease and pyogenic granuloma.
+- Internal review: `docs/content-reviews/BENIGN_PREMALIGNANT_SKIN_LESIONS_REVIEW.md`.
+- Source status remains `inspected`; Knowledge Checks remain `content-inspected`. This is not independent specialist approval. Build and Worker validation pending.
+
+**Next:** implement the separate Soft-tissue Sarcoma lesson, with DFSP covered as a distinct subtype/clinical pathway within it. Keep margins and reconstruction integrated into the relevant tumour lessons unless a source-backed gap justifies a separate module.

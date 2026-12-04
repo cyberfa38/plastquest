@@ -13,7 +13,7 @@ The existing `perforatorFlapsLessonScaffold` was revised in place. No duplicate 
 ## Implementation QA changes
 
 - Retained the existing seven core teaching sections and added an eighth section for freestyle, propeller and keystone perforator-based flaps.
-- Removed all seven inline checkpoints because the answer was already disclosed in the teaching content; retained and expanded the end-of-lesson Knowledge Check.
+- Preserved all seven section-level Knowledge Check checkpoints. Each checkpoint keeps its answer hidden until the learner chooses to reveal it; the end-of-lesson Knowledge Check remains available for scored recall.
 - Expanded the Knowledge Check from 12 to 14 questions and standardised all 14 to five answer options.
 - Corrected incomplete learner-facing wording in the perforator-quality and ALT-thickness questions and explanations.
 - Added source-supported propeller-flap rotation (usually 90–180 degrees around an off-centre perforator) and clarified that a keystone flap is better described as a perforator-based advancement flap, not a true island flap.
@@ -27,7 +27,7 @@ The existing `perforatorFlapsLessonScaffold` was revised in place. No duplicate 
 - Fourteen Knowledge Checks.
 - All 14 questions have five options.
 - Correct-answer indices are within their option arrays.
-- Seven answer-revealing inline checkpoints removed.
+- Seven section-level checkpoints retained/restored with learner-controlled answer reveal.
 - Source references recorded for Janis Chapter 5, Q&A Companion Chapter 5 and UEMS 2024 pp. 134–135.
 - Lesson version updated to `0.1.1`, last reviewed `2026-12-05`.
 

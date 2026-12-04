@@ -86,3 +86,18 @@ This is an audit document, not a lesson release. Trauma & Emergency remains unde
 - CI run `47344741065` passed all three required checks: `npm install`, `npm run build`, `npm run worker:check`.
 - Lesson commit: `987dd283157c4dc4f438f81124f670d27200eac4`; App integration commit: `2d8c390deecf8b79e430b7e331ae1d0836d8b9ee`; crosswalk commit: `3cf90d0994b8b3d22e30f0d5a5b0504a445813c9`.
 - Next topic in the agreed Trauma sequence: **Soft-tissue trauma**. Before authoring it, define its extremity/general wound scope to avoid duplicating facial soft-tissue trauma and open-fracture debridement.
+
+
+## 2026-12-04 — Soft-tissue trauma lesson added
+
+- Created `src/LearningEngine/softTissueTraumaLesson.ts` with 9 teaching sections and 10 original single-best-answer Knowledge Check questions.
+- Added dedicated import, direct availability entry and Study Room renderer branch in `src/App.tsx`.
+- Added source mapping and UEMS competency metadata to the Trauma `Soft-tissue trauma` node in `src/data/sourceCrosswalk.ts`.
+- Source review: Janis Essentials Chapter 2, *General Management of Complex Wounds* (pp. 12–19); Chapter 17, *Basics of Plastic Surgery Wound Closure* (pp. 225–228); Q&A Companion Chapters 2 (pp. 17–19) and 17 (pp. 158–165); UEMS 2024 Lower Limb (pp. 110–112).
+- Scope is acute extremity soft-tissue wounds after initial whole-patient resuscitation. It covers mechanism, focused history/examination, neurovascular and tendon assessment, tissue viability, irrigation, foreign-body removal, debridement, closure choices, temporary wound care and follow-up.
+- Explicit boundaries: facial wound repair remains in Facial Soft-Tissue Trauma; open-fracture classification, antibiotics, fixation and orthoplastic timing remain in Open Fractures and Orthoplastic Care; detailed crush/degloving injury patterns remain in Crush and Degloving. This lesson does not create duplicate lessons for these topics.
+- Learner-facing questions and teaching contain no source-attribution wording. The Knowledge Check explanations add clinical reasoning rather than simply repeating the answer. No section-level checkpoint answer reveals duplicate the lesson-level Knowledge Check.
+- Lesson source status is `inspected`, not independently clinically approved. Do not mark as fully released until independent review and CI confirmation.
+- Commits: lesson `ad1fa7e13d8688219d03ca51bade69ab594cd281`; App integration `30bf93e5ff27c83d7ab43f6ffc10bd06afba7fde`; lesson source metadata `cd9b656f39052f3991cf4829a787d71c236ff0b0`; crosswalk `3be46f6afa76182e055508ce64ce340eec604826`.
+- CI runs for these commits are in progress at the time of this update; do not claim success until all three checks are completed successfully.
+- Next topic in the agreed order: **Open fractures and orthoplastic care**. Inspect the relevant UEMS Lower Limb pages 110–112 and the exact Janis/Q&A open-fracture and soft-tissue coverage chapters before authoring. Keep the general wound assessment material here and avoid repeating it.

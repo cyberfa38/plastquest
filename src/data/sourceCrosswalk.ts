@@ -1563,6 +1563,35 @@ for (const facialSoftTissueNode of facialSoftTissueNodes) {
 }
 
 
+// Mangled extremity and salvage decisions — patient-centred limb viability and function.
+const mangledExtremityNode = curriculumRegistry.find(n => n.domain === 'Trauma' && n.topic === 'Mangled extremity and salvage decisions');
+if (mangledExtremityNode) {
+  mangledExtremityNode.sourceStatus = 'source-mapped';
+  mangledExtremityNode.objectives = [
+    'Assess the patient and the full extent of a mangled lower-limb injury',
+    'Interpret limb injury severity scores as adjuncts rather than automatic amputation rules',
+    'Identify clinical factors that influence salvage and amputation decisions',
+    'Compare likely functional outcomes and treatment burden for both pathways',
+    'Apply multidisciplinary and shared decision-making',
+    'Plan amputation level, residual-limb goals, nerve management and spare-parts options',
+    'Recognise failed salvage and indications for secondary amputation'
+  ];
+  mangledExtremityNode.prerequisites = ['Initial assessment and resuscitation', 'Open fractures and orthoplastic care', 'Vascular injury', 'Compartment syndrome'];
+  mangledExtremityNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis and Casey T. Kraft, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 67: Lower Extremity Reconstruction', pages: 'pp. 915–916', verified: true, note: 'Amputation considerations in severe lower-extremity injury, contributing injury factors and spare-parts reconstruction.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 67: Lower Extremity Reconstruction', pages: 'pp. 592–597', verified: true, note: 'Limb-threatening injury assessment, severity scoring and functional outcome considerations.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', section: 'Lower Limb — Complex trauma, reconstruction and outcome measures', pages: 'pp. 110–118', verified: true, note: 'Complex lower-limb trauma assessment, MDT management, advanced salvage or amputation following flap failure and outcome measures.' }
+  ];
+  mangledExtremityNode.uemsCompetencies = [
+    'Assess complex lower-limb trauma and integrate vascular, skeletal and soft-tissue findings',
+    'Use multidisciplinary judgement to advise on limb reconstruction and salvage',
+    'Recognise when primary or secondary amputation should be considered',
+    'Understand the role of functional outcome measures and their limitations',
+    'Plan reconstruction or amputation in the context of rehabilitation and patient priorities'
+  ];
+  mangledExtremityNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true, oralPresentation: true };
+}
+
 // Open fractures and orthoplastic care — integrated skeletal and soft-tissue pathway.
 const openFracturesNode = curriculumRegistry.find(n => n.domain === 'Trauma' && n.topic === 'Open fractures and orthoplastic care');
 if (openFracturesNode) {

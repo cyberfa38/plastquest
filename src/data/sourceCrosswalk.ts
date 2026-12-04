@@ -390,11 +390,12 @@ if (compartmentSyndromeNode) {
  compartmentSyndromeNode.sources = [
   {sourceId:'essentials',title:'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)',chapter:'Chapter 91: Compartment Syndrome',pages:'pp. 1260–1271',verified:true,note:'Inspected definition, pathophysiology, causes, upper- and lower-extremity compartment anatomy, serial examination, pressure measurement, investigations, ATLS priorities, fasciotomy principles and approaches, rhabdomyolysis, wound closure, delayed presentation and Volkmann contracture.'},
   {sourceId:'external-review',title:'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)',chapter:'Chapter 91: Compartment Syndrome',pages:'pp. 796–802',verified:true,note:'Inspected questions on pressure thresholds, lower-leg and forearm compartments, clinical assessment, indications for fasciotomy, delayed presentation and fasciotomy approaches. PLASTQUEST questions are newly written.'},
-  {sourceId:'uems-2024',title:'UEMS European Training Requirements for PRAS, Version 2/2024',chapter:'Hand Surgery — acute surgical assessment and clinical decision-making',pages:'pp. 84–85',verified:true,note:'Mapped indirectly to acute surgical assessment, targeted hand examination, ancillary investigations for vascular compromise and diagnostic synthesis, judgement and surgical planning. UEMS does not list compartment syndrome as a separate competency.'}
+  {sourceId:'uems-2024',title:'UEMS European Training Requirements for PRAS, Version 2/2024',chapter:'Lower Limb — Debridement, Stabilisation and Compartment Syndrome',pages:'pp. 110–112',verified:true,note:'Directly specifies compartment syndrome pathophysiology, raised-pressure monitoring, measurement of compartment pressures and release of the four leg compartments.'},
+  {sourceId:'uems-2024',title:'UEMS European Training Requirements for PRAS, Version 2/2024',chapter:'Hand Surgery — acute surgical assessment and clinical decision-making',pages:'pp. 84–85',verified:true,note:'Supporting acute hand assessment and clinical decision-making.'}
  ];
  compartmentSyndromeNode.uemsCompetencies = [
-  'Mapped indirectly: acute surgical assessment, serial clinical examination, targeted hand examination, ancillary investigations and diagnostic synthesis',
-  'UEMS does not specify a separate compartment syndrome or fasciotomy competency in the cited Hand Surgery section'
+  'UEMS Lower Limb directly specifies compartment syndrome management, pathophysiology, monitoring and interpretation of raised compartment pressures, pressure measurement and four-compartment leg release',
+  'Hand Surgery and Microsurgery sections support acute upper-limb assessment and vascular/reperfusion context'
  ];
  compartmentSyndromeNode.contentChecklist = { ...emptyChecklist, coreKnowledge:true, anatomy:true, assessmentAndClassification:true, principlesAndOptions:true, operativePrinciples:true, complications:true, outcomesAndFollowUp:true, recall:true, oralPresentation:true, examinerDefence:true, spacedReview:true };
 

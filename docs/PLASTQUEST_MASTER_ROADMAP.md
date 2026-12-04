@@ -3363,3 +3363,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Global Study Room UI audit remains deferred until the topic sequence is complete.
 - **Next existing Skin & Soft Tissue topic:** Soft-tissue sarcoma. Audit its existing lesson before changing content; preserve its current route and keep it separate from DFSP.
 - Automated CI verification for the lesson, crosswalk, review record and roadmap commits is pending.
+
+
+## 2026-12-05 — Soft-tissue Sarcoma checkpoint restoration
+
+- Continued the existing Skin & Soft Tissue Study Room order after Non-melanoma skin cancer: **Soft-tissue sarcoma**. Preserved the existing topic, route, lesson key and ten teaching sections.
+- Added one independent learner-controlled Reveal Answer checkpoint to each of the ten sections. Answers and explanations remain hidden until revealed and separate from the scored final Knowledge Check.
+- Preserved all 12 final MCQ IDs and the five-option structure.
+- Removed the separate Oral Challenge block to follow the agreed Study Room lesson format.
+- Reviewed clinical red flags, focused history and neurovascular examination, imaging, biopsy sequencing and tract planning, histology/grade/stage, hand and extremity subtypes, limb-sparing resection, radiotherapy/chemotherapy, MDT planning, reconstruction and follow-up.
+- Retained the existing Essentials Chapter 96, Q&A Companion Chapter 96 and UEMS 2024 Sarcoma pages 142–144 source mapping. DFSP remains internal/crosswalk-only and no new topic or route was created.
+- Updated lesson version to 1.0.1, `lastReviewed` to 2026-12-05 and added the checkpoint review to `docs/content-reviews/SOFT_TISSUE_SARCOMA_REVIEW.md`.
+- Lesson remains inspected / source-mapped. Independent specialist clinical approval and learning-ready/XP/mastery eligibility remain pending. Global Study Room UI audit remains deferred until the topic sequence is complete.
+- **Next existing Skin & Soft Tissue topic:** Burns. Audit the existing lesson before changing content; preserve its visible Study Room order.
+- Automated CI verification for the lesson, review record and roadmap commits is pending.

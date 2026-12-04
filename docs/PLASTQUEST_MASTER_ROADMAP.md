@@ -2313,3 +2313,14 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Before marking any lesson complete, inspect the rendered lesson from first section through Knowledge Check. Check every section boundary, optional field, list count, checkpoint reveal state, mobile layout and empty-state rendering.
 - Audit existing lessons for the same defects and fix them; this is a repository-wide quality requirement, not a rule limited to the lesson currently being authored.
 - Do not add source-recall phrasing or source names to learner-facing lesson text or questions. Keep source mapping internal.
+
+
+## 2026-12-04 — Medial Thigh Lift audit and source-verification gate
+
+- The authoritative Aesthetic Surgery navigation sequence places **Medial thigh lift** after Brachioplasty and before Body Contouring After Massive Weight Loss; the corresponding Essentials topic is Chapter 121 (Chapter 120 is Abdominoplasty).
+- Audited the current repository before implementation: no dedicated Medial Thigh Lift lesson, Study Room route, Medical Search lesson entry or Source Crosswalk mapping exists. The existing curriculum row is retained; no duplicate topic or Case Arena case is created.
+- The prior shorthand “Thigh Lift” is normalised to the exact learner-facing curriculum label **Medial thigh lift**. Do not add a second “Thigh Lift” topic.
+- Release blocker: the exact Essentials of Plastic Surgery, 3rd ed. (2022), Chapter 121 and Q&A Companion, 2nd ed. (2023), Chapter 121 source contents were not present in the accessible repository or available source files during this audit. The UEMS body-contouring scope may be mapped only after direct inspection of the provided UEMS 2024 file.
+- Do not draft or register a substantive lesson, Knowledge Check or claim source inspection until those primary teaching and assessment materials are directly inspected. General model knowledge must not silently fill this gap.
+- Before implementation, retrieve and inspect the exact Chapter 121 materials and UEMS 2024 body-contouring pages. Then add one lesson file, route it under the exact “Medial thigh lift” key, register it once in Medical Search, add the internal Source Crosswalk mapping, and run the full quality/build workflow.
+- Existing mandatory quality gate remains binding: learner-facing prose and questions must not mention authors, books, chapters, sources or research process; checkpoint answers must add value instead of copying the section text; answer reveal must not duplicate the answer; empty/null/zero placeholders must not appear; inspect the full mobile lesson before marking complete.

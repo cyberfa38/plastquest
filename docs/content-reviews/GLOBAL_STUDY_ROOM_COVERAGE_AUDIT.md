@@ -27,15 +27,15 @@
 
 ## 4. Knowledge Search audit
 
-- The Knowledge Search topic catalogue initially contained 55 cards. It has now been rebuilt from the eight canonical Study Room world lists and contains **144 topic cards**, one for each visible topic.
+- The Knowledge Search topic catalogue has been rebuilt from the eight canonical Study Room world lists and now contains **144 topic cards**, one for each visible topic. A follow-up check found no duplicate world/topic keys.
 - The rebuild removed the duplicate **Abdominal wall reconstruction** card and stale/ambiguous labels including **Tendon injuries, Nerve injuries, Hand fractures, and Facelift and neck lift**. Current canonical topic names now drive Study and AI Exam actions.
-- The full-text index is generated from the `lessons` array (all included lesson sections with meaningful text) plus **35 interactive-pilot entries**. The 35 count refers only to pilot entries, not the total full-text index. Two newly created lessons, Fat Grafting and Hair Transplantation, have now been added to the full-text lesson registry.
-- Full-text search remains dependent on ensuring every eligible lesson is included in the `lessons` array and that section IDs resolve correctly. Continue auditing this registry rather than describing the 35 pilot entries as the entire search index.
+- The full-text index is generated from the `lessons` array (132 lesson/scaffold objects in the current registry, with eligible sections over 30 characters) plus **35 interactive-pilot entries**. The 35 count refers only to pilot entries, not the total full-text index. Fat Grafting and Hair Transplantation have been added to the lesson registry.
+- Full-text search remains dependent on ensuring every eligible lesson is included in the `lessons` array and that section IDs resolve correctly. The current 132-object registry should be compared against the 144 visible topic list to identify missing lessons and intentional aliases.
 - Search topic cards and full-text entries should resolve to canonical world/topic names and valid lesson routes.
 
 ## 5. Duplicate and overlap review
 
-- **Skin cancer and melanoma**, **Melanoma**, and **Non-melanoma skin cancer** are all visible. The latter two have dedicated focused lesson scaffolds; the broad umbrella lesson must be checked for overlap. Retain the umbrella only if it serves a clearly distinct introductory/triage purpose and does not repeat the focused lessons. Otherwise merge its unique teaching into the focused lessons and remove the redundant navigation entry.
+- **Skin cancer and melanoma**, **Melanoma**, and **Non-melanoma skin cancer** are all visible. The broad umbrella scaffold contains 9 teaching sections, including separate BCC, cSCC, melanoma pathology/staging, melanoma excision/nodal management, advanced disease and reconstruction sections. The focused Melanoma scaffold contains 11 teaching sections; the focused Non-melanoma Skin Cancer scaffold contains 12. The overlap is substantial, not merely a shared introduction. Re-scope the umbrella to general lesion assessment, benign/premalignant lesions, biopsy principles and rare tumours (including DFSP) or remove it after migrating any unique material. Keep the focused melanoma and NMSC lessons as the definitive detailed pathways.
 - **Otoplasty / Prominent ear** is one lesson with two curriculum labels; retain the shared route.
 - **Facial soft-tissue trauma** is a shared cross-domain topic and should continue to use one lesson.
 - The previous Aesthetic Complications umbrella topic remains removed; complications stay in procedure-specific lessons and the general Complication Prevention topic.
@@ -47,6 +47,12 @@
 3. Knowledge Search topic cards have been rebuilt to all 144 visible topics; verify exact canonical names, no duplicates, and working Study/AI Exam actions.
 4. Continue auditing full-text indexing for all lesson sections and stable open-section routing.
 5. Re-run the global route/source/duplicate audit and all three CI checks: `npm install`, `npm run build`, `npm run worker:check`.
+
+## 7. Verification update
+
+- Fat Grafting and Hair Transplantation lesson, route, search registry and Knowledge Search catalogue commits all passed GitHub Actions. The latest relevant runs `47367323343` and `47367307070` passed `npm install`, `npm run build` and `npm run worker:check`.
+- Knowledge Search catalogue validation: 144 cards, no duplicate world/topic keys.
+- Route coverage after integration: all 144 visible topics resolve to direct lesson routes or registered interactive pilots.
 
 ## Release gates
 

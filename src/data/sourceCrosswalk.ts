@@ -206,6 +206,28 @@ if (skinGraftingNode) {
   ];
 }
 
+// Benign and premalignant skin lesions: Chapter 20 mapping and UEMS skin competencies inspected.
+// This lesson is source-inspected, not independently clinically approved.
+const benignPremalignantSkinNode = curriculumRegistry.find(n => n.domain === 'Skin & Soft Tissue' && n.topic === 'Benign and Premalignant Skin Lesions');
+if (benignPremalignantSkinNode) {
+  benignPremalignantSkinNode.sourceStatus = 'source-mapped';
+  benignPremalignantSkinNode.objectives = [
+    'Assess benign and suspicious skin lesions using a structured history and examination',
+    'Recognise common melanocytic naevi and benign pigmented mimics',
+    'Differentiate common benign cutaneous and subcutaneous lesions',
+    'Recognise actinic keratosis, Bowen disease and other lesions with malignant potential',
+    'Select appropriate diagnostic biopsy and avoid destructive treatment before diagnosis',
+    'Plan safe treatment, histopathology review and follow-up',
+  ];
+  benignPremalignantSkinNode.prerequisites = ['Skin anatomy', 'Wound healing', 'Wound closure'];
+  benignPremalignantSkinNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
+  benignPremalignantSkinNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 20: Basal Cell Carcinoma, Squamous Cell Carcinoma, and Melanoma — benign pigmented mimics and premalignant lesions', pages: 'pp. 255–265', verified: true, note: 'Directly inspected for benign pigmented lesions, melanocytic naevus patterns, actinic keratosis, Bowen disease, keratoacanthoma and diagnostic cautions.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 20: Basal Cell Carcinoma, Squamous Cell Carcinoma, and Melanoma', pages: 'pp. 181–192', verified: true, note: 'Inspected for chapter-aligned premalignant lesion and diagnostic reasoning coverage; learner-facing questions are original.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Skin and Soft Tissue Surgery — Basic Sciences and Skin Assessment', pages: 'pp. 127–128', verified: true, note: 'Inspected for benign pigmented and non-pigmented lesions, cysts, lipomas, dermatofibroma, pilomatrixoma, pyogenic granuloma, premalignant lesions and biopsy competencies.' },
+  ];
+}
+
 // Pilot metadata: the uploaded Janis Essentials of Plastic Surgery, 3rd ed. (2022),
 // has been directly inspected and chapter/page mapping is verified for this pilot.
 // UEMS competency mapping remains pending.

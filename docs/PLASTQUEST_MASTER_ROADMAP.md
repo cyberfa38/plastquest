@@ -2436,3 +2436,14 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - New global editorial gate for every PLASTQUEST Knowledge Check: an explanation must add the clinical "why" beyond the answer label. It should explain the decisive anatomy, mechanism, finding, investigation, treatment rationale or complication as relevant to that question. Never use generic filler such as "The choice must be justified..." and never repeat the answer as the explanation. If source material does not support a rationale, flag the gap for source review instead of inventing one.
 - Before marking any lesson Interactive, audit every MCQ explanation against this rule, not just a sample. Keep answer text concise but clinically educational; do not use identical boilerplate explanations across unrelated questions.
 - Blepharoplasty now requires a fresh CI run and a rendered Knowledge Check check after this content correction before release.
+
+
+## 2026-12-04 — Aesthetic Knowledge Check explanation quality audit
+
+- Extended the user-reported Blepharoplasty explanation defect into a quality screen of the current Aesthetic Surgery interactive lesson set: 160 questions across Blepharoplasty, Liposuction, Brachioplasty, Abdominoplasty, Medial Thigh Lift, Body Contouring after Massive Weight Loss, Buttock Augmentation and Male Aesthetic Plastic Surgery.
+- Rewrote all 20 Blepharoplasty explanations and targeted weak/answer-echo explanations in the other lessons. Across the additional seven lessons, 17 explanations were expanded or corrected. The revised explanations add the clinical rationale rather than merely restating the correct option.
+- Source passages were checked against Janis 3rd edition Chapters 118–121 and 123–124; Q&A Companion support was inspected for medial thigh lift and male lower-lid blepharoplasty. Janis remains the primary teaching source.
+- Added the audit record at `docs/content-reviews/KNOWLEDGE_CHECK_EXPLANATION_AUDIT_2026-12-04.md`.
+- The automated screen checks for missing explanations, very short explanations, answer-identical text and generic boilerplate. It is a screening heuristic, not proof of clinical correctness; final clinical review and learner-rendered inspection remain required.
+- **Global publication gate:** audit every Knowledge Check explanation before a lesson becomes Interactive. It must explain why the answer is correct in clinical terms (anatomy, mechanism, assessment, treatment rationale, complication or safety consequence). Never repeat only the answer or use generic filler. If the approved sources do not support an explanation, flag the gap rather than inventing one.
+- No availability status was changed. The seven edited lesson files plus the Blepharoplasty lesson need fresh CI and rendered app QA before release. Keep the established curriculum order and do not jump ahead.

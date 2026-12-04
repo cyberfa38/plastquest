@@ -46,3 +46,12 @@ Each original item was checked for source consistency, answer-key correctness, d
 - Do not award XP/mastery based solely on this review.
 - Formula values are starting estimates, not fixed prescriptions. Resuscitation, transfer thresholds, paediatric care, electrical injury and chemical-specific management must follow current local protocols.
 - No separate oral challenge, learner-level selector/filter, or facial fracture content has been added.
+
+
+## 2026-12-05 — Independent section checkpoint and learner-facing wording audit
+- Audited all 14 existing Burns teaching sections in the existing Study Room lesson; no new topic, route or lesson was created.
+- Added one independent learner-controlled `checkpoint` to each section. Each checkpoint has a question, expected answer and explanation; the answer and explanation remain hidden until the learner selects Reveal Answer.
+- Kept all section checkpoints separate from the scored final Knowledge Check. Existing 20 final MCQ IDs and five-option format were preserved.
+- Removed the learner-facing phrase that explicitly referred to a Q&A source. Source titles, chapter references and curriculum labels remain confined to internal source mapping and review metadata.
+- Preserved the 14-section teaching sequence, including paediatric burns, safeguarding and psychosocial recovery.
+- The lesson remains source-inspected / source-mapped. This AI-assisted structural and content review is not independent specialist clinical sign-off; do not mark clinically approved or award XP/mastery from this review alone.

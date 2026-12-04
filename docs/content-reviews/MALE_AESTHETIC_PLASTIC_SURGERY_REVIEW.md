@@ -1,6 +1,6 @@
 # Male Aesthetic Plastic Surgery — Internal Content Review
 
-**Status:** Source review completed; technical CI pending  
+**Status:** Source review and technical CI completed; eligible for Interactive release  
 **Lesson:** `src/LearningEngine/maleAestheticPlasticSurgeryLesson.ts`  
 **Source mapping:** Janis, *Essentials of Plastic Surgery*, 3rd ed., Chapter 124, pp. 1747–1761; Q&A Companion, 2nd ed., Chapter 124, pp. 1110–1117, and Chapter 55 (Gynecomastia), pp. 500–505; UEMS ETR PRAS Version 2/2024, Aesthetic Surgery, Rhinoplasty and Otoplasty, Body Contouring/Liposuction/Fat Grafting and Non-Surgical Rejuvenation modules, pp. 19–29.
 
@@ -36,5 +36,5 @@ UEMS Version 2/2024 does not define a separate male-aesthetic procedural compete
 - Existing Study Room import, route and direct availability were confirmed in `src/App.tsx`; no duplicate topic or route was added.
 - `sourceReviewStatus` is set to reviewed.
 - Validate unique IDs, five-option questions, answer indices and explanation quality.
-- Release requires successful `npm install`, `npm run build` and `npm run worker:check`.
+- GitHub Actions run `47336744326` passed `npm install`, `npm run build` and `npm run worker:check`.
 - Mobile/desktop visual acceptance remains a project-wide end-stage task.

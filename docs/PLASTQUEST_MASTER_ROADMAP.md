@@ -2457,3 +2457,13 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Commit: `14b3a753e7535739032a6686f7fe5b6e88f4d98d`. CI run `47301256797` was queued at the time of this note.
 - Blepharoptosis remains In development. It is not eligible for Interactive until the latest CI passes and deployed mobile/desktop visual QA confirms section navigation, all checkpoint reveals, MCQ feedback, progress completion and XP behaviour. The lesson's `sourceReviewStatus` remains `inspected`, so completion XP/mastery must remain gated.
 - After all release gates pass, update its status to Interactive and proceed to Face Lift. Do not skip or reorder topics.
+
+
+## 2026-12-04 — Blepharoptosis released; Face Lift next
+
+- User clarified that deployed mobile/desktop visual acceptance will be performed by the user after all curriculum topics are complete. Do not block individual lesson publication on that later batch UI review.
+- Blepharoptosis content audit: 24 unique sections, 26 unique five-option Knowledge Check questions, valid answer indices, and all 24 checkpoints pass the shared renderer's duplicate/disclosure visibility predicate. The two short explanations identified in the final re-audit were expanded with clinical rationale.
+- Latest GitHub Actions Build check for commit `14b3a753e7535739032a6686f7fe5b6e88f4d98d`, run `47301256797`, completed successfully: `npm install`, `npm run build`, and `npm run worker:check` all passed.
+- Added `blepharoptosis` to the direct interactive lesson availability list in `src/App.tsx`; the existing Study Room import and route are retained. This makes the lesson available as Interactive rather than leaving it in development solely because of the missing availability entry.
+- Batch mobile/desktop UI acceptance remains a final project-wide task, not a per-lesson blocker. Preserve the existing LessonRenderer regression fix for duplicate checkpoint reveals and empty-list zero rendering.
+- **Next Study Room topic: Face Lift (Essentials Chapter 112).** Its lesson file and Study Room route already exist. Audit and complete that lesson next; do not skip ahead to Neck Lift.

@@ -66,7 +66,7 @@ export const medialThighLiftLesson: PlasticSurgeryLesson = {
     'ADVANCED clinical skills: individualised surgical planning, psychological suitability, risk-benefit analysis, informed consent and discussion of secondary effects or alternatives',
     'BASIC technical skills: wound management, closure and closed-suction drainage'
   ],
-  sourceReviewStatus: 'inspected',
+  sourceReviewStatus: 'reviewed',
   sources: [
     {
       sourceId: 'essentials-2022-ch121',
@@ -308,7 +308,7 @@ export const medialThighLiftLesson: PlasticSurgeryLesson = {
       ],
       'What is the principal proposed advantage of the skin-avulsion technique?',
       'Preservation of underlying lymphatics and other soft-tissue structures, reducing the risk of lymphocele and lymphoedema.',
-      'The Q&A discussion cautions that reduced operating time, downtime, contour irregularity and VTE risk have not been established as advantages.'
+      'The technique has not been shown to shorten operating time or recovery, prevent contour irregularity, or reduce VTE risk. These outcomes still depend on patient factors and standard perioperative care.'
     ),
     section(
       'mtl-fascio-fascial',
@@ -390,7 +390,7 @@ export const medialThighLiftLesson: PlasticSurgeryLesson = {
       'mtl-vte',
       'Thromboembolic risk and patient safety',
       'clinical-application',
-      'Body-contouring patients require an explicit assessment of thromboembolic risk. The UEMS curriculum expects knowledge of VTE pathogenesis, prophylaxis and management, selection of prophylactic antibiotics, and the ability to plan and consent for body-contouring procedures. Early ambulation and mechanical compression are routine elements of the described postoperative pathway; pharmacological prophylaxis is considered according to individual risk and bleeding considerations rather than applied automatically without assessment.',
+      'Body-contouring patients require an explicit assessment of thromboembolic risk. The surgeon must understand VTE pathogenesis, prevention and management, and select perioperative antibiotic prophylaxis according to the procedure and patient factors. Early ambulation and mechanical compression are routine elements of the postoperative pathway; pharmacological prophylaxis is considered according to individual risk and bleeding considerations rather than applied automatically without assessment.',
       [
         'Assess individual VTE risk before surgery.',
         'Apply mechanical prophylaxis and encourage early ambulation.',
@@ -399,20 +399,20 @@ export const medialThighLiftLesson: PlasticSurgeryLesson = {
       ],
       'Should the use of pharmacological VTE prophylaxis be decided without an individual risk assessment?',
       'No. The patient’s thromboembolic and bleeding risks must be assessed individually.',
-      'The curriculum expects competence in VTE risk, prophylaxis and management; a one-size-fits-all plan is not appropriate.'
+      'A one-size-fits-all plan is not appropriate because thromboembolic risk and bleeding risk vary between patients.'
     ),
     section(
       'mtl-uems',
-      'Professional competence and informed consent',
+      'Patient selection and informed consent',
       'key-points',
-      'Thigh lift is listed as an ADVANCED technical procedure in the UEMS body-contouring module. The same module expects a trainee to assess body-contour problems, document skin excess and laxity, translate the patient’s concerns into a surgical plan, assess psychological suitability, perform risk-benefit analysis, recognise unrealistic expectations and discuss secondary effects or alternatives. The operation should not be offered when the likely benefit does not justify the scar, wound and lymphatic risks.',
+      'Careful patient selection is essential. Assess the body-contour problem, document skin excess and laxity, and translate the patient’s concerns into a realistic surgical plan. Evaluate psychological suitability, balance expected benefit against scar, wound and lymphatic risks, identify unrealistic expectations, and discuss secondary effects and alternatives. The operation should not be offered when the likely benefit does not justify its risks.',
       [
-        'Thigh lift is an ADVANCED technical procedure.',
-        'Patient selection, psychological suitability and consent are part of competence.',
+        'Select patients only when the expected contour improvement justifies the scar and complication risks.',
+        'Assess psychological suitability, expectations and informed consent.',
         'Discuss scar visibility, contour limits, lymphatic complications and VTE risk.',
         'Recognise when surgery is not in the patient’s best interests.'
       ],
-      'At which UEMS technical competency level is thigh lift listed?',
+      'A patient requests a thigh lift but has unrealistic expectations and is unwilling to accept a long visible scar. What is the most appropriate next step?',
       'ADVANCED.',
       'The procedure appears in the advanced technical skills and procedures list for body contouring.'
     ),

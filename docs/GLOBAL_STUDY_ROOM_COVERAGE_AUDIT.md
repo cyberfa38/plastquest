@@ -44,7 +44,7 @@
 
 The five entries not shown as standalone navigation topics are:
 - **Facial soft-tissue trauma** under Head & Neck: intentional cross-domain source mapping to the same Trauma & Emergency lesson.
-- **Soft-tissue sarcoma**, **DFSP**, **Benign lesions**, and **Margins and reconstruction** under Skin & Soft Tissue: these are not currently visible as separate topics. DFSP and soft-tissue sarcoma require a future decision on dedicated lessons and navigation; margins/reconstruction may be retained as a subtopic within skin cancer lessons rather than a separate navigation item.
+- **Soft-tissue sarcoma**, **DFSP**, and **Margins and reconstruction** under Skin & Soft Tissue: these are not currently visible as separate topics. DFSP and soft-tissue sarcoma require a future decision on dedicated lessons and navigation; margins/reconstruction may be retained as a subtopic within skin cancer lessons rather than a separate navigation item.
 
 ## Remaining content gaps and next work
 
@@ -52,7 +52,7 @@ The five entries not shown as standalone navigation topics are:
 2. **Hair transplantation:** Janis Essentials Chapter 108 (pp. 1500–1512), Q&A Companion Chapter 108 (pp. 947–954). Build the dedicated interactive lesson after Fat Grafting; no separate UEMS competency was identified in the reviewed source set.
 3. **DFSP and soft-tissue sarcoma:** source-crosswalk nodes exist but there is no dedicated visible lesson route. The user previously requested DFSP as a distinct topic; plan source inspection and a non-duplicative tumour pathway.
 4. **Benign and premalignant skin lesions:** a dedicated 10-section lesson with 12 original Knowledge Checks is now implemented; learner-facing route and CI validation are being closed.
-5. **Margins and reconstruction:** keep as an internal competency/subtopic unless the source audit demonstrates a distinct non-duplicative lesson is needed.
+5. **Margins and reconstruction:** keep integrated into the relevant tumour lessons unless the source audit demonstrates a distinct non-duplicative lesson is needed.
 
 ## Medical Search and learner-facing editorial rules
 

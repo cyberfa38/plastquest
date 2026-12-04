@@ -113,3 +113,13 @@ This is an audit document, not a lesson release. Trauma & Emergency remains unde
 - Source status is `inspected`; independent clinical/editorial approval is pending.
 - CI initially caught two missing commas caused by the automated extraction of trauma sections from the broader vascular lesson. These were corrected in commit `aef2484855a1099b011eba140a5db114d52fdef0`; the final CI run must be checked before release.
 - Next topic in the exact Trauma sequence: **Facial soft-tissue trauma**. Audit the existing lesson and pilot status before editing or creating content.
+
+
+## 2026-12-04 — Facial soft-tissue trauma audit (existing lesson retained)
+
+- Confirmed the existing lesson is `src/LearningEngine/facialSoftTissueTraumaLesson.ts`, with 12 teaching sections and 15 original Knowledge Check questions. It is registered in `pilotLessonCatalog.tsx` through `FacialSoftTissueTraumaPilot.tsx`; the Trauma topic therefore resolves to an interactive lesson rather than a missing route.
+- Source mapping remains Janis Essentials Chapter 34 (pp. 430–443), Q&A Companion Chapter 34 (pp. 305–311), and UEMS 2024 Craniomaxillofacial trauma (pp. 72–73). The same lesson is cross-linked to Head & Neck and Trauma; no duplicate lesson or question bank is needed.
+- The lesson's teaching sections cover ATLS priorities, wound classification, examination before local anaesthesia, haemostasis, irrigation/debridement, primary repair, bites, specialised facial structures, lip/oral wounds, periocular/nasal wounds, ear/scalp wounds, avulsion/tissue loss and aftercare.
+- Audit found one learner-facing source attribution: “the Essentials chapter notes that”. This has been rewritten as a source-free clinical statement in commit `ccbfa1171b6e582e7ccdb0ad58d5ed1c62e3842d`.
+- Boundary for the later dedicated topics: **Eyelid and ocular emergencies** should go deeper into globe-threatening injury, ocular assessment, complex eyelid structures and urgent ophthalmic management; the current facial wound lesson provides recognition and referral in the context of general facial lacerations. **Nasal and ear trauma** should focus on cartilage/framework injuries, septal haematoma, avulsion and reconstruction-specific decisions; the current lesson retains general wound care and superficial closure principles.
+- The pilot component's source status is `inspected`, and its own file comment states independent specialist approval is pending. Do not mark it fully clinically approved or create another lesson until that review is completed.

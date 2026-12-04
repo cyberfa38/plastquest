@@ -72,3 +72,17 @@ This is an audit document, not a lesson release. Trauma & Emergency remains unde
 - Updated the Trauma topic seed to exactly the 12 learner-facing topics in `App.tsx`. Removed the duplicate/subtopic entries and burn-specific entries from the Trauma registry.
 - Mirrored the existing Facial Soft-Tissue Trauma source mapping to the Trauma-domain cross-link while retaining the original Head & Neck node. This is metadata reuse only: the same lesson and Knowledge Check bank remain the single content source.
 - Commit: `0fa7bddfc3ee1561128702c90a03143d09b5a09b`. CI is pending verification.
+
+
+## 2026-12-04 — Initial assessment and resuscitation lesson added
+
+- Created `src/LearningEngine/initialAssessmentResuscitationLesson.ts`.
+- Added 10 teaching sections and 10 original single-best-answer Knowledge Check questions with explanatory rationales. The lesson-level Knowledge Check is the primary recall test; no repeated section-level answer reveals were added.
+- Added the lesson import, direct availability entry and dedicated Study Room renderer branch in `src/App.tsx`.
+- Added source mapping and UEMS competencies to the Trauma curriculum node in `src/data/sourceCrosswalk.ts`.
+- Scope deliberately focuses on whole-patient trauma assessment, trauma-team organisation, ABCDE, immediate haemorrhage control, adjuncts, reassessment, secondary survey and handover. Detailed facial wound repair remains in Facial Soft-Tissue Trauma; open-fracture surgery, vascular repair, limb salvage and compartment management remain in their dedicated lessons.
+- Sources mapped: Janis Essentials Chapter 34 (pp. 430–443) and Q&A Companion Chapter 34 (pp. 305–311) for ATLS-first facial trauma assessment; UEMS 2024 Craniomaxillofacial trauma (pp. 72–73) and Lower Limb Assessment and Primary Management (pp. 110–111) for trauma-team, ATLS and initial injury assessment competencies.
+- Lesson source status is `inspected`, not `reviewed` or `approved`. It must undergo independent clinical/editorial review before it is considered release-ready.
+- CI run `47344741065` passed all three required checks: `npm install`, `npm run build`, `npm run worker:check`.
+- Lesson commit: `987dd283157c4dc4f438f81124f670d27200eac4`; App integration commit: `2d8c390deecf8b79e430b7e331ae1d0836d8b9ee`; crosswalk commit: `3cf90d0994b8b3d22e30f0d5a5b0504a445813c9`.
+- Next topic in the agreed Trauma sequence: **Soft-tissue trauma**. Before authoring it, define its extremity/general wound scope to avoid duplicating facial soft-tissue trauma and open-fracture debridement.

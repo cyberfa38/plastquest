@@ -177,6 +177,7 @@ export const woundHealingLessonScaffold: PlasticSurgeryLesson = {
         'Vitamin A may reverse some steroid-associated delay in wound healing. Vitamin C is required for collagen hydroxylation; vitamin C deficiency reduces tensile strength.',
         'Clinical reports have not consistently substantiated the early concern that antineoplastic agents impair healing. When clinically appropriate, delaying administration for approximately 10–14 days after closure may reduce early wound-healing effects; oncology urgency and the individual wound must guide decisions.',
         'Lathyrogens inhibit collagen cross-linking and reduce tensile strength. Anti-inflammatory drugs may decrease collagen synthesis.',
+        'Hypertrophic scars remain within the original wound boundary, whereas keloids extend beyond it; a multimodal approach is generally favoured for auricular keloids to reduce recurrence, with treatment individualised to the lesion and patient.',
         'Assess perfusion, infection, tissue viability and systemic disease rather than attributing delayed healing to one isolated factor.'
       ]
     },

@@ -3223,3 +3223,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Updated lesson version to 0.1.1, expanded the Q&A source-coverage note, and added docs/content-reviews/ANESTHESIA_REVIEW.md. Lesson status remains inspected / crosswalk status source-mapped. No Anesthesia-specific UEMS competency code was verified; none was invented. Independent clinical approval and learning-ready/XP/mastery eligibility remain pending.
 - **Next existing Foundations topic:** Pain management in plastic surgery. Continue the current order; do not create a duplicate lesson or change Study Room navigation.
 - Latest Anesthesia code CI run 47433712070, source-crosswalk run 47433770256, review-record run 47433836919 and roadmap run 47433861891 completed successfully; npm install, npm run build and npm run worker:check passed.
+
+
+## 2026-12-05 — Pain Management in Plastic Surgery implementation quality pass
+
+- Reviewed the existing Foundations → Pain management in plastic surgery lesson against Janis Essentials Chapter 13 (pp. 159–167) and Q&A Companion Chapter 13 (pp. 118–125), using the existing five Markdown source library.
+- Preserved all 11 teaching sections and 11 section-level Knowledge Check checkpoints. Learner-controlled Reveal Answer remains separate from the final scored Knowledge Check.
+- Expanded the final Knowledge Check from 12 to 18 original five-option MCQs. Preserved the existing 12 question IDs, replaced checkpoint-duplicate items with distinct clinical concepts, and added six clinically relevant questions. All answer indices validated; gabapentinoid mechanism and adverse-effect questions were separated to avoid internal repetition.
+- Rechecked pain physiology, inadequate analgesia, opioid pharmacology/adverse effects, persistent opioid use, risk factors, safe prescribing, storage/disposal/diversion, multimodal analgesia, paracetamol, NSAIDs/COX-2 inhibitors, ketamine, gabapentinoids, local/regional techniques, TAP block, liposomal bupivacaine and ERAS.
+- Corrected gabapentinoid pharmacology to alpha-2-delta calcium-channel subunit binding and reduced excitatory neurotransmitter release; retained safety cautions for somnolence, dizziness, OSA and concomitant opioids.
+- Preserved existing Study Room topic, pilot registration, renderer integration and Foundations order; no duplicate topic or route was created.
+- Updated lesson version to 0.1.1, expanded the source crosswalk and added docs/content-reviews/PAIN_MANAGEMENT_REVIEW.md. Lesson status remains inspected / crosswalk status source-mapped. No dedicated Pain Management UEMS competency code was verified; none was invented. Independent clinical approval and learning-ready/XP/mastery eligibility remain pending.
+- **Next existing Foundations topic:** Photography. Continue the current order; do not create a duplicate lesson or change Study Room navigation.
+- CI verification for this implementation pass is pending.

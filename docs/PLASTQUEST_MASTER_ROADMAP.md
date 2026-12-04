@@ -2598,3 +2598,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Existing Study Room route and direct Interactive availability were confirmed; no App.tsx routing change or duplicate topic was needed.
 - Medial Thigh Lift is eligible for Interactive status. Final mobile/desktop visual acceptance remains a project-wide end-stage task.
 - **Next Aesthetic Surgery topic: Body Contouring After Massive Weight Loss.** Inspect the existing lesson and its source mapping before editing; do not create a duplicate lesson.
+
+
+## 2026-12-04 — Body Contouring After Massive Weight Loss (Chapter 122) source/content review
+
+- Continued after Medial Thigh Lift to the next existing Aesthetic Surgery topic: Body Contouring After Massive Weight Loss. Reviewed Janis, *Essentials of Plastic Surgery*, 3rd ed., Chapter 122, pp. 1717–1733; Q&A Companion, 2nd ed., Chapter 122, pp. 1090–1100; and UEMS ETR PRAS Version 2/2024, Body Contouring, Liposuction and Fat Grafting, pp. 25–27.
+- Existing lesson contains 27 unique teaching sections and 20 existing unique Knowledge Check questions. Expanded the nutritional, lymphocele and VTE explanations and added a distinct preoperative nutritional-laboratory scenario (21 questions total).
+- Reviewed and retained source-supported teaching on six-month weight stability, post-bariatric nutritional and metabolic optimisation, patient selection, psychological suitability, staging, trunk-first functional priorities, panniculectomy versus broader abdominal contouring, fleur-de-lis selection, belt lipectomy/lower body lift, lateral thigh adherence release, posterior tissue-plane preservation, regional back/breast/arm/thigh/face changes, perioperative warming/fluid monitoring, and VTE/seroma/lymphocele/wound complication management.
+- UEMS mapping remains internal: general knowledge and clinical-skill tiers are not presented as chapter-specific claims; the technical procedure levels distinguish intermediate abdominoplasty patterns from advanced modified abdominoplasty in unfavourable scarring and advanced belt/body lift, buttock lift and thigh lift.
+- No source names, chapter/page references or curriculum-attribution question stems are to appear in learner-facing content. Source mapping is recorded in `docs/content-reviews/BODY_CONTOURING_MASSIVE_WEIGHT_LOSS_REVIEW.md`.
+- `sourceReviewStatus` is set to reviewed. Existing Study Room import, route and direct availability were confirmed in `src/App.tsx`; no duplicate topic was created.
+- Latest lesson edits require fresh GitHub Actions verification. Do not mark the lesson released until `npm install`, `npm run build` and `npm run worker:check` all pass.
+- Preserve the established LessonRenderer regression fixes and defer mobile/desktop visual acceptance to the final project-wide review.

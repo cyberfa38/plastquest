@@ -2540,3 +2540,10 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Clarified that isolated genioplasty does not correct dental-arch malocclusion and that Angle class II/III cases require orthognathic assessment. UEMS specifically lists chin augmentation with alloplastic material at intermediate level and sliding genioplasty with fixation at advanced level.
 - sourceReviewStatus is reviewed. Direct Study Room availability and release are pending CI; do not mark Interactive until all technical checks pass.
 - Preserve final project-wide mobile/desktop visual acceptance for the end of curriculum completion.
+
+
+## 2026-12-04 — Genioplasty CI passed and lesson released
+
+- GitHub Actions run `47305011428` completed successfully: `npm install`, `npm run build`, and `npm run worker:check` all passed.
+- Added `genioplasty` to direct Study Room availability immediately after Perioral Rejuvenation in `src/App.tsx`. Genioplasty has completed source/content review and is now eligible for Interactive status.
+- Preserve the established curriculum order. The next topic is the next unreleased item in the existing roadmap; do not infer a new chapter or add a duplicate entry. Final mobile/desktop visual acceptance remains reserved for project-wide end-stage QA.

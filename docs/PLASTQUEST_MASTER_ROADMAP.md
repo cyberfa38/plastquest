@@ -2884,3 +2884,19 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Commits: lesson `652e56a22d3b0eb097e57c961ec5a8b9a55ec05e`; App integration `6d4d5c8daa2255bf6e27a2582316ed5383e7844d`; crosswalk `549a0e094f5a2b9a17d652a73b8fd4edca9b4d36`.
 - **Next exact step:** verify CI for the Mangled Extremity lesson, App integration and crosswalk. Then proceed to Trauma topic 5, **Vascular injury**, after source inspection and scope definition.
 - Global Study Room Coverage Audit remains paused until Trauma & Emergency is complete.
+
+
+## 2026-12-04 — Vascular injury lesson implemented
+
+- Verified the prior Mangled Extremity lesson, App integration and crosswalk CI runs: `47347761706`, `47347783920`, `47347820830`, `47347882965` and `47347892952` completed successfully; each required code run passed `npm install`, `npm run build` and `npm run worker:check`.
+- Created `src/LearningEngine/vascularInjuryLesson.ts` with 10 teaching sections, 10 original single-best-answer Knowledge Check questions and an oral challenge.
+- Added direct Study Room availability and a dedicated renderer branch in `src/App.tsx`.
+- Added source mapping and UEMS competencies for Trauma topic 5 in `src/data/sourceCrosswalk.ts`.
+- Sources inspected: Janis Essentials Chapter 100 (pp. 1390–1393); Q&A Companion Chapter 100 (pp. 874–879); UEMS 2024 Lower Limb (pp. 110–114), Hand Surgery and Microsurgery (pp. 84–95, 121–123), and critical conditions (pp. 151–152).
+- Scope: acute traumatic arterial injury, hard/soft signs, vascular examination, haemorrhage control, imaging, primary repair/grafting, orthoplastic sequencing, reperfusion injury, compartment syndrome and surveillance.
+- Duplication correction: removed traumatic injury/repair/paediatric pulseless-hand sections and matching questions from the broader `upperExtremityVascularLesson.ts`. That lesson remains focused on non-traumatic upper-extremity vascular disorders. Replantation remains a separate pathway.
+- Internal review: `docs/content-reviews/VASCULAR_INJURY_REVIEW.md`.
+- Source status: `inspected`, not independently clinically approved.
+- Commits: lesson `35d3f72cdc4967c2e38e42aaea3dff4fd5df8568`; App `86ba2a6068331810fa78549acb1ce7a36106f416`; upper-extremity vascular scope separation `7367a4fe1e815a31fbac7f223fb8643dc6ac12bb`; crosswalk `991247276f8d8daeb207d1fea644491265a5f4b9`; review `ac60bef29a7a36f3fed2198f675aaad726b025d3`.
+- **Next exact step:** verify CI for the vascular lesson, App integration, upper-extremity vascular separation and crosswalk. Then proceed to Trauma topic 6, **Facial soft-tissue trauma**, beginning with an audit of the existing lesson and pilot approval state; do not duplicate its content.
+- Global Study Room Coverage Audit remains paused until Trauma & Emergency is complete.

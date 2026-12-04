@@ -3305,3 +3305,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Lesson version updated to 0.1.1. Source status remains inspected; independent clinical approval and learning-ready/XP/mastery eligibility remain pending.
 - **Next existing Skin & Soft Tissue topic:** Skin grafting. Continue the visible Study Room order; audit the existing lesson before making changes.
 - Automated CI verification for the Wound Closure and Scar Management commits is pending.
+
+## 2026-12-05 — Skin Grafting section Knowledge Check restoration
+
+- Continued the actual Study Room order after Scar management: Skin grafting. Preserved the existing lesson, route, topic key and eight-section structure.
+- Found that all eight teaching sections lacked independent section-level Knowledge Check checkpoints, while the final Knowledge Check already contained 18 questions.
+- Added one checkpoint to each of the eight sections. The shared LessonRenderer keeps answers and explanations hidden until the learner selects Reveal answer.
+- Kept all eight section checkpoints independent from the scored final Knowledge Check.
+- Preserved all 18 final MCQ IDs; validated five options and a valid correct-answer index for every question.
+- Removed learner-facing source narration from the meshing question stem.
+- Reviewed graft classification, indications and recipient-bed requirements, STSG/FTSG selection, contraction, donor-site selection, graft-take sequence, meshing, fixation, FTSG preparation, donor-site care and graft failure.
+- Retained Essentials Chapter 19 and Q&A Companion Chapter 19 source mappings. Updated the Skin Grafting curriculum content checklist and added docs/content-reviews/SKIN_GRAFTING_REVIEW.md.
+- Lesson version updated to 0.1.1. Source status remains inspected; independent clinical approval and learning-ready/XP/mastery eligibility remain pending.
+- **Next existing Skin & Soft Tissue topic:** Benign and Premalignant Skin Lesions. Audit the existing lesson before making changes; preserve the visible Study Room order.
+- Automated CI verification for the Scar Management and Skin Grafting commits is pending.

@@ -2860,3 +2860,27 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Corrected the lesson source in commit `17249048e0bcea193efec5a61c5d03dbd8f6c060`.
 - Verification run `47347116269` is in progress. The previous failed runs `47346890172` and `47346914438` are superseded; do not count them as successful release checks.
 - Recheck `npm install`, `npm run build`, and `npm run worker:check` before marking this lesson verified. The lesson remains source-inspected and not clinically approved.
+
+
+## 2026-12-04 — Open fractures CI verified; Mangled extremity lesson implemented
+
+### Open fractures and orthoplastic care — CI correction completed
+
+- The TypeScript section-kind mismatch was fixed by changing the oral framework section to the supported `clinical-application` kind.
+- Final verification run `47347440807` passed all three required gates: `npm install`, `npm run build`, and `npm run worker:check`.
+- The earlier failed runs are superseded by this passing run. The lesson remains source-inspected and awaits independent clinical/editorial approval.
+
+### Mangled extremity and salvage decisions — lesson added
+
+- Created `src/LearningEngine/mangledExtremitySalvageLesson.ts` with 10 teaching sections and 10 original single-best-answer Knowledge Check questions.
+- Added direct Study Room availability and dedicated renderer route in `src/App.tsx`.
+- Added source mapping and UEMS competencies to the Trauma registry node in `src/data/sourceCrosswalk.ts`.
+- Sources inspected: Janis Essentials Chapter 67 (pp. 915–916); Q&A Companion Chapter 67 (pp. 592–597); UEMS 2024 Lower Limb (pp. 110–118).
+- Scope: structured assessment, MESS domains and limitations, salvage/amputation factors, neurological injury, functional comparison, shared MDT decisions, amputation level, spare-parts reconstruction and secondary amputation.
+- Clinical safeguards: MESS is not an automatic amputation rule; an initially insensate foot alone is not an absolute indication; salvage and amputation are compared without claiming either is universally superior; factors are interpreted in context rather than as a rigid checklist.
+- Boundaries: open-fracture operative management remains in the prior lesson; acute vascular repair, compartment syndrome and crush/degloving retain their dedicated topics.
+- Internal review: `docs/content-reviews/MANGLED_EXTREMITY_SALVAGE_REVIEW.md`.
+- Source status: `inspected`, not independently clinically approved.
+- Commits: lesson `652e56a22d3b0eb097e57c961ec5a8b9a55ec05e`; App integration `6d4d5c8daa2255bf6e27a2582316ed5383e7844d`; crosswalk `549a0e094f5a2b9a17d652a73b8fd4edca9b4d36`.
+- **Next exact step:** verify CI for the Mangled Extremity lesson, App integration and crosswalk. Then proceed to Trauma topic 5, **Vascular injury**, after source inspection and scope definition.
+- Global Study Room Coverage Audit remains paused until Trauma & Emergency is complete.

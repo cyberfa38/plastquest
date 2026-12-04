@@ -3377,3 +3377,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Lesson remains inspected / source-mapped. Independent specialist clinical approval and learning-ready/XP/mastery eligibility remain pending. Global Study Room UI audit remains deferred until the topic sequence is complete.
 - **Next existing Skin & Soft Tissue topic:** Burns. Audit the existing lesson before changing content; preserve its visible Study Room order.
 - Automated CI verification for the lesson, review record and roadmap commits is pending.
+
+
+## 2026-12-05 — Burns section checkpoint restoration
+- Continued the existing Skin & Soft Tissue sequence at the next existing topic, **Burns**, after the Soft-tissue Sarcoma checkpoint.
+- Audited the existing Burns Study Room lesson and preserved its topic, route, lesson key and 14 teaching sections.
+- Added one independent learner-controlled Reveal Answer checkpoint to each of the 14 sections. Answers and explanations remain hidden until revealed and separate from the scored final Knowledge Check.
+- Preserved all 20 final MCQ IDs and their five-option structure.
+- Removed learner-facing wording that referred explicitly to a source; source attribution remains internal to source mapping and QA records.
+- Updated `docs/content-reviews/BURNS_MCQ_REVIEW.md` with the checkpoint and wording audit.
+- Burns remains inspected / source-mapped. Independent specialist clinical approval and learning-ready/XP/mastery eligibility remain pending. Global Study Room UI audit remains deferred until the topic sequence is complete.
+- **Next existing Skin & Soft Tissue topic:** Vascular anomalies. Audit its existing lesson before changing content; preserve its visible Study Room order.
+- Automated CI verification for the lesson, review record and roadmap commits is pending.

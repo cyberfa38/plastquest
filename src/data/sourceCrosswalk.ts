@@ -3967,3 +3967,35 @@ if (nasalEarTraumaNode) {
   ];
   nasalEarTraumaNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true, oralPresentation: true };
 }
+
+
+// Eyelid and ocular emergencies — acute vision-threatening injuries and urgent periocular trauma.
+const ocularEmergencyNode = curriculumRegistry.find(n => n.domain === 'Trauma' && n.topic === 'Eyelid and ocular emergencies');
+if (ocularEmergencyNode) {
+  ocularEmergencyNode.sourceStatus = 'source-mapped';
+  ocularEmergencyNode.objectives = [
+    'Perform and document a structured visual and ocular examination after trauma',
+    'Recognise suspected open-globe injury and protect the eye without further damage',
+    'Recognise orbital compartment syndrome and initiate urgent decompression pathways',
+    'Recognise and initiate immediate management of chemical eye injury',
+    'Assess anterior and posterior segment injuries including hyphema and traumatic optic neuropathy',
+    'Identify eyelid lacerations involving the margin, levator, canthal tendons or lacrimal drainage system',
+    'Select investigations and urgent ophthalmic referral without delaying emergency treatment'
+  ];
+  ocularEmergencyNode.prerequisites = ['Initial assessment and resuscitation', 'Facial trauma', 'Facial soft-tissue trauma', 'Eyelid anatomy'];
+  ocularEmergencyNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 35: Facial Skeletal Trauma — Ophthalmic Consequences', pages: 'pp. 467–469', verified: true, note: 'Anterior and posterior segment trauma, hyphema, traumatic optic neuropathy and orbital vascular/nerve complications.' },
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 34: Facial Soft Tissue Trauma — Eyelid and Lacrimal Apparatus', pages: 'pp. 438–439', verified: true, note: 'Eyelid margin, levator, canthal tendon and canalicular injuries.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 35: Facial Skeletal Trauma — Ophthalmic Emergencies', pages: 'pp. 321–322', verified: true, note: 'Chemical eye injury, central retinal artery occlusion, retrobulbar haematoma and urgent ocular conditions.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 34: Facial Soft Tissue Trauma — Lacrimal Apparatus', pages: 'p. 309', verified: true, note: 'Canalicular injury after medial lower-eyelid trauma and specialist repair.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', section: 'Craniomaxillofacial trauma', pages: 'pp. 70–73', verified: true, note: 'Vision-threatening facial trauma, orbital and eyelid assessment, retrobulbar haemorrhage, ocular emergency recognition and specialist coordination.' }
+  ];
+  ocularEmergencyNode.uemsCompetencies = [
+    'Assess the orbit, contents, eyelids and lacrimal apparatus after facial trauma',
+    'Recognise and manage retrobulbar haemorrhage and other time-critical ocular emergencies',
+    'Assess visual function and interpret abnormal ocular signs',
+    'Formulate an investigation and management plan and coordinate urgent ophthalmology care',
+    'Recognise when operative intervention or specialist referral is required'
+  ];
+  ocularEmergencyNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true, oralPresentation: true };
+}

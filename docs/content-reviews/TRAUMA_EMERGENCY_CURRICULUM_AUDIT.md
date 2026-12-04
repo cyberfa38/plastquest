@@ -158,3 +158,14 @@ This is an audit document, not a lesson release. Trauma & Emergency remains unde
 - Internal review: `docs/content-reviews/HAND_TRAUMA_REVIEW.md`.
 - Source status `inspected`; independent clinical/editorial approval pending. CI for the latest hand trauma code commits is pending verification.
 - Next exact topic: **Compartment syndrome**. Audit the existing lesson; do not create a duplicate.
+
+
+## 2026-12-04 — Compartment syndrome audit and UEMS mapping correction
+
+- Retained the existing 20-section, 20-question `compartmentSyndromeLesson.ts`; no duplicate lesson was created. The lesson has no section-level checkpoints, so no repeated reveal-answer content was found.
+- Corrected the previous UEMS mapping: the UEMS 2024 Lower Limb section pp. 110–112 directly specifies compartment syndrome management, pathophysiology, raised-pressure monitoring, pressure measurement and release of the four leg compartments. Hand Surgery and Microsurgery remain supporting context.
+- Removed a learner-facing source-awareness question asking which UEMS competency supported compartment syndrome. Replaced it with a clinical question on the fact that palpable pulses do not exclude compartment syndrome.
+- Replaced the chronic exertional syndrome question with an acute hand compartment syndrome scenario. The final section keeps only a short differential contrast; the Trauma topic remains acute compartment syndrome focused.
+- Internal review: `docs/content-reviews/COMPARTMENT_SYNDROME_REVIEW.md`.
+- Lesson source metadata remains `reviewed`; CI for the latest lesson/crosswalk corrections is pending verification.
+- Next exact topic: **Crush and degloving**, after audit of overlap with soft-tissue trauma, open fractures, compartment syndrome and reconstruction modules.

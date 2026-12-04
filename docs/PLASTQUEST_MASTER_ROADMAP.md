@@ -3173,7 +3173,8 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Reviewed the existing Foundations → Biomaterials lesson in place against Janis Essentials Chapter 9 (pp. 104–117), Q&A Companion Chapter 9 (pp. 79–87), and the UEMS 2024 theoretical-knowledge statement (p. 12).
 - Preserved the seven teaching sections and seven section-level Knowledge Check checkpoints. The learner-controlled Reveal Answer interaction remains separate from the final scored Knowledge Check.
 - Expanded the final Knowledge Check from 12 to 18 original MCQs; all 18 now have five options and valid answer indices. Added coverage for ADM cross-linking, ADM and capsular contracture, human ADM decellularisation, staged flexor tendon pseudosheath formation, composite mesh use and silicone fibrous encapsulation.
-- Added the staged flexor tendon reconstruction application of the foreign body response to the teaching content.
+- Added the staged flexor tendon reconstruction application of the foreign body response to the teaching content, including Hunter rod-induced pseudosheath formation and the usual interval of around three months before the second stage.
+- Expanded ADM cross-linking trade-offs: increased strength/stiffness, longer lifespan and reduced antigenicity versus delayed incorporation, prolonged inflammation, infection risk and bowel adhesions.
 - Refined mesh discussion to avoid implying biologic matrices eliminate infection risk or are universally preferred in contaminated fields.
 - Removed dated, learner-facing source narration from silicone implant imaging guidance; learners are directed to current local regulatory/manufacturer surveillance guidance.
 - UEMS 2024 p. 12 includes prosthetics and biomaterials in general theoretical knowledge. No dedicated Biomaterials syllabus competency/code was identified; no code was invented and the specific competency array remains empty.

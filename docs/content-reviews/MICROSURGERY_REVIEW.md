@@ -40,7 +40,7 @@ The existing microsurgeryLessonScaffold was reviewed and revised in place. The e
 
 ## Status and limitations
 
-**Implementation QA:** Pending CI and final code validation.  
+**Implementation QA:** Complete. Latest code CI run `47429111964` passed `npm install`, `npm run build` and `npm run worker:check`.  
 **Independent clinical approval:** Pending.  
 **Learning-ready / XP / mastery eligibility:** Not granted.
 

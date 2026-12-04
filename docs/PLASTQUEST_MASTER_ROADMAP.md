@@ -79,11 +79,11 @@ This section is mandatory at the beginning and end of every PLASTQUEST work sess
 - **Active product area:** Study Room.
 - **Active curriculum sequence:** Essentials, Part VII — Aesthetic Surgery.
 - **Last fully released topic:** Gender Affirmation Surgery, Chapter 126; CI run `47338972866` passed.
-- **Current topic in progress:** None — Chapter 126 is released. Next: Noninvasive Body Contouring, Chapter 127.
-- **Current implementation:** Gender Affirmation Surgery lesson is released; import, direct availability and route integrated; internal source review and content audit complete; all CI gates passed.
-- **Current files:** `src/LearningEngine/genderAffirmationSurgeryLesson.ts`; `src/App.tsx`; `docs/content-reviews/GENDER_AFFIRMATION_SURGERY_REVIEW.md`; this roadmap.
-- **Next action:** inspect Janis Chapter 127 and the existing curriculum tree for Noninvasive Body Contouring. Confirm no duplicate lesson exists, then inspect Q&A Companion and UEMS mapping before editing.
-- **Next curriculum topic after Chapter 126:** Noninvasive Body Contouring (Chapter 127, Janis pp. 1797–1804); verify Q&A mapping and existing topic/route before proceeding.
+- **Current topic in progress:** Noninvasive Body Contouring, Chapter 127.
+- **Current implementation:** lesson file, Study Room import/availability/renderer route, curriculum source crosswalk and internal source review are committed. Source/content audit is complete; CI is pending after correcting the first TypeScript failure.
+- **Current files:** `src/LearningEngine/noninvasiveBodyContouringLesson.ts`; `src/App.tsx`; `src/data/sourceCrosswalk.ts`; `docs/content-reviews/NONINVASIVE_BODY_CONTOURING_REVIEW.md`; this roadmap.
+- **Next action:** verify CI run `47340340594`; inspect the build result and worker check. If any failure remains, inspect logs and fix it. Do not mark released until all three gates pass.
+- **Next curriculum topic after Chapter 126:** Noninvasive Body Contouring (Chapter 127, Janis pp. 1797–1803; Q&A pp. 1138–1143; UEMS Energy-Based Devices p. 147).
 
 ## 1. Source library & hierarchy
 ### Primary teaching source
@@ -2762,3 +2762,18 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Gender Affirmation Surgery is eligible for Interactive release.
 - **Next topic confirmed from Janis:** Chapter 127, **Noninvasive Body Contouring**, pp. 1797–1804. Confirm the Q&A Companion mapping and existing topic/route before starting.
 - The permanent continuation protocol in Section 0.2 is active. The roadmap now records the last released topic, current/next work, source workflow, CI gates, file paths and chat-resume instructions.
+
+
+## 2026-12-04 — Noninvasive Body Contouring (Chapter 127) source review and implementation
+
+- Confirmed Chapter 127 is the next Aesthetic Surgery topic after Gender Affirmation Surgery (Chapter 126). The existing Aesthetic curriculum registry already contains the topic; no duplicate node was created. The repository had no separate lesson file for it.
+- Inspected Janis, *Essentials of Plastic Surgery*, 3rd ed., Chapter 127, pp. 1797–1803; Q&A Companion, 2nd ed., Chapter 127, pp. 1138–1143; and UEMS ETR PRAS Version 2/2024, Technology — Energy-Based Devices, p. 147.
+- Searched *Pearls of Wisdom* for direct cryolipolysis/HIFU/LLLT/noninvasive body-contouring coverage; no directly matching chapter content was identified. *Plastic Surgery Case Review: Oral Board Study Guide* remains a Case Arena source and was not used to reorder or expand the Study Room chapter.
+- Created `src/LearningEngine/noninvasiveBodyContouringLesson.ts` with 20 teaching sections and 20 original five-option Knowledge Check questions. Coverage includes patient selection, assessment, consent, cryolipolysis, HIFU, LLLT, modality comparison, contraindications, common effects, PAH diagnosis and delayed surgical management, and follow-up.
+- Added the lesson import, direct availability and Study Room renderer route in `src/App.tsx`; reused the existing curriculum topic. Added Janis/Q&A/UEMS mapping and competency notes to `src/data/sourceCrosswalk.ts`.
+- Added internal review at `docs/content-reviews/NONINVASIVE_BODY_CONTOURING_REVIEW.md`. Learner-facing lesson/questions do not name sources, chapters, pages or curriculum labels.
+- First CI run `47340129171` passed `npm install` but failed during `npm run build`: Knowledge Check tag arguments were strings rather than string arrays, and the lesson object contained a duplicate `version` property. Corrected both issues in commit `7909d9ff`.
+- **Current CI status:** run `47340340594` is in progress. Do not mark the lesson released until `npm install`, `npm run build` and `npm run worker:check` all pass.
+- Preserve the project-wide final mobile/desktop visual acceptance gate and LessonRenderer regression requirements (no stray section-end zero, no repeated Reveal Answer, and no duplicated checkpoint answer).
+- **Next action:** verify run `47340340594`; if successful, update the internal review and roadmap to released. If not, inspect logs and repair before release.
+- **Next Study Room topic after Chapter 127:** Chapter 128, Aesthetic Complications — verify the exact Janis chapter title, page mapping and existing topic/lesson status before proceeding.

@@ -3691,3 +3691,33 @@ if (buttockAugmentationNode) {
     'BASIC: relevant anatomy, history, examination, wound management and complication recognition'
   ];
 }
+
+
+// Male Aesthetic Plastic Surgery — directly inspected Chapter 124 source mapping.
+const maleAestheticPlasticSurgeryNode = curriculumRegistry.find(n => n.domain === 'Aesthetic' && n.topic === 'Male aesthetic plastic surgery');
+if (maleAestheticPlasticSurgeryNode) {
+  maleAestheticPlasticSurgeryNode.sourceStatus = 'source-mapped';
+  maleAestheticPlasticSurgeryNode.objectives = [
+    'Assess male aesthetic goals, medical fitness, blood pressure and sleep apnoea risk',
+    'Plan facelift and blepharoplasty while preserving facial-hair patterns and natural male contours',
+    'Apply male nasal analysis and discuss realistic rhinoplasty goals and functional considerations',
+    'Counsel hair-transplant patients about progressive hair loss, donor capacity and age-appropriate hairline design',
+    'Assess gynecomastia and select liposuction, gland excision or skin excision according to tissue and ptosis',
+    'Select male abdominal contouring procedures according to skin laxity, diastasis and intra-abdominal fat',
+    'Describe male liposuction, abdominal etching and buttock aesthetic goals',
+    'Apply male-specific principles to botulinum toxin, fillers and nonsurgical treatments'
+  ];
+  maleAestheticPlasticSurgeryNode.prerequisites = ['Facial anatomy', 'Facial analysis', 'Rhinoplasty', 'Blepharoplasty', 'Face lift', 'Liposuction', 'Gynecomastia'];
+  maleAestheticPlasticSurgeryNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 124: Male Aesthetic Plastic Surgery', pages: '1747–1761', verified: true, note: 'Directly inspected male facelift, blepharoplasty, rhinoplasty, hair transplantation, gynecomastia, abdominoplasty, liposuction, buttock augmentation, injectables, botulinum toxin, fillers, nonsurgical fat reduction and hair removal.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Male aesthetic surgery questions; Chapter 55 Gynecomastia cross-reference', pages: '1115–1117', verified: true, note: 'Inspected male lower-lid blepharoplasty, hair-transplant hairline planning, expected postoperative shedding, male chest aesthetics and rhinoplasty anatomy. Questions in PLASTQUEST are newly authored.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Aesthetic Surgery; Rhinoplasty and Otoplasty; Body Contouring, Liposuction and Fat Grafting; Non-Surgical Rejuvenation', pages: '19–29', verified: true, note: 'Mapped the chapter topics to the general aesthetic competencies. UEMS does not specify a separate male-aesthetic procedural competency tier.' }
+  ];
+  maleAestheticPlasticSurgeryNode.uemsCompetencies = [
+    'UEMS does not define a separate male-aesthetic procedural competency tier; assess competence within the relevant general aesthetic domains.',
+    'Facial rejuvenation: BASIC upper-lid blepharoplasty and SMAS-plication facelift; INTERMEDIATE submental lipectomy, face/neck liposuction and lower-lid blepharoplasty; ADVANCED lower-lid external/transconjunctival approaches, deep-plane and endoscopic facelift.',
+    'Rhinoplasty: knowledge progresses through nasal anatomy and function, psychological assessment, operative approaches, grafting, tip work, complications and secondary surgery.',
+    'Body contouring: BASIC liposuction principles; INTERMEDIATE regional liposuction and fat graft harvest/preparation; ADVANCED major circumferential liposuction and complex contouring.',
+    'Non-surgical rejuvenation: patient assessment, treatment planning, injectables, botulinum toxin and complication management.'
+  ];
+}

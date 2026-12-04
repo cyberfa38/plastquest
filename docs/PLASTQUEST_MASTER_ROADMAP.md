@@ -2441,7 +2441,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 ## 2026-12-04 — Aesthetic Knowledge Check explanation quality audit
 
 - Extended the user-reported Blepharoplasty explanation defect into a quality screen of the current Aesthetic Surgery interactive lesson set: 160 questions across Blepharoplasty, Liposuction, Brachioplasty, Abdominoplasty, Medial Thigh Lift, Body Contouring after Massive Weight Loss, Buttock Augmentation and Male Aesthetic Plastic Surgery.
-- Rewrote all 20 Blepharoplasty explanations and targeted weak/answer-echo explanations in the other lessons. Across the additional seven lessons, 17 explanations were expanded or corrected. The revised explanations add the clinical rationale rather than merely restating the correct option.
+- Rewrote all 20 Blepharoplasty explanations and targeted weak/answer-echo explanations in the other lessons. Across the additional seven lessons, 24 explanations were expanded or corrected. The revised explanations add the clinical rationale rather than merely restating the correct option.
 - Source passages were checked against Janis 3rd edition Chapters 118–121 and 123–124; Q&A Companion support was inspected for medial thigh lift and male lower-lid blepharoplasty. Janis remains the primary teaching source.
 - Added the audit record at `docs/content-reviews/KNOWLEDGE_CHECK_EXPLANATION_AUDIT_2026-12-04.md`.
 - The automated screen checks for missing explanations, very short explanations, answer-identical text and generic boilerplate. It is a screening heuristic, not proof of clinical correctness; final clinical review and learner-rendered inspection remain required.

@@ -2810,3 +2810,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - **Nasal route verification correction:** inspected the complete Study Room conditional renderer and confirmed `nasal trauma` already has a dedicated `LessonRenderer` branch. The issue is scope mismatch only: the Trauma-world label is the combined `Nasal and ear trauma`, which is not the standalone nasal lesson and has no combined ear coverage. The internal audit and status wording have been corrected; no renderer fix is needed for standalone Nasal Trauma.
 
 - **Registry normalization completed:** `src/data/sourceCrosswalk.ts` now lists exactly the 12 visible Trauma & Emergency topics, removing duplicate ABCDE/soft-tissue/tendon-nerve subtopic entries and burn subtopics already represented in the Burns pathway. Facial Soft-Tissue Trauma mapping is mirrored to the Trauma cross-link and existing Head & Neck node without duplicating lesson content. Commit `0fa7bddfc3ee1561128702c90a03143d09b5a09b`; CI pending.
+
+
+## 2026-12-04 — Trauma & Emergency implementation progress
+
+- Trauma & Emergency registry normalized to exactly the 12 visible topics; all prior CI checks for the registry and documentation changes passed.
+- **Initial assessment and resuscitation** lesson created and connected to Study Room. It contains 10 teaching sections and 10 original clinical Knowledge Check questions. Content covers team preparation, ABCDE, haemorrhage control, primary-survey adjuncts, reassessment, secondary survey, plastic-surgery assessment and handover.
+- Source mapping added: Janis Essentials Chapter 34 and Q&A Companion Chapter 34 for ATLS-first facial trauma assessment; UEMS 2024 Craniomaxillofacial trauma pp. 72–73 and Lower Limb initial assessment pp. 110–111.
+- Lesson state: `inspected` (not yet clinically reviewed/approved). Do not treat as fully released until independent clinical review and subsequent CI confirmation.
+- CI run `47344741065` passed `npm install`, `npm run build` and `npm run worker:check` for the lesson file commit.
+- Files changed: `src/LearningEngine/initialAssessmentResuscitationLesson.ts`, `src/App.tsx`, `src/data/sourceCrosswalk.ts`, `docs/content-reviews/TRAUMA_EMERGENCY_CURRICULUM_AUDIT.md`.
+- **Next exact step:** author **Soft-tissue trauma** as a general extremity/soft-tissue injury lesson. Keep facial wound repair in Facial Soft-Tissue Trauma and open-fracture debridement/orthoplastic protocols in Open Fractures and Orthoplastic Care. Then add its import, Study Room route, source mapping, internal review and CI verification.
+- Global Study Room Coverage Audit remains paused until the 12-topic Trauma & Emergency pathway has been completed and verified.

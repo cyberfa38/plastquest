@@ -15,6 +15,7 @@
 - `sourceReviewStatus` set to `reviewed`.
 
 ## Material revisions
+- Removed explicit UEMS/source-attribution wording from the learner-facing lesson and question stem. Replaced the curriculum-level question with a clinically relevant psychological-suitability and realistic-expectations scenario; retain source mapping only in this internal review.
 1. Expanded the posterior/inferior distribution of upper-arm fat and the rationale for preserving approximately 0.5 cm of subcutaneous fat.
 2. Clarified the deep investing fascia as the protective plane and the MABC nerve as a superficial nerve at risk; specified its course with the basilic vein and its average fascial piercing point 14 cm proximal to the medial epicondyle.
 3. Strengthened deformity classification and opposite-vector excision logic, including Type IIC lateral chest-wall extension.

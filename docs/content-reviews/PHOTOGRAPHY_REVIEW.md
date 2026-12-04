@@ -50,7 +50,7 @@ The existing Photography lesson scaffold and pilot integration were reviewed in 
 - Curriculum crosswalk status remains source-mapped, not reviewed or learning-ready.
 - Independent clinical approval and XP/mastery eligibility are not granted.
 
-**Implementation QA:** Content and integration review completed; CI verification is pending.  
+**Implementation QA:** Content and integration review completed. CI passed: `npm install`, `npm run build` and `npm run worker:check` succeeded for lesson code (`47436980117`, `47437028732`, `47437112565`), source crosswalk (`47437168341`), review record (`47437225928`) and roadmap (`47437235914`).  
 **Independent clinical approval:** Pending.  
 **Learning-ready / XP / mastery eligibility:** Not granted.
 

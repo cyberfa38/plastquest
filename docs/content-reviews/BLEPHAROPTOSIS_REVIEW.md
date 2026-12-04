@@ -44,3 +44,10 @@ Curriculum position: Aesthetic Surgery, immediately after Blepharoplasty and bef
 - Re-ran the same visibility-rule check against all 24 sections: **0 hidden checkpoints**. This is a code-level check; final visual reveal-state inspection remains part of the release gate.
 
 - Added one integrated clinical-application case for involutional aponeurotic ptosis, with structured assessment and operative selection. No unrelated or duplicate Case Arena case was linked.
+
+## CI verification after syntax correction
+
+- Fixed the missing comma between the clinical-application case and the following lesson section.
+- Latest GitHub Actions run for commit `fd102763ff68d827797ccb24b367cc6f8b1f9549` completed successfully: `npm install`, `npm run build`, and `npm run worker:check` all passed.
+- Automated content checks still pass: 24 unique sections, 26 unique MCQs, five options per MCQ, valid correct-answer indices, and no hidden checkpoints under the renderer's duplicate-content predicate.
+- Remaining release gate: inspect the actual deployed lesson on mobile and desktop, including section navigation, checkpoint reveal states, Knowledge Check feedback, and XP/completion behaviour. Until that UI check is completed, do not promote the curriculum status.

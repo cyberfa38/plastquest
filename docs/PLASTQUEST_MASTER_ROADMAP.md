@@ -2425,3 +2425,14 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 
 ### Final manual UI acceptance still pending
 - CI and automated lesson checks are now green. Do not mark Blepharoptosis Interactive until the deployed mobile and desktop Study Room views are checked for navigation, checkpoint reveal, Knowledge Check feedback, and completion/XP behaviour.
+
+
+## 2026-12-04 — Knowledge Check explanation quality correction
+
+- User QA identified a learner-facing defect in Blepharoplasty Knowledge Check: explanations repeated the correct answer and appended a generic sentence ("The choice must be justified...") without explaining the clinical reasoning.
+- Audited all 20 questions in `src/LearningEngine/blepharoplastyLesson.ts`. All 20 explanations used this inadequate pattern, not only the pretarsal orbicularis question.
+- Rewrote all 20 explanations to explain the relevant eyelid anatomy, examination finding, operative implication or functional risk. In particular, the pretarsal orbicularis explanation now explains its position over the tarsal plate, role in blink/closure, distinction from eyelid elevators, and the risk of excessive resection.
+- Rechecked the 20 Knowledge Check items: 20 explanations present; 0 generic template explanations; 0 explanations that simply repeat the answer as the whole rationale.
+- New global editorial gate for every PLASTQUEST Knowledge Check: an explanation must add the clinical "why" beyond the answer label. It should explain the decisive anatomy, mechanism, finding, investigation, treatment rationale or complication as relevant to that question. Never use generic filler such as "The choice must be justified..." and never repeat the answer as the explanation. If source material does not support a rationale, flag the gap for source review instead of inventing one.
+- Before marking any lesson Interactive, audit every MCQ explanation against this rule, not just a sample. Keep answer text concise but clinically educational; do not use identical boilerplate explanations across unrelated questions.
+- Blepharoplasty now requires a fresh CI run and a rendered Knowledge Check check after this content correction before release.

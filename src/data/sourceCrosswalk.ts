@@ -1563,6 +1563,36 @@ for (const facialSoftTissueNode of facialSoftTissueNodes) {
 }
 
 
+// Acute extremity soft-tissue trauma — distinct from facial wounds and open-fracture pathways.
+const softTissueTraumaNode = curriculumRegistry.find(n => n.domain === 'Trauma' && n.topic === 'Soft-tissue trauma');
+if (softTissueTraumaNode) {
+  softTissueTraumaNode.sourceStatus = 'source-mapped';
+  softTissueTraumaNode.objectives = [
+    'Classify acute extremity soft-tissue wounds by mechanism, depth, contamination and tissue loss',
+    'Assess the wound and the whole limb for associated tendon, nerve, vascular, joint and bone injury',
+    'Judge tissue viability and preserve potentially viable structures',
+    'Apply appropriate irrigation, foreign-body removal and debridement principles',
+    'Choose primary, delayed primary, secondary, graft or flap management according to wound and patient factors',
+    'Plan temporary wound care, reassessment and follow-up'
+  ];
+  softTissueTraumaNode.prerequisites = ['Initial assessment and resuscitation', 'Wound healing', 'Basic limb anatomy'];
+  softTissueTraumaNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 2: General Management of Complex Wounds', pages: 'pp. 12–19', verified: true, note: 'Patient and wound assessment, defect evaluation, reconstructive options and temporary wound management.' },
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 17: Basics of Plastic Surgery Wound Closure', pages: 'pp. 225–228', verified: true, note: 'Acute wound assessment, irrigation, debridement, tissue viability and closure principles.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 2: General Management of Complex Wounds', pages: 'pp. 17–19', verified: true, note: 'Supporting review of temporary wound management and negative-pressure therapy.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 17: Basics of Plastic Surgery Wound Closure', pages: 'pp. 158–165', verified: true, note: 'Supporting review of traumatic wound debridement and closure strategy.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', section: 'Lower Limb — Assessment and Primary Management; Debridement, Stabilisation and Compartment Syndrome', pages: 'pp. 110–112', verified: true, note: 'Supports focused injury history, wound assessment, vascular and neurological examination, tissue preservation, debridement and temporary dressing competencies. Open-fracture-specific pathways remain in their dedicated topic.' }
+  ];
+  softTissueTraumaNode.uemsCompetencies = [
+    'Take a focused history for lower-limb injury and clinically assess injury severity',
+    'Assess vascular status and neurological function of the injured limb',
+    'Apply appropriate emergency wound dressings',
+    'Understand tissue viability, wound debridement and temporary wound management principles',
+    'Plan acute soft-tissue management in a multidisciplinary setting'
+  ];
+  softTissueTraumaNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true, oralPresentation: true };
+}
+
 // Initial trauma assessment and resuscitation — cross-cutting UEMS competencies.
 const initialTraumaNode = curriculumRegistry.find(n => n.domain === 'Trauma' && n.topic === 'Initial assessment and resuscitation');
 if (initialTraumaNode) {

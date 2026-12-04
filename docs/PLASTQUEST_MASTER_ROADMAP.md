@@ -2781,7 +2781,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 
 ## 2026-12-04 — Aesthetic Complications curriculum audit
 
-- Audited the remaining Aesthetic Aesthetic complications topic against Janis Essentials, Q&A Companion, Pearls of Wisdom, UEMS 2024 and the Case Review source boundary.
+- Audited the remaining Aesthetic complications topic against Janis Essentials, Q&A Companion, Pearls of Wisdom, UEMS 2024 and the Case Review source boundary.
 - Janis Chapter 15 (pp. 194–211) is a general plastic-surgery complication-prevention chapter and is already represented under Foundations → Complication prevention. Procedure-specific complications are distributed through the relevant Aesthetic chapters (including brow lift, blepharoptosis, abdominoplasty, massive-weight-loss body contouring, buttock augmentation, gender affirmation and noninvasive body contouring).
 - Q&A Companion Chapter 15 (pp. 135–150) reinforces general prevention and perioperative safety; aesthetic complication decision-making is also embedded in procedure-specific Q&A chapters.
 - UEMS 2024 p. 28 explicitly includes complications of non-surgical aesthetic techniques (including botulinum toxin overuse, chemical-peel scarring and laser-related complications) within the relevant aesthetic/non-surgical syllabus, not as a separate global Aesthetic Complications module.

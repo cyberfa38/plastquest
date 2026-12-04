@@ -2777,3 +2777,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Preserve the project-wide final mobile/desktop visual acceptance gate and LessonRenderer regression requirements (no stray section-end zero, no repeated Reveal Answer, and no duplicated checkpoint answer).
 - **Next action:** verify run `47340340594`; if successful, update the internal review and roadmap to released. If not, inspect logs and repair before release.
 - **Study Room sequence after Chapter 127:** Chapter 127 is the final chapter in Janis, 3rd edition; there is no Chapter 128. Before further Aesthetic content work, audit the remaining 'Aesthetic complications' curriculum node as a cross-cutting topic, not a textbook chapter, and only proceed if the five-source mapping supports it.
+
+
+## 2026-12-04 — Aesthetic Complications curriculum audit
+
+- Audited the remaining Aesthetic Aesthetic complications topic against Janis Essentials, Q&A Companion, Pearls of Wisdom, UEMS 2024 and the Case Review source boundary.
+- Janis Chapter 15 (pp. 194–211) is a general plastic-surgery complication-prevention chapter and is already represented under Foundations → Complication prevention. Procedure-specific complications are distributed through the relevant Aesthetic chapters (including brow lift, blepharoptosis, abdominoplasty, massive-weight-loss body contouring, buttock augmentation, gender affirmation and noninvasive body contouring).
+- Q&A Companion Chapter 15 (pp. 135–150) reinforces general prevention and perioperative safety; aesthetic complication decision-making is also embedded in procedure-specific Q&A chapters.
+- UEMS 2024 p. 28 explicitly includes complications of non-surgical aesthetic techniques (including botulinum toxin overuse, chemical-peel scarring and laser-related complications) within the relevant aesthetic/non-surgical syllabus, not as a separate global Aesthetic Complications module.
+- Pearls of Wisdom reinforces postoperative complications within its procedure-based Aesthetic chapters. Plastic Surgery Case Review: Oral Board Study Guide remains Case Arena-only.
+- **Decision:** no standalone Aesthetic Complications Study Room lesson. Removed the unused Aesthetic complications topic from src/data/sourceCrosswalk.ts topicSeed. Existing procedure-specific lessons retain their complications; general prevention remains in Foundations. No App route/import or duplicate lesson was created.
+- Internal audit: docs/content-reviews/AESTHETIC_COMPLICATIONS_CURRICULUM_AUDIT.md.
+- **Part VII — Aesthetic Surgery:** complete through Chapter 127, the final chapter in Janis, 3rd edition. There is no Chapter 128.
+- **Next action:** global Study Room coverage audit against all seven Janis parts and the existing lesson registry. Identify actual missing textbook chapters/topics before selecting the next work item. Do not create a new chapter or promote a cross-cutting label into the chapter sequence.

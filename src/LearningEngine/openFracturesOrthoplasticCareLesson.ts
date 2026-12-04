@@ -132,7 +132,7 @@ export const openFracturesOrthoplasticCareLesson: PlasticSurgeryLesson = {
       title: '7. Soft-tissue coverage and flap selection',
       kind: 'clinical-application',
       estimatedMinutes: 8,
-      content: 'The reconstructive goal is durable, vascularised coverage of bone, tendons, vessels, joints and fixation material, with dead-space control and preservation of function. Primary closure is suitable only when tissue is viable, contamination is controlled and closure is tension-free. A skin graft can cover a vascularised wound bed but cannot reliably cover bare cortical bone without periosteum, exposed tendon without paratenon, major vessels or hardware without a suitable vascularised layer. Local muscle or fasciocutaneous flaps may be appropriate for selected defects, depending on the zone of injury and available tissue. Free tissue transfer is considered for larger, more distal, complex or composite defects. Assess recipient vessels outside the zone of injury, limb perfusion, venous outflow, angiosomes, donor-site morbidity and the patient's physiological reserve.',
+      content: 'The reconstructive goal is durable, vascularised coverage of bone, tendons, vessels, joints and fixation material, with dead-space control and preservation of function. Primary closure is suitable only when tissue is viable, contamination is controlled and closure is tension-free. A skin graft can cover a vascularised wound bed but cannot reliably cover bare cortical bone without periosteum, exposed tendon without paratenon, major vessels or hardware without a suitable vascularised layer. Local muscle or fasciocutaneous flaps may be appropriate for selected defects, depending on the zone of injury and available tissue. Free tissue transfer is considered for larger, more distal, complex or composite defects. Assess recipient vessels outside the zone of injury, limb perfusion, venous outflow, angiosomes, donor-site morbidity and the patient\'s physiological reserve.',
       bullets: [
         'Choose coverage according to defect location, size, depth, exposed structures and zone of injury.',
         'Use direct closure only when it is safe and tension-free.',
@@ -290,7 +290,7 @@ export const openFracturesOrthoplasticCareLesson: PlasticSurgeryLesson = {
       options: ['Proceed with prolonged free-flap surgery immediately regardless of physiology', 'Prioritise resuscitation and coordinate staged limb management until the patient can safely tolerate definitive reconstruction', 'Discharge with a dressing', 'Delay all antibiotics and debridement', 'Remove the external fixator and wait for union'],
       correctIndex: 1,
       answer: 'Prioritise resuscitation and coordinate staged limb management until the patient can safely tolerate definitive reconstruction',
-      explanation: 'The patient's overall physiology determines operative tolerance. Temporary stabilisation and wound protection may support staged care, but urgent debridement, perfusion and infection prevention must not be neglected.',
+      explanation: 'The patient\'s overall physiology determines operative tolerance. Temporary stabilisation and wound protection may support staged care, but urgent debridement, perfusion and infection prevention must not be neglected.',
       sourceTopic: 'Orthoplastic decision-making', weakPointTags: ['polytrauma', 'staged-reconstruction'], difficulty: 'advanced', reviewStatus: 'content-inspected', sourceId: 'uems-2024-lower-limb'
     }
   ],

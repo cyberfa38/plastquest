@@ -264,7 +264,7 @@ export const facialTraumaLesson: PlasticSurgeryLesson = {
  title: 'Time-critical ocular and skull-base warning signs',
  kind: 'complications',
  estimatedMinutes: 4,
- content: 'Some injuries require urgent action because delay can cause irreversible harm. Acute visual loss, a relative afferent pupillary defect, a tense proptotic orbit, rapidly increasing orbital pain or ophthalmoplegia may indicate sight-threatening orbital injury, including orbital compartment syndrome. Clear rhinorrhoea or otorrhoea after high-energy trauma raises concern for CSF leakage and skull-base injury. These findings require urgent senior, ophthalmology, neurosurgical or ENT involvement as appropriate.',
+ content: 'Some injuries require urgent action because delay can cause irreversible harm. Acute visual loss, a relative afferent pupillary defect, a tense proptotic orbit, rapidly increasing orbital pain or ophthalmoplegia may indicate sight-threatening orbital injury, including orbital compartment syndrome. Clear rhinorrhoea or otorrhoea after high-energy trauma raises concern for CSF leakage and skull-base injury. These findings require urgent senior, ophthalmology, neurosurgical or ENT involvement as appropriate. This lesson focuses on recognition and escalation; detailed emergency ocular management is covered in Eyelid and ocular emergencies.',
  bullets: [
  'Suspected orbital compartment syndrome is a clinical emergency; urgent specialist management must not be delayed for routine imaging.',
  'New visual loss or abnormal pupils require immediate ocular assessment.',

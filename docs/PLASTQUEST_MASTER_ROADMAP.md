@@ -2566,3 +2566,5 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - UEMS explicitly lists brachioplasty as an ADVANCED technical procedure; it does not assign a brachioplasty-specific knowledge tier. The lesson's wording should preserve this distinction and avoid attributing the entire module's knowledge objectives specifically to brachioplasty.
 - sourceReviewStatus set to reviewed. Lesson-code CI is pending; do not mark release verified until the latest workflow passes.
 - Final mobile/desktop visual acceptance remains a project-wide end-stage task.
+
+- Editorial compliance pass: removed learner-facing UEMS/source-attribution wording from the professional-judgement section and question stem. Replaced it with a clinically useful psychological-suitability and realistic-expectations question; source-level mapping remains internal only.

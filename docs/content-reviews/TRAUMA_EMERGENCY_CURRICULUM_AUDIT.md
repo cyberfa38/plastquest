@@ -134,3 +134,16 @@ This is an audit document, not a lesson release. Trauma & Emergency remains unde
 - Facial soft-tissue trauma was narrowed to general facial wound care and recognition of ear haematoma; detailed auricular haematoma and specific ear injury management now belongs in the combined Nasal and ear module.
 - Internal review: `docs/content-reviews/NASAL_AND_EAR_TRAUMA_REVIEW.md`.
 - CI for the latest nasal/ear code commits is pending. Independent clinical/editorial approval remains pending.
+
+
+## 2026-12-04 — Eyelid and ocular emergencies implementation
+
+- Added a dedicated Trauma & Emergency lesson after auditing existing facial trauma, facial soft-tissue trauma, eyelid reconstruction, blepharoplasty and blepharoptosis lessons. No existing lesson covered the complete acute ocular emergency pathway.
+- New lesson: `src/LearningEngine/eyelidOcularEmergenciesLesson.ts`, 10 teaching sections, 11 original Knowledge Check questions and an oral challenge.
+- Scope includes safe ocular examination, open-globe protection, orbital compartment syndrome/retrobulbar haematoma, chemical eye injury, corneal abrasion, hyphema, traumatic mydriasis, posterior segment injury, traumatic optic neuropathy, retinal arterial occlusion and complex eyelid injury recognition/referral.
+- Integrated direct Study Room route and source mapping. Source verification: Janis Essentials Chapter 35 (pp. 467–469) and Chapter 34 (pp. 438–439); Q&A Companion Chapter 35 (pp. 321–322) and Chapter 34 (p. 309); UEMS 2024 Craniomaxillofacial trauma (pp. 70–73).
+- Added cross-links in Facial trauma and Facial soft-tissue trauma to keep their roles at initial recognition and escalation. Eyelid reconstruction and blepharoplasty remain separate elective/reconstructive and postoperative pathways.
+- Internal review: `docs/content-reviews/EYELID_OCULAR_EMERGENCIES_REVIEW.md`.
+- Clinical safeguards: no pressure/tonometry for suspected open globe; no delay to irrigation for chemical injury or decompression for clear orbital compartment syndrome; traumatic optic neuropathy treatment is specialist-led; no routine high-dose steroid recommendation.
+- Source status is `inspected`, not independently clinically approved. Latest CI for all code changes is pending verification.
+- Next exact topic: **Hand trauma**, starting with an audit of existing hand injury modules to avoid duplication.

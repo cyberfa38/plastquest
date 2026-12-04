@@ -1,6 +1,6 @@
 # Body Contouring After Massive Weight Loss — Internal Content Review
 
-**Status:** Source review completed; technical CI pending  
+**Status:** Source review and technical CI completed; eligible for Interactive release  
 **Lesson:** `src/LearningEngine/massiveWeightLossBodyContouringLesson.ts`  
 **Source mapping:** Janis, *Essentials of Plastic Surgery*, 3rd ed., Chapter 122, pp. 1717–1733; Q&A Companion, 2nd ed., Chapter 122, pp. 1090–1100; UEMS ETR PRAS Version 2/2024, Body Contouring, Liposuction and Fat Grafting, pp. 25–27.
 
@@ -38,5 +38,5 @@ The UEMS body-contouring module covers bariatric principles and metabolic conseq
 - Existing Study Room import, route and direct availability entry were confirmed in `src/App.tsx`; no duplicate lesson or route was added.
 - `sourceReviewStatus` is set to reviewed.
 - Confirm the five-option structure, unique IDs, valid answer indices and latest CI before marking Interactive.
-- Release requires successful `npm install`, `npm run build` and `npm run worker:check`.
+- GitHub Actions run `47335433606` passed `npm install`, `npm run build` and `npm run worker:check`.
 - Mobile/desktop visual acceptance remains a project-wide end-stage task.

@@ -30,4 +30,4 @@ The existing lesson covers systematic patient/wound assessment; systemic risk an
 - Existing scaffold: 11 teaching sections and 12 original single-best-answer Knowledge Checks.
 - Updated question bank: 12/12 questions have five non-empty options; correct-answer indices retained.
 - Inline checkpoint count: 0.
-- CI run: pending at the time of this record; update after the run completes.
+- CI run `47420099462`: all three checks passed — `npm install`, `npm run build`, and `npm run worker:check`.

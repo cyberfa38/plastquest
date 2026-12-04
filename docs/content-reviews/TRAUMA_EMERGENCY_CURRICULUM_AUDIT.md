@@ -123,3 +123,14 @@ This is an audit document, not a lesson release. Trauma & Emergency remains unde
 - Audit found one learner-facing source attribution: “the Essentials chapter notes that”. This has been rewritten as a source-free clinical statement in commit `ccbfa1171b6e582e7ccdb0ad58d5ed1c62e3842d`.
 - Boundary for the later dedicated topics: **Eyelid and ocular emergencies** should go deeper into globe-threatening injury, ocular assessment, complex eyelid structures and urgent ophthalmic management; the current facial wound lesson provides recognition and referral in the context of general facial lacerations. **Nasal and ear trauma** should focus on cartilage/framework injuries, septal haematoma, avulsion and reconstruction-specific decisions; the current lesson retains general wound care and superficial closure principles.
 - The pilot component's source status is `inspected`, and its own file comment states independent specialist approval is pending. Do not mark it fully clinically approved or create another lesson until that review is completed.
+
+
+## 2026-12-04 — Nasal and ear trauma implementation
+
+- Reused the existing nasal trauma lesson and extended it to satisfy the combined Trauma topic `Nasal and ear trauma`; no duplicate lesson was created.
+- Added auricular trauma assessment and management sections covering pinna haematoma, cartilage viability, external auditory canal injury, traumatic ear amputation/replantation referral, frostbite and burns.
+- Added five original Knowledge Check questions and source mapping to Janis Essentials Chapter 34 (pp. 438–440), Chapter 35 (pp. 455–456), Q&A Companion Chapter 43 (pp. 395–396), Chapter 35 (pp. 317–318), and UEMS 2024 (pp. 71–73).
+- Added the Trauma alias and direct Study Room route; the existing Head & Neck `Nasal trauma` alias continues to use the same lesson content.
+- Facial soft-tissue trauma was narrowed to general facial wound care and recognition of ear haematoma; detailed auricular haematoma and specific ear injury management now belongs in the combined Nasal and ear module.
+- Internal review: `docs/content-reviews/NASAL_AND_EAR_TRAUMA_REVIEW.md`.
+- CI for the latest nasal/ear code commits is pending. Independent clinical/editorial approval remains pending.

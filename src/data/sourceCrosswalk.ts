@@ -3635,3 +3635,32 @@ if (massiveWeightLossBodyContouringNode) {
     'ADVANCED technical procedures: belt/body lift, buttock lift and thigh lift; intermediate technical procedures include various abdominoplasty patterns and regional liposuction'
   ];
 }
+
+
+// Abdominoplasty — Chapter 120; content directly inspected in the source files.
+const abdominoplastyNode = curriculumRegistry.find(n => n.domain === 'Aesthetic' && n.topic === 'Abdominoplasty');
+if (abdominoplastyNode) {
+  abdominoplastyNode.sourceStatus = 'source-mapped';
+  abdominoplastyNode.objectives = [
+    'Describe abdominal wall fat layers, superficial fascia, rectus sheath, vascular zones, sensory nerves and umbilical blood supply',
+    'Assess skin and fat excess, musculofascial laxity, rectus diastasis, hernias, scars and adjacent body regions',
+    'Identify contraindications and optimise smoking, weight, comorbidity and thromboembolic risks',
+    'Select mini, traditional, lipoabdominoplasty, high-lateral-tension, fleur-de-lis, reverse or circumferential techniques',
+    'Plan safe markings, flap elevation, umbilical preservation, rectus plication and tension-reducing closure',
+    'Explain progressive tension sutures and selective undermining',
+    'Plan postoperative care, early ambulation and VTE prevention',
+    'Recognise and manage local and systemic complications'
+  ];
+  abdominoplastyNode.prerequisites = ['Abdominal wall anatomy', 'Wound healing', 'Liposuction', 'Aesthetic patient assessment', 'Body contouring'];
+  abdominoplastyNode.sources = [
+    { sourceId: 'essentials-2022-ch120', title: 'Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 120: Abdominoplasty', pages: '1691–1710', verified: true, note: 'Directly inspected abdominal wall layers, vascular zones, nerves, umbilical supply, procedure selection, contraindications, preoperative assessment, marking, traditional technique, progressive tension sutures, lipoabdominoplasty, technique variants, postoperative care and complications.' },
+    { sourceId: 'essentials-qa-2023-ch120', title: 'Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 120: Abdominoplasty', pages: '1069–1073', verified: true, note: 'Directly inspected the clinical questions and explanations on anatomy, diver’s test, scars, consent, procedure selection, perioperative management, plication, progressive tension sutures, variants and complications. PLASTQUEST questions are newly written.' },
+    { sourceId: 'uems-2024-body-contouring', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Body Contouring, Liposuction and Fat Grafting', pages: '25–27', verified: true, note: 'Abdominoplasty patterns and correction of lax abdominal musculature are INTERMEDIATE technical skills; modified abdominoplasty with unfavourable scarring is ADVANCED. Includes patient assessment, psychological suitability, risk-benefit analysis, consent, wound management and VTE prevention.' }
+  ];
+  abdominoplastyNode.uemsCompetencies = [
+    'INTERMEDIATE technical skills: various patterns of abdominoplasty, correction of lax abdominal musculature, regional liposuction and scar revision including dog-ear management',
+    'ADVANCED technical skill: modified abdominoplasty in the presence of unfavourable abdominal scarring',
+    'BASIC: wound management, necrotic wound management, wound closure and closed-suction drainage',
+    'ADVANCED clinical skills: individualised surgical planning, psychological suitability, risk-benefit analysis, counselling, consent and discussion of secondary effects or alternatives'
+  ];
+}

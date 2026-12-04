@@ -101,3 +101,15 @@ This is an audit document, not a lesson release. Trauma & Emergency remains unde
 - Commits: lesson `ad1fa7e13d8688219d03ca51bade69ab594cd281`; App integration `30bf93e5ff27c83d7ab43f6ffc10bd06afba7fde`; lesson source metadata `cd9b656f39052f3991cf4829a787d71c236ff0b0`; crosswalk `3be46f6afa76182e055508ce64ce340eec604826`.
 - CI runs for these commits are in progress at the time of this update; do not claim success until all three checks are completed successfully.
 - Next topic in the agreed order: **Open fractures and orthoplastic care**. Inspect the relevant UEMS Lower Limb pages 110–112 and the exact Janis/Q&A open-fracture and soft-tissue coverage chapters before authoring. Keep the general wound assessment material here and avoid repeating it.
+
+
+## 2026-12-04 — Vascular injury implementation and overlap correction
+
+- Trauma topic 5, **Vascular injury**, now has a dedicated Study Room lesson with 10 teaching sections, 10 original Knowledge Check questions and an oral challenge.
+- Source mapping: Janis Essentials Chapter 100 (pp. 1390–1393); Q&A Companion Chapter 100 (pp. 874–879); UEMS 2024 Lower Limb (pp. 110–114), Hand Surgery and Microsurgery (pp. 84–95, 121–123), and critical conditions (pp. 151–152).
+- A duplication audit found that the existing Hand & Upper Extremity `upperExtremityVascularLesson.ts` included acute traumatic arterial injury. The dedicated Trauma lesson now owns acute traumatic arterial injury content. The broader Hand lesson had its traumatic injury, repair and paediatric pulseless-hand teaching sections and three corresponding questions removed; non-traumatic vascular disorders remain there.
+- Replantation remains separate and continues to cover complete amputation, replantation/revascularisation of an attached amputated part and microsurgical replantation pathways.
+- Internal review: `docs/content-reviews/VASCULAR_INJURY_REVIEW.md`.
+- Source status is `inspected`; independent clinical/editorial approval is pending.
+- CI initially caught two missing commas caused by the automated extraction of trauma sections from the broader vascular lesson. These were corrected in commit `aef2484855a1099b011eba140a5db114d52fdef0`; the final CI run must be checked before release.
+- Next topic in the exact Trauma sequence: **Facial soft-tissue trauma**. Audit the existing lesson and pilot status before editing or creating content.

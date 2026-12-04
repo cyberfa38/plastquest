@@ -3166,3 +3166,18 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Added docs/content-reviews/FOUNDATIONS_CHECKPOINT_AUDIT.md and docs/content-reviews/MICROSURGERY_REVIEW.md.
 - Latest code CI run `47429111964` completed successfully: `npm install`, `npm run build` and `npm run worker:check` all passed. Documentation-only follow-up commits record this result.
 - **Next:** continue the existing Foundations sequence with Biomaterials after Microsurgery implementation QA. Do not create a duplicate lesson or change the topic order.
+
+
+## 2026-12-05 — Biomaterials implementation quality pass
+
+- Reviewed the existing Foundations → Biomaterials lesson in place against Janis Essentials Chapter 9 (pp. 104–117), Q&A Companion Chapter 9 (pp. 79–87), and the UEMS 2024 theoretical-knowledge statement (p. 12).
+- Preserved the seven teaching sections and seven section-level Knowledge Check checkpoints. The learner-controlled Reveal Answer interaction remains separate from the final scored Knowledge Check.
+- Expanded the final Knowledge Check from 12 to 18 original MCQs; all 18 now have five options and valid answer indices. Added coverage for ADM cross-linking, ADM and capsular contracture, human ADM decellularisation, staged flexor tendon pseudosheath formation, composite mesh use and silicone fibrous encapsulation.
+- Added the staged flexor tendon reconstruction application of the foreign body response to the teaching content.
+- Refined mesh discussion to avoid implying biologic matrices eliminate infection risk or are universally preferred in contaminated fields.
+- Removed dated, learner-facing source narration from silicone implant imaging guidance; learners are directed to current local regulatory/manufacturer surveillance guidance.
+- UEMS 2024 p. 12 includes prosthetics and biomaterials in general theoretical knowledge. No dedicated Biomaterials syllabus competency/code was identified; no code was invented and the specific competency array remains empty.
+- Existing Study Room route, pilot registration, Foundations order and Knowledge Search topic were preserved; no duplicate topic or route was created.
+- Updated lesson version to `0.1.1`, added `docs/content-reviews/BIOMATERIALS_REVIEW.md`, and kept lesson status `inspected` / crosswalk status `source-mapped`. Independent clinical approval and learning-ready/XP/mastery eligibility remain pending.
+- **Next existing review item:** Negative Pressure Wound Therapy. Continue the current Foundations order; do not create a duplicate lesson or change the Study Room sequence.
+- CI verification for the implementation commits is pending.

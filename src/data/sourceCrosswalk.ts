@@ -58,7 +58,7 @@ const topicSeed: { domain: string; part: string; topics: string[] }[] = [
  {domain:'Breast',part:'Part IV — Breast',topics:['Breast anatomy and embryology','Congenital breast deformities','Augmentation','Mastopexy','Augmentation-mastopexy','Breast reduction','Gynecomastia','Breast cancer','Autologous reconstruction','Implant reconstruction','Secondary reconstruction','Nipple-areola reconstruction','Breast assessment','Oncoplastic techniques']},
  {domain:'Trunk & Lower Extremity',part:'Part V — Trunk & Lower Extremity',topics:['Chest wall reconstruction','Abdominal wall reconstruction','Posterior trunk reconstruction','Perineal reconstruction','Genitourinary reconstruction','Pressure sores','Lower extremity reconstruction','Foot ulcers','Lymphedema']},
  {domain:'Hand Surgery',part:'Part VI — Hand, Wrist & Upper Extremity',topics:['Hand anatomy and biomechanics','Basic hand examination','Congenital hand anomalies','Carpal fractures','Carpal instability and dislocations','Distal radius fractures','Metacarpal and phalangeal fractures','Fingertip and nail-bed injuries','Flexor tendon injuries','Extensor tendon injuries','Peripheral nerve injuries','Peripheral nerve reconstruction','Brachial plexus','Hand and finger amputations','Replantation','Hand transplantation','Targeted muscle reinnervation','Hand rehabilitation','Thumb reconstruction','Soft-tissue coverage of the hand and upper extremity','Dupuytren disease','Compression neuropathies','Tendon transfers','Hand infections','Benign and malignant masses of the hand','Rheumatoid arthritis of the hand','Osteoarthritis of the hand','Upper-extremity vascular disorders']},
- {domain:'Aesthetic',part:'Part VII — Aesthetic Surgery',topics:['Aesthetic facial anatomy','Facial analysis','Skin care','Neurotoxins','Soft-tissue fillers','Rhinoplasty','Secondary Rhinoplasty','Rhinoplasty principles','Brow Lift','Blepharoplasty','Blepharoptosis','Face Lift','Neck Lift','Perioral rejuvenation','Fat grafting','Otoplasty','Liposuction','Brachioplasty','Abdominoplasty','Medial thigh lift','Body contouring','Body contouring after massive weight loss','Buttock augmentation','Aesthetic complications']},
+ {domain:'Aesthetic',part:'Part VII — Aesthetic Surgery',topics:['Aesthetic facial anatomy','Facial analysis','Skin care','Neurotoxins','Soft-tissue fillers','Rhinoplasty','Secondary Rhinoplasty','Rhinoplasty principles','Brow Lift','Blepharoplasty','Blepharoptosis','Face Lift','Neck Lift','Perioral rejuvenation','Fat grafting','Otoplasty','Liposuction','Brachioplasty','Abdominoplasty','Medial thigh lift','Body contouring after massive weight loss','Buttock augmentation','Male aesthetic plastic surgery','Female aesthetic genital surgery','Gender affirmation surgery','Noninvasive body contouring','Aesthetic complications']},
  {domain:'Trauma',part:'Cross-cutting — Trauma & Emergency',topics:['Initial assessment and resuscitation','ABCDE primary survey','Soft-tissue trauma','Soft-tissue injuries','Open fractures and orthoplastic care','Mangled extremity and salvage decisions','Vascular injury','Facial soft-tissue trauma','Hand trauma','Compartment syndrome','Crush and degloving','Tendon and nerve injuries','Tetanus and rabies considerations','Burn assessment and TBSA','Fluid resuscitation','Inhalation injury','Escharotomy','Burn wound excision and grafting']},
 ];
 const emptyChecklist = {
@@ -3662,5 +3662,32 @@ if (abdominoplastyNode) {
     'ADVANCED technical skill: modified abdominoplasty in the presence of unfavourable abdominal scarring',
     'BASIC: wound management, necrotic wound management, wound closure and closed-suction drainage',
     'ADVANCED clinical skills: individualised surgical planning, psychological suitability, risk-benefit analysis, counselling, consent and discussion of secondary effects or alternatives'
+  ];
+}
+
+
+// Buttock augmentation — Chapter 123; source content directly inspected.
+const buttockAugmentationNode = curriculumRegistry.find(n => n.domain === 'Aesthetic' && n.topic === 'Buttock augmentation');
+if (buttockAugmentationNode) {
+  buttockAugmentationNode.sourceStatus = 'source-mapped';
+  buttockAugmentationNode.objectives = [
+    'Describe layered gluteal anatomy, gluteal vessels, nerves and the relationship of piriformis to the greater sciatic foramen',
+    'Assess buttock shape, projection, lateral deficiency, ptosis, skin quality and donor-fat availability',
+    'Select implant, fat-grafting, hybrid, excisional lift or local autoaugmentation strategies according to the deformity',
+    'Explain implant types, access incisions, pocket planes, limitations and complications',
+    'Apply subcutaneous-only fat-grafting safety principles and recognise pulmonary fat embolism risk',
+    'Assess post-massive-weight-loss deformity and plan an integrated trunk, buttock and thigh approach',
+    'Counsel about non-surgical filler limitations and the hazards of permanent injectable fillers'
+  ];
+  buttockAugmentationNode.prerequisites = ['Liposuction', 'Body contouring after massive weight loss', 'Gluteal anatomy', 'Aesthetic patient assessment', 'Fat grafting'];
+  buttockAugmentationNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 123: Buttock Augmentation', pages: '1735–1745', verified: true, note: 'Directly inspected gluteal anatomy, aesthetic analysis, implant types and planes, gluteal fat grafting, pulmonary fat embolism and migration theory, injection safety, ptosis, local autoaugmentation and non-surgical options.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 123: Buttock Augmentation', pages: '1101–1108', verified: true, note: 'Directly inspected the clinical question themes on anatomy, implants, fat grafting, migration theory, safe injection, consent, massive-weight-loss reconstruction and non-surgical augmentation. PLASTQUEST questions are newly authored.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Body Contouring, Liposuction and Fat Grafting', pages: '25–27', verified: true, note: 'The curriculum lists buttock lift among ADVANCED body-contouring technical procedures; it does not assign a separate technical level to buttock augmentation. Advanced clinical competencies include individualised planning, psychological suitability, risk-benefit analysis, counselling and consent.' }
+  ];
+  buttockAugmentationNode.uemsCompetencies = [
+    'ADVANCED technical procedure explicitly listed: buttock lift; do not mislabel buttock augmentation itself as a separately listed technical skill',
+    'ADVANCED clinical skills: individualised surgical planning, psychological suitability, risk-benefit analysis, counselling and consent',
+    'BASIC: relevant anatomy, history, examination, wound management and complication recognition'
   ];
 }

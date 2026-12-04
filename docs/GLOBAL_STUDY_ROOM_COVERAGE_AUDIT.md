@@ -42,17 +42,15 @@
 
 ## Internal crosswalk-only entries
 
-The five entries not shown as standalone navigation topics are:
+The three entries not shown as standalone navigation topics are:
 - **Facial soft-tissue trauma** under Head & Neck: intentional cross-domain source mapping to the same Trauma & Emergency lesson.
 - **DFSP** and **Margins and reconstruction** under Skin & Soft Tissue: DFSP remains internal pending a directly inspected subtype-specific source; margins/reconstruction are integrated into relevant tumour lessons. Soft-tissue Sarcoma is now a visible independent lesson.
 
 ## Remaining content gaps and next work
 
-1. **Fat grafting:** Janis Essentials Chapter 107 (pp. 1486–1499), Q&A Companion Chapter 107 (pp. 939–946), UEMS 2024 Aesthetic Surgery (pp. 25–26). Build the dedicated interactive lesson next in the Aesthetic sequence.
-2. **Hair transplantation:** Janis Essentials Chapter 108 (pp. 1500–1512), Q&A Companion Chapter 108 (pp. 947–954). Build the dedicated interactive lesson after Fat Grafting; no separate UEMS competency was identified in the reviewed source set.
-3. **DFSP and soft-tissue sarcoma:** source-crosswalk nodes exist but there is no dedicated visible lesson route. The user previously requested DFSP as a distinct topic; plan source inspection and a non-duplicative tumour pathway.
-4. **Benign and premalignant skin lesions:** a dedicated 10-section lesson with 12 original Knowledge Checks is now implemented; learner-facing route and CI validation are being closed.
-5. **Margins and reconstruction:** keep integrated into the relevant tumour lessons unless the source audit demonstrates a distinct non-duplicative lesson is needed.
+1. **DFSP subtype detail:** Soft-tissue Sarcoma is now a visible independent lesson, but the reviewed Essentials Chapter 96, Q&A Chapter 96 and UEMS Sarcoma pages do not provide enough DFSP-specific material for a dedicated clinical pathway. Keep DFSP internal and unmapped until an approved Study Room source is directly inspected; do not import Case Arena material.
+2. **Margins and reconstruction:** keep integrated into the relevant tumour lessons; do not create a separate duplicate module without a source-backed gap.
+3. **Global Knowledge Search reconciliation:** confirm the canonical topic cards and full-text registry cover all 145 visible topics without stale labels or duplicate aliases.
 
 ## Medical Search and learner-facing editorial rules
 

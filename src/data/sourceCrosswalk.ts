@@ -4092,54 +4092,6 @@ if (tetanusRabiesNode) {
 }
 
 
-// Vascularized composite allografts and transplant immunology — Foundations pilot source mapping.
-const vcaNode = curriculumRegistry.find(n => n.domain === 'Foundations' && n.topic === 'Vascularized composite allografts and transplant immunology');
-if (vcaNode) {
-  vcaNode.sourceStatus = 'source-mapped';
-  vcaNode.objectives = [
-    'Differentiate autograft, allograft, isograft, xenograft and composite tissue allotransplantation',
-    'Explain HLA/MHC antigen presentation and innate/adaptive immune pathways',
-    'Compare direct and indirect allorecognition',
-    'Recognise hyperacute, accelerated, acute and chronic rejection',
-    'Apply Banff skin rejection grading in vascularized composite allografts',
-    'Describe immunosuppression principles, monitoring and complications'
-  ];
-  vcaNode.prerequisites = ['Wound healing', 'Basics of flaps', 'Microsurgery', 'Reconstructive ladder'];
-  vcaNode.sources = [
-    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 7: Vascularized Composite Allografts and Transplant Immunology', pages: 'pp. 82–87', verified: true, note: 'VCA tissue types, antigen presentation, allorecognition, rejection patterns, Banff grading and immunosuppression.' },
-    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 7: Vascularized Composite Allografts and Transplant Immunology', pages: 'pp. 63–67', verified: true, note: 'Source-aligned VCA and transplant immunology questions.' }
-  ];
-  vcaNode.uemsCompetencies = ['No standalone VCA immunology competency is specified in the cited UEMS PRAS curriculum; the topic supports the transplant and microsurgical knowledge required for hand and face transplantation.'];
-  vcaNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, principlesAndOptions: true, complications: true, outcomesAndFollowUp: true, recall: true };
-}
-
-// Velopharyngeal dysfunction — Head & Neck source mapping.
-const vpdNode = curriculumRegistry.find(n => n.domain === 'Head & Neck' && n.topic === 'Velopharyngeal dysfunction');
-if (vpdNode) {
-  vpdNode.sourceStatus = 'source-mapped';
-  vpdNode.objectives = [
-    'Differentiate velopharyngeal dysfunction, insufficiency, incompetence and mislearning',
-    'Assess speech, palate anatomy, velopharyngeal closure and airway',
-    'Select nasendoscopy, videofluoroscopy and speech assessment',
-    'Interpret closure patterns and plan patient-specific treatment',
-    'Compare speech therapy, palatal procedures, pharyngeal flap and sphincter pharyngoplasty',
-    'Recognise airway risk and postoperative complications'
-  ];
-  vpdNode.prerequisites = ['Cleft palate', 'Palatal anatomy', 'Cleft multidisciplinary team'];
-  vpdNode.sources = [
-    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 31: Velopharyngeal Dysfunction', pages: 'pp. 389–399', verified: true, note: 'VPD terminology, assessment, imaging, closure patterns, treatment selection and complications.' },
-    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 31: Velopharyngeal Dysfunction', pages: 'pp. 281–288', verified: true, note: 'Clinical assessment and management questions for VPD.' },
-    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Secondary Speech Surgery', pages: 'pp. 56–57', verified: true, note: 'Assessment and surgical management of secondary speech disorders after cleft palate treatment.' }
-  ];
-  vpdNode.uemsCompetencies = [
-    'Assess velopharyngeal function and speech after cleft palate repair',
-    'Interpret nasendoscopy and videofluoroscopy findings',
-    'Select secondary speech surgery according to closure pattern and airway risk',
-    'Coordinate speech therapy and multidisciplinary cleft care'
-  ];
-  vpdNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true, oralPresentation: true };
-}
-
 // Otoplasty — Aesthetic alias to the existing Prominent Ear lesson; no duplicate lesson is created.
 const otoplastyNode = curriculumRegistry.find(n => n.domain === 'Aesthetic' && n.topic === 'Otoplasty');
 if (otoplastyNode) {

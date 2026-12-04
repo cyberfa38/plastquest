@@ -1,3 +1,4 @@
+// CI refresh: validate Gender Affirmation Surgery lesson schema and Study Room routing.
 // CI refresh: validate Perineal Reconstruction routing after schema correction.
 // CI refresh: validate Posterior Trunk Reconstruction routing after schema correction.
 // CI refresh: validate Abdominal Wall Reconstruction current-HEAD routing.

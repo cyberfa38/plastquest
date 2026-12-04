@@ -1563,6 +1563,38 @@ for (const facialSoftTissueNode of facialSoftTissueNodes) {
 }
 
 
+// Open fractures and orthoplastic care — integrated skeletal and soft-tissue pathway.
+const openFracturesNode = curriculumRegistry.find(n => n.domain === 'Trauma' && n.topic === 'Open fractures and orthoplastic care');
+if (openFracturesNode) {
+  openFracturesNode.sourceStatus = 'source-mapped';
+  openFracturesNode.objectives = [
+    'Recognise priorities in initial management of open lower-limb fractures',
+    'Classify open fractures using Gustilo-Anderson and understand limitations of early grading',
+    'Explain early antibiotics, investigations and multidisciplinary assessment',
+    'Describe systematic operative debridement and preservation of viable tissue',
+    'Compare temporary and definitive skeletal stabilisation strategies',
+    'Plan durable soft-tissue coverage with direct closure, grafts, local or free flaps',
+    'Apply early orthoplastic planning and the fix-and-flap principle',
+    'Recognise complications and plan rehabilitation and follow-up'
+  ];
+  openFracturesNode.prerequisites = ['Initial assessment and resuscitation', 'Soft-tissue trauma', 'Basic lower-limb anatomy', 'Wound healing'];
+  openFracturesNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis and Casey T. Kraft, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 67: Lower Extremity Reconstruction', pages: 'pp. 902–916', verified: true, note: 'Open tibial fracture classification, prognostic factors, acute treatment sequence, debridement, reconstruction timing, amputation considerations and temporary wound management.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 67: Lower Extremity Reconstruction', pages: 'pp. 592–597', verified: true, note: 'Gustilo classification, acute orthoplastic treatment, timing of soft-tissue reconstruction and tibial blood supply.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', section: 'Lower Limb — Assessment and Primary Management; Debridement and Stabilisation; Soft Tissue Reconstruction', pages: 'pp. 110–114', verified: true, note: 'Open-fracture assessment, antibiotics, debridement, fixation, MDT planning, flap selection and reconstruction of open tibial fractures.' }
+  ];
+  openFracturesNode.uemsCompetencies = [
+    'Understand ATLS resuscitation principles and the mechanisms and applied anatomy of limb injury',
+    'Classify open fractures and understand factors affecting fracture healing',
+    'Understand antibiotic timing, initial debridement, investigations and the role of the MDT',
+    'Assess vascular status and compartment syndrome',
+    'Understand bone and soft-tissue debridement and temporary dressings',
+    'Plan fixation and soft-tissue reconstruction with orthopaedic colleagues',
+    'Select appropriate soft-tissue coverage and recognise injuries that may require primary amputation'
+  ];
+  openFracturesNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true, oralPresentation: true };
+}
+
 // Acute extremity soft-tissue trauma — distinct from facial wounds and open-fracture pathways.
 const softTissueTraumaNode = curriculumRegistry.find(n => n.domain === 'Trauma' && n.topic === 'Soft-tissue trauma');
 if (softTissueTraumaNode) {

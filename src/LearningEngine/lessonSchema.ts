@@ -1619,6 +1619,7 @@ export const skinAnatomyLessonScaffold: PlasticSurgeryLesson = {
         'Hypodermis: adipose and connective tissue providing insulation, energy storage and mobility over deeper structures.',
         'Skin thickness varies by anatomical site; this matters when planning incision, graft and flap procedures.'
       ],
+      checkpoint: { question: "What are the two principal layers of the skin, and is the hypodermis part of the skin proper?", expectedAnswer: "The two principal layers are the epidermis and dermis. The hypodermis lies deep to the dermis and is closely related to the skin, but it is not part of the skin proper.", explanation: "Distinguishing the skin proper from the subcutaneous tissue is important when describing tissue depth and planning dissection." },
     },
     {
       id: 'embryology',
@@ -1635,6 +1636,7 @@ export const skinAnatomyLessonScaffold: PlasticSurgeryLesson = {
           ['Langerhans cell', 'Bone-marrow-derived precursor; mesenchymal lineage']
         ]
       },
+      checkpoint: { question: "What are the embryological origins of the epidermis, dermis and melanocytes?", expectedAnswer: "The epidermis develops from ectoderm, most of the dermis develops from mesoderm, and melanocytes migrate from the neural crest.", explanation: "Langerhans cells are also important immigrant cells; they arise from bone-marrow-derived precursor cells." },
     },
     {
       id: 'epidermal-layers',
@@ -1658,6 +1660,7 @@ export const skinAnatomyLessonScaffold: PlasticSurgeryLesson = {
         'The stratum corneum contributes substantially to the thickness of glabrous skin.',
         'The epidermis has no intrinsic blood vessels; nutrients diffuse from the underlying dermal vascular network.'
       ],
+      checkpoint: { question: "Which epidermal strata contain nonviable, cornified keratinocytes?", expectedAnswer: "The stratum lucidum and stratum corneum contain nonviable, cornified keratinocytes. The stratum lucidum is present in thick glabrous skin, particularly the palms and soles.", explanation: "The five strata are arranged from deep to superficial as basale, spinosum, granulosum, lucidum and corneum." },
     },
     {
       id: 'epidermal-cells',
@@ -1677,6 +1680,7 @@ export const skinAnatomyLessonScaffold: PlasticSurgeryLesson = {
           ['Macrophage', 'Dermis', 'Phagocytosis and scavenging']
         ]
       },
+      checkpoint: { question: "Which cell is associated with constant touch and static pressure sensation?", expectedAnswer: "The Merkel cell, together with its associated tactile complex, is associated with constant touch and static pressure sensation.", explanation: "Merkel cell complexes are classically linked to static two-point discrimination, whereas Meissner corpuscles are linked to light touch and dynamic two-point discrimination." },
     },
     {
       id: 'dermal-architecture',
@@ -1698,6 +1702,7 @@ export const skinAnatomyLessonScaffold: PlasticSurgeryLesson = {
         'Eyelid skin is among the thinnest; scalp and back skin are among the thickest.',
         'The dermal–epidermal junction provides the interface between epithelial and connective-tissue compartments.'
       ],
+      checkpoint: { question: "How do the papillary and reticular dermis differ in collagen composition and elastic fibres?", expectedAnswer: "The papillary dermis is relatively rich in type III collagen and lacks mature elastic fibres. The reticular dermis contains thick bundles predominantly composed of type I collagen and has mature elastic fibres.", explanation: "The reticular dermis forms most of the dermal thickness and provides much of the skin's structural strength." },
     },
     {
       id: 'dermal-matrix',
@@ -1722,6 +1727,7 @@ export const skinAnatomyLessonScaffold: PlasticSurgeryLesson = {
         'Elastin fibres decrease with ageing and contribute to reduced recoil.',
         'Vitamin C and iron are required for normal collagen hydroxylation; deficiencies can impair collagen formation.'
       ],
+      checkpoint: { question: "What are the principal functions of dermal elastin and fibrillin?", expectedAnswer: "Elastin allows the skin to stretch and recoil. Fibrillin provides a supporting framework for elastic-fibre assembly.", explanation: "Elastic fibres contribute to skin recoil; their degeneration is central to the reduced elasticity seen in cutis laxa." },
     },
     {
       id: 'appendages-hypodermis',
@@ -1740,6 +1746,7 @@ export const skinAnatomyLessonScaffold: PlasticSurgeryLesson = {
           ['Hypodermal adipocyte', 'Energy storage, insulation and contour']
         ]
       },
+      checkpoint: { question: "What are the main functions of the hypodermis in relation to deeper structures?", expectedAnswer: "The hypodermis provides insulation and energy storage and forms a mobile gliding layer between the skin and deeper structures.", explanation: "Its adipose tissue and fibrous septa also influence contour and the mobility of the skin over underlying tissues." },
     },
     {
       id: 'sensory-receptors',
@@ -1763,6 +1770,7 @@ export const skinAnatomyLessonScaffold: PlasticSurgeryLesson = {
         'Static two-point discrimination: sustained stimulus; classically linked to Merkel cell complexes.',
         'Use the receptor terminology in context; sensory testing also depends on nerve integrity and anatomical site.'
       ],
+      checkpoint: { question: "Which receptor complex is classically associated with static two-point discrimination?", expectedAnswer: "The Merkel cell–neurite complex is classically associated with static two-point discrimination.", explanation: "Meissner corpuscles are associated with light touch and dynamic two-point discrimination; Pacinian corpuscles detect vibration and deep pressure." },
     },
     {
       id: 'cutaneous-circulation',
@@ -1777,6 +1785,7 @@ export const skinAnatomyLessonScaffold: PlasticSurgeryLesson = {
         'Skin perfusion is clinically relevant to incision placement, flap elevation, undermining, graft-bed assessment and wound healing.',
         'UEMS also expects knowledge of regional vascular, neuronal and lymphatic supply/drainage of the head and neck, trunk and limbs; those regional maps are covered in the relevant anatomical and reconstructive topics rather than inferred from this basic skin chapter.'
       ],
+      checkpoint: { question: "Why is the epidermis dependent on the dermal circulation despite having no intrinsic blood vessels?", expectedAnswer: "The epidermis is avascular, so oxygen and nutrients diffuse from the underlying dermal vascular network. Papillary capillary loops bring blood close to the epidermal–dermal junction.", explanation: "The interconnected dermal and subdermal plexuses support skin viability and are clinically important during incision, undermining, grafting and flap elevation." },
     },
     {
       id: 'ageing-inherited-disorders',
@@ -1801,6 +1810,7 @@ export const skinAnatomyLessonScaffold: PlasticSurgeryLesson = {
         'Do not assume all inherited skin-laxity disorders have the same wound-healing behaviour.',
         'Elective aesthetic surgery requires individual assessment of tissue quality, vascular status, comorbidities and expected benefit.'
       ],
+      checkpoint: { question: "How does photoageing differ from intrinsic skin ageing?", expectedAnswer: "Intrinsic ageing is associated with epidermal and dermal atrophy, flattening of the dermal–epidermal junction and reduced cellular activity. Photoageing is driven mainly by chronic ultraviolet exposure and is associated with wrinkles, laxity, mottled pigmentation, dermal elastosis and collagen fragmentation.", explanation: "Both processes may coexist. Assess cumulative sun exposure and tissue quality when planning aesthetic or reconstructive surgery." },
     }
   ],
   knowledgeCheck: [

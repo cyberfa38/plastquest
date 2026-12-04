@@ -2214,3 +2214,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Source-inspected status is internal only. Independent specialist clinical approval remains outstanding; do not imply clinical approval or XP/mastery eligibility.
 - Validate the latest integration commit with `npm install`, `npm run build` and `npm run worker:check` before marking it build-verified.
 - **Next Aesthetic Surgery topic:** Brow and forehead. Audit the existing lesson, route, search and source mapping before creating or changing anything.
+
+
+## 2026-12-04 — Brow Lift Study Room lesson
+- Audited the canonical Aesthetic Surgery chapter sequence and corrected a previous roadmap ordering error: Brow Lift (Chapter 109) precedes Blepharoplasty (Chapter 110) and Blepharoptosis (Chapter 111). The generic curriculum label "Brow and forehead" was replaced rather than retained as a duplicate.
+- Added `src/LearningEngine/browLiftLesson.ts` with 18 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- Covered forehead and brow muscle anatomy, motor and sensory nerve anatomy, lateral brow ageing, aesthetic analysis, differential diagnosis, patient selection, nonsurgical management, surgical approach selection, coronal/pretrichial/endoscopic/temporal/transblepharoplasty/direct techniques, dissection planes, muscle treatment, fixation mechanics, complications and postoperative assessment.
+- Directly inspected the fixed primary source chapter and its aligned Q&A Companion chapter. Mapped UEMS only to the broader forehead and facial aesthetic surgery scope; no separate named brow-lift competency is claimed.
+- Integrated the lesson into Study Room routing and Medical Search. Reordered the visible Aesthetic Surgery curriculum and internal source crosswalk to Brow Lift → Blepharoplasty → Blepharoptosis. No duplicate curriculum row or Case Arena case was created.
+- Learner-facing content contains no source names, author names, chapter/page references, curriculum labels or source-recall prompts. Provenance remains internal in Source Crosswalk.
+- Lesson status is source-inspected; independent specialist clinical approval remains outstanding. Do not imply clinical approval or XP/mastery eligibility.
+- Validate current HEAD with `npm install`, `npm run build` and `npm run worker:check` before marking this integration build-verified.
+- **Next Aesthetic Surgery topic:** Face Lift (the next chapter in the primary source sequence). Audit for an existing lesson, route, search entry and source mapping before creating or modifying anything.

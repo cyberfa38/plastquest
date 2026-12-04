@@ -3904,3 +3904,33 @@ if (noninvasiveBodyContouringNode) {
     'INTERMEDIATE technical skills: radiofrequency, plasma and polarisation technologies for selected patients. ADVANCED: select lasers for indications including laser lipolysis.'
   ];
 }
+
+
+// Acute traumatic vascular injury — separated from chronic upper-extremity vascular disorders.
+const vascularInjuryNode = curriculumRegistry.find(n => n.domain === 'Trauma' && n.topic === 'Vascular injury');
+if (vascularInjuryNode) {
+  vascularInjuryNode.sourceStatus = 'source-mapped';
+  vascularInjuryNode.objectives = [
+    'Recognise hard and soft signs of traumatic arterial injury',
+    'Perform and document a structured distal vascular and neurological examination',
+    'Select immediate exploration or appropriate vascular imaging',
+    'Apply safe haemorrhage control and damage-control principles',
+    'Describe primary repair and interposition grafting principles',
+    'Coordinate revascularisation with fracture stabilisation and soft-tissue reconstruction',
+    'Recognise reperfusion injury, compartment syndrome and early repair failure'
+  ];
+  vascularInjuryNode.prerequisites = ['Initial assessment and resuscitation', 'Open fractures and orthoplastic care', 'Mangled extremity and salvage decisions', 'Compartment syndrome'];
+  vascularInjuryNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 100: Vascular Disorders of the Upper Extremity', pages: 'pp. 1390–1393', verified: true, note: 'Upper-limb traumatic arterial injury, clinical signs, imaging, arterial repair and associated injuries.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 100: Vascular Disorders of the Upper Extremity', pages: 'pp. 874–879', verified: true, note: 'Clinical assessment, imaging, acute ischaemia and paediatric supracondylar fracture vascular compromise.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', section: 'Lower Limb — Assessment and primary management; Vascular injuries and amputation; Hand Surgery and Microsurgery', pages: 'pp. 84–95, 110–114, 121–123, 151–152', verified: true, note: 'Vascular assessment in limb trauma, vascular injury competencies, emergency revascularisation and microsurgical vessel repair.' }
+  ];
+  vascularInjuryNode.uemsCompetencies = [
+    'Assess vascular status during acute lower-limb injury',
+    'Recognise and manage complex upper-limb trauma requiring revascularisation',
+    'Understand microsurgical repair of vessels',
+    'Integrate vascular repair with orthoplastic management and rehabilitation',
+    'Recognise revascularisation complications and threatened limb perfusion'
+  ];
+  vascularInjuryNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true, oralPresentation: true };
+}

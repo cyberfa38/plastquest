@@ -60,3 +60,35 @@ DFSP remains an internal crosswalk-only node and is not exposed as a separate St
 - Imaging and biopsy are presented as a planned pathway, with the biopsy tract positioned for en-bloc removal.
 - Reconstruction is subordinated to oncological clearance and coordinated with the MDT.
 - Source status remains `inspected`, not `reviewed` or `approved`; no XP/mastery eligibility should be inferred from this AI-assisted content pass.
+
+
+## Section Knowledge Check restoration — 2026-12-05
+
+The existing ten teaching sections were preserved. Added one independent section-level Knowledge Check to each section. The shared LessonRenderer keeps expected answers and explanations hidden until the learner selects **Reveal answer**. These checkpoints remain separate from the scored final Knowledge Check.
+
+| Section | Checkpoint focus |
+|---|---|
+| 1. Suspicious mass | Safe referral and planned diagnostic pathway; avoid unplanned excision |
+| 2. History and examination | Baseline extremity neurovascular and functional assessment |
+| 3. Imaging | MRI detail required for operative planning |
+| 4. Biopsy | Why biopsy must be coordinated with the definitive resection team |
+| 5. Classification and staging | Difference between histological grade and disease stage |
+| 6. Sarcoma patterns | Synovial sarcoma periarticular presentation and radiographic calcification |
+| 7. Resection | Factors guiding limb-sparing surgery versus amputation |
+| 8. Adjuvant treatment | Why radiotherapy timing must be coordinated before reconstruction |
+| 9. Reconstruction | Defect-based choice of coverage and dead-space management |
+| 10. Follow-up | Local recurrence, metastatic surveillance, complications and rehabilitation |
+
+Removed the separate `oralChallenge` field to preserve the agreed format: teaching sections with independent Reveal Answer checkpoints, followed by the scored final Knowledge Check.
+
+## Validation — 2026-12-05
+
+- Preserved all ten existing section IDs, titles and section order.
+- Added ten independent section checkpoints.
+- Preserved all 12 final MCQ IDs and their five-option structure.
+- Retained the existing source mapping to Essentials Chapter 96, Q&A Companion Chapter 96 and UEMS 2024 Sarcoma pages 142–144.
+- Confirmed no learner-facing source narration was added.
+- Updated lesson version to 1.0.1 and `lastReviewed` to 2026-12-05.
+- DFSP remains an internal crosswalk-only node; no separate Study Room lesson or route was created.
+- Lesson remains source-inspected; independent specialist clinical approval and learning-ready/XP/mastery eligibility remain pending.
+- Global Study Room UI audit remains deferred until the topic sequence is complete.

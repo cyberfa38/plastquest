@@ -1606,9 +1606,6 @@ export const skinAnatomyLessonScaffold: PlasticSurgeryLesson = {
     { sourceId: 'essentials-qa-2023-ch16', title: 'Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 16: The Basics of Skin', pageRange: '151–157', mappingVerified: true, contentInspected: true },
     { sourceId: 'uems-2024-skin-soft-tissue', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Skin and Soft Tissue Surgery — Basic Sciences and Skin Assessment', pageRange: '127', mappingVerified: true, contentInspected: true }
   ],
-    { sourceId: 'essentials-qa-2023-ch16', title: 'Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 16: The Basics of Skin', pageRange: '151–157', mappingVerified: true, contentInspected: true },
-    { sourceId: 'uems-2024-skin-soft-tissue', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Skin and Soft Tissue Surgery — Basic Sciences and Skin Assessment', pageRange: '127', mappingVerified: true, contentInspected: true }
-  ],
   sections: [
     {
       id: 'skin-organisation',

@@ -3235,4 +3235,4 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Preserved existing Study Room topic, pilot registration, renderer integration and Foundations order; no duplicate topic or route was created.
 - Updated lesson version to 0.1.1, expanded the source crosswalk and added docs/content-reviews/PAIN_MANAGEMENT_REVIEW.md. Lesson status remains inspected / crosswalk status source-mapped. No dedicated Pain Management UEMS competency code was verified; none was invented. Independent clinical approval and learning-ready/XP/mastery eligibility remain pending.
 - **Next existing Foundations topic:** Photography. Continue the current order; do not create a duplicate lesson or change Study Room navigation.
-- CI verification for this implementation pass is pending.
+- Latest Pain Management lesson code runs 47436293133 / 47436334327, source-crosswalk run 47436363511, review-record run 47436447906 and roadmap run 47436472667 completed successfully; npm install, npm run build and npm run worker:check passed.

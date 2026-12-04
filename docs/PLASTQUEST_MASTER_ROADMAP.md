@@ -2790,3 +2790,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Internal audit: docs/content-reviews/AESTHETIC_COMPLICATIONS_CURRICULUM_AUDIT.md.
 - **Part VII — Aesthetic Surgery:** complete through Chapter 127, the final chapter in Janis, 3rd edition. There is no Chapter 128.
 - **Next action:** global Study Room coverage audit against all seven Janis parts and the existing lesson registry. Identify actual missing textbook chapters/topics before selecting the next work item. Do not create a new chapter or promote a cross-cutting label into the chapter sequence.
+
+
+## 2026-12-04 — Trauma & Emergency pathway audit (pre-global coverage audit)
+
+- Per user instruction, paused the global Study Room coverage audit and audited the 12 visible Trauma & Emergency topics first.
+- Confirmed the App world contains 12 topics, while `src/data/sourceCrosswalk.ts` currently seeds 18 Trauma topics. The extra entries are `ABCDE primary survey`, `Soft-tissue injuries`, `Tendon and nerve injuries`, and four burn-specific entries. These should not be separate top-level items in the 12-topic pathway; burn topics remain in the dedicated Burns pathway.
+- UEMS 2024 Lower Limb syllabus pp. 110–112 directly supports ATLS resuscitation, open-fracture assessment/classification, antibiotics/debridement, orthoplastic MDT care, crush/degloving, vascular and compartment assessment, fracture stabilisation, reconstruction, and salvage/amputation decisions.
+- Existing coverage: Compartment Syndrome has a dedicated reviewed lesson and direct Study Room integration. Facial Soft-Tissue Trauma has a pilot and lesson scaffold but remains only source-inspected and pending independent specialist approval. Nasal Trauma has a lesson file/import but no matching dedicated renderer branch; availability can therefore be falsely advertised. Upper-extremity vascular disorders is a separate Hand & Upper Extremity lesson and is not equivalent to an acute vascular-trauma lesson.
+- No dedicated lesson was found for Initial assessment and resuscitation, general extremity soft-tissue trauma, Open fractures/orthoplastic care, Mangled extremity/salvage, acute vascular injury, combined Nasal and ear trauma, Eyelid and ocular emergencies, integrated Hand trauma, Crush and degloving, or Tetanus/rabies considerations.
+- Janis Chapter 34 (pp. 430–443) supports facial soft-tissue wounds, ATLS prioritisation, tetanus status and bite wounds; Chapter 91 (pp. 1260–1271) supports compartment syndrome; Chapter 100 (pp. 1389–1414) supports upper-limb vascular assessment and trauma. Q&A Companion mappings inspected for Chapters 34, 91 and 100. Rabies-specific protocol support remains unverified and must not be invented.
+- Internal audit: `docs/content-reviews/TRAUMA_EMERGENCY_CURRICULUM_AUDIT.md`.
+- **No lesson files, App routes, topic records or release states were changed in this audit commit.** This preserves the current implementation while the scope and aliases are resolved.
+- **Next action:** normalize Trauma registry to the 12 visible topics with cross-domain aliases (without duplicate lessons), fix Nasal Trauma's false-positive availability/renderer route, then audit/review Facial Soft-Tissue Trauma and build the missing lessons in the documented order. Keep Compartment Syndrome and quality-audit it rather than recreating it.
+- **Global Study Room coverage audit remains paused** until Trauma & Emergency is complete.

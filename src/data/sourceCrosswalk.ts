@@ -3551,3 +3551,30 @@ if (liposuctionNode) {
     'ADVANCED: recognise lipodystrophies and lipedema, specific complications of liposuction techniques, psychological suitability and risk-benefit considerations'
   ];
 }
+
+
+// Brachioplasty — internal source mapping based on direct chapter inspection.
+const brachioplastyNode = curriculumRegistry.find(n => n.domain === 'Aesthetic' && n.topic === 'Brachioplasty');
+if (brachioplastyNode) {
+  brachioplastyNode.sourceStatus = 'source-mapped';
+  brachioplastyNode.objectives = [
+    'Describe the superficial, longitudinal and deep fascial systems of the upper arm',
+    'Identify the medial antebrachial cutaneous nerve and other structures at risk',
+    'Classify upper-arm deformity by skin excess, fat excess and anatomical extent',
+    'Recognise absolute and relative contraindications',
+    'Select liposuction, mini, standard or extended brachioplasty',
+    'Plan excision vectors, scar position and postoperative care',
+    'Prevent and manage seroma, lymphocele, wound dehiscence, hypertrophic scar and nerve injury'
+  ];
+  brachioplastyNode.prerequisites = ['Skin and subcutaneous anatomy', 'Liposuction', 'Wound healing', 'Aesthetic patient assessment', 'Body contouring'];
+  brachioplastyNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 119: Brachioplasty', pages: 'pp. 1677–1690', verified: true, note: 'Directly inspected anatomy, patient assessment, classification, contraindications, consent, mini/standard/extended and posterior approaches, operative principles and complications.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 119: Brachioplasty', pages: 'pp. 1062–1070', verified: true, note: 'Directly inspected applied questions and explanations on nerve injury, contraindications, patient education, marking, technique selection and communication. PLASTQUEST questions are newly written.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Body Contouring, Liposuction and Fat Grafting', pages: 'pp. 25–27', verified: true, note: 'Brachioplasty is explicitly listed as an ADVANCED technical skill; assessment, consent and patient selection are mapped to the broader body-contouring module.' }
+  ];
+  brachioplastyNode.uemsCompetencies = [
+    'ADVANCED technical skill: perform or manage brachioplasty',
+    'Body-contouring clinical skills: assess skin excess and laxity, plan intervention, assess psychological suitability, perform risk-benefit analysis and consent',
+    'Body-contouring technical skills: manage wound care, closure, drainage and secondary contouring'
+  ];
+}

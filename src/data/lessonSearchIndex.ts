@@ -71,6 +71,7 @@ import { faceLiftLesson } from '../LearningEngine/faceLiftLesson';
 import { neckLiftLesson } from '../LearningEngine/neckLiftLesson';
 import { perioralRejuvenationLesson } from '../LearningEngine/perioralRejuvenationLesson';
 import { genioplastyLesson } from '../LearningEngine/genioplastyLesson';
+import { liposuctionLesson } from '../LearningEngine/liposuctionLesson';
 import { basicHandExaminationLesson } from '../LearningEngine/basicHandExaminationLesson';
 import reconstructivePilotSource from '../LearningEngine/ReconstructivePrinciplesPilot.tsx?raw';
 import tissueexpansionpilotPilotSource from '../LearningEngine/TissueExpansionPilot.tsx?raw';

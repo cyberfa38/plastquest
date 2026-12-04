@@ -1,0 +1,61 @@
+# Trauma & Emergency — Curriculum and Study Room Audit
+
+**Date:** 2026-12-04  
+**Scope:** The 12 learner-facing topics currently shown in the Trauma & Emergency world.  
+**Purpose:** Verify existing lessons, source coverage, renderer integration and topic boundaries before creating or releasing further lessons.  
+**Status:** Initial repository/source audit completed; topic normalization and lesson work remain open.
+
+## Executive decision
+
+Trauma & Emergency is a cross-cutting clinical pathway, not an additional Janis textbook part. Its visible sequence must remain the 12 topics supplied in the product curriculum. The current registry is inconsistent: `src/App.tsx` shows 12 topics, while `src/data/sourceCrosswalk.ts` seeds 18. The extra registry entries include duplicated or lower-level concepts (`ABCDE primary survey`, `Soft-tissue injuries`, `Tendon and nerve injuries`) and burn-specific topics already represented in the Skin & Soft Tissue/Burns pathway. These must not become extra top-level Trauma topics.
+
+The UEMS 2024 Lower Limb syllabus (pp. 110–112) is a major source for initial resuscitation, open fractures, debridement, stabilisation, crush/degloving, vascular assessment, compartment syndrome, orthoplastic planning and primary amputation decisions. It explicitly expects ATLS resuscitation principles, open-fracture classification, antibiotic/debridement timing, MDT communication with orthopaedics, vascular and compartment assessment, fracture stabilisation, soft-tissue coverage and salvage/amputation judgement. It is not a standalone chapter in Janis; these cross-cutting lessons must be mapped transparently to the relevant Janis chapters and UEMS competencies without inventing Janis chapter references.
+
+## Topic-by-topic status
+
+| Visible topic | Existing content found | Current integration / issue | Audit decision |
+|---|---|---|---|
+| Initial assessment and resuscitation | No dedicated lesson file found. ATLS is referenced in Janis Chapter 34 and UEMS Lower Limb syllabus. | Marked in development; no dedicated Study Room route. | Create one foundational trauma assessment/resuscitation lesson. Cover whole-patient priorities and ATLS; do not create a separate ABCDE top-level topic. |
+| Soft-tissue trauma | No general extremity soft-tissue trauma lesson found. Facial soft-tissue trauma exists separately. | Marked in development. | Create a general extremity wound assessment/management lesson, with facial wounds and open-fracture-specific debridement kept in their dedicated topics. Avoid repeating facial wound repair or orthoplastic protocols. |
+| Open fractures and orthoplastic care | No dedicated lesson file found. | Marked in development. | Create a dedicated orthoplastic lesson covering open-fracture assessment/classification, antibiotics, debridement timing/principles, temporary stabilisation, fixation strategy, tissue sampling, temporary dressings/NPWT, and coordinated definitive coverage. |
+| Mangled extremity and salvage decisions | No dedicated lesson file found. | Marked in development. | Create a distinct decision-making lesson focused on limb viability, systemic/patient factors, injury burden, reconstructive options, functional prognosis, primary amputation considerations and shared decision-making. Do not duplicate the open-fracture operative pathway. |
+| Vascular injury | No dedicated general vascular-trauma lesson found. | Existing `upperExtremityVascularLesson` is registered under Hand & Upper Extremity and covers broad vascular disorders plus upper-limb trauma; it is not a complete vascular-trauma module. | Create a cross-region acute vascular injury lesson. Reuse the upper-limb lesson only as a linked deep dive; do not relabel it as the Trauma lesson. |
+| Facial soft-tissue trauma | `facialSoftTissueTraumaLesson.ts` (26,389 chars) and `FacialSoftTissueTraumaPilot.tsx` exist. The lesson declares `sourceReviewStatus: inspected` and its file comment calls it a scaffold pending independent specialist approval. | Pilot catalog key exists, so the topic displays as interactive. The sourceCrosswalk mapping currently lives under Head & Neck, not Trauma; no dedicated Trauma-domain node exists. | Existing lesson must undergo full content/MCQ audit and approval before release. Add a Trauma-world cross-link/alias to the existing Head & Neck node; do not duplicate the lesson or its question bank. |
+| Nasal and ear trauma | `nasalTraumaLesson.ts` exists and is imported by App. Facial soft-tissue trauma covers some external-ear wounds. | App's availability set includes the label `Nasal trauma`, but the renderer does not contain a dedicated Nasal Trauma branch; the visible combined label `Nasal and ear trauma` does not match the availability key or pilot catalog. It can therefore fall through to the generic framework despite appearing interactive in some contexts. Ear trauma is not a complete dedicated component. | Fix the false-positive availability/route. Audit nasal lesson and expand/compose it with external-ear trauma only if source scope supports it. The combined topic must not claim release until both components are covered. |
+| Eyelid and ocular emergencies | Eyelid injury content exists within facial soft-tissue trauma; no dedicated ocular-emergency lesson file found. | Marked in development. | Create a focused periocular/ocular trauma lesson. Separate eyelid-margin/canalicular/levator/canthal injuries from globe-threatening injury recognition and urgent ophthalmology referral; do not duplicate routine eyelid reconstruction. |
+| Hand trauma | No dedicated general hand-trauma lesson found. Existing fracture, tendon, nerve, fingertip, amputation and replantation lessons cover individual injury types. | Marked in development. | Create an integrated acute hand-trauma assessment/triage lesson that links to those specialist lessons. Avoid repeating their detailed operative content. |
+| Compartment syndrome | `compartmentSyndromeLesson.ts` exists (35,215 chars); source review status is `reviewed`. Registry metadata is populated and the topic is in App's direct lesson set. | Interactive lesson route exists. UEMS mapping is indirect in the lesson metadata; the UEMS lower-limb section also explicitly includes compartment assessment/pressure measurement. | Retain. Audit question quality, section/checkpoint duplication and update its UEMS crosswalk to include the directly relevant Lower Limb syllabus pp. 110–112, while preserving accurate distinction between explicit and indirect competencies. |
+| Crush and degloving | No dedicated lesson file found. Crush is mentioned in the facial soft-tissue lesson and compartment syndrome; degloving/crush are explicit in UEMS Lower Limb pp. 110–112. | Marked in development. | Create a focused injury-pattern lesson: crush physiology/systemic consequences and degloving classification, tissue viability, staged debridement, coverage and rehabilitation. Do not repeat general open-fracture or compartment syndrome lessons. |
+| Tetanus and rabies considerations | Janis Chapter 34 includes tetanus status assessment and bite-wound principles; Q&A Companion Chapter 34 reinforces tetanus and bite management. No dedicated rabies mapping has yet been verified. | Marked in development; no standalone lesson. | Keep as a concise infection-prophylaxis topic or integrated section, not a large standalone surgical lesson. Verify rabies-specific source support before teaching protocol details; do not invent schedules or immunoglobulin indications. |
+
+## Confirmed implementation findings
+
+1. `App.tsx` currently displays the exact 12-topic Trauma & Emergency list.
+2. `sourceCrosswalk.ts` currently contains 18 Trauma topics and is out of sync with the visible list.
+3. The extra crosswalk entries are: `ABCDE primary survey`, `Soft-tissue injuries`, `Tendon and nerve injuries`, `Burn assessment and TBSA`, `Fluid resuscitation`, `Inhalation injury`, `Escharotomy`, and `Burn wound excision and grafting`. These should not remain as separate top-level topics in this 12-item Trauma pathway. Burn topics remain in the dedicated Burns pathway.
+4. `Facial soft-tissue trauma` has a pilot component, but the underlying lesson is still labelled as an inspected scaffold, not independently approved/released.
+5. `Compartment syndrome` is the only one of the 12 topics with a dedicated full lesson already registered directly in the Study Room renderer.
+6. `Nasal trauma` has a lesson file and import, but the Study Room renderer does not have a matching dedicated branch. The current availability set therefore risks displaying a false-positive interactive status for a route that falls through to the generic framework.
+7. `Upper-extremity vascular disorders` is a separate Hand & Upper Extremity topic. It must not be treated as equivalent to a cross-region acute vascular-injury lesson.
+8. No new lesson or topic was created during this audit. No source mapping or release state was changed.
+
+## Recommended implementation order
+
+1. Normalize the Trauma source registry to the exact 12 visible topics and add explicit aliases for existing cross-domain lessons rather than duplicating them.
+2. Fix the Nasal Trauma false-positive availability/renderer mismatch.
+3. Complete the existing Facial Soft-Tissue Trauma audit and release decision.
+4. Build the missing lessons in this order: Initial assessment and resuscitation → Soft-tissue trauma → Open fractures and orthoplastic care → Mangled extremity and salvage decisions → Vascular injury → Nasal and ear trauma → Eyelid and ocular emergencies → Hand trauma → Crush and degloving → Tetanus and rabies considerations.
+5. Retain and quality-audit Compartment Syndrome rather than rebuilding it.
+6. Run all three CI gates after code changes: `npm install`, `npm run build`, `npm run worker:check`. Never mark a topic Interactive/released before all three pass.
+
+## Source mapping notes
+
+- **UEMS 2024 ETR:** Lower Limb — Assessment and Primary Management of Lower Limb Injuries, pp. 110–111; Debridement, Stabilisation and Compartment Syndrome, pp. 111–112; Lower Limb soft-tissue reconstruction and vascular injury/amputation sections to be inspected in full before their detailed mapping is committed.
+- **Janis Essentials, 3rd ed.:** Chapter 34, Facial Soft Tissue Trauma, pp. 430–443; Chapter 91, Compartment Syndrome, pp. 1260–1271; Chapter 100, Vascular Disorders of the Upper Extremity, pp. 1389–1414. These are supporting topic-specific chapters, not evidence for a nonexistent general Trauma chapter.
+- **Q&A Companion:** Chapter 34, Facial Soft Tissue Trauma, pp. 305–311; Chapter 91, Compartment Syndrome, pp. 796–802; Chapter 100, Vascular Disorders of the Upper Extremity, pp. 874–883.
+- **Case Review:** Case Arena only; it does not determine Study Room topic order.
+- **Rabies:** Dedicated source verification remains outstanding. Tetanus content is present in Janis/Q&A Chapter 34; rabies prophylaxis must not be inferred from it.
+
+## Release state
+
+This is an audit document, not a lesson release. Trauma & Emergency remains under development as a pathway. Existing Compartment Syndrome is retained as an interactive lesson subject to final QA. Facial Soft-Tissue Trauma remains a pilot/scaffold pending review. Nasal Trauma requires renderer correction before it can be advertised as interactive.

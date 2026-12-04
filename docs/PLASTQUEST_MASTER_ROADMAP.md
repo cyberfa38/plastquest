@@ -3022,3 +3022,14 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - CI for lesson files, routes and search changes is pending verification.
 - **Next exact step:** verify CI, then audit the Skin & Soft Tissue tumour umbrella against the focused Melanoma and Non-melanoma Skin Cancer lessons. Decide whether to retain a distinct introductory lesson or merge/remove duplicate content; then resolve the four registry-only tumour rows.
 - Global Study Room Coverage Audit remains open.
+
+
+## 2026-12-04 — Global Study Room coverage remediation verified
+
+- Fat Grafting and Hair Transplantation CI runs `47367323343` and `47367307070` both passed all three required checks: `npm install`, `npm run build`, and `npm run worker:check`.
+- Confirmed the Knowledge Search catalogue now contains 144 canonical topic cards with no duplicate world/topic keys. The duplicate Abdominal Wall Reconstruction card and stale noncanonical labels were removed.
+- Confirmed both new lessons are present in the Study Room route chain and the full-text lesson registry (132 lesson/scaffold objects plus the interactive pilot entries).
+- Audited the skin tumour lesson scaffolds: the broad Skin Cancer and Melanoma lesson has 9 teaching sections and repeats BCC/cSCC and melanoma material that is also covered in the focused Melanoma (11 teaching sections) and Non-melanoma Skin Cancer (12 teaching sections) lessons. The broad lesson must be re-scoped or removed after migrating unique content; do not leave three overlapping pathways.
+- The four registry-only Skin & Soft Tissue rows (Soft-tissue sarcoma, DFSP, Benign lesions, Margins and reconstruction) need an explicit disposition. UEMS 2024 has a separate Sarcoma syllabus (pp. 142–143), so sarcoma knowledge must not be silently discarded.
+- **Next exact step:** inspect the Janis Essentials and Q&A Companion sections for benign skin lesions, BCC/cSCC, melanoma, DFSP and soft-tissue sarcoma, then design one non-overlapping general skin-tumour/sarcoma pathway alongside the focused melanoma and NMSC lessons. Confirm which of the four registry-only rows should be merged, renamed, or exposed as distinct learner topics.
+- Global Study Room Coverage Audit remains open until the skin tumour pathway, remaining crosswalk gaps and full-text search completeness are resolved.

@@ -2556,3 +2556,13 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Audited 22 unique teaching sections and 20 unique five-option Knowledge Check questions; all answer indices are valid. Expanded 15 short explanations with clinical rationale covering fat-layer selection, buttock deep-fat caution, male iliac-crest adherence, skin laxity, UAL mechanisms and risks, wetting-solution ratios, infiltration endpoint, continuous UAL probe movement, large-volume monitoring and LAST treatment.
 - `sourceReviewStatus` is now reviewed. Current lesson-code CI is pending; do not mark release verified until the latest workflow passes all checks.
 - Preserve the existing learner-facing topic order and the global requirement that explanations teach the clinical rationale, not merely repeat the answer. Final mobile/desktop visual acceptance remains a project-wide end-stage task.
+
+
+## 2026-12-04 — Brachioplasty (Chapter 119) source/content review
+
+- Began the next established topic after Liposuction: Brachioplasty. Reviewed Janis, Essentials of Plastic Surgery, 3rd ed., Chapter 119, pp. 1677–1689; Q&A Companion Chapter 119, pp. 1062–1069; and UEMS 2024 Body Contouring, Liposuction and Fat Grafting module, pp. 25–27.
+- Existing lesson contains 20 unique teaching sections. Added one distinct Knowledge Check question (21 total) on management of a transected MABC nerve and expanded 13 existing explanations with anatomical or clinical rationale.
+- Reinforced MABC course with basilic vein and its fascial piercing point (~14 cm proximal to medial epicondyle), deep investing fascia as protective boundary, 0.5 cm residual subcutaneous fat, type-based deformity selection, opposite-vector excision, scar counselling, mini-brachioplasty selection, staged closure to limit oedema, seroma versus lymphocele management, and nerve-end handling to reduce neuroma.
+- UEMS explicitly lists brachioplasty as an ADVANCED technical procedure; it does not assign a brachioplasty-specific knowledge tier. The lesson's wording should preserve this distinction and avoid attributing the entire module's knowledge objectives specifically to brachioplasty.
+- sourceReviewStatus set to reviewed. Lesson-code CI is pending; do not mark release verified until the latest workflow passes.
+- Final mobile/desktop visual acceptance remains a project-wide end-stage task.

@@ -2476,3 +2476,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Existing lesson contains 22 teaching sections and 20 unique Knowledge Check questions. All 20 explanations were expanded to provide clinical rationale rather than repeating the answer.
 - Added Face Lift to direct interactive lesson availability and set source review status to reviewed.
 - Technical release remains subject to build and worker CI. Next curriculum topic remains Neck Lift; do not skip it.
+
+
+## 2026-12-04 — Neck Lift (Chapter 113) source review and content revision
+
+- Continued in the established sequence after Face Lift; no curriculum topic was skipped. Neck Lift remains the next Aesthetic Surgery lesson.
+- Reviewed Janis, Essentials of Plastic Surgery, 3rd ed., Chapter 113 (pp. 1580–1601), and the corresponding Q&A Companion Chapter 113 (including answer material around pp. 1003–1007). UEMS 2024 is retained as broad curriculum alignment only; no unsupported named competency was added.
+- Revised the lesson to 22 unique teaching sections and 22 unique five-option Knowledge Check questions. All question IDs and section IDs are unique; answer indices are within range.
+- Added source-supported teaching on supraplatysmal fat as the principal target for routine neck liposuction, preservation of a 3–5 mm subcutaneous flap cushion, and anterior platysmal myotomy at the cricoid cartilage when persistent banding is being addressed. Clarified the distinction between platysma/cervical branch function and lower-lip depressor/marginal mandibular function.
+- Expanded the Knowledge Check explanations to include anatomical and clinical rationale. Corrected the nerve-localisation question so its clinical finding matches the cervical branch of the facial nerve.
+- sourceReviewStatus is now reviewed. The existing Study Room import and direct route for Neck Lift were confirmed; no duplicate topic entry was added.
+- Technical release is pending the latest GitHub Actions build and worker checks. Do not mark Interactive until CI passes. The user's mobile/desktop visual acceptance remains a final project-wide task after all curriculum topics are complete.
+- Preserve the LessonRenderer regression fixes: no section-end zero and no repeated Reveal Answer content.

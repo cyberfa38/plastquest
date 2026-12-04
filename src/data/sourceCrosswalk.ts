@@ -4090,3 +4090,98 @@ if (tetanusRabiesNode) {
   ];
   tetanusRabiesNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, assessmentAndClassification: true, principlesAndOptions: true, complications: true, outcomesAndFollowUp: true, recall: true, oralPresentation: true };
 }
+
+
+// Vascularized composite allografts and transplant immunology — Foundations pilot source mapping.
+const vcaNode = curriculumRegistry.find(n => n.domain === 'Foundations' && n.topic === 'Vascularized composite allografts and transplant immunology');
+if (vcaNode) {
+  vcaNode.sourceStatus = 'source-mapped';
+  vcaNode.objectives = [
+    'Differentiate autograft, allograft, isograft, xenograft and composite tissue allotransplantation',
+    'Explain HLA/MHC antigen presentation and innate/adaptive immune pathways',
+    'Compare direct and indirect allorecognition',
+    'Recognise hyperacute, accelerated, acute and chronic rejection',
+    'Apply Banff skin rejection grading in vascularized composite allografts',
+    'Describe immunosuppression principles, monitoring and complications'
+  ];
+  vcaNode.prerequisites = ['Wound healing', 'Basics of flaps', 'Microsurgery', 'Reconstructive ladder'];
+  vcaNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 7: Vascularized Composite Allografts and Transplant Immunology', pages: 'pp. 82–87', verified: true, note: 'VCA tissue types, antigen presentation, allorecognition, rejection patterns, Banff grading and immunosuppression.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 7: Vascularized Composite Allografts and Transplant Immunology', pages: 'pp. 63–67', verified: true, note: 'Source-aligned VCA and transplant immunology questions.' }
+  ];
+  vcaNode.uemsCompetencies = ['No standalone VCA immunology competency is specified in the cited UEMS PRAS curriculum; the topic supports the transplant and microsurgical knowledge required for hand and face transplantation.'];
+  vcaNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, principlesAndOptions: true, complications: true, outcomesAndFollowUp: true, recall: true };
+}
+
+// Velopharyngeal dysfunction — Head & Neck source mapping.
+const vpdNode = curriculumRegistry.find(n => n.domain === 'Head & Neck' && n.topic === 'Velopharyngeal dysfunction');
+if (vpdNode) {
+  vpdNode.sourceStatus = 'source-mapped';
+  vpdNode.objectives = [
+    'Differentiate velopharyngeal dysfunction, insufficiency, incompetence and mislearning',
+    'Assess speech, palate anatomy, velopharyngeal closure and airway',
+    'Select nasendoscopy, videofluoroscopy and speech assessment',
+    'Interpret closure patterns and plan patient-specific treatment',
+    'Compare speech therapy, palatal procedures, pharyngeal flap and sphincter pharyngoplasty',
+    'Recognise airway risk and postoperative complications'
+  ];
+  vpdNode.prerequisites = ['Cleft palate', 'Palatal anatomy', 'Cleft multidisciplinary team'];
+  vpdNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 31: Velopharyngeal Dysfunction', pages: 'pp. 389–399', verified: true, note: 'VPD terminology, assessment, imaging, closure patterns, treatment selection and complications.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 31: Velopharyngeal Dysfunction', pages: 'pp. 281–288', verified: true, note: 'Clinical assessment and management questions for VPD.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Secondary Speech Surgery', pages: 'pp. 56–57', verified: true, note: 'Assessment and surgical management of secondary speech disorders after cleft palate treatment.' }
+  ];
+  vpdNode.uemsCompetencies = [
+    'Assess velopharyngeal function and speech after cleft palate repair',
+    'Interpret nasendoscopy and videofluoroscopy findings',
+    'Select secondary speech surgery according to closure pattern and airway risk',
+    'Coordinate speech therapy and multidisciplinary cleft care'
+  ];
+  vpdNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true, oralPresentation: true };
+}
+
+// Otoplasty — Aesthetic alias to the existing Prominent Ear lesson; no duplicate lesson is created.
+const otoplastyNode = curriculumRegistry.find(n => n.domain === 'Aesthetic' && n.topic === 'Otoplasty');
+if (otoplastyNode) {
+  otoplastyNode.sourceStatus = 'source-mapped';
+  otoplastyNode.objectives = [
+    'Assess prominent ear deformity and identify antihelical, conchal and lobular components',
+    'Apply age-related timing and neonatal moulding principles',
+    'Select cartilage-scoring, cartilage-breaking and suture-only techniques',
+    'Plan local anaesthesia, incision, dressing and postoperative care',
+    'Recognise haematoma, infection, skin/cartilage necrosis, recurrence and overcorrection'
+  ];
+  otoplastyNode.prerequisites = ['External ear anatomy', 'Prominent ear', 'Local anaesthesia and basic suturing'];
+  otoplastyNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 33: Prominent Ear', pages: 'pp. 415–429', verified: true, note: 'Prominent ear analysis, neonatal moulding, otoplasty techniques and complications.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 33: Prominent Ear', pages: 'pp. 296–303', verified: true, note: 'Otoplasty indications, technique selection and complication questions.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Rhinoplasty and Otoplasty', pages: 'pp. 21–24', verified: true, note: 'Otoplasty anatomy, timing, moulding, cartilage scoring, suture techniques, dressings and complications.' }
+  ];
+  otoplastyNode.uemsCompetencies = [
+    'Diagnose and plan aesthetic ear surgery',
+    'Select primary otoplasty techniques and manage complications',
+    'Assess prominent ear deformity and communicate with paediatric patients and families'
+  ];
+  otoplastyNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true, oralPresentation: true };
+}
+
+// Hair transplantation — dedicated source mapping; a learner-facing lesson is still required.
+const hairTransplantNode = curriculumRegistry.find(n => n.domain === 'Aesthetic' && n.topic === 'Hair transplantation');
+if (hairTransplantNode) {
+  hairTransplantNode.sourceStatus = 'source-mapped';
+  hairTransplantNode.objectives = [
+    'Assess hair loss pattern, donor density, scalp characteristics and patient expectations',
+    'Explain hair follicle anatomy and hair growth cycle',
+    'Classify androgenetic alopecia and identify non-surgical causes requiring referral',
+    'Compare follicular unit transplantation and follicular unit extraction',
+    'Plan donor harvesting, graft handling, recipient-site design and postoperative care',
+    'Recognise complications and limitations of hair transplantation'
+  ];
+  hairTransplantNode.prerequisites = ['Scalp anatomy', 'Hair biology', 'Aesthetic patient assessment'];
+  hairTransplantNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 108: Hair Transplantation', pages: 'pp. 1500–1512', verified: true, note: 'Hair anatomy, growth cycle, alopecia, donor assessment, follicular unit techniques, recipient-site design and postoperative care.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 108: Hair Transplantation', pages: 'pp. 947–954', verified: true, note: 'Hair transplant assessment, graft planning, harvesting and postoperative care.' }
+  ];
+  hairTransplantNode.uemsCompetencies = ['No standalone hair-transplantation competency is specified in the cited UEMS PRAS curriculum; this topic supports aesthetic scalp assessment and surgical planning.'];
+  hairTransplantNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true, oralPresentation: true };
+}

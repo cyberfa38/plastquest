@@ -2547,3 +2547,12 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - GitHub Actions run `47305011428` completed successfully: `npm install`, `npm run build`, and `npm run worker:check` all passed.
 - Added `genioplasty` to direct Study Room availability immediately after Perioral Rejuvenation in `src/App.tsx`. Genioplasty has completed source/content review and is now eligible for Interactive status.
 - Preserve the established curriculum order. The next topic is the next unreleased item in the existing roadmap; do not infer a new chapter or add a duplicate entry. Final mobile/desktop visual acceptance remains reserved for project-wide end-stage QA.
+
+
+## 2026-12-04 — Liposuction (Chapter 118) source and explanation audit
+
+- Continued to the next existing Aesthetic Surgery topic, Liposuction. Inspected Janis, Essentials of Plastic Surgery, 3rd ed., Chapter 118, pp. 1663–1676, and the aligned Q&A Companion Chapter 118, pp. 1051–1055. The available UEMS 2024 excerpts did not identify a separate liposuction-specific competency; no standalone UEMS tier is claimed in this mapping.
+- Existing lesson and Study Room route/availability were already present. No duplicate topic or route was created.
+- Audited 22 unique teaching sections and 20 unique five-option Knowledge Check questions; all answer indices are valid. Expanded 15 short explanations with clinical rationale covering fat-layer selection, buttock deep-fat caution, male iliac-crest adherence, skin laxity, UAL mechanisms and risks, wetting-solution ratios, infiltration endpoint, continuous UAL probe movement, large-volume monitoring and LAST treatment.
+- `sourceReviewStatus` is now reviewed. Current lesson-code CI is pending; do not mark release verified until the latest workflow passes all checks.
+- Preserve the existing learner-facing topic order and the global requirement that explanations teach the clinical rationale, not merely repeat the answer. Final mobile/desktop visual acceptance remains a project-wide end-stage task.

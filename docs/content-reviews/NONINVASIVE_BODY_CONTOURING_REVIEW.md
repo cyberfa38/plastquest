@@ -42,8 +42,8 @@
 ## Automated content audit
 - 20 unique teaching sections.
 - 20 original single-best-answer Knowledge Check questions.
-- Each question has five options and a valid answer index.
-- Checkpoint prompts and expected answers are authored as recall cues and are not intended to duplicate visible teaching sentences.
+- Each question has five options, a valid answer index and a separate clinical rationale that explains the decision.
+- Section-level answer reveals are omitted where the answer would repeat visible teaching; the end-of-lesson Knowledge Check provides the active-recall assessment.
 - Existing Study Room topic was reused; no duplicate curriculum node was created.
 - App import, direct lesson availability and Study Room renderer route have been added.
 - Technical CI is pending; do not mark the lesson released until all three gates pass.

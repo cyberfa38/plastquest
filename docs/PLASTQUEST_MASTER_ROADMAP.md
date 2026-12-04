@@ -50,7 +50,7 @@ This section is mandatory at the beginning and end of every PLASTQUEST work sess
 ### How to resume after a chat limit or in a new conversation
 1. Fetch and read this roadmap, especially the latest dated work-log entry and the next-topic instruction.
 2. Confirm the current repository state from GitHub. Never assume the previous conversation's last edit was saved or that a CI run passed.
-3. Identify the product area. The active workstream here is **Study Room → Essentials chapter order → Aesthetic Surgery**; do not use Case Arena case order.
+3. Identify the product area. The active workstream is **Trauma & Emergency cross-cutting pathway**, explicitly prioritised by the user after the Janis Chapter 127 endpoint; keep it separate from the Essentials textbook sequence and do not use Case Arena case order.
 4. Confirm the next Essentials chapter and search the repository for an existing lesson/topic before creating anything. If a lesson exists, audit and revise it; if it does not exist, create one and integrate it into the existing Study Room tree.
 5. Reopen the exact relevant user-library sources before writing: Janis Essentials (primary), Q&A Companion and Pearls (reinforcement), UEMS 2024 (competency mapping). Do not use web research for ordinary lesson writing. If external verification is specifically requested or a source gap is identified, label it separately and do not silently blend it into source-derived content.
 6. Review the relevant source chapter and Q&A explanations, then map UEMS coverage. Never invent page ranges, competencies or source facts. If a point is absent, state that internally rather than filling the gap.
@@ -77,12 +77,12 @@ This section is mandatory at the beginning and end of every PLASTQUEST work sess
 
 ### Session handoff block — update this at every session end
 - **Active product area:** Study Room.
-- **Active curriculum sequence:** Essentials, Part VII — Aesthetic Surgery.
-- **Last fully released topic:** Gender Affirmation Surgery, Chapter 126; CI run `47338972866` passed.
-- **Current topic in progress:** None — Chapter 127 is released and is the final chapter in Janis, 3rd edition. Do not invent a Chapter 128. Next: audit any remaining Aesthetic cross-cutting curriculum items separately from the textbook sequence.
-- **Current implementation:** Noninvasive Body Contouring lesson is released; lesson file, Study Room import/availability/renderer route, curriculum source crosswalk and internal source review are committed.
+- **Active curriculum sequence:** Trauma & Emergency — user-specified 12-topic cross-cutting pathway (separate from Essentials chapter order).
+- **Last fully released Essentials chapter:** Noninvasive Body Contouring, Chapter 127. Trauma pathway lessons added in this workstream remain `inspected` until clinical review and release gates are complete.
+- **Current topic in progress:** Trauma & Emergency. Initial assessment and resuscitation and Soft-tissue trauma lessons are implemented and awaiting current CI/review gates. Next: Open fractures and orthoplastic care.
+- **Current implementation:** Essentials Chapter 127 remains the final Janis chapter. Trauma pathway registry is normalised to 12 topics. Initial assessment and resuscitation and Soft-tissue trauma lesson files, Study Room routes and source mappings are committed; their source status is `inspected`, not approved.
 - **Current files:** `src/LearningEngine/noninvasiveBodyContouringLesson.ts`; `src/App.tsx`; `src/data/sourceCrosswalk.ts`; `docs/content-reviews/NONINVASIVE_BODY_CONTOURING_REVIEW.md`; this roadmap.
-- **Next action:** do not assume a Chapter 128 exists. Verify whether the existing 'Aesthetic complications' curriculum node is a source-supported cross-cutting topic; otherwise mark Part VII complete and move to the next Essentials part only if the book sequence supports it.
+- **Next action:** continue with Trauma & Emergency topic 3, Open fractures and orthoplastic care, after checking the latest CI runs and inspecting its exact Janis/Q&A/UEMS source sections.
 - **Last released topic:** Noninvasive Body Contouring (Chapter 127, Janis pp. 1797–1803; Q&A pp. 1138–1143; UEMS Energy-Based Devices p. 147).
 
 ## 1. Source library & hierarchy
@@ -2822,3 +2822,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Files changed: `src/LearningEngine/initialAssessmentResuscitationLesson.ts`, `src/App.tsx`, `src/data/sourceCrosswalk.ts`, `docs/content-reviews/TRAUMA_EMERGENCY_CURRICULUM_AUDIT.md`.
 - **Next exact step:** author **Soft-tissue trauma** as a general extremity/soft-tissue injury lesson. Keep facial wound repair in Facial Soft-Tissue Trauma and open-fracture debridement/orthoplastic protocols in Open Fractures and Orthoplastic Care. Then add its import, Study Room route, source mapping, internal review and CI verification.
 - Global Study Room Coverage Audit remains paused until the 12-topic Trauma & Emergency pathway has been completed and verified.
+
+
+## 2026-12-04 — Soft-tissue trauma lesson implementation
+
+- Created `src/LearningEngine/softTissueTraumaLesson.ts` (9 teaching sections; 10 original Knowledge Check questions).
+- Connected the lesson in `src/App.tsx` with a direct availability entry and dedicated `LessonRenderer` route.
+- Added verified mapping in `src/data/sourceCrosswalk.ts`.
+- Sources: Janis Essentials Chapter 2 (pp. 12–19) and Chapter 17 (pp. 225–228); Q&A Companion Chapter 2 (pp. 17–19) and Chapter 17 (pp. 158–165); UEMS 2024 Lower Limb (pp. 110–112).
+- Scope: acute extremity soft-tissue wounds, focused examination, tissue viability, irrigation, foreign-body removal, debridement, closure choice, temporary dressing and follow-up. Facial wounds, open-fracture orthoplastic care and detailed crush/degloving patterns remain in their dedicated topics.
+- Source status: `inspected`, not yet independently clinically approved.
+- CI runs for the lesson, App route, metadata and crosswalk commits are pending at handoff; verify all three gates before marking any lesson interactive/released.
+- **Next exact step:** Open fractures and orthoplastic care. Inspect the relevant source sections first, define boundaries against this general soft-tissue lesson, then create and integrate the next lesson.
+- Global Study Room Coverage Audit remains paused until the Trauma & Emergency pathway is completed.

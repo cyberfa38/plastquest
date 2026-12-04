@@ -1853,7 +1853,7 @@ export const skinAnatomyLessonScaffold: PlasticSurgeryLesson = {
   ],
   caseLinks: [],
   oralChallenge: 'A patient with thin, photodamaged skin is being considered for elective facial reconstruction. Describe how you assess skin quality, explain the relevant layers and vascular supply, and identify features that may alter tissue handling and wound-healing risk.',
-  version: '0.1.0'
+  version: '0.1.1'
 };
 
 

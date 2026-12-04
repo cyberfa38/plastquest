@@ -2406,11 +2406,12 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Preserved the authoritative visible Aesthetic Surgery order: **Blepharoplasty → Blepharoptosis → Face Lift → Neck Lift**. Do not skip Blepharoptosis or jump to a later lesson while this topic remains in development.
 - Confirmed that `blepharoptosisLesson.ts` already existed and was already imported and routed in Study Room. The learner-facing curriculum availability registry did not include `blepharoptosis`, which is why the topic displayed **In development** despite an existing lesson file and route. Do not confuse an existing route/file with a quality-complete interactive lesson.
 - Directly inspected Essentials of Plastic Surgery, 3rd ed. (2022), Chapter 111, pp. 1546–1559; Essentials Q&A Companion, 2nd ed. (2023), Chapter 111, pp. 980–987; and UEMS 2024 Aesthetic Surgery of Face, Orbit, Forehead, Scalp, Lips & Neck, pp. 19–20.
-- Expanded `src/LearningEngine/blepharoptosisLesson.ts` from 18 to 23 teaching sections and from 20 to 26 original five-option Knowledge Check questions.
+- Expanded `src/LearningEngine/blepharoptosisLesson.ts` from 18 to 24 teaching sections and from 20 to 26 original five-option Knowledge Check questions.
 - Expanded coverage of congenital and acquired ptosis, levator dysgenesis and downgaze lagophthalmos, Marcus Gunn jaw-winking, pseudoptosis, lid-crease signs, ptosis grading, MRD1, palpebral fissure, levator excursion, Hering law, ocular-surface safety, anaesthesia, levator advancement, external levator resection, MMCR/Putterman, Fasanella–Servat, frontalis suspension, dynamic frontalis flaps and complications.
 - Updated operative teaching to distinguish advancement from resection, preserve the tarsus in MMCR, and accurately describe the tissues involved in Fasanella–Servat. The commonly described levator-advancement planning estimate is presented as a guide, not a universal fixed rule.
+- Added one integrated clinical-application case for involutional aponeurotic ptosis, without linking an unrelated Case Arena case.
 - Added internal review record at `docs/content-reviews/BLEPHAROPTOSIS_REVIEW.md`. Source and review metadata remain internal; learner-facing questions and prose contain no textbook, chapter, author or curriculum recall.
-- Automated inspection: 23 unique section IDs, 26 unique question IDs, five options and valid answer index for every MCQ. Build run for the first expansion commit passed; the subsequent operative-detail commit and review-document commit require their own CI verification.
+- Automated inspection: 24 unique section IDs, 26 unique question IDs, five options and valid answer index for every MCQ. Build run for the first expansion commit passed; the subsequent operative-detail commit and review-document commit require their own CI verification.
 - Lesson status remains `inspected`, not clinically approved. **Keep Blepharoptosis In development until the latest CI run and rendered mobile/desktop lesson review pass.** Only then add it to the interactive availability registry. Do not award XP/mastery or claim independent clinical approval based solely on compilation or AI-assisted inspection.
 - Next task remains Blepharoptosis quality completion. After it passes the publication gate, continue to Face Lift; do not jump over it.
 
@@ -2419,5 +2420,5 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 
 - Inspected the actual `LessonRenderer` visibility predicate rather than assuming all authored checkpoints would render.
 - Five checkpoints were hidden because their expected answers already appeared in the corresponding section text. Rewrote those answers so the reveal adds distinct clinical reasoning and passes the renderer's duplicate-content guard.
-- Rechecked all 23 section checkpoints against the exact renderer rule: **0 hidden checkpoints**.
+- Rechecked all 24 section checkpoints against the exact renderer rule: **0 hidden checkpoints**.
 - Keep this as a required lesson QA step: calculate checkpoint visibility using the renderer's actual predicate before publishing any lesson; do not assume a checkpoint exists simply because it is present in the lesson data.

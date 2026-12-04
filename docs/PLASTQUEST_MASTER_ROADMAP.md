@@ -2933,3 +2933,18 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - CI for the latest ocular lesson and all related code changes is pending verification. Do not mark it release-ready until all three required checks pass.
 - **Next exact step after CI:** Trauma topic 9, **Hand trauma**. Audit existing fracture, tendon, nerve, fingertip, amputation and replantation lessons first; create only an integrated acute triage/assessment lesson with links to those specialist modules, avoiding duplicate content.
 - Global Study Room Coverage Audit remains paused until Trauma & Emergency is complete.
+
+
+## 2026-12-04 — Ocular emergency CI verified; Hand trauma lesson implemented
+
+- Verified ocular emergency and overlap code runs `47350127979`, `47350154560`, `47350199754`, `47350236030`, `47350247403`, `47350295068` and `47350348929`; all completed successfully with `npm install`, `npm run build` and `npm run worker:check`.
+- Audited all existing hand injury lessons before authoring. The existing Basic Hand Examination lesson is a detailed examination reference; fracture, tendon, nerve, vascular, compartment syndrome, fingertip, infection, amputation and replantation modules already cover their specialist content.
+- Created `src/LearningEngine/handTraumaLesson.ts` with 9 teaching sections, 10 original Knowledge Check questions and an oral challenge. It focuses on first-contact triage, safe initial care, pre-anaesthetic examination, imaging, high-risk injury recognition, referral and routing to existing specialist lessons.
+- Added direct Study Room availability and renderer route in `src/App.tsx`; added Trauma source mapping and UEMS competencies in `src/data/sourceCrosswalk.ts`.
+- Sources mapped: Janis Essentials Chapter 71 (pp. 975–987), Q&A Companion Chapter 71 (pp. 633–638), Janis Chapters 85 (pp. 1183–1198), 91 (pp. 1260–1271), 95 (pp. 1316–1336), and UEMS 2024 Hand Surgery (pp. 84–95) plus critical conditions/index procedures (pp. 151–152).
+- Internal review: `docs/content-reviews/HAND_TRAUMA_REVIEW.md`.
+- Source status: `inspected`, not independently clinically approved.
+- Commits: lesson `808f2aff6059153c14b07e44e57b4cd0a065ecf0`; source metadata `dec273d6d6adfd0f2c015323251971a879565b40`; App `5179fa281904c66996f50cdd98933dab5def835d`; crosswalk `6dc87d58b99962b10ec60158d17004f308d1e001`; review `c01f2963364906e77680b29b77d515bb174770f8`.
+- CI for the Hand Trauma lesson, App route and crosswalk is pending verification. Do not mark it release-ready until all three required checks pass.
+- **Next exact step after CI:** Trauma topic 10, **Compartment syndrome**. Audit the existing `compartmentSyndromeLesson.ts` for clinical completeness, question quality, checkpoint duplication and UEMS mapping; do not create a second lesson.
+- Global Study Room Coverage Audit remains paused until Trauma & Emergency is complete.

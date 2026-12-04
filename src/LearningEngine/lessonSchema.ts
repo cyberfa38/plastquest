@@ -2095,6 +2095,7 @@ export const skinCancerMelanomaLessonScaffold: PlasticSurgeryLesson = {
         'Photograph and measure lesions when monitoring is appropriate; obtain consent and document the comparison point.',
         'Use dermoscopy when trained, but do not let a reassuring dermoscopic impression override a concerning clinical history.'
       ],
+      checkpoint: { question: "What should be documented when assessing a skin lesion, and which changes make a seemingly benign lesion concerning?", expectedAnswer: "Record onset, duration, evolution, symptoms, size, site, colour, border, surface, consistency, depth and relevant patient risk factors. Rapid change, asymmetry, irregular borders, colour variation, ulceration, spontaneous bleeding, persistent pain or regional lymphadenopathy require a clear diagnostic plan.", explanation: "A structured description allows comparison over time and prevents premature reassurance. Patient risk factors and lesion evolution matter as much as a single visual feature." },
     },
     {
       id: 'pigmented-naevi',
@@ -2118,6 +2119,7 @@ export const skinCancerMelanomaLessonScaffold: PlasticSurgeryLesson = {
         'A Spitz naevus may be a smooth, dome-shaped pink or red papule, often in children or young adults; rapid change still requires careful assessment.',
         'A patient with numerous or atypical naevi needs an individualised skin surveillance plan.'
       ],
+      checkpoint: { question: "How do the typical clinical patterns of junctional, compound and intradermal naevi differ?", expectedAnswer: "Junctional naevi are usually flat and evenly pigmented; compound naevi are raised or palpable; intradermal naevi are raised and may be pale with pigment flecks or terminal hairs. Any evolving or atypical lesion still needs assessment.", explanation: "These patterns help build a differential diagnosis, but clinical appearance alone cannot exclude melanoma in a changing lesion." },
     },
     {
       id: 'pigmented-mimics',
@@ -2139,6 +2141,7 @@ export const skinCancerMelanomaLessonScaffold: PlasticSurgeryLesson = {
         'Evolution or a clear difference from the patient’s other lesions should prompt further assessment.',
         'If melanoma cannot be confidently excluded, arrange appropriate biopsy rather than destructive treatment.'
       ],
+      checkpoint: { question: "A pigmented lesion resembles a seborrhoeic keratosis, but its history is atypical. What is the safe next step?", expectedAnswer: "Reassess the history and examination, use dermoscopy if appropriately trained, and obtain a diagnostic biopsy or specialist assessment if melanoma cannot be confidently excluded. Do not destroy the lesion before diagnosis.", explanation: "Benign mimics can resemble melanoma. A familiar surface pattern should not override evolution, atypical features or diagnostic uncertainty." },
     },
     {
       id: 'cysts',
@@ -2153,6 +2156,7 @@ export const skinCancerMelanomaLessonScaffold: PlasticSurgeryLesson = {
         'When inflamed or infected, control the acute process first; definitive cyst-wall removal is needed to reduce recurrence.',
         'Send excised tissue for histopathology when the diagnosis is uncertain or the lesion is atypical.'
       ],
+      checkpoint: { question: "Why is drainage alone not definitive treatment for a recurrent epidermal inclusion cyst?", expectedAnswer: "Drainage may relieve acute pressure but leaves the epithelial cyst lining behind. Definitive treatment, when appropriate, requires complete removal of the cyst wall, usually after acute inflammation has settled.", explanation: "Residual lining can continue producing keratin and lead to recurrence. Acute infection or inflammation may make complete excision more difficult." },
     },
     {
       id: 'lipoma',
@@ -2167,6 +2171,7 @@ export const skinCancerMelanomaLessonScaffold: PlasticSurgeryLesson = {
         'Do not perform an unplanned excision of a potentially malignant soft-tissue tumour.',
         'Plan biopsy and definitive treatment with the team responsible for the oncological procedure when sarcoma is suspected.'
       ],
+      checkpoint: { question: "Which features should make you stop treating a soft-tissue mass as a routine lipoma?", expectedAnswer: "Deep location, fixation, rapid growth, pain, recurrence or unusually large size should prompt further assessment. Use ultrasound for many superficial masses and MRI for deep, large, indeterminate or suspicious lesions; plan referral and biopsy with the sarcoma team when indicated.", explanation: "Unplanned excision of a potentially malignant soft-tissue tumour can compromise definitive oncological surgery. Imaging and biopsy planning should precede excision when suspicion exists." },
     },
     {
       id: 'dermatofibroma-pilomatrixoma',
@@ -2188,6 +2193,7 @@ export const skinCancerMelanomaLessonScaffold: PlasticSurgeryLesson = {
         'Explain scar location and recurrence or diagnostic uncertainty before excision.',
         'Histopathology confirms the diagnosis when the lesion is removed.'
       ],
+      checkpoint: { question: "What clinical features help distinguish dermatofibroma from pilomatrixoma?", expectedAnswer: "Dermatofibroma is usually a firm dermal nodule on an extremity and may show a dimple sign with lateral compression. Pilomatrixoma is often a very firm or calcified subcutaneous nodule, commonly in the head and neck of a child or young adult.", explanation: "These are useful clinical clues, not absolute diagnostic tests. Atypical, enlarging or uncertain lesions need histological confirmation." },
     },
     {
       id: 'vascular-and-reactive',
@@ -2202,6 +2208,7 @@ export const skinCancerMelanomaLessonScaffold: PlasticSurgeryLesson = {
         'Persistent or atypical lesions should not be repeatedly cauterised without establishing the diagnosis.',
         'Consider other vascular lesions and malignant mimics when the clinical pattern is not classic.'
       ],
+      checkpoint: { question: "What is the typical presentation of pyogenic granuloma, and what should you consider before repeated cauterisation?", expectedAnswer: "It is usually a rapidly growing, bright-red, friable papule or nodule that bleeds easily, sometimes after minor trauma. Consider atypical vascular lesions and malignant mimics; persistent or uncertain lesions need diagnostic assessment and histology where appropriate.", explanation: "The term pyogenic granuloma is misleading: it is a reactive lobular capillary haemangioma, not a granulomatous infection. Repeated destruction without diagnosis may delay recognition of a mimic." },
     },
     {
       id: 'premalignant',
@@ -2223,6 +2230,7 @@ export const skinCancerMelanomaLessonScaffold: PlasticSurgeryLesson = {
         'Biopsy is indicated when the diagnosis is uncertain, the lesion is atypical, treatment fails or invasive disease is suspected.',
         'Discuss sun protection and surveillance of chronically sun-damaged skin.'
       ],
+      checkpoint: { question: "How do actinic keratosis and Bowen disease differ clinically and pathologically?", expectedAnswer: "Actinic keratosis is a rough or gritty UV-related keratinocytic lesion with potential to progress to invasive cSCC. Bowen disease is squamous cell carcinoma in situ and often appears as a persistent, well-demarcated erythematous scaly plaque.", explanation: "A thick, tender, indurated, ulcerated or rapidly growing lesion raises concern for invasion and should be biopsied." },
     },
     {
       id: 'biopsy',
@@ -2237,6 +2245,7 @@ export const skinCancerMelanomaLessonScaffold: PlasticSurgeryLesson = {
         'For an indeterminate soft-tissue mass, image first when appropriate and plan the biopsy tract with the definitive treatment team.',
         'Provide the pathologist with the clinical differential and relevant site information; correlate histology with the clinical picture.'
       ],
+      checkpoint: { question: "What determines the choice between excisional, punch and incisional biopsy for a suspicious skin lesion?", expectedAnswer: "Choose according to the suspected diagnosis, lesion size, anatomical site and required histological information. For a suspicious pigmented lesion, use a method that preserves full-depth assessment whenever feasible; for larger or sensitive lesions, plan an appropriately placed incisional or punch biopsy.", explanation: "The biopsy must answer the clinical question without compromising definitive treatment. Avoid destructive methods when malignancy has not been excluded." },
     },
     {
       id: 'management-followup',
@@ -2252,6 +2261,7 @@ export const skinCancerMelanomaLessonScaffold: PlasticSurgeryLesson = {
         'Safety-net: return for rapid growth, colour or shape change, ulceration, spontaneous bleeding, persistent pain or a new regional node.'
       ],
     }
+      checkpoint: { question: "After excision of a skin lesion, what follow-up responsibilities remain even when the procedure was uncomplicated?", expectedAnswer: "Review the histopathology, communicate the result to the patient, arrange further treatment or referral if needed, document the plan and give safety-net advice for new growth, colour or shape change, ulceration, spontaneous bleeding or persistent pain.", explanation: "The procedure is not complete from a care perspective until the pathology result is reviewed and the patient knows the next step." },
   ],
   knowledgeCheck: [
     { id:'bpl-q1', type:'single-best-answer', sourceId:'essentials-2022-ch20', sourceTopic:'melanocytic-naevi', weakPointTags:['naevi','clinical-recognition'], difficulty:'foundational', reviewStatus:'content-inspected', prompt:'A flat, uniformly pigmented, sharply defined melanocytic lesion that commonly appears in childhood is most consistent with which naevus?', options:['Intradermal naevus','Junctional naevus','Blue naevus','Spitz naevus','Dysplastic naevus'], correctIndex:1, answer:'Junctional naevus.', explanation:'Junctional naevi are typically flat, evenly pigmented and sharply defined. A changing or atypical lesion still requires assessment.' },
@@ -2267,8 +2277,8 @@ export const skinCancerMelanomaLessonScaffold: PlasticSurgeryLesson = {
     { id:'bpl-q11', type:'single-best-answer', sourceId:'uems-2024-skin', sourceTopic:'diagnostic-biopsy', weakPointTags:['biopsy','diagnostic-safety'], difficulty:'advanced', reviewStatus:'content-inspected', prompt:'A pigmented lesion is clinically suspicious for melanoma. Which approach is safest before a definitive diagnosis?', options:['Laser ablation','Curettage and cautery','Destructive treatment followed by observation','Appropriate diagnostic biopsy that preserves assessment of tumour depth','Topical steroid treatment'], correctIndex:3, answer:'Appropriate diagnostic biopsy that preserves assessment of tumour depth.', explanation:'Destruction prevents reliable histopathological assessment. When feasible, a full-thickness excisional biopsy with a narrow margin preserves assessment of Breslow thickness.' },
     { id:'bpl-q12', type:'single-best-answer', sourceId:'uems-2024-skin', sourceTopic:'clinical-decision-making', weakPointTags:['clinical-reasoning','follow-up'], difficulty:'board', reviewStatus:'content-inspected', prompt:'A small, stable lesion has a classic benign appearance and causes no symptoms. The patient is reassured but asks what changes should prompt reassessment. Which advice is most appropriate?', options:['Return only if the lesion becomes painful','Return for rapid growth, colour or shape change, ulceration or spontaneous bleeding','No further review is ever needed','Return only if the lesion exceeds 5 cm','Return only if fever develops'], correctIndex:1, answer:'Return for rapid growth, colour or shape change, ulceration or spontaneous bleeding.', explanation:'Safety-netting should identify changes that may indicate diagnostic uncertainty or malignant transformation.' }
   ],
-  oralChallenge: 'A 58-year-old patient presents with several skin lesions: a stable pigmented papule on the trunk, a firm subcutaneous nodule on the scalp, a rough scaly lesion on the temple and a rapidly growing red lesion that bleeds. Explain your focused history and examination, give the most likely differential diagnoses, identify which lesions require biopsy, describe appropriate investigations and outline treatment and follow-up. State clearly how you would avoid an unplanned excision if one lesion appears deep or suspicious.',
-  version: '2.0.0',
+
+  version: '2.0.1',
   lastReviewed: '2026-12-04'
 };
 

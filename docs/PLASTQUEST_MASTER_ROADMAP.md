@@ -2610,3 +2610,14 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - `sourceReviewStatus` is set to reviewed. Existing Study Room import, route and direct availability were confirmed in `src/App.tsx`; no duplicate topic was created.
 - Latest lesson edits require fresh GitHub Actions verification. Do not mark the lesson released until `npm install`, `npm run build` and `npm run worker:check` all pass.
 - Preserve the established LessonRenderer regression fixes and defer mobile/desktop visual acceptance to the final project-wide review.
+
+
+## 2026-12-04 — Body Contouring After Massive Weight Loss CI passed and lesson released
+
+- Latest GitHub Actions run `47335433606` completed successfully: `npm install`, `npm run build` and `npm run worker:check` all passed.
+- Final audit: 27 unique teaching sections and 21 unique five-option Knowledge Check questions, with valid answer indices and no duplicate IDs. Expanded short explanations so they provide clinical reasoning rather than repeating the answer.
+- Added a source-grounded nutritional laboratory assessment question and strengthened explanations for post-bariatric deficiencies, lymphocele management, VTE prevention, lower-body-lift mechanics and perioperative safety.
+- The lesson's source review is marked reviewed; Study Room route and direct Interactive availability were already present and were confirmed. No duplicate topic or route was created.
+- Body Contouring After Massive Weight Loss is eligible for Interactive status.
+- **Next Aesthetic Surgery topic: Buttock Augmentation.** Inspect its existing lesson and the exact source mapping before changing it. Preserve the established curriculum order and do not create a duplicate.
+- Mobile/desktop visual acceptance remains reserved for the final project-wide review.

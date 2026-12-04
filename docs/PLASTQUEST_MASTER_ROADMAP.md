@@ -2993,3 +2993,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Commits: lesson `922fe9f0f6f1857f2f1e2543a0b82e2f0e593855`; App `86bc99bc1dde23e4174c971c4bc170364555cafb`; crosswalk `8ed86ef3efe0220b1f53f97eec79dc996183ea5b`; Hand Infection link `5585c69e5748dee6b5b80379affaef507d0a905b`; Facial Soft-Tissue link `ba35d0c271d23fd99993f14a8f4f1694021eb4f4`; Soft-Tissue link `64db0ea901dbdf81f42c386a40ac036646b51505`; review `4824fa097cc57383f36b5c0f91fe88760948b3de`.
 - CI for the Tetanus/Rabies lesson, App, crosswalk and three related lesson links is pending verification.
 - **Next exact step after CI:** Trauma & Emergency has reached its final topic. Resume the previously paused **Global Study Room Coverage Audit**, checking all domains for missing lessons, duplicates, source mapping, question quality, learner-facing source references and route/availability mismatches. Do not start a new curriculum domain before this audit is complete.
+
+
+## 2026-12-04 — Global Study Room Coverage Audit: first pass
+
+- Verified final Trauma & Emergency CI run `47355889837`: `npm install`, `npm run build` and `npm run worker:check` all passed.
+- Began the paused Global Study Room Coverage Audit across all eight visible worlds.
+- Counted 144 visible topic entries and 149 curriculum registry rows. Four registry-only Skin & Soft Tissue entries (Soft-tissue sarcoma, DFSP, Benign lesions, Margins and reconstruction) are not visible as standalone topics and need an editorial decision. Facial Soft-Tissue Trauma is intentionally cross-listed in Head & Neck and Trauma, sharing one lesson.
+- Route audit: 142/144 visible topics resolve to direct lesson or pilot routes. **Fat grafting** and **Hair transplantation** are the two confirmed missing learner-facing lessons despite existing source mappings.
+- Knowledge Search currently has 55 topic cards and 35 full-text indexed sections. It has duplicate Abdominal Wall Reconstruction cards, stale/ambiguous labels (Tendon injuries, Nerve injuries, Hand fractures, Facelift and neck lift), and does not cover the complete 144-topic curriculum. Full-text search is pilot-only, not yet comprehensive.
+- Flagged overlap between Skin Cancer and Melanoma umbrella lesson and the focused Melanoma / Non-melanoma Skin Cancer lessons for content review before removing or retaining any navigation item.
+- Internal audit: `docs/content-reviews/GLOBAL_STUDY_ROOM_COVERAGE_AUDIT.md`.
+- **Next exact step:** inspect the actual Janis Essentials Chapters 107 and 108 and corresponding Q&A Companion source files, then create and integrate Fat Grafting and Hair Transplantation lessons. Do not invent details or rely on chapter/page metadata alone.
+- Global audit remains open until tumour overlap, Knowledge Search coverage, route alignment, and final CI are resolved.

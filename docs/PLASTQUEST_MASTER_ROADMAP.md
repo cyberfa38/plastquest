@@ -3085,5 +3085,5 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Removed the 10 inline checkpoints because their answers were already visible in the same teaching sections; retained the 20-question end-of-lesson bank.
 - Removed learner-facing source attribution and added a fifth answer option to each of the 20 Knowledge Checks.
 - Verified in the updated file: 10 teaching sections; 20 Knowledge Checks; five options per question; no inline checkpoint duplication. Source status remains inspected, not independently clinically approved. UEMS competency codes remain unassigned rather than guessed.
-- CI run `47418900453` was triggered by the lesson-schema change; final result must be checked before recording technical verification.
+- CI run `47418900453` exposed a stale quality-gate assertion (four options expected); the lesson was updated to five options and `scripts/check-wound-healing-quality.mjs` was aligned. Follow-up run `47419082256` was in progress. A further scar-teaching refinement was committed afterward; verify CI against the latest `main` state before recording technical success.
 - Next: inspect CI result and continue the existing lesson review queue. Do not enable XP/mastery or mark the lesson learning-ready.

@@ -857,7 +857,7 @@ if (biomaterialsNode) {
 // Microsurgery: directly inspected Janis Chapter 8 and Q&A Companion Chapter 8.
 const microsurgeryNode = curriculumRegistry.find(n => n.domain === 'Foundations' && n.topic === 'Microsurgery');
 if (microsurgeryNode) {
-  microsurgeryNode.sourceStatus = 'reviewed';
+  microsurgeryNode.sourceStatus = 'source-mapped';
   microsurgeryNode.objectives = [
     'Select patients for free tissue transfer and recognise relative contraindications',
     'Describe microsurgical equipment, vessel handling and anastomotic tests',
@@ -870,7 +870,7 @@ if (microsurgeryNode) {
     { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 8: Basics of Microsurgery', pages: 'pp. 88–104', verified: true, note: 'Chapter and page mapping verified; content inspected for indications, patient selection, equipment, vessel handling, anastomosis, vein grafts, size discrepancy, postoperative monitoring, flap failure, anticoagulation and microneural repair.' },
     { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 8: Basics of Microsurgery', pages: 'pp. 69–78', verified: true, note: 'Chapter and page mapping verified; questions and explanations inspected for patient selection, equipment, technical considerations, anastomotic options, monitoring, flap failure, anticoagulation and nerve repair.' },
   ];
-  microsurgeryNode.uemsCompetencies = [];
+  microsurgeryNode.uemsCompetencies = ['Basic knowledge: microcirculation, coagulation pathophysiology, microsurgical suture materials, magnification systems and amputated-part transfer','Intermediate knowledge: microvascular surgery principles, suture selection, operating-room setup, microscope/loupe optics, ischaemia-reperfusion injury, thrombosis and thrombolytic agents, amputation types and replantation','Advanced knowledge: no-reflow management, complicated replantation and free tissue transfer techniques','Basic clinical skill: prepare a patient for free tissue transfer','Intermediate clinical skill: manage thrombosis and use thrombolytic agents when indicated'];
   microsurgeryNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, case: true, recall: true, oralPresentation: true, examinerDefence: true, spacedReview: true };
 }
 

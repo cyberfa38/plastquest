@@ -2413,3 +2413,11 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Automated inspection: 23 unique section IDs, 26 unique question IDs, five options and valid answer index for every MCQ. Build run for the first expansion commit passed; the subsequent operative-detail commit and review-document commit require their own CI verification.
 - Lesson status remains `inspected`, not clinically approved. **Keep Blepharoptosis In development until the latest CI run and rendered mobile/desktop lesson review pass.** Only then add it to the interactive availability registry. Do not award XP/mastery or claim independent clinical approval based solely on compilation or AI-assisted inspection.
 - Next task remains Blepharoptosis quality completion. After it passes the publication gate, continue to Face Lift; do not jump over it.
+
+
+### Blepharoptosis checkpoint visibility correction (2026-12-04)
+
+- Inspected the actual `LessonRenderer` visibility predicate rather than assuming all authored checkpoints would render.
+- Five checkpoints were hidden because their expected answers already appeared in the corresponding section text. Rewrote those answers so the reveal adds distinct clinical reasoning and passes the renderer's duplicate-content guard.
+- Rechecked all 23 section checkpoints against the exact renderer rule: **0 hidden checkpoints**.
+- Keep this as a required lesson QA step: calculate checkpoint visibility using the renderer's actual predicate before publishing any lesson; do not assume a checkpoint exists simply because it is present in the lesson data.

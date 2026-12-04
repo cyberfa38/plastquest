@@ -172,7 +172,7 @@ export const openFracturesOrthoplasticCareLesson: PlasticSurgeryLesson = {
     {
       id: 'ofoc-board',
       title: '10. Presenting an orthoplastic plan to the examiner',
-      kind: 'oral-framework',
+      kind: 'clinical-application',
       estimatedMinutes: 5,
       content: 'A clear board answer follows a safe sequence. First state that you will complete ATLS resuscitation and address life-threatening injuries. Then describe the limb: mechanism, wound, contamination, fracture pattern, vascular and neurological status, and associated compartment concerns. Explain that Gustilo-Anderson grading is provisional until operative assessment. Give early antibiotics and tetanus prophylaxis according to local protocol. State that you will involve senior orthopaedic and plastic surgeons and vascular surgery when required. Describe operative exploration, systematic debridement, stabilisation and restoration of perfusion as dictated by the injury. Finish with a specific coverage plan, early timing target, complication surveillance and rehabilitation.',
       bullets: [

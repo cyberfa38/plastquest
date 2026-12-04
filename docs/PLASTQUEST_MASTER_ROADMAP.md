@@ -2315,12 +2315,14 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Do not add source-recall phrasing or source names to learner-facing lesson text or questions. Keep source mapping internal.
 
 
-## 2026-12-04 — Medial Thigh Lift audit and source-verification gate
+## 2026-12-04 — Medial Thigh Lift source audit and implementation
 
-- The authoritative Aesthetic Surgery navigation sequence places **Medial thigh lift** after Brachioplasty and before Body Contouring After Massive Weight Loss; the corresponding Essentials topic is Chapter 121 (Chapter 120 is Abdominoplasty).
-- Audited the current repository before implementation: no dedicated Medial Thigh Lift lesson, Study Room route, Medical Search lesson entry or Source Crosswalk mapping exists. The existing curriculum row is retained; no duplicate topic or Case Arena case is created.
-- The prior shorthand “Thigh Lift” is normalised to the exact learner-facing curriculum label **Medial thigh lift**. Do not add a second “Thigh Lift” topic.
-- Release blocker: the exact Essentials of Plastic Surgery, 3rd ed. (2022), Chapter 121 and Q&A Companion, 2nd ed. (2023), Chapter 121 source contents were not present in the accessible repository or available source files during this audit. The UEMS body-contouring scope may be mapped only after direct inspection of the provided UEMS 2024 file.
-- Do not draft or register a substantive lesson, Knowledge Check or claim source inspection until those primary teaching and assessment materials are directly inspected. General model knowledge must not silently fill this gap.
-- Before implementation, retrieve and inspect the exact Chapter 121 materials and UEMS 2024 body-contouring pages. Then add one lesson file, route it under the exact “Medial thigh lift” key, register it once in Medical Search, add the internal Source Crosswalk mapping, and run the full quality/build workflow.
-- Existing mandatory quality gate remains binding: learner-facing prose and questions must not mention authors, books, chapters, sources or research process; checkpoint answers must add value instead of copying the section text; answer reveal must not duplicate the answer; empty/null/zero placeholders must not appear; inspect the full mobile lesson before marking complete.
+- The authoritative Aesthetic Surgery sequence remains **Liposuction → Brachioplasty → Abdominoplasty → Medial thigh lift → Body contouring after massive weight loss**. The learner-facing topic remains exactly **Medial thigh lift**; do not create a duplicate “Thigh Lift” row.
+- Directly inspected the uploaded Essentials of Plastic Surgery, 3rd ed. (2022), Chapter 121, pp. 1711–1716; Q&A Companion, 2nd ed. (2023), Chapter 121, pp. 1082–1088; and UEMS European Training Requirements for PRAS, Version 2/2024, Body Contouring module, pp. 25–27.
+- Added `src/LearningEngine/medialThighLiftLesson.ts`: 22 teaching sections, 20 original single-best-answer Knowledge Check questions and an oral challenge. The questions are newly written and do not reproduce the companion question wording.
+- Registered the lesson exactly once in Study Room routing and Medical Search. Added the internal Source Crosswalk node and UEMS mapping; no Case Arena case or extra learner-facing topic was created.
+- Corrected the existing Aesthetic lesson availability registry so Liposuction and Brachioplasty, as well as Medial thigh lift, are reported as interactive lessons rather than development placeholders.
+- Restored the Aesthetic topic seed entries for Liposuction and Brachioplasty. Their pre-existing mapping blocks had not been attaching to curriculum nodes because these topics were absent from the seed list.
+- UEMS explicitly lists **thigh lift** in the ADVANCED technical skills and procedures for body contouring. The same module also informs patient assessment, psychological suitability, risk-benefit analysis, consent, VTE prevention and management of secondary effects.
+- Lesson status remains source-inspected, not clinically approved. Do not mark the lesson clinically reviewed or approved without the required human review.
+- Mandatory quality gate remains binding: learner-facing prose and questions must not mention authors, books, chapters, sources or research process; checkpoint answers must add useful clinical reasoning rather than repeat the section text; answer reveal must not duplicate the answer; empty/null/zero placeholders must not appear; inspect the full lesson and mobile layout before marking complete.

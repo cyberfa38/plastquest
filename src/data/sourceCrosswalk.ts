@@ -3999,3 +3999,35 @@ if (ocularEmergencyNode) {
   ];
   ocularEmergencyNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true, oralPresentation: true };
 }
+
+
+// Hand trauma — integrated first-contact triage and routing to dedicated hand injury lessons.
+const handTraumaNode = curriculumRegistry.find(n => n.domain === 'Trauma' && n.topic === 'Hand trauma');
+if (handTraumaNode) {
+  handTraumaNode.sourceStatus = 'source-mapped';
+  handTraumaNode.objectives = [
+    'Identify immediate threats to hand viability and function',
+    'Take a mechanism-focused history and perform a documented pre-anaesthetic examination',
+    'Select initial radiographs and targeted adjunct investigations',
+    'Provide safe temporising wound care, immobilisation and referral',
+    'Recognise open fractures, vascular compromise, compartment syndrome, bites, tendon/nerve injury and amputation',
+    'Coordinate definitive injury-specific pathways without duplicating their operative teaching'
+  ];
+  handTraumaNode.prerequisites = ['Initial assessment and resuscitation', 'Basic hand examination', 'Hand anatomy and biomechanics', 'Soft-tissue trauma'];
+  handTraumaNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 71: Basic Hand Examination', pages: 'pp. 975–987', verified: true, note: 'Structured assessment of the injured hand, immediate threats, tendon, nerve, vascular and skeletal examination and initial imaging.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 71: Basic Hand Examination', pages: 'pp. 633–638', verified: true, note: 'Clinical hand examination and interpretation of initial findings.' },
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 85: Replantation', pages: 'pp. 1183–1198', verified: true, note: 'Initial preservation, transfer and replantation decision pathway for amputated parts.' },
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 91: Compartment Syndrome', pages: 'pp. 1260–1271', verified: true, note: 'Recognition of a time-critical compartment syndrome.' },
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 95: Hand Infections', pages: 'pp. 1316–1336', verified: true, note: 'Recognition of bite-related and deep hand infection risks.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', section: 'Hand Surgery and critical conditions/emergency index procedures', pages: 'pp. 84–95, 151–152', verified: true, note: 'Acute hand and wrist injury assessment, emergency management of upper-limb trauma, replantation, revascularisation, tendon repair, fracture fixation and nerve repair.' }
+  ];
+  handTraumaNode.uemsCompetencies = [
+    'Take a targeted hand-related history and perform a structured clinical examination',
+    'Recognise acute conditions that threaten hand viability and function',
+    'Select and interpret appropriate initial hand and wrist imaging',
+    'Coordinate emergency management of complex upper-limb trauma including replantation and revascularisation',
+    'Refer for specialist fracture, tendon, nerve, vascular, infection and soft-tissue management'
+  ];
+  handTraumaNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, complications: true, outcomesAndFollowUp: true, recall: true, oralPresentation: true };
+}

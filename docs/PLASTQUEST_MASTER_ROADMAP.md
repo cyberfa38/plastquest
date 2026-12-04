@@ -2226,3 +2226,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Lesson status is source-inspected; independent specialist clinical approval remains outstanding. Do not imply clinical approval or XP/mastery eligibility.
 - Validate current HEAD with `npm install`, `npm run build` and `npm run worker:check` before marking this integration build-verified.
 - **Next Aesthetic Surgery topic:** Face Lift (the next chapter in the primary source sequence). Audit for an existing lesson, route, search entry and source mapping before creating or modifying anything.
+
+
+## 2026-12-04 — Face Lift Study Room lesson
+- Audited the repository before authoring: no dedicated Face Lift lesson, Study Room route or Medical Search entry existed. Reused the existing combined "Facelift and neck lift" curriculum slot by splitting it into the distinct textbook topics Face Lift, Neck Lift and Perioral rejuvenation; no duplicate topic or Case Arena case was created.
+- Directly inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 112, pp. 1561–1576, including facial ageing, zonal analysis, incision design, vectors, skin-only and SMAS techniques, MACS, deep-plane/high-SMAS/composite/subperiosteal approaches, ancillary procedures, perioperative care and complications.
+- Inspected the aligned Q&A Companion Chapter 112, pp. 989–999. PLASTQUEST Knowledge Check questions are newly written and are not copied from the source.
+- Mapped UEMS only to the broader aesthetic face/forehead/scalp/lips/neck scope; no separately named facelift competency is claimed.
+- Added `src/LearningEngine/faceLiftLesson.ts` with 20 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- Integrated Face Lift into Study Room routing and Medical Search. Updated the existing curriculum slot and internal Source Crosswalk to separate Face Lift, Neck Lift and Perioral rejuvenation.
+- Learner-facing content and questions contain no book, author, chapter/page, curriculum or source-recall narration. Provenance remains internal.
+- Lesson status is source-inspected; independent specialist clinical approval remains outstanding. Do not imply clinical approval or XP/mastery eligibility.
+- Validate current HEAD with `npm install`, `npm run build` and `npm run worker:check` before marking build-verified.
+- **Next Aesthetic Surgery topic:** Neck Lift. Audit its existing lesson, route, search and source mapping before implementation.

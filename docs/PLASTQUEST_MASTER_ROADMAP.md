@@ -3389,3 +3389,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Burns remains inspected / source-mapped. Independent specialist clinical approval and learning-ready/XP/mastery eligibility remain pending. Global Study Room UI audit remains deferred until the topic sequence is complete.
 - **Next existing Skin & Soft Tissue topic:** Vascular anomalies. Audit its existing lesson before changing content; preserve its visible Study Room order.
 - Automated CI verification for the lesson, review record and roadmap commits is pending.
+
+
+## 2026-12-05 — Vascular Anomalies section checkpoint restoration
+- Continued the existing Skin & Soft Tissue sequence at **Vascular anomalies**, after Burns; preserved the existing topic key, route and 12-section lesson structure.
+- Added one independent learner-controlled Reveal Answer checkpoint to each of the 12 teaching sections. Answers and explanations are separate from the scored final Knowledge Check.
+- Preserved all 20 final Knowledge Check question IDs and five-option structures.
+- Reframed the final handheld Doppler question to remove learner-facing UEMS/source references; internal source mapping remains.
+- Structural verification: 12 sections, 12 checkpoints, 20 unique final question IDs; no source-attribution phrases in final question prompts.
+- Added `docs/content-reviews/VASCULAR_ANOMALIES_REVIEW.md` with QA notes and outstanding specialist clinical checks.
+- The lesson remains inspected / source-mapped; independent specialist clinical approval and learning-ready/XP/mastery eligibility remain pending. Global Study Room UI audit remains deferred until the topic sequence is complete.
+- **Next existing Skin & Soft Tissue topic:** Congenital melanocytic nevi. Audit its existing lesson before changing content; preserve the visible Study Room order.
+- Burns Build Check #2271 completed successfully (`npm install`, `npm run build`, and `npm run worker:check` all passed). Vascular Anomalies commit CI is pending verification.

@@ -3333,3 +3333,18 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Lesson version updated to 2.0.1. Source status remains inspected / source-mapped; independent specialist clinical approval and learning-ready/XP/mastery eligibility remain pending.
 - **Next existing Skin & Soft Tissue topic:** Melanoma. Continue the visible Study Room order; audit the existing lesson before making changes.
 - Automated CI verification for the lesson, crosswalk, review record and roadmap commits is pending.
+
+
+## 2026-12-05 — Melanoma clinical and implementation quality pass
+
+- Continued the actual Skin & Soft Tissue Study Room order after Benign and Premalignant Skin Lesions: **Melanoma**. Preserved the existing topic, route, lesson key and all 11 teaching sections.
+- Found that the 11 teaching sections had no independent section-level Knowledge Checks. Added one learner-controlled Reveal Answer checkpoint to each section; answers and explanations remain hidden until revealed and are separate from the scored final Knowledge Check.
+- Preserved all 20 final MCQ IDs and the five-option format. Validated every correct-answer index and rewrote all 20 explanations so they explain the clinical reasoning rather than repeating the answer.
+- Reviewed melanoma biology and subtypes, full-skin and nodal examination, diagnostic biopsy, Breslow thickness and pathology reporting, AJCC staging, stage-dependent imaging, wide excision margins, SLNB, clinically involved nodes, advanced systemic therapy, reconstruction and follow-up.
+- Reconciled older textbook/Q&A recommendations with the current ESMO cutaneous melanoma guideline (2024 update, published 2025): AJCC 8 staging; stage-dependent imaging; WLE margins of 0.5 cm in situ, 1 cm for invasive tumours up to 2 mm and 2 cm for tumours >2 mm; SLNB thresholds; and no routine completion lymph-node dissection after positive SLNB.
+- Kept the Q&A Companion's older completion lymphadenectomy statement out of learner-facing teaching because it is superseded by current European guidance. Added the ESMO guideline to internal lesson source metadata and the melanoma curriculum crosswalk; expanded the UEMS mapping to pp. 127–132.
+- Updated the melanoma lesson to version 0.1.1. No separate Oral Challenge block was added. Learner-facing lesson and questions contain no book, author, chapter, source-file or curriculum-reference narration.
+- Added `docs/content-reviews/MELANOMA_REVIEW.md`.
+- Lesson status remains `inspected`; crosswalk status remains `source-mapped`. Independent specialist clinical approval and learning-ready/XP/mastery eligibility remain pending. Global Study Room UI audit remains deferred until the topic sequence is complete.
+- **Next existing Skin & Soft Tissue topic:** Non-melanoma skin cancer. Audit its existing lesson before changing content; keep it separate from Melanoma and preserve the visible Study Room order.
+- Automated CI verification for the lesson, crosswalk, review record and roadmap commits is pending.

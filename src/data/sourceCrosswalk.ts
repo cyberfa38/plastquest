@@ -789,20 +789,24 @@ if (metacarpalPhalangealNode) {
 // Tissue expansion: directly inspected Janis Essentials Chapter 6 and Q&A Companion Chapter 6.
 const tissueExpansionNode = curriculumRegistry.find(n => n.domain === 'Foundations' && n.topic === 'Tissue expansion');
 if (tissueExpansionNode) {
-  tissueExpansionNode.sourceStatus = 'reviewed';
+  tissueExpansionNode.sourceStatus = 'source-mapped';
   tissueExpansionNode.objectives = [
-    'Explain the biological basis and tissue changes associated with expansion',
-    'Select expander design, size, shape and anatomical plane',
-    'Plan incision, pocket creation and initial inflation',
-    'Describe safe expansion timing and estimate tissue availability',
-    'Select clinical applications and recognise contraindications and complications',
+    'Explain creep, stress relaxation and the biological tissue changes associated with expansion',
+    'Select expander design, size, shape, port and anatomical plane',
+    'Plan incision orientation, pocket creation and initial inflation',
+    'Describe safe expansion timing, filling endpoints and tissue-gain estimation',
+    'Select appropriate clinical applications and recognise contraindications and complications',
   ];
   tissueExpansionNode.prerequisites = ['Wound healing', 'Basics of flaps', 'Perforator flaps', 'Reconstructive ladder'];
   tissueExpansionNode.sources = [
-    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 6: Tissue Expansion', pages: 'pp. 69–81', verified: true, note: 'Chapter and page mapping verified; content inspected for tissue-expander selection, placement, expansion process, reconstruction, clinical applications and complications.' },
-    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 6: Tissue Expansion', pages: 'pp. 54–62', verified: true, note: 'Chapter and page mapping verified; content inspected for tissue response, expander types, planning, expansion endpoints, tissue estimation, clinical applications and complications.' },
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 6: Tissue Expansion', pages: 'pp. 69–81', verified: true, note: 'Directly inspected for tissue response, expander design, operative placement, expansion process, tissue estimation, clinical applications and complications.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 6: Tissue Expansion', pages: 'pp. 54–62', verified: true, note: 'Directly inspected for tissue changes, expander subtypes, breast and scalp applications, planning, filling endpoints, tissue estimation and complications.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Head and Neck — Technical Skills and Procedures; Ear — Knowledge', pages: 'pp. 67, 76', verified: true, note: 'Directly mapped to the intermediate technical skill of managing tissue expansion in the head and neck and the basic knowledge objective of understanding tissue-expansion principles.' },
   ];
-  tissueExpansionNode.uemsCompetencies = [];
+  tissueExpansionNode.uemsCompetencies = [
+    'Basic knowledge: principles of tissue expansion',
+    'Intermediate technical skill: perform or manage tissue expansion in the head and neck',
+  ];
   tissueExpansionNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, case: true, recall: true, oralPresentation: true, examinerDefence: true };
 }
 

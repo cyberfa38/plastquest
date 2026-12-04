@@ -1,6 +1,6 @@
 # Noninvasive Body Contouring — Internal Content Review
 
-**Status:** Source review complete; technical CI pending  
+**Status:** Source review and technical CI completed; eligible for Interactive release  
 **Lesson:** `src/LearningEngine/noninvasiveBodyContouringLesson.ts`  
 **Study Room sequence:** Aesthetic Surgery, Chapter 127  
 **Source mapping:** Janis, *Essentials of Plastic Surgery*, 3rd ed., Chapter 127, pp. 1797–1803; Q&A Companion, 2nd ed., Chapter 127, pp. 1138–1143; UEMS ETR PRAS Version 2/2024, Technology — Energy-Based Devices, p. 147.
@@ -49,6 +49,7 @@
 - Technical CI is pending; do not mark the lesson released until all three gates pass.
 
 ## Release gate
-- Source mapping is reviewed; lesson status remains subject to CI and final content validation.
-- Required checks: `npm install`, `npm run build`, `npm run worker:check`.
+- `sourceReviewStatus` is reviewed.
+- GitHub Actions run `47340763200` passed `npm install`, `npm run build` and `npm run worker:check`.
+- The lesson is eligible for Interactive Study Room release.
 - Mobile/desktop visual acceptance remains a project-wide end-stage task.

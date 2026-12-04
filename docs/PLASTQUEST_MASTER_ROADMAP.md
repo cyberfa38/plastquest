@@ -3151,3 +3151,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Mapped the UEMS 2024 basic knowledge objective (principles of tissue expansion) and intermediate technical skill (tissue expansion in the head and neck), pp. 67 and 76. Updated the crosswalk to `source-mapped`; the lesson source status remains `inspected`.
 - Created `docs/content-reviews/TISSUE_EXPANSION_REVIEW.md`. Implementation QA is complete; independent clinical approval, learning-ready status, XP/mastery eligibility and final mobile/desktop visual acceptance remain pending.
 - **Next existing review item:** Microsurgery. Do not create a duplicate lesson or change the Foundations Study Room sequence.
+
+
+## 2026-12-05 — Foundations checkpoint audit/restoration and Microsurgery implementation
+
+- Re-audited all 30 exported Foundations lesson scaffolds for section-level checkpoint records and confirmed the previously documented removals in Wound Healing, Complex Wound Management and Sutures and Needles.
+- Restored 31 section-level Knowledge Check checkpoints: 9 in Wound Healing, 11 in Complex Wound Management and 11 in Sutures and Needles. Their final scored Knowledge Check banks remain intact.
+- Preserved existing section checkpoints in Basics of Flaps, Perforator Flaps, Reconstructive Ladder, Tissue Expansion, Negative Pressure Wound Therapy, Biomaterials and Microsurgery.
+- Fixed the shared LessonRenderer condition that could hide a valid checkpoint when its expected answer wording also appeared in the section teaching text. Checkpoint cards now remain visible; answers stay hidden until the learner chooses Reveal answer. Reveal state resets when changing sections.
+- Reviewed the existing Microsurgery scaffold against Janis Essentials Chapter 8 (pp. 88–104), Q&A Companion Chapter 8 (pp. 69–78), and UEMS 2024 Microsurgery pp. 121–122.
+- Retained seven teaching sections and seven section checkpoints; expanded the final Knowledge Check to 13 questions, each with five options, and added UEMS basic/intermediate/advanced knowledge and clinical-skill mapping.
+- Connected the existing Microsurgery scaffold to App.tsx import, direct lesson topic registration and Study Room renderer. No duplicate topic or route was created; Foundations navigation order remains unchanged.
+- Corrected the Microsurgery crosswalk status to source-mapped rather than reviewed. Lesson source status remains inspected; independent clinical approval and learning-ready status are not granted.
+- Added docs/content-reviews/FOUNDATIONS_CHECKPOINT_AUDIT.md and docs/content-reviews/MICROSURGERY_REVIEW.md.
+- **Next:** continue the existing Foundations sequence with Biomaterials after Microsurgery implementation QA. Do not create a duplicate lesson or change the topic order.

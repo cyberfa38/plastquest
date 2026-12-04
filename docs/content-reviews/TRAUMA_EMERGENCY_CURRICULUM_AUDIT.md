@@ -169,3 +169,15 @@ This is an audit document, not a lesson release. Trauma & Emergency remains unde
 - Internal review: `docs/content-reviews/COMPARTMENT_SYNDROME_REVIEW.md`.
 - Lesson source metadata remains `reviewed`; CI for the latest lesson/crosswalk corrections is pending verification.
 - Next exact topic: **Crush and degloving**, after audit of overlap with soft-tissue trauma, open fractures, compartment syndrome and reconstruction modules.
+
+
+## 2026-12-04 — Crush and degloving implementation
+
+- Audited overlap with Soft-tissue trauma, Open fractures and orthoplastic care, Compartment syndrome and Mangled extremity and salvage decisions. No dedicated crush/degloving lesson existed.
+- Created `src/LearningEngine/crushDeglovingLesson.ts` with 9 teaching sections, 10 original Knowledge Check questions and an oral challenge.
+- The module focuses on crush physiology/systemic complications, open and closed degloving, circumferential and multiplanar injury patterns, tissue viability, closed internal degloving/Morel-Lavallée lesions, investigations and staged management.
+- General wound care, open-fracture debridement/fixation, fasciotomy and limb salvage/amputation decisions remain in their dedicated lessons; the new module links to them instead of duplicating their detailed operative content.
+- Sources: Janis Essentials Chapter 67 (pp. 902–905, 915–916), Chapter 17 (pp. 236–237), Chapter 91 (pp. 1260–1271); Q&A Companion Chapter 67 (pp. 595–596); UEMS 2024 Lower Limb (pp. 110–112).
+- Internal review: `docs/content-reviews/CRUSH_AND_DEGLOVING_REVIEW.md`.
+- Source status `inspected`; independent clinical/editorial approval pending. CI for current code changes is pending.
+- Next exact topic: **Tetanus and rabies considerations**; audit existing bite and infection lessons before creating a concise exposure/prophylaxis pathway. Do not copy dated vaccine schedules.

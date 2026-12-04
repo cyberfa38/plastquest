@@ -3422,3 +3422,28 @@ if (blepharoptosisNode) {
   ];
   blepharoptosisNode.uemsCompetencies = [];
 }
+
+ 
+// Brow Lift — internal source mapping based on direct inspection of the dedicated forehead and brow chapter.
+const browLiftNode = curriculumRegistry.find(n => n.domain === 'Aesthetic' && n.topic === 'Brow Lift');
+if (browLiftNode) {
+  browLiftNode.sourceStatus = 'source-mapped';
+  browLiftNode.objectives = [
+    'Describe brow elevator and depressor anatomy and their innervation',
+    'Assess brow position, forehead height, hairline, skin quality and dynamic rhytids',
+    'Differentiate brow ptosis from dermatochalasis and blepharoptosis',
+    'Select nonsurgical and surgical options according to patient anatomy',
+    'Compare coronal, pretrichial, endoscopic, temporal, transblepharoplasty and direct approaches',
+    'Choose dissection planes and release retaining attachments safely',
+    'Apply muscle weakening and fixation principles',
+    'Protect the supraorbital, supratrochlear and temporal facial nerve branches',
+    'Recognise and manage complications and counsel about recurrence'
+  ];
+  browLiftNode.prerequisites = ['Aesthetic facial anatomy', 'Facial analysis'];
+  browLiftNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 109: Brow Lift', pages: 'pp. 1513–1524', verified: true, note: 'Directly inspected brow musculature, motor and sensory anatomy, ageing, aesthetic analysis, surgical approaches, dissection planes, muscle weakening, fixation, procedure selection and complications.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 109: Brow Lift', pages: 'pp. 955–965', verified: true, note: 'Directly inspected applied anatomy, patient selection, nonsurgical management, sentinel vein, aesthetic assessment, approach selection, endoscopic technique, fixation mechanics and complications. PLASTQUEST questions are newly written.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Aesthetic Surgery of Face, Orbit, Forehead, Scalp, Lips & Neck', pages: 'pp. 19–20', verified: true, note: 'Mapped only to the broader forehead and facial aesthetic surgery scope; no separate named brow-lift competency is claimed.' }
+  ];
+  browLiftNode.uemsCompetencies = [];
+}

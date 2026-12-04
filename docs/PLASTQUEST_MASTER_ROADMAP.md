@@ -3263,3 +3263,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Updated lesson version to 0.1.1, expanded the source crosswalk and added docs/content-reviews/COMPLICATION_PREVENTION_REVIEW.md. Lesson status remains inspected / crosswalk status source-mapped. No dedicated Complication Prevention UEMS competency code was verified; none was invented. Independent clinical approval and learning-ready/XP/mastery eligibility remain pending.
 - **Next existing Foundations topic:** Skin anatomy. Continue the current order; do not create a duplicate lesson or change Study Room navigation.
 - Final code/structure CI runs 47438917984 and 47438974756 and source-crosswalk run 47439190797 completed successfully; npm install, npm run build and npm run worker:check passed.
+
+## 2026-12-05 — Skin Anatomy implementation quality pass
+
+- Reviewed the existing Skin & Soft Tissue → Skin anatomy lesson against Janis Essentials Chapter 16 (pp. 215–222), Q&A Companion Chapter 16 (pp. 151–157), and the UEMS 2024 Skin and Soft Tissue Surgery — Basic Sciences and Skin Assessment competency (p. 127), using the existing five Markdown source library.
+- Found that all 10 existing teaching sections lacked section-level Knowledge Check records. Restored learner-controlled checkpoints and added a clinical-application section, bringing the lesson to 11 teaching sections and 11 section-level checkpoints.
+- Confirmed that the shared LessonRenderer displays checkpoint questions while keeping expected answers and explanations hidden until Reveal answer is selected. Section checkpoints remain separate from the scored final Knowledge Check.
+- Preserved all 18 final MCQ IDs and the five-option format; validated every answer index. Reviewed checkpoint overlap and revised the vascular checkpoint so it tests cutaneous plexus organisation rather than repeating the final question about epidermal nutrient diffusion.
+- Added an oral challenge and clinical application of skin thickness, dermal quality, elasticity, actinic damage, tissue fragility, wound-healing history and the cutaneous vascular plexuses to reconstructive planning.
+- Removed learner-facing source narration from lesson prose, tables and question explanations. Kept chapter provenance and UEMS mapping in internal metadata only.
+- Reframed classical sensory-receptor associations with appropriate qualification and clarified that the hypodermis is not part of the skin proper.
+- Updated the lesson version to 0.1.1 and the curriculum checklist to reflect core knowledge, anatomy, clinical application, recall and oral presentation. Added docs/content-reviews/SKIN_ANATOMY_REVIEW.md.
+- Lesson status remains inspected / crosswalk status source-mapped. Regional vascular, neuronal and lymphatic maps remain assigned to relevant regional anatomy topics. Independent clinical approval and learning-ready/XP/mastery eligibility remain pending.
+- **Next existing Skin & Soft Tissue topic:** Wound closure. Continue the visible Study Room order; do not create a duplicate lesson or change navigation.
+- Automated CI verification for the lesson, crosswalk, review record and roadmap commits is pending.

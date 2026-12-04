@@ -2447,3 +2447,13 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - The automated screen checks for missing explanations, very short explanations, answer-identical text and generic boilerplate. It is a screening heuristic, not proof of clinical correctness; final clinical review and learner-rendered inspection remain required.
 - **Global publication gate:** audit every Knowledge Check explanation before a lesson becomes Interactive. It must explain why the answer is correct in clinical terms (anatomy, mechanism, assessment, treatment rationale, complication or safety consequence). Never repeat only the answer or use generic filler. If the approved sources do not support an explanation, flag the gap rather than inventing one.
 - No availability status was changed. The seven edited lesson files plus the Blepharoplasty lesson need fresh CI and rendered app QA before release. Keep the established curriculum order and do not jump ahead.
+
+
+## 2026-12-04 — Blepharoptosis Knowledge Check explanation re-audit
+
+- Resumed at the correct curriculum position: Blepharoptosis, after Blepharoplasty and before Face Lift. No lesson was skipped and no availability status was changed.
+- Re-audited the current Blepharoptosis lesson: 24 unique teaching sections, 26 unique Knowledge Check questions, all with five options and valid answer indices; all 24 active-recall checkpoints pass the current LessonRenderer duplicate-content visibility predicate.
+- The explanation-quality screen identified two explanations that were too brief to teach the clinical rationale: deprivation amblyopia in a child with visual-axis obstruction, and the balance between eyelid elevation and corneal protection. Both explanations were expanded with the underlying mechanism and clinical consequence.
+- Commit: `14b3a753e7535739032a6686f7fe5b6e88f4d98d`. CI run `47301256797` was queued at the time of this note.
+- Blepharoptosis remains In development. It is not eligible for Interactive until the latest CI passes and deployed mobile/desktop visual QA confirms section navigation, all checkpoint reveals, MCQ feedback, progress completion and XP behaviour. The lesson's `sourceReviewStatus` remains `inspected`, so completion XP/mastery must remain gated.
+- After all release gates pass, update its status to Interactive and proceed to Face Lift. Do not skip or reorder topics.

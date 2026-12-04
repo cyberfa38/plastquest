@@ -2962,3 +2962,19 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - CI for the two compartment-syndrome corrections is pending verification.
 - **Next exact step after CI:** Trauma topic 11, **Crush and degloving**. Audit existing soft-tissue trauma, open-fracture, compartment syndrome and reconstruction lessons first; create only the distinct crush/degloving injury-pattern pathway without duplicating debridement or coverage techniques.
 - Global Study Room Coverage Audit remains paused until Trauma & Emergency is complete.
+
+
+## 2026-12-04 — Compartment syndrome CI verified; Crush and degloving implemented
+
+- Verified compartment syndrome lesson and crosswalk correction runs `47351262395` and `47351296819`; both passed `npm install`, `npm run build` and `npm run worker:check`.
+- Created `src/LearningEngine/crushDeglovingLesson.ts` with 9 teaching sections, 10 original Knowledge Check questions and an oral challenge.
+- Integrated the Trauma topic into Study Room availability and direct rendering in `src/App.tsx`; added UEMS and source mapping in `src/data/sourceCrosswalk.ts`.
+- Scope: crush injury patterns and systemic crush syndrome, open/closed/circumferential/multiplanar degloving, tissue viability, closed internal degloving/Morel-Lavallée lesions, investigations, staged tissue preservation, temporary management, reconstruction principles and complications.
+- Duplication boundaries: general wound care remains in Soft-tissue trauma; open fracture sequencing in Open fractures; pressure measurement/fasciotomy in Compartment syndrome; salvage/amputation decisions in Mangled extremity. This lesson links to those pathways without repeating their operative teaching.
+- Sources inspected: Janis Essentials Chapter 67 (pp. 902–905, 915–916), Chapter 17 (pp. 236–237), Chapter 91 (pp. 1260–1271); Q&A Companion Chapter 67 (pp. 595–596); UEMS 2024 Lower Limb (pp. 110–112).
+- Internal review: `docs/content-reviews/CRUSH_AND_DEGLOVING_REVIEW.md`.
+- Source status: `inspected`, not independently clinically approved.
+- Commits: lesson `50f550b5b74c55d59d460eee7f0db0bf449e87b3`; App `6506a6a92bd91726483b2fe0efe16ea80d499179`; crosswalk `0c3ea798e38a63005ba8d834734769788b3e1c08`; review `8e95c1056753c3aa61eae2e1c3d212033239fe22`.
+- CI for the crush/degloving lesson, App integration and crosswalk is pending verification.
+- **Next exact step after CI:** Trauma topic 12, **Tetanus and rabies considerations**. Audit existing bite/wound and infection lessons first; build only a concise prophylaxis/exposure decision lesson and do not reproduce dated vaccine or immunoglobulin schedules. Use current local public-health guidance for schedules and dosing.
+- Global Study Room Coverage Audit remains paused until Trauma & Emergency is complete.

@@ -38,6 +38,7 @@ import { blepharoptosisLesson } from './LearningEngine/blepharoptosisLesson';
 import { faceLiftLesson } from './LearningEngine/faceLiftLesson';
 import { neckLiftLesson } from './LearningEngine/neckLiftLesson';
 import { perioralRejuvenationLesson } from './LearningEngine/perioralRejuvenationLesson';
+import { genioplastyLesson } from './LearningEngine/genioplastyLesson';
 import { nasalTraumaLesson } from './LearningEngine/nasalTraumaLesson';
 import { mandibularFracturesLesson } from './LearningEngine/mandibularFracturesLesson';
 import { headNeckCancerLesson } from './LearningEngine/headNeckCancerLesson';

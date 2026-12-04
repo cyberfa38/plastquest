@@ -58,7 +58,7 @@ const topicSeed: { domain: string; part: string; topics: string[] }[] = [
  {domain:'Breast',part:'Part IV — Breast',topics:['Breast anatomy and embryology','Congenital breast deformities','Augmentation','Mastopexy','Augmentation-mastopexy','Breast reduction','Gynecomastia','Breast cancer','Autologous reconstruction','Implant reconstruction','Secondary reconstruction','Nipple-areola reconstruction','Breast assessment','Oncoplastic techniques']},
  {domain:'Trunk & Lower Extremity',part:'Part V — Trunk & Lower Extremity',topics:['Chest wall reconstruction','Abdominal wall reconstruction','Posterior trunk reconstruction','Perineal reconstruction','Genitourinary reconstruction','Pressure sores','Lower extremity reconstruction','Foot ulcers','Lymphedema']},
  {domain:'Hand Surgery',part:'Part VI — Hand, Wrist & Upper Extremity',topics:['Hand anatomy and biomechanics','Basic hand examination','Congenital hand anomalies','Carpal fractures','Carpal instability and dislocations','Distal radius fractures','Metacarpal and phalangeal fractures','Fingertip and nail-bed injuries','Flexor tendon injuries','Extensor tendon injuries','Peripheral nerve injuries','Peripheral nerve reconstruction','Brachial plexus','Hand and finger amputations','Replantation','Hand transplantation','Targeted muscle reinnervation','Hand rehabilitation','Thumb reconstruction','Soft-tissue coverage of the hand and upper extremity','Dupuytren disease','Compression neuropathies','Tendon transfers','Hand infections','Benign and malignant masses of the hand','Rheumatoid arthritis of the hand','Osteoarthritis of the hand','Upper-extremity vascular disorders']},
- {domain:'Aesthetic',part:'Part VII — Aesthetic Surgery',topics:['Aesthetic facial anatomy','Facial analysis','Skin care','Neurotoxins','Soft-tissue fillers','Rhinoplasty','Secondary Rhinoplasty','Rhinoplasty principles','Brow Lift','Blepharoplasty','Blepharoptosis','Facelift and neck lift','Fat grafting','Otoplasty','Body contouring','Aesthetic complications']},
+ {domain:'Aesthetic',part:'Part VII — Aesthetic Surgery',topics:['Aesthetic facial anatomy','Facial analysis','Skin care','Neurotoxins','Soft-tissue fillers','Rhinoplasty','Secondary Rhinoplasty','Rhinoplasty principles','Brow Lift','Blepharoplasty','Blepharoptosis','Face Lift','Neck Lift','Perioral rejuvenation','Fat grafting','Otoplasty','Body contouring','Aesthetic complications']},
  {domain:'Trauma',part:'Cross-cutting — Trauma & Emergency',topics:['Initial assessment and resuscitation','ABCDE primary survey','Soft-tissue trauma','Soft-tissue injuries','Open fractures and orthoplastic care','Mangled extremity and salvage decisions','Vascular injury','Facial soft-tissue trauma','Hand trauma','Compartment syndrome','Crush and degloving','Tendon and nerve injuries','Tetanus and rabies considerations','Burn assessment and TBSA','Fluid resuscitation','Inhalation injury','Escharotomy','Burn wound excision and grafting']},
 ];
 const emptyChecklist = {
@@ -3446,4 +3446,17 @@ if (browLiftNode) {
     { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Aesthetic Surgery of Face, Orbit, Forehead, Scalp, Lips & Neck', pages: 'pp. 19–20', verified: true, note: 'Mapped only to the broader forehead and facial aesthetic surgery scope; no separate named brow-lift competency is claimed.' }
   ];
   browLiftNode.uemsCompetencies = [];
+}
+
+
+// Face Lift — internal mapping based on direct inspection of the dedicated chapter.
+const faceLiftNode = curriculumRegistry.find(n => n.domain === 'Aesthetic' && n.topic === 'Face Lift');
+if (faceLiftNode) {
+  faceLiftNode.sourceStatus = 'source-mapped';
+  faceLiftNode.objectives = ['Analyse facial ageing and facial proportions','Assess patient suitability, risks and expectations','Compare skin-only, SMAS, deep-plane, composite and subperiosteal techniques','Plan incision placement, vectors and fixation','Prevent and manage haematoma, nerve injury and skin-flap compromise'];
+  faceLiftNode.prerequisites = ['Aesthetic facial anatomy','Facial analysis','Brow Lift','Blepharoplasty'];
+  faceLiftNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 112: Face Lift', pages: 'pp. 1561–1576', verified: true, note: 'Directly inspected facial ageing, preoperative analysis, incision design, vectors, SMAS and deep-plane techniques, perioperative management and complications.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 112: Face Lift', pages: 'pp. 989–999', verified: true, note: 'Inspected chapter alignment and applied question coverage; PLASTQUEST questions are newly written.' }
+  ];
 }

@@ -3460,3 +3460,24 @@ if (faceLiftNode) {
     { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 112: Face Lift', pages: 'pp. 989–999', verified: true, note: 'Inspected chapter alignment and applied question coverage; PLASTQUEST questions are newly written.' }
   ];
 }
+
+
+// Neck Lift — internal source mapping based on direct inspection of the dedicated chapter.
+const neckLiftNode = curriculumRegistry.find(n => n.domain === 'Aesthetic' && n.topic === 'Neck Lift');
+if (neckLiftNode) {
+  neckLiftNode.sourceStatus = 'source-mapped';
+  neckLiftNode.objectives = [
+    'Describe layered cervical anatomy, platysma and nerves at risk',
+    'Assess skin, fat compartments, platysma, deep structures, chin and cervicomental angle',
+    'Select liposuction, submental, isolated or combined face and neck procedures',
+    'Compare medial platysmaplasty, corset techniques and lateral suspension',
+    'Prevent and manage contour deformity, nerve injury and revision problems'
+  ];
+  neckLiftNode.prerequisites = ['Aesthetic facial anatomy', 'Facial analysis', 'Face Lift'];
+  neckLiftNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 113: Neck Lift', pages: 'pp. 1580–1601', verified: true, note: 'Directly inspected cervical layers, platysma anatomy, nerve relations, patient assessment, fat compartments, procedure selection, platysmaplasty, skin redraping and complications.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 113: Neck Lift', pages: 'Chapter 113; answer section begins p. 1003', verified: true, note: 'Inspected applied questions and explanations on platysma, marginal mandibular and great auricular nerves, procedure selection, complications and revision. PLASTQUEST questions are newly written.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Aesthetic Surgery of Face, Orbit, Forehead, Scalp, Lips & Neck', pages: 'pp. 19–20', verified: true, note: 'Mapped only to the broader aesthetic face and neck scope; no separate named neck-lift competency is claimed.' }
+  ];
+  neckLiftNode.uemsCompetencies = [];
+}

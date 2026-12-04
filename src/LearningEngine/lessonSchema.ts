@@ -254,6 +254,7 @@ export const woundClosureLessonScaffold: PlasticSurgeryLesson = {
         'Avoid crushing tissue with forceps and repeated unnecessary needle passes.',
         'Do not close simply because the skin edges can be brought together: assess whether closure threatens perfusion or seals an unsuitable wound.'
       ],
+      checkpoint: { question: "What factors must be assessed before deciding whether an acute wound is suitable for definitive primary closure?", expectedAnswer: "Assess the mechanism, timing, location, dimensions and depth; contamination, infection, foreign bodies and tissue viability; possible injury to nearby nerves, vessels, tendons or bone; local perfusion and tension; and systemic factors such as diabetes, smoking, obesity and immunosuppression. Check tetanus status when relevant.", explanation: "Primary closure is appropriate only when the wound bed and patient factors support safe healing. A wound should not be closed simply because its edges can be approximated." },
     },
     {
       id: 'wound-bed', title: '2. Wound-bed preparation: debridement and irrigation', kind: 'algorithm', estimatedMinutes: 8,
@@ -265,6 +266,7 @@ export const woundClosureLessonScaffold: PlasticSurgeryLesson = {
         'Irrigation removes gross contamination and foreign bodies; adequate technique and volume are more important than choosing a supposedly superior fluid.',
         'Irrigation does not replace debridement when necrotic tissue or biofilm is present.'
       ],
+      checkpoint: { question: "What are the clinical endpoints of adequate sharp debridement in skin, fat, tendon, muscle and bone?", expectedAnswer: "Healthy bleeding skin edges with dense dermis; viable soft yellow fat; firm, solid tendon; red bleeding muscle; and hard healthy bone with punctate bleeding.", explanation: "Progressive sharp debridement allows reassessment of tissue viability. Do not use these endpoints as a substitute for anatomical judgement, especially in specialised facial tissue." },
     },
     {
       id: 'closure-strategies', title: '3. Primary, delayed primary and secondary closure', kind: 'comparison', estimatedMinutes: 7,
@@ -283,6 +285,7 @@ export const woundClosureLessonScaffold: PlasticSurgeryLesson = {
         'Beware distortion in anatomically sensitive areas: secondary healing can cause lower-eyelid ectropion or nasal alar/nostril distortion.',
         'Secondary healing may take at least 6–8 weeks, depending on the anatomical site and defect size.'
       ],
+      checkpoint: { question: "A contaminated wound has oedema and uncertain tissue viability. How do you choose between primary, delayed primary and secondary closure?", expectedAnswer: "Do not force immediate primary closure when contamination, oedema or viability is unsuitable. Irrigate and debride, manage the wound open with appropriate dressings and reassessment, then consider delayed primary closure once the wound is clean and viable. Use secondary intention when direct closure remains unsuitable or would distort adjacent structures.", explanation: "The decision depends on wound evolution, tissue viability, infection risk, defect size, anatomical location and the consequences of contraction." },
     },
     {
       id: 'suture-principles', title: '4. Suture principles and material selection', kind: 'text', estimatedMinutes: 8,
@@ -295,6 +298,7 @@ export const woundClosureLessonScaffold: PlasticSurgeryLesson = {
         'Avoid braided sutures in contaminated wounds; monofilament material may be preferred.',
         'Deep sutures support the wound while superficial sutures are removed according to site and clinical context.'
       ],
+      checkpoint: { question: "How do you select suture material and layer strategy for a wound under tension?", expectedAnswer: "Use buried absorbable sutures in appropriate deep layers to reduce dead space and transfer tension away from the skin. Choose a material with tensile-strength retention suited to the healing interval and use the smallest calibre that provides adequate support. Avoid excessive superficial tension and consider monofilament material in contaminated wounds.", explanation: "Layered closure should distribute load without strangulating the wound edges. The choice also depends on tissue type, contamination and the need for later removal." },
     },
     {
       id: 'suture-techniques', title: '5. Suture techniques, eversion and special patterns', kind: 'comparison', estimatedMinutes: 8,
@@ -316,6 +320,7 @@ export const woundClosureLessonScaffold: PlasticSurgeryLesson = {
         'Avoid excessive mattress-suture compression and tissue strangulation.',
         'A figure-of-eight suture can secure fascia, muscle or tendon and help haemostasis, but it is not appropriate for skin closure.'
       ],
+      checkpoint: { question: "What technical principles help achieve a durable, well-aligned skin closure while protecting perfusion?", expectedAnswer: "Handle tissue atraumatically, take accurate symmetrical bites, evert the dermal edges where appropriate, distribute tension evenly and avoid overtightening. Select a pattern suited to wound geometry and tissue quality; use bolsters when needed to reduce focal pressure.", explanation: "An everted dermal ridge is usually temporary. Excessive mattress-suture compression can cause ischaemia or cut-through, particularly in fragile tissue." },
     },
     {
       id: 'staples-adhesives', title: '6. Staples, tissue adhesives and strips', kind: 'comparison', estimatedMinutes: 6,
@@ -327,6 +332,7 @@ export const woundClosureLessonScaffold: PlasticSurgeryLesson = {
         'Tissue adhesives provide a waterproof seal and reduce wound-care burden; local hypersensitivity reactions are uncommon but reported.',
         'Surgical strips can support a sutured wound or close selected low-tension wounds.'
       ],
+      checkpoint: { question: "When are staples, tissue adhesive and adhesive strips appropriate, and what are their main limitations?", expectedAnswer: "Staples are rapid and useful for long wounds or scalp closure but may be uncomfortable to remove and can leave track marks if retained too long. Tissue adhesive suits short, clean, well-approximated low-tension wounds after deep support is provided when needed; it should remain on the skin surface. Strips support selected low-tension wounds or reinforce a closure but do not replace deep sutures.", explanation: "Choose the closure method according to tension, wound depth, edge quality, anatomical site, contamination and cosmetic priorities." },
     },
     {
       id: 'suture-removal-complications', title: '7. Suture removal, complications and final checklist', kind: 'key-points', estimatedMinutes: 6,
@@ -346,6 +352,7 @@ export const woundClosureLessonScaffold: PlasticSurgeryLesson = {
         'Check for haematoma/seroma, infection, edge ischaemia or necrosis, dehiscence and evolving scar problems.',
         'Reassess the patient, wound and closure choice rather than applying a fixed rule to every anatomical site.'
       ],
+      checkpoint: { question: "What complications should you actively look for after wound closure, and which factors increase the risk?", expectedAnswer: "Look for haematoma or seroma, infection, wound-edge ischaemia or necrosis, dehiscence and abnormal scar formation. Risk is influenced by contamination, poor perfusion, excessive tension, dead space, tissue trauma, comorbidities and inappropriate closure selection.", explanation: "Early review should assess both the wound and the patient's healing risks. Suture-removal timings are guides and should be adjusted for site, tension, age and clinical progress." },
     }
   ],
   knowledgeCheck: [
@@ -371,8 +378,7 @@ export const woundClosureLessonScaffold: PlasticSurgeryLesson = {
     {id:'wc-q20',type:'single-best-answer',sourceId:'essentials-2022-ch17',sourceTopic:'tissue-adhesive-technique',weakPointTags:['adhesive','technical-error'],difficulty:'advanced',reviewStatus:'content-inspected',prompt:'What can happen if liquid tissue adhesive seeps into the wound between the skin edges?',options:['It improves deep dermal apposition','It may cause discomfort and hold the edges apart','It increases tensile strength of deep fascia','It prevents all scar formation','It can be safely placed within the wound to bond deep tissues'],correctIndex:1,answer:'It may cause discomfort and hold the edges apart.',explanation:'Use forceps to evert and seal the edges, and keep adhesive on the skin surface.'}
   ],
   caseLinks: [],
-  oralChallenge: 'A patient presents with a contaminated wound and local oedema. Assess the wound, prepare the wound bed, choose a closure strategy, justify your technique and discuss complications.',
-  version: '0.1.0'
+  version: '0.1.1'
 };
 
 

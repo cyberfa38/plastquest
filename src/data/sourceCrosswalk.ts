@@ -58,7 +58,7 @@ const topicSeed: { domain: string; part: string; topics: string[] }[] = [
  {domain:'Breast',part:'Part IV — Breast',topics:['Breast anatomy and embryology','Congenital breast deformities','Augmentation','Mastopexy','Augmentation-mastopexy','Breast reduction','Gynecomastia','Breast cancer','Autologous reconstruction','Implant reconstruction','Secondary reconstruction','Nipple-areola reconstruction','Breast assessment','Oncoplastic techniques']},
  {domain:'Trunk & Lower Extremity',part:'Part V — Trunk & Lower Extremity',topics:['Chest wall reconstruction','Abdominal wall reconstruction','Posterior trunk reconstruction','Perineal reconstruction','Genitourinary reconstruction','Pressure sores','Lower extremity reconstruction','Foot ulcers','Lymphedema']},
  {domain:'Hand Surgery',part:'Part VI — Hand, Wrist & Upper Extremity',topics:['Hand anatomy and biomechanics','Basic hand examination','Congenital hand anomalies','Carpal fractures','Carpal instability and dislocations','Distal radius fractures','Metacarpal and phalangeal fractures','Fingertip and nail-bed injuries','Flexor tendon injuries','Extensor tendon injuries','Peripheral nerve injuries','Peripheral nerve reconstruction','Brachial plexus','Hand and finger amputations','Replantation','Hand transplantation','Targeted muscle reinnervation','Hand rehabilitation','Thumb reconstruction','Soft-tissue coverage of the hand and upper extremity','Dupuytren disease','Compression neuropathies','Tendon transfers','Hand infections','Benign and malignant masses of the hand','Rheumatoid arthritis of the hand','Osteoarthritis of the hand','Upper-extremity vascular disorders']},
- {domain:'Aesthetic',part:'Part VII — Aesthetic Surgery',topics:['Aesthetic facial anatomy','Facial analysis','Skin care','Neurotoxins','Soft-tissue fillers','Rhinoplasty','Secondary Rhinoplasty','Rhinoplasty principles','Brow Lift','Blepharoplasty','Blepharoptosis','Face Lift','Neck Lift','Perioral rejuvenation','Fat grafting','Otoplasty','Body contouring','Aesthetic complications']},
+ {domain:'Aesthetic',part:'Part VII — Aesthetic Surgery',topics:['Aesthetic facial anatomy','Facial analysis','Skin care','Neurotoxins','Soft-tissue fillers','Rhinoplasty','Secondary Rhinoplasty','Rhinoplasty principles','Brow Lift','Blepharoplasty','Blepharoptosis','Face Lift','Neck Lift','Perioral rejuvenation','Fat grafting','Otoplasty','Liposuction','Brachioplasty','Abdominoplasty','Medial thigh lift','Body contouring','Body contouring after massive weight loss','Buttock augmentation','Aesthetic complications']},
  {domain:'Trauma',part:'Cross-cutting — Trauma & Emergency',topics:['Initial assessment and resuscitation','ABCDE primary survey','Soft-tissue trauma','Soft-tissue injuries','Open fractures and orthoplastic care','Mangled extremity and salvage decisions','Vascular injury','Facial soft-tissue trauma','Hand trauma','Compartment syndrome','Crush and degloving','Tendon and nerve injuries','Tetanus and rabies considerations','Burn assessment and TBSA','Fluid resuscitation','Inhalation injury','Escharotomy','Burn wound excision and grafting']},
 ];
 const emptyChecklist = {
@@ -3576,5 +3576,34 @@ if (brachioplastyNode) {
     'ADVANCED technical skill: perform or manage brachioplasty',
     'Body-contouring clinical skills: assess skin excess and laxity, plan intervention, assess psychological suitability, perform risk-benefit analysis and consent',
     'Body-contouring technical skills: manage wound care, closure, drainage and secondary contouring'
+  ];
+}
+
+
+// Medial thigh lift — internal source mapping based on direct Chapter 121 and UEMS inspection.
+const medialThighLiftNode = curriculumRegistry.find(n => n.domain === 'Aesthetic' && n.topic === 'Medial thigh lift');
+if (medialThighLiftNode) {
+  medialThighLiftNode.sourceStatus = 'source-mapped';
+  medialThighLiftNode.objectives = [
+    'Describe the superficial fascial system, Colles’ fascia and medial thigh support anatomy',
+    'Identify the femoral triangle and preserve proximal lymphatic-bearing soft tissue',
+    'Assess the direction and extent of horizontal and vertical skin excess',
+    'Select liposuction, transverse, longitudinal or combined excision according to the deformity',
+    'Plan classic marking, incision limits, positioning and fixation',
+    'Compare Colles’ fascia fixation, fascio-fascial suspension and skin avulsion',
+    'Preserve the great saphenous vein and prevent lymphatic injury',
+    'Recognise and manage scar, contour, wound, lymphatic and thromboembolic complications'
+  ];
+  medialThighLiftNode.prerequisites = ['Skin and subcutaneous anatomy', 'Liposuction', 'Wound healing', 'Aesthetic patient assessment', 'Body contouring'];
+  medialThighLiftNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 121: Medial Thigh Lift', pages: 'pp. 1711–1716', verified: true, note: 'Directly inspected medial thigh layers, Colles’ fascia, femoral triangle, deformity vectors, marking, classic and massive-weight-loss techniques, fixation options, avulsion, saphenous vein preservation, postoperative care and complications.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 121: Medial Thigh Lift', pages: 'pp. 1082–1088', verified: true, note: 'Directly inspected clinical questions and explanations on femoral triangle anatomy, marking, positioning, lymphatic preservation, massive-weight-loss technique, skin avulsion and fascio-fascial suspension. PLASTQUEST questions are newly written.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Body Contouring, Liposuction and Fat Grafting', pages: 'pp. 25–27', verified: true, note: 'Thigh lift is explicitly listed as an ADVANCED technical procedure. The broader module also maps skin and subcutis anatomy, acquired skin excess, incision planning, wound-tailoring complications, VTE prophylaxis, patient selection, risk-benefit analysis and informed consent.' }
+  ];
+  medialThighLiftNode.uemsCompetencies = [
+    'ADVANCED technical skill: perform or manage thigh lift within body-contouring surgery',
+    'BASIC: demonstrate knowledge of skin and subcutis anatomy, regional blood and nerve supply, relaxed skin tension lines, thromboembolic disease and prophylaxis, and prophylactic antibiotics',
+    'INTERMEDIATE: understand acquired skin-excess patterns, incision placement, skin-tailoring complications and liposuction principles; assess body contour and plan intervention',
+    'ADVANCED: make an individualised surgical plan, assess psychological suitability, perform risk-benefit analysis, counsel and consent, and explain secondary effects or alternatives'
   ];
 }

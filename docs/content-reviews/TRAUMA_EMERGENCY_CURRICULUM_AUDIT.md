@@ -37,7 +37,7 @@ The UEMS 2024 Lower Limb syllabus (pp. 110–112) is a major source for initial 
 5. `Compartment syndrome` is the only one of the 12 topics with a dedicated full lesson already registered directly in the Study Room renderer.
 6. `Nasal trauma` has a lesson file and import, but the Study Room renderer does not have a matching dedicated branch. The current availability set therefore risks displaying a false-positive interactive status for a route that falls through to the generic framework.
 7. `Upper-extremity vascular disorders` is a separate Hand & Upper Extremity topic. It must not be treated as equivalent to a cross-region acute vascular-injury lesson.
-8. No new lesson or topic was created during this audit. No source mapping or release state was changed.
+8. The Trauma registry has now been normalized to the same 12 visible topics as App. Facial soft-tissue source metadata is mirrored to the Trauma cross-link and the existing Head & Neck node, without creating a duplicate lesson or question bank. No new lesson file or release state was created.
 
 ## Recommended implementation order
 
@@ -65,3 +65,10 @@ This is an audit document, not a lesson release. Trauma & Emergency remains unde
 
 - A targeted search of the Janis source located rabies-specific assessment in Chapter 34 (pp. 433–434 area) and Chapter 95 (p. 1326–1327 area): assess animal rabies status, consider the possibility of rabies and vaccinate/provide prophylaxis when indicated. This confirms rabies is source-supported and should remain in the twelfth topic.
 - Pearls of Wisdom includes detailed historical rabies vaccine and immunoglobulin regimens. These are not to be reproduced as current protocols. Learner-facing content should explain exposure triage and urgent consultation with local public-health/infectious-disease guidance; any schedule/dose must be based on current local protocol, not a dated board-review table.
+
+
+### Registry normalization commit
+
+- Updated the Trauma topic seed to exactly the 12 learner-facing topics in `App.tsx`. Removed the duplicate/subtopic entries and burn-specific entries from the Trauma registry.
+- Mirrored the existing Facial Soft-Tissue Trauma source mapping to the Trauma-domain cross-link while retaining the original Head & Neck node. This is metadata reuse only: the same lesson and Knowledge Check bank remain the single content source.
+- Commit: `0fa7bddfc3ee1561128702c90a03143d09b5a09b`. CI is pending verification.

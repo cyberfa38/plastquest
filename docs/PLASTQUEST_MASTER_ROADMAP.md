@@ -1685,7 +1685,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Directly inspected Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023), Chapter 72, pp. 639–650, including question stems and answer explanations. PLASTQUEST questions are newly written and not copied.
 - [x] Inspected UEMS European Training Requirements for PRAS, Version 2/2024, Hand Surgery — Congenital Hand, Vascular Disorders and Tumours, pp. 93–94.
 - [x] Mapped UEMS levels accurately: BASIC principles, classification, timing, embryology and growth; INTERMEDIATE trigger digits, polydactyly/thumb duplication and simple syndactyly; ADVANCED complex syndactyly, radial/ulnar dysplasia, thumb hypoplasia, arthrogryposis and constriction band syndrome.
-- [x] Added src/LearningEngine/congenitalHandAnomaliesLesson.ts with 24 teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Added src/LearningEngine/congenitalHandAnomaliesLesson.ts with 27 teaching sections and 20 original five-option SBA Knowledge Check questions.
 - [x] Covered embryology, IFSSH classification, child-centred assessment, systemic screening, timing, syndactyly, polydactyly, thumb duplication, modified Blauth classification, pollicization, radial/ulnar longitudinal deficiency, cleft hand, constriction bands, camptodactyly, clinodactyly and macrodactyly.
 - [x] Integrated the lesson into Study Room routing, direct-lesson availability, Medical Search indexing and Source Crosswalk.
 - [x] Checked section/question ID uniqueness, five-option structure, correct-answer index bounds and removed source-narration wording from end-user teaching content.

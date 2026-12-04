@@ -2339,3 +2339,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Do not expose source names, chapter numbers, page numbers or source-recall wording in learner-facing lesson text/questions. Keep bibliographic metadata in the internal Source Crosswalk and lesson metadata only.
 - Lesson status is source-inspected, not clinically approved. Do not mark it clinically reviewed or approved without human review.
 - Mandatory quality gate remains binding: no empty/null/zero placeholders; five options and one valid answer index for each single-best-answer item; checkpoint prompts, expected answers and explanations must add distinct value; no duplicated reveal answer; inspect the entire lesson and mobile layout before marking complete.
+
+
+## 2026-12-04 — Abdominoplasty (Chapter 120) added; Aesthetic sequence audit
+
+- Restored the intended curriculum order: **Liposuction (118) → Brachioplasty (119) → Abdominoplasty (120) → Medial thigh lift (121) → Body contouring after massive weight loss (122) → Buttock augmentation (123)**. Do not reorder the visible Curriculum topics or create duplicate labels.
+- Directly inspected Essentials of Plastic Surgery, 3rd ed. (2022), Chapter 120, pp. 1691–1710; Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023), Chapter 120, pp. 1069–1073; and UEMS European Training Requirements for PRAS, Version 2/2024, Body Contouring, Liposuction and Fat Grafting, pp. 25–27.
+- Added `src/LearningEngine/abdominoplastyLesson.ts` with 21 teaching sections, 20 original five-option single-best-answer Knowledge Check questions and one oral challenge. Learner-facing questions are newly authored and do not reproduce the Companion wording.
+- Registered Abdominoplasty once in Study Room routing, once in Medical Search and as an interactive curriculum topic. Added the internal Source Crosswalk mapping and UEMS competency levels.
+- Chapter 120 source-derived clinical coverage includes abdominal fat layers and perfusion, Huger zones, arcuate line, sensory nerves and umbilical supply, diver’s test, hernia/scar assessment, procedure selection, markings, flap elevation, rectus plication, progressive tension sutures, lipoabdominoplasty, variants, postoperative care and complications.
+- Rechecked Chapter 122: its lesson file, Study Room route and Medical Search registration already exist. Its Curriculum interactive status is already in `directLessonTopics`; if the deployed UI still says “In development”, verify that the Worker is deploying the latest commit rather than adding a duplicate lesson.
+- UEMS mapping: various abdominoplasty patterns and correction of lax abdominal musculature are INTERMEDIATE technical skills; modified abdominoplasty with unfavourable abdominal scarring is ADVANCED. Keep this distinction in the internal crosswalk and lesson competency metadata.
+- Keep source names, chapter numbers, page numbers and source-recall wording out of learner-facing text. Bibliographic details remain internal.
+- Status is source-inspected, not clinically approved. Mandatory quality gate: no empty/null/zero placeholders; exactly five options and one valid correct index per Knowledge Check; checkpoint answers and explanations add distinct value; no duplicated reveal answer; verify route, search index, crosswalk, mobile layout and CI before marking complete.

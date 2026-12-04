@@ -3607,3 +3607,31 @@ if (medialThighLiftNode) {
     'ADVANCED: make an individualised surgical plan, assess psychological suitability, perform risk-benefit analysis, counsel and consent, and explain secondary effects or alternatives'
   ];
 }
+
+
+// Body contouring after massive weight loss — direct source mapping.
+const massiveWeightLossBodyContouringNode = curriculumRegistry.find(n => n.domain === 'Aesthetic' && n.topic === 'Body contouring after massive weight loss');
+if (massiveWeightLossBodyContouringNode) {
+  massiveWeightLossBodyContouringNode.sourceStatus = 'source-mapped';
+  massiveWeightLossBodyContouringNode.objectives = [
+    'Assess weight stability, bariatric history, comorbidities, nutritional status and psychological suitability',
+    'Map circumferential skin excess, residual fat, scars, hernias and functional symptoms',
+    'Prioritise and stage trunk, breast, arm, back, buttock, thigh and facial procedures',
+    'Select panniculectomy, abdominoplasty, fleur-de-lis or circumferential belt lipectomy according to the deformity',
+    'Plan lower body lift and regional correction while controlling tension vectors and dead space',
+    'Apply temperature, fluid, antibiotic and VTE prevention measures during extensive surgery',
+    'Recognise and manage seroma, lymphocele, wound breakdown, skin necrosis and thromboembolism'
+  ];
+  massiveWeightLossBodyContouringNode.prerequisites = ['Liposuction', 'Brachioplasty', 'Medial thigh lift', 'Abdominal wall anatomy', 'Wound healing', 'Aesthetic patient assessment'];
+  massiveWeightLossBodyContouringNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 122: Body Contouring in the Massive-Weight-Loss Patient', pages: 'pp. 1717–1733', verified: true, note: 'Directly inspected patient selection, timing, nutrition, staging, abdominal patterns, panniculectomy, fleur-de-lis, belt lipectomy, back, lateral and medial thighs, breast, arms, face and neck, perioperative safety and complications.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 122: Body Contouring in the Massive-Weight-Loss Patient', pages: 'pp. 1090–1100', verified: true, note: 'Directly inspected clinical question themes on BMI, bariatric procedures, treatment priorities, timing, belt lipectomy, breast and arm contouring. PLASTQUEST questions are newly written.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Body Contouring, Liposuction and Fat Grafting', pages: 'pp. 25–27', verified: true, note: 'Directly inspected knowledge, clinical assessment, psychological suitability, risk-benefit, counselling and consent requirements; ADVANCED procedures include belt/body lift, buttock lift and thigh lift.' }
+  ];
+  massiveWeightLossBodyContouringNode.uemsCompetencies = [
+    'BASIC: assess body-contour history and examine patterns of skin excess and laxity; know skin and subcutis anatomy, regional blood and nerve supply, VTE pathogenesis and prophylaxis',
+    'INTERMEDIATE: understand bariatric surgery and metabolic consequences, skin necrosis, incision placement and complications of skin-tailoring surgery',
+    'ADVANCED: individualised surgical planning, psychological suitability, risk-benefit analysis, counselling and consent, and communication of secondary effects and alternatives',
+    'ADVANCED technical procedures: belt/body lift, buttock lift and thigh lift; intermediate technical procedures include various abdominoplasty patterns and regional liposuction'
+  ];
+}

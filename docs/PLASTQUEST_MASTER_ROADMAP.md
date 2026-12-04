@@ -2621,3 +2621,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Body Contouring After Massive Weight Loss is eligible for Interactive status.
 - **Next Aesthetic Surgery topic: Buttock Augmentation.** Inspect its existing lesson and the exact source mapping before changing it. Preserve the established curriculum order and do not create a duplicate.
 - Mobile/desktop visual acceptance remains reserved for the final project-wide review.
+
+
+## 2026-12-04 — Buttock Augmentation (Chapter 123) source/content review
+
+- Continued after Body Contouring After Massive Weight Loss to the next existing Aesthetic Surgery topic, Buttock Augmentation. Reviewed Janis, *Essentials of Plastic Surgery*, 3rd ed., Chapter 123, pp. 1735–1745; Q&A Companion, 2nd ed., Chapter 123, pp. 1101–1108; and UEMS ETR PRAS Version 2/2024, Body Contouring, Liposuction and Fat Grafting, pp. 25–27.
+- Existing lesson contains 21 unique teaching sections and 20 unique Knowledge Check questions. Expanded seven short explanations with anatomy, implant selection, postoperative pressure, excisional lifting, autoaugmentation and filler-related clinical rationale.
+- Corrected the cannula specification to a single-hole cannula of at least 4.1 mm and removed learner-facing wording that referred to what “the source” advises.
+- Reinforced the central safety rules: fat grafting must remain subcutaneous only; no subfascial or intramuscular injection; maintain continuous three-dimensional cannula-tip awareness; avoid downward angulation; inject only while moving; and explain pulmonary fat macroembolism and death during consent. No injected volume is presented as universally safe.
+- Internal source review recorded in `docs/content-reviews/BUTTOCK_AUGMENTATION_REVIEW.md`. UEMS mapping distinguishes advanced buttock lift from buttock augmentation, which is not separately assigned a technical level in the cited list.
+- `sourceReviewStatus` is set to reviewed. Verify existing Study Room route and direct availability before release; do not create duplicate entries.
+- Latest lesson edits require fresh GitHub Actions verification. Do not mark the lesson released until `npm install`, `npm run build` and `npm run worker:check` pass.
+- Preserve the project-wide final mobile/desktop visual acceptance gate.

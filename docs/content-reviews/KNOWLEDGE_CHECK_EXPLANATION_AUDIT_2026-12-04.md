@@ -82,5 +82,6 @@ All 20 explanations passed the initial automated screen for missing, very short,
 - The screen flags explanations shorter than 65 characters, exact answer echoes and generic boilerplate. It is a heuristic and cannot prove clinical quality.
 - Two borderline answer-echo explanations were corrected after the automated screen: the arcuate-line explanation in Abdominoplasty and the canthal-support sequence in Male Aesthetic Plastic Surgery.
 - No lesson availability status was changed. This content-only correction does not itself make any lesson Interactive.
-- A fresh CI run and rendered app check are required before release.
+- CI run `47417673086` passed `npm install`, `npm run build` and `npm run worker:check` after the audit-record correction. This confirms technical validation for the current repository head.
+- A rendered desktop/mobile app acceptance check remains deferred to the project-wide visual QA gate.
 - Specialist clinical review remains separate from AI-assisted content inspection and compilation.

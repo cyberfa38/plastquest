@@ -4185,3 +4185,81 @@ if (hairTransplantNode) {
   hairTransplantNode.uemsCompetencies = ['No standalone hair-transplantation competency is specified in the cited UEMS PRAS curriculum; this topic supports aesthetic scalp assessment and surgical planning.'];
   hairTransplantNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true, oralPresentation: true };
 }
+
+
+// Foundations source mappings — activate the existing source-inspected pilot lessons.
+const woundHealingNode = curriculumRegistry.find(n => n.domain === 'Foundations' && n.topic === 'Wound healing');
+if (woundHealingNode) {
+  woundHealingNode.sourceStatus = 'source-mapped';
+  woundHealingNode.objectives = ['Explain overlapping phases of wound repair', 'Describe cellular and extracellular matrix events', 'Identify local and systemic factors that impair healing', 'Recognise abnormal healing outcomes'];
+  woundHealingNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 1: Wound Healing', pages: 'pp. 3–11', verified: true, note: 'Phases, cells, matrix, healing factors and abnormal repair.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 1: Wound Healing', pages: 'pp. 3–12', verified: true, note: 'Clinical wound healing principles and review questions.' }
+  ];
+  woundHealingNode.uemsCompetencies = [];
+  woundHealingNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, principlesAndOptions: true, complications: true, recall: true };
+}
+
+const suturesNode = curriculumRegistry.find(n => n.domain === 'Foundations' && n.topic === 'Sutures and needles');
+if (suturesNode) {
+  suturesNode.sourceStatus = 'source-mapped';
+  suturesNode.objectives = ['Compare suture materials and mechanical properties', 'Select suture and needle according to tissue, tension and contamination', 'Explain knot security and handling properties', 'Apply microsuture principles and recognise closure adjuncts'];
+  suturesNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 3: Sutures and Needles', pages: 'pp. 21–31', verified: true, note: 'Suture materials, mechanical properties, needle geometry and closure selection.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 3: Sutures and Needles', pages: 'pp. 20–28', verified: true, note: 'Suture and needle selection questions.' }
+  ];
+  suturesNode.uemsCompetencies = [];
+  suturesNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, principlesAndOptions: true, operativePrinciples: true, recall: true };
+}
+
+const basicsFlapsNode = curriculumRegistry.find(n => n.domain === 'Foundations' && n.topic === 'Basics of Flaps');
+if (basicsFlapsNode) {
+  basicsFlapsNode.sourceStatus = 'source-mapped';
+  basicsFlapsNode.objectives = ['Explain cutaneous vascular plexuses and angiosomes', 'Classify flaps by vascular pattern, composition and movement', 'Compare random, axial, perforator, fasciocutaneous and muscle flaps', 'Explain flap physiology, delay and survival', 'Recognise arterial insufficiency and venous congestion'];
+  basicsFlapsNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 4: Basics of Flaps', pages: 'pp. 33–55', verified: true, note: 'Flap vascular anatomy, classification, physiology, delay, survival and monitoring.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 4: Basics of Flaps', pages: 'Chapter 4', verified: true, note: 'Flap principles and classification questions.' }
+  ];
+  basicsFlapsNode.uemsCompetencies = [];
+  basicsFlapsNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, complications: true, recall: true };
+}
+
+const perforatorFlapsNode = curriculumRegistry.find(n => n.domain === 'Foundations' && n.topic === 'Perforator flaps');
+if (perforatorFlapsNode) {
+  perforatorFlapsNode.sourceStatus = 'source-mapped';
+  perforatorFlapsNode.objectives = ['Define perforator flaps and distinguish direct and indirect perforators', 'Explain angiosomes, perforasomes and linking vessels', 'Compare perforator nomenclature and courses', 'Discuss ALT and DIEP anatomy and donor planning', 'Describe mapping, selection, dissection and flap design', 'Recognise inflow/outflow problems and salvage principles'];
+  perforatorFlapsNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 5: Perforator Flaps', pages: 'pp. 57–68', verified: true, note: 'Perforator anatomy, nomenclature, donor-site workhorses, imaging and flap planning.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 5: Perforator Flaps', pages: 'pp. 46–53', verified: true, note: 'Perforator flap anatomy and planning questions.' }
+  ];
+  perforatorFlapsNode.uemsCompetencies = ['Reconstructive surgery', 'Flap planning and execution', 'Microsurgical principles', 'Complication recognition'];
+  perforatorFlapsNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, recall: true };
+}
+
+// Fat grafting — source mapping is present; dedicated learner-facing lesson is still required.
+const fatGraftingNode = curriculumRegistry.find(n => n.domain === 'Aesthetic' && n.topic === 'Fat grafting');
+if (fatGraftingNode) {
+  fatGraftingNode.sourceStatus = 'source-mapped';
+  fatGraftingNode.objectives = ['Assess indications and donor/recipient sites', 'Explain harvesting, processing and reinjection principles', 'Plan volume, planes and staged sessions', 'Recognise fat necrosis, oil cysts, calcification, infection and embolic complications'];
+  fatGraftingNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 107: Fat Grafting', pages: 'pp. 1486–1499', verified: true, note: 'Fat graft biology, harvest, processing, injection, indications and complications.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 107: Fat Grafting', pages: 'pp. 939–946', verified: true, note: 'Fat grafting principles, techniques and complications.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Aesthetic Surgery — Face and Body', pages: 'pp. 25–26', verified: true, note: 'Fat grafting as part of aesthetic facial/body surgery competencies.' }
+  ];
+  fatGraftingNode.uemsCompetencies = ['Select and perform fat grafting within aesthetic surgery and reconstructive planning', 'Recognise and manage fat-grafting complications'];
+  fatGraftingNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true, oralPresentation: true };
+}
+
+// Gender affirmation surgery — source mapping for the existing dedicated lesson.
+const genderAffirmationNode = curriculumRegistry.find(n => n.domain === 'Aesthetic' && n.topic === 'Gender affirmation surgery');
+if (genderAffirmationNode) {
+  genderAffirmationNode.sourceStatus = 'source-mapped';
+  genderAffirmationNode.objectives = ['Perform patient-centred multidisciplinary assessment', 'Discuss gender-affirming facial, chest and genital procedures', 'Explain procedure-specific anatomy, options and complications', 'Plan informed consent, perioperative care and long-term follow-up'];
+  genderAffirmationNode.sources = [
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 126: Gender Affirmation Surgery', pages: 'pp. 1775–1796', verified: true, note: 'Patient-centred assessment and gender-affirming facial, chest and genital surgery.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 126: Gender Affirmation Surgery', pages: 'pp. 1126–1137', verified: true, note: 'Gender-affirming surgery assessment and procedure questions.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Genitourinary Surgery — Gender Reassignment Surgery', pages: 'pp. 82–83', verified: true, note: 'Gender reassignment surgery competencies.' }
+  ];
+  genderAffirmationNode.uemsCompetencies = ['Assess and plan gender reassignment surgery within a multidisciplinary pathway', 'Understand procedure-specific surgical options and complications'];
+  genderAffirmationNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true, oralPresentation: true };
+}

@@ -78,12 +78,12 @@ This section is mandatory at the beginning and end of every PLASTQUEST work sess
 ### Session handoff block — update this at every session end
 - **Active product area:** Study Room.
 - **Active curriculum sequence:** Essentials, Part VII — Aesthetic Surgery.
-- **Last fully released topic:** Female Aesthetic Genital Plastic Surgery, Chapter 125; CI run `47337262036` passed.
-- **Current topic in progress:** Gender Affirmation Surgery, Chapter 126.
-- **Current implementation:** lesson file created; Study Room import, direct availability and route integrated; internal source review created; source/content audit completed; CI pending.
+- **Last fully released topic:** Gender Affirmation Surgery, Chapter 126; CI run `47338972866` passed.
+- **Current topic in progress:** None — Chapter 126 is released. Next: Noninvasive Body Contouring, Chapter 127.
+- **Current implementation:** Gender Affirmation Surgery lesson is released; import, direct availability and route integrated; internal source review and content audit complete; all CI gates passed.
 - **Current files:** `src/LearningEngine/genderAffirmationSurgeryLesson.ts`; `src/App.tsx`; `docs/content-reviews/GENDER_AFFIRMATION_SURGERY_REVIEW.md`; this roadmap.
-- **Next action:** verify the latest GitHub Actions run for the Gender Affirmation Surgery integration. If successful, mark it released in the review doc and roadmap. If failed, inspect logs, fix and rerun.
-- **Next curriculum topic after Chapter 126:** confirm Chapter 127 from Janis and the existing curriculum tree before proceeding; do not guess the title.
+- **Next action:** inspect Janis Chapter 127 and the existing curriculum tree for Noninvasive Body Contouring. Confirm no duplicate lesson exists, then inspect Q&A Companion and UEMS mapping before editing.
+- **Next curriculum topic after Chapter 126:** Noninvasive Body Contouring (Chapter 127, Janis pp. 1797–1804); verify Q&A mapping and existing topic/route before proceeding.
 
 ## 1. Source library & hierarchy
 ### Primary teaching source
@@ -2750,3 +2750,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - **Next action:** verify the latest GitHub Actions run; if green, update the internal review and roadmap to released. If red, inspect logs, fix and rerun.
 - **Next topic:** confirm Chapter 127 and existing topic mapping from Janis before proceeding.
 - The permanent continuation and chat handoff protocol in Section 0.2 must be followed at every new chat and session end. Visual QA remains a project-wide final-stage task.
+
+
+## 2026-12-04 — Gender Affirmation Surgery CI passed and lesson released
+
+- First CI attempt `47338637405` correctly caught unsupported section kinds (`technique`, `decision-framework`, `follow-up`). Replaced them with supported `clinical-application` kinds; no workaround or schema change was made.
+- Latest GitHub Actions run `47338972866` completed successfully: `npm install`, `npm run build` and `npm run worker:check` all passed.
+- Final content audit: 23 unique teaching sections and 20 unique five-option Knowledge Check questions; all answer indices valid, no duplicate IDs, all explanations pass the quality-length check.
+- Existing curriculum topic was reused. Study Room import, direct availability and renderer route are integrated in `src/App.tsx`.
+- Internal review `docs/content-reviews/GENDER_AFFIRMATION_SURGERY_REVIEW.md` updated to CI-passed status.
+- Gender Affirmation Surgery is eligible for Interactive release.
+- **Next topic confirmed from Janis:** Chapter 127, **Noninvasive Body Contouring**, pp. 1797–1804. Confirm the Q&A Companion mapping and existing topic/route before starting.
+- The permanent continuation protocol in Section 0.2 is active. The roadmap now records the last released topic, current/next work, source workflow, CI gates, file paths and chat-resume instructions.

@@ -3182,3 +3182,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Updated lesson version to `0.1.1`, added `docs/content-reviews/BIOMATERIALS_REVIEW.md`, and kept lesson status `inspected` / crosswalk status `source-mapped`. Independent clinical approval and learning-ready/XP/mastery eligibility remain pending.
 - **Next existing review item:** Negative Pressure Wound Therapy. Continue the current Foundations order; do not create a duplicate lesson or change the Study Room sequence.
 - CI verification for the implementation commits is pending.
+
+
+## 2026-12-05 — Negative Pressure Wound Therapy implementation quality pass
+
+- Reviewed the existing Foundations → Negative Pressure Wound Therapy lesson in place against Janis Essentials Chapter 10 (pp. 121–130) and Q&A Companion Chapter 10 (pp. 88–94).
+- Preserved all eight teaching sections and eight section-level Knowledge Check checkpoints. The learner-controlled Reveal Answer behaviour remains separate from the final scored Knowledge Check.
+- Expanded the final Knowledge Check from 12 to 18 original MCQs; all 18 now have five options and valid answer indices. Preserved the original 12 question IDs and correct-answer indices.
+- Added six questions covering theoretical foam pore-size benefit, dressing-change frequency, intermittent pressure, fluid removal, foam/gauze selection, and wound preparation/haemostasis.
+- Retained key evidence distinctions: larger foam pores have a theoretical tissue-production benefit without clear proven clinical outcome differences; NPWT removes excess interstitial fluid but does not stop fluid production; intermittent pressure may accelerate granulation in experimental models but pain and seal issues limit routine use; NPWT does not replace debridement, haemostasis, infection treatment or definitive reconstruction.
+- Existing Study Room topic, pilot registration, renderer integration and Foundations sequence were preserved; no duplicate route or topic was created.
+- Updated lesson version to `0.1.1`, added `docs/content-reviews/NPWT_REVIEW.md`, and kept lesson status `inspected` / crosswalk status `source-mapped`. No NPWT-specific UEMS competency code was verified; none was invented. Independent clinical approval and learning-ready/XP/mastery eligibility remain pending.
+- **Next existing Foundations topic:** Lasers. Continue the current order; do not create a duplicate lesson or change Study Room navigation.
+- CI verification for this implementation pass is pending.

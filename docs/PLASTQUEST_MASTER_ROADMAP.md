@@ -3250,3 +3250,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Updated lesson version to 0.1.1, expanded the source crosswalk and added docs/content-reviews/PHOTOGRAPHY_REVIEW.md. Lesson status remains inspected / crosswalk status source-mapped. No dedicated Photography UEMS competency code was verified; none was invented. Independent clinical approval and learning-ready/XP/mastery eligibility remain pending.
 - **Next existing Foundations topic:** Complication prevention. Continue the current order; do not create a duplicate lesson or change Study Room navigation.
 - Latest Photography lesson code runs 47436980117 / 47437028732 / 47437112565, source-crosswalk run 47437168341, review-record run 47437225928 and roadmap run 47437235914 completed successfully; npm install, npm run build and npm run worker:check passed.
+
+
+## 2026-12-05 — Complication Prevention implementation quality pass
+
+- Reviewed the existing Foundations → Complication prevention lesson against Janis Essentials Chapter 15 (pp. 194–211) and Q&A Companion Chapter 15 (pp. 136–150), using the existing five Markdown source library.
+- Preserved all 10 teaching sections and 10 section-level Knowledge Check checkpoints. Learner-controlled Reveal Answer remains separate from the final scored Knowledge Check.
+- Expanded the final Knowledge Check from 16 to 18 original five-option MCQs. Preserved existing question IDs, replaced checkpoint-duplicate items and validated all correct-answer indices.
+- Rechecked comorbidities, communication, smoking cessation and cotinine, nutrition, decolonisation, skin antisepsis, antibiotic timing and stewardship, VTE risk and Caprini assessment, WHO checklist, procedure-specific risk reduction and postoperative surveillance.
+- Added details on alcohol-based skin-prep fire precautions, septorhinoplasty antibiotic stewardship, prone positioning and ocular/nerve risks, normothermia, silicone scar sheeting and the role/limitations of perioperative steroids after rhinoplasty.
+- Existing Study Room topic, pilot registration, renderer integration and Foundations order were preserved; no duplicate topic or route was created.
+- Updated lesson version to 0.1.1, expanded the source crosswalk and added docs/content-reviews/COMPLICATION_PREVENTION_REVIEW.md. Lesson status remains inspected / crosswalk status source-mapped. No dedicated Complication Prevention UEMS competency code was verified; none was invented. Independent clinical approval and learning-ready/XP/mastery eligibility remain pending.
+- **Next existing Foundations topic:** Skin anatomy. Continue the current order; do not create a duplicate lesson or change Study Room navigation.
+- CI verification for this implementation pass is pending.

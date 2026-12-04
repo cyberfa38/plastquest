@@ -71,5 +71,5 @@ question('gn-q18','What is the most common overall complication category after g
 question('gn-q19','Which sensory change is commonly observed after genioplasty and usually resolves after isolated surgery?',['Upper-lip anaesthesia','Lower-lip paresthesia','Tongue anaesthesia','Cheek numbness','Forehead paraesthesia'],1,'Lower-lip paresthesia.','Transient lower-lip sensory disturbance is common; persistent symptoms are more relevant after combined orthognathic surgery.',['sensory-complications']),
 question('gn-q20','A patient develops soft-tissue ptosis below menton after intraoral genioplasty. Which technical failure is most likely?',['Failure to fix the osteotomy plate','Failure to reattach the mentalis','Excessive implant projection','Failure to perform submental lipectomy','Injury to the hypoglossal nerve'],1,'Failure to reattach the mentalis.','Loss of mentalis support can cause witch’s chin deformity.',['mentalis','revision'],'advanced')
 ],
-caseLinks:[],version:'0.1.0'
+caseLinks:[]
 };

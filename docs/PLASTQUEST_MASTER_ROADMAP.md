@@ -2251,3 +2251,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Lesson status is source-inspected; independent specialist clinical approval remains outstanding. Do not imply clinical approval or XP/mastery eligibility.
 - Validate current HEAD with `npm install`, `npm run build` and `npm run worker:check` before marking build-verified.
 - **Next Aesthetic Surgery topic:** Perioral Rejuvenation (Chapter 114). Audit existing lesson, route, search entry and source mapping before implementation.
+
+
+## 2026-12-04 — Perioral Rejuvenation Study Room lesson
+- Audited the repository before implementation: no dedicated Perioral Rejuvenation lesson file, Study Room route or Medical Search entry existed. Reused the existing curriculum topic without creating a duplicate.
+- Directly inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 114, pp. 1602–1612, including perioral anatomy, examination, lip ageing, nasolabial and marionette folds, resurfacing, neuromodulators, fillers, grafting, commissure lift and subnasal lip lift.
+- Inspected the aligned Q&A Companion Chapter 114, including applied assessment, treatment and complication explanations. PLASTQUEST Knowledge Check questions are newly written.
+- Added `src/LearningEngine/perioralRejuvenationLesson.ts` with 20 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- Integrated the Study Room route, Medical Search entry and internal Source Crosswalk. No Case Arena content was created.
+- Learner-facing content and questions contain no book, author, chapter/page, curriculum or source-recall narration. Provenance remains internal.
+- Lesson status is source-inspected; independent specialist clinical approval remains outstanding. Do not imply clinical approval or XP/mastery eligibility.
+- Validate current HEAD with `npm install`, `npm run build` and `npm run worker:check` before marking build-verified.
+- **Next Aesthetic Surgery topic:** Genioplasty. Audit existing lesson, route, search entry and source mapping before implementation.

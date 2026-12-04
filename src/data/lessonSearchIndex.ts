@@ -65,6 +65,7 @@ import { chemicalPeelsLesson } from '../LearningEngine/chemicalPeelsLesson';
 import { rhinoplastyLesson } from '../LearningEngine/rhinoplastyLesson';
 import { secondaryRhinoplastyLesson } from '../LearningEngine/secondaryRhinoplastyLesson';
 import { blepharoplastyLesson } from '../LearningEngine/blepharoplastyLesson';
+import { browLiftLesson } from '../LearningEngine/browLiftLesson';
 import { blepharoptosisLesson } from '../LearningEngine/blepharoptosisLesson';
 import { basicHandExaminationLesson } from '../LearningEngine/basicHandExaminationLesson';
 import reconstructivePilotSource from '../LearningEngine/ReconstructivePrinciplesPilot.tsx?raw';

@@ -2260,8 +2260,8 @@ export const skinCancerMelanomaLessonScaffold: PlasticSurgeryLesson = {
         'Review histopathology and communicate the result and any further treatment clearly.',
         'Safety-net: return for rapid growth, colour or shape change, ulceration, spontaneous bleeding, persistent pain or a new regional node.'
       ],
-    }
       checkpoint: { question: "After excision of a skin lesion, what follow-up responsibilities remain even when the procedure was uncomplicated?", expectedAnswer: "Review the histopathology, communicate the result to the patient, arrange further treatment or referral if needed, document the plan and give safety-net advice for new growth, colour or shape change, ulceration, spontaneous bleeding or persistent pain.", explanation: "The procedure is not complete from a care perspective until the pathology result is reviewed and the patient knows the next step." },
+    }
   ],
   knowledgeCheck: [
     { id:'bpl-q1', type:'single-best-answer', sourceId:'essentials-2022-ch20', sourceTopic:'melanocytic-naevi', weakPointTags:['naevi','clinical-recognition'], difficulty:'foundational', reviewStatus:'content-inspected', prompt:'A flat, uniformly pigmented, sharply defined melanocytic lesion that commonly appears in childhood is most consistent with which naevus?', options:['Intradermal naevus','Junctional naevus','Blue naevus','Spitz naevus','Dysplastic naevus'], correctIndex:1, answer:'Junctional naevus.', explanation:'Junctional naevi are typically flat, evenly pigmented and sharply defined. A changing or atypical lesion still requires assessment.' },

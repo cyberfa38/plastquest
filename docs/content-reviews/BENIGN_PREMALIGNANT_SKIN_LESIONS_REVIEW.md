@@ -1,6 +1,6 @@
 # Benign and Premalignant Skin Lesions — Internal Content Review
 
-**Review date:** 2026-12-04  
+**Review date:** 2026-12-05  
 **Lesson ID:** `skin-soft-tissue-benign-premalignant-lesions`  
 **Source status:** `inspected`  
 **Clinical approval:** Pending independent specialist review
@@ -60,3 +60,31 @@ All questions are original, single-best-answer items with five options, a valid 
 ## Outstanding limitations
 
 The source review supports the listed scope, but it does not establish a comprehensive standalone treatment protocol for every benign lesion listed in UEMS. Individual management should be reviewed against the relevant dedicated source chapters and current local practice before independent clinical approval.
+
+
+## Section Knowledge Check review — 2026-12-05
+
+Restored one independent section-level Knowledge Check to each of the ten existing teaching sections. Each answer and explanation remains hidden until the learner selects **Reveal answer**. The section checkpoints are separate from the scored final Knowledge Check.
+
+| Section | Checkpoint focus | Independence from final MCQ bank |
+|---|---|---|
+| 1. Structured assessment | Complete lesion documentation and concerning evolution | Focuses on structured assessment rather than the junctional-naevus recognition item |
+| 2. Melanocytic naevi | Compare junctional, compound and intradermal patterns | Tests comparison across naevus types rather than one isolated vignette |
+| 3. Benign pigmented mimics | Safe action when a presumed benign mimic has atypical history | Tests diagnostic safety, not seborrhoeic keratosis identification |
+| 4. Epidermal inclusion cysts | Why drainage alone does not prevent recurrence | Tests treatment rationale rather than the final question's cyst-wall answer |
+| 5. Lipoma and soft-tissue mass warning signs | Red flags and imaging/referral pathway | Expands beyond the final single-case next-step question |
+| 6. Dermatofibroma and pilomatrixoma | Compare clinical clues for two lesions | Tests a two-diagnosis comparison rather than the dimple sign alone |
+| 7. Pyogenic granuloma | Typical behaviour and caution before repeated cautery | Tests diagnostic safety and management context rather than lesion recognition |
+| 8. Actinic keratosis and Bowen disease | Clinical and pathological distinction | Tests contrast between lesions rather than separate definition questions |
+| 9. Diagnostic biopsy | Choosing biopsy method by diagnosis, site and information needed | Tests method selection rather than the final suspicious-pigmented-lesion vignette |
+| 10. Treatment and follow-up | Histology communication and post-procedure responsibilities | Tests the complete follow-up loop rather than safety-net symptoms alone |
+
+The separate oralChallenge block was removed to preserve the agreed format: teaching sections with independent Reveal Answer checkpoints, followed by the scored final Knowledge Check.
+
+## Validation — 2026-12-05
+
+- Preserved all ten existing section IDs and the existing topic route/key.
+- Preserved all 12 final MCQ IDs; each question has exactly five options and a valid correctIndex.
+- Confirmed no learner-facing book, author, chapter, source-file or curriculum-reference narration in the scaffold.
+- Updated lesson version to 2.0.1.
+- Curriculum node remains source-mapped; clinical approval and learning-ready/XP/mastery eligibility remain pending.

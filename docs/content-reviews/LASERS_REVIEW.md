@@ -53,7 +53,7 @@ The existing `lasersLessonScaffold` and `LasersPilot` integration were reviewed 
 - Curriculum crosswalk status remains `source-mapped`, not `reviewed` or `learning-ready`.
 - Independent clinical approval and XP/mastery eligibility are not granted.
 
-**Implementation QA:** Content and integration review completed; CI verification is pending.  
+**Implementation QA:** Content and integration review completed. CI passed: `npm install`, `npm run build` and `npm run worker:check` all successful in run `47433101980`.  
 **Independent clinical approval:** Pending.  
 **Learning-ready / XP / mastery eligibility:** Not granted.
 

@@ -2578,3 +2578,14 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - UEMS 2024 lists various abdominoplasty patterns, correction of lax abdominal musculature, regional liposuction and dog-ear scar revision as INTERMEDIATE technical procedures; modified abdominoplasty with unfavourable abdominal scarring is ADVANCED. The general body-contouring module separately requires psychological suitability assessment, risk-benefit analysis, counselling/consent and explanation of secondary effects. No source attribution should appear in learner-facing content.
 - `sourceReviewStatus` set to reviewed. Lesson CI is pending; do not mark final release verified until all technical checks pass.
 - Final mobile/desktop visual acceptance remains a project-wide end-stage task.
+
+
+## 2026-12-04 — Medial Thigh Lift (Chapter 121) source/content review
+
+- Continued from Abdominoplasty to the next existing Aesthetic Surgery topic, Medial Thigh Lift. Reviewed Janis, *Essentials of Plastic Surgery*, 3rd ed., Chapter 121, pp. 1711–1716; Q&A Companion, 2nd ed., Chapter 121, pp. 1082–1088; and UEMS ETR PRAS Version 2/2024, Body Contouring, Liposuction and Fat Grafting module, pp. 25–27.
+- Existing lesson contains 20 teaching sections and 20 Knowledge Check questions. Audited the source mapping and learner-facing content; corrected source-attribution language and replaced the UEMS-level recall item with a clinically useful patient-selection and informed-consent scenario.
+- Reinforced the key anatomy and operative principles: Colles’ fascia as the deep suspension shelf; femoral triangle boundaries and contents; preservation of proximal lymphatic-bearing soft tissue; deformity-vector-based selection; standing marking and pinch test; transverse versus vertical/combined patterns; limited undermining; SFS-to-Colles’ fixation; massive-weight-loss modification; skin avulsion; fascio-fascial suspension; great saphenous vein preservation; and VTE/lymphatic complication prevention.
+- Learner-facing lesson and question stems must not name Janis, Q&A Companion, chapter/page numbers or UEMS. Source mapping remains in lesson metadata and `docs/content-reviews/MEDIAL_THIGH_LIFT_REVIEW.md`.
+- `sourceReviewStatus` is now reviewed. Existing Study Room import, route and direct availability entry were confirmed in `src/App.tsx`; no duplicate topic or route was added.
+- Latest lesson edits require fresh GitHub Actions verification. Do not treat the lesson as released until `npm install`, `npm run build` and `npm run worker:check` pass.
+- Preserve the established LessonRenderer regression fixes: no section-end zero and no repeated Reveal Answer content. Mobile/desktop visual acceptance remains a project-wide end-stage task.

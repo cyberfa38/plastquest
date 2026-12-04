@@ -2948,3 +2948,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - CI for the Hand Trauma lesson, App route and crosswalk is pending verification. Do not mark it release-ready until all three required checks pass.
 - **Next exact step after CI:** Trauma topic 10, **Compartment syndrome**. Audit the existing `compartmentSyndromeLesson.ts` for clinical completeness, question quality, checkpoint duplication and UEMS mapping; do not create a second lesson.
 - Global Study Room Coverage Audit remains paused until Trauma & Emergency is complete.
+
+
+## 2026-12-04 — Hand trauma CI verified; Compartment syndrome audit complete
+
+- Verified Hand Trauma lesson, App route, source metadata and crosswalk CI runs `47350730109`, `47350793449`, `47350819893` and `47350863107`; all completed successfully with `npm install`, `npm run build` and `npm run worker:check`.
+- Audited the existing `compartmentSyndromeLesson.ts`: 20 teaching sections, 20 Knowledge Check questions and no section-level checkpoints. Retained the existing lesson; no duplicate created.
+- Corrected a learner-facing source-awareness question that asked about a UEMS competency. Replaced it with a clinical question testing that palpable pulses do not exclude acute compartment syndrome. Replaced the chronic exertional question with a hand compartment syndrome clinical scenario.
+- Corrected UEMS mapping: UEMS 2024 Lower Limb, pp. 110–112, directly specifies compartment syndrome, pressure monitoring/measurement and four-compartment leg release. Hand Surgery pp. 84–85 and Microsurgery pp. 121–122 remain supporting context.
+- Internal review: `docs/content-reviews/COMPARTMENT_SYNDROME_REVIEW.md`.
+- Lesson source status remains `reviewed`; independent clinical/editorial approval remains a separate release gate.
+- Commits: lesson `2be1f6b4cc097ea760abfad81e9cf3c22b0edaba`; crosswalk `9df79a82d86334cf73f5622772e7f6f1abf8e342`; review `4e3dbe77a890a126e40101792aa70762890e72d7`.
+- CI for the two compartment-syndrome corrections is pending verification.
+- **Next exact step after CI:** Trauma topic 11, **Crush and degloving**. Audit existing soft-tissue trauma, open-fracture, compartment syndrome and reconstruction lessons first; create only the distinct crush/degloving injury-pattern pathway without duplicating debridement or coverage techniques.
+- Global Study Room Coverage Audit remains paused until Trauma & Emergency is complete.

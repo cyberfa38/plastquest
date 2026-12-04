@@ -3277,3 +3277,18 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Lesson status remains inspected / crosswalk status source-mapped. Regional vascular, neuronal and lymphatic maps remain assigned to relevant regional anatomy topics. Independent clinical approval and learning-ready/XP/mastery eligibility remain pending.
 - **Next existing Skin & Soft Tissue topic:** Wound closure. Continue the visible Study Room order; do not create a duplicate lesson or change navigation.
 - Automated CI verification for the lesson, crosswalk, review record and roadmap commits is pending.
+
+## 2026-12-05 — Wound Closure section Knowledge Check restoration
+
+- Audited the existing Wound Closure Study Room scaffold and preserved its current route, topic key and seven-section structure.
+- Found that all seven teaching sections lacked independent section-level Knowledge Check checkpoints, although the lesson already contained 20 final MCQs.
+- Added one checkpoint to each of the seven sections. The shared LessonRenderer keeps each answer and explanation hidden until the learner selects Reveal answer.
+- Kept all seven section checkpoints independent from the scored final Knowledge Check.
+- Preserved all 20 final MCQ IDs; validated five options and a valid correct-answer index for every question.
+- Reviewed checkpoint coverage against the final MCQ bank to avoid exact stem repetition. Removed the separate oralChallenge prompt so the lesson follows the agreed teaching sections + section checkpoints + final Knowledge Check structure.
+- Audited wound assessment, debridement endpoints, irrigation, primary/delayed-primary/secondary closure, layered closure, suture selection and patterns, eversion, staples, adhesives, strips, suture removal and complications.
+- Checked learner-facing wording for source narration; no book, author, chapter, source-file or curriculum-reference wording remains in teaching content or question text.
+- Retained the existing Essentials Chapter 17 and Q&A Companion Chapter 17 source mappings. Updated the Wound Closure curriculum content checklist and added docs/content-reviews/WOUND_CLOSURE_REVIEW.md.
+- Lesson version updated to 0.1.1. Source status remains inspected; independent clinical approval and learning-ready/XP/mastery eligibility are not granted.
+- **Next existing Skin & Soft Tissue topic:** Scar management. Continue the actual Study Room order in src/App.tsx; do not duplicate Wound Closure.
+- Automated CI verification for the lesson, crosswalk, review record and roadmap commits pending.

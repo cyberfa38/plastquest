@@ -110,12 +110,12 @@ export const abdominoplastyLesson: PlasticSurgeryLesson = {
       'Preserve the lateral femoral cutaneous nerve near the ASIS.',
       'Recognise periumbilical perforators as a warning to proceed carefully.'
     ],'Why should a small cuff of fat remain around the umbilical stalk?','To protect its vascularity and reduce the risk of umbilical necrosis.','The subdermal supply is divided, so preservation of the remaining supply is important.'),
-    section('rectus-plication','Rectus diastasis and fascial plication','technique','After flap elevation, repair identified rectus diastasis or hernia as planned. Plication is performed with permanent or long-acting resorbable suture. The described technique marks an elliptical area and imbricates the rectus sheath with interrupted sutures, reinforced from xiphoid to umbilicus and umbilicus to pubis. Begin plication at the xiphoid to avoid a residual epigastric bulge.',[
+    section('rectus-plication','Rectus diastasis and fascial plication','clinical-application','After flap elevation, repair identified rectus diastasis or hernia as planned. Plication is performed with permanent or long-acting resorbable suture. The described technique marks an elliptical area and imbricates the rectus sheath with interrupted sutures, reinforced from xiphoid to umbilicus and umbilicus to pubis. Begin plication at the xiphoid to avoid a residual epigastric bulge.',[
       'Assess for hernia before plication.',
       'Use permanent or long-acting resorbable suture.',
       'Start at the xiphoid and continue toward the pubis.'
     ],'Why should rectus plication begin at the xiphoid?','Failure to start there can leave a postoperative epigastric bulge.','The upper abdomen must be included in the plication plan.'),
-    section('progressive-tension','Progressive tension sutures','technique','Progressive tension sutures secure the advancing flap to the abdominal wall in a staged fashion. They distribute tension away from the incision and close dead space. This can reduce seroma and haematoma formation and reduce wound-edge tension, necrosis and hypertrophic scarring. They may be used in several abdominoplasty variants and other body-contouring procedures.',[
+    section('progressive-tension','Progressive tension sutures','clinical-application','Progressive tension sutures secure the advancing flap to the abdominal wall in a staged fashion. They distribute tension away from the incision and close dead space. This can reduce seroma and haematoma formation and reduce wound-edge tension, necrosis and hypertrophic scarring. They may be used in several abdominoplasty variants and other body-contouring procedures.',[
       'Advance the flap and place sutures progressively rather than relying only on the final skin closure.',
       'Dead-space reduction is a central mechanism.',
       'They may reduce or sometimes obviate the need for drains, depending on the case.'

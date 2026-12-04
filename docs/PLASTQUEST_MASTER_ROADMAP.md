@@ -3319,3 +3319,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Lesson version updated to 0.1.1. Source status remains inspected; independent clinical approval and learning-ready/XP/mastery eligibility remain pending.
 - **Next existing Skin & Soft Tissue topic:** Benign and Premalignant Skin Lesions. Audit the existing lesson before making changes; preserve the visible Study Room order.
 - Automated CI verification for the Scar Management and Skin Grafting commits is pending.
+
+
+## 2026-12-05 — Benign and Premalignant Skin Lesions checkpoint restoration
+
+- Continued the existing Skin & Soft Tissue Study Room order after Skin grafting: Benign and Premalignant Skin Lesions. Preserved the existing lesson, route, topic key and ten-section structure.
+- Restored one independent section-level Knowledge Check to each of the ten existing teaching sections. Answers and explanations remain hidden until the learner selects Reveal answer; the checkpoints remain separate from the scored final Knowledge Check.
+- Preserved all 12 final MCQ IDs and verified that every question has exactly five options and a valid correct-answer index.
+- Reviewed structured lesion assessment, melanocytic naevi, benign pigmented mimics, epidermal inclusion cysts, soft-tissue mass red flags, dermatofibroma, pilomatrixoma, pyogenic granuloma, actinic keratosis, Bowen disease, diagnostic biopsy and follow-up.
+- Removed the separate oralChallenge block to retain the agreed lesson format: teaching sections + independent section checkpoints + final Knowledge Check.
+- Confirmed learner-facing wording does not mention books, authors, chapter numbers, source files or curriculum documents. Source provenance remains in internal metadata only.
+- Updated the Chapter 20 / UEMS source crosswalk and the internal review record at docs/content-reviews/BENIGN_PREMALIGNANT_SKIN_LESIONS_REVIEW.md.
+- Lesson version updated to 2.0.1. Source status remains inspected / source-mapped; independent specialist clinical approval and learning-ready/XP/mastery eligibility remain pending.
+- **Next existing Skin & Soft Tissue topic:** Melanoma. Continue the visible Study Room order; audit the existing lesson before making changes.
+- Automated CI verification for the lesson, crosswalk, review record and roadmap commits is pending.

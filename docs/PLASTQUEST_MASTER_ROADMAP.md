@@ -2835,3 +2835,20 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - CI runs for the lesson, App route, metadata and crosswalk commits are pending at handoff; verify all three gates before marking any lesson interactive/released.
 - **Next exact step:** Open fractures and orthoplastic care. Inspect the relevant source sections first, define boundaries against this general soft-tissue lesson, then create and integrate the next lesson.
 - Global Study Room Coverage Audit remains paused until the Trauma & Emergency pathway is completed.
+
+
+## 2026-12-04 — Open fractures and orthoplastic care lesson implemented
+
+- Created `src/LearningEngine/openFracturesOrthoplasticCareLesson.ts` with 10 teaching sections and 12 original single-best-answer Knowledge Check questions.
+- Added Study Room import, availability and dedicated `LessonRenderer` route in `src/App.tsx`.
+- Added source mapping and UEMS competency metadata to the Trauma `Open fractures and orthoplastic care` node in `src/data/sourceCrosswalk.ts`.
+- Verified sources: Janis Essentials Chapter 67 (pp. 902–916); Q&A Companion Chapter 67 (pp. 592–597); UEMS 2024 Lower Limb (pp. 110–114).
+- Scope includes open-fracture priorities, Gustilo-Anderson classification, antibiotics, operative debridement, fixation, flap/graft coverage, orthoplastic planning, fix-and-flap timing, complications and rehabilitation.
+- Clinical safeguards: classification is provisional until operative assessment; antibiotic regimens follow local protocols; the operative sequence is individualised for vascular compromise and physiology; early coverage is targeted within the first week when safe; NPWT is temporary only.
+- Boundaries: whole-patient ABCDE remains in Initial Assessment; general wound assessment remains in Soft-Tissue Trauma; crush/degloving and compartment syndrome retain their own topics; detailed amputation/salvage decisions remain in Mangled Extremity.
+- Internal review: `docs/content-reviews/OPEN_FRACTURES_ORTHOPLASTIC_CARE_REVIEW.md`.
+- Source status: `inspected`, not independently clinically approved.
+- Commits: lesson `717f7f3365cda1cced75e1c4355d827266b65b90`; App integration `0050e7b187c5b4056c7a3c300ecb97b6019c46cc`; crosswalk `2ddbb5a46c9b3d89016a1c8e44357e0d9a79e488`.
+- CI for all code changes is pending verification; do not claim release until `npm install`, `npm run build` and `npm run worker:check` all pass.
+- **Next exact step:** verify CI for the open-fracture lesson, App integration and crosswalk. Then continue to Trauma topic 4, **Mangled extremity and salvage decisions**, after inspecting its source mapping and defining a decision-making scope distinct from open-fracture operative management.
+- Global Study Room Coverage Audit remains paused until Trauma & Emergency is complete.

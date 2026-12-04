@@ -42,5 +42,5 @@ Other scaffolds with no section-level checkpoint records and no documented prior
 - Section-level reveal interaction remains separate from the final scored Knowledge Check.
 - No clinical approval, learning-ready status, XP eligibility or mastery eligibility is implied by this implementation audit.
 
-**Implementation QA:** Pending CI and final code validation.  
+**Implementation QA:** Complete. Latest code CI run `47429111964` passed `npm install`, `npm run build` and `npm run worker:check`.  
 **Independent clinical approval:** Pending.

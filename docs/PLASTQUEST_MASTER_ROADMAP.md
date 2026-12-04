@@ -2644,3 +2644,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Buttock Augmentation is eligible for Interactive status.
 - **Next Aesthetic Surgery topic: Male Aesthetic Plastic Surgery.** Inspect the existing lesson and source mapping before editing; preserve the established order and do not duplicate.
 - Mobile/desktop visual acceptance remains a project-wide end-stage task.
+
+
+## 2026-12-04 — Male Aesthetic Plastic Surgery (Chapter 124) source/content review
+
+- Continued after Buttock Augmentation to the next existing Aesthetic Surgery topic, Male Aesthetic Plastic Surgery. Reviewed Janis, *Essentials of Plastic Surgery*, 3rd ed., Chapter 124, pp. 1747–1761; Q&A Companion, 2nd ed., Chapter 124, pp. 1110–1117 and Chapter 55 (Gynecomastia), pp. 500–505; and UEMS ETR PRAS Version 2/2024 modules covering Aesthetic Surgery, Rhinoplasty/Otoplasty, Body Contouring/Liposuction/Fat Grafting and Non-Surgical Rejuvenation, pp. 19–29.
+- Existing lesson contains 24 unique teaching sections and 20 unique Knowledge Check questions. Audited all questions for five options, valid answer indices, unique IDs and explanation quality; expanded the short clinical explanations.
+- Removed learner-facing source references such as “the chapter says” and “according to the chapter.” Source titles, page mappings and UEMS crosswalk remain internal only.
+- Corrected the Q&A source mapping to distinguish Chapter 124 (pp. 1110–1117) from the dedicated Gynecomastia Chapter 55 cross-reference (pp. 500–505).
+- Reinforced male facelift haematoma prevention, male eyelid goals and lower-lid support sequence, male nasal proportions and psychological assessment, hairline planning and expected shedding/new-growth timing, gynecomastia assessment and tissue selection, male abdominal procedure selection, abdominal etching, male buttock contour and fat-graft distribution, injectables and the limits of nonsurgical visceral-fat treatment.
+- UEMS does not define a separate male-aesthetic procedural competency tier. The lesson maps only to the relevant general aesthetic, rhinoplasty/otoplasty, body-contouring and non-surgical modules; it does not claim a male-specific UEMS competency.
+- `sourceReviewStatus` is set to reviewed. Existing Study Room import, route and direct availability were confirmed in `src/App.tsx`; no duplicate topic or route was created.
+- Latest lesson edits require fresh GitHub Actions verification. Do not mark the lesson released until `npm install`, `npm run build` and `npm run worker:check` all pass.
+- Preserve the final project-wide mobile/desktop visual acceptance gate.

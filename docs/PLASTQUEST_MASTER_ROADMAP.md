@@ -3348,3 +3348,18 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Lesson status remains `inspected`; crosswalk status remains `source-mapped`. Independent specialist clinical approval and learning-ready/XP/mastery eligibility remain pending. Global Study Room UI audit remains deferred until the topic sequence is complete.
 - **Next existing Skin & Soft Tissue topic:** Non-melanoma skin cancer. Audit its existing lesson before changing content; keep it separate from Melanoma and preserve the visible Study Room order.
 - Automated CI verification for the lesson, crosswalk, review record and roadmap commits is pending.
+
+
+## 2026-12-05 — Non-melanoma Skin Cancer implementation quality pass
+
+- Continued the actual Skin & Soft Tissue Study Room order after Melanoma: **Non-melanoma skin cancer**. Preserved the existing topic, route, lesson key and all 12 teaching sections.
+- Found that none of the 12 teaching sections had an independent section-level Knowledge Check. Added one learner-controlled Reveal Answer checkpoint to each section; answers and explanations remain hidden until revealed and separate from the scored final Knowledge Check.
+- Preserved all 20 final MCQ IDs and the five-option format. During answer-key verification, found and corrected three incorrect `correctIndex` values: `bcc-q6`, `scc-q13` and `nmsc-q16`. Verified every final answer key matches its selected option.
+- Removed learner-facing source narration from the BCC margin section and final risk-table question. The 4-mm margin is presented as a selected low-risk option, not a universal rule.
+- Reviewed BCC and cSCC biology, focused history/examination, BCC subtypes and risk, Mohs and margin control, chronic-wound-associated cSCC, tumour/host risk factors, nodal and perineural imaging, advanced treatment, reconstruction and surveillance.
+- Updated the curriculum content checklist and expanded the UEMS source mapping to pp. 127–132.
+- Updated the lesson version to 0.1.1. No separate Oral Challenge block was added. Source status remains inspected / crosswalk status source-mapped; independent specialist clinical approval and learning-ready/XP/mastery eligibility remain pending.
+- Added `docs/content-reviews/NON_MELANOMA_SKIN_CANCER_REVIEW.md`.
+- Global Study Room UI audit remains deferred until the topic sequence is complete.
+- **Next existing Skin & Soft Tissue topic:** Soft-tissue sarcoma. Audit its existing lesson before changing content; preserve its current route and keep it separate from DFSP.
+- Automated CI verification for the lesson, crosswalk, review record and roadmap commits is pending.

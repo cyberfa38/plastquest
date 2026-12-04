@@ -2668,3 +2668,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Male Aesthetic Plastic Surgery is eligible for Interactive status.
 - **Next Aesthetic Surgery topic: Female Aesthetic Genital Plastic Surgery.** Inspect the existing lesson and source mapping before editing; preserve the established order.
 - Mobile/desktop visual acceptance remains a project-wide end-stage task.
+
+
+## 2026-12-04 — Female Aesthetic Genital Plastic Surgery (Chapter 125) source/content review
+
+- Continued after Male Aesthetic Plastic Surgery to the next existing Aesthetic Surgery topic, Female Aesthetic Genital Plastic Surgery. Reviewed Janis, *Essentials of Plastic Surgery*, 3rd ed., Chapter 125, pp. 1762–1774; Q&A Companion, 2nd ed., Chapter 125, pp. 1118–1125; and UEMS ETR PRAS Version 2/2024, Genitourinary Surgery module, pp. 80–82.
+- Existing lesson contains 27 unique teaching sections and 20 unique five-option Knowledge Check questions. All answer indices are valid, IDs are unique and explanations have been expanded to provide clinical rationale.
+- Removed learner-facing references to “the chapter” and “the source.” Source mapping remains internal.
+- Reinforced external genital anatomy and vascular/sensory safety; sensitive consultation and motivation domains; labiaplasty technique trade-offs and preservation of tissue/vascularity; clitoral hood superficial dissection and dorsal nerve protection; labia majora over-resection risks; distinction between vaginoplasty and perineoplasty; rectal/bladder risks; limited evidence for nonsurgical vaginal tightening; hymenoplasty counselling; mons pubis suspension and clitoral-complex protection; and conservative multidisciplinary management of vaginismus.
+- Corrected UEMS page mapping to pp. 80–82. UEMS provides general reconstructive genitourinary competencies, not a dedicated elective female genital aesthetic surgery tier.
+- `sourceReviewStatus` is set to reviewed. Existing Study Room import, route and direct availability were confirmed in `src/App.tsx`; no duplicate topic or route was added.
+- Latest lesson edits require fresh GitHub Actions verification. Do not mark the lesson released until `npm install`, `npm run build` and `npm run worker:check` all pass.
+- Preserve the project-wide final mobile/desktop visual acceptance gate.

@@ -2916,3 +2916,20 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Commits: nasal/ear lesson `9dfbabbff3a16b1a1df88cce878b73fd26fb6d2f`; App `4192e63a71d7079b8015fec89d13e0ec9634e80f`; crosswalk `d8d79b0bd071edc3db337f6ea31d56e30cf59f18`; FST boundary `70647fd2f26f263969fffb456414e3a581ba0876`; internal review `61c408349776e0ee7faa2bf4ead07ed7dc5f5146`.
 - **Next exact step:** verify CI for the Nasal and ear lesson, App route, crosswalk and Facial Soft-Tissue overlap clarification. Then proceed to Trauma topic 8, **Eyelid and ocular emergencies**, by auditing existing eyelid/ocular content before authoring. Do not duplicate routine eyelid reconstruction or the basic recognition already present in Facial Soft-Tissue Trauma.
 - Global Study Room Coverage Audit remains paused until Trauma & Emergency is complete.
+
+
+## 2026-12-04 — Eyelid and ocular emergencies lesson implemented
+
+- Verified Nasal and ear trauma code runs `47349411033`, `47349453724`, `47349498478`, `47349546454`, and `47349729769`; each completed successfully with `npm install`, `npm run build`, and `npm run worker:check`.
+- Audited existing facial trauma, facial soft-tissue trauma, eyelid reconstruction, blepharoplasty and blepharoptosis lessons. Existing lessons cover initial ocular screening, general facial wound care, reconstructive eyelid surgery and postoperative retrobulbar haematoma, but no dedicated acute ocular emergency pathway existed.
+- Created `src/LearningEngine/eyelidOcularEmergenciesLesson.ts` with 10 teaching sections, 11 original Knowledge Check questions and an oral challenge.
+- Integrated the lesson into Trauma & Emergency availability and Study Room routing in `src/App.tsx`; added UEMS/source mapping in `src/data/sourceCrosswalk.ts`.
+- Scope: safe ocular examination, suspected open globe, orbital compartment syndrome/retrobulbar haematoma, chemical injury, anterior and posterior segment trauma, hyphema, traumatic optic neuropathy, retinal arterial occlusion and complex eyelid injury recognition/referral.
+- Duplication boundaries: Facial trauma remains initial screening/escalation; Facial soft-tissue trauma remains general laceration care; Eyelid reconstruction remains defect-based reconstruction; Blepharoplasty retains postoperative retrobulbar haematoma. Clarifying cross-links were added to facial trauma and facial soft-tissue lessons.
+- Sources inspected: Janis Essentials Chapter 35 (pp. 467–469) and Chapter 34 (pp. 438–439); Q&A Companion Chapter 35 (pp. 321–322) and Chapter 34 (p. 309); UEMS 2024 Craniomaxillofacial trauma (pp. 70–73).
+- Internal review: `docs/content-reviews/EYELID_OCULAR_EMERGENCIES_REVIEW.md`.
+- Source status: `inspected`, not independently clinically approved.
+- Commits: lesson `5bbcea1ee66c85149cd27d26637b6b2666adf007`; App `a986645a463ea63cc43837cbd2b54c13abd8d5e8`; crosswalk `87e8f8d9cf244ce9aed203ebff6383138f5d4a63`; facial trauma boundary `1a30c3002fd17e9158eda4ab6a6af1aaad63a8ab`; facial soft-tissue boundary `b7b0e398433c3ae7b592c319fafbf1726f16168e`; retinal arterial occlusion addition `4505d67f6b548e4d093de8abbf33d50621ec64e6`; review `e1c891b3dee041e301c2dbe31f0873613d3d62d9`.
+- CI for the latest ocular lesson and all related code changes is pending verification. Do not mark it release-ready until all three required checks pass.
+- **Next exact step after CI:** Trauma topic 9, **Hand trauma**. Audit existing fracture, tendon, nerve, fingertip, amputation and replantation lessons first; create only an integrated acute triage/assessment lesson with links to those specialist modules, avoiding duplicate content.
+- Global Study Room Coverage Audit remains paused until Trauma & Emergency is complete.

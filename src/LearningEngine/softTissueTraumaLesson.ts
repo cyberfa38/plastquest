@@ -26,6 +26,7 @@ export const softTissueTraumaLesson: PlasticSurgeryLesson = {
   sources: [
     { sourceId: 'essentials-2022-ch2', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 2: General Management of Complex Wounds', pageRange: '12–19', mappingVerified: true, contentInspected: true },
     { sourceId: 'essentials-2022-ch17', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 17: Basics of Plastic Surgery Wound Closure', pageRange: '225–228', mappingVerified: true, contentInspected: true },
+    { sourceId: 'essentials-qa-2023-ch2', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 2: General Management of Complex Wounds', pageRange: '17–19', mappingVerified: true, contentInspected: true },
     { sourceId: 'essentials-qa-2023-ch17', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 17: Basics of Plastic Surgery Wound Closure', pageRange: '158–165', mappingVerified: true, contentInspected: true },
     { sourceId: 'uems-2024-lower-limb', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Lower Limb — Assessment and Primary Management; Debridement, Stabilisation and Compartment Syndrome', pageRange: '110–112', mappingVerified: true, contentInspected: true }
   ],

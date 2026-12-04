@@ -1347,7 +1347,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Directly inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 54, pp. 735–752.
 - [x] Directly inspected *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 54, pp. 493–500.
 - [x] Inspected UEMS PRAS ETR Version 2/2024, Breast Surgery, pp. 30–37. Mapped knowledge of reduction patterns and complications, focused breast history and examination, investigations, clinical judgement, Wise-pattern and vertical-pattern reduction, and asymmetric reduction competencies. UEMS does not mandate one universal pedicle.
-- [x] Added `src/LearningEngine/breastReductionLesson.ts` with 17 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Added `src/LearningEngine/breastReductionLesson.ts` with 18 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
 - [x] Kept the chapter distinct from adjacent topics: symptomatic macromastia, functional assessment, resection planning, pedicle selection, NAC perfusion/sensation/lactation, free nipple graft decisions, reduction-specific complications and secondary reduction. Implant choice and isolated ptosis correction remain in their own chapters.
 - [x] Integrated the lesson into Study Room routing, Medical Search discovery, searchable lesson indexing and Source Crosswalk.
 - [x] Verified the corrected lesson and all five current-HEAD integrations. All five runs passed `npm install`, `npm run build` and `npm run worker:check` (runs 47094039724, 47094049359, 47094057352, 47094066293, 47094076653).

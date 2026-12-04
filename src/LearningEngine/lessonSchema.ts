@@ -1785,7 +1785,7 @@ export const skinAnatomyLessonScaffold: PlasticSurgeryLesson = {
         'Skin perfusion is clinically relevant to incision placement, flap elevation, undermining, graft-bed assessment and wound healing.',
         'Regional vascular, neuronal and lymphatic supply and drainage of the head and neck, trunk and limbs should be studied alongside the relevant regional anatomy and reconstructive topics.'
       ],
-      checkpoint: { question: "Why is the epidermis dependent on the dermal circulation despite having no intrinsic blood vessels?", expectedAnswer: "The epidermis is avascular, so oxygen and nutrients diffuse from the underlying dermal vascular network. Papillary capillary loops bring blood close to the epidermal–dermal junction.", explanation: "The interconnected dermal and subdermal plexuses support skin viability and are clinically important during incision, undermining, grafting and flap elevation." },
+      checkpoint: { question: "Which vascular plexuses form the interconnected cutaneous circulation, and where do papillary capillary loops extend?", expectedAnswer: "The cutaneous circulation includes dermal, subpapillary, subdermal and subcutaneous vascular networks. Papillary capillary loops extend towards the epidermis.", explanation: "These interconnected networks support skin viability. Their arrangement is relevant to incision planning, undermining, grafting and flap elevation." },
     },
     {
       id: 'ageing-inherited-disorders',

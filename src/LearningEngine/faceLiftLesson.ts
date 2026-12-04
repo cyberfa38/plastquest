@@ -7,7 +7,7 @@ summary:'Assess facial ageing, select a patient-specific rhytidectomy strategy, 
 objectives:['Explain the anatomical changes that produce facial ageing','Perform systematic facial analysis from forehead to neck','Assess patient risk, expectations and suitability','Plan incisions according to hairline, sideburn and ear anatomy','Compare skin-only, SMAS, deep-plane, composite and subperiosteal techniques','Select vectors and fixation strategies for the SMAS, skin and platysma','Recognise facial nerve and great auricular nerve danger zones','Plan perioperative care and prevent haematoma','Recognise and manage skin compromise, nerve injury and contour problems','Identify facelift stigmata and plan secondary surgery'],
 prerequisites:['Aesthetic facial anatomy','Facial analysis','Brow Lift','Blepharoplasty'],
 tags:['rhytidectomy','face lift','SMAS','deep plane','composite facelift','MACS','facial ageing','facial nerve','great auricular nerve','haematoma','pixie ear'],
-levels:['beginner','core-resident','advanced','specialist-board'],estimatedMinutes:100,uemsCompetencies:[],sourceReviewStatus:'inspected',
+levels:['beginner','core-resident','advanced','specialist-board'],estimatedMinutes:100,uemsCompetencies:[],sourceReviewStatus:'reviewed',
 sources:[
 {sourceId:'essentials-2022-ch112',title:'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)',chapter:'Chapter 112: Face Lift',pageRange:'pp. 1561–1576',mappingVerified:true,contentInspected:true},
 {sourceId:'essentials-qa-2023-ch112',title:'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)',chapter:'Chapter 112: Face Lift',pageRange:'pp. 989–999',mappingVerified:true,contentInspected:true},

@@ -2271,3 +2271,14 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Lesson status is source-inspected; independent specialist clinical approval remains outstanding. Do not imply clinical approval or XP/mastery eligibility.
 - Validate current HEAD with `npm install`, `npm run build` and `npm run worker:check` before marking build-verified.
 - **Next Aesthetic Surgery topic:** Genioplasty. Audit existing lesson, route, search entry and source mapping before implementation.
+
+
+## 2026-12-04 — Genioplasty Study Room lesson
+
+- Audited the existing Aesthetic Surgery curriculum entry and repository: the curriculum topic already existed, but no dedicated lesson, Study Room route or Medical Search entry was present. Reused the existing topic; no duplicate curriculum row or Case Arena case was created.
+- Directly inspected Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 117, pp. 1650–1662, and the aligned Q&A Companion, Chapter 117, pp. 1045–1051. UEMS ETR v2/2024 was mapped only to the broader aesthetic facial surgery scope; no separately named genioplasty competency is claimed.
+- Added `src/LearningEngine/genioplastyLesson.ts` with 20 structured teaching sections and 20 original five-option single-best-answer Knowledge Check questions.
+- Covered chin and lower-lip anatomy, mental foramen, skeletal and soft-tissue analysis, labiomental fold, occlusion, imaging, implant indications and approaches, implant position/fixation, osseous techniques, mental nerve protection, mentalis repair, complications and revision.
+- Integrated the lesson into Study Room routing and Medical Search; added internal-only Source Crosswalk mapping. Source details remain hidden from learners.
+- Applied the mandatory lesson-rendering and active-recall quality gate: no unsupported section kinds, no answer duplication in checkpoints, and explicit empty-list rendering checks.
+- **Next Aesthetic Surgery topic:** Liposuction (Chapter 118). Audit the existing lesson, route, search entry and source mapping before implementation.

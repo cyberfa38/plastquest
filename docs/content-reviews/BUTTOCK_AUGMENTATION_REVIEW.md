@@ -1,6 +1,6 @@
 # Buttock Augmentation — Internal Content Review
 
-**Status:** Source review completed; technical CI pending  
+**Status:** Source review and technical CI completed; eligible for Interactive release  
 **Lesson:** `src/LearningEngine/buttockAugmentationLesson.ts`  
 **Source mapping:** Janis, *Essentials of Plastic Surgery*, 3rd ed., Chapter 123, pp. 1735–1745; Q&A Companion, 2nd ed., Chapter 123, pp. 1101–1108; UEMS ETR PRAS Version 2/2024, Body Contouring, Liposuction and Fat Grafting, pp. 25–27.
 
@@ -36,5 +36,5 @@ The UEMS body-contouring module includes general knowledge and clinical-skill ex
 - Existing Study Room import, route and direct availability must be confirmed before release; do not add duplicate entries.
 - `sourceReviewStatus` is set to reviewed.
 - Validate unique IDs, five-option questions, answer indices and explanation quality.
-- Release requires successful `npm install`, `npm run build` and `npm run worker:check`.
+- GitHub Actions run `47335908335` passed `npm install`, `npm run build` and `npm run worker:check`.
 - Mobile/desktop visual acceptance remains a project-wide end-stage task.

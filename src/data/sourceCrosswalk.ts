@@ -1029,7 +1029,7 @@ if (skinAnatomyNode) {
     'Skin and Soft Tissue Surgery: Basic Sciences and Skin Assessment — epidermal and dermal layers, appendageal structures and histopathology',
     'Skin and Soft Tissue Surgery: Basic Sciences and Skin Assessment — vascular, neuronal and lymphatic supply/drainage (regional detail addressed in regional anatomy topics)',
   ];
-  skinAnatomyNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true };
+  skinAnatomyNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, case: true, recall: true, oralPresentation: true };
 }
 
 

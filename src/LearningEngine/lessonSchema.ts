@@ -1900,6 +1900,7 @@ export const skinGraftingLessonScaffold: PlasticSurgeryLesson = {
         'Composite graft: contains more than one tissue type, for example skin with cartilage.',
         'Alloplast: a synthetic material; it does not biologically integrate like living tissue.'
       ],
+      checkpoint: { question: "Why does a skin graft depend on the recipient bed, unlike a flap?", expectedAnswer: "A graft is transferred without its own intrinsic blood supply. It must initially receive nutrients from the recipient bed and then establish vascular connections from the host.", explanation: "This is why a graft requires close contact with a suitable vascularised bed, while a flap retains its own blood supply." },
     },
     {
       id: 'indications-bed', title: '2. Indications and recipient-bed requirements', kind: 'algorithm', estimatedMinutes: 7,
@@ -1913,6 +1914,7 @@ export const skinGraftingLessonScaffold: PlasticSurgeryLesson = {
         'Assess nicotine exposure, anticoagulation, previous radiotherapy and other comorbidities that may affect graft or donor-site healing.',
         'Consider biofilm as a cause of graft loss. If infection is suspected or there is a relevant infection history, perform careful debridement and consider post-debridement tissue culture; interpret results with the clinical picture and local protocol.'
       ],
+      checkpoint: { question: "What features make a recipient bed unsuitable for immediate skin grafting?", expectedAnswer: "Active infection, poor vascularity, exposed avascular tendon without paratenon, bone without periosteum or cartilage without perichondrium, persistent movement or shear, inadequate haemostasis and a bed that cannot provide stable contact.", explanation: "Treat infection, improve the wound bed and provide an appropriate vascularised covering before grafting. Selected avascular surfaces may become suitable after preparation." },
     },
     {
       id: 'graft-types', title: '3. STSG versus FTSG', kind: 'comparison', estimatedMinutes: 8,
@@ -1936,6 +1938,7 @@ export const skinGraftingLessonScaffold: PlasticSurgeryLesson = {
         'FTSG transfers more dermal appendages and may transfer hair from the donor site; choose the donor site carefully.',
         'STSG generally has faster reinnervation; FTSG may provide more robust sensory recovery.'
       ],
+      checkpoint: { question: "A small facial defect needs a close colour and texture match, while a large burn needs rapid surface coverage. How would you generally choose between FTSG and STSG?", expectedAnswer: "A full-thickness skin graft is generally preferred for a small, cosmetically sensitive defect when donor-site closure is possible. A split-thickness graft is generally preferred for large surface areas because it has more reliable take and the donor site can re-epithelialise.", explanation: "Selection also depends on recipient-bed vascularity, functional site, contraction risk, donor availability and patient factors." },
     },
     {
       id: 'contraction-donor', title: '4. Graft contraction and donor-site selection', kind: 'comparison', estimatedMinutes: 6,
@@ -1953,6 +1956,7 @@ export const skinGraftingLessonScaffold: PlasticSurgeryLesson = {
         'Choose donor skin with a suitable colour, texture, thickness and hair pattern for the recipient site.',
         'The scalp can be a useful STSG donor site in selected head and neck reconstruction, including burns: it may offer colour match, rapid healing and hair camouflage.'
       ],
+      checkpoint: { question: "What donor-site features should guide your choice for a head and neck split-thickness skin graft?", expectedAnswer: "Consider colour and texture match, hair pattern, donor-site healing, available surface area and scar camouflage. The scalp can be useful in selected head and neck cases because of colour match, rapid healing and camouflage from hair regrowth.", explanation: "Donor-site choice should be individualised to the recipient subunit and the patient's hair and skin characteristics." },
     },
     {
       id: 'graft-take', title: '5. The stages of graft take', kind: 'algorithm', estimatedMinutes: 8,
@@ -1971,6 +1975,7 @@ export const skinGraftingLessonScaffold: PlasticSurgeryLesson = {
         'A haematoma or seroma separates the graft from its bed and interferes with nutrient transfer and vascular connection.',
         'Secure fixation and an appropriate dressing help maintain uniform contact.'
       ],
+      checkpoint: { question: "What must be achieved before and immediately after graft placement to maximise early graft take?", expectedAnswer: "Ensure a clean, vascular and haemostatic recipient bed; prevent infection and fluid collections; secure the graft with close contact to the bed; and minimise movement or shear with an appropriate dressing and immobilisation when needed.", explanation: "Haematoma, seroma and shear can separate the graft from its bed and interrupt the early stages of take." },
     },
     {
       id: 'harvest-application', title: '6. Harvest, meshing and fixation', kind: 'comparison', estimatedMinutes: 8,
@@ -1989,6 +1994,7 @@ export const skinGraftingLessonScaffold: PlasticSurgeryLesson = {
         'A tie-over bolster provides even pressure and reduces shear and fluid collection.',
         'Negative pressure wound therapy can help secure grafts in difficult locations and large wounds; avoid routine bolster or NPWT use over a free or pedicled muscle flap when it would compromise flap pressure or monitoring.'
       ],
+      checkpoint: { question: "Why are meshed grafts useful in large defects, and what are their main trade-offs?", expectedAnswer: "Meshing increases coverage from a limited donor area and allows blood and serum to escape, which can reduce fluid collection beneath the graft. The trade-offs are a cobblestone appearance and generally poorer cosmetic results; sheet grafts are preferred in cosmetically sensitive or functional areas when feasible.", explanation: "Choose mesh ratio according to defect size, donor availability and the actual expansion required; nominal ratios do not equal exact final expansion." },
     },
     {
       id: 'ftsg-donor-care', title: '7. FTSG application and donor-site care', kind: 'text', estimatedMinutes: 6,
@@ -2001,6 +2007,7 @@ export const skinGraftingLessonScaffold: PlasticSurgeryLesson = {
         'A moist donor-site environment supports re-epithelialisation. Non-adherent dressings with an appropriate protective or occlusive layer are commonly used.',
         'Donor-site dressing choice and change frequency depend on wound characteristics and local practice.'
       ],
+      checkpoint: { question: "Describe the key steps in preparing and applying a full-thickness skin graft.", expectedAnswer: "Design the donor site so it can usually be closed primarily, commonly with an elliptical shape. Harvest the full dermis, carefully remove excess subcutaneous fat while preserving the dermis, inset onto a well-vascularised bed and secure with an appropriate bolster dressing.", explanation: "Close donor sites primarily when possible and ensure the graft has close contact with the recipient bed." },
     },
     {
       id: 'failure-complications', title: '8. Graft failure and postoperative assessment', kind: 'algorithm', estimatedMinutes: 7,
@@ -2013,6 +2020,7 @@ export const skinGraftingLessonScaffold: PlasticSurgeryLesson = {
         'Smoking, anticoagulation and systemic comorbidities may increase risk.',
         'For a radial forearm flap donor site graft, retain paratenon over the flexor tendons and immobilise the wrist and hand during early graft take; a period of 1–2 weeks is commonly used.'
       ],
+      checkpoint: { question: "A graft appears nonviable at the first postoperative review. What causes should you assess before deciding on further treatment?", expectedAnswer: "Assess for haematoma or seroma, infection, shear or movement, inadequate fixation, poor recipient-bed perfusion, exposed avascular structures, smoking, anticoagulation and relevant systemic comorbidities. Review whether the wound bed was adequately prepared and whether the graft was protected from movement.", explanation: "Graft failure is usually multifactorial. Identify and correct the cause before planning repeat grafting or an alternative reconstructive option." },
     }
   ],
   knowledgeCheck: [
@@ -2027,7 +2035,7 @@ export const skinGraftingLessonScaffold: PlasticSurgeryLesson = {
     { id:'sg-q9', type:'single-best-answer', sourceId:'essentials-qa-2023-ch19', sourceTopic:'secondary-contraction', difficulty:'core', reviewStatus:'content-inspected', prompt:'Which graft is more prone to secondary contraction?', options:['Full-thickness skin graft','Split-thickness skin graft','Composite skin-cartilage graft only','Allograft only','Xenograft only'], correctIndex:1, answer:'Split-thickness skin graft.', explanation:'Thinner grafts with less dermis have greater secondary contraction.' },
     { id:'sg-q10', type:'single-best-answer', sourceId:'essentials-2022-ch19', sourceTopic:'primary-contraction', difficulty:'advanced', reviewStatus:'content-inspected', prompt:'Which statement about primary graft contraction is correct?', options:['It occurs months after grafting and is caused by myofibroblasts','It occurs immediately after harvest and is greater in thicker grafts','It occurs only in meshed grafts','It is unrelated to dermal elastin','It is greater in thinner STSGs than in FTSGs'], correctIndex:1, answer:'It occurs immediately after harvest and is greater in thicker grafts.', explanation:'Primary contraction is associated with elastic recoil in the dermis.' },
     { id:'sg-q11', type:'single-best-answer', sourceId:'essentials-2022-ch19', sourceTopic:'donor-sites', difficulty:'foundational', reviewStatus:'content-inspected', prompt:'Which is a common donor site for an FTSG?', options:['Anterior thigh only','Preauricular skin','Mid-back only','Calf only','Plantar heel'], correctIndex:1, answer:'Preauricular skin.', explanation:'Preauricular, postauricular, supraclavicular, groin and axilla are common FTSG donor sites.' },
-    { id:'sg-q12', type:'single-best-answer', sourceId:'essentials-qa-2023-ch19', sourceTopic:'meshing', difficulty:'advanced', reviewStatus:'content-inspected', prompt:'A 3:1 meshed STSG is used for a large burn. What expansion was reported in the chapter example?', options:['1.2 times','1.36 times','1.5 times','1.8 times','3 times exactly'], correctIndex:3, answer:'Approximately 1.8 times.', explanation:'The actual expansion may be less than the nominal mesh ratio.' },
+    { id:'sg-q12', type:'single-best-answer', sourceId:'essentials-qa-2023-ch19', sourceTopic:'meshing', difficulty:'advanced', reviewStatus:'content-inspected', prompt:'A 3:1 meshed STSG is used for a large burn. What expansion is typically achieved with a 3:1 meshed STSG?', options:['1.2 times','1.36 times','1.5 times','1.8 times','3 times exactly'], correctIndex:3, answer:'Approximately 1.8 times.', explanation:'The actual expansion may be less than the nominal mesh ratio.' },
     { id:'sg-q13', type:'single-best-answer', sourceId:'essentials-qa-2023-ch19', sourceTopic:'sheet-versus-mesh', difficulty:'core', reviewStatus:'content-inspected', prompt:'Which graft is generally preferred over a functional hand joint when a good cosmetic and functional result is important?', options:['A widely meshed graft','A sheet graft','A 3:1 meshed graft','A temporary xenograft','A cadaveric allograft'], correctIndex:1, answer:'A sheet graft.', explanation:'Meshing may worsen cosmetic and functional outcomes around joints.' },
     { id:'sg-q14', type:'single-best-answer', sourceId:'essentials-2022-ch19', sourceTopic:'donor-site-healing', difficulty:'core', reviewStatus:'content-inspected', prompt:'Why can an STSG donor site heal by re-epithelialisation?', options:['The entire dermis remains intact','Retained dermal appendages provide epithelial cells','The donor site receives a free flap','The epidermis regenerates from fascia','A skin substitute forms a new dermis'], correctIndex:1, answer:'Retained dermal appendages provide epithelial cells.', explanation:'Hair follicles and other appendages in the remaining dermis support re-epithelialisation.' },
     { id:'sg-q15', type:'single-best-answer', sourceId:'essentials-qa-2023-ch19', sourceTopic:'postoperative-care', difficulty:'advanced', reviewStatus:'content-inspected', prompt:'A radial forearm flap donor site has been covered with an STSG. What is the most important early measure to protect graft take over the flexor tendons?', options:['Daily graft exposure to air','Wrist and hand immobilisation for approximately 1–2 weeks','Immediate active wrist mobilisation','Routine systemic antibiotics for 5 days','Daily aggressive massage'], correctIndex:1, answer:'Wrist and hand immobilisation for approximately 1–2 weeks.', explanation:'Immobilisation reduces shear over the graft while early adherence and vascular connection develop.' },
@@ -2036,7 +2044,7 @@ export const skinGraftingLessonScaffold: PlasticSurgeryLesson = {
     { id:'sg-q18', type:'single-best-answer', sourceId:'essentials-2022-ch19', sourceTopic:'temporary-biological-coverage', weakPointTags:['allograft','xenograft','burns'], difficulty:'advanced', reviewStatus:'content-inspected', prompt:'A cadaveric skin allograft is used as temporary coverage for a major burn wound. Which outcome is expected?', options:['It remains permanently integrated','It is usually rejected before vascularisation','It may vascularise and then be rejected at around 10 days','It is converted into an autograft by the recipient','It prevents the need for later definitive wound coverage'], correctIndex:2, answer:'It may vascularise and then be rejected at around 10 days.', explanation:'Cadaveric allograft can provide temporary biological coverage. It may become vascularised before immune rejection; it is not definitive permanent skin replacement.' }
   ],
   caseLinks: [],
-  version: '0.1.0'
+  version: '0.1.1'
 };
 
 

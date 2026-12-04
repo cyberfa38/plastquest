@@ -3208,4 +3208,18 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Existing Study Room topic, pilot registration, renderer integration and Foundations order were preserved; no duplicate topic or route was created.
 - Updated lesson version to `0.1.1`, added `docs/content-reviews/LASERS_REVIEW.md`, and retained lesson status `inspected` / crosswalk status `source-mapped`. No laser-specific UEMS competency code was verified; none was invented. Independent clinical approval and learning-ready/XP/mastery eligibility remain pending.
 - **Next existing Foundations topic:** Anesthesia. Continue the current order; do not create a duplicate lesson or change Study Room navigation.
+- Latest Lasers code CI run 47433101980 and documentation CI runs 47433312226 / 47433318579 completed successfully.
+
+
+## 2026-12-05 — Anesthesia implementation quality pass
+
+- Reviewed the existing Foundations → Anesthesia lesson in place against Janis Essentials Chapter 12 (pp. 143–158) and Q&A Companion Chapter 12 (pp. 105–117).
+- Preserved all 12 teaching sections and 12 section-level Knowledge Check checkpoints. Learner-controlled Reveal Answer remains separate from the final scored Knowledge Check.
+- Audited the existing 18-question final Knowledge Check. Replaced items that repeated section checkpoints with distinct clinical concepts while preserving all question IDs, five-option format and valid answer indices.
+- Added assessment of the ASA emergency suffix, airway device selection, rocuronium in malignant-hyperthermia susceptibility, ester metabolism, bupivacaine dose calculation, benzodiazepines for LAST-related seizures, sodium bicarbonate, spinal block spread and ultrasound-guided block limitations.
+- Clarified moderate-sedation airway safety, added capnography as a highly recommended monitoring adjunct, and specified co-oximetry for suspected methemoglobinaemia.
+- Rechecked preoperative assessment, general anesthesia, aspiration/fasting, malignant hyperthermia, local anesthetic pharmacology and dose selection, epinephrine, LAST, local/regional and neuraxial techniques, Bier block, sedation and postoperative complications.
+- Existing Study Room topic, pilot registration, renderer integration and Foundations order were preserved; no duplicate topic or route was created.
+- Updated lesson version to 0.1.1, expanded the Q&A source-coverage note, and added docs/content-reviews/ANESTHESIA_REVIEW.md. Lesson status remains inspected / crosswalk status source-mapped. No Anesthesia-specific UEMS competency code was verified; none was invented. Independent clinical approval and learning-ready/XP/mastery eligibility remain pending.
+- **Next existing Foundations topic:** Pain management in plastic surgery. Continue the current order; do not create a duplicate lesson or change Study Room navigation.
 - CI verification for this implementation pass is pending.

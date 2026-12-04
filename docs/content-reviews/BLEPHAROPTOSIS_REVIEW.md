@@ -13,7 +13,7 @@ Curriculum position: Aesthetic Surgery, immediately after Blepharoplasty and bef
 ## Changes made
 
 - Expanded the existing lesson rather than creating a duplicate.
-- Increased teaching sections from 18 to 23.
+- Increased teaching sections from 18 to 24.
 - Expanded acquired ptosis patterns, congenital levator dysgenesis, downgaze lagophthalmos, Marcus Gunn jaw-winking, pseudoptosis, lid crease assessment and ptosis grading.
 - Clarified measurements: MRD1, adult and infant palpebral fissure, lid descent relative to the upper limbus, and levator excursion thresholds.
 - Expanded levator aponeurosis advancement, external levator resection, MMCR/Putterman, Fasanella–Servat, frontalis suspension and dynamic frontalis flap options.
@@ -23,7 +23,7 @@ Curriculum position: Aesthetic Surgery, immediately after Blepharoplasty and bef
 
 ## Automated content checks
 
-- 23 unique section IDs.
+- 24 unique section IDs.
 - 26 unique Knowledge Check IDs.
 - All Knowledge Check items have five options and a valid correct-answer index.
 - No curriculum/source-recall wording found in learner-facing content. Bibliographic data remains internal lesson metadata.
@@ -41,4 +41,6 @@ Curriculum position: Aesthetic Surgery, immediately after Blepharoplasty and bef
 
 - Inspected the current `LessonRenderer` checkpoint visibility rule. It suppresses a checkpoint when the expected answer already appears in the section body.
 - The initial expansion had five checkpoints whose answers were therefore hidden by the renderer. Rewrote those expected answers to provide distinct clinical reasoning rather than repeating a phrase already present in the section.
-- Re-ran the same visibility-rule check against all 23 sections: **0 hidden checkpoints**. This is a code-level check; final visual reveal-state inspection remains part of the release gate.
+- Re-ran the same visibility-rule check against all 24 sections: **0 hidden checkpoints**. This is a code-level check; final visual reveal-state inspection remains part of the release gate.
+
+- Added one integrated clinical-application case for involutional aponeurotic ptosis, with structured assessment and operative selection. No unrelated or duplicate Case Arena case was linked.

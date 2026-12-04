@@ -2,17 +2,17 @@
 
 **Audit date:** 2026-12-04  
 **Scope:** All visible Study Room worlds, topic registry, source crosswalk, direct/pilot routing, Medical Search registration and known duplicate/placeholder decisions.  
-**Status:** Skin & Soft Tissue tumour remediation implemented; current CI passed. Global audit remains open for the DFSP source gap and final search/route reconciliation.
+**Status:** Navigation, Knowledge Search and route reconciliation verified; current CI passed. Global audit remains open only for the DFSP source gap. Independent clinical/editorial approval remains a separate release gate.
 
 ## Executive inventory
 
 - **8 Study Room worlds** are registered.
 - **145 visible topics** are present across the eight worlds.
 - **148 curriculum registry entries** are present; three are internal crosswalk-only entries rather than visible navigation topics.
-- No duplicate topic labels were found within a visible world.
-- After the navigation/crosswalk corrections in this audit, all 145 visible topics have matching curriculum registry names and source mappings.
+- No duplicate topic labels were found within a visible world. The 145 Knowledge Search topic cards match the 145 visible Study Room topics exactly: no missing cards, stale extras or duplicate cards.
+- After the navigation/crosswalk corrections in this audit, all 145 visible topics have matching curriculum registry names and source mappings. Route reconciliation found 0 uncovered topics: all 145 resolve through a direct Study Room route or a registered pilot lesson (117 direct route conditions and 35 pilot registrations, including intentional aliases/shared routes).
 - Current visible-topic source statuses: **119 source-mapped** and **26 reviewed**. No topic is marked learning-ready; independent clinical/editorial approval remains a separate gate.
-- Fat Grafting and Hair Transplantation now have dedicated learner-facing lessons and direct Study Room routes.
+- Fat Grafting, Hair Transplantation and Soft-tissue Sarcoma now have dedicated learner-facing lessons and direct Study Room routes.
 
 ## Navigation and routing corrections completed
 
@@ -32,13 +32,13 @@
 | World | Visible topics | Audit result |
 |---|---:|---|
 | Foundations | 16 | Visible topics align with the registry; source mapping completed for the four previously unmapped core pilots. |
-| Skin & Soft Tissue | 10 | Parent skin-cancer overview and focused melanoma/NMSC deep dives are visible. Four additional source-crosswalk subtopics remain internal pending content decisions. |
+| Skin & Soft Tissue | 11 | Benign and Premalignant Skin Lesions, Melanoma, Non-melanoma Skin Cancer and Soft-tissue Sarcoma are separately visible; DFSP and Margins and reconstruction remain internal. |
 | Head & Neck | 27 | Visible topics align with the registry; Velopharyngeal Dysfunction mapping activated. Facial Soft-Tissue Trauma remains cross-linked to Trauma. |
 | Breast | 14 | Breast Assessment and Oncoplastic Techniques added; Breast Augmentation label aligned. |
 | Trunk & Lower Extremity | 9 | Visible topics align with the registry and existing lesson routes. |
 | Hand & Upper Extremity | 28 | Nerve Transfers mapped; Peripheral Nerve Injuries remains out of navigation by prior decision while its search record is retained. |
 | Aesthetic Surgery | 28 | Aesthetic Complications removed; Otoplasty reuses Prominent Ear; Fat Grafting and Hair Transplantation have dedicated lessons. |
-| Trauma & Emergency | 12 | All 12 topics have been implemented/audited; final topic CI and documentation checks are being closed. |
+| Trauma & Emergency | 12 | All 12 topics are implemented, routed and included in the completed pathway. |
 
 ## Internal crosswalk-only entries
 
@@ -48,9 +48,9 @@ The three entries not shown as standalone navigation topics are:
 
 ## Remaining content gaps and next work
 
-1. **DFSP subtype detail:** Soft-tissue Sarcoma is now a visible independent lesson, but the reviewed Essentials Chapter 96, Q&A Chapter 96 and UEMS Sarcoma pages do not provide enough DFSP-specific material for a dedicated clinical pathway. Keep DFSP internal and unmapped until an approved Study Room source is directly inspected; do not import Case Arena material.
+1. **DFSP subtype detail:** Soft-tissue Sarcoma is a visible independent lesson, but the approved Study Room sources inspected so far do not provide enough DFSP-specific material for a dedicated clinical pathway. Library search surfaced DFSP detail only in Case Arena material, which must not be imported into Study Room. Keep DFSP internal and unmapped until a directly inspected approved Study Room source is available.
 2. **Margins and reconstruction:** keep integrated into the relevant tumour lessons; do not create a separate duplicate module without a source-backed gap.
-3. **Global Knowledge Search reconciliation:** confirm the canonical topic cards and full-text registry cover all 145 visible topics without stale labels or duplicate aliases.
+3. **Independent clinical/editorial approval:** all AI-assisted source mapping and lesson content remain at inspected/source-mapped status; no topic should be marked learning-ready until the independent review gate is completed.
 
 ## Medical Search and learner-facing editorial rules
 
@@ -63,6 +63,6 @@ The three entries not shown as standalone navigation topics are:
 
 ## CI and release gate
 
-- Latest CI run `47415775089` passed `npm install`, `npm run build` and `npm run worker:check` after the sarcoma route, lesson and Knowledge Search updates. The full-text lesson index validated 133 imported lesson records.
-- Do not mark this audit complete until `npm install`, `npm run build` and `npm run worker:check` all pass on the final code state.
+- Latest CI run `47416082673` passed `npm install`, `npm run build` and `npm run worker:check` on commit `39b1fa56bcc42a60d56f54eda2146dd85ae98e7e`. The CI validator confirmed 133 imported lesson records.
+- Current CI is green on the latest audit/documentation commit. Re-run all three checks after any further code change.
 - Do not mark source-mapped lessons learning-ready until independent clinical/editorial approval is recorded.

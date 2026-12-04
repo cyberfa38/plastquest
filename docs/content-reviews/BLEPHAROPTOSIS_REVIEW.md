@@ -36,3 +36,9 @@ Curriculum position: Aesthetic Surgery, immediately after Blepharoplasty and bef
 - The topic remains `In development` in the learner-facing curriculum until the latest CI run and rendered mobile/desktop review are complete.
 - Do not add it to the interactive-availability registry or change its review status until those gates pass.
 - Do not award XP/mastery solely on the basis of compilation or AI-assisted content inspection.
+
+## Active-recall renderer compatibility
+
+- Inspected the current `LessonRenderer` checkpoint visibility rule. It suppresses a checkpoint when the expected answer already appears in the section body.
+- The initial expansion had five checkpoints whose answers were therefore hidden by the renderer. Rewrote those expected answers to provide distinct clinical reasoning rather than repeating a phrase already present in the section.
+- Re-ran the same visibility-rule check against all 23 sections: **0 hidden checkpoints**. This is a code-level check; final visual reveal-state inspection remains part of the release gate.

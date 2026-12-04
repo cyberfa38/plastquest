@@ -199,6 +199,7 @@ if (skinGraftingNode) {
     'Recognise causes of graft failure',
   ];
   skinGraftingNode.prerequisites = ['Skin anatomy', 'Wound healing', 'Wound closure'];
+  skinGraftingNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
   skinGraftingNode.sources = [
     { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd edition (2022)', chapter: 'Chapter 19: Skin Grafting', pages: 'pp. 246–253', verified: true, note: 'Directly inspected for graft classification, indications and contraindications, graft take, STSG/FTSG selection, contraction, harvest, meshing, dressings, donor-site care and graft failure.' },
     { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)', chapter: 'Chapter 19: Skin Grafting', pages: 'pp. 175–179', verified: true, note: 'Directly inspected for recipient-bed suitability, graft take sequence, postoperative immobilisation, meshing, donor sites and graft selection.' },

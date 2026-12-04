@@ -79,10 +79,10 @@ This section is mandatory at the beginning and end of every PLASTQUEST work sess
 - **Active product area:** Study Room.
 - **Active curriculum sequence:** Essentials, Part VII — Aesthetic Surgery.
 - **Last fully released topic:** Gender Affirmation Surgery, Chapter 126; CI run `47338972866` passed.
-- **Current topic in progress:** None — Chapter 127 is released. Next: Aesthetic Complications, Chapter 128 (verify exact chapter mapping and existing topic/lesson first).
+- **Current topic in progress:** None — Chapter 127 is released and is the final chapter in Janis, 3rd edition. Do not invent a Chapter 128. Next: audit any remaining Aesthetic cross-cutting curriculum items separately from the textbook sequence.
 - **Current implementation:** Noninvasive Body Contouring lesson is released; lesson file, Study Room import/availability/renderer route, curriculum source crosswalk and internal source review are committed.
 - **Current files:** `src/LearningEngine/noninvasiveBodyContouringLesson.ts`; `src/App.tsx`; `src/data/sourceCrosswalk.ts`; `docs/content-reviews/NONINVASIVE_BODY_CONTOURING_REVIEW.md`; this roadmap.
-- **Next action:** inspect Janis Chapter 128 and the existing curriculum tree for Aesthetic Complications. Verify source mapping and whether a lesson already exists before editing.
+- **Next action:** do not assume a Chapter 128 exists. Verify whether the existing 'Aesthetic complications' curriculum node is a source-supported cross-cutting topic; otherwise mark Part VII complete and move to the next Essentials part only if the book sequence supports it.
 - **Last released topic:** Noninvasive Body Contouring (Chapter 127, Janis pp. 1797–1803; Q&A pp. 1138–1143; UEMS Energy-Based Devices p. 147).
 
 ## 1. Source library & hierarchy
@@ -2776,4 +2776,4 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - **CI passed:** GitHub Actions run `47340763200` on commit `cafba1655a981aaf2ab54f0bc098751b16b950b6` completed successfully. `npm install`, `npm run build` and `npm run worker:check` all passed.
 - Preserve the project-wide final mobile/desktop visual acceptance gate and LessonRenderer regression requirements (no stray section-end zero, no repeated Reveal Answer, and no duplicated checkpoint answer).
 - **Next action:** verify run `47340340594`; if successful, update the internal review and roadmap to released. If not, inspect logs and repair before release.
-- **Next Study Room topic after Chapter 127:** Chapter 128, Aesthetic Complications — verify the exact Janis chapter title, page mapping and existing topic/lesson status before proceeding.
+- **Study Room sequence after Chapter 127:** Chapter 127 is the final chapter in Janis, 3rd edition; there is no Chapter 128. Before further Aesthetic content work, audit the remaining 'Aesthetic complications' curriculum node as a cross-cutting topic, not a textbook chapter, and only proceed if the five-source mapping supports it.

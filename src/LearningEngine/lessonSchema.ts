@@ -1824,7 +1824,7 @@ export const skinAnatomyLessonScaffold: PlasticSurgeryLesson = {
     { id:'skin-q18', type:'single-best-answer', sourceId:'essentials-qa-2023-ch16', sourceTopic:'connective-tissue-disorders', weakPointTags:['inherited-disorders','elastic-fibres','surgical-planning'], difficulty:'advanced', reviewStatus:'content-inspected', prompt:'A patient has marked redundant, poorly elastic skin with reduced recoil and a premature-ageing appearance. There is no history of abnormal wound healing. Which diagnosis is most consistent with these findings?', options:['Ehlers–Danlos syndrome','Cutis laxa','Werner syndrome','Hutchinson–Gilford progeria','Morphea'], correctIndex:1, answer:'Cutis laxa.', explanation:'Cutis laxa is caused by degeneration of dermal elastic fibres, producing loose skin with poor recoil. Wound healing is generally described as normal, so surgery may be considered after assessment of associated systemic disease.' }
   ],
   caseLinks: [],
-  version: '0.1.1'
+  version: '0.1.0'
 };
 
 

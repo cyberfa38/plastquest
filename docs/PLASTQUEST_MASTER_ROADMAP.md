@@ -2852,3 +2852,11 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - CI for all code changes is pending verification; do not claim release until `npm install`, `npm run build` and `npm run worker:check` all pass.
 - **Next exact step:** verify CI for the open-fracture lesson, App integration and crosswalk. Then continue to Trauma topic 4, **Mangled extremity and salvage decisions**, after inspecting its source mapping and defining a decision-making scope distinct from open-fracture operative management.
 - Global Study Room Coverage Audit remains paused until Trauma & Emergency is complete.
+
+
+### CI correction — Open fractures lesson
+
+- Initial build runs for the Open Fractures lesson and App route failed at TypeScript parsing because apostrophes in two learner-facing strings were not escaped.
+- Corrected the lesson source in commit `17249048e0bcea193efec5a61c5d03dbd8f6c060`.
+- Verification run `47347116269` is in progress. The previous failed runs `47346890172` and `47346914438` are superseded; do not count them as successful release checks.
+- Recheck `npm install`, `npm run build`, and `npm run worker:check` before marking this lesson verified. The lesson remains source-inspected and not clinically approved.

@@ -48,5 +48,5 @@ This lesson is specifically the integrated orthoplastic pathway for open lower-l
 - Lesson commit: `717f7f3365cda1cced75e1c4355d827266b65b90`
 - App integration commit: `0050e7b187c5b4056c7a3c300ecb97b6019c46cc`
 - Crosswalk commit: `2ddbb5a46c9b3d89016a1c8e44357e0d9a79e488`
-- CI: pending verification at the time this review was written.
+- CI: initial build attempts failed at TypeScript parsing because apostrophes in two learner-facing strings were not escaped. Corrected in lesson commit `17249048e0bcea193efec5a61c5d03dbd8f6c060`; rerun `47347116269` is in progress. Do not mark CI complete until all three required checks pass.
 - Do not mark the lesson fully reviewed or approved until independent clinical review and all required CI checks pass.

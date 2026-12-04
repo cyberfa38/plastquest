@@ -2352,3 +2352,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - UEMS mapping: various abdominoplasty patterns and correction of lax abdominal musculature are INTERMEDIATE technical skills; modified abdominoplasty with unfavourable abdominal scarring is ADVANCED. Keep this distinction in the internal crosswalk and lesson competency metadata.
 - Keep source names, chapter numbers, page numbers and source-recall wording out of learner-facing text. Bibliographic details remain internal.
 - Status is source-inspected, not clinically approved. Mandatory quality gate: no empty/null/zero placeholders; exactly five options and one valid correct index per Knowledge Check; checkpoint answers and explanations add distinct value; no duplicated reveal answer; verify route, search index, crosswalk, mobile layout and CI before marking complete.
+
+
+## 2026-12-04 — Buttock Augmentation (Chapter 123) added; Aesthetic curriculum order corrected
+
+- Verified the Aesthetic sequence against the Essentials Part VII table of contents: Chapter 118 Liposuction → 119 Brachioplasty → 120 Abdominoplasty → 121 Medial Thigh Lift → 122 Body Contouring in the Massive-Weight-Loss Patient → 123 Buttock Augmentation → 124 Male Aesthetic Plastic Surgery → 125 Female Aesthetic Genital Plastic Surgery → 126 Gender Affirmation Surgery → 127 Noninvasive Body Contouring.
+- Removed the ambiguous duplicate generic **Body contouring** curriculum label. The distinct source-backed topic is **Body contouring after massive weight loss** (Chapter 122); the separate later topic is **Noninvasive body contouring** (Chapter 127). Do not create a second generic Body Contouring lesson.
+- Added `src/LearningEngine/buttockAugmentationLesson.ts` with 21 teaching sections, 20 original five-option single-best-answer Knowledge Check questions and one oral challenge.
+- Directly inspected Essentials of Plastic Surgery, 3rd ed. (2022), Chapter 123, pp. 1735–1745, and Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023), Chapter 123, pp. 1101–1108. UEMS 2024 Body Contouring, Liposuction and Fat Grafting, pp. 25–27, was checked for competency mapping.
+- Integrated the lesson into Curriculum status, Study Room routing, Medical Search and the internal Source Crosswalk.
+- Safety-critical coverage: pulmonary fat embolism, subcutaneous-only injection, continuous cannula-tip depth awareness, proposed deep intramuscular migration mechanism, patient selection, implant plane trade-offs, ptosis and post-weight-loss correction.
+- UEMS distinction: buttock lift is listed as an ADVANCED technical procedure. Buttock augmentation is not separately assigned a technical skill level in the cited list; do not conflate the two.
+- Keep source names, chapter/page references and source-recall wording out of learner-facing content. All Knowledge Check questions are newly authored.
+- Status: source-inspected, not clinically approved. Mandatory quality gate: exactly five options and one valid correct index per question; no empty/null/zero placeholders; checkpoint and reveal explanations add distinct value; mobile review and CI required before completion.

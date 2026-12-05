@@ -11,7 +11,7 @@ type Props = {
   initialCardId?: string;
 };
 
-const sessionSizes = [5, 10, 20] as const;
+const sessionSizes = [{ value: 'all', label: 'All' }, { value: 5, label: '5' }, { value: 10, label: '10' }, { value: 20, label: '20' }] as const;
 const ratingLabels: { value: FlashcardRating; label: string; hint: string }[] = [
   { value: 'again', label: 'Again', hint: 'I forgot' },
   { value: 'hard', label: 'Hard', hint: 'Difficult' },
@@ -25,7 +25,8 @@ export default function Flashcards({ progress, onReview, initialCardId }: Props)
   const [revealed, setRevealed] = useState(false);
   const [completed, setCompleted] = useState(false);
   const [sessionReviewed, setSessionReviewed] = useState(0);
-  const [sessionSize, setSessionSize] = useState<number>(10);
+  const [sessionSize, setSessionSize] = useState<number | 'all'>('all');
+  const sessionLimit = sessionSize === 'all' ? flashcards.length : sessionSize;
   const [sessionTitle, setSessionTitle] = useState('Daily Review');
   const [search, setSearch] = useState('');
   const [activeWorld, setActiveWorld] = useState<string | null>(null);
@@ -56,17 +57,17 @@ export default function Flashcards({ progress, onReview, initialCardId }: Props)
   }, [initialCardId]);
 
   const startDaily = () => {
-    const cards = selectFlashcardSession(flashcards, progress, sessionSize, undefined, true);
+    const cards = selectFlashcardSession(flashcards, progress, sessionLimit, undefined, true);
     start(cards, 'Daily Review');
   };
 
   const startNew = () => {
-    const cards = flashcards.filter(card => !progress[card.id]).slice(0, sessionSize);
+    const cards = flashcards.filter(card => !progress[card.id]).slice(0, sessionLimit);
     start(cards, 'New Cards');
   };
 
   const startTopic = (topic: string) => {
-    const cards = selectFlashcardSession(flashcards, progress, sessionSize, topic, false);
+    const cards = selectFlashcardSession(flashcards, progress, sessionLimit, topic, false);
     start(cards, topic);
   };
 
@@ -153,7 +154,7 @@ export default function Flashcards({ progress, onReview, initialCardId }: Props)
     </section>
     <section className="flash-start-panel">
       <div className="flash-start-copy"><div className="eyebrow"><Sparkles size={13}/> YOUR DAILY MOMENTUM</div><h2>Make a little progress every day.</h2><p>Choose a short session. Your next review is scheduled from your recall rating.</p></div>
-      <div className="flash-session-size"><span>Session size</span>{sessionSizes.map(size => <button key={size} className={sessionSize === size ? 'active' : ''} onClick={() => setSessionSize(size)}>{size}<small>cards</small></button>)}</div>
+      <div className="flash-session-size"><span>Session size</span>{sessionSizes.map(option => <button key={option.value} className={sessionSize === option.value ? 'active' : ''} onClick={() => setSessionSize(option.value)}>{option.label}{option.value !== 'all' && <small>cards</small>}</button>)}</div>
       <div className="flash-start-actions">
         <button className="complete-topic" disabled={stats.due === 0} onClick={startDaily}><RotateCcw size={15}/> Review due cards ({stats.due})</button>
         <button className="secondary-action" disabled={stats.fresh === 0} onClick={startNew}><BookOpen size={15}/> Learn new cards</button>

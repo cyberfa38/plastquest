@@ -136,3 +136,10 @@ There is strong overlap between the book and existing Study Room topics. Apparen
 - Initial curated set: 17 original recall cards covering surgical goals, preoperative cervical-spine assessment, joint distribution, rheumatoid wrist/DRUJ patterns, tendon complications, classic syndromes and digital deformities.
 - Excluded dated medication class lists, biologic-agent specifics, prevalence percentages and detailed historical surgical algorithms; these require contemporary clinical review and should not be copied uncritically from a 2016 source.
 - Status: source-extracted only. Clinical review pending. Source provenance remains internal metadata and must not be displayed in learner-facing Flashcards UI.
+
+## Fourth curation batch — Osteoarthritis of the Hand
+- Study Room destination: Osteoarthritis of the hand (lesson id: `hand-osteoarthritis`).
+- Pearls coverage is sparse rather than a dedicated chapter: one Heberden-node fact is drawn from Chapter 38 (p. 354), and two thumb CMC facts are drawn from Chapter 93, High-Yield Topics (p. 946).
+- Added three original recall cards: Heberden nodes at the DIP joint; joints involved in thumb osteoarthritis (CMC, STT and radiocarpal); and early volar beak ligament failure in thumb CMC osteoarthritis.
+- Deliberately excluded the book's context-specific recommendation of trapeziometacarpal arthrodesis for a 30-year-old steelworker as a universal treatment answer. Contemporary decision-making depends on symptoms, joint involvement, functional demand and current evidence.
+- Status: source-extracted only; clinical review pending. Internal provenance only; no learner-facing source citation.

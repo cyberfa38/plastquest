@@ -33,7 +33,6 @@ export const pierreRobinSequenceLesson: PlasticSurgeryLesson = {
     { sourceId: 'pearls-of-wisdom-ch59-prs', title: 'Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom', chapter: 'Chapter 59: Craniofacial Syndromes — Pierre Robin sequence and associated airway conditions', pageRange: '575–582', mappingVerified: true, contentInspected: true },
     { sourceId: 'pearls-of-wisdom-ch64-prs', title: 'Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom', chapter: 'Chapter 64: Distraction Osteogenesis — mandibular distraction indications and complications in Pierre Robin sequence', pageRange: '619–624', mappingVerified: true, contentInspected: true },
     { sourceId: 'ebopras-cases-7-62-case18', title: 'EBOPRAS Cases 7–62: Last Minute Recall', chapter: 'Case 18: Pierre Robin Sequence', pageRange: '7', mappingVerified: true, contentInspected: true },
-    { sourceId: 'case-review-2014-ch13', title: 'Plastic Surgery Case Review: Oral Board Study Guide (2014)', chapter: 'Chapter 13: Cleft Palate — Pierre Robin sequence assessment and treatment', pageRange: '56', mappingVerified: true, contentInspected: true },
     { sourceId: 'uems-2024-cleft-craniofacial', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Cleft Lip / Palate and Craniofacial Surgery competencies', pageRange: '52–67', mappingVerified: true, contentInspected: true }
   ],
   sections: [

@@ -56,6 +56,30 @@ export const nasalReconstructionLesson: PlasticSurgeryLesson = {
  mappingVerified: true,
  contentInspected: true,
  },
+ {
+      sourceId: 'pearls-of-wisdom-ch55-nasal-flaps',
+      title: 'Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom',
+      chapter: 'Chapter 55: Local and Regional Flaps for Head and Neck Reconstruction — nasal flaps and grafts',
+      pageRange: '533–541',
+      mappingVerified: true,
+      contentInspected: true,
+ },
+ {
+      sourceId: 'pearls-of-wisdom-ch79-nasal-reconstruction',
+      title: 'Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom',
+      chapter: 'Chapter 79: Nasal Reconstruction',
+      pageRange: '761–764',
+      mappingVerified: true,
+      contentInspected: true,
+ },
+ {
+      sourceId: 'case-review-2014-ch7-nose',
+      title: 'Plastic Surgery Case Review: Oral Board Study Guide (2014)',
+      chapter: 'Chapter 7: Nose (Cancer and Reconstruction)',
+      pageRange: '45–47',
+      mappingVerified: true,
+      contentInspected: true,
+ },
  ],
  sections: [
  {

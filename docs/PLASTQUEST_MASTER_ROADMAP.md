@@ -3991,3 +3991,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review record: `docs/content-reviews/IMPLANT_BASED_BREAST_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions verification pending.
 - **Next Study Room topic:** Secondary Breast Reconstruction — inspect current lesson and source mapping before changes.
+
+
+## 2026-12-05 — Secondary Breast Reconstruction audit
+
+- Audited Janis Essentials Chapter 59 (pp. 805–811), Q&A Companion Chapter 59 (pp. 534–540), and UEMS 2024 Breast Reconstruction competencies (pp. 38–40).
+- Confirmed source alignment for the footprint/conus/skin-envelope framework, soft-tissue reduction and augmentation, fat grafting, IMF reconstruction, major malposition, radiation-related deformity and contralateral symmetry.
+- Confirmed UEMS advanced competencies for secondary aesthetic correction, long-term outcome assessment/PROMs, flap salvage and lipomodelling; recorded that UEMS does not prescribe one universal revision algorithm.
+- Confirmed 15 teaching sections and 15 independent section-level Knowledge Checks. Rewrote all 15 checkpoint prompts to reduce overlap with final MCQs while retaining Reveal Answer interactions.
+- Preserved all 20 final MCQ stems, correct-answer content and explanations; reordered options and updated correct indices to distribute answers evenly (four each across A–E). Verified five options per question and all answer keys.
+- Confirmed App import, direct Study Room route, Breast curriculum order and Source Crosswalk registration.
+- Review report: `docs/content-reviews/SECONDARY_BREAST_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- GitHub Actions verification pending.
+- **Next Breast topic in visible Study Room order: Nipple-Areola Reconstruction.**

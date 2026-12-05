@@ -53,7 +53,9 @@ export const crushDeglovingLesson: PlasticSurgeryLesson = {
         'Describe the full extent, circumferential involvement and tissue planes.',
         'Do not assume the visible skin edge defines the zone of injury.'
       ]
-    },
+    ,
+ checkpoint: { question: "What is the key difference between a crush injury and a degloving injury?", expectedAnswer: "Crush injury compresses tissues and can damage deep structures; degloving shears skin and subcutaneous tissue away from underlying fascia, either openly or as a closed internal lesion.", explanation: "The external skin appearance may underestimate the extent of either injury." },
+ },
     {
       id: 'cd-systemic',
       title: '2. Crush physiology and systemic consequences',
@@ -68,7 +70,9 @@ export const crushDeglovingLesson: PlasticSurgeryLesson = {
         'Start early resuscitation and monitor fluid balance under the trauma team protocol.',
         'Do not focus only on the injured limb while systemic complications are evolving.'
       ]
-    },
+    ,
+ checkpoint: { question: "A patient is extricated after prolonged compression and has dark urine and muscle swelling. Which systemic complications must you anticipate?", expectedAnswer: "Rhabdomyolysis, hyperkalaemia, metabolic acidosis, acute kidney injury and cardiac arrhythmia.", explanation: "Severe crush syndrome can cause major systemic illness despite limited external skin damage." },
+ },
     {
       id: 'cd-primary-assessment',
       title: '3. Primary assessment and associated injuries',
@@ -82,7 +86,9 @@ export const crushDeglovingLesson: PlasticSurgeryLesson = {
         'Look for associated injuries and systemic crush syndrome.',
         'Involve orthopaedic, plastic, vascular and critical-care teams according to the pattern.'
       ]
-    },
+    ,
+ checkpoint: { question: "What should be assessed during the primary and early secondary evaluation of a severe crush injury?", expectedAnswer: "Life threats and associated trauma, duration of compression and ischaemia, shock and hypothermia, fractures, vascular and nerve injury, compartment syndrome, contamination and skin loss.", explanation: "The patient and the entire limb must be assessed before definitive reconstruction." },
+ },
     {
       id: 'cd-degloving-assessment',
       title: '4. Degloving assessment and classification',
@@ -97,7 +103,9 @@ export const crushDeglovingLesson: PlasticSurgeryLesson = {
         'Document associated fracture, vascular, nerve and compartment injury.',
         'Repeat examination because the zone of nonviable tissue may evolve.'
       ]
-    },
+    ,
+ checkpoint: { question: "A patient has fluctuance and abnormal skin mobility over the greater trochanter after a shearing injury. What lesion should you suspect and how should it be assessed?", expectedAnswer: "A closed internal degloving injury such as a Morel-Lavallée lesion; map its extent and assess skin viability, sensation, fluid collection and deep structures.", explanation: "Closed degloving can be missed because the skin surface remains intact." },
+ },
     {
       id: 'cd-investigations',
       title: '5. Investigations and serial reassessment',
@@ -121,7 +129,9 @@ export const crushDeglovingLesson: PlasticSurgeryLesson = {
         'Monitor CK, potassium, renal function, acid-base status and urine output in significant crush injury.',
         'Repeat skin and muscle viability assessment over time.'
       ]
-    },
+    ,
+ checkpoint: { question: "Which investigations may help define a closed degloving lesion and systemic crush injury?", expectedAnswer: "Ultrasound can identify superficial fluid; CT or MRI may help with deep or complex lesions; radiographs assess fractures; laboratory tests assess CK, renal function, electrolytes and acid-base status.", explanation: "Choose imaging according to the clinical question and use vascular imaging when perfusion findings indicate it." },
+ },
     {
       id: 'cd-initial-management',
       title: '6. Initial management and staged tissue preservation',
@@ -136,7 +146,9 @@ export const crushDeglovingLesson: PlasticSurgeryLesson = {
         'Coordinate vascular repair, skeletal stabilisation and coverage as one plan.',
         'Use the Open Fractures lesson for detailed open-fracture operative sequencing.'
       ]
-    },
+    ,
+ checkpoint: { question: "Why are severe crush and degloving injuries often managed in stages?", expectedAnswer: "The zone of injury and tissue viability may evolve; staged debridement and reassessment allow preservation of viable tissue while removing clearly nonviable tissue.", explanation: "Do not close over questionable or devitalised tissue; coordinate fixation, vascular repair and coverage." },
+ },
     {
       id: 'cd-closed-lesions',
       title: '7. Closed degloving lesions and persistent fluid collections',
@@ -150,7 +162,9 @@ export const crushDeglovingLesson: PlasticSurgeryLesson = {
         'Compression and close review may be suitable for selected small acute lesions.',
         'Large, recurrent or chronic collections need specialist planning for dead-space management.'
       ]
-    },
+    ,
+ checkpoint: { question: "What are the characteristic clinical features of a Morel-Lavallée lesion?", expectedAnswer: "A closed shearing injury with separation of subcutaneous tissue from deep fascia, causing a potential space containing blood, lymph and fat debris, often with fluctuance and abnormal skin mobility.", explanation: "Assess chronicity, skin viability, size and recurrence risk before selecting treatment." },
+ },
     {
       id: 'cd-reconstruction',
       title: '8. Reconstruction, coverage and rehabilitation principles',
@@ -164,7 +178,9 @@ export const crushDeglovingLesson: PlasticSurgeryLesson = {
         'Temporary NPWT is a bridge, not definitive treatment.',
         'Plan rehabilitation, joint movement, scar management and return to function early.'
       ]
-    },
+    ,
+ checkpoint: { question: "What factors determine the reconstructive method for a degloving injury?", expectedAnswer: "Patient stability, wound viability, defect size, contamination, vascularity, exposed structures, dead space, zone of injury and functional goals.", explanation: "NPWT may temporise selected wounds but does not replace definitive vascularised coverage when needed." },
+ },
     {
       id: 'cd-complications',
       title: '9. Complications and an integrated oral-board plan',
@@ -178,7 +194,9 @@ export const crushDeglovingLesson: PlasticSurgeryLesson = {
         'Revisit limb salvage when tissue loss or function is worse than expected.',
         'Present a staged, multidisciplinary plan and include rehabilitation.'
       ]
-    }
+    ,
+ checkpoint: { question: "A patient with a severe crush-degloving injury develops fever, increasing swelling and dark urine. Which complications should be assessed urgently?", expectedAnswer: "Infection, progressive skin necrosis, persistent fluid collection, compartment syndrome, rhabdomyolysis, renal injury and systemic electrolyte disturbance.", explanation: "Monitor both systemic physiology and limb function throughout staged treatment." },
+ }
   ],
   knowledgeCheck: [
     {

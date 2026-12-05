@@ -92,7 +92,7 @@ export const facialFracturesLesson: PlasticSurgeryLesson = {
       checkpoint: {
         question: 'Name the three major vertical buttresses of the midface.',
         expectedAnswer: 'Nasomaxillary, zygomaticomaxillary and pterygomaxillary buttresses.',
-      , explanation: "Buttress anatomy explains how force is transmitted and helps identify the skeletal support that must be restored."},
+        explanation: "Buttress anatomy explains how force is transmitted and helps identify the skeletal support that must be restored."},
     },
     {
       id: 'imaging-and-fracture-mapping',
@@ -110,7 +110,7 @@ export const facialFracturesLesson: PlasticSurgeryLesson = {
       checkpoint: {
         question: 'Which imaging study is the main diagnostic investigation for a suspected complex midfacial fracture?',
         expectedAnswer: 'Thin-slice CT of the facial skeleton with axial and coronal assessment; 3D reconstruction is an adjunct for complex patterns.',
-      , explanation: "Thin-slice CT with multiplanar review defines fracture displacement, orbital involvement and associated injuries."},
+        explanation: "Thin-slice CT with multiplanar review defines fracture displacement, orbital involvement and associated injuries."},
     },
     {
       id: 'frontal-sinus-fractures',
@@ -136,7 +136,7 @@ export const facialFracturesLesson: PlasticSurgeryLesson = {
       checkpoint: {
         question: 'Which three anatomical features determine the management of a frontal sinus fracture?',
         expectedAnswer: 'Anterior-table contour/displacement, posterior-table involvement and displacement, and nasofrontal outflow tract patency.',
-      , explanation: "Management depends on anterior and posterior table injury, nasofrontal outflow tract status and CSF leak risk."},
+        explanation: "Management depends on anterior and posterior table injury, nasofrontal outflow tract status and CSF leak risk."},
     },
     {
       id: 'noe-fractures',
@@ -163,7 +163,7 @@ export const facialFracturesLesson: PlasticSurgeryLesson = {
       checkpoint: {
         question: 'What is the defining anatomical feature used in the Markowitz classification?',
         expectedAnswer: 'The condition of the central NOE fragment that carries the medial canthal tendon.',
-      , explanation: "NOE injuries threaten medial canthal tendon position and lacrimal drainage, so accurate classification and canthal support are essential."},
+        explanation: "NOE injuries threaten medial canthal tendon position and lacrimal drainage, so accurate classification and canthal support are essential."},
     },
     {
       id: 'nasal-fractures',
@@ -181,7 +181,7 @@ export const facialFracturesLesson: PlasticSurgeryLesson = {
       checkpoint: {
         question: 'What must never be missed during examination of an apparently isolated nasal fracture?',
         expectedAnswer: 'A septal haematoma, which requires prompt drainage to prevent cartilage necrosis and deformity.',
-      , explanation: "Assess both bony and septal alignment; untreated septal displacement can cause persistent obstruction and deformity."},
+        explanation: "Assess both bony and septal alignment; untreated septal displacement can cause persistent obstruction and deformity."},
     },
     {
       id: 'orbital-fractures',
@@ -200,7 +200,7 @@ export const facialFracturesLesson: PlasticSurgeryLesson = {
       checkpoint: {
         question: 'A child has minimal bruising but severe pain on upgaze, nausea and restricted elevation after orbital trauma. What must you suspect?',
         expectedAnswer: 'A white-eye blowout fracture with extraocular muscle entrapment; urgent ophthalmic/maxillofacial assessment and release are needed.',
-      , explanation: "The decision to explore depends on entrapment, globe position, diplopia, defect size and functional findings, not CT appearance alone."},
+        explanation: "The decision to explore depends on entrapment, globe position, diplopia, defect size and functional findings, not CT appearance alone."},
     },
     {
       id: 'orbital-approaches-and-implants',
@@ -218,7 +218,7 @@ export const facialFracturesLesson: PlasticSurgeryLesson = {
       checkpoint: {
         question: 'Which lower-eyelid approach is associated with the lowest complication rate in the comparative data presented?',
         expectedAnswer: 'The transconjunctival approach; it has a low overall complication rate, although entropion remains a recognised risk.',
-      , explanation: "Protect the infraorbital nerve and globe, restore orbital contour and avoid implant malposition or overcorrection."},
+        explanation: "Protect the infraorbital nerve and globe, restore orbital contour and avoid implant malposition or overcorrection."},
     },
     {
       id: 'zmc-fractures',
@@ -237,7 +237,7 @@ export const facialFracturesLesson: PlasticSurgeryLesson = {
       checkpoint: {
         question: 'Which articulation is particularly important when judging accurate reduction of a ZMC fracture?',
         expectedAnswer: 'The zygomaticosphenoid articulation.',
-      , explanation: "Restore malar projection and facial width by reducing the displaced zygomatic complex at appropriate articulations."},
+        explanation: "Restore malar projection and facial width by reducing the displaced zygomatic complex at appropriate articulations."},
     },
     {
       id: 'zygomatic-arch-fractures',
@@ -254,7 +254,7 @@ export const facialFracturesLesson: PlasticSurgeryLesson = {
       checkpoint: {
         question: 'What functional problem makes an isolated zygomatic arch fracture more than a cosmetic injury?',
         expectedAnswer: 'Depression of the arch can impinge on the coronoid process and cause trismus or restricted mandibular excursion.',
-      , explanation: "An isolated depressed arch fracture may cause trismus by impinging on the coronoid process and may be suitable for reduction."},
+        explanation: "An isolated depressed arch fracture may cause trismus by impinging on the coronoid process and may be suitable for reduction."},
     },
     {
       id: 'maxillary-fractures-and-lefort',
@@ -282,7 +282,7 @@ export const facialFracturesLesson: PlasticSurgeryLesson = {
       checkpoint: {
         question: 'A mobile maxilla and nasal complex move together as one unit. Which Le Fort pattern is most likely?',
         expectedAnswer: 'Le Fort II, the pyramidal midface fracture.',
-      , explanation: "Restore occlusion and maxillary position using stable fixation while assessing pterygoid plates and associated midface injuries."},
+        explanation: "Restore occlusion and maxillary position using stable fixation while assessing pterygoid plates and associated midface injuries."},
     },
     {
       id: 'panfacial-fractures',
@@ -301,7 +301,7 @@ export const facialFracturesLesson: PlasticSurgeryLesson = {
       checkpoint: {
         question: 'Why is a rigid top-to-bottom sequence not appropriate for every panfacial fracture?',
         expectedAnswer: 'Because the available stable reference points vary with the pattern; the sequence must be selected from the intact anatomy and the need to restore occlusion, facial width, height and projection.',
-      , explanation: "Choose a reproducible sequence that restores facial width, projection, vertical height and occlusion using stable reference points."},
+        explanation: "Choose a reproducible sequence that restores facial width, projection, vertical height and occlusion using stable reference points."},
     },
     {
       id: 'paediatric-fractures',
@@ -319,7 +319,7 @@ export const facialFracturesLesson: PlasticSurgeryLesson = {
       checkpoint: {
         question: 'Why can a paediatric orbital blowout fracture be urgent despite minimal bruising?',
         expectedAnswer: 'A trapdoor fracture may incarcerate an extraocular muscle, causing ischaemia and later muscle dysfunction.',
-      , explanation: "Children have growth and dentition considerations; use appropriate imaging and avoid unnecessary disruption of developing structures."},
+        explanation: "Children have growth and dentition considerations; use appropriate imaging and avoid unnecessary disruption of developing structures."},
     },
     {
       id: 'complications-and-follow-up',
@@ -338,7 +338,7 @@ export const facialFracturesLesson: PlasticSurgeryLesson = {
       checkpoint: {
         question: 'Which functional parameters must be documented after repair of a ZMC and orbital floor injury?',
         expectedAnswer: 'Visual acuity and pupils, ocular motility and diplopia, globe position, malar projection, infraorbital sensation and mouth opening.',
-      , explanation: "Review vision, occlusion, facial symmetry, sensation, infection, implant position and late deformity after reconstruction."},
+        explanation: "Review vision, occlusion, facial symmetry, sensation, infection, implant position and late deformity after reconstruction."},
     },
   ],
   knowledgeCheck: [

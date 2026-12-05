@@ -4681,3 +4681,11 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Excluded dated ABPS exam-format and historical pass-rate details from the 2016 edition. Cards are mapped to the internal Board Preparation deck, not to a nonexistent Study Room lesson.
 - All previously created later-chapter cards and their stable IDs remain intact; they are historical additions and do not alter the sequence pointer.
 - **Next chapter: Chapter 2 — History of Plastic Surgery (printed p. 9).** Inspect its scope and source pages before deciding whether it warrants concise recall cards.
+
+
+## 2026-12-05 — Pearls Chapter 2 completed
+- Reviewed **Chapter 2 — History of Plastic Surgery**, printed pp. 9–13.
+- Added 24 original recall cards focused on discriminative historical contributions and milestone distinctions: Sushruta/Celsus/Tagliacozzi; Carpue/von Graefe/Dieffenbach; early grafting milestones; Gillies/Blair/Ivy/Kazanjian/McIndoe; Tessier/Bakamjian; Jacobson/Kleinert–Kasdan/Buncke and the 1972 free omental transfer.
+- Card quality rule reinforced: one focused retrieval target per card; distinguish similar people, techniques and dates; use a brief explanatory back only when it adds a useful contrast or context. Avoid generic prompts such as “What is the contribution of X?” when a specific contribution can be tested directly.
+- Historical statements are attributed to the chapter’s account and are not presented as current clinical recommendations. No facial-fracture teaching content was added.
+- **Next chapter: Chapter 3 — Periorbital Region and Blepharoplasty (printed p. 17).**

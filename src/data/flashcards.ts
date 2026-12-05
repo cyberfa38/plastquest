@@ -29,7 +29,11 @@ export type Flashcard = {
 };
 
 // Curated cards only. Study Room checkpoints are deliberately not auto-converted.
-export const flashcards: Flashcard[] = pearlsFlashcards;
+// Pearls of Wisdom chapter order is the canonical editorial sequence.
+// Stable sorting preserves the curated order of cards within each chapter.
+export const flashcards: Flashcard[] = [...pearlsFlashcards].sort(
+  (a, b) => (a.sourceChapter ?? Number.MAX_SAFE_INTEGER) - (b.sourceChapter ?? Number.MAX_SAFE_INTEGER),
+);
 
 export function scheduleFlashcardReview(
   previous: FlashcardProgress | undefined,

@@ -34,8 +34,8 @@ export const nippleAreolarReconstructionLesson: PlasticSurgeryLesson = {
     { sourceId: 'essentials-qa-2023-ch60', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 60: Nipple-Areolar Reconstruction', pageRange: 'pp. 541–547', mappingVerified: true, contentInspected: true },
     { sourceId: 'uems-2024-nipple-areolar-reconstruction', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Breast Reconstruction — advanced nipple reconstruction techniques and outcomes', pageRange: 'pp. 38–40', mappingVerified: true, contentInspected: true },
  ],
- version: '1.0.0',
- lastReviewed: '2026-12-03',
+ version: '1.0.1',
+ lastReviewed: '2026-12-05',
  sections: [
  {
  id: 'nac-role', title: 'Role and indications', kind: 'key-points', estimatedMinutes: 5,

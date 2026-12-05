@@ -4567,3 +4567,9 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [ ] Review learner-facing checkpoint and final Knowledge Check wording for meta-questions that ask what a curriculum, source or module “explicitly includes” instead of testing clinical decisions.
 - [ ] Review clinical correctness and answer explanations against the mapped Essentials/UEMS sources; structural completeness is not equivalent to clinical approval.
 - [ ] Prioritise high-risk topics (trauma, breast, microsurgery, oncological reconstruction and congenital surgery), preserving existing lesson structure and separate Reveal Answer/final Knowledge Check interactions.
+
+
+## 2026-12-05 — Learner-facing question quality, first pass
+- [x] Replaced the Hand Infections final question that asked what knowledge was “explicitly included” in the UEMS module. It now tests recognition of `Eikenella corrodens` in a clinical clenched-fist human-bite scenario, with five answer options and a clinical explanation.
+- [x] Added a CI wording guard against curriculum/source-meta questions (for example, asking what a source or curriculum explicitly includes) in section checkpoints and final Knowledge Checks.
+- [ ] Review any further wording issues surfaced by the new CI guard; then continue the clinical quality review of question stems, answer keys and explanations.

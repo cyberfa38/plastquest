@@ -53,3 +53,8 @@ Additional comparison findings:
 - **UEMS page mapping:** Directly verified relevant curriculum statements on printed pages 60 and 73. The existing page 96 reference in the internal crosswalk was not substantiated by the targeted text search in this pass; retain as unverified until the exact passage is located.
 
 **Updated source status:** Essentials, Q&A Companion, Pearls of Wisdom and relevant UEMS passages inspected. The 2014 Oral Board Study Guide was searched and no relevant embryology passage was found. Specialist clinical validation remains pending.
+
+
+## Internal mapping correction — 2026-12-05
+
+- Corrected the lesson and curriculum crosswalk UEMS page mapping from the previously listed pp. 60, 96 to **pp. 60, 73**, the two directly verified relevant locations for craniofacial embryology and pharyngeal arch development. This is an internal citation-metadata correction only; no learner-facing content changed.

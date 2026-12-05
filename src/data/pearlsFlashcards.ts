@@ -1441,17 +1441,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
     sourceTitle: 'Pearls of Wisdom: Plastic & Reconstructive Surgery Board Review',
     sourceChapter: 3, sourcePages: "18", sourceEdition: '3rd edition (2016)',
   },
-  {
-    id: 'pearls:ch3:ptosis-classification',
-    lessonId: "blepharoptosis", topic: "Blepharoptosis", world: 'Aesthetic Surgery',
-    sectionId: "ptosis-classification", sectionTitle: "Ptosis",
-    question: "What are the four broad aetiological categories of blepharoptosis?",
-    answer: "Neurogenic, myogenic, aponeurotic and mechanical.",
-    explanation: "The mechanism determines the work-up and operation. A single technique cannot appropriately treat all causes of ptosis.",
-    tags: ["ptosis","classification"], sourceReviewStatus: 'source-extracted',
-    sourceTitle: 'Pearls of Wisdom: Plastic & Reconstructive Surgery Board Review',
-    sourceChapter: 3, sourcePages: "24", sourceEdition: '3rd edition (2016)',
-  },
+
   {
     id: 'pearls:ch3:levator-function-measure',
     lessonId: "blepharoptosis", topic: "Blepharoptosis", world: 'Aesthetic Surgery',
@@ -1760,15 +1750,5 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
     sourceTitle: 'Pearls of Wisdom: Plastic & Reconstructive Surgery Board Review',
     sourceChapter: 3, sourcePages: "25", sourceEdition: '3rd edition (2016)',
   },
-  {
-    id: 'pearls:ch3:dry-eye-risk',
-    lessonId: "blepharoplasty", topic: "Blepharoplasty", world: 'Aesthetic Surgery',
-    sectionId: "dry-eye-risk", sectionTitle: "Preoperative assessment",
-    question: "Which pre-existing features increase concern for dry-eye symptoms after blepharoplasty?",
-    answer: "Ocular prominence, scleral show, lower-lid hypotonia or laxity, and pre-existing ocular-surface dryness.",
-    explanation: "These features reduce the margin for tissue removal and can impair closure or tear-film distribution. They should influence patient selection, counselling and operative planning.",
-    tags: ["dry eye","risk assessment"], sourceReviewStatus: 'source-extracted',
-    sourceTitle: 'Pearls of Wisdom: Plastic & Reconstructive Surgery Board Review',
-    sourceChapter: 3, sourcePages: "21–22", sourceEdition: '3rd edition (2016)',
-  },
+
 ];

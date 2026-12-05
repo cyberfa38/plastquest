@@ -81,3 +81,9 @@ These are source-comparison observations, not automatic requests to rewrite clin
 - Pilot catalog, LessonRenderer wrapper, lessonSearchIndex, App topic and sourceCrosswalk: verified.
 - Independent specialist clinical validation: pending.
 - Initial GitHub Actions Build check **#2392** failed because of a string-escaping error in the checkpoint/content update. A follow-up syntax correction was committed and Build check **#2396** is pending final verification.
+
+
+## Build verification
+
+- GitHub Actions Build check **#2392** failed due to a syntax error introduced during checkpoint insertion.
+- The string syntax was corrected without changing the clinical teaching prose, and Build check **#2396** completed successfully.

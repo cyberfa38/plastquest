@@ -49,7 +49,9 @@ export const handTraumaLesson: PlasticSurgeryLesson = {
         'Record the time of injury and any period of ischaemia.',
         'Escalate immediately when the hand or digit is threatened.'
       ]
-    },
+    ,
+ checkpoint: { question: "A patient has a hand injury with active bleeding and a pale, cool digit. What are your first priorities?", expectedAnswer: "Control haemorrhage, complete the trauma assessment, assess threatened perfusion and activate urgent hand/vascular surgical pathways.", explanation: "Life threats come first, then limb-threatening vascular injury." },
+ },
     {
       id: 'ht-mechanism',
       title: '2. Mechanism and focused history',
@@ -63,7 +65,9 @@ export const handTraumaLesson: PlasticSurgeryLesson = {
         'Ask about numbness, weakness, coldness, colour change and loss of movement.',
         'A small skin wound does not exclude a major deep injury.'
       ]
-    },
+    ,
+ checkpoint: { question: "Which details of the injury mechanism should be clarified in hand trauma?", expectedAnswer: "Sharp, crush, avulsion, twisting, injection, bite, burn, machinery or amputation mechanism; time, contamination, work context and hand dominance.", explanation: "Mechanism predicts deep injury and helps select the correct specialist pathway." },
+ },
     {
       id: 'ht-examination',
       title: '3. Focused examination before anaesthesia',
@@ -78,7 +82,9 @@ export const handTraumaLesson: PlasticSurgeryLesson = {
         'Examine skeletal alignment, rotation, joint stability and pain.',
         'Repeat and document findings after every intervention.'
       ]
-    },
+    ,
+ checkpoint: { question: "What should be examined and documented before local anaesthetic in hand trauma?", expectedAnswer: "Wound and deformity, rotation, tendon function, joint stability, sensory territories, perfusion, pulses/capillary refill and associated injuries.", explanation: "Record baseline motor and sensory function before infiltration." },
+ },
     {
       id: 'ht-investigations',
       title: '4. Initial investigations and imaging',
@@ -100,7 +106,9 @@ export const handTraumaLesson: PlasticSurgeryLesson = {
         'Use ultrasound selectively for tendon or soft-tissue questions.',
         'Follow the Vascular Injury lesson for suspected arterial trauma.'
       ]
-    },
+    ,
+ checkpoint: { question: "When are radiographs indicated in hand trauma?", expectedAnswer: "When fracture, dislocation, foreign body or joint penetration is suspected; obtain appropriate views including the injured digit and adjacent joints.", explanation: "Choose imaging to answer a clinical question; normal radiographs do not exclude tendon, nerve or vascular injury." },
+ },
     {
       id: 'ht-initial-care',
       title: '5. Safe initial care and temporising management',
@@ -115,7 +123,9 @@ export const handTraumaLesson: PlasticSurgeryLesson = {
         'Assess tetanus status and follow current local prophylaxis guidance.',
         'Arrange urgent reassessment for evolving swelling, perfusion or infection.'
       ]
-    },
+    ,
+ checkpoint: { question: "What are the safe initial-care principles for a complex hand wound?", expectedAnswer: "Provide analgesia, control bleeding, remove gross contamination, irrigate appropriately, cover exposed structures with a clean non-adherent dressing, elevate and splint as needed.", explanation: "Avoid repeated probing or unnecessary exposure; document findings and arrange definitive care." },
+ },
     {
       id: 'ht-triage-pathways',
       title: '6. Match the injury to the correct specialist pathway',
@@ -131,7 +141,9 @@ export const handTraumaLesson: PlasticSurgeryLesson = {
         'Complete amputation: use Replantation and Hand/Finger Amputations.',
         'Bite or deep infection: use Hand Infections.'
       ]
-    },
+    ,
+ checkpoint: { question: "How should the dominant injury pattern guide referral in hand trauma?", expectedAnswer: "Fractures to hand fracture care; tendon, nerve or vascular injury to the relevant specialist pathway; infection, bites, amputation or complex coverage to urgent hand surgery.", explanation: "Use the dedicated pathway and avoid treating a complex injury as a simple laceration." },
+ },
     {
       id: 'ht-special-situations',
       title: '7. High-risk patterns that must not be missed',
@@ -145,7 +157,9 @@ export const handTraumaLesson: PlasticSurgeryLesson = {
         'Partial amputation: assess perfusion and consider revascularisation.',
         'High-pressure injection: urgent surgical assessment despite a small skin mark.'
       ]
-    },
+    ,
+ checkpoint: { question: "A patient has a small dorsal MCP wound after punching another person's teeth. Why is this high risk?", expectedAnswer: "It may be a clenched-fist human bite with joint penetration and extensor tendon injury; assess infection risk and involve hand surgery urgently.", explanation: "The wound may look small but can inoculate the MCP joint and deep structures." },
+ },
     {
       id: 'ht-referral',
       title: '8. Referral, sequencing and documentation',
@@ -159,7 +173,9 @@ export const handTraumaLesson: PlasticSurgeryLesson = {
         'Document the rationale for timing and sequence of treatment.',
         'Arrange rehabilitation and clear return precautions.'
       ]
-    },
+    ,
+ checkpoint: { question: "What information should be included when referring a complex hand injury?", expectedAnswer: "Mechanism, time, contamination, hand dominance, perfusion, sensory and motor findings, imaging, wound status, treatment given and suspected associated injuries.", explanation: "Urgent transfer is required when perfusion, compartment status or critical structures are threatened." },
+ },
     {
       id: 'ht-board',
       title: '9. A structured oral-board answer',
@@ -174,7 +190,9 @@ export const handTraumaLesson: PlasticSurgeryLesson = {
         'Safe wound care, immobilisation and referral.',
         'Link to the definitive injury-specific lesson.'
       ]
-    }
+    ,
+ checkpoint: { question: "How should you structure an oral-board answer for acute hand trauma?", expectedAnswer: "Start with whole-patient safety and haemorrhage control, describe mechanism and dominant hand, present wound and skeletal/tendon/nerve/vascular findings, choose investigations and outline initial care and specialist pathway.", explanation: "A structured answer demonstrates safe assessment and correct prioritisation." },
+ }
   ],
   knowledgeCheck: [
     {

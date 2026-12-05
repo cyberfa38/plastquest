@@ -57,3 +57,16 @@
 ## Release gates
 
 No lesson is to be labelled learning-ready solely because it has a route or source mapping. Require source inspection, clinically meaningful non-repetitive teaching and Knowledge Checks, independent clinical/editorial approval, learner-facing source-free language, and successful CI.
+
+
+## 2026-12-05 — Current-HEAD coverage reconciliation (supersedes prior inventory counts)
+
+- Current Study Room navigation contains **143 visible topics across 8 worlds**: Foundations 16; Skin & Soft Tissue 11; Head & Neck 25; Breast 14; Trunk & Lower Extremity 9; Hand & Upper Extremity 28; Aesthetic Surgery 28; Trauma & Emergency 12.
+- Knowledge Search now contains **143 topic cards**, matching the 143 visible Study Room topics exactly. No missing cards, stale cards or duplicate world/topic keys were found.
+- The previous two stale Knowledge Search cards — **Facial fractures** and **Mandibular fractures** — were removed. Both were also removed from the curriculum source crosswalk topic seed. Facial Trauma and Facial Soft-tissue Trauma remain available; no soft-tissue trauma lesson was removed.
+- Crosswalk registry contains 146 entries. All 143 visible topics have a matching crosswalk topic (case-insensitive). The remaining crosswalk-only entries are intentional internal tumour/shared-domain records, not visible Study Room topics.
+- Route reconciliation: 118 direct Study Room route conditions and 35 registered pilot keys, including shared/alias routes. Every one of the 143 visible topics resolves through a direct route or registered pilot; zero visible topics are uncovered.
+- LessonRenderer inspection confirms independent per-section Reveal answer / Hide answer state and a separate final Knowledge Check route. These controls are not merged.
+- The current full-text lesson search index contains 37 indexed entries. This count is not the same as the 143 topic-card catalogue; search cards and section-level full-text indexing are separate layers.
+- Latest pre-audit CI run #2610 passed `npm install`, `npm run build` and `npm run worker:check` on commit `7fb91fa44ae022128a48381439aa301242f22ecf`. The Knowledge Search and crosswalk corrections in commits `ed751eccf64a0ea79ab77256934e1ab670b025e2` and `a9b66c27ef63e8bba5fa08786993a74390cb0666` require a fresh CI run; do not infer their success from #2610.
+- Independent clinical/editorial validation and final visual UI inspection remain separate release gates. No topic is declared clinically approved or learning-ready by this engineering coverage audit.

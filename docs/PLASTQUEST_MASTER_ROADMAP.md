@@ -4590,6 +4590,6 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Added account-scoped `flashcardProgress` to AppState and latest-review reconciliation in AccountPanel so the state participates in the existing progress snapshot flow.
 - [x] Added anti-farming: one local XP per card per UTC day for non-Again ratings; Again remains useful feedback without XP.
 - [x] Product specification: `docs/FLASHCARDS_PRODUCT_SPEC.md`.
-- [ ] Verify GitHub Actions build, TypeScript, Vite and Worker dry-run for the first Flashcards implementation.
+- [x] GitHub Actions #2709 passed on commit `5f4a5742481d93069a0c91e9d376f7db4cf1d4a2`: `npm install`, all build-time validators, TypeScript, Vite build and `npm run worker:check` succeeded.
 - [ ] After CI, inspect the real learner UI on desktop and mobile; structural implementation is not visual acceptance.
 - [ ] Later phases: cloze/image cards, adaptive mixed sessions and retention analytics. Do not duplicate final MCQs as flashcards in V1.

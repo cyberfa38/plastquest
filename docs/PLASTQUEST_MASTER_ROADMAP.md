@@ -4879,3 +4879,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Internal review record: `docs/content-reviews/PEARLS_CHAPTER_04_REVIEW.md`.
 - Chapter 3 CI run `47568506962` passed. Chapter 4 flashcard commit CI run `47568889529` was in progress at the time of this entry; verify the latest post-documentation run before sign-off.
 - **Next audit target: Chapter 5 — Brow Lift (printed p. 35).** Continue the retrospective audit sequentially through Chapter 14 before resuming the forward production queue at Chapter 15 — Body Contouring.
+
+
+## 2026-12-06 — Pearls Chapter 5: Brow Lift (quality audit)
+
+- Reviewed all 24 existing Chapter 5 cards against Pearls of Wisdom pp. 35–39, Janis *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 109, and the Janis Q&A Companion (2023), Chapter 109.
+- Corrected temporal fascial terminology: temporoparietal/superficial temporal fascia is continuous with the scalp galea and facial SMAS; it is distinct from the superficial and deep layers of deep temporal fascia.
+- Refined the frontal branch course and sentinel vein relationship; the sentinel vein is an operative landmark adjacent to the TLA and related to the frontal branch, which generally courses cephalad to it.
+- Refined sensory nerve exit distances as approximate means and clarified notch/foramen variation. Expanded the central depression risk after excessive corrugator/procerus resection.
+- Added five cards: individualised brow-position assessment, dual corrugator motor innervation, Mephisto brow, the elastic-band fixation principle, and the safe temporal dissection plane.
+- Preserved the Pearls/Janis corrugator innervation terminology discrepancy (frontal/buccal vs temporal/zygomatic branch naming) in the internal explanation rather than implying identical terminology.
+- Chapter 5 now contains 29 cards. Total Pearls flashcard IDs: 442; duplicate IDs: none. Existing IDs and review history are preserved. All cards remain `source-extracted`; editorial cross-source review is not independent clinical validation.
+- Internal review record: `docs/content-reviews/PEARLS_CHAPTER_05_REVIEW.md`.
+- Chapter 4 CI run `47568889529` passed. Chapter 5 flashcard commit `e6a79fe361346a247c19fbba0f655306e06d69fd` CI run `47569396358` was queued at the time of the review entry; verify latest build and Worker checks before sign-off.
+- **Next audit target: Chapter 6.** Continue the retrospective audit sequentially through Chapter 14 before returning to Chapter 15 — Body Contouring.

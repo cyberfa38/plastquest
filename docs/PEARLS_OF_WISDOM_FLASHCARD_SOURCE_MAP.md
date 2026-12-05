@@ -12,7 +12,7 @@
 - Do not create cards merely to increase deck size. Omit low-value, ambiguous, outdated or poorly supported facts.
 - A book chapter may map to several Study Room lessons and vice versa. Existing Study Room checkpoints are not eligible for automatic conversion.
 
-**Sequence rule:** Chapter 6 is the next chapter to process. Chapter 1 was reviewed and intentionally produced no learner flashcards because its content is study-method advice rather than plastic-surgery knowledge. Existing cards from later chapters are preserved as historical additions; they do not change the next-chapter pointer.
+**Sequence rule:** Chapter 7 is the next chapter to process. Chapter 1 was reviewed and intentionally produced no learner flashcards because its content is study-method advice rather than plastic-surgery knowledge. Existing cards from later chapters are preserved as historical additions; they do not change the next-chapter pointer.
 
 **Status:** Direct = dedicated lesson; Partial/split = coverage distributed across lessons or scope differs; No dedicated lesson = no clear standalone equivalent identified. This is a catalogue-level map, not proof that every chapter has been fully extracted.
 
@@ -25,7 +25,7 @@
 | 3 | Periorbital Region and Blepharoplasty (p.17) | Blepharoplasty; Blepharoptosis; Eyelid Reconstruction; Aesthetic Facial Anatomy | Partial/split. Added 32 original cards on eyelid anatomy, lamellae, ptosis, fat compartments, ocular surface, operative planning and complications. Facial fracture content deliberately excluded. |
 | 4 | Chemodenervation / BoNT-A (p.29) | Neurotoxins; Aesthetic Facial Anatomy | Direct/partial. Added 22 focused cards on mechanism, facial muscle anatomy, assessment, regional applications, adverse effects and safety. Excluded dated brand/FDA claims, fixed dosing and old storage recommendations. |
 | 5 | Brow Lift (p.35) | Brow Lift; Aesthetic Facial Anatomy | Direct. Added 24 original cards on brow muscle anatomy, retaining ligaments, temporal fascia, nerve preservation, operative planes, procedure selection and complications. |
-| 6 | Facelift / Rhytidectomy (p.41) | Face Lift; Neck Lift; Aesthetic Facial Anatomy | Direct/partial. |
+| 6 | Facelift / Rhytidectomy (p.41) | Face Lift; Neck Lift; Aesthetic Facial Anatomy | Direct/partial. Added 26 original cards on SMAS and retaining ligaments, facelift approaches, facial nerve safety, neck assessment, revision surgery and complications. Dated rates and drug regimens excluded. |
 | 7 | Otoplasty (p.51) | Prominent Ear; Microtia; Ear Reconstruction | Partial/split; distinguish aesthetic and congenital indications. |
 | 8 | Rhinoplasty (p.59) | Rhinoplasty; Secondary Rhinoplasty; Nasal Reconstruction; Nasal Trauma | Partial/split. |
 | 9 | Skin Resurfacing (p.69) | Skin Care; Lasers; Chemical Peels | Partial/split. |

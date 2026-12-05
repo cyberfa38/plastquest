@@ -3661,7 +3661,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Logged source nuances: free jejunum ischaemia sensitivity and anastomosis-before-insetting sequence; full frozen-neck recipient-vessel alternatives; carotid rupture risk during frozen-neck dissection; pectoralis indications; and staggered anastomosis to reduce stricture.
 - Logged 9 section-checkpoint/final-MCQ overlap pairs. No existing checkpoint or MCQ was edited.
 - Review record: `docs/content-reviews/PHARYNGEAL_OESOPHAGEAL_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
-- GitHub Actions Build check triggered by source metadata update; final status to be appended after completion.
+- GitHub Actions Build check #2356 completed successfully.
 - **Next existing Head & Neck topic in visible App order: Facial reanimation.**
 
 

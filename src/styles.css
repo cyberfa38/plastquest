@@ -608,7 +608,7 @@
 .flash-session-count small{font:500 12px 'DM Sans';color:#7f8ba0}
 .flash-progress{height:5px;background:#242c38;border-radius:9px;overflow:hidden;margin:12px 0 20px}
 .flash-progress span{display:block;height:100%;background:linear-gradient(90deg,#7664df,#a99bff);border-radius:9px;transition:width .2s}
-.flashcard{min-height:300px;border:1px solid #393451;background:radial-gradient(circle at 90% 0%,#292342 0,#171725 40%,#111821 100%);border-radius:18px;padding:clamp(20px,4vw,38px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.flashcard{position:relative;min-height:300px;border:1px solid #393451;background:radial-gradient(circle at 90% 0%,#292342 0,#171725 40%,#111821 100%);border-radius:18px;padding:clamp(20px,4vw,38px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
 .flashcard-kicker{font-size:9px;font-weight:800;letter-spacing:1.4px;color:#a995ff}
 .flashcard h2{font:600 clamp(20px,3vw,29px) 'Space Grotesk';line-height:1.5;color:#e4e8f1;max-width:780px;margin:24px 0}
 .flashcard-explanation{border-top:1px solid #39364d;padding-top:14px;width:100%;max-width:780px}
@@ -616,6 +616,7 @@
 .flashcard-explanation p{font-size:12px;line-height:1.7;color:#aeb9c8;margin:6px 0 0}
 .flash-reveal{margin-top:22px;border:1px solid #6555a1;background:#30274b;color:#e0d9ff;border-radius:10px;padding:12px 18px;font-size:12px;font-weight:700}
 .flash-rating-label{margin-top:20px;color:#8794a7;font-size:11px}
+.flashcard-flip-icon{position:absolute;right:18px;bottom:16px;display:grid;place-items:center;width:32px;height:32px;border:1px solid #51476f;border-radius:9px;background:#211d32;color:#b9aaff;opacity:.9;pointer-events:none}
 .flash-ratings{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0}
 .flash-rating{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 7px;border:1px solid #344151;background:#151d28;border-radius:10px;color:#d4dce7}
 .flash-rating b{font-size:12px}.flash-rating small{font-size:9px;color:#8794a7}

@@ -448,7 +448,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch38:surgical-goals',
     lessonId: 'hand-rheumatoid-arthritis', topic: 'Rheumatoid arthritis of the hand', world: 'Hand & Upper Extremity',
-    sectionId: 'rheumatoid-hand-surgery', sectionTitle: 'rheumatoid hand surgery',
+    sectionId: 'rheumatoid-hand-surgery', sectionTitle: 'Surgical goals',
     question: 'What are the three main goals of surgery for the rheumatoid hand?',
     answer: 'Pain relief, restoration of function and cosmetic improvement.',
     explanation: 'Surgical planning should be driven by the patient’s symptoms, functional limitations and priorities.',
@@ -459,7 +459,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch38:cervical-spine-screen',
     lessonId: 'hand-rheumatoid-arthritis', topic: 'Rheumatoid arthritis of the hand', world: 'Hand & Upper Extremity',
-    sectionId: 'preoperative-assessment', sectionTitle: 'preoperative assessment',
+    sectionId: 'preoperative-assessment', sectionTitle: 'Preoperative assessment',
     question: 'What important spinal region must be assessed before surgery in a patient with rheumatoid arthritis?',
     answer: 'The cervical spine, particularly for atlantoaxial instability.',
     explanation: 'Rheumatoid disease can affect the cervical spine. Recognising instability is important for safe positioning and anaesthetic planning.',
@@ -470,7 +470,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch38:ra-vs-oa-pattern',
     lessonId: 'hand-rheumatoid-arthritis', topic: 'Rheumatoid arthritis of the hand', world: 'Hand & Upper Extremity',
-    sectionId: 'joint-distribution', sectionTitle: 'joint distribution',
+    sectionId: 'joint-distribution', sectionTitle: 'Joint distribution',
     question: 'Which hand joints are classically involved in rheumatoid arthritis, compared with hand osteoarthritis?',
     answer: 'Rheumatoid arthritis commonly affects the MCP and PIP joints; osteoarthritis commonly affects the DIP joints and thumb base (1st CMC).',
     explanation: 'Joint distribution helps distinguish inflammatory arthritis from the common pattern of hand osteoarthritis.',
@@ -481,7 +481,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch38:wrist-druj',
     lessonId: 'hand-rheumatoid-arthritis', topic: 'Rheumatoid arthritis of the hand', world: 'Hand & Upper Extremity',
-    sectionId: 'rheumatoid-wrist', sectionTitle: 'rheumatoid wrist',
+    sectionId: 'rheumatoid-wrist', sectionTitle: 'Rheumatoid wrist',
     question: 'Which joint is most commonly affected in rheumatoid arthritis, and which wrist compartment is particularly involved?',
     answer: 'The wrist is the most commonly affected joint; the distal radioulnar joint (DRUJ) is a particularly frequent site.',
     explanation: 'Rheumatoid synovitis often affects the ulnar side of the wrist early, including the DRUJ.',
@@ -492,7 +492,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch38:early-presentation',
     lessonId: 'hand-rheumatoid-arthritis', topic: 'Rheumatoid arthritis of the hand', world: 'Hand & Upper Extremity',
-    sectionId: 'clinical-presentation', sectionTitle: 'clinical presentation',
+    sectionId: 'clinical-presentation', sectionTitle: 'Clinical presentation',
     question: 'What is a typical early clinical presentation of rheumatoid arthritis?',
     answer: 'Insidious onset of morning stiffness with polyarthropathy, commonly involving the hands and feet.',
     explanation: 'The pattern is usually inflammatory and may involve multiple joints rather than an isolated hand joint.',
@@ -503,7 +503,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch38:flexor-nodules',
     lessonId: 'hand-rheumatoid-arthritis', topic: 'Rheumatoid arthritis of the hand', world: 'Hand & Upper Extremity',
-    sectionId: 'flexor-tendon', sectionTitle: 'flexor tendon',
+    sectionId: 'flexor-tendon', sectionTitle: 'Flexor tendon involvement',
     question: 'What can reduce active finger flexion in a patient with rheumatoid arthritis?',
     answer: 'Synovial nodules within the flexor tendons and their retinacular system.',
     explanation: 'Tendon nodules can impair tendon glide and produce a difference between active and passive flexion.',
@@ -514,7 +514,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch38:tendon-rupture-mechanisms',
     lessonId: 'hand-rheumatoid-arthritis', topic: 'Rheumatoid arthritis of the hand', world: 'Hand & Upper Extremity',
-    sectionId: 'tendon-complications', sectionTitle: 'tendon complications',
+    sectionId: 'tendon-complications', sectionTitle: 'Tendon complications',
     question: 'What three mechanisms contribute to tendon rupture in the rheumatoid hand?',
     answer: 'Attrition over bony prominences, inflammatory infiltration (synovitis) and ischaemia from compressive synovium.',
     explanation: 'More than one mechanism may coexist, particularly around the wrist where prominent bone and chronic synovitis damage tendons.',
@@ -525,7 +525,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch38:radial-sagittal-band',
     lessonId: 'hand-rheumatoid-arthritis', topic: 'Rheumatoid arthritis of the hand', world: 'Hand & Upper Extremity',
-    sectionId: 'extensor-tendon', sectionTitle: 'extensor tendon',
+    sectionId: 'extensor-tendon', sectionTitle: 'Extensor tendon instability',
     question: 'In rheumatoid arthritis, rupture of which sagittal band is more common, and in which direction do the extensor tendons displace?',
     answer: 'The radial sagittal band; the extensor tendons displace ulnarly.',
     explanation: 'Radial-sided restraint failure allows the extensor tendons to subluxate towards the ulnar side at the MCP joints.',
@@ -536,7 +536,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch38:vaughn-jackson',
     lessonId: 'hand-rheumatoid-arthritis', topic: 'Rheumatoid arthritis of the hand', world: 'Hand & Upper Extremity',
-    sectionId: 'vaughn-jackson-syndrome', sectionTitle: 'vaughn jackson syndrome',
+    sectionId: 'vaughn-jackson-syndrome', sectionTitle: 'Vaughn–Jackson syndrome',
     question: 'What is Vaughn–Jackson syndrome?',
     answer: 'Sequential attritional rupture of the ulnar-sided extensor tendons, associated with an irregular or prominent distal ulna.',
     explanation: 'The prominent ulnar head and chronic synovitis can damage the extensor tendons from the ulnar side.',
@@ -547,7 +547,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch38:caput-ulnae',
     lessonId: 'hand-rheumatoid-arthritis', topic: 'Rheumatoid arthritis of the hand', world: 'Hand & Upper Extremity',
-    sectionId: 'caput-ulnae', sectionTitle: 'caput ulnae',
+    sectionId: 'caput-ulnae', sectionTitle: 'Caput ulnae syndrome',
     question: 'What are the characteristic components of caput ulnae syndrome in rheumatoid arthritis?',
     answer: 'Dorsal dislocation of the distal ulna, supination of the carpus on the radius and volar subluxation of the extensor carpi ulnaris tendon.',
     explanation: 'It reflects failure of the ulnar wrist and DRUJ support structures.',
@@ -558,7 +558,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch38:scallop-sign',
     lessonId: 'hand-rheumatoid-arthritis', topic: 'Rheumatoid arthritis of the hand', world: 'Hand & Upper Extremity',
-    sectionId: 'scallop-sign', sectionTitle: 'scallop sign',
+    sectionId: 'scallop-sign', sectionTitle: 'Scallop sign',
     question: 'What does the scallop sign on wrist radiographs indicate in rheumatoid arthritis?',
     answer: 'Erosion of the radial sigmoid notch with a sclerotic border; it is a warning sign of impending extensor tendon rupture.',
     explanation: 'It signals advanced DRUJ-related bony change and should prompt careful assessment of the extensor tendons.',
@@ -569,7 +569,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch38:mannerfelt-lesion',
     lessonId: 'hand-rheumatoid-arthritis', topic: 'Rheumatoid arthritis of the hand', world: 'Hand & Upper Extremity',
-    sectionId: 'mannerfelt-lesion', sectionTitle: 'mannerfelt lesion',
+    sectionId: 'mannerfelt-lesion', sectionTitle: 'Mannerfelt–Norman syndrome',
     question: 'What is Mannerfelt–Norman syndrome?',
     answer: 'Attritional rupture of the flexor pollicis longus (FPL) tendon in rheumatoid arthritis.',
     explanation: 'A scaphoid-region bony spur can abrade the FPL tendon and cause rupture.',
@@ -580,7 +580,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch38:pin-palsy',
     lessonId: 'hand-rheumatoid-arthritis', topic: 'Rheumatoid arthritis of the hand', world: 'Hand & Upper Extremity',
-    sectionId: 'posterior-interosseous-nerve', sectionTitle: 'posterior interosseous nerve',
+    sectionId: 'posterior-interosseous-nerve', sectionTitle: 'Posterior interosseous nerve palsy',
     question: 'In a patient with rheumatoid arthritis who cannot extend all fingers and the thumb IP joint, what nerve lesion should be considered?',
     answer: 'Posterior interosseous nerve (PIN) palsy, which may be associated with synovitis around the elbow.',
     explanation: 'Assess tendon continuity and extensor tendon subluxation as well; loss of extension is not automatically a tendon rupture.',
@@ -591,7 +591,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch38:swan-neck',
     lessonId: 'hand-rheumatoid-arthritis', topic: 'Rheumatoid arthritis of the hand', world: 'Hand & Upper Extremity',
-    sectionId: 'digital-deformities', sectionTitle: 'digital deformities',
+    sectionId: 'digital-deformities', sectionTitle: 'Digital deformities',
     question: 'What is the classic swan-neck deformity in the rheumatoid finger?',
     answer: 'Hyperextension of the PIP joint with flexion of the DIP joint.',
     explanation: 'This pattern differs from boutonnière deformity. Assess flexibility, joint damage and the underlying cause before planning treatment.',
@@ -602,7 +602,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch38:boutonniere',
     lessonId: 'hand-rheumatoid-arthritis', topic: 'Rheumatoid arthritis of the hand', world: 'Hand & Upper Extremity',
-    sectionId: 'digital-deformities', sectionTitle: 'digital deformities',
+    sectionId: 'digital-deformities', sectionTitle: 'Digital deformities',
     question: 'What is the classic boutonnière deformity in the rheumatoid finger?',
     answer: 'Flexion of the PIP joint with hyperextension of the DIP joint.',
     explanation: 'Central slip attenuation and volar displacement of the lateral bands contribute to the deformity.',
@@ -613,7 +613,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch38:rheumatoid-thumb-boutonniere',
     lessonId: 'hand-rheumatoid-arthritis', topic: 'Rheumatoid arthritis of the hand', world: 'Hand & Upper Extremity',
-    sectionId: 'rheumatoid-thumb', sectionTitle: 'rheumatoid thumb',
+    sectionId: 'rheumatoid-thumb', sectionTitle: 'Rheumatoid thumb',
     question: 'What is the most common rheumatoid thumb deformity described in the classic hand-surgery literature?',
     answer: 'A boutonnière pattern: MCP joint flexion with IP joint hyperextension.',
     explanation: 'The extensor pollicis longus tendon may subluxate ulnarly and volarly, contributing to the deformity.',
@@ -624,7 +624,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch38:rheumatoid-wrist-alignment',
     lessonId: 'hand-rheumatoid-arthritis', topic: 'Rheumatoid arthritis of the hand', world: 'Hand & Upper Extremity',
-    sectionId: 'wrist-deformity', sectionTitle: 'wrist deformity',
+    sectionId: 'wrist-deformity', sectionTitle: 'Rheumatoid wrist deformity',
     question: 'How does the carpus typically deform relative to the radius in progressive rheumatoid wrist disease?',
     answer: 'The carpus tends to supinate and subluxate volarly and ulnarly, with secondary radial deviation of the metacarpals.',
     explanation: 'This is a characteristic pattern of progressive rheumatoid wrist collapse and instability.',

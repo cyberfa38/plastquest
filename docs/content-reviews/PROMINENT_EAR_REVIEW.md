@@ -77,3 +77,8 @@ These are source-comparison observations, not automatic requests to rewrite teac
 - App direct route, LessonRenderer integration, search-index and source-crosswalk topic entry: verified.
 - Independent specialist clinical validation: pending.
 - Build: GitHub Actions run triggered by source metadata/checkpoint update; final status to be appended after completion.
+
+
+## Build verification
+
+- GitHub Actions **Build check #2414** completed successfully after the source-metadata/checkpoint update.

@@ -30,6 +30,7 @@ export const pharyngealOesophagealReconstructionLesson: PlasticSurgeryLesson = {
     { sourceId: 'essentials-2022-ch46', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 46: Pharyngeal and Esophageal Reconstruction', pageRange: 'pp. 615–630', mappingVerified: true, contentInspected: true },
     { sourceId: 'essentials-qa-2023-ch46', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 46: Pharyngeal and Esophageal Reconstruction', pageRange: 'pp. 416–426', mappingVerified: true, contentInspected: true },
     { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Head and Neck Surgery — Techniques and reconstruction of specific head and neck sites; Microsurgery', pageRange: 'pp. 96–109, 121–124 (specific-site reconstruction competencies include pp. 103–107)', mappingVerified: true, contentInspected: true },
+    { sourceId: 'pearls-of-wisdom-ch52-head-neck-reconstruction', title: 'Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom', chapter: 'Chapter 52: Head and Neck Reconstruction — pharyngoesophageal reconstruction and recipient-vessel planning', pageRange: 'pp. 509–516', mappingVerified: true, contentInspected: true },
  ],
  sections: [
  {

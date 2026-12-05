@@ -84,7 +84,7 @@ export const osteoarthritisHandLesson: PlasticSurgeryLesson = {
         ]
       },
       checkpoint: {
-        question: 'Which joint is most commonly affected by osteoarthritis in the first ray?',
+        question: 'Which key thumb function depends on a mobile and stable first CMC joint?',
         expectedAnswer: 'The first carpometacarpal joint.',
         explanation: 'The thumb basal joint is essential for opposition, pinch and power grip and is a characteristic site of first-ray OA.'
       }
@@ -191,7 +191,7 @@ export const osteoarthritisHandLesson: PlasticSurgeryLesson = {
         'Treat every involved arthritic surface; untreated adjacent disease can cause persistent pain after reconstruction.'
       ],
       checkpoint: {
-        question: 'What is the principal indication for surgery in hand osteoarthritis?',
+        question: 'Which nonoperative measures should be tried before surgery for symptomatic thumb CMC osteoarthritis?',
         expectedAnswer: 'Persistent, function-limiting pain despite appropriate conservative treatment.',
         explanation: 'The purpose of surgery is to improve the patient’s function by relieving pain and, where possible, restoring useful stability or motion.'
       }

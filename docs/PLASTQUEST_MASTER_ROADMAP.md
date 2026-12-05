@@ -5017,3 +5017,13 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Existing lesson sections and 20 Knowledge Check items were preserved. No changes to Study Room content or Reveal Answer behaviour were required.
 - Internal audit: `docs/content-reviews/PEARLS_CHAPTER_17_REVIEW.md`.
 - **Next source chapter: Chapter 18 — Breast Augmentation (printed p. 143 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 18: Breast Augmentation
+- Inspected Pearls of Wisdom, 3rd ed., Chapter 18, printed pp. 143–147.
+- Added 16 original recall cards with `pearls:ch18:` IDs to the existing `breast-augmentation` lesson. No new Study Room lesson, route or topic was created; no pre-existing Chapter 18 Pearls cards were present.
+- Cross-checked implant dimensions, pocket selection, dual-plane principles, incision risks, tissue attenuation, rippling, symmastia and imaging after fat grafting against Janis Essentials Chapter 51 (pp. 686–709), Q&A Companion Chapter 51 (pp. 462–471), and UEMS ETR PRAS 2024 Aesthetic Surgery/Breast Surgery competencies (pp. 19, 30–31 and 37).
+- Historical numeric complication rates, outdated pocket-irrigation recipes, old FDA imaging schedules and incision-specific contracture multipliers were not presented as current universal guidance.
+- Existing Breast Augmentation lesson (19 teaching sections, 20 Knowledge Check items) and Reveal Answer interactions were preserved; no lesson edits were needed.
+- Internal audit: `docs/content-reviews/PEARLS_CHAPTER_18_REVIEW.md`.
+- **Next source chapter: Chapter 19 — Breast Implant Efficacy and Safety (printed p. 151 onward).**

@@ -4158,3 +4158,18 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Independent specialist clinical validation and final visual UI inspection remain pending.
 - Latest edits and report require fresh GitHub Actions verification.
 - **Next Study Room topic in App order: Hand Anatomy and Biomechanics (Janis Chapter 70).** Inspect existing lesson/source mapping before any changes.
+
+
+## 2026-12-05 — Hand Anatomy and Biomechanics retrospective audit
+
+- Re-inspected Janis Chapter 70 (pp. 959–974), Q&A Companion Chapter 70 (pp. 619–630), and UEMS 2024 Hand Surgery competencies (pp. 84–87).
+- Confirmed the existing dedicated lesson and direct Study Room route; no duplicate lesson was created.
+- Confirmed 25 teaching sections, 25 independent Reveal Answer checkpoints and 20 original final SBA questions.
+- Balanced SBA answer positions to A–E four each, preserving all keyed correct answers.
+- Corrected a fourth extensor compartment explanation that had incorrectly grouped the terminal posterior interosseous nerve with the compartment tendons.
+- Changed a checkpoint prompt to eliminate exact checkpoint–MCQ prompt duplication.
+- Structural checks: zero invalid answer keys, duplicate checkpoint prompts, duplicate SBA prompts or exact checkpoint–SBA prompt overlaps.
+- Lesson v1.0.1; report: `docs/content-reviews/HAND_ANATOMY_BIOMECHANICS_REVIEW.md`.
+- Independent specialist clinical validation and final visual UI inspection remain pending.
+- Latest lesson/report/roadmap edits require fresh GitHub Actions verification.
+- **Next Study Room topic:** Basic Hand Examination (Janis Chapter 71). Inspect its existing pilot and route before editing or creating anything.

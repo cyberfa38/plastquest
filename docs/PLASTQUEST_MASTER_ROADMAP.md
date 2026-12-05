@@ -4314,3 +4314,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Independent specialist clinical validation and final visual UI inspection remain pending.
 - Latest lesson/report/roadmap edits require fresh GitHub Actions verification.
 - **Next Study Room topic:** Brachial Plexus. Inspect existing lesson/source mapping before editing or creating anything.
+
+
+## 2026-12-05 — Brachial Plexus retrospective source and question audit
+
+- Re-inspected Janis Chapter 93 (pp. 1287–1302), Q&A Companion Chapter 93 (pp. 812–822), and UEMS 2024 Nerve and Nerve-related Disorders/Microsurgical Repair of the Nerves (pp. 91–92, 122–123).
+- Confirmed the existing 21-section Study Room lesson and route; no duplicate lesson created.
+- Confirmed 21/21 independent Reveal Answer checkpoints.
+- Rebalanced 20 final SBA answer positions to A–E four each, aligned answer text and removed three exact checkpoint–SBA prompt overlaps.
+- Reconfirmed root anatomy/localisation, preganglionic SNAP preservation, CT myelography timing (at least one month), EMG timing (3–6 weeks), adult injury exploration windows, obstetric Narakas/Mallet/AMS assessment, 3-month biceps decision point, shoulder dysplasia imaging and UEMS advanced competencies.
+- Structural checks: zero missing checkpoints, invalid answer keys, duplicate checkpoint prompts, duplicate SBA prompts or exact checkpoint–SBA prompt overlaps.
+- Lesson v1.0.1; report: `docs/content-reviews/BRACHIAL_PLEXUS_REVIEW.md`.
+- Independent specialist clinical validation and final visual UI inspection remain pending.
+- Latest lesson/report/roadmap edits require fresh GitHub Actions verification.
+- **Next Study Room topic:** Hand and Wrist Infections. Inspect existing lesson/source mapping before editing or creating anything.

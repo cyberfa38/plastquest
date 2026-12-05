@@ -48,8 +48,6 @@ const topics:Topic[]=[
   {world:"Head & Neck",title:"Cleft palate",description:"Cleft palate assessment and treatment."},
   {world:"Head & Neck",title:"Pierre Robin sequence",description:"Explain the sequence linking mandibular hypoplasia, glossoptosis and upper-airway obstruction"},
   {world:"Head & Neck",title:"Facial trauma",description:"Structured initial assessment and prioritisation of facial injury."},
-  {world:"Head & Neck",title:"Facial fractures",description:"Classify frontal sinus, NOE, nasal, orbital, zygomatic, maxillary, Le Fort and panfacial fractures"},
-  {world:"Head & Neck",title:"Mandibular fractures",description:"Describe mandibular anatomy, inferior alveolar neurovascular anatomy and fracture biomechanics"},
   {world:"Head & Neck",title:"Nasal reconstruction",description:"Reconstruction of nasal defects."},
   {world:"Head & Neck",title:"Eyelid reconstruction",description:"Reconstruction of eyelid defects."},
   {world:"Head & Neck",title:"Ear reconstruction",description:"Describe auricular anatomy, embryology, vascularity and aesthetic landmarks"},

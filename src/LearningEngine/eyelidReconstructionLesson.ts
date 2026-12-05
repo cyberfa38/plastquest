@@ -22,17 +22,17 @@ export const eyelidReconstructionLesson: PlasticSurgeryLesson = {
  levels: ['beginner', 'core-resident', 'advanced', 'specialist-board'],
  estimatedMinutes: 62,
  uemsCompetencies: [
- 'Demonstrate knowledge of eyelid anatomy and periocular function',
- 'Assess periorbital defects and select an appropriate reconstructive plan',
- 'Understand indications, limitations and complications of eyelid reconstructive procedures',
- 'Recognise ocular surface risk and coordinate care with ophthalmology when required',
- 'Plan surgery, informed consent, postoperative care and management of complications',
+ 'Adjacent UEMS coverage: applied orbital anatomy, eye examination, eyelid anatomy and eyelid malposition (Orbital Surgery, printed pp. 68–69)',
+ 'Adjacent UEMS coverage: aesthetic assessment and management of the face, orbit and eyelids (Aesthetic Surgery of Face, Orbit, Forehead, Scalp, Lips & Neck, printed pp. 19–21)',
+ 'The 2024 ETR does not contain a dedicated eyelid-defect reconstruction module; detailed reconstructive techniques are mapped primarily to Janis, Q&A Companion and Pearls of Wisdom',
  ],
  sourceReviewStatus: 'inspected',
   sources: [
     { sourceId: 'essentials-2022-ch40', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 40: Eyelid Reconstruction', pageRange: 'pp. 529–547', mappingVerified: true, contentInspected: true },
     { sourceId: 'essentials-qa-2023-ch40', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 40: Eyelid Reconstruction', pageRange: 'pp. 364–371', mappingVerified: true, contentInspected: true },
-    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Aesthetic Surgery of Face, Orbit, Forehead, Scalp, Lips & Neck', pageRange: 'pp. 19–21', mappingVerified: true, contentInspected: true },
+    { sourceId: 'uems-2024-orbital-surgery', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Craniomaxillofacial and Orthognathic Surgery — Orbital Surgery: eyelid anatomy and eyelid malposition (adjacent competency only)', pageRange: 'pp. 68–69', mappingVerified: true, contentInspected: true },
+    { sourceId: 'uems-2024-aesthetic-periocular', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Aesthetic Surgery of Face, Orbit, Forehead, Scalp, Lips & Neck (adjacent periocular competency only)', pageRange: 'pp. 19–21', mappingVerified: true, contentInspected: true },
+    { sourceId: 'pearls-of-wisdom-ch78-eyelid-reconstruction', title: 'Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom', chapter: 'Chapter 78: Aesthetic and Reconstructive Eyelid Surgery', pageRange: '751–760', mappingVerified: true, contentInspected: true },
  ],
  sections: [
  {

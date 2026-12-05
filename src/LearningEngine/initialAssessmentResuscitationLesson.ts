@@ -43,7 +43,9 @@ export const initialAssessmentResuscitationLesson: PlasticSurgeryLesson = {
         'Do not let a complex soft-tissue injury distract from occult thoracic, abdominal, pelvic or intracranial injury.',
         'Call the appropriate senior and specialty teams early.'
       ]
-    },
+    ,
+ checkpoint: { question: "A patient has a dramatic open hand injury but is hypotensive and confused. What is your first priority?", expectedAnswer: "Identify and treat life-threatening injuries using the trauma primary survey before definitive hand reconstruction.", explanation: "A visible limb injury must not distract from airway, breathing, internal haemorrhage or brain injury." },
+ },
     {
       id: 'team-preparation',
       title: '2. Preparation, team roles and first information',
@@ -57,7 +59,9 @@ export const initialAssessmentResuscitationLesson: PlasticSurgeryLesson = {
         'Use closed-loop communication and a shared record.',
         'Escalate early when the required expertise or resources are not present.'
       ]
-    },
+    ,
+ checkpoint: { question: "What preparation and communication practices improve safety before a major-trauma arrival?", expectedAnswer: "Prepare monitoring, oxygen, suction, airway and vascular access equipment, warming and blood products as appropriate; allocate clear roles and use closed-loop communication.", explanation: "The team leader should coordinate priorities and confirm completion of critical tasks." },
+ },
     {
       id: 'airway-cspine',
       title: '3. A — Airway with cervical-spine protection',
@@ -71,7 +75,9 @@ export const initialAssessmentResuscitationLesson: PlasticSurgeryLesson = {
         'Maintain cervical-spine protection when mechanism or findings indicate risk.',
         'Escalate early to the most experienced airway operator.'
       ]
-    },
+    ,
+ checkpoint: { question: "A trauma patient has facial bleeding, loose teeth and progressive swelling. What is the airway priority?", expectedAnswer: "Assess airway patency and aspiration risk, suction blood and secretions, maintain cervical-spine precautions when indicated and obtain experienced airway support early if deterioration is likely.", explanation: "Airway obstruction can progress rapidly in facial trauma, burns or expanding haematoma." },
+ },
     {
       id: 'breathing',
       title: '4. B — Breathing and ventilation',
@@ -85,7 +91,9 @@ export const initialAssessmentResuscitationLesson: PlasticSurgeryLesson = {
         'Do not delay emergency treatment of a clinically evident life-threatening chest injury for imaging.',
         'Reassess chest findings and ventilation after intervention.'
       ]
-    },
+    ,
+ checkpoint: { question: "During the primary survey, what should you assess and treat in the breathing step?", expectedAnswer: "Assess respiratory rate, effort, chest movement, oxygenation and ventilation; identify and immediately treat life-threatening chest conditions without waiting for routine imaging.", explanation: "Reassess after each intervention." },
+ },
     {
       id: 'circulation-haemorrhage',
       title: '5. C — Circulation and haemorrhage control',
@@ -109,7 +117,9 @@ export const initialAssessmentResuscitationLesson: PlasticSurgeryLesson = {
           ['Persistent bleeding despite initial measures', 'Ongoing source requiring intervention', 'Senior review and operative or endovascular haemorrhage control']
         ]
       }
-    },
+    ,
+ checkpoint: { question: "A patient with limb trauma has severe external bleeding and signs of shock. What are your immediate circulation actions?", expectedAnswer: "Control haemorrhage with direct pressure, packing or tourniquet when indicated, resuscitate, establish vascular access and assess for concealed bleeding in chest, abdomen, pelvis and long bones.", explanation: "Do not assume the visible limb wound is the only source of shock." },
+ },
     {
       id: 'disability-exposure',
       title: '6. D and E — Disability, exposure and temperature control',
@@ -123,7 +133,9 @@ export const initialAssessmentResuscitationLesson: PlasticSurgeryLesson = {
         'Use warming blankets, warmed fluids and a warm environment.',
         'Avoid unnecessary exposure and repeated log-rolls.'
       ]
-    },
+    ,
+ checkpoint: { question: "What should be assessed in the D and E steps of the primary survey?", expectedAnswer: "Neurological status including GCS and pupils, limb movement and glucose when appropriate; expose sufficiently to identify injuries while preventing hypothermia and maintaining dignity.", explanation: "Assess the back with coordinated spinal precautions when safe." },
+ },
     {
       id: 'primary-survey-adjuncts',
       title: '7. Primary-survey adjuncts and investigations',
@@ -147,7 +159,9 @@ export const initialAssessmentResuscitationLesson: PlasticSurgeryLesson = {
           ['CT', 'Detailed injury definition in an appropriate patient', 'Requires safe transfer and sufficient physiological stability']
         ]
       }
-    },
+    ,
+ checkpoint: { question: "Should eFAST, blood tests or radiographs delay treatment of an immediately life-threatening injury?", expectedAnswer: "No. Use monitoring and investigations to answer focused questions, but do not interrupt resuscitation or delay time-critical treatment.", explanation: "Adjuncts support clinical assessment; they do not replace it." },
+ },
     {
       id: 'reassessment',
       title: '8. Reassessment: the survey is a cycle',
@@ -161,7 +175,9 @@ export const initialAssessmentResuscitationLesson: PlasticSurgeryLesson = {
         'Escalate persistent instability and move toward definitive source control.',
         'Record what changed and what action followed.'
       ]
-    },
+    ,
+ checkpoint: { question: "When should the primary survey be repeated?", expectedAnswer: "After every major intervention, transfer, deterioration or change in clinical condition.", explanation: "A single improved blood pressure does not prove that ongoing haemorrhage or another threat has resolved." },
+ },
     {
       id: 'secondary-survey',
       title: '9. Secondary survey and focused plastic-surgery assessment',
@@ -176,7 +192,9 @@ export const initialAssessmentResuscitationLesson: PlasticSurgeryLesson = {
         'Identify urgent eye, nerve, tendon, vascular, duct and compartment injuries.',
         'Coordinate with orthopaedics, vascular surgery, ophthalmology, neurosurgery and other teams.'
       ]
-    },
+    ,
+ checkpoint: { question: "When should a detailed secondary survey and focused plastic-surgery examination be performed?", expectedAnswer: "After immediate life threats have been addressed and the patient is sufficiently stabilised; use a systematic head-to-toe examination and AMPLE history.", explanation: "Document limb function, perfusion, wounds and baseline status as relevant." },
+ },
     {
       id: 'handover-disposition',
       title: '10. Prioritisation, handover and destination',
@@ -190,7 +208,9 @@ export const initialAssessmentResuscitationLesson: PlasticSurgeryLesson = {
         'Arrange transfer to the appropriate level of care with safe monitoring.',
         'Communicate clearly and confirm that the receiving team accepts the handover.'
       ]
-    }
+    ,
+ checkpoint: { question: "What information should be included in a structured trauma handover?", expectedAnswer: "Current physiology, identified injuries, remaining threats, interventions and response, outstanding investigations and the next decision or destination.", explanation: "Use SBAR or the local trauma format and ensure transfer is appropriately monitored." },
+ }
   ],
   knowledgeCheck: [
     {

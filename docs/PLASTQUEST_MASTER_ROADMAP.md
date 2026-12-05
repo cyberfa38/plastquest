@@ -4032,3 +4032,19 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review report: `docs/content-reviews/CHEST_WALL_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions verification pending.
 - **Next Study Room topic in App order: Abdominal Wall Reconstruction.**
+
+
+## 2026-12-05 — Abdominal Wall Reconstruction audit
+
+- Confirmed Study Room order from App.tsx: Chest Wall Reconstruction → Abdominal Wall Reconstruction → Posterior Trunk Reconstruction.
+- Audited Janis Essentials Chapter 62 (pp. 845–862), Q&A Companion Chapter 62 (pp. 557–565), and UEMS 2024 abdominal wall defect reconstruction competencies.
+- Expanded modified Kanters classification details: formally validated three-grade system using comorbidities, prior wound infection and CDC wound class; distinguished it from the original four-grade VHWG system.
+- Confirmed CT assessment, risk optimisation, loss-of-domain physiology, contamination/fistula management, primary fascial closure with reinforcement, mesh planes, component separation/TAR, neurovascular safety and TRAM/DIEP donor-site morbidity.
+- Added source caution that anterior and posterior component separation should not both be performed on the same side; added Janis mesh overlap guidance (3–5 cm) with contextual wording.
+- Corrected UEMS competency attribution: abdominal wall defect reconstruction is advanced knowledge in the relevant reconstruction section; intermediate clinical competencies include imaging interpretation, donor-site assessment and local/free flap planning. Hernia repair is listed as an intermediate technical skill in the separate Skin and Soft Tissue Surgery section, not specifically under the abdominal-wall-defect competency. Updated the related MCQ and Source Crosswalk.
+- Confirmed 17 teaching sections and 17 independent Reveal Answer checkpoints; rewrote all 17 prompts to reduce overlap with final MCQs.
+- Preserved final MCQ content except the corrected UEMS competency question; balanced 20 answer positions evenly (four each across A–E). Verified five options, all answer keys, unique prompts and no exact checkpoint/MCQ prompt overlap.
+- Confirmed App import/direct Study Room route and Source Crosswalk mapping. Updated lesson to version 1.0.1.
+- Review report: `docs/content-reviews/ABDOMINAL_WALL_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- GitHub Actions verification pending.
+- **Next Study Room topic in App order: Posterior Trunk Reconstruction.**

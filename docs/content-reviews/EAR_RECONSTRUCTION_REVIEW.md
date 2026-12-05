@@ -99,3 +99,8 @@ These are source-comparison observations, not automatic requests to rewrite teac
 ## Cross-lesson consistency note — Microtia timing
 
 - The separate Microtia lesson states that autologous reconstruction is often around 6–10 years, whereas this Ear Reconstruction lesson says often around 10–12 years. Source protocols vary by technique: Brent may begin around 6 years, Nagata is generally not before 10, and Pearls contains both 6–7 and 9–10+ year references. Treat timing as technique-, cartilage- and patient-dependent; harmonisation is pending approval.
+
+
+## Cross-lesson note
+
+- The Microtia lesson's new source review confirms the timing variation: 6–10 years in that lesson versus 10–12 years in this Ear Reconstruction lesson. The difference is technique-dependent and should be harmonised after approval.

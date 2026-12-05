@@ -3919,3 +3919,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review record: `docs/content-reviews/BREAST_REDUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions verification pending.
 - **Next Breast topic in visible App order: Gynecomastia.**
+
+
+## 2026-12-05 — Gynecomastia audit
+
+- Audited the existing 16-section lesson against Janis Essentials Chapter 55 (pp. 753–762), Q&A Companion Chapter 55 (pp. 499–507), Pearls of Wisdom Chapter 27: Gynecomastia (pp. 231–238), and UEMS 2024 Breast Surgery (pp. 34–37).
+- Confirmed 16 independent section-level Knowledge Checks and 20 final MCQs with five options and valid correct indices. No duplicate checkpoint prompts or MCQ IDs.
+- Confirmed App rendering/import, visible Breast order, lessonSearchIndex registration and sourceCrosswalk node.
+- Added missing Pearls Chapter 27 source metadata to the lesson and sourceCrosswalk; updated lastReviewed. No relevant 2014 Case Review source was established.
+- Preserved all teaching prose, checkpoints, MCQs, options, answer keys and explanations.
+- Source check confirmed targeted investigations (not routine imaging for all), clinical indications for testicular ultrasound, malignancy red flags, observation for typical pubertal cases, individualised classification/technique selection, and the subareolar tissue preservation principle.
+- Logged nuance that older Pearls categorical timing/technique recommendations should not override current Janis individualised planning. Logged possible future deeper comparison of Simon/UTSW/McMaster classifications and checkpoint/MCQ overlap.
+- Review record: `docs/content-reviews/GYNECOMASTIA_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- GitHub Actions verification pending.
+- **Next Breast topic in visible App order: Breast cancer.**

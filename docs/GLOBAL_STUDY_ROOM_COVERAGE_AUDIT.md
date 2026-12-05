@@ -68,14 +68,15 @@ The three entries not shown as standalone navigation topics are:
 - Do not mark source-mapped lessons learning-ready until independent clinical/editorial approval is recorded.
 
 
-## 2026-12-05 — Current-HEAD coverage reconciliation (supersedes prior inventory counts)
+## 2026-12-05 — Corrected current-HEAD coverage reconciliation (supersedes all prior counts and fracture exclusions)
 
-- Current Study Room navigation contains **143 visible topics across 8 worlds**: Foundations 16; Skin & Soft Tissue 11; Head & Neck 25; Breast 14; Trunk & Lower Extremity 9; Hand & Upper Extremity 28; Aesthetic Surgery 28; Trauma & Emergency 12.
-- Knowledge Search now contains **143 topic cards**, matching the 143 visible Study Room topics exactly. No missing cards, stale cards or duplicate world/topic keys were found.
-- The previous two stale Knowledge Search cards — **Facial fractures** and **Mandibular fractures** — were removed. Both were also removed from the curriculum source crosswalk topic seed. Facial Trauma and Facial Soft-tissue Trauma remain available; no soft-tissue trauma lesson was removed.
-- Crosswalk registry contains 146 entries. All 143 visible topics have a matching crosswalk topic (case-insensitive). The remaining crosswalk-only entries are intentional internal tumour/shared-domain records, not visible Study Room topics.
-- Route reconciliation: 118 direct Study Room route conditions and 35 registered pilot keys, including shared/alias routes. Every one of the 143 visible topics resolves through a direct route or registered pilot; zero visible topics are uncovered.
-- LessonRenderer inspection confirms independent per-section Reveal answer / Hide answer state and a separate final Knowledge Check route. These controls are not merged.
-- The current full-text lesson search index contains 37 indexed entries. This count is not the same as the 143 topic-card catalogue; search cards and section-level full-text indexing are separate layers.
-- Latest pre-audit CI run #2610 passed `npm install`, `npm run build` and `npm run worker:check` on commit `7fb91fa44ae022128a48381439aa301242f22ecf`. The Knowledge Search and crosswalk corrections in commits `ed751eccf64a0ea79ab77256934e1ab670b025e2` and `a9b66c27ef63e8bba5fa08786993a74390cb0666` require a fresh CI run; do not infer their success from #2610.
+- Canonical Study Room inventory: **145 unique visible topics across 8 worlds** — Foundations 16; Skin & Soft Tissue 11; Head & Neck 27; Breast 14; Trunk & Lower Extremity 9; Hand & Upper Extremity 28; Aesthetic Surgery 28; Trauma & Emergency 12.
+- Knowledge Search contains **145 topic cards**, with 145 unique world/topic keys. Every visible topic has exactly one matching card; there are no missing, stale or duplicate cards.
+- Facial fractures and Mandibular fractures are included in the Head & Neck curriculum, Study Room routes, Medical Search and source crosswalk. The earlier statement that they had been removed was incorrect and is superseded. Facial trauma, Facial soft-tissue trauma, Facial fractures and Mandibular fractures remain distinct curriculum topics.
+- Source crosswalk topic seed contains **148 entries / 147 unique topic labels**. The repeated Facial soft-tissue trauma label is an intentional cross-domain mapping. All 145 visible Study Room topics have a matching source-crosswalk topic.
+- Route reconciliation: **120 direct route aliases and 35 pilot registrations**. Every one of the 145 visible topics resolves through a direct Study Room route or registered pilot; zero visible topics are uncovered.
+- Structured Medical Search registry imports **104 lesson/scaffold objects**, plus **35 interactive-pilot search records**. This full-text index is distinct from the 145 topic-card catalogue.
+- Lesson search validation now requires both Facial fractures and Mandibular fractures to be present in the structured index and the learner-facing Medical Search catalogue; the former contradictory exclusion guard was removed.
+- Independent section-level Reveal Answer checkpoints remain separate from each lesson's final Knowledge Check. The two fracture lessons were checked individually: 14 section checkpoints and a separate 15-question final Knowledge Check in each.
+- Latest current-HEAD build validation: GitHub Actions **#2627** passed `npm install`, `npm run build` and `npm run worker:check` on `c5d17a0a0cfe0b5d6e37200389ff09f97613d4f4`. The new global coverage validator is being added to the build and awaits its own CI result.
 - Independent clinical/editorial validation and final visual UI inspection remain separate release gates. No topic is declared clinically approved or learning-ready by this engineering coverage audit.

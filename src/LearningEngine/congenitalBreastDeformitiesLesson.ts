@@ -31,6 +31,8 @@ export const congenitalBreastDeformitiesLesson: PlasticSurgeryLesson = {
     { sourceId: 'essentials-2022-ch50', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 50: Congenital Breast Deformities', pageRange: 'pp. 678–685', mappingVerified: true, contentInspected: true },
     { sourceId: 'essentials-qa-2023-ch50', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 50: Congenital Breast Deformities', pageRange: 'pp. 456–462', mappingVerified: true, contentInspected: true },
     { sourceId: 'uems-2024-breast-basic-sciences', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Breast Surgery — Basic Sciences and Breast Assessment', pageRange: 'p. 30', mappingVerified: true, contentInspected: true },
+    { sourceId: 'pearls-of-wisdom-ch18-congenital-breast', title: 'Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom', chapter: 'Chapter 18: Congenital Breast Deformities', pageRange: 'pp. 143–148', mappingVerified: true, contentInspected: true },
+    { sourceId: 'case-review-2014-ch26-tuberous-breast', title: 'Plastic Surgery Case Review: Oral Board Study Guide (2014)', chapter: 'Chapter 26: Tuberous Breast Deformity', pageRange: 'pp. 113–116', mappingVerified: true, contentInspected: true }
   ],
   sections: [
     {
@@ -42,7 +44,7 @@ export const congenitalBreastDeformitiesLesson: PlasticSurgeryLesson = {
         'Distinguish a normal developmental variant from a condition requiring endocrine, genetic or multidisciplinary assessment.',
         'Reconstruction may be staged and may need revision as the patient develops.',
       ],
-      checkpoint: { question: 'Why should examination of a patient with a congenital breast deformity include the chest wall and upper limbs?', expectedAnswer: 'Because the breast anomaly may be part of a wider congenital pattern, particularly Poland syndrome or an ectodermal syndrome.', explanation: 'Associated rib, pectoral muscle, axillary fold and hand abnormalities can change diagnosis and reconstructive planning.' },
+      checkpoint: { question: "Why should a congenital breast deformity be assessed as a chest-wall phenotype rather than only as a breast-volume problem?", expectedAnswer: "Because the anomaly may involve pectoral muscles, ribs, axillary fold, skin, spine and upper limbs as well as the breast and NAC.", explanation: "Associated abnormalities can change the diagnosis, reconstructive options and need for multidisciplinary care." },
     },
     {
       id: 'cbd-consultation', title: 'History, psychosocial assessment and counselling', kind: 'clinical-application', estimatedMinutes: 7,
@@ -66,7 +68,7 @@ export const congenitalBreastDeformitiesLesson: PlasticSurgeryLesson = {
         'Do not order investigations routinely without a clinical indication.',
         'Refer for specialist endocrine, genetic, renal or other assessment when indicated.',
       ],
-      checkpoint: { question: 'Which anatomical areas should be examined in addition to the breast mound?', expectedAnswer: 'The chest wall and ribs, pectoral muscles, axilla, spine and upper limbs; other systems are examined according to the suspected syndrome.', explanation: 'A complete examination helps identify syndromic associations and determines the reconstructive options.' },
+      checkpoint: { question: "Why should both breasts be examined in the same upright position before planning reconstruction?", expectedAnswer: "It allows a consistent comparison of breast footprint, volume, fold, NAC position and chest-wall contour under gravity.", explanation: "A reproducible baseline is important for documenting asymmetry and planning staged correction." },
     },
     {
       id: 'cbd-poland', title: 'Poland syndrome: phenotype and associated findings', kind: 'anatomy', estimatedMinutes: 7,
@@ -78,7 +80,7 @@ export const congenitalBreastDeformitiesLesson: PlasticSurgeryLesson = {
         'Ipsilateral hand abnormalities, including brachysyndactyly.',
         'Possible hypoplasia of serratus anterior and/or latissimus dorsi.',
       ],
-      checkpoint: { question: 'Which pectoralis major component is particularly associated with Poland syndrome?', expectedAnswer: 'The sternocostal portion, especially the sternal head.', explanation: 'The pectoral deficiency is a central feature, although the phenotype can include several additional chest-wall and limb abnormalities.' },
+      checkpoint: { question: "Why should latissimus dorsi and serratus anterior development be assessed in Poland syndrome?", expectedAnswer: "They may be hypoplastic or absent, which can affect chest-wall contour and the availability of regional muscle or musculocutaneous reconstruction.", explanation: "Do not assume a usual donor muscle is present in a congenital chest-wall anomaly." },
     },
     {
       id: 'cbd-poland-workup', title: 'Poland syndrome: assessment and work-up', kind: 'clinical-application', estimatedMinutes: 6,
@@ -101,7 +103,7 @@ export const congenitalBreastDeformitiesLesson: PlasticSurgeryLesson = {
         'Plan contralateral symmetrisation only after considering development and the likely final volume.',
         'Explain that staged procedures and later revision may be required.',
       ],
-      checkpoint: { question: 'What are three Poland syndrome-specific factors that influence breast reconstruction?', expectedAnswer: 'NAC position, the amount of existing breast parenchyma and the condition of the contralateral breast; chest-wall and muscle deficiency are also important.', explanation: 'These factors distinguish the congenital defect from a straightforward post-mastectomy reconstruction.' },
+      checkpoint: { question: "Why may Poland syndrome reconstruction need separate treatment of the chest-wall contour and the breast mound?", expectedAnswer: "Pectoral and rib deficiency can create an abnormal anterior axillary fold and thoracic contour that breast-volume replacement alone will not correct.", explanation: "Plan the skeletal, muscular and breast components together but recognise that they may require staged procedures." },
     },
     {
       id: 'cbd-kajava', title: 'Polythelia and polymastia: definitions and Kajava classification', kind: 'comparison', estimatedMinutes: 7,
@@ -124,7 +126,7 @@ export const congenitalBreastDeformitiesLesson: PlasticSurgeryLesson = {
         'Accessory breast tissue is commonly found in the lower axilla.',
         'Accessory tissue may respond to hormonal changes and may develop the same benign or malignant conditions as normal breast tissue.',
       ],
-      checkpoint: { question: 'What is the difference between polythelia and polymastia?', expectedAnswer: 'Polythelia means an accessory nipple; polymastia means accessory breast glandular tissue.', explanation: 'The Kajava system further classifies the combination of glandular tissue, areola and nipple.' },
+      checkpoint: { question: "Which Kajava category describes accessory breast tissue with both a nipple and an areola?", expectedAnswer: "The complete accessory breast form, with glandular tissue, nipple and areola.", explanation: "The Kajava classification distinguishes the combinations of glandular tissue, areola and nipple." },
     },
     {
       id: 'cbd-polythelia', title: 'Polythelia: assessment and management', kind: 'clinical-application', estimatedMinutes: 5,
@@ -136,7 +138,7 @@ export const congenitalBreastDeformitiesLesson: PlasticSurgeryLesson = {
         'Consider the timing in relation to puberty and the patient’s wishes.',
         'Send suspicious or changing lesions for appropriate pathological assessment.',
       ],
-      checkpoint: { question: 'What is the usual simple operation for an isolated small accessory nipple?', expectedAnswer: 'Elliptical excision with direct wound closure.', explanation: 'A local flap or skin graft is not usually necessary for a small lesion.' },
+      checkpoint: { question: "Which changes in an accessory nipple should prompt further clinical assessment rather than routine cosmetic excision?", expectedAnswer: "A new or enlarging mass, discharge, ulceration, rapid change or other suspicious skin/nipple change.", explanation: "Accessory tissue can develop the same benign and malignant conditions as normal breast tissue." },
     },
     {
       id: 'cbd-polymastia', title: 'Polymastia: work-up and treatment', kind: 'algorithm', estimatedMinutes: 7,
@@ -149,7 +151,7 @@ export const congenitalBreastDeformitiesLesson: PlasticSurgeryLesson = {
         'Excision may be considered for medical, psychological or cosmetic reasons.',
         'When surgery is planned, wait until breast development and tissue volume have stabilised.',
       ],
-      checkpoint: { question: 'A child has polymastia and additional congenital anomalies. Which investigation should be considered to assess the renal tract?', expectedAnswer: 'Renal ultrasound.', explanation: 'Accessory breast tissue may be associated with renal anomalies, particularly when other congenital findings coexist.' },
+      checkpoint: { question: "What symptoms may accessory breast tissue develop during menstruation or pregnancy?", expectedAnswer: "Cyclical swelling, tenderness or pain due to hormonal stimulation.", explanation: "Accessory glandular tissue can respond to hormonal changes in the same way as the normal breast." },
     },
     {
       id: 'cbd-athelia-amastia-amazia', title: 'Athelia, amastia and amazia', kind: 'comparison', estimatedMinutes: 6,
@@ -167,7 +169,7 @@ export const congenitalBreastDeformitiesLesson: PlasticSurgeryLesson = {
         'Look for dermoid cysts and other ectodermal abnormalities where relevant.',
         'The distinction matters because amazia does not require nipple reconstruction if the NAC is normal.',
       ],
-      checkpoint: { question: 'Which condition describes absent glandular breast tissue with a normal nipple-areola complex?', expectedAnswer: 'Amazia.', explanation: 'Amastia includes absence of both the breast tissue and NAC, while athelia refers to absence of the nipple.' },
+      checkpoint: { question: "Which syndromic associations should be considered in bilateral amastia or athelia?", expectedAnswer: "Consider Poland syndrome, choanal atresia-athelia syndrome, Al-Awadi/Raas-Rothschild syndrome and scalp-ear-nipple syndrome.", explanation: "Bilateral absence may be part of a broader congenital syndrome and should trigger a directed examination." },
     },
     {
       id: 'cbd-trier-reconstruction', title: 'Breast absence: classification and reconstruction timing', kind: 'algorithm', estimatedMinutes: 7,
@@ -186,7 +188,7 @@ export const congenitalBreastDeformitiesLesson: PlasticSurgeryLesson = {
         'Assess the IMF, skin envelope, available tissue and possible aberrant blood supply before reconstruction.',
         'Finalise breast mound reconstruction after breast development is complete.',
       ],
-      checkpoint: { question: 'Why is amazia different from amastia when planning reconstruction?', expectedAnswer: 'In amazia the NAC is present, so breast mound reconstruction may be needed but nipple reconstruction is not.', explanation: 'The presence or absence of the NAC changes the reconstructive plan.' },
+      checkpoint: { question: "What are the three groups in the Trier classification of complete breast absence?", expectedAnswer: "Bilateral amastia with associated ectodermal defects; unilateral breast absence; and bilateral amastia without associated defects.", explanation: "The classification helps describe associated findings but does not replace individual reconstructive assessment." },
     },
     {
       id: 'cbd-hypomastia', title: 'Hypomastia, micromastia and developmental asymmetry', kind: 'clinical-application', estimatedMinutes: 7,
@@ -199,7 +201,7 @@ export const congenitalBreastDeformitiesLesson: PlasticSurgeryLesson = {
         'Examine the thorax and spine as well as both breasts.',
         'For established asymmetry, first optimise the hypoplastic breast, then plan symmetrising surgery on the opposite side if needed.',
       ],
-      checkpoint: { question: 'A 19-year-old with severe hypomastia also has primary amenorrhoea. What should happen before elective augmentation?', expectedAnswer: 'Investigate abnormal pubertal and endocrine function and coordinate assessment before surgical intervention.', explanation: 'An underlying treatable cause should be identified before an aesthetic operation is considered.' },
+      checkpoint: { question: "Which endocrine or systemic conditions should be considered in the differential diagnosis of hypomastia?", expectedAnswer: "Hypothyroidism, ovarian failure, androgen excess, connective-tissue disorders, mitral valve prolapse and previous chest-wall irradiation.", explanation: "Investigate abnormal pubertal development before elective augmentation." },
     },
     {
       id: 'cbd-tuberous-morphology', title: 'Tuberous breast: morphology and pathogenesis', kind: 'anatomy', estimatedMinutes: 7,
@@ -212,7 +214,7 @@ export const congenitalBreastDeformitiesLesson: PlasticSurgeryLesson = {
         'Variable breast volume deficiency and ptosis.',
         'The true incidence is uncertain; do not treat a single prevalence figure as universal.',
       ],
-      checkpoint: { question: 'Why can breast tissue herniate into the areola in a tuberous breast?', expectedAnswer: 'A constriction ring and deficient fascial/skin support restrict normal radial expansion, so tissue follows the path of least resistance anteriorly.', explanation: 'This produces areolar widening and protrusion of parenchyma.' },
+      checkpoint: { question: "What anatomical mechanism produces areolar herniation in tuberous breast deformity?", expectedAnswer: "A constriction ring and deficient fascial/skin support restrict radial expansion, allowing breast parenchyma to protrude anteriorly through the areola.", explanation: "The herniation is a consequence of the constricted base and abnormal tissue support." },
     },
     {
       id: 'cbd-tuberous-classification', title: 'Tuberous breast: Meara classification', kind: 'comparison', estimatedMinutes: 7,
@@ -230,7 +232,7 @@ export const congenitalBreastDeformitiesLesson: PlasticSurgeryLesson = {
         'NAC herniation and areolar diameter should still be assessed even though they are not Meara grading variables.',
         'The two breasts may have different severity and may require different operations.',
       ],
-      checkpoint: { question: 'Is nipple-areola herniation part of the Meara classification?', expectedAnswer: 'No. It is clinically important but is not one of the five Meara grading components.', explanation: 'The Meara system uses base constriction, IMF position, skin envelope, volume and ptosis.' },
+      checkpoint: { question: "Which five components are assessed in the Meara classification of tuberous breast deformity?", expectedAnswer: "Breast-base constriction, inframammary fold position, skin-envelope adequacy, breast volume and ptosis.", explanation: "NAC herniation is clinically important but is not one of the five Meara grading components." },
     },
     {
       id: 'cbd-tuberous-treatment', title: 'Tuberous breast: reconstructive planning and treatment', kind: 'algorithm', estimatedMinutes: 8,
@@ -244,7 +246,7 @@ export const congenitalBreastDeformitiesLesson: PlasticSurgeryLesson = {
         'Correct areolar widening and herniation as part of the overall plan.',
         'Set expectations about asymmetry, scars and the likelihood of staged revision.',
       ],
-      checkpoint: { question: 'Why is a single-stage implant not the universal treatment for tuberous breast deformity?', expectedAnswer: 'The deformity may include severe skin and base constriction, abnormal IMF, volume deficiency and areolar herniation, often requiring staged and combined techniques.', explanation: 'The operation must correct the components of the deformity rather than simply increase volume.' },
+      checkpoint: { question: "Why may radial glandular scoring or release be required during correction of tuberous breast deformity?", expectedAnswer: "It releases the constricting ring and allows the gland to expand into the lower pole and a wider breast footprint.", explanation: "The operation must correct the constriction and deficient envelope, not simply add volume." },
     },
     {
       id: 'cbd-nipple-anomalies', title: 'Congenital nipple abnormalities and inverted nipple', kind: 'clinical-application', estimatedMinutes: 7,
@@ -256,7 +258,7 @@ export const congenitalBreastDeformitiesLesson: PlasticSurgeryLesson = {
         'Options described include release of fibrous bands, circumferential tightening at the areolar edge and dermal flaps.',
         'Nipple hypertrophy may be treated with reduction techniques when symptoms or patient concerns justify intervention.',
       ],
-      checkpoint: { question: 'What must be excluded before operating on an inverted nipple?', expectedAnswer: 'An acquired cause such as infection or a malignant mass.', explanation: 'A new or changing inversion should not automatically be assumed to be congenital.' },
+      checkpoint: { question: "Which non-operative options may be considered for mild congenital nipple inversion?", expectedAnswer: "Suction or nipple-retraction devices may be tried in selected mild cases.", explanation: "More severe tethering may need surgery, but no single operative technique is established as superior." },
     },
     {
       id: 'cbd-synmastia', title: 'Synmastia: congenital and iatrogenic deformity', kind: 'comparison', estimatedMinutes: 6,
@@ -268,7 +270,7 @@ export const congenitalBreastDeformitiesLesson: PlasticSurgeryLesson = {
         'Suction-assisted lipectomy can reduce excess fat in the intermammary web but is not sufficient for every patient.',
         'Dermal matrices may be considered in selected reconstructive situations.',
       ],
-      checkpoint: { question: 'What is the defining anatomical feature of synmastia?', expectedAnswer: 'Medial confluence of the breasts with absence or disruption of the intermammary sulcus.', explanation: 'It may be congenital but is more often iatrogenic after breast surgery.' },
+      checkpoint: { question: "What is the common iatrogenic cause of synmastia after breast augmentation?", expectedAnswer: "Over-dissection of the medial implant pockets, which disrupts the intermammary attachments and sulcus.", explanation: "Prevention requires respecting the medial pocket boundary and preserving the intermammary soft-tissue attachments." },
     },
     {
       id: 'cbd-follow-up', title: 'Follow-up, complications and EBOPRAS synthesis', kind: 'complications', estimatedMinutes: 7,
@@ -280,7 +282,7 @@ export const congenitalBreastDeformitiesLesson: PlasticSurgeryLesson = {
         'Watch for seroma, incomplete accessory tissue excision, painful scars and contour problems.',
         'Revisit symmetry and patient goals over time.',
       ],
-      checkpoint: { question: 'Give a concise structure for presenting a congenital breast deformity in an oral examination.', expectedAnswer: 'Define the deformity; describe breast, NAC, chest wall and limb findings; identify associated conditions; state investigations; explain counselling and timing; then give an individualized staged reconstructive plan with risks and follow-up.', explanation: 'A structured presentation demonstrates diagnosis, safe assessment, clinical judgement and realistic planning.' },
+      checkpoint: { question: "Which life events can alter symmetry after congenital breast reconstruction?", expectedAnswer: "Ongoing growth, pregnancy, breastfeeding, weight change and ageing can alter the reconstructed and contralateral breasts differently.", explanation: "Long-term counselling should explain that symmetry may change and secondary procedures may be needed." },
     },
   ],
   knowledgeCheck: [
@@ -306,5 +308,5 @@ export const congenitalBreastDeformitiesLesson: PlasticSurgeryLesson = {
     { id: 'cbd-q20', type: 'single-best-answer', sourceId: 'essentials-2022-ch50', sourceTopic: 'reconstruction-timing', weakPointTags: ['breast-reconstruction-timing'], difficulty: 'advanced', reviewStatus: 'content-inspected', prompt: 'A patient with congenital amastia is being considered for definitive breast mound reconstruction. What timing principle is important?', options: ['Finalise reconstruction before any breast development', 'Finalise reconstruction when breast development is complete', 'Wait until after menopause in every patient', 'Avoid discussing pregnancy or breastfeeding', 'Perform all stages during one operation'], correctIndex: 1, answer: 'Finalise reconstruction when breast development is complete.', explanation: 'Tissue expansion may begin earlier in selected patients, but definitive reconstruction is best timed after breast development is complete.' },
   ],
   version: '1.0.0',
-  lastReviewed: '2026-12-03',
+  lastReviewed: '2026-12-05',
 };

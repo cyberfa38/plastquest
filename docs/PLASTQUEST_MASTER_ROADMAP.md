@@ -1,6 +1,6 @@
 # PLASTQUEST Master Product Roadmap
 **Status:** Living roadmap — authoritative continuation point  
-**Last updated:** 2026-12-05 — Pearls Chapter 10 added; Chapter 11 next  
+**Last updated:** 2026-12-05 — Pearls Chapter 12 added; Medical Search flashcard integration underway  
 **North star:** Become the most useful plastic surgery learning platform across the learner journey—from first exposure to plastic surgery through residency, fellowship, specialist practice, and board preparation.
 
 > PLASTQUEST is a knowledge and clinical-reasoning platform first, an exam simulator second, and a game that makes consistent learning rewarding throughout.
@@ -4797,3 +4797,14 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Total Pearls flashcard IDs: 376; Chapter 12 adds 24; uniqueness check passed and prior IDs/review history are preserved.
 - Comprehensive European and American board scope applies: do not omit source topics merely because they are not expected in EBOPRAS mock exams. Facial fractures remain in scope when present in source chapters.
 - **Next source chapter: Chapter 13 — Soft-tissue Fillers (printed p. 99).**
+
+
+## 2026-12-05 — Medical Search flashcard coverage
+
+- Medical Search now indexes the curated Pearls of Wisdom flashcard library alongside structured Study Room lesson sections and interactive pilot teaching content.
+- Flashcard records include the question, answer, explanation, topic/world, tags and internal source/page provenance in the searchable text; source provenance is shown in search results for traceability.
+- Search results distinguish flashcards from lesson sections and provide a direct **Review card** action that opens the exact card in a one-card recall session. Existing review scheduling and rating behaviour are reused; no duplicate card data or review state is created.
+- Search matching includes flashcard question, answer, explanation, tags and source metadata, while preserving the existing world filter and multi-term matching behaviour.
+- Added build-time checks to ensure the Pearls flashcard source is registered in Medical Search and the result action remains wired.
+- Fixed a missing comma between the Chapter 11 and Chapter 12 flashcard records that caused the previous TypeScript build to fail.
+- CI must be rechecked after these changes; do not mark the integration complete until build and Worker checks pass.

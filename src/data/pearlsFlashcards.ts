@@ -1237,7 +1237,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
     lessonId: 'pearls-history-of-plastic-surgery', topic: 'History of Plastic Surgery', world: 'Plastic Surgery Foundations',
     sectionId: 'dupuytren', sectionTitle: 'Dupuytren',
     question: 'Who described palmar fibromatosis operations and a burn-depth classification in 1834?',
-    answer: 'Operations for palmar fibromatosis and a depth-based classification of burns.',
+    answer: 'Guillaume Dupuytren.',
     explanation: "Keep the two historical contributions and the 1834 date attached to the chapter’s account; this is not a current burn-classification system.",
     tags: ['dupuytren'], sourceReviewStatus: 'source-extracted',
     sourceTitle: 'Pearls of Wisdom: Plastic & Reconstructive Surgery Board Review',

@@ -44,7 +44,9 @@ export const mangledExtremitySalvageLesson: PlasticSurgeryLesson = {
         'Consider the expected number of operations, duration of treatment and rehabilitation burden.',
         'Use shared decision-making rather than a single score or a single injury feature.'
       ]
-    },
+    ,
+ checkpoint: { question: "Does a severe-looking mangled extremity automatically require amputation?", expectedAnswer: "No. After life-saving resuscitation, decide whether reconstruction can produce a useful, durable limb at an acceptable cost to the patient; severe appearance alone is not decisive.", explanation: "Technical success is not the same as functional success, and the patient's goals matter." },
+ },
     {
       id: 'mesd-assessment',
       title: '2. Structured assessment of the mangled limb',
@@ -59,7 +61,9 @@ export const mangledExtremitySalvageLesson: PlasticSurgeryLesson = {
         'Nerves: level and extent of injury; distinguish temporary sensory loss from confirmed nerve disruption.',
         'Function: expected weight-bearing, sensation, joint movement and likely need for orthoses or assistive devices.'
       ]
-    },
+    ,
+ checkpoint: { question: "Which domains must be assessed when evaluating a mangled limb?", expectedAnswer: "Mechanism and contamination, tissue loss, fracture and joint destruction, muscle viability, vascular inflow/outflow, nerve injury, ischaemia, and repeated motor-sensory and perfusion examination.", explanation: "Repeat assessment after reduction, splinting or vascular intervention." },
+ },
     {
       id: 'mesd-scoring',
       title: '3. Injury severity scores: useful structure, not an amputation rule',
@@ -80,7 +84,9 @@ export const mangledExtremitySalvageLesson: PlasticSurgeryLesson = {
         'Do not equate a high score with inevitable failure of salvage.',
         'Explain the score alongside the clinical findings and the limitations of prediction.'
       ]
-    },
+    ,
+ checkpoint: { question: "Can a high MESS score be used as an automatic indication for amputation?", expectedAnswer: "No. MESS can structure communication but cannot reliably predict the function of every salvaged limb and must not be used as an absolute rule.", explanation: "Use clinical findings, expected function and patient priorities in the decision." },
+ },
     {
       id: 'mesd-salvage-factors',
       title: '4. Factors that influence salvage or amputation',
@@ -94,7 +100,9 @@ export const mangledExtremitySalvageLesson: PlasticSurgeryLesson = {
         'Consider the effect of joint destruction, nerve injury, chronic pain and expected weight-bearing.',
         'Reassess after resuscitation and operative exploration when the injury is evolving or the prognosis is uncertain.'
       ]
-    },
+    ,
+ checkpoint: { question: "Which injury features may make successful limb salvage less likely?", expectedAnswer: "Extensive muscle loss, multiple vascular territory injury, failed revascularisation, nonviable foot, severe contamination and major bone or joint destruction.", explanation: "These are warning features, not an inflexible checklist." },
+ },
     {
       id: 'mesd-sensation',
       title: '5. Neurological injury and the insensate foot',
@@ -107,7 +115,9 @@ export const mangledExtremitySalvageLesson: PlasticSurgeryLesson = {
         'Do not use absent plantar sensation alone as an absolute indication for amputation.',
         'A confirmed major nerve disruption may materially change functional prognosis and must be discussed by the MDT.'
       ]
-    },
+    ,
+ checkpoint: { question: "Is an insensate foot at the first examination, by itself, a reliable reason for immediate amputation?", expectedAnswer: "No. Sensory loss may reflect shock, ischaemia, nerve contusion or temporary conduction failure; repeat examination after resuscitation and reperfusion.", explanation: "A clearly disrupted major nerve and the expected functional result should be discussed, but initial sensory loss alone is not decisive." },
+ },
     {
       id: 'mesd-outcomes',
       title: '6. Compare the functional pathways, not just the operation',
@@ -129,7 +139,9 @@ export const mangledExtremitySalvageLesson: PlasticSurgeryLesson = {
         'Avoid assuming amputation always produces faster or better function.',
         'Explain uncertainty and the possibility of further surgery in both pathways.'
       ]
-    },
+    ,
+ checkpoint: { question: "Why should limb salvage and amputation be compared by expected function rather than by operation alone?", expectedAnswer: "Salvage may require multiple procedures and prolonged rehabilitation; amputation may allow more predictable prosthetic rehabilitation but has its own pain, residual-limb and revision risks.", explanation: "Population outcomes may be similar, so the individual patient's likely functional pathway matters." },
+ },
     {
       id: 'mesd-shared-decision',
       title: '7. Multidisciplinary and shared decision-making',
@@ -143,7 +155,9 @@ export const mangledExtremitySalvageLesson: PlasticSurgeryLesson = {
         'Document the options, uncertainties, patient preferences and agreed plan.',
         'Offer psychological support and rehabilitation input early.'
       ]
-    },
+    ,
+ checkpoint: { question: "Which teams and patient factors should be included in a salvage-versus-amputation decision?", expectedAnswer: "Orthopaedic trauma, plastic surgery, vascular surgery when needed, rehabilitation and pain teams, plus the patient's goals, work, mobility, support and prosthetic access.", explanation: "Provide balanced information about uncertainty, operation burden, pain and rehabilitation." },
+ },
     {
       id: 'mesd-amputation-principles',
       title: '8. Principles of primary amputation and spare-parts reconstruction',
@@ -157,7 +171,9 @@ export const mangledExtremitySalvageLesson: PlasticSurgeryLesson = {
         'Consider spare-parts tissue only after assessing its viability and contamination.',
         'Coordinate the level and soft-tissue design with future prosthetic fitting.'
       ]
-    },
+    ,
+ checkpoint: { question: "When primary amputation is chosen, what principles guide the level and residual-limb construction?", expectedAnswer: "Choose the most distal level likely to heal and provide a durable functional residual limb; preserve viable length and useful muscle and plan nerves and coverage around prosthetic needs.", explanation: "Avoid placing the final level through badly damaged tissue; consider neuroma prevention and TMR where appropriate." },
+ },
     {
       id: 'mesd-secondary',
       title: '9. Failed salvage and secondary amputation',
@@ -170,7 +186,9 @@ export const mangledExtremitySalvageLesson: PlasticSurgeryLesson = {
         'Reassess infection, perfusion, tissue viability, function and patient priorities.',
         'Plan secondary amputation with the same attention to level, nerve management, coverage and rehabilitation as primary amputation.'
       ]
-    },
+    ,
+ checkpoint: { question: "What findings may justify secondary amputation after an attempted salvage?", expectedAnswer: "Failed revascularisation, progressive muscle necrosis, uncontrolled infection, repeated flap failure, nonunion, severe chronic pain or a persistently nonfunctional limb.", explanation: "Reassess goals and patient priorities rather than continuing reconstruction solely because resources have already been invested." },
+ },
     {
       id: 'mesd-board',
       title: '10. A structured oral-board answer',
@@ -184,7 +202,9 @@ export const mangledExtremitySalvageLesson: PlasticSurgeryLesson = {
         'Compare useful function after both pathways.',
         'Make a documented MDT and patient-centred decision.'
       ]
-    }
+    ,
+ checkpoint: { question: "How should you present a balanced mangled-extremity decision to an examiner?", expectedAnswer: "Start with life threats, describe the limb by tissue system and perfusion/neurological status, explain that scores are adjuncts, compare salvage and amputation outcomes, involve the multidisciplinary team and incorporate patient preference.", explanation: "A defensible plan links injury severity to realistic function, operation burden and rehabilitation." },
+ }
   ],
   knowledgeCheck: [
     {

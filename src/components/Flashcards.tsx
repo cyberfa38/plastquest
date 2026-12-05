@@ -89,13 +89,26 @@ export default function Flashcards({ progress, onReview }: Props) {
         <div className="flash-session-count">{index + 1}<small> / {session.length}</small></div>
       </section>
       <div className="flash-progress"><span style={{ width: ((index + 1) / session.length * 100) + '%' }}/></div>
-      <section className="flashcard">
+      <section
+        className={'flashcard' + (revealed ? ' flashcard-clickable' : '')}
+        onClick={() => { if (revealed) setRevealed(false); }}
+        onKeyDown={event => {
+          if (revealed && (event.key === 'Enter' || event.key === ' ')) {
+            event.preventDefault();
+            setRevealed(false);
+          }
+        }}
+        role={revealed ? 'button' : undefined}
+        tabIndex={revealed ? 0 : undefined}
+        aria-label={revealed ? 'Return to question' : undefined}
+        style={revealed ? { cursor: 'pointer' } : undefined}
+      >
         <div className="flashcard-kicker">{revealed ? 'ANSWER' : 'QUESTION'} · CARD {index + 1}</div>
         <h2>{revealed ? card.answer : card.question}</h2>
         {revealed && card.explanation && <div className="flashcard-explanation"><b>Why it matters</b><p>{card.explanation}</p></div>}
         {!revealed
           ? <button className="flash-reveal" onClick={() => setRevealed(true)}>Reveal answer</button>
-          : <div className="flash-rating-label">How well did you remember?</div>}
+          : <><div className="flash-rating-label">How well did you remember?</div><div className="flashcard-flip-hint">Click or tap the card to return to the question</div></>}
       </section>
       {revealed && <div className="flash-ratings">{ratingLabels.map(item =>
         <button key={item.value} className={'flash-rating flash-rating-' + item.value} onClick={() => rate(item.value)}>

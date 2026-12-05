@@ -3801,3 +3801,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review record: `docs/content-reviews/PROMINENT_EAR_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions Build check triggered by source metadata/checkpoint update; final status to be appended after completion.
 - **Next existing Head & Neck topic in visible App order: Basic oral surgery.**
+
+
+## 2026-12-05 — Basic Oral Surgery audit
+
+- Audited the existing Basic Oral Surgery lesson against Janis Essentials Chapter 37 (pp. 486–504), Q&A Companion Chapter 37 (pp. 332–343), and adjacent UEMS dentoalveolar/oral cavity competencies (p. 58 and pp. 102–103).
+- Added 14 independent section-level Knowledge Check checkpoints (one per section). Preserved all 15 final MCQs, IDs, answer keys, topic key and route.
+- Refined UEMS mapping to state that its dentoalveolar and oral cavity competencies are adjacent only; no dedicated Basic Oral Surgery module was identified. Searches found no directly relevant Pearls of Wisdom or 2014 Case Review chapter/case.
+- Confirmed direct App.tsx rendering through LessonRenderer, lessonSearchIndex entry and sourceCrosswalk topic entry.
+- Logged content nuances: FDI notation for European practice; ambiguous Class II Division I MCQ wording; missing SNA/SNB/ANB/Wits interpretation; explicit Ludwig's angina terminology; admission criteria for deep odontogenic infection; and MRONJ staging.
+- Review record: `docs/content-reviews/BASIC_ORAL_SURGERY_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- GitHub Actions Build check triggered by source metadata/checkpoint update; final status to be appended after completion.
+- **Next existing Head & Neck topic in visible App order: Principles of head and neck cancer: staging and management (already audited).**

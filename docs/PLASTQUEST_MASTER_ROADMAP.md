@@ -4454,3 +4454,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Independent specialist clinical validation and final visual UI inspection remain pending.
 - Latest lesson/report/roadmap edits require fresh GitHub Actions verification.
 - App sequence after Compartment Syndrome returns to Initial Assessment and Resuscitation and the Trauma & Emergency topics. These have already been audited in the completed Trauma & Emergency pass. **Next step: Global Study Room Coverage Audit**, reconciling every Study Room topic, lesson route, section checkpoint, final Knowledge Check, source crosswalk, Medical Search registration and current-HEAD CI status.
+
+
+## 2026-12-05 — Global Study Room Coverage Audit current-HEAD reconciliation
+
+- Confirmed latest prior CI #2610 success on commit `7fb91fa44ae022128a48381439aa301242f22ecf` (npm install, build, worker:check).
+- Current Study Room inventory: 143 visible topics across eight worlds (16, 11, 25, 14, 9, 28, 28, 12 respectively).
+- Corrected Knowledge Search stale catalogue: removed Facial fractures and Mandibular fractures. Knowledge Search now has 143 cards exactly matching visible Study Room topics, with no missing, stale or duplicate cards.
+- Removed both excluded fracture topics from the curriculum crosswalk seed. Facial Trauma and Facial Soft-tissue Trauma remain.
+- Reconciled 146 crosswalk entries; all 143 visible topics have a matching mapping. Route coverage: 118 direct route conditions + 35 pilot registrations (including aliases/shared routes); zero visible topics without a route.
+- Confirmed LessonRenderer keeps independent section Reveal answer / Hide answer controls and a separate final Knowledge Check.
+- Current full-text search index: 37 indexed entries; kept distinct from the 143 topic-card count.
+- Audit documents updated: `docs/GLOBAL_STUDY_ROOM_COVERAGE_AUDIT.md` and `docs/content-reviews/GLOBAL_STUDY_ROOM_COVERAGE_AUDIT.md`.
+- Commits for Knowledge Search and crosswalk corrections require fresh CI verification. Independent clinical/editorial validation and final visual UI inspection remain pending.

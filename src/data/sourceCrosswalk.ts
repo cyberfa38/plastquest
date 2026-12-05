@@ -2688,13 +2688,13 @@ if (abdominalWallNode) {
   abdominalWallNode.sources = [
     { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 62: Abdominal Wall Reconstruction', pages: 'pp. 845–862', verified: true, note: 'Directly inspected for anterior abdominal wall anatomy, risk classification, optimisation, reinforcement materials, mesh plane, anterior/posterior component separation, TAR, skin and soft-tissue reconstruction, fistula and donor-site defects.' },
     { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 62: Abdominal Wall Reconstruction', pages: 'pp. 557–565', verified: true, note: 'Directly inspected for abdominal wall anatomy and vascular supply, VHWG/Kanters classification, mesh choice and position, component separation, donor-site repair and ventral hernia management.' },
-    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Soft Tissue Reconstruction and Trunk/Abdominal Wall Defects', pages: 'pp. 134, 143', verified: true, note: 'Mapped hernia repair as an intermediate technical skill and abdominal wall defect reconstruction options, donor-site assessment, local/free flap planning and multidisciplinary management as advanced reconstructive competencies.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Soft Tissue Reconstruction and Trunk/Abdominal Wall Defects', pages: 'pp. 134, 143', verified: true, note: 'Mapped advanced knowledge of abdominal wall defect reconstruction (UEMS p. 143), with intermediate clinical competencies for imaging interpretation, donor-site assessment and local/free flap planning. Hernia repair is listed as an intermediate technical skill in the separate Skin and Soft Tissue Surgery technical-skills section, not specifically under the abdominal-wall-defect competency.' },
   ];
   abdominalWallNode.uemsCompetencies = [
     'Understand options for soft-tissue reconstruction according to defect location and analysis',
     'Understand reconstructive options for abdominal wall defects',
     'Assess potential donor sites and plan local or free flap reconstruction',
-    'Perform or manage hernia repair at intermediate technical competency',
+    'Recognise that UEMS lists hernia repair as an intermediate technical skill in the separate Skin and Soft Tissue Surgery section',
     'Formulate logical procedural plans for complex reconstructive surgery',
     'Work within a multidisciplinary team and refer to related specialists',
   ];

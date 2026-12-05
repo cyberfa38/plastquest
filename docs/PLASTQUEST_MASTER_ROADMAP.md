@@ -4654,3 +4654,5 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 
 - [x] Editorial micro-fix: changed the NF1 risk-factor card wording from "inherited syndrome" to "genetic syndrome" to avoid implying every NF1 case is inherited.
 - [ ] GitHub Actions #2728 (run id 47557919630) for this final wording-only correction is still in progress; do not mark the latest HEAD green until it completes.
+
+- **Pearls Chapter 31 source-level audit:** re-read the original Chapter 31 source pages 283–292. Added the omitted high-yield hand-mass frequency recall card (ganglion cyst first, giant cell tumour of tendon sheath second; p. 285). The 19-card Chapter 31 set remains `source-extracted`; no card is upgraded to clinically validated. The source citation is internal only and must not appear in learner-facing Flashcards UI. The learner UI now displays only the independent clinical-review status, with no book/chapter/page/edition attribution.

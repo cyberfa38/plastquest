@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, BookOpen, CheckCircle2, Layers, MousePointerClick, RotateCcw, Search, Sparkles } from 'lucide-react';
 import {
   flashcards, getFlashcardDecks, getFlashcardStats, selectFlashcardSession,
@@ -8,6 +8,7 @@ import {
 type Props = {
   progress: Record<string, FlashcardProgress>;
   onReview: (card: Flashcard, rating: FlashcardRating) => void;
+  initialCardId?: string;
 };
 
 const sessionSizes = [5, 10, 20] as const;
@@ -18,7 +19,7 @@ const ratingLabels: { value: FlashcardRating; label: string; hint: string }[] = 
   { value: 'easy', label: 'Easy', hint: 'Very easy' },
 ];
 
-export default function Flashcards({ progress, onReview }: Props) {
+export default function Flashcards({ progress, onReview, initialCardId }: Props) {
   const [session, setSession] = useState<Flashcard[]>([]);
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
@@ -47,6 +48,12 @@ export default function Flashcards({ progress, onReview }: Props) {
     setSessionReviewed(0);
     setSessionTitle(title);
   };
+
+  useEffect(() => {
+    if (!initialCardId) return;
+    const selected = flashcards.find(card => card.id === initialCardId);
+    if (selected) start([selected], `Medical Search · ${selected.topic}`);
+  }, [initialCardId]);
 
   const startDaily = () => {
     const cards = selectFlashcardSession(flashcards, progress, sessionSize, undefined, true);

@@ -119,3 +119,11 @@
 
 ## Coverage interpretation
 There is strong overlap between the book and existing Study Room topics. Apparent gaps do not automatically justify new Study Room lessons. They may be handled through cross-topic card mapping, a small clearly labelled supplementary card topic when justified, or omission when low value. Detailed fact extraction and clinical validation remain separate from this initial catalogue-level map.
+
+
+## Second curation batch — Chapter 31 Hand Tumors
+- Study Room destination: Benign and Malignant Masses of the Hand (lesson id: `hand-masses`), with selected cross-reference to the existing soft-tissue sarcoma lesson.
+- Printed pages inspected: 283–292.
+- Initial curated set: 18 original recall cards covering clinical pattern recognition, benign soft-tissue and bone lesions, selected malignant tumours, imaging and safe biopsy planning.
+- Contemporary safeguards: MRI before biopsy for suspicious deep soft-tissue masses; specialist-planned image-guided core needle biopsy is the usual diagnostic approach. Avoided copying 2016 tumour-treatment algorithms, staging figures and treatment recommendations that require separate contemporary review.
+- Status: source-extracted only. Clinical review and learner-facing visual acceptance remain pending.

@@ -3689,3 +3689,11 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review record: `docs/content-reviews/FACIAL_REANIMATION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions Build check triggered by source metadata update; final status to be appended after completion.
 - **Next existing Head & Neck topic in visible App order: Nasal trauma.**
+
+
+## 2026-12-05 — Nasal Trauma Head & Neck alias verification
+
+- Confirmed the Head & Neck topic `Nasal trauma` and Trauma & Emergency topic `Nasal and ear trauma` both render the same `nasalTraumaLesson` in `src/App.tsx`; the search index has one shared lesson entry.
+- The combined nasal/ear trauma lesson was already source-inspected and audited during Trauma & Emergency. No second lesson audit or duplicate MCQ set was created.
+- Recorded the cross-world alias/category duplication in `docs/content-reviews/NASAL_AND_EAR_TRAUMA_REVIEW.md`. No route/category change was made.
+- **Next unique Head & Neck topic in visible App order: Principles of head and neck cancer: staging and management.**

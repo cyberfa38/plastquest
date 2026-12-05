@@ -3799,7 +3799,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Confirmed direct App.tsx rendering through LessonRenderer, lessonSearchIndex entry and sourceCrosswalk topic entry.
 - Logged source nuances: moulding window, individualised otoplasty age, headband duration, established chondritis treatment, activity restrictions and unilateral/bilateral correction decisions.
 - Review record: `docs/content-reviews/PROMINENT_EAR_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
-- GitHub Actions Build check triggered by source metadata/checkpoint update; final status to be appended after completion.
+- GitHub Actions Build check #2414 completed successfully.
 - **Next existing Head & Neck topic in visible App order: Basic oral surgery.**
 
 

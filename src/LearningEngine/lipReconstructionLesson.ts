@@ -33,6 +33,8 @@ export const lipReconstructionLesson: PlasticSurgeryLesson = {
     { sourceId: 'pearls-of-wisdom-ch55-lip-flaps', title: 'Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom', chapter: 'Chapter 55: Local and Regional Flaps for Head and Neck Reconstruction — lip and vermilion flaps', pageRange: 'pp. 543–545', mappingVerified: true, contentInspected: true },
     { sourceId: 'pearls-of-wisdom-ch82-lip-reconstruction', title: 'Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom', chapter: 'Chapter 82: Lip Reconstruction', pageRange: 'pp. 785–792', mappingVerified: true, contentInspected: true },
     { sourceId: 'case-review-2014-ch6-lip', title: 'Plastic Surgery Case Review: Oral Board Study Guide (2014)', chapter: 'Chapter 6: Lip Reconstruction', pageRange: 'pp. 26–28', mappingVerified: true, contentInspected: true },
+    { sourceId: 'ebopras-case-deck-case08-lip', title: 'EBOPRAS Interactive Case Deck: Cases 7–62', chapter: 'Case 8: Lip Reconstruction — partial-thickness central upper-lip defect after Mohs surgery', mappingVerified: true, contentInspected: true },
+    { sourceId: 'ebopras-critical-errors-case08-lip', title: 'EBOPRAS Critical Errors: Cases 7–62', chapter: 'Case 08: Lip Reconstruction', pageRange: 'p. 2', mappingVerified: true, contentInspected: true },
  ],
  sections: [
  {

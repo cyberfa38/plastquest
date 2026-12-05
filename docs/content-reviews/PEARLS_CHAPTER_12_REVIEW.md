@@ -34,4 +34,4 @@
 
 ## Next step
 
-Continue sequentially with **Chapter 13 — Pain Management in Plastic Surgery** (verify printed page range and current cards before audit).
+Continue sequentially with **Chapter 13 — Injectable Fillers** (printed pp. 99–105).

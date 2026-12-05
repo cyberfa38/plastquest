@@ -4904,3 +4904,14 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - The three Chapter 5 CI failures were investigated. The flashcard build log identified an extra opening brace before the new Chapter 5 cards and a missing opening brace before the first Chapter 6 card. Both defects were repaired in the Chapter 6 flashcard commit; fresh CI verification is required before declaring the build healthy.
 - Internal review record: `docs/content-reviews/PEARLS_CHAPTER_06_REVIEW.md`.
 - **Next audit target: Chapter 7 — Otoplasty (printed p. 51).** Continue sequentially through Chapter 14 before resuming the forward queue at Chapter 15 — Body Contouring.
+
+
+## 2026-12-06 — Pearls Chapter 7: Otoplasty quality audit
+
+- Reviewed all 22 existing Chapter 7 cards against Pearls of Wisdom, 3rd ed. (2016), Chapter 7, printed pp. 51–57, Janis *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 33, pp. 415–429, and the 2023 Janis Q&A Companion, Chapter 33.
+- Refined three existing cards: neonatal ear-molding timing, selective cartilage scoring, and the Furnas suture pitfall that an anterior mastoid bite can narrow the external auditory canal.
+- Added nine cards for ear vascularity, great auricular and auriculotemporal sensory territories, childhood otoplasty timing, structured preoperative assessment, avoiding tight posterior skin excision, permanent suture extrusion, chondritis management and avoiding over-setback.
+- Documented source distinctions: Janis recommends molding within 72 hours (possible benefit to 3 weeks), whereas Pearls gives a 6–8-week window; Pearls favours selective scoring in thick cartilage while Janis discusses the growing preference for cartilage-sparing approaches; age recommendations vary and are individualised. No fixed prophylactic antibiotic regimen was added because Pearls itself describes variable practice and no Level 1 evidence.
+- Chapter 7 now contains 31 cards (22 reviewed + 9 added). Total Pearls flashcard IDs: 460; duplicate IDs: none. Existing IDs and review history preserved.
+- Internal review record: `docs/content-reviews/PEARLS_CHAPTER_07_REVIEW.md`.
+- **Next audit target: Chapter 8 — Rhinoplasty (printed p. 59).** Continue sequentially through Chapter 14 before resuming the forward production queue at Chapter 15 — Body Contouring.

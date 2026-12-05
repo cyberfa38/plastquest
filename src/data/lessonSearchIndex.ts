@@ -203,6 +203,8 @@ const pilotSearchEntries: LessonSearchEntry[] = [
   {id:'pilot:facial-soft-tissue-trauma',lessonId:'pilot:facial-soft-tissue-trauma',topic:'Facial soft-tissue trauma',world:'Trauma & Emergency',sectionTitle:'Interactive pilot lesson',kind:'interactive-pilot',text:extractPilotText(facialsofttissuetraumapilotPilotSource),tags:['facial laceration','soft tissue','facial nerve','parotid duct'],sources:['PLASTQUEST interactive pilot lesson; source mapping retained in lesson content'],reviewStatus:'source-inspected'},
   {id:'pilot:basic-oral-surgery',lessonId:'pilot:basic-oral-surgery',topic:'Basic oral surgery',world:'Head & Neck',sectionTitle:'Interactive pilot lesson',kind:'interactive-pilot',text:extractPilotText(basicoralsurgerypilotPilotSource),tags:['oral surgery','extraction','oral cavity'],sources:['PLASTQUEST interactive pilot lesson; source mapping retained in lesson content'],reviewStatus:'source-inspected'},
 ];
+export const flashcardLessonCatalog = lessons;
+
 export const lessonSearchIndex: LessonSearchEntry[] = [
   ...lessons
   .filter(lesson => lesson.sections?.length && lesson.sourceReviewStatus !== 'unmapped')

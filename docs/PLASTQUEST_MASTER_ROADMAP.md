@@ -3687,7 +3687,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Logged source nuances: motor-endplate viability range (Case Review 12–24 months versus lesson's broad three-year guide), ENoG/EMG timing, Tinel monitoring of cross-face graft growth, sural graft reversal, synkinesis surgery and advanced gracilis inset details.
 - Logged 12 section-checkpoint/final-MCQ overlap pairs. No existing checkpoint or MCQ was edited.
 - Review record: `docs/content-reviews/FACIAL_REANIMATION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
-- GitHub Actions Build check triggered by source metadata update; final status to be appended after completion.
+- GitHub Actions Build check #2364 completed successfully.
 - **Next existing Head & Neck topic in visible App order: Nasal trauma.**
 
 

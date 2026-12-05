@@ -4841,3 +4841,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Compared Pearls Chapter 13 (2016, printed p. 104–105) with Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 105, pp. 1474–1475, and its cited DeLorenzi 2017 high-dose pulsed hyaluronidase protocol.
 - Restored attribution to the 2016 text for slow/low-pressure injection, sudden pain or blanching, topical nitroglycerin, hyaluronidase for HA, and the historical one-week LMWH proposal. Added separate Janis 2022 cards for the high-dose pulsed HA protocol, adjuncts and urgent ophthalmology escalation for visual symptoms.
 - The two source eras are distinguished explicitly. Janis's 2022 recommendations are not represented as a universally current 2026 protocol; clinical application requires current local guidance. No source recommendation is removed solely because it is absent from a later text.
+
+
+## 2026-12-05 — Pearls flashcard quality audit restarted from Chapter 1
+
+- Re-established the editorial rule: source metadata is internal only. Learners see the recall question, answer and clinically useful explanation, never the book title, chapter, printed page, edition or citation.
+- Audit order follows Pearls chapter order. Chapter 1, *Strategies for Studying*, is intentionally excluded because it contains study-method advice rather than plastic-surgery knowledge. Chapter 2 is the first clinical-content chapter.
+- Re-reviewed all 24 original Chapter 2 cards. Refined historical prompts and explanations, including the Carpue operation/publication dates and the 1817 Cooper full-thickness graft milestone.
+- Added five cards for relevant source facts that were missing from the original selection: Paulus Aegineta, Vesalius/Renaissance anatomy, modern-era subdivisions, World War II's broadening of specialty scope, and the technical requirements for early microsurgery.
+- The available Janis library search did not locate a directly comparable history chapter; this pass therefore does not claim cross-source validation. The 2016 facts are retained as historical recall, not current clinical recommendations.
+- Chapter 2 now contains 29 cards. Total Pearls flashcard IDs: 430; duplicate IDs: none. Existing IDs and review history were preserved.
+- Internal review record: `docs/content-reviews/PEARLS_CHAPTER_02_REVIEW.md`.
+- **Next audit target: Chapter 3 — Periorbital Region and Blepharoplasty (printed p. 17).** Continue chapter by chapter from the beginning before resuming the forward production queue at Chapter 15.
+- Chapter 2 CI run is pending; verify build and Worker checks before marking this pass complete.

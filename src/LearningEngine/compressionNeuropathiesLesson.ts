@@ -39,7 +39,7 @@ export const compressionNeuropathiesLesson: PlasticSurgeryLesson = {
       sourceId: 'essentials-qa-2023-ch92',
       title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd edition (2023)',
       chapter: 'Chapter 92: Upper Extremity Compression Syndromes',
-      pageRange: '810–811',
+      pageRange: '805–811',
       mappingVerified: true,
       contentInspected: true
     },
@@ -573,189 +573,125 @@ export const compressionNeuropathiesLesson: PlasticSurgeryLesson = {
   knowledgeCheck: [
     {
       id: 'compression-q01', type: 'single-best-answer',
-      prompt: 'A patient has nocturnal paraesthesia in the thumb, index and middle fingers. Sensation over the thenar eminence is normal. Which site is most likely involved?',
-      options: ['Pronator teres region', 'Carpal tunnel', 'Lacertus fibrosus', 'Supracondylar process with ligament of Struthers', 'Anterior interosseous nerve'],
-      correctIndex: 1, answer: 'Carpal tunnel.',
+      prompt: 'A patient has nocturnal paraesthesia in the thumb, index and middle fingers. Sensation over the thenar eminence is normal. Which site is most likely involved?', options: ['Carpal tunnel', 'Pronator teres region', 'Lacertus fibrosus', 'Supracondylar process with ligament of Struthers', 'Anterior interosseous nerve'], correctIndex: 0, answer: 'Carpal tunnel',
       explanation: 'The palmar cutaneous branch leaves the median nerve proximal to the tunnel and supplies the thenar skin. Preserved thenar eminence sensation therefore supports compression within the carpal tunnel rather than a more proximal median lesion.',
       sourceTopic: 'carpal-tunnel-presentation', weakPointTags: ['median-nerve', 'carpal-tunnel'], difficulty: 'core', reviewStatus: 'content-inspected'
     },
     {
       id: 'compression-q02', type: 'single-best-answer',
-      prompt: 'A patient with median-distribution paraesthesia also has reduced sensation over the thenar eminence. Which diagnosis best explains this finding?',
-      options: ['Isolated carpal tunnel syndrome', 'Proximal median nerve compression in the forearm', 'Superficial radial neuropathy', 'Guyon canal syndrome', 'Posterior interosseous neuropathy'],
-      correctIndex: 1, answer: 'Proximal median nerve compression in the forearm.',
+      prompt: 'A patient with median-distribution paraesthesia also has reduced sensation over the thenar eminence. Which diagnosis best explains this finding?', options: ['Isolated carpal tunnel syndrome', 'Superficial radial neuropathy', 'Guyon canal syndrome', 'Proximal median nerve compression in the forearm', 'Posterior interosseous neuropathy'], correctIndex: 3, answer: 'Proximal median nerve compression in the forearm',
       explanation: 'The palmar cutaneous branch originates proximal to the carpal tunnel. A lesion proximal to that branch can affect thenar skin sensation, unlike an isolated lesion within the tunnel.',
       sourceTopic: 'pronator-syndrome', weakPointTags: ['median-nerve', 'localisation'], difficulty: 'core', reviewStatus: 'content-inspected'
     },
     {
       id: 'compression-q03', type: 'single-best-answer',
-      prompt: 'Which muscle weakness is most characteristic of anterior interosseous nerve syndrome?',
-      options: ['Abductor pollicis brevis', 'First dorsal interosseous', 'Flexor pollicis longus', 'Extensor digitorum communis', 'Extensor carpi ulnaris'],
-      correctIndex: 2, answer: 'Flexor pollicis longus.',
+      prompt: 'Which muscle weakness is most characteristic of anterior interosseous nerve syndrome?', options: ['Abductor pollicis brevis', 'Flexor pollicis longus', 'First dorsal interosseous', 'Extensor digitorum communis', 'Extensor carpi ulnaris'], correctIndex: 1, answer: 'Flexor pollicis longus',
       explanation: 'The anterior interosseous nerve supplies flexor pollicis longus, the index and sometimes middle-finger FDP, and pronator quadratus. The syndrome is motor only, so cutaneous sensation remains intact.',
       sourceTopic: 'ain-syndrome', weakPointTags: ['median-nerve', 'ain'], difficulty: 'core', reviewStatus: 'content-inspected'
     },
     {
       id: 'compression-q04', type: 'single-best-answer',
-      prompt: 'A patient cannot make a firm tip-to-tip OK sign because thumb IP and index DIP flexion are weak. Cutaneous sensation is normal. Which nerve is affected?',
-      options: ['Recurrent motor branch of median nerve', 'Anterior interosseous nerve', 'Superficial radial nerve', 'Ulnar deep motor branch', 'Posterior interosseous nerve'],
-      correctIndex: 1, answer: 'Anterior interosseous nerve.',
+      prompt: 'A patient cannot make a firm tip-to-tip OK sign because thumb IP and index DIP flexion are weak. Cutaneous sensation is normal. Which nerve is affected?', options: ['Recurrent motor branch of median nerve', 'Superficial radial nerve', 'Ulnar deep motor branch', 'Posterior interosseous nerve', 'Anterior interosseous nerve'], correctIndex: 4, answer: 'Anterior interosseous nerve',
       explanation: 'The anterior interosseous nerve is a motor branch of the median nerve. Weak FPL and index FDP produce a flattened or pulp-to-pulp pinch, while cutaneous sensation is preserved.',
       sourceTopic: 'ain-syndrome', weakPointTags: ['ain', 'clinical-localisation'], difficulty: 'core', reviewStatus: 'content-inspected'
     },
     {
       id: 'compression-q05', type: 'single-best-answer',
-      prompt: 'Which structure is a common site of posterior interosseous nerve compression?',
-      options: ['Ligament of Osborne', 'Pisohamate ligament', 'Arcade of Frohse', 'Transverse carpal ligament', 'Lacertus fibrosus'],
-      correctIndex: 2, answer: 'Arcade of Frohse.',
+      prompt: 'Which structure is a common site of posterior interosseous nerve compression?', options: ['Ligament of Osborne', 'Pisohamate ligament', 'Arcade of Frohse', 'Transverse carpal ligament', 'Lacertus fibrosus'], correctIndex: 2, answer: 'Arcade of Frohse',
       explanation: 'The arcade of Frohse is the proximal fibrous edge of the superficial supinator. The deep radial branch passes through this region and may be compressed there.',
       sourceTopic: 'radial-nerve-overview', weakPointTags: ['radial-nerve', 'pin'], difficulty: 'core', reviewStatus: 'content-inspected'
     },
     {
       id: 'compression-q06', type: 'single-best-answer',
-      prompt: 'A patient has aching pain over the proximal dorsolateral forearm. Resisted middle-finger extension reproduces pain, but there is no objective finger extensor palsy. Which diagnosis is most likely?',
-      options: ['Posterior interosseous nerve syndrome', 'Radial tunnel syndrome', 'Wartenberg syndrome', 'Cubital tunnel syndrome', 'Anterior interosseous nerve syndrome'],
-      correctIndex: 1, answer: 'Radial tunnel syndrome.',
+      prompt: 'A patient has aching pain over the proximal dorsolateral forearm. Resisted middle-finger extension reproduces pain, but there is no objective finger extensor palsy. Which diagnosis is most likely?', options: ['Radial tunnel syndrome', 'Posterior interosseous nerve syndrome', 'Wartenberg syndrome', 'Cubital tunnel syndrome', 'Anterior interosseous nerve syndrome'], correctIndex: 0, answer: 'Radial tunnel syndrome',
       explanation: 'Radial tunnel syndrome is primarily a pain syndrome. Pain-limited effort can appear weak, but true finger and thumb extensor palsy suggests posterior interosseous neuropathy instead.',
       sourceTopic: 'radial-tunnel', weakPointTags: ['radial-nerve', 'radial-tunnel'], difficulty: 'core', reviewStatus: 'content-inspected'
     },
     {
       id: 'compression-q07', type: 'single-best-answer',
-      prompt: 'Which finding best distinguishes posterior interosseous nerve palsy from a superficial radial sensory neuropathy?',
-      options: ['Dorsoradial hand paraesthesia', 'Preserved sensation with finger and thumb extension weakness', 'Tinel sign proximal to the radial styloid', 'Pain over the first dorsal compartment', 'Normal finger extension'],
-      correctIndex: 1, answer: 'Preserved sensation with finger and thumb extension weakness.',
+      prompt: 'Which finding best distinguishes posterior interosseous nerve palsy from a superficial radial sensory neuropathy?', options: ['Dorsoradial hand paraesthesia', 'Tinel sign proximal to the radial styloid', 'Pain over the first dorsal compartment', 'Preserved sensation with finger and thumb extension weakness', 'Normal finger extension'], correctIndex: 3, answer: 'Preserved sensation with finger and thumb extension weakness',
       explanation: 'The posterior interosseous nerve is motor and has no cutaneous sensory territory. The superficial radial branch is sensory and causes dorsoradial paraesthesia without motor weakness.',
       sourceTopic: 'pin-syndrome', weakPointTags: ['radial-nerve', 'branch-localisation'], difficulty: 'core', reviewStatus: 'content-inspected'
     },
     {
       id: 'compression-q08', type: 'single-best-answer',
-      prompt: 'A patient reports burning and numbness over the dorsoradial wrist and hand. Finger and thumb extension are normal. Tinel testing is positive just proximal to the radial styloid. Which diagnosis is most likely?',
-      options: ['Posterior interosseous nerve syndrome', 'Radial tunnel syndrome', 'Wartenberg syndrome', 'Cubital tunnel syndrome', 'Carpal tunnel syndrome'],
-      correctIndex: 2, answer: 'Wartenberg syndrome.',
+      prompt: 'A patient reports burning and numbness over the dorsoradial wrist and hand. Finger and thumb extension are normal. Tinel testing is positive just proximal to the radial styloid. Which diagnosis is most likely?', options: ['Posterior interosseous nerve syndrome', 'Wartenberg syndrome', 'Radial tunnel syndrome', 'Cubital tunnel syndrome', 'Carpal tunnel syndrome'], correctIndex: 1, answer: 'Wartenberg syndrome',
       explanation: 'Wartenberg syndrome is compression of the superficial radial sensory nerve as it emerges from beneath brachioradialis. The sensory territory is dorsoradial, and motor function remains intact.',
       sourceTopic: 'wartenberg-syndrome', weakPointTags: ['radial-nerve', 'wartenberg'], difficulty: 'core', reviewStatus: 'content-inspected'
     },
     {
       id: 'compression-q09', type: 'single-best-answer',
-      prompt: 'Which finding is most characteristic of cubital tunnel syndrome?',
-      options: ['Thenar eminence sensory loss', 'Weak small-finger DIP flexion with ulnar digit paraesthesia', 'Isolated thumb IP flexion weakness with normal sensation', 'Dorsoradial hand numbness', 'Pain over the lateral epicondyle without paraesthesia'],
-      correctIndex: 1, answer: 'Weak small-finger DIP flexion with ulnar digit paraesthesia.',
+      prompt: 'Which finding is most characteristic of cubital tunnel syndrome?', options: ['Thenar eminence sensory loss', 'Isolated thumb IP flexion weakness with normal sensation', 'Dorsoradial hand numbness', 'Pain over the lateral epicondyle without paraesthesia', 'Weak small-finger DIP flexion with ulnar digit paraesthesia'], correctIndex: 4, answer: 'Weak small-finger DIP flexion with ulnar digit paraesthesia',
       explanation: 'The ulnar nerve supplies the small-finger FDP as well as the intrinsic hand muscles. Cubital tunnel compression may cause sensory change in the small and ulnar ring fingers, intrinsic weakness and, in more advanced cases, wasting or clawing.',
       sourceTopic: 'cubital-tunnel-presentation', weakPointTags: ['ulnar-nerve', 'cubital-tunnel'], difficulty: 'core', reviewStatus: 'content-inspected'
     },
     {
       id: 'compression-q10', type: 'single-best-answer',
-      prompt: 'During cubital tunnel decompression, which sensory nerve should be protected to reduce the risk of painful medial forearm neuroma?',
-      options: ['Lateral antebrachial cutaneous nerve', 'Medial antebrachial cutaneous nerve', 'Posterior antebrachial cutaneous nerve', 'Superficial radial nerve', 'Palmar cutaneous branch of the median nerve'],
-      correctIndex: 1, answer: 'Medial antebrachial cutaneous nerve.',
+      prompt: 'During cubital tunnel decompression, which sensory nerve should be protected to reduce the risk of painful medial forearm neuroma?', options: ['Lateral antebrachial cutaneous nerve', 'Posterior antebrachial cutaneous nerve', 'Medial antebrachial cutaneous nerve', 'Superficial radial nerve', 'Palmar cutaneous branch of the median nerve'], correctIndex: 2, answer: 'Medial antebrachial cutaneous nerve',
       explanation: 'The medial antebrachial cutaneous nerve and its branches cross the medial elbow operative field. Injury can cause painful neuroma and persistent medial forearm dysaesthesia.',
       sourceTopic: 'cubital-tunnel-surgery', weakPointTags: ['ulnar-nerve', 'cubital-surgery'], difficulty: 'advanced', reviewStatus: 'content-inspected'
     },
     {
       id: 'compression-q11', type: 'single-best-answer',
-      prompt: 'Which option is usually reserved for selected recurrent cubital tunnel cases rather than routine primary decompression?',
-      options: ['Night-time activity modification', 'Simple in-situ decompression', 'Anterior submuscular transposition', 'Soft elbow pad', 'Avoidance of sustained elbow flexion'],
-      correctIndex: 2, answer: 'Anterior submuscular transposition.',
+      prompt: 'Which option is usually reserved for selected recurrent cubital tunnel cases rather than routine primary decompression?', options: ['Anterior submuscular transposition', 'Night-time activity modification', 'Simple in-situ decompression', 'Soft elbow pad', 'Avoidance of sustained elbow flexion'], correctIndex: 0, answer: 'Anterior submuscular transposition',
       explanation: 'Simple in-situ decompression is commonly used for primary cases. Submuscular transposition is a more extensive operation and is often reserved for selected recurrent or complex cases after reassessing the cause of persistent compression.',
       sourceTopic: 'cubital-tunnel-surgery', weakPointTags: ['ulnar-nerve', 'cubital-treatment'], difficulty: 'advanced', reviewStatus: 'content-inspected'
     },
     {
       id: 'compression-q12', type: 'single-best-answer',
-      prompt: 'Which group lists the five potential cubital tunnel compression sites?',
-      options: [
-        'Arcade of Frohse, leash of Henry, ECRB edge, radiocapitellar fascia and supinator',
-        'Medial intermuscular septum, arcade of Struthers, Osborne ligament, proximal FCU fascia and fascial bands within the FCU tunnel',
-        'Lacertus fibrosus, pronator teres, FDS arch, transverse carpal ligament and Guyon canal',
-        'Pisohamate ligament, hook of hamate, ulnar artery, hypothenar fascia and palmar carpal ligament',
-        'Biceps aponeurosis, brachialis, supinator, extensor retinaculum and radial styloid'
-      ],
-      correctIndex: 1, answer: 'Medial intermuscular septum, arcade of Struthers, Osborne ligament, proximal FCU fascia and fascial bands within the FCU tunnel.',
+      prompt: 'Which group lists the five potential cubital tunnel compression sites?', options: ['Arcade of Frohse, leash of Henry, ECRB edge, radiocapitellar fascia and supinator', 'Lacertus fibrosus, pronator teres, FDS arch, transverse carpal ligament and Guyon canal', 'Pisohamate ligament, hook of hamate, ulnar artery, hypothenar fascia and palmar carpal ligament', 'Medial intermuscular septum, arcade of Struthers, Osborne ligament, proximal FCU fascia and fascial bands within the FCU tunnel', 'Biceps aponeurosis, brachialis, supinator, extensor retinaculum and radial styloid'], correctIndex: 3, answer: 'Medial intermuscular septum, arcade of Struthers, Osborne ligament, proximal FCU fascia and fascial bands within the FCU tunnel',
       explanation: 'The ulnar nerve can be compressed at several points along the medial elbow and proximal forearm. Decompression must address the actual constricting sites while protecting the medial antebrachial cutaneous nerve and avoiding new tension or kinking.',
       sourceTopic: 'cubital-tunnel-surgery', weakPointTags: ['ulnar-nerve', 'cubital-anatomy'], difficulty: 'advanced', reviewStatus: 'content-inspected'
     },
     {
       id: 'compression-q13', type: 'single-best-answer',
-      prompt: 'A patient has isolated weakness of the ulnar intrinsic muscles but normal sensation over the dorsoulnar hand. Which site best explains this pattern?',
-      options: ['Cubital tunnel', 'Guyon canal Zone II', 'Guyon canal Zone III', 'Proximal ulnar nerve above the dorsal cutaneous branch', 'Lower trunk brachial plexopathy'],
-      correctIndex: 1, answer: 'Guyon canal Zone II.',
+      prompt: 'A patient has isolated weakness of the ulnar intrinsic muscles but normal sensation over the dorsoulnar hand. Which site best explains this pattern?', options: ['Cubital tunnel', 'Guyon canal Zone II', 'Guyon canal Zone III', 'Proximal ulnar nerve above the dorsal cutaneous branch', 'Lower trunk brachial plexopathy'], correctIndex: 1, answer: 'Guyon canal Zone II',
       explanation: 'Zone II affects the deep motor branch after the ulnar nerve divides. The dorsal cutaneous branch leaves proximal to Guyon canal, so dorsal ulnar hand sensation remains intact.',
       sourceTopic: 'guyon-canal', weakPointTags: ['ulnar-nerve', 'guyon-zones'], difficulty: 'core', reviewStatus: 'content-inspected'
     },
     {
       id: 'compression-q14', type: 'single-best-answer',
-      prompt: 'Which Guyon canal zone produces a mixed motor and sensory deficit?',
-      options: ['Zone I', 'Zone II', 'Zone III', 'The cubital tunnel', 'The distal FCU tunnel'],
-      correctIndex: 0, answer: 'Zone I.',
+      prompt: 'Which Guyon canal zone produces a mixed motor and sensory deficit?', options: ['Zone II', 'Zone III', 'The cubital tunnel', 'The distal FCU tunnel', 'Zone I'], correctIndex: 4, answer: 'Zone I',
       explanation: 'Zone I is proximal to the bifurcation of the ulnar nerve and therefore affects both the deep motor and superficial sensory pathways.',
       sourceTopic: 'guyon-canal', weakPointTags: ['ulnar-nerve', 'guyon-zones'], difficulty: 'core', reviewStatus: 'content-inspected'
     },
     {
       id: 'compression-q15', type: 'single-best-answer',
-      prompt: 'Which Guyon canal zone produces an isolated superficial sensory deficit?',
-      options: ['Zone I', 'Zone II', 'Zone III', 'The cubital tunnel', 'The arcade of Struthers'],
-      correctIndex: 2, answer: 'Zone III.',
+      prompt: 'Which Guyon canal zone produces an isolated superficial sensory deficit?', options: ['Zone I', 'Zone II', 'Zone III', 'The cubital tunnel', 'The arcade of Struthers'], correctIndex: 2, answer: 'Zone III',
       explanation: 'Zone III surrounds the superficial sensory branch after the ulnar nerve divides. It causes sensory symptoms without deep motor branch weakness.',
       sourceTopic: 'guyon-canal', weakPointTags: ['ulnar-nerve', 'guyon-zones'], difficulty: 'core', reviewStatus: 'content-inspected'
     },
     {
       id: 'compression-q16', type: 'single-best-answer',
-      prompt: 'A patient with suspected Guyon canal compression has a palpable ulnar-sided wrist mass. Which investigation best characterises a possible ganglion or vascular lesion?',
-      options: ['Chest radiograph', 'Ultrasound with Doppler', 'CT of the cervical spine', 'Bone scan of the hand', 'Routine wrist stress radiographs only'],
-      correctIndex: 1, answer: 'Ultrasound with Doppler.',
+      prompt: 'A patient with suspected Guyon canal compression has a palpable ulnar-sided wrist mass. Which investigation best characterises a possible ganglion or vascular lesion?', options: ['Ultrasound with Doppler', 'Chest radiograph', 'CT of the cervical spine', 'Bone scan of the hand', 'Routine wrist stress radiographs only'], correctIndex: 0, answer: 'Ultrasound with Doppler',
       explanation: 'Ultrasound can identify a ganglion and Doppler can assess vascular flow when an ulnar artery aneurysm or thrombosis is suspected. MRI may be added when a deeper soft-tissue mass needs definition.',
       sourceTopic: 'guyon-canal-investigations', weakPointTags: ['ulnar-nerve', 'guyon-investigations'], difficulty: 'core', reviewStatus: 'content-inspected'
     },
     {
       id: 'compression-q17', type: 'single-best-answer',
-      prompt: 'Which statement about radial tunnel syndrome is most accurate?',
-      options: [
-        'It causes a fixed sensory loss in the dorsal first web space',
-        'It usually produces objective finger extensor paralysis',
-        'Electrodiagnostic studies are often normal and the dominant symptom is proximal forearm pain',
-        'It is compression of the superficial radial sensory nerve at the radial styloid',
-        'It is another name for carpal tunnel syndrome'
-      ],
-      correctIndex: 2, answer: 'Electrodiagnostic studies are often normal and the dominant symptom is proximal forearm pain.',
+      prompt: 'Which statement about radial tunnel syndrome is most accurate?', options: ['It causes a fixed sensory loss in the dorsal first web space', 'It usually produces objective finger extensor paralysis', 'It is compression of the superficial radial sensory nerve at the radial styloid', 'Electrodiagnostic studies are often normal and the dominant symptom is proximal forearm pain', 'It is another name for carpal tunnel syndrome'], correctIndex: 3, answer: 'Electrodiagnostic studies are often normal and the dominant symptom is proximal forearm pain',
       explanation: 'Radial tunnel syndrome is mainly a pain syndrome and may have normal electrodiagnostic testing. True extensor weakness suggests posterior interosseous nerve palsy rather than isolated radial tunnel pain.',
       sourceTopic: 'radial-tunnel', weakPointTags: ['radial-nerve', 'radial-tunnel'], difficulty: 'advanced', reviewStatus: 'content-inspected'
     },
     {
       id: 'compression-q18', type: 'single-best-answer',
-      prompt: 'Which statement correctly distinguishes Wartenberg syndrome from Wartenberg sign?',
-      options: [
-        'Both are caused by superficial radial nerve compression',
-        'Wartenberg syndrome is sensory superficial radial neuropathy; Wartenberg sign is little-finger abduction caused by ulnar intrinsic weakness',
-        'Wartenberg syndrome is PIN palsy; Wartenberg sign is radial tunnel pain',
-        'Wartenberg syndrome is ulnar neuropathy at Guyon canal; Wartenberg sign is carpal tunnel syndrome',
-        'Both are signs of median nerve compression'
-      ],
-      correctIndex: 1, answer: 'Wartenberg syndrome is sensory superficial radial neuropathy; Wartenberg sign is little-finger abduction caused by ulnar intrinsic weakness.',
+      prompt: 'Which statement correctly distinguishes Wartenberg syndrome from Wartenberg sign?', options: ['Both are caused by superficial radial nerve compression', 'Wartenberg syndrome is sensory superficial radial neuropathy; Wartenberg sign is little-finger abduction caused by ulnar intrinsic weakness', 'Wartenberg syndrome is PIN palsy; Wartenberg sign is radial tunnel pain', 'Wartenberg syndrome is ulnar neuropathy at Guyon canal; Wartenberg sign is carpal tunnel syndrome', 'Both are signs of median nerve compression'], correctIndex: 1, answer: 'Wartenberg syndrome is sensory superficial radial neuropathy; Wartenberg sign is little-finger abduction caused by ulnar intrinsic weakness',
       explanation: 'The two eponyms describe different findings. Wartenberg syndrome affects the superficial radial sensory branch. Wartenberg sign is an ulnar motor finding due to intrinsic muscle weakness.',
       sourceTopic: 'differential-diagnosis', weakPointTags: ['radial-nerve', 'ulnar-nerve', 'eponyms'], difficulty: 'core', reviewStatus: 'content-inspected'
     },
     {
       id: 'compression-q19', type: 'single-best-answer',
-      prompt: 'A patient develops rapidly increasing median-distribution pain and sensory loss after a displaced distal radius fracture. What is the most appropriate response?',
-      options: [
-        'Observe for six weeks before reassessment',
-        'Arrange urgent assessment for acute carpal tunnel syndrome and prompt decompression when confirmed',
-        'Treat only with a night wrist splint',
-        'Perform isolated pronator teres release',
-        'Start hand strengthening exercises immediately'
-      ],
-      correctIndex: 1, answer: 'Arrange urgent assessment for acute carpal tunnel syndrome and prompt decompression when confirmed.',
+      prompt: 'A patient develops rapidly increasing median-distribution pain and sensory loss after a displaced distal radius fracture. What is the most appropriate response?', options: ['Observe for six weeks before reassessment', 'Treat only with a night wrist splint', 'Perform isolated pronator teres release', 'Start hand strengthening exercises immediately', 'Arrange urgent assessment for acute carpal tunnel syndrome and prompt decompression when confirmed'], correctIndex: 4, answer: 'Arrange urgent assessment for acute carpal tunnel syndrome and prompt decompression when confirmed',
       explanation: 'Acute carpal tunnel syndrome after wrist trauma is a limb-threatening compressive neuropathy for median nerve function. Progressive severe pain and sensory loss require urgent recognition and timely release rather than routine outpatient observation.',
       sourceTopic: 'carpal-tunnel-release', weakPointTags: ['median-nerve', 'acute-cts', 'trauma'], difficulty: 'advanced', reviewStatus: 'content-inspected'
     },
     {
       id: 'compression-q20', type: 'single-best-answer',
-      prompt: 'A patient reports little-finger and ulnar ring-finger paraesthesia, medial elbow discomfort and weakness of the hand intrinsics. Sensation over the dorsal ulnar hand is also reduced. Which site is most likely?',
-      options: ['Guyon canal Zone II', 'Guyon canal Zone III', 'Cubital tunnel', 'Carpal tunnel', 'Superficial radial nerve'],
-      correctIndex: 2, answer: 'Cubital tunnel.',
+      prompt: 'A patient reports little-finger and ulnar ring-finger paraesthesia, medial elbow discomfort and weakness of the hand intrinsics. Sensation over the dorsal ulnar hand is also reduced. Which site is most likely?', options: ['Guyon canal Zone II', 'Guyon canal Zone III', 'Cubital tunnel', 'Carpal tunnel', 'Superficial radial nerve'], correctIndex: 2, answer: 'Cubital tunnel',
       explanation: 'Cubital tunnel compression is proximal to the dorsal cutaneous branch of the ulnar nerve and can therefore affect dorsal ulnar hand sensation as well as the ulnar digits and intrinsic motor function. Guyon canal lesions usually spare the dorsal ulnar hand.',
       sourceTopic: 'cubital-tunnel-presentation', weakPointTags: ['ulnar-nerve', 'localisation'], difficulty: 'core', reviewStatus: 'content-inspected'
     }
   ],
-  version: '1.0.0',
-  lastReviewed: '2026-12-03'
+  version: '1.0.1',
+  lastReviewed: '2026-12-05'
 };

@@ -3459,3 +3459,11 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Recorded source nuance: Q&A Companion uses potentially misleading “internal auditory canal” wording for a first-pouch derivative; the lesson's middle-ear cavity / auditory tube description is preferable. Also noted that arches IV and VI are grouped in one table row, a simplification that may need advanced-detail expansion if approved.
 - No existing clinical teaching text or final MCQ was rewritten. Specialist clinical validation remains pending. See `docs/content-reviews/HEAD_AND_NECK_EMBRYOLOGY_REVIEW.md`.
 - Future retrospective checkpoint-coverage sweep for previously audited topics is required after the sequential topic audits and before Global Study Room UI audit.
+
+
+## 2026-12-05 — Head and Neck Embryology audit: fifth-source cross-check
+
+- Added the directly relevant Pearls of Wisdom, 3rd ed., Chapter 49, pp.475–481, to the lesson's internal source metadata and source review record.
+- Logged source-convention/depth differences without changing teaching text: five versus six conventional arches; the separate CN X branches and derivative details for arches IV and VI; the transient arch-II contribution to posterior tongue development; and variation in auricular hillock naming.
+- Confirmed direct UEMS competency references on printed pages 60 and 73. Existing page 96 mapping remains unverified in this pass.
+- The five-source review is now complete for the relevant available sources: Essentials, Q&A Companion, Pearls of Wisdom, UEMS 2024 and the 2014 Oral Board Study Guide (no relevant embryology passage found).

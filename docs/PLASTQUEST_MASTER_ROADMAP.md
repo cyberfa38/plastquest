@@ -4527,3 +4527,11 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Fixed the missing comma separators in Facial Soft-tissue Trauma checkpoint insertion; current correction is in `90ab16d8e6c3f28c6203883eaa3baa7948bf7db9`.
 - [ ] Verify GitHub Actions #2648 for the current combined checkpoint corrections (Hand Soft-tissue Coverage, Facial Soft-tissue Trauma, Nasal and Ear Trauma, Eyelid and Ocular Emergencies).
 - [ ] Continue the audit across the remaining standard lessons, including final Knowledge Check integrity and learner-facing source-narration wording.
+
+
+## 2026-12-05 — Global lesson checkpoint audit, batch 4
+- [x] Lower-limb reconstruction and foot-ulcer structure passed: Foot Ulcers (23/23 section checkpoints, 20 final questions) and Lower Extremity Reconstruction (20/20, 20).
+- [x] Found six Trauma & Emergency lessons with no independent section checkpoints despite having final Knowledge Check banks: Soft-tissue Trauma (9 sections), Open Fractures and Orthoplastic Care (10), Vascular Injury (10), Mangled Extremity and Salvage Decisions (10), Initial Assessment and Resuscitation (10), and Crush/Degloving (9).
+- [x] Added **58 clinically focused section checkpoints** across those six lessons; preserved all existing final Knowledge Check banks unchanged.
+- [ ] Verify the latest lesson changes with GitHub Actions, `npm run build` and `npm run worker:check`.
+- [ ] Continue the remaining lesson inventory; the current structural audit has identified gaps in more than one section of the Study Room, so do not mark global checkpoint coverage complete until all 115 lesson modules and relevant pilot/scaffold experiences have been reconciled.

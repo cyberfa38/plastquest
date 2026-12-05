@@ -45,7 +45,9 @@ export const openFracturesOrthoplasticCareLesson: PlasticSurgeryLesson = {
         'Involve senior orthopaedic and plastic surgical teams early; add vascular, microbiology and other teams when indicated.',
         'Plan bone stability, debridement and soft-tissue coverage as one coordinated pathway.'
       ]
-    },
+    ,
+ checkpoint: { question: "A patient has an open tibial fracture with major soft-tissue loss. What are the immediate priorities before reconstruction?", expectedAnswer: "ATLS resuscitation, control of haemorrhage and threats to life, limb perfusion assessment, antibiotics and coordinated orthoplastic planning.", explanation: "The wound may underestimate the injury; assess bone, muscle, skin, vessels, nerves and joints together." },
+ },
     {
       id: 'ofoc-classification',
       title: '2. Classification and injury assessment',
@@ -67,7 +69,9 @@ export const openFracturesOrthoplasticCareLesson: PlasticSurgeryLesson = {
         'The classification may change after formal operative assessment.',
         'Byrd classification is another system that emphasises injury energy and soft-tissue damage; it should not replace the Gustilo-Anderson description when that is required.'
       ]
-    },
+    ,
+ checkpoint: { question: "When should the definitive Gustilo-Anderson grade of an open fracture be assigned?", expectedAnswer: "After adequate operative assessment and debridement, when the full extent of soft-tissue injury and contamination is known.", explanation: "The initial grade is provisional because the wound appearance may underestimate tissue damage." },
+ },
     {
       id: 'ofoc-initial',
       title: '3. Initial management, antibiotics and investigations',
@@ -81,7 +85,9 @@ export const openFracturesOrthoplasticCareLesson: PlasticSurgeryLesson = {
         'Obtain radiographs that include the injured bone and adjacent joints; assess for foreign bodies and bone loss.',
         'Plan appropriate pre-operative investigations and optimise the patient without delaying limb-saving treatment.'
       ]
-    },
+    ,
+ checkpoint: { question: "What must be documented in the initial limb assessment of an open fracture?", expectedAnswer: "Pulses, Doppler signals when needed, capillary refill, temperature, colour, motor and sensory function, wound and contamination, with repeat documentation after realignment or splinting.", explanation: "Photograph according to local policy, apply a sterile dressing and avoid repeated probing or exposure." },
+ },
     {
       id: 'ofoc-mdt',
       title: '4. Orthoplastic planning and operative priorities',
@@ -95,7 +101,9 @@ export const openFracturesOrthoplasticCareLesson: PlasticSurgeryLesson = {
         'Perform fasciotomy when clinically indicated; an open fracture wound does not reliably decompress all compartments.',
         'Consider transfer to a specialist centre if the required orthoplastic, vascular or microsurgical resources are unavailable.'
       ]
-    },
+    ,
+ checkpoint: { question: "Which teams should plan the sequence of treatment for a severe open fracture?", expectedAnswer: "Orthopaedic trauma and plastic surgery teams, with vascular surgery and other specialists as required by the injury.", explanation: "Debridement, fixation, vascular repair, fasciotomy and coverage should be coordinated as one pathway." },
+ },
     {
       id: 'ofoc-debridement',
       title: '5. Operative debridement and tissue preservation',
@@ -110,7 +118,9 @@ export const openFracturesOrthoplasticCareLesson: PlasticSurgeryLesson = {
         'Plan repeat debridement when tissue viability is evolving or the wound remains contaminated.',
         'Definitive flap coverage should not be placed over inadequately debrided tissue.'
       ]
-    },
+    ,
+ checkpoint: { question: "What is the goal of operative debridement in an open fracture?", expectedAnswer: "Expose the full zone of injury and remove foreign material and clearly nonviable tissue while preserving viable skin, muscle, tendon, nerve, vessels and bone.", explanation: "Assess muscle using colour, consistency, contractility and bleeding together; avoid indiscriminate removal of attached viable bone." },
+ },
     {
       id: 'ofoc-fixation',
       title: '6. Fracture stabilisation and temporary wound management',
@@ -126,7 +136,9 @@ export const openFracturesOrthoplasticCareLesson: PlasticSurgeryLesson = {
           ['Antibiotic bead pouch', 'Selected temporary local management adjunct', 'Use as part of a planned multidisciplinary pathway, not as a substitute for systemic care']
         ]
       }
-    },
+    ,
+ checkpoint: { question: "When is temporary external fixation useful in an open fracture?", expectedAnswer: "When the patient is unstable, contamination is severe, serial debridement is needed or definitive fixation cannot safely be completed at the first operation.", explanation: "Stabilisation maintains length and alignment and creates a platform for soft-tissue reconstruction." },
+ },
     {
       id: 'ofoc-coverage',
       title: '7. Soft-tissue coverage and flap selection',
@@ -141,7 +153,9 @@ export const openFracturesOrthoplasticCareLesson: PlasticSurgeryLesson = {
         'Select local versus free flap based on available tissue, perforators, recipient vessels, defect requirements and donor-site cost.',
         'Coordinate flap design with fixation, incisions and future bone reconstruction.'
       ]
-    },
+    ,
+ checkpoint: { question: "Why is a skin graft insufficient for exposed bare cortical bone or tendon without paratenon?", expectedAnswer: "A graft requires a vascularised wound bed; bare cortical bone, tendon without paratenon, major vessels and hardware need an appropriate vascularised layer or flap.", explanation: "Choose coverage according to the structures exposed, dead space and functional requirements." },
+ },
     {
       id: 'ofoc-timing',
       title: '8. Timing: early coverage and the fix-and-flap principle',
@@ -155,7 +169,9 @@ export const openFracturesOrthoplasticCareLesson: PlasticSurgeryLesson = {
         'Do not delay urgent vascular restoration or debridement for scheduling convenience.',
         'Patient physiology, contamination, tissue viability, bone loss and team capability determine the safe sequence.'
       ]
-    },
+    ,
+ checkpoint: { question: "What is the principle of early orthoplastic coverage after an open fracture?", expectedAnswer: "Achieve definitive vascularised coverage as early as safely possible after adequate debridement, stabilisation and resuscitation, often as a coordinated fix-and-flap procedure.", explanation: "Do not delay coverage unnecessarily, but do not cover uncontrolled infection or devitalised tissue." },
+ },
     {
       id: 'ofoc-complications',
       title: '9. Complications, rehabilitation and long-term outcomes',
@@ -168,7 +184,9 @@ export const openFracturesOrthoplasticCareLesson: PlasticSurgeryLesson = {
         'Coordinate weight-bearing and rehabilitation with fracture stability and reconstruction.',
         'Discuss the likely need for staged procedures and long-term functional rehabilitation.'
       ]
-    },
+    ,
+ checkpoint: { question: "A patient with an open tibial fracture develops persistent drainage and delayed union. Which complications should you investigate?", expectedAnswer: "Deep infection or osteomyelitis, nonunion, malunion, flap or wound breakdown, hardware problems and associated neurovascular dysfunction.", explanation: "Prevention relies on antibiotics, debridement, stable fixation, durable coverage and coordinated follow-up." },
+ },
     {
       id: 'ofoc-board',
       title: '10. Presenting an orthoplastic plan to the examiner',
@@ -182,7 +200,9 @@ export const openFracturesOrthoplasticCareLesson: PlasticSurgeryLesson = {
         'Avoid quoting one historical timing or antibiotic regimen as universal.',
         'State your coverage option and the anatomical reason for choosing it.'
       ]
-    }
+    ,
+ checkpoint: { question: "How should you structure an oral-board answer for a severe open fracture?", expectedAnswer: "Start with ATLS, describe the limb and neurovascular status, give antibiotics and tetanus prophylaxis, state provisional classification, plan debridement and fixation, coordinate coverage and finish with complications and rehabilitation.", explanation: "A clear sequence demonstrates safe prioritisation and orthoplastic decision-making." },
+ }
   ],
   knowledgeCheck: [
     {

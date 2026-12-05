@@ -4113,3 +4113,18 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Source-inspected/source-mapped; independent specialist clinical validation remains pending. Final visual UI inspection remains with project owner.
 - GitHub Actions verification pending.
 - **Next Study Room topic in App order: Lower Extremity Reconstruction.**
+
+
+## 2026-12-05 — Lower Extremity Reconstruction audit
+
+- Verified App order: Pressure Sores → Lower Extremity Reconstruction → Foot Ulcers. Direct lesson import and Study Room route confirmed.
+- Audited Janis Essentials Chapter 67 (pp. 902–921), Q&A Companion Chapter 67 (pp. 591–601), and UEMS 2024 Lower Limb (pp. 110–117).
+- Corrected source mapping and expanded clinical detail for orthoplastic sequence, early antibiotic prophylaxis, first-week coverage target/48-hour fix-and-flap nuance, and NPWT as a temporary bridge only.
+- Rechecked Gustilo-Anderson and Byrd classification, tibial blood supply, compartment syndrome (including delta pressure ≤30 mmHg and four-compartment fasciotomy), and saphenous sensory exception.
+- Improved flap guidance: medial gastrocnemius/medial sural pedicle, proximally based soleus and its reach, bipedicled tibialis anterior, reverse sural flap for selected distal defects, free flap indications, recipient-vessel planning and muscle versus fasciocutaneous flap nuance.
+- Added chronic ulcer evaluation, 10-g monofilament, vascular/venous distinctions, osteomyelitis microbiology/debridement/dead-space coverage, limb salvage/amputation nuance and urgent flap monitoring.
+- Confirmed 20 teaching sections, 20 independent Reveal Answer checkpoints and 20 final MCQs; five options each; answer positions A–E four each; zero invalid keys, duplicate prompts or exact checkpoint/MCQ overlap.
+- Lesson v1.0.1. Review report: `docs/content-reviews/LOWER_EXTREMITY_RECONSTRUCTION_REVIEW.md`.
+- Source-inspected/source-mapped; independent specialist clinical validation remains pending. Final visual UI inspection remains with project owner.
+- GitHub Actions verification pending.
+- **Next Study Room topic in App order: Foot Ulcers.**

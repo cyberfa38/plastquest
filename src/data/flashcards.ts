@@ -19,7 +19,7 @@ export type Flashcard = {
   sectionTitle: string;
   question: string;
   answer: string;
-  explanation: string;
+  explanation?: string;
   tags: string[];
   sourceReviewStatus: string;
   sourceTitle?: string;

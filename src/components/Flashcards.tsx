@@ -93,7 +93,7 @@ export default function Flashcards({ progress, onReview }: Props) {
         <div className="flashcard-kicker">{revealed ? 'ANSWER' : 'QUESTION'} · CARD {index + 1}</div>
         <h2>{revealed ? card.answer : card.question}</h2>
         {revealed && card.explanation && <div className="flashcard-explanation"><b>Why it matters</b><p>{card.explanation}</p></div>}
-        {card.sourceTitle && <div className="flashcard-source">Source: {card.sourceTitle} · Ch. {card.sourceChapter} · p. {card.sourcePages} · {card.sourceEdition} · {card.sourceReviewStatus === 'clinically-validated' ? 'Clinical review complete' : 'Clinical validation pending'}</div>}
+        <div className="flashcard-review-status">{card.sourceReviewStatus === 'clinically-validated' ? 'Clinical review complete' : 'Clinical validation pending'}</div>
         {!revealed
           ? <button className="flash-reveal" onClick={() => setRevealed(true)}>Reveal answer</button>
           : <div className="flash-rating-label">How well did you remember?</div>}
@@ -124,7 +124,7 @@ export default function Flashcards({ progress, onReview }: Props) {
     <section className="curriculum-intro">
       <div className="eyebrow"><Layers size={14}/> ACTIVE RECALL ENGINE</div>
       <h1>Flashcards</h1>
-      <p>Short, high-yield recall sessions built from curated Pearls of Wisdom facts. Each card shows its source and clinical review status.</p>
+      <p>Short, high-yield recall sessions built around focused, clinically relevant facts.</p>
     </section>
     <section className="flash-stats">
       <div><b>{stats.due}</b><small>Due today</small></div>

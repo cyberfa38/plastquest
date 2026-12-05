@@ -1,0 +1,158 @@
+import { useMemo, useState } from 'react';
+import { ArrowLeft, BookOpen, CheckCircle2, Clock3, Layers, RotateCcw, Search, Sparkles } from 'lucide-react';
+import {
+  flashcards, getFlashcardDecks, getFlashcardStats, selectFlashcardSession,
+  type Flashcard, type FlashcardProgress, type FlashcardRating,
+} from '../data/flashcards';
+
+type Props = {
+  progress: Record<string, FlashcardProgress>;
+  onReview: (card: Flashcard, rating: FlashcardRating) => void;
+};
+
+const sessionSizes = [5, 10, 20] as const;
+const ratingLabels: { value: FlashcardRating; label: string; hint: string }[] = [
+  { value: 'again', label: 'Again', hint: 'I forgot' },
+  { value: 'hard', label: 'Hard', hint: 'Difficult' },
+  { value: 'good', label: 'Good', hint: 'I remembered' },
+  { value: 'easy', label: 'Easy', hint: 'Very easy' },
+];
+
+export default function Flashcards({ progress, onReview }: Props) {
+  const [session, setSession] = useState<Flashcard[]>([]);
+  const [index, setIndex] = useState(0);
+  const [revealed, setRevealed] = useState(false);
+  const [completed, setCompleted] = useState(false);
+  const [sessionReviewed, setSessionReviewed] = useState(0);
+  const [sessionSize, setSessionSize] = useState<number>(10);
+  const [sessionTitle, setSessionTitle] = useState('Daily Review');
+  const [search, setSearch] = useState('');
+  const [activeWorld, setActiveWorld] = useState<string | null>(null);
+
+  const stats = useMemo(() => getFlashcardStats(flashcards, progress), [progress]);
+  const decks = useMemo(() => getFlashcardDecks(flashcards), []);
+  const visibleDecks = decks
+    .filter(deck => !activeWorld || deck.world === activeWorld)
+    .map(deck => ({
+      ...deck,
+      topics: deck.topics.filter(topic => topic.topic.toLowerCase().includes(search.toLowerCase())),
+    }))
+    .filter(deck => deck.topics.length > 0);
+
+  const start = (cards: Flashcard[], title: string) => {
+    setSession(cards);
+    setIndex(0);
+    setRevealed(false);
+    setCompleted(cards.length === 0);
+    setSessionReviewed(0);
+    setSessionTitle(title);
+  };
+
+  const startDaily = () => {
+    const cards = selectFlashcardSession(flashcards, progress, sessionSize, undefined, true);
+    start(cards, 'Daily Review');
+  };
+
+  const startNew = () => {
+    const cards = flashcards.filter(card => !progress[card.id]).slice(0, sessionSize);
+    start(cards, 'New Cards');
+  };
+
+  const startTopic = (topic: string) => {
+    const cards = selectFlashcardSession(flashcards, progress, sessionSize, topic, false);
+    start(cards, topic);
+  };
+
+  const rate = (rating: FlashcardRating) => {
+    const card = session[index];
+    if (!card) return;
+    onReview(card, rating);
+    setSessionReviewed(value => value + 1);
+    setRevealed(false);
+    if (index + 1 >= session.length) setCompleted(true);
+    else setIndex(value => value + 1);
+  };
+
+  const leaveSession = () => {
+    setSession([]);
+    setCompleted(false);
+    setRevealed(false);
+    setIndex(0);
+  };
+
+  if (session.length > 0 && !completed) {
+    const card = session[index];
+    return <div className="page flashcards-page">
+      <button className="back-link" onClick={leaveSession}><ArrowLeft size={15}/> Exit session</button>
+      <section className="flash-session-head">
+        <div><div className="eyebrow"><Layers size={13}/> {sessionTitle.toUpperCase()}</div><h1>Quick recall</h1><p>{card.topic} · {card.sectionTitle}</p></div>
+        <div className="flash-session-count">{index + 1}<small> / {session.length}</small></div>
+      </section>
+      <div className="flash-progress"><span style={{ width: ((index + 1) / session.length * 100) + '%' }}/></div>
+      <section className="flashcard">
+        <div className="flashcard-kicker">{revealed ? 'ANSWER' : 'QUESTION'} · CARD {index + 1}</div>
+        <h2>{revealed ? card.answer : card.question}</h2>
+        {revealed && card.explanation && <div className="flashcard-explanation"><b>Why it matters</b><p>{card.explanation}</p></div>}
+        {!revealed
+          ? <button className="flash-reveal" onClick={() => setRevealed(true)}>Reveal answer</button>
+          : <div className="flash-rating-label">How well did you remember?</div>}
+      </section>
+      {revealed && <div className="flash-ratings">{ratingLabels.map(item =>
+        <button key={item.value} className={'flash-rating flash-rating-' + item.value} onClick={() => rate(item.value)}>
+          <b>{item.label}</b><small>{item.hint}</small>
+        </button>
+      )}</div>}
+      <div className="flash-session-foot"><span>{session.length - index - 1} cards after this</span><span>Reviewed {sessionReviewed} in this session</span></div>
+    </div>;
+  }
+
+  if (completed && session.length > 0) {
+    return <div className="page flashcards-page">
+      <section className="flash-complete">
+        <div className="flash-complete-icon"><CheckCircle2 size={30}/></div>
+        <div className="eyebrow">SESSION COMPLETE</div>
+        <h1>Nice work.</h1>
+        <p>You reviewed {sessionReviewed} {sessionReviewed === 1 ? 'card' : 'cards'} in {sessionTitle}.</p>
+        <div className="flash-complete-stats"><div><b>{sessionReviewed}</b><small>Reviewed</small></div><div><b>{stats.due}</b><small>Due now</small></div><div><b>{stats.mastered}</b><small>Mastered</small></div></div>
+        <button className="complete-topic" onClick={leaveSession}>Back to Flashcards</button>
+      </section>
+    </div>;
+  }
+
+  return <div className="page flashcards-page">
+    <section className="curriculum-intro">
+      <div className="eyebrow"><Layers size={14}/> ACTIVE RECALL ENGINE</div>
+      <h1>Flashcards</h1>
+      <p>Short, focused recall sessions built from reviewed Study Room checkpoints.</p>
+    </section>
+    <section className="flash-stats">
+      <div><b>{stats.due}</b><small>Due today</small></div>
+      <div><b>{stats.fresh}</b><small>New cards</small></div>
+      <div><b>{stats.learning}</b><small>Learning</small></div>
+      <div><b>{stats.mastered}</b><small>Mastered</small></div>
+    </section>
+    <section className="flash-start-panel">
+      <div className="flash-start-copy"><div className="eyebrow"><Sparkles size={13}/> YOUR DAILY MOMENTUM</div><h2>Make a little progress every day.</h2><p>Choose a short session. Your next review is scheduled from your recall rating.</p></div>
+      <div className="flash-session-size"><span>Session size</span>{sessionSizes.map(size => <button key={size} className={sessionSize === size ? 'active' : ''} onClick={() => setSessionSize(size)}>{size}<small>cards</small></button>)}</div>
+      <div className="flash-start-actions">
+        <button className="complete-topic" disabled={stats.due === 0} onClick={startDaily}><RotateCcw size={15}/> Review due cards ({stats.due})</button>
+        <button className="secondary-action" disabled={stats.fresh === 0} onClick={startNew}><BookOpen size={15}/> Learn new cards</button>
+      </div>
+      {stats.due === 0 && <small className="flash-no-due">You are up to date. Start a new deck or come back when your next cards are due.</small>}
+    </section>
+    <section className="flash-deck-section">
+      <div className="section-heading"><div><div className="eyebrow">STUDY BY CURRICULUM</div><h2>Topic decks</h2></div><span className="quest-count">{stats.total.toLocaleString()} cards</span></div>
+      <div className="flash-deck-tools">
+        <div className="flash-search"><Search size={15}/><input value={search} onChange={event => setSearch(event.target.value)} placeholder="Find a topic…"/></div>
+        <select value={activeWorld || 'All'} onChange={event => setActiveWorld(event.target.value === 'All' ? null : event.target.value)}><option value="All">All worlds</option>{decks.map(deck => <option key={deck.world} value={deck.world}>{deck.world}</option>)}</select>
+      </div>
+      {visibleDecks.length === 0 ? <div className="exam-empty">No reviewed flashcards match this search yet.</div> : visibleDecks.map(deck => <section className="flash-world" key={deck.world}>
+        <header><b>{deck.world}</b><small>{deck.topics.reduce((sum, topic) => sum + topic.cards.length, 0)} cards</small></header>
+        <div className="flash-topic-list">{deck.topics.map(topic => {
+          const due = topic.cards.filter(card => progress[card.id] && Date.parse(progress[card.id].dueAt) <= Date.now()).length;
+          return <button key={topic.topic} onClick={() => startTopic(topic.topic)}><span><b>{topic.topic}</b><small>{topic.cards.length} cards · {due} due</small></span><span className="flash-topic-arrow">Start →</span></button>;
+        })}</div>
+      </section>)}
+    </section>
+  </div>;
+}

@@ -4230,7 +4230,7 @@ if (otoplastyNode) {
   otoplastyNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true, oralPresentation: true };
 }
 
-// Hair transplantation — dedicated source mapping; a learner-facing lesson is still required.
+// Hair transplantation — dedicated learner-facing lesson and Study Room route exist; source status remains source-mapped pending the separate review gate.
 const hairTransplantNode = curriculumRegistry.find(n => n.domain === 'Aesthetic' && n.topic === 'Hair transplantation');
 if (hairTransplantNode) {
   hairTransplantNode.sourceStatus = 'source-mapped';
@@ -4302,7 +4302,7 @@ if (perforatorFlapsNode) {
   perforatorFlapsNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, recall: true };
 }
 
-// Fat grafting — source mapping is present; dedicated learner-facing lesson is still required.
+// Fat grafting — dedicated learner-facing lesson and Study Room route exist; source status remains source-mapped pending the separate review gate.
 const fatGraftingNode = curriculumRegistry.find(n => n.domain === 'Aesthetic' && n.topic === 'Fat grafting');
 if (fatGraftingNode) {
   fatGraftingNode.sourceStatus = 'source-mapped';

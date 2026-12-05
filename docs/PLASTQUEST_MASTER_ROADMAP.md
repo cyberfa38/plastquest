@@ -3483,3 +3483,13 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Logged source comparison items without rewriting clinical content: historical relative contraindications (including pregnancy/nursing), specific complications (frontal facial nerve branch injury, nasal dryness, temporal hollowing), greater occipital multipoint release detail, and the decision not to use historical outcome percentages as guarantees.
 - Source-inspected/source-mapped; independent specialist clinical validation remains pending. See `docs/content-reviews/MIGRAINE_SURGERY_REVIEW.md`.
 - Next existing topic in the visible Head & Neck sequence: **Craniosynostosis**. Continue with a source audit of the existing lesson; do not rebuild it.
+
+
+## 2026-12-05 — Craniosynostosis source audit
+
+- Audited the existing lesson against Essentials of Plastic Surgery Ch.26, Q&A Companion Ch.26, Pearls of Wisdom Ch.60 and UEMS 2024 Craniosynostosis printed pp.63–64. The 2014 Plastic Surgery Case Review / Oral Board Study Guide was searched for “craniosynostosis”; no directly relevant case/text was found.
+- Added the directly inspected Pearls of Wisdom chapter (pp.583–590) to the lesson's internal source metadata and the source crosswalk.
+- Preserved all 10 existing sections, IDs/order, teaching text, topic key, route and final Knowledge Check (15 unique IDs, five options each). Added 10 independent section-level Knowledge Checks with question, expected answer and explanation.
+- Source comparison notes logged without rewriting lesson text: additional ear/brow/cheek/chin signs for plagiocephaly differentiation; Pfeiffer genetic association; transorbital ultrasound/OCT; explicit globe subluxation management and family support; and facial bipartition as a named midface option.
+- Source-inspected/source-mapped; independent specialist clinical validation remains pending. See `docs/content-reviews/CRANIOSYNOSTOSIS_REVIEW.md`.
+- Next existing topic in visible Head & Neck order: **Craniofacial clefts**. Continue with read-only source audit of the existing lesson; do not rebuild it.

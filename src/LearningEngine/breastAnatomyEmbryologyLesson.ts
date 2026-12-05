@@ -30,6 +30,7 @@ export const breastAnatomyEmbryologyLesson: PlasticSurgeryLesson = {
     { sourceId: 'essentials-2022-ch49', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 49: Breast Anatomy and Embryology', pageRange: 'pp. 667–677', mappingVerified: true, contentInspected: true },
     { sourceId: 'essentials-qa-2023-ch49', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 49: Breast Anatomy and Embryology', pageRange: 'pp. 447–455', mappingVerified: true, contentInspected: true },
     { sourceId: 'uems-2024-breast-basic-sciences', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Breast Surgery — Basic Sciences and Breast Assessment', pageRange: 'p. 30', mappingVerified: true, contentInspected: true },
+    { sourceId: 'pearls-of-wisdom-ch17-breast-anatomy', title: 'Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom', chapter: 'Chapter 17: Breast Anatomy/Embryology', pageRange: 'pp. 135–142', mappingVerified: true, contentInspected: true },
  ],
  sections: [
  {
@@ -42,7 +43,7 @@ export const breastAnatomyEmbryologyLesson: PlasticSurgeryLesson = {
  'Accessory nipple is polythelia; accessory breast tissue is polymastia.',
  'Polythelia (a supernumerary nipple) is a common congenital breast variant; accessory tissue may enlarge or become symptomatic under hormonal stimulation.',
  ],
- checkpoint: { question: 'Why can accessory nipples occur below the normal breast?', expectedAnswer: 'The mammary ridge extends from the axilla to the groin, and accessory mammary structures can persist anywhere along this milk line.', explanation: 'The distribution reflects embryological development rather than a separate acquired lesion.' },
+ checkpoint: { question: "During which gestational weeks does the mammary ridge normally develop?", expectedAnswer: "The mammary ridge develops during approximately the fifth to sixth week of gestation.", explanation: "It extends along the ventral body wall from the future axilla toward the groin; most of it normally regresses." },
  },
  {
  id: 'breast-development-hormones', title: 'Pubertal development and Tanner staging', kind: 'key-points', estimatedMinutes: 6,
@@ -55,7 +56,7 @@ export const breastAnatomyEmbryologyLesson: PlasticSurgeryLesson = {
  'Tanner V: mature contour; areola returns to the general breast contour and the nipple projects.',
  'Oestrogen is the main driver of ductal growth; progesterone supports lobular-alveolar development.',
  ],
- checkpoint: { question: 'A breast bud is palpable beneath the areola and the nipple and breast project as one mound. Which Tanner stage is this?', expectedAnswer: 'Tanner stage II.', explanation: 'Stage II is the breast-bud stage with subareolar glandular tissue.' },
+ checkpoint: { question: "What are the key visible changes from Tanner stage II to stage V?", expectedAnswer: "Stage II is the breast bud; stage III is further breast enlargement without separation of the areola; stage IV has a secondary areolar/nipple mound; stage V has mature adult contour.", explanation: "Tanner staging describes visible development and should be interpreted with age and clinical context." },
  },
  {
  id: 'adult-surface-anatomy', title: 'Adult surface anatomy and breast footprint', kind: 'anatomy', estimatedMinutes: 6,
@@ -80,7 +81,7 @@ export const breastAnatomyEmbryologyLesson: PlasticSurgeryLesson = {
  'Montgomery glands are areolar sebaceous glands, not the main milk-producing units.',
  'The nipple-areola complex contains smooth muscle, specialised skin and ductal openings.',
  ],
- checkpoint: { question: 'What is the functional secretory unit of the breast?', expectedAnswer: 'The acinus is the milk-secreting unit within a lobule; the lobule is the functional glandular unit.', explanation: 'Distinguish the lobule as the organised functional unit from the individual secretory acini.' },
+ checkpoint: { question: "How do a breast lobe, lobule and acinus relate to one another?", expectedAnswer: "A lobe contains multiple lobules and their ducts; each lobule contains multiple secretory acini.", explanation: "The acinus is the milk-secreting unit, while the lobule is the organised glandular unit." },
  },
  {
  id: 'fascia-coopers-imf', title: 'Fascial anatomy, Cooper ligaments and inframammary fold', kind: 'anatomy', estimatedMinutes: 7,
@@ -92,7 +93,7 @@ export const breastAnatomyEmbryologyLesson: PlasticSurgeryLesson = {
  'The inframammary fold is a distinct structural boundary, not a fusion of breast tissue with pectoralis major muscle.',
  'Preservation or deliberate recreation of the IMF is central to pocket control and lower-pole shaping.',
  ],
- checkpoint: { question: 'What is the anatomical basis of the inframammary fold?', expectedAnswer: 'A fascial and dermal attachment that fixes the lower breast boundary to the chest wall.', explanation: 'It is not simply a crease or a fusion between the breast and pectoralis major.' },
+ checkpoint: { question: "Where is the breast parenchyma located in relation to the superficial fascial system and pectoral fascia?", expectedAnswer: "It lies between the superficial and deep layers of the superficial fascia, with the retromammary plane separating the deep breast fascia from the pectoral fascia.", explanation: "This fascial anatomy guides pocket dissection, mobilisation and preservation of the inframammary fold." },
  },
  {
  id: 'arterial-supply', title: 'Arterial supply and surgical relevance', kind: 'anatomy', estimatedMinutes: 7,
@@ -105,7 +106,7 @@ export const breastAnatomyEmbryologyLesson: PlasticSurgeryLesson = {
  'The NAC receives blood from both the glandular and subdermal circulations.',
  'Preserve the selected pedicle and avoid excessive thinning, twisting, compression or tension.',
  ],
- checkpoint: { question: 'Which arterial system is a major source of medial breast perforators?', expectedAnswer: 'The internal thoracic artery.', explanation: 'Its perforating branches contribute substantially to medial breast and NAC perfusion.' },
+ checkpoint: { question: "Why is the subdermal vascular plexus important during breast skin-flap elevation?", expectedAnswer: "It provides an interconnected superficial blood supply; excessive thinning, undermining or tension can compromise skin and NAC perfusion despite deeper arterial inflow.", explanation: "A rich arterial network does not eliminate the risk of skin or NAC ischaemia." },
  },
  {
  id: 'venous-drainage', title: 'Venous drainage', kind: 'anatomy', estimatedMinutes: 4,
@@ -128,7 +129,7 @@ export const breastAnatomyEmbryologyLesson: PlasticSurgeryLesson = {
  'Supraclavicular nerves contribute to the upper breast.',
  'The intercostobrachial nerve supplies the axilla and upper medial arm; injury can cause numbness or paraesthesia there.',
  ],
- checkpoint: { question: 'Which intercostal nerve is classically most important for nipple-areola sensation?', expectedAnswer: 'The fourth intercostal nerve (T4), usually through its anterior or lateral cutaneous branch.', explanation: 'There is anatomical variation, so preservation of relevant sensory branches is important.' },
+ checkpoint: { question: "Which nerves contribute to breast sensation outside the nipple-areola complex?", expectedAnswer: "Anterior and lateral cutaneous branches of T2–T6 intercostal nerves supply much of the breast, with supraclavicular nerves from C3–C4 contributing superiorly.", explanation: "The fourth intercostal nerve is especially important for NAC sensation, but it is not the only sensory supply." },
  },
  {
  id: 'lymphatic-drainage', title: 'Lymphatic drainage of the breast', kind: 'anatomy', estimatedMinutes: 7,
@@ -140,7 +141,7 @@ export const breastAnatomyEmbryologyLesson: PlasticSurgeryLesson = {
  'Superficial and deep lymphatic systems communicate.',
  'Lymphatic drainage patterns are variable; sentinel-node mapping identifies patient-specific drainage.',
  ],
- checkpoint: { question: 'What is the principal regional nodal basin for most breast lymphatic drainage?', expectedAnswer: 'The axillary lymph nodes.', explanation: 'Medial channels can drain to parasternal nodes, and alternative pathways also exist.' },
+ checkpoint: { question: "Why should breast lymphatic drainage not be described as a rigid lateral-to-axillary and medial-to-parasternal map?", expectedAnswer: "Both axillary and parasternal pathways can receive lymph from multiple quadrants, with cross-drainage and individual variation.", explanation: "The dominant basin is axillary, but sentinel-node mapping and operative planning must allow for variable pathways." },
  },
  {
  id: 'axillary-node-levels', title: 'Axillary node levels and interpectoral nodes', kind: 'anatomy', estimatedMinutes: 5,
@@ -152,7 +153,7 @@ export const breastAnatomyEmbryologyLesson: PlasticSurgeryLesson = {
  'The pectoralis minor is a key anatomical landmark during axillary surgery.',
  'The intercostobrachial nerve should be identified and preserved when oncologically and technically appropriate.',
  ],
- checkpoint: { question: 'Where are Rotter nodes located?', expectedAnswer: 'Between pectoralis major and pectoralis minor muscles.', explanation: 'They are interpectoral nodes and are included in the level II group.' },
+ checkpoint: { question: "How are axillary level I and level III nodes positioned relative to pectoralis minor?", expectedAnswer: "Level I nodes lie lateral to the lateral border of pectoralis minor; level III nodes lie medial to its medial border.", explanation: "Level II nodes lie posterior to pectoralis minor and include interpectoral (Rotter) nodes." },
  },
  {
  id: 'endocrine-menstrual', title: 'Endocrine physiology and menstrual-cycle changes', kind: 'clinical-application', estimatedMinutes: 5,
@@ -164,7 +165,7 @@ export const breastAnatomyEmbryologyLesson: PlasticSurgeryLesson = {
  'Cyclic mastalgia is typically related to hormonal fluctuation.',
  'Persistent focal symptoms or a mass require appropriate clinical assessment rather than attribution to the menstrual cycle alone.',
  ],
- checkpoint: { question: 'Which hormone is most associated with ductal epithelial growth during puberty?', expectedAnswer: 'Oestrogen.', explanation: 'Progesterone contributes more to lobular and alveolar differentiation.' },
+ checkpoint: { question: "What is the principal role of progesterone in breast development during the luteal phase?", expectedAnswer: "Progesterone promotes lobular and alveolar differentiation and contributes to cyclical breast fullness.", explanation: "Oestrogen is more strongly associated with ductal epithelial growth." },
  },
  {
  id: 'pregnancy-lactation', title: 'Pregnancy, lactation and milk ejection', kind: 'clinical-application', estimatedMinutes: 6,
@@ -177,7 +178,7 @@ export const breastAnatomyEmbryologyLesson: PlasticSurgeryLesson = {
  'Milk production and milk ejection are different physiological processes.',
  'Placental hormone withdrawal after delivery is important for the onset of copious milk secretion.',
  ],
- checkpoint: { question: 'Which hormone causes myoepithelial contraction and milk ejection?', expectedAnswer: 'Oxytocin.', explanation: 'Prolactin supports milk synthesis; oxytocin causes milk ejection.' },
+ checkpoint: { question: "How does delivery trigger the onset of copious milk production?", expectedAnswer: "Delivery of the placenta causes a fall in progesterone, allowing prolactin to support milk synthesis; suckling maintains prolactin and oxytocin responses.", explanation: "Prolactin supports milk production, whereas oxytocin causes myoepithelial contraction and milk ejection." },
  },
  {
  id: 'involution-menopause', title: 'Post-lactational involution and menopause', kind: 'clinical-application', estimatedMinutes: 4,
@@ -200,7 +201,7 @@ export const breastAnatomyEmbryologyLesson: PlasticSurgeryLesson = {
  'The latissimus dorsi and thoracodorsal neurovascular bundle are important in reconstructive surgery.',
  'Poland syndrome classically includes absence or hypoplasia of the sternocostal portion of pectoralis major, especially the sternal head.',
  ],
- checkpoint: { question: 'Which muscle is classically absent or hypoplastic in Poland syndrome?', expectedAnswer: 'The sternal (sternocostal) head of pectoralis major.', explanation: 'Associated ipsilateral chest-wall and upper-limb anomalies may also be present.' },
+ checkpoint: { question: "Which nerve supplies serratus anterior, and what is the typical functional consequence of injury?", expectedAnswer: "The long thoracic nerve supplies serratus anterior; injury can cause scapular winging.", explanation: "This nerve should be recognised and protected during lateral chest-wall and axillary surgery." },
  },
  {
  id: 'surgical-applications', title: 'Surgical applications and prevention of complications', kind: 'clinical-application', estimatedMinutes: 7,
@@ -214,7 +215,7 @@ export const breastAnatomyEmbryologyLesson: PlasticSurgeryLesson = {
  'Protect the long thoracic and thoracodorsal nerves during axillary and lateral chest-wall dissection.',
  'Explain that perfect symmetry and preservation of all sensation cannot be guaranteed.',
  ],
- checkpoint: { question: 'A patient develops numbness over the upper medial arm after axillary surgery. Which nerve is most likely injured?', expectedAnswer: 'The intercostobrachial nerve.', explanation: 'This nerve crosses the axilla and supplies the upper medial arm.' },
+ checkpoint: { question: "Which two motor nerves are particularly important to identify and preserve during axillary surgery when feasible?", expectedAnswer: "The long thoracic nerve and thoracodorsal nerve.", explanation: "The long thoracic nerve supplies serratus anterior and the thoracodorsal nerve supplies latissimus dorsi; injury can impair shoulder function and future reconstructive options." },
  },
  ],
  knowledgeCheck: [
@@ -240,5 +241,5 @@ export const breastAnatomyEmbryologyLesson: PlasticSurgeryLesson = {
     { id: 'ba-q20', type: 'single-best-answer', sourceId: 'essentials-2022-ch49', sourceTopic: 'surgical-application', weakPointTags: ['surgical-anatomy'], difficulty: 'board', reviewStatus: 'content-inspected', prompt: 'Following axillary surgery, a patient reports numbness over the upper medial arm. Which structure should have been preserved when feasible?', options: ['Intercostobrachial nerve', 'Long thoracic nerve motor branch only', 'Thoracodorsal artery', 'Medial pectoral nerve', 'Fourth intercostal artery'], correctIndex: 0, answer: 'Intercostobrachial nerve.', explanation: 'It is a sensory nerve crossing the axilla to supply the upper medial arm.' },
  ],
  version: '1.0.0',
- lastReviewed: '2026-12-03',
+ lastReviewed: '2026-12-05',
 };

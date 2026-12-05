@@ -3568,5 +3568,5 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Logged UEMS/source gaps: focused nasal/septal examination, epistaxis/septal haematoma, dental avulsion/subluxation, white-eye blow-out, lacrimal apparatus, foreign bodies embedded in bone, and carotid-cavernous fistula warning signs.
 - Logged 8 section-checkpoint/final-MCQ overlap pairs and broad overlap between ft-q01 and ft-q15. No existing checkpoint or MCQ was edited.
 - Review record: `docs/content-reviews/FACIAL_TRAUMA_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
-- GitHub Actions Build check triggered by the source metadata update; final status to be appended after completion.
+- GitHub Actions Build check #2321 completed successfully.
 - **Scope note:** “Facial fractures” and “Mandibular fractures” are present in the visible App topic list but remain outside this audit sequence under the existing PLASTQUEST scope decision. The next eligible Head & Neck topic after Facial trauma is **Nasal reconstruction**. No excluded fracture topic was modified.

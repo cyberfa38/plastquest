@@ -3948,3 +3948,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review record: `docs/content-reviews/BREAST_CANCER_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions verification pending.
 - **Next Breast topic in visible App order: Oncoplastic Techniques.**
+
+
+## 2026-12-05 — Oncoplastic Techniques audit
+
+- Audited the existing 15-section Oncoplastic Breast Surgery lesson against Janis Essentials Chapter 56 (pp. 768–770), Q&A Companion Chapter 56 (pp. 513–516), Q&A Companion Chapter 5: Perforator Flaps (pp. 46–51), Pearls of Wisdom Chapter 74: Perforator Flaps (pp. 713–726), and UEMS 2024 Breast Cancer technical competencies (pp. 31–33).
+- Confirmed 15 independent section-level Knowledge Checks and 20 final MCQs with five options and valid correct-answer indices. No duplicate section IDs, MCQ IDs/prompts or exact duplicate checkpoint prompts.
+- Confirmed App import/rendering, visible Breast order, lessonSearchIndex registration and sourceCrosswalk entry.
+- Corrected a definite clinical sequencing error: tumour-bed clips must be placed after tumour excision and before major tissue rearrangement, not after rearrangement. Updated MCQ obs-q9 and its answer.
+- Removed redundant recall: the former radiotherapy checkpoint duplicated tumour-bed clip localisation and overlapped MCQ obs-q14. Replaced the checkpoint with late radiotherapy-related breast changes and obs-q14 with a distinct late-effect MCQ.
+- Added Janis/Q&A perforator flap principles and Pearls Chapter 74 source mappings to the lesson and sourceCrosswalk. Updated review date.
+- Logged that the core Janis/UEMS pages do not enumerate every named intercostal perforator flap (LICAP/LTAP/AICAP/MICAP); Pearls supports TAP/TDAP and general breast perforator options. Named intercostal options remain as advanced clinical knowledge, with source-depth limitation recorded.
+- Preserved the remaining lesson content and answer keys. Review record: `docs/content-reviews/ONCOPLASTIC_TECHNIQUES_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- GitHub Actions verification pending.
+- **Next Breast topic in visible Study Room order: Autologous Reconstruction.**

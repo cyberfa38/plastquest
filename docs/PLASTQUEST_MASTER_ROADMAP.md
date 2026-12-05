@@ -4535,3 +4535,14 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Added **58 clinically focused section checkpoints** across those six lessons; preserved all existing final Knowledge Check banks unchanged.
 - [ ] Verify the latest lesson changes with GitHub Actions, `npm run build` and `npm run worker:check`.
 - [ ] Continue the remaining lesson inventory; the current structural audit has identified gaps in more than one section of the Study Room, so do not mark global checkpoint coverage complete until all 115 lesson modules and relevant pilot/scaffold experiences have been reconciled.
+
+
+## 2026-12-05 — Global lesson checkpoint audit, batches 5–7
+- [x] Hand surgery audit batch: Hand Anatomy and Biomechanics (25/25), Basic Hand Examination (14/14), Flexor Tendon Injuries (22/22), Extensor Tendon Injuries (26/26), Nerve Transfers (15/15), Carpal Bone Fractures (20/20), Carpal Instability (20/20), Distal Radius Fractures (22/22), Metacarpal/Phalangeal Fractures (22/22), Compression Neuropathies (28/28), Dupuytren Disease (22/22), Tendon Transfers (25/25) and Hand Infections (22/22) all had section checkpoints and separate final banks.
+- [x] Found and filled 42 missing checkpoints across Fingertip/Nail-bed Injuries (18), Hand/Finger Amputations (17) and Replantation (7); preserved their final banks.
+- [x] Found and filled 34 missing checkpoints across Peripheral Nerve Injuries (14) and Hand Rehabilitation (20); preserved final banks.
+- [x] Found and filled 77 missing checkpoints across Giant Hairy Nevus (12), Hand Transplantation (20), Hand Trauma (9), Targeted Muscle Reinnervation (9), Tetanus/Rabies (7) and Thumb Reconstruction (20); preserved final banks.
+- [x] Added 13 missing explanations to the Facial Fractures section checkpoints; the first checkpoint already had an explanation.
+- [x] Extended the global validator to understand helper-based lesson section factories and helper-based final question factories, so it can inspect both standard object-array lessons and the newer function-based lesson modules.
+- [ ] Verify the latest GitHub Actions #2676 run, including the full 115-file checkpoint validator, TypeScript build, Vite build and Worker check.
+- [ ] Continue clinical/editorial review after structural coverage is stable; checkpoint presence alone does not prove that each answer is clinically complete or optimal.

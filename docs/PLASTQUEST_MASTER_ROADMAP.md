@@ -3423,3 +3423,12 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - **Audit mode reaffirmed:** no learner-facing content changes without explicit user approval. The Study Room is not to be rebuilt.
 - Future separate phases: full-site Turkish localization and iOS compatibility audit. Neither is part of this current content audit.
 - Global Study Room UI audit remains deferred until the topic sequence is complete.
+
+
+## 2026-12-05 — Congenital Melanocytic Nevi source cross-check completed (read-only)
+
+- Completed the direct cross-check against the five-source library: Essentials Ch.23, Q&A Companion Ch.23, Pearls of Wisdom Ch.67, UEMS 2024 Skin and Soft Tissue Surgery, and the 2014 Oral Board Study Guide (no CMN-specific case/content found in the latter).
+- Confirmed UEMS pp.127–129 directly include giant melanocytic naevi, malignant-transformation risk, imaging, focused history, dermoscopy and biopsy competencies; pp.130–131 are broader primary skin-neoplasia content.
+- Logged three source-comparison points without changing the lesson: (1) classification labels/cut-offs are overlapping and system-dependent; (2) source-specific risk estimates and early-childhood risk timing are omitted in favour of cautious non-numeric wording; (3) Essentials/Q&A provide more explicit CNS imaging recommendations and Q&A gives an early MRI timing window than the current lesson states. These require clinical/editorial reconciliation, not silent correction.
+- The 20 final MCQs remain clinically framed; no learner-facing source/curriculum recall wording was identified. No content, answers, routes, section structure or interactions were modified.
+- The lesson remains **audit-complete / specialist validation pending**, not clinically approved or learning-ready. No rebuild was performed.

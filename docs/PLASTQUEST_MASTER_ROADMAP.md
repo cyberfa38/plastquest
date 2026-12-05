@@ -4244,3 +4244,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Independent specialist clinical validation and final visual UI inspection remain pending.
 - Latest lesson/report/roadmap edits require fresh GitHub Actions verification.
 - **Next Study Room topic:** Metacarpal and Phalangeal Fractures. Inspect existing lesson/source mapping before editing or creating anything.
+
+
+## 2026-12-05 — Metacarpal and Phalangeal Fractures retrospective audit
+
+- Re-inspected Janis Chapter 76 (pp. 1068–1087), Q&A Companion Chapter 76 (pp. 671–681), and UEMS 2024 Hand Surgery — Fractures and Joint Injuries (pp. 86–87).
+- Confirmed the existing dedicated Study Room lesson and canonical route; no duplicate lesson created. Legacy `HandFracturesPilot.tsx` retained but not used as the canonical lesson route.
+- Found and corrected a major interaction gap: only one Reveal Answer checkpoint existed for 22 teaching sections. Added independent Reveal Answer checkpoints to all 22 sections.
+- Rebalanced 20 final SBA answer positions to A–E four each, aligned answer keys, and removed the exact checkpoint–SBA overlap.
+- Added source-specific detail on boxer's knuckle in professional boxers, ray-specific metacarpal angulation guides and the >40% middle-phalanx base avulsion/PIP stability threshold.
+- Structural checks: 22/22 independent checkpoints; zero invalid answer keys, duplicate checkpoint prompts, duplicate SBA prompts or exact checkpoint–SBA prompt overlaps.
+- Lesson v1.0.2; report: `docs/content-reviews/METACARPAL_PHALANGEAL_FRACTURES_REVIEW.md`.
+- Independent specialist clinical validation and final visual UI inspection remain pending.
+- Latest lesson/report/roadmap edits require fresh GitHub Actions verification.
+- **Next Study Room topic:** Flexor Tendon Injuries. Inspect existing lesson/source mapping before editing or creating anything.

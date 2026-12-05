@@ -3637,3 +3637,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review record: `docs/content-reviews/LIP_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions Build check triggered by source metadata update; final status to be appended after completion.
 - **Next existing Head & Neck topic in visible App order: Mandibular reconstruction.**
+
+
+## 2026-12-05 — Mandibular Reconstruction source audit
+
+- Audited the existing mandibular reconstruction lesson against Janis Essentials Chapter 45 (pp. 605–614), Q&A Companion Chapter 45 (pp. 408–415), Pearls of Wisdom Chapter 80 (pp. 765–776), and UEMS 2024 Craniomaxillofacial/Head & Neck/Microsurgery competencies (printed pp. 68–74, 96–109, 121–124).
+- Preserved all 14 teaching sections, 14 existing checkpoints, 15 final MCQs, IDs, answer keys, topic key, route and clinical teaching prose.
+- Added Pearls Chapter 80 to internal source metadata. Searched the 2014 Case Review; no directly relevant mandibular reconstruction case/chapter was identified, so no Case Review mapping was invented.
+- Confirmed direct App.tsx rendering through LessonRenderer, lessonSearchIndex entry and sourceCrosswalk topic entry.
+- Logged source gaps/nuances: variable nonvascularised graft length thresholds; condylar reconstruction options and implant risks; dental implant dimensions and primary osseointegration criteria; ORN detail; fibula harvest measurements/perforator anatomy; and advanced chimeric composite flap options.
+- Logged 11 section-checkpoint/final-MCQ overlap pairs. No existing checkpoint or MCQ was edited.
+- Review record: `docs/content-reviews/MANDIBULAR_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- GitHub Actions Build check triggered by source metadata update; final status to be appended after completion.
+- **Next existing Head & Neck topic in visible App order: Pharyngeal and oesophageal reconstruction.**

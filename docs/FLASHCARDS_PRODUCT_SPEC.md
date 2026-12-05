@@ -15,7 +15,8 @@ Flashcards complement Study Room; they do not replace lessons, section Reveal An
 - One card should test one high-yield fact, definition, anatomical relationship, classification, hallmark sign, association, diagnostic principle or management pitfall.
 - Keep the front direct and answerable; keep the back concise. Add an explanation only when it improves recall or prevents a common misconception.
 - Exclude low-value facts and time-sensitive treatment regimens until independently checked against current authoritative guidance.
-- Other trusted PLASTQUEST sources may supplement the primary source where coverage is missing; provenance and validation status must remain explicit internally. Never display source names, book/chapter/page/edition citations, or a generic source label in any learner-facing Flashcards view. Clinical review status, if shown, must be independent of and separate from provenance.
+- Other trusted PLASTQUEST sources may supplement the primary source where coverage is missing; provenance and editorial validation status must remain explicit internally. Never display source names, book/chapter/page/edition citations, a generic source label, or editorial validation labels (including pending/complete) in any learner-facing Flashcards view.
+- The canonical content sequence is Pearls of Wisdom Chapters 1–93 in printed order. Study Room lesson mapping is a destination only and must not determine the next topic.
 - Do not turn final MCQs into duplicate flashcards. The MCQ bank remains a separate assessment format.
 - Stable IDs must be source/topic based and must not change when wording is edited, so review history survives content improvements.
 

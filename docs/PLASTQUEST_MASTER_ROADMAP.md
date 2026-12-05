@@ -4272,3 +4272,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Independent specialist clinical validation and final visual UI inspection remain pending.
 - Latest lesson/report/roadmap edits require fresh GitHub Actions verification.
 - **Next Study Room topic:** Extensor Tendon Injuries. Inspect existing lesson/source mapping before editing or creating anything.
+
+
+## 2026-12-05 — Extensor Tendon Injuries retrospective audit
+
+- Re-inspected Janis Chapter 81 (pp. 1142–1152), Q&A Companion Chapter 81 (pp. 716–728), and UEMS 2024 Hand Surgery — Tendon and Tendon-related Disorders (pp. 90–91).
+- Confirmed the existing canonical Study Room lesson and route; no duplicate lesson created.
+- Added independent Reveal Answer checkpoints to the two missing sections: 26/26 sections now have their own checkpoint.
+- Rebalanced 20 final SBA answer positions to A–E four each, aligned answer text, corrected an inconsistent extensor-adhesion question stem and removed exact checkpoint–SBA overlaps.
+- Reconfirmed extensor tendon blood supply (no flexor-type vincula), six wrist compartments, ECU sheath, juncturae tendinum, Elson test, mallet/boutonniere, sagittal band, fight bite, EPL rupture/EIP transfer and extensor adhesions.
+- Structural checks: zero missing checkpoints, invalid answer keys, duplicate checkpoint prompts, duplicate SBA prompts or exact checkpoint–SBA prompt overlaps.
+- Lesson v1.0.1; report: `docs/content-reviews/EXTENSOR_TENDON_INJURIES_REVIEW.md`.
+- Independent specialist clinical validation and final visual UI inspection remain pending.
+- Latest lesson/report/roadmap edits require fresh GitHub Actions verification.
+- **Next Study Room topic:** Peripheral Nerve Reconstruction. Inspect existing lesson/source mapping before editing or creating anything.

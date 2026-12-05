@@ -670,7 +670,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
 
   {
     id: 'pearls:ch33:definition',
-    lessonId: 'dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
     sectionId: 'disease-definition', sectionTitle: 'Disease definition',
     question: 'What is Dupuytren disease?',
     answer: 'A fibroproliferative disorder of the palmar fascia that produces nodules and cords, leading to digital flexion contractures.',
@@ -681,7 +681,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch33:diathesis',
-    lessonId: 'dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
     sectionId: 'dupuytren-diathesis', sectionTitle: 'Dupuytren diathesis',
     question: 'What features are associated with an aggressive Dupuytren diathesis?',
     answer: 'Strong family history, early onset, bilateral disease and associated fibromatoses such as knuckle pads, plantar fibromatosis or Peyronie disease.',
@@ -692,7 +692,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch33:ledderhose-peyronie',
-    lessonId: 'dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
     sectionId: 'associated-fibromatoses', sectionTitle: 'Associated fibromatoses',
     question: 'What are Ledderhose disease and Peyronie disease?',
     answer: 'Ledderhose disease is plantar fibromatosis; Peyronie disease is penile fibromatosis.',
@@ -703,7 +703,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch33:luck-stages',
-    lessonId: 'dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
     sectionId: 'luck-classification', sectionTitle: 'Luck classification',
     question: 'What are the three phases in Luck’s classification of Dupuytren disease?',
     answer: 'Proliferative, involutional and residual phases.',
@@ -714,7 +714,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch33:myofibroblasts',
-    lessonId: 'dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
     sectionId: 'cellular-pathology', sectionTitle: 'Cellular pathology',
     question: 'Which cell type is central to the contractile process in Dupuytren nodules?',
     answer: 'Myofibroblasts.',
@@ -725,7 +725,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch33:collagen-type',
-    lessonId: 'dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
     sectionId: 'collagen-composition', sectionTitle: 'Collagen composition',
     question: 'Which collagen type predominates in normal palmar fascia, and which is increased in Dupuytren tissue?',
     answer: 'Type I collagen predominates in normal fascia; type III collagen is increased in Dupuytren tissue.',
@@ -736,7 +736,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch33:cords-vs-nodules',
-    lessonId: 'dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
     sectionId: 'nodules-and-cords', sectionTitle: 'Nodules and cords',
     question: 'What are the two main morphological forms of Dupuytren disease?',
     answer: 'Nodules and cords.',
@@ -747,7 +747,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch33:mcp-cord',
-    lessonId: 'dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
     sectionId: 'cord-anatomy', sectionTitle: 'Cord anatomy',
     question: 'Which pathological cord is classically responsible for MCP joint flexion contracture?',
     answer: 'The pretendinous cord.',
@@ -758,7 +758,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch33:pip-cords',
-    lessonId: 'dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
     sectionId: 'cord-anatomy', sectionTitle: 'Cord anatomy',
     question: 'Which cords may contribute to PIP joint flexion contracture in Dupuytren disease?',
     answer: 'Spiral, lateral and central cords.',
@@ -769,7 +769,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch33:spiral-cord',
-    lessonId: 'dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
     sectionId: 'spiral-cord', sectionTitle: 'Spiral cord',
     question: 'Which structures combine to form the spiral cord?',
     answer: 'The pretendinous band, spiral band, lateral digital sheet and Grayson ligament.',
@@ -780,7 +780,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch33:natatory-cord',
-    lessonId: 'dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
     sectionId: 'natatory-cord', sectionTitle: 'Natatory cord',
     question: 'What functional limitation is caused by a natatory cord?',
     answer: 'It limits finger abduction at the MCP joints.',
@@ -791,7 +791,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch33:garrod-nodes',
-    lessonId: 'dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
     sectionId: 'garrod-nodes', sectionTitle: 'Garrod nodes',
     question: 'What are Garrod nodes?',
     answer: 'Knuckle pads over the dorsal aspect of the PIP joints, associated with Dupuytren diathesis.',
@@ -802,7 +802,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch33:skin-dimpling',
-    lessonId: 'dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
     sectionId: 'clinical-warning-sign', sectionTitle: 'Clinical warning sign',
     question: 'In Dupuytren disease, what should skin dimpling make the surgeon suspect?',
     answer: 'An underlying spiral cord with a potentially superficial and displaced digital neurovascular bundle.',
@@ -813,7 +813,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch33:tabletop-test',
-    lessonId: 'dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
     sectionId: 'clinical-assessment', sectionTitle: 'Clinical assessment',
     question: 'What does Hueston’s tabletop test assess?',
     answer: 'Whether the patient can place the palm flat on a tabletop.',
@@ -824,7 +824,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch33:surgical-principles',
-    lessonId: 'dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
     sectionId: 'surgical-planning', sectionTitle: 'Surgical planning',
     question: 'What three components should be considered in surgical treatment of Dupuytren disease?',
     answer: 'Management of the skin, the diseased fascia and the wound.',
@@ -835,7 +835,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch33:pnf-definition',
-    lessonId: 'dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
     sectionId: 'percutaneous-needle-fasciotomy', sectionTitle: 'Percutaneous needle fasciotomy',
     question: 'What is percutaneous needle fasciotomy (PNF) for Dupuytren contracture?',
     answer: 'A minimally invasive technique that divides the pathological cord percutaneously using a needle.',
@@ -846,7 +846,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch33:dermatofasciectomy',
-    lessonId: 'dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
     sectionId: 'dermatofasciectomy', sectionTitle: 'Dermatofasciectomy',
     question: 'What is dermatofasciectomy?',
     answer: 'Excision of involved skin and underlying diseased fascia, followed by skin grafting.',
@@ -857,7 +857,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch33:recurrence-extension',
-    lessonId: 'dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
     sectionId: 'recurrence-versus-extension', sectionTitle: 'Recurrence versus extension',
     question: 'What is the difference between recurrence and extension of Dupuytren disease after treatment?',
     answer: 'Recurrence is disease returning in a previously treated area; extension is new disease appearing in an area not previously treated.',
@@ -868,7 +868,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch33:complications',
-    lessonId: 'dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
     sectionId: 'surgical-complications', sectionTitle: 'Surgical complications',
     question: 'Name two important complications of Dupuytren surgery.',
     answer: 'Digital neurovascular injury and skin necrosis are important complications; stiffness and recurrent or residual deformity may also occur.',

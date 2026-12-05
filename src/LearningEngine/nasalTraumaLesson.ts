@@ -238,6 +238,8 @@ export const nasalTraumaLesson: PlasticSurgeryLesson = {
  'Check facial nerve function and ask about hearing loss, tinnitus and vertigo.',
  'Identify partial or complete amputation early and contact a microsurgical team.'
  ]
+ 
+ checkpoint: { question: "A patient has a fluctuant swelling over the pinna after blunt trauma. What injury should you suspect and what associated structures must you examine?", expectedAnswer: "An auricular haematoma; examine both surfaces of the pinna, postauricular skin and external auditory canal, and assess hearing, vertigo, facial nerve function and associated head injury.", explanation: "A subperichondrial collection can separate perichondrium from cartilage and lead to cartilage damage and cauliflower-ear deformity." },
  },
  {
  id: 'nt-ear-management', title: 'Auricular haematoma, laceration and tissue loss', kind: 'algorithm', estimatedMinutes: 7,
@@ -251,6 +253,8 @@ export const nasalTraumaLesson: PlasticSurgeryLesson = {
  'For ear amputation, protect and transfer the part and obtain urgent microsurgical assessment.',
  'Thermal burns are generally managed conservatively initially; frostbite requires controlled rapid rewarming and specialist assessment.'
  ]
+ 
+ checkpoint: { question: "What are the key steps in treating an acute auricular haematoma?", expectedAnswer: "Prompt drainage to reappose perichondrium to cartilage, secure bolster or pressure dressing and early review for recurrence.", explanation: "Failure to maintain contact can lead to cartilage necrosis, infection and cauliflower-ear deformity." },
  },
  ],
  knowledgeCheck: [

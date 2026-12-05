@@ -4609,3 +4609,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [ ] Audit the 20 pilot cards for clinical accuracy and wording; source extraction alone is not equivalent to current clinical validation.
 - [ ] After the pilot quality gate, proceed through the source map in Study Room-aligned batches. Do not bulk-generate the whole book without per-card review.
 - [ ] Visual acceptance on desktop/mobile remains pending.
+
+
+## 2026-12-05 — Pearls Chapter 32 pilot: first editorial/clinical cross-check
+
+- [x] Rechecked all 20 curated Chapter 32 cards against the source pages and reviewed their clinical framing against contemporary hand-infection literature.
+- [x] Confirmed that the pilot avoids copying the book's Q&A wording and excludes its dated antibiotic regimens and treatment durations.
+- [x] Refined the inflammatory-marker card to state that markers may be normal early and normal results do not exclude pyogenic flexor tenosynovitis.
+- [x] Replaced the dated/ambiguous term "coliform organisms" in the deep-space microbiology card with "Gram-negative bacilli" and clarified that microbiology varies by mechanism, exposure, host factors and local epidemiology.
+- [x] Preserved the 20 stable card IDs, source metadata and Again/Hard/Good/Easy scheduling behaviour.
+- [ ] This is a first-pass editorial cross-check, not independent specialist sign-off. Keep cards in source-extracted status until the final clinical approval gate is completed.
+- [ ] CI for the follow-up wording commit and desktop/mobile learner UI acceptance remain pending; do not reuse the earlier #2715 success as evidence for this later commit.
+- [ ] Next: complete a second-pass review of the 20 answers for ambiguity/recall efficiency, then proceed to the next Study Room-aligned Pearls chapter only after the pilot release gate.

@@ -4768,3 +4768,23 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Total Pearls flashcard IDs: 329; uniqueness check passed; existing IDs and review history preserved.
 - **Next source chapter: Chapter 11 — Alloplastic Augmentation of the Facial Skeleton (printed p. 85).**
 - GitHub Actions verification for the Chapter 10 card commit is pending.
+## Pearls of Wisdom — Board scope clarification (authoritative, 2026-12-05)
+
+- PLASTQUEST is intended to support **both European and American plastic surgery board preparation**. Pearls flashcards and source-derived study content must not be restricted to the EBOPRAS oral-exam topic list.
+- **Facial fractures and other facial skeletal trauma are IN SCOPE whenever they appear in the source material or the relevant curriculum.** Include the source's relevant fracture concepts, classifications, anatomy, assessment, investigations, treatment principles, complications and reconstruction where covered.
+- The previous request to omit facial fractures applied only to the user's EBOPRAS mock-exam practice set, because those topics were not expected in that particular oral examination. It was never intended as a restriction on PLASTQUEST's educational content. This preference is now superseded.
+- Do not omit, suppress or filter a source topic merely because it is not expected in EBOPRAS. Keep board-specific mock-exam selection separate from the comprehensive educational curriculum.
+- Continue to apply normal source-quality safeguards: preserve source scope, identify historical material, avoid presenting outdated recommendations as current practice, and distinguish source-derived recall from current clinical guidance.
+- Chapter 11 source review note: the Alloplastic Augmentation chapter discusses reconstruction of secondary facial skeletal deformity after facial trauma as an indication, but does not provide a dedicated facial-fracture assessment or treatment section. The 23 Chapter 11 cards remain within the chapter's actual scope; fracture-specific cards should be added when the relevant source chapters are reached.
+
+
+## 2026-12-05 — Flashcard flip icon and Pearls Chapter 11
+
+- Replaced the revealed-card text hint with a compact click/flip icon at the lower-right corner. The card remains clickable and keyboard-operable; rating controls remain outside the card interaction area.
+- Added 23 original Chapter 11 cards for Alloplastic Augmentation of the Facial Skeleton (printed pp. 86–90), covering biomaterial biology/selection, load-bearing versus contour augmentation, adult indications/sites, smooth versus porous implant response, subperiosteal placement, infraorbital nerve protection, negative-vector midface, paranasal/malar/chin augmentation, mentalis and mental nerve risks, and implant complications/infection.
+- Chapter 11 cards map to existing Study Room lesson ID `genioplasty`, an imperfect mapping because the current lesson focuses on chin surgery and does not comprehensively teach malar, infraorbital or paranasal implants. No lesson ID was invented.
+- This chapter contains no dedicated facial-fracture management section; it identifies secondary facial skeletal deformity after facial trauma as an augmentation indication. Fracture-specific material remains in scope and will be included when covered by the relevant source chapters.
+- Did not convert the 2016 source's fixed skeletal-growth ages, percentage thresholds, comparative infection-rate claims or fixed implant-replacement interval into current clinical rules.
+- All Chapter 11 cards are marked `source-extracted`, not clinically validated. Total Pearls flashcard IDs: 352; 23 new cards; existing IDs and review history preserved.
+- Chapter 10 CI #2810 was confirmed successful. Chapter 11 data CI #2814 and roadmap CI #2815 were still running at last check; verify before marking complete.
+- **Next source chapter: Chapter 12 — Lasers (printed p. 91).**

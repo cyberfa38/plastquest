@@ -12,7 +12,7 @@
 - Do not create cards merely to increase deck size. Omit low-value, ambiguous, outdated or poorly supported facts.
 - A book chapter may map to several Study Room lessons and vice versa. Existing Study Room checkpoints are not eligible for automatic conversion.
 
-**Sequence rule:** Chapter 1 is the next chapter to process. Existing cards from later chapters are preserved as historical additions; they do not change the next-chapter pointer.
+**Sequence rule:** Chapter 4 is the next chapter to process. Chapter 1 was reviewed and intentionally produced no learner flashcards because its content is study-method advice rather than plastic-surgery knowledge. Existing cards from later chapters are preserved as historical additions; they do not change the next-chapter pointer.
 
 **Status:** Direct = dedicated lesson; Partial/split = coverage distributed across lessons or scope differs; No dedicated lesson = no clear standalone equivalent identified. This is a catalogue-level map, not proof that every chapter has been fully extracted.
 
@@ -20,9 +20,9 @@
 
 | Ch. | Book chapter (printed start) | Existing Study Room mapping | Status / notes |
 |---:|---|---|---|
-| 1 | Strategies for Studying (p.1) | No dedicated Study Room lesson | Added 13 original board-study strategy recall cards; historical ABPS test-format details and dated pass-rate data excluded. |
-| 2 | History of Plastic Surgery (pp.9–13) | No dedicated Study Room lesson | Added 24 focused historical recall cards: terminology, landmark reconstructive techniques, skin-graft milestones, wartime specialty development, craniofacial surgery and microsurgery. Dated historical claims are labelled as chapter-era facts, not current clinical guidance. |
-| 3 | Periorbital Region and Blepharoplasty (p.17) | Blepharoplasty; Blepharoptosis; Eyelid Reconstruction; Aesthetic Facial Anatomy | Partial/split. |
+| 1 | Strategies for Studying (p.1) | No dedicated Study Room lesson | Reviewed; intentionally no flashcards. Study techniques belong in a separate study guide, not the clinical/surgical recall deck. |
+| 2 | History of Plastic Surgery (pp.9–13) | No dedicated Study Room lesson | Added 24 historical knowledge cards under the separate **Plastic Surgery Foundations** deck; removed the misleading Board Preparation / Board Study Strategies classification. Explanations now distinguish historical milestones and prevent common attribution/date mix-ups. |
+| 3 | Periorbital Region and Blepharoplasty (p.17) | Blepharoplasty; Blepharoptosis; Eyelid Reconstruction; Aesthetic Facial Anatomy | Partial/split. Added 34 original cards on eyelid anatomy, lamellae, ptosis, fat compartments, ocular surface, operative planning and complications. Facial fracture content deliberately excluded. |
 | 4 | Chemodenervation / BoNT-A (p.29) | Neurotoxins; Aesthetic Facial Anatomy | Direct/partial. |
 | 5 | Brow Lift (p.35) | Brow Lift; Aesthetic Facial Anatomy | Direct. |
 | 6 | Facelift / Rhytidectomy (p.41) | Face Lift; Neck Lift; Aesthetic Facial Anatomy | Direct/partial. |

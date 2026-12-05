@@ -72,6 +72,12 @@ function mergeProgress(local:LocalProgress,cloud:LocalProgress):LocalProgress {
     Array.isArray(cloud.lessonReviewQueue)?cloud.lessonReviewQueue as LessonReviewRecord[]:[]
   );
   merged.lessonProgress=mergeLessonProgress(readLocalLessonProgress(),(cloud.lessonProgress&&typeof cloud.lessonProgress==='object'?cloud.lessonProgress:{}) as Record<string,LessonProgressSnapshot>);
+  const flashcards:Record<string,any>={...(cloud.flashcardProgress as Record<string,any>||{})};
+  for(const [id,value] of Object.entries(local.flashcardProgress as Record<string,any>||{})){
+    const prior=flashcards[id];
+    if(!prior||String(value?.lastReviewedAt||'')>=String(prior.lastReviewedAt||''))flashcards[id]=value;
+  }
+  merged.flashcardProgress=flashcards;
   const mergeUniqueStrings=(key:'rewardLedger'|'earnedAchievementIds'|'completedQuestIds')=>{
     merged[key]=[...new Set([...(Array.isArray(cloud[key])?cloud[key] as string[]:[]),...(Array.isArray(local[key])?local[key] as string[]:[])])];
   };

@@ -1698,7 +1698,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Directly inspected Janis, Essentials of Plastic Surgery, 3rd ed. (2022), Chapter 69, pp. 942–956.
 - [x] Directly inspected Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023), Chapter 69, pp. 609–616; reviewed the 13-question chapter and answer explanations. All PLASTQUEST questions are newly written.
 - [x] Directly inspected UEMS PRAS ETR Version 2/2024, Lymphatics and Lymphedema, pp. 119–120, including BASIC, INTERMEDIATE and ADVANCED knowledge, clinical skills and technical procedures.
-- [x] Added src/LearningEngine/lymphedemaLesson.ts with 25 structured teaching sections and 20 original five-option SBA Knowledge Check questions.
+- [x] Added src/LearningEngine/lymphedemaLesson.ts with 29 structured teaching sections and 20 original five-option SBA Knowledge Check questions (count confirmed in the 2026-12-05 audit).
 - [x] Covered lymphatic anatomy and physiology, ISL staging, primary and secondary disease, genetic associations, complications, clinical assessment, differential diagnosis including lipedema, lymphoscintigraphy, MR lymphangiography, ICG, CDT, Barcelona surgical decision framework, LVA, VLNT, donor-site selection and reverse mapping, interposition lymph vessel transplantation, liposuction, Charles/modified Charles/Miller procedures, prophylactic LVA and surgical complications.
 - [x] Recorded the limits of available material: detailed operative indications and steps for Homans, Thompson and Sistrunk procedures are not included in the inspected pages and are not invented.
 - [x] Integrated into Study Room routing, Medical Search indexing and Source Crosswalk; existing curriculum topic retained without duplication.
@@ -4143,3 +4143,18 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Source-inspected/source-mapped; independent specialist clinical validation remains pending. Final visual UI inspection remains with project owner.
 - GitHub Actions verification pending for the latest Foot Ulcers changes.
 - **Next Study Room topic in App order: Lymphedema.**
+
+
+## 2026-12-05 — Lymphedema retrospective source and quality audit
+
+- Re-inspected Janis Chapter 69 (pp. 942–956), Q&A Companion Chapter 69 (pp. 609–616), and UEMS 2024 Lymphatics and Lymphedema (pp. 119–120).
+- Confirmed the existing lesson and Study Room route; no duplicate lesson was created.
+- Confirmed 29 teaching sections and 29 independent Reveal Answer checkpoints, plus 20 original final SBA questions.
+- Balanced SBA answer positions to A–E four each, preserving keyed correct answers; zero invalid keys, duplicate checkpoint prompts, duplicate SBA prompts or exact checkpoint–SBA prompt overlaps.
+- Refined global filariasis question and explanation; added source-grounded ivermectin note with current regional regimen caveat.
+- Removed duplicated teaching sentence in lipedema differential and corrected checkpoint grammar.
+- Reconfirmed ISL stages versus M.D. Anderson ICG stages and imaging roles.
+- Review report: `docs/content-reviews/LYMPHEDEMA_REVIEW.md`.
+- Independent specialist clinical validation and final visual UI inspection remain pending.
+- Latest edits and report require fresh GitHub Actions verification.
+- **Next Study Room topic in App order: Hand Anatomy and Biomechanics (Janis Chapter 70).** Inspect existing lesson/source mapping before any changes.

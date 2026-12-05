@@ -4605,7 +4605,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Rewired src/data/flashcards.ts to use only the curated Pearls catalogue; existing learner progress and scheduler IDs remain stable for the new curated card IDs. Old checkpoint-derived progress records may remain in account snapshots but no longer correspond to visible cards.
 - [x] Added chapter/page/edition provenance to card metadata and a discreet source line in the learner card view.
 - [x] Updated docs/FLASHCARDS_PRODUCT_SPEC.md and added the source map.
-- [ ] Run and inspect CI for this source redesign (TypeScript, Vite, validators and Worker check).
+- [x] GitHub Actions #2715 (run id 47556147374) passed on code commit 3b2606f50555ce39a86614f53500bcb8d6b69d19: npm install, npm run build (including TypeScript/Vite and all validators) and npm run worker:check succeeded.
 - [ ] Audit the 20 pilot cards for clinical accuracy and wording; source extraction alone is not equivalent to current clinical validation.
 - [ ] After the pilot quality gate, proceed through the source map in Study Room-aligned batches. Do not bulk-generate the whole book without per-card review.
 - [ ] Visual acceptance on desktop/mobile remains pending.

@@ -3432,3 +3432,11 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Logged three source-comparison points without changing the lesson: (1) classification labels/cut-offs are overlapping and system-dependent; (2) source-specific risk estimates and early-childhood risk timing are omitted in favour of cautious non-numeric wording; (3) Essentials/Q&A provide more explicit CNS imaging recommendations and Q&A gives an early MRI timing window than the current lesson states. These require clinical/editorial reconciliation, not silent correction.
 - The 20 final MCQs remain clinically framed; no learner-facing source/curriculum recall wording was identified. No content, answers, routes, section structure or interactions were modified.
 - The lesson remains **audit-complete / specialist validation pending**, not clinically approved or learning-ready. No rebuild was performed.
+
+
+## 2026-12-05 — CMN audit closure and sequence handoff
+
+- Supersedes the earlier “source verification remains open” note: the five-source cross-check is now complete for the relevant available material. The 2014 Oral Board Study Guide contains no CMN-specific case/content.
+- The actual visible Study Room order in `src/App.tsx` places **Congenital melanocytic nevi** last in Skin & Soft Tissue. The next existing topic is **Head and neck embryology** in Head & Neck.
+- Continue with a read-only source audit of that existing lesson. Do not rebuild it or change learner-facing information without explicit approval.
+- Documentation-only CI status: checked commit workflow associations; see handoff report for whether a workflow was triggered. The prior Vascular Anomalies code build remains successful.

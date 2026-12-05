@@ -4300,3 +4300,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Independent specialist clinical validation and final visual UI inspection remain pending.
 - Latest lesson/report/roadmap edits require fresh GitHub Actions verification.
 - **Next Study Room topic:** Nerve Transfers. Inspect existing lesson/source mapping before editing or creating anything.
+
+
+## 2026-12-05 — Nerve Transfers retrospective audit
+
+- Re-inspected Janis Chapter 83 (pp. 1163–1174), Q&A Companion Chapter 83 (pp. 735–744), and UEMS 2024 Hand Surgery — Microsurgical Repair of the Nerves (pp. 122–123).
+- Confirmed the existing dedicated Study Room lesson and route; no duplicate lesson created. Brachial Plexus remains a separate topic.
+- Found only 2 independent Reveal Answer checkpoints for 15 sections. Added 13 checkpoints; all 15/15 sections now have independent Reveal Answer controls.
+- Rebalanced 15 final SBA answer positions to A–E three each; aligned answer text; zero duplicate checkpoint prompts, duplicate SBA prompts or exact checkpoint–SBA prompt overlap.
+- Reconfirmed donor MRC M4 requirement, 14–18-month motor endplate window as a general guide, end-to-end/end-to-side/supercharge distinctions, shoulder/elbow/radial/intrinsic/sensory transfers and motor re-education.
+- Structural checks: zero missing checkpoints and zero invalid answer keys.
+- Lesson v1.0.1; report: `docs/content-reviews/NERVE_TRANSFERS_REVIEW.md`.
+- Independent specialist clinical validation and final visual UI inspection remain pending.
+- Latest lesson/report/roadmap edits require fresh GitHub Actions verification.
+- **Next Study Room topic:** Brachial Plexus. Inspect existing lesson/source mapping before editing or creating anything.

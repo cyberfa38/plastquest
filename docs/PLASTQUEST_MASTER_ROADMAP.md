@@ -4018,3 +4018,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review report: `docs/content-reviews/NIPPLE_AREOLA_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions verification pending.
 - **Next Study Room topic in App order: Chest Wall Reconstruction** (first topic in Trunk & Lower Extremity).
+
+
+## 2026-12-05 — Chest Wall Reconstruction audit
+
+- Audited Janis Essentials Chapter 61 (pp. 829–844), Q&A Companion Chapter 61 (pp. 551–555), and UEMS 2024 Chest Wall Reconstruction (pp. 50–51).
+- Confirmed the App curriculum sequence: Chest Wall Reconstruction is first in Trunk & Lower Extremity, followed by Abdominal Wall Reconstruction.
+- Verified reconstruction goals, skeletal support thresholds as contextual guides, Pairolero/Arnold, Starzynski and Amsterdam classification distinctions, staged debridement/NPWT, regional flap choices, radiation effects, empyema/BPF management and congenital chest wall deformities.
+- Corrected explicit omental pedicle description to gastroepiploic vessels and corrected Janis Chapter 61 page range to pp. 829–844 in lesson metadata and Source Crosswalk.
+- Confirmed 19 teaching sections and 19 independent Reveal Answer checkpoints; rewrote all 19 prompts to reduce overlap with final MCQs.
+- Preserved all 20 final MCQ stems, answer content and explanations; reordered options and updated correct indices to distribute answers evenly (four each across A–E). Verified five options, answer keys, unique prompts and no exact checkpoint/MCQ prompt overlap.
+- Confirmed App import, direct Study Room route and Source Crosswalk mapping. Updated lesson to version 1.0.1.
+- Review report: `docs/content-reviews/CHEST_WALL_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- GitHub Actions verification pending.
+- **Next Study Room topic in App order: Abdominal Wall Reconstruction.**

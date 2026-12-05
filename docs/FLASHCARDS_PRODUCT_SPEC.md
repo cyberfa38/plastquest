@@ -11,11 +11,11 @@ Flashcards complement Study Room; they do not replace lessons, section Reveal An
 - Pearls of Wisdom is the primary high-yield source for the initial curated flashcard bank; its 93-chapter catalogue has been mapped to existing Study Room topics in `docs/PEARLS_OF_WISDOM_FLASHCARD_SOURCE_MAP.md`.
 - Existing Study Room checkpoints are not automatically converted into flashcards. The first generator did this and produced weak, lesson-objective-style prompts; that approach has been retired.
 - Cards are authored as original PLASTQUEST recall prompts from source facts. Do not reproduce the book's question/answer pairs verbatim or create a substitute copy of its Q&A bank.
-- Preserve source title, edition, chapter and printed page range on every card, alongside the Study Room topic mapping.
+- Preserve source title, edition, chapter and printed page range in internal card metadata, alongside the Study Room topic mapping. This provenance is for editorial traceability only and must never be shown to learners.
 - One card should test one high-yield fact, definition, anatomical relationship, classification, hallmark sign, association, diagnostic principle or management pitfall.
 - Keep the front direct and answerable; keep the back concise. Add an explanation only when it improves recall or prevents a common misconception.
 - Exclude low-value facts and time-sensitive treatment regimens until independently checked against current authoritative guidance.
-- Other trusted PLASTQUEST sources may supplement Pearls where the book lacks coverage; provenance and validation status must remain explicit.
+- Other trusted PLASTQUEST sources may supplement the primary source where coverage is missing; provenance and validation status must remain explicit internally. Never display source names, book/chapter/page/edition citations, or a generic source label in any learner-facing Flashcards view. Clinical review status, if shown, must be independent of and separate from provenance.
 - Do not turn final MCQs into duplicate flashcards. The MCQ bank remains a separate assessment format.
 - Stable IDs must be source/topic based and must not change when wording is edited, so review history survives content improvements.
 

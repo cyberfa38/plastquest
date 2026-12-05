@@ -3583,3 +3583,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review record: `docs/content-reviews/NASAL_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions Build check triggered by the source-metadata update; final status to be appended after completion.
 - **Next existing eligible Head & Neck topic in visible App order: Eyelid reconstruction.** Facial-fracture topics remain excluded from this audit sequence.
+
+
+## 2026-12-05 — Eyelid Reconstruction source audit
+
+- Audited the existing eyelid reconstruction lesson against Janis Essentials Chapter 40 (pp. 529–547), Q&A Companion Chapter 40 (pp. 364–371), Pearls of Wisdom Chapter 78 (pp. 751–760), and UEMS 2024 adjacent orbital/aesthetic periocular competencies (printed pp. 68–69 and 19–21).
+- Preserved all 15 teaching sections, 15 existing checkpoints, 15 final MCQs, IDs, answer keys, topic key, route and clinical teaching prose.
+- Added Pearls Chapter 78 to internal source metadata.
+- Corrected UEMS mapping: pp. 19–21 are adjacent aesthetic periocular competencies, not a direct eyelid-defect reconstruction module. Added the separate Orbital Surgery eyelid anatomy/malposition mapping (pp. 68–69) and clarified that UEMS 2024 has no dedicated eyelid-defect reconstruction module.
+- Searched the 2014 Case Review; no directly relevant eyelid reconstruction chapter/case was identified, so no Case Review mapping was invented.
+- Confirmed direct App.tsx rendering through LessonRenderer, lessonSearchIndex entry and sourceCrosswalk topic entry.
+- Logged missing Hewes flap detail, 9 checkpoint/final-MCQ overlap pairs and the Hughes flap division timing range across sources. No learner-facing teaching text, checkpoint or MCQ was changed.
+- Review record: `docs/content-reviews/EYELID_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- GitHub Actions Build check triggered by the metadata update; final status to be appended after completion.
+- **Next existing Head & Neck topic in visible App order: Ear reconstruction.**

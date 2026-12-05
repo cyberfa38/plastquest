@@ -21,7 +21,7 @@
 | Ch. | Book chapter (printed start) | Existing Study Room mapping | Status / notes |
 |---:|---|---|---|
 | 1 | Strategies for Studying (p.1) | No dedicated Study Room lesson | Added 13 original board-study strategy recall cards; historical ABPS test-format details and dated pass-rate data excluded. |
-| 2 | History of Plastic Surgery (p.9) | None | Optional historical facts only if scope expands. |
+| 2 | History of Plastic Surgery (pp.9–13) | No dedicated Study Room lesson | Added 24 focused historical recall cards: terminology, landmark reconstructive techniques, skin-graft milestones, wartime specialty development, craniofacial surgery and microsurgery. Dated historical claims are labelled as chapter-era facts, not current clinical guidance. |
 | 3 | Periorbital Region and Blepharoplasty (p.17) | Blepharoplasty; Blepharoptosis; Eyelid Reconstruction; Aesthetic Facial Anatomy | Partial/split. |
 | 4 | Chemodenervation / BoNT-A (p.29) | Neurotoxins; Aesthetic Facial Anatomy | Direct/partial. |
 | 5 | Brow Lift (p.35) | Brow Lift; Aesthetic Facial Anatomy | Direct. |

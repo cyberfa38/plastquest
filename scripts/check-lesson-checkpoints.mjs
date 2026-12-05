@@ -86,6 +86,10 @@ function unquote(value) {
   return text.slice(1, -1);
 }
 
+function isCurriculumMetaQuestion(prompt) {
+  return /explicitly included|explicitly specified|according to (the )?(uems|curriculum|source)|what does (the )?(uems|curriculum|source) say|which (knowledge|competencies) (is|are) (listed|included)/i.test(prompt);
+}
+
 function mappedSectionCheckpoint(source, id) {
   const match = source.match(/const sectionCheckpoints[\s\S]*?=\s*\{([\s\S]*?)\n\};/);
   if (!match || !source.includes('checkpoint:sectionCheckpoints[id]')) return false;
@@ -116,6 +120,7 @@ for (const filename of files) {
         const prompt = unquote(args[5]), answer = unquote(args[6]), explanation = unquote(args[7]);
         totals.checkpoints++;
         if (!prompt || !answer || !explanation) errors.push(filename + ': helper section ' + id + ' has incomplete checkpoint content');
+        if (prompt && isCurriculumMetaQuestion(prompt)) errors.push(filename + ': helper checkpoint ' + id + ' uses curriculum-meta wording instead of a clinical question');
         else if (checkpointPrompts.has(prompt.trim().toLowerCase())) errors.push(filename + ': duplicate checkpoint prompt: ' + prompt);
         else checkpointPrompts.add(prompt.trim().toLowerCase());
       } else if (mappedSectionCheckpoint(source, id)) {
@@ -136,6 +141,7 @@ for (const filename of files) {
     totals.checkpoints++;
     const prompt = section.match(/\bcheckpoint\s*:\s*\{[\s\S]*?\bquestion\s*:\s*(['"])(.*?)\1/)?.[2];
     if (!prompt) errors.push(filename + ': checkpoint ' + id + ' has no question');
+    else if (isCurriculumMetaQuestion(prompt)) errors.push(filename + ': checkpoint ' + id + ' uses curriculum-meta wording instead of a clinical question');
     else if (checkpointPrompts.has(prompt.trim().toLowerCase())) errors.push(filename + ': duplicate checkpoint prompt: ' + prompt);
     else checkpointPrompts.add(prompt.trim().toLowerCase());
     if (!/\bexpectedAnswer\s*:\s*['"]/.test(section)) errors.push(filename + ': checkpoint ' + id + ' has no expected answer');
@@ -151,6 +157,7 @@ for (const filename of files) {
       totals.helperQuestions++;
       const prompt = unquote(args[1]);
       if (!prompt) errors.push(filename + ': helper Knowledge Check item has no prompt');
+      else if (isCurriculumMetaQuestion(prompt)) errors.push(filename + ': final Knowledge Check item uses curriculum-meta wording instead of a clinical question');
       else if (prompts.has(prompt.trim().toLowerCase())) errors.push(filename + ': duplicate final Knowledge Check prompt: ' + prompt);
       else prompts.add(prompt.trim().toLowerCase());
       const optionCount = splitTopLevel(args[2].trim().slice(1, -1)).length;
@@ -162,6 +169,7 @@ for (const filename of files) {
     if (!/\btype\s*:\s*['"]single-best-answer['"]/.test(question)) errors.push(filename + ': final Knowledge Check item is not single-best-answer');
     const prompt = question.match(/\bprompt\s*:\s*(['"])(.*?)\1/)?.[2];
     if (!prompt) errors.push(filename + ': final Knowledge Check item has no prompt');
+    else if (isCurriculumMetaQuestion(prompt)) errors.push(filename + ': final Knowledge Check item uses curriculum-meta wording instead of a clinical question');
     else if (prompts.has(prompt.trim().toLowerCase())) errors.push(filename + ': duplicate final Knowledge Check prompt: ' + prompt);
     else prompts.add(prompt.trim().toLowerCase());
     const answer = question.match(/\bcorrectIndex\s*:\s*(\d+)/)?.[1];

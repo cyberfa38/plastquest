@@ -1,6 +1,6 @@
 # PLASTQUEST Master Product Roadmap
 **Status:** Living roadmap — authoritative continuation point  
-**Last updated:** 2026-12-05 — Pearls Chapter 6 added; Chapter 7 next  
+**Last updated:** 2026-12-05 — Pearls Chapter 7 added; Chapter 8 next  
 **North star:** Become the most useful plastic surgery learning platform across the learner journey—from first exposure to plastic surgery through residency, fellowship, specialist practice, and board preparation.
 
 > PLASTQUEST is a knowledge and clinical-reasoning platform first, an exam simulator second, and a game that makes consistent learning rewarding throughout.
@@ -4725,3 +4725,12 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Excluded dated complication rates, fixed blood-pressure thresholds, and perioperative drug regimens from the 2016 source.
 - **Next source chapter: Chapter 7 — Otoplasty (printed p. 51).**
 - All Chapter 6 cards remain `source-extracted`; latest GitHub Actions verification is pending.
+
+
+## 2026-12-05 — Pearls Chapter 7: Otoplasty
+
+- Added 22 original cards mapped to the verified related Study Room lesson ID `head-neck-ear-reconstruction`. There is no separate Otoplasty lesson; this limitation is recorded in the source map rather than inventing a lesson ID.
+- Coverage: prominent-ear deformity analysis, antihelical fold correction, Mustardé and Furnas sutures, Gibson’s principle, Stenström scoring, conchal reduction/setback, lobule assessment, neonatal molding, hidden helix, telephone deformity, haematoma and chondritis.
+- No microtia reconstruction content was added; the source chapter’s otoplasty scope was kept distinct from the broader congenital ear reconstruction curriculum.
+- **Next source chapter: Chapter 8 — Rhinoplasty (printed p. 59).**
+- Latest data commit requires GitHub Actions verification; Chapter 7 cards remain `source-extracted`, not clinically validated.

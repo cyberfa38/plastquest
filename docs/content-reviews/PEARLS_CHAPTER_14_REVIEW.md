@@ -9,7 +9,7 @@
 - Reviewed all 24 existing Chapter 14 cards.
 - Refined six cards: androgenetic alopecia hair-cycle changes; 5-alpha-reductase/DHT mechanism; telogen versus anagen effluvium; donor-zone selection; regional recipient-hair orientation; limitations of laser treatment for non-pigmented hair.
 - Added five cards: post-transplant shedding; FUE transection risk; scalp laxity before FUT strip harvest; early postoperative graft protection; IPL versus laser distinction.
-- Chapter 14 now contains 29 cards (24 reviewed + 5 added).
+- **Repository count reconciliation (2026-12-06):** the current flashcard source contains 26 IDs with the `pearls:ch14:` prefix, not 29. The earlier `24 reviewed + 5 added` subtotal does not reconcile with the committed source; use 26 as the verified current count. No Chapter 14 card was changed during the Chapter 15 audit.
 - Total Pearls flashcard IDs: 506. Duplicate IDs: none. Existing IDs and review history preserved.
 
 ## Clinical synthesis and source comparison

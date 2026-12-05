@@ -3724,3 +3724,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review record: `docs/content-reviews/FACIAL_REANIMATION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions Build check #2370 passed after the source-provenance correction; Build check #2374 was triggered by the learner-facing question/checkpoint refinement and is pending final verification.
 - **Next unique, not-yet-audited Head & Neck topic in visible App order: Velopharyngeal dysfunction.** Nasal trauma is an alias of the already-audited Nasal and Ear Trauma lesson; Surgical Treatment of Migraine Headaches and Principles of Head & Neck Cancer have already been audited. Facial fractures and Mandibular fractures remain excluded under the existing scope decision.
+
+
+## 2026-12-05 — Scalp and Calvarial Reconstruction audit
+
+- Audited the existing lesson against Janis Essentials Chapter 39 (pp. 517–529), Q&A Companion Chapter 39 (pp. 354–363), Pearls of Wisdom Chapters 55 (pp. 549–550) and 81 (pp. 777–784), Case Review 2014 Chapter 41 (pp. 172–173), and UEMS adjacent aesthetic scalp/microsurgery competencies (pp. 19–20, 121–124).
+- Added 16 independent section-level Knowledge Check checkpoints (one per section). Preserved all 20 final MCQs, IDs, answer keys, topic key, route and existing teaching prose.
+- Added Pearls Chapters 55/81 and Case Review Chapter 41 to internal source metadata.
+- Corrected UEMS mapping: pp. 19–20 are adjacent aesthetic scalp competencies, not a dedicated scalp/calvarial reconstruction module. Added general UEMS microsurgery competencies (pp. 121–124).
+- Confirmed direct App.tsx rendering through LessonRenderer, lessonSearchIndex entry and sourceCrosswalk topic entry.
+- Logged source nuances: one artery/one vein versus one artery/two veins for scalp replantation; replantation preparation; staged management of infected cranioplasty; pericranial flap use; additional free-flap options; free-flap positioning; split-calvarial harvest hazards; and 20% scalp-expansion overcorrection.
+- Logged four incomplete-sentence/grammar issues in existing teaching prose. No existing teaching text or final MCQ was edited.
+- Review record: `docs/content-reviews/SCALP_CALVARIAL_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- GitHub Actions Build check triggered by source metadata/checkpoint update; final status to be appended after completion.
+- **Next existing Head & Neck topic in visible App order: Cheek reconstruction.**

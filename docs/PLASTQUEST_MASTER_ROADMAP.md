@@ -3961,4 +3961,18 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Logged that the core Janis/UEMS pages do not enumerate every named intercostal perforator flap (LICAP/LTAP/AICAP/MICAP); Pearls supports TAP/TDAP and general breast perforator options. Named intercostal options remain as advanced clinical knowledge, with source-depth limitation recorded.
 - Preserved the remaining lesson content and answer keys. Review record: `docs/content-reviews/ONCOPLASTIC_TECHNIQUES_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions verification pending.
-- **Next Breast topic in visible Study Room order: Autologous Reconstruction.**
+- **Next Breast topic in visible Study Room order: Implant-Based Breast Reconstruction.**
+
+
+## 2026-12-05 — Autologous Breast Reconstruction audit
+
+- Audited the existing lesson against Janis Essentials Chapter 57 (pp. 777–793), Q&A Companion Chapter 57 (pp. 517–526), Pearls of Wisdom Chapters 24 (pp. 195–210) and 74 (pp. 713–726), 2014 Oral Board Study Guide Chapter 25 (pp. 109–112), and UEMS 2024 Autologous Tissue-Based Techniques (pp. 39–40).
+- Confirmed 19 structured teaching sections and 19 independent section-level Knowledge Checks; 20 final five-option MCQs with valid correct-answer indices.
+- Removed duplicated checkpoint recall, balanced correct MCQ answer positions evenly across the five options, and preserved answer content and explanations.
+- Added perioperative safety and recovery teaching to cover UEMS positioning, pressure-area/nerve protection, skin preparation, antibiotic prophylaxis and postoperative-care planning.
+- Clarified that approximately six months after radiotherapy is a commonly described interval, not a universal rule; timing remains individualised.
+- Added Pearls Chapters 24 and 74 and 2014 Case Review Chapter 25 to lesson metadata and Source Crosswalk; expanded UEMS perioperative competency mapping.
+- Confirmed App import/rendering, visible Breast order, Medical Search discovery and Source Crosswalk registration.
+- Review record: `docs/content-reviews/AUTOLOGOUS_BREAST_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- GitHub Actions verification pending.
+- **Next Study Room topic:** Implant-Based Breast Reconstruction — inspect current lesson and source mapping before further changes.

@@ -4384,3 +4384,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Independent specialist clinical validation and final visual UI inspection remain pending.
 - Latest lesson/report/roadmap edits require fresh GitHub Actions verification.
 - **Next Study Room topic in App order:** Dupuytren Disease. Inspect existing lesson/source mapping before editing or creating anything.
+
+
+## 2026-12-05 — Dupuytren Disease retrospective source and question audit
+
+- Re-inspected Janis Chapter 97 (pp. 1353–1362), Q&A Companion Chapter 97 (pp. 853–856), and UEMS 2024 Hand Surgery — Dupuytren's Disease (pp. 84–85).
+- Confirmed the existing 22-section Study Room lesson and route; no duplicate lesson created.
+- Confirmed 22/22 independent Reveal Answer checkpoints.
+- Rebalanced 20 final SBA answer positions to A–E four each; aligned Hueston tabletop answer text; zero duplicate checkpoint prompts, duplicate SBA prompts or exact checkpoint–SBA prompt overlaps.
+- Reconfirmed diathesis, Luck phases, fascial cord anatomy, spiral cord neurovascular displacement, Cleland sparing, Hueston test, MCP >30°/any PIP surgical threshold, needle fasciotomy recurrence, collagenase, limited fasciectomy, dermofasciectomy and PIP correction limits.
+- Structural checks: zero missing checkpoints, invalid answer keys or exact checkpoint–SBA prompt overlaps.
+- Lesson v1.0.1; report: `docs/content-reviews/DUPUYTREN_DISEASE_REVIEW.md`.
+- Independent specialist clinical validation and final visual UI inspection remain pending.
+- Latest lesson/report/roadmap edits require fresh GitHub Actions verification.
+- **Next Study Room topic:** Compression Neuropathies. Inspect existing lesson/source mapping before editing or creating anything.

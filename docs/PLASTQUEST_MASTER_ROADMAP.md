@@ -3933,3 +3933,18 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review record: `docs/content-reviews/GYNECOMASTIA_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions verification pending.
 - **Next Breast topic in visible App order: Breast cancer.**
+
+
+## 2026-12-05 — Breast Cancer audit
+
+- Audited the existing 18-section Breast Cancer lesson against Janis Essentials Chapter 56 (pp. 763–776), Q&A Companion Chapter 56 (pp. 508–516), Pearls of Wisdom Chapters 20–22 (pp. 157–180), Oral Board Study Guide 2014 Chapter 25: Breast Cancer Reconstruction (pp. 109–112), and UEMS 2024 Breast Cancer competencies (pp. 31–34).
+- Confirmed 18 independent section-level Knowledge Checks and 20 final MCQs with five options and valid correct-answer indices. No duplicate section IDs, MCQ IDs or exact duplicate checkpoint prompts.
+- Confirmed App import/rendering, visible Breast topic order, lessonSearchIndex registration and sourceCrosswalk entry.
+- Added missing source metadata and crosswalk mappings for Pearls Chapters 20–22 and Oral Board Study Guide 2014 Chapter 25. Updated the lesson review date.
+- Corrected a definite grammar defect in the staging section while preserving its clinical instruction to use the current UICC/AJCC edition and local protocol.
+- Preserved the existing teaching algorithms, section checkpoints, final MCQs, options, answer keys and explanations; no definite clinical error requiring a change to those elements was established.
+- Confirmed appropriate treatment of triple assessment, core biopsy, pathology/biomarkers, anatomic versus prognostic staging, breast conservation/radiotherapy, axillary de-escalation and individualized reconstruction planning.
+- Logged UEMS expansion opportunities: screening programme delivery/limitations, risk models, pregnancy-associated disease, primary medical therapy, palliative options and complications. These are depth gaps for a future authorised expansion, not confirmed inaccuracies.
+- Review record: `docs/content-reviews/BREAST_CANCER_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- GitHub Actions verification pending.
+- **Next Breast topic in visible App order: Oncoplastic Techniques.**

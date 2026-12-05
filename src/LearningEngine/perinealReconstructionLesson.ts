@@ -86,7 +86,7 @@ export const perinealReconstructionLesson: PlasticSurgeryLesson = {
  id: 'pr-gracilis', title: 'Gracilis flap', kind: 'anatomy', estimatedMinutes: 7,
  content: 'The gracilis flap is based on the medial circumflex femoral vessels. It can be harvested as a muscle-only flap for dead-space management or as a myocutaneous flap for skin coverage. It is useful for smaller to moderate perineal defects and rectovaginal fistulae. Bilateral gracilis flaps may be needed for a larger cavity. Its arc of rotation may be inadequate for high intraperitoneal defects after APR, so it should not be selected when the required reach or volume is beyond its capacity.',
  bullets: ['Vascular supply: medial circumflex femoral vessels.', 'Can be muscle-only or myocutaneous.', 'Useful for moderate defects and rectovaginal fistula.', 'Bilateral flaps may be required for larger dead space.', 'May not reach high intraperitoneal defects after APR.'],
- checkpoint: { question: 'How would you decide whether one or two gracilis flaps are needed for a pelvic defect?', expectedAnswer: 'Assess the cavity's volume, height and reach; bilateral flaps may be needed when one flap cannot adequately obliterate the dead space.', explanation: 'A gracilis flap may not reach high intraperitoneal defects after APR.' },
+ checkpoint: { question: 'How would you decide whether one or two gracilis flaps are needed for a pelvic defect?', expectedAnswer: 'Assess cavity volume, height and reach; bilateral flaps may be needed when one flap cannot adequately obliterate the dead space.', explanation: 'A gracilis flap may not reach high intraperitoneal defects after APR.' },
  },
  {
  id: 'pr-alt', title: 'Anterolateral thigh flap', kind: 'clinical-application', estimatedMinutes: 7,

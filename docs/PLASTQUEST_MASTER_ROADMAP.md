@@ -4398,3 +4398,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Independent specialist clinical validation and final visual UI inspection remain pending.
 - Latest lesson/report/roadmap edits require fresh GitHub Actions verification.
 - **Next Study Room topic:** Compression Neuropathies. Inspect existing lesson/source mapping before editing or creating anything.
+
+
+## 2026-12-05 — Compression Neuropathies retrospective audit
+
+- Re-inspected Janis Chapter 92 (pp. 1272–1286), Q&A Companion Chapter 92 (pp. 805–811), and UEMS 2024 Nerve and Nerve-related Disorders (pp. 91–93, 122–123).
+- Confirmed the existing 28-section Study Room lesson, Medical Search registration, Source Crosswalk node and direct route; no duplicate topic created.
+- Confirmed 28/28 independent Reveal Answer checkpoints.
+- Rebalanced 20 final SBA answer positions to A–E four each; zero invalid answer keys, duplicate checkpoint prompts, duplicate SBA prompts or exact checkpoint–SBA overlaps.
+- Corrected the Q&A Companion page range from 810–811 to the full chapter range 805–811.
+- Reconfirmed CTS sensory anatomy, Arcade of Frohse, radial tunnel versus PIN palsy, Guyon canal zones I–III, ulnar artery aneurysm, Wartenberg sign versus syndrome and UEMS BASIC/INTERMEDIATE/ADVANCED decompression competencies.
+- Lesson v1.0.1; report: `docs/content-reviews/COMPRESSION_NEUROPATHIES_REVIEW.md`.
+- Independent specialist clinical validation and final visual UI inspection remain pending.
+- Latest lesson/report/roadmap edits require fresh GitHub Actions verification.
+- **Next Study Room topic:** Tendon Transfers. Inspect existing lesson/source mapping before editing or creating anything.

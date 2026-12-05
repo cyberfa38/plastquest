@@ -4893,3 +4893,14 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Internal review record: `docs/content-reviews/PEARLS_CHAPTER_05_REVIEW.md`.
 - Chapter 4 CI run `47568889529` passed. Chapter 5 flashcard commit `e6a79fe361346a247c19fbba0f655306e06d69fd` CI run `47569396358` was queued at the time of the review entry; verify latest build and Worker checks before sign-off.
 - **Next audit target: Chapter 6.** Continue the retrospective audit sequentially through Chapter 14 before returning to Chapter 15 — Body Contouring.
+
+
+## 2026-12-06 — Pearls Chapter 6: Facelift (Rhytidectomy) quality audit
+
+- Reviewed all 26 existing Chapter 6 cards against Pearls of Wisdom, 3rd ed. (2016), Chapter 6, printed pp. 41–49, with cross-source checks against available Janis material where directly comparable.
+- Added nine high-yield cards for facial flap perfusion, malar-fat vascular preservation, haematoma risk factors, symptomatic great auricular nerve injury, skin-flap slough, alopecia/hairline distortion, pixie-ear prevention, male pretragal incision planning and subperiosteal midface-lift selection.
+- Existing SMAS/retaining-ligament anatomy, technique comparisons, nerve-safe planes, neck assessment and haematoma management cards were retained. Medication-related risk counselling was phrased without carrying forward fixed source-era drug-stop instructions.
+- Chapter 6 now contains 35 cards (26 reviewed + 9 added). Total Pearls flashcard IDs: 451; duplicate IDs: none. Existing IDs and review history preserved.
+- The three Chapter 5 CI failures were investigated. The flashcard build log identified an extra opening brace before the new Chapter 5 cards and a missing opening brace before the first Chapter 6 card. Both defects were repaired in the Chapter 6 flashcard commit; fresh CI verification is required before declaring the build healthy.
+- Internal review record: `docs/content-reviews/PEARLS_CHAPTER_06_REVIEW.md`.
+- **Next audit target: Chapter 7 — Otoplasty (printed p. 51).** Continue sequentially through Chapter 14 before resuming the forward queue at Chapter 15 — Body Contouring.

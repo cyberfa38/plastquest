@@ -37,7 +37,7 @@
 | 15 | Body Contouring (p.115) | Abdominoplasty; Massive Weight Loss Body Contouring; Brachioplasty; Medial Thigh Lift; Liposuction; Buttock Augmentation | Direct/split. Audited 2026-12-06; 27 original cards added across existing lessons. |
 | 16 | Suction Lipectomy (p.125) | Liposuction; Massive Weight Loss Body Contouring | Direct. Audited 2026-12-06; 23 original cards added to existing Liposuction lesson. |
 | 17 | Breast Anatomy / Embryology (p.135) | Breast Anatomy and Embryology; Congenital Breast Deformities | Direct. Audited 2026-12-06; 20 original cards added to existing Breast Anatomy and Embryology lesson. |
-| 18 | Breast Augmentation (p.143) | Breast Augmentation; Augmentation-Mastopexy | Direct. |
+| 18 | Breast Augmentation (p.143) | Breast Augmentation; Augmentation-Mastopexy | Direct. Audited 2026-12-06; 16 original cards added to existing Breast Augmentation lesson. |
 | 19 | Breast Implant Efficacy and Safety (p.151) | Breast Augmentation; Implant-Based Breast Reconstruction; Secondary Breast Reconstruction | Partial/split. |
 | 20 | Breast Cancer (p.157) | Breast Cancer; Oncoplastic Breast Surgery; Breast Assessment | Direct/partial. |
 | 21 | Skin-Sparing Mastectomy (p.175) | Breast Cancer; Implant-Based Breast Reconstruction; Autologous Breast Reconstruction | Partial/split. |

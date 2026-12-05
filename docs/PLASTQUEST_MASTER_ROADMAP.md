@@ -4632,3 +4632,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Replaced the ambiguous "No reviewed flashcards" empty-search message with wording that accurately describes the Pearls card catalogue.
 - [ ] Verify the UI transparency commit with GitHub Actions; actual desktop/mobile visual acceptance remains pending and cannot be inferred from a source-code review.
 - [ ] Next topic must follow the actual Study Room order in src/App.tsx: after Hand Infections comes Benign and Malignant Masses of the Hand. This maps to Pearls Chapter 31 (Hand Tumors), despite the book's numeric sequence placing Chapter 31 before the already-piloted Chapter 32. Do not jump to Chapter 33 Dupuytren Disease yet; that Study Room topic appears earlier in the Hand Surgery list.
+
+
+## 2026-12-05 — Hand Tumors flashcard batch (Study Room next topic)
+- [x] Verified GitHub Actions #2723 (run id 47557682291) passed for the Flashcards UI status-transparency change: npm install, npm run build, TypeScript/Vite validators and npm run worker:check.
+- [x] Reviewed the actual Hand Surgery Study Room order in src/App.tsx. The next topic after Hand Infections is Benign and Malignant Masses of the Hand (lesson id: hand-masses), not Dupuytren Disease.
+- [x] Inspected Pearls Chapter 31, printed pp. 283–292, and mapped its relevant facts to the existing hand-masses lesson and soft-tissue sarcoma pathway.
+- [x] Added 18 original, source-attributed Chapter 31 recall cards to src/data/pearlsFlashcards.ts. Topics include glomus tumour, mucous cyst, tenosynovial giant cell tumour, peripheral nerve tumours, enchondroma syndromes, bone tumours, hand SCC, DFSP, epithelioid sarcoma, imaging and safe biopsy.
+- [x] Excluded dated or unsafe source recommendations, including old tumour-treatment algorithms and staging/management claims that require contemporary specialist review. Updated sarcoma work-up cards to reflect current imaging-before-biopsy and specialist-planned core biopsy principles.
+- [x] Catalogue integrity check: 38 total cards (20 Chapter 32 + 18 Chapter 31), no duplicate IDs. All new Chapter 31 cards remain source-extracted; none is labelled clinically validated.
+- [ ] Run GitHub Actions for commit 9c02be2ea0fe10f2bcf509cf34b1b6843464610f and fix any build/validator issues.
+- [ ] Perform card-by-card clinical/editorial review of the 18 Chapter 31 cards against current tumour guidelines and the existing hand-masses lesson before marking any card clinically validated.
+- [ ] Desktop/mobile visual acceptance remains open. Source/CSS inspection confirmed responsive layout rules exist, but this is not a substitute for testing the running app at real viewport sizes.

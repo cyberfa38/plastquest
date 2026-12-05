@@ -3775,3 +3775,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review record: `docs/content-reviews/FACE_TRANSPLANTATION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions Build check #2401 completed successfully.
 - **Next existing Study Room topic after Head & Neck: Breast anatomy and embryology.**
+
+
+## 2026-12-05 — Microtia audit
+
+- Audited the existing Microtia lesson against Janis Essentials Chapter 32 (pp. 400–414), Q&A Companion Chapter 32 (approximately pp. 289–292), Pearls of Wisdom Chapters 66 (pp. 635–642), 77 (pp. 743–750) and 93 (pp. 881–883), Case Review 2014 Chapter 14 (pp. 59–63), and UEMS 2024 Ear Anomalies/Ear Reconstruction (pp. 75–77).
+- Added 13 independent section-level Knowledge Check checkpoints (one per section). Preserved all 15 final MCQs and answer keys.
+- Added Pearls Chapters 66/77/93 and Case Review Chapter 14 to internal source metadata.
+- Reworded two MCQ prompts to remove learner-facing UEMS attribution; clinical target, options, correct index and explanation remain unchanged.
+- Confirmed direct App.tsx rendering through LessonRenderer, lessonSearchIndex entry and sourceCrosswalk topic entry.
+- Logged source gaps/nuances: Jahrsdoerfer score and canal-reconstruction criteria; BAHA/canal/auricular sequencing; and technique-dependent reconstruction timing.
+- Recorded a cross-lesson timing discrepancy: Microtia lesson 6–10 years versus Ear Reconstruction lesson 10–12 years. Source protocols vary by technique (Brent around 6; Nagata generally ≥10; Pearls includes 6–7 and 9–10+). No teaching text changed.
+- Review record: `docs/content-reviews/MICROTIA_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- GitHub Actions Build check triggered by source metadata/checkpoint update; final status to be appended after completion.
+- **Next existing Head & Neck topic in visible App order: Prominent ear.**

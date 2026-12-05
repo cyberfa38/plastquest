@@ -129,3 +129,10 @@ There is strong overlap between the book and existing Study Room topics. Apparen
 - Status: source-extracted only. Clinical review and learner-facing visual acceptance remain pending.
 
 - **Additional editorial audit:** source pages 283–292 were re-read against the selected cards. The source explicitly identifies ganglion cysts and giant cell tumours as the first and second most common hand masses; added a concise recall card for this high-yield point (p. 285). The card set remains original wording and selectively curated, not a transcription of the source Q&A. No source citation is to appear in learner-facing Flashcards UI; provenance remains internal metadata only. All Chapter 31 cards remain `source-extracted` pending clinical review.
+
+## Third curation batch — Chapter 38 Rheumatoid Hand
+- Study Room destination: Rheumatoid arthritis of the hand (lesson id: `hand-rheumatoid-arthritis`).
+- Printed pages inspected: 353–364.
+- Initial curated set: 17 original recall cards covering surgical goals, preoperative cervical-spine assessment, joint distribution, rheumatoid wrist/DRUJ patterns, tendon complications, classic syndromes and digital deformities.
+- Excluded dated medication class lists, biologic-agent specifics, prevalence percentages and detailed historical surgical algorithms; these require contemporary clinical review and should not be copied uncritically from a 2016 source.
+- Status: source-extracted only. Clinical review pending. Source provenance remains internal metadata and must not be displayed in learner-facing Flashcards UI.

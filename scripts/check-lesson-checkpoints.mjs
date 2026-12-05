@@ -4,7 +4,7 @@ import path from 'node:path';
 const directory = path.join(process.cwd(), 'src/LearningEngine');
 const files = fs.readdirSync(directory).filter(name => /Lesson\.tsx?$/.test(name)).sort();
 const errors = [];
-const totals = { files: files.length, lessonsWithSections: 0, sections: 0, checkpoints: 0, finalQuestions: 0 };
+const totals = { files: files.length, lessonsWithSections: 0, sections: 0, checkpoints: 0, finalQuestions: 0, helperSections: 0 };
 
 function findArray(source, property) {
   const match = new RegExp('\\b' + property + '\\s*:\\s*\\[').exec(source);
@@ -18,22 +18,47 @@ function findArray(source, property) {
     if (quote) { if (escaped) escaped = false; else if (c === '\\') escaped = true; else if (c === quote) quote = ''; continue; }
     if (c === '/' && next === '/') { lineComment = true; i++; continue; }
     if (c === '/' && next === '*') { blockComment = true; i++; continue; }
-    if (c === "'" || c === '"' || c === '`') { quote = c; continue; }
+    if (c === "'" || c === '"' || c === '\`') { quote = c; continue; }
     if (c === '[') depth++;
     else if (c === ']' && --depth === 0) return source.slice(start + 1, i);
   }
   return null;
 }
 
-function topLevelObjects(arraySource) {
+function splitArguments(call) {
+  const open = call.indexOf('('), close = call.lastIndexOf(')');
+  if (open < 0 || close <= open) return [];
+  const body = call.slice(open + 1, close);
+  const args = [];
+  let start = 0, round = 0, square = 0, curly = 0, quote = '', escaped = false;
+  for (let i = 0; i < body.length; i++) {
+    const c = body[i];
+    if (quote) { if (escaped) escaped = false; else if (c === '\\') escaped = true; else if (c === quote) quote = ''; continue; }
+    if (c === "'" || c === '"' || c === '\`') { quote = c; continue; }
+    if (c === '(') round++;
+    else if (c === ')') round--;
+    else if (c === '[') square++;
+    else if (c === ']') square--;
+    else if (c === '{') curly++;
+    else if (c === '}') curly--;
+    else if (c === ',' && round === 0 && square === 0 && curly === 0) { args.push(body.slice(start, i).trim()); start = i + 1; }
+  }
+  args.push(body.slice(start).trim());
+  return args;
+}
+
+function topLevelEntries(arraySource) {
   if (arraySource === null) return null;
-  const objects = [];
+  const entries = [];
   let i = 0;
   while (i < arraySource.length) {
     while (i < arraySource.length && /[\s,]/.test(arraySource[i])) i++;
     if (i >= arraySource.length) break;
-    if (arraySource[i] !== '{') throw new Error('Unexpected token in object array at offset ' + i);
     const start = i;
+    let opener, closer;
+    if (arraySource[i] === '{') { opener = '{'; closer = '}'; }
+    else if (arraySource.startsWith('section(', i)) { opener = '('; closer = ')'; i += 'section'.length; }
+    else throw new Error('Unexpected token in section/question array at offset ' + i);
     let depth = 0, quote = '', escaped = false, lineComment = false, blockComment = false;
     for (; i < arraySource.length; i++) {
       const c = arraySource[i], next = arraySource[i + 1];
@@ -42,43 +67,57 @@ function topLevelObjects(arraySource) {
       if (quote) { if (escaped) escaped = false; else if (c === '\\') escaped = true; else if (c === quote) quote = ''; continue; }
       if (c === '/' && next === '/') { lineComment = true; i++; continue; }
       if (c === '/' && next === '*') { blockComment = true; i++; continue; }
-      if (c === "'" || c === '"' || c === '`') { quote = c; continue; }
-      if (c === '{') depth++;
-      else if (c === '}' && --depth === 0) { i++; break; }
+      if (c === "'" || c === '"' || c === '\`') { quote = c; continue; }
+      if (c === opener) depth++;
+      else if (c === closer && --depth === 0) { i++; break; }
     }
-    objects.push(arraySource.slice(start, i));
+    entries.push(arraySource.slice(start, i));
   }
-  return objects;
+  return entries;
+}
+
+function unquote(value) {
+  const text = value.trim();
+  if (text.length < 2 || !["'", '"', '\`'].includes(text[0]) || text.at(-1) !== text[0]) return '';
+  return text.slice(1, -1);
 }
 
 for (const filename of files) {
   const source = fs.readFileSync(path.join(directory, filename), 'utf8');
   let sections, questions;
   try {
-    sections = topLevelObjects(findArray(source, 'sections'));
-    questions = topLevelObjects(findArray(source, 'knowledgeCheck'));
+    sections = topLevelEntries(findArray(source, 'sections'));
+    questions = topLevelEntries(findArray(source, 'knowledgeCheck'));
   } catch (error) {
     errors.push(filename + ': parser error: ' + error.message);
     continue;
   }
-  if (sections === null) {
-    errors.push(filename + ': missing structured sections array');
-    continue;
-  }
+  if (sections === null) { errors.push(filename + ': missing structured sections array'); continue; }
   totals.lessonsWithSections++;
   totals.sections += sections.length;
   if (!sections.length) errors.push(filename + ': sections array is empty');
-  const sectionIds = new Set();
-  const checkpointPrompts = new Set();
+  const sectionIds = new Set(), checkpointPrompts = new Set();
   for (const section of sections) {
+    if (section.startsWith('section(')) {
+      const args = splitArguments(section);
+      if (args.length < 8) { errors.push(filename + ': helper section has no complete checkpoint arguments'); continue; }
+      const id = unquote(args[0]) || '(missing id)';
+      const prompt = unquote(args[5]), answer = unquote(args[6]), explanation = unquote(args[7]);
+      totals.helperSections++;
+      totals.checkpoints++;
+      if (!prompt || !answer || !explanation) errors.push(filename + ': helper section ' + id + ' has incomplete checkpoint content');
+      else if (checkpointPrompts.has(prompt.trim().toLowerCase())) errors.push(filename + ': duplicate checkpoint prompt: ' + prompt);
+      else checkpointPrompts.add(prompt.trim().toLowerCase());
+      if (id === '(missing id)') errors.push(filename + ': helper section without an id');
+      if (sectionIds.has(id)) errors.push(filename + ': duplicate section id ' + id);
+      sectionIds.add(id);
+      continue;
+    }
     const id = section.match(/\bid\s*:\s*['"]([^'"]+)['"]/)?.[1] || '(missing id)';
     if (id === '(missing id)') errors.push(filename + ': section without an id');
     if (sectionIds.has(id)) errors.push(filename + ': duplicate section id ' + id);
     sectionIds.add(id);
-    if (!/\bcheckpoint\s*:\s*\{/.test(section)) {
-      errors.push(filename + ': section ' + id + ' has no independent Reveal Answer checkpoint');
-      continue;
-    }
+    if (!/\bcheckpoint\s*:\s*\{/.test(section)) { errors.push(filename + ': section ' + id + ' has no independent Reveal Answer checkpoint'); continue; }
     totals.checkpoints++;
     const prompt = section.match(/\bcheckpoint\s*:\s*\{[\s\S]*?\bquestion\s*:\s*(['"])(.*?)\1/)?.[2];
     if (!prompt) errors.push(filename + ': checkpoint ' + id + ' has no question');
@@ -87,10 +126,7 @@ for (const filename of files) {
     if (!/\bexpectedAnswer\s*:\s*['"]/.test(section)) errors.push(filename + ': checkpoint ' + id + ' has no expected answer');
     if (!/\bexplanation\s*:\s*['"]/.test(section)) errors.push(filename + ': checkpoint ' + id + ' has no explanation');
   }
-  if (questions === null || !questions.length) {
-    errors.push(filename + ': missing or empty final Knowledge Check');
-    continue;
-  }
+  if (questions === null || !questions.length) { errors.push(filename + ': missing or empty final Knowledge Check'); continue; }
   totals.finalQuestions += questions.length;
   const prompts = new Set();
   for (const question of questions) {

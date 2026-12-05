@@ -258,6 +258,17 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
     sourceChapter: 31, sourcePages: '284', sourceEdition: '3rd edition (2016)',
   },
   {
+    id: 'pearls:ch31:common-hand-masses',
+    lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
+    sectionId: 'common-hand-masses', sectionTitle: 'Common hand masses',
+    question: 'What are the two most common masses of the hand?',
+    answer: 'Ganglion cysts are the most common; giant cell tumours of tendon sheath are second.',
+    explanation: 'This is a frequency recall point. Localized tenosynovial giant cell tumour commonly arises from the flexor tendon sheath.',
+    tags: ['ganglion cyst', 'giant cell tumour', 'hand mass frequency'], sourceReviewStatus: 'source-extracted',
+    sourceTitle: 'Pearls of Wisdom: Plastic & Reconstructive Surgery Board Review',
+    sourceChapter: 31, sourcePages: '285', sourceEdition: '3rd edition (2016)',
+  },
+  {
     id: 'pearls:ch31:gctts-origin',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
     sectionId: 'giant-cell-tumour-tendon-sheath', sectionTitle: 'Tenosynovial giant cell tumour',

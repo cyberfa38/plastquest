@@ -3707,7 +3707,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - **Critical currentness finding:** the lesson's blanket AJCC 8th-edition statement is outdated for nasopharynx (Version 9 from 2025), HPV-associated oropharynx and major salivary glands (Version 9 from 1 January 2026). Other sites remain AJCC 8 until replaced. No staging text or answer key was changed pending approval.
 - Confirmed direct App.tsx rendering through LessonRenderer, lessonSearchIndex entry and sourceCrosswalk topic entry.
 - Review record: `docs/content-reviews/HEAD_NECK_CANCER_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
-- GitHub Actions Build check triggered by source metadata/checkpoint update; final status to be appended after completion.
+- GitHub Actions Build check #2377 completed successfully.
 - **Next existing Head & Neck topic in visible App order: Scalp and calvarial reconstruction.**
 
 

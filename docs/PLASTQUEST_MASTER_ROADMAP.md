@@ -1,6 +1,6 @@
 # PLASTQUEST Master Product Roadmap
 **Status:** Living roadmap — authoritative continuation point  
-**Last updated:** 2026-12-05 — Pearls flashcard source privacy, Chapter 31 hand-mass audit and Chapter 38 rheumatoid-hand curation  
+**Last updated:** 2026-12-05 — Pearls flashcard sequence reset to Chapter 1  
 **North star:** Become the most useful plastic surgery learning platform across the learner journey—from first exposure to plastic surgery through residency, fellowship, specialist practice, and board preparation.
 
 > PLASTQUEST is a knowledge and clinical-reasoning platform first, an exam simulator second, and a game that makes consistent learning rewarding throughout.
@@ -4669,6 +4669,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Updated the build regression guard to fail if source attribution or editorial validation status is exposed in `Flashcards.tsx`.
 - **Canonical content sequence:** follow Pearls of Wisdom chapter order (1 → 93) for all new card curation, topic/deck ordering and new-card presentation. The Study Room is only the destination mapping for each card, not the authority for choosing the next topic. If a chapter has no suitable Study Room lesson, record the gap and proceed to the next chapter or mark the chapter as not suitable; do not skip ahead to a later chapter merely because its Study Room lesson appears next.
 - Existing curation history: Chapters 31 and 32 were added out of order; Chapter 38 and selected Chapter 93 facts were added prematurely. Preserve those stable card IDs and review history, but sort the catalogue by `sourceChapter` so future new-card sessions and deck listing follow book order. Future additions must not jump ahead in the book.
-- Next chapter to curate in sequence: **Chapter 33 — Dupuytren Contracture** (printed pages 305–312). After completing its source extraction and editorial review, proceed to Chapter 34.
+- **Sequence correction:** The previous continuation incorrectly treated Chapter 33 as next after Chapters 31/32. The canonical source sequence starts at **Chapter 1 — Strategies for Studying** (printed pp. 1–8), then Chapter 2, and continues consecutively through Chapter 93. Previously created Chapters 31, 32, 33, 34, 38 and 93 cards are historical out-of-order additions: preserve IDs and review data, but do not use them to determine the next chapter.
+- **Next action:** audit Chapter 1 source pages and decide which high-value study-strategy facts are suitable for original recall cards. Chapter 1 is non-clinical; do not force clinical content or map it to a nonexistent Study Room lesson. Record any chapter with no suitable cards as reviewed/no cards, then proceed to the next numbered chapter.
 
 - **Chapter 34 — Nerve Compression Syndromes:** next sequential Pearls chapter, pages 313–326. Added 22 original recall cards and mapped them to `hand-compression-neuropathies`. Focus includes ulnar/median/radial nerve localisation and anatomy, CTS, AIN/PIN, Guyon/cubital tunnels, TOS and classic examination signs. Excluded dated thresholds, diagnostic sensitivity claims and old treatment algorithms.

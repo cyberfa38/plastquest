@@ -3527,3 +3527,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review record: `docs/content-reviews/CLEFT_LIP_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - Build check was triggered by the lesson commit; final status to be appended after the workflow completes.
 - **Next existing topic in visible Head & Neck order: Cleft palate.** Continue sequentially with the same source-first method.
+
+
+## 2026-12-05 — Cleft Palate source audit and checkpoint coverage
+
+- Audited the existing Cleft Palate lesson against Janis Essentials Chapter 30 (pp. 376–388), Q&A Companion Chapters 30–31 (pp. 271–283), Pearls of Wisdom Chapters 61–63 (pp. 595–618), UEMS 2024 Cleft Lip/Palate requirements (printed pp. 55–57), and the 2014 Oral Board Study Guide Chapter 13.
+- Preserved all 14 existing teaching sections, IDs/order, topic key, route and clinical teaching prose.
+- Added 14 independent section Knowledge Checks (one per existing section), each with question, expected answer and explanation using the existing Reveal Answer interaction. These remain separate from the final scored Knowledge Check.
+- Preserved all 15 final MCQ IDs, options, correct indices and clinical answers. Reworded the learner-facing prompt/explanation for cleftpalate-q14 to remove explicit UEMS/curriculum attribution and replaced its learner-facing UEMS tag with a clinical tag; internal source metadata remains.
+- Added the Q&A Companion VPI chapter, Pearls of Wisdom Chapters 61–63 and Oral Board Study Guide Chapter 13 to the lesson's internal source metadata.
+- Confirmed App topic order, pilot catalog registration, LessonRenderer wrapper and search-index entry.
+- Logged source gaps without rewriting teaching prose: principal soft-palate arterial supply; VPI terminology and closure patterns; internal carotid medialisation and preoperative vascular imaging before pharyngeal flap; pharyngeal flap haemorrhage risk; CAPS-A/speech outcome measurement; detailed operative marking and layer-specific steps; fistula definition/context; and selected PRS airway options.
+- Review record: `docs/content-reviews/CLEFT_PALATE_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- Build check was triggered by the lesson update; final status to be appended after the workflow completes.
+- **Next existing topic in visible Head & Neck order: Pierre Robin sequence.** Continue sequentially with the same source-first method.

@@ -4215,3 +4215,18 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Independent specialist clinical validation and final visual UI inspection remain pending.
 - Latest lesson/report/roadmap edits require fresh GitHub Actions verification.
 - **Next Study Room topic:** Carpal Instability and Dislocations (Janis Chapter 74). Inspect existing lesson/source mapping before editing or creating anything.
+
+
+## 2026-12-05 — Carpal Instability and Dislocations retrospective audit
+
+- Re-inspected Janis Chapter 74 (pp. 1025–1051), Q&A Companion Chapter 74, and UEMS 2024 Hand Surgery — Fractures and Joint Injuries including Wrist Instability (pp. 86–87).
+- Confirmed the existing dedicated Study Room lesson and route; no duplicate lesson created.
+- Confirmed 20 teaching sections, 20 independent Reveal Answer checkpoints and 20 original final SBA questions.
+- Balanced SBA answer positions to A–E four each and aligned answer text with every keyed option.
+- Added source-grounded wrist arthroscopy details: 2.7-mm/30-degree scope with traction and explicit EPL tendon risk at the 3–4 portal.
+- Reconfirmed CID/CIND, predynamic/dynamic/static patterns, DISI/VISI, Watson test, Geissler grades, perilunate/lunate distinction, Mayfield stages, lesser/greater arc, TFCC/DRUJ, acute repair versus chronic reconstruction/salvage.
+- Structural checks: zero invalid answer keys, duplicate checkpoint prompts, duplicate SBA prompts or exact checkpoint–SBA prompt overlaps.
+- Lesson v1.0.1; report: `docs/content-reviews/CARPAL_INSTABILITY_REVIEW.md`.
+- Independent specialist clinical validation and final visual UI inspection remain pending.
+- Latest lesson/report/roadmap edits require fresh GitHub Actions verification.
+- **Next Study Room topic:** Distal Radius Fractures (Janis Chapter 75). Inspect existing lesson/source mapping before editing or creating anything.

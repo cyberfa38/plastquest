@@ -3864,3 +3864,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review record: `docs/content-reviews/BREAST_ASSESSMENT_REVIEW.md`. Source-inspected; source attribution correction required; independent specialist clinical validation pending.
 - GitHub Actions Build check #2436 triggered by audit-record commit; status pending.
 - **Next Breast topic in visible App order: Breast Augmentation.**
+
+
+## 2026-12-05 — Breast Augmentation audit
+
+- Audited 18 teaching sections and 18 independent Knowledge Check checkpoints against Janis Essentials Chapter 51 (pp. 686–709), Q&A Companion Chapter 51 (pp. 466–473), Pearls of Wisdom Chapter 18 (pp. 143–156), UEMS 2024 Aesthetic Surgery of the Breast (pp. 36–37), and 2014 Case Review Chapter 27 (pp. 115–118).
+- Confirmed all 20 final MCQs are retained, each with five options and a valid answer index; no duplicate final IDs or exact duplicate checkpoint prompts.
+- Confirmed source-alignment for tissue-based planning, implant selection, incision and pocket options, dual-plane I–III, implant handling, Baker grading, rupture imaging, deformities, revision and BIA-ALCL assessment.
+- Identified unrecorded supporting source mappings for Pearls Chapter 18 and 2014 Case Review Chapter 27; no lesson metadata changed.
+- Logged current-safety refinements: explicit FDA silicone rupture surveillance interval (5–6 years, then every 2–3 years; jurisdiction-specific), mention of SCC and other lymphomas reported in implant capsules, and jurisdiction-specific boxed warning/patient decision checklist/device card. Older 2014 MRI schedule and screening/age thresholds must not be presented as universal current rules.
+- Confirmed the lesson appropriately avoids treating historical antibiotic pocket-wash recipes as universal current standards.
+- Logged ba-q1 historical FDA moratorium question as lower-yield; retained pending approval.
+- Review record: `docs/content-reviews/BREAST_AUGMENTATION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation pending.
+- GitHub Actions Build check #2438 triggered by audit-record commit; status pending.
+- **Next Breast topic in visible App order: Mastopexy.**

@@ -3514,3 +3514,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review record: `docs/content-reviews/DISTRACTION_OSTEOGENESIS_REVIEW.md`.
 - Status remains source-inspected/source-mapped; independent specialist clinical validation is pending. Read-only audit; CI was not run.
 - **Next existing topic in visible Head & Neck order: Cleft lip.** Continue with a read-only source audit; do not change learner-facing content without explicit approval.
+
+
+## 2026-12-05 — Cleft Lip source audit and checkpoint coverage
+
+- Audited the existing Cleft Lip lesson against Janis Essentials Chapter 29 (pp. 363–375), Q&A Companion Chapter 29 (pp. 262–267), Pearls of Wisdom Chapter 61 (pp. 595–602), UEMS 2024 Cleft Lip/Palate requirements (printed pp. 52–54), and the 2014 Oral Board Study Guide Chapters 11–12.
+- Preserved all 12 existing teaching sections, IDs/order, topic key, route and clinical teaching prose.
+- Added 12 independent section Knowledge Checks (one per existing section), each with question, expected answer and explanation using the existing Reveal Answer interaction. These remain separate from the final scored Knowledge Check.
+- Preserved all 15 final MCQ IDs, options, correct indices and clinical answers. Reworded the learner-facing prompts/explanations in cleftlip-q13 and cleftlip-q14 to remove explicit UEMS/curriculum attribution; internal source metadata remains.
+- Added Pearls of Wisdom Chapter 61 and Oral Board Study Guide Chapters 11–12 to the lesson's internal source metadata. Confirmed App topic order, pilot catalog registration, LessonRenderer wrapper and search-index entry.
+- Logged source gaps without rewriting teaching prose: operative markings and stepwise sequence, bilateral cleft flap detail, presurgical technique specifics, gingivoperiosteoplasty nuance, cleft-team composition/safeguarding, paediatric airway readiness, outcome measurement, and deeper secondary repair options.
+- Review record: `docs/content-reviews/CLEFT_LIP_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- Build check was triggered by the lesson commit; final status to be appended after the workflow completes.
+- **Next existing topic in visible Head & Neck order: Cleft palate.** Continue sequentially with the same source-first method.

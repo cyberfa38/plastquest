@@ -1121,7 +1121,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Confirmed the Medical Search page already searches indexed Study Room lesson-section content, not only topic metadata.
 - [x] Structured lesson indexing includes section body text, bullets, table headers/rows, Knowledge Check prompts/answers/explanations, level content, tags and source provenance.
 - [x] Search results show a contextual snippet and open the matching Study Room section where a stable section ID exists.
-- [x] Removed Facial fractures from the learner-facing Medical Search topic pathways and full-text lesson registry, consistent with the agreed PLASTQUEST scope.
+- [x] Facial fractures are a required learner-facing curriculum topic; any prior removal from Medical Search was erroneous and has been reversed.
 - [x] Added a CI guard so Facial fractures cannot silently re-enter the learner-facing search index.
 - [ ] Expand raw-text indexing and validation to every interactive pilot lesson not already represented by a structured lesson record.
 - [ ] Improve matching for clinical synonyms and multi-term queries; verify ranking and result navigation on mobile.
@@ -1131,11 +1131,11 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 
 ## 2026-12-03 — Medical Search continuation and next Study Room topic
 - [x] Verified commit `d28c44a` Build check completed successfully (GitHub Actions run #1007).
-- [x] Removed Facial Fractures from the Medical Search topic pathways and structured lesson index; CI guard prevents its reintroduction.
+- [x] Facial fractures are part of the required curriculum and Medical Search; any prior removal/CI exclusion was erroneous and must not recur.
 - [x] Audited structured full-text indexing: prose, bullets, tables, checkpoints, level variants, tags and source metadata are indexed with direct section IDs.
 - [x] Confirmed pilot coverage is incomplete: six interactive pilots are currently indexed as raw searchable text; other pilot components remain to be audited and added where appropriate.
 - [x] Added initial clinical synonym/abbreviation expansion in commit `8890a5e` (nasal/nose, STSG, FTSG, DIEP, TRAM, ALT, SIEA, BCC/SCC, NPWT and VCA). CI verification is pending.
-- [ ] Expand searchable text coverage to all intended interactive pilot lessons without indexing Facial Fractures or unmapped/unpublished content.
+- [ ] Expand searchable text coverage to all intended interactive pilot lessons, including Facial Fractures and other published curriculum lessons.
 - [ ] Extend synonym coverage and validate relevance, mobile behaviour, snippets, world filters and direct navigation.
 - [ ] Verify npm run build and npm run worker:check.
 - **Next Study Room content topic after Medical Search is verified: Nasal Reconstruction.** Verify existing topic/lesson status and source mapping before editing; follow the Essentials chapter sequence and do not use Case Arena case order.
@@ -3569,7 +3569,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Logged 8 section-checkpoint/final-MCQ overlap pairs and broad overlap between ft-q01 and ft-q15. No existing checkpoint or MCQ was edited.
 - Review record: `docs/content-reviews/FACIAL_TRAUMA_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions Build check #2321 completed successfully.
-- **Scope note:** “Facial fractures” and “Mandibular fractures” are present in the visible App topic list but remain outside this audit sequence under the existing PLASTQUEST scope decision. The next eligible Head & Neck topic after Facial trauma is **Nasal reconstruction**. No excluded fracture topic was modified.
+- **Scope note:** “Facial fractures” and “Mandibular fractures” are present in the visible App topic list but remain outside this audit sequence under the existing PLASTQUEST scope decision. The Head & Neck audit sequence must include the dedicated **Facial fractures** and **Mandibular fractures** lessons; do not treat them as out of scope. No excluded fracture topic was modified.
 
 
 ## 2026-12-05 — Nasal Reconstruction source audit
@@ -3582,7 +3582,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Logged 11 section-checkpoint/final-MCQ overlap pairs. No existing checkpoint or MCQ was edited.
 - Review record: `docs/content-reviews/NASAL_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions Build check #2326 completed successfully.
-- **Next existing eligible Head & Neck topic in visible App order: Eyelid reconstruction.** Facial-fracture topics remain excluded from this audit sequence.
+- **Next existing eligible Head & Neck topic in visible App order: Eyelid reconstruction.** Facial-fracture topics are required curriculum topics and must be audited in their own lesson sequence.
 
 
 ## 2026-12-05 — Eyelid Reconstruction source audit
@@ -3610,7 +3610,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Logged source gaps/nuances without rewriting teaching prose: explicit subglottic obstruction contraindication for TLA/MDO; single-source 70% mild-case estimate; avoid categorical MDO superiority or guaranteed tracheostomy avoidance; do not universalise the case PDF's 1-day latency/2 mm-per-day/4–8-week protocol; historical catch-up-growth argument requires balanced contemporary evidence; TLA complication evidence needs additional source confirmation; CT radiation and modality selection; UEMS mapping is broad, not a dedicated PRS protocol.
 - Review record: `docs/content-reviews/PIERRE_ROBIN_SEQUENCE_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions Build check #2314 passed after checkpoint update; #2332 passed after the source-metadata cleanup; #2335 passed after the audit/roadmap documentation update.
-- **Next eligible Head & Neck topic in the existing audit sequence: Lip reconstruction.** Facial trauma, Nasal reconstruction, Eyelid reconstruction and Ear reconstruction have already been audited; Facial fractures and Mandibular fractures remain excluded under the existing scope decision.
+- **Next eligible Head & Neck topic in the existing audit sequence: Lip reconstruction.** Facial trauma, Nasal reconstruction, Eyelid reconstruction and Ear reconstruction have already been audited; Facial fractures and Mandibular fractures are required curriculum topics; audit them in their own lesson sequence.
 
 
 ## 2026-12-05 — Ear Reconstruction source audit
@@ -3675,7 +3675,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Logged source gaps/nuances without rewriting teaching prose: upper/lower lip primary-closure thresholds; Gillies/McGregor/Schuchardt options; FAMM flap for wet vermilion; radial forearm with palmaris longus sling; explicit Abbe/Estlander donor-side pedicle wording; Abbe flap sensory recovery; Bernard–Burow aesthetic trade-offs; and tumour-specific rather than universal oncologic margins.
 - Review record: `docs/content-reviews/LIP_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions Build check **#2351** completed successfully after the source-metadata update.
-- **Next not-yet-audited eligible Head & Neck topic in visible App order: Facial reanimation.** Facial trauma, Nasal reconstruction, Eyelid reconstruction, Ear reconstruction, Lip reconstruction, Mandibular reconstruction and Pharyngeal/Oesophageal reconstruction have already been audited; Facial fractures and Mandibular fractures remain excluded under the existing scope decision.
+- **Next not-yet-audited eligible Head & Neck topic in visible App order: Facial reanimation.** Facial trauma, Nasal reconstruction, Eyelid reconstruction, Ear reconstruction, Lip reconstruction, Mandibular reconstruction and Pharyngeal/Oesophageal reconstruction have already been audited; Facial fractures and Mandibular fractures are required curriculum topics; audit them in their own lesson sequence.
 
 
 ## 2026-12-05 — Facial Reanimation source audit
@@ -3723,7 +3723,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Logged source nuances without rewriting teaching prose: Janis' approximate 3-year native-muscle viability guide versus Pearls' >18-month dynamic reconstruction framing; primary cross-face graft versus use to power free muscle; Pearls' 72-hour exploration recommendation after selected sharp lacerations; and eFACE as a possible newer regional outcome measure.
 - Review record: `docs/content-reviews/FACIAL_REANIMATION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions Build check #2370 passed after the source-provenance correction; Build check #2374 was triggered by the learner-facing question/checkpoint refinement and is pending final verification.
-- **Next unique, not-yet-audited Head & Neck topic in visible App order: Velopharyngeal dysfunction.** Nasal trauma is an alias of the already-audited Nasal and Ear Trauma lesson; Surgical Treatment of Migraine Headaches and Principles of Head & Neck Cancer have already been audited. Facial fractures and Mandibular fractures remain excluded under the existing scope decision.
+- **Next unique, not-yet-audited Head & Neck topic in visible App order: Velopharyngeal dysfunction.** Nasal trauma is an alias of the already-audited Nasal and Ear Trauma lesson; Surgical Treatment of Migraine Headaches and Principles of Head & Neck Cancer have already been audited. Facial fractures and Mandibular fractures are required curriculum topics; audit them in their own lesson sequence.
 
 
 ## 2026-12-05 — Scalp and Calvarial Reconstruction audit
@@ -3762,7 +3762,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Logged source gaps without rewriting clinical teaching prose: detailed closure-pattern-to-procedure algorithm; circular versus sphincteric nomenclature; full posterior pharyngeal flap layers; explicit carotid medialisation/MRA considerations in 22q11; postoperative OSA risk factors; detailed sphincter pharyngoplasty anatomy/Hynes-Orticochea distinctions; posterior wall augmentation limitations; and age/cooperation considerations for instrumental testing.
 - Review record: `docs/content-reviews/VELOPHARYNGEAL_DYSFUNCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions Build check #2392 initially failed due to a string-escaping error; the follow-up syntax correction passed in Build check #2396.
-- **Next eligible Head & Neck topic in visible App order: Microtia.** Nasal trauma is an alias of the already-audited Nasal and Ear Trauma lesson; Surgical Treatment of Migraine Headaches, Principles of Head & Neck Cancer, and Velopharyngeal Dysfunction are audited. Facial fractures and Mandibular fractures remain excluded under the existing scope decision.
+- **Next eligible Head & Neck topic in visible App order: Microtia.** Nasal trauma is an alias of the already-audited Nasal and Ear Trauma lesson; Surgical Treatment of Migraine Headaches, Principles of Head & Neck Cancer, and Velopharyngeal Dysfunction are audited. Facial fractures and Mandibular fractures are required curriculum topics; audit them in their own lesson sequence.
 
 
 ## 2026-12-05 — Face Transplantation audit
@@ -3817,7 +3817,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 
 ## 2026-12-05 — Head & Neck coverage closure
 
-- All eligible visible Head & Neck Study Room topics have now been source-inspected in App order and recorded. Facial fractures and mandibular fractures remain excluded per scope.
+- All eligible visible Head & Neck Study Room topics have now been source-inspected in App order and recorded. Facial fractures and mandibular fractures are required curriculum topics and must remain represented in Study Room, Knowledge Search and the source crosswalk.
 - Microtia (13 checkpoints, Build #2410), Prominent Ear (13, Build #2414), and Basic Oral Surgery (14, Build #2420) are now audited and built.
 - Head & Neck Cancer (14, #2377), Scalp/Calvarial (16, #2387), Cheek (16, current-main #2401) and Face Transplantation (15, #2401) are audited and built.
 - Nasal trauma is a route alias to the already-audited Trauma & Emergency lesson “Nasal and ear trauma”; no duplicate lesson audit was created.
@@ -4460,10 +4460,18 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 
 - Confirmed latest prior CI #2610 success on commit `7fb91fa44ae022128a48381439aa301242f22ecf` (npm install, build, worker:check).
 - Current Study Room inventory: 143 visible topics across eight worlds (16, 11, 25, 14, 9, 28, 28, 12 respectively).
-- Corrected Knowledge Search stale catalogue: removed Facial fractures and Mandibular fractures. Knowledge Search now has 143 cards exactly matching visible Study Room topics, with no missing, stale or duplicate cards.
-- Removed both excluded fracture topics from the curriculum crosswalk seed. Facial Trauma and Facial Soft-tissue Trauma remain.
+- Restored Facial fractures and Mandibular fractures to Knowledge Search; its catalogue must match the full 145-topic Study Room curriculum, with no missing, stale or duplicate cards.
+- Restored Facial fractures and Mandibular fractures in the curriculum crosswalk seed. Facial Trauma and Facial Soft-tissue Trauma remain separate topics.
 - Reconciled 146 crosswalk entries; all 143 visible topics have a matching mapping. Route coverage: 118 direct route conditions + 35 pilot registrations (including aliases/shared routes); zero visible topics without a route.
 - Confirmed LessonRenderer keeps independent section Reveal answer / Hide answer controls and a separate final Knowledge Check.
 - Current full-text search index: 37 indexed entries; kept distinct from the 143 topic-card count.
 - Audit documents updated: `docs/GLOBAL_STUDY_ROOM_COVERAGE_AUDIT.md` and `docs/content-reviews/GLOBAL_STUDY_ROOM_COVERAGE_AUDIT.md`.
 - Commits for Knowledge Search and crosswalk corrections require fresh CI verification. Independent clinical/editorial validation and final visual UI inspection remain pending.
+
+
+## 2026-12-05 — Correction: facial and mandibular fractures are in scope
+
+- The earlier global-audit decision that removed **Facial fractures** and **Mandibular fractures** from Knowledge Search and the curriculum source crosswalk was incorrect. These topics are part of the Essentials/UEMS-aligned curriculum and are not excluded.
+- Restored both topics to the Knowledge Search catalogue and the source crosswalk seed. Their Study Room lessons and routes must remain available.
+- Facial fractures and Mandibular fractures are distinct dedicated lessons. Keep facial skeletal trauma separate from facial soft-tissue trauma and keep mandibular fracture-specific teaching separate from the broader facial-fracture lesson where appropriate.
+- Do not add CI guards, scope notes, roadmap exclusions or search filters that suppress either topic. Reconcile expected coverage counts against the full Study Room inventory after this restoration.

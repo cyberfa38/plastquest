@@ -30,6 +30,7 @@ export const mandibularReconstructionLesson: PlasticSurgeryLesson = {
     { sourceId: 'essentials-2022-ch45', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 45: Mandibular Reconstruction', pageRange: 'pp. 605–614', mappingVerified: true, contentInspected: true },
     { sourceId: 'essentials-qa-2023-ch45', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 45: Mandibular Reconstruction', pageRange: 'pp. 408–415', mappingVerified: true, contentInspected: true },
     { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Head and Neck Surgery; Microsurgery; Craniomaxillofacial and Orthognathic Surgery', pageRange: 'pp. 68–74, 96–109, 121–124', mappingVerified: true, contentInspected: true },
+    { sourceId: 'pearls-of-wisdom-ch80-mandibular-reconstruction', title: 'Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom', chapter: 'Chapter 80: Mandibular Reconstruction', pageRange: 'pp. 765–776', mappingVerified: true, contentInspected: true },
  ],
  sections: [
  {

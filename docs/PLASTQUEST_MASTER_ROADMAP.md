@@ -4230,3 +4230,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Independent specialist clinical validation and final visual UI inspection remain pending.
 - Latest lesson/report/roadmap edits require fresh GitHub Actions verification.
 - **Next Study Room topic:** Distal Radius Fractures (Janis Chapter 75). Inspect existing lesson/source mapping before editing or creating anything.
+
+
+## 2026-12-05 — Distal Radius Fractures retrospective audit
+
+- Re-inspected Janis Chapter 75 (pp. 1052–1067), Q&A Companion Chapter 75 (pp. 669–671), and UEMS 2024 Hand Surgery — Fractures and Joint Injuries including Wrist Instability (pp. 86–87).
+- Confirmed the existing dedicated Study Room lesson and route; no duplicate lesson created.
+- Confirmed 22 teaching sections, 22 independent Reveal Answer checkpoints and 20 original final SBA questions.
+- Balanced SBA answer positions to A–E four each, preserving correct answers; normalised answer-key text and removed four exact checkpoint–SBA prompt overlaps.
+- Reconfirmed three-column anatomy, Rule of 11s, common operative thresholds as non-absolute decision aids, Lafontaine risk factors, volar approach interval, DRUJ/TFCC reassessment and tendon complications.
+- Structural checks: zero invalid answer keys, duplicate checkpoint prompts, duplicate SBA prompts or exact checkpoint–SBA prompt overlaps.
+- Lesson v1.0.1; report: `docs/content-reviews/DISTAL_RADIUS_FRACTURES_REVIEW.md`.
+- Independent specialist clinical validation and final visual UI inspection remain pending.
+- Latest lesson/report/roadmap edits require fresh GitHub Actions verification.
+- **Next Study Room topic:** Metacarpal and Phalangeal Fractures. Inspect existing lesson/source mapping before editing or creating anything.

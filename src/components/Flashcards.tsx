@@ -147,7 +147,7 @@ export default function Flashcards({ progress, onReview }: Props) {
         <div className="flash-search"><Search size={15}/><input value={search} onChange={event => setSearch(event.target.value)} placeholder="Find a topic…"/></div>
         <select value={activeWorld || 'All'} onChange={event => setActiveWorld(event.target.value === 'All' ? null : event.target.value)}><option value="All">All worlds</option>{decks.map(deck => <option key={deck.world} value={deck.world}>{deck.world}</option>)}</select>
       </div>
-      {visibleDecks.length === 0 ? <div className="exam-empty">No Pearls flashcards match this search yet.</div> : visibleDecks.map(deck => <section className="flash-world" key={deck.world}>
+      {visibleDecks.length === 0 ? <div className="exam-empty">No flashcards match this search yet.</div> : visibleDecks.map(deck => <section className="flash-world" key={deck.world}>
         <header><b>{deck.world}</b><small>{deck.topics.reduce((sum, topic) => sum + topic.cards.length, 0)} cards</small></header>
         <div className="flash-topic-list">{deck.topics.map(topic => {
           const due = topic.cards.filter(card => progress[card.id] && Date.parse(progress[card.id].dueAt) <= Date.now()).length;

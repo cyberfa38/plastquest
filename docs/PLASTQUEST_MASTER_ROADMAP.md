@@ -3611,3 +3611,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review record: `docs/content-reviews/PIERRE_ROBIN_SEQUENCE_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions Build check #2314 passed after checkpoint update; a subsequent metadata cleanup commit awaits its own build confirmation.
 - **Next eligible Head & Neck topic in the existing audit sequence: Eyelid reconstruction.** Facial trauma and Nasal reconstruction have already been audited; Facial fractures and Mandibular fractures remain excluded under the existing scope decision.
+
+
+## 2026-12-05 — Ear Reconstruction source audit
+
+- Audited the existing ear reconstruction lesson against Janis Essentials Chapters 32, 33 and 43 (pp. 400–429 and 577–589), Q&A Companion Chapter 43 (pp. 397–405), Pearls of Wisdom Chapters 66 (pp. 635–642), 77 (pp. 743–750) and 93 (pp. 881–883), Case Review 2014 Chapters 9 (pp. 37–40) and 14 (pp. 59–63), and UEMS 2024 Ear Anomalies/Ear Reconstruction (pp. 76–77).
+- Preserved all 18 teaching sections, 18 existing checkpoints, 20 final MCQs, IDs, answer keys, topic key, route and clinical teaching prose.
+- Added Pearls Chapters 66/77/93 and Case Review Chapters 9/14 to the lesson's internal source metadata.
+- Confirmed direct App.tsx rendering through LessonRenderer, lessonSearchIndex entry and sourceCrosswalk topic entry.
+- Logged source gaps/nuances: technique-dependent microtia timing, BAHA and canal/middle-ear sequencing, Jahrsdoerfer criteria, early neonatal ear molding, named partial-defect options/thresholds and additional otoplasty techniques.
+- Logged 12 section-checkpoint/final-MCQ overlap pairs. No existing checkpoint or MCQ was edited.
+- Review record: `docs/content-reviews/EAR_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- GitHub Actions Build check triggered by source metadata update; final status to be appended after completion.
+- **Next existing Head & Neck topic in visible App order: Lip reconstruction.**

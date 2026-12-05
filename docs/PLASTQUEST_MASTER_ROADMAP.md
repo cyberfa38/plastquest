@@ -3541,3 +3541,19 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review record: `docs/content-reviews/CLEFT_PALATE_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - Build check was triggered by the lesson update; final status to be appended after the workflow completes.
 - **Next existing topic in visible Head & Neck order: Pierre Robin sequence.** Continue sequentially with the same source-first method.
+
+
+## 2026-12-05 — Pierre Robin Sequence source audit and checkpoint coverage
+
+- Audited the existing PRS lesson against Janis Essentials Chapter 30 (pp. 376–388), Q&A Companion Chapters 28 and 30 (pp. 260–261 and p. 278), Pearls of Wisdom Chapters 59 and 64 (pp. 575–582 and pp. 619–624), the 2014 Oral Board Study Guide Chapter 13 (p. 56), the supplementary EBOPRAS Cases 7–62 Case 18 deck (p. 7), and UEMS 2024 broad Cleft/Craniofacial competencies (printed pp. 52–67).
+- Preserved all 13 existing teaching sections, IDs/order, topic key, route and clinical teaching prose.
+- Added 13 independent section Knowledge Checks (one per existing section), each with question, expected answer and explanation using the existing Reveal Answer interaction. These remain separate from the final scored Knowledge Check.
+- Preserved all 15 final MCQ IDs, options, correct indices and clinical answers. No learner-facing source attribution was found.
+- Corrected source provenance: the previous metadata incorrectly identified “Case 18: Pierre Robin Sequence” as part of the 2014 Case Review. The explicit Case 18 material is from the separate EBOPRAS Cases 7–62 deck; the 2014 Case Review discusses PRS within Chapter 13: Cleft Palate. Updated internal metadata and affected MCQ source IDs.
+- Added Janis Essentials Chapter 30, Q&A Companion Chapter 28, Pearls of Wisdom Chapters 59 and 64, and Case Review Chapter 13 to the internal source mapping.
+- Confirmed App topic order, pilot catalog registration, LessonRenderer wrapper and search-index entry.
+- Logged source gaps/nuances without rewriting teaching prose: explicit subglottic obstruction contraindication for TLA/MDO; age-related MDO caution versus neonatal airway exception; detailed MDO indications; TLA complication provenance; gastrostomy threshold/source support; selected MDO complications; and limits of fixed protocols/percentages.
+- Logged two final MCQ overlap pairs (prs-q02/q04 and prs-q05/q13) for a separate approved question-quality pass; no final MCQs were changed.
+- Review record: `docs/content-reviews/PIERRE_ROBIN_SEQUENCE_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- Build check was triggered by the lesson update; final status to be appended after completion.
+- **Next existing topic in visible Head & Neck order: Facial trauma.** Continue sequentially with the same source-first method.

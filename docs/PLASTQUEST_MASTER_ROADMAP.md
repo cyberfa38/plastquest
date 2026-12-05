@@ -4915,3 +4915,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Chapter 7 now contains 31 cards (22 reviewed + 9 added). Total Pearls flashcard IDs: 460; duplicate IDs: none. Existing IDs and review history preserved.
 - Internal review record: `docs/content-reviews/PEARLS_CHAPTER_07_REVIEW.md`.
 - **Next audit target: Chapter 8 — Rhinoplasty (printed p. 59).** Continue sequentially through Chapter 14 before resuming the forward production queue at Chapter 15 — Body Contouring.
+
+
+## 2026-12-06 — Pearls Chapter 8: Rhinoplasty quality audit
+
+- Reviewed all 26 existing Chapter 8 cards against *Pearls of Wisdom*, 3rd ed. (2016), Chapter 8, printed pp. 59–68; cross-checked relevant content against Janis *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 115, and the 2023 Janis Q&A Companion, Chapter 115.
+- Refined two cards: nasal-tip vascularity now distinguishes lateral nasal (facial artery), columellar (superior labial artery) and possible dorsal nasal (ophthalmic circulation) contributions; external nasal valve anatomy now includes medial and lateral supporting structures and is distinguished from internal-valve narrowing.
+- Added ten clinical cards covering preoperative assessment, systematic nasal analysis, structural airway causes, Cottle manoeuvre interpretation, rhinomanometry, dorsal aesthetic lines, septal haematoma urgency, component dorsal reduction, osteotomy sequence and costal-cartilage warping.
+- Cross-source notes: the Cottle manoeuvre is supportive but not specific; Janis emphasises component dorsal reduction and middle-vault preservation; Janis Q&A Companion recommends medial osteotomies before lateral osteotomies when both are planned. Broad ethnic generalisations and fixed aesthetic measurements were not converted into universal surgical rules.
+- Chapter 8 now contains 36 cards (26 reviewed + 10 added). Total Pearls flashcard IDs: 470; duplicate IDs: none. Existing IDs and review history are preserved. All cards remain `source-extracted`; editorial cross-source review is not independent clinical validation.
+- Internal review record: `docs/content-reviews/PEARLS_CHAPTER_08_REVIEW.md`.
+- Chapter 7 CI runs verified: flashcards `47570057677`, review document `47570081039`, and roadmap `47570090447` all completed successfully.
+- **Next audit target: Chapter 9 — Skin Resurfacing (printed p. 71).** Continue sequentially through Chapter 14 before returning to the forward production queue at Chapter 15 — Body Contouring.

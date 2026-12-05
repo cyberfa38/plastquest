@@ -4426,3 +4426,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Independent specialist clinical validation and final visual UI inspection remain pending.
 - Latest lesson/report/roadmap edits require fresh GitHub Actions verification.
 - App.tsx sequence confirms Hand Infections, Hand Masses, Rheumatoid Arthritis and Hand Osteoarthritis follow Tendon Transfers; these have already been audited and recorded. **Next not-yet-audited Study Room topic: Upper-extremity vascular disorders.**
+
+
+## 2026-12-05 — Upper Extremity Vascular Disorders retrospective audit
+
+- Re-inspected Janis Chapter 100 (pp. 1411–1422), Q&A Companion Chapter 100 (pp. 879–883), and UEMS 2024 Hand Surgery — Congenital Hand, Vascular Disorders and Tumours (pp. 93–95).
+- Confirmed the existing 19-section Study Room lesson and route; no duplicate lesson created.
+- Confirmed 19/19 independent Reveal Answer checkpoints.
+- Found only 17 final SBA questions; added three clinically relevant questions on upper-extremity pseudoaneurysm, persistent ischaemia after supracondylar fracture reduction, and vascular malformation versus infantile haemangioma.
+- Rebalanced 20 final SBA answer positions to A–E four each and aligned the venous TOS answer text.
+- Structural checks: zero missing checkpoints, invalid answer keys, duplicate checkpoint prompts, duplicate SBA prompts or exact checkpoint–SBA prompt overlaps.
+- Lesson v1.0.1; report: `docs/content-reviews/UPPER_EXTREMITY_VASCULAR_REVIEW.md`.
+- Independent specialist clinical validation and final visual UI inspection remain pending.
+- Latest lesson/report/roadmap edits require fresh GitHub Actions verification.
+- **Next Study Room topic in App order:** Compartment Syndrome. Inspect existing lesson/source mapping before editing or creating anything.

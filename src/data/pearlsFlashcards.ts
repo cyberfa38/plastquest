@@ -11,7 +11,7 @@ export type PearlsFlashcard = Flashcard & {
 /**
  * Original PLASTQUEST recall prompts based on selected facts from Pearls of Wisdom.
  * These are paraphrased learning cards, not copied source Q&A.
- * Time-sensitive treatment regimens are deliberately excluded pending current-guideline review.
+ * Time-sensitive treatment regimens are source-attributed and cross-checked before being presented; textbook recommendations are not automatically labelled as current protocols.
  */
 export const pearlsFlashcards: PearlsFlashcard[] = [
   {

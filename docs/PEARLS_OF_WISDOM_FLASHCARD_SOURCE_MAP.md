@@ -1,0 +1,121 @@
+# Pearls of Wisdom → PLASTQUEST Flashcards Source Map
+
+**Source:** Samuel J. Lin and John B. Hijjawi (eds.), Plastic & Reconstructive Surgery Board Review: Pearls of Wisdom, 3rd edition, McGraw-Hill, 2016. The book contains 93 chapters across eight sections. Chapter titles and printed starting pages below were checked against its contents list.
+
+## Editorial rules
+- Use the book as a high-yield fact source, not as text to copy into PLASTQUEST.
+- Write original question stems and concise answers. Do not reproduce its question/answer pairs verbatim or create a substitute copy of its Q&A bank.
+- Store chapter and printed-page provenance internally on every curated card.
+- Treat this 2016 edition as a secondary educational source. Verify time-sensitive treatment, drug, dose, duration and guideline recommendations against current authoritative sources before release.
+- Do not create cards merely to increase deck size. Omit low-value, ambiguous, outdated or poorly supported facts.
+- A book chapter may map to several Study Room lessons and vice versa. Existing Study Room checkpoints are not eligible for automatic conversion.
+
+**Status:** Direct = dedicated lesson; Partial/split = coverage distributed across lessons or scope differs; No dedicated lesson = no clear standalone equivalent identified. This is a catalogue-level map, not proof that every chapter has been fully extracted.
+
+## Chapter map
+
+| Ch. | Book chapter (printed start) | Existing Study Room mapping | Status / notes |
+|---:|---|---|---|
+| 1 | Strategies for Studying (p.1) | None | No clinical deck planned. |
+| 2 | History of Plastic Surgery (p.9) | None | Optional historical facts only if scope expands. |
+| 3 | Periorbital Region and Blepharoplasty (p.17) | Blepharoplasty; Blepharoptosis; Eyelid Reconstruction; Aesthetic Facial Anatomy | Partial/split. |
+| 4 | Chemodenervation / BoNT-A (p.29) | Neurotoxins; Aesthetic Facial Anatomy | Direct/partial. |
+| 5 | Brow Lift (p.35) | Brow Lift; Aesthetic Facial Anatomy | Direct. |
+| 6 | Facelift / Rhytidectomy (p.41) | Face Lift; Neck Lift; Aesthetic Facial Anatomy | Direct/partial. |
+| 7 | Otoplasty (p.51) | Prominent Ear; Microtia; Ear Reconstruction | Partial/split; distinguish aesthetic and congenital indications. |
+| 8 | Rhinoplasty (p.59) | Rhinoplasty; Secondary Rhinoplasty; Nasal Reconstruction; Nasal Trauma | Partial/split. |
+| 9 | Skin Resurfacing (p.69) | Skin Care; Lasers; Chemical Peels | Partial/split. |
+| 10 | Chemical Peels (p.77) | Chemical Peels; Skin Care | Direct. |
+| 11 | Alloplastic Augmentation of Facial Skeleton (p.85) | Genioplasty; Facial Analysis; Facial Fractures; Mandibular Reconstruction | Partial; keep augmentation separate from trauma/reconstruction. |
+| 12 | Lasers (p.91) | Lasers; Skin Care | Direct. |
+| 13 | Injectable Fillers (p.99) | Soft Tissue Fillers; Aesthetic Facial Anatomy | Direct. |
+| 14 | Hair Removal / Hair Transplantation (p.107) | Hair Transplantation | Partial; hair removal may lack a separate lesson. |
+| 15 | Body Contouring (p.115) | Abdominoplasty; Massive Weight Loss Body Contouring; Brachioplasty; Medial Thigh Lift; Liposuction; Buttock Augmentation | Direct/split. |
+| 16 | Suction Lipectomy (p.125) | Liposuction; Massive Weight Loss Body Contouring | Direct. |
+| 17 | Breast Anatomy / Embryology (p.135) | Breast Anatomy and Embryology; Congenital Breast Deformities | Direct/partial. |
+| 18 | Breast Augmentation (p.143) | Breast Augmentation; Augmentation-Mastopexy | Direct. |
+| 19 | Breast Implant Efficacy and Safety (p.151) | Breast Augmentation; Implant-Based Breast Reconstruction; Secondary Breast Reconstruction | Partial/split. |
+| 20 | Breast Cancer (p.157) | Breast Cancer; Oncoplastic Breast Surgery; Breast Assessment | Direct/partial. |
+| 21 | Skin-Sparing Mastectomy (p.175) | Breast Cancer; Implant-Based Breast Reconstruction; Autologous Breast Reconstruction | Partial/split. |
+| 22 | Nipple-Sparing Mastectomy (p.179) | Breast Cancer; Breast Assessment; Nipple-Areolar Reconstruction; Implant-Based Breast Reconstruction | Partial/split. |
+| 23 | Expander–Implant and Nipple–Areolar Reconstruction (p.181) | Implant-Based Breast Reconstruction; Nipple-Areolar Reconstruction; Secondary Breast Reconstruction | Direct/split. |
+| 24 | Breast Reconstruction: Alternative Flaps (p.195) | Autologous Breast Reconstruction; Basics of Flaps | Direct/partial. |
+| 25 | Breast Reconstruction: Microsurgery and Autologous Reconstruction (p.211) | Autologous Breast Reconstruction; Microsurgery; Perforator Flaps | Direct. |
+| 26 | Radiation Therapy and Reconstruction (p.217) | Breast Cancer; Autologous Breast Reconstruction; Implant-Based Breast Reconstruction; Secondary Breast Reconstruction | Partial/split. |
+| 27 | Gynecomastia (p.231) | Gynecomastia; Male Aesthetic Plastic Surgery | Direct. |
+| 28 | Breast Reduction and Mastopexy (p.239) | Breast Reduction; Mastopexy; Augmentation-Mastopexy | Direct. |
+| 29 | Hand Anatomy / Embryology (p.249) | Hand Anatomy and Biomechanics; Congenital Hand Anomalies | Direct/partial. |
+| 30 | Anesthesia (p.265) | Anesthesia; Pain Management in Plastic Surgery | Direct/partial. |
+| 31 | Hand Tumors (p.283) | Hand Masses; Soft-Tissue Sarcoma | Partial/split. |
+| 32 | Infections of the Hand (p.293) | Hand Infections; Basic Hand Examination | Direct. Initial curation pilot. |
+| 33 | Dupuytren Contracture (p.305) | Dupuytren Disease; Hand Rehabilitation | Direct/partial. |
+| 34 | Nerve Compression Syndromes (p.313) | Compression Neuropathies; Hand Anatomy and Biomechanics; Basic Hand Examination | Direct. |
+| 35 | Hand Fractures / Dislocations (p.327) | Carpal Bone Fractures; Carpal Instability; Distal Radius Fractures; Metacarpal/Phalangeal Fractures | Direct/split. |
+| 36 | Tendon Injuries (p.333) | Flexor Tendon Injuries; Extensor Tendon Injuries; Tendon Transfers; Hand Rehabilitation | Direct/split. |
+| 37 | The Perionychium (p.343) | Fingertip and Nail-Bed Injuries; Hand Infections | Partial/split. |
+| 38 | Rheumatoid Hand (p.353) | Rheumatoid Arthritis of the Hand; Tendon Transfers; Hand Rehabilitation | Direct/partial. |
+| 39 | Obstetrical Brachial Plexus Injuries (p.365) | Brachial Plexus; Nerve Transfers; Congenital Hand Anomalies | Partial/split. |
+| 40 | Brachial Plexus (p.369) | Brachial Plexus; Peripheral Nerve Injuries; Nerve Transfers | Direct. |
+| 41 | Tendon Transfers (p.381) | Tendon Transfers; Hand Rehabilitation | Direct. |
+| 42 | Wrist Kinematics (p.393) | Carpal Instability; Hand Anatomy and Biomechanics | Partial. |
+| 43 | Replantation (p.403) | Replantation; Hand and Finger Amputations | Direct. |
+| 44 | Toe-to-Hand Transfer (p.415) | Thumb Reconstruction; possible coverage within reconstruction lessons | Partial; verify dedicated coverage before mapping individual cards. |
+| 45 | Nerve Injury / Repair (p.429) | Peripheral Nerve Injuries; Peripheral Nerve Reconstruction; Nerve Transfers; Targeted Muscle Reinnervation | Direct/split. |
+| 46 | Facial Trauma (p.443) | Facial Trauma; Facial Soft-Tissue Trauma; Facial Fractures; Nasal Trauma; Eyelid/Ocular Emergencies; Ear Trauma | Direct/split. Facial and mandibular fracture topics remain separate. |
+| 47 | Facial Nerve Anatomy and Paralysis (p.455) | Aesthetic Facial Anatomy; Facial Reanimation; Facial Soft-Tissue Trauma | Partial/split. |
+| 48 | Facial Paralysis: Static and Dynamic Treatment (p.465) | Facial Reanimation | Direct. |
+| 49 | Head and Neck Embryology (p.475) | Head and Neck Embryology; Craniofacial Clefts; Congenital Midline Nasal Masses | Direct/partial. |
+| 50 | Head and Neck Cancer (p.483) | Head and Neck Cancer; Soft-Tissue Sarcoma; facial reconstruction lessons | Direct/partial. |
+| 51 | Salivary Gland Tumors (p.491) | Head and Neck Cancer; Facial Trauma (parotid/duct injury only) | Partial; no dedicated salivary tumour lesson identified. |
+| 52 | Head and Neck Reconstruction (p.509) | Head and Neck Cancer; Cheek; Lip; Nasal; Tongue/Pharyngeal reconstruction; Basics of Flaps | Direct/split. |
+| 53 | Surgical Management of Migraine Headaches (p.517) | Surgical Treatment of Migraine Headaches | Direct. |
+| 54 | Dental Anatomy and Occlusion (p.523) | Basic Oral Surgery; Facial Fractures; Mandibular Fractures; Mandibular Reconstruction | Partial/split. |
+| 55 | Local and Regional Flaps for Head and Neck Reconstruction (p.533) | Basics of Flaps; Cheek; Lip; Nasal; Eyelid; Ear; Scalp/Calvarial Reconstruction | Direct/split. |
+| 56 | Benign Skin Lesions (p.555) | Skin Anatomy; Benign and Premalignant Skin Lesions; Soft-Tissue Sarcoma | Direct/partial. |
+| 57 | BCC and SCC (p.563) | Non-Melanoma Skin Cancer; Skin Cancer and Melanoma | Direct. |
+| 58 | Malignant Melanoma (p.567) | Melanoma; Skin Cancer and Melanoma | Direct. |
+| 59 | Craniofacial Syndromes (p.577) | Craniofacial Syndromes; Pierre Robin Sequence; Craniofacial Clefts | Direct/partial. |
+| 60 | Craniosynostosis (p.583) | Craniosynostosis | Direct. |
+| 61 | Cleft Lip and Palate (p.595) | Cleft Lip; Cleft Palate; Craniofacial Clefts | Direct/split. |
+| 62 | Velopharyngeal Inadequacy (p.603) | Velopharyngeal Dysfunction; Pierre Robin Sequence | Direct/partial. |
+| 63 | Pharyngoplasty / Pharyngeal Flaps / Speech Therapy (p.611) | Velopharyngeal Dysfunction; Pharyngeal/Oesophageal Reconstruction | Partial/split. |
+| 64 | Distraction Osteogenesis (p.619) | Distraction Osteogenesis; Craniosynostosis; Facial Fractures | Direct/partial. |
+| 65 | Orthognathic Surgery (p.625) | Facial Analysis; Genioplasty; Facial Fractures; Mandibular Fractures | Partial; no dedicated orthognathic lesson identified. |
+| 66 | Congenital Ear Deformities (p.635) | Microtia; Prominent Ear; Ear Reconstruction | Direct/split. |
+| 67 | Congenital Nevi / Tissue Expansion (p.643) | Congenital Melanocytic Nevi; Giant Hairy Nevus; Tissue Expansion | Direct/split. |
+| 68 | Congenital Breast (p.649) | Congenital Breast Deformities | Direct. |
+| 69 | Congenital Hand Surgery (p.657) | Congenital Hand Anomalies | Direct. |
+| 70 | Vascular Anomalies (p.665) | Vascular Anomalies | Direct. |
+| 71 | Wound Healing / Keloids / NPWT (p.675) | Wound Healing; Scar Management; Negative Pressure Wound Therapy; Complex Wound Management | Direct/split. |
+| 72 | Principles of Skin Grafting (p.693) | Skin Grafting; Basics of Flaps; Wound Closure | Direct/partial. |
+| 73 | Microsurgery and Flaps (p.697) | Microsurgery; Basics of Flaps; Perforator Flaps | Direct. |
+| 74 | Perforator Flaps (p.713) | Perforator Flaps; Autologous Breast Reconstruction; Lower Extremity Reconstruction | Direct/partial. |
+| 75 | Vascular Composite Allotransplantation (p.727) | Vascularized Composite Allografts and Transplant Immunology; Hand Transplantation | Direct. |
+| 76 | Burn Care (p.733) | Burns | Direct. |
+| 77 | Ear Reconstruction (p.743) | Ear Reconstruction; Microtia | Direct/partial. |
+| 78 | Aesthetic and Reconstructive Eyelid Surgery (p.751) | Blepharoplasty; Blepharoptosis; Eyelid Reconstruction | Direct/split. |
+| 79 | Nasal Reconstruction (p.761) | Nasal Reconstruction; Nasal Trauma; Rhinoplasty | Direct/partial. |
+| 80 | Mandibular Reconstruction (p.765) | Mandibular Reconstruction; Mandibular Fractures; Facial Fractures | Direct/partial. |
+| 81 | Scalp and Calvarial Reconstruction (p.777) | Scalp and Calvarial Reconstruction | Direct. |
+| 82 | Lip Reconstruction (p.785) | Lip Reconstruction; Perioral Rejuvenation | Direct/partial. |
+| 83 | Tongue Reconstruction (p.793) | Pharyngeal/Oesophageal Reconstruction; Head and Neck Cancer | Partial; confirm specific tongue coverage in lesson content. |
+| 84 | Chest and Abdominal Wall Reconstruction (p.801) | Chest Wall Reconstruction; Abdominal Wall Reconstruction; Posterior Trunk Reconstruction | Direct/split. |
+| 85 | Lymphedema (p.811) | Lymphedema | Direct. |
+| 86 | Lower Extremity Reconstruction—Soft-Tissue Concepts (p.817) | Lower Extremity Reconstruction; Foot Ulcers; Basics of Flaps; Pressure Sores | Direct/partial. |
+| 87 | Lower Extremity Reconstruction—Orthopedic Concepts (p.823) | Lower Extremity Reconstruction; Foot Ulcers; open fractures/orthoplastic care | Partial; avoid duplicating trauma lessons. |
+| 88 | Pressure Sores (p.831) | Pressure Sores; Complex Wound Management | Direct. |
+| 89 | Gender Confirmation Surgery (p.835) | Genitourinary Reconstruction; Female Aesthetic Genital Plastic Surgery; Male Aesthetic Plastic Surgery | Partial/split. |
+| 90 | Infiltration and Extravasation Injuries (p.841) | Trauma & Emergency; Compartment Syndrome; Upper Extremity Vascular; soft-tissue trauma lessons | Partial; no dedicated extravasation lesson identified. |
+| 91 | Basic Statistical Methods (p.853) | None | No clinical deck planned; possible separate research-literacy deck later. |
+| 92 | Special Topics in General Surgery (p.861) | Foundations; Anesthesia; Complication Prevention; relevant trauma/medical topics | Partial; inspect subtopics individually before card creation. |
+| 93 | High-Yield Topics (p.871) | Cross-curriculum | Not a standalone deck; map each fact to its clinical topic and avoid duplicates. |
+
+## Initial curation pilot — Chapter 32
+- Study Room destination: Hand Infections (lesson id: hand-infections).
+- Printed pages inspected: 293–304.
+- Card target: one definition, anatomical relationship, hallmark sign, association, diagnostic principle or management pitfall per card.
+- Exclude exact antibiotic regimens/durations and other time-sensitive treatment claims until independently checked against current guidance.
+- Release gate: original wording, one focused learning objective, concise answer, chapter/page provenance and clinical review status.
+
+## Coverage interpretation
+There is strong overlap between the book and existing Study Room topics. Apparent gaps do not automatically justify new Study Room lessons. They may be handled through cross-topic card mapping, a small clearly labelled supplementary card topic when justified, or omission when low value. Detailed fact extraction and clinical validation remain separate from this initial catalogue-level map.

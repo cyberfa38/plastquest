@@ -4580,3 +4580,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Rewrote all 10 as clinical scenario or decision questions while preserving their mapped learning objectives, answer keys and source references.
 - [x] Together with the Hand Infections correction, **11 curriculum-meta prompts** have been replaced with clinical assessment questions.
 - [x] GitHub Actions #2699 passed after all 11 clinical-question rewrites and the anti-meta wording guard: build, TypeScript, Vite and Worker checks succeeded.
+
+
+## 2026-12-05 — Flashcards / short-session retention system
+- [x] Inspected the existing recall infrastructure: the legacy `lessonReviewQueue.ts` is not connected to the learner UI; `learningProgress.ts` tracks lesson stages rather than individual cards. The old review queue's global localStorage key must not become the canonical store because it is not account-scoped.
+- [x] Added a flashcard catalogue derived only from section-level checkpoints in lessons marked `reviewed` or `approved`. Each stable card maps to `lessonId::sectionId`; front/back content is source-linked through the existing lesson checkpoint.
+- [x] Added a transparent SM-2-inspired four-rating scheduler (Again/Hard/Good/Easy), due/new/mastered stats, and 5/10/20-card sessions.
+- [x] Added the Flashcards navigation page, daily due review, new-card sessions, topic decks grouped by Study Room world, and a Dashboard entry point.
+- [x] Added account-scoped `flashcardProgress` to AppState and latest-review reconciliation in AccountPanel so the state participates in the existing progress snapshot flow.
+- [x] Added anti-farming: one local XP per card per UTC day for non-Again ratings; Again remains useful feedback without XP.
+- [x] Product specification: `docs/FLASHCARDS_PRODUCT_SPEC.md`.
+- [ ] Verify GitHub Actions build, TypeScript, Vite and Worker dry-run for the first Flashcards implementation.
+- [ ] After CI, inspect the real learner UI on desktop and mobile; structural implementation is not visual acceptance.
+- [ ] Later phases: cloze/image cards, adaptive mixed sessions and retention analytics. Do not duplicate final MCQs as flashcards in V1.

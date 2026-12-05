@@ -3763,3 +3763,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review record: `docs/content-reviews/VELOPHARYNGEAL_DYSFUNCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions Build check #2392 initially failed due to a string-escaping error; the follow-up syntax correction passed in Build check #2396.
 - **Next eligible Head & Neck topic in visible App order: Microtia.** Nasal trauma is an alias of the already-audited Nasal and Ear Trauma lesson; Surgical Treatment of Migraine Headaches, Principles of Head & Neck Cancer, and Velopharyngeal Dysfunction are audited. Facial fractures and Mandibular fractures remain excluded under the existing scope decision.
+
+
+## 2026-12-05 — Face Transplantation audit
+
+- Audited the existing face transplantation lesson against Janis Essentials Chapter 48 (pp. 656–663), Q&A Companion Chapter 48 (pp. 439–444), Pearls of Wisdom Chapter 75: Vascular Composite Allotransplantation (pp. 727–732), and UEMS 2024 general microsurgery/MDT competencies.
+- Added 15 independent section-level Knowledge Check checkpoints (one per section). Preserved all 20 final MCQs, IDs, answer keys, topic key, route and existing teaching prose.
+- Added Pearls Chapter 75 to internal source metadata. Searched the 2014 Case Review; no directly relevant face-transplantation case/chapter was identified.
+- Confirmed direct App.tsx rendering through LessonRenderer, lessonSearchIndex entry and sourceCrosswalk topic entry.
+- Logged source nuances: UEMS has no dedicated face-transplantation syllabus item; Pearls is a general VCA chapter; FACES is not a validated standalone selection tool; lifelong immunosuppression, rejection surveillance, donor procurement and graft-loss salvage require careful counselling.
+- Review record: `docs/content-reviews/FACE_TRANSPLANTATION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- GitHub Actions Build check triggered by source metadata/checkpoint update; final status to be appended after completion.
+- **Next existing Study Room topic after Head & Neck: Breast anatomy and embryology.**

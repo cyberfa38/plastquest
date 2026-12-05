@@ -3440,3 +3440,22 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - The actual visible Study Room order in `src/App.tsx` places **Congenital melanocytic nevi** last in Skin & Soft Tissue. The next existing topic is **Head and neck embryology** in Head & Neck.
 - Continue with a read-only source audit of that existing lesson. Do not rebuild it or change learner-facing information without explicit approval.
 - Documentation-only CI status: checked commit workflow associations; see handoff report for whether a workflow was triggered. The prior Vascular Anomalies code build remains successful.
+
+
+## Section Knowledge Check standard — 2026-12-05
+
+- Every existing Study Room teaching section should have its own independent section-level `checkpoint` with `question`, `expectedAnswer`, and `explanation`.
+- The checkpoint answer and explanation must remain hidden until the learner activates **Reveal Answer**. The section checkpoint is separate from the final scored Knowledge Check.
+- Checkpoint questions must test the section just taught, be source-supported, use natural learner-facing clinical language, and must not quote or reveal the final MCQ answer. Avoid exact or near-duplicate questions between section checkpoints and final MCQs.
+- During each topic audit, inventory checkpoint coverage and add missing checkpoints when source-supported. Do not remove existing checkpoints. After the topic sequence audits, perform a retrospective coverage sweep across already-audited Study Rooms to close any missing checkpoint gaps before the Global Study Room UI audit.
+- Preserve the final Knowledge Check IDs, options, answer keys, scoring and completion behaviour. Checkpoint additions must not inflate final MCQ counts or XP/completion metrics.
+
+
+## 2026-12-05 — Head and Neck Embryology source audit
+
+- Audited the existing `head-neck-embryology` Study Room against Essentials of Plastic Surgery Ch.24, Q&A Companion Ch.24 and relevant UEMS 2024 Craniofacial Surgery / Orthognathic Surgery requirements. The 2014 Oral Board Study Guide contained no directly relevant embryology chapter or passage. No separate Pearls of Wisdom chapter mapping was available in this lesson metadata.
+- Preserved the existing 10-section order, section IDs, topic key, route, teaching text and final Knowledge Check (15 unique IDs, five options each).
+- Added 10 independent section Knowledge Checks with Reveal Answer data, one per existing section, as explicitly requested. These are separate from the final scored Knowledge Check.
+- Recorded source nuance: Q&A Companion uses potentially misleading “internal auditory canal” wording for a first-pouch derivative; the lesson's middle-ear cavity / auditory tube description is preferable. Also noted that arches IV and VI are grouped in one table row, a simplification that may need advanced-detail expansion if approved.
+- No existing clinical teaching text or final MCQ was rewritten. Specialist clinical validation remains pending. See `docs/content-reviews/HEAD_AND_NECK_EMBRYOLOGY_REVIEW.md`.
+- Future retrospective checkpoint-coverage sweep for previously audited topics is required after the sequential topic audits and before Global Study Room UI audit.

@@ -3502,3 +3502,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Preserved all 15 final MCQ IDs, five-option structure, answer keys and explanations. Corrected one learner-facing prompt in cleft-q12 from source/curriculum attribution (“UEMS expectations”) to neutral clinical wording; no clinical answer or options changed.
 - Logged source comparison and local-protocol validation notes in `docs/content-reviews/CRANIOFACIAL_CLEFTS_REVIEW.md`. Specialist clinical validation remains pending.
 - Next existing topic in visible Head & Neck order: **Distraction osteogenesis**. Continue with read-only source audit of the existing lesson; do not rebuild it.
+
+
+## 2026-12-05 — Distraction Osteogenesis source audit
+
+- Completed a read-only source audit of the existing Head & Neck Distraction Osteogenesis lesson against Janis Essentials Chapter 28 (pp. 357–362), Q&A Companion Chapter 28 (pp. 258–261), Pearls of Wisdom Chapter 64 (pp. 619–623), UEMS 2024 Craniofacial Surgery/Craniosynostosis requirements (printed pp. 63–64), and relevant Pierre Robin sequence material in the 2014 Oral Board Study Guide.
+- Preserved all 11 teaching sections, section IDs/order, 11 existing section-level checkpoints, 15 final MCQ IDs/options/answer keys, topic key, route and interactions. No learner-facing content was changed.
+- Confirmed the App topic order, pilot catalog registration, LessonRenderer wrapper, search-index entry and source-crosswalk node.
+- Logged source-comparison observations: additional mandibular assessment and operative-planning detail; additional complication items in Pearls; cleft-related speech/velopharyngeal outcome nuance; UEMS outcome-study competency; device-removal imaging nuance; and older Pearls age-related cautions requiring clinical reconciliation.
+- Structural inventory: 11/11 sections have checkpoints; 15 final MCQs have unique IDs and five options each. Several checkpoints substantially overlap final MCQs (definition/q1, regenerate/q2, soft-tissue histogenesis/q4, consolidation/q15, midface indication/q9, external-device advantage/q8, complications/q13; rate/rhythm also overlaps q6/q7). This is recorded for approval before any learner-facing edits.
+- Review record: `docs/content-reviews/DISTRACTION_OSTEOGENESIS_REVIEW.md`.
+- Status remains source-inspected/source-mapped; independent specialist clinical validation is pending. Read-only audit; CI was not run.
+- **Next existing topic in visible Head & Neck order: Cleft lip.** Continue with a read-only source audit; do not change learner-facing content without explicit approval.

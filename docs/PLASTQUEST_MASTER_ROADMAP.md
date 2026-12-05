@@ -4173,3 +4173,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Independent specialist clinical validation and final visual UI inspection remain pending.
 - Latest lesson/report/roadmap edits require fresh GitHub Actions verification.
 - **Next Study Room topic:** Basic Hand Examination (Janis Chapter 71). Inspect its existing pilot and route before editing or creating anything.
+
+
+## 2026-12-05 — Basic Hand Examination retrospective audit
+
+- Re-inspected Janis Chapter 71 (pp. 975–987), Q&A Companion Chapter 71 (pp. 631–639), and UEMS 2024 Hand Surgery competencies (pp. 84–87).
+- Confirmed the existing lesson and direct Study Room route. The shared LessonRenderer is the active Study Room implementation; the older standalone pilot file remains legacy material and is not the direct route.
+- Confirmed 14 teaching sections, 14 independent Reveal Answer checkpoints and 15 original final SBA questions.
+- Balanced SBA answer positions to A–E three each, preserving all correct answers.
+- Corrected exact answer text for the static 2PD item and changed a checkpoint prompt to remove exact checkpoint–SBA duplication.
+- Structural checks: zero invalid answer keys, duplicate checkpoint prompts, duplicate SBA prompts or exact checkpoint–SBA prompt overlaps.
+- Lesson v1.0.1; report: `docs/content-reviews/BASIC_HAND_EXAMINATION_REVIEW.md`.
+- Independent specialist clinical validation and final visual UI inspection remain pending.
+- Latest lesson/report/roadmap edits require fresh GitHub Actions verification.
+- **Next Study Room topic:** Congenital Hand Anomalies (Janis Chapter 72). Inspect existing lesson/source mapping before editing or creating anything.

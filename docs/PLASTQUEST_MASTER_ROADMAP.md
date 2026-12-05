@@ -4499,3 +4499,13 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] First CI attempt #2629 caught a regex-escaping syntax error in the new validator; corrected in commit `48abf063fc47e7defc156897f57e80612d7f3271`.
 - [x] GitHub Actions #2633 passed on `48abf063fc47e7defc156897f57e80612d7f3271`: `npm install`, all build-time validators (including the new global Study Room coverage check), TypeScript checks, Vite build and `npm run worker:check` succeeded.
 - [ ] Independent clinical/editorial review and final learner-facing visual inspection remain separate release gates.
+
+
+## 2026-12-05 — Global lesson checkpoint audit, batch 1
+- [x] Began a file-level structural audit of the standard Study Room lesson modules; did not infer completion from the topic catalogue or source crosswalk.
+- [x] Checked the current lesson section and final Knowledge Check structure for Secondary Breast Reconstruction, Perineal Reconstruction, Hand Soft-tissue Coverage, Compartment Syndrome, Chest Wall Reconstruction, Abdominal Wall Reconstruction, Posterior Trunk Reconstruction and Pressure Sores.
+- [x] Found a genuine gap in `handSoftTissueCoverageLesson.ts`: 20 teaching sections had no independent section-level Reveal Answer checkpoint, although the separate 20-question final Knowledge Check was present.
+- [x] Added 20 clinically focused section checkpoints, one per teaching section. The final Knowledge Check was preserved unchanged.
+- [ ] Verify the Hand Soft-tissue Coverage checkpoint change with GitHub Actions, `npm run build` and `npm run worker:check`.
+- [ ] Continue the same structural audit across the remaining standard lesson modules; inspect checkpoint coverage, final-bank integrity and learner-facing wording, then correct real defects.
+- Audit limitation: this batch was a structural/UI-content audit, not an independent specialist clinical sign-off.

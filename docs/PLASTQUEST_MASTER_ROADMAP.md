@@ -3838,3 +3838,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review record: `docs/content-reviews/BREAST_ANATOMY_EMBRYOLOGY_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions Build check triggered by source metadata/checkpoint refinement; final status to be appended after completion.
 - **Next Breast topic in visible App order: Congenital breast deformities.**
+
+
+## 2026-12-05 — Congenital Breast Deformities audit
+
+- Audited the existing lesson against Janis Essentials Chapter 50 (pp. 678–685), Q&A Companion Chapter 50 (pp. 456–462), Pearls of Wisdom Chapter 18 (pp. 143–148), UEMS 2024 Breast Surgery Basic Sciences/Assessment (p. 30), and 2014 Case Review Chapter 26: Tuberous Breast Deformity (pp. 113–116).
+- Confirmed 18 teaching sections and 18 independent Knowledge Check checkpoints. Preserved all 20 final MCQs; each has five options and a valid correct index.
+- Confirmed App import, Breast topic order, lessonSearchIndex registration and sourceCrosswalk mapping.
+- Logged classification nuance: lesson teaches Meara, while Q&A Companion also describes von Heimburg/Grolleau and the 2014 Case Review uses Grolleau. Recommended explicit comparison; no teaching text or answer key changed.
+- Logged targeted Poland syndrome imaging/donor-muscle assessment nuance and clarified UEMS p. 30 as broad competency mapping rather than a detailed operative algorithm.
+- Review record: `docs/content-reviews/CONGENITAL_BREAST_DEFORMITIES_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- GitHub Actions build verification pending.
+- **Next Breast topic in visible App order: Breast assessment.**

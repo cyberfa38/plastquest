@@ -1135,7 +1135,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Audited structured full-text indexing: prose, bullets, tables, checkpoints, level variants, tags and source metadata are indexed with direct section IDs.
 - [x] Confirmed pilot coverage is incomplete: six interactive pilots are currently indexed as raw searchable text; other pilot components remain to be audited and added where appropriate.
 - [x] Added initial clinical synonym/abbreviation expansion in commit `8890a5e` (nasal/nose, STSG, FTSG, DIEP, TRAM, ALT, SIEA, BCC/SCC, NPWT and VCA). CI verification is pending.
-- [ ] Expand searchable text coverage to all intended interactive pilot lessons, including Facial Fractures and other published curriculum lessons.
+- [x] Facial fractures is indexed as a structured lesson record; continue adding raw-text indexing only for interactive pilot lessons that do not already have structured lesson records.
 - [ ] Extend synonym coverage and validate relevance, mobile behaviour, snippets, world filters and direct navigation.
 - [ ] Verify npm run build and npm run worker:check.
 - **Next Study Room content topic after Medical Search is verified: Nasal Reconstruction.** Verify existing topic/lesson status and source mapping before editing; follow the Essentials chapter sequence and do not use Case Arena case order.
@@ -4475,3 +4475,12 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Restored both topics to the Knowledge Search catalogue and the source crosswalk seed. Their Study Room lessons and routes must remain available.
 - Facial fractures and Mandibular fractures are distinct dedicated lessons. Keep facial skeletal trauma separate from facial soft-tissue trauma and keep mandibular fracture-specific teaching separate from the broader facial-fracture lesson where appropriate.
 - Do not add CI guards, scope notes, roadmap exclusions or search filters that suppress either topic. Reconcile expected coverage counts against the full Study Room inventory after this restoration.
+
+
+## 2026-12-05 — Facial and mandibular fracture search-index correction
+- [x] Confirmed both fracture lessons are implemented as structured Study Room lessons and remain in the Head & Neck curriculum, Medical Search topic metadata and source crosswalk.
+- [x] Registered `facialFracturesLesson` in `src/data/lessonSearchIndex.ts`; `mandibularFracturesLesson` was already registered.
+- [x] Removed the contradictory CI rule that explicitly rejected Facial fractures from the learner-facing search index.
+- [x] Replaced the exclusion rule with positive CI assertions requiring both fracture lessons in the structured index and both topics in Medical Search.
+- [ ] Verify the new search-index validation, build and Worker check on GitHub Actions before marking this correction complete.
+- Scope clarification: Facial trauma, Facial soft-tissue trauma, Facial fractures and Mandibular fractures remain separate curriculum topics. None is removed from PLASTQUEST.

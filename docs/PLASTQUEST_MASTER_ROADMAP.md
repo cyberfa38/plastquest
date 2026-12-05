@@ -3557,3 +3557,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review record: `docs/content-reviews/PIERRE_ROBIN_SEQUENCE_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions Build check #2311 completed successfully.
 - **Next existing topic in visible Head & Neck order: Facial trauma.** Continue sequentially with the same source-first method.
+
+
+## 2026-12-05 — Facial Trauma source audit
+
+- Audited the existing initial-assessment lesson against Janis Essentials Chapter 35 (pp. 444–449), Q&A Companion Chapter 35 (pp. 315–324), Pearls of Wisdom Chapter 46 (pp. 443–454), Case Review 2014 Section I Chapters 1–4 (general assessment only), and UEMS 2024 Craniomaxillofacial Trauma (printed pp. 70–73).
+- Preserved all 13 teaching sections, 13 existing checkpoints, 15 final MCQs, IDs, answer keys, topic key, route and clinical teaching prose.
+- Added Pearls and Case Review as supporting source metadata. Verified the UEMS mapping and changed its internal flags from not-inspected/not-verified to inspected/verified, with the exact Craniomaxillofacial Trauma section and printed pages.
+- Confirmed direct App.tsx import/render through LessonRenderer, lessonSearchIndex entry and sourceCrosswalk topic entry. This is a direct lesson, not a pilot catalog lesson.
+- Logged UEMS/source gaps: focused nasal/septal examination, epistaxis/septal haematoma, dental avulsion/subluxation, white-eye blow-out, lacrimal apparatus, foreign bodies embedded in bone, and carotid-cavernous fistula warning signs.
+- Logged 8 section-checkpoint/final-MCQ overlap pairs and broad overlap between ft-q01 and ft-q15. No existing checkpoint or MCQ was edited.
+- Review record: `docs/content-reviews/FACIAL_TRAUMA_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- GitHub Actions Build check triggered by the source metadata update; final status to be appended after completion.
+- **Scope note:** “Facial fractures” and “Mandibular fractures” are present in the visible App topic list but remain outside this audit sequence under the existing PLASTQUEST scope decision. The next eligible Head & Neck topic after Facial trauma is **Nasal reconstruction**. No excluded fracture topic was modified.

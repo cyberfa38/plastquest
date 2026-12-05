@@ -4485,3 +4485,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Added 14 independent section-level Reveal Answer checkpoints to Mandibular fractures; retained its separate 15-question final Knowledge Check. Facial fractures already has 14 section checkpoints and its own separate 15-question final Knowledge Check.
 - [ ] Verify the new search-index validation, build and Worker check on GitHub Actions before marking this correction complete.
 - Scope clarification: Facial trauma, Facial soft-tissue trauma, Facial fractures and Mandibular fractures remain separate curriculum topics. None is removed from PLASTQUEST.
+
+
+## 2026-12-05 — Global Study Room coverage validator and corrected inventory
+- [x] Confirmed Lymphedema was already source/content audited and recorded in `docs/content-reviews/LYMPHEDEMA_REVIEW.md`; do not repeat it. The Study Room sequence proceeds through the already-audited Hand & Upper Extremity and Trauma & Emergency lessons before the global reconciliation step.
+- [x] Reconciled the canonical Study Room inventory: 145 unique topics across eight worlds (16 / 11 / 27 / 14 / 9 / 28 / 28 / 12).
+- [x] Verified Medical Search contains exactly 145 unique topic cards: no missing, stale or duplicate world/topic keys.
+- [x] Verified the source crosswalk topic seed has 148 entries / 147 unique names; the duplicate Facial soft-tissue trauma entry is the intentional cross-domain mapping. Every visible Study Room topic is mapped by name.
+- [x] Verified all 145 visible topics have a route: 120 direct route aliases and 35 registered pilot keys; no uncovered topic.
+- [x] Kept Facial fractures and Mandibular fractures in the curriculum, search catalogue, routes and source crosswalk. The old 143-topic inventory and the erroneous removal note are superseded.
+- [x] Added `scripts/check-study-room-coverage.mjs` and integrated it into `npm run build`. It checks canonical world counts, exact Knowledge Search parity, crosswalk coverage, direct/pilot route coverage and explicit retention of both fracture lessons.
+- [x] GitHub Actions #2627 passed the fracture checkpoint and search-index fixes on `c5d17a0a0cfe0b5d6e37200389ff09f97613d4f4`.
+- [ ] Await GitHub Actions #2629 for the newly added global coverage validator before marking this engineering safeguard complete.
+- [ ] Independent clinical/editorial review and final learner-facing visual inspection remain separate release gates.

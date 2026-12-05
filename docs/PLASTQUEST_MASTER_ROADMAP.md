@@ -4128,3 +4128,18 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Source-inspected/source-mapped; independent specialist clinical validation remains pending. Final visual UI inspection remains with project owner.
 - GitHub Actions verification pending.
 - **Next Study Room topic in App order: Foot Ulcers.**
+
+
+## 2026-12-05 — Foot Ulcers source and quality audit
+
+- Confirmed Study Room order: Pressure Sores → Lower Extremity Reconstruction → Foot Ulcers → Lymphedema. Existing dedicated lesson and direct Study Room route were retained; no duplicate lesson was created.
+- Audited Janis Essentials Chapter 68 (pp. 922–941), Q&A Companion Chapter 68 (pp. 601–608), and mapped relevant UEMS 2024 Lower Limb competencies (pp. 110–117). UEMS has no dedicated foot-ulcer module.
+- Added PEDIS domains and infection-severity framework; clarified P = Perfusion, not paresthesia.
+- Added NPWT safety nuance: adjunct only after adequate debridement and infection control; not a substitute for source control.
+- Added end-to-side free-flap arterial anastomosis nuance to preserve antegrade distal foot flow when appropriate.
+- Updated EBOPRAS presentation framework to include PEDIS.
+- Lesson v1.0.1: 23 teaching sections, 23 independent Reveal Answer checkpoints, 20 final SBA questions; five options each; answer positions A–E four each; zero duplicate checkpoint prompts, zero exact checkpoint/MCQ overlap and zero invalid answer keys.
+- Review report: `docs/content-reviews/FOOT_ULCERS_REVIEW.md`.
+- Source-inspected/source-mapped; independent specialist clinical validation remains pending. Final visual UI inspection remains with project owner.
+- GitHub Actions verification pending for the latest Foot Ulcers changes.
+- **Next Study Room topic in App order: Lymphedema.**

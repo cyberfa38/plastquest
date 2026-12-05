@@ -1,6 +1,6 @@
 # PLASTQUEST Master Product Roadmap
 **Status:** Living roadmap — authoritative continuation point  
-**Last updated:** 2026-12-05 — Pearls Chapter 5 added; Chapter 6 next  
+**Last updated:** 2026-12-05 — Pearls Chapter 6 added; Chapter 7 next  
 **North star:** Become the most useful plastic surgery learning platform across the learner journey—from first exposure to plastic surgery through residency, fellowship, specialist practice, and board preparation.
 
 > PLASTQUEST is a knowledge and clinical-reasoning platform first, an exam simulator second, and a game that makes consistent learning rewarding throughout.
@@ -4716,3 +4716,12 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Repeated Chapter 4 content was not duplicated unless Chapter 5 added a distinct surgical or anatomical implication. Sex-based brow ideals and fixed forehead measurements were excluded as overgeneralised.
 - **Next source chapter: Chapter 6 — Facelift (Rhytidectomy), printed p. 41.**
 - Latest source/data and roadmap commits require GitHub Actions verification; all Chapter 5 cards remain `source-extracted`, not clinically validated.
+
+
+## 2026-12-05 — Pearls Chapter 6: Facelift (Rhytidectomy)
+
+- Added 26 original cards mapped to the verified Study Room lesson ID `face-lift`.
+- Coverage: facial ageing factors, SMAS and deep temporal fascia continuity, retaining-ligament groups, skin/SMAS lift vectors, major facelift techniques, secondary facelift considerations, facial nerve and great auricular nerve safety, neck deformity assessment, submental access, neck liposuction selection and haematoma.
+- Excluded dated complication rates, fixed blood-pressure thresholds, and perioperative drug regimens from the 2016 source.
+- **Next source chapter: Chapter 7 — Otoplasty (printed p. 51).**
+- All Chapter 6 cards remain `source-extracted`; latest GitHub Actions verification is pending.

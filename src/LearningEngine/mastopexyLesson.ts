@@ -31,8 +31,10 @@ export const mastopexyLesson: PlasticSurgeryLesson = {
  sourceReviewStatus: 'inspected',
   sources: [
     { sourceId: 'essentials-2022-ch52', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 52: Mastopexy', pageRange: 'pp. 710–727', mappingVerified: true, contentInspected: true },
-    { sourceId: 'essentials-qa-2023-ch52', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 52: Mastopexy', pageRange: 'pp. 476–480', mappingVerified: true, contentInspected: true },
-    { sourceId: 'uems-2024-breast-surgery', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Breast Surgery — Basic Sciences and Breast Assessment; Surgery of the Breast', pageRange: 'pp. 30–31', mappingVerified: true, contentInspected: true },
+    { sourceId: 'essentials-qa-2023-ch52', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 52: Mastopexy', pageRange: 'pp. 476–485', mappingVerified: true, contentInspected: true },
+    { sourceId: 'pearls-2016-ch28', title: 'Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom (2016)', chapter: 'Chapter 28: Breast Reduction and Mastopexy', pageRange: 'pp. 239–245', mappingVerified: true, contentInspected: true },
+    { sourceId: 'case-review-2014-ch28', title: 'Plastic Surgery Case Review: Oral Board Study Guide (2014)', chapter: 'Chapter 28: Mastopexy/Augmentation', pageRange: 'pp. 119–122', mappingVerified: true, contentInspected: true },
+    { sourceId: 'uems-2024-breast-surgery', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Breast Surgery — Basic Sciences and Breast Assessment; Surgery of the Breast', pageRange: 'pp. 30–31, 36–37', mappingVerified: true, contentInspected: true },
  ],
  sections: [
  {
@@ -264,5 +266,5 @@ export const mastopexyLesson: PlasticSurgeryLesson = {
     { id: 'mp-q20', type: 'single-best-answer', sourceId: 'uems-2024-breast-surgery', sourceTopic: 'consent-and-psychological-suitability', weakPointTags: ['consent-psychological'], difficulty: 'board', reviewStatus: 'content-inspected', prompt: 'A patient has unrealistic expectations and signs of body dysmorphic disorder. What is the best next step?', options: ['Promise a perfect result to reassure the patient', 'Proceed with a longer scar to ensure satisfaction', 'Pause elective surgery, assess psychological suitability and arrange appropriate specialist input', 'Select a larger implant', 'Avoid discussing expectations'], correctIndex: 2, answer: 'Pause elective surgery, assess psychological suitability and arrange appropriate specialist input.', explanation: 'UEMS expects assessment of psychological suitability and referral for expert advice when needed.' },
  ],
  version: '1.0.0',
- lastReviewed: '2026-12-03',
+ lastReviewed: '2026-12-05',
 };

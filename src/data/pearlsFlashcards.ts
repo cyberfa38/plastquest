@@ -3906,7 +3906,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
     tags: ['alloplastic augmentation', 'implant-migration-prevention'], sourceReviewStatus: 'source-extracted',
     sourceTitle: 'Pearls of Wisdom: Plastic & Reconstructive Surgery Board Review',
     sourceChapter: 11, sourcePages: '89-90', sourceEdition: '3rd edition (2016)',
-  }
+  },
   {
     id: 'pearls:ch12:fluence-definition',
     lessonId: 'skin-care', topic: 'Lasers', world: 'Aesthetic Surgery',

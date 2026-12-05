@@ -149,3 +149,10 @@ There is strong overlap between the book and existing Study Room topics. Apparen
 
 ## Canonical curation sequence correction — 2026-12-05
 The primary sequence is the printed chapter order of Pearls of Wisdom, not the Study Room list. Existing cards retain stable IDs and provenance, but are sorted by `sourceChapter` for deck/new-card presentation. Earlier batches were curated out of order (31, 32, 38, 93); this is historical and must not be repeated. Continue with Chapter 33 Dupuytren Contracture, then Chapter 34 Nerve Compression Syndromes, Chapter 35 Hand Fractures/Dislocations, and so on. The Study Room lesson ID is assigned only after selecting the next book chapter.
+
+## Fifth curation batch — Chapter 33 Dupuytren Contracture
+- Study Room destination: Dupuytren Disease (lesson id: `dupuytren-disease`).
+- Printed pages inspected: 305–312.
+- Added 19 original recall cards covering disease definition/diathesis, associated fibromatoses, Luck phases, myofibroblasts/collagen, nodules and cords, pretendinous/spiral/natatory cord anatomy, Garrod nodes, skin dimpling and neurovascular displacement, tabletop test, surgical planning, PNF, dermatofasciectomy, recurrence versus extension and complications.
+- Excluded old drug lists, rigid operative thresholds and historical outcome percentages; these require contemporary review and patient-specific context.
+- Editorial status is tracked internally only; no source or validation label is shown to learners.

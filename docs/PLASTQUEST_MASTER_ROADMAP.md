@@ -4983,7 +4983,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Reviewed all 24 existing Chapter 14 cards against Pearls of Wisdom, 3rd ed. (2016), Chapter 14, printed pp. 107–113; cross-checked donor harvesting, hairline design/orientation and postoperative care against Janis Essentials, 3rd ed. (2022), Chapter 108, pp. 1508–1511, and the Janis Q&A Companion.
 - Refined six existing cards: androgenetic alopecia hair-cycle changes; 5-alpha-reductase/DHT mechanism; telogen versus anagen effluvium; donor-zone selection; recipient-hair orientation; limitations of laser treatment for non-pigmented hair.
 - Added five cards: post-transplant shedding, FUE transection risk, scalp laxity before FUT, early postoperative graft protection, and IPL versus laser distinction.
-- Chapter 14 now contains 29 cards (24 reviewed + 5 added). Total Pearls flashcard IDs: 506; duplicate IDs: none. Existing IDs and review history preserved.
+- **Repository count reconciliation (2026-12-06):** the committed source contains 26 Chapter 14 IDs (`pearls:ch14:`), not 29 as previously reported; the earlier 24+5 subtotal does not reconcile. Use 26 as the verified current count. Total Pearls flashcard IDs: 506; duplicate IDs: none. Existing IDs and review history preserved.
 - Internal review record: docs/content-reviews/PEARLS_CHAPTER_14_REVIEW.md.
 - Clinical safeguards: FUE is not described as scarless; donor dominance is not treated as an absolute safe-zone guarantee; source-era fixed repeat-procedure intervals and device-efficacy claims were not presented as universal current rules.
 - Chapter 13 CI runs 47573564665 (flashcards), 47573596623 (review), 47573602069 (handoff correction), and 47573621272 (roadmap) all completed successfully.

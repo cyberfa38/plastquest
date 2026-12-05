@@ -3813,3 +3813,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review record: `docs/content-reviews/BASIC_ORAL_SURGERY_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions Build check #2420 completed successfully.
 - **Next existing Head & Neck topic in visible App order: Principles of head and neck cancer: staging and management (already audited).**
+
+
+## 2026-12-05 — Head & Neck coverage closure
+
+- All eligible visible Head & Neck Study Room topics have now been source-inspected in App order and recorded. Facial fractures and mandibular fractures remain excluded per scope.
+- Microtia (13 checkpoints, Build #2410), Prominent Ear (13, Build #2414), and Basic Oral Surgery (14, Build #2420) are now audited and built.
+- Head & Neck Cancer (14, #2377), Scalp/Calvarial (16, #2387), Cheek (16, current-main #2401) and Face Transplantation (15, #2401) are audited and built.
+- Nasal trauma is a route alias to the already-audited Trauma & Emergency lesson “Nasal and ear trauma”; no duplicate lesson audit was created.
+- **Critical pending approval:** update Head & Neck Cancer staging text for AJCC Version 9 on nasopharynx (2025), HPV-associated oropharynx and major salivary glands (2026). Existing text and answer keys remain unchanged until explicit approval.
+- Coverage record: `docs/content-reviews/HEAD_NECK_COVERAGE_CLOSURE.md`.
+- Retrospective checkpoint sweep, global Study Room UI audit, Turkish localisation, iOS/mobile compatibility and independent specialist clinical validation remain separate pending phases.
+- **Next domain in App order: Breast — first topic: Breast anatomy and embryology.**

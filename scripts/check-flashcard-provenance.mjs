@@ -4,10 +4,10 @@ const ui = readFileSync(new URL('../src/components/Flashcards.tsx', import.meta.
 const data = readFileSync(new URL('../src/data/pearlsFlashcards.ts', import.meta.url), 'utf8');
 
 const forbiddenUiPatterns = [
-  /card\\.sourceTitle/,
-  /card\\.sourceChapter/,
-  /card\\.sourcePages/,
-  /card\\.sourceEdition/,
+  /card\.sourceTitle/,
+  /card\.sourceChapter/,
+  /card\.sourcePages/,
+  /card\.sourceEdition/,
   /Source:/i,
   /Pearls of Wisdom/i,
 ];

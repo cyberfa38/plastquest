@@ -1,6 +1,6 @@
 # PLASTQUEST Master Product Roadmap
 **Status:** Living roadmap — authoritative continuation point  
-**Last updated:** 2026-12-05 — Pearls Chapter 14 added; Medical Search indexes flashcards  
+**Last updated:** 2026-12-06 — Pearls Chapters 2–4 retrospective quality audit  
 **North star:** Become the most useful plastic surgery learning platform across the learner journey—from first exposure to plastic surgery through residency, fellowship, specialist practice, and board preparation.
 
 > PLASTQUEST is a knowledge and clinical-reasoning platform first, an exam simulator second, and a game that makes consistent learning rewarding throughout.
@@ -4867,3 +4867,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Internal review record: `docs/content-reviews/PEARLS_CHAPTER_03_REVIEW.md`.
 - **Next audit target: Chapter 4 — Chemodenervation (printed p. 29).** Continue the sequential retrospective quality audit from Chapter 4 onward before returning to the forward production queue at Chapter 15.
 - Chapter 3 CI run must be verified before this pass is marked complete.
+
+
+## 2026-12-06 — Pearls Chapter 4: Chemodenervation (quality audit)
+
+- Resumed the restarted retrospective Pearls audit in source chapter order. Chapter 4 (printed pp. 29–34) was checked against the full Pearls source text, Janis *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 104, and the Janis Q&A Companion (2023), Chapter 104.
+- Reviewed all 22 existing Chapter 4 cards and corrected clinically important errors/omissions: levator palpebrae superioris innervation (somatic CN III, not parasympathetic); bunny-line targets (nasalis and procerus, avoiding unintended weakening of upper-lip elevators); ptosis management context; brow descent risk from isolated frontalis treatment; and dysphagia risk with deep or excessive platysma treatment.
+- The Pearls source lists levator labii superioris alaeque nasi among bunny-line muscles, whereas Janis identifies nasalis and procerus as targets and warns against toxin spread to upper-lip elevators. The card now preserves the discrepancy internally and prioritises the safety-relevant anatomical distinction; it does not present the source conflict as agreement.
+- Added four original cards for brand-specific non-interchangeable potency units, the historical mouse LD50 unit definition, manufacturer-led reconstitution/storage handling, and lower-lid snap testing before lateral canthal treatment.
+- Chapter 4 now contains 26 cards. Total Pearls flashcard IDs: 437; duplicate IDs: none. Existing IDs and review history are preserved. All cards remain `source-extracted`; editorial cross-source review is not independent clinical validation.
+- Internal review record: `docs/content-reviews/PEARLS_CHAPTER_04_REVIEW.md`.
+- Chapter 3 CI run `47568506962` passed. Chapter 4 flashcard commit CI run `47568889529` was in progress at the time of this entry; verify the latest post-documentation run before sign-off.
+- **Next audit target: Chapter 5 — Brow Lift (printed p. 35).** Continue the retrospective audit sequentially through Chapter 14 before resuming the forward production queue at Chapter 15 — Body Contouring.

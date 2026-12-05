@@ -1,6 +1,6 @@
 # PLASTQUEST Master Product Roadmap
 **Status:** Living roadmap — authoritative continuation point  
-**Last updated:** 2026-12-05 — Pearls Chapter 8 added; Chapter 9 next  
+**Last updated:** 2026-12-05 — Pearls Chapter 9 added; Chapter 10 next  
 **North star:** Become the most useful plastic surgery learning platform across the learner journey—from first exposure to plastic surgery through residency, fellowship, specialist practice, and board preparation.
 
 > PLASTQUEST is a knowledge and clinical-reasoning platform first, an exam simulator second, and a game that makes consistent learning rewarding throughout.
@@ -4745,3 +4745,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - All 26 cards are marked `source-extracted`; this is not a claim of current clinical validation. Existing card IDs and review history were not changed.
 - **Next source chapter: Chapter 9 — Skin Resurfacing (printed p. 69).**
 - GitHub Actions verification for the new card commit is pending.
+
+
+## 2026-12-05 — Pearls Chapter 9: Skin Resurfacing
+
+- Added 29 original flashcards, mapped to the existing `skin-care` Study Room lesson ID. No separate Skin Resurfacing lesson exists, so no new lesson ID was invented.
+- Coverage: resurfacing modalities and indications, Fitzpatrick phototype and pigmentary risk, wound response, patient selection, chemical injury depth, AHA/Jessner/TCA/phenol concepts, tyrosinase and pigment management, phenol complications, laser-tissue interaction and safety, CO2 versus Er:YAG thermal effects, dermabrasion and microdermabrasion.
+- Excluded fixed isotretinoin washout intervals, fixed postoperative timelines, old peel concentrations and rigid race-based contraindications from the 2016 source. Current clinical evidence and individual risk assessment take precedence over historical textbook rules.
+- Explanations focus on treatment selection, depth control, wound biology, pigmentary risk, systemic toxicity and laser safety rather than restating answers.
+- All 29 cards are marked `source-extracted`; this is not a claim of current clinical validation. Existing card IDs and review history were not changed.
+- Total Pearls flashcard IDs: 305; uniqueness check passed.
+- **Next source chapter: Chapter 10 — Chemical Peels (printed p. 77).**
+- GitHub Actions verification for the Chapter 9 card commit is pending.

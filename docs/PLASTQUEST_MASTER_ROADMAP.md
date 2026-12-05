@@ -4621,3 +4621,5 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [ ] This is a first-pass editorial cross-check, not independent specialist sign-off. Keep cards in source-extracted status until the final clinical approval gate is completed.
 - [ ] CI for the follow-up wording commit and desktop/mobile learner UI acceptance remain pending; do not reuse the earlier #2715 success as evidence for this later commit.
 - [ ] Next: complete a second-pass review of the 20 answers for ambiguity/recall efficiency, then proceed to the next Study Room-aligned Pearls chapter only after the pilot release gate.
+
+- [x] Second-pass recall-quality edit: narrowed the necrotising fasciitis card to one tested fact (classic organism); retained fascial spread and polymicrobial nuance in the explanation.

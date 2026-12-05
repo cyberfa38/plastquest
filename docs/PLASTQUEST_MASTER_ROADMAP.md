@@ -5007,3 +5007,13 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Omitted historical complication/mortality rates, fixed fluid calculations and postoperative schedules as universal recommendations. Existing Study Room content and Knowledge Check/Reveal Answer interactions were not changed.
 - Internal audit: docs/content-reviews/PEARLS_CHAPTER_16_REVIEW.md.
 - **Next source chapter: Chapter 17 — Breast Anatomy/Embryology (printed p. 135 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 17: Breast Anatomy/Embryology
+- Inspected Pearls of Wisdom, 3rd ed., Chapter 17, printed pp. 135–141.
+- Added 20 original recall cards with `pearls:ch17:` IDs to the existing `breast-anatomy-embryology` lesson. No new Study Room lesson, route or topic was created; no pre-existing Chapter 17 Pearls cards were present.
+- Cross-checked embryology, anatomy, vascularity, innervation, lymphatics, endocrine physiology and congenital variants against Janis Essentials Chapter 49 (pp. 667–677), Q&A Companion Chapter 49 (pp. 447–455), and UEMS ETR PRAS 2024 Breast Surgery — Basic Sciences and Breast Assessment (printed p. 30).
+- Key nuances retained: week 4 primordium versus week 5–6 mammary ridge; accessory versus ectopic tissue; lobe/lobule/acinus terminology; collateral arterial supply; variable NAC innervation; non-exclusive axillary/parasternal lymphatic drainage; and individualised breast measurements.
+- Existing lesson sections and 20 Knowledge Check items were preserved. No changes to Study Room content or Reveal Answer behaviour were required.
+- Internal audit: `docs/content-reviews/PEARLS_CHAPTER_17_REVIEW.md`.
+- **Next source chapter: Chapter 18 — Breast Augmentation (printed p. 143 onward).**

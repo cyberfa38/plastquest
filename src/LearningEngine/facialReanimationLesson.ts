@@ -208,7 +208,7 @@ export const facialReanimationLesson: PlasticSurgeryLesson = {
         'Corneal anaesthesia increases risk and warrants urgent ophthalmic assessment.',
         'Corneal neurotisation may be considered for neurotrophic corneal anaesthesia in selected specialist settings.',
       ],
-      checkpoint: { question: 'A patient with facial palsy has lagophthalmos and corneal irritation. What is the immediate priority?', expectedAnswer: 'Protect the cornea with lubrication and mechanical protection as needed, and arrange urgent ophthalmic assessment if the cornea is compromised.', explanation: 'Vision preservation takes priority over definitive smile reconstruction.' },
+      checkpoint: { question: 'Which examination finding increases the risk of silent corneal injury in facial palsy?', expectedAnswer: 'Reduced or absent corneal sensation.', explanation: 'Corneal anaesthesia can mask epithelial injury and increases the risk of neurotrophic corneal damage, so urgent ocular assessment and protection are important.' },
     },
     {
       id: 'synkinesis-and-nonsurgical', title: 'Synkinesis, contracture and non-surgical treatment', kind: 'key-points', estimatedMinutes: 6,

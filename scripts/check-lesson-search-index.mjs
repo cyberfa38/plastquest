@@ -64,6 +64,11 @@ for (const topic of pilotTopics) {
 }
 const searchUiPath = path.join(root, 'src/components/KnowledgeSearch.tsx');
 const searchUi = fs.readFileSync(searchUiPath, 'utf8');
+for (const topicName of ['Facial fractures', 'Mandibular fractures']) {
+  if (!searchUi.includes("title:\"" + topicName + "\"")) {
+    errors.push('Required fracture topic is missing from learner-facing Medical Search: ' + topicName);
+  }
+}
 if (!searchUi.includes('const normalizeSearchText') || !searchUi.includes('replace(/') || !searchUi.includes("split(' ')") || !searchUi.includes('const searchable=normalizeSearchText') || !searchUi.includes('const haystack=normalizeSearchText')) {
   errors.push('Medical Search must normalize punctuation and whitespace before matching.');
 }
@@ -73,8 +78,16 @@ for (const synonym of ['stsg', 'ftsg', 'diep', 'tram', 'alt', 'siea', 'bcc', 'sc
 if (!source.includes("kind:'interactive-pilot'") || !source.includes('extractPilotText')) {
   errors.push('Standalone pilot content extraction is not registered in the search index.');
 }
-if (source.includes('facialFracturesLesson') || source.includes('Facial fractures')) {
-  errors.push('Facial fractures must remain excluded from the PLASTQUEST learner-facing search index.');
+for (const [lessonName, topicName] of [
+  ['facialFracturesLesson', 'Facial fractures'],
+  ['mandibularFracturesLesson', 'Mandibular fractures'],
+]) {
+  if (!source.includes("import { " + lessonName + " }")) {
+    errors.push('Required fracture lesson is missing from Medical Search imports: ' + topicName);
+  }
+  if (!listMatch?.[1]?.includes(lessonName)) {
+    errors.push('Required fracture lesson is missing from the structured search registry: ' + topicName);
+  }
 }
 if (errors.length) {
   console.error('Lesson search index validation failed:');

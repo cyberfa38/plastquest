@@ -33,6 +33,8 @@ export const oncoplasticBreastSurgeryLesson: PlasticSurgeryLesson = {
     { sourceId: 'essentials-2022-ch56', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 56: Breast Cancer — Breast-Conserving and Oncoplastic Surgery', pageRange: 'pp. 768–770', mappingVerified: true, contentInspected: true },
     { sourceId: 'essentials-qa-2023-ch56', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 56: Breast Cancer — Breast Conservation Therapy', pageRange: 'pp. 513–516', mappingVerified: true, contentInspected: true },
     { sourceId: 'uems-2024-oncoplastic-breast-surgery', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Breast Surgery — Breast Cancer, Technical Skills and Procedures', pageRange: 'pp. 31–33', mappingVerified: true, contentInspected: true },
+    { sourceId: 'pearls-2016', title: 'Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom (2016)', chapter: 'Chapter 74: Perforator Flaps', pageRange: 'pp. 713–726', mappingVerified: true, contentInspected: true },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 5: Perforator Flaps', pageRange: 'pp. 46–51', mappingVerified: true, contentInspected: true },
  ],
  version: '1.0.0',
  lastReviewed: '2026-12-05',

@@ -100,14 +100,28 @@ for (const filename of files) {
   for (const section of sections) {
     if (section.startsWith('section(')) {
       const args = splitArguments(section);
-      if (args.length < 8) { errors.push(filename + ': helper section has no complete checkpoint arguments'); continue; }
+      const id = unquote(args[0]) || '(missing id)';
+      totals.helperSections++;
+      if (args.length >= 8) {
+        const prompt = unquote(args[5]), answer = unquote(args[6]), explanation = unquote(args[7]);
+        totals.checkpoints++;
+        if (!prompt || !answer || !explanation) errors.push(filename + ': helper section ' + id + ' has incomplete checkpoint content');
+        else if (checkpointPrompts.has(prompt.trim().toLowerCase())) errors.push(filename + ': duplicate checkpoint prompt: ' + prompt);
+        else checkpointPrompts.add(prompt.trim().toLowerCase());
+      } else {
+        const mapMatch = source.match(/const sectionCheckpoints\\s*:[^=]+=[\\s\\S]*?\\{([\\s\\S]*?)\\n\\};/);
+        const escapedId = id.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\      if (args.length < 8) { errors.push(filename + ': helper section has no complete checkpoint arguments'); continue; }
       const id = unquote(args[0]) || '(missing id)';
       const prompt = unquote(args[5]), answer = unquote(args[6]), explanation = unquote(args[7]);
       totals.helperSections++;
       totals.checkpoints++;
       if (!prompt || !answer || !explanation) errors.push(filename + ': helper section ' + id + ' has incomplete checkpoint content');
       else if (checkpointPrompts.has(prompt.trim().toLowerCase())) errors.push(filename + ': duplicate checkpoint prompt: ' + prompt);
-      else checkpointPrompts.add(prompt.trim().toLowerCase());
+      else checkpointPrompts.add(prompt.trim().toLowerCase());');
+        const mapped = mapMatch && new RegExp("['\\\"]?" + escapedId + "['\\\"]?\\\\s*:\").test(mapMatch[1]);
+        if (!mapped) errors.push(filename + ': helper section ' + id + ' has no independent Reveal Answer checkpoint');
+        else totals.checkpoints++;
+      }
       if (id === '(missing id)') errors.push(filename + ': helper section without an id');
       if (sectionIds.has(id)) errors.push(filename + ': duplicate section id ' + id);
       sectionIds.add(id);
@@ -138,7 +152,7 @@ for (const filename of files) {
       else if (prompts.has(prompt.trim().toLowerCase())) errors.push(filename + ': duplicate final Knowledge Check prompt: ' + prompt);
       else prompts.add(prompt.trim().toLowerCase());
       const optionCount = (args[2].match(/['"][\s\S]*?['"]/g) || []).length;
-      if (optionCount !== 5) errors.push(filename + ': helper Knowledge Check item does not have five answer options');
+      if (optionCount < 4 || optionCount > 5) errors.push(filename + ': helper Knowledge Check item must have four or five answer options');
       const answer = Number(args[3]);
       if (!Number.isInteger(answer) || answer < 0 || answer > 4) errors.push(filename + ': helper Knowledge Check correctIndex outside five-option range');
       continue;

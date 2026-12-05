@@ -1,6 +1,6 @@
 # PLASTQUEST Master Product Roadmap
 **Status:** Living roadmap — authoritative continuation point  
-**Last updated:** 2026-12-05 — Pearls Chapter 7 added; Chapter 8 next  
+**Last updated:** 2026-12-05 — Pearls Chapter 8 added; Chapter 9 next  
 **North star:** Become the most useful plastic surgery learning platform across the learner journey—from first exposure to plastic surgery through residency, fellowship, specialist practice, and board preparation.
 
 > PLASTQUEST is a knowledge and clinical-reasoning platform first, an exam simulator second, and a game that makes consistent learning rewarding throughout.
@@ -4734,3 +4734,14 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - No microtia reconstruction content was added; the source chapter’s otoplasty scope was kept distinct from the broader congenital ear reconstruction curriculum.
 - **Next source chapter: Chapter 8 — Rhinoplasty (printed p. 59).**
 - Latest data commit requires GitHub Actions verification; Chapter 7 cards remain `source-extracted`, not clinically validated.
+
+
+## 2026-12-05 — Pearls Chapter 8: Rhinoplasty
+
+- Added 26 original source-grounded cards mapped to the existing Study Room lesson ID `rhinoplasty`; no new lesson ID was invented.
+- Coverage: indications, nasal skin envelope, vascular and sensory anatomy, three nasal vaults, keystone and scroll areas, tip support, internal/external nasal valves, spreader and alar batten grafts, septal anatomy and complications, turbinates, surgical approaches, L-strut preservation, middle-vault collapse, tip sutures, columellar strut, graft selection and osteotomy indications.
+- Excluded outdated or overgeneralised ethnic-nose comparisons, fixed aesthetic ideals/measurements, historical filler-safety instructions, fixed postoperative timelines and routine perioperative drug advice from the 2016 source.
+- Explanations connect each fact to a specific operative decision, support mechanism, airway consequence or complication rather than restating the answer.
+- All 26 cards are marked `source-extracted`; this is not a claim of current clinical validation. Existing card IDs and review history were not changed.
+- **Next source chapter: Chapter 9 — Skin Resurfacing (printed p. 69).**
+- GitHub Actions verification for the new card commit is pending.

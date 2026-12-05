@@ -4957,4 +4957,13 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Internal review record: docs/content-reviews/PEARLS_CHAPTER_11_REVIEW.md.
 - Sequence correction: the prior Chapter 10 handoff incorrectly labelled Chapter 11 as Fat Grafting. Pearls source confirms Chapter 11 is Alloplastic Augmentation of the Facial Skeleton. The next source chapter is Chapter 12 — Lasers.
 - Chapter 10 CI runs verified: flashcards 47572222036, review 47572258679, and roadmap 47572265697 all completed successfully.
-- **Next audit target: Chapter 12 — Lasers.** Continue sequentially through Chapter 14 before returning to the forward production queue at Chapter 15 — Body Contouring.
+## 2026-12-06 — Pearls Chapter 12: Lasers quality audit
+
+- Reviewed all 24 existing Chapter 12 cards against *Pearls of Wisdom*, 3rd ed. (2016), Chapter 12, printed pp. 91–96; cross-checked laser parameters, spot size, target thermal relaxation, Er:YAG/CO₂ differences and HSV prophylaxis against Janis *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 11, pp. 134–142.
+- Refined two existing cards: clarified that Er:YAG and CO₂ both ablate by heating water, with Er:YAG producing less residual thermal coagulation; refined the PDL scar card to distinguish erythema reduction from correction of contracture or thickness.
+- Added five clinical cards: tattoo wavelength matching, hair-removal wavelengths and darker phototypes, spot-size effect on penetration, target size/thermal relaxation time, and HSV prophylaxis before ablative resurfacing.
+- Chapter 12 now contains 29 cards (24 reviewed + 5 added). Total Pearls flashcard IDs: 495; duplicate IDs: none. Existing IDs and review history preserved.
+- Internal review record: docs/content-reviews/PEARLS_CHAPTER_12_REVIEW.md.
+- Clinical safeguards: no device-specific treatment settings or universal antiviral dose added; outdated blanket isotretinoin restriction was documented as historical rather than made a new universal rule.
+- Chapter 11 CI status at handoff: flashcard run 47573115955 succeeded; review run 47573139527 and roadmap run 47573145849 were still in progress at last check and must be rechecked before being marked successful.
+- **Next audit target: Chapter 13 — verify the exact Pearls source heading and page range before proceeding.** Continue sequentially through Chapter 14 before returning to the forward production queue at Chapter 15 — Body Contouring.

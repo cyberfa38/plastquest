@@ -4258,3 +4258,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Independent specialist clinical validation and final visual UI inspection remain pending.
 - Latest lesson/report/roadmap edits require fresh GitHub Actions verification.
 - **Next Study Room topic:** Flexor Tendon Injuries. Inspect existing lesson/source mapping before editing or creating anything.
+
+
+## 2026-12-05 — Flexor Tendon Injuries retrospective audit
+
+- Re-inspected Janis Chapter 80 (pp. 1124–1141), Q&A Companion Chapter 80 (pp. 705–715), and UEMS 2024 Hand Surgery — Tendon and Tendon-related Disorders (pp. 90–91).
+- Confirmed the existing dedicated Study Room lesson and route; no duplicate lesson created.
+- Found two sections without independent Reveal Answer controls. Added checkpoints so all 22 teaching sections now have 22 independent Reveal Answer checkpoints.
+- Rebalanced 20 final SBA answer positions to A–E four each; aligned answer text; zero duplicate checkpoint prompts, zero duplicate SBA prompts and zero exact checkpoint–SBA overlap.
+- Reconfirmed UEMS competency mapping: BASIC Zones III–V flexor repair; INTERMEDIATE multistrand Zones I–II repair and tenolysis; ADVANCED reconstruction and therapy modification.
+- Reconfirmed FDS/FDP/FPL anatomy, pulley priorities, Verdan zones, partial lacerations, Leddy–Packer, Zone II repair bulk, Zone IV carpal ligament, dorsal blocking splint, Duran/Kleinert/EAM, quadriga and tenolysis criteria.
+- Lesson v1.0.1; report: `docs/content-reviews/FLEXOR_TENDON_INJURIES_REVIEW.md`.
+- Independent specialist clinical validation and final visual UI inspection remain pending.
+- Latest lesson/report/roadmap edits require fresh GitHub Actions verification.
+- **Next Study Room topic:** Extensor Tendon Injuries. Inspect existing lesson/source mapping before editing or creating anything.

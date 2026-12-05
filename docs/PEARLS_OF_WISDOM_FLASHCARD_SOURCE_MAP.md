@@ -6,6 +6,8 @@
 - Use the book as a high-yield fact source, not as text to copy into PLASTQUEST.
 - Write original question stems and concise answers. Do not reproduce its question/answer pairs verbatim or create a substitute copy of its Q&A bank.
 - Store chapter and printed-page provenance internally on every curated card.
+- **Canonical curation order:** follow the book's chapter sequence from Chapter 1 through Chapter 93. The Study Room mapping is only a destination link, never the topic-order authority.
+- Never display source citations or internal clinical/editorial validation statuses (including 'Clinical validation pending' or 'Clinical review complete') in learner-facing Flashcards UI.
 - Treat this 2016 edition as a secondary educational source. Verify time-sensitive treatment, drug, dose, duration and guideline recommendations against current authoritative sources before release.
 - Do not create cards merely to increase deck size. Omit low-value, ambiguous, outdated or poorly supported facts.
 - A book chapter may map to several Study Room lessons and vice versa. Existing Study Room checkpoints are not eligible for automatic conversion.
@@ -143,3 +145,7 @@ There is strong overlap between the book and existing Study Room topics. Apparen
 - Added three original recall cards: Heberden nodes at the DIP joint; joints involved in thumb osteoarthritis (CMC, STT and radiocarpal); and early volar beak ligament failure in thumb CMC osteoarthritis.
 - Deliberately excluded the book's context-specific recommendation of trapeziometacarpal arthrodesis for a 30-year-old steelworker as a universal treatment answer. Contemporary decision-making depends on symptoms, joint involvement, functional demand and current evidence.
 - Status: source-extracted only; clinical review pending. Internal provenance only; no learner-facing source citation.
+
+
+## Canonical curation sequence correction — 2026-12-05
+The primary sequence is the printed chapter order of Pearls of Wisdom, not the Study Room list. Existing cards retain stable IDs and provenance, but are sorted by `sourceChapter` for deck/new-card presentation. Earlier batches were curated out of order (31, 32, 38, 93); this is historical and must not be repeated. Continue with Chapter 33 Dupuytren Contracture, then Chapter 34 Nerve Compression Syndromes, Chapter 35 Hand Fractures/Dislocations, and so on. The Study Room lesson ID is assigned only after selecting the next book chapter.

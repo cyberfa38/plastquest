@@ -3697,3 +3697,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - The combined nasal/ear trauma lesson was already source-inspected and audited during Trauma & Emergency. No second lesson audit or duplicate MCQ set was created.
 - Recorded the cross-world alias/category duplication in `docs/content-reviews/NASAL_AND_EAR_TRAUMA_REVIEW.md`. No route/category change was made.
 - **Next unique Head & Neck topic in visible App order: Principles of head and neck cancer: staging and management.**
+
+
+## 2026-12-05 — Head & Neck Cancer staging and management audit
+
+- Audited the existing lesson against Janis Essentials Chapter 38 (pp. 505–516), Q&A Companion Chapter 38 (pp. 344–353), Pearls of Wisdom Chapters 50 (pp. 483–490) and 51 (pp. 491–508), UEMS 2024 Non-skin-related Neoplasia of the Head & Neck (pp. 102–103), and the current AJCC Version 9 staging system.
+- Added 14 independent section-level Knowledge Check checkpoints (one per section). Preserved all 20 final MCQs, IDs, answer keys, topic key, route and existing teaching prose.
+- Added Pearls Chapters 50/51 and the official AJCC Version 9 current-staging reference to internal source metadata. Searched the 2014 Case Review; no directly relevant general head and neck cancer staging/management case was identified.
+- **Critical currentness finding:** the lesson's blanket AJCC 8th-edition statement is outdated for nasopharynx (Version 9 from 2025), HPV-associated oropharynx and major salivary glands (Version 9 from 1 January 2026). Other sites remain AJCC 8 until replaced. No staging text or answer key was changed pending approval.
+- Confirmed direct App.tsx rendering through LessonRenderer, lessonSearchIndex entry and sourceCrosswalk topic entry.
+- Review record: `docs/content-reviews/HEAD_NECK_CANCER_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- GitHub Actions Build check triggered by source metadata/checkpoint update; final status to be appended after completion.
+- **Next existing Head & Neck topic in visible App order: Scalp and calvarial reconstruction.**

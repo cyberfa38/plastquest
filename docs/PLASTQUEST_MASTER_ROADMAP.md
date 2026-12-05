@@ -3736,7 +3736,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Logged source nuances: one artery/one vein versus one artery/two veins for scalp replantation; replantation preparation; staged management of infected cranioplasty; pericranial flap use; additional free-flap options; free-flap positioning; split-calvarial harvest hazards; and 20% scalp-expansion overcorrection.
 - Logged four incomplete-sentence/grammar issues in existing teaching prose. No existing teaching text or final MCQ was edited.
 - Review record: `docs/content-reviews/SCALP_CALVARIAL_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
-- GitHub Actions Build check triggered by source metadata/checkpoint update; final status to be appended after completion.
+- GitHub Actions Build check #2387 completed successfully.
 - **Next existing Head & Neck topic in visible App order: Cheek reconstruction.**
 
 

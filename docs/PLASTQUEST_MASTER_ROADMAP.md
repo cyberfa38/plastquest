@@ -3663,3 +3663,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review record: `docs/content-reviews/PHARYNGEAL_OESOPHAGEAL_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions Build check triggered by source metadata update; final status to be appended after completion.
 - **Next existing Head & Neck topic in visible App order: Facial reanimation.**
+
+
+## 2026-12-05 — Lip Reconstruction source audit
+
+- Audited the existing Lip Reconstruction lesson against Janis Essentials Chapter 44 (pp. 590–604), Q&A Companion Chapter 44 (pp. 400–407), Pearls of Wisdom Chapters 55 (pp. 543–545) and 82 (pp. 785–792), Case Review 2014 Chapter 6 (pp. 26–28), EBOPRAS Interactive Case Deck Case 8, EBOPRAS Critical Errors Case 08 (p. 2), and UEMS 2024 direct head-and-neck site reconstruction plus adjacent aesthetic-lip competencies (pp. 106–107 and 19–21).
+- Preserved all 13 teaching sections, IDs/order, 13 existing section checkpoints, 15 final MCQs, IDs, options, correct indices, topic key, route and clinical teaching prose.
+- Added Pearls Chapters 55/82 and EBOPRAS Case 8 / Critical Errors Case 08 to internal source metadata; retained verified Janis, Q&A Companion, Case Review and UEMS mappings.
+- Confirmed direct App topic, lessonSearchIndex import/list registration and sourceCrosswalk entry. No pilot wrapper is expected for this direct lesson.
+- Confirmed no identical checkpoint/final-MCQ prompt wording and no learner-facing source/curriculum attribution. Related concepts are reinforced across both assessment layers and are recorded in the review.
+- Logged source gaps/nuances without rewriting teaching prose: upper/lower lip primary-closure thresholds; Gillies/McGregor/Schuchardt options; FAMM flap for wet vermilion; radial forearm with palmaris longus sling; explicit Abbe/Estlander donor-side pedicle wording; Abbe flap sensory recovery; Bernard–Burow aesthetic trade-offs; and tumour-specific rather than universal oncologic margins.
+- Review record: `docs/content-reviews/LIP_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- GitHub Actions Build check **#2351** completed successfully after the source-metadata update.
+- **Next existing Head & Neck topic in visible App order: Mandibular reconstruction.** Facial trauma, Nasal reconstruction, Eyelid reconstruction and Ear reconstruction have already been audited; Facial fractures and Mandibular fractures remain excluded under the existing scope decision.

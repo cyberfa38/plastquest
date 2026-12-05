@@ -49,3 +49,11 @@
 - `src/LearningEngine/facialSoftTissueTraumaLesson.ts` overlap clarification — `70647fd2f26f263969fffb456414e3a581ba0876`
 - Independent clinical/editorial approval remains pending; do not mark as fully approved until reviewed.
 - CI must pass `npm install`, `npm run build` and `npm run worker:check` for the latest code changes.
+
+
+## 2026-12-05 — Head & Neck route alias verification
+
+- Confirmed the visible Head & Neck topic `Nasal trauma` in `src/App.tsx` renders the same `nasalTraumaLesson` used by the Trauma & Emergency topic `Nasal and ear trauma`.
+- Confirmed the lesson identity remains `head-neck-nasal-trauma`, the lesson's own world metadata remains `Trauma & Emergency`, and `lessonSearchIndex.ts` contains one shared lesson entry.
+- This is a route alias, not a separate Head & Neck lesson. The prior source audit and content coverage apply; no second lesson or duplicate Knowledge Check was created.
+- The Head & Neck alias creates a potential navigation/category duplication because the same lesson appears in two topic lists. No route or category change was made without approval.

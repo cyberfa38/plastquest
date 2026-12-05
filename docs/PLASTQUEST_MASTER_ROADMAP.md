@@ -4546,3 +4546,10 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Extended the global validator to understand helper-based lesson section factories and helper-based final question factories, so it can inspect both standard object-array lessons and the newer function-based lesson modules.
 - [ ] Verify the latest GitHub Actions #2676 run, including the full 115-file checkpoint validator, TypeScript build, Vite build and Worker check.
 - [ ] Continue clinical/editorial review after structural coverage is stable; checkpoint presence alone does not prove that each answer is clinically complete or optimal.
+
+
+## 2026-12-05 — Global lesson checkpoint audit, batch 8
+- [x] The 115-file validator found 31 section/checkpoint entries that needed reconciliation: 10 helper sections in Fat Grafting, 11 in Hair Transplantation and 10 map-backed sections in Soft-tissue Sarcoma. Soft-tissue Sarcoma already had a dedicated checkpoint map; the validator was updated to recognise that supported pattern.
+- [x] Added 10 independent section checkpoints to Fat Grafting and 11 to Hair Transplantation, and connected both lesson factories to their checkpoint maps.
+- [x] Improved the global validator to parse both object-based and helper-based lesson sections/questions, recognise map-backed checkpoints and accept the existing four- or five-option SBA formats while validating answer indices.
+- [ ] Verify GitHub Actions #2681 against all 115 lesson modules and confirm the final totals reconcile before declaring structural checkpoint coverage complete.

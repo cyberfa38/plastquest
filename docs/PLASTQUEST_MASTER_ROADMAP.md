@@ -4077,3 +4077,21 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review report: `docs/content-reviews/PERINEAL_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions verification pending.
 - **Next Study Room topic in App order: Genitourinary Reconstruction.**
+
+
+## 2026-12-05 — Genitourinary Reconstruction audit
+
+- Confirmed App/Study Room order: Perineal Reconstruction → Genitourinary Reconstruction → Pressure Sores.
+- Audited Janis Essentials Chapter 65 (pp. 880–889), Q&A Companion Chapter 65 (pp. 578–584), and UEMS 2024 GU/genital competency pages 80–82.
+- Expanded MRKH/vaginal agenesis content with associated urinary anomaly frequency, maturity/timing, dilation success and first-line role; confirmed acquired vaginal defect and reconstruction options.
+- Added hypospadias incidence/timing, chordee assessment and MAGPI limitation; checked Bracka, TIP and complications.
+- Confirmed epispadias/bladder exstrophy, Peyronie disease, penile reconstruction/replantation, prosthesis timing and scrotal reconstruction principles.
+- Corrected Fournier fascial spread and added critical post-first-debridement pathway: simple dressings, second look within 24 hours, no immediate closure or NPWT; NPWT only after infection control/reassessment when seal is feasible; definitive reconstruction after infection resolution.
+- Added ambiguous genitalia/DSD assessment, including UEMS chromosome and sex-steroid profiles, associated features, family expectations and MDT approach.
+- Confirmed 20 sections and 20 independent Reveal Answer checkpoints. Rewrote all 20 checkpoint prompts/answers to avoid overlap with the MCQ bank.
+- Verified 20 MCQs, five options each, valid answer keys, four correct answers at each A–E position, unique prompts and no exact checkpoint/MCQ prompt overlap.
+- Confirmed App import/direct Study Room route; updated Source Crosswalk to UEMS pp. 80–82 and DSD competency.
+- Lesson version 1.0.1. Review report: `docs/content-reviews/GENITOURINARY_RECONSTRUCTION_REVIEW.md`.
+- Source-inspected/source-mapped; independent specialist clinical validation remains pending. Final visual UI inspection remains with project owner.
+- GitHub Actions verification pending.
+- **Next Study Room topic in App order: Pressure Sores.**

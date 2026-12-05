@@ -18,7 +18,7 @@
 - 19 teaching sections and 19 independent section-level Knowledge Checks.
 - 20 original final MCQs; each has five options, a valid correct-answer index and a teaching explanation.
 - Correct-answer positions are now distributed evenly: four correct answers at each of positions 1–5.
-- Removed overlap between section checkpoints and final MCQs while preserving learner-controlled Reveal Answer checkpoints.
+- Removed overlap between section checkpoints and final MCQs while preserving learner-controlled Reveal Answer checkpoints; the radiotherapy checkpoint now tests oncologic treatment priority rather than repeating the final timing MCQ.
 - Confirmed unique section IDs and final MCQ IDs.
 - Confirmed direct App import and Study Room renderer route, visible Breast topic order, Medical Search discovery and sourceCrosswalk registration.
 

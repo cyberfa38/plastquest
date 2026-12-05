@@ -154,7 +154,9 @@ export const replantationLesson: PlasticSurgeryLesson = {
         "Vein grafts or venous flow-through flaps may be needed when vascular compromise is present.",
         "Do not assume that a technically successful Type III replant will provide useful function."
       ]
-    },
+    ,
+ checkpoint: { question: "A ring-avulsion injury has inadequate circulation but the digit remains attached. Which Urbaniak type describes this?", expectedAnswer: "Type II, characterised by inadequate circulation requiring revascularisation.", explanation: "Assess skin, tendon, bone and neurovascular injury; more severe patterns may be unsalvageable." },
+ },
     {
       id: "paediatric",
       title: "Paediatric replantation",
@@ -230,7 +232,9 @@ export const replantationLesson: PlasticSurgeryLesson = {
         "Do not use rare prolonged survival reports as routine cut-offs.",
         "For proximal amputations, consider a temporary shunt when rapid reperfusion is needed."
       ]
-    },
+    ,
+ checkpoint: { question: "Why does acceptable ischaemia time differ between a digit and a proximal limb part?", expectedAnswer: "Digits contain little muscle and tolerate longer ischaemia; proximal parts contain more muscle and develop irreversible ischaemic injury sooner.", explanation: "Consider warm and cold ischaemia with level, mechanism and tissue condition." },
+ },
     {
       id: "preop",
       title: "Patient evaluation, imaging and informed consent",
@@ -261,7 +265,9 @@ export const replantationLesson: PlasticSurgeryLesson = {
         "Use a clear, bloodless field for exploration and repair.",
         "Do not interrupt established perfusion by reinflating a tourniquet."
       ]
-    },
+    ,
+ checkpoint: { question: "Why is a two-team approach useful during major replantation?", expectedAnswer: "One team prepares the amputated part while another prepares the patient and stump, reducing total ischaemia time.", explanation: "Prepare microscope, instruments, graft options and postoperative monitoring early." },
+ },
     {
       id: "operative-sequence",
       title: "Operative sequence: balance structure repair and ischemia",
@@ -342,7 +348,9 @@ export const replantationLesson: PlasticSurgeryLesson = {
         "Use nonsalvageable parts as spare parts when appropriate.",
         "Preserve thumb length and opposition potential whenever possible."
       ]
-    },
+    ,
+ checkpoint: { question: "In multiple-digit amputation, how should the surgeon prioritise which parts to replant?", expectedAnswer: "Prioritise the digit with the best survival chance and greatest contribution to hand function, considering thumb reconstruction and heterotopic replantation.", explanation: "Aim for useful hand function rather than maximising the number of replanted digits." },
+ },
     {
       id: "major-replant",
       title: "Major limb replantation and reperfusion injury",
@@ -355,7 +363,9 @@ export const replantationLesson: PlasticSurgeryLesson = {
         "Anticipate reperfusion-related metabolic disturbance and compartment syndrome.",
         "Plan serial reassessment and possible secondary debridement."
       ]
-    },
+    ,
+ checkpoint: { question: "What is the purpose of a temporary reperfusion shunt in major proximal limb replantation?", expectedAnswer: "Restore arterial inflow temporarily while debridement, skeletal fixation or preparation is completed, reducing ongoing ischaemia.", explanation: "Anticipate reperfusion-related metabolic effects and coordinate with anaesthesia and critical care." },
+ },
     {
       id: "postoperative",
       title: "Postoperative care and monitoring",
@@ -388,7 +398,9 @@ export const replantationLesson: PlasticSurgeryLesson = {
         "Aeromonas prophylaxis is required during leech therapy.",
         "Escalate persistent vascular compromise promptly."
       ]
-    },
+    ,
+ checkpoint: { question: "Is systemic intravenous heparin routinely required after every digit replantation?", expectedAnswer: "No. Protocols vary, evidence is limited and systemic IV heparin is not routinely required for every patient.", explanation: "Individualise medication according to vascular and bleeding risk and centre protocol." },
+ },
     {
       id: "vascular-emergency",
       title: "Recognising venous congestion and arterial insufficiency",
@@ -424,7 +436,9 @@ export const replantationLesson: PlasticSurgeryLesson = {
         "A replanted digit may remain stiff or have reduced sensibility.",
         "Discuss time away from work and the burden of rehabilitation."
       ]
-    },
+    ,
+ checkpoint: { question: "What determines functional success after a technically surviving replantation?", expectedAnswer: "Sensibility, tendon glide, joint motion, pain, cold intolerance, patient goals and rehabilitation, not survival alone.", explanation: "Survival rates vary and do not guarantee useful function." },
+ },
     {
       id: "secondary-reconstruction",
       title: "Rehabilitation and secondary procedures",

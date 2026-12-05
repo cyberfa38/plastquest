@@ -84,3 +84,8 @@ These are source-comparison observations, not automatic requests to rewrite teac
 - App topic, lessonSearchIndex and sourceCrosswalk registration: verified.
 - Independent specialist clinical validation: pending.
 - GitHub Actions build after the source-metadata update: pending verification.
+
+
+## Build verification
+
+- GitHub Actions **Build check #2351** completed successfully after the source-metadata update.

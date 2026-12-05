@@ -4997,3 +4997,13 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Omitted fixed complication/mortality statistics, old timing/protein thresholds and source-era liposuction dosing/protocols as universal recommendations.
 - Internal audit: `docs/content-reviews/PEARLS_CHAPTER_15_REVIEW.md`.
 - **Next source chapter: Chapter 16 — Suction Lipectomy (printed p. 125 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 16: Suction Lipectomy
+- Inspected the complete Pearls of Wisdom, 3rd ed., Chapter 16, printed pp. 125–130.
+- Added 23 original recall cards with pearls:ch16: IDs to the existing liposuction lesson; no duplicate lesson, route or Study Room topic was created. No pre-existing Chapter 16 Pearls cards were present.
+- Cross-checked anatomy, cannula physics, infiltration, SAL/UAL/PAL/SAFE, fluid management and complications against Janis Essentials Chapter 118 (pp. 1663–1676) and the Q&A Companion Chapter 118 (pp. 1051–1058). UEMS ETR PRAS 2024 Body Contouring, Liposuction and Fat Grafting pp. 25–26 was used for competency mapping; no separate liposuction-only competency tier is claimed.
+- Important correction: the older Pearls 35 mg/kg lidocaine figure is not presented as a routine safe target. Janis lists 7 mg/kg as the recommended maximum in wetting solution while separately discussing historical high-dose tumescent practice. Cards defer to current anaesthetic/institutional limits and patient-specific total dose.
+- Omitted historical complication/mortality rates, fixed fluid calculations and postoperative schedules as universal recommendations. Existing Study Room content and Knowledge Check/Reveal Answer interactions were not changed.
+- Internal audit: docs/content-reviews/PEARLS_CHAPTER_16_REVIEW.md.
+- **Next source chapter: Chapter 17 — Breast Anatomy/Embryology (printed p. 135 onward).**

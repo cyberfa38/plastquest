@@ -5050,3 +5050,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Internal card audit: `docs/content-reviews/PEARLS_CHAPTER_20_REVIEW.md`.
 - Chapter 19 CI runs 47576406762, 47576425072 and 47576432548 all completed successfully.
 - **Next source chapter: Chapter 21 — Skin-Sparing Mastectomy (printed p. 175 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 21: Skin-Sparing Mastectomy
+- Inspected Pearls of Wisdom, 3rd ed., Chapter 21, printed pp. 175–178. Cross-checked mastectomy flap viability and reconstruction decisions against Janis Essentials Chapter 58 (pp. 794–804), Q&A Companion Chapter 58 (pp. 527–533), and UEMS ETR PRAS 2024 Breast Surgery competencies (pp. 32–33).
+- Added 12 original `pearls:ch21:` cards mapped to existing Implant-Based Breast Reconstruction sections. No new Study Room lesson, route, section or Knowledge Check was created.
+- Corrected the old source's fixed 5-mm flap-thickness target: no universal thickness is appropriate; the goal is adequate glandular excision while preserving a viable subcutaneous vascular plexus.
+- Emphasised SSM versus nipple-sparing mastectomy, MDT-based oncologic selection, diffuse inflammatory skin involvement, clinical perfusion assessment, ICG as an adjunct, and delaying reconstruction if viability is doubtful.
+- Added risk factors and consequences of flap necrosis, local recurrence assessment, and appropriate postmastectomy imaging principles.
+- Existing lesson content, ICG checkpoint, Reveal Answer interactions and final Knowledge Check were preserved. No lesson edits were needed.
+- Internal audit: `docs/content-reviews/PEARLS_CHAPTER_21_REVIEW.md`.
+- Chapter 20 CI: flashcard and review runs 47576653751 and 47576681802 completed successfully. Roadmap and source-map runs 47576689944 and 47576694881 were still in progress at the start of this chapter audit and must be rechecked.
+- **Next source chapter: Chapter 22 — Nipple-Sparing Mastectomy (printed p. 179 onward).**

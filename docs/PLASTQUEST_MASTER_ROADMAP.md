@@ -4004,3 +4004,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review report: `docs/content-reviews/SECONDARY_BREAST_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions verification pending.
 - **Next Breast topic in visible Study Room order: Nipple-Areola Reconstruction.**
+
+
+## 2026-12-05 — Nipple-Areola Reconstruction audit
+
+- Audited Janis Essentials Chapter 60 (pp. 812–826), Q&A Companion Chapter 60 (pp. 541–547), and UEMS 2024 Breast Reconstruction advanced competencies (pp. 38–40).
+- Confirmed the visible Study Room Breast order places Nipple-Areola Reconstruction after Secondary Breast Reconstruction and before the Trunk & Lower Extremity world.
+- Corrected positioning emphasis: symmetry is the ultimate goal and may take priority over rigid anatomical placement; standing marking and patient participation retained.
+- Refined source details for nipple sharing, local flap principles, projection loss, tattooing, radiotherapy-related wound risk, and Han–Hong inversion grading/duct release.
+- Confirmed 16 teaching sections and 16 independent Reveal Answer checkpoints. Rewrote all 16 prompts to reduce overlap with the final MCQs.
+- Preserved all 20 final MCQ stems, answers and explanations; reordered options and updated correct indices to distribute correct answers evenly (four each across A–E). Verified five options, answer keys and unique prompts.
+- Confirmed App import, direct Study Room rendering branch and Source Crosswalk mapping. Updated lesson to version 1.0.1.
+- Review report: `docs/content-reviews/NIPPLE_AREOLA_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- GitHub Actions verification pending.
+- **Next Study Room topic in App order: Chest Wall Reconstruction** (first topic in Trunk & Lower Extremity).

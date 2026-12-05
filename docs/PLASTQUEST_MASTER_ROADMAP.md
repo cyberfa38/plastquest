@@ -3472,3 +3472,14 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 ## 2026-12-05 — Head and Neck Embryology source-map correction
 
 - Corrected the internal UEMS page references in both the lesson metadata and `sourceCrosswalk.ts` from pp.60, 96 to **pp.60, 73**, the directly verified curriculum passages. This is source metadata only; no learner-facing clinical information changed.
+
+
+## 2026-12-05 — Surgical Treatment of Migraine Headaches source audit
+
+- Audited the existing lesson against Essentials of Plastic Surgery Ch.25, Q&A Companion Ch.25, Pearls of Wisdom Ch.53 and UEMS 2024 printed p.92. The 2014 Plastic Surgery Case Review / Oral Board Study Guide was searched for “migraine”; no relevant content was found.
+- Confirmed UEMS p.92 explicitly includes “principles of migraine surgery” under advanced knowledge in Nerve and Nerve-Related Disorders.
+- Preserved all 11 existing sections, their IDs/order, the learner-facing teaching text, route and topic key. Added 11 independent section-level Knowledge Checks (question, expected answer, explanation) using the existing Reveal Answer data contract.
+- Preserved all 15 final MCQ IDs, five-option structure, answer keys and explanations. No learner-facing source/curriculum attribution wording identified.
+- Logged source comparison items without rewriting clinical content: historical relative contraindications (including pregnancy/nursing), specific complications (frontal facial nerve branch injury, nasal dryness, temporal hollowing), greater occipital multipoint release detail, and the decision not to use historical outcome percentages as guarantees.
+- Source-inspected/source-mapped; independent specialist clinical validation remains pending. See `docs/content-reviews/MIGRAINE_SURGERY_REVIEW.md`.
+- Next existing topic in the visible Head & Neck sequence: **Craniosynostosis**. Continue with a source audit of the existing lesson; do not rebuild it.

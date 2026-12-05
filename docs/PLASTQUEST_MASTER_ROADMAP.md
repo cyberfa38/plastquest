@@ -4593,3 +4593,19 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] GitHub Actions #2709 passed on commit `5f4a5742481d93069a0c91e9d376f7db4cf1d4a2`: `npm install`, all build-time validators, TypeScript, Vite build and `npm run worker:check` succeeded.
 - [ ] After CI, inspect the real learner UI on desktop and mobile; structural implementation is not visual acceptance.
 - [ ] Later phases: cloze/image cards, adaptive mixed sessions and retention analytics. Do not duplicate final MCQs as flashcards in V1.
+
+
+## 2026-12-05 — Flashcards source redesign: Pearls of Wisdom pilot
+
+- [x] Located and inspected the user's Pearls of Wisdom source file: Lin & Hijjawi, Plastic & Reconstructive Surgery Board Review: Pearls of Wisdom, 3rd edition (2016). Confirmed the book contains 93 chapters and uses rapid-fire short question/answer review.
+- [x] Created docs/PEARLS_OF_WISDOM_FLASHCARD_SOURCE_MAP.md, mapping all 93 book chapters to current Study Room lessons, with direct/partial/no-dedicated-lesson status and notes on split coverage.
+- [x] Retired automatic conversion of Study Room section checkpoints. The earlier implementation produced generic lesson-objective prompts (for example, "Determine whether...") that were not suitable as independent flashcards.
+- [x] Added a curated source-based card file, src/data/pearlsFlashcards.ts, with 20 original, paraphrased Hand Infections cards mapped to the existing hand-infections lesson and Pearls Chapter 32, printed pp. 297–303.
+- [x] Cards focus on definitions, hallmark signs, anatomical connections, clinical associations, diagnostic principles and management pitfalls. Exact antibiotic regimens/durations and other time-sensitive treatment claims are excluded from this first pilot pending current-guideline validation.
+- [x] Rewired src/data/flashcards.ts to use only the curated Pearls catalogue; existing learner progress and scheduler IDs remain stable for the new curated card IDs. Old checkpoint-derived progress records may remain in account snapshots but no longer correspond to visible cards.
+- [x] Added chapter/page/edition provenance to card metadata and a discreet source line in the learner card view.
+- [x] Updated docs/FLASHCARDS_PRODUCT_SPEC.md and added the source map.
+- [ ] Run and inspect CI for this source redesign (TypeScript, Vite, validators and Worker check).
+- [ ] Audit the 20 pilot cards for clinical accuracy and wording; source extraction alone is not equivalent to current clinical validation.
+- [ ] After the pilot quality gate, proceed through the source map in Study Room-aligned batches. Do not bulk-generate the whole book without per-card review.
+- [ ] Visual acceptance on desktop/mobile remains pending.

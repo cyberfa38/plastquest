@@ -3581,7 +3581,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Logged source gaps/nuances: detailed multi-plane forehead flap elevation, three-stage timing example, composite graft size/vascularity limit, skin-graft site restriction, bilobed flap geometry, nasolabial colour/contour limitations, cartilage graft handling, conflicting forehead donor-site recommendations, and advanced lining options including FAMM/free flaps.
 - Logged 11 section-checkpoint/final-MCQ overlap pairs. No existing checkpoint or MCQ was edited.
 - Review record: `docs/content-reviews/NASAL_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
-- GitHub Actions Build check triggered by the source-metadata update; final status to be appended after completion.
+- GitHub Actions Build check #2326 completed successfully.
 - **Next existing eligible Head & Neck topic in visible App order: Eyelid reconstruction.** Facial-fracture topics remain excluded from this audit sequence.
 
 

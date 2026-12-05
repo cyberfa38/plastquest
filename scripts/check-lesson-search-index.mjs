@@ -62,6 +62,11 @@ for (const file of pilotImports) {
 for (const topic of pilotTopics) {
   if (!source.includes("topic:'" + topic + "'")) errors.push('Registered pilot topic has no searchable entry: ' + topic);
 }
+if (!source.includes("import { pearlsFlashcards } from './pearlsFlashcards'")) errors.push('Pearls flashcards are missing from the Medical Search index imports.');
+if (!source.includes("...pearlsFlashcards.map(card => ({")) errors.push('Pearls flashcard records are not included in the Medical Search index.');
+for (const field of ['card.question', 'card.answer', 'card.explanation', 'card.tags', 'card.sourceTitle', 'card.sourceChapter', 'card.sourcePages']) {
+  if (!source.includes(field)) errors.push('Flashcard Medical Search indexing is missing field: ' + field);
+}
 const searchUiPath = path.join(root, 'src/components/KnowledgeSearch.tsx');
 const searchUi = fs.readFileSync(searchUiPath, 'utf8');
 for (const topicName of ['Facial fractures', 'Mandibular fractures']) {
@@ -69,6 +74,7 @@ for (const topicName of ['Facial fractures', 'Mandibular fractures']) {
     errors.push('Required fracture topic is missing from learner-facing Medical Search: ' + topicName);
   }
 }
+if (!searchUi.includes('onOpenFlashcard') || !searchUi.includes("entry.kind === 'flashcard'")) errors.push('Medical Search flashcard results must provide a direct review action.');
 if (!searchUi.includes('const normalizeSearchText') || !searchUi.includes('replace(/') || !searchUi.includes("split(' ')") || !searchUi.includes('const searchable=normalizeSearchText') || !searchUi.includes('const haystack=normalizeSearchText')) {
   errors.push('Medical Search must normalize punctuation and whitespace before matching.');
 }
@@ -94,4 +100,4 @@ if (errors.length) {
   for (const error of errors) console.error(' - ' + error);
   process.exit(1);
 }
-console.log('Lesson search index validation passed (' + lessonImports.length + ' imported lesson records checked).');
+console.log('Lesson search index validation passed (' + lessonImports.length + ' imported lesson records checked; Pearls flashcards included).');

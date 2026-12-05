@@ -4988,3 +4988,12 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Clinical safeguards: FUE is not described as scarless; donor dominance is not treated as an absolute safe-zone guarantee; source-era fixed repeat-procedure intervals and device-efficacy claims were not presented as universal current rules.
 - Chapter 13 CI runs 47573564665 (flashcards), 47573596623 (review), 47573602069 (handoff correction), and 47573621272 (roadmap) all completed successfully.
 - **Next audit target: Chapter 15 — Body Contouring (printed p. 115 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 15: Body Contouring
+- Inspected the complete Pearls of Wisdom, 3rd ed., Chapter 15 extract, printed pp. 115–121.
+- Added 27 original cards to `src/data/pearlsFlashcards.ts`, mapping the material across existing abdominoplasty, massive-weight-loss body-contouring, brachioplasty, medial-thigh-lift and male-aesthetic lessons. No duplicate Study Room lesson or route was created.
+- Cross-checked abdominoplasty anatomy, procedure selection and complications against Janis Essentials Chapter 120 and Q&A Companion Chapter 120; regional content was cross-checked against existing Janis reviews for Chapters 118, 119, 121 and 122. UEMS ETR PRAS 2024 Body Contouring module pp. 25–27 was used for competency mapping.
+- Omitted fixed complication/mortality statistics, old timing/protein thresholds and source-era liposuction dosing/protocols as universal recommendations.
+- Internal audit: `docs/content-reviews/PEARLS_CHAPTER_15_REVIEW.md`.
+- **Next source chapter: Chapter 16 — Suction Lipectomy (printed p. 125 onward).**

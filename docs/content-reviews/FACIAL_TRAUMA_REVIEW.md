@@ -85,3 +85,8 @@ The lesson is broadly aligned with Janis, Q&A Companion, Pearls and UEMS on:
 - App direct route, LessonRenderer integration, search-index and source-crosswalk topic entry: verified.
 - Independent specialist clinical validation: pending.
 - Build: GitHub Actions run triggered by the source-metadata update; final status to be appended after completion.
+
+
+## Build verification
+
+- GitHub Actions **Build check #2321** completed successfully after the source-metadata update.

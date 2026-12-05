@@ -9,7 +9,7 @@ const forbiddenUiPatterns = [
   /card\.sourcePages/,
   /card\.sourceEdition/,
   /Source:/i,
-  /Pearls of Wisdom/i,
+  /Pearls/i,
 ];
 
 const leaks = forbiddenUiPatterns

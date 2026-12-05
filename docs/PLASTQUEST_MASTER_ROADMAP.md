@@ -4517,3 +4517,13 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Found and corrected a syntax issue in the first Hand Soft-tissue Coverage checkpoint commit (missing commas before checkpoint properties). The correction is in `fa708c2d02a6ce1aad36c532c98d4e0ec91063dd`.
 - [ ] Verify current-HEAD GitHub Actions #2644 for both the Hand Soft-tissue Coverage syntax correction and Facial Soft-tissue Trauma checkpoints.
 - [ ] Continue auditing remaining structured lessons for section checkpoint coverage, final-bank integrity, answer-key distribution and learner-facing wording.
+
+
+## 2026-12-05 — Global lesson checkpoint audit, batch 3
+- [x] Audited Nasal Reconstruction (15/15 section checkpoints, 20 final questions), Nasal and Ear Trauma (16 sections, 16 final questions), Eyelid Reconstruction (15/15, 15), Ear Reconstruction (18/18, 20), Lip Reconstruction (13/13, 15), Head and Neck Cancer (14/14, 20) and Cheek Reconstruction (16/16, 20).
+- [x] Found two missing checkpoints in Nasal and Ear Trauma: the auricular-trauma assessment and auricular haematoma/management sections. Added both; retained the existing final question bank.
+- [x] Found a larger gap in Eyelid and Ocular Emergencies: 10 sections had no independent Reveal Answer checkpoints despite an 11-question final bank. Added 10 clinical checkpoints; preserved the final bank.
+- [x] Breast audit batch passed structural checks: Breast Anatomy and Embryology (15/15, 20), Breast Assessment (16/16, 20), Breast Cancer (18/18, 20), Breast Reduction (19/19, 20), Breast Augmentation (18/18, 20), Mastopexy (17/17, 20), Implant-based Breast Reconstruction (17/17, 20) and Autologous Breast Reconstruction (19/19, 20).
+- [x] Fixed the missing comma separators in Facial Soft-tissue Trauma checkpoint insertion; current correction is in `90ab16d8e6c3f28c6203883eaa3baa7948bf7db9`.
+- [ ] Verify GitHub Actions #2648 for the current combined checkpoint corrections (Hand Soft-tissue Coverage, Facial Soft-tissue Trauma, Nasal and Ear Trauma, Eyelid and Ocular Emergencies).
+- [ ] Continue the audit across the remaining standard lessons, including final Knowledge Check integrity and learner-facing source-narration wording.

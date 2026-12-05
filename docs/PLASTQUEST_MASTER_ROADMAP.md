@@ -3624,3 +3624,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review record: `docs/content-reviews/EAR_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions Build check triggered by source metadata update; final status to be appended after completion.
 - **Next existing Head & Neck topic in visible App order: Lip reconstruction.**
+
+
+## 2026-12-05 — Lip Reconstruction source audit
+
+- Audited the existing lip reconstruction lesson against Janis Essentials Chapter 44 (pp. 590–604), Q&A Companion Chapter 44 (pp. 400–407), Pearls of Wisdom Chapters 55 (pp. 543–545) and 82 (pp. 785–792), Case Review 2014 Chapter 6 (pp. 26–28), and UEMS 2024 Reconstruction of Specific Head and Neck Sites (pp. 106–107).
+- Preserved all 15 teaching sections, 15 existing checkpoints, 15 final MCQs, IDs, answer keys, topic key, route and clinical teaching prose.
+- Added Pearls Chapters 55/82 and Case Review Chapter 6 to internal source metadata. Refined UEMS mapping to include the direct site-specific head-and-neck reconstruction competency (pp. 106–107), retaining adjacent aesthetic lip coverage (pp. 19–21).
+- Confirmed direct App.tsx rendering through LessonRenderer, lessonSearchIndex entry and sourceCrosswalk topic entry.
+- Logged source gaps/nuances: FAMM flap for wet vermilion, Gillies fan flap, Schuchardt flap, dry-versus-wet vermilion, upper/lower lip functional distinction, radial forearm with palmaris longus sling, variable primary-closure thresholds, bilateral Karapandzic plus Abbe for selected upper-lip defects, postoperative splinting and Abbe dimensions.
+- Logged 10 section-checkpoint/final-MCQ overlap pairs. No existing checkpoint or MCQ was edited.
+- Review record: `docs/content-reviews/LIP_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- GitHub Actions Build check triggered by source metadata update; final status to be appended after completion.
+- **Next existing Head & Neck topic in visible App order: Mandibular reconstruction.**

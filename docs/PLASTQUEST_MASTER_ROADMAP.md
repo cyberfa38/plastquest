@@ -4788,3 +4788,12 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - All Chapter 11 cards are marked `source-extracted`, not clinically validated. Total Pearls flashcard IDs: 352; 23 new cards; existing IDs and review history preserved.
 - Chapter 10 CI #2810 was confirmed successful. Chapter 11 data CI #2814 and roadmap CI #2815 were still running at last check; verify before marking complete.
 - **Next source chapter: Chapter 12 — Lasers (printed p. 91).**
+## 2026-12-05 — Pearls Chapter 12: Lasers
+
+- Added 24 original flashcards from Chapter 12 (printed pp. 92–96), mapped to the existing Study Room lesson ID `skin-care` as the nearest available cutaneous-aesthetics lesson. The Study Room topic catalogue lists Lasers under Foundations, but no dedicated laser lesson route was verified; this mapping is therefore a documented limitation, not a claim of full lesson coverage.
+- Coverage: fluence and irradiance, pulse modes, chromophores, ablative versus non-ablative treatment, selective photothermolysis, cooling, pulsed-dye laser indications, Q-switched tattoo treatment and paradoxical pigment darkening, hair removal, IPL, CO₂ and Er:YAG tissue effects, fractional photothermolysis, resurfacing complications, herpes reactivation and scar morphology/laser selection.
+- Avoided treating 2016 fixed outcome percentages, session counts, device-specific wavelength claims and isotretinoin washout recommendations as universal current guidance. Antiviral prophylaxis is described as risk-based rather than a fixed prescription.
+- Explanations link physical parameters to tissue interaction, selectivity, complication risk and treatment choice. All cards remain `source-extracted`, not clinically validated.
+- Total Pearls flashcard IDs: 376; Chapter 12 adds 24; uniqueness check passed and prior IDs/review history are preserved.
+- Comprehensive European and American board scope applies: do not omit source topics merely because they are not expected in EBOPRAS mock exams. Facial fractures remain in scope when present in source chapters.
+- **Next source chapter: Chapter 13 — Soft-tissue Fillers (printed p. 99).**

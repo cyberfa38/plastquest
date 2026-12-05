@@ -3493,3 +3493,12 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Source comparison notes logged without rewriting lesson text: additional ear/brow/cheek/chin signs for plagiocephaly differentiation; Pfeiffer genetic association; transorbital ultrasound/OCT; explicit globe subluxation management and family support; and facial bipartition as a named midface option.
 - Source-inspected/source-mapped; independent specialist clinical validation remains pending. See `docs/content-reviews/CRANIOSYNOSTOSIS_REVIEW.md`.
 - Next existing topic in visible Head & Neck order: **Craniofacial clefts**. Continue with read-only source audit of the existing lesson; do not rebuild it.
+
+
+## 2026-12-05 — Craniofacial Clefts source audit
+
+- Audited the existing lesson against Essentials of Plastic Surgery Ch.27, Q&A Companion Ch.27 and UEMS 2024 printed pp.66–67. Pearls of Wisdom contains only limited related mentions, not a dedicated cleft chapter. The 2014 Oral Board Study Guide contains general orofacial-cleft material but no Tessier/rare craniofacial-cleft case or chapter.
+- Preserved all 12 existing sections, IDs/order, clinical teaching text, route and topic key. Added 12 independent section-level Knowledge Checks (question, expected answer and explanation).
+- Preserved all 15 final MCQ IDs, five-option structure, answer keys and explanations. Corrected one learner-facing prompt in cleft-q12 from source/curriculum attribution (“UEMS expectations”) to neutral clinical wording; no clinical answer or options changed.
+- Logged source comparison and local-protocol validation notes in `docs/content-reviews/CRANIOFACIAL_CLEFTS_REVIEW.md`. Specialist clinical validation remains pending.
+- Next existing topic in visible Head & Neck order: **Distraction osteogenesis**. Continue with read-only source audit of the existing lesson; do not rebuild it.

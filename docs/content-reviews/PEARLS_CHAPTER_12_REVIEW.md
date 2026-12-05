@@ -34,4 +34,4 @@
 
 ## Next step
 
-Continue sequentially with **Chapter 13 — Dermabrasion** (verify exact source heading and pagination before audit).
+Continue sequentially with **Chapter 13 — Pain Management in Plastic Surgery** (verify printed page range and current cards before audit).

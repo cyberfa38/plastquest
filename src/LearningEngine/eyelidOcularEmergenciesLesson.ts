@@ -46,7 +46,9 @@ export const eyelidOcularEmergenciesLesson: PlasticSurgeryLesson = {
         'Treat chemical exposure and orbital compartment syndrome as time-critical emergencies.',
         'Do not allow a normal-looking external eye to reassure you when vision or pupils are abnormal.'
       ]
-    },
+    
+ checkpoint: { question: "A patient presents after periocular trauma with reduced vision and severe pain. What are your immediate priorities?", expectedAnswer: "Use a safe trauma approach, assess vision and pupils, identify open-globe injury or orbital compartment syndrome, protect the eye and obtain urgent ophthalmology input.", explanation: "Time-critical sight-threatening injuries must be recognised before routine imaging or wound repair." },
+ },
     {
       id: 'oe-examination',
       title: '2. Safe focused ocular examination',
@@ -60,7 +62,9 @@ export const eyelidOcularEmergenciesLesson: PlasticSurgeryLesson = {
         'External signs: proptosis, chemosis, subconjunctival haemorrhage, lid injury and hyphema.',
         'Do not perform tonometry or press on the eye if open-globe injury is suspected.'
       ]
-    },
+    
+ checkpoint: { question: "Which components should be documented in a focused ocular examination after trauma?", expectedAnswer: "Visual acuity in each eye, pupils and RAPD, ocular movements, globe position, external signs, corneal clarity, hyphema and eyelid function.", explanation: "Do not measure intraocular pressure or apply pressure if an open globe is suspected." },
+ },
     {
       id: 'oe-open-globe',
       title: '3. Suspected open-globe injury: protect, do not manipulate',
@@ -74,7 +78,9 @@ export const eyelidOcularEmergenciesLesson: PlasticSurgeryLesson = {
         'Keep fasting and control vomiting to reduce pressure surges.',
         'Urgent ophthalmology assessment is mandatory; do not delay referral for routine imaging.'
       ]
-    },
+    
+ checkpoint: { question: "A patient has a peaked pupil and suspected uveal prolapse after penetrating trauma. What should you do immediately?", expectedAnswer: "Apply a rigid eye shield without pressure, avoid manipulation or tonometry, keep the patient fasting, control pain and nausea, and arrange immediate ophthalmology assessment.", explanation: "Do not remove an embedded object or delay specialist referral for routine imaging." },
+ },
     {
       id: 'oe-orbital-compartment',
       title: '4. Orbital compartment syndrome and retrobulbar haematoma',
@@ -88,7 +94,9 @@ export const eyelidOcularEmergenciesLesson: PlasticSurgeryLesson = {
         'Reassess visual acuity, pupils, proptosis and orbital tension after decompression.',
         'Post-blepharoplasty retrobulbar haematoma is covered in the Blepharoplasty lesson; this section focuses on traumatic orbital compartment syndrome.'
       ]
-    },
+    
+ checkpoint: { question: "After facial trauma, a patient develops rapidly progressive proptosis, a tense orbit and reduced vision. What is the diagnosis and immediate action?", expectedAnswer: "Suspect orbital compartment syndrome; call the senior and ophthalmology team and arrange immediate decompression by a trained clinician, without waiting for CT when the clinical diagnosis is clear.", explanation: "Lateral canthotomy and cantholysis may be vision-saving. Reassess vision, pupils and orbital tension immediately." },
+ },
     {
       id: 'oe-chemical',
       title: '5. Chemical injury: irrigate immediately',
@@ -102,7 +110,9 @@ export const eyelidOcularEmergenciesLesson: PlasticSurgeryLesson = {
         'Check pH and repeat after a pause to ensure it remains physiological.',
         'Arrange urgent ophthalmology review after initial decontamination.'
       ]
-    },
+    
+ checkpoint: { question: "A chemical splashes into a patient's eye in the emergency department. What is the first action?", expectedAnswer: "Begin copious irrigation immediately with saline or clean water; remove contact lenses and particulate matter and continue until ocular surface pH is physiological.", explanation: "Do not delay irrigation for history, transfer or specialist review." },
+ },
     {
       id: 'oe-anterior-segment',
       title: '6. Anterior segment injuries: cornea, pupil and hyphema',
@@ -124,7 +134,9 @@ export const eyelidOcularEmergenciesLesson: PlasticSurgeryLesson = {
         'Hyphema requires visual acuity documentation and urgent ophthalmology input.',
         'A dilated or irregular pupil after trauma requires assessment for iris and neurological injury.'
       ]
-    },
+    
+ checkpoint: { question: "A patient has a painful photophobic eye after trauma. When is fluorescein examination appropriate and what important injury must first be excluded?", expectedAnswer: "Fluorescein can identify a corneal epithelial defect, but first exclude an open-globe injury.", explanation: "Hyphema, traumatic mydriasis and other anterior segment injuries also require visual acuity documentation and urgent ophthalmology assessment." },
+ },
     {
       id: 'oe-posterior',
       title: '7. Posterior segment injury and traumatic optic neuropathy',
@@ -138,7 +150,9 @@ export const eyelidOcularEmergenciesLesson: PlasticSurgeryLesson = {
         'Urgent ophthalmology assessment is required.',
         'Do not assume steroids or optic canal decompression are routine treatments for every suspected traumatic optic neuropathy.'
       ]
-    },
+    
+ checkpoint: { question: "A patient has marked monocular visual loss and a relative afferent pupillary defect, but the external eye appears relatively normal. What injuries must you consider?", expectedAnswer: "Traumatic optic neuropathy and posterior segment injuries such as retinal detachment, vitreous haemorrhage or retinal arterial occlusion.", explanation: "A normal external appearance does not exclude serious posterior injury; arrange urgent ophthalmology assessment and appropriate imaging." },
+ },
     {
       id: 'oe-eyelid',
       title: '8. Eyelid lacerations: identify structures that need specialist repair',
@@ -152,7 +166,9 @@ export const eyelidOcularEmergenciesLesson: PlasticSurgeryLesson = {
         'Medial eyelid laceration may disrupt the canaliculus; involve ophthalmology/oculoplastics.',
         'Do not close a complex eyelid wound before defining globe, levator, canthal and lacrimal injury.'
       ]
-    },
+    
+ checkpoint: { question: "A patient has a medial eyelid laceration, new ptosis and telecanthus. Which structures may be injured?", expectedAnswer: "The canaliculus, levator aponeurosis and medial canthal tendon may be injured; arrange urgent ophthalmic or oculoplastic assessment.", explanation: "Define globe, margin, levator, canthal and lacrimal injuries before attempting closure." },
+ },
     {
       id: 'oe-investigations',
       title: '9. Investigations, referral and safe sequencing',
@@ -166,7 +182,9 @@ export const eyelidOcularEmergenciesLesson: PlasticSurgeryLesson = {
         'Document time of injury, visual acuity, pupil findings, motility and treatment times.',
         'Arrange transfer to a centre with appropriate ophthalmic capability when required.'
       ]
-    },
+    
+ checkpoint: { question: "When should CT be obtained in ocular trauma, and what must never be delayed for imaging?", expectedAnswer: "Use CT when orbital, foreign-body, optic nerve or associated skeletal injury is suspected and the patient is stable; do not delay decompression for clinically evident orbital compartment syndrome or urgent ophthalmology care for an open globe.", explanation: "Investigations should answer a clinical question and must not delay time-critical treatment." },
+ },
     {
       id: 'oe-board',
       title: '10. A structured oral-board answer',
@@ -181,7 +199,9 @@ export const eyelidOcularEmergenciesLesson: PlasticSurgeryLesson = {
         'Irrigate chemical injuries immediately.',
         'Refer complex eyelid and intraocular injuries urgently.'
       ]
-    }
+    
+ checkpoint: { question: "In an oral examination, how would you summarise the first-hour management of a sight-threatening ocular injury?", expectedAnswer: "Prioritise ATLS, document visual acuity and pupils, identify open globe and orbital compartment syndrome, protect the eye, initiate immediate treatment such as irrigation or decompression when indicated, and coordinate urgent ophthalmology care.", explanation: "A safe answer distinguishes diagnoses requiring immediate action from injuries needing specialist investigation and follow-up." },
+ }
   ],
   knowledgeCheck: [
     {

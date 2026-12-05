@@ -4610,7 +4610,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Added a curated source-based card file, src/data/pearlsFlashcards.ts, with 20 original, paraphrased Hand Infections cards mapped to the existing hand-infections lesson and Pearls Chapter 32, printed pp. 297–303.
 - [x] Cards focus on definitions, hallmark signs, anatomical connections, clinical associations, diagnostic principles and management pitfalls. Exact antibiotic regimens/durations and other time-sensitive treatment claims are excluded from this first pilot pending current-guideline validation.
 - [x] Rewired src/data/flashcards.ts to use only the curated Pearls catalogue; existing learner progress and scheduler IDs remain stable for the new curated card IDs. Old checkpoint-derived progress records may remain in account snapshots but no longer correspond to visible cards.
-- [x] Added chapter/page/edition provenance to card metadata and a discreet source line in the learner card view.
+- [x] Added chapter/page/edition provenance to internal card metadata. A source line was initially shown in the learner card view, then removed in the later source-privacy correction; provenance remains internal only.
 - [x] Updated docs/FLASHCARDS_PRODUCT_SPEC.md and added the source map.
 - [x] GitHub Actions #2715 (run id 47556147374) passed on code commit 3b2606f50555ce39a86614f53500bcb8d6b69d19: npm install, npm run build (including TypeScript/Vite and all validators) and npm run worker:check succeeded.
 - [ ] Audit the 20 pilot cards for clinical accuracy and wording; source extraction alone is not equivalent to current clinical validation.
@@ -4635,7 +4635,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 ## 2026-12-05 — Pearls pilot CI and learner-facing status transparency
 - [x] GitHub Actions #2722 (run id 47556689102) passed on current Chapter 32 content and editorial changes: npm install, npm run build (all validators, TypeScript and Vite) and npm run worker:check.
 - [x] Inspected the Flashcards learner component. Corrected the intro copy so it no longer implies every source card has already received clinical validation.
-- [x] Added a per-card status beside the source attribution: "Clinical validation pending" until a card is independently approved; future approved cards can display "Clinical review complete".
+- [x] Added a per-card clinical-review status. It was initially displayed beside the source attribution; the attribution was later removed while the independent review status was retained.
 - [x] Replaced the ambiguous "No reviewed flashcards" empty-search message with wording that accurately describes the Pearls card catalogue.
 - [ ] Verify the UI transparency commit with GitHub Actions; actual desktop/mobile visual acceptance remains pending and cannot be inferred from a source-code review.
 - [ ] Next topic must follow the actual Study Room order in src/App.tsx: after Hand Infections comes Benign and Malignant Masses of the Hand. This maps to Pearls Chapter 31 (Hand Tumors), despite the book's numeric sequence placing Chapter 31 before the already-piloted Chapter 32. Do not jump to Chapter 33 Dupuytren Disease yet; that Study Room topic appears earlier in the Hand Surgery list.
@@ -4645,7 +4645,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Verified GitHub Actions #2723 (run id 47557682291) passed for the Flashcards UI status-transparency change: npm install, npm run build, TypeScript/Vite validators and npm run worker:check.
 - [x] Reviewed the actual Hand Surgery Study Room order in src/App.tsx. The next topic after Hand Infections is Benign and Malignant Masses of the Hand (lesson id: hand-masses), not Dupuytren Disease.
 - [x] Inspected Pearls Chapter 31, printed pp. 283–292, and mapped its relevant facts to the existing hand-masses lesson and soft-tissue sarcoma pathway.
-- [x] Added 18 original, source-attributed Chapter 31 recall cards to src/data/pearlsFlashcards.ts. Topics include glomus tumour, mucous cyst, tenosynovial giant cell tumour, peripheral nerve tumours, enchondroma syndromes, bone tumours, hand SCC, DFSP, epithelioid sarcoma, imaging and safe biopsy.
+- [x] Added 18 original Chapter 31 recall cards with source provenance stored in internal metadata to src/data/pearlsFlashcards.ts. Topics include glomus tumour, mucous cyst, tenosynovial giant cell tumour, peripheral nerve tumours, enchondroma syndromes, bone tumours, hand SCC, DFSP, epithelioid sarcoma, imaging and safe biopsy.
 - [x] Excluded dated or unsafe source recommendations, including old tumour-treatment algorithms and staging/management claims that require contemporary specialist review. Updated sarcoma work-up cards to reflect current imaging-before-biopsy and specialist-planned core biopsy principles.
 - [x] Catalogue integrity check: 38 total cards (20 Chapter 32 + 18 Chapter 31), no duplicate IDs. All new Chapter 31 cards remain source-extracted; none is labelled clinically validated.
 - [x] GitHub Actions #2725 (run id 47557836987) passed for the 18-card Chapter 31 addition: npm install, npm run build and npm run worker:check all succeeded.
@@ -4653,7 +4653,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [ ] Desktop/mobile visual acceptance remains open. Source/CSS inspection confirmed responsive layout rules exist, but this is not a substitute for testing the running app at real viewport sizes.
 
 - [x] Editorial micro-fix: changed the NF1 risk-factor card wording from "inherited syndrome" to "genetic syndrome" to avoid implying every NF1 case is inherited.
-- [ ] GitHub Actions #2728 (run id 47557919630) for this final wording-only correction is still in progress; do not mark the latest HEAD green until it completes.
+- [x] GitHub Actions #2728 (run id 47557919630) passed for the final NF1 wording correction: npm install, npm run build and npm run worker:check.
 
 - **Pearls Chapter 31 source-level audit:** re-read the original Chapter 31 source pages 283–292. Added the omitted high-yield hand-mass frequency recall card (ganglion cyst first, giant cell tumour of tendon sheath second; p. 285). The 19-card Chapter 31 set remains `source-extracted`; no card is upgraded to clinically validated. The source citation is internal only and must not appear in learner-facing Flashcards UI. The learner UI now displays only the independent clinical-review status, with no book/chapter/page/edition attribution.
 

@@ -43,7 +43,7 @@ export const nasalTraumaLesson: PlasticSurgeryLesson = {
  'Disability: assess consciousness, pupils and neurological signs; consider head injury.',
  'Exposure: inspect the whole face and scalp for lacerations, swelling and associated injury.',
  'Escalate suspected skull base, orbital, NOE or complex midface injury to the relevant team.',
- ],
+ ],,
  checkpoint: { question: 'What is the first priority in a patient presenting after high-energy nasal trauma?', expectedAnswer: 'Perform an ATLS primary survey and identify airway, breathing, circulation, neurological or other life-threatening injuries before focusing on the nose.', explanation: 'A nasal fracture may be part of a more extensive injury pattern.' },
  },
  {
@@ -55,7 +55,7 @@ export const nasalTraumaLesson: PlasticSurgeryLesson = {
  'Lower lateral cartilages shape the tip and alar rims.',
  'The septum is both a structural support and a central airway partition.',
  'The mucoperichondrium and mucoperiosteum provide the blood supply to septal cartilage and bone.',
- ],
+ ],,
  checkpoint: { question: 'Why is the septum important in nasal fracture management?', expectedAnswer: 'It supports the nasal dorsum and maintains airway patency; an untreated septal fracture can cause persistent obstruction and secondary deformity.', explanation: 'Reduction of nasal bones alone may not correct a displaced septum.' },
  },
  {
@@ -67,7 +67,7 @@ export const nasalTraumaLesson: PlasticSurgeryLesson = {
  'Ask about previous nasal trauma, surgery, obstruction and baseline asymmetry.',
  'Document medications, anticoagulation, allergies and bleeding history.',
  'Record patient priorities: airway, appearance, return to activity and timing constraints.',
- ],
+ ],,
  checkpoint: { question: 'Why should previous nasal deformity or surgery be documented?', expectedAnswer: 'It distinguishes pre-existing asymmetry from the new injury and informs realistic treatment goals and consent.', explanation: 'Baseline anatomy affects both examination and the expected result of reduction.' },
  },
  {
@@ -80,7 +80,7 @@ export const nasalTraumaLesson: PlasticSurgeryLesson = {
  'Inspect both nasal cavities for septal deviation, mucosal laceration, bleeding and haematoma.',
  'Document airway patency on each side and standardised photographs when appropriate.',
  'Do not miss a septal haematoma hidden by mucosal swelling or clot.',
- ],
+ ],,
  checkpoint: { question: 'Which part of the examination is essential even when the external nasal deformity is obvious?', expectedAnswer: 'Internal examination of both nasal cavities, particularly the septum, to identify a septal haematoma and septal displacement.', explanation: 'An external inspection alone can miss a time-critical septal injury.' },
  },
  {
@@ -93,7 +93,7 @@ export const nasalTraumaLesson: PlasticSurgeryLesson = {
  'Prevent re-accumulation with quilting sutures, a drain or carefully selected packing.',
  'Review early to detect recurrence, infection or abscess.',
  'In children, cartilage injury can affect future nasal and midfacial growth.',
- ],
+ ],,
  checkpoint: { question: 'Why must a septal haematoma be drained urgently?', expectedAnswer: 'It separates the mucoperichondrium from septal cartilage, compromising its nutrition and risking cartilage necrosis, abscess and saddle-nose deformity.', explanation: 'This is a time-critical complication, separate from the timing of nasal bone reduction.' },
  },
  {
@@ -113,7 +113,7 @@ export const nasalTraumaLesson: PlasticSurgeryLesson = {
  'Type IV injuries are at increased risk of residual septal deviation and late deformity.',
  'Type V should prompt assessment for NOE injury, telecanthus and medial canthal tendon disruption.',
  'The classification is a guide to injury pattern, not a substitute for clinical judgement.',
- ],
+ ],,
  checkpoint: { question: 'Which nasal fracture type includes associated septal disruption?', expectedAnswer: 'Type IV.', explanation: 'Type IV injuries require careful assessment and management of the septum as well as the nasal bones.' },
  },
  {
@@ -125,7 +125,7 @@ export const nasalTraumaLesson: PlasticSurgeryLesson = {
  'Review axial and coronal images when assessing complex NOE injury; 3D reconstruction may assist planning.',
  'Do not order CT solely to confirm an uncomplicated isolated nasal bone fracture.',
  'Do not delay urgent septal haematoma drainage for imaging.',
- ],
+ ],,
  checkpoint: { question: 'A patient has an isolated displaced nasal bone fracture with no signs of associated injury. Is CT routinely required?', expectedAnswer: 'No. The diagnosis is usually clinical, and CT is unnecessary for an uncomplicated isolated nasal fracture.', explanation: 'CT is reserved for suspected associated complex injuries or another clinical indication.' },
  },
  {
@@ -137,7 +137,7 @@ export const nasalTraumaLesson: PlasticSurgeryLesson = {
  'Minimal oedema with clear displacement: early reduction may be appropriate.',
  'Arrange reduction before consolidation; timing is influenced by age, fracture pattern and local practice.',
  'Provide clear advice about persistent obstruction, deformity, bleeding and infection.',
- ],
+ ],,
  checkpoint: { question: 'A patient presents with marked swelling that prevents accurate assessment. What is a reasonable next step?', expectedAnswer: 'Use elevation and ice, control symptoms, then reassess in about 3–5 days when swelling has reduced.', explanation: 'The patient should still be examined internally now to exclude a septal haematoma.' },
  },
  {
@@ -150,7 +150,7 @@ export const nasalTraumaLesson: PlasticSurgeryLesson = {
  'Elevate depressed nasal bones and correct the septal displacement.',
  'Reassess dorsal alignment, nasal projection and bilateral airway patency.',
  'Use external and, when indicated, internal splints to maintain alignment.',
- ],
+ ],,
  checkpoint: { question: 'What is the key principle for reducing a displaced nasal fracture with associated septal deviation?', expectedAnswer: 'Restore alignment of both the nasal bones and the septum; correcting the bones alone may leave obstruction and recurrent deformity.', explanation: 'The septum is a major structural support and must be assessed and treated.' },
  },
  {
@@ -162,7 +162,7 @@ export const nasalTraumaLesson: PlasticSurgeryLesson = {
  'In NOE injury, assess medial canthal tendon attachment and intercanthal distance.',
  'CT is required for complex NOE and associated midface injury.',
  'Coordinate with maxillofacial, ENT, ophthalmology and neurosurgery teams as indicated.',
- ],
+ ],,
  checkpoint: { question: 'Which finding should make you suspect a complex NOE injury rather than an isolated nasal fracture?', expectedAnswer: 'Telecanthus or medial canthal tendon instability, especially with central nasal comminution and associated orbital findings.', explanation: 'NOE injuries require CT-based assessment and a different reconstructive strategy.' },
  },
  {
@@ -175,7 +175,7 @@ export const nasalTraumaLesson: PlasticSurgeryLesson = {
  'Repair mucosa, cartilage support and skin as indicated without tension.',
  'Assess tetanus status and use antibiotics when clinically indicated.',
  'Plan staged reconstruction if tissue loss or contamination prevents definitive repair.',
- ],
+ ],,
  checkpoint: { question: 'What should be assessed separately in an open nasal wound?', expectedAnswer: 'The external skin, structural cartilage/bone and internal lining.', explanation: 'A layered assessment identifies hidden support or lining defects that may cause later collapse or stenosis.' },
  },
  {
@@ -187,7 +187,7 @@ export const nasalTraumaLesson: PlasticSurgeryLesson = {
  'Consider age-appropriate anaesthesia and safeguarding where the history is inconsistent.',
  'Assess airway, feeding, sleep and associated facial injury.',
  'Discuss potential growth disturbance and the possibility of later revision.',
- ],
+ ],,
  checkpoint: { question: 'What is a key additional concern when managing septal injury in a child?', expectedAnswer: 'The septum is an important growth centre, so unnecessary cartilage damage or resection may disturb nasal and midfacial growth.', explanation: 'Preservation of viable septal structures is particularly important in children.' },
  },
  {
@@ -200,7 +200,7 @@ export const nasalTraumaLesson: PlasticSurgeryLesson = {
  'Mucosal injury can lead to synechiae or septal perforation.',
  'Assess nasal valve function and airway symptoms during follow-up.',
  'Residual deformity may require delayed functional or aesthetic septorhinoplasty after healing stabilises.',
- ],
+ ],,
  checkpoint: { question: 'What is a major preventable cause of late deformity after nasal fracture?', expectedAnswer: 'Missed or inadequately treated septal injury, including septal haematoma and septal displacement.', explanation: 'A good result requires accurate diagnosis and anatomical management of both nasal bones and septum.' },
  },
  {
@@ -223,7 +223,7 @@ export const nasalTraumaLesson: PlasticSurgeryLesson = {
  'Do not reduce nasal bones without addressing a displaced septum.',
  'Document baseline appearance, airway and patient priorities.',
  'Provide clear follow-up and discuss the possibility of residual deformity or later revision.',
- ],
+ ],,
  checkpoint: { question: 'What are the three most important steps to prevent a poor long-term outcome after nasal trauma?', expectedAnswer: 'Perform a thorough external and internal examination, urgently drain any septal haematoma, and achieve accurate reduction of both nasal bones and septum when indicated.', explanation: 'These steps address the major causes of preventable obstruction and secondary deformity.' },
  },
 
@@ -237,7 +237,7 @@ export const nasalTraumaLesson: PlasticSurgeryLesson = {
  'Inspect the external auditory canal; circumferential injury can scar and stenose.',
  'Check facial nerve function and ask about hearing loss, tinnitus and vertigo.',
  'Identify partial or complete amputation early and contact a microsurgical team.'
- ]
+ ],
  
  checkpoint: { question: "A patient has a fluctuant swelling over the pinna after blunt trauma. What injury should you suspect and what associated structures must you examine?", expectedAnswer: "An auricular haematoma; examine both surfaces of the pinna, postauricular skin and external auditory canal, and assess hearing, vertigo, facial nerve function and associated head injury.", explanation: "A subperichondrial collection can separate perichondrium from cartilage and lead to cartilage damage and cauliflower-ear deformity." },
  },
@@ -252,7 +252,7 @@ export const nasalTraumaLesson: PlasticSurgeryLesson = {
  'Consider external auditory canal stenting for circumferential laceration.',
  'For ear amputation, protect and transfer the part and obtain urgent microsurgical assessment.',
  'Thermal burns are generally managed conservatively initially; frostbite requires controlled rapid rewarming and specialist assessment.'
- ]
+ ],
  
  checkpoint: { question: "What are the key steps in treating an acute auricular haematoma?", expectedAnswer: "Prompt drainage to reappose perichondrium to cartilage, secure bolster or pressure dressing and early review for recurrence.", explanation: "Failure to maintain contact can lead to cartilage necrosis, infection and cauliflower-ear deformity." },
  },

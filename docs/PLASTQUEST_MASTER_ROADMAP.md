@@ -1,6 +1,6 @@
 # PLASTQUEST Master Product Roadmap
 **Status:** Living roadmap — authoritative continuation point  
-**Last updated:** 2026-12-05 — Pearls Chapter 12 added; Medical Search flashcard integration underway  
+**Last updated:** 2026-12-05 — Pearls Chapter 13 added; Medical Search indexes flashcards  
 **North star:** Become the most useful plastic surgery learning platform across the learner journey—from first exposure to plastic surgery through residency, fellowship, specialist practice, and board preparation.
 
 > PLASTQUEST is a knowledge and clinical-reasoning platform first, an exam simulator second, and a game that makes consistent learning rewarding throughout.
@@ -4808,3 +4808,14 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Added build-time checks to ensure the Pearls flashcard source is registered in Medical Search and the result action remains wired.
 - Fixed a missing comma between the Chapter 11 and Chapter 12 flashcard records that caused the previous TypeScript build to fail.
 - CI must be rechecked after these changes; do not mark the integration complete until build and Worker checks pass.
+
+
+## 2026-12-05 — Pearls Chapter 13: Injectable Fillers
+
+- Added 23 original flashcards from Chapter 13 (printed pp. 99–104), mapped to the verified existing Study Room lesson ID `soft-tissue-fillers`.
+- Coverage: ideal filler properties and movement-related longevity, gentle fat harvest and processing, small-aliquot grafting, tethered-scar limitations, HA properties and cross-linking, CaHA and PLLA mechanisms, permanent-filler trade-offs, regional anaesthesia, threading/fanning/cross-hatching, bruising prevention, contour irregularities, nodules and HA-specific hyaluronidase, high-risk facial vessels, early vascular warning signs, midface-first planning and additional regional applications.
+- Excluded obsolete collagen product brands, fixed duration claims, routine medication cessation advice and the 2016 source's outdated vascular-occlusion rescue regimen. Suspected vascular compromise is framed as an emergency requiring a current protocol, not a historical prescription.
+- The explanations connect each recall fact to graft survival, tissue plane, product behaviour, anatomy, contour outcomes or complication prevention. All 23 cards remain `source-extracted`, not clinically validated.
+- Total Pearls flashcard IDs: 399; existing IDs and review history are preserved.
+- Medical Search now indexes all Pearls flashcards and supports direct one-card review from search results. The search integration build and Worker check passed in Build check run `47566122472`; the Chapter 13 card commit has a separate CI run queued and must be verified before final sign-off.
+- **Next source chapter: Chapter 14 — Hair Removal / Hair Transplantation (printed p. 107).**

@@ -57,7 +57,7 @@ function topLevelEntries(arraySource) {
     const start = i;
     let opener, closer;
     if (arraySource[i] === '{') { opener = '{'; closer = '}'; }
-    else if (arraySource.startsWith('section(', i)) { opener = '('; closer = ')'; i += 'section'.length; }
+    else if (arraySource.startsWith('section(', i) || arraySource.startsWith('question(', i)) { opener = '('; closer = ')'; i += arraySource.startsWith('section(', i) ? 'section'.length : 'question'.length; }
     else throw new Error('Unexpected token in section/question array at offset ' + i);
     let depth = 0, quote = '', escaped = false, lineComment = false, blockComment = false;
     for (; i < arraySource.length; i++) {
@@ -130,6 +130,19 @@ for (const filename of files) {
   totals.finalQuestions += questions.length;
   const prompts = new Set();
   for (const question of questions) {
+    if (question.startsWith('question(')) {
+      const args = splitArguments(question);
+      if (args.length < 7) { errors.push(filename + ': helper Knowledge Check item has incomplete arguments'); continue; }
+      const prompt = unquote(args[1]);
+      if (!prompt) errors.push(filename + ': helper Knowledge Check item has no prompt');
+      else if (prompts.has(prompt.trim().toLowerCase())) errors.push(filename + ': duplicate final Knowledge Check prompt: ' + prompt);
+      else prompts.add(prompt.trim().toLowerCase());
+      const optionCount = (args[2].match(/['"][\s\S]*?['"]/g) || []).length;
+      if (optionCount !== 5) errors.push(filename + ': helper Knowledge Check item does not have five answer options');
+      const answer = Number(args[3]);
+      if (!Number.isInteger(answer) || answer < 0 || answer > 4) errors.push(filename + ': helper Knowledge Check correctIndex outside five-option range');
+      continue;
+    }
     if (!/\btype\s*:\s*['"]single-best-answer['"]/.test(question)) errors.push(filename + ': final Knowledge Check item is not single-best-answer');
     const prompt = question.match(/\bprompt\s*:\s*(['"])(.*?)\1/)?.[2];
     if (!prompt) errors.push(filename + ': final Knowledge Check item has no prompt');

@@ -4641,6 +4641,9 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Added 18 original, source-attributed Chapter 31 recall cards to src/data/pearlsFlashcards.ts. Topics include glomus tumour, mucous cyst, tenosynovial giant cell tumour, peripheral nerve tumours, enchondroma syndromes, bone tumours, hand SCC, DFSP, epithelioid sarcoma, imaging and safe biopsy.
 - [x] Excluded dated or unsafe source recommendations, including old tumour-treatment algorithms and staging/management claims that require contemporary specialist review. Updated sarcoma work-up cards to reflect current imaging-before-biopsy and specialist-planned core biopsy principles.
 - [x] Catalogue integrity check: 38 total cards (20 Chapter 32 + 18 Chapter 31), no duplicate IDs. All new Chapter 31 cards remain source-extracted; none is labelled clinically validated.
-- [ ] Run GitHub Actions for commit 9c02be2ea0fe10f2bcf509cf34b1b6843464610f and fix any build/validator issues.
+- [x] GitHub Actions #2725 (run id 47557836987) passed for the 18-card Chapter 31 addition: npm install, npm run build and npm run worker:check all succeeded.
 - [ ] Perform card-by-card clinical/editorial review of the 18 Chapter 31 cards against current tumour guidelines and the existing hand-masses lesson before marking any card clinically validated.
 - [ ] Desktop/mobile visual acceptance remains open. Source/CSS inspection confirmed responsive layout rules exist, but this is not a substitute for testing the running app at real viewport sizes.
+
+- [x] Editorial micro-fix: changed the NF1 risk-factor card wording from "inherited syndrome" to "genetic syndrome" to avoid implying every NF1 case is inherited.
+- [ ] GitHub Actions #2728 (run id 47557919630) for this final wording-only correction is still in progress; do not mark the latest HEAD green until it completes.

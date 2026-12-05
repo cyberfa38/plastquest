@@ -45,7 +45,9 @@ export const vascularInjuryLesson: PlasticSurgeryLesson = {
         'Document injury time, ischaemia time, examination findings and response to interventions.',
         'Do not allow diagnostic work-up to delay treatment of a clearly threatened limb.'
       ]
-    },
+    ,
+ checkpoint: { question: "A patient has an extremity wound with active arterial bleeding and a cold distal limb. What are your first priorities?", expectedAnswer: "Resuscitate and control life-threatening haemorrhage while recognising the threatened limb and activating trauma, vascular, orthopaedic and plastic surgery teams.", explanation: "Record injury and ischaemia times; limb reconstruction follows immediate life-saving priorities." },
+ },
     {
       id: 'vi-mechanism-anatomy',
       title: '2. Mechanism, anatomy and associated injury',
@@ -59,7 +61,9 @@ export const vascularInjuryLesson: PlasticSurgeryLesson = {
         'Remember that collateral circulation and anatomical variation can mask a major injury.',
         'Assess the whole limb and every distal territory, not only the wound.'
       ]
-    },
+    ,
+ checkpoint: { question: "A patient has a supracondylar humeral fracture with a poorly perfused hand. Which artery is particularly at risk?", expectedAnswer: "The brachial artery, which is vulnerable around a supracondylar humeral fracture.", explanation: "Vascular injury often coexists with nerve, bone and soft-tissue injury." },
+ },
     {
       id: 'vi-clinical-assessment',
       title: '3. Clinical assessment: hard and soft signs',
@@ -73,7 +77,9 @@ export const vascularInjuryLesson: PlasticSurgeryLesson = {
         'A palpable pulse does not exclude intimal injury, partial obstruction or distal embolisation.',
         'Reassess after every intervention and document change.'
       ]
-    },
+    ,
+ checkpoint: { question: "What are the hard signs of extremity arterial injury?", expectedAnswer: "Active arterial haemorrhage, expanding haematoma, bruit or thrill, and clear distal ischaemia such as absent pulses with a cold, pale or poorly perfused limb.", explanation: "Hard signs generally require urgent operative or endovascular management rather than imaging that delays treatment." },
+ },
     {
       id: 'vi-haemorrhage',
       title: '4. Immediate haemorrhage control and damage control',
@@ -87,7 +93,9 @@ export const vascularInjuryLesson: PlasticSurgeryLesson = {
         'Coordinate damage-control decisions with the trauma and vascular teams.',
         'A temporary vascular shunt may be considered in selected damage-control situations when definitive repair must be deferred.'
       ]
-    },
+    ,
+ checkpoint: { question: "How should life-threatening external extremity haemorrhage be controlled initially?", expectedAnswer: "Firm direct pressure, appropriate wound packing or haemostatic dressing, and a tourniquet when indicated by trauma protocol and training.", explanation: "Avoid blind clamping because adjacent nerves and vessels may be injured." },
+ },
     {
       id: 'vi-imaging',
       title: '5. Investigations and imaging without harmful delay',
@@ -109,7 +117,9 @@ export const vascularInjuryLesson: PlasticSurgeryLesson = {
         'Use Doppler as an adjunct to, not a replacement for, clinical examination.',
         'Discuss catheter angiography when distal detail or endovascular treatment is required.'
       ]
-    },
+    ,
+ checkpoint: { question: "A haemodynamically stable patient has equivocal vascular findings after limb trauma. Which imaging test is often the rapid first-line study?", expectedAnswer: "CT angiography, selected according to the injury and patient; duplex ultrasound may help in accessible vessels.", explanation: "Hard signs and a threatened limb should not be delayed for imaging." },
+ },
     {
       id: 'vi-operative-repair',
       title: '6. Principles of arterial repair and revascularisation',
@@ -123,7 +133,9 @@ export const vascularInjuryLesson: PlasticSurgeryLesson = {
         'Confirm distal perfusion after repair using clinical examination and Doppler.',
         'Cover the repair with vascularised tissue when the soft-tissue envelope is inadequate.'
       ]
-    },
+    ,
+ checkpoint: { question: "A short arterial segment is damaged and can be mobilised without tension. What repair may be appropriate?", expectedAnswer: "Resection of the damaged segment followed by tension-free primary repair; a longer defect may require an interposition graft, commonly autologous vein.", explanation: "The repair depends on vessel, injury length, tissue condition and distal perfusion." },
+ },
     {
       id: 'vi-associated-injuries',
       title: '7. Coordinate vascular repair with bone and soft-tissue treatment',
@@ -137,7 +149,9 @@ export const vascularInjuryLesson: PlasticSurgeryLesson = {
         'Involve orthopaedic, vascular, plastic surgery and interventional teams as indicated.',
         'Keep the salvage decision separate from the technical question of whether a vessel can be repaired.'
       ]
-    },
+    ,
+ checkpoint: { question: "A displaced fracture is kinking the artery in a limb with prolonged ischaemia. How should the teams plan treatment?", expectedAnswer: "Coordinate urgent fracture reduction or stabilisation with vascular repair, debridement and soft-tissue coverage, adapting the sequence to haemodynamic stability and ischaemia time.", explanation: "The pathway must avoid prolonged ischaemia while enabling a durable repair." },
+ },
     {
       id: 'vi-reperfusion',
       title: '8. Reperfusion injury, compartment syndrome and fasciotomy',
@@ -151,7 +165,9 @@ export const vascularInjuryLesson: PlasticSurgeryLesson = {
         'Use compartment pressure measurement when the clinical examination is unreliable or equivocal.',
         'Fasciotomy is guided by the clinical risk and findings, not performed automatically in every case.'
       ]
-    },
+    ,
+ checkpoint: { question: "After revascularisation, the limb becomes tense and increasingly painful. What complication must you urgently assess?", expectedAnswer: "Reperfusion-related compartment syndrome; reassess pain, swelling, passive stretch, neurological function and compartment status and perform fasciotomy when indicated.", explanation: "Compartment syndrome can develop or worsen after restoration of blood flow." },
+ },
     {
       id: 'vi-monitoring',
       title: '9. Postoperative monitoring and early failure',
@@ -165,7 +181,9 @@ export const vascularInjuryLesson: PlasticSurgeryLesson = {
         'Coordinate antithrombotic management with the vascular team and injury-specific bleeding risk.',
         'Plan rehabilitation and surveillance of associated nerve, bone and soft-tissue injuries.'
       ]
-    },
+    ,
+ checkpoint: { question: "After arterial repair, the distal Doppler signal disappears and the hand becomes cool. What should you do?", expectedAnswer: "Escalate immediately and assess for thrombosis, recurrent ischaemia, bleeding or compartment syndrome; urgent re-exploration may be required.", explanation: "Do not wait for routine review when perfusion deteriorates." },
+ },
     {
       id: 'vi-board-framework',
       title: '10. A structured oral-board answer',
@@ -180,7 +198,9 @@ export const vascularInjuryLesson: PlasticSurgeryLesson = {
         'Restore flow with a tension-free repair and coordinate all associated injuries.',
         'Monitor for thrombosis, reperfusion injury and compartment syndrome.'
       ]
-    }
+    ,
+ checkpoint: { question: "What elements should a structured oral-board answer include for traumatic vascular injury?", expectedAnswer: "Resuscitation and bleeding control, mechanism and vessel at risk, hard/soft signs and neurovascular examination, decision for immediate exploration versus imaging, repair options, associated injuries, reperfusion risk and postoperative monitoring.", explanation: "The answer should show safe prioritisation and coordinated multidisciplinary management." },
+ }
   ],
   knowledgeCheck: [
     {

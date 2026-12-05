@@ -3976,3 +3976,18 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review record: `docs/content-reviews/AUTOLOGOUS_BREAST_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions verification pending.
 - **Next Study Room topic:** Implant-Based Breast Reconstruction — inspect current lesson and source mapping before further changes.
+
+
+## 2026-12-05 — Implant-Based Breast Reconstruction audit
+
+- Audited Janis Essentials Chapter 58 (pp. 794–804), Q&A Companion Chapter 58 (pp. 527–533), Pearls of Wisdom Chapter 23 (pp. 181–194), and UEMS 2024 Implant-Based Techniques (pp. 37–38).
+- Confirmed App import/rendering, visible Breast order and Source Crosswalk registration.
+- Confirmed 17 teaching sections, 17 independent section Knowledge Checks and 20 final five-option MCQs.
+- Reworked duplicate checkpoint recall and preserved Reveal Answer interactions.
+- Distributed correct answer positions evenly (four each across options 1–5); all 20 answer indices were checked against answer text.
+- Added UEMS basic operative safety: antibiotic/drain planning, glove changes, safe operating-table use, pressure-area protection and positioning-related nerve injury prevention.
+- Expanded late-seroma work-up to distinguish BIA-ALCL and BIA-SCC with ultrasound-first assessment, guided aspiration/biopsy and specialist pathology instructions, based on supplemental FDA/ASPS/ISAPS/pathology guidance.
+- Added Pearls Chapter 23 to lesson metadata and Source Crosswalk; expanded UEMS competency mapping.
+- Review record: `docs/content-reviews/IMPLANT_BASED_BREAST_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- GitHub Actions verification pending.
+- **Next Study Room topic:** Secondary Breast Reconstruction — inspect current lesson and source mapping before changes.

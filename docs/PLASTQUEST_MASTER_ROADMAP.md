@@ -3789,3 +3789,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review record: `docs/content-reviews/MICROTIA_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions Build check triggered by source metadata/checkpoint update; final status to be appended after completion.
 - **Next existing Head & Neck topic in visible App order: Prominent ear.**
+
+
+## 2026-12-05 — Prominent Ear audit
+
+- Audited the existing Prominent Ear lesson against Janis Essentials Chapter 33 (pp. 415–429), Q&A Companion Chapter 33 (pp. 296–303), Pearls of Wisdom Chapters 7 (pp. 51–58), 66 (pp. 635–642) and 93 (pp. 881–883), and UEMS 2024 Otoplasty/Ear Anomalies competencies (pp. 22–23, 75–76).
+- Added 13 independent section-level Knowledge Check checkpoints (one per section). Preserved all 15 final MCQs, IDs, answer keys, topic key and route.
+- Added Pearls Chapters 7/66/93 to internal source metadata. Searched the 2014 Case Review; no directly relevant prominent-ear/otoplasty case was identified.
+- Confirmed direct App.tsx rendering through LessonRenderer, lessonSearchIndex entry and sourceCrosswalk topic entry.
+- Logged source nuances: moulding window, individualised otoplasty age, headband duration, established chondritis treatment, activity restrictions and unilateral/bilateral correction decisions.
+- Review record: `docs/content-reviews/PROMINENT_EAR_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- GitHub Actions Build check triggered by source metadata/checkpoint update; final status to be appended after completion.
+- **Next existing Head & Neck topic in visible App order: Basic oral surgery.**

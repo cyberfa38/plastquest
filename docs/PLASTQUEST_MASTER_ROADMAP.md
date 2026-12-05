@@ -934,7 +934,7 @@ At the start of any new PLASTQUEST session:
 - Added 15 original single-best-answer Knowledge Check questions with five options, explanations, provenance and weak-point tags.
 - Registered exact Study Room label `Facial soft-tissue trauma`; added Essentials/Q&A/UEMS source crosswalk and curriculum topic seed.
 - Added item-by-item QA at `docs/content-reviews/FACIAL_SOFT_TISSUE_TRAUMA_MCQ_REVIEW.md`.
-- Scope boundary: facial soft-tissue injuries only. Facial skeletal trauma, facial fractures and mandibular fractures are explicitly excluded. UEMS mapping is limited to soft-tissue assessment/repair, nerve repair under magnification and duct stenting/repair.
+- Lesson boundary only: this specific Facial Soft-tissue Trauma lesson teaches soft-tissue injuries. Facial skeletal trauma (Facial fractures) and Mandibular fractures remain separate required curriculum lessons; they are not excluded from PLASTQUEST. UEMS mapping here is limited to soft-tissue assessment/repair, nerve repair under magnification and duct stenting/repair.
 - Safety points include ATLS first, baseline nerve examination before local anaesthetic, avoidance of blind clamping, conservative debridement, specialised structure assessment and multidisciplinary referral.
 - Source status remains inspected and questions content-inspected; AI-assisted QA is not independent specialist approval. No XP/mastery unlock.
 - Teaching plus Knowledge Check only. No separate Oral Challenge, learner-level selector/filter, or facial fracture content.
@@ -1122,7 +1122,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Structured lesson indexing includes section body text, bullets, table headers/rows, Knowledge Check prompts/answers/explanations, level content, tags and source provenance.
 - [x] Search results show a contextual snippet and open the matching Study Room section where a stable section ID exists.
 - [x] Facial fractures are a required learner-facing curriculum topic; any prior removal from Medical Search was erroneous and has been reversed.
-- [x] Added a CI guard so Facial fractures cannot silently re-enter the learner-facing search index.
+- [x] CI validation must confirm Facial fractures remains present in the learner-facing search index; it must not be blocked from re-entry.
 - [ ] Expand raw-text indexing and validation to every interactive pilot lesson not already represented by a structured lesson record.
 - [ ] Improve matching for clinical synonyms and multi-term queries; verify ranking and result navigation on mobile.
 - [ ] Audit index coverage against the visible Study Room curriculum and report indexed versus unindexed topics honestly.
@@ -3569,7 +3569,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Logged 8 section-checkpoint/final-MCQ overlap pairs and broad overlap between ft-q01 and ft-q15. No existing checkpoint or MCQ was edited.
 - Review record: `docs/content-reviews/FACIAL_TRAUMA_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions Build check #2321 completed successfully.
-- **Scope note:** “Facial fractures” and “Mandibular fractures” are present in the visible App topic list but remain outside this audit sequence under the existing PLASTQUEST scope decision. The Head & Neck audit sequence must include the dedicated **Facial fractures** and **Mandibular fractures** lessons; do not treat them as out of scope. No excluded fracture topic was modified.
+- **Scope note:** “Facial fractures” and “Mandibular fractures” are present in the visible App topic list but remain outside this audit sequence under the existing PLASTQUEST scope decision. The Head & Neck audit sequence must include the dedicated **Facial fractures** and **Mandibular fractures** lessons; do not treat them as out of scope.
 
 
 ## 2026-12-05 — Nasal Reconstruction source audit

@@ -4939,4 +4939,13 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Chapter 9 now contains 37 cards (29 reviewed + 8 added). Total Pearls flashcard IDs: 478; duplicate IDs: none. Existing IDs and review history preserved. All cards remain `source-extracted`; cross-source editorial review is not independent clinical validation.
 - Internal review record: `docs/content-reviews/PEARLS_CHAPTER_09_REVIEW.md`.
 - Chapter 8 flashcard CI `47570405967` completed successfully; Chapter 8 review and roadmap CI were still running at the time of this audit.
-- **Next audit target: Chapter 10 — Chemical Peels (printed p. 77).** Continue sequentially through Chapter 14 before returning to the forward production queue at Chapter 15 — Body Contouring.
+## 2026-12-06 — Pearls Chapter 10: Chemical Peels quality audit
+
+- Reviewed all 24 existing Chapter 10 cards against *Pearls of Wisdom*, 3rd ed. (2016), Chapter 10, printed pp. 77–84; cross-checked peel depth, TCA frosting, Jessner solution, analgesia and phenol safety against Janis *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 106, and the 2023 Janis Q&A Companion, Chapter 106.
+- Corrected the TCA frosting card: the former question/answer incorrectly conflated a medium-depth endpoint with deep TCA injury. It now tests the dense grey-white frost associated with mid-reticular dermal injury and explains graded frosting endpoints.
+- Added six clinical cards covering Jessner solution composition, procedural determinants of peel depth, high-concentration TCA penetration/scarring risk, topical anaesthetic-related vasoconstriction, phenol handling in hepatic/renal dysfunction, and the safety rationale for staging extensive phenol peeling.
+- Clinical synthesis: peel depth is multifactorial and is not determined by concentration alone. TCA frosting is interpreted by density and colour; high-strength TCA may penetrate irregularly. Phenol requires attention to systemic absorption and cardiac risk. No fixed dosing or historical application schedule was converted into a universal treatment instruction.
+- Chapter 10 now contains 30 cards (24 reviewed + 6 added). Total Pearls flashcard IDs: 484; duplicate IDs: none. Existing IDs and review history preserved.
+- Internal review record: docs/content-reviews/PEARLS_CHAPTER_10_REVIEW.md.
+- Chapter 9 CI runs verified: flashcards 47570582916, review 47570611254, and roadmap 47570635407 all completed successfully.
+- **Next audit target: Chapter 11 — Fat Grafting.** Continue sequentially through Chapter 14 before returning to the forward production queue at Chapter 15 — Body Contouring.

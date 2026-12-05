@@ -12,13 +12,15 @@
 - Do not create cards merely to increase deck size. Omit low-value, ambiguous, outdated or poorly supported facts.
 - A book chapter may map to several Study Room lessons and vice versa. Existing Study Room checkpoints are not eligible for automatic conversion.
 
+**Sequence rule:** Chapter 1 is the next chapter to process. Existing cards from later chapters are preserved as historical additions; they do not change the next-chapter pointer.
+
 **Status:** Direct = dedicated lesson; Partial/split = coverage distributed across lessons or scope differs; No dedicated lesson = no clear standalone equivalent identified. This is a catalogue-level map, not proof that every chapter has been fully extracted.
 
 ## Chapter map
 
 | Ch. | Book chapter (printed start) | Existing Study Room mapping | Status / notes |
 |---:|---|---|---|
-| 1 | Strategies for Studying (p.1) | None | No clinical deck planned. |
+| 1 | Strategies for Studying (p.1) | None | Non-clinical chapter; review for useful board-study strategy recall cards, otherwise record as reviewed/no cards. |
 | 2 | History of Plastic Surgery (p.9) | None | Optional historical facts only if scope expands. |
 | 3 | Periorbital Region and Blepharoplasty (p.17) | Blepharoplasty; Blepharoptosis; Eyelid Reconstruction; Aesthetic Facial Anatomy | Partial/split. |
 | 4 | Chemodenervation / BoNT-A (p.29) | Neurotoxins; Aesthetic Facial Anatomy | Direct/partial. |

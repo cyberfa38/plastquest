@@ -4062,3 +4062,18 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review report: `docs/content-reviews/POSTERIOR_TRUNK_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions verification pending.
 - **Next Study Room topic in App order: Perineal Reconstruction.**
+
+
+## 2026-12-05 — Perineal Reconstruction audit
+
+- Confirmed Study Room order from App.tsx: Posterior Trunk Reconstruction → Perineal Reconstruction → Genitourinary Reconstruction.
+- Audited Janis Essentials Chapter 64 (pp. 872–879), Q&A Companion Chapter 64 (pp. 572–577), and UEMS 2024 Perineal Defects and Genital Reconstruction (pp. 81–82).
+- Confirmed perineal anatomy, superficial/deep defect distinctions, wound challenges, radiation/MDT planning, Fournier's source control, graft limitations, VRAM, gracilis, ALT, Singapore/pudendal thigh, posterior thigh, gluteal, scrotal, vulvar, penile and free-flap principles.
+- Expanded the Cordeiro vaginal reconstruction algorithm: IA → Singapore/perforator flap; IB/IIA → pedicled rectus; IIB → bilateral gracilis or rectus; free jejunum is a selected circumferential option. Clarified what the classification does not cover.
+- Added scrotal graft safety qualifier: use only a healthy vascularised bed after infection control; not an avascular bare testicular surface.
+- Rewrote all 19 independent Reveal Answer checkpoint prompts/answers. Verified 19 sections and 19 checkpoints.
+- Preserved 20 final MCQ stems and correct answer content; rebalanced answer positions to four each across A–E. Verified five options, all answer keys, unique prompts and no exact checkpoint/MCQ prompt overlap.
+- Confirmed App import/direct Study Room route and Source Crosswalk mapping; expanded the Crosswalk with the Cordeiro algorithm. Updated lesson to version 1.0.1.
+- Review report: `docs/content-reviews/PERINEAL_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- GitHub Actions verification pending.
+- **Next Study Room topic in App order: Genitourinary Reconstruction.**

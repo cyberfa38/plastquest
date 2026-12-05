@@ -3709,3 +3709,18 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review record: `docs/content-reviews/HEAD_NECK_CANCER_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions Build check triggered by source metadata/checkpoint update; final status to be appended after completion.
 - **Next existing Head & Neck topic in visible App order: Scalp and calvarial reconstruction.**
+
+
+## 2026-12-05 — Facial Reanimation source audit
+
+- Audited the existing Facial Reanimation lesson against Janis Essentials Chapter 47 (pp. 633–654), Q&A Companion Chapter 47 (pp. 428–438), Pearls of Wisdom Chapters 47 (pp. 457–464) and 48 (pp. 465–474), Case Review 2014 Chapter 20 (pp. 85–90), and UEMS 2024 Facial Reanimation/Microsurgery competencies (printed pp. 108–109 and 121–124).
+- Preserved all 16 teaching sections, IDs/order, topic key, route and clinical teaching prose.
+- Preserved all 20 final MCQ IDs, options, correct indices and clinical answers.
+- Corrected two inaccurate Pearls metadata mappings: Chapters 53 and 95 were not facial reanimation; replaced them with verified Chapters 47 and 48.
+- Removed explicit UEMS/curriculum attribution from learner-facing MCQ fr-q19; its options, correct index and clinical answer remain unchanged.
+- Found an exact duplicate between the ocular-protection section checkpoint and final MCQ fr-q16. Reworded that section checkpoint to test corneal sensation as a distinct risk-assessment point; final MCQ unchanged. All 16 section checkpoints remain present.
+- Confirmed direct App rendering through LessonRenderer, lessonSearchIndex entry and sourceCrosswalk topic entry.
+- Logged source nuances without rewriting teaching prose: Janis' approximate 3-year native-muscle viability guide versus Pearls' >18-month dynamic reconstruction framing; primary cross-face graft versus use to power free muscle; Pearls' 72-hour exploration recommendation after selected sharp lacerations; and eFACE as a possible newer regional outcome measure.
+- Review record: `docs/content-reviews/FACIAL_REANIMATION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- GitHub Actions Build check #2370 passed after the source-provenance correction; Build check #2374 was triggered by the learner-facing question/checkpoint refinement and is pending final verification.
+- **Next eligible Head & Neck topic in visible App order: Nasal trauma.** Facial fractures and Mandibular fractures remain excluded under the existing scope decision.

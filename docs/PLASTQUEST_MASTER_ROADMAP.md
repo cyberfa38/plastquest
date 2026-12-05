@@ -3748,7 +3748,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Confirmed direct App.tsx rendering through LessonRenderer, lessonSearchIndex entry and sourceCrosswalk topic entry.
 - Logged source nuances: parotid duct injury repair/stenting and salivary fistula management; facial nerve branch repair/grafting; cervicofacial plane trade-offs; submental pedicle contraindications; cervicopectoral reach; tissue expansion schedule; and lining selection for full-thickness defects.
 - Review record: `docs/content-reviews/CHEEK_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
-- GitHub Actions Build check triggered by source metadata/checkpoint update; final status to be appended after completion.
+- Initial Build check #2393 failed due unrelated syntax errors in the VPD lesson; the subsequent full current-main Build check #2401 passed, including the cheek lesson.
 - **Next existing Head & Neck topic in visible App order: Face transplantation.**
 
 
@@ -3773,5 +3773,5 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Confirmed direct App.tsx rendering through LessonRenderer, lessonSearchIndex entry and sourceCrosswalk topic entry.
 - Logged source nuances: UEMS has no dedicated face-transplantation syllabus item; Pearls is a general VCA chapter; FACES is not a validated standalone selection tool; lifelong immunosuppression, rejection surveillance, donor procurement and graft-loss salvage require careful counselling.
 - Review record: `docs/content-reviews/FACE_TRANSPLANTATION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
-- GitHub Actions Build check triggered by source metadata/checkpoint update; final status to be appended after completion.
+- GitHub Actions Build check #2401 completed successfully.
 - **Next existing Study Room topic after Head & Neck: Breast anatomy and embryology.**

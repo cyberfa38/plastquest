@@ -4509,3 +4509,11 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [ ] Verify the Hand Soft-tissue Coverage checkpoint change with GitHub Actions, `npm run build` and `npm run worker:check`.
 - [ ] Continue the same structural audit across the remaining standard lesson modules; inspect checkpoint coverage, final-bank integrity and learner-facing wording, then correct real defects.
 - Audit limitation: this batch was a structural/UI-content audit, not an independent specialist clinical sign-off.
+
+
+## 2026-12-05 — Global lesson checkpoint audit, batch 2
+- [x] Audited the facial-trauma and congenital-head/neck lesson structures: Facial trauma (13/13 section checkpoints, 15 final questions), Facial fractures (14/14, 15), Mandibular fractures (14/14, 15), Microtia (13/13, 15), Pierre Robin Sequence (13/13, 15), Cleft Lip (12/12, 15) and Cleft Palate (14/14, 15) have independent section checkpoints and separate final banks.
+- [x] Found a second gap: Facial Soft-tissue Trauma had 12 teaching sections and a 15-question final bank, but no section-level checkpoints. Added 12 clinical checkpoints; preserved the final bank.
+- [x] Found and corrected a syntax issue in the first Hand Soft-tissue Coverage checkpoint commit (missing commas before checkpoint properties). The correction is in `fa708c2d02a6ce1aad36c532c98d4e0ec91063dd`.
+- [ ] Verify current-HEAD GitHub Actions #2644 for both the Hand Soft-tissue Coverage syntax correction and Facial Soft-tissue Trauma checkpoints.
+- [ ] Continue auditing remaining structured lessons for section checkpoint coverage, final-bank integrity, answer-key distribution and learner-facing wording.

@@ -3891,3 +3891,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review record: `docs/content-reviews/MASTOPEXY_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions build verification pending.
 - **Next Breast topic in visible App order: Augmentation-mastopexy.**
+
+
+## 2026-12-05 — Augmentation-Mastopexy audit
+
+- Audited the existing 15-section lesson against Janis Essentials Chapter 53 (pp. 728–734), Q&A Companion Chapter 53 (pp. 487–492), Pearls of Wisdom Chapter 18: Breast Augmentation (pp. 143–150), Oral Board Study Guide 2014 Chapter 28: Mastopexy/Augmentation (pp. 119–122), and UEMS 2024 Breast Surgery (pp. 30–31, 36–37).
+- Confirmed 15 independent section-level Knowledge Check checkpoints and 20 final MCQs, each with five options and valid answer indices. No duplicate checkpoint prompts or final question IDs.
+- Confirmed direct App import/rendering, Breast topic order and lessonSearchIndex registration.
+- Added Pearls and 2014 Case Review source metadata, expanded UEMS mapping to pages 36–37 for advanced synchronous augmentation-mastopexy competency, and updated sourceCrosswalk.
+- Fixed sourceCrosswalk TypeScript sourceId union to support pearls-2016 and case-review-2014 IDs used by the preceding Mastopexy mapping. Build #2444 passed after this correction.
+- Preserved all teaching prose, section checkpoints, final MCQs, options, answer keys and explanations.
+- Logged recommendations without changing teaching content: keep tissue-triad cut-offs as approximate planning guides; preserve goal-dependent staging sequence; make prior scars/pedicle planning explicit if a future content refinement is approved; do not universalise older Pearls/2014 numeric or regulatory statements.
+- Review record: docs/content-reviews/AUGMENTATION_MASTOPEXY_REVIEW.md. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- GitHub Actions verification for this audit commit pending.
+- **Next Breast topic in visible App order: Breast reduction.**

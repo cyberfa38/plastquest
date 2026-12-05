@@ -3750,3 +3750,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review record: `docs/content-reviews/CHEEK_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions Build check triggered by source metadata/checkpoint update; final status to be appended after completion.
 - **Next existing Head & Neck topic in visible App order: Face transplantation.**
+
+
+## 2026-12-05 — Velopharyngeal Dysfunction source audit
+
+- Audited the existing VPD pilot lesson against Janis Essentials Chapter 31 (pp. 389–399), Q&A Companion Chapter 31 (pp. 281–288), Pearls of Wisdom Chapters 62 (pp. 603–612) and 63 (pp. 613–618), and UEMS 2024 Secondary Speech Surgery competencies (printed pp. 56–57).
+- Preserved all 13 teaching sections, IDs/order, topic key, pilot wrapper, route and clinical teaching prose.
+- Added 13 independent section Knowledge Checks (one per existing section), each with question, expected answer and explanation using the shared Reveal Answer interaction. The final 15 MCQs, IDs, options, correct indices and clinical answers were preserved.
+- Removed explicit UEMS/curriculum attribution from learner-facing section text and MCQs q10/q15; internal source metadata remains. No identical section-checkpoint/final-MCQ prompts were found.
+- Added Pearls Chapters 62/63 to internal source metadata. Confirmed pilot catalog registration, LessonRenderer wrapper, lessonSearchIndex entry, App topic and sourceCrosswalk entry.
+- Logged source gaps without rewriting clinical teaching prose: detailed closure-pattern-to-procedure algorithm; circular versus sphincteric nomenclature; full posterior pharyngeal flap layers; explicit carotid medialisation/MRA considerations in 22q11; postoperative OSA risk factors; detailed sphincter pharyngoplasty anatomy/Hynes-Orticochea distinctions; posterior wall augmentation limitations; and age/cooperation considerations for instrumental testing.
+- Review record: `docs/content-reviews/VELOPHARYNGEAL_DYSFUNCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- GitHub Actions Build check #2392 failed due to a string-escaping error; the follow-up syntax correction commit is running as Build check #2396.
+- **Next eligible Head & Neck topic in visible App order: Microtia.** Nasal trauma is an alias of the already-audited Nasal and Ear Trauma lesson; Surgical Treatment of Migraine Headaches, Principles of Head & Neck Cancer, and Velopharyngeal Dysfunction are audited. Facial fractures and Mandibular fractures remain excluded under the existing scope decision.

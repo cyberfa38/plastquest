@@ -4497,5 +4497,5 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Added `scripts/check-study-room-coverage.mjs` and integrated it into `npm run build`. It checks canonical world counts, exact Knowledge Search parity, crosswalk coverage, direct/pilot route coverage and explicit retention of both fracture lessons.
 - [x] GitHub Actions #2627 passed the fracture checkpoint and search-index fixes on `c5d17a0a0cfe0b5d6e37200389ff09f97613d4f4`.
 - [x] First CI attempt #2629 caught a regex-escaping syntax error in the new validator; corrected in commit `48abf063fc47e7defc156897f57e80612d7f3271`.
-- [ ] Await GitHub Actions #2633 for the corrected global coverage validator before marking this engineering safeguard complete.
+- [x] GitHub Actions #2633 passed on `48abf063fc47e7defc156897f57e80612d7f3271`: `npm install`, all build-time validators (including the new global Study Room coverage check), TypeScript checks, Vite build and `npm run worker:check` succeeded.
 - [ ] Independent clinical/editorial review and final learner-facing visual inspection remain separate release gates.

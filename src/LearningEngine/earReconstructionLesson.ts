@@ -37,6 +37,11 @@ export const earReconstructionLesson: PlasticSurgeryLesson = {
     { sourceId: 'essentials-2022-ch33', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 33: Prominent Ear', pageRange: 'pp. 415–429', mappingVerified: true, contentInspected: true },
     { sourceId: 'essentials-qa-2023-ch43', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 43: Ear Reconstruction', pageRange: 'pp. 397–405', mappingVerified: true, contentInspected: true },
     { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Ear Anomalies and Ear Reconstruction', pageRange: 'pp. 76–77', mappingVerified: true, contentInspected: true },
+    { sourceId: 'pearls-of-wisdom-ch66-congenital-ear', title: 'Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom', chapter: 'Chapter 66: Congenital Ear Deformities', pageRange: 'pp. 635–642', mappingVerified: true, contentInspected: true },
+    { sourceId: 'pearls-of-wisdom-ch77-ear-reconstruction', title: 'Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom', chapter: 'Chapter 77: Ear Reconstruction', pageRange: 'pp. 743–750', mappingVerified: true, contentInspected: true },
+    { sourceId: 'pearls-of-wisdom-ch93-high-yield-ear', title: 'Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom', chapter: 'Chapter 93: High-Yield Topics — ear deformities and reconstruction', pageRange: 'pp. 881–883', mappingVerified: true, contentInspected: true },
+    { sourceId: 'case-review-2014-ch9-ear', title: 'Plastic Surgery Case Review: Oral Board Study Guide (2014)', chapter: 'Chapter 9: Ear (Cancer and Reconstruction)', pageRange: 'pp. 37–40', mappingVerified: true, contentInspected: true },
+    { sourceId: 'case-review-2014-ch14-microtia', title: 'Plastic Surgery Case Review: Oral Board Study Guide (2014)', chapter: 'Chapter 14: Microtia', pageRange: 'pp. 59–63', mappingVerified: true, contentInspected: true },
  ],
  sections: [
  {

@@ -43,7 +43,7 @@ export const breastAnatomyEmbryologyLesson: PlasticSurgeryLesson = {
  'Accessory nipple is polythelia; accessory breast tissue is polymastia.',
  'Polythelia (a supernumerary nipple) is a common congenital breast variant; accessory tissue may enlarge or become symptomatic under hormonal stimulation.',
  ],
- checkpoint: { question: "During which gestational weeks does the mammary ridge normally develop?", expectedAnswer: "The mammary ridge develops during approximately the fifth to sixth week of gestation.", explanation: "It extends along the ventral body wall from the future axilla toward the groin; most of it normally regresses." },
+ checkpoint: { question: "Which segment of the embryonic milk line normally persists to form the breast?", expectedAnswer: "The thoracic segment persists; most of the mammary ridge from axilla to groin regresses.", explanation: "Incomplete regression elsewhere along the milk line can produce accessory nipples or breast tissue." },
  },
  {
  id: 'breast-development-hormones', title: 'Pubertal development and Tanner staging', kind: 'key-points', estimatedMinutes: 6,

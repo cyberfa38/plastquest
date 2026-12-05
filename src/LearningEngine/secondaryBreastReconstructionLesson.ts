@@ -34,7 +34,7 @@ export const secondaryBreastReconstructionLesson: PlasticSurgeryLesson = {
     { sourceId: 'essentials-qa-2023-ch59', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 59: Secondary Breast Reconstruction', pageRange: 'pp. 534–540', mappingVerified: true, contentInspected: true },
     { sourceId: 'uems-2024-secondary-breast-reconstruction', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Breast Reconstruction — advanced outcomes, revision, lipomodelling and secondary aesthetic correction', pageRange: 'pp. 38–40', mappingVerified: true, contentInspected: true },
  ],
- version: '1.0.0',
+ version: '1.0.1',
  lastReviewed: '2026-12-05',
  sections: [
  {

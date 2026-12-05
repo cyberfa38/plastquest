@@ -31,9 +31,11 @@ export const breastReductionLesson: PlasticSurgeryLesson = {
  ],
  sourceReviewStatus: 'inspected',
  version: '1.0.0',
+ lastReviewed: '2026-12-05',
   sources: [
     { sourceId: 'essentials-2022-ch54', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 54: Breast Reduction', pageRange: 'pp. 735–752', mappingVerified: true, contentInspected: true },
     { sourceId: 'essentials-qa-2023-ch54', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 54: Breast Reduction', pageRange: 'pp. 493–500', mappingVerified: true, contentInspected: true },
+    { sourceId: 'pearls-2016-ch28', title: 'Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom (2016)', chapter: 'Chapter 28: Breast Reduction and Mastopexy', pageRange: 'pp. 239–245', mappingVerified: true, contentInspected: true },
     { sourceId: 'uems-2024-breast-surgery', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Breast Surgery — knowledge, clinical skills and technical skills', pageRange: 'pp. 30–37', mappingVerified: true, contentInspected: true },
  ],
  sections: [

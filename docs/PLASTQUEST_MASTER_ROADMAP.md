@@ -4854,3 +4854,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Internal review record: `docs/content-reviews/PEARLS_CHAPTER_02_REVIEW.md`.
 - **Next audit target: Chapter 3 — Periorbital Region and Blepharoplasty (printed p. 17).** Continue chapter by chapter from the beginning before resuming the forward production queue at Chapter 15.
 - Chapter 2 CI run is pending; verify build and Worker checks before marking this pass complete.
+
+
+## 2026-12-05 — Pearls Chapter 3: Periorbital Region and Blepharoplasty (quality audit)
+
+- Restarted the flashcard audit in chapter order after Chapter 2. Reviewed all 32 existing Chapter 3 cards against the Pearls source, Janis Essentials Chapters 40, 110 and 111, and the Janis Q&A Companion.
+- Updated eyelid lamellar anatomy to a three-lamellar explanation (anterior, middle and posterior), while documenting the recognised two-lamella shorthand and explicitly identifying the middle layer.
+- Reconciled the traditional three-layer tear-film description with the contemporary TFOS DEWS II two-phase model (lipid over mucoaqueous). Mucin and aqueous are not presented as wholly separate layers in the modern model.
+- Refined the upper-lid crease card to avoid overgeneralising East Asian anatomy; clarified canthopexy versus canthoplasty; verified levator-function thresholds against Janis Chapter 111.
+- Added cards for Horner syndrome, Hering's law, and immediate lateral canthotomy/cantholysis for suspected postoperative orbital compartment syndrome. Refined the diplopia card to identify extraocular-muscle thermal injury as a cause of persistent diplopia.
+- Chapter 3 now contains 35 cards. Total Pearls flashcard IDs: 433; duplicate IDs: none. Existing IDs and review history are preserved. All cards remain `source-extracted`, not independently clinically validated.
+- Internal review record: `docs/content-reviews/PEARLS_CHAPTER_03_REVIEW.md`.
+- **Next audit target: Chapter 4 — Chemodenervation (printed p. 29).** Continue the sequential retrospective quality audit from Chapter 4 onward before returning to the forward production queue at Chapter 15.
+- Chapter 3 CI run must be verified before this pass is marked complete.

@@ -4342,3 +4342,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Independent specialist clinical validation and final visual UI inspection remain pending.
 - Latest lesson/report/roadmap edits require fresh GitHub Actions verification.
 - **Next Study Room topic:** Hand Tumours and Masses. Inspect existing lesson/source mapping before editing or creating anything.
+
+
+## 2026-12-05 — Hand Tumours and Masses retrospective audit
+
+- Re-inspected Janis Chapter 96 (pp. 1337–1353), Q&A Companion Chapter 96 (pp. 841–849), and UEMS 2024 Hand Surgery — Congenital Hand, Vascular Disorders and Tumours (pp. 93–95).
+- Confirmed the existing 29-section Study Room lesson and route; no duplicate lesson created.
+- Confirmed 29/29 independent Reveal Answer checkpoints.
+- Rebalanced 20 final SBA answer positions to A–E four each; aligned the aspiration recurrence answer text and removed four exact checkpoint–SBA prompt overlaps.
+- Reconfirmed ganglion patterns, GCTTS, glomus/Hildreth, schwannoma/MPNST, SCC, sarcoma red flags and biopsy-tract planning, enchondroma/Nora lesion and chondrosarcoma.
+- Structural checks: zero missing checkpoints, invalid answer keys, duplicate checkpoint prompts, duplicate SBA prompts or exact checkpoint–SBA prompt overlaps.
+- Lesson v1.0.1; report: `docs/content-reviews/HAND_MASSES_REVIEW.md`.
+- Independent specialist clinical validation and final visual UI inspection remain pending.
+- Latest lesson/report/roadmap edits require fresh GitHub Actions verification.
+- **Next Study Room topic in App order:** Rheumatoid Arthritis of the Hand. Inspect existing lesson/source mapping before editing or creating anything.

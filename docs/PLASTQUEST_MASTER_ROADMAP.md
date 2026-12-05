@@ -1,6 +1,6 @@
 # PLASTQUEST Master Product Roadmap
 **Status:** Living roadmap — authoritative continuation point  
-**Last updated:** 2026-12-05 — Pearls flashcard editorial reset; Chapter 4 next  
+**Last updated:** 2026-12-05 — Pearls Chapter 4 added; Chapter 5 next  
 **North star:** Become the most useful plastic surgery learning platform across the learner journey—from first exposure to plastic surgery through residency, fellowship, specialist practice, and board preparation.
 
 > PLASTQUEST is a knowledge and clinical-reasoning platform first, an exam simulator second, and a game that makes consistent learning rewarding throughout.
@@ -4689,3 +4689,13 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Card quality rule reinforced: one focused retrieval target per card; distinguish similar people, techniques and dates; use a brief explanatory back only when it adds a useful contrast or context. Avoid generic prompts such as “What is the contribution of X?” when a specific contribution can be tested directly.
 - Historical statements are attributed to the chapter’s account and are not presented as current clinical recommendations. No facial-fracture teaching content was added.
 - **Next chapter: Chapter 3 — Periorbital Region and Blepharoplasty (printed p. 17).**
+
+
+## 2026-12-05 — Pearls Chapter 4: Chemodenervation
+
+- Added 22 original Chapter 4 cards mapped to the verified Study Room lesson ID `neurotoxins`.
+- Coverage: BoNT-A mechanism and expected time course; concentration/volume principles; pre-treatment facial assessment; brow depressors/elevator and orbicularis regions; toxin-related ptosis and brow imbalance; bunny lines, mentalis, perioral region and platysmal bands; local adverse effects, distant spread, neuromuscular risk, interactions and patient safety.
+- Excluded outdated branded-product availability, historical FDA indication wording, unit LD50 definition, fixed injection recipes, and old post-reconstitution storage recommendations. No product-specific dose conversion was introduced.
+- Refined the mechanism answer to remain aligned with the source's stated inhibition of presynaptic acetylcholine release; did not add an unsupported molecular detail.
+- **Next source chapter: Chapter 5 — Brow Lift (printed p. 35).**
+- CI for the latest data and documentation commits is pending; all new cards remain `source-extracted`, not clinically validated.

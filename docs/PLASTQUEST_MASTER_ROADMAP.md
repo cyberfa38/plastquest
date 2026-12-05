@@ -4370,3 +4370,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Independent specialist clinical validation and final visual UI inspection remain pending.
 - Latest lesson/report/roadmap edits require fresh GitHub Actions verification.
 - **Next Study Room topic in App order:** Osteoarthritis of the Hand. Inspect existing lesson/source mapping before editing or creating anything.
+
+
+## 2026-12-05 — Osteoarthritis of the Hand retrospective audit
+
+- Re-inspected Janis Chapter 99 (pp. 1377–1388), Q&A Companion Chapter 99 (pp. 865–873), and UEMS 2024 Hand Surgery — Osteoarthritis and Inflammatory Arthritis (pp. 88–89).
+- Confirmed the existing 16-section Study Room lesson and route; no duplicate lesson created.
+- Confirmed 16/16 independent Reveal Answer checkpoints.
+- Rebalanced 20 final SBA answer positions to A–E four each, aligned answer text and rephrased two checkpoint prompts to remove exact SBA overlap.
+- Reconfirmed Heberden/Bouchard nodes, thumb imaging (Robert/Bett/Eaton stress), Eaton–Littler staging, trapeziectomy/LRTI options, MCP hyperextension, PIP/DIP procedures, SLAC/SNAC, PRC cartilage prerequisites, four-corner fusion and total wrist arthrodesis.
+- Structural checks: zero missing checkpoints, invalid answer keys, duplicate checkpoint prompts, duplicate SBA prompts or exact checkpoint–SBA prompt overlaps.
+- Lesson v1.0.1; report: `docs/content-reviews/OSTEOARTHRITIS_HAND_REVIEW.md`.
+- Independent specialist clinical validation and final visual UI inspection remain pending.
+- Latest lesson/report/roadmap edits require fresh GitHub Actions verification.
+- **Next Study Room topic in App order:** Dupuytren Disease. Inspect existing lesson/source mapping before editing or creating anything.

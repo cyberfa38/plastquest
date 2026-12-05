@@ -283,7 +283,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
     id: 'pearls:ch31:mpnst-nf1',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
     sectionId: 'malignant-peripheral-nerve-sheath-tumour', sectionTitle: 'Malignant peripheral nerve sheath tumour',
-    question: 'Which inherited tumour-predisposition syndrome is a major risk factor for malignant peripheral nerve sheath tumour?',
+    question: 'Which genetic syndrome is a major risk factor for malignant peripheral nerve sheath tumour?',
     answer: 'Neurofibromatosis type 1 (NF1).',
     explanation: 'A new, enlarging or persistently painful mass in a patient with NF1 requires assessment for malignant transformation.',
     tags: ['MPNST', 'NF1', 'nerve tumour'], sourceReviewStatus: 'source-extracted',

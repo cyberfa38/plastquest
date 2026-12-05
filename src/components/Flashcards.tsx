@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeft, BookOpen, CheckCircle2, Layers, RotateCcw, Search, Sparkles } from 'lucide-react';
+import { ArrowLeft, BookOpen, CheckCircle2, Layers, MousePointerClick, RotateCcw, Search, Sparkles } from 'lucide-react';
 import {
   flashcards, getFlashcardDecks, getFlashcardStats, selectFlashcardSession,
   type Flashcard, type FlashcardProgress, type FlashcardRating,
@@ -108,7 +108,7 @@ export default function Flashcards({ progress, onReview }: Props) {
         {revealed && card.explanation && <div className="flashcard-explanation"><b>Why it matters</b><p>{card.explanation}</p></div>}
         {!revealed
           ? <button className="flash-reveal" onClick={() => setRevealed(true)}>Reveal answer</button>
-          : <><div className="flash-rating-label">How well did you remember?</div><div className="flashcard-flip-hint">Click or tap the card to return to the question</div></>}
+           : <><div className="flash-rating-label">How well did you remember?</div><span className="flashcard-flip-icon" aria-hidden="true"><MousePointerClick size={17}/></span></>}
       </section>
       {revealed && <div className="flash-ratings">{ratingLabels.map(item =>
         <button key={item.value} className={'flash-rating flash-rating-' + item.value} onClick={() => rate(item.value)}>

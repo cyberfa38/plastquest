@@ -3650,3 +3650,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review record: `docs/content-reviews/MANDIBULAR_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions Build check triggered by source metadata update; final status to be appended after completion.
 - **Next existing Head & Neck topic in visible App order: Pharyngeal and oesophageal reconstruction.**
+
+
+## 2026-12-05 — Pharyngeal and Oesophageal Reconstruction source audit
+
+- Audited the existing lesson against Janis Essentials Chapter 46 (pp. 615–630), Q&A Companion Chapter 46 (pp. 416–426), Pearls of Wisdom Chapter 52 (pp. 509–516), and UEMS 2024 Head & Neck reconstruction/Microsurgery competencies (printed pp. 96–109, 121–124).
+- Preserved all 14 teaching sections, 14 existing checkpoints, 15 final MCQs, IDs, answer keys, topic key, route and clinical teaching prose.
+- Added Pearls Chapter 52 to internal source metadata. Searched the 2014 Case Review; no directly relevant pharyngoesophageal reconstruction case/chapter was identified, so no Case Review mapping was invented.
+- Confirmed direct App.tsx rendering through LessonRenderer, lessonSearchIndex entry and sourceCrosswalk topic entry.
+- Logged source nuances: free jejunum ischaemia sensitivity and anastomosis-before-insetting sequence; full frozen-neck recipient-vessel alternatives; carotid rupture risk during frozen-neck dissection; pectoralis indications; and staggered anastomosis to reduce stricture.
+- Logged 9 section-checkpoint/final-MCQ overlap pairs. No existing checkpoint or MCQ was edited.
+- Review record: `docs/content-reviews/PHARYNGEAL_OESOPHAGEAL_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- GitHub Actions Build check triggered by source metadata update; final status to be appended after completion.
+- **Next existing Head & Neck topic in visible App order: Facial reanimation.**

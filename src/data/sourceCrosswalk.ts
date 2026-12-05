@@ -2398,7 +2398,7 @@ if (gynecomastiaNode) {
 }
 
 
-// Breast Cancer — Janis Chapter 56, Q&A Companion Chapter 56 and UEMS 2024 Breast Cancer competencies directly inspected.
+// Breast Cancer — Janis Chapter 56, Q&A Companion Chapter 56, Pearls of Wisdom Chapters 20–22, 2014 Case Review Chapter 25 and UEMS 2024 competencies directly inspected.
 const breastCancerNode = curriculumRegistry.find(n => n.domain === 'Breast' && n.topic.toLowerCase() === 'breast cancer');
 if (breastCancerNode) {
   breastCancerNode.sourceStatus = 'source-mapped';
@@ -2417,6 +2417,8 @@ if (breastCancerNode) {
     { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 56: Breast Cancer', pages: 'pp. 763–776', verified: true, note: 'Directly inspected for detection, triple assessment, imaging, pathology, biomarkers, staging, breast-conserving surgery, mastectomy, axillary management, systemic therapy, radiotherapy and oncoplastic surgery.' },
     { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 56: Breast Cancer', pages: 'pp. 508–516', verified: true, note: 'Directly inspected for risk factors, triple assessment, imaging, pathology, biomarkers, staging, breast conservation, mastectomy, axillary surgery, systemic treatment and reconstruction considerations.' },
     { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Breast Surgery — Breast Cancer', pages: 'pp. 31–34', verified: true, note: 'Mapped histology and DCIS, TNM and prognostic factors, genetics, screening, medical and surgical treatment, MDT, triple assessment, imaging, biopsy, axillary surgery, mastectomy, therapeutic mammoplasty and volume displacement/replacement.' },
+    { sourceId: 'pearls-2016', title: 'Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom (2016)', chapter: 'Chapter 20: Breast Cancer; Chapters 21–22: Skin-Sparing and Nipple-Sparing Mastectomy', pages: 'pp. 157–180', verified: true, note: 'Directly inspected for invasive and in-situ disease, diagnostic work-up, breast conservation, mastectomy definitions, NSM selection and complications, axillary management, systemic/radiation treatment and reconstruction considerations. Historical numeric thresholds and categorical contraindications are not treated as universal current rules.' },
+    { sourceId: 'case-review-2014', title: 'Albert S. Woo et al., Plastic Surgery Case Review: Oral Board Study Guide (2014)', chapter: 'Chapter 25: Breast Cancer Reconstruction', pages: 'pp. 109–112', verified: true, note: 'Directly inspected the oral-board case framework for oncologic history, tumour stage and operation, chemotherapy/radiotherapy history, reconstruction timing and type, donor-site assessment, complications and critical errors.' },
   ];
   breastCancerNode.uemsCompetencies = [
     'Understand epidemiology, histological classification, invasive subtypes and DCIS',

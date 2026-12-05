@@ -31,7 +31,7 @@ export const carpalBoneFracturesLesson: PlasticSurgeryLesson = {
     { sourceId: 'essentials-qa-2023-ch73', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 73: Carpal Bone Fractures', pageRange: 'Chapter 73, pp. 651–655', mappingVerified: true, contentInspected: true },
     { sourceId: 'uems-2024-hand-fractures', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Hand Surgery', pageRange: 'pp. 86–87', mappingVerified: true, contentInspected: true }
  ],
- version: '1.0.1',
+ version: '1.0.2',
  lastReviewed: '2026-12-05',
  sections: [
  {
@@ -66,7 +66,7 @@ export const carpalBoneFracturesLesson: PlasticSurgeryLesson = {
  },
  {
  id: 'cbf-advanced-imaging', title: 'CT, MRI and bone scintigraphy', kind: 'comparison', estimatedMinutes: 5,
- content: 'MRI can detect an acute occult scaphoid fracture that is not visible on initial radiographs. CT defines fracture architecture, displacement, angulation, humpback deformity and sclerosis, and is useful for assessing bony healing after treatment. CT as generally preferred over MRI in the nonacute setting when precise bony alignment is required. Bone scintigraphy may help when initial and repeated radiographs are normal but suspicion remains high.',
+ content: 'MRI can detect an acute occult scaphoid fracture that is not visible on initial radiographs. CT defines fracture architecture, displacement, angulation, humpback deformity and sclerosis, and is useful for assessing bony healing after treatment. CT is generally preferred over MRI in the nonacute setting when precise bony alignment is required. Bone scintigraphy may help when initial and repeated radiographs are normal but suspicion remains high.',
  table: { headers: ['Investigation', 'Main role '], rows: [['MRI', 'Detection of acute occult fracture'], ['CT', 'Displacement, angulation, humpback deformity, sclerosis and assessment of union'], ['Bone scan', 'Persistent suspicion after initial and repeat normal radiographs']] },
  bullets: ['Choose imaging to answer a defined clinical question.', 'CT is particularly useful when plain films suggest a fracture but do not define displacement.', 'MRI can identify occult acute injury.'],
  checkpoint: { question: 'Which modality best defines scaphoid fracture displacement and humpback deformity?', expectedAnswer: 'CT.', explanation: 'CT provides detailed assessment of bony architecture and alignment.' }
@@ -99,7 +99,7 @@ export const carpalBoneFracturesLesson: PlasticSurgeryLesson = {
  id: 'cbf-triquetrum', title: 'Triquetral fractures', kind: 'comparison', estimatedMinutes: 4,
  content: 'The triquetrum is the second most commonly fractured carpal bone. Three patterns are described: dorsal cortical avulsion, body fracture and volar avulsion. Dorsal cortical fractures are the most common and may represent dorsal intercarpal or lunotriquetral ligament avulsion. Small fragments can be missed on lateral radiographs. Associated instability, dislocation and ligament injury must be sought.',
  table: { headers: ['Pattern', 'Typical mechanism / association'], rows: [['Dorsal cortical', 'Dorsal intercarpal or lunotriquetral ligament avulsion; most common pattern'], ['Body', 'Direct ulnar-sided impact, crush injury or complex wrist trauma'], ['Volar avulsion', 'Volar ulnar triquetral ligament or lunotriquetral ligament avulsion']] },
- checkpoint: { question: 'Which dorsal cortical avulsion pattern accounts for the majority of triquetral fractures?', expectedAnswer: 'Dorsal cortical avulsion fracture.', explanation: 'This as approximately 93% of triquetral fractures.' }
+ checkpoint: { question: 'Which dorsal cortical avulsion pattern accounts for the majority of triquetral fractures?', expectedAnswer: 'Dorsal cortical avulsion fracture.', explanation: 'Dorsal cortical avulsion fractures account for approximately 93% of triquetral fractures.' }
  },
  {
  id: 'cbf-triquetrum-imaging-treatment', title: 'Triquetral imaging and treatment', kind: 'algorithm', estimatedMinutes: 3,
@@ -135,7 +135,7 @@ export const carpalBoneFracturesLesson: PlasticSurgeryLesson = {
  id: 'cbf-capitate', title: 'Capitate fractures', kind: 'text', estimatedMinutes: 3,
  content: 'More than half of capitate fractures occur with other carpal injuries. The anvil mechanism describes hyperextension crushing the capitate against the radius. A transverse body fracture may be associated with 180-degree rotation of the proximal fragment. Nondisplaced fractures can be immobilised if ligamentous instability is excluded. Displaced fractures may need closed reduction and percutaneous pinning or ORIF with treatment of associated ligament injury.',
  bullets: ['Look for associated carpal fractures and ligament injury.', 'The proximal fragment has a recognised, though rare, risk of avascular necrosis.', 'Follow patients closely for late complications.'],
- checkpoint: { question: 'What is meant by the anvil mechanism in a capitate fracture?', expectedAnswer: 'Wrist hyperextension drives the capitate against the radius, producing a capitate fracture.', explanation: 'This as one mechanism of capitate body fracture.' }
+ checkpoint: { question: 'What is meant by the anvil mechanism in a capitate fracture?', expectedAnswer: 'Wrist hyperextension drives the capitate against the radius, producing a capitate fracture.', explanation: 'Hyperextension can compress the capitate against the distal radius and produce a body fracture.' }
  },
  {
  id: 'cbf-lunate', title: 'Lunate fractures and Kienböck risk', kind: 'text', estimatedMinutes: 3,

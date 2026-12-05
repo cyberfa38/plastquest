@@ -86,3 +86,9 @@ These are source-comparison observations, not automatic requests to rewrite teac
 ## Build verification
 
 - GitHub Actions **Build check #2364** completed successfully after the source-metadata update.
+
+
+## Build verification
+
+- GitHub Actions **Build check #2370** passed after the source-provenance correction.
+- GitHub Actions **Build check #2374** passed after the learner-facing question and checkpoint refinements.

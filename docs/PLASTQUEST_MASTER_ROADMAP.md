@@ -3738,3 +3738,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review record: `docs/content-reviews/SCALP_CALVARIAL_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions Build check triggered by source metadata/checkpoint update; final status to be appended after completion.
 - **Next existing Head & Neck topic in visible App order: Cheek reconstruction.**
+
+
+## 2026-12-05 — Cheek Reconstruction audit
+
+- Audited the existing cheek reconstruction lesson against Janis Essentials Chapter 42 (pp. 568–576), Q&A Companion Chapter 42 (pp. 383–391), Pearls of Wisdom Chapter 55 (pp. 545–548), Case Review 2014 Chapter 10 (pp. 41–44) and UEMS 2024 Head & Neck site-specific reconstruction competencies (pp. 96–99).
+- Added 16 independent section-level Knowledge Check checkpoints (one per section). Preserved all 20 final MCQs, IDs, answer keys, topic key, route and existing teaching prose.
+- Added Pearls Chapter 55 and Case Review Chapter 10 to internal source metadata.
+- Confirmed direct App.tsx rendering through LessonRenderer, lessonSearchIndex entry and sourceCrosswalk topic entry.
+- Logged source nuances: parotid duct injury repair/stenting and salivary fistula management; facial nerve branch repair/grafting; cervicofacial plane trade-offs; submental pedicle contraindications; cervicopectoral reach; tissue expansion schedule; and lining selection for full-thickness defects.
+- Review record: `docs/content-reviews/CHEEK_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- GitHub Actions Build check triggered by source metadata/checkpoint update; final status to be appended after completion.
+- **Next existing Head & Neck topic in visible App order: Face transplantation.**

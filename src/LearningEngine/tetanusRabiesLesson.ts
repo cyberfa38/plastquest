@@ -41,7 +41,9 @@ export const tetanusRabiesLesson: PlasticSurgeryLesson = {
         'Rabies risk depends on the exposure, animal and local epidemiology.',
         'Antibiotics do not replace tetanus vaccine, tetanus immunoglobulin or rabies PEP.'
       ]
-    },
+    ,
+ checkpoint: { question: "A patient presents with a contaminated bite wound. What must be done before deciding on tetanus or rabies prophylaxis?", expectedAnswer: "Stabilise the patient, control bleeding, irrigate and assess the wound and associated tendon, nerve, joint or vascular injury.", explanation: "Prophylaxis decisions are separate from definitive wound assessment and treatment." },
+ },
     {
       id: 'tr-tetanus-risk',
       title: '2. Tetanus: classify the wound and check immunisation history',
@@ -55,7 +57,9 @@ export const tetanusRabiesLesson: PlasticSurgeryLesson = {
         'Record the date of the last booster and any immunodeficiency.',
         'Unknown or incomplete history requires protocol-based assessment.'
       ]
-    },
+    ,
+ checkpoint: { question: "Which wound features increase tetanus risk?", expectedAnswer: "Puncture, crush, burns, devitalised tissue, gross contamination, soil or saliva contamination and delayed presentation.", explanation: "A clean minor wound has a different prophylaxis pathway from a dirty or major wound." },
+ },
     {
       id: 'tr-tetanus-prophylaxis',
       title: '3. Tetanus prophylaxis: vaccine and immunoglobulin decisions',
@@ -69,7 +73,9 @@ export const tetanusRabiesLesson: PlasticSurgeryLesson = {
         'Check immunodeficiency and other special circumstances.',
         'Confirm exact vaccine and immunoglobulin schedule in current local guidance.'
       ]
-    },
+    ,
+ checkpoint: { question: "What determines whether a patient needs a tetanus-containing vaccine and tetanus immunoglobulin?", expectedAnswer: "The wound category and the patient's documented immunisation history, including completion and timing of previous doses.", explanation: "Follow current local/national guidance; do not use one schedule for every wound." },
+ },
     {
       id: 'tr-rabies-exposure',
       title: '4. Rabies: assess the exposure, animal and location',
@@ -84,7 +90,9 @@ export const tetanusRabiesLesson: PlasticSurgeryLesson = {
         'Wildlife and bat exposures require urgent specialist/public-health assessment.',
         'Do not make a universal decision based only on whether the bite was provoked.'
       ]
-    },
+    ,
+ checkpoint: { question: "Which factors determine whether an animal exposure requires rabies post-exposure prophylaxis?", expectedAnswer: "Animal species and condition, vaccination status, local rabies epidemiology, type and site of contact and whether saliva reached broken skin or mucosa.", explanation: "Contact without a relevant exposure may not require PEP; consult public-health guidance." },
+ },
     {
       id: 'tr-rabies-first-aid',
       title: '5. Immediate wound care and rabies PEP pathway',
@@ -98,7 +106,9 @@ export const tetanusRabiesLesson: PlasticSurgeryLesson = {
         'Rabies vaccine and immunoglobulin are selected according to exposure and prior vaccination status.',
         'Use current local guidance for product, timing, dose and administration site.'
       ]
-    },
+    ,
+ checkpoint: { question: "What is the immediate first-aid step after a possible rabies exposure?", expectedAnswer: "Wash and irrigate the wound thoroughly with soap and running water, remove visible contamination and seek urgent public-health assessment for PEP.", explanation: "Wound washing is time-critical and does not replace indicated vaccine or immunoglobulin." },
+ },
     {
       id: 'tr-special-populations',
       title: '6. Special situations and documentation',
@@ -112,7 +122,9 @@ export const tetanusRabiesLesson: PlasticSurgeryLesson = {
         'Arrange follow-up to complete the locally recommended course.',
         'Provide clear return instructions and ensure the public-health plan is communicated.'
       ]
-    },
+    ,
+ checkpoint: { question: "Which patients need specialist advice when planning tetanus or rabies prophylaxis?", expectedAnswer: "Immunocompromised patients, incomplete or uncertain vaccination histories, severe exposures, high-risk anatomical sites and exposures involving uncertain animal status.", explanation: "Document public-health advice and the exact prophylaxis plan." },
+ },
     {
       id: 'tr-integrated-pathway',
       title: '7. Link prophylaxis to the correct wound-care pathway',
@@ -125,7 +137,9 @@ export const tetanusRabiesLesson: PlasticSurgeryLesson = {
         'Other extremity wound: use Soft-Tissue Trauma.',
         'Tetanus and rabies decisions remain separate from antibiotic and surgical wound management.'
       ]
-    }
+    ,
+ checkpoint: { question: "Why does prophylaxis not replace surgical assessment of a bite wound?", expectedAnswer: "A bite may penetrate tendon, joint, nerve or vascular structures and cause deep infection despite prophylaxis.", explanation: "Use the appropriate hand-infection or facial-trauma pathway and arrange surgical review when indicated." },
+ }
   ],
   knowledgeCheck: [
     {

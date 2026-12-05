@@ -3597,3 +3597,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review record: `docs/content-reviews/EYELID_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions Build check triggered by the metadata update; final status to be appended after completion.
 - **Next existing Head & Neck topic in visible App order: Ear reconstruction.**
+
+
+## 2026-12-05 — Pierre Robin Sequence source audit
+
+- Audited the existing Pierre Robin Sequence lesson against Janis Essentials Chapter 30 (pp. 376–388), Q&A Companion Chapters 30 (p. 278) and 28 (pp. 260–261), Pearls of Wisdom Chapters 59 (pp. 577–580) and 64 (pp. 619–624), EBOPRAS Cases 7–62 Case 18 (p. 7), and UEMS 2024 broad Cleft Lip/Palate and Craniofacial competencies (pp. 52–67).
+- Preserved all 13 teaching sections, IDs/order, topic key, pilot wrapper, route and clinical teaching prose.
+- Added 13 independent section Knowledge Checks (one per existing section), each with question, expected answer and explanation using the existing Reveal Answer interaction. These remain separate from the final scored MCQ bank.
+- Preserved all 15 final MCQ IDs, options, correct indices and clinical answers. No learner-facing source/curriculum attribution was found.
+- Verified pilot catalog registration, shared LessonRenderer wrapper, lessonSearchIndex entry, App topic list and sourceCrosswalk entry.
+- Removed an unverified source metadata attribution to Plastic Surgery Case Review: Oral Board Study Guide (2014), Chapter 13, p. 56. Verified Case 18 mapping to EBOPRAS Cases 7–62 Last Minute Recall, p. 7.
+- Logged source gaps/nuances without rewriting teaching prose: explicit subglottic obstruction contraindication for TLA/MDO; single-source 70% mild-case estimate; avoid categorical MDO superiority or guaranteed tracheostomy avoidance; do not universalise the case PDF's 1-day latency/2 mm-per-day/4–8-week protocol; historical catch-up-growth argument requires balanced contemporary evidence; TLA complication evidence needs additional source confirmation; CT radiation and modality selection; UEMS mapping is broad, not a dedicated PRS protocol.
+- Review record: `docs/content-reviews/PIERRE_ROBIN_SEQUENCE_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- GitHub Actions Build check #2314 passed after checkpoint update; a subsequent metadata cleanup commit awaits its own build confirmation.
+- **Next eligible Head & Neck topic in the existing audit sequence: Eyelid reconstruction.** Facial trauma and Nasal reconstruction have already been audited; Facial fractures and Mandibular fractures remain excluded under the existing scope decision.

@@ -13,7 +13,7 @@
  */
 export type SourceMappingStatus = 'unmapped' | 'source-mapped' | 'reviewed' | 'learning-ready';
 export type CurriculumSource = {
-  sourceId: 'essentials' | 'uems-2024' | 'case-bank' | 'guideline' | 'external-review';
+  sourceId: 'essentials' | 'uems-2024' | 'case-bank' | 'guideline' | 'external-review' | 'pearls-2016' | 'case-review-2014';
   title: string;
   editionOrVersion?: string;
   chapter?: string;

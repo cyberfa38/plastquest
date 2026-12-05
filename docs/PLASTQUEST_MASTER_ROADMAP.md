@@ -3850,3 +3850,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review record: `docs/content-reviews/CONGENITAL_BREAST_DEFORMITIES_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions build verification pending.
 - **Next Breast topic in visible App order: Breast assessment.**
+
+
+## 2026-12-05 — Breast Assessment audit
+
+- Audited the existing 16-section lesson and 16 independent checkpoints against Janis Essentials Chapter 56 (pp. 763–765), Q&A Companion Chapter 56 (pp. 508–511), and UEMS 2024 Breast Surgery Basic Sciences and Breast Assessment (pp. 30–31).
+- Confirmed all 20 final MCQs are retained, each with five options and a valid answer index; no duplicate question IDs or exact duplicate checkpoint prompts.
+- Confirmed direct App import, visible Breast curriculum order, lessonSearchIndex registration and sourceCrosswalk registration.
+- Identified a material source-attribution error: Janis/Q&A Chapter 49 are anatomy/embryology, whereas Chapter 56 contains the directly relevant clinical assessment and triple-assessment content. Logged correction required; no lesson/source metadata changed in this audit.
+- Clarified triple assessment: physical examination, imaging and pathological evaluation. History is essential but not one of the three components; MDT discussion is not itself a component.
+- Logged scope issue: MCQs ba-q13–ba-q16 test anatomy/embryology and overlap with the preceding lesson. They remain unchanged pending approval.
+- Logged further improvement points: explicit UEMS biopsy competency ladder, more concrete selected MRI indications and age-/context-specific imaging pathway boundary.
+- Review record: `docs/content-reviews/BREAST_ASSESSMENT_REVIEW.md`. Source-inspected; source attribution correction required; independent specialist clinical validation pending.
+- GitHub Actions Build check #2436 triggered by audit-record commit; status pending.
+- **Next Breast topic in visible App order: Breast Augmentation.**

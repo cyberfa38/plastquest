@@ -3401,3 +3401,25 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - The lesson remains inspected / source-mapped; independent specialist clinical approval and learning-ready/XP/mastery eligibility remain pending. Global Study Room UI audit remains deferred until the topic sequence is complete.
 - **Next existing Skin & Soft Tissue topic:** Congenital melanocytic nevi. Audit its existing lesson before changing content; preserve the visible Study Room order.
 - Burns Build Check #2271 completed successfully (`npm install`, `npm run build`, and `npm run worker:check` all passed). Vascular Anomalies commit CI is pending verification.
+
+
+## Standing product and audit rules — 2026-12-05
+
+- **Audit-only default:** The Study Room lesson sequence has already been built. Subsequent roadmap passes are source-based quality audits, not rebuilds. Compare existing learner-facing content against the five project Markdown books and UEMS 2024 curriculum; report evidence, gaps, contradictions and uncertain points.
+- **No silent content edits:** Do not rewrite, replace, add or remove clinical teaching information, MCQs, answer keys, checkpoints, sections, routes, topic keys or interactions during an audit. Preserve the completed Study Room. If a concrete correction appears necessary, document it and request explicit user approval before changing learner-facing content.
+- **Keep internal source mapping internal:** Source IDs, chapter/page references and crosswalk metadata may be used for verification but must not appear as source-narrating learner-facing questions or explanations.
+- **Future localization:** After the agreed content/audit work, translate the entire website and all learner-facing UI into Turkish as a separate planned phase; do not begin translation during the current audit.
+- **Future iOS compatibility:** Include a dedicated iOS/mobile compatibility pass as a separate roadmap phase, covering responsive layouts, touch interactions, navigation, typography, safe areas and functional lesson/checkpoint flows. Do not treat the current audit as that pass.
+- Keep the Global Study Room UI audit deferred until the topic sequence is complete, unless the user explicitly changes the order.
+
+
+## 2026-12-05 — Congenital Melanocytic Nevi read-only audit started
+
+- Began a source-based, read-only audit of the existing Congenital Melanocytic Nevi Study Room lesson.
+- Preserved all learner-facing content and structure: no lesson text, question, answer, route, topic key, section or interaction was changed.
+- Structural inventory: 12 teaching sections; 20 unique final Knowledge Check IDs; five options per final MCQ. No independent section-level Knowledge Check data is currently present in the inspected section objects; recorded as a finding only, not changed.
+- Identified classification, melanoma-risk and neurocutaneous melanosis pathways for direct source verification. The underlying five Markdown books have not yet been independently cross-checked in this pass; source verification remains open.
+- Added `docs/content-reviews/CONGENITAL_MELANOCYTIC_NEVI_REVIEW.md` as an audit record.
+- **Audit mode reaffirmed:** no learner-facing content changes without explicit user approval. The Study Room is not to be rebuilt.
+- Future separate phases: full-site Turkish localization and iOS compatibility audit. Neither is part of this current content audit.
+- Global Study Room UI audit remains deferred until the topic sequence is complete.

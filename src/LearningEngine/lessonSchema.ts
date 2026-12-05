@@ -2560,7 +2560,9 @@ export const headAndNeckEmbryologyLessonScaffold: PlasticSurgeryLesson = {
       id: 'germ-layers', title: 'Germ layers and neural crest', kind: 'anatomy', estimatedMinutes: 4,
       content: 'The three germ layers provide a practical map for understanding head and neck development. Ectoderm forms the epidermis and its appendages, the nervous system, and neural crest cells. Mesoderm contributes to muscle, connective tissue, vessels, blood, and much of the skeletal framework. Endoderm forms the epithelial lining of the respiratory and gastrointestinal tracts and the parenchyma of associated digestive organs. Neural crest cells are ectoderm-derived, migrate into the developing face and pharyngeal arches, and contribute extensively to craniofacial connective and skeletal tissues.',
       bullets: ['Ectoderm: epidermis, appendages, nervous system and neural crest.', 'Mesoderm: muscle, connective tissue, vessels and blood.', 'Endoderm: respiratory and gastrointestinal epithelial linings.', 'Neural crest migration and interaction with surrounding tissues are central to craniofacial patterning.']
-    },
+   ,
+      checkpoint: { question: "Which germ layer forms the epithelial lining of the respiratory tract?", expectedAnswer: "Endoderm.", explanation: "Endoderm forms the epithelial lining of the respiratory and gastrointestinal tracts." }
+     },
     {
       id: 'pharyngeal-arches', title: 'Pharyngeal arches: the four-part rule', kind: 'comparison', estimatedMinutes: 7,
       content: 'Each pharyngeal arch has a characteristic nerve, arterial component, skeletal element and muscular component. The original nerve supply is retained as muscles migrate. Six arches are conventionally described, but the first four are the most prominent in clinical teaching; the fifth is rudimentary or absent.',
@@ -2571,7 +2573,9 @@ export const headAndNeckEmbryologyLessonScaffold: PlasticSurgeryLesson = {
         ['IV and VI', 'CN X (superior/recurrent laryngeal branches)', 'Laryngeal cartilages', 'Pharyngeal constrictors and laryngeal muscles; palatoglossus']
       ]},
       bullets: ['Arch I is associated with mastication and trigeminal innervation.', 'Arch II is associated with facial expression and facial nerve innervation.', 'Arch III forms stylopharyngeus, supplied by CN IX.', 'Arches IV and VI contribute to pharyngeal and laryngeal musculature, supplied by CN X.']
-    },
+   ,
+      checkpoint: { question: "Which arch gives rise to the anterior belly of the digastric muscle?", expectedAnswer: "The first pharyngeal arch.", explanation: "The anterior belly develops from the first arch; the posterior belly develops from the second arch." }
+     },
     {
       id: 'grooves-pouches', title: 'Pharyngeal grooves and pouches', kind: 'comparison', estimatedMinutes: 5,
       content: 'Grooves are external ectodermal invaginations; pouches are internal endodermal outpouchings. Groove I forms the external auditory canal. The second arch overgrows grooves II–IV, creating a temporary cervical sinus that normally obliterates. Failure of obliteration can leave a cyst, sinus or fistula, most commonly related to the second groove. Pouch derivatives are clinically tested because they explain tonsillar, thymic and parathyroid development.',
@@ -2584,42 +2588,58 @@ export const headAndNeckEmbryologyLessonScaffold: PlasticSurgeryLesson = {
         ['Pouch IV', 'Superior parathyroid glands'],
         ['Pouch V / ultimobranchial body', 'Thyroid parafollicular C cells']
       ]}
-    },
+   ,
+      checkpoint: { question: "What is the embryological difference between a pharyngeal groove and a pharyngeal pouch?", expectedAnswer: "A groove is an external ectodermal invagination. A pouch is an internal endodermal outpouching.", explanation: "Their different germ-layer origins and positions explain why they form different adult structures." }
+     },
     {
       id: 'branchial-anomalies', title: 'Branchial cleft anomalies', kind: 'clinical-application', estimatedMinutes: 4,
       content: 'A branchial cleft anomaly may present as a cyst, sinus or fistula, often near the anterior border of the sternocleidomastoid. Second-groove anomalies are the most common. Their tract may pass between the internal and external carotid arteries toward the tonsillar fossa. Third-groove anomalies have a different relationship to the carotid vessels. Clinical assessment and operative planning require careful definition of the tract and its relationship to neurovascular structures; do not assume every lateral neck mass is congenital.',
       bullets: ['Cyst: a closed epithelial-lined cavity.', 'Sinus: an epithelial tract with one opening.', 'Fistula: a tract connecting two epithelial surfaces.', 'Exclude other causes of a lateral neck mass before planning excision.']
-    },
+   ,
+      checkpoint: { question: "What is the difference between a branchial cyst, sinus and fistula?", expectedAnswer: "A cyst is a closed epithelial-lined cavity; a sinus has one opening; a fistula connects two epithelial surfaces.", explanation: "The terms describe the shape and number of openings of the congenital tract." }
+     },
     {
       id: 'facial-prominences', title: 'Development of the face', kind: 'anatomy', estimatedMinutes: 5,
       content: 'The face develops around the primitive mouth from five prominences: one frontonasal prominence and paired maxillary and mandibular prominences. The frontonasal prominence forms medial and lateral nasal prominences. The medial nasal prominences contribute to the philtrum, central upper lip, premaxillary region, primary palate, central nose and nasal septum. Lateral nasal prominences form the nasal alae. Maxillary prominences form the lateral upper lip, lateral maxilla and secondary palate. Mandibular prominences form the lower lip, mandible and lower face.',
       bullets: ['Medial nasal + maxillary prominence fusion forms the upper lip.', 'Lateral nasal + maxillary prominence junction forms the nasolacrimal groove.', 'Mandibular prominences merge in the midline to form the lower face.']
-    },
+   ,
+      checkpoint: { question: "Which facial prominence forms the mandible and lower lip?", expectedAnswer: "The paired mandibular prominences.", explanation: "The mandibular prominences merge in the midline and form the mandible, lower lip and lower face." }
+     },
     {
       id: 'cleft-embryology', title: 'Clefts and failed fusion', kind: 'clinical-application', estimatedMinutes: 5,
       content: 'A unilateral cleft lip results from failure of fusion between the medial nasal prominence and the maxillary prominence. A rare median cleft of the upper lip reflects failure of the medial nasal prominences to merge. A lateral facial cleft at the oral commissure (Tessier 7) reflects failure of maxillary and mandibular prominence fusion. An oblique facial cleft (Tessier 3) follows abnormal fusion at the junction of the maxillary and lateral nasal prominences. These developmental relationships help explain the direction and associated anatomy of craniofacial clefts.',
       bullets: ['Unilateral cleft lip: medial nasal–maxillary fusion failure.', 'Median cleft lip: failure of medial nasal prominences to merge.', 'Tessier 7: maxillary–mandibular fusion failure at the commissure.', 'Tessier 3: abnormal fusion at maxillary–lateral nasal junction.']
-    },
+   ,
+      checkpoint: { question: "Which fusion failure is associated with an oblique facial cleft (Tessier 3)?", expectedAnswer: "Abnormal fusion at the junction of the maxillary and lateral nasal prominences.", explanation: "This junction forms the nasolacrimal groove; failure of fusion can produce an oblique facial cleft." }
+     },
     {
       id: 'palate', title: 'Primary and secondary palate', kind: 'comparison', estimatedMinutes: 4,
       content: 'The primary palate develops from the intermaxillary segment formed by the paired medial nasal prominences and lies anterior to the incisive foramen. The secondary palate develops from the lateral palatal shelves of the maxillary prominences. The shelves initially grow vertically beside the tongue, then elevate to a horizontal position and fuse with each other, the primary palate and the nasal septum. The incisive foramen marks the junction between primary and secondary palate.',
       bullets: ['Primary palate: anterior segment, derived from medial nasal prominences.', 'Secondary palate: palatal shelves derived from maxillary prominences.', 'The incisive foramen is the key anatomical boundary.', 'Abnormal shelf elevation, contact or fusion can result in cleft palate.']
-    },
+   ,
+      checkpoint: { question: "How do the secondary palatal shelves change position during normal development?", expectedAnswer: "They first grow vertically beside the tongue, then elevate to a horizontal position and fuse.", explanation: "Shelf elevation and fusion with each other, the primary palate and the nasal septum are essential steps in secondary palate formation." }
+     },
     {
       id: 'tongue', title: 'Tongue development and innervation', kind: 'comparison', estimatedMinutes: 4,
       content: 'The anterior two-thirds of the tongue develops mainly from the first pharyngeal arch. General sensation is carried by the lingual nerve (V3), while taste is carried by the chorda tympani (CN VII). The posterior third develops mainly from the third arch, with a contribution from the fourth near the epiglottis; general sensation and taste are supplied predominantly by CN IX, with CN X supplying the most posterior region. Most tongue muscles arise from occipital myotomes and are supplied by CN XII, except palatoglossus, supplied by CN X.',
       bullets: ['Anterior 2/3: general sensation V3; taste VII.', 'Posterior 1/3: mainly IX; most posterior/epiglottic region X.', 'Motor: XII for most muscles; palatoglossus is X.']
-    },
+   ,
+      checkpoint: { question: "Which cranial nerve carries taste from the posterior one-third of the tongue?", expectedAnswer: "The glossopharyngeal nerve (CN IX).", explanation: "CN IX carries both general sensation and taste from most of the posterior third; CN X supplies the most posterior region near the epiglottis." }
+     },
     {
       id: 'thyroid-ear', title: 'Thyroid and external ear development', kind: 'clinical-application', estimatedMinutes: 4,
       content: 'The thyroid begins near the foramen caecum at the tongue base and descends in the midline to its final neck position. A persistent thyroglossal duct can produce a midline cyst along this path; it classically moves with swallowing and tongue protrusion. The external ear develops from six hillocks at the first and second arch junction. The first arch contributes the tragus and anterior helix region; the second contributes the antihelix, antitragus and lobule. Because the auricle develops initially in a low position and migrates cranially, microtia may be associated with an inferiorly positioned remnant.',
       bullets: ['Thyroglossal duct cyst: midline; classically elevates with tongue protrusion.', 'External ear: six hillocks from arches I and II.', 'First arch: anterior hillocks; second arch: posterior hillocks.']
-    },
+   ,
+      checkpoint: { question: "The external ear develops from six hillocks at the junction of which pharyngeal arches?", expectedAnswer: "The first and second pharyngeal arches.", explanation: "The first arch forms three anterior hillocks and the second arch forms three posterior hillocks." }
+     },
     {
       id: 'clinical-integration', title: 'Clinical integration and examination approach', kind: 'key-points', estimatedMinutes: 4,
       content: 'Use embryology to explain the anatomy rather than memorising isolated lists. For a congenital neck mass, define whether it is midline or lateral, assess movement with swallowing and tongue protrusion, and consider the thyroid and branchial apparatus. For clefting, identify the anatomical site and relate it to the failed fusion plane. For ear anomalies, connect the visible deformity to the first and second arch hillocks. These principles support assessment and multidisciplinary planning; they do not replace patient-specific examination or imaging.',
       bullets: ['Describe the structure and its embryological origin.', 'Name the failed fusion, migration or obliteration process.', 'Predict the associated anatomical structures and nerve supply.', 'Use imaging and specialist assessment when clinically indicated.']
-    }
+   ,
+      checkpoint: { question: "Before planning excision of a lateral neck mass, what key diagnostic principle should guide the assessment?", expectedAnswer: "Do not assume that the mass is congenital; assess and exclude other possible causes first.", explanation: "A lateral neck mass has a differential diagnosis. The history, examination and appropriate investigations must guide the diagnosis before surgery." }
+     }
   ],
   knowledgeCheck: [
     { id:'hne-q1', type:'single-best-answer', sourceId:'essentials-2022-ch24', sourceTopic:'germ-layers', weakPointTags:['germ-layers'], difficulty:'foundational', reviewStatus:'content-inspected', prompt:'Which embryological population is ectoderm-derived and contributes extensively to craniofacial connective and skeletal tissues?', options:['Paraxial mesoderm only','Neural crest cells','Endodermal foregut cells','Intermediate mesoderm','Lateral plate mesoderm only'], correctIndex:1, answer:'Neural crest cells.', explanation:'Neural crest cells arise from ectoderm, migrate into the developing craniofacial region and contribute to many connective and skeletal structures.' },

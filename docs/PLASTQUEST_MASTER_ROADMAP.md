@@ -4440,3 +4440,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Independent specialist clinical validation and final visual UI inspection remain pending.
 - Latest lesson/report/roadmap edits require fresh GitHub Actions verification.
 - **Next Study Room topic in App order:** Compartment Syndrome. Inspect existing lesson/source mapping before editing or creating anything.
+
+
+## 2026-12-05 — Compartment Syndrome retrospective audit
+
+- Re-inspected Janis Chapter 91 (pp. 1260–1271), Q&A Companion Chapter 91 (pp. 796–802), and UEMS 2024 Lower Limb — Compartment Syndrome (pp. 110–112), with Hand Surgery/Microsurgery supporting context.
+- Confirmed the existing 20-section Trauma & Emergency lesson and route; no duplicate lesson created.
+- Found 0 independent Reveal Answer checkpoints. Added 20; all 20/20 teaching sections now have their own checkpoint.
+- Rebalanced 20 final SBA answer positions to A–E four each; removed the exact checkpoint–SBA overlap.
+- Reconfirmed delta pressure, absolute pressure, serial examination, normal pulse limitation, upper/lower-limb compartment anatomy, complete fasciotomy, delayed presentation, rhabdomyolysis, wound closure and Volkmann contracture.
+- Structural checks: zero missing checkpoints, invalid answer keys, duplicate checkpoint prompts, duplicate SBA prompts or exact checkpoint–SBA prompt overlaps.
+- Lesson v1.0.1; report: `docs/content-reviews/COMPARTMENT_SYNDROME_REVIEW.md`.
+- Independent specialist clinical validation and final visual UI inspection remain pending.
+- Latest lesson/report/roadmap edits require fresh GitHub Actions verification.
+- App sequence after Compartment Syndrome returns to Initial Assessment and Resuscitation and the Trauma & Emergency topics. These have already been audited in the completed Trauma & Emergency pass. **Next step: Global Study Room Coverage Audit**, reconciling every Study Room topic, lesson route, section checkpoint, final Knowledge Check, source crosswalk, Medical Search registration and current-HEAD CI status.

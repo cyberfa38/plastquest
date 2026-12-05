@@ -2743,15 +2743,15 @@ if (perinealNode) {
     'Understand perineal boundaries, urogenital and anal triangles and reconstructive challenges',
     'Plan debridement, infection control, radiation-aware reconstruction and pelvic dead-space obliteration',
     'Select VRAM, gracilis, ALT, Singapore/pudendal thigh and posterior thigh flaps according to defect',
-    'Apply the Cordeiro classification to partial and circumferential vaginal defects',
+    'Apply the Cordeiro vaginal-defect classification and reconstructive algorithm (Singapore/perforator flap for type IA, rectus for IB/IIA, bilateral gracilis or rectus for IIB)',
     'Plan scrotal, vulvar, vaginal and penile reconstruction with functional goals',
     'Understand donor-site morbidity, stoma planning and the role of free tissue transfer',
     'Recognise UEMS basic, intermediate and advanced perineal reconstruction competencies',
   ];
   perinealNode.prerequisites = ['Flap anatomy', 'Muscle flaps', 'Wound management', 'Abdominal wall reconstruction', 'Posterior trunk reconstruction'];
   perinealNode.sources = [
-    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 64: Perineal Reconstruction', pages: 'pp. 872–879', verified: true, note: 'Directly inspected for anatomy, causes, wound challenges, VRAM, gracilis, ALT, Singapore/pudendal thigh, posterior thigh, vaginal, penile, scrotal and vulvar reconstruction.' },
-    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 64: Perineal Reconstruction', pages: 'pp. 572–577', verified: true, note: 'Directly inspected for perineal anatomy, skin graft limitations, flap selection and vascular supply, Cordeiro vaginal defect classification, vaginal and penile reconstruction.' },
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 64: Perineal Reconstruction', pages: 'pp. 872–879', verified: true, note: 'Directly inspected for anatomy, causes, wound challenges, VRAM, gracilis, ALT, Singapore/pudendal thigh, posterior thigh, the Cordeiro vaginal reconstruction algorithm, penile, scrotal and vulvar reconstruction.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 64: Perineal Reconstruction', pages: 'pp. 572–577', verified: true, note: 'Directly inspected for perineal anatomy, skin graft limitations, flap selection and vascular supply, Cordeiro vaginal defect classification and algorithm, vaginal and penile reconstruction.' },
     { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Perineal Defects and Genital Reconstruction', pages: 'pp. 81–82', verified: true, note: 'Mapped basic perineal assessment and wound management, intermediate lotus/gracilis/VRAM and vaginal/labial flap planning, and advanced external pudendal, posterior thigh, VRAM and free flap reconstruction.' },
   ];
   perinealNode.uemsCompetencies = [

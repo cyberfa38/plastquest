@@ -3878,3 +3878,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review record: `docs/content-reviews/BREAST_AUGMENTATION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation pending.
 - GitHub Actions Build check #2438 triggered by audit-record commit; status pending.
 - **Next Breast topic in visible App order: Mastopexy.**
+
+
+## 2026-12-05 — Mastopexy audit
+
+- Audited the existing 17-section Mastopexy lesson against Janis Essentials Chapter 52 (pp. 710–727), Q&A Companion Chapter 52 (pp. 476–485), Pearls of Wisdom Chapter 28: Breast Reduction and Mastopexy (pp. 239–245), 2014 Case Review Chapter 28: Mastopexy/Augmentation (pp. 119–122), and UEMS 2024 Breast Surgery (pp. 30–31, 36–37).
+- Confirmed 17 independent section-level Knowledge Check checkpoints and 20 final MCQs, each with five options and a valid answer index. No duplicate checkpoint prompts or final question IDs.
+- Confirmed App rendering/import, lessonSearchIndex registration and visible Breast curriculum order.
+- Completed missing source metadata for Pearls and 2014 Case Review, corrected Q&A page range, expanded UEMS mapping to include technical skills pages 36–37, and updated the Mastopexy source mapping in sourceCrosswalk.
+- Preserved all teaching prose, section checkpoints, final MCQs, options, answer keys and explanations.
+- Logged recommendations without changing teaching content: clarify the Regnault pseudoptosis/grade-I boundary; strengthen explicit NAC pedicle/perfusion planning and sensory/lactational counselling; avoid universalising older screening rules or any single technique/pedicle.
+- Review record: `docs/content-reviews/MASTOPEXY_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- GitHub Actions build verification pending.
+- **Next Breast topic in visible App order: Augmentation-mastopexy.**

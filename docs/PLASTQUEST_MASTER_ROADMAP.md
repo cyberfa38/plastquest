@@ -4560,4 +4560,10 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] The audit validated both object-based and helper-based lesson structures, checked checkpoint question/expected-answer/explanation completeness where applicable, checked duplicate prompts and validated helper-question option counts and answer indices.
 - [x] GitHub Actions #2681 reported: `files:115`, `lessonsWithSections:115`, `sections:2048`, `checkpoints:2048`, `finalQuestions:2104`, `helperSections:411`, `helperQuestions:390`; the structural validator passed.
 - [x] #2681 then failed at TypeScript compilation because the 13 newly added Facial Fractures checkpoint explanations had a separator formatting error. Corrected in commit `f73190a673b2721c51f3a1f425ce8de54c2d4564`.
-- [ ] Verify GitHub Actions #2683 after the Facial Fractures syntax correction; build, TypeScript, Vite and Worker checks must all pass before closing this audit stage.
+- [x] GitHub Actions #2683 passed after the Facial Fractures syntax correction: build, TypeScript, Vite and Worker checks all succeeded. The 115-file structural checkpoint audit is closed.
+
+
+## 2026-12-05 — Next quality gate after structural coverage
+- [ ] Review learner-facing checkpoint and final Knowledge Check wording for meta-questions that ask what a curriculum, source or module “explicitly includes” instead of testing clinical decisions.
+- [ ] Review clinical correctness and answer explanations against the mapped Essentials/UEMS sources; structural completeness is not equivalent to clinical approval.
+- [ ] Prioritise high-risk topics (trauma, breast, microsurgery, oncological reconstruction and congenital surgery), preserving existing lesson structure and separate Reveal Answer/final Knowledge Check interactions.

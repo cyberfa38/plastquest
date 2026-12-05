@@ -93,7 +93,7 @@ export default function Flashcards({ progress, onReview }: Props) {
         <div className="flashcard-kicker">{revealed ? 'ANSWER' : 'QUESTION'} · CARD {index + 1}</div>
         <h2>{revealed ? card.answer : card.question}</h2>
         {revealed && card.explanation && <div className="flashcard-explanation"><b>Why it matters</b><p>{card.explanation}</p></div>}
-        {card.sourceTitle && <div className="flashcard-source">Source: {card.sourceTitle} · Ch. {card.sourceChapter} · p. {card.sourcePages} · {card.sourceEdition}</div>}
+        {card.sourceTitle && <div className="flashcard-source">Source: {card.sourceTitle} · Ch. {card.sourceChapter} · p. {card.sourcePages} · {card.sourceEdition} · {card.sourceReviewStatus === 'clinically-validated' ? 'Clinical review complete' : 'Clinical validation pending'}</div>}
         {!revealed
           ? <button className="flash-reveal" onClick={() => setRevealed(true)}>Reveal answer</button>
           : <div className="flash-rating-label">How well did you remember?</div>}
@@ -124,7 +124,7 @@ export default function Flashcards({ progress, onReview }: Props) {
     <section className="curriculum-intro">
       <div className="eyebrow"><Layers size={14}/> ACTIVE RECALL ENGINE</div>
       <h1>Flashcards</h1>
-      <p>Short, high-yield recall sessions built from curated Pearls of Wisdom facts and clinically reviewed sources.</p>
+      <p>Short, high-yield recall sessions built from curated Pearls of Wisdom facts. Each card shows its source and clinical review status.</p>
     </section>
     <section className="flash-stats">
       <div><b>{stats.due}</b><small>Due today</small></div>
@@ -147,7 +147,7 @@ export default function Flashcards({ progress, onReview }: Props) {
         <div className="flash-search"><Search size={15}/><input value={search} onChange={event => setSearch(event.target.value)} placeholder="Find a topic…"/></div>
         <select value={activeWorld || 'All'} onChange={event => setActiveWorld(event.target.value === 'All' ? null : event.target.value)}><option value="All">All worlds</option>{decks.map(deck => <option key={deck.world} value={deck.world}>{deck.world}</option>)}</select>
       </div>
-      {visibleDecks.length === 0 ? <div className="exam-empty">No reviewed flashcards match this search yet.</div> : visibleDecks.map(deck => <section className="flash-world" key={deck.world}>
+      {visibleDecks.length === 0 ? <div className="exam-empty">No Pearls flashcards match this search yet.</div> : visibleDecks.map(deck => <section className="flash-world" key={deck.world}>
         <header><b>{deck.world}</b><small>{deck.topics.reduce((sum, topic) => sum + topic.cards.length, 0)} cards</small></header>
         <div className="flash-topic-list">{deck.topics.map(topic => {
           const due = topic.cards.filter(card => progress[card.id] && Date.parse(progress[card.id].dueAt) <= Date.now()).length;

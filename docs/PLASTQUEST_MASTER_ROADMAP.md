@@ -3676,3 +3676,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review record: `docs/content-reviews/LIP_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions Build check **#2351** completed successfully after the source-metadata update.
 - **Next not-yet-audited eligible Head & Neck topic in visible App order: Facial reanimation.** Facial trauma, Nasal reconstruction, Eyelid reconstruction, Ear reconstruction, Lip reconstruction, Mandibular reconstruction and Pharyngeal/Oesophageal reconstruction have already been audited; Facial fractures and Mandibular fractures remain excluded under the existing scope decision.
+
+
+## 2026-12-05 — Facial Reanimation source audit
+
+- Audited the existing lesson against Janis Essentials Chapter 47 (pp. 633–654), Q&A Companion Chapter 47 (pp. 428–438), Pearls of Wisdom Chapters 53 (pp. 517–526) and 95 (pp. 899–901), Case Review 2014 Chapter 20 (pp. 85–90), and UEMS 2024 Facial Reanimation/Microsurgery competencies (printed pp. 108–109, 121–124).
+- Preserved all 16 teaching sections, 16 existing checkpoints, 20 final MCQs, IDs, answer keys, topic key, route and clinical teaching prose.
+- Added Pearls Chapters 53/95, Case Review Chapter 20 and UEMS Microsurgery pp. 121–124 to internal source metadata.
+- Confirmed direct App.tsx rendering through LessonRenderer, lessonSearchIndex entry and sourceCrosswalk topic entry.
+- Logged source nuances: motor-endplate viability range (Case Review 12–24 months versus lesson's broad three-year guide), ENoG/EMG timing, Tinel monitoring of cross-face graft growth, sural graft reversal, synkinesis surgery and advanced gracilis inset details.
+- Logged 12 section-checkpoint/final-MCQ overlap pairs. No existing checkpoint or MCQ was edited.
+- Review record: `docs/content-reviews/FACIAL_REANIMATION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- GitHub Actions Build check triggered by source metadata update; final status to be appended after completion.
+- **Next existing Head & Neck topic in visible App order: Nasal trauma.**

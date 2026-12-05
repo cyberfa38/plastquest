@@ -4573,3 +4573,10 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Replaced the Hand Infections final question that asked what knowledge was “explicitly included” in the UEMS module. It now tests recognition of `Eikenella corrodens` in a clinical clenched-fist human-bite scenario, with five answer options and a clinical explanation.
 - [x] Added a CI wording guard against curriculum/source-meta questions (for example, asking what a source or curriculum explicitly includes) in section checkpoints and final Knowledge Checks.
 - [ ] Review any further wording issues surfaced by the new CI guard; then continue the clinical quality review of question stems, answer keys and explanations.
+
+
+## 2026-12-05 — Learner-facing question quality, second pass
+- [x] The new CI wording guard found 10 additional curriculum-meta questions/checkpoints across abdominal wall reconstruction, brachial plexus, breast cancer, chest wall reconstruction, DSD/genitourinary reconstruction, gynecomastia, hand rehabilitation, hand soft-tissue coverage, nerve transfers and oncoplastic breast surgery.
+- [x] Rewrote all 10 as clinical scenario or decision questions while preserving their mapped learning objectives, answer keys and source references.
+- [x] Together with the Hand Infections correction, **11 curriculum-meta prompts** have been replaced with clinical assessment questions.
+- [ ] Verify the latest GitHub Actions run for these question rewrites and the anti-meta wording guard.

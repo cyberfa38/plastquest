@@ -4201,3 +4201,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Independent specialist clinical validation and final visual UI inspection remain pending.
 - Latest lesson/report/roadmap edits require fresh GitHub Actions verification.
 - **Next Study Room topic:** Carpal Bone Fractures (Janis Chapter 73). Inspect existing interactive pilot and source mapping before editing or creating anything.
+
+
+## 2026-12-05 — Carpal Bone Fractures retrospective audit
+
+- Re-inspected Janis Chapter 73 (pp. 1014–1024), Q&A Companion Chapter 73 (pp. 651–655), and UEMS 2024 Hand Surgery — Fractures and Joint Injuries including Wrist Instability (pp. 86–87).
+- Confirmed the existing dedicated Study Room lesson and route; no duplicate lesson created.
+- Confirmed 20 teaching sections, 20 independent Reveal Answer checkpoints and 20 original final SBA questions.
+- Balanced SBA answer positions to A–E four each, preserving keyed correct answers; aligned answer wording and removed exact checkpoint–SBA overlap.
+- Reconfirmed scaphoid five-view imaging distinctions, occult-fracture pathway, MRI/CT/bone-scan roles, proximal-pole vascular risk, nonunion/DISI/SNAC, triquetral fracture pattern, hook-of-hamate neurovascular/tendon risks and trapezoid rarity.
+- Structural checks: zero invalid answer keys, duplicate checkpoint prompts, duplicate SBA prompts or exact checkpoint–SBA prompt overlaps.
+- Lesson v1.0.2; report: `docs/content-reviews/CARPAL_BONE_FRACTURES_REVIEW.md`.
+- Independent specialist clinical validation and final visual UI inspection remain pending.
+- Latest lesson/report/roadmap edits require fresh GitHub Actions verification.
+- **Next Study Room topic:** Carpal Instability and Dislocations (Janis Chapter 74). Inspect existing lesson/source mapping before editing or creating anything.

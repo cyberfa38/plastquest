@@ -30,7 +30,9 @@ export const augmentationMastopexyLesson: PlasticSurgeryLesson = {
   sources: [
     { sourceId: 'essentials-2022-ch53', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 53: Augmentation-Mastopexy', pageRange: 'pp. 728–734', mappingVerified: true, contentInspected: true },
     { sourceId: 'essentials-qa-2023-ch53', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 53: Augmentation-Mastopexy', pageRange: 'pp. 487–492', mappingVerified: true, contentInspected: true },
-    { sourceId: 'uems-2024-breast-surgery', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Breast Surgery — Basic Sciences and Breast Assessment; Surgery of the Breast', pageRange: 'pp. 30–31', mappingVerified: true, contentInspected: true },
+    { sourceId: 'pearls-2016-ch18', title: 'Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom (2016)', chapter: 'Chapter 18: Breast Augmentation', pageRange: 'pp. 143–150', mappingVerified: true, contentInspected: true },
+    { sourceId: 'case-review-2014-ch28', title: 'Plastic Surgery Case Review: Oral Board Study Guide (2014)', chapter: 'Chapter 28: Mastopexy/Augmentation', pageRange: 'pp. 119–122', mappingVerified: true, contentInspected: true },
+    { sourceId: 'uems-2024-breast-surgery', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Breast Surgery — Basic Sciences and Breast Assessment; Technical Skills and Procedures', pageRange: 'pp. 30–31, 36–37', mappingVerified: true, contentInspected: true },
  ],
  sections: [
  {
@@ -147,5 +149,5 @@ export const augmentationMastopexyLesson: PlasticSurgeryLesson = {
     { id: 'am-q20', type: 'single-best-answer', sourceId: 'essentials-qa-2023-ch53', sourceTopic: 'staged-reassessment', weakPointTags: ['staging'], difficulty: 'board', reviewStatus: 'content-inspected', prompt: 'After mastopexy-first staging, the patient is satisfied with the new breast shape and no longer wants additional volume. What is the appropriate next step?', options: ['Proceed with the implant regardless', 'Reassess goals and do not perform an unnecessary second-stage augmentation', 'Increase implant size to prevent recurrence', 'Perform a free nipple graft', 'Schedule revision automatically'], correctIndex: 1, answer: 'Reassess goals and do not perform an unnecessary second-stage augmentation.', explanation: 'The staged plan allows the need for further volume to be reassessed after the first-stage result.' },
  ],
  version: '1.0.0',
- lastReviewed: '2026-12-03',
+ lastReviewed: '2026-12-05',
 };

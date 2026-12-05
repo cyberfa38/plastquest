@@ -5038,3 +5038,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Internal audit: `docs/content-reviews/PEARLS_CHAPTER_19_REVIEW.md`.
 - Chapter 18 CI runs 47575130946, 47575167423, 47575173390 and 47575177830 all completed successfully.
 - **Next source chapter: Chapter 20 — Breast Cancer (printed p. 157 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 20: Breast Cancer
+- Inspected Pearls of Wisdom, 3rd ed., Chapter 20, printed pp. 157–174. Cross-checked the existing Breast Cancer lesson against Janis Essentials Chapter 56 (pp. 763–776), Q&A Companion Chapter 56 (pp. 508–516), and UEMS ETR PRAS 2024 Breast Cancer competencies (pp. 31–34). The dedicated prior lesson and oncoplastic reviews were also checked.
+- Added 16 original `pearls:ch20:` cards mapped to existing Breast Cancer lesson sections. No duplicate Study Room lesson, route, section or Knowledge Check was created.
+- Updated older Pearls screening/risk guidance rather than repeating 2014–2015 thresholds as current. Included risk-model selection, high-risk MRI as an adjunct, BI-RADS management, mammographic microcalcifications, phyllodes tumour, LCIS, DCIS axillary staging, DCIS radiotherapy, selective MRI, Paget disease, inflammatory breast cancer, male breast cancer, Stewart–Treves syndrome and oncofertility.
+- Current safeguards: classic LCIS is not an automatic bilateral mastectomy indication; phyllodes tumour's old fixed 1-cm margin was not presented as universal; DCIS radiotherapy is framed around local recurrence reduction; inflammatory breast cancer is described with MDT-led multimodality treatment without copying an absolute older reconstruction prohibition.
+- ASCO 2025 axillary guidance and ACS screening recommendations were used to avoid obsolete blanket statements and outdated screening schedules.
+- Existing 18 teaching sections, their Reveal Answer checkpoints and the separate 20-item final MCQ bank were preserved. No lesson edits were required.
+- Internal card audit: `docs/content-reviews/PEARLS_CHAPTER_20_REVIEW.md`.
+- Chapter 19 CI runs 47576406762, 47576425072 and 47576432548 all completed successfully.
+- **Next source chapter: Chapter 21 — Skin-Sparing Mastectomy (printed p. 175 onward).**

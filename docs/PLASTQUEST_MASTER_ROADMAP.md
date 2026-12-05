@@ -1,6 +1,6 @@
 # PLASTQUEST Master Product Roadmap
 **Status:** Living roadmap — authoritative continuation point  
-**Last updated:** 2026-12-05 — Pearls Chapter 9 added; Chapter 10 next  
+**Last updated:** 2026-12-05 — Pearls Chapter 10 added; Chapter 11 next  
 **North star:** Become the most useful plastic surgery learning platform across the learner journey—from first exposure to plastic surgery through residency, fellowship, specialist practice, and board preparation.
 
 > PLASTQUEST is a knowledge and clinical-reasoning platform first, an exam simulator second, and a game that makes consistent learning rewarding throughout.
@@ -4755,5 +4755,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Explanations focus on treatment selection, depth control, wound biology, pigmentary risk, systemic toxicity and laser safety rather than restating answers.
 - All 29 cards are marked `source-extracted`; this is not a claim of current clinical validation. Existing card IDs and review history were not changed.
 - Total Pearls flashcard IDs: 305; uniqueness check passed.
-- **Next source chapter: Chapter 10 — Chemical Peels (printed p. 77).**
-- GitHub Actions verification for the Chapter 9 card commit is pending.
+- Chapter 9 card commit verification was completed successfully in Build check #2809.
+
+
+## 2026-12-05 — Pearls Chapter 10: Chemical Peels
+
+- Added 24 original Chapter 10 cards, mapped to the verified existing Study Room lesson ID `chemical-peels` (the dedicated lesson already exists; no new lesson ID was invented).
+- Coverage: Baker and Hetter phenol–croton oil principles, croton oil as the active depth determinant, Jessner/TCA sequencing, frosting endpoints, TCA tissue buffering, phenol systemic safety and disposition, pigmentary sequelae, retinoid mechanisms and preconditioning, photoaged histology, melasma pattern and peel complications.
+- Avoided duplicating Chapter 9's general peel-depth, Fitzpatrick, tyrosinase and phenol-cardiotoxicity cards. Did not encode historical Baker formula quantities, fixed peel concentrations, rigid treatment intervals or outdated race-based rules as current prescriptions.
+- The source contains an internal inconsistency in its TCA-versus-phenol pigment-risk statements; no flashcard was built from that contradictory comparison.
+- Explanations link each fact to penetration, endpoint recognition, wound healing, pigmentary consequences or systemic safety. All 24 cards remain `source-extracted`, not clinically validated.
+- Total Pearls flashcard IDs: 329; uniqueness check passed; existing IDs and review history preserved.
+- **Next source chapter: Chapter 11 — Alloplastic Augmentation of the Facial Skeleton (printed p. 85).**
+- GitHub Actions verification for the Chapter 10 card commit is pending.

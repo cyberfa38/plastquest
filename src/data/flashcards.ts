@@ -1,4 +1,4 @@
-import { flashcardLessonCatalog } from './lessonSearchIndex';
+import { pearlsFlashcards } from './pearlsFlashcards';
 
 export type FlashcardRating = 'again' | 'hard' | 'good' | 'easy';
 export type FlashcardProgress = {
@@ -22,25 +22,14 @@ export type Flashcard = {
   explanation: string;
   tags: string[];
   sourceReviewStatus: string;
+  sourceTitle?: string;
+  sourceChapter?: number;
+  sourcePages?: string;
+  sourceEdition?: string;
 };
 
-export const flashcards: Flashcard[] = flashcardLessonCatalog
-  .filter(lesson => lesson.sourceReviewStatus === 'reviewed' || lesson.sourceReviewStatus === 'approved')
-  .flatMap(lesson => lesson.sections
-    .filter(section => !!section.checkpoint?.question?.trim() && !!section.checkpoint?.expectedAnswer?.trim())
-    .map(section => ({
-      id: lesson.id + '::' + section.id,
-      lessonId: lesson.id,
-      topic: lesson.topic,
-      world: lesson.world,
-      sectionId: section.id,
-      sectionTitle: section.title,
-      question: section.checkpoint!.question.trim(),
-      answer: section.checkpoint!.expectedAnswer.trim(),
-      explanation: (section.checkpoint!.explanation || '').trim(),
-      tags: lesson.tags || [],
-      sourceReviewStatus: lesson.sourceReviewStatus,
-    })));
+// Curated cards only. Study Room checkpoints are deliberately not auto-converted.
+export const flashcards: Flashcard[] = pearlsFlashcards;
 
 export function scheduleFlashcardReview(
   previous: FlashcardProgress | undefined,

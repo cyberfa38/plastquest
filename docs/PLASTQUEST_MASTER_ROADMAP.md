@@ -4965,5 +4965,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Chapter 12 now contains 29 cards (24 reviewed + 5 added). Total Pearls flashcard IDs: 495; duplicate IDs: none. Existing IDs and review history preserved.
 - Internal review record: docs/content-reviews/PEARLS_CHAPTER_12_REVIEW.md.
 - Clinical safeguards: no device-specific treatment settings or universal antiviral dose added; outdated blanket isotretinoin restriction was documented as historical rather than made a new universal rule.
-- Chapter 11 CI status at handoff: flashcard run 47573115955 succeeded; review run 47573139527 and roadmap run 47573145849 were still in progress at last check and must be rechecked before being marked successful.
-- **Next audit target: Chapter 13 — Pain Management in Plastic Surgery.** Continue sequentially through Chapter 14 before returning to the forward production queue at Chapter 15 — Body Contouring.
+- Chapter 11 CI verified after completion: flashcard run 47573115955, review run 47573139527, and roadmap run 47573145849 all completed successfully.
+- **Next audit target: Chapter 13 — Injectable Fillers (Pearls source, printed pp. 99–105).** Continue sequentially through Chapter 14 before returning to the forward production queue at Chapter 15 — Body Contouring.
+
+## 2026-12-06 — Pearls Chapter 13: Injectable Fillers quality audit
+
+- Verified the Pearls table of contents: Chapter 13 is **Injectable Fillers**, printed pp. 99–105. Pain Management is Chapter 13 in Janis *Essentials of Plastic Surgery*, not Pearls; Janis cross-reference used here is Chapter 105, pp. 1468–1475.
+- Reviewed all 25 existing Chapter 13 cards; refined two vascular-compromise cards and added six clinical cards on static/dynamic rhytids, HA G′, contraindications, PMMA allergy testing, first actions in vascular occlusion and HA reversibility.
+- Chapter 13 now contains 31 cards. Total Pearls flashcard IDs: 501; duplicate IDs: none. Existing IDs and review history preserved.
+- Internal review record: docs/content-reviews/PEARLS_CHAPTER_13_REVIEW.md. Chapter 12 review handoff corrected to the true Pearls Chapter 13 title.
+- Clinical safeguards: vision symptoms are framed as an immediate ophthalmic emergency; current local vascular-occlusion protocols take precedence over historical adjunct lists; no universal rescue regimen or medication dose is prescribed.
+- Chapter 12 CI runs 47573299020 (flashcards), 47573314788 (review), and 47573329791 (roadmap) all completed successfully.
+- **Next audit target: Chapter 14 — Hair Removal/Hair Transplantation (printed p. 107 onward).**

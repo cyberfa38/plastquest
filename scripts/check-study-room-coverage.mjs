@@ -8,16 +8,16 @@ const quoted = value => [...value.matchAll(/'([^']+)'/g)].map(match => match[1])
 const normalize = value => value.trim().toLocaleLowerCase('en');
 
 const app = read('src/App.tsx');
-const worldsBlock = app.match(/const worlds:\\s*World\\[\\]\\s*=\\s*\\[([\\s\\S]*?)\\n\\];/);
+const worldsBlock = app.match(/const worlds:\s*World\[\]\s*=\s*\[([\s\S]*?)\n\];/);
 if (!worldsBlock) {
   errors.push('Could not locate the canonical Study Room world registry.');
 }
-const worldLines = (worldsBlock?.[1] || '').split('\\n').filter(line => line.trim().startsWith('{name:'));
+const worldLines = (worldsBlock?.[1] || '').split('\n').filter(line => line.trim().startsWith('{name:'));
 const visible = [];
 const worldCounts = [];
 for (const line of worldLines) {
   const name = line.match(/name:'([^']+)'/)?.[1];
-  const topicBlock = line.match(/topics:\\[([^\\]]*)\\]/)?.[1];
+  const topicBlock = line.match(/topics:\[([^\]]*)\]/)?.[1];
   if (!name || topicBlock === undefined) {
     errors.push('Could not parse a Study Room world/topic line: ' + line.slice(0, 100));
     continue;
@@ -36,10 +36,10 @@ const visibleKeys = new Set(visible.map(item => item.world + '::' + normalize(it
 if (visible.length !== 145) errors.push('Expected 145 canonical Study Room topics; found ' + visible.length + '. Update the audit deliberately when curriculum scope changes.');
 
 const searchUi = read('src/components/KnowledgeSearch.tsx');
-const topicsBlock = searchUi.match(/const topics:Topic\\[\\]\\s*=\\s*\\[([\\s\\S]*?)\\n\\];/);
+const topicsBlock = searchUi.match(/const topics:Topic\[\]\s*=\s*\[([\s\S]*?)\n\];/);
 if (!topicsBlock) errors.push('Could not locate the Medical Search topic catalogue.');
 const cards = [];
-for (const line of (topicsBlock?.[1] || '').split('\\n')) {
+for (const line of (topicsBlock?.[1] || '').split('\n')) {
   const world = line.match(/world:"([^"]+)"/)?.[1];
   const topic = line.match(/title:"([^"]+)"/)?.[1];
   if (world && topic) cards.push({ world, topic });
@@ -59,11 +59,11 @@ for (const item of cards) {
 if (cards.length !== visible.length) errors.push('Medical Search card count (' + cards.length + ') does not match Study Room topic count (' + visible.length + ').');
 
 const crosswalk = read('src/data/sourceCrosswalk.ts');
-const seedBlock = crosswalk.match(/const topicSeed:[\\s\\S]*?=\\s*\\[([\\s\\S]*?)\\n\\];/);
+const seedBlock = crosswalk.match(/const topicSeed:[\s\S]*?=\s*\[([\s\S]*?)\n\];/);
 if (!seedBlock) errors.push('Could not locate the curriculum source crosswalk topic seed.');
 const seedTopics = [];
-for (const line of (seedBlock?.[1] || '').split('\\n')) {
-  const topicBlock = line.match(/topics:\\[([^\\]]*)\\]/)?.[1];
+for (const line of (seedBlock?.[1] || '').split('\n')) {
+  const topicBlock = line.match(/topics:\[([^\]]*)\]/)?.[1];
   if (topicBlock !== undefined) seedTopics.push(...quoted(topicBlock));
 }
 const crosswalkNames = new Set(seedTopics.map(normalize));
@@ -73,11 +73,11 @@ for (const item of visible) {
   }
 }
 
-const directBlock = app.match(/const directLessonTopics = new Set\\(\\[([\\s\\S]*?)\\]\\);/);
+const directBlock = app.match(/const directLessonTopics = new Set\(\[([\s\S]*?)\]\);/);
 if (!directBlock) errors.push('Could not locate direct Study Room lesson routes.');
 const directRoutes = new Set(quoted(directBlock?.[1] || '').map(normalize));
 const pilotCatalog = read('src/LearningEngine/pilotLessonCatalog.tsx');
-const pilotTopics = new Set(pilotCatalog.split('\\n')
+const pilotTopics = new Set(pilotCatalog.split('\n')
   .map(line => line.trim())
   .filter(line => line.startsWith("'") && line.includes("':"))
   .map(line => normalize(line.slice(1, line.indexOf("':")))));

@@ -4579,4 +4579,4 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] The new CI wording guard found 10 additional curriculum-meta questions/checkpoints across abdominal wall reconstruction, brachial plexus, breast cancer, chest wall reconstruction, DSD/genitourinary reconstruction, gynecomastia, hand rehabilitation, hand soft-tissue coverage, nerve transfers and oncoplastic breast surgery.
 - [x] Rewrote all 10 as clinical scenario or decision questions while preserving their mapped learning objectives, answer keys and source references.
 - [x] Together with the Hand Infections correction, **11 curriculum-meta prompts** have been replaced with clinical assessment questions.
-- [ ] Verify the latest GitHub Actions run for these question rewrites and the anti-meta wording guard.
+- [x] GitHub Actions #2699 passed after all 11 clinical-question rewrites and the anti-meta wording guard: build, TypeScript, Vite and Worker checks succeeded.

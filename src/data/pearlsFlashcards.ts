@@ -2274,8 +2274,8 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
     lessonId: "blepharoplasty", topic: "Blepharoplasty", world: 'Aesthetic Surgery',
     sectionId: "postbleph-diplopia", sectionTitle: "Complications",
     question: "What are two mechanisms of diplopia after blepharoplasty?",
-    answer: "Transient extraocular-muscle dysfunction from postoperative oedema, or direct thermal injury to an extraocular muscle.",
-    explanation: "Persistent diplopia should not be dismissed as routine swelling. History, motility examination and timing help distinguish temporary oedema from structural muscle injury.",
+    answer: "Usually transient oedema; persistent diplopia may follow electrocautery injury to the inferior or superior oblique.",
+    explanation: "Persistent diplopia is not routine postoperative swelling. Examine ocular motility and seek ophthalmic assessment; refractory cases may require strabismus surgery.",
     tags: ["diplopia","blepharoplasty complication"], sourceReviewStatus: 'source-extracted',
     sourceTitle: 'Pearls of Wisdom: Plastic & Reconstructive Surgery Board Review',
     sourceChapter: 3, sourcePages: "26", sourceEdition: '3rd edition (2016)',
@@ -4858,6 +4858,28 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   sourceTitle: 'Pearls of Wisdom: Plastic & Reconstructive Surgery Board Review',
   sourceChapter: 3,
   sourcePages: '26',
+  sourceEdition: '3rd edition (2016)'
+},
+  {
+  id: 'pearls:ch3:retrobulbar-emergency-action',
+  lessonId: 'blepharoplasty',
+  topic: 'Blepharoplasty',
+  world: 'Aesthetic Surgery',
+  sectionId: 'retrobulbar-haematoma-redflags',
+  sectionTitle: 'Sight-threatening complications',
+  question: 'What is the immediate action for suspected orbital compartment syndrome after blepharoplasty?',
+  answer: 'Urgent lateral canthotomy and cantholysis; do not delay decompression for imaging.',
+  explanation: 'A retrobulbar haematoma can compromise retinal and optic-nerve perfusion. Treat the clinical emergency immediately while arranging urgent ophthalmic support.',
+  tags: [
+    'retrobulbar haematoma',
+    'orbital compartment syndrome',
+    'canthotomy',
+    'cantholysis'
+  ],
+  sourceReviewStatus: 'source-extracted',
+  sourceTitle: 'Pearls of Wisdom: Plastic & Reconstructive Surgery Board Review',
+  sourceChapter: 3,
+  sourcePages: '25–26',
   sourceEdition: '3rd edition (2016)'
 }
 ];

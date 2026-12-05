@@ -4482,5 +4482,6 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Registered `facialFracturesLesson` in `src/data/lessonSearchIndex.ts`; `mandibularFracturesLesson` was already registered.
 - [x] Removed the contradictory CI rule that explicitly rejected Facial fractures from the learner-facing search index.
 - [x] Replaced the exclusion rule with positive CI assertions requiring both fracture lessons in the structured index and both topics in Medical Search.
+- [x] Added 14 independent section-level Reveal Answer checkpoints to Mandibular fractures; retained its separate 15-question final Knowledge Check. Facial fractures already has 14 section checkpoints and its own separate 15-question final Knowledge Check.
 - [ ] Verify the new search-index validation, build and Worker check on GitHub Actions before marking this correction complete.
 - Scope clarification: Facial trauma, Facial soft-tissue trauma, Facial fractures and Mandibular fractures remain separate curriculum topics. None is removed from PLASTQUEST.

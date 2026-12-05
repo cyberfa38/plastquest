@@ -4673,3 +4673,11 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - **Next action:** audit Chapter 1 source pages and decide which high-value study-strategy facts are suitable for original recall cards. Chapter 1 is non-clinical; do not force clinical content or map it to a nonexistent Study Room lesson. Record any chapter with no suitable cards as reviewed/no cards, then proceed to the next numbered chapter.
 
 - **Chapter 34 — Nerve Compression Syndromes:** next sequential Pearls chapter, pages 313–326. Added 22 original recall cards and mapped them to `hand-compression-neuropathies`. Focus includes ulnar/median/radial nerve localisation and anatomy, CTS, AIN/PIN, Guyon/cubital tunnels, TOS and classic examination signs. Excluded dated thresholds, diagnostic sensitivity claims and old treatment algorithms.
+
+
+## 2026-12-05 — Pearls Flashcards reset: Chapter 1 completed
+- Corrected the sequence pointer to the actual first chapter in the book: **Chapter 1 — Strategies for Studying**, printed pp. 1–8. The prior Chapter 33 → 34 continuation was incorrect for a sequential Pearls project.
+- Inspected the chapter and added 13 original concise recall cards covering blueprint-led inventory, importance/confidence prioritisation, national curriculum sources, experience bias, structured planning, spaced repetition, automaticity, protected study time, question review, teach-back, focused study, stem-first MCQ approach and elimination strategy.
+- Excluded dated ABPS exam-format and historical pass-rate details from the 2016 edition. Cards are mapped to the internal Board Preparation deck, not to a nonexistent Study Room lesson.
+- All previously created later-chapter cards and their stable IDs remain intact; they are historical additions and do not alter the sequence pointer.
+- **Next chapter: Chapter 2 — History of Plastic Surgery (printed p. 9).** Inspect its scope and source pages before deciding whether it warrants concise recall cards.

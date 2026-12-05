@@ -1,6 +1,6 @@
 # PLASTQUEST Master Product Roadmap
 **Status:** Living roadmap — authoritative continuation point  
-**Last updated:** 2026-12-05 — Pearls Chapter 4 added; Chapter 5 next  
+**Last updated:** 2026-12-05 — Pearls Chapter 5 added; Chapter 6 next  
 **North star:** Become the most useful plastic surgery learning platform across the learner journey—from first exposure to plastic surgery through residency, fellowship, specialist practice, and board preparation.
 
 > PLASTQUEST is a knowledge and clinical-reasoning platform first, an exam simulator second, and a game that makes consistent learning rewarding throughout.
@@ -4707,3 +4707,12 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - New explanations now connect the tested fact to a specific clinical consequence, anatomical localisation, operative risk, functional deficit or management implication.
 - No question, answer, card ID, source provenance or review-scheduling behaviour was changed in this explanation-only pass.
 - The new Chapter 2–4 explanation standard now also applies retrospectively to the existing catalogue; remaining legacy cards continue to be reviewed in small batches rather than mass-rewritten without checking.
+
+
+## 2026-12-05 — Pearls Chapter 5: Brow Lift
+
+- Added 24 original cards mapped to the verified Study Room lesson ID `brow-lift`.
+- Coverage: brow elevator/depressor balance, corrugator/procerus anatomy, brow strain, supraorbital/temporal retaining structures, temporal fascial layers, frontal-branch and sensory-nerve anatomy, sentinel-vein significance, endoscopic dissection planes, patient selection, browpexy/temporal lift options and complications.
+- Repeated Chapter 4 content was not duplicated unless Chapter 5 added a distinct surgical or anatomical implication. Sex-based brow ideals and fixed forehead measurements were excluded as overgeneralised.
+- **Next source chapter: Chapter 6 — Facelift (Rhytidectomy), printed p. 41.**
+- Latest source/data and roadmap commits require GitHub Actions verification; all Chapter 5 cards remain `source-extracted`, not clinically validated.

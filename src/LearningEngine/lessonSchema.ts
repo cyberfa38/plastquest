@@ -2553,6 +2553,7 @@ export const headAndNeckEmbryologyLessonScaffold: PlasticSurgeryLesson = {
   sources: [
     { sourceId: 'essentials-2022-ch24', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 24: Head and Neck Embryology', pageRange: '309–314', mappingVerified: true, contentInspected: true },
     { sourceId: 'essentials-qa-2023-ch24', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 24: Head and Neck Embryology', pageRange: '229–232', mappingVerified: true, contentInspected: true },
+    { sourceId: 'pearls-of-wisdom', title: 'Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom, 3rd ed.', chapter: 'Chapter 49: Head and Neck Embryology', pageRange: '475–481', mappingVerified: true, contentInspected: true },
     { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Head and Neck Surgery; Craniofacial Surgery', pageRange: '60, 96', mappingVerified: true, contentInspected: true }
   ],
   sections: [

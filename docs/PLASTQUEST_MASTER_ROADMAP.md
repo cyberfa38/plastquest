@@ -4095,3 +4095,21 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Source-inspected/source-mapped; independent specialist clinical validation remains pending. Final visual UI inspection remains with project owner.
 - GitHub Actions verification pending.
 - **Next Study Room topic in App order: Pressure Sores.**
+
+
+## 2026-12-05 — Pressure Sores audit
+
+- Confirmed Study Room order: Genitourinary Reconstruction → Pressure Sores → Lower Extremity Reconstruction.
+- Audited Janis Essentials Chapter 66 (pp. 890–901), Q&A Companion Chapter 66 (pp. 585–591), and UEMS 2024 general skin/soft-tissue competencies (pp. 135–137; no dedicated pressure sore module).
+- Corrected site epidemiology/order and confirmed sacrum as the most common overall site; clarified positional distribution.
+- Confirmed Braden domains/range, NPUAP staging, prevention, osteomyelitis work-up and bone biopsy as diagnostic benchmark.
+- Clarified Dakin solution use (quarter-strength, only a few days when indicated), stable dry heel eschar management and NPWT as an adjunct with regular reassessment.
+- Added the critical surgical caution not to excise healthy bony prominences; preserve healthy bone and remove only infected/non-viable bone to healthy, hard, bleeding bone.
+- Confirmed pseudobursa excision, dead-space obliteration, haemostasis, tension-free closure, site-specific sacral/ischial/trochanteric flaps, Girdlestone/vastus lateralis in selected severe hip disease and future flap preservation.
+- Added postoperative pressure-relief bed (approximately 3–6 weeks in Janis), graded sitting and pressure mapping.
+- Confirmed 19 teaching sections and 19 independent Reveal Answer checkpoints; revised 15 checkpoint prompts/answers. Verified 20 MCQs, five options each, valid answer keys, four correct answers at each A–E position, unique prompts and no exact checkpoint/MCQ prompt overlap.
+- Confirmed App import/direct Study Room route; corrected Source Crosswalk Q&A and UEMS page ranges.
+- Lesson version 1.0.1. Review report: `docs/content-reviews/PRESSURE_SORES_REVIEW.md`.
+- Source-inspected/source-mapped; independent specialist clinical validation remains pending. Final visual UI inspection remains with project owner.
+- GitHub Actions verification pending.
+- **Next Study Room topic in App order: Lower Extremity Reconstruction.**

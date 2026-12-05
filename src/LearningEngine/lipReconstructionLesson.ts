@@ -29,7 +29,10 @@ export const lipReconstructionLesson: PlasticSurgeryLesson = {
   sources: [
     { sourceId: 'essentials-2022-ch44', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 44: Lip Reconstruction', pageRange: 'pp. 590–604', mappingVerified: true, contentInspected: true },
     { sourceId: 'essentials-qa-2023-ch44', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 44: Lip Reconstruction', pageRange: 'pp. 400–407', mappingVerified: true, contentInspected: true },
-    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'PRAS syllabus: Aesthetic Surgery of Face, Orbit, Forehead, Scalp, Lips & Neck; Head and Neck Surgery', pageRange: 'pp. 19–21, 96–109', mappingVerified: true, contentInspected: true },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Aesthetic Surgery of Face, Orbit, Forehead, Scalp, Lips & Neck; Head and Neck Surgery — Reconstruction of specific head and neck sites (including lips)', pageRange: 'pp. 19–21, 106–107', mappingVerified: true, contentInspected: true },
+    { sourceId: 'pearls-of-wisdom-ch55-lip-flaps', title: 'Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom', chapter: 'Chapter 55: Local and Regional Flaps for Head and Neck Reconstruction — lip and vermilion flaps', pageRange: 'pp. 543–545', mappingVerified: true, contentInspected: true },
+    { sourceId: 'pearls-of-wisdom-ch82-lip-reconstruction', title: 'Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom', chapter: 'Chapter 82: Lip Reconstruction', pageRange: 'pp. 785–792', mappingVerified: true, contentInspected: true },
+    { sourceId: 'case-review-2014-ch6-lip', title: 'Plastic Surgery Case Review: Oral Board Study Guide (2014)', chapter: 'Chapter 6: Lip Reconstruction', pageRange: 'pp. 26–28', mappingVerified: true, contentInspected: true },
  ],
  sections: [
  {

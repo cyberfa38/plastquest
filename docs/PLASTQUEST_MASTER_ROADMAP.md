@@ -3570,3 +3570,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review record: `docs/content-reviews/FACIAL_TRAUMA_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions Build check #2321 completed successfully.
 - **Scope note:** “Facial fractures” and “Mandibular fractures” are present in the visible App topic list but remain outside this audit sequence under the existing PLASTQUEST scope decision. The next eligible Head & Neck topic after Facial trauma is **Nasal reconstruction**. No excluded fracture topic was modified.
+
+
+## 2026-12-05 — Nasal Reconstruction source audit
+
+- Audited the existing nasal reconstruction lesson against Janis Essentials Chapter 41 (pp. 549–565), Q&A Companion Chapter 41 (pp. 375–381), Pearls of Wisdom Chapters 55 (pp. 533–541) and 79 (pp. 761–764), Case Review 2014 Chapter 7 (pp. 45–47), and UEMS 2024 site-specific head and neck reconstruction requirements (pp. 106–107).
+- Preserved all 15 teaching sections, 15 existing checkpoints, 20 final MCQs, IDs, answer keys, topic key, route and clinical teaching prose.
+- Added Pearls Chapters 55/79 and Case Review Chapter 7 to internal source metadata; existing Janis, Q&A Companion and UEMS mappings were retained.
+- Confirmed direct App.tsx rendering through LessonRenderer, lessonSearchIndex entry and sourceCrosswalk topic entry. This is a direct lesson, not a pilot catalog lesson.
+- Logged source gaps/nuances: detailed multi-plane forehead flap elevation, three-stage timing example, composite graft size/vascularity limit, skin-graft site restriction, bilobed flap geometry, nasolabial colour/contour limitations, cartilage graft handling, conflicting forehead donor-site recommendations, and advanced lining options including FAMM/free flaps.
+- Logged 11 section-checkpoint/final-MCQ overlap pairs. No existing checkpoint or MCQ was edited.
+- Review record: `docs/content-reviews/NASAL_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- GitHub Actions Build check triggered by the source-metadata update; final status to be appended after completion.
+- **Next existing eligible Head & Neck topic in visible App order: Eyelid reconstruction.** Facial-fracture topics remain excluded from this audit sequence.

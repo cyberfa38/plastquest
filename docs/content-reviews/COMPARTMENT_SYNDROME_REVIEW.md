@@ -1,43 +1,57 @@
-# Compartment Syndrome — Internal Content Review
+# Compartment Syndrome — source and quality review
 
-**Date:** 2026-12-04  
-**Status:** Existing lesson audited and refined; source-reviewed. Independent clinical/editorial approval remains a separate release gate.
+**Review date:** 2026-12-05  
+**Lesson:** `src/LearningEngine/compartmentSyndromeLesson.ts`  
+**Lesson version:** 1.0.1  
+**Status:** Source re-inspected and corrected; independent specialist clinical validation remains pending.
 
-## Existing lesson audit
+## Sources re-inspected
 
-- Existing file: `src/LearningEngine/compartmentSyndromeLesson.ts`.
-- Retained the existing 20-section lesson and 20-question Knowledge Check; no duplicate lesson was created.
-- Confirmed there are no section-level checkpoints, so there is no repeated reveal-answer content.
-- Reviewed the clinical sequence: definition/pathophysiology, causes, upper/lower limb compartments, early signs, serial examination, pressure measurement, investigations, differential diagnosis, ATLS priorities, fasciotomy timing and approaches, postoperative care/rhabdomyolysis, wound closure, delayed presentation and Volkmann contracture.
-- The chronic exertional condition remains only as a brief differential contrast in the final synthesis section; the Trauma lesson remains focused on acute compartment syndrome.
+- Jeffrey E. Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 91: Compartment Syndrome, pp. 1260–1271.
+- Alex P. Jones and Jeffrey E. Janis, *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 91, pp. 796–802.
+- UEMS European Training Requirements for PRAS, Version 2/2024, Lower Limb — Debridement, Stabilisation and Compartment Syndrome, pp. 110–112; supporting Hand Surgery pp. 84–85 and Microsurgery pp. 121–122.
 
-## Source verification and UEMS correction
+## Coverage verified
 
-- **Janis Essentials of Plastic Surgery, 3rd ed. (2022), Chapter 91, pp. 1260–1271.** Existing source review includes acute and chronic compartment syndrome, pressure thresholds, clinical diagnosis, fasciotomy, upper/lower limb anatomy, delayed diagnosis, rhabdomyolysis and Volkmann contracture.
-- **Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023), Chapter 91, pp. 796–802.** Existing question review covers pressure thresholds, forearm/leg compartments, clinical assessment, fasciotomy indications and operative approaches.
-- **UEMS ETR PRAS 2024, Lower Limb — Debridement, Stabilisation and Compartment Syndrome, pp. 110–112.** Direct competency source: pathophysiology, raised-pressure monitoring and interpretation, compartment pressure measurement, fasciotomy-line access and release of the four leg compartments.
-- **UEMS Hand Surgery, pp. 84–85, and Microsurgery, pp. 121–122.** Retained as supporting context for acute hand assessment and vascular/reperfusion issues, not as the primary compartment-syndrome mapping.
-- Corrected the previous crosswalk description that called the UEMS mapping indirect. The UEMS Lower Limb section directly names compartment syndrome and fasciotomy competencies.
+Definition and emergency recognition; pathophysiology; causes and risk factors; upper- and lower-limb compartment anatomy; early clinical signs and six Ps; serial examination; pressure measurement and delta pressure; investigations and differential diagnosis; ATLS and immediate management; timing; fasciotomy principles; upper- and lower-limb release approaches; rhabdomyolysis; wound closure; delayed presentation; Volkmann ischaemic contracture; and chronic exertional compartment syndrome.
 
-## Knowledge Check quality correction
+## Corrections and additions
 
-- Found one prohibited source-awareness question asking which UEMS competency supported compartment syndrome assessment. Replaced it with a clinical question testing the principle that palpable distal pulses do not exclude acute compartment syndrome.
-- Replaced the chronic exertional syndrome Knowledge Check item with a hand compartment syndrome scenario, keeping the module aligned with acute trauma.
-- Retained 20 original clinically focused questions with explanatory rationales.
+- Found a major interaction gap: the lesson had 0 independent Reveal Answer checkpoints across 20 teaching sections. Added one independent checkpoint to every section; now 20/20.
+- Rebalanced the 20 final SBA answer positions without changing keyed correct answers: A–E now appear four times each.
+- Rephrased the wound-closure checkpoint to remove exact overlap with the final SBA question while preserving the learning objective.
+- Corrected a sentence-start capitalisation issue in the rhabdomyolysis urine-output section.
+- Reconfirmed absolute pressure above 30 mmHg and delta pressure 30 mmHg or less as commonly used thresholds, interpreted with the clinical picture and systemic blood pressure.
+- Reconfirmed that normal pulses do not exclude ACS, pain on passive stretch is an early warning, and pulselessness/paralysis are late signs.
+- Reconfirmed the need to release all involved fascial compartments, two-incision forearm and leg approaches, and the lateral leg incision release of anterior/lateral compartments.
+- Reconfirmed that late presentations with established necrosis require senior multidisciplinary assessment rather than automatic fasciotomy.
+- Reconfirmed rhabdomyolysis monitoring, delayed wound closure/skin graft options and occupational therapy as an initial step for established Volkmann contracture.
+- Updated lesson version to 1.0.1.
 
-## Clinical/editorial safeguards
+## Structural checks
 
-- Pain out of proportion and pain on passive stretch are prioritised as early findings; pulselessness and paralysis are late signs.
-- Delta pressure is interpreted with clinical findings and haemodynamic context; no single pressure value replaces judgement.
-- Serial examinations are emphasised; unreliable patients require a lower threshold for pressure measurement and senior review.
-- External constriction is removed promptly; fasciotomy is complete and timely when indicated.
-- Late established necrosis is not presented as an automatic fasciotomy indication; senior multidisciplinary assessment is required.
-- Rhabdomyolysis, renal injury, wound closure and Volkmann contracture remain covered.
-- Learner-facing source-awareness wording has been removed.
+| Check | Result |
+|---|---:|
+| Teaching sections | 20 |
+| Independent Reveal Answer checkpoints | 20 |
+| Final SBA questions | 20 |
+| Options per SBA | 5 |
+| Correct-answer distribution | A: 4 · B: 4 · C: 4 · D: 4 · E: 4 |
+| Sections missing checkpoints | 0 |
+| Duplicate checkpoint prompts | 0 |
+| Exact checkpoint–SBA prompt overlap | 0 |
+| Duplicate SBA prompts | 0 |
+| Invalid answer keys | 0 |
+| Correct answer text matches keyed option | 20/20 |
 
-## Files and commits
+The shared LessonRenderer keeps each checkpoint's reveal/hide state separate from the final Knowledge Check.
 
-- Lesson correction: `src/LearningEngine/compartmentSyndromeLesson.ts` — `2be1f6b4cc097ea760abfad81e9cf3c22b0edaba`
-- Crosswalk correction: `src/data/sourceCrosswalk.ts` — `9df79a82d86334cf73f5622772e7f6f1abf8e342`
-- Source metadata status remains `reviewed`.
-- CI must pass `npm install`, `npm run build` and `npm run worker:check` before release.
+## Integration and verification
+
+- Existing dedicated Trauma & Emergency Study Room lesson and route retained; no duplicate lesson created.
+- UEMS 2024 Lower Limb pp. 110–112 directly covers compartment syndrome, raised-pressure monitoring/measurement and four-compartment leg release. Hand Surgery and Microsurgery pages remain supporting context.
+- Latest lesson/report/roadmap edits require fresh GitHub Actions verification.
+
+## Limitations
+
+This is a source and educational-content audit, not independent specialist clinical sign-off. Final visual UI inspection remains with the project owner.

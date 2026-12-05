@@ -3388,6 +3388,6 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
     explanation: "Its limited depth generally means less downtime and lower risk, but also more modest clinical change. It should not be presented as equivalent to dermabrasion for scar revision.",
     tags: ["skin resurfacing","microdermabrasion"], sourceReviewStatus: 'source-extracted',
     sourceTitle: 'Pearls of Wisdom: Plastic & Reconstructive Surgery Board Review',
-    sourceChapter: 9, sourcePages: 'undefined', sourceEdition: '3rd edition (2016)',
+    sourceChapter: 9, sourcePages: '75', sourceEdition: '3rd edition (2016)',
   },
 ];

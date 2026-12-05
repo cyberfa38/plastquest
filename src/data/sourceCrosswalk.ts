@@ -2593,7 +2593,7 @@ if (breastAssessmentNode) {
 }
 
 
-// Oncoplastic Breast Surgery — Janis Chapter 56, Q&A Companion Chapter 56 and UEMS 2024 advanced breast cancer technical competencies directly inspected.
+// Oncoplastic Breast Surgery — Janis and Q&A Chapter 56, Q&A Chapter 5: Perforator Flaps, Pearls Chapter 74 and UEMS 2024 technical competencies directly inspected.
 const oncoplasticNode = curriculumRegistry.find(n => n.domain === 'Breast' && n.topic.toLowerCase() === 'oncoplastic techniques');
 if (oncoplasticNode) {
   oncoplasticNode.sourceStatus = 'source-mapped';
@@ -2612,6 +2612,8 @@ if (oncoplasticNode) {
     { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 56: Breast Cancer — Breast-Conserving and Oncoplastic Surgery', pages: 'pp. 768–770', verified: true, note: 'Directly inspected for breast-conserving surgery, oncoplastic principles, volume displacement, tissue redistribution, therapeutic mammoplasty and contralateral symmetry.' },
     { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 56: Breast Cancer — Breast Conservation Therapy', pages: 'pp. 513–516', verified: true, note: 'Directly inspected for therapeutic mammoplasty, tumour-to-breast ratio, contraindications to breast conservation, margins and axillary principles relevant to oncoplastic planning.' },
     { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Breast Surgery — Breast Cancer, Technical Skills and Procedures', pages: 'pp. 31–33', verified: true, note: 'Mapped therapeutic mammoplasty, immediate breast reconstruction and advanced oncoplastic volume displacement/replacement procedures.' },
+    { sourceId: 'pearls-2016', title: 'Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom (2016)', chapter: 'Chapter 74: Perforator Flaps', pages: 'pp. 713–726', verified: true, note: 'Directly inspected for perforator flap principles and breast reconstruction options, including thoracodorsal artery perforator flap use in selected partial breast defects; does not provide a complete reference for every named intercostal perforator flap.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 5: Perforator Flaps', pages: 'pp. 46–51', verified: true, note: 'Directly inspected for perforator anatomy variability, preoperative mapping and technical principles relevant to flap planning; not a dedicated partial breast reconstruction chapter.' },
   ];
   oncoplasticNode.uemsCompetencies = [
     'Understand indications and contraindications for breast-conserving surgery and oncoplastic techniques',

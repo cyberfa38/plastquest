@@ -93,7 +93,6 @@ export default function Flashcards({ progress, onReview }: Props) {
         <div className="flashcard-kicker">{revealed ? 'ANSWER' : 'QUESTION'} · CARD {index + 1}</div>
         <h2>{revealed ? card.answer : card.question}</h2>
         {revealed && card.explanation && <div className="flashcard-explanation"><b>Why it matters</b><p>{card.explanation}</p></div>}
-        <div className="flashcard-review-status">{card.sourceReviewStatus === 'clinically-validated' ? 'Clinical review complete' : 'Clinical validation pending'}</div>
         {!revealed
           ? <button className="flash-reveal" onClick={() => setRevealed(true)}>Reveal answer</button>
           : <div className="flash-rating-label">How well did you remember?</div>}

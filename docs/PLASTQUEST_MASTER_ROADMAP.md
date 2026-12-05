@@ -3905,3 +3905,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review record: docs/content-reviews/AUGMENTATION_MASTOPEXY_REVIEW.md. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions builds #2445, #2446, #2447 and #2448 all completed successfully; each passed npm install, npm run build and npm run worker:check. #2444 also passed after the sourceId union fix. The three earlier Mastopexy failures (#2441–2443) were the same sourceId TypeScript error and are superseded by the passing fix/builds.
 - **Next Breast topic in visible App order: Breast reduction.**
+
+
+## 2026-12-05 — Breast Reduction audit
+
+- Audited the existing Breast Reduction lesson against Janis Essentials Chapter 54 (pp. 735–752), Q&A Companion Chapter 54 (pp. 493–500), Pearls of Wisdom Chapter 28: Breast Reduction and Mastopexy (pp. 239–245), and UEMS 2024 Breast Surgery competencies (pp. 30–37).
+- Confirmed 19 teaching sections and 19 independent section-level Knowledge Check checkpoints. Confirmed 20 final MCQs with five options and valid answer indices; no duplicate checkpoint prompts or MCQ IDs.
+- Confirmed direct App rendering/import, visible Breast topic order, lessonSearchIndex registration and sourceCrosswalk mapping.
+- Added Pearls Chapter 28 to the lesson source metadata and sourceCrosswalk. Searched the 2014 Case Review for reduction mammoplasty/breast reduction cases; no directly relevant case was identified.
+- Preserved all teaching prose, checkpoints, final MCQs, options, answer keys and explanations.
+- Logged source nuances: symptom burden over specimen weight; no universal pedicle or skin pattern; relative rather than absolute free-nipple-graft indications; technique-dependent sensory/lactational outcomes; NAC salvage sequence; historical six-month mammogram recommendation not a universal current rule; and drain evidence.
+- Logged editorial overlap between several section checkpoints and final MCQs for a separate authorised refinement pass.
+- Review record: `docs/content-reviews/BREAST_REDUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- GitHub Actions verification pending.
+- **Next Breast topic in visible App order: Gynecomastia.**

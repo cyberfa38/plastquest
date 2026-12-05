@@ -3648,7 +3648,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Logged source gaps/nuances: variable nonvascularised graft length thresholds; condylar reconstruction options and implant risks; dental implant dimensions and primary osseointegration criteria; ORN detail; fibula harvest measurements/perforator anatomy; and advanced chimeric composite flap options.
 - Logged 11 section-checkpoint/final-MCQ overlap pairs. No existing checkpoint or MCQ was edited.
 - Review record: `docs/content-reviews/MANDIBULAR_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
-- GitHub Actions Build check triggered by source metadata update; final status to be appended after completion.
+- GitHub Actions Build check #2350 completed successfully.
 - **Next existing Head & Neck topic in visible App order: Pharyngeal and oesophageal reconstruction.**
 
 

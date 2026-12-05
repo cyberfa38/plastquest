@@ -3635,7 +3635,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Logged source gaps/nuances: FAMM flap for wet vermilion, Gillies fan flap, Schuchardt flap, dry-versus-wet vermilion, upper/lower lip functional distinction, radial forearm with palmaris longus sling, variable primary-closure thresholds, bilateral Karapandzic plus Abbe for selected upper-lip defects, postoperative splinting and Abbe dimensions.
 - Logged 10 section-checkpoint/final-MCQ overlap pairs. No existing checkpoint or MCQ was edited.
 - Review record: `docs/content-reviews/LIP_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
-- GitHub Actions Build check triggered by source metadata update; final status to be appended after completion.
+- GitHub Actions Build check #2344 completed successfully.
 - **Next existing Head & Neck topic in visible App order: Mandibular reconstruction.**
 
 

@@ -1,6 +1,6 @@
 # PLASTQUEST Master Product Roadmap
 **Status:** Living roadmap — authoritative continuation point  
-**Last updated:** 2026-12-05 — Pearls Chapter 13 added; Medical Search indexes flashcards  
+**Last updated:** 2026-12-05 — Pearls Chapter 14 added; Medical Search indexes flashcards  
 **North star:** Become the most useful plastic surgery learning platform across the learner journey—from first exposure to plastic surgery through residency, fellowship, specialist practice, and board preparation.
 
 > PLASTQUEST is a knowledge and clinical-reasoning platform first, an exam simulator second, and a game that makes consistent learning rewarding throughout.
@@ -4819,3 +4819,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Total Pearls flashcard IDs: 399; existing IDs and review history are preserved.
 - Medical Search now indexes all Pearls flashcards and supports direct one-card review from search results. The search integration build and Worker check passed in Build check run `47566122472`; the Chapter 13 card commit has a separate CI run queued and must be verified before final sign-off.
 - **Next source chapter: Chapter 14 — Hair Removal / Hair Transplantation (printed p. 107).**
+
+
+## 2026-12-05 — Pearls Chapter 14: Hair Removal / Hair Transplantation
+
+- Added 24 original flashcards from Chapter 14 (printed pp. 107–113).
+- Hair-transplantation cards map to the verified Study Room lesson ID `hair-transplantation`; laser hair-removal cards map to the verified `foundations-lasers-in-plastic-surgery` lesson and its `hair-tattoo` section.
+- Coverage: androgenetic alopecia biology and DHT, finasteride mechanism, Norwood–Hamilton and Ludwig classifications, telogen versus anagen effluvium, donor dominance and occipital donor selection, FUT versus FUE, FUE donor scarring, historical punch-graft limitations, natural hairline and graft orientation, donor scar widening, recipient folliculitis, long-term progression counselling, scalp reduction and scalp expansion, laser hair-removal contrast, poor response of grey/white hair and Nd:YAG selection in darker phototypes.
+- Avoided outdated fixed hair-growth timelines, obsolete graft-size prescriptions, and source-era rigid contraindication/medication lists. Medication mechanism is tested without turning the card into a prescription.
+- Laser physics, anagen targeting, melanin chromophore and IPL distinctions already covered in Chapter 12 were not duplicated; this chapter adds the distinct candidate-selection and phototype points.
+- All 24 cards are source-extracted and remain subject to clinical review. Medical Search automatically indexes these cards and links each result to its existing lesson/card review flow.
+- Total Pearls flashcard IDs: 423; duplicate-ID check required before final CI sign-off.
+- **Next source chapter: Chapter 15 — Body Contouring (printed p. 115).**

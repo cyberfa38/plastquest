@@ -4927,3 +4927,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Internal review record: `docs/content-reviews/PEARLS_CHAPTER_08_REVIEW.md`.
 - Chapter 7 CI runs verified: flashcards `47570057677`, review document `47570081039`, and roadmap `47570090447` all completed successfully.
 - **Next audit target: Chapter 9 — Skin Resurfacing (printed p. 71).** Continue sequentially through Chapter 14 before returning to the forward production queue at Chapter 15 — Body Contouring.
+
+
+## 2026-12-06 — Pearls Chapter 9: Skin Resurfacing quality audit
+
+- Reviewed all 29 existing Chapter 9 cards against *Pearls of Wisdom*, 3rd ed. (2016), Chapter 9, printed pp. 69–76; cross-checked chemical peel selection, isotretinoin timing, HSV prophylaxis, phenol safety and resurfacing principles against Janis *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 106, and the 2023 Janis Q&A Companion, Part VII, Chemical Peels.
+- Refined two existing cards: Fitzpatrick IV–VI are framed as a higher-risk group rather than an automatic exclusion or deterministic prediction; isotretinoin timing now distinguishes deep chemical peeling from selected superficial/less invasive procedures.
+- Added eight cards covering peel-depth classification, Wood’s lamp assessment of pigment depth, antiviral prophylaxis before deeper peels, absolute versus relative contraindications, phenol systemic cardiac risk, safe post-resurfacing care and timing after facelift/skin undermining.
+- Critical source difference: Pearls (2016) gives a blanket one-year isotretinoin delay before any resurfacing. Janis (2022) and the Q&A Companion (2023) reflect later consensus: isotretinoin within 6 months is an absolute contraindication to deep chemical peels, while selected superficial procedures may be safe. The deck explicitly reflects this distinction.
+- Janis recommends antiviral prophylaxis before deeper chemical peels regardless of reported HSV history. Fitzpatrick phototype remains one risk factor among several; it is not a standalone outcome predictor. Pearls' traditional 3-month post-facelift interval is retained as a historical guide, with clinical tissue recovery taking precedence.
+- Chapter 9 now contains 37 cards (29 reviewed + 8 added). Total Pearls flashcard IDs: 478; duplicate IDs: none. Existing IDs and review history preserved. All cards remain `source-extracted`; cross-source editorial review is not independent clinical validation.
+- Internal review record: `docs/content-reviews/PEARLS_CHAPTER_09_REVIEW.md`.
+- Chapter 8 flashcard CI `47570405967` completed successfully; Chapter 8 review and roadmap CI were still running at the time of this audit.
+- **Next audit target: Chapter 10 — Chemical Peels (printed p. 77).** Continue sequentially through Chapter 14 before returning to the forward production queue at Chapter 15 — Body Contouring.

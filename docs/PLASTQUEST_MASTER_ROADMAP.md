@@ -3467,3 +3467,8 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Logged source-convention/depth differences without changing teaching text: five versus six conventional arches; the separate CN X branches and derivative details for arches IV and VI; the transient arch-II contribution to posterior tongue development; and variation in auricular hillock naming.
 - Confirmed direct UEMS competency references on printed pages 60 and 73. Existing page 96 mapping remains unverified in this pass.
 - The five-source review is now complete for the relevant available sources: Essentials, Q&A Companion, Pearls of Wisdom, UEMS 2024 and the 2014 Oral Board Study Guide (no relevant embryology passage found).
+
+
+## 2026-12-05 — Head and Neck Embryology source-map correction
+
+- Corrected the internal UEMS page references in both the lesson metadata and `sourceCrosswalk.ts` from pp.60, 96 to **pp.60, 73**, the directly verified curriculum passages. This is source metadata only; no learner-facing clinical information changed.

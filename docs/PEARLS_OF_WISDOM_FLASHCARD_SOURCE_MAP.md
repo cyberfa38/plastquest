@@ -34,7 +34,7 @@
 | 12 | Lasers (p.91) | Lasers; Skin Care | Direct. |
 | 13 | Injectable Fillers (p.99) | Soft Tissue Fillers; Aesthetic Facial Anatomy | Direct. |
 | 14 | Hair Removal / Hair Transplantation (p.107) | Hair Transplantation | Partial; hair removal may lack a separate lesson. |
-| 15 | Body Contouring (p.115) | Abdominoplasty; Massive Weight Loss Body Contouring; Brachioplasty; Medial Thigh Lift; Liposuction; Buttock Augmentation | Direct/split. |
+| 15 | Body Contouring (p.115) | Abdominoplasty; Massive Weight Loss Body Contouring; Brachioplasty; Medial Thigh Lift; Liposuction; Buttock Augmentation | Direct/split. Audited 2026-12-06; 27 original cards added across existing lessons. |
 | 16 | Suction Lipectomy (p.125) | Liposuction; Massive Weight Loss Body Contouring | Direct. |
 | 17 | Breast Anatomy / Embryology (p.135) | Breast Anatomy and Embryology; Congenital Breast Deformities | Direct/partial. |
 | 18 | Breast Augmentation (p.143) | Breast Augmentation; Augmentation-Mastopexy | Direct. |

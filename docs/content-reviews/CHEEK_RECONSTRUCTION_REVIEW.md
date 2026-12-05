@@ -78,3 +78,9 @@ These are source-comparison observations, not automatic requests to rewrite teac
 - App direct route, LessonRenderer integration, search-index and source-crosswalk topic entry: verified.
 - Independent specialist clinical validation: pending.
 - Build: GitHub Actions run triggered by source metadata/checkpoint update; final status to be appended after completion.
+
+
+## Build verification
+
+- Initial GitHub Actions **Build check #2393** failed because of unrelated TypeScript syntax errors in `velopharyngealDysfunctionLesson.ts` at that commit.
+- A subsequent full build of the updated current main branch, **Build check #2401**, completed successfully. The VPD syntax errors are absent from the current main version; the cheek lesson and its new checkpoints are included in the successful build.

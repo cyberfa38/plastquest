@@ -1126,7 +1126,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
     sectionId: 'blueprint-inventory', sectionTitle: 'Exam blueprint',
     question: 'Why should board preparation begin with an examination blueprint?',
     answer: 'It defines the expected scope and relative emphasis, reducing reliance on personal case exposure.',
-    explanation: 'A trainee's clinical experience may overrepresent topics that are common in one programme and underrepresent topics tested nationally.',
+    explanation: 'A trainee\'s clinical experience may overrepresent topics that are common in one programme and underrepresent topics tested nationally.',
     tags: ['exam blueprint'], sourceReviewStatus: 'source-extracted',
     sourceTitle: 'Pearls of Wisdom: Plastic & Reconstructive Surgery Board Review',
     sourceChapter: 1, sourcePages: '1–8', sourceEdition: '3rd edition (2016)',

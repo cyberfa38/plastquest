@@ -4699,3 +4699,11 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Refined the mechanism answer to remain aligned with the source's stated inhibition of presynaptic acetylcholine release; did not add an unsupported molecular detail.
 - **Next source chapter: Chapter 5 — Brow Lift (printed p. 35).**
 - CI for the latest data and documentation commits is pending; all new cards remain `source-extracted`, not clinically validated.
+
+
+## 2026-12-05 — Retrospective flashcard explanation quality pass
+
+- Rewrote 33 legacy Chapter 31–34 and Chapter 38 explanations that were too generic, repetitive or merely descriptive.
+- New explanations now connect the tested fact to a specific clinical consequence, anatomical localisation, operative risk, functional deficit or management implication.
+- No question, answer, card ID, source provenance or review-scheduling behaviour was changed in this explanation-only pass.
+- The new Chapter 2–4 explanation standard now also applies retrospectively to the existing catalogue; remaining legacy cards continue to be reviewed in small batches rather than mass-rewritten without checking.

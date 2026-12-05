@@ -38,3 +38,18 @@
 - Only the 10 requested section checkpoints were added, based on source-supported facts and the lesson's existing content.
 - The audit is source-inspected, not specialist-approved. Clinical specialist validation remains pending.
 - Global Study Room UI audit remains deferred until the topic sequence is complete.
+
+
+## Additional board-review source cross-check — 2026-12-05
+
+The previously unlisted **Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom, 3rd ed., Chapter 49, pp. 475–481** was also inspected. It supports the core branchial apparatus, arch derivatives, branchial anomalies, facial prominence development, palate, auricle, tongue and thyroglossal duct material. This source is now included in the lesson's internal source metadata.
+
+Additional comparison findings:
+
+- **Number of arches:** Pearls describes five paired arches, while Essentials and Q&A describe six conventionally with the fifth rudimentary/degenerate. The lesson follows Essentials/Q&A. This is a source-convention discrepancy, not an error to silently rewrite.
+- **Arch IV versus VI:** Pearls gives separate nerve branches and derivatives (superior laryngeal for IV; recurrent laryngeal for VI), while the lesson groups IV and VI and lists CN X with superior/recurrent laryngeal branches. This is a real depth/precision gap for board-level recall; no teaching text was changed.
+- **Tongue posterior third:** Pearls describes contributions from arches II, III and IV, with arch III overgrowing arch II and arch IV contributing to the most posterior region/epiglottis. Essentials describes arches III and IV as the main posterior-third origin, with arch II overgrown. The current lesson says “mainly” arch III plus arch IV near the epiglottis and omits the transient arch-II contribution. This is a nuance gap; no text was changed.
+- **Auricular hillocks:** Essentials and Pearls differ slightly in naming the six hillock derivatives (e.g., lobule versus descending helix terminology). The lesson follows the Essentials list and retains the broad first- versus second-arch grouping.
+- **UEMS page mapping:** Directly verified relevant curriculum statements on printed pages 60 and 73. The existing page 96 reference in the internal crosswalk was not substantiated by the targeted text search in this pass; retain as unverified until the exact passage is located.
+
+**Updated source status:** Essentials, Q&A Companion, Pearls of Wisdom and relevant UEMS passages inspected. The 2014 Oral Board Study Guide was searched and no relevant embryology passage was found. Specialist clinical validation remains pending.

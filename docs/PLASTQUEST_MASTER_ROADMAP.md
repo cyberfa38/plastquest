@@ -3811,5 +3811,5 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Confirmed direct App.tsx rendering through LessonRenderer, lessonSearchIndex entry and sourceCrosswalk topic entry.
 - Logged content nuances: FDI notation for European practice; ambiguous Class II Division I MCQ wording; missing SNA/SNB/ANB/Wits interpretation; explicit Ludwig's angina terminology; admission criteria for deep odontogenic infection; and MRONJ staging.
 - Review record: `docs/content-reviews/BASIC_ORAL_SURGERY_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
-- GitHub Actions Build check triggered by source metadata/checkpoint update; final status to be appended after completion.
+- GitHub Actions Build check #2420 completed successfully.
 - **Next existing Head & Neck topic in visible App order: Principles of head and neck cancer: staging and management (already audited).**

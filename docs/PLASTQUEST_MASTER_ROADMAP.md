@@ -5027,3 +5027,14 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Existing Breast Augmentation lesson (19 teaching sections, 20 Knowledge Check items) and Reveal Answer interactions were preserved; no lesson edits were needed.
 - Internal audit: `docs/content-reviews/PEARLS_CHAPTER_18_REVIEW.md`.
 - **Next source chapter: Chapter 19 — Breast Implant Efficacy and Safety (printed p. 151 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 19: Breast Implant Efficacy and Safety
+- Inspected Pearls of Wisdom, 3rd ed., Chapter 19, printed pp. 151–156; cross-checked implant safety, rupture, surveillance and BIA-ALCL against Janis Essentials Chapter 51 and the Q&A Companion Chapter 51. UEMS ETR PRAS 2024 Implant-Based Breast Reconstruction pp. 37–38 explicitly includes BIA-ALCL and BIA-SCC.
+- Added 12 original `pearls:ch19:` cards mapped to existing Breast Augmentation and Implant-Based Breast Reconstruction lesson sections. No new Study Room lesson, route or Knowledge Check was created.
+- Contemporary correction: replaced the Pearls chapter's obsolete 3-year-then-biennial MRI schedule with current FDA/ACR integrity-surveillance guidance: initial ultrasound or MRI at 5–6 years after silicone implantation, then every 2–3 years. Symptomatic patients require individual diagnostic assessment.
+- Added current safety distinctions for textured-device BIA-ALCL risk, delayed seroma work-up, BIA-SCC/other capsule-associated malignancies, prophylactic explantation counselling and patient-reported systemic symptoms without unsupported causal claims.
+- Existing teaching content and Knowledge Check → Reveal Answer interactions were preserved. No lesson edits were needed.
+- Internal audit: `docs/content-reviews/PEARLS_CHAPTER_19_REVIEW.md`.
+- Chapter 18 CI runs 47575130946, 47575167423, 47575173390 and 47575177830 all completed successfully.
+- **Next source chapter: Chapter 20 — Breast Cancer (printed p. 157 onward).**

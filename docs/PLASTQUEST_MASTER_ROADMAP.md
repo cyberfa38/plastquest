@@ -4623,3 +4623,12 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [ ] Next: complete a second-pass review of the 20 answers for ambiguity/recall efficiency, then proceed to the next Study Room-aligned Pearls chapter only after the pilot release gate.
 
 - [x] Second-pass recall-quality edit: narrowed the necrotising fasciitis card to one tested fact (classic organism); retained fascial spread and polymicrobial nuance in the explanation.
+
+
+## 2026-12-05 — Pearls pilot CI and learner-facing status transparency
+- [x] GitHub Actions #2722 (run id 47556689102) passed on current Chapter 32 content and editorial changes: npm install, npm run build (all validators, TypeScript and Vite) and npm run worker:check.
+- [x] Inspected the Flashcards learner component. Corrected the intro copy so it no longer implies every source card has already received clinical validation.
+- [x] Added a per-card status beside the source attribution: "Clinical validation pending" until a card is independently approved; future approved cards can display "Clinical review complete".
+- [x] Replaced the ambiguous "No reviewed flashcards" empty-search message with wording that accurately describes the Pearls card catalogue.
+- [ ] Verify the UI transparency commit with GitHub Actions; actual desktop/mobile visual acceptance remains pending and cannot be inferred from a source-code review.
+- [ ] Next topic must follow the actual Study Room order in src/App.tsx: after Hand Infections comes Benign and Malignant Masses of the Hand. This maps to Pearls Chapter 31 (Hand Tumors), despite the book's numeric sequence placing Chapter 31 before the already-piloted Chapter 32. Do not jump to Chapter 33 Dupuytren Disease yet; that Study Room topic appears earlier in the Hand Surgery list.

@@ -7,6 +7,7 @@
 // CI refresh: validate current Gynecomastia searchable lesson registration.
 // CI refresh: validate the current searchable lesson registry.
 import type { PlasticSurgeryLesson } from '../LearningEngine/lessonSchema';
+import { pearlsFlashcards } from './pearlsFlashcards';
 import { mastopexyLesson } from '../LearningEngine/mastopexyLesson';
 import { augmentationMastopexyLesson } from '../LearningEngine/augmentationMastopexyLesson';
 import { breastReductionLesson } from '../LearningEngine/breastReductionLesson';
@@ -150,6 +151,7 @@ import { velopharyngealDysfunctionLessonScaffold } from '../LearningEngine/velop
 export type LessonSearchEntry = {
   id: string; lessonId: string; topic: string; world: string; sectionTitle: string;
   kind: string; text: string; tags: string[]; sources: string[]; reviewStatus: string;
+  flashcardId?: string; flashcardQuestion?: string; flashcardAnswer?: string;
 };
 const lessons: PlasticSurgeryLesson[] = [woundHealingLessonScaffold, woundClosureLessonScaffold, scarManagementLessonScaffold, complexWoundManagementLessonScaffold, suturesAndNeedlesLessonScaffold, basicsOfFlapsLessonScaffold, perforatorFlapsLessonScaffold, reconstructiveLadderLessonScaffold, tissueExpansionLessonScaffold, negativePressureWoundTherapyLessonScaffold, biomaterialsLessonScaffold, microsurgeryLessonScaffold, vcaTransplantImmunologyLessonScaffold, lasersLessonScaffold, anesthesiaLessonScaffold, painManagementLessonScaffold, photographyLessonScaffold, complicationPreventionLessonScaffold, skinAnatomyLessonScaffold, skinGraftingLessonScaffold, skinCancerMelanomaLessonScaffold, burnsLessonScaffold, vascularAnomaliesLessonScaffold, congenitalMelanocyticNeviLessonScaffold, melanomaFocusedLessonScaffold, nonMelanomaSkinCancerLessonScaffold, headAndNeckEmbryologyLessonScaffold, migraineSurgeryLessonScaffold, craniosynostosisLessonScaffold, craniofacialCleftsLessonScaffold, basicOralSurgeryLesson, cleftLipLessonScaffold, cleftPalateLessonScaffold, distractionOsteogenesisLessonScaffold, facialSoftTissueTraumaLessonScaffold, facialTraumaLesson, facialFracturesLesson, nasalReconstructionLesson, eyelidReconstructionLesson, earReconstructionLesson, lipReconstructionLesson, mandibularReconstructionLesson, pharyngealOesophagealReconstructionLesson, facialReanimationLesson, nasalTraumaLesson, mandibularFracturesLesson, headNeckCancerLesson, scalpCalvarialReconstructionLesson, cheekReconstructionLesson, faceTransplantationLesson, breastAnatomyEmbryologyLesson, congenitalBreastDeformitiesLesson, breastAugmentationLesson, mastopexyLesson, augmentationMastopexyLesson, breastReductionLesson, gynecomastiaLesson, breastCancerLesson, autologousBreastReconstructionLesson, implantBasedBreastReconstructionLesson, secondaryBreastReconstructionLesson, nippleAreolarReconstructionLesson, breastAssessmentLesson, oncoplasticBreastSurgeryLesson, chestWallReconstructionLesson, abdominalWallReconstructionLesson, posteriorTrunkReconstructionLesson, perinealReconstructionLesson, genitourinaryReconstructionLesson, pressureSoresLesson, lowerExtremityReconstructionLesson, footUlcersLesson, lymphedemaLesson, handAnatomyBiomechanicsLesson, basicHandExaminationLesson, congenitalHandAnomaliesLesson, carpalBoneFracturesLesson, carpalInstabilityLesson, distalRadiusFracturesLesson, metacarpalPhalangealFracturesLesson, fingertipNailBedLesson, flexorTendonInjuriesLesson, extensorTendonInjuriesLesson, peripheralNerveInjuriesLesson, peripheralNerveReconstructionLesson, nerveTransfersLesson, brachialPlexusLesson, targetedMuscleReinnervationLesson, replantationLesson, handFingerAmputationsLesson, handTransplantationLesson, handRehabilitationLesson, thumbReconstructionLesson, handSoftTissueCoverageLesson, compartmentSyndromeLesson, compressionNeuropathiesLesson, dupuytrenDiseaseLesson, tendonTransfersLesson, handInfectionsLesson, handMassesLesson, rheumatoidArthritisHandLesson, osteoarthritisHandLesson, upperExtremityVascularLesson, aestheticFacialAnatomyLesson, facialAnalysisLesson, skinCareLesson, neurotoxinsLesson, softTissueFillersLesson, chemicalPeelsLesson, rhinoplastyLesson, secondaryRhinoplastyLesson, browLiftLesson, blepharoplastyLesson, blepharoptosisLesson, faceLiftLesson, neckLiftLesson, perioralRejuvenationLesson, genioplastyLesson, fatGraftingLesson, hairTransplantationLesson, softTissueSarcomaLesson, liposuctionLesson, brachioplastyLesson, medialThighLiftLesson, abdominoplastyLesson, massiveWeightLossBodyContouringLesson, buttockAugmentationLesson, maleAestheticPlasticSurgeryLesson, femaleAestheticGenitalPlasticSurgeryLesson, giantHairyNevusLesson, microtiaLessonScaffold, pierreRobinSequenceLesson, prominentEarLessonScaffold, velopharyngealDysfunctionLessonScaffold];
 const clean = (value: string) => value.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -234,4 +236,19 @@ export const lessonSearchIndex: LessonSearchEntry[] = [
   }))
   .filter(entry => entry.text.length > 30),
   ...pilotSearchEntries,
+  ...pearlsFlashcards.map(card => ({
+    id: 'flashcard:' + card.id,
+    flashcardId: card.id,
+    flashcardQuestion: card.question,
+    flashcardAnswer: card.answer,
+    lessonId: card.lessonId,
+    topic: card.topic,
+    world: card.world,
+    sectionTitle: card.sectionTitle,
+    kind: 'flashcard',
+    text: clean([card.question, card.answer, card.explanation, ...card.tags, card.sourceTitle, 'Chapter ' + card.sourceChapter, card.sourcePages].join(' ')),
+    tags: [...card.tags, 'flashcard', 'Pearls of Wisdom'],
+    sources: [card.sourceTitle + ' · Chapter ' + card.sourceChapter + ' · p. ' + card.sourcePages + ' · ' + card.sourceEdition],
+    reviewStatus: card.sourceReviewStatus,
+  })),
 ];

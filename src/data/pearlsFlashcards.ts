@@ -5685,7 +5685,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   sourceChapter: 3,
   sourcePages: '25–26',
   sourceEdition: '3rd edition (2016)'
-}
+},
   {
     id: 'pearls:ch15:abdominal-vascular-zones',
     lessonId: 'abdominoplasty', topic: 'Body contouring', world: 'Aesthetic Surgery',

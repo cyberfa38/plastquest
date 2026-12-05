@@ -4328,3 +4328,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Independent specialist clinical validation and final visual UI inspection remain pending.
 - Latest lesson/report/roadmap edits require fresh GitHub Actions verification.
 - **Next Study Room topic:** Hand and Wrist Infections. Inspect existing lesson/source mapping before editing or creating anything.
+
+
+## 2026-12-05 — Hand Infections retrospective source and question audit
+
+- Re-inspected Janis Chapter 95 (pp. 1316–1336), Q&A Companion Chapter 95 (pp. 831–836), and UEMS 2024 Hand Surgery soft-tissue disorders (pp. 84–85) plus septic arthritis mapping (p. 88).
+- Confirmed the existing 22-section Study Room lesson and direct route; no duplicate lesson created.
+- Confirmed 22/22 independent Reveal Answer checkpoints.
+- Rebalanced 20 final SBA answer positions to A–E four each and aligned all answer text with keyed options.
+- Reconfirmed paronychia/felon/whitlow distinction, deep-space anatomy, horseshoe/collar-button abscess, Kanavel signs and selective early nonoperative management, fight/animal-bite organisms, septic joint aspiration, atypical cultures, necrotising infection and high-pressure injection injuries.
+- Structural checks: zero missing checkpoints, invalid answer keys, duplicate checkpoint prompts, duplicate SBA prompts or exact checkpoint–SBA prompt overlaps.
+- Lesson v1.0.1; report: `docs/content-reviews/HAND_INFECTIONS_REVIEW.md`.
+- Independent specialist clinical validation and final visual UI inspection remain pending.
+- Latest lesson/report/roadmap edits require fresh GitHub Actions verification.
+- **Next Study Room topic:** Hand Tumours and Masses. Inspect existing lesson/source mapping before editing or creating anything.

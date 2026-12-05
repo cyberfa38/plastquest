@@ -12,7 +12,7 @@
 - Do not create cards merely to increase deck size. Omit low-value, ambiguous, outdated or poorly supported facts.
 - A book chapter may map to several Study Room lessons and vice versa. Existing Study Room checkpoints are not eligible for automatic conversion.
 
-**Sequence rule:** Continue in printed Pearls chapter order. Chapters 1–20 have been audited in the current sequential pass; the next chapter is Chapter 21 — Skin-Sparing Mastectomy. Chapter 1 was reviewed and intentionally produced no learner flashcards because its content is study-method advice rather than plastic-surgery knowledge. Existing cards from later chapters are preserved as historical additions; they do not change the next-chapter pointer.
+**Sequence rule:** Continue in printed Pearls chapter order. Chapters 1–21 have been audited in the current sequential pass; the next chapter is Chapter 22 — Nipple-Sparing Mastectomy. Chapter 1 was reviewed and intentionally produced no learner flashcards because its content is study-method advice rather than plastic-surgery knowledge. Existing cards from later chapters are preserved as historical additions; they do not change the next-chapter pointer.
 
 **Status:** Direct = dedicated lesson; Partial/split = coverage distributed across lessons or scope differs; No dedicated lesson = no clear standalone equivalent identified. This is a catalogue-level map, not proof that every chapter has been fully extracted.
 
@@ -40,7 +40,7 @@
 | 18 | Breast Augmentation (p.143) | Breast Augmentation; Augmentation-Mastopexy | Direct. Audited 2026-12-06; 16 original cards added to existing Breast Augmentation lesson. |
 | 19 | Breast Implant Efficacy and Safety (p.151) | Breast Augmentation; Implant-Based Breast Reconstruction; Secondary Breast Reconstruction | Partial/split. Audited 2026-12-06; 12 original cards added to existing lessons. |
 | 20 | Breast Cancer (p.157) | Breast Cancer; Oncoplastic Breast Surgery; Breast Assessment | Direct/partial. Audited 2026-12-06; 16 original cards added to existing lesson. |
-| 21 | Skin-Sparing Mastectomy (p.175) | Breast Cancer; Implant-Based Breast Reconstruction; Autologous Breast Reconstruction | Partial/split. |
+| 21 | Skin-Sparing Mastectomy (p.175) | Breast Cancer; Implant-Based Breast Reconstruction; Autologous Breast Reconstruction | Partial/split. Audited 2026-12-06; 12 original cards added to existing lesson. |
 | 22 | Nipple-Sparing Mastectomy (p.179) | Breast Cancer; Breast Assessment; Nipple-Areolar Reconstruction; Implant-Based Breast Reconstruction | Partial/split. |
 | 23 | Expander–Implant and Nipple–Areolar Reconstruction (p.181) | Implant-Based Breast Reconstruction; Nipple-Areolar Reconstruction; Secondary Breast Reconstruction | Direct/split. |
 | 24 | Breast Reconstruction: Alternative Flaps (p.195) | Autologous Breast Reconstruction; Basics of Flaps | Direct/partial. |

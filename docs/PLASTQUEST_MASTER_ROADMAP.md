@@ -3595,7 +3595,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Confirmed direct App.tsx rendering through LessonRenderer, lessonSearchIndex entry and sourceCrosswalk topic entry.
 - Logged missing Hewes flap detail, 9 checkpoint/final-MCQ overlap pairs and the Hughes flap division timing range across sources. No learner-facing teaching text, checkpoint or MCQ was changed.
 - Review record: `docs/content-reviews/EYELID_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
-- GitHub Actions Build check triggered by the metadata update; final status to be appended after completion.
+- GitHub Actions Build check #2329 completed successfully.
 - **Next existing Head & Neck topic in visible App order: Ear reconstruction.**
 
 

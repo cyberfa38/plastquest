@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeft, BookOpen, CheckCircle2, Clock3, Layers, RotateCcw, Search, Sparkles } from 'lucide-react';
+import { ArrowLeft, BookOpen, CheckCircle2, Layers, RotateCcw, Search, Sparkles } from 'lucide-react';
 import {
   flashcards, getFlashcardDecks, getFlashcardStats, selectFlashcardSession,
   type Flashcard, type FlashcardProgress, type FlashcardRating,

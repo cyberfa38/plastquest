@@ -4187,3 +4187,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Independent specialist clinical validation and final visual UI inspection remain pending.
 - Latest lesson/report/roadmap edits require fresh GitHub Actions verification.
 - **Next Study Room topic:** Congenital Hand Anomalies (Janis Chapter 72). Inspect existing lesson/source mapping before editing or creating anything.
+
+
+## 2026-12-05 — Congenital Hand Anomalies retrospective audit
+
+- Re-inspected Janis Chapter 72 (pp. 988–1013), Q&A Companion Chapter 72 (pp. 639–650), and UEMS 2024 congenital hand competencies (pp. 93–94).
+- Confirmed the existing dedicated lesson and direct Study Room route; no duplicate lesson was created.
+- Confirmed 24 teaching sections, 24 independent Reveal Answer checkpoints and 20 original final SBA questions.
+- Balanced SBA answer positions to A–E four each, preserving keyed correct answers; corrected the Wassel answer text.
+- Reconfirmed key distinctions: IFSSH classification; complex versus complicated syndactyly terminology; incomplete ossification in infant syndactyly imaging; staged release for vascular safety; modified Blauth IIIA/IIIB CMC stability; and UEMS BASIC/INTERMEDIATE/ADVANCED scope.
+- Structural checks: zero invalid answer keys, duplicate checkpoint prompts, duplicate SBA prompts or exact checkpoint–SBA prompt overlaps.
+- Lesson v1.0.1; report: `docs/content-reviews/CONGENITAL_HAND_ANOMALIES_REVIEW.md`.
+- Independent specialist clinical validation and final visual UI inspection remain pending.
+- Latest lesson/report/roadmap edits require fresh GitHub Actions verification.
+- **Next Study Room topic:** Carpal Bone Fractures (Janis Chapter 73). Inspect existing interactive pilot and source mapping before editing or creating anything.

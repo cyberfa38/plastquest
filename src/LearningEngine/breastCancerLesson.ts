@@ -36,9 +36,11 @@ export const breastCancerLesson: PlasticSurgeryLesson = {
     { sourceId: 'essentials-2022-ch56', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 56: Breast Cancer', pageRange: 'pp. 763–776', mappingVerified: true, contentInspected: true },
     { sourceId: 'essentials-qa-2023-ch56', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 56: Breast Cancer', pageRange: 'pp. 508–516', mappingVerified: true, contentInspected: true },
     { sourceId: 'uems-2024-breast-cancer', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Breast Surgery — Breast Cancer', pageRange: 'pp. 31–34', mappingVerified: true, contentInspected: true },
+    { sourceId: 'pearls-2016', title: 'Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom (2016)', chapter: 'Chapter 20: Breast Cancer; Chapter 21: Skin-Sparing Mastectomy; Chapter 22: Nipple-Sparing Mastectomy', pageRange: 'pp. 157–180', mappingVerified: true, contentInspected: true },
+    { sourceId: 'case-review-2014', title: 'Albert S. Woo et al., Plastic Surgery Case Review: Oral Board Study Guide (2014)', chapter: 'Chapter 25: Breast Cancer Reconstruction', pageRange: 'pp. 109–112', mappingVerified: true, contentInspected: true },
  ],
  version: '1.0.0',
- lastReviewed: '2026-12-03',
+ lastReviewed: '2026-12-05',
  sections: [
  {
  id: 'bc-presentation', title: 'Presentation and first priorities', kind: 'key-points', estimatedMinutes: 5,
@@ -78,7 +80,7 @@ export const breastCancerLesson: PlasticSurgeryLesson = {
  },
  {
  id: 'bc-staging', title: 'Staging and prognostic factors', kind: 'algorithm', estimatedMinutes: 7,
- content: 'Breast cancer staging integrates the primary tumour (T), regional nodes (N) and distant metastasis (M). The prognostic stage also incorporates tumour biology, including grade and biomarkers, and may differ from anatomic stage. Assess tumour size and local extent, skin or chest-wall involvement, regional nodal status and evidence of distant disease when clinically indicated. reproduces an older staging table; use the current UICC/AJCC edition and local staging protocol rather than memorising that historical table.',
+ content: 'Breast cancer staging integrates the primary tumour (T), regional nodes (N) and distant metastasis (M). The prognostic stage also incorporates tumour biology, including grade and biomarkers, and may differ from anatomic stage. Assess tumour size and local extent, skin or chest-wall involvement, regional nodal status and evidence of distant disease when clinically indicated. The textbook reproduces an older staging table; use the current UICC/AJCC edition and local staging protocol rather than memorising that historical table.',
  bullets: ['Separate anatomic TNM stage from prognostic stage.', 'Record tumour size, skin/chest-wall involvement and nodal findings.', 'Use appropriate imaging for suspected locally advanced or metastatic disease.', 'Integrate grade, ER, PR and HER2 into prognostic and treatment planning.', 'Confirm the current staging edition before assigning a formal stage.'],
  checkpoint: { question: 'Why should the 2018-era TNM table in an older textbook not be used as the sole current staging reference?', expectedAnswer: 'Staging systems are periodically revised and prognostic staging includes biologic factors; use the current UICC/AJCC edition.', explanation: 'A textbook table is useful for principles but may not reflect the latest edition or local protocol.' },
  },

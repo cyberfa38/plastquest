@@ -4814,7 +4814,9 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 
 - Added 23 original flashcards from Chapter 13 (printed pp. 99–104), mapped to the verified existing Study Room lesson ID `soft-tissue-fillers`.
 - Coverage: ideal filler properties and movement-related longevity, gentle fat harvest and processing, small-aliquot grafting, tethered-scar limitations, HA properties and cross-linking, CaHA and PLLA mechanisms, permanent-filler trade-offs, regional anaesthesia, threading/fanning/cross-hatching, bruising prevention, contour irregularities, nodules and HA-specific hyaluronidase, high-risk facial vessels, early vascular warning signs, midface-first planning and additional regional applications.
-- Excluded obsolete collagen product brands, fixed duration claims, routine medication cessation advice and the 2016 source's outdated vascular-occlusion rescue regimen. Suspected vascular compromise is framed as an emergency requiring a current protocol, not a historical prescription.
+- Cross-checked the Chapter 13 vascular-occlusion passage against Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 105, pp. 1474–1475. The original 2016 Pearls recommendations (slow/low-pressure injection, sudden pain or blanching, topical nitroglycerin, HA hyaluronidase, and a cited proposal for 1 week of LMWH) are retained as source-specific historical content rather than silently discarded.
+- Added Janis-source cards for its immediate high-dose pulsed hyaluronidase description (450–600 units hourly until clinical improvement), listed adjuncts (nitropaste, warm compresses, aspirin, sildenafil, possible hyperbaric therapy) and emergency ophthalmology consultation for vision loss. Janis itself calls this an evolving area and cites DeLorenzi 2017; these are identified as 2022 textbook recommendations, not declared a universal 2026 protocol.
+- Corrected the prior unsupported label that called the 2016 rescue regimen simply “outdated.” A later source's omission of LMWH is not proof that the 2016 proposal is ineffective; it is now clearly attributed to its source and date.
 - The explanations connect each recall fact to graft survival, tissue plane, product behaviour, anatomy, contour outcomes or complication prevention. All 23 cards remain `source-extracted`, not clinically validated.
 - Total Pearls flashcard IDs: 399; existing IDs and review history are preserved.
 - Medical Search now indexes all Pearls flashcards and supports direct one-card review from search results. The search integration build and Worker check passed in Build check run `47566122472`; the Chapter 13 card commit has a separate CI run queued and must be verified before final sign-off.
@@ -4831,3 +4833,11 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - All 24 cards are source-extracted and remain subject to clinical review. Medical Search automatically indexes these cards and links each result to its existing lesson/card review flow.
 - Total Pearls flashcard IDs: 423; duplicate-ID check required before final CI sign-off.
 - **Next source chapter: Chapter 15 — Body Contouring (printed p. 115).**
+
+
+## 2026-12-05 — Chapter 13 vascular-occlusion source comparison correction
+
+- User correctly challenged the unsupported claim that the 2016 Pearls vascular-occlusion advice was outdated merely because of its publication date. That claim was withdrawn.
+- Compared Pearls Chapter 13 (2016, printed p. 104–105) with Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 105, pp. 1474–1475, and its cited DeLorenzi 2017 high-dose pulsed hyaluronidase protocol.
+- Restored attribution to the 2016 text for slow/low-pressure injection, sudden pain or blanching, topical nitroglycerin, hyaluronidase for HA, and the historical one-week LMWH proposal. Added separate Janis 2022 cards for the high-dose pulsed HA protocol, adjuncts and urgent ophthalmology escalation for visual symptoms.
+- The two source eras are distinguished explicitly. Janis's 2022 recommendations are not represented as a universally current 2026 protocol; clinical application requires current local guidance. No source recommendation is removed solely because it is absent from a later text.

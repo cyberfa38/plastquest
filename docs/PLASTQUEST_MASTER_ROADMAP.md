@@ -4553,3 +4553,11 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - [x] Added 10 independent section checkpoints to Fat Grafting and 11 to Hair Transplantation, and connected both lesson factories to their checkpoint maps.
 - [x] Improved the global validator to parse both object-based and helper-based lesson sections/questions, recognise map-backed checkpoints and accept the existing four- or five-option SBA formats while validating answer indices.
 - [ ] Verify GitHub Actions #2681 against all 115 lesson modules and confirm the final totals reconcile before declaring structural checkpoint coverage complete.
+
+
+## 2026-12-05 — Full 115-file checkpoint audit result
+- [x] The global validator completed against all **115** `*Lesson.ts(x)` modules: **2,048 teaching sections**, **2,048 independent section checkpoints**, and **2,104 final Knowledge Check questions** were parsed. All 115 lesson files contained a structured sections array and a separate final question bank.
+- [x] The audit validated both object-based and helper-based lesson structures, checked checkpoint question/expected-answer/explanation completeness where applicable, checked duplicate prompts and validated helper-question option counts and answer indices.
+- [x] GitHub Actions #2681 reported: `files:115`, `lessonsWithSections:115`, `sections:2048`, `checkpoints:2048`, `finalQuestions:2104`, `helperSections:411`, `helperQuestions:390`; the structural validator passed.
+- [x] #2681 then failed at TypeScript compilation because the 13 newly added Facial Fractures checkpoint explanations had a separator formatting error. Corrected in commit `f73190a673b2721c51f3a1f425ce8de54c2d4564`.
+- [ ] Verify GitHub Actions #2683 after the Facial Fractures syntax correction; build, TypeScript, Vite and Worker checks must all pass before closing this audit stage.

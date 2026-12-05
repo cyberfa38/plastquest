@@ -2489,7 +2489,8 @@ if (implantBasedBreastReconstructionNode) {
   implantBasedBreastReconstructionNode.sources = [
     { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 58: Implant-Based Breast Reconstruction', pages: 'pp. 794–804', verified: true, note: 'Directly inspected for implant versus autologous comparison, ADM, device selection, mastectomy flap viability, two-stage and direct-to-implant procedures, pocket planes, infection/exposure, radiotherapy and long-term outcomes.' },
     { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 58: Implant-Based Breast Reconstruction', pages: 'pp. 527–533', verified: true, note: 'Directly inspected for ADM, prepectoral reconstruction, two-stage expansion, mastectomy flap viability, patient selection, radiotherapy and early complications.' },
-    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Breast Reconstruction — Implant Based Techniques', pages: 'pp. 37–38', verified: true, note: 'Mapped indications and contraindications, implant/expander anatomy, alloplastic and dermal materials, infection, extrusion, capsular contracture, radiotherapy, BIA-ALCL, BIA-SCC, consent, subpectoral pocket and staged/prepectoral reconstruction.' },
+    { sourceId: 'pearls-2016', title: 'Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom (2016)', chapter: 'Chapter 23: Expander–Implant and Nipple–Areolar Reconstruction', pages: 'pp. 181–194', verified: true, note: 'Inspected for expander/implant reconstruction principles, device-related complications and implant-associated lymphoma context.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Breast Reconstruction — Implant Based Techniques', pages: 'pp. 37–38', verified: true, note: 'Mapped indications and contraindications, implant/expander anatomy, alloplastic and dermal materials, infection, extrusion, capsular contracture, radiotherapy, BIA-ALCL, BIA-SCC, consent, subpectoral pocket and staged/prepectoral reconstruction, plus basic operative safety and intermediate/advanced technical competencies.' },
   ];
   implantBasedBreastReconstructionNode.uemsCompetencies = [
     'Understand indications, contraindications, device anatomy and tissue interface',
@@ -2499,6 +2500,7 @@ if (implantBasedBreastReconstructionNode) {
     'Assess patient suitability and optimise smoking and systemic disease',
     'Obtain informed consent and set realistic expectations',
     'Understand subpectoral pocket creation, expander exchange and advanced prepectoral techniques',
+    'Apply basic operative safety: antibiotic and drain planning, glove changes, safe table use, pressure-area protection and prevention of positioning-related nerve injury',
   ];
   implantBasedBreastReconstructionNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }

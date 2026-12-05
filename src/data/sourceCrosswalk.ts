@@ -2772,6 +2772,7 @@ if (genitourinaryNode) {
   genitourinaryNode.sourceStatus = 'source-mapped';
   genitourinaryNode.objectives = [
     'Explain GU embryology, sexual differentiation and external genital anatomy',
+    'Assess ambiguous genitalia/DSD with appropriate investigations, sensitive communication and MDT input',
     'Assess congenital vaginal agenesis and understand dilation and reconstructive options',
     'Assess acquired vaginal/vulvar defects and select grafts, local, regional or free flaps',
     'Classify hypospadias and plan distal, proximal and staged urethral reconstruction',
@@ -2784,13 +2785,14 @@ if (genitourinaryNode) {
   genitourinaryNode.sources = [
     { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 65: Genitourinary Reconstruction', pages: 'pp. 880–889', verified: true, note: 'Directly inspected for GU embryology, male/female genital anatomy, vascular and neural supply, vaginal agenesis and acquired vaginal/vulvar defects, hypospadias, epispadias, Peyronie disease, penile and scrotal reconstruction, and Fournier gangrene.' },
     { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 65: Genitourinary Reconstruction', pages: 'pp. 578–584', verified: true, note: 'Directly inspected for examinable GU embryology, vaginal agenesis, vaginal reconstruction techniques, hypospadias, epispadias, penile reconstruction and Fournier gangrene.' },
-    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Epispadias, Anomalies of Female Genitalia, Ambiguous Genitalia and Acquired Perineal Defects', pages: 'p. 80', verified: true, note: 'Mapped basic knowledge of genital anatomy and multidisciplinary care, intermediate principles of epispadias and genital reconstruction, and advanced acquired genital reconstruction competencies.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Epispadias, Anomalies of Female Genitalia, Ambiguous Genitalia and Acquired Perineal Defects', pages: 'pp. 80–82', verified: true, note: 'Mapped basic knowledge of genital anatomy, psychological management and MDT care; intermediate knowledge of epispadias, MRKH and male genital reconstruction; advanced chromosome and sex-steroid assessment in ambiguous genitalia; and clinical/technical skills for grafts, flaps, urethral and genital reconstruction.' },
   ];
   genitourinaryNode.uemsCompetencies = [
     'Demonstrate knowledge of normal external genital anatomy and variations and psychological/MDT management',
     'Understand epispadias and bladder exstrophy and principles of treatment',
     'Understand congenital and acquired female genital defects and functional goals',
     'Understand male genital reconstruction after infection, cancer, trauma and vascular malformation',
+    'Assess ambiguous genitalia/DSD with chromosome and sex-steroid profiles and an MDT approach',
     'Understand staged buccal mucosal or bladder mucosal urethral reconstruction',
     'Understand skin graft and flap reconstruction of the urethra, penis, scrotum and female genitalia',
   ];

@@ -30,6 +30,10 @@ export const facialReanimationLesson: PlasticSurgeryLesson = {
     { sourceId: 'essentials-2022-ch47', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 47: Facial Reanimation', pageRange: 'pp. 633–654', mappingVerified: true, contentInspected: true },
     { sourceId: 'essentials-qa-2023-ch47', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 47: Facial Reanimation', pageRange: 'pp. 428–438', mappingVerified: true, contentInspected: true },
     { sourceId: 'uems-2024-facial-reanimation', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Facial Reanimation', pageRange: 'pp. 108–109', mappingVerified: true, contentInspected: true },
+    { sourceId: 'uems-2024-microsurgery', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Microsurgery — free functional muscle transfer competencies', pageRange: 'pp. 121–124', mappingVerified: true, contentInspected: true },
+    { sourceId: 'pearls-of-wisdom-ch53-facial-reanimation', title: 'Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom', chapter: 'Chapter 53: Head and Neck Reconstruction — facial reanimation', pageRange: 'pp. 517–526', mappingVerified: true, contentInspected: true },
+    { sourceId: 'pearls-of-wisdom-ch95-facial-reanimation', title: 'Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom', chapter: 'Chapter 95: High-Yield Topics — facial paralysis and reanimation', pageRange: 'pp. 899–901', mappingVerified: true, contentInspected: true },
+    { sourceId: 'case-review-2014-ch20-facial-paralysis', title: 'Plastic Surgery Case Review: Oral Board Study Guide (2014)', chapter: 'Chapter 20: Facial Paralysis', pageRange: 'pp. 85–90', mappingVerified: true, contentInspected: true },
   ],
   sections: [
     {

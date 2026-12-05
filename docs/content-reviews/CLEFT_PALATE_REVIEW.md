@@ -84,3 +84,8 @@ These are source-comparison observations, not automatic requests to rewrite teac
 - App, pilot catalog, LessonRenderer wrapper and search-index registration: verified.
 - Independent specialist clinical validation: pending.
 - Build: GitHub Actions run triggered by the lesson update; final status to be appended after completion.
+
+
+## Build verification
+
+- GitHub Actions **Build check #2311** completed successfully after the lesson update.

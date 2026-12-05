@@ -33,9 +33,10 @@ export const gynecomastiaLesson: PlasticSurgeryLesson = {
     { sourceId: 'essentials-2022-ch55', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 55: Gynecomastia', pageRange: 'pp. 753–762', mappingVerified: true, contentInspected: true },
     { sourceId: 'essentials-qa-2023-ch55', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 55: Gynecomastia', pageRange: 'pp. 499–507', mappingVerified: true, contentInspected: true },
     { sourceId: 'uems-2024-breast-surgery', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Breast Surgery — benign breast conditions and aesthetic breast surgery', pageRange: 'pp. 34–37', mappingVerified: true, contentInspected: true },
+    { sourceId: 'pearls-2016-ch27', title: 'Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom (2016)', chapter: 'Chapter 27: Gynecomastia', pageRange: 'pp. 231–238', mappingVerified: true, contentInspected: true },
  ],
  version: '1.0.0',
- lastReviewed: '2026-12-03',
+ lastReviewed: '2026-12-05',
  sections: [
  {
  id: 'gy-definition', title: 'True gynecomastia and pseudogynecomastia', kind: 'key-points', estimatedMinutes: 5,

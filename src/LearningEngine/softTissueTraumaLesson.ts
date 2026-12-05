@@ -45,7 +45,9 @@ export const softTissueTraumaLesson: PlasticSurgeryLesson = {
         'Open-fracture classification, fracture fixation and orthoplastic timing are covered in the dedicated Open Fractures and Orthoplastic Care lesson.',
         'Detailed crush and degloving patterns are covered in the dedicated Crush and Degloving lesson.'
       ]
-    },
+    ,
+ checkpoint: { question: "A patient has a small extremity wound after a high-energy mechanism. What should determine the severity assessment and treatment plan?", expectedAnswer: "The mechanism and energy transfer, wound depth and tissue loss, perfusion, contamination, associated structural injury and the patient's physiological state.", explanation: "A small skin opening can hide major deeper injury; assess the whole patient and limb." },
+ },
     {
       id: 'stt-mechanism',
       title: '2. Mechanism and wound pattern',
@@ -63,7 +65,9 @@ export const softTissueTraumaLesson: PlasticSurgeryLesson = {
           ['Bite', 'Puncture, laceration or crush with oral contamination', 'Polymicrobial infection and deep structural injury']
         ]
       }
-    },
+    ,
+ checkpoint: { question: "A crush injury has a small skin opening but extensive swelling. Why may the zone of injury be larger than the visible wound?", expectedAnswer: "Compression can damage muscle, vessels, nerves and deeper tissues beyond the skin opening, with evolving tissue necrosis.", explanation: "Mechanism predicts depth and extent; do not judge injury severity by skin appearance alone." },
+ },
     {
       id: 'stt-history-exam',
       title: '3. Focused history and systematic wound examination',
@@ -78,7 +82,9 @@ export const softTissueTraumaLesson: PlasticSurgeryLesson = {
         'Document baseline findings before interventions that may change the examination.',
         'Use radiographs or other imaging when a foreign body, fracture, joint involvement or deeper injury is suspected.'
       ]
-    },
+    ,
+ checkpoint: { question: "What must be documented during the initial assessment of an extremity soft-tissue wound?", expectedAnswer: "Mechanism, time, contamination, foreign material, tetanus status, comorbidities and medications, plus wound dimensions, perfusion, motor and sensory function, tendon and joint integrity.", explanation: "Examine the entire limb and document baseline neurovascular and functional status before intervention." },
+ },
     {
       id: 'stt-viability',
       title: '4. Tissue viability and the zone of injury',
@@ -102,7 +108,9 @@ export const softTissueTraumaLesson: PlasticSurgeryLesson = {
           ['Bone', 'Hard, healthy surface with punctate bleeding when assessed', 'Fracture debridement strategy belongs in the open-fracture pathway']
         ]
       }
-    },
+    ,
+ checkpoint: { question: "Which clinical features should be combined when judging tissue viability during debridement?", expectedAnswer: "Colour, temperature, capillary refill, dermal bleeding, attachment, consistency and tissue-specific function such as muscle contractility.", explanation: "No single sign is sufficient; assess skin, fat, tendon, muscle and bone according to their tissue characteristics." },
+ },
     {
       id: 'stt-irrigation',
       title: '5. Irrigation, foreign-body removal and wound preparation',
@@ -116,7 +124,9 @@ export const softTissueTraumaLesson: PlasticSurgeryLesson = {
         'Remove foreign material carefully; consider imaging when a retained foreign body is suspected.',
         'Reassess depth, tissue viability and associated injury after wound preparation.'
       ]
-    },
+    ,
+ checkpoint: { question: "What are the main goals of irrigation in an acute contaminated extremity wound?", expectedAnswer: "Remove visible debris and foreign material, reduce contaminant burden and permit reliable wound assessment.", explanation: "Use adequate exposure and irrigation without causing avoidable tissue damage; remove embedded material carefully." },
+ },
     {
       id: 'stt-debridement',
       title: '6. Debridement principles',
@@ -130,7 +140,9 @@ export const softTissueTraumaLesson: PlasticSurgeryLesson = {
         'Reassess the full wound, including deeper pockets and exposed structures.',
         'Plan staged reassessment when viability is uncertain rather than forcing a definitive closure.'
       ]
-    },
+    ,
+ checkpoint: { question: "What is the central principle of surgical debridement in a traumatic wound?", expectedAnswer: "Remove clearly nonviable tissue and foreign material while preserving viable structures, using systematic exposure and reassessment.", explanation: "Avoid indiscriminate excision; tissue viability and the zone of injury may evolve." },
+ },
     {
       id: 'stt-closure',
       title: '7. Choosing the wound-closure strategy',
@@ -152,7 +164,9 @@ export const softTissueTraumaLesson: PlasticSurgeryLesson = {
         'A wound that is not ready for closure should receive a clear temporary-care and reassessment plan.',
         'Choose reconstruction according to function, durability, patient factors and defect requirements.'
       ]
-    },
+    ,
+ checkpoint: { question: "A wound is contaminated and tissue viability is uncertain. Which closure strategy may be safer than immediate primary closure?", expectedAnswer: "Delayed primary closure after wound care and reassessment, or secondary intention/definitive reconstruction when appropriate to the defect.", explanation: "Closure depends on cleanliness, perfusion, tissue loss, tension, dead space and associated injury." },
+ },
     {
       id: 'stt-temporary',
       title: '8. Temporary wound care and reassessment',
@@ -166,7 +180,9 @@ export const softTissueTraumaLesson: PlasticSurgeryLesson = {
         'Document the next review time and the clinical questions to reassess.',
         'Escalate new pain, progressive swelling, infection, bleeding or neurovascular change.'
       ]
-    },
+    ,
+ checkpoint: { question: "When is negative-pressure wound therapy appropriate in an extremity wound?", expectedAnswer: "As a temporary adjunct after adequate debridement and haemostasis in selected wounds, while definitive closure is organised.", explanation: "It does not replace debridement or coverage and must not be applied over unprotected vulnerable structures." },
+ },
     {
       id: 'stt-complications',
       title: '9. Complications, documentation and follow-up',
@@ -180,7 +196,9 @@ export const softTissueTraumaLesson: PlasticSurgeryLesson = {
         'Provide written wound-care instructions and clear return precautions.',
         'Document the rationale for primary, delayed or non-closure.'
       ]
-    }
+    ,
+ checkpoint: { question: "A patient returns with increasing pain, wound breakdown and reduced finger movement after wound closure. What complications must be considered?", expectedAnswer: "Infection, retained foreign body, tissue necrosis, dehiscence, stiffness and a missed tendon, nerve, vessel or joint injury.", explanation: "Follow-up should reassess function and perfusion, not only wound appearance." },
+ }
   ],
   knowledgeCheck: [
     {

@@ -2129,7 +2129,7 @@ if (augmentationMastopexyNode) {
   augmentationMastopexyNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }
 
-// Mastopexy — Janis Chapter 52, Q&A Companion Chapter 52 and UEMS 2024 Breast Surgery pages 30–31 directly inspected.
+// Mastopexy — Janis Chapter 52, Q&A Companion Chapter 52, Pearls of Wisdom Chapter 28, Case Review 2014 Chapter 28 and UEMS 2024 Breast Surgery directly inspected.
 const mastopexyNode = curriculumRegistry.find(n => n.domain === 'Breast' && n.topic.toLowerCase() === 'mastopexy');
 if (mastopexyNode) {
   mastopexyNode.sourceStatus = 'source-mapped';
@@ -2141,20 +2141,22 @@ if (mastopexyNode) {
     'Describe pedicle choice, parenchymal pillar closure, internal shaping and autoaugmentation principles',
     'Recognise wound problems, T-junction breakdown, asymmetry, high-riding nipple and recurrent ptosis',
     'Plan mastopexy in massive weight loss, after explantation and with selected augmentation scenarios',
+    'Counsel about scars, sensation, lactation, recurrence, limitations and revision',
   ];
   mastopexyNode.prerequisites = ['Breast anatomy and embryology', 'Congenital breast deformities', 'Breast augmentation', 'Breast assessment'];
   mastopexyNode.sources = [
-    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 52: Mastopexy', pages: 'pp. 710–727', verified: true, note: 'Directly inspected for ptosis aetiology and Regnault classification, preoperative evaluation, measurements, skin patterns, periareolar/vertical/Wise techniques, parenchymal support, massive-weight-loss planning, complications and outcomes.' },
-    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 52: Mastopexy', pages: 'pp. 476–480', verified: true, note: 'Directly inspected for SBA themes covering ptosis classification, pseudoptosis, skin-pattern selection, measurements, post-weight-loss planning and complications.' },
-    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Breast Surgery — Basic Sciences and Breast Assessment; Surgery of the Breast', pages: 'pp. 30–31', verified: true, note: 'Mapped breast aesthetic analysis, measurement, psychological suitability, surgical planning, consent and knowledge of different breast reduction and mastopexy patterns. UEMS does not prescribe one universal mastopexy technique or pedicle.' },
+    { sourceId: 'essentials', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 52: Mastopexy', pages: 'pp. 710–727', verified: true, note: 'Primary source directly inspected for ptosis assessment/classification, measurements, expectations, skin patterns, mastopexy techniques, parenchymal support, post-weight-loss/explantation considerations, complications and outcomes.' },
+    { sourceId: 'external-review', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 52: Mastopexy', pages: 'pp. 476–485', verified: true, note: 'Directly inspected for case-based assessment, pseudoptosis management, skin-pattern selection, vertical techniques, complications and post-weight-loss decision-making.' },
+    { sourceId: 'pearls-2016', title: 'Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom (2016)', chapter: 'Chapter 28: Breast Reduction and Mastopexy', pages: 'pp. 239–245', verified: true, note: 'Supplementary board-review source; the combined chapter includes reduction and mastopexy content.' },
+    { sourceId: 'case-review-2014', title: 'Plastic Surgery Case Review: Oral Board Study Guide (2014)', chapter: 'Chapter 28: Mastopexy/Augmentation', pages: 'pp. 119–122', verified: true, note: 'Directly inspected for ptosis work-up, Regnault assessment, skin patterns, NAC pedicle preservation, combined/staged procedures and consent; historical screening thresholds are not adopted as current rules.' },
+    { sourceId: 'uems-2024', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Breast Surgery — Basic Sciences and Breast Assessment; Technical Skills and Procedures', pages: 'pp. 30–31, 36–37', verified: true, note: 'Mapped breast assessment, history/examination, planning/consent, reduction/mastopexy patterns, and periareolar/vertical/Wise-pattern technical skills. UEMS does not mandate one universal technique or pedicle.' },
   ];
   mastopexyNode.uemsCompetencies = [
-    'Demonstrate knowledge of breast aesthetic analysis, measurements and asymmetry',
-    'Take a focused breast history and examine the breast and axilla; arrange investigations when indicated',
-    'Understand different designs and patterns of breast reduction and mastopexy and their applications',
-    'Demonstrate advanced judgement, diagnostic synthesis and surgical planning for aesthetic breast interventions',
-    'Explain and obtain consent, assess psychological suitability and manage postoperative dissatisfaction',
-    'UEMS does not prescribe one universal mastopexy skin pattern, pedicle or autoaugmentation technique',
+    'Take a targeted breast history and perform breast examination with aesthetic considerations',
+    'Assess breast envelope, volume, footprint, ptosis and asymmetry and formulate an individual surgical plan',
+    'Understand and perform periareolar, vertical and Wise-pattern mastopexy',
+    'Counsel and consent patients, assess psychological suitability and manage postoperative dissatisfaction',
+    'Recognise that UEMS specifies competencies and technical patterns rather than one mandatory pedicle or operative algorithm',
   ];
   mastopexyNode.contentChecklist = { ...emptyChecklist, coreKnowledge: true, anatomy: true, assessmentAndClassification: true, principlesAndOptions: true, operativePrinciples: true, complications: true, outcomesAndFollowUp: true, recall: true };
 }

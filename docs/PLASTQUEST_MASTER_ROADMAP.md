@@ -4048,3 +4048,17 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Review report: `docs/content-reviews/ABDOMINAL_WALL_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
 - GitHub Actions verification pending.
 - **Next Study Room topic in App order: Posterior Trunk Reconstruction.**
+
+
+## 2026-12-05 — Posterior Trunk Reconstruction audit
+
+- Confirmed Study Room order from App.tsx: Abdominal Wall Reconstruction → Posterior Trunk Reconstruction → Perineal Reconstruction.
+- Audited Janis Essentials Chapter 63 (pp. 863–871), Q&A Companion Chapter 63 (pp. 566–571), and UEMS 2024 general reconstructive technique competencies (pp. 134–135, 143). UEMS does not define a separate posterior trunk module.
+- Confirmed posterior trunk anatomy, wound assessment, hardware preservation, debridement/staging, lateral defect coverage, paraspinous/trapezius/latissimus/reverse latissimus/lumbar perforator/omental/gluteal/VRAM options, recipient vessel limitations, vascularised bone, CSF leak and epidural haematoma management.
+- Corrected NPWT wording to match the Q&A Companion: avoid NPWT when a dural leak may be present; removed unsupported mechanistic wording.
+- Rewrote all 16 independent Reveal Answer checkpoint prompts/answers to reduce repeated testing of the same fact. Verified 16 sections and 16 checkpoints.
+- Preserved 20 final MCQs except the source-aligned NPWT answer wording; rebalanced answer positions to four each across A–E. Verified five options, all answer keys, unique prompts and no exact checkpoint/MCQ prompt overlap.
+- Confirmed App import/direct Study Room route and Source Crosswalk mapping. Updated lesson to version 1.0.1.
+- Review report: `docs/content-reviews/POSTERIOR_TRUNK_RECONSTRUCTION_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- GitHub Actions verification pending.
+- **Next Study Room topic in App order: Perineal Reconstruction.**

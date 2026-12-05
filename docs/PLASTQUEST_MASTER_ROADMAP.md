@@ -3825,3 +3825,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Coverage record: `docs/content-reviews/HEAD_NECK_COVERAGE_CLOSURE.md`.
 - Retrospective checkpoint sweep, global Study Room UI audit, Turkish localisation, iOS/mobile compatibility and independent specialist clinical validation remain separate pending phases.
 - **Next domain in App order: Breast — first topic: Breast anatomy and embryology.**
+
+
+## 2026-12-05 — Breast Anatomy and Embryology audit
+
+- Started the Breast section in visible App order.
+- Audited the existing lesson against Janis Essentials Chapter 49 (pp. 667–677), Q&A Companion Chapter 49 (pp. 447–455), Pearls of Wisdom Chapter 17 (pp. 135–142) and UEMS 2024 Breast Surgery Basic Sciences/Assessment (p. 30).
+- Preserved all 15 teaching sections, 15 section checkpoints and 20 final MCQs. Refined 12 checkpoint prompts to reduce overlap with final MCQs; answer keys and final MCQs remain unchanged.
+- Added Pearls Chapter 17 to internal source metadata. Searched the 2014 Case Review; no directly relevant breast anatomy/embryology case/chapter was identified.
+- Confirmed direct App.tsx rendering through LessonRenderer, lessonSearchIndex entry and sourceCrosswalk topic entry.
+- Logged source nuances: mammary ridge timing (lesson ~4th week vs Pearls 5th–6th week), surface extent (2nd–7th vs 2nd–6th rib), lobe count (15–20 vs 15–25), acinus/lobule terminology, T4 branch variation and cross-quadrant lymphatic drainage.
+- Review record: `docs/content-reviews/BREAST_ANATOMY_EMBRYOLOGY_REVIEW.md`. Source-inspected/source-mapped; independent specialist clinical validation remains pending.
+- GitHub Actions Build check triggered by source metadata/checkpoint refinement; final status to be appended after completion.
+- **Next Breast topic in visible App order: Congenital breast deformities.**

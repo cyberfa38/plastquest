@@ -8,14 +8,16 @@ Flashcards complement Study Room; they do not replace lessons, section Reveal An
 
 ## V1 content source and quality gate
 
-- Generate cards only from structured Study Room lessons with `sourceReviewStatus: reviewed` or `approved`.
-- One section-level checkpoint creates one Q/A card.
-- Front: the checkpoint question.
-- Back: expected answer, followed by the checkpoint explanation when present.
-- Preserve lesson, world, section and tags as metadata for filtering and review analytics.
-- Do not turn every final MCQ into a second flashcard in V1. The existing MCQ bank remains a separate assessment format; duplicating it would inflate the queue and blur the distinction between recognition and free recall.
-- Never generate cards from free-text search snippets, unreviewed pilot text or AI guesses.
-- Card IDs are stable: `lessonId::sectionId`. Editing the source checkpoint updates the card content without losing its review history.
+- Pearls of Wisdom is the primary high-yield source for the initial curated flashcard bank; its 93-chapter catalogue has been mapped to existing Study Room topics in `docs/PEARLS_OF_WISDOM_FLASHCARD_SOURCE_MAP.md`.
+- Existing Study Room checkpoints are not automatically converted into flashcards. The first generator did this and produced weak, lesson-objective-style prompts; that approach has been retired.
+- Cards are authored as original PLASTQUEST recall prompts from source facts. Do not reproduce the book's question/answer pairs verbatim or create a substitute copy of its Q&A bank.
+- Preserve source title, edition, chapter and printed page range on every card, alongside the Study Room topic mapping.
+- One card should test one high-yield fact, definition, anatomical relationship, classification, hallmark sign, association, diagnostic principle or management pitfall.
+- Keep the front direct and answerable; keep the back concise. Add an explanation only when it improves recall or prevents a common misconception.
+- Exclude low-value facts and time-sensitive treatment regimens until independently checked against current authoritative guidance.
+- Other trusted PLASTQUEST sources may supplement Pearls where the book lacks coverage; provenance and validation status must remain explicit.
+- Do not turn final MCQs into duplicate flashcards. The MCQ bank remains a separate assessment format.
+- Stable IDs must be source/topic based and must not change when wording is edited, so review history survives content improvements.
 
 ## Learner experience
 
@@ -71,7 +73,7 @@ This is an intentionally transparent first scheduler, not a claim to implement t
 
 ## V1 scope implemented
 
-- Structured, source-reviewed Q/A card catalogue.
+- Curated Pearls of Wisdom-based Q/A card catalogue with source provenance; the initial Hand Infections pilot contains 20 original cards.
 - Account-state spaced-repetition records and four recall ratings.
 - 5/10/20-card sessions.
 - Daily due review, new-card sessions and topic decks.
@@ -95,6 +97,9 @@ This is an intentionally transparent first scheduler, not a claim to implement t
 - A new card enters the learning schedule only after its first rating.
 - Card history survives refresh and account progress restore/merge.
 - Different accounts do not share flashcard progress.
-- No unreviewed lesson is included in the V1 catalogue.
+- No Study Room checkpoint is automatically included in the curated Pearls catalogue.
+- Every curated card has source title, edition, chapter and printed page metadata.
+- Every card has a concise, focused prompt rather than a generic instruction or lesson objective.
+- Time-sensitive treatment claims remain excluded until current-guideline validation.
 - Daily Review, New Cards and topic-deck sessions all work when their eligible queues are empty or non-empty.
 - Repeated reveal/flip actions do not award XP.

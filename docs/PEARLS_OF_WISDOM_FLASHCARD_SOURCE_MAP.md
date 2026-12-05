@@ -156,3 +156,10 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Added 19 original recall cards covering disease definition/diathesis, associated fibromatoses, Luck phases, myofibroblasts/collagen, nodules and cords, pretendinous/spiral/natatory cord anatomy, Garrod nodes, skin dimpling and neurovascular displacement, tabletop test, surgical planning, PNF, dermatofasciectomy, recurrence versus extension and complications.
 - Excluded old drug lists, rigid operative thresholds and historical outcome percentages; these require contemporary review and patient-specific context.
 - Editorial status is tracked internally only; no source or validation label is shown to learners.
+
+## Sixth curation batch — Chapter 34 Nerve Compression Syndromes
+- Study Room destination: Compression Neuropathies (lesson id: `hand-compression-neuropathies`).
+- Printed pages inspected: 313–326.
+- Added 22 original recall cards on electrodiagnostic localisation, double-crush hypothesis, lower-trunk TOS, ulnar nerve compression sites, cubital tunnel/Osborne ligament, Froment sign, Guyon canal sensory sparing and boundaries, median nerve syndromes, carpal tunnel anatomy/distribution, pronator syndrome, AIN, PIN/radial tunnel, Wartenberg syndrome and the vascular leash of Henry.
+- Avoided dated numerical thresholds, provocative-test sensitivity claims, prevalence percentages and rigid treatment algorithms from the 2016 edition.
+- Internal editorial status only; no source or validation label in learner-facing UI.

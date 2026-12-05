@@ -4966,4 +4966,4 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Internal review record: docs/content-reviews/PEARLS_CHAPTER_12_REVIEW.md.
 - Clinical safeguards: no device-specific treatment settings or universal antiviral dose added; outdated blanket isotretinoin restriction was documented as historical rather than made a new universal rule.
 - Chapter 11 CI status at handoff: flashcard run 47573115955 succeeded; review run 47573139527 and roadmap run 47573145849 were still in progress at last check and must be rechecked before being marked successful.
-- **Next audit target: Chapter 13 — verify the exact Pearls source heading and page range before proceeding.** Continue sequentially through Chapter 14 before returning to the forward production queue at Chapter 15 — Body Contouring.
+- **Next audit target: Chapter 13 — Pain Management in Plastic Surgery.** Continue sequentially through Chapter 14 before returning to the forward production queue at Chapter 15 — Body Contouring.

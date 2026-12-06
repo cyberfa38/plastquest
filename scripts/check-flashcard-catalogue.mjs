@@ -61,6 +61,31 @@ const visible = decks.flatMap(world => world.topics.map(topic => ({
 const unsorted = visible.filter(deck => !deck.sorted);
 if (unsorted.length) throw new Error(`Visible decks are not alphabetically sorted by question: ${unsorted.map(d => `${d.world} / ${d.topic}`).join('; ')}`);
 
+const earliestChapterByWorld = new Map();
+for (const card of flashcards) {
+  const chapter = card.sourceChapter ?? Number.MAX_SAFE_INTEGER;
+  earliestChapterByWorld.set(card.world, Math.min(earliestChapterByWorld.get(card.world) ?? Number.MAX_SAFE_INTEGER, chapter));
+}
+const expectedWorlds = [...earliestChapterByWorld.entries()]
+  .sort((a, b) => a[1] - b[1] || a[0].localeCompare(b[0]))
+  .map(([world]) => world);
+const actualWorlds = decks.map(deck => deck.world);
+if (JSON.stringify(actualWorlds) !== JSON.stringify(expectedWorlds)) {
+  throw new Error(`Main headings do not follow first Pearls chapter order. Expected: ${expectedWorlds.join(' > ')}; got: ${actualWorlds.join(' > ')}`);
+}
+if (actualWorlds.includes('Trunk')) throw new Error('The separate Trunk heading remains; it must be merged into Trunk & Lower Extremity.');
+const topicOrderErrors = decks.flatMap(deck => {
+  const names = deck.topics.map(topic => topic.topic);
+  const expected = [...names].sort((a, b) => {
+    const aHighYield = /\bhigh[ -]?yield\b/i.test(a);
+    const bHighYield = /\bhigh[ -]?yield\b/i.test(b);
+    if (aHighYield !== bHighYield) return aHighYield ? -1 : 1;
+    return a.localeCompare(b);
+  });
+  return JSON.stringify(names) === JSON.stringify(expected) ? [] : [deck.world];
+});
+if (topicOrderErrors.length) throw new Error(`Topics are not High Yield first, then alphabetical: ${topicOrderErrors.join('; ')}`);
+
 const micro = visible.filter(deck => deck.count < 20);
 const oversized = visible.filter(deck => deck.count > 35);
 const approvedOversized = oversized.filter(deck =>

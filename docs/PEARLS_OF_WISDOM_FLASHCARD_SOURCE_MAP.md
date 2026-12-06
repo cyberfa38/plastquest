@@ -12,7 +12,7 @@
 - Do not create cards merely to increase deck size. Omit low-value, ambiguous, outdated or poorly supported facts.
 - A book chapter may map to several Study Room lessons and vice versa. Existing Study Room checkpoints are not eligible for automatic conversion.
 
-**Sequence rule:** Continue in printed Pearls chapter order. Chapters 1–37 have been audited in the current sequential pass; the next chapter is Chapter 38 — Rheumatoid Hand. Chapter 1 was reviewed and intentionally produced no learner flashcards because its content is study-method advice rather than plastic-surgery knowledge. Existing cards from later chapters are preserved as historical additions; they do not change the next-chapter pointer.
+**Sequence rule:** Continue in printed Pearls chapter order. Chapters 1–37 have been audited in the current sequential pass; Chapter 38 — Rheumatoid Hand is under final CI verification. Chapter 1 was reviewed and intentionally produced no learner flashcards because its content is study-method advice rather than plastic-surgery knowledge. Existing cards from later chapters are preserved as historical additions; they do not change the next-chapter pointer.
 
 **Status:** Direct = dedicated lesson; Partial/split = coverage distributed across lessons or scope differs; No dedicated lesson = no clear standalone equivalent identified. This is a catalogue-level map, not proof that every chapter has been fully extracted.
 
@@ -57,7 +57,7 @@
 | 35 | Hand Fractures / Dislocations (p.327) | Carpal Bone Fractures; Carpal Instability; Distal Radius Fractures; Metacarpal/Phalangeal Fractures | Audited 2026-12-06 directly from Pearls pp.327–332. No existing deck; created 30 focused cards in printed source order. Covers fracture stability, malrotation, metacarpal and phalangeal patterns, MCP/PIP dislocations, thumb UCL/Bennett injuries, scaphoid and perilunate injuries, carpal alignment and safe immobilisation. Updated historic numeric thresholds and treatment claims against contemporary evidence; Study Room used only as a destination. Internal provenance only. |
 | 36 | Tendon Injuries (p.333) | Flexor Tendon Injuries; Extensor Tendon Injuries; Tendon Transfers; Hand Rehabilitation | Direct/split. |
 | 37 | The Perionychium (p.343) | Fingertip and Nail-Bed Injuries; Hand Infections | Partial/split. |
-| 38 | Rheumatoid Hand (p.353) | Rheumatoid Arthritis of the Hand; Tendon Transfers; Hand Rehabilitation | Direct/partial. 17 rheumatoid-hand and 3 osteoarthritis-hand cards are grouped into one 20-card Hand Arthritis learner deck; disease-specific lesson mappings remain distinct. |
+| 38 | Rheumatoid Hand (p.353) | Rheumatoid Arthritis of the Hand; Tendon Transfers; Hand Rehabilitation | Direct/partial. Re-audited 17 existing rheumatoid-hand cards, retained one Heberden-node card and added 12 clinically reviewed rheumatoid-hand cards. Chapter 38 now contributes 30 cards; combined with 2 Chapter 93 OA cards, the Hand Arthritis learner deck has 32 cards. Disease-specific lesson mappings remain distinct. |
 | 39 | Obstetrical Brachial Plexus Injuries (p.365) | Brachial Plexus; Nerve Transfers; Congenital Hand Anomalies | Partial/split. |
 | 40 | Brachial Plexus (p.369) | Brachial Plexus; Peripheral Nerve Injuries; Nerve Transfers | Direct. |
 | 41 | Tendon Transfers (p.381) | Tendon Transfers; Hand Rehabilitation | Direct. |
@@ -216,3 +216,12 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Current evidence corrections: no rigid 50% haematoma threshold for nail removal; chronic paronychia treated primarily as irritant dermatitis/barrier dysfunction; Seymour fracture managed as an open fracture with selective fixation; suspicious nail pigmentation requires appropriately planned matrix biopsy and stage-based treatment.
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_37_REVIEW.md`.
 - All three CI checks passed: npm install, npm run build and npm run worker:check.
+
+
+## 2026-12-06 — Pearls Chapter 38 audit in progress
+- Re-inspected Pearls Chapter 38, printed pp. 353–364, and audited the 17 existing rheumatoid-hand cards plus the Heberden-node card.
+- Added 12 new clinically reviewed cards; Chapter 38 now contributes 30 cards. The complete Hand Arthritis learner deck contains 32 cards including two Chapter 93 thumb-OA cards.
+- Updated medical-management content to the 2025 EULAR treat-to-target recommendations. Avoided reproducing dated drug lists, fixed surgical timelines, historical implant chronology and rigid deformity algorithms.
+- Study Room destination: `hand-rheumatoid-arthritis`; used only for routing and valid section taxonomy.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_38_REVIEW.md`.
+- Do not advance to Chapter 39 until all CI checks pass.

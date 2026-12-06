@@ -49,7 +49,7 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
       <div className="onboarding-step-label">STEP {step + 1} / 3</div>
       {step === 0 ? <>
         <div className="onboarding-icon"><Languages size={22}/></div>
-        <h1 id="onboarding-title">{tr ? 'Choose your language' : 'Choose your language'}</h1>
+        <h1 id="onboarding-title">{tr ? 'Dilini seç' : 'Choose your language'}</h1>
         <p>{tr ? 'PLASTQUEST arayüz tercihlerini belirleyelim.' : 'Choose the language for your learning experience.'}</p>
         <div className="onboarding-options">
           {(['English','Türkçe'] as Language[]).map(item => <button key={item} className={language === item ? 'selected' : ''} onClick={() => setLanguage(item)}><span>{item === 'English' ? '🇬🇧' : '🇹🇷'} {item}</span>{language === item && <Check size={18}/>}</button>)}

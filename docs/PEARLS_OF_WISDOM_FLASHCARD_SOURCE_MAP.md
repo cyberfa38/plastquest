@@ -102,7 +102,7 @@
 | 80 | Mandibular Reconstruction (p.765) | Mandibular Reconstruction; Mandibular Fractures; Facial Fractures | Direct/partial. |
 | 81 | Scalp and Calvarial Reconstruction (p.777) | Scalp and Calvarial Reconstruction | Direct. |
 | 82 | Lip Reconstruction (p.785) | Lip Reconstruction; Perioral Rejuvenation | Direct/partial. |
-| 83 | Tongue Reconstruction (p.793) | Pharyngeal/Oesophageal Reconstruction; Head and Neck Cancer | Partial; confirm specific tongue coverage in lesson content. |
+| 83 | Tongue Reconstruction (p.793) | Head and Neck Cancer (`head-neck-cancer-staging-management`, `hnc-reconstruction`); Pharyngeal/Oesophageal Reconstruction (`regional-anatomy`, `rehabilitation-and-follow-up`) | Partial/split. No dedicated tongue-reconstruction lesson exists; map only to verified existing sections. 20 original cards added 2026-12-06; no Study Room changes. |
 | 84 | Chest and Abdominal Wall Reconstruction (p.801) | Chest Wall Reconstruction; Abdominal Wall Reconstruction; Posterior Trunk Reconstruction | Direct/split. |
 | 85 | Lymphedema (p.811) | Lymphedema | Direct. |
 | 86 | Lower Extremity Reconstruction—Soft-Tissue Concepts (p.817) | Lower Extremity Reconstruction; Foot Ulcers; Basics of Flaps; Pressure Sores | Direct/partial. |
@@ -645,3 +645,14 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_82_REVIEW.md`.
 - Cards remain `source-extracted`; independent specialist sign-off is not claimed.
 - **Next Pearls flashcard chapter: Chapter 83 — Tongue Reconstruction (printed p. 793 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 83: Tongue Reconstruction
+- Inspected Pearls of Wisdom Chapter 83, printed pp. 793–800, and added **20 flashcards** in `src/data/pearlsChapter83.ts`.
+- Integrated the deck into `src/data/pearlsFlashcards.ts`; 15 cards map to the existing Head and Neck Cancer lesson (`head-neck-cancer-staging-management`, `hnc-reconstruction`) and 5 to the existing Pharyngeal/Oesophageal Reconstruction lesson (`head-neck-pharyngeal-oesophageal-reconstruction`, `regional-anatomy` and `rehabilitation-and-follow-up`). No dedicated tongue-reconstruction lesson exists; this is a deliberate partial/split mapping. No Study Room lesson, section, route or Knowledge Check was created or modified.
+- Duplication control: avoided Chapter 52's existing cards on thin pliable partial-glossectomy flaps, total-glossectomy volume overcorrection, flap selection by defect size and general sensory coaptation. New cards focus on glossectomy terminology, residual tongue, muscle/vascular anatomy, named sensory nerves, neurotisation outcomes, RFFF harvest evidence, muscle atrophy, dynamic gracilis, prosthetic rehabilitation and VFSS.
+- Contemporary cross-checks: 2025 neurotised tongue-flap meta-analysis (PMID 41082276); 2025 tongue reconstruction outcomes review (PMCID PMC12520226); 2025 dynamic flap meta-analysis (PMID 41399915); 2026 oral rehabilitation review (DOI 10.1007/s00520-026-11070-6); 2016 RFFF harvest RCT (PMID 27450896); 2015 sensory reinnervation systematic review (PMID 26044088).
+- Safeguards: residual-tongue percentage is approximate; sensory coaptation improves general sensation but not taste or native motor function; current evidence suggests speech benefits but swallowing evidence remains less certain; radiotherapy effects on sensory recovery are not presented as universal; suprafascial RFFF is not claimed to be universally superior; dynamic gracilis remains specialised; palatal augmentation/mandibular lingual prostheses are presented as selected rehabilitation options.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_83_REVIEW.md`.
+- Cards remain `source-extracted`; independent specialist sign-off is not claimed.
+- **Next Pearls flashcard chapter: Chapter 84 — Chest and Abdominal Wall Reconstruction (printed p. 801 onward).**

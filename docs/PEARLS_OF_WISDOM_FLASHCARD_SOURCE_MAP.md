@@ -460,3 +460,16 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Cards map to existing sections in `velopharyngeal-dysfunction-assessment-and-management` only. No Study Room lesson, route, section, checkpoint or Knowledge Check was created or modified.
 - Source mapping and cross-checking are recorded internally. This does not constitute independent external specialist sign-off.
 - **Next Pearls flashcard chapter: Chapter 64 — Distraction Osteogenesis (printed p. 619 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 64: Distraction Osteogenesis
+- Inspected Pearls of Wisdom Chapter 64, printed pp. 619–624, and added **34 original flashcards** in `src/data/pearlsChapter64.ts`.
+- Used Janis, *Essentials of Plastic Surgery*, 3rd ed. (2022), Chapter 28, pp. 357–362 as the primary teaching spine; the matching *Q&A Companion*, 2nd ed. (2023), Chapter 28, pp. 258–261 was inspected for assessment coverage; UEMS ETR PRAS Version 2/2024, Craniofacial Surgery / Craniosynostosis, pp. 63–64 was mapped for competency coverage.
+- Flashcards cover callostasis, regenerate histology, soft-tissue histogenesis, latency/rate/rhythm, consolidation, device removal nuance, mandibular indications and assessment, periosteal/tooth-bud/nerve protection, corticotomy considerations, approaches and osteotomy geometry, device selection/vector control, maxillary and palatal distraction, cleft-related speech considerations, orbital expansion as a proposed application, and complications/failure mechanisms.
+- Chapter 64's four-zone Pearls histology description is explicitly distinguished from Janis's five-zone framework; these are not merged into a misleading numbered list.
+- Historical protocol values are presented as reference values, not universal prescriptions. Neonatal mandibular distraction is identified as a specialised airway indication; age alone is not used as an absolute contraindication.
+- The source's historical 3,278-case complication percentages are labelled historical and not presented as current universal rates. Current evidence was checked against the 2024 European Robin Sequence guideline and 2026 systematic review of mandibular distraction decision algorithms (PMIDs 38747595 and 41586544), alongside recent clinical outcome evidence (PMID 42546134). These updates support individualised multidisciplinary airway selection and do not justify automatic distraction for micrognathia alone.
+- Existing Study Room lesson `head-neck-distraction-osteogenesis` was already present and mapped to Essentials Chapter 28, Q&A Chapter 28 and UEMS. Cards map to its existing section IDs only. No lesson prose, checkpoint, Knowledge Check, route or XP logic was modified.
+- No previous Pearls Chapter 64 flashcard deck was found in `pearlsFlashcards.ts`; this is the first dedicated Chapter 64 deck. Existing lesson MCQs and checkpoints remain separate and unchanged.
+- Source mapping and review status are recorded internally. The cards remain `source-extracted`; independent specialist sign-off is not claimed.
+- **Next Pearls flashcard chapter: Chapter 65 — Craniosynostosis (printed p. 625 onward).**

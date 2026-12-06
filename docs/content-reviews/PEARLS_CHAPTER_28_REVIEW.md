@@ -6,14 +6,14 @@
 
 ## Scope and taxonomy
 
-Added 69 original cards across three balanced learner decks:
+Added 70 original cards across three balanced learner decks:
 
 | Deck | Cards |
 |---|---:|
-| Reduction Mammoplasty: Patient Assessment and Operative Principles | 23 |
+| Reduction Mammoplasty: Patient Assessment and Operative Principles | 24 |
 | NAC Perfusion, Complications and Revision | 20 |
 | Mastopexy, Tuberous Breast and Augmentation-Mastopexy | 26 |
-| **Total** | **69** |
+| **Total** | **70** |
 
 The deck boundaries follow the content of Chapter 28 itself. No Study Room lesson, lesson tree, section taxonomy, lesson sequence, Knowledge Check, route or teaching content was used to generate or organise these cards.
 
@@ -52,7 +52,7 @@ The deck boundaries follow the content of Chapter 28 itself. No Study Room lesso
 
 ## Learner-facing quality gate
 
-- 69 original prompts; no duplicate Chapter 28 IDs or exact question stems found in the chapter block.
+- 70 original prompts; no duplicate Chapter 28 IDs or exact question stems found in the chapter block.
 - Each card has one principal recall objective, a direct question, a clinically meaningful answer and an explanation that adds context.
 - No learner-facing source labels, bibliography, page/chapter attribution or editorial validation labels.
 - No generic Board Preparation or Board Study Strategies cards.
@@ -63,4 +63,5 @@ The deck boundaries follow the content of Chapter 28 itself. No Study Room lesso
 - Chapter 28 card code added in src/data/pearlsFlashcards.ts.
 - Chapter 26 duplicate export was removed before this batch; Chapter 26, 27 and 28 arrays are each exported once.
 - Chapter 28 CI runs are pending final verification at the time this review was written.
+- Juvenile hypertrophy recurrence is included as a counselling point; endocrine-modulating medication is not presented as routine treatment.
 - **Next source chapter:** Chapter 29 — Hand Anatomy / Embryology (printed p. 249 onward).

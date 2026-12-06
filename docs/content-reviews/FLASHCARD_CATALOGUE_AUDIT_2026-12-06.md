@@ -1,7 +1,7 @@
 # PLASTQUEST Flashcard Catalogue Audit — 2026-12-06
 
 **Scope:** All previously authored flashcards in `src/data/pearlsFlashcards.ts`, including Pearls of Wisdom cards and supplementary Janis/Essentials reinforcement cards.  
-**Purpose:** Remove fragmented micro-decks, balance topic taxonomy, and run a structural/content-integrity gate before continuing with Pearls Chapter 25.  
+**Purpose:** Remove fragmented micro-decks, balance topic taxonomy, and run a structural/content-integrity gate before continuing with Pearls Chapter 26.  
 **Status:** Catalogue and taxonomy pass completed; final CI verification and remaining card-level clinical review are still required.
 
 ## Catalogue snapshot
@@ -90,10 +90,18 @@ Rhinoplasty remains at 36 because the additional card is clinically distinct and
 
 ## Canonical continuation
 
-After the audit and release gate are closed, continue with **Pearls of Wisdom Chapter 25 — Breast Reconstruction: Microsurgery and Autologous Reconstruction (printed p. 211 onward)**. The canonical Pearls sequence is unchanged.
+After the audit and release gate are closed, continue with **Pearls of Wisdom Chapter 25 — Breast Reconstruction: Microsurgery and Autologous Reconstruction (printed p. 211 onward)**. The canonical Pearls sequence is unchanged. This historical pre-Chapter 25 audit record is retained for traceability.
 
 ## Post-Chapter 25 catalogue update — 2026-12-06
 - Added 28 Chapter 25 cards in a new **Microsurgical Breast Reconstruction** deck, mapped to existing autologous reconstruction lesson sections.
 - Current catalogue after Chapter 25: **751 cards across 29 learner-facing topic decks**. The pre-Chapter 25 structural audit snapshot remains 723 cards across 28 decks.
 - The new microsurgical deck has 28 cards; the existing Autologous Breast Reconstruction deck remains 20 cards. The two decks are distinct to avoid inflating one broad deck beyond the 20–35 target.
 - Internal Chapter 25 review: `docs/content-reviews/PEARLS_CHAPTER_25_REVIEW.md`.
+
+
+## Post-Chapter 26 catalogue update — 2026-12-06
+- Added 26 Chapter 26 cards in a new **Radiation Therapy and Reconstruction** deck, mapped across existing Breast Cancer, Autologous Breast Reconstruction, Implant-Based Breast Reconstruction and Secondary Breast Reconstruction lesson sections.
+- Current catalogue after Chapter 26: **777 cards across 30 learner-facing topic decks** (751 cards across 29 decks after Chapter 25, plus 26 Chapter 26 cards).
+- Card ID uniqueness and all 26 lesson/section mappings were checked against the current source files; no duplicate IDs or invalid mappings were found.
+- Internal Chapter 26 review: `docs/content-reviews/PEARLS_CHAPTER_26_REVIEW.md`.
+- **Next canonical source chapter: Chapter 27 — Gynecomastia (printed p. 231 onward).**

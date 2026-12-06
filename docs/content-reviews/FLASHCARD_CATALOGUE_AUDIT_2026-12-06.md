@@ -146,3 +146,12 @@ The complete sequential Pearls pass through Chapter 93 and supplementary cards a
 - **Automated release gate:** `scripts/check-flashcard-catalogue.mjs` now loads the actual TypeScript catalogue and verifies required metadata, unique IDs, unique question stems, alphabetical learner-facing order, and the minimum deck size. It permits only the documented 36-card Rhinoplasty exception; any new micro-deck or unapproved oversized deck fails the build.
 
 The global catalogue audit is structurally complete. This is not independent specialist sign-off for every individual card; source-derived clinical content remains subject to the source-review status recorded on each card.
+
+
+## Learner-facing navigation order update — 2026-12-06
+
+- Merged the standalone **Trunk** heading into **Trunk & Lower Extremity**, so trunk, lower-extremity reconstruction and lymphedema content appear under one main heading. Internal lesson/section routing and source provenance are unchanged.
+- Main headings now follow the first represented **Pearls of Wisdom chapter** in each book section, rather than alphabetical world-name order.
+- Within each main heading, a **High Yield** topic deck appears first. All remaining topic decks follow alphabetical order.
+- Flashcards inside each topic remain alphabetically ordered by question.
+- The catalogue QA gate now verifies book-order main headings, the consolidated trunk heading, and High Yield-first/alphabetical topic ordering.

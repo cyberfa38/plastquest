@@ -1922,6 +1922,45 @@ const rows: Row[] = [
   },
 
   {
+    id: "hand-volkmann-anterior-interosseous",
+    lessonId: "hand-surgery",
+    topic: "Hand Anatomy, Nerve & Tendon High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "Does Volkmann ischemic contracture involve the anterior interosseous nerve according to the source?",
+    a: "No.",
+    e: "The source gives a direct negative answer.",
+    p: "938"
+  },
+
+  {
+    id: "hand-lunate-dislocation-classification",
+    lessonId: "hand-surgery",
+    topic: "Hand Anatomy, Nerve & Tendon High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "How does the source classify lunate dislocations?",
+    a: "Midcarpal lunocapitate, complete lunate and perilunate dislocations.",
+    e: "These are the three categories listed in the source.",
+    p: "937"
+  },
+
+  {
+    id: "hand-complete-lunate-vs-perilunate",
+    lessonId: "hand-surgery",
+    topic: "Hand Anatomy, Nerve & Tendon High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "How does the source distinguish a complete lunate injury from a perilunate injury?",
+    a: "A complete lunate injury includes radiolunate joint dislocation.",
+    e: "The source identifies concurrent radiolunate dislocation as the distinguishing feature.",
+    p: "937"
+  },
+
+  {
     id: "hand-preganglionic-postganglionic-injury",
     lessonId: "hand-surgery",
     topic: "Hand Anatomy, Nerve & Tendon High Yield",
@@ -1945,6 +1984,32 @@ const rows: Row[] = [
     a: "Division of the lumbrical.",
     e: "The source gives lumbrical division as treatment.",
     p: "935"
+  },
+
+  {
+    id: "hand-scaphhoid-vascularity",
+    lessonId: "hand-surgery",
+    topic: "Hand Anatomy, Nerve & Tendon High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "How is the scaphoid vascularized, and which part is most vulnerable to avascular necrosis?",
+    a: "Perforators enter distally and supply the proximal part last; proximal-pole fractures therefore have a high risk of avascular necrosis.",
+    e: "The vascular pattern and risk are described in the source.",
+    p: "937"
+  },
+
+  {
+    id: "hand-ulnar-nerve-compression-sites",
+    lessonId: "hand-surgery",
+    topic: "Hand Anatomy, Nerve & Tendon High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What are the common sites of ulnar nerve compression listed in the source?",
+    a: "Osborne band at the cubital tunnel, Guyon canal, arcade of Struthers and the origin of flexor carpi ulnaris.",
+    e: "These sites are listed in the source.",
+    p: "938"
   },
 
   {
@@ -2000,6 +2065,19 @@ const rows: Row[] = [
   },
 
   {
+    id: "hand-posterior-interosseous-nerve",
+    lessonId: "hand-surgery",
+    topic: "Hand Anatomy, Nerve & Tendon High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What is another name for the deep branch of the radial nerve?",
+    a: "The posterior interosseous nerve.",
+    e: "The source gives this synonym.",
+    p: "938"
+  },
+
+  {
     id: "hand-lumbrical-plus-deformity",
     lessonId: "hand-surgery",
     topic: "Hand Anatomy, Nerve & Tendon High Yield",
@@ -2026,6 +2104,32 @@ const rows: Row[] = [
   },
 
   {
+    id: "hand-arcade-struthers",
+    lessonId: "hand-surgery",
+    topic: "Hand Anatomy, Nerve & Tendon High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What is the arcade of Struthers?",
+    a: "Fascial bands extending from the medial intermuscular septum that can compress the ulnar nerve.",
+    e: "This is the source's description.",
+    p: "938"
+  },
+
+  {
+    id: "hand-dorsoulnar-sensation-localization",
+    lessonId: "hand-surgery",
+    topic: "Hand Anatomy, Nerve & Tendon High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What is the clinical significance of preserved dorsoulnar hand sensation in ulnar nerve compression?",
+    a: "The dorsoulnar hand is supplied by ulnar nerve fibres that arise approximately 6 cm proximal to Guyon canal.",
+    e: "The source uses this sensory territory to localize the level of compression.",
+    p: "938"
+  },
+
+  {
     id: "hand-septic-arthritis-organism",
     lessonId: "hand-surgery",
     topic: "Hand Anatomy, Nerve & Tendon High Yield",
@@ -2036,6 +2140,32 @@ const rows: Row[] = [
     a: "Staphylococcus aureus; Streptococcus is listed as the next most common.",
     e: "The organism order follows the source.",
     p: "935"
+  },
+
+  {
+    id: "hand-pacinian-corpuscles",
+    lessonId: "hand-surgery",
+    topic: "Hand Anatomy, Nerve & Tendon High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What sensation is detected by Pacinian corpuscles?",
+    a: "Vibration.",
+    e: "This is the sensory modality stated in the source.",
+    p: "949"
+  },
+
+  {
+    id: "hand-guyon-canal-symptoms",
+    lessonId: "hand-surgery",
+    topic: "Hand Anatomy, Nerve & Tendon High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What symptoms suggest ulnar nerve compression at Guyon canal?",
+    a: "Weak grip, limited finger abduction and adduction, difficulty crossing the fingers and reduced sensation in the ulnar-sided digits.",
+    e: "These symptoms are listed in the source.",
+    p: "938"
   },
 
   {
@@ -2075,6 +2205,32 @@ const rows: Row[] = [
     a: "A palmar incision to inspect the proximal A1 pulley and a distal incision to visualise at least A4 and A5.",
     e: "The source describes these proximal and distal exposure points.",
     p: "936"
+  },
+
+  {
+    id: "hand-parona-space-anatomy",
+    lessonId: "hand-surgery",
+    topic: "Hand Anatomy, Nerve & Tendon High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "Where is Parona space located, and with which spaces does it communicate?",
+    a: "Between pronator quadratus and the FDP tendons; it communicates with the radial and ulnar palmar bursae and the midpalmar space.",
+    e: "This anatomical description follows the source.",
+    p: "937"
+  },
+
+  {
+    id: "hand-radial-nerve-compression-sites",
+    lessonId: "hand-surgery",
+    topic: "Hand Anatomy, Nerve & Tendon High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "Which anatomical sites can compress the radial nerve according to the source?",
+    a: "Arcade of Frohse, vascular leash of Henry, ECRB, proximal supinator and distal supinator.",
+    e: "The source lists these compression sites.",
+    p: "938"
   },
 
   {
@@ -2143,6 +2299,19 @@ const rows: Row[] = [
   },
 
   {
+    id: "hand-greater-arc-injury-bones",
+    lessonId: "hand-surgery",
+    topic: "Hand Anatomy, Nerve & Tendon High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "Which fractures may accompany a greater-arc perilunate injury?",
+    a: "Radial styloid, scaphoid, capitate, hamate, triquetrum and ulnar styloid fractures.",
+    e: "The source lists these associated fractures in high-energy greater-arc injuries.",
+    p: "937"
+  },
+
+  {
     id: "hand-human-bite-organism",
     lessonId: "hand-surgery",
     topic: "Hand Anatomy, Nerve & Tendon High Yield",
@@ -2153,6 +2322,19 @@ const rows: Row[] = [
     a: "Eikenella corrodens.",
     e: "The source names this organism.",
     p: "935"
+  },
+
+  {
+    id: "hand-median-nerve-compression-sites",
+    lessonId: "hand-surgery",
+    topic: "Hand Anatomy, Nerve & Tendon High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "Which sites should be released when decompressing the median nerve in the forearm and wrist?",
+    a: "Lacertus fibrosus, the two heads of pronator teres, the proximal arch of FDS and the carpal canal; the source also lists the ligament of Struthers.",
+    e: "The source enumerates these potential compression sites.",
+    p: "937"
   },
 
   {
@@ -2169,6 +2351,19 @@ const rows: Row[] = [
   },
 
   {
+    id: "hand-lesser-arc-injury-structures",
+    lessonId: "hand-surgery",
+    topic: "Hand Anatomy, Nerve & Tendon High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "Which structures are involved in a lesser-arc perilunate injury?",
+    a: "The scapholunate, lunotriquetral and lunocapitate intervals.",
+    e: "These intervals are listed in the source.",
+    p: "937"
+  },
+
+  {
     id: "hand-absent-thumb-reconstruction-age",
     lessonId: "hand-surgery",
     topic: "Hand Trauma & Reconstruction High Yield",
@@ -2179,6 +2374,19 @@ const rows: Row[] = [
     a: "At 1 year of age.",
     e: "The source specifies 1 year.",
     p: "927"
+  },
+
+  {
+    id: "hand-syndactyly-release-timing",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "By what age does the source state that infants with syndactyly typically undergo release?",
+    a: "Typically by 18 months.",
+    e: "The source gives this timing.",
+    p: "938"
   },
 
   {
@@ -2221,6 +2429,32 @@ const rows: Row[] = [
   },
 
   {
+    id: "hand-simple-vs-complex-syndactyly",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "How does the source distinguish simple from complex syndactyly?",
+    a: "Complex syndactyly includes fusion of both skin and bone.",
+    e: "This is the distinction given in the source.",
+    p: "938"
+  },
+
+  {
+    id: "hand-volkmann-population",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "In which patient group does the source describe Volkmann contracture?",
+    a: "Children with supracondylar fractures associated with brachial artery compromise.",
+    e: "This population and association are described in the source.",
+    p: "951"
+  },
+
+  {
     id: "hand-infantile-digital-fibromatosis",
     lessonId: "hand-surgery",
     topic: "Hand Trauma & Reconstruction High Yield",
@@ -2247,6 +2481,19 @@ const rows: Row[] = [
   },
 
   {
+    id: "hand-intrinsic-plus-deformity",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What characterizes an intrinsic-plus hand deformity?",
+    a: "Intrinsic muscle contracture with MP flexion and PIP extension.",
+    e: "This is the posture described in the source.",
+    p: "951"
+  },
+
+  {
     id: "hand-constriction-band-recurrence",
     lessonId: "hand-surgery",
     topic: "Hand Trauma & Reconstruction High Yield",
@@ -2257,6 +2504,84 @@ const rows: Row[] = [
     a: "It states that there is no genetic transmission.",
     e: "This is the source's statement about recurrence risk in future siblings.",
     p: "933"
+  },
+
+  {
+    id: "hand-central-ray-deficiency",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What features does the source associate with typical central hand deficiency?",
+    a: "Absence of the third ray; it is usually bilateral and may be associated with cleft lip/palate, congenital heart disease, syndactyly and foot involvement.",
+    e: "The associated findings are listed in the source.",
+    p: "938"
+  },
+
+  {
+    id: "hand-carpenter-syndrome",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What features of Carpenter syndrome are listed in the source?",
+    a: "Simple syndactyly, brachydactyly, broad thumbs and craniosynostosis.",
+    e: "The feature list follows the source.",
+    p: "950"
+  },
+
+  {
+    id: "hand-pfeiffer-syndrome",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What features of Pfeiffer syndrome are listed in the source?",
+    a: "Partial syndactyly, broad thumbs and midface hypoplasia.",
+    e: "The source lists these features.",
+    p: "950"
+  },
+
+  {
+    id: "hand-kite-flap-thumb",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What flap can be used to cover an exposed dorsal IP joint of the thumb?",
+    a: "The kite flap.",
+    e: "The source names the kite flap for this defect.",
+    p: "950"
+  },
+
+  {
+    id: "hand-volkmann-posture",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What hand posture does the source describe in Volkmann contracture?",
+    a: "Wrist flexion, thumb flexion and adduction, MP extension and PIP/DIP flexion.",
+    e: "The posture is reproduced from the source.",
+    p: "951"
+  },
+
+  {
+    id: "hand-syndactyly-inheritance",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What inheritance pattern does the source give for syndactyly?",
+    a: "Sporadic.",
+    e: "The source states that syndactyly is sporadic.",
+    p: "950"
   },
 
   {
@@ -2273,6 +2598,71 @@ const rows: Row[] = [
   },
 
   {
+    id: "hand-stener-lesion-definition",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What is a Stener lesion of the thumb?",
+    a: "The ulnar collateral ligament of the thumb MP joint tears and retracts proximally, with the adductor aponeurosis interposed and preventing healing.",
+    e: "This is the anatomical description in the source.",
+    p: "951"
+  },
+
+  {
+    id: "hand-camptodactyly-definition",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What is camptodactyly?",
+    a: "A nontraumatic flexion deformity of the PIP joint, usually bilateral and involving the small finger.",
+    e: "This is the source's description.",
+    p: "938"
+  },
+
+  {
+    id: "hand-ectrodactyly-definition",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What is ectrodactyly?",
+    a: "Partial or total absence of fingers, suggesting a central hand deficiency.",
+    e: "This is the definition given in the source.",
+    p: "938"
+  },
+
+  {
+    id: "hand-boutonniere-traumatic",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What is the anatomical basis of traumatic boutonniere deformity?",
+    a: "Central slip disruption at the PIP joint with volar migration of the lateral bands; PIP flexion is accompanied by DIP extension.",
+    e: "This mechanism is described in the source.",
+    p: "950"
+  },
+
+  {
+    id: "hand-high-flow-malformation-imaging",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What is the best diagnostic study for a high-flow vascular malformation in an extremity according to the source?",
+    a: "Magnetic resonance angiography (MRA).",
+    e: "The source specifies MRA.",
+    p: "938"
+  },
+
+  {
     id: "hand-littler-flap",
     lessonId: "hand-surgery",
     topic: "Hand Trauma & Reconstruction High Yield",
@@ -2283,6 +2673,19 @@ const rows: Row[] = [
     a: "A neurovascular island flap based on the digital neurovascular bundle of the long or ring finger.",
     e: "This is the source's description.",
     p: "936"
+  },
+
+  {
+    id: "hand-volkmann-late-finding",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What is the most frequent finding in late Volkmann contracture according to the source?",
+    a: "Flexor muscle fibrosis.",
+    e: "The source identifies flexor muscle fibrosis.",
+    p: "951"
   },
 
   {
@@ -2299,6 +2702,19 @@ const rows: Row[] = [
   },
 
   {
+    id: "hand-kite-flap-blood-supply",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What is the vascular basis of the kite flap?",
+    a: "The first or second dorsal metacarpal artery.",
+    e: "The source identifies either dorsal metacarpal artery as the flap's basis.",
+    p: "950"
+  },
+
+  {
     id: "hand-gustilo-iiic-insensate-foot",
     lessonId: "hand-surgery",
     topic: "Hand Trauma & Reconstruction High Yield",
@@ -2309,6 +2725,19 @@ const rows: Row[] = [
     a: "Below-knee amputation.",
     e: "This is the option stated in the source.",
     p: "927"
+  },
+
+  {
+    id: "hand-ra-surgery-sequence",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What operative sequence does the source recommend for patients with rheumatoid arthritis affecting multiple joints of the upper limb?",
+    a: "A proximal-to-distal sequence: elbow arthroplasty before wrist arthrodesis, followed by MP joint arthroplasties.",
+    e: "The sequence is reproduced from the source.",
+    p: "951"
   },
 
   {
@@ -2351,6 +2780,32 @@ const rows: Row[] = [
   },
 
   {
+    id: "hand-stener-lesion-treatment",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What treatment does the source give for a Stener lesion?",
+    a: "Open reduction and internal fixation.",
+    e: "This is the treatment listed in the source.",
+    p: "951"
+  },
+
+  {
+    id: "hand-split-nail-treatment",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What treatment does the source recommend for split-nail deformity?",
+    a: "Full-thickness nail grafting from the toe.",
+    e: "The source states that the injured nail bed does not support growth of a new nail plate and gives toe nail grafting as treatment.",
+    p: "938"
+  },
+
+  {
     id: "hand-amniotic-band-associated-anomalies",
     lessonId: "hand-surgery",
     topic: "Hand Trauma & Reconstruction High Yield",
@@ -2361,6 +2816,45 @@ const rows: Row[] = [
     a: "Clubfoot, cleft lip/palate, craniofacial defects, hemangioma and meningocele.",
     e: "The list is taken from the source.",
     p: "933"
+  },
+
+  {
+    id: "hand-delta-phalanx-clinodactyly",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "Which congenital deformity is associated with a delta phalanx?",
+    a: "Clinodactyly.",
+    e: "This association is stated in the source.",
+    p: "950"
+  },
+
+  {
+    id: "hand-retrovascular-cord-dip",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "Which Dupuytren cord causes DIP joint contracture according to the source?",
+    a: "The retrovascular cord, located dorsal to the neurovascular bundle and palmar to Cleland ligament.",
+    e: "The cord and its relationship to the neurovascular bundle are stated in the source.",
+    p: "950"
+  },
+
+  {
+    id: "hand-replantation-success-factors",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "Which factors influence the success of digit replantation according to the source?",
+    a: "Mechanism of injury is most important; crush and avulsion injuries have lower success rates. Cooling the amputated part improves success.",
+    e: "The source identifies mechanism and cooling as relevant factors.",
+    p: "938"
   },
 
   {
@@ -2416,6 +2910,19 @@ const rows: Row[] = [
   },
 
   {
+    id: "hand-volkmann-nerve",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "Which nerve is most commonly involved in Volkmann contracture according to the source?",
+    a: "The median nerve.",
+    e: "The source identifies median nerve neuropathy as the most common.",
+    p: "951"
+  },
+
+  {
     id: "hand-lateral-gastrocnemius-nerve-risk",
     lessonId: "hand-surgery",
     topic: "Hand Trauma & Reconstruction High Yield",
@@ -2426,6 +2933,32 @@ const rows: Row[] = [
     a: "The common peroneal nerve; the source reports an incidence of approximately 8%.",
     e: "The nerve and approximate incidence are given in the source.",
     p: "928"
+  },
+
+  {
+    id: "hand-failed-mcp-reduction-structures",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "Which structures may prevent closed reduction of a dorsal index MCP joint dislocation?",
+    a: "The lumbrical muscle, volar plate and FDP tendon.",
+    e: "These are the structures listed in the source.",
+    p: "938"
+  },
+
+  {
+    id: "hand-syndactyly-common-webspace",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "Which webspace is most frequently affected by syndactyly in the source?",
+    a: "The third webspace.",
+    e: "This is the webspace identified in the source.",
+    p: "950"
   },
 
   {

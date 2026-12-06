@@ -335,7 +335,12 @@ export default {
           }
         }
         const eventTimestamp = Number(event.event_timestamp_ms);
-        const timestamp = Number.isFinite(eventTimestamp) && eventTimestamp > 0 && eventTimestamp < 8640000000000000 ? Math.trunc(eventTimestamp) : null;
+        const validEventTimestamp = Number.isFinite(eventTimestamp) && eventTimestamp > 0 && eventTimestamp < 8640000000000000;
+        const timestamp = validEventTimestamp ? Math.trunc(eventTimestamp) : null;
+        if (eventType === "TEMPORARY_ENTITLEMENT_GRANT" && nextPlan === "pro") {
+          const grantStart = validEventTimestamp ? eventTimestamp : Date.now();
+          nextPeriodEnd = new Date(grantStart + 24 * 60 * 60 * 1000).toISOString();
+        }
         const statements = [
           env.DB.prepare("INSERT OR IGNORE INTO subscription_events(event_id,event_type,app_user_id,product_id,entitlement_ids_json,event_timestamp_ms,payload_json) VALUES(?,?,?,?,?,?,?)")
             .bind(eventId,eventType,account.id,productId,JSON.stringify(entitlementIds),timestamp,JSON.stringify(payload)),
@@ -343,7 +348,7 @@ export default {
           env.DB.prepare("INSERT OR IGNORE INTO user_entitlements(user_id,plan,status,source) VALUES(?,'free','active','default')").bind(account.id),
         ];
         if (nextPlan && nextStatus) {
-          statements.push(env.DB.prepare("UPDATE user_entitlements SET plan=?,status=?,source='app_store',provider='revenuecat',product_id=?,current_period_start=COALESCE(?,current_period_start),current_period_end=?,updated_at=CURRENT_TIMESTAMP WHERE user_id=? AND EXISTS(SELECT 1 FROM subscription_events WHERE event_id=? AND processed_at IS NULL)")
+          statements.push(env.DB.prepare("UPDATE user_entitlements SET plan=?,status=?,source='app_store',provider='revenuecat',product_id=?,current_period_start=COALESCE(?,current_period_start),current_period_end=COALESCE(?,current_period_end),updated_at=CURRENT_TIMESTAMP WHERE user_id=? AND EXISTS(SELECT 1 FROM subscription_events WHERE event_id=? AND processed_at IS NULL)")
             .bind(nextPlan,nextStatus,productId,periodStart,nextPeriodEnd,account.id,eventId));
         }
         statements.push(env.DB.prepare("UPDATE subscription_events SET processed_at=CURRENT_TIMESTAMP WHERE event_id=? AND processed_at IS NULL").bind(eventId));

@@ -447,3 +447,16 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_62_REVIEW.md`.
 - CI run [#3234](https://github.com/cyberfa38/plastquest/actions/runs/47660082614) passed `npm install`, `npm run build` and `npm run worker:check`. Chapter 62 is closed.
 - **Next Pearls flashcard chapter: Chapter 63 — Pharyngoplasty / Pharyngeal Flaps / Speech Therapy (printed p. 611 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 63: Pharyngoplasty / Pharyngeal Flaps / Speech Therapy
+- Reviewed Pearls of Wisdom Chapter 63, printed pp. 611–618, and added **28 original recall cards** in `src/data/pearlsChapter63.ts`.
+- Chapter 63 is deliberately complementary to Chapter 62 rather than a second general VPI deck. New emphasis includes Passavant's ridge and its functional level, soft-palate vascular anatomy, speech-sound mechanisms and compensatory errors, the cul-de-sac test, pressure-flow assessment, levator orientation and intravelar veloplasty, posterior pharyngeal flap layers and lining, retropharyngeal fascial boundaries, internal carotid risk, sphincter pharyngoplasty anatomy and variants, flap inset level, procedure selection and postoperative airway risk.
+- Compared the chapter with Janis *Essentials of Plastic Surgery*, 3rd ed., Chapter 31, pp. 389–399; Janis *Q&A Companion*, 2nd ed., Chapter 31, pp. 281–288; and UEMS ETR PRAS Version 2/2024, Secondary Speech Surgery, pp. 56–57.
+- Current speech-therapy distinctions were cross-checked against ASHA's Cleft Lip and Palate Practice Portal. Structural/obligatory errors are distinguished from learned compensatory articulation; the latter may persist after anatomical correction and require targeted therapy.
+- Contemporary procedure-comparison evidence was checked against Shah et al. (2026), *J Craniofac Surg*, PMID 41562452, and Best et al. (2026), *J Oral Maxillofac Surg*, PMID 41478302. Comparative evidence remains heterogeneous; no universal superiority or fixed closure-pattern algorithm is claimed. Potential differences in OSA risk are discussed with appropriate uncertainty.
+- The classic Pearls closure-pattern algorithm is retained only as a theoretical aid. Procedure selection also requires gap size, palatal length and mobility, prior surgery, dynamic wall movement, syndromic vascular anatomy and baseline airway risk.
+- No Chapter 62 cards were duplicated intentionally. Shared foundational VPI definitions, broad speech assessment, nasometry and general surgical options remain in Chapter 62; Chapter 63 focuses on operative anatomy, technique distinctions, speech-sound mechanisms and complication-specific decisions.
+- Cards map to existing sections in `velopharyngeal-dysfunction-assessment-and-management` only. No Study Room lesson, route, section, checkpoint or Knowledge Check was created or modified.
+- Source mapping and cross-checking are recorded internally. This does not constitute independent external specialist sign-off.
+- **Next Pearls flashcard chapter: Chapter 64 — Distraction Osteogenesis (printed p. 619 onward).**

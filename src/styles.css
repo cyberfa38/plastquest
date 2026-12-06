@@ -944,3 +944,53 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
 .profile-subtabs button{flex:1;min-width:max-content;padding:9px 12px;border:0;border-radius:8px;background:transparent;color:var(--text-muted);font-size:11px;font-weight:800}
 .profile-subtabs button.active{background:var(--accent-soft);color:var(--accent-text)}
 @media(max-width:520px){.today-focus-card{padding:13px}.today-focus-item{gap:7px;padding:9px}.today-focus-item button{padding:7px}.profile-subtabs button{padding:9px 10px;font-size:10px}}
+
+/* Phase 3 Slice 2 — board profile, exam clock, scorecard and Pro paywall */
+.oral-quota-header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.oral-profile-pill,.oral-quota-pill{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:999px;padding:6px 10px;background:var(--surface-raised);color:var(--text-secondary);font-size:10px;font-weight:800;letter-spacing:.04em}
+.oral-quota-pill{color:var(--accent-text);border-color:var(--accent-border)}
+.oral-profile-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 18px}
+.oral-profile-picker button{display:grid;gap:5px;text-align:left;padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface-raised);color:var(--text)}
+.oral-profile-picker button.active{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.oral-profile-picker button b{font-size:13px}.oral-profile-picker button small{font-size:10px;color:var(--text-muted);line-height:1.4}
+.oral-timer-bar{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface-raised)}
+.oral-timer-bar>div{display:grid;gap:3px;min-width:82px}.oral-timer-bar small{font-size:9px;letter-spacing:.08em;color:var(--text-muted);font-weight:800}.oral-timer-bar strong{font:700 20px 'Space Grotesk';font-variant-numeric:tabular-nums;color:var(--text)}
+.oral-timer-bar>span{margin-left:auto;color:var(--accent-text);font-size:9px;font-weight:800;letter-spacing:.06em}
+.oral-scorecard{margin:18px 0;padding:16px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.oral-scorecard>header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.oral-scorecard>header>div>span{font-size:9px;font-weight:800;letter-spacing:.12em;color:var(--accent-text)}
+.oral-scorecard>header h3{margin:4px 0 0;font:600 17px 'Space Grotesk';color:var(--text)}
+.oral-scorecard>header>b{font:700 27px 'Space Grotesk';color:var(--text)}.oral-scorecard>header>b small{font:500 12px 'DM Sans';color:var(--text-muted)}
+.oral-scorecard-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;padding:11px 0;border-bottom:1px solid var(--border)}
+.oral-scorecard-row:last-child{border-bottom:0}.oral-scorecard-row>div:first-child{display:grid;gap:3px;min-width:0}
+.oral-scorecard-row b{font-size:12px;color:var(--text)}.oral-scorecard-row small{font-size:10px;color:var(--text-muted);line-height:1.4}
+.oral-scorecard-row>strong{align-self:center;font:700 14px 'Space Grotesk';color:var(--accent-text)}
+.oral-scorecard-row .oral-rubric-track{grid-column:1/-1;margin:3px 0 0}
+.oral-critical-omissions{margin:14px 0;padding:14px;border:1px solid var(--gold-border);border-radius:12px;background:var(--gold-soft);color:var(--text)}
+.oral-critical-omissions h3{margin:0 0 8px;font:600 14px 'Space Grotesk';color:var(--text)}
+.oral-critical-omissions ul{margin:0;padding-left:18px;color:var(--text);font-size:12px;line-height:1.65}
+.oral-critical-omissions p{margin:0;color:var(--text-secondary);font-size:12px;line-height:1.55}
+.profile-pro-trigger{display:inline-flex;align-items:center;gap:7px;margin-left:auto;padding:9px 12px;border:1px solid var(--accent-border);border-radius:10px;background:var(--accent-soft);color:var(--accent-text);font-size:11px;font-weight:800}
+.dashboard-pro-badge{cursor:pointer}.dashboard-pro-badge:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.paywall-backdrop{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:16px;background:var(--shadow-color);backdrop-filter:blur(7px)}
+.paywall-modal{width:min(100%,520px);max-height:min(92dvh,860px);overflow-y:auto;padding:22px;border:1px solid var(--border-strong);border-radius:20px;background:var(--surface);color:var(--text);box-shadow:0 24px 80px var(--shadow-color)}
+.paywall-header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.paywall-kicker{display:inline-flex;align-items:center;gap:6px;color:var(--accent-text);font-size:9px;font-weight:900;letter-spacing:.12em}
+.paywall-header h2{margin:8px 0 5px;font:600 25px 'Space Grotesk';color:var(--text)}.paywall-header p{margin:0;color:var(--text-muted);font-size:12px;line-height:1.5}
+.paywall-close{width:34px;height:34px;display:grid;place-items:center;flex:0 0 auto;border:1px solid var(--border);border-radius:9px;background:var(--surface-raised);color:var(--text)}
+.paywall-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.paywall-plan{display:grid;gap:7px;align-content:start;padding:13px;border:1px solid var(--border);border-radius:13px;background:var(--surface-raised)}
+.paywall-plan-featured{border-color:var(--accent);background:var(--accent-soft)}
+.paywall-plan-period{font-size:9px;font-weight:900;letter-spacing:.1em;color:var(--accent-text)}
+.paywall-plan strong{font-size:13px;color:var(--text)}.paywall-plan>b{font:600 15px 'Space Grotesk';color:var(--text)}
+.paywall-plan small{font-size:10px;line-height:1.45;color:var(--text-muted)}
+.paywall-benefits{padding:14px;border:1px solid var(--border);border-radius:13px;background:var(--surface)}
+.paywall-benefits h3{margin:0 0 10px;font:600 14px 'Space Grotesk';color:var(--text)}
+.paywall-benefits ul{display:grid;gap:9px;margin:0;padding:0;list-style:none}
+.paywall-benefits li{display:flex;align-items:flex-start;gap:8px;color:var(--text-secondary);font-size:11px;line-height:1.45}
+.paywall-benefits li svg{flex:0 0 auto;color:var(--accent-text);margin-top:1px}
+.paywall-disclaimer{margin:14px 0;padding:12px;border-left:3px solid var(--accent);border-radius:0 9px 9px 0;background:var(--surface-raised)}
+.paywall-disclaimer b{font-size:11px;color:var(--text)}.paywall-disclaimer p{margin:5px 0 0;font-size:10px;line-height:1.55;color:var(--text-secondary)}
+.paywall-restore{width:100%;display:flex;justify-content:center;align-items:center;gap:7px;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface-raised);color:var(--text-muted);font-size:11px;font-weight:700}
+.paywall-restore:disabled{opacity:.62;cursor:not-allowed}.paywall-billing-note{margin:8px 0;color:var(--text-muted);font-size:9px;line-height:1.5;text-align:center}
+.paywall-dismiss{width:100%;margin-top:10px}
+@media(max-width:520px){.paywall-modal{padding:17px;border-radius:17px}.paywall-header h2{font-size:22px}.paywall-plans{gap:7px}.paywall-plan{padding:10px}.oral-timer-bar{gap:8px;padding:10px}.oral-timer-bar>div{min-width:68px}.oral-timer-bar strong{font-size:18px}.oral-timer-bar>span{font-size:8px}.oral-scorecard{padding:12px}.profile-pro-trigger{padding:8px;font-size:10px}}

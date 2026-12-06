@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { Monitor, Moon, Sun } from 'lucide-react';
+import { Moon, Sun } from 'lucide-react';
 
 export type ThemeMode = 'light' | 'dark' | 'system';
 type ThemeContextValue = { mode: ThemeMode; setMode: (mode: ThemeMode) => void; resolvedTheme: 'light' | 'dark' };
@@ -62,4 +62,22 @@ export function ThemeSwitcher({ compact = false }: { compact?: boolean }) {
     </span>
     {compact && <span className="sr-only">Theme</span>}
   </label>;
+}
+
+/** Compact one-tap light/dark toggle for the application top bar. */
+export function ThemeToggleButton() {
+  const { resolvedTheme, setMode } = useTheme();
+  const nextTheme = resolvedTheme === 'dark' ? 'light' : 'dark';
+  const Icon = resolvedTheme === 'dark' ? Sun : Moon;
+  return (
+    <button
+      type="button"
+      className="theme-toggle-button"
+      onClick={() => setMode(nextTheme)}
+      aria-label={nextTheme === 'light' ? 'Switch to light theme' : 'Switch to dark theme'}
+      title={nextTheme === 'light' ? 'Switch to light theme' : 'Switch to dark theme'}
+    >
+      <Icon size={18} aria-hidden="true" />
+    </button>
+  );
 }

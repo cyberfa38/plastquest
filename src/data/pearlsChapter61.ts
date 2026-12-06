@@ -2,6 +2,7 @@ import type { Flashcard } from './flashcards';
 const sourceTitle = 'Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom';
 const card = (id: string, lessonId: string, topic: string, sectionId: string, question: string, answer: string, explanation: string, sourcePages: string): Flashcard & { sourceTitle: string; sourceChapter: number; sourcePages: string; sourceEdition: string; sourceReviewStatus: 'clinically-validated' } => ({
   id: `pearls:ch61:${id}`, lessonId, topic, world: 'Head & Neck', sectionId,
+  sectionTitle: sectionId.split('-').map((part) => part === 'mdt' ? 'MDT' : part === 'prs' ? 'PRS' : part.charAt(0).toUpperCase() + part.slice(1)).join(' '),
   question, answer, explanation, tags: ['cleft-lip-palate', id], sourceReviewStatus: 'clinically-validated',
   sourceTitle, sourceChapter: 61, sourcePages, sourceEdition: '3rd edition (2016)',
 });

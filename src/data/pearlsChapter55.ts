@@ -112,7 +112,7 @@ export const chapter55Cards: PearlsCard[] = [
     ['paramedian forehead flap', 'supratrochlear artery'], '540'),
   card('paramedian-forehead-pedicle-plane', 'nasal-reconstruction', 'Nasal reconstruction: regional flap selection',
     'How does the dissection plane of the paramedian forehead flap change from its distal tip toward the brow?',
-    'The distal tip can be raised relatively thin; near the orbital rim, dissection is deep to frontalis and close to the periosteal plane to preserve the vascular pedicle.',
+    'The distal (upper) portion is raised in a relatively superficial subcutaneous or subgaleal plane; near the orbital rim, the dissection changes to a deep plane beneath the frontalis and close to the periosteum to protect the pedicle.',
     'The supratrochlear vessels change their relationship to the soft-tissue layers as they ascend. A uniform dissection plane risks injuring the pedicle or leaving an unnecessarily bulky distal flap.',
     ['paramedian forehead flap', 'dissection plane', 'supratrochlear artery'], '540'),
 

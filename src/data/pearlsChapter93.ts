@@ -825,9 +825,7 @@ const rows: Row[] = [
     e: 'It is distinct from ordinary localised lipomas. Assess the distribution, symptoms, comorbidities and recurrence risk before considering debulking.',
     p: '893',
   },
-,
 
-[
   {
     id: "metopic-synostosis-trigonocephaly",
     lessonId: "craniosynostosis",

@@ -74,7 +74,7 @@ const rows: Row[] = [
   {
     id: 'hanging-columella-correction',
     lessonId: 'rhinoplasty',
-    topic: 'Rhinoplasty',
+    topic: 'Aesthetic High Yield',
     world: 'Aesthetic Surgery',
     sectionId: 'rhinoplasty-clinical-refinement',
     sectionTitle: 'Nasal framework, envelope and tip refinement',
@@ -86,8 +86,8 @@ const rows: Row[] = [
   {
     id: 'nasal-local-flap-selection',
     lessonId: 'head-neck-nasal-reconstruction',
-    topic: 'Nasal reconstruction',
-    world: 'Head & Neck',
+    topic: 'Aesthetic High Yield',
+    world: 'Aesthetic Surgery',
     sectionId: 'nasal-reconstruction-planning',
     sectionTitle: 'Vascular anatomy and local flap planning',
     q: 'Which local flaps may be considered for small lateral alar and lateral nasal-wall defects?',
@@ -98,7 +98,7 @@ const rows: Row[] = [
   {
     id: 'thick-skin-rhinoplasty',
     lessonId: 'rhinoplasty',
-    topic: 'Rhinoplasty',
+    topic: 'Aesthetic High Yield',
     world: 'Aesthetic Surgery',
     sectionId: 'rhinoplasty-clinical-refinement',
     sectionTitle: 'Nasal framework, envelope and tip refinement',
@@ -110,7 +110,7 @@ const rows: Row[] = [
   {
     id: 'nasal-tip-sensory-innervation',
     lessonId: 'rhinoplasty',
-    topic: 'Rhinoplasty',
+    topic: 'Aesthetic High Yield',
     world: 'Aesthetic Surgery',
     sectionId: 'rhinoplasty-clinical-refinement',
     sectionTitle: 'Nasal framework, envelope and tip refinement',
@@ -134,7 +134,7 @@ const rows: Row[] = [
   {
     id: 'inverted-v-deformity',
     lessonId: 'rhinoplasty',
-    topic: 'Rhinoplasty',
+    topic: 'Aesthetic High Yield',
     world: 'Aesthetic Surgery',
     sectionId: 'rhinoplasty-clinical-refinement',
     sectionTitle: 'Nasal framework, envelope and tip refinement',
@@ -148,7 +148,7 @@ const rows: Row[] = [
   {
     id: 'auricular-hematoma-aspiration',
     lessonId: 'head-neck-ear-reconstruction',
-    topic: 'Otoplasty',
+    topic: 'Aesthetic High Yield',
     world: 'Aesthetic Surgery',
     sectionId: 'otoplasty-complications-and-revision',
     sectionTitle: 'Complications, recurrence and revision',
@@ -160,7 +160,7 @@ const rows: Row[] = [
   {
     id: 'stahl-ear-correction',
     lessonId: 'head-neck-ear-reconstruction',
-    topic: 'Otoplasty',
+    topic: 'Aesthetic High Yield',
     world: 'Aesthetic Surgery',
     sectionId: 'congenital-auricular-deformities',
     sectionTitle: 'Congenital auricular deformities',
@@ -172,7 +172,7 @@ const rows: Row[] = [
   {
     id: 'constricted-ear-correction',
     lessonId: 'head-neck-ear-reconstruction',
-    topic: 'Otoplasty',
+    topic: 'Aesthetic High Yield',
     world: 'Aesthetic Surgery',
     sectionId: 'congenital-auricular-deformities',
     sectionTitle: 'Congenital auricular deformities',
@@ -184,7 +184,7 @@ const rows: Row[] = [
   {
     id: 'recurrent-prominent-ear-suture-failure',
     lessonId: 'head-neck-ear-reconstruction',
-    topic: 'Otoplasty',
+    topic: 'Aesthetic High Yield',
     world: 'Aesthetic Surgery',
     sectionId: 'otoplasty-complications-and-revision',
     sectionTitle: 'Complications, recurrence and revision',
@@ -402,7 +402,7 @@ const rows: Row[] = [
   {
     id: 'lower-lid-scleral-show-canthopexy',
     lessonId: 'blepharoplasty',
-    topic: 'Blepharoplasty',
+    topic: 'Aesthetic High Yield',
     world: 'Aesthetic Surgery',
     sectionId: 'blepharoplasty-functional-safety',
     sectionTitle: 'Functional safety and postoperative complications',
@@ -414,7 +414,7 @@ const rows: Row[] = [
   {
     id: 'postbleph-lower-lid-retraction-mechanism',
     lessonId: 'blepharoplasty',
-    topic: 'Blepharoplasty',
+    topic: 'Aesthetic High Yield',
     world: 'Aesthetic Surgery',
     sectionId: 'blepharoplasty-functional-safety',
     sectionTitle: 'Functional safety and postoperative complications',
@@ -426,7 +426,7 @@ const rows: Row[] = [
   {
     id: 'blepharoplasty-dry-eye-risk-factors',
     lessonId: 'blepharoplasty',
-    topic: 'Blepharoplasty',
+    topic: 'Aesthetic High Yield',
     world: 'Aesthetic Surgery',
     sectionId: 'blepharoplasty-functional-safety',
     sectionTitle: 'Functional safety and postoperative complications',
@@ -438,7 +438,7 @@ const rows: Row[] = [
   {
     id: 'postbleph-lagophthalmos-management',
     lessonId: 'blepharoplasty',
-    topic: 'Blepharoplasty',
+    topic: 'Aesthetic High Yield',
     world: 'Aesthetic Surgery',
     sectionId: 'blepharoplasty-functional-safety',
     sectionTitle: 'Functional safety and postoperative complications',
@@ -450,7 +450,7 @@ const rows: Row[] = [
   {
     id: 'postbleph-asymmetric-lower-lids',
     lessonId: 'blepharoplasty',
-    topic: 'Blepharoplasty',
+    topic: 'Aesthetic High Yield',
     world: 'Aesthetic Surgery',
     sectionId: 'blepharoplasty-functional-safety',
     sectionTitle: 'Functional safety and postoperative complications',
@@ -462,7 +462,7 @@ const rows: Row[] = [
   {
     id: 'ptosis-classification',
     lessonId: 'blepharoptosis',
-    topic: 'Blepharoptosis',
+    topic: 'Aesthetic High Yield',
     world: 'Aesthetic Surgery',
     sectionId: 'ptosis-operative-selection',
     sectionTitle: 'Ptosis classification and procedure selection',
@@ -474,7 +474,7 @@ const rows: Row[] = [
   {
     id: 'aponeurotic-ptosis-clinical-signs',
     lessonId: 'blepharoptosis',
-    topic: 'Blepharoptosis',
+    topic: 'Aesthetic High Yield',
     world: 'Aesthetic Surgery',
     sectionId: 'ptosis-assessment-mechanisms',
     sectionTitle: 'Ptosis assessment and mechanisms',
@@ -486,7 +486,7 @@ const rows: Row[] = [
   {
     id: 'levator-aponeurosis-advancement-scenario',
     lessonId: 'blepharoptosis',
-    topic: 'Blepharoptosis',
+    topic: 'Aesthetic High Yield',
     world: 'Aesthetic Surgery',
     sectionId: 'ptosis-operative-selection',
     sectionTitle: 'Ptosis classification and procedure selection',
@@ -498,7 +498,7 @@ const rows: Row[] = [
   {
     id: 'fasanella-servat-indication',
     lessonId: 'blepharoptosis',
-    topic: 'Blepharoptosis',
+    topic: 'Aesthetic High Yield',
     world: 'Aesthetic Surgery',
     sectionId: 'ptosis-operative-selection',
     sectionTitle: 'Ptosis classification and procedure selection',
@@ -510,7 +510,7 @@ const rows: Row[] = [
   {
     id: 'levator-resection-moderate-ptosis',
     lessonId: 'blepharoptosis',
-    topic: 'Blepharoptosis',
+    topic: 'Aesthetic High Yield',
     world: 'Aesthetic Surgery',
     sectionId: 'ptosis-operative-selection',
     sectionTitle: 'Ptosis classification and procedure selection',
@@ -522,7 +522,7 @@ const rows: Row[] = [
   {
     id: 'frontalis-suspension-poor-levator',
     lessonId: 'blepharoptosis',
-    topic: 'Blepharoptosis',
+    topic: 'Aesthetic High Yield',
     world: 'Aesthetic Surgery',
     sectionId: 'ptosis-operative-selection',
     sectionTitle: 'Ptosis classification and procedure selection',
@@ -534,7 +534,7 @@ const rows: Row[] = [
   {
     id: 'paediatric-severe-ptosis-frontalis-sling',
     lessonId: 'blepharoptosis',
-    topic: 'Blepharoptosis',
+    topic: 'Aesthetic High Yield',
     world: 'Aesthetic Surgery',
     sectionId: 'ptosis-operative-selection',
     sectionTitle: 'Ptosis classification and procedure selection',
@@ -546,7 +546,7 @@ const rows: Row[] = [
   {
     id: 'horner-ptosis-phenylephrine',
     lessonId: 'blepharoptosis',
-    topic: 'Blepharoptosis',
+    topic: 'Aesthetic High Yield',
     world: 'Aesthetic Surgery',
     sectionId: 'ptosis-operative-selection',
     sectionTitle: 'Ptosis classification and procedure selection',
@@ -558,7 +558,7 @@ const rows: Row[] = [
   {
     id: 'corrugator-botox-ptosis',
     lessonId: 'blepharoptosis',
-    topic: 'Blepharoptosis',
+    topic: 'Aesthetic High Yield',
     world: 'Aesthetic Surgery',
     sectionId: 'ptosis-operative-selection',
     sectionTitle: 'Ptosis classification and procedure selection',
@@ -572,7 +572,7 @@ const rows: Row[] = [
   {
     id: 'secondary-rhytidectomy-hairline-risk',
     lessonId: 'face-lift',
-    topic: 'Face Lift',
+    topic: 'Aesthetic High Yield',
     world: 'Aesthetic Surgery',
     sectionId: 'revision-facelift-and-scar',
     sectionTitle: 'Revision facelift and scar considerations',
@@ -584,7 +584,7 @@ const rows: Row[] = [
   {
     id: 'anterior-platysmal-band-management',
     lessonId: 'face-lift',
-    topic: 'Face Lift',
+    topic: 'Aesthetic High Yield',
     world: 'Aesthetic Surgery',
     sectionId: 'neck-midface-rejuvenation',
     sectionTitle: 'Neck and midface rejuvenation',
@@ -596,7 +596,7 @@ const rows: Row[] = [
   {
     id: 'combined-neck-contour-treatment',
     lessonId: 'face-lift',
-    topic: 'Face Lift',
+    topic: 'Aesthetic High Yield',
     world: 'Aesthetic Surgery',
     sectionId: 'neck-midface-rejuvenation',
     sectionTitle: 'Neck and midface rejuvenation',
@@ -608,7 +608,7 @@ const rows: Row[] = [
   {
     id: 'female-brow-peak-landmark',
     lessonId: 'brow-lift',
-    topic: 'Brow Lift',
+    topic: 'Aesthetic High Yield',
     world: 'Aesthetic Surgery',
     sectionId: 'brow-position-and-operative-selection',
     sectionTitle: 'Brow positioning and operative selection',
@@ -620,7 +620,7 @@ const rows: Row[] = [
   {
     id: 'endoscopic-browlift-sensory-effect',
     lessonId: 'brow-lift',
-    topic: 'Brow Lift',
+    topic: 'Aesthetic High Yield',
     world: 'Aesthetic Surgery',
     sectionId: 'brow-position-and-operative-selection',
     sectionTitle: 'Brow positioning and operative selection',
@@ -632,7 +632,7 @@ const rows: Row[] = [
   {
     id: 'ptotic-lacrimal-gland-browlift',
     lessonId: 'brow-lift',
-    topic: 'Brow Lift',
+    topic: 'Aesthetic High Yield',
     world: 'Aesthetic Surgery',
     sectionId: 'brow-position-and-operative-selection',
     sectionTitle: 'Brow positioning and operative selection',
@@ -644,7 +644,7 @@ const rows: Row[] = [
   {
     id: 'high-hairline-open-browlift',
     lessonId: 'brow-lift',
-    topic: 'Brow Lift',
+    topic: 'Aesthetic High Yield',
     world: 'Aesthetic Surgery',
     sectionId: 'brow-position-and-operative-selection',
     sectionTitle: 'Brow positioning and operative selection',

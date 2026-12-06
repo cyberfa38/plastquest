@@ -231,7 +231,8 @@ export async function buildBossSession(worldId: string, level: BossLearnerLevel)
   }
 
   const count = Math.min(targetQuestionCount(level), eligible.length, 20);
-  const difficultyRanks: Record<string, number> = { foundational: 0, core: 1, advanced: 2, board: 3 };\n  const difficultyRank = (question: BossQuestion) => difficultyRanks[question.difficulty] ?? 1;
+  const difficultyRanks: Record<string, number> = { foundational: 0, core: 1, advanced: 2, board: 3 };
+  const difficultyRank = (question: BossQuestion) => difficultyRanks[question.difficulty] ?? 1;
   const ordered = shuffle(eligible).sort((a, b) => difficultyRank(a) - difficultyRank(b));
   const firstCut = Math.ceil(ordered.length / 3);
   const secondCut = Math.ceil(ordered.length * 2 / 3);

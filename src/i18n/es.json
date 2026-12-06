@@ -46,5 +46,6 @@
   "translate.translation": "Traducción",
   "translate.error": "La traducción no está disponible temporalmente. Inténtalo de nuevo.",
   "onboarding.chooseLanguage": "Elige tu idioma",
-  "onboarding.languageDescription": "Elige el idioma de la interfaz."
+  "onboarding.languageDescription": "Elige el idioma de la interfaz.",
+  "translate.hide": "Ocultar traducción"
 }

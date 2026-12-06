@@ -7,7 +7,7 @@
 
 ## Learner-facing catalogue
 
-The Chapter 93 question section has been curated into **507 cards across 17 topic groups**:
+The Chapter 93 question section has been curated into **514 cards across 17 topic groups**:
 
 | Deck | Cards | Scope |
 |---|---:|---|
@@ -27,7 +27,7 @@ The Chapter 93 question section has been curated into **507 cards across 17 topi
 | Craniofacial High Yield | 30 | Cleft embryology/repair, craniosynostosis, craniofacial syndromes, distraction and airway |
 | Facial Trauma High Yield | 30 | Primary survey, orbital, frontal sinus, NOE, ZMC, mandibular/condylar and panfacial fractures |
 | Burns & Wound Healing High Yield | 30 | Burn physiology, resuscitation, chemical/frostbite injury, wound infection, pressure injury and contracture |
-| Comprehensive & Perioperative High Yield | 28 | Office-based anaesthesia, perioperative risks, hair restoration, lymphedema, coding and selected comprehensive topics |
+| Comprehensive & Perioperative High Yield | 35 | Office-based anaesthesia, perioperative risks, hair restoration, lymphedema, coding and selected comprehensive topics |
 
 Questions are alphabetically sorted within each topic group. Trunk & Lower Extremity remains one combined group. Breast and hand content are divided into clinically coherent decks to keep learner-facing groups manageable.
 
@@ -44,7 +44,7 @@ The question section ends on printed p. 986; the reference list follows. Page pr
 
 ## Structural QA
 
-- 507 card records.
+- 514 card records.
 - All card IDs and question stems are unique within Chapter 93.
 - All 17 topic groups contain 20–35 cards and are alphabetically sorted.
 - No blank question, answer, page-reference or lesson-routing fields were found.

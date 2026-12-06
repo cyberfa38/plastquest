@@ -37,6 +37,19 @@ const rows: Row[] = [
   },
 
   {
+    id: 'chin-implant-bone-resorption-salvage',
+    lessonId: 'genioplasty',
+    topic: "Aesthetic High Yield",
+    world: "Aesthetic Surgery",
+    sectionId: 'skin-laser-high-yield',
+    sectionTitle: 'Skin rejuvenation, resurfacing and laser safety',
+    q: 'How may chin-implant-related bone resorption with asymmetry be managed?',
+    a: 'Remove the implant, address the bony defect and consider bone grafting with sliding genioplasty.',
+    e: 'Define the extent of erosion and the underlying skeletal deficiency with examination and imaging. The reconstructive plan must restore contour and correct the original deformity.',
+    p: '889',
+  },
+
+  {
     id: 'postbleph-asymmetric-lower-lids',
     lessonId: 'blepharoplasty',
     topic: 'Aesthetic High Yield',
@@ -60,6 +73,19 @@ const rows: Row[] = [
     a: 'Aponeurotic, myogenic, neurogenic and mechanical.',
     e: 'Classify the cause before selecting surgery. Document MRD1, levator excursion, ocular surface status, pupils, motility and associated neurological signs.',
     p: '884',
+  },
+
+  {
+    id: 'genioplasty-mentalis-repair-lower-incisor-show',
+    lessonId: 'genioplasty',
+    topic: "Aesthetic High Yield",
+    world: "Aesthetic Surgery",
+    sectionId: 'skin-laser-high-yield',
+    sectionTitle: 'Skin rejuvenation, resurfacing and laser safety',
+    q: 'What can cause increased lower-incisor show after genioplasty?',
+    a: 'Inadequate mentalis muscle reapproximation, allowing the lower lip to descend during healing.',
+    e: 'Preserve and repair the mentalis accurately during exposure and closure. Assess lower-lip position, chin contour and oral competence postoperatively.',
+    p: '889',
   },
 
   {
@@ -193,6 +219,19 @@ const rows: Row[] = [
   },
 
   {
+    id: 'chin-implant-occlusion-assessment',
+    lessonId: 'genioplasty',
+    topic: "Aesthetic High Yield",
+    world: "Aesthetic Surgery",
+    sectionId: 'skin-laser-high-yield',
+    sectionTitle: 'Skin rejuvenation, resurfacing and laser safety',
+    q: 'What must be assessed before planning an isolated chin implant?',
+    a: 'The patient’s dental occlusion.',
+    e: 'Identify mandibular skeletal discrepancy or malocclusion before treating the chin as an isolated aesthetic deficiency. Orthognathic correction may be more appropriate.',
+    p: '888',
+  },
+
+  {
     id: 'paediatric-severe-ptosis-frontalis-sling',
     lessonId: 'blepharoptosis',
     topic: 'Aesthetic High Yield',
@@ -297,6 +336,19 @@ const rows: Row[] = [
   },
 
   {
+    id: 'jumping-genioplasty-indication',
+    lessonId: 'genioplasty',
+    topic: "Aesthetic High Yield",
+    world: "Aesthetic Surgery",
+    sectionId: 'skin-laser-high-yield',
+    sectionTitle: 'Skin rejuvenation, resurfacing and laser safety',
+    q: 'Which genioplasty may address sagittal deficiency with vertical excess in a patient with Class I occlusion?',
+    a: 'A jumping genioplasty.',
+    e: 'Assess occlusion, mandibular position and the direction of the chin deficiency. The choice of osteotomy must match the three-dimensional deformity.',
+    p: '887',
+  },
+
+  {
     id: 'corrugator-botox-ptosis',
     lessonId: 'blepharoptosis',
     topic: 'Aesthetic High Yield',
@@ -346,6 +398,19 @@ const rows: Row[] = [
     a: 'Levator resection or advancement, tailored to the degree of ptosis and levator excursion.',
     e: 'The source describes levator resection for a 3 mm ptosis with 4–10 mm function. Use the complete examination rather than a threshold alone.',
     p: '884',
+  },
+
+  {
+    id: 'osseous-genioplasty-vs-chin-implant',
+    lessonId: 'genioplasty',
+    topic: "Aesthetic High Yield",
+    world: "Aesthetic Surgery",
+    sectionId: 'skin-laser-high-yield',
+    sectionTitle: 'Skin rejuvenation, resurfacing and laser safety',
+    q: 'Which option addresses both anteroposterior and vertical bony chin deficiency?',
+    a: 'Osseous genioplasty; a chin implant primarily augments the anteroposterior dimension.',
+    e: 'Analyse the lower facial height, occlusion and mandibular position. An implant cannot reliably correct a true vertical skeletal deficiency.',
+    p: '888',
   },
 
   {
@@ -1090,32 +1155,6 @@ const rows: Row[] = [
   },
 
   {
-    id: 'chin-implant-bone-resorption-salvage',
-    lessonId: 'genioplasty',
-    topic: "Aesthetic High Yield",
-    world: "Aesthetic Surgery",
-    sectionId: 'skin-laser-high-yield',
-    sectionTitle: 'Skin rejuvenation, resurfacing and laser safety',
-    q: 'How may chin-implant-related bone resorption with asymmetry be managed?',
-    a: 'Remove the implant, address the bony defect and consider bone grafting with sliding genioplasty.',
-    e: 'Define the extent of erosion and the underlying skeletal deficiency with examination and imaging. The reconstructive plan must restore contour and correct the original deformity.',
-    p: '889',
-  },
-
-  {
-    id: 'mini-abdominoplasty-umbilicus',
-    lessonId: 'abdominoplasty',
-    topic: "Trunk & Lower Extremity High Yield",
-    world: "Trunk & Lower Extremity",
-    sectionId: 'skin-laser-high-yield',
-    sectionTitle: 'Skin rejuvenation, resurfacing and laser safety',
-    q: 'Is the umbilicus usually transposed in a mini-abdominoplasty?',
-    a: 'No. A standard mini-abdominoplasty generally leaves the umbilicus in its original position.',
-    e: 'The operation is suited to selected patients with limited lower abdominal skin excess. A full procedure may be needed when upper abdominal laxity or significant rectus diastasis is present.',
-    p: '893',
-  },
-
-  {
     id: "topical-vitamin-c-mechanism",
     lessonId: "skin-care",
     topic: "Skin & Laser High Yield",
@@ -1126,19 +1165,6 @@ const rows: Row[] = [
     a: "It provides antioxidant activity against UV-related free radicals and supports collagen synthesis.",
     e: "Formulation stability and penetration affect efficacy. It complements, but does not replace, broad-spectrum photoprotection.",
     p: "895"
-  },
-
-  {
-    id: 'genioplasty-mentalis-repair-lower-incisor-show',
-    lessonId: 'genioplasty',
-    topic: "Aesthetic High Yield",
-    world: "Aesthetic Surgery",
-    sectionId: 'skin-laser-high-yield',
-    sectionTitle: 'Skin rejuvenation, resurfacing and laser safety',
-    q: 'What can cause increased lower-incisor show after genioplasty?',
-    a: 'Inadequate mentalis muscle reapproximation, allowing the lower lip to descend during healing.',
-    e: 'Preserve and repair the mentalis accurately during exposure and closure. Assess lower-lip position, chin contour and oral competence postoperatively.',
-    p: '889',
   },
 
   {
@@ -1181,58 +1207,6 @@ const rows: Row[] = [
   },
 
   {
-    id: 'madelung-disease-definition',
-    lessonId: 'liposuction',
-    topic: "Trunk & Lower Extremity High Yield",
-    world: "Trunk & Lower Extremity",
-    sectionId: 'skin-laser-high-yield',
-    sectionTitle: 'Skin rejuvenation, resurfacing and laser safety',
-    q: 'What is Madelung disease?',
-    a: 'Benign symmetric lipomatosis with diffuse, non-encapsulated fat deposits, often around the neck, shoulders and upper trunk.',
-    e: 'It is distinct from ordinary localised lipomas. Assess the distribution, symptoms, comorbidities and recurrence risk before considering debulking.',
-    p: '893',
-  },
-
-  {
-    id: 'liposuction-necrotizing-fasciitis-red-flags',
-    lessonId: 'liposuction',
-    topic: "Trunk & Lower Extremity High Yield",
-    world: "Trunk & Lower Extremity",
-    sectionId: 'skin-laser-high-yield',
-    sectionTitle: 'Skin rejuvenation, resurfacing and laser safety',
-    q: 'What is the priority when a patient develops erythema, grey drainage and early sepsis after liposuction?',
-    a: 'Suspect necrotising infection and arrange urgent surgical exploration and debridement with systemic antibiotics.',
-    e: 'Do not delay for imaging when clinical suspicion is high. Rapid progression and systemic toxicity require emergency source control and multidisciplinary critical care.',
-    p: '892',
-  },
-
-  {
-    id: 'supraumbilical-bulge-after-abdominoplasty',
-    lessonId: 'abdominoplasty',
-    topic: "Trunk & Lower Extremity High Yield",
-    world: "Trunk & Lower Extremity",
-    sectionId: 'skin-laser-high-yield',
-    sectionTitle: 'Skin rejuvenation, resurfacing and laser safety',
-    q: 'What may cause a persistent supraumbilical bulge after abdominoplasty?',
-    a: 'Residual rectus diastasis or inadequate plication of the rectus muscle complex.',
-    e: 'Assess the abdominal wall dynamically and distinguish muscle separation from visceral or focal hernia. Correct the underlying anatomy rather than removing more skin.',
-    p: '893',
-  },
-
-  {
-    id: 'chin-implant-occlusion-assessment',
-    lessonId: 'genioplasty',
-    topic: "Aesthetic High Yield",
-    world: "Aesthetic Surgery",
-    sectionId: 'skin-laser-high-yield',
-    sectionTitle: 'Skin rejuvenation, resurfacing and laser safety',
-    q: 'What must be assessed before planning an isolated chin implant?',
-    a: 'The patient’s dental occlusion.',
-    e: 'Identify mandibular skeletal discrepancy or malocclusion before treating the chin as an isolated aesthetic deficiency. Orthognathic correction may be more appropriate.',
-    p: '888',
-  },
-
-  {
     id: "tca-peel-hyperpigmentation",
     lessonId: "chemical-peels",
     topic: "Skin & Laser High Yield",
@@ -1272,6 +1246,71 @@ const rows: Row[] = [
   },
 
   {
+    id: "co2-eryag-water-absorption",
+    lessonId: "laser-resurfacing",
+    topic: "Skin & Laser High Yield",
+    world: "Aesthetic Surgery",
+    sectionId: "skin-laser-high-yield",
+    sectionTitle: "Skin rejuvenation, resurfacing and laser safety",
+    q: "Why does Er:YAG laser generally produce less residual thermal injury than CO2 laser?",
+    a: "Er:YAG has a higher absorption by water and shorter pulse characteristics, allowing more superficial, precise ablation with less residual thermal damage.",
+    e: "The actual effect depends on pulse duration, fluence, spot size and treatment settings. Balance ablation depth with haemostasis and recovery.",
+    p: "894"
+  },
+
+  {
+    id: 'mini-abdominoplasty-umbilicus',
+    lessonId: 'abdominoplasty',
+    topic: "Trunk & Lower Extremity High Yield",
+    world: "Trunk & Lower Extremity",
+    sectionId: 'skin-laser-high-yield',
+    sectionTitle: 'Skin rejuvenation, resurfacing and laser safety',
+    q: 'Is the umbilicus usually transposed in a mini-abdominoplasty?',
+    a: 'No. A standard mini-abdominoplasty generally leaves the umbilicus in its original position.',
+    e: 'The operation is suited to selected patients with limited lower abdominal skin excess. A full procedure may be needed when upper abdominal laxity or significant rectus diastasis is present.',
+    p: '893',
+  },
+
+  {
+    id: 'madelung-disease-definition',
+    lessonId: 'liposuction',
+    topic: "Trunk & Lower Extremity High Yield",
+    world: "Trunk & Lower Extremity",
+    sectionId: 'skin-laser-high-yield',
+    sectionTitle: 'Skin rejuvenation, resurfacing and laser safety',
+    q: 'What is Madelung disease?',
+    a: 'Benign symmetric lipomatosis with diffuse, non-encapsulated fat deposits, often around the neck, shoulders and upper trunk.',
+    e: 'It is distinct from ordinary localised lipomas. Assess the distribution, symptoms, comorbidities and recurrence risk before considering debulking.',
+    p: '893',
+  },
+
+  {
+    id: 'liposuction-necrotizing-fasciitis-red-flags',
+    lessonId: 'liposuction',
+    topic: "Trunk & Lower Extremity High Yield",
+    world: "Trunk & Lower Extremity",
+    sectionId: 'skin-laser-high-yield',
+    sectionTitle: 'Skin rejuvenation, resurfacing and laser safety',
+    q: 'What is the priority when a patient develops erythema, grey drainage and early sepsis after liposuction?',
+    a: 'Suspect necrotising infection and arrange urgent surgical exploration and debridement with systemic antibiotics.',
+    e: 'Do not delay for imaging when clinical suspicion is high. Rapid progression and systemic toxicity require emergency source control and multidisciplinary critical care.',
+    p: '892',
+  },
+
+  {
+    id: 'supraumbilical-bulge-after-abdominoplasty',
+    lessonId: 'abdominoplasty',
+    topic: "Trunk & Lower Extremity High Yield",
+    world: "Trunk & Lower Extremity",
+    sectionId: 'skin-laser-high-yield',
+    sectionTitle: 'Skin rejuvenation, resurfacing and laser safety',
+    q: 'What may cause a persistent supraumbilical bulge after abdominoplasty?',
+    a: 'Residual rectus diastasis or inadequate plication of the rectus muscle complex.',
+    e: 'Assess the abdominal wall dynamically and distinguish muscle separation from visceral or focal hernia. Correct the underlying anatomy rather than removing more skin.',
+    p: '893',
+  },
+
+  {
     id: 'liposuction-fatal-complication',
     lessonId: 'liposuction',
     topic: "Trunk & Lower Extremity High Yield",
@@ -1282,19 +1321,6 @@ const rows: Row[] = [
     a: 'Thromboembolism; abdominal-wall perforation, anaesthetic events and infection are also serious causes.',
     e: 'Treat this as a source-era board point, not a universal current ranking. Prevention requires careful selection, VTE risk assessment and prophylaxis, safe technique and appropriate monitoring.',
     p: '892',
-  },
-
-  {
-    id: 'jumping-genioplasty-indication',
-    lessonId: 'genioplasty',
-    topic: "Aesthetic High Yield",
-    world: "Aesthetic Surgery",
-    sectionId: 'skin-laser-high-yield',
-    sectionTitle: 'Skin rejuvenation, resurfacing and laser safety',
-    q: 'Which genioplasty may address sagittal deficiency with vertical excess in a patient with Class I occlusion?',
-    a: 'A jumping genioplasty.',
-    e: 'Assess occlusion, mandibular position and the direction of the chin deficiency. The choice of osteotomy must match the three-dimensional deformity.',
-    p: '887',
   },
 
   {
@@ -1324,19 +1350,6 @@ const rows: Row[] = [
   },
 
   {
-    id: 'osseous-genioplasty-vs-chin-implant',
-    lessonId: 'genioplasty',
-    topic: "Aesthetic High Yield",
-    world: "Aesthetic Surgery",
-    sectionId: 'skin-laser-high-yield',
-    sectionTitle: 'Skin rejuvenation, resurfacing and laser safety',
-    q: 'Which option addresses both anteroposterior and vertical bony chin deficiency?',
-    a: 'Osseous genioplasty; a chin implant primarily augments the anteroposterior dimension.',
-    e: 'Analyse the lower facial height, occlusion and mandibular position. An implant cannot reliably correct a true vertical skeletal deficiency.',
-    p: '888',
-  },
-
-  {
     id: 'umbilical-skin-vascular-supply',
     lessonId: 'abdominoplasty',
     topic: "Trunk & Lower Extremity High Yield",
@@ -1347,19 +1360,6 @@ const rows: Row[] = [
     a: 'Deep inferior epigastric perforators, vessels associated with the ligamentum teres and the medial umbilical ligament.',
     e: 'Preserve the relevant vascular connections during flap elevation and umbilical transposition. Previous surgery and scar patterns can alter the expected blood supply.',
     p: '893',
-  },
-
-  {
-    id: "co2-eryag-water-absorption",
-    lessonId: "laser-resurfacing",
-    topic: "Skin & Laser High Yield",
-    world: "Aesthetic Surgery",
-    sectionId: "skin-laser-high-yield",
-    sectionTitle: "Skin rejuvenation, resurfacing and laser safety",
-    q: "Why does Er:YAG laser generally produce less residual thermal injury than CO2 laser?",
-    a: "Er:YAG has a higher absorption by water and shorter pulse characteristics, allowing more superficial, precise ablation with less residual thermal damage.",
-    e: "The actual effect depends on pulse duration, fluence, spot size and treatment settings. Balance ablation depth with haemostasis and recovery.",
-    p: "894"
   },
 
   {

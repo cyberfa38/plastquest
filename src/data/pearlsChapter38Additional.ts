@@ -1,0 +1,86 @@
+import type { Flashcard } from './flashcards';
+
+type PearlsCard = Flashcard & {
+  sourceTitle: string;
+  sourceChapter: number;
+  sourcePages: string;
+  sourceEdition: string;
+  sourceReviewStatus: 'source-extracted' | 'clinically-validated';
+};
+
+const card = (
+  id: string, sectionId: string, sectionTitle: string,
+  question: string, answer: string, explanation: string, tags: string[], pages: string,
+): PearlsCard => ({
+  id: `pearls:ch38:${id}`,
+  lessonId: 'hand-rheumatoid-arthritis',
+  topic: 'Rheumatoid Hand',
+  world: 'Hand & Upper Extremity',
+  sectionId, sectionTitle, question, answer, explanation, tags,
+  sourceReviewStatus: 'clinically-validated',
+  sourceTitle: 'Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom',
+  sourceChapter: 38, sourcePages: pages, sourceEdition: '3rd edition (2016)',
+});
+
+export const chapter38AdditionalCards: PearlsCard[] = [
+  card('pannus-bone-erosion', 'pathophysiology', 'Inflammatory joint damage',
+    'How does chronic rheumatoid synovitis produce progressive joint destruction?',
+    'Inflamed synovium forms pannus and releases inflammatory mediators that promote cartilage damage and osteoclast-mediated bone erosion.',
+    'The structural damage can progress despite symptomatic improvement. Early disease-modifying treatment aims to suppress inflammation and prevent irreversible joint and tendon damage.',
+    ['rheumatoid synovitis', 'pannus', 'osteoclast'], '353–354'),
+  card('dmard-treat-to-target', 'medical-management', 'Disease-modifying treatment',
+    'What is the current medical treatment principle after a diagnosis of rheumatoid arthritis is established?',
+    'Start a disease-modifying antirheumatic drug promptly and use a treat-to-target strategy aiming for sustained remission or low disease activity.',
+    'The 2025 EULAR update recommends early DMARD initiation, frequent activity monitoring in active disease and treatment adjustment if improvement or target response is inadequate. Hand surgery does not replace systemic disease control.',
+    ['DMARD', 'treat to target', 'EULAR'], '353–354'),
+  card('extra-articular-disease', 'systemic-risk', 'Systemic rheumatoid disease',
+    'Which extra-articular manifestations should be considered when assessing a patient with rheumatoid arthritis?',
+    'Examples include subcutaneous nodules, vasculitis, pericarditis, pulmonary nodules and episcleritis.',
+    'Rheumatoid arthritis is a systemic inflammatory disease. Extra-articular involvement and comorbidities can alter perioperative risk and should be reviewed with the rheumatology team.',
+    ['extra-articular RA', 'vasculitis', 'rheumatoid nodules'], '354'),
+  card('wrist-pattern', 'wrist-druj', 'Rheumatoid wrist pattern',
+    'Which wrist compartments are commonly involved early in rheumatoid arthritis, and what happens to the carpus?',
+    'The DRUJ and radiocarpal joint are commonly involved early; the carpus may progressively supinate and translate volarly and ulnarly relative to the radius.',
+    'This changes the mechanical axis of the hand and contributes to radial deviation of the metacarpals. Assess DRUJ stability, carpal alignment, tendon integrity and functional demands together.',
+    ['rheumatoid wrist', 'DRUJ', 'carpal translocation'], '354–356'),
+  card('wrist-fusion-vs-arthroplasty', 'joint-surgery', 'Rheumatoid wrist reconstruction',
+    'What factors guide the choice between total wrist arthrodesis and total wrist arthroplasty in rheumatoid disease?',
+    'Consider pain, bone stock, deformity, tendon integrity, functional demand, adjacent-joint function, use of walking aids and the patient’s need for wrist motion.',
+    'Arthrodesis offers a stable, durable construct but sacrifices wrist motion. Arthroplasty preserves some motion but requires adequate bone and soft-tissue support and carries implant-specific risks; neither is a universal default.',
+    ['wrist arthrodesis', 'wrist arthroplasty', 'procedure selection'], '356–357'),
+  card('druj-salvage-choice', 'wrist-druj', 'DRUJ salvage',
+    'Which clinical considerations help distinguish a Darrach procedure from a Sauvé–Kapandji procedure?',
+    'Both address painful DRUJ disease. Consider age, forearm rotation demands, ulnar support, distal radioulnar stability, bone stock and the risk of stump instability or impingement.',
+    'The textbook’s simplified age-based preference is not an absolute rule. Procedure selection should be individualised to anatomy, functional demand and surgeon experience.',
+    ['Darrach', 'Sauvé–Kapandji', 'DRUJ'], '356'),
+  card('extensor-tenosynovitis-warning', 'tenosynovitis-tendon', 'Extensor tenosynovitis',
+    'Why is persistent dorsal wrist swelling in a patient with rheumatoid arthritis clinically important?',
+    'It may represent extensor tenosynovitis, which can damage tendon surfaces and progress to attritional tendon rupture.',
+    'Assess tendon continuity and active extension, not just the swelling. Persistent or progressive tenosynovitis despite medical optimisation warrants early hand-surgical discussion; do not rely on a fixed waiting period.',
+    ['extensor tenosynovitis', 'tendon attrition', 'rheumatoid wrist'], '357–358'),
+  card('finger-extension-differential', 'clinical-assessment', 'Loss of finger extension',
+    'What are the key causes to consider when a patient with rheumatoid arthritis loses active finger extension?',
+    'Extensor tendon subluxation at the MCP joints, extensor tendon rupture, MCP joint subluxation/dislocation and posterior interosseous nerve palsy.',
+    'Localise the deficit by testing individual joints, tendon continuity, tenodesis, wrist deviation and nerve function. Do not assume every extension deficit is tendon rupture.',
+    ['finger extension', 'PIN palsy', 'extensor tendon'], '357'),
+  card('tenodesis-tendon-rupture', 'clinical-assessment', 'Tendon continuity examination',
+    'How can the wrist tenodesis effect help distinguish extensor tendon rupture from other causes of finger extension loss?',
+    'With intact extrinsic tendons, wrist flexion produces passive finger extension and wrist extension produces passive finger flexion; loss of the expected tenodesis response raises concern for tendon discontinuity.',
+    'Interpret the test with the full examination because joint stiffness, adhesions, pain and multiple tendon injuries can alter the response.',
+    ['tenodesis effect', 'extensor tendon rupture', 'hand examination'], '357'),
+  card('flexor-tenosynovitis-pattern', 'tenosynovitis-tendon', 'Flexor tenosynovitis',
+    'What clinical pattern suggests rheumatoid flexor tenosynovitis rather than an isolated joint problem?',
+    'Palmar tenderness or swelling, triggering, reduced active tendon excursion and sometimes greater passive than active finger flexion.',
+    'Compare active and passive motion and assess for tendon nodules, sheath synovitis and associated median nerve compression. Persistent inflammation can damage tendons as well as restrict glide.',
+    ['flexor tenosynovitis', 'triggering', 'tendon glide'], '358–359'),
+  card('a1-pulley-preservation', 'tenosynovitis-tendon', 'Rheumatoid trigger digit',
+    'Why should routine A1 pulley division be avoided when treating trigger finger in a rheumatoid hand?',
+    'A1 pulley release can increase the flexor tendon moment arm and aggravate MCP flexion imbalance or deformity in an already compromised hand.',
+    'Address the inflammatory tenosynovitis and preserve the pulley when feasible. The operative plan must account for tendon quality, joint alignment and the wider rheumatoid deformity.',
+    ['A1 pulley', 'rheumatoid trigger finger', 'pulley preservation'], '359'),
+  card('mcp-ulnar-drift-mechanism', 'mcp-mechanics', 'MCP ulnar drift',
+    'How does radial sagittal band failure contribute to ulnar drift of the fingers in rheumatoid arthritis?',
+    'The extensor tendons subluxate ulnarly at the MCP joints, changing their line of pull and reinforcing ulnar deviation in the setting of synovitis, collateral ligament laxity and intrinsic imbalance.',
+    'The deformity is multifactorial. Assess tendon tracking, passive correctability, joint destruction and intrinsic tightness before selecting soft-tissue balancing or joint reconstruction.',
+    ['ulnar drift', 'sagittal band', 'MCP joint'], '359–360'),
+];

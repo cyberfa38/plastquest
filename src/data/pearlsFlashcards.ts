@@ -17,7 +17,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch32:felon-definition',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
-    sectionId: 'felon-definition', sectionTitle: 'Felon',
+    sectionId: "felon",
     question: 'What anatomical feature defines a felon?',
     answer: 'A closed-space infection of the fingertip pulp.',
     explanation: 'The septated pulp compartment can develop high pressure and may require drainage when a bacterial abscess is present.',
@@ -28,7 +28,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch32:felon-organism',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
-    sectionId: 'felon-organism', sectionTitle: 'Felon',
+    sectionId: "felon",
     question: 'Which pathogen is most commonly associated with a felon?',
     answer: 'Staphylococcus aureus; MRSA is an important consideration.',
     explanation: 'Empirical antimicrobial decisions should reflect local resistance patterns and patient-specific risk.',
@@ -39,7 +39,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch32:felon-incisions',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
-    sectionId: 'felon-incisions', sectionTitle: 'Felon',
+    sectionId: "felon",
     question: 'Which incision patterns are described for drainage of a felon?',
     answer: 'Mid-volar or high-lateral approaches.',
     explanation: 'The approach should release the involved pulp compartments while protecting the digital neurovascular bundles.',
@@ -50,7 +50,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch32:fishmouth-risk',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
-    sectionId: 'fishmouth-risk', sectionTitle: 'Felon',
+    sectionId: "felon",
     question: 'Why should a fish-mouth incision be avoided when draining a felon?',
     answer: 'It can compromise the blood supply to the fingertip pulp.',
     explanation: "The fingertip pulp depends on intact digital inflow. A circumferential incision can threaten the remaining pulp circulation and compromise durable, sensate tip coverage.",
@@ -72,7 +72,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch32:flexor-sheath-anatomy',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
-    sectionId: 'flexor-sheath-anatomy', sectionTitle: 'Pyogenic flexor tenosynovitis',
+    sectionId: "flexor-tenosynovitis",
     question: 'Between which layers does pyogenic flexor tenosynovitis develop?',
     answer: 'Between the visceral epitenon and the outer parietal layer of the flexor sheath.',
     explanation: "Pus accumulates in a confined synovial space around the tendon. Rising pressure and inflammation can impair tendon gliding and rapidly threaten tendon viability.",
@@ -83,7 +83,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch32:kanavel-signs',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
-    sectionId: 'kanavel-signs', sectionTitle: 'Pyogenic flexor tenosynovitis',
+    sectionId: "flexor-tenosynovitis",
     question: 'What four examination findings make up Kanavel’s signs?',
     answer: 'Fusiform digit swelling; a flexed resting posture; tenderness along the flexor sheath; pain on passive extension.',
     explanation: "Early pyogenic flexor tenosynovitis may not show the complete tetrad. Absence of one sign should not falsely reassure you when the history and examination remain concerning.",
@@ -94,7 +94,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch32:tenosynovitis-markers',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
-    sectionId: 'tenosynovitis-markers', sectionTitle: 'Pyogenic flexor tenosynovitis',
+    sectionId: "flexor-tenosynovitis",
     question: 'Which inflammatory blood tests may support the diagnosis of pyogenic flexor tenosynovitis?',
     answer: 'White blood cell count, ESR and CRP.',
     explanation: 'These tests may support the assessment, but inflammatory markers can be normal early in the disease. Normal results do not exclude pyogenic flexor tenosynovitis, and testing must not delay urgent specialist assessment.',
@@ -105,7 +105,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch32:radial-ulnar-bursa',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
-    sectionId: 'radial-ulnar-bursa', sectionTitle: 'Palmar bursae',
+    sectionId: "deep-space-anatomy",
     question: 'Which digits have flexor sheaths that communicate with the palmar bursae?',
     answer: 'The thumb communicates with the radial bursa; the little finger communicates with the ulnar bursa.',
     explanation: "These anatomical communications provide a route for infection to pass from a digit into the palm and carpal tunnel region; examine beyond the initially involved finger.",
@@ -116,7 +116,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch32:horseshoe-abscess',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
-    sectionId: 'horseshoe-abscess', sectionTitle: 'Deep-space infection',
+    sectionId: "deep-space-anatomy",
     question: 'What anatomical connection produces a horseshoe abscess of the hand?',
     answer: 'Spread between the radial and ulnar bursae, linking infection from the thumb and little-finger flexor sheaths.',
     explanation: "Communication between the radial and ulnar bursae explains why infection can involve both sides of the palm. Drainage planning must account for the connected spaces.",
@@ -127,7 +127,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch32:parona-spread',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
-    sectionId: 'parona-spread', sectionTitle: 'Deep-space infection',
+    sectionId: "deep-space-anatomy",
     question: 'A patient with little-finger flexor sheath infection develops acute carpal tunnel symptoms. What extension should be suspected?',
     answer: 'Proximal spread into Parona’s space.',
     explanation: 'New wrist or carpal tunnel symptoms may signal extension beyond the original digital infection.',
@@ -138,7 +138,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch32:collar-button',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
-    sectionId: 'collar-button', sectionTitle: 'Deep-space infection',
+    sectionId: "deep-space-abscess",
     question: 'What is the characteristic anatomical pattern of a collar-button abscess?',
     answer: 'A web-space infection tracking to both the volar and dorsal sides through a narrow communicating channel.',
     explanation: 'The two-sided swelling gives the abscess its characteristic hourglass or dumbbell configuration.',
@@ -149,7 +149,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch32:collar-button-posture',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
-    sectionId: 'collar-button-posture', sectionTitle: 'Deep-space infection',
+    sectionId: "deep-space-abscess",
     question: 'What resting digit posture may help distinguish a collar-button abscess from a simple dorsal subcutaneous abscess?',
     answer: 'Abduction of the adjacent digits.',
     explanation: "The adjacent digits abduct to accommodate pressure within the web space. This helps localise the process to a deep web-space infection rather than a superficial dorsal collection.",
@@ -160,7 +160,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch32:deep-space-organisms',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
-    sectionId: 'deep-space-organisms', sectionTitle: 'Deep-space infection',
+    sectionId: "deep-space-abscess",
     question: 'Which broad bacterial groups are commonly implicated in deep-space hand infections?',
     answer: 'Staphylococcus aureus, streptococci and Gram-negative bacilli.',
     explanation: 'The organism mix varies with the mechanism, exposure, host factors and local epidemiology; obtain appropriate cultures when drainage is performed.',
@@ -171,7 +171,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch32:thenar-thumb-posture',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
-    sectionId: 'thenar-thumb-posture', sectionTitle: 'Thenar-space infection',
+    sectionId: "deep-space-abscess",
     question: 'Why may the thumb rest in marked abduction in a thenar-space infection?',
     answer: 'Abduction increases the available space and reduces pressure-related pain within the thenar compartment.',
     explanation: "The abducted thumb is a positional clue to pressure within the thenar compartment. Look for associated loss of thumb motion and deep-space tenderness rather than treating it as isolated cellulitis.",
@@ -182,7 +182,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch32:infection-mimics',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
-    sectionId: 'infection-mimics', sectionTitle: 'Differential diagnosis',
+    sectionId: "infection-overview",
     question: 'Name four non-infectious or alternative conditions that can mimic a hand infection.',
     answer: 'Gout, pseudogout, pyoderma gangrenosum and neoplasia (among others).',
     explanation: 'An atypical course or deterioration after intervention should prompt reconsideration of the diagnosis.',
@@ -193,7 +193,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch32:septic-arthritis-organism',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
-    sectionId: 'septic-arthritis-organism', sectionTitle: 'Septic arthritis',
+    sectionId: "septic-arthritis",
     question: 'Which organism is the leading cause of septic arthritis in the hand and wrist?',
     answer: 'Staphylococcus aureus.',
     explanation: "Staphylococcus aureus should remain prominent in the differential, but organism identification requires synovial sampling where feasible; untreated infection can rapidly damage the small-joint cartilage.",
@@ -204,7 +204,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch32:septic-arthritis-diagnosis',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
-    sectionId: 'septic-arthritis-diagnosis', sectionTitle: 'Septic arthritis',
+    sectionId: "septic-arthritis",
     question: 'What investigation provides definitive microbiological assessment in suspected septic arthritis?',
     answer: 'Joint aspiration for synovial fluid cell count, microscopy/crystal assessment and culture.',
     explanation: 'A synovial white-cell threshold alone is not perfectly reliable; interpret results with the clinical picture.',
@@ -215,7 +215,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch32:hand-osteomyelitis-site',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
-    sectionId: 'hand-osteomyelitis-site', sectionTitle: 'Osteomyelitis',
+    sectionId: "osteomyelitis-and-implants",
     question: 'Which bone region is a common site of osteomyelitis in the hand?',
     answer: 'The distal phalanx.',
     explanation: "The distal phalanx is vulnerable after open fingertip injury or direct inoculation. Persistent pain, drainage or failure to heal should prompt assessment for bone involvement.",
@@ -226,7 +226,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch32:necrotising-fasciitis',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
-    sectionId: 'necrotising-fasciitis', sectionTitle: 'Necrotising infection',
+    sectionId: "necrotising-infection",
     question: 'Which organism is classically associated with necrotising fasciitis?',
     answer: 'Group A Streptococcus.',
     explanation: 'Necrotising fasciitis spreads along fascial planes and is a surgical emergency. Group A Streptococcus is a classic cause, but infections may also be polymicrobial.',
@@ -524,7 +524,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch13:janis-ha-occlusion-regimen',
     lessonId: 'soft-tissue-fillers', topic: 'Soft-tissue fillers', world: 'Aesthetic Surgery',
-    sectionId: 'stf-occlusion', sectionTitle: 'Hyaluronic acid vascular compromise',
+    sectionId: "stf-vascular-management",
     question: "What treatment principle guides hyaluronidase use for suspected cutaneous vascular occlusion caused by an HA filler?",
     answer: "Administer hyaluronidase promptly to the compromised vascular territory and reassess perfusion; repeat treatment according to the current local protocol rather than relying on a fixed dose.",
     explanation: "Early treatment is central, but published protocols differ and no single dose should be memorised as universally correct. Visual symptoms require immediate ophthalmic emergency escalation; cutaneous treatment must not delay that response.",
@@ -536,7 +536,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch13:janis-occlusion-adjuncts-vision',
     lessonId: 'soft-tissue-fillers', topic: 'Soft-tissue fillers', world: 'Aesthetic Surgery',
-    sectionId: 'stf-occlusion', sectionTitle: 'Vascular compromise and visual symptoms',
+    sectionId: "stf-vascular-management",
     question: 'What is the priority when a patient develops visual symptoms during or after facial filler injection?',
     answer: 'Treat it as an immediate ophthalmic emergency and activate urgent ophthalmology/emergency transfer without delay.',
     explanation: 'Filler-related retinal artery occlusion can cause permanent visual loss. Cutaneous hyaluronidase protocols and adjuncts such as nitroglycerin, warm compresses, aspirin or sildenafil must not delay emergency specialist assessment; no intervention reliably reverses established retinal embolisation.',
@@ -570,7 +570,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch13:static-vs-dynamic-rhytids',
     lessonId: 'soft-tissue-fillers', topic: 'Soft-tissue fillers', world: 'Aesthetic Surgery',
-    sectionId: 'static-vs-dynamic-rhytids', sectionTitle: 'Filler indications',
+    sectionId: "stf-selection",
     question: 'How do you choose between a soft-tissue filler and a neuromodulator for facial rhytids?',
     answer: 'Fillers primarily treat static lines and volume loss; neuromodulators primarily treat dynamic lines caused by muscle activity.',
     explanation: 'Assess the face at rest and during animation. Some regions, such as the perioral area, may benefit from a carefully planned combination because static tissue changes and muscle activity can coexist.',
@@ -581,7 +581,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch13:ha-g-prime',
     lessonId: 'soft-tissue-fillers', topic: 'Soft-tissue fillers', world: 'Aesthetic Surgery',
-    sectionId: 'ha-g-prime', sectionTitle: 'Hyaluronic acid filler rheology',
+    sectionId: "stf-ha-properties",
     question: 'What does G′ (elastic modulus) tell you when selecting a hyaluronic acid filler?',
     answer: 'G′ describes a gel’s elastic resistance to deformation; higher-G′ products generally provide firmer structural support.',
     explanation: 'Higher-G′ gels are often selected for deeper structural augmentation, whereas softer lower-G′ gels may suit more superficial fine-line correction. G′ is only one property: cohesivity, viscosity, particle characteristics, injection plane and regional anatomy also matter.',
@@ -592,7 +592,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch13:filler-contraindications',
     lessonId: 'soft-tissue-fillers', topic: 'Soft-tissue fillers', world: 'Aesthetic Surgery',
-    sectionId: 'filler-contraindications', sectionTitle: 'Patient selection',
+    sectionId: "stf-contraindications",
     question: 'Which local condition is a reason to defer elective filler injection?',
     answer: 'Active infection or active inflammation at the intended treatment site.',
     explanation: 'Do not inject through infected or inflamed skin. Other patient-specific concerns include relevant product allergy, unrealistic expectations, immunodeficiency and a history of herpes infection; some are relative rather than absolute contraindications and require individual assessment.',
@@ -603,7 +603,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch13:pmma-skin-test',
     lessonId: 'soft-tissue-fillers', topic: 'Soft-tissue fillers', world: 'Aesthetic Surgery',
-    sectionId: 'pmma-skin-test', sectionTitle: 'Permanent fillers',
+    sectionId: "stf-pmma-fat",
     question: "Why may a bovine-collagen-coated PMMA filler require a pre-injection skin test?",
     answer: 'The product is coated with bovine collagen, which can cause hypersensitivity reactions.',
     explanation: 'PMMA is considered a permanent filler, so both product-specific allergy risk and the difficulty of reversing a complication are important in patient selection. Do not generalise this skin-test requirement to all filler materials.',
@@ -614,7 +614,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch13:vascular-occlusion-first-actions',
     lessonId: 'soft-tissue-fillers', topic: 'Soft-tissue fillers', world: 'Aesthetic Surgery',
-    sectionId: 'vascular-occlusion-first-actions', sectionTitle: 'Vascular occlusion response',
+    sectionId: "stf-vascular-management",
     question: 'What are the first actions when vascular occlusion is suspected during filler injection?',
     answer: 'Stop injecting immediately, assess the affected vascular territory and initiate the appropriate emergency response; for HA filler, urgent hyaluronidase treatment is central.',
     explanation: 'Do not continue injecting or observe passively. Rapid recognition and treatment may limit ischaemic injury. Follow a current, locally approved vascular-occlusion protocol and escalate urgently if there are visual or neurological symptoms.',
@@ -625,7 +625,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch13:ha-filler-reversibility',
     lessonId: 'soft-tissue-fillers', topic: 'Soft-tissue fillers', world: 'Aesthetic Surgery',
-    sectionId: 'ha-filler-reversibility', sectionTitle: 'Filler complications',
+    sectionId: "stf-ha",
     question: 'Which commonly used filler class can be enzymatically dissolved with hyaluronidase?',
     answer: 'Hyaluronic acid fillers.',
     explanation: 'Hyaluronidase degrades HA and can be used for selected HA-related contour problems and vascular complications. It does not dissolve calcium hydroxylapatite, PLLA or PMMA; identify the injected product before attempting enzymatic reversal.',
@@ -900,7 +900,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch14:post-transplant-shedding',
     lessonId: 'hair-transplantation', topic: 'Hair transplantation', world: 'Aesthetic Surgery',
-    sectionId: 'post-transplant-shedding', sectionTitle: 'Post-transplant hair growth',
+    sectionId: "ht-aftercare",
     question: 'Why may transplanted hair shafts shed during the first weeks after hair transplantation?',
     answer: 'The transplanted hair shafts commonly enter a temporary shedding phase, while the follicular units remain in the scalp and can later produce new hair.',
     explanation: 'Counsel patients that early shaft shedding does not necessarily mean graft failure. Visible regrowth usually begins after several months and maturation continues over the following year; timing varies between patients.',
@@ -911,7 +911,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch14:fue-transection-risk',
     lessonId: 'hair-transplantation', topic: 'Hair transplantation', world: 'Aesthetic Surgery',
-    sectionId: 'fue-transection-risk', sectionTitle: 'FUE harvesting',
+    sectionId: "ht-techniques",
     question: 'Why can follicular transection occur during FUE harvesting?',
     answer: 'FUE uses a small punch around follicles whose direction and depth vary, so inaccurate punch alignment can transect the follicular unit.',
     explanation: 'FUE avoids a linear strip scar but is not technically simple or scar-free. Follicular angulation, curl, depth, punch design and operator experience influence graft injury and yield.',
@@ -922,7 +922,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch14:fut-scalp-laxity',
     lessonId: 'hair-transplantation', topic: 'Hair transplantation', world: 'Aesthetic Surgery',
-    sectionId: 'fut-scalp-laxity', sectionTitle: 'FUT donor planning',
+    sectionId: "ht-donor",
     question: 'Which donor-site factor is particularly important before harvesting a FUT strip?',
     answer: 'Scalp laxity, together with donor density and the width of the planned strip.',
     explanation: 'Limited laxity or excessive closure tension increases the risk of a widened linear scar. Previous donor scars and the possibility of future harvesting must be considered before planning the strip.',
@@ -933,7 +933,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch14:postoperative-graft-protection',
     lessonId: 'hair-transplantation', topic: 'Hair transplantation', world: 'Aesthetic Surgery',
-    sectionId: 'postoperative-graft-protection', sectionTitle: 'Postoperative care',
+    sectionId: "ht-aftercare",
     question: 'How should the scalp be washed during the early postoperative period after hair transplantation?',
     answer: 'Use a gentle pouring technique with diluted shampoo and warm water, avoiding direct rubbing or massage over the grafts.',
     explanation: 'Early care aims to keep the scalp clean while avoiding mechanical displacement of newly placed grafts. The timing for resuming normal washing varies by technique and surgeon protocol; follow the operating team’s instructions.',
@@ -955,7 +955,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch31:glomus-triad',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
-    sectionId: 'glomus-tumour', sectionTitle: 'Glomus tumour',
+    sectionId: "vascular-tumours",
     question: 'Which three clinical features strongly suggest a subungual glomus tumour?',
     answer: 'Severe focal pain, pinpoint tenderness and cold sensitivity.',
     explanation: 'The combination is highly characteristic. A tiny lesion can cause pain out of proportion to its size.',
@@ -966,7 +966,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch31:mucous-cyst',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
-    sectionId: 'mucous-cyst', sectionTitle: 'Digital mucous cyst',
+    sectionId: "mucous-cyst-carpal-boss",
     question: 'A dorsal DIP-joint cyst is associated with a longitudinal nail groove. What is the likely diagnosis?',
     answer: 'A digital mucous cyst, often associated with DIP-joint osteoarthritis and an osteophyte.',
     explanation: 'The cyst can compress the nail matrix and produce a longitudinal groove. Assess the underlying DIP joint.',
@@ -977,7 +977,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch31:common-hand-masses',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
-    sectionId: 'common-hand-masses', sectionTitle: 'Common hand masses',
+    sectionId: "mass-framework",
     question: 'What are the two most common masses of the hand?',
     answer: 'Ganglion cysts are the most common; giant cell tumours of tendon sheath are second.',
     explanation: "A ganglion is usually cystic, whereas a tenosynovial giant cell tumour is a solid lesion. Distinguishing these changes the examination, imaging interpretation and operative dissection around the tendon sheath.",
@@ -988,7 +988,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch31:gctts-origin',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
-    sectionId: 'giant-cell-tumour-tendon-sheath', sectionTitle: 'Tenosynovial giant cell tumour',
+    sectionId: "giant-cell-tendon-sheath",
     question: 'From which structure does a localized tenosynovial giant cell tumour of the hand commonly arise?',
     answer: 'The flexor tendon sheath.',
     explanation: 'It is a common solid benign hand mass. Define its relationship to the tendon, sheath, joint and neurovascular bundles before excision.',
@@ -999,7 +999,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch31:schwannoma-neurofibroma',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
-    sectionId: 'peripheral-nerve-tumours', sectionTitle: 'Peripheral nerve tumours',
+    sectionId: "peripheral-nerve-tumours",
     question: 'What is the key anatomical difference between a schwannoma and a neurofibroma?',
     answer: 'A schwannoma is usually eccentric to and displaces nerve fascicles; a neurofibroma incorporates the fascicles within the tumour.',
     explanation: 'This distinction matters because a schwannoma may often be enucleated while preserving fascicles, whereas neurofibroma excision can require nerve fascicle sacrifice.',
@@ -1010,7 +1010,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch31:mpnst-nf1',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
-    sectionId: 'malignant-peripheral-nerve-sheath-tumour', sectionTitle: 'Malignant peripheral nerve sheath tumour',
+    sectionId: "mpnst",
     question: 'Which genetic syndrome is a major risk factor for malignant peripheral nerve sheath tumour?',
     answer: 'Neurofibromatosis type 1 (NF1).',
     explanation: 'A new, enlarging or persistently painful mass in a patient with NF1 requires assessment for malignant transformation.',
@@ -1021,7 +1021,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch31:enchondroma-common',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
-    sectionId: 'enchondroma', sectionTitle: 'Enchondroma',
+    sectionId: "enchondroma",
     question: 'What is the most common benign primary bone tumour of the hand?',
     answer: 'Enchondroma.',
     explanation: 'It is a cartilage-forming intramedullary lesion, often found incidentally or after a pathological fracture.',
@@ -1032,7 +1032,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch31:enchondroma-fracture',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
-    sectionId: 'enchondroma-presentation', sectionTitle: 'Enchondroma',
+    sectionId: "enchondroma",
     question: 'How may an otherwise silent phalangeal enchondroma first become clinically apparent?',
     answer: 'Through a pathological fracture.',
     explanation: 'A fracture through a lytic phalangeal lesion should prompt assessment for an enchondroma and other bone lesions.',
@@ -1043,7 +1043,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch31:ollier-maffucci',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
-    sectionId: 'enchondromatosis-syndromes', sectionTitle: 'Enchondromatosis syndromes',
+    sectionId: "benign-bone-overview",
     question: 'How do Ollier disease and Maffucci syndrome differ?',
     answer: 'Ollier disease features multiple enchondromas; Maffucci syndrome features multiple enchondromas with vascular anomalies.',
     explanation: 'Both are non-hereditary enchondromatosis syndromes. Maffucci syndrome carries an important risk of associated malignancy.',
@@ -1054,7 +1054,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch31:osteoid-osteoma-pain',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
-    sectionId: 'osteoid-osteoma', sectionTitle: 'Osteoid osteoma',
+    sectionId: "other-benign-bone",
     question: 'What pain pattern is characteristic of an osteoid osteoma?',
     answer: 'Night pain that is typically relieved by NSAIDs.',
     explanation: 'In a small hand bone, persistent focal pain with this pattern should prompt targeted imaging for a nidus.',
@@ -1065,7 +1065,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch31:giant-cell-bone-distal-radius',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
-    sectionId: 'giant-cell-tumour-bone', sectionTitle: 'Giant cell tumour of bone',
+    sectionId: "giant-cell-bone",
     question: 'Which primary bone tumour classically presents as a painful, expansile lytic lesion around the distal radius?',
     answer: 'Giant cell tumour of bone.',
     explanation: 'It is locally aggressive and can rarely metastasize to the lungs despite its often benign histological appearance.',
@@ -1076,7 +1076,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch31:scc-hand',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
-    sectionId: 'squamous-cell-carcinoma-hand', sectionTitle: 'Cutaneous malignancy',
+    sectionId: "cutaneous-malignancy",
     question: 'Which cutaneous malignancy is classically the most common malignant tumour of the hand?',
     answer: 'Squamous cell carcinoma.',
     explanation: 'Examine the entire skin and nail unit. Suspicious lesions need histological diagnosis and appropriate oncological planning.',
@@ -1087,7 +1087,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch31:dfsp-presentation',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
-    sectionId: 'dermatofibrosarcoma-protuberans', sectionTitle: 'Dermatofibrosarcoma protuberans',
+    sectionId: "soft-tissue-sarcoma-redflags",
     question: 'What is the typical clinical appearance of dermatofibrosarcoma protuberans (DFSP)?',
     answer: 'A slowly enlarging dermal plaque or nodular lesion, often reddish-brown or violaceous.',
     explanation: 'DFSP is locally infiltrative. Definitive management requires planned complete excision with assessment of peripheral and deep margins.',
@@ -1098,7 +1098,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch31:epithelioid-sarcoma-spread',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
-    sectionId: 'epithelioid-sarcoma', sectionTitle: 'Epithelioid sarcoma',
+    sectionId: "sarcoma-subtypes",
     question: 'What pattern of local spread makes epithelioid sarcoma of the hand particularly challenging?',
     answer: 'Proximal spread along fascial planes, tendons and lymphatic pathways.',
     explanation: 'A seemingly small distal lesion may have more extensive proximal disease. MRI and specialist sarcoma planning are essential.',
@@ -1109,7 +1109,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch31:soft-tissue-mass-imaging',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
-    sectionId: 'tumour-imaging', sectionTitle: 'Tumour imaging',
+    sectionId: "sarcoma-imaging-biopsy",
     question: 'Which imaging modality is preferred for local characterisation and staging of a suspicious deep soft-tissue mass in the hand?',
     answer: 'MRI, usually with contrast, performed before biopsy.',
     explanation: 'Small superficial masses may undergo ultrasound triage. Deep, enlarging or indeterminate lesions need MRI and specialist assessment before biopsy.',
@@ -1120,7 +1120,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch31:sarcoma-core-biopsy',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
-    sectionId: 'sarcoma-biopsy', sectionTitle: 'Safe tumour biopsy',
+    sectionId: "sarcoma-imaging-biopsy",
     question: 'What is the usual biopsy method for a suspected soft-tissue sarcoma?',
     answer: 'Image-guided core needle biopsy, planned with the specialist sarcoma team.',
     explanation: 'Complete appropriate imaging first. Plan the biopsy tract so it can be removed with the definitive specimen and avoid contaminating uninvolved compartments.',
@@ -1131,7 +1131,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch31:biopsy-incision',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
-    sectionId: 'biopsy-incision', sectionTitle: 'Safe tumour biopsy',
+    sectionId: "sarcoma-imaging-biopsy",
     question: 'If an open biopsy incision is required for an extremity tumour, how should it generally be oriented?',
     answer: 'Longitudinally, in line with the planned definitive incision.',
     explanation: 'The biopsy scar and tract should be removable with the tumour. Open biopsy is not the routine first choice when image-guided core biopsy is feasible.',
@@ -1142,7 +1142,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch31:ct-vs-mri',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
-    sectionId: 'tumour-imaging', sectionTitle: 'Tumour imaging',
+    sectionId: "sarcoma-imaging-biopsy",
     question: 'In upper-extremity tumour assessment, what additional detail is CT particularly useful for?',
     answer: 'Cortical bone destruction and mineralised or calcified components.',
     explanation: 'MRI better defines soft-tissue extent and relationships. Choose imaging to answer the specific anatomical question.',
@@ -1153,7 +1153,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch31:vascular-malformation-not-neoplasm',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
-    sectionId: 'vascular-lesions', sectionTitle: 'Vascular lesions',
+    sectionId: "vascular-tumours",
     question: 'Are vascular malformations true neoplasms?',
     answer: 'No. They are structural abnormalities of blood vessels, not neoplastic growths.',
     explanation: 'Use the ISSVA framework to classify vascular anomalies correctly; management depends on the lesion type and flow characteristics.',
@@ -3461,7 +3461,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch7:indications',
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
-    sectionId: "indications", sectionTitle: "Indications",
+    sectionId: "clinical-assessment",
     question: "Which auricular deformities commonly lead patients to seek otoplasty?",
     answer: "Prominent ear, constricted ear, Stahl’s ear and cryptotia.",
     explanation: "The term otoplasty covers more than simple setback. Identify the deformity first because a folded or buried upper pole requires a different correction from an underdeveloped antihelix or prominent concha.",
@@ -3472,7 +3472,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch7:prominent-ear-causes',
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
-    sectionId: "prominent-ear-causes", sectionTitle: "Deformity analysis",
+    sectionId: "clinical-assessment",
     question: "Which three anatomical abnormalities commonly contribute to a prominent ear?",
     answer: "Deficiency of the antihelical fold, conchal hypertrophy or abnormal conchal shape, and an increased conchoscaphal angle.",
     explanation: "Prominence is not a single deformity. A setback alone may leave residual prominence if the antihelix and concha are not assessed separately.",
@@ -3483,7 +3483,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch7:antihelix-deficiency',
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
-    sectionId: "antihelix-deficiency", sectionTitle: "Deformity analysis",
+    sectionId: "deformity-correction",
     question: "Which two broad techniques can correct an underdeveloped antihelical fold?",
     answer: "Mustardé mattress sutures and cartilage weakening/scoring techniques such as Stenström.",
     explanation: "The choice depends on cartilage thickness and desired contour. The goal is a smooth antihelix, not an artificially sharp crease.",
@@ -3494,7 +3494,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch7:mustarde-principle',
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
-    sectionId: "mustarde-principle", sectionTitle: "Suture techniques",
+    sectionId: "deformity-correction",
     question: "What is the purpose of Mustardé sutures in otoplasty?",
     answer: "They create an antihelical fold by placing mattress sutures between the scapha and the triangular fossa/conchal region.",
     explanation: "They correct a deficient fold without requiring cartilage excision. The suture vector should reproduce a natural curve rather than create a sharp ridge.",
@@ -3505,7 +3505,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch7:mustarde-suture-plane',
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
-    sectionId: "mustarde-suture-plane", sectionTitle: "Suture techniques",
+    sectionId: "deformity-correction",
     question: "Which tissues should Mustardé sutures capture, and which layer should they avoid?",
     answer: "They pass through the cartilage and anterior perichondrium but should not penetrate the anterior skin.",
     explanation: "A skin bite can create visible dimpling or suture visibility. Full-thickness cartilage purchase provides the shaping force while preserving a smooth anterior skin surface.",
@@ -3516,7 +3516,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch7:gibson-principle',
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
-    sectionId: "gibson-principle", sectionTitle: "Cartilage mechanics",
+    sectionId: "deformity-correction",
     question: "What is Gibson’s principle as applied to otoplasty?",
     answer: "Auricular cartilage bends away from a surface that has been scored.",
     explanation: "This mechanical principle explains why anterior cartilage weakening can help form an antihelix; it is the basis for the Stenström approach.",
@@ -3527,7 +3527,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch7:stenstrom-technique',
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
-    sectionId: "stenstrom-technique", sectionTitle: "Cartilage mechanics",
+    sectionId: "deformity-correction",
     question: "What is Stenström’s technique?",
     answer: "The anterior scaphal cartilage is weakened with an otoabrader, burr or rasp to encourage it to bend away and form an antihelical fold.",
     explanation: "It changes cartilage shape by controlled weakening rather than relying only on posterior sutures. Excessive or uneven scoring can create irregular contour and prolonged swelling.",
@@ -3538,7 +3538,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch7:scoring-selectivity',
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
-    sectionId: "scoring-selectivity", sectionTitle: "Cartilage mechanics",
+    sectionId: "deformity-correction",
     question: "Why is routine cartilage scoring not necessary in every otoplasty?",
     answer: "Most prominent ears can be reshaped with cartilage-sparing sutures; reserve cartilage weakening for selected thick or stiff cartilage.",
     explanation: "Cartilage scoring can add soft-tissue trauma, swelling, haematoma and contour irregularity. Use it selectively when cartilage spring prevents the planned shape, rather than as a routine step.",
@@ -3549,7 +3549,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch7:conchal-assessment',
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
-    sectionId: "conchal-assessment", sectionTitle: "Conchal correction",
+    sectionId: "deformity-correction",
     question: "How should the surgeon assess whether conchal reduction or setback is required?",
     answer: "Examine the ear from behind to assess conchal depth, concha–mastoid angulation and cartilage thickness.",
     explanation: "The posterior view reveals the conchal contribution to prominence. Correcting only the antihelix will leave residual middle-third prominence if the concha is the main cause.",
@@ -3560,7 +3560,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch7:conchal-reduction-vs-setback',
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
-    sectionId: "conchal-reduction-vs-setback", sectionTitle: "Conchal correction",
+    sectionId: "deformity-correction",
     question: "What is the difference between conchal reduction and conchal setback?",
     answer: "Reduction removes a limited portion of excess conchal cartilage; setback uses concha-to-mastoid sutures to reposition the concha closer to the mastoid.",
     explanation: "One reduces excess cartilage volume, the other changes position. Choose according to whether prominence is caused by conchal bulk, projection or both.",
@@ -3571,7 +3571,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch7:furnas-sutures',
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
-    sectionId: "furnas-sutures", sectionTitle: "Suture techniques",
+    sectionId: "deformity-correction",
     question: "What are Furnas sutures, and what do they correct?",
     answer: "Concha-to-mastoid mattress sutures that reposition and flatten a prominent concha toward the mastoid.",
     explanation: "They address conchal projection rather than creating the antihelical fold. Combining them with Mustardé sutures is appropriate only when both anatomical components contribute.",
@@ -3582,7 +3582,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch7:furnas-pitfalls',
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
-    sectionId: "furnas-pitfalls", sectionTitle: "Suture techniques",
+    sectionId: "deformity-correction",
     question: "What can happen if Furnas sutures are placed too posteriorly or too low?",
     answer: "A posterior conchal bite can flatten the concha excessively; a low bite may be ineffective. An anterior mastoid bite can displace the concha toward and narrow the external auditory canal.",
     explanation: "The suture vector determines both setback and conchal rotation. An anteriorly placed mastoid bite can narrow the external auditory canal; check canal calibre and conchal contour before tying permanently.",
@@ -3593,7 +3593,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch7:lobule-assessment',
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
-    sectionId: "lobule-assessment", sectionTitle: "Deformity analysis",
+    sectionId: "lobule-and-special",
     question: "Why must the lobule be reassessed after correcting the antihelix and concha?",
     answer: "The lobule may remain prominent or become more obvious after the upper two-thirds of the ear are set back.",
     explanation: "A technically successful upper-ear correction can leave a residual lower-pole deformity. Assess the whole auricle from front, side and behind before finishing.",
@@ -3604,7 +3604,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch7:lobule-setback',
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
-    sectionId: "lobule-setback", sectionTitle: "Lobular correction",
+    sectionId: "lobule-and-special",
     question: "Which structure is repositioned in the Webster method of lobular setback?",
     answer: "The tail of the helix.",
     explanation: "The lower pole may be prominent because of lobular position rather than conchal or antihelical anatomy. Identify the underlying cause before adding a lobular procedure.",
@@ -3615,7 +3615,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch7:neonatal-molding-window',
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
-    sectionId: "neonatal-molding-window", sectionTitle: "Nonsurgical treatment",
+    sectionId: "microtia-planning",
     question: "When should nonsurgical molding for a congenital auricular deformity ideally begin?",
     answer: "As early as possible after birth, ideally within the first 72 hours and generally within the first 3 weeks.",
     explanation: "Neonatal cartilage is temporarily more malleable under the influence of maternal hormones. Reported treatment windows vary, so the practical priority is early referral and prompt initiation rather than waiting for a specific age threshold.",
@@ -3626,7 +3626,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch7:molding-limit',
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
-    sectionId: "molding-limit", sectionTitle: "Nonsurgical treatment",
+    sectionId: "microtia-planning",
     question: "What is the main limitation of neonatal ear molding?",
     answer: "It can reshape existing cartilage but cannot create an absent or severely deficient anatomical structure.",
     explanation: "Molding is appropriate for selected positional deformities, not tissue-deficient microtia. Match the method to the anatomy rather than assuming every congenital ear difference is moldable.",
@@ -3637,7 +3637,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch7:molding-pressure',
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
-    sectionId: "molding-pressure", sectionTitle: "Nonsurgical treatment",
+    sectionId: "microtia-planning",
     question: "What complication must be checked for during frequent reviews of an ear-molding device?",
     answer: "Pressure injury to the skin or auricular cartilage.",
     explanation: "The device applies sustained pressure to reshape cartilage. Frequent review allows early adjustment before skin breakdown or cartilage injury develops.",
@@ -3648,7 +3648,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch7:hidden-helix',
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
-    sectionId: "hidden-helix", sectionTitle: "Overcorrection",
+    sectionId: "complications",
     question: "What is the hidden-helix deformity after otoplasty?",
     answer: "Overcorrection in which the helix is no longer visible beyond the antihelix on frontal view.",
     explanation: "A visible helical rim is an important marker of natural correction. If the helix disappears from the frontal view, the ear has been set back too far.",
@@ -3659,7 +3659,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch7:telephone-deformity',
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
-    sectionId: "telephone-deformity", sectionTitle: "Contour complications",
+    sectionId: "complications",
     question: "What causes the telephone deformity after otoplasty?",
     answer: "Relative prominence of the superior and inferior poles with a recessed middle third, often from excessive conchal reduction or inadequate correction of the poles.",
     explanation: "The deformity reflects an imbalance along the vertical ear axis. Inspect upper, middle and lower thirds together rather than judging the result from one landmark.",
@@ -3670,7 +3670,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch7:early-pain-haematoma',
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
-    sectionId: "early-pain-haematoma", sectionTitle: "Postoperative complications",
+    sectionId: "complications",
     question: "A patient develops severe acute pain during the first 24 hours after otoplasty. What complication must be excluded urgently?",
     answer: "Auricular haematoma.",
     explanation: "A collection between cartilage and perichondrium can compromise cartilage nutrition and lead to deformity. Severe early pain warrants prompt examination rather than routine reassurance.",
@@ -3681,7 +3681,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch7:chondritis-risk',
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
-    sectionId: "chondritis-risk", sectionTitle: "Infection",
+    sectionId: "complications",
     question: "Why is early recognition and treatment of infection after otoplasty important?",
     answer: "Established chondritis can destroy auricular cartilage and cause permanent deformity.",
     explanation: "The cartilage has limited intrinsic vascularity and depends on the perichondrium. Delay can convert a local infection into irreversible structural loss.",
@@ -3692,7 +3692,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch7:otoplasty-success',
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
-    sectionId: "otoplasty-success", sectionTitle: "Operative assessment",
+    sectionId: "clinical-planning",
     question: "What is the key intraoperative principle for achieving a natural otoplasty result?",
     answer: "Assess and correct each ear according to its individual deformity, then inspect both ears from frontal, lateral and posterior views.",
     explanation: "Symmetry is judged in three dimensions. A single frontal view can miss excessive conchal flattening, residual lobular prominence or an overcorrected helix.",
@@ -3704,7 +3704,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch7:ear-vascular-supply',
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
-    sectionId: "ear-vascular-supply", sectionTitle: "Auricular anatomy",
+    sectionId: "auricular-anatomy",
     question: "Which arteries provide the principal blood supply to the external ear?",
     answer: "The posterior auricular artery, which is dominant, and the superficial temporal artery.",
     explanation: "Both are terminal branches of the external carotid artery. The posterior auricular artery is particularly important when planning auricular replantation or reconstructive procedures.",
@@ -3715,7 +3715,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch7:great-auricular-nerve',
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
-    sectionId: "great-auricular-nerve", sectionTitle: "Auricular sensory anatomy",
+    sectionId: "auricular-anatomy",
     question: "Which sensory nerve supplies most of the external ear, and where does it originate?",
     answer: "The great auricular nerve, arising from the C2–C3 cervical plexus.",
     explanation: "It supplies much of the auricle, including the helix, antihelix, concha and lobule. Injury can cause broad auricular numbness; the tragus and helical root are supplied mainly by the auriculotemporal nerve.",
@@ -3726,7 +3726,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch7:auriculotemporal-nerve',
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
-    sectionId: "auriculotemporal-nerve", sectionTitle: "Auricular sensory anatomy",
+    sectionId: "auricular-anatomy",
     question: "Which nerve supplies sensation to the tragus and root of the helix?",
     answer: "The auriculotemporal nerve, a branch of the mandibular division of the trigeminal nerve (V3).",
     explanation: "This distribution helps localise sensory change after auricular surgery. The great auricular nerve supplies most of the remaining external ear, while vagal auricular branches supply part of the concha and external auditory canal.",
@@ -3737,7 +3737,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch7:timing-otoplasty',
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
-    sectionId: "timing-otoplasty", sectionTitle: "Timing and patient selection",
+    sectionId: "clinical-assessment",
     question: "At what age is elective otoplasty commonly considered in a child, and what should guide the timing?",
     answer: "Around 5–7 years, when the ear is nearly mature; timing should also consider the child's cooperation, school entry and psychosocial concerns.",
     explanation: "The ear has reached most of its adult size by this age, and available evidence suggests surgery does not halt subsequent growth. Do not treat a single birthday as an absolute indication; assess maturity and the child's ability to follow postoperative restrictions.",
@@ -3748,7 +3748,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch7:preoperative-ear-assessment',
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
-    sectionId: "preoperative-ear-assessment", sectionTitle: "Preoperative assessment",
+    sectionId: "clinical-assessment",
     question: "Which anatomical components must be assessed before planning correction of a prominent ear?",
     answer: "The antihelical fold, conchal depth and projection, helical–mastoid relationship, lobule position, cartilage spring, and bilateral size and symmetry.",
     explanation: "Prominence is usually multifactorial. A customised plan may require Mustardé sutures, Furnas sutures, cartilage reduction or lobular correction; treating only one component risks residual deformity or overcorrection.",
@@ -3759,7 +3759,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch7:posterior-skin-excision',
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
-    sectionId: "posterior-skin-excision", sectionTitle: "Operative principles",
+    sectionId: "deformity-correction",
     question: "Should posterior skin excision be used to reduce the projection of a prominent ear?",
     answer: "No. Projection should be corrected by reshaping or repositioning cartilage; skin excision is reserved for selected excess skin and must not create a tight closure.",
     explanation: "Excessive posterior skin tension can narrow the postauricular sulcus and increase hypertrophic scarring. Mild-to-moderate redundancy may settle after cartilage repositioning, so avoid routine skin excision.",
@@ -3770,7 +3770,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch7:otoplasty-suture-extrusion',
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
-    sectionId: "otoplasty-suture-extrusion", sectionTitle: "Late complications",
+    sectionId: "complications",
     question: "A patient develops a tender, palpable or exposed knot behind the ear months after Mustardé otoplasty. What is the likely problem?",
     answer: "A prominent or extruding permanent suture, sometimes with local infection.",
     explanation: "Suture prominence is a recognised complication. Examine for local infection and cartilage distortion; symptomatic exposed suture material may need removal, while assessing whether loss of fixation could allow recurrence.",
@@ -3781,7 +3781,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch7:chondritis-management',
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
-    sectionId: "chondritis-management", sectionTitle: "Infection complications",
+    sectionId: "complications",
     question: "How should established auricular chondritis after otoplasty be managed?",
     answer: "Urgent drainage and debridement of devitalised tissue, appropriate systemic antibiotics and close specialist monitoring.",
     explanation: "Staphylococci, streptococci and Pseudomonas are recognised pathogens. Delayed treatment can destroy cartilage and cause permanent deformity; tailor antimicrobial therapy to severity, cultures and local guidance.",
@@ -3792,7 +3792,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch7:avoid-over-setback',
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
-    sectionId: "avoid-over-setback", sectionTitle: "Aesthetic endpoints",
+    sectionId: "clinical-planning",
     question: "What two findings help prevent an overcorrected, unnatural otoplasty result?",
     answer: "The helix should remain visible lateral to the antihelix on frontal view, and the ear should not be set too close to the scalp.",
     explanation: "A natural result preserves the helical rim and postauricular sulcus rather than maximising setback. This is particularly important in boys, in whom excessive setback can create an unnatural appearance.",
@@ -8726,7 +8726,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
     lessonId: 'hand-masses',
     topic: 'Benign and malignant masses of the hand',
     world: 'Hand & Upper Extremity',
-    sectionId: 'vascular-tumours',
+    sectionId: "vascular-tumours",
     sectionTitle: 'Vascular tumours',
     question: 'How does a positive Hildreth sign support the diagnosis of a glomus tumour?',
     answer: 'A proximal tourniquet reduces the characteristic pain and pinpoint tenderness; pain returns after the tourniquet is released.',

@@ -42,4 +42,4 @@
 - UEMS ETR PRAS Version 2/2024 and the existing Brachial Plexus lesson were used only to check valid routing/section destinations, not to replace Pearls as the primary card source.
 
 ## Release gate
-Chapter 39 content and integration have been committed. Do not mark the chapter complete or advance the source-map pointer until `npm install`, `npm run build` and `npm run worker:check` pass on the integrated and documentation commits.
+All three CI checks passed on the integrated content and documentation commits: `npm install`, `npm run build` and `npm run worker:check`. Chapter 39 is complete; the source-map pointer now advances to Chapter 40 — Brachial Plexus.

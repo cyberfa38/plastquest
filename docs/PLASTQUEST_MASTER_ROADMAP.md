@@ -5206,3 +5206,14 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_54_REVIEW.md`. Source map updated.
 - CI run `47653597558`: `npm install`, `npm run build` and `npm run worker:check` all passed. Chapter 54 is closed.
 - **Next Pearls flashcard chapter: Chapter 55 — Local and Regional Flaps for Head and Neck Reconstruction (printed p. 533 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 55: Local and Regional Flaps for Head and Neck Reconstruction
+- Completed source-first review of Pearls of Wisdom Chapter 55, printed pp. 533–551.
+- Added **35 original cards** and integrated them into the main Pearls flashcard index. Coverage includes local flap mechanics, nasal, lip and cheek reconstruction, regional muscle/perforator flaps, and scalp/forehead reconstruction.
+- Cross-checked against Janis Essentials Chapters 4, 39, 41 and 42, Q&A Companion local flap and head-and-neck reconstruction sections, and UEMS ETR PRAS 2024 reconstructive/craniofacial competencies.
+- Applied clinical safeguards to historical rules and thresholds; no universal flap ratio or defect percentage is presented as an absolute indication.
+- No dedicated Study Room lesson was used as a false destination. No Study Room lesson, route, section, checkpoint or Knowledge Check was created or modified.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_55_REVIEW.md`. Source map updated.
+- Technical closure pending successful `npm install`, `npm run build` and `npm run worker:check`.
+- **Next Pearls flashcard chapter: Chapter 56 — Benign Skin Lesions (printed p. 555 onward).**

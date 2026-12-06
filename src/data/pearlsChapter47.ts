@@ -24,11 +24,6 @@ const fr = 'head-neck-facial-reanimation';
 const anatomy = 'aesthetic-facial-anatomy';
 
 export const chapter47Cards: PearlsCard[] = [
-  card('second-branchial-arch', fr, 'facial-nerve-anatomy-localisation', 'Facial nerve embryology',
-    'Which pharyngeal arch is associated with the facial nerve and its muscles of facial expression?',
-    'The second pharyngeal (hyoid) arch.',
-    'The facial nerve is the motor nerve of the second arch. This embryological relationship explains its supply to the muscles of facial expression and selected suprahyoid muscles.',
-    ['second branchial arch', 'Reichert cartilage', 'embryology'], '455'),
   card('facial-nerve-motor-muscles', fr, 'facial-nerve-anatomy-localisation', 'Facial nerve function',
     'Which muscles are supplied by the facial nerve in addition to the muscles of facial expression?',
     'Stapedius, stylohyoid and the posterior belly of digastric.',
@@ -154,11 +149,6 @@ export const chapter47Cards: PearlsCard[] = [
     'Frequent lubricating drops during the day, ointment at night, moisture chamber or careful nighttime lid taping, with ophthalmic monitoring.',
     'The regimen depends on corneal sensation, degree of lagophthalmos and ocular surface status. Eye protection should not be postponed while awaiting nerve recovery.',
     ['lubrication', 'moisture chamber', 'lid taping'], '462'),
-  card('eyelid-weight-plane', fr, 'ocular-protection', 'Eyelid loading',
-    'Where is an upper eyelid loading weight generally positioned?',
-    'In a pretarsal plane, superficial to the tarsal plate and deep to the orbicularis/skin layers, with careful positioning to preserve eyelid contour and closure.',
-    'Gold or platinum weights improve passive eyelid closure by gravity. The exact pocket and position are planned to avoid ptosis, extrusion, contour problems and visual-field obstruction.',
-    ['eyelid weight', 'gold weight', 'platinum weight'], '462'),
   card('facial-nerve-repair-direct', fr, 'primary-nerve-repair-grafting', 'Facial nerve injury',
     'When a clean extratemporal facial nerve branch is sharply transected and both ends are available, what is the preferred repair?',
     'Early direct tension-free end-to-end neurorrhaphy.',

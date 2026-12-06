@@ -609,3 +609,15 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_79_REVIEW.md`.
 - Cards remain `source-extracted`; independent specialist sign-off is not claimed.
 - **Next Pearls flashcard chapter: Chapter 80 — Mandibular Reconstruction (printed p. 765 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 80: Mandibular Reconstruction
+- Inspected Pearls of Wisdom Chapter 80, printed pp. 765–776, and added **23 flashcards** in `src/data/pearlsChapter80.ts`.
+- Integrated the deck into `src/data/pearlsFlashcards.ts`; all cards map to the existing Mandibular Reconstruction Study Room lesson (`head-neck-mandibular-reconstruction`) using verified section IDs. No Study Room lesson content or Knowledge Checks were modified.
+- Coverage includes Andy Gump deformity, plate complications and fixation trade-offs, osteotomy segment viability, ORN diagnosis and current stage-based management, fibula skin-paddle perforators and harvest safety, peronea arteria magna, double-barrel fibula, donor morbidity, iliac crest/internal oblique, scapular chimeric flaps, condylar reconstruction, osseointegration, composite defects and pedicle-length planning.
+- Duplication control: existing lesson Knowledge Checks already cover broad reconstruction choice, plate limitations, soft-tissue-only flaps, nonvascularised graft indications, fibula blood supply/geometry, iliac and scapular flap comparisons, general fibula vascular assessment, composite defect principles, CAD/CAM, oncologic margins and flap monitoring. New cards add specific technical details rather than paraphrasing these questions.
+- Contemporary cross-checks: Peterson et al., ISOO–MASCC–ASCO ORN guideline, *J Clin Oncol* 2024, DOI 10.1200/JCO.23.02750; NCBI Bookshelf *Fibula Free Flaps*; AO Foundation donor-site assessment guidance; contemporary mandibular reconstruction and fibula donor-site reviews.
+- Safeguards: replaced the outdated three-to-six-month ORN definition with current 2024 characterisation; used 50 Gy as the guideline risk threshold rather than the old 60 Gy figure; ORN treatment is stage-based; fibula preservation distances and pedicle lengths are approximate; peronea arteria magna is framed as a harvest contraindication on the affected limb; CTA/MRA use is risk- and protocol-dependent.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_80_REVIEW.md`.
+- Cards remain `source-extracted`; independent specialist sign-off is not claimed.
+- **Next Pearls flashcard chapter: Chapter 81 — Scalp and Calvarial Reconstruction (printed p. 777 onward).**

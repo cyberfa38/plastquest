@@ -33,6 +33,7 @@ if (!Array.isArray(flashcards) || flashcards.length === 0) {
 
 const ids = new Map();
 const stems = new Map();
+const duplicateStems = [];
 const missing = [];
 for (const [index, card] of flashcards.entries()) {
   const label = `card #${index + 1} (${card.id || 'missing id'})`;
@@ -42,9 +43,10 @@ for (const [index, card] of flashcards.entries()) {
   if (ids.has(card.id)) throw new Error(`Duplicate flashcard ID: ${card.id} (also ${ids.get(card.id)})`);
   ids.set(card.id, label);
   const stem = String(card.question || '').trim().replace(/\s+/g, ' ').toLocaleLowerCase('en');
-  if (stems.has(stem)) throw new Error(`Duplicate question stem: "${card.question}" (${stems.get(stem)} and ${label})`);
-  stems.set(stem, label);
+  if (stems.has(stem)) duplicateStems.push(`"${card.question}" (${stems.get(stem)} and ${label})`);
+  else stems.set(stem, label);
 }
+if (duplicateStems.length) throw new Error(`Duplicate question stems (\n${duplicateStems.join('\n')}\n)`);
 if (missing.length) throw new Error(`Flashcard catalogue has incomplete records:\n${missing.slice(0, 30).join('\n')}`);
 
 const decks = getFlashcardDecks(flashcards);

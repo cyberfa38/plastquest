@@ -12,7 +12,7 @@
 - Do not create cards merely to increase deck size. Omit low-value, ambiguous, outdated or poorly supported facts.
 - A book chapter may map to several Study Room lessons and vice versa. Existing Study Room checkpoints are not eligible for automatic conversion.
 
-**Sequence rule:** Continue in printed Pearls chapter order. Chapters 1–43 have been audited in the current sequential pass; Chapters 39, 40, 41 and 42 are closed after successful CI verification. Chapter 43 — Replantation is integrated and awaiting final CI verification. The next chapter is Chapter 44 — Toe-to-Hand Transfer. Chapter 1 was reviewed and intentionally produced no learner flashcards because its content is study-method advice rather than plastic-surgery knowledge. Existing cards from later chapters are preserved as historical additions; they do not change the next-chapter pointer.
+**Sequence rule:** Continue in printed Pearls chapter order. Chapters 1–43 have been audited in the current sequential pass; Chapters 39–43 are closed only after successful CI verification. Chapter 44 — Toe-to-Hand Transfer is integrated and awaiting final CI verification. The next chapter is Chapter 45 — Nerve Injury/Repair. Chapter 1 was reviewed and intentionally produced no learner flashcards because its content is study-method advice rather than plastic-surgery knowledge. Existing cards from later chapters are preserved as historical additions; they do not change the next-chapter pointer.
 
 **Status:** Direct = dedicated lesson; Partial/split = coverage distributed across lessons or scope differs; No dedicated lesson = no clear standalone equivalent identified. This is a catalogue-level map, not proof that every chapter has been fully extracted.
 
@@ -245,3 +245,13 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Study Room destination: `replantation`; used only for routing and valid section taxonomy.
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_43_REVIEW.md`.
 - Chapter 43 is not considered closed until all CI checks pass.
+
+
+## 2026-12-06 — Pearls Chapter 44 integrated; CI pending
+- Reviewed Pearls Chapter 44, printed pp. 415–426.
+- Created and integrated 34 original toe-to-hand transfer cards covering indication and planning, donor selection, toe-transfer designs, metacarpal-hand reconstruction, vascular and sensory anatomy, recipient preparation, donor-foot morbidity and complications.
+- Cross-checked against Janis *Essentials of Plastic Surgery*, 3rd ed., Chapter 89; the 2nd-edition Q&A Companion Chapter 89; and UEMS ETR PRAS Version 2/2024, Hand Surgery pp. 84–85 and Microsurgery pp. 121–122.
+- Avoided fixed donor preference, rigid outcome percentages and assumptions about a constant FDMA course. Emphasised patient-specific donor selection, actual pedicle anatomy, recipient-site preservation and useful prehensile positioning.
+- Study Room destination: `thumb-reconstruction`; used only for routing and valid section taxonomy.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_44_REVIEW.md`.
+- Chapter 44 is not considered closed until all CI checks pass.

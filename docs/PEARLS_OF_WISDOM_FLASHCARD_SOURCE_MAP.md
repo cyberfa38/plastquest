@@ -72,7 +72,7 @@
 | 50 | Head and Neck Cancer (p.483) | Head and Neck Cancer; Soft-Tissue Sarcoma; facial reconstruction lessons | Direct/partial. |
 | 51 | Salivary Gland Tumors (p.491) | Head and Neck Cancer (`head-neck-cancer-staging-management`, `hnc-salivary`) | Partial/direct destination. 34 original cards; dedicated salivary-gland section exists within the head-and-neck cancer lesson. |
 | 52 | Head and Neck Reconstruction (p.509) | Mandibular Reconstruction; Head and Neck Cancer (oral cavity/tongue/maxilla/skull base); Pharyngeal and Oesophageal Reconstruction; Scalp/Calvarial Reconstruction | Direct/split. 35 cards mapped to existing lessons and sections. |
-| 53 | Surgical Management of Migraine Headaches (p.517) | Surgical Treatment of Migraine Headaches | Direct. |
+| 53 | Surgical Management of Migraine Headaches (pp.517–521) | Surgical Treatment of Migraine Headaches | Direct. 25 cards mapped to existing migraine lesson sections. |
 | 54 | Dental Anatomy and Occlusion (p.523) | Basic Oral Surgery; Facial Fractures; Mandibular Fractures; Mandibular Reconstruction | Partial/split. |
 | 55 | Local and Regional Flaps for Head and Neck Reconstruction (p.533) | Basics of Flaps; Cheek; Lip; Nasal; Eyelid; Ear; Scalp/Calvarial Reconstruction | Direct/split. |
 | 56 | Benign Skin Lesions (p.555) | Skin Anatomy; Benign and Premalignant Skin Lesions; Soft-Tissue Sarcoma | Direct/partial. |
@@ -339,3 +339,15 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Cards map to existing mandibular reconstruction, head-and-neck cancer, pharyngoesophageal reconstruction and scalp/calvarial lessons. Study Room content was not used as a source or template; no lesson, route, section, checkpoint or Knowledge Check was changed.
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_52_REVIEW.md`.
 - **Next source chapter: Chapter 53 — Surgical Management of Migraine Headaches (printed p. 517 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 53 integrated; CI pending
+- Reviewed the full Pearls of Wisdom Chapter 53, printed pp. 517–521.
+- Added **25 original cards** covering migraine diagnosis/aura, trigeminovascular pathophysiology, medical treatment, candidate selection, peripheral trigger theory, frontal/temporal/occipital/nasoseptal anatomy, nerve blocks, botulinum toxin, operative approaches, evidence and consent.
+- Cross-checked against Janis *Essentials of Plastic Surgery*, 3rd ed., Chapter 25 (pp. 315–328), Q&A Companion, 2nd ed., Chapter 25 (pp. 233–239), and UEMS ETR PRAS Version 2/2024 p. 92 (advanced nerve-related knowledge: principles of migraine surgery).
+- Updated older Pearls diagnostic framing to contemporary ICHD-3 language; retained strict neurologist-led diagnosis and multidisciplinary candidate selection.
+- Qualified peripheral nerve compression as a hypothesis in a subset of patients. Nerve blocks and botulinum toxin are adjunctive localisation tools, not guarantees. Intranasal anatomical variants require symptom correlation and ENT assessment; no routine nasal surgery for migraine alone.
+- Historical outcome percentages were not carried forward as guaranteed results. Ongoing headache-specialist care and evidence limitations are explicit.
+- Cards map to existing `surgical-treatment-migraine-headaches` lesson sections only. Existing Study Room content was not used as source or template and no lesson, route, section, checkpoint or Knowledge Check was changed.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_53_REVIEW.md`.
+- **Next source chapter: Chapter 54 — Dental Anatomy and Occlusion (p. 523 onward).**

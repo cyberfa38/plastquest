@@ -36,13 +36,19 @@ export default function Flashcards({ progress, onReview, initialCardId }: Props)
   const decks = useMemo(() => getFlashcardDecks(flashcards), []);
   const visibleDecks = decks
     .filter(deck => !activeWorld || deck.world === activeWorld)
-    .map(deck => ({
-      ...deck,
-      topics: deck.topics.filter(topic =>
+    .map(deck => {
+      const matchingTopics = deck.topics.filter(topic =>
         topic.topic.toLowerCase().includes(search.toLowerCase())
-      ),
-    }))
-    .filter(deck => deck.topics.length > 0);
+      );
+      const highYieldTopics = matchingTopics
+        .filter(topic => topic.cards.some(card => card.sourceChapter === 93))
+        .sort((a, b) => a.topic.replace(/\\s+High Yield$/i, '').localeCompare(b.topic.replace(/\\s+High Yield$/i, '')));
+      const regularTopics = matchingTopics
+        .filter(topic => !topic.cards.some(card => card.sourceChapter === 93))
+        .sort((a, b) => a.topic.localeCompare(b.topic));
+      return { ...deck, highYieldTopics, topics: regularTopics };
+    })
+    .filter(deck => deck.highYieldTopics.length > 0 || deck.topics.length > 0);
 
   const start = (cards: Flashcard[], title: string) => {
     setSession(cards);
@@ -186,13 +192,22 @@ export default function Flashcards({ progress, onReview, initialCardId }: Props)
         <div className="flash-search"><Search size={15}/><input value={search} onChange={event => setSearch(event.target.value)} placeholder="Find a topic…"/></div>
         <select value={activeWorld || 'All'} onChange={event => setActiveWorld(event.target.value === 'All' ? null : event.target.value)}><option value="All">All worlds</option>{decks.map(deck => <option key={deck.world} value={deck.world}>{deck.world}</option>)}</select>
       </div>
-      {visibleDecks.length === 0 ? <div className="exam-empty">No flashcards match this search yet.</div> : visibleDecks.map(deck => <section className="flash-world" key={deck.world}>
-        <header><b>{deck.world}</b><small>{deck.topics.reduce((sum, topic) => sum + topic.cards.length, 0)} cards</small></header>
-        <div className="flash-topic-list">{deck.topics.map(topic => {
+      {visibleDecks.length === 0 ? <div className="exam-empty">No flashcards match this search yet.</div> : visibleDecks.map(deck => {
+        const deckCardCount = [...deck.highYieldTopics, ...deck.topics].reduce((sum, topic) => sum + topic.cards.length, 0);
+        const renderTopic = (topic: typeof deck.topics[number]) => {
           const due = topic.cards.filter(card => progress[card.id] && Date.parse(progress[card.id].dueAt) <= Date.now()).length;
-          return <button key={topic.topic} onClick={() => startTopic(deck.world, topic.topic)}><span><b>{topic.topic}</b><small>{topic.cards.length} cards · {due} due</small></span><span className="flash-topic-arrow">Start →</span></button>;
-        })}</div>
-      </section>)}
+          const childLabel = topic.topic.replace(/\\s+High Yield$/i, '');
+          return <button key={topic.topic} onClick={() => startTopic(deck.world, topic.topic)}><span><b>{childLabel}</b><small>{topic.cards.length} cards · {due} due</small></span><span className="flash-topic-arrow">Start →</span></button>;
+        };
+        return <section className="flash-world" key={deck.world}>
+          <header><b>{deck.world}</b><small>{deckCardCount} cards</small></header>
+          {deck.highYieldTopics.length > 0 && <section className="flash-high-yield">
+            <div className="flash-high-yield-heading"><b>High Yield</b><small>Chapter 93 · {deck.highYieldTopics.reduce((sum, topic) => sum + topic.cards.length, 0)} cards</small></div>
+            <div className="flash-topic-list">{deck.highYieldTopics.map(renderTopic)}</div>
+          </section>}
+          {deck.topics.length > 0 && <div className="flash-topic-list">{deck.topics.map(renderTopic)}</div>}
+        </section>;
+      })}
     </section>
   </div>;
 }

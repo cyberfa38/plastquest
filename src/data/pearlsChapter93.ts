@@ -32,7 +32,7 @@ const rows: Row[] = [
     sectionTitle: 'Neck and midface rejuvenation',
     q: 'How may an obtuse cervicomental angle with fat pads, platysmal bands and loose skin be treated?',
     a: 'Cervical fat removal combined with platysmaplasty and appropriate skin redraping.',
-    e: 'The source highlights fat removal and platysmaplasty. Tailor the operation to skin quality, deep and superficial fat, digastric or submandibular prominence and platysmal laxity.',
+    e: 'Tailor the operation to skin quality, deep and superficial fat, digastric or submandibular prominence and platysmal laxity.',
     p: '889',
   },
 
@@ -318,7 +318,7 @@ const rows: Row[] = [
     sectionTitle: 'Revision facelift and scar considerations',
     q: 'Which aesthetic problem is more likely after secondary rhytidectomy than after primary surgery?',
     a: 'Hairline distortion, including temporal hairline recession, sideburn loss and alopecia.',
-    e: 'The source does not describe higher rates of haematoma, hypertrophic scarring or skin slough overall. Plan incisions around the altered hairline and previously elevated skin flaps.',
+    e: 'Plan incisions around the altered hairline and previously elevated skin flaps.',
     p: '888',
   },
 
@@ -396,7 +396,7 @@ const rows: Row[] = [
     sectionTitle: 'Ptosis classification and procedure selection',
     q: 'Which operation may be selected for moderate ptosis with 4–10 mm levator function?',
     a: 'Levator resection or advancement, tailored to the degree of ptosis and levator excursion.',
-    e: 'The source describes levator resection for a 3 mm ptosis with 4–10 mm function. Use the complete examination rather than a threshold alone.',
+    e: 'Use the complete examination rather than a threshold alone.',
     p: '884',
   },
 
@@ -498,9 +498,9 @@ const rows: Row[] = [
     world: "Breast Surgery",
     sectionId: "Breast augmentation",
     sectionTitle: "Breast augmentation",
-    q: "How does the source compare textured and smooth silicone implants for rippling and capsular contracture?",
-    a: "Textured implants have an increased rate of rippling; the source states that capsular contracture is slightly less frequent with textured implants.",
-    e: "This comparison follows the source's true/false statements.",
+    q: "How do textured and smooth silicone implants for rippling and capsular contracture compare?",
+    a: "Textured implants have an increased rate of rippling; capsular contracture is slightly less frequent with textured implants.",
+    e: "",
     p: "877"
   },
 
@@ -511,9 +511,9 @@ const rows: Row[] = [
     world: "Breast Surgery",
     sectionId: "Breast reduction",
     sectionTitle: "Breast reduction",
-    q: "How does the source define pseudoptosis and first- and second-degree breast ptosis?",
+    q: "How is pseudoptosis and first- and second-degree breast ptosis defined?",
     a: "In pseudoptosis, the nipple remains above the inframammary fold while the breast mass descends below the NAC. In first-degree ptosis, the NAC reaches the IMF. In second-degree ptosis, the nipple is below the IMF but is not the lowest point of the breast.",
-    e: "These definitions follow the source's descriptions.",
+    e: "",
     p: "873"
   },
 
@@ -524,9 +524,9 @@ const rows: Row[] = [
     world: "Breast Surgery",
     sectionId: "Gynecomastia",
     sectionTitle: "Gynecomastia",
-    q: "How does the source grade gynecomastia?",
+    q: "How is gynecomastia graded?",
     a: "Grade I: mild enlargement without redundant skin. Grade IIA: moderate enlargement without redundant skin. Grade IIB: moderate enlargement with skin redundancy. Grade III: marked enlargement with significant redundant skin.",
-    e: "The four grades are reproduced from the source.",
+    e: "",
     p: "875"
   },
 
@@ -539,7 +539,7 @@ const rows: Row[] = [
     sectionTitle: "Breast reduction",
     q: "In what type of breast composition is reduction by liposuction most useful?",
     a: "When approximately 50% of the breast is fat.",
-    e: "The source gives 50% as the fat proportion.",
+    e: "",
     p: "872"
   },
 
@@ -565,7 +565,7 @@ const rows: Row[] = [
     sectionTitle: "Breast reduction",
     q: "What criteria for free nipple grafting are listed?",
     a: "Reduction greater than 1,500 g, nipple transposition greater than 25 cm, and a history of smoking or diabetes.",
-    e: "These thresholds and risk factors are listed in the source.",
+    e: "",
     p: "873"
   },
 
@@ -576,9 +576,9 @@ const rows: Row[] = [
     world: "Breast Surgery",
     sectionId: "Breast reduction",
     sectionTitle: "Breast reduction",
-    q: "What does the source identify as the greatest dissatisfaction after breast reduction, and what breastfeeding rate does it report?",
+    q: "What is the greatest dissatisfaction after breast reduction, and what breastfeeding rate does it report?",
     a: "Noticeable scarring; 30% breastfeeding.",
-    e: "Both points are reported in the source.",
+    e: "",
     p: "876"
   },
 
@@ -590,8 +590,8 @@ const rows: Row[] = [
     sectionId: "Implant removal and mastopexy",
     sectionTitle: "Implant removal and mastopexy",
     q: "What factors guide breast contouring after implant removal and whether it can be performed at the same operation?",
-    a: "Preoperative ptosis is important because it remains after implant removal; the source gives a minimum residual breast thickness of 4 cm for same-setting contouring and implant removal.",
-    e: "Preoperative ptosis remains unchanged after implant removal. The source specifies a minimum residual breast thickness of 4 cm for same-setting contouring and implant removal.",
+    a: "Preoperative ptosis is important because it remains after implant removal; a minimum residual breast thickness of 4 cm for same-setting contouring and implant removal.",
+    e: "Preoperative ptosis remains unchanged after implant removal.",
     p: "871"
   },
 
@@ -602,9 +602,9 @@ const rows: Row[] = [
     world: "Breast Surgery",
     sectionId: "Congenital breast deformities",
     sectionTitle: "Congenital breast deformities",
-    q: "What features define a tuberous breast, and what treatment does the source describe?",
+    q: "What features define a tuberous breast, and how is it treated?",
     a: "Features include a constricted breast, narrow breast diameter, superiorly displaced IMF, enlarged areola and breast hypoplasia. Treatment includes augmentation, IMF adjustment, radial scoring of glandular tissue and areola reduction.",
-    e: "This combines the source's definition and treatment list without adding further options.",
+    e: "",
     p: "874"
   },
 
@@ -617,7 +617,7 @@ const rows: Row[] = [
     sectionTitle: "Implant removal and mastopexy",
     q: "What general indications for delayed mastopexy after implant explantation are listed?",
     a: "Marked ptosis requiring nipple elevation greater than 4 cm, breast mound thickness less than 4 cm, and smoking history.",
-    e: "These indications are reproduced from the source.",
+    e: "",
     p: "875"
   },
 
@@ -628,9 +628,9 @@ const rows: Row[] = [
     world: "Breast Surgery",
     sectionId: "Breast imaging",
     sectionTitle: "Breast imaging and implant complications",
-    q: "What imaging study does the source recommend for silicone implant rupture, and what is the linguine sign?",
+    q: "What imaging study is recommended for silicone implant rupture, and what is the linguine sign?",
     a: "MRI. The linguine sign consists of multiple curvilinear low-signal-intensity lines within high-signal-intensity silicone gel.",
-    e: "This reproduces the imaging description in the source.",
+    e: "",
     p: "876"
   },
 
@@ -641,9 +641,9 @@ const rows: Row[] = [
     world: "Breast Surgery",
     sectionId: "Gynecomastia",
     sectionTitle: "Gynecomastia",
-    q: "What initial management does the source recommend for pubertal gynecomastia without other abnormalities?",
+    q: "What initial management is recommended for pubertal gynecomastia without other abnormalities?",
     a: "Observation and follow-up in 12 months.",
-    e: "The source specifies observation and 12-month follow-up.",
+    e: "",
     p: "876"
   },
 
@@ -656,7 +656,7 @@ const rows: Row[] = [
     sectionTitle: "Breast reduction",
     q: "What is the first treatment for nipple–areola complex cyanosis after breast reduction?",
     a: "Release the sutures surrounding the NAC and return to the operating room.",
-    e: "The source specifies release of the surrounding sutures and return to the OR.",
+    e: "",
     p: "873"
   },
 
@@ -669,7 +669,7 @@ const rows: Row[] = [
     sectionTitle: "Implant removal and mastopexy",
     q: "What is the most frequent complication after periareolar mastopexy?",
     a: "Areolar widening.",
-    e: "The source identifies areolar widening.",
+    e: "",
     p: "874"
   },
 
@@ -680,7 +680,7 @@ const rows: Row[] = [
     world: "Breast Surgery",
     sectionId: "Breast anatomy",
     sectionTitle: "Breast anatomy and landmarks",
-    q: "What landmarks does the source identify for new nipple position and the lateral border of the breast footprint?",
+    q: "What landmarks are identified for new nipple position and the lateral border of the breast footprint?",
     a: "The inframammary fold is the marking for the new nipple position; the anterior axillary fold is the lateral border of the breast footprint.",
     e: "These are the two landmarks.",
     p: "873"
@@ -694,8 +694,8 @@ const rows: Row[] = [
     sectionId: "Breast augmentation",
     sectionTitle: "Breast augmentation",
     q: "What long-term implant outcomes are reported?",
-    a: "The source reports additional procedures in 25% of patients within 13 years, annual deflation of 1%, and capsular contracture of approximately 20% to 25%.",
-    e: "These figures are presented as reported in the source.",
+    a: "additional procedures in 25% of patients within 13 years, annual deflation of 1%, and capsular contracture of approximately 20% to 25%.",
+    e: "",
     p: "874"
   },
 
@@ -708,7 +708,7 @@ const rows: Row[] = [
     sectionTitle: "Breast augmentation",
     q: "What may happen if a breast implant is underfilled below the manufacturer's recommended minimum?",
     a: "Implant longevity may decrease and early rupture may occur.",
-    e: "The source associates underfilling below the manufacturer's recommended minimum with reduced implant longevity and early rupture.",
+    e: "",
     p: "872"
   },
 
@@ -719,9 +719,9 @@ const rows: Row[] = [
     world: "Breast Surgery",
     sectionId: "Breast augmentation",
     sectionTitle: "Breast augmentation",
-    q: "What minimum age for cosmetic silicone gel breast augmentation does the source report?",
+    q: "What is the minimum age for cosmetic silicone gel breast augmentation?",
     a: "22 years.",
-    e: "The source states FDA approval for silicone gel breast implants in women aged 22 and older.",
+    e: "",
     p: "877"
   },
 
@@ -732,9 +732,9 @@ const rows: Row[] = [
     world: "Breast Surgery",
     sectionId: "Mastopexy",
     sectionTitle: "Implant removal and mastopexy",
-    q: "What procedure does the source describe for grade II breast ptosis requiring 2 to 4 cm of NAC repositioning?",
+    q: "What procedure is described for grade II breast ptosis requiring 2 to 4 cm of NAC repositioning?",
     a: "Wise-pattern mastopexy.",
-    e: "The source associates 2 to 4 cm of NAC repositioning with Wise-pattern mastopexy.",
+    e: "",
     p: "875"
   },
 
@@ -745,9 +745,9 @@ const rows: Row[] = [
     world: "Breast Surgery",
     sectionId: "Mastopexy",
     sectionTitle: "Implant removal and mastopexy",
-    q: "What procedure does the source recommend for breast pseudoptosis?",
+    q: "What procedure is recommended for breast pseudoptosis?",
     a: "Wedge excision from the inframammary fold.",
-    e: "The source specifies wedge excision from the IMF.",
+    e: "",
     p: "875"
   },
 
@@ -758,9 +758,9 @@ const rows: Row[] = [
     world: "Breast Surgery",
     sectionId: "Breast anatomy",
     sectionTitle: "Breast anatomy and landmarks",
-    q: "What shape and location of the male nipple–areola complex does the source describe?",
+    q: "What are the shape and location of the male nipple–areola complex?",
     a: "Oval, located at the fourth to fifth intercostal spaces.",
-    e: "This reproduces the source's description.",
+    e: "",
     p: "877"
   },
 
@@ -786,7 +786,7 @@ const rows: Row[] = [
     sectionTitle: "Breast anatomy and landmarks",
     q: "Where are accessory mammary structures most commonly found in polymastia?",
     a: "In the axilla.",
-    e: "The source identifies the axilla as the most common location.",
+    e: "",
     p: "873"
   },
 
@@ -797,9 +797,9 @@ const rows: Row[] = [
     world: "Breast Surgery",
     sectionId: "Breast reconstruction",
     sectionTitle: "Breast reconstruction",
-    q: "Which CPT code does the source give for fat grafting?",
+    q: "Which CPT code is given for fat grafting?",
     a: "CPT 20926.",
-    e: "The source describes code 20926 for tissue grafts, including fat grafting.",
+    e: "",
     p: "871"
   },
 
@@ -810,9 +810,9 @@ const rows: Row[] = [
     world: "Breast Surgery",
     sectionId: "Gynecomastia",
     sectionTitle: "Gynecomastia",
-    q: "Which medications does the source list as possible causes of gynecomastia?",
+    q: "Which medications are listed as possible causes of gynecomastia?",
     a: "Tagamet, digoxin, minocycline and spironolactone.",
-    e: "Medication names are reproduced from the source.",
+    e: "",
     p: "874"
   },
 
@@ -836,9 +836,9 @@ const rows: Row[] = [
     world: "Breast Surgery",
     sectionId: "Breast reconstruction",
     sectionTitle: "Breast reconstruction",
-    q: "After bilateral TRAM elevation, what primarily supplies the umbilicus, and where does the source recommend placing mesh to reduce hernia recurrence?",
-    a: "The ligamentum teres primarily supplies the umbilicus. The source recommends mesh between the rectus muscle and posterior rectus sheath.",
-    e: "Both details are stated in the source.",
+    q: "After bilateral TRAM elevation, what primarily supplies the umbilicus, and where should mesh be placed to reduce hernia recurrence?",
+    a: "The ligamentum teres primarily supplies the umbilicus. mesh between the rectus muscle and posterior rectus sheath.",
+    e: "",
     p: "875"
   },
 
@@ -875,9 +875,9 @@ const rows: Row[] = [
     world: "Breast Surgery",
     sectionId: "Breast reconstruction",
     sectionTitle: "Breast reconstruction",
-    q: "In a young patient undergoing mastectomy with postoperative radiation, what reconstruction timing and tissue type does the source favour?",
+    q: "In a young patient undergoing mastectomy with postoperative radiation, what reconstruction timing and tissue type is preferred?",
     a: "Delayed reconstruction with autologous tissue.",
-    e: "The source recommends delayed autologous reconstruction in this setting.",
+    e: "",
     p: "872"
   },
 
@@ -890,7 +890,7 @@ const rows: Row[] = [
     sectionTitle: "Breast reconstruction",
     q: "In the comparison of TRAM reconstruction before versus after radiation, how did early and late complications differ?",
     a: "Early complications did not differ; late complications were more frequent with immediate reconstruction.",
-    e: "This reproduces the comparison stated in the source.",
+    e: "",
     p: "872"
   },
 
@@ -903,7 +903,7 @@ const rows: Row[] = [
     sectionTitle: "Breast reconstruction",
     q: "What advantage does an extended latissimus dorsi flap have over a standard latissimus dorsi flap in breast reconstruction?",
     a: "A decreased need for an additional breast implant.",
-    e: "The source states that an extended latissimus dorsi flap decreases the need for adjuvant breast implantation.",
+    e: "",
     p: "872"
   },
 
@@ -916,7 +916,7 @@ const rows: Row[] = [
     sectionTitle: "Breast imaging and implant complications",
     q: "What factors affect mammographic quality in patients with breast implants?",
     a: "Implant position, capsular contracture and native breast volume.",
-    e: "The source lists these three factors.",
+    e: "",
     p: "873"
   },
 
@@ -927,9 +927,9 @@ const rows: Row[] = [
     world: "Breast Surgery",
     sectionId: "breast-pathology-and-oncology",
     sectionTitle: "Breast pathology and oncologic considerations",
-    q: "What is a phyllodes tumour, and how does the source describe its management?",
-    a: "It arises from periductal stromal cells; the source states that 90% are benign and describes local excision with close annual surveillance.",
-    e: "This reproduces the source's description and management.",
+    q: "What is a phyllodes tumour, and how is it managed?",
+    a: "It arises from periductal stromal cells; 90% are benign and describes local excision with close annual surveillance.",
+    e: "",
     p: "877"
   },
 
@@ -942,7 +942,7 @@ const rows: Row[] = [
     sectionTitle: "Breast pathology and oncologic considerations",
     q: "What is the diagnosis of a firm, painless breast mass appearing six weeks after reduction mammaplasty?",
     a: "Fat necrosis.",
-    e: "The source gives fat necrosis as the diagnosis.",
+    e: "",
     p: "876"
   },
 
@@ -967,7 +967,7 @@ const rows: Row[] = [
     sectionId: "Breast pathology",
     sectionTitle: "Breast pathology and oncologic considerations",
     q: "What is the most common cause of progressive unilateral breast enlargement with a palpable mass in a teenage girl?",
-    a: "Fibroadenoma; the source states that it should be excised.",
+    a: "Fibroadenoma; it should be excised.",
     e: "This is the diagnosis and management.",
     p: "873"
   },
@@ -979,9 +979,9 @@ const rows: Row[] = [
     world: "Breast Surgery",
     sectionId: "breast-pathology-and-oncology",
     sectionTitle: "Breast pathology and oncologic considerations",
-    q: "What lifetime breast cancer risks does the source report for BRCA1 and BRCA2?",
+    q: "What lifetime breast cancer risks are reported for BRCA1 and BRCA2?",
     a: "7% for men with BRCA2, 85% for women with BRCA1 and 60% for women with BRCA2.",
-    e: "These risk figures are reproduced from the source.",
+    e: "",
     p: "872, 877"
   },
 
@@ -993,8 +993,8 @@ const rows: Row[] = [
     sectionId: "Breast anatomy",
     sectionTitle: "Breast anatomy and landmarks",
     q: "What nerves provide sensation to the nipple–areola complex and other breast regions?",
-    a: "NAC sensation is mainly from the fourth intercostal nerve, with anterolateral branches of the third to fifth intercostal nerves also described. The source describes cervical branches from the third and fourth for the upper breast and anterior cutaneous branches for the medial and inferior breast.",
-    e: "The answer consolidates the source's separate descriptions of breast sensory territories.",
+    a: "NAC sensation is mainly from the fourth intercostal nerve, with anterolateral branches of the third to fifth intercostal nerves also described. cervical branches from the third and fourth for the upper breast and anterior cutaneous branches for the medial and inferior breast.",
+    e: "",
     p: "873, 875"
   },
 
@@ -1007,7 +1007,7 @@ const rows: Row[] = [
     sectionTitle: "Breast anatomy and landmarks",
     q: "What sensory complication may follow sharp dissection lateral to the lateral edge of pectoralis major during augmentation?",
     a: "Numbness of the nipple–areola complex.",
-    e: "The source attributes NAC sensation to the fourth and fifth anterolateral intercostal nerves in this context.",
+    e: "",
     p: "872"
   },
 
@@ -1018,9 +1018,9 @@ const rows: Row[] = [
     world: "Breast Surgery",
     sectionId: "Congenital breast deformities",
     sectionTitle: "Congenital breast deformities",
-    q: "Which chest-wall abnormalities are described in the source, including Poland syndrome?",
+    q: "Which chest-wall abnormalities are described, including Poland syndrome?",
     a: "Anterior thoracic hypoplasia is described with anterior chest-wall depression, posteriorly displaced ribs, ipsilateral breast hypoplasia and a superiorly displaced nipple complex. Pectus excavatum produces a concave anterior chest wall, usually in the lower third of the sternum. In pectus carinatum, the sternum and ribs are displaced anteriorly. Poland syndrome may include absence of the sternal head of pectoralis, breast or nipple hypoplasia and ipsilateral upper-limb anomalies. In sternal cleft, the sternum fails to fuse in the midline.",
-    e: "This is a condensed transcription of the source's descriptions.",
+    e: "",
     p: "876"
   },
 
@@ -1031,9 +1031,9 @@ const rows: Row[] = [
     world: "Breast Surgery",
     sectionId: "Breast reconstruction",
     sectionTitle: "Breast reconstruction",
-    q: "Which condition does the source identify as increasing hypercoagulability risk in free-flap reconstruction?",
+    q: "Which condition is identified as increasing hypercoagulability risk in free-flap reconstruction?",
     a: "Systemic lupus erythematosus (SLE).",
-    e: "The source specifically identifies SLE.",
+    e: "",
     p: "874"
   },
 
@@ -1059,7 +1059,7 @@ const rows: Row[] = [
     sectionTitle: "Breast augmentation",
     q: "Which nerves may be injured during transaxillary breast augmentation?",
     a: "The intercostobrachial and medial brachial cutaneous nerves, which provide sensation to the medial upper arm.",
-    e: "The source identifies these nerves and sensory territory.",
+    e: "",
     p: "877"
   },
 
@@ -1085,7 +1085,7 @@ const rows: Row[] = [
     sectionTitle: "Breast reconstruction",
     q: "Which outcomes are increased and which are not increased in smokers undergoing free TRAM reconstruction?",
     a: "Increased: mastectomy-skin necrosis, abdominal-skin necrosis and hernia. Not increased: vessel thrombosis, fat necrosis, flap loss or wound infection.",
-    e: "The answer preserves the source's stated comparison.",
+    e: "",
     p: "875"
   },
 
@@ -1096,7 +1096,7 @@ const rows: Row[] = [
     world: "Breast Surgery",
     sectionId: "Breast pathology and oncology",
     sectionTitle: "Breast pathology and oncologic considerations",
-    q: "Which patients does the source list as candidates for nipple-sparing mastectomy?",
+    q: "Which patients are listed as candidates for nipple-sparing mastectomy?",
     a: "Tumour size 3 cm or less, tumour at least 2 cm from the nipple, no multicentric disease and clinically negative nodes.",
     e: "These are the criteria.",
     p: "875"
@@ -1122,9 +1122,9 @@ const rows: Row[] = [
     world: "Aesthetic Surgery",
     sectionId: "skin-anatomy",
     sectionTitle: "Skin anatomy",
-    q: "At what skin level does the source locate hair follicles?",
+    q: "At what skin level are hair follicles located?",
     a: "At the subcutaneous level.",
-    e: "The source gives the subcutaneous level.",
+    e: "",
     p: "895"
   },
 
@@ -1174,9 +1174,9 @@ const rows: Row[] = [
     world: "Aesthetic Surgery",
     sectionId: "injectables",
     sectionTitle: "Injectables and facial rejuvenation",
-    q: "How does the source compare botulinum toxin type A with type B?",
+    q: "What is the difference between botulinum toxin type A and type B?",
     a: "Type B has a lower pH, causing more injection pain, shorter duration, quicker onset and greater diffusion.",
-    e: "These comparative features are reproduced from the source.",
+    e: "",
     p: "896"
   },
 
@@ -1187,9 +1187,9 @@ const rows: Row[] = [
     world: "Aesthetic Surgery",
     sectionId: "injectables",
     sectionTitle: "Injectables and facial rejuvenation",
-    q: "In which patients does the source advise against botulinum toxin injection?",
+    q: "In which patients should botulinum toxin injection be avoided?",
     a: "Patients with egg or albumin sensitivity.",
-    e: "This contraindication is stated in the source.",
+    e: "",
     p: "894"
   },
 
@@ -1213,9 +1213,9 @@ const rows: Row[] = [
     world: "Aesthetic Surgery",
     sectionId: "topical-agents",
     sectionTitle: "Topical agents and photoaging",
-    q: "What collagen change does the source report with tretinoin treatment for periorbital rhytids?",
+    q: "What collagen changes occur with tretinoin treatment for periorbital rhytids?",
     a: "Increased type III collagen over 6–12 months, with up to an 80% increase.",
-    e: "This figure and time interval are stated in the source.",
+    e: "",
     p: "896"
   },
 
@@ -1241,7 +1241,7 @@ const rows: Row[] = [
     sectionTitle: "Skin oncology",
     q: "What features of Gorlin syndrome are listed?",
     a: "Nevoid basal cell carcinoma syndrome with autosomal dominant inheritance, multiple basal cell carcinomas, mandibular cysts and intracranial calcifications.",
-    e: "This is a concise consolidation of the source's feature list.",
+    e: "",
     p: "896"
   },
 
@@ -1280,7 +1280,7 @@ const rows: Row[] = [
     sectionTitle: "Skin disorders",
     q: "What is pachydermoperiostosis?",
     a: "A genetic syndrome resulting in enlargement of the hands, feet, eyelids and toes.",
-    e: "This is the source's description.",
+    e: "",
     p: "895"
   },
 
@@ -1304,7 +1304,7 @@ const rows: Row[] = [
     world: "Aesthetic Surgery",
     sectionId: "skin-oncology",
     sectionTitle: "Skin oncology and vascular anomalies",
-    q: "What limitation of SPF rating does the source highlight?",
+    q: "What is a limitation of SPF rating?",
     a: "SPF rates UVB protection, not UVA protection.",
     e: "This is the limitation.",
     p: "985"
@@ -1317,9 +1317,9 @@ const rows: Row[] = [
     world: "Aesthetic Surgery",
     sectionId: "injectables",
     sectionTitle: "Injectables and facial rejuvenation",
-    q: "What onset and duration of effect does the source report for botulinum toxin?",
+    q: "What are the onset and duration of effect of botulinum toxin?",
     a: "Onset begins in 3–7 days and the effect lasts 4–6 months.",
-    e: "These timings are reproduced from the source.",
+    e: "",
     p: "895"
   },
 
@@ -1356,9 +1356,9 @@ const rows: Row[] = [
     world: "Aesthetic Surgery",
     sectionId: "injectables",
     sectionTitle: "Injectables and facial rejuvenation",
-    q: "What test does the source recommend before using bovine collagen fillers?",
+    q: "What test is recommended before using bovine collagen fillers?",
     a: "A skin test to assess for an allergic reaction.",
-    e: "The source specifies a skin test.",
+    e: "",
     p: "896"
   },
 
@@ -1382,7 +1382,7 @@ const rows: Row[] = [
     world: "Aesthetic Surgery",
     sectionId: "scars-keloids",
     sectionTitle: "Scars and keloids",
-    q: "What treatment does the source give for burning and itching associated with keloids?",
+    q: "What treatment is given for burning and itching associated with keloids?",
     a: "Intralesional steroid injection.",
     e: "This is the treatment.",
     p: "895"
@@ -1395,9 +1395,9 @@ const rows: Row[] = [
     world: "Aesthetic Surgery",
     sectionId: "chemical-peels",
     sectionTitle: "Chemical peels",
-    q: "Which agent and concentration range does the source give for rejuvenation of fine facial rhytids?",
+    q: "Which agent and concentration range is given for rejuvenation of fine facial rhytids?",
     a: "Trichloroacetic acid (TCA), 15–35%.",
-    e: "The source gives TCA at 15–35%.",
+    e: "",
     p: "894"
   },
 
@@ -1410,7 +1410,7 @@ const rows: Row[] = [
     sectionTitle: "Dermabrasion and resurfacing",
     q: "Which agents are administered before dermabrasion to prevent hyperpigmentation?",
     a: "Hydroquinones.",
-    e: "The source names hydroquinones.",
+    e: "",
     p: "894"
   },
 
@@ -1423,7 +1423,7 @@ const rows: Row[] = [
     sectionTitle: "Skin oncology",
     q: "Which basal cell carcinoma subtype requires additional excision using Mohs technique?",
     a: "Morpheaform (sclerosing) basal cell carcinoma.",
-    e: "The source identifies the morpheaform or sclerosing subtype.",
+    e: "",
     p: "893"
   },
 
@@ -1434,9 +1434,9 @@ const rows: Row[] = [
     world: "Aesthetic Surgery",
     sectionId: "tattoo-lasers",
     sectionTitle: "Tattoo laser treatment",
-    q: "Which lasers does the source list for blue-green tattoo pigments?",
+    q: "Which lasers are listed for blue-green tattoo pigments?",
     a: "Q-switched Nd:YAG and alexandrite lasers.",
-    e: "Both are listed in the source.",
+    e: "",
     p: "895"
   },
 
@@ -1447,9 +1447,9 @@ const rows: Row[] = [
     world: "Aesthetic Surgery",
     sectionId: "dermabrasion",
     sectionTitle: "Dermabrasion and resurfacing",
-    q: "Which retinoid is used for skin preparation before dermabrasion, and what does the source state about isotretinoin?",
-    a: "Tretinoin is used. The source states that isotretinoin is contraindicated for one year before laser or dermabrasion because of scarring and delayed-healing risk.",
-    e: "This reproduces the source's stated preparation and precaution.",
+    q: "Which retinoid is used for skin preparation before dermabrasion, and what is stated about isotretinoin?",
+    a: "Tretinoin is used. isotretinoin is contraindicated for one year before laser or dermabrasion because of scarring and delayed-healing risk.",
+    e: "",
     p: "894"
   },
 
@@ -1460,9 +1460,9 @@ const rows: Row[] = [
     world: "Aesthetic Surgery",
     sectionId: "tattoo-lasers",
     sectionTitle: "Tattoo laser treatment",
-    q: "Which tattoo pigment colours does the source associate with the Nd:YAG laser?",
+    q: "Which tattoo pigment colours are associated with the Nd:YAG laser?",
     a: "Red, brown and orange.",
-    e: "These colours are listed in the source.",
+    e: "",
     p: "895"
   },
 
@@ -1473,9 +1473,9 @@ const rows: Row[] = [
     world: "Aesthetic Surgery",
     sectionId: "tattoo-lasers",
     sectionTitle: "Tattoo laser treatment",
-    q: "Which tattoo pigments does the source associate with the Q-switched ruby laser?",
+    q: "Which tattoo pigments are associated with the Q-switched ruby laser?",
     a: "Purple and violet pigments.",
-    e: "These colours are listed in the source.",
+    e: "",
     p: "895"
   },
 
@@ -1486,9 +1486,9 @@ const rows: Row[] = [
     world: "Aesthetic Surgery",
     sectionId: "skin-oncology",
     sectionTitle: "Skin oncology and vascular anomalies",
-    q: "Which topical agent does the source identify as providing protection against both UVA and UVB?",
+    q: "Which topical agent is identified as providing protection against both UVA and UVB?",
     a: "Zinc oxide.",
-    e: "The source lists zinc oxide for UVA and UVB protection.",
+    e: "",
     p: "985"
   },
 
@@ -1512,9 +1512,9 @@ const rows: Row[] = [
     world: "Aesthetic Surgery",
     sectionId: "chemical-peels",
     sectionTitle: "Chemical peels",
-    q: "Why is Fitzpatrick skin typing important before chemical peeling, and which types does the source identify as at risk for pigmentary change?",
-    a: "It helps assess the risk of pigmentary changes after chemical peeling. The source identifies Fitzpatrick types IV, V and VI as at risk.",
-    e: "The risk groups are reproduced from the source.",
+    q: "Why is Fitzpatrick skin typing important before chemical peeling, and which Fitzpatrick types are at risk for pigmentary change?",
+    a: "It helps assess the risk of pigmentary changes after chemical peeling. Fitzpatrick types IV, V and VI as at risk.",
+    e: "",
     p: "896"
   },
 
@@ -1526,7 +1526,7 @@ const rows: Row[] = [
     sectionId: "skin-oncology",
     sectionTitle: "Skin oncology and vascular anomalies",
     q: "Are pyogenic granulomas true vascular malformations?",
-    a: "No. The source states that they receive their blood supply from capillaries.",
+    a: "No. they receive their blood supply from capillaries.",
     e: "This is the distinction.",
     p: "968"
   },
@@ -1538,9 +1538,9 @@ const rows: Row[] = [
     world: "Skin oncology and vascular anomalies",
     sectionId: "skin-oncology",
     sectionTitle: "Skin oncology and vascular anomalies",
-    q: "How does the source classify a strawberry hemangioma?",
-    a: "As a venous malformation; the source also states that it does not grow commensurately with the child.",
-    e: "This classification and growth description reproduce the source and are retained as source-specific terminology.",
+    q: "How is a strawberry hemangioma classified?",
+    a: "As a venous malformation; it does not grow commensurately with the child.",
+    e: "",
     p: "968"
   },
 
@@ -1551,9 +1551,9 @@ const rows: Row[] = [
     world: "Skin oncology and vascular anomalies",
     sectionId: "skin-oncology",
     sectionTitle: "Skin oncology and vascular anomalies",
-    q: "In which cutaneous nerve territories does the source locate nevus of Ito?",
+    q: "In which cutaneous nerve territories is nevus of Ito located?",
     a: "The lateral brachiocutaneous and supraclavicular nerve territories.",
-    e: "These territories are listed in the source.",
+    e: "",
     p: "983"
   },
 
@@ -1564,9 +1564,9 @@ const rows: Row[] = [
     world: "Skin oncology and vascular anomalies",
     sectionId: "skin-oncology",
     sectionTitle: "Skin oncology and vascular anomalies",
-    q: "In which facial regions does the source report the highest recurrence of basal cell carcinoma?",
+    q: "In which facial regions is the recurrence rate of basal cell carcinoma highest?",
     a: "Periorbital, periauricular and perinasal regions.",
-    e: "These sites are listed in the source.",
+    e: "",
     p: "969"
   },
 
@@ -1579,7 +1579,7 @@ const rows: Row[] = [
     sectionTitle: "Skin oncology and vascular anomalies",
     q: "What are the typical clinical features of a dermatofibroma?",
     a: "A small (under 1 cm), firm, symmetric, regular-appearing nodule, commonly on the anterior thighs and legs.",
-    e: "This description is reproduced from the source.",
+    e: "",
     p: "960"
   },
 
@@ -1590,8 +1590,8 @@ const rows: Row[] = [
     world: "Skin oncology and vascular anomalies",
     sectionId: "skin-oncology",
     sectionTitle: "Skin oncology and vascular anomalies",
-    q: "What bony change does the source describe adjacent to lymphatic malformations?",
-    a: "Bony overgrowth or hypertrophy; in the cervical region, the source notes possible maxillary and mandibular enlargement with open bite, prognathism and malocclusion.",
+    q: "What bony change is described adjacent to lymphatic malformations?",
+    a: "Bony overgrowth or hypertrophy; in the cervical region, possible maxillary and mandibular enlargement with open bite, prognathism and malocclusion.",
     e: "This is the change.",
     p: "975"
   },
@@ -1605,7 +1605,7 @@ const rows: Row[] = [
     sectionTitle: "Skin oncology and vascular anomalies",
     q: "What Breslow thickness defines a T3 melanoma?",
     a: "1.5–4 mm.",
-    e: "This thickness range is stated in the source.",
+    e: "",
     p: "967"
   },
 
@@ -1618,7 +1618,7 @@ const rows: Row[] = [
     sectionTitle: "Skin oncology and vascular anomalies",
     q: "What features of Proteus syndrome are listed?",
     a: "Partial gigantism of the extremities, hemifacial hemihypertrophy, macrocephaly, subcutaneous lipomas and capillary, lymphatic or venous malformations.",
-    e: "The source lists these features.",
+    e: "",
     p: "979"
   },
 
@@ -1629,9 +1629,9 @@ const rows: Row[] = [
     world: "Skin oncology and vascular anomalies",
     sectionId: "skin-oncology",
     sectionTitle: "Skin oncology and vascular anomalies",
-    q: "What first-line interventions does the source list for large symptomatic macrocystic lymphatic malformations and for AVMs?",
+    q: "What first-line interventions are listed for large symptomatic macrocystic lymphatic malformations and for AVMs?",
     a: "Sclerotherapy (for example, doxycycline) for lymphatic malformations; embolization for AVMs.",
-    e: "The source lists these interventions for the respective lesions.",
+    e: "",
     p: "967"
   },
 
@@ -1643,8 +1643,8 @@ const rows: Row[] = [
     sectionId: "skin-oncology",
     sectionTitle: "Skin oncology and vascular anomalies",
     q: "What is a Hutchinson freckle?",
-    a: "Lentigo maligna melanoma; the source describes it as confined to the epidermis, with invasive melanoma reported in 5–30%.",
-    e: "The terminology and figures are reproduced from the source.",
+    a: "Lentigo maligna melanoma; it as confined to the epidermis, with invasive melanoma reported in 5–30%.",
+    e: "",
     p: "980"
   },
 
@@ -1669,8 +1669,8 @@ const rows: Row[] = [
     sectionId: "skin-oncology",
     sectionTitle: "Skin oncology and vascular anomalies",
     q: "What is cutis laxa?",
-    a: "A rare disorder involving abnormal elastin fibres and lax skin that does not recoil after stretching; the source also notes increased hernia risk.",
-    e: "This description follows the source.",
+    a: "A rare disorder involving abnormal elastin fibres and lax skin that does not recoil after stretching; increased hernia risk.",
+    e: "",
     p: "961"
   },
 
@@ -1721,8 +1721,8 @@ const rows: Row[] = [
     sectionId: "skin-oncology",
     sectionTitle: "Skin oncology and vascular anomalies",
     q: "What is xeroderma pigmentosum, and what is the key management principle?",
-    a: "An autosomal recessive defect in DNA repair that predisposes to skin malignancies after UV exposure; the source states that sun exposure should be avoided.",
-    e: "The definition and management principle are stated in the source.",
+    a: "An autosomal recessive defect in DNA repair that predisposes to skin malignancies after UV exposure; sun exposure should be avoided.",
+    e: "",
     p: "961"
   },
 
@@ -1733,9 +1733,9 @@ const rows: Row[] = [
     world: "Skin oncology and vascular anomalies",
     sectionId: "skin-oncology",
     sectionTitle: "Skin oncology and vascular anomalies",
-    q: "What malignant association does the source report for cutaneous horns?",
-    a: "They may contain malignant cells; the source reports that 20% are associated with premalignant conditions.",
-    e: "The source gives this association and percentage.",
+    q: "What malignant association is linked to cutaneous horns?",
+    a: "They may contain malignant cells; 20% are associated with premalignant conditions.",
+    e: "",
     p: "980"
   },
 
@@ -1746,9 +1746,9 @@ const rows: Row[] = [
     world: "Skin oncology and vascular anomalies",
     sectionId: "skin-oncology",
     sectionTitle: "Skin oncology and vascular anomalies",
-    q: "What malignant potential does the source report for nevus sebaceus of Jadassohn?",
-    a: "The source reports that 15% develop basal cell carcinoma.",
-    e: "This percentage is reproduced from the source.",
+    q: "What is the malignant potential of nevus sebaceus of Jadassohn?",
+    a: "15% develop basal cell carcinoma.",
+    e: "",
     p: "983"
   },
 
@@ -1759,9 +1759,9 @@ const rows: Row[] = [
     world: "Skin oncology and vascular anomalies",
     sectionId: "skin-oncology",
     sectionTitle: "Skin oncology and vascular anomalies",
-    q: "What mechanism of action does the source propose for topical imiquimod?",
+    q: "What mechanism of action is proposed for topical imiquimod?",
     a: "Stimulation of host cytokine production and induction of tumour apoptosis.",
-    e: "The source describes this proposed mechanism.",
+    e: "",
     p: "960"
   },
 
@@ -1772,9 +1772,9 @@ const rows: Row[] = [
     world: "Skin oncology and vascular anomalies",
     sectionId: "skin-oncology",
     sectionTitle: "Skin oncology and vascular anomalies",
-    q: "What recurrence rate does the source report after simple excision of a keloid?",
+    q: "What is the recurrence rate after simple excision of a keloid?",
     a: "At least 55%, with higher rates also reported.",
-    e: "The source gives this minimum recurrence rate.",
+    e: "",
     p: "962"
   },
 
@@ -1785,7 +1785,7 @@ const rows: Row[] = [
     world: "Skin oncology and vascular anomalies",
     sectionId: "skin-oncology",
     sectionTitle: "Skin oncology and vascular anomalies",
-    q: "What recurrence rate does the source report for a basal cell carcinoma smaller than 2 cm after initial treatment?",
+    q: "What is the recurrence rate for a basal cell carcinoma smaller than 2 cm after initial treatment?",
     a: "10%.",
     e: "This is the rate.",
     p: "969"
@@ -1798,9 +1798,9 @@ const rows: Row[] = [
     world: "Skin oncology and vascular anomalies",
     sectionId: "skin-oncology",
     sectionTitle: "Skin oncology and vascular anomalies",
-    q: "What tissue features and wound complications does the source associate with Ehlers–Danlos syndrome?",
+    q: "What tissue features and wound complications are associated with Ehlers–Danlos syndrome?",
     a: "Skin and joint laxity due to an inherited collagen defect, with increased wound complications, hernia formation and wide, thin scars.",
-    e: "These features and complications are listed in the source.",
+    e: "",
     p: "961"
   },
 
@@ -1811,9 +1811,9 @@ const rows: Row[] = [
     world: "Skin oncology and vascular anomalies",
     sectionId: "skin-oncology",
     sectionTitle: "Skin oncology and vascular anomalies",
-    q: "What treatment does the source give for an upper-eyelid hemangioma obstructing the visual axis?",
-    a: "Excision; the source notes that amblyopia may develop in as little as one week.",
-    e: "This is the source's treatment and stated urgency.",
+    q: "What treatment is given for an upper-eyelid hemangioma obstructing the visual axis?",
+    a: "Excision; amblyopia may develop in as little as one week.",
+    e: "",
     p: "983"
   },
 
@@ -1826,7 +1826,7 @@ const rows: Row[] = [
     sectionTitle: "Skin oncology and vascular anomalies",
     q: "Where do keratoacanthomas typically occur?",
     a: "The face, neck and dorsal aspects of the arms.",
-    e: "These sites are listed in the source.",
+    e: "",
     p: "967"
   },
 
@@ -1839,7 +1839,7 @@ const rows: Row[] = [
     sectionTitle: "Skin oncology and vascular anomalies",
     q: "Where does nevus sebaceus of Jadassohn typically occur?",
     a: "On the scalp and face.",
-    e: "These sites are stated in the source.",
+    e: "",
     p: "983"
   },
 
@@ -1850,9 +1850,9 @@ const rows: Row[] = [
     world: "Skin oncology and vascular anomalies",
     sectionId: "skin-oncology",
     sectionTitle: "Skin oncology and vascular anomalies",
-    q: "Where does the source describe macular stains as occurring?",
-    a: "On the skin of neonates; the source notes that they are not true vascular naevi.",
-    e: "This distinction is stated in the source.",
+    q: "Where do macular stains occur?",
+    a: "On the skin of neonates; they are not true vascular naevi.",
+    e: "",
     p: "968"
   },
 
@@ -1863,9 +1863,9 @@ const rows: Row[] = [
     world: "Skin oncology and vascular anomalies",
     sectionId: "skin-oncology",
     sectionTitle: "Skin oncology and vascular anomalies",
-    q: "Where does the source describe Spitz nevi as occurring in children and adults?",
+    q: "Where do Spitz nevi occur in children and adults?",
     a: "In children, the head and neck; in adults, the extremities.",
-    e: "The age-related distribution is stated in the source.",
+    e: "",
     p: "980"
   },
 
@@ -1877,8 +1877,8 @@ const rows: Row[] = [
     sectionId: "skin-oncology",
     sectionTitle: "Skin oncology and vascular anomalies",
     q: "Which anatomical site is affected by erythroplasia of Queyrat?",
-    a: "The penis; the source describes it as part of Bowen disease.",
-    e: "The anatomical site and relationship are stated in the source.",
+    a: "The penis; it as part of Bowen disease.",
+    e: "",
     p: "984"
   },
 
@@ -1889,9 +1889,9 @@ const rows: Row[] = [
     world: "Skin oncology and vascular anomalies",
     sectionId: "skin-oncology",
     sectionTitle: "Skin oncology and vascular anomalies",
-    q: "Which component of sunlight does the source describe as more carcinogenic: UVB or UVA?",
+    q: "Which component of sunlight is described as more carcinogenic: UVB or UVA?",
     a: "Ultraviolet B (290–320 nm) is described as more carcinogenic than ultraviolet A (320–400 nm).",
-    e: "The wavelength ranges and comparison follow the source.",
+    e: "",
     p: "960"
   },
 
@@ -1902,9 +1902,9 @@ const rows: Row[] = [
     world: "Skin oncology and vascular anomalies",
     sectionId: "skin-oncology",
     sectionTitle: "Skin oncology and vascular anomalies",
-    q: "Which cutaneous lesion does the source associate with the distribution of the trigeminal nerve, and which divisions are involved?",
+    q: "Which cutaneous lesion is associated with the distribution of the trigeminal nerve, and which divisions are involved?",
     a: "Nevus of Ota, involving V1 and V2.",
-    e: "The source gives this distribution.",
+    e: "",
     p: "983"
   },
 
@@ -1915,9 +1915,9 @@ const rows: Row[] = [
     world: "Skin oncology and vascular anomalies",
     sectionId: "skin-oncology",
     sectionTitle: "Skin oncology and vascular anomalies",
-    q: "Which dermal structure does the source implicate in hidradenitis suppurativa?",
+    q: "Which dermal structure is implicated in hidradenitis suppurativa?",
     a: "Apocrine sweat glands.",
-    e: "The source names apocrine sweat glands.",
+    e: "",
     p: "960"
   },
 
@@ -1928,9 +1928,9 @@ const rows: Row[] = [
     world: "Skin oncology and vascular anomalies",
     sectionId: "skin-oncology",
     sectionTitle: "Skin oncology and vascular anomalies",
-    q: "Which vascular lesion has a central arteriole, and where does the source say it occurs?",
+    q: "Which vascular lesion has a central arteriole, and where does it occur?",
     a: "Spider angioma; it occurs on the face in children and adults.",
-    e: "The source identifies the central vessel and distribution.",
+    e: "",
     p: "968"
   },
 
@@ -1943,7 +1943,7 @@ const rows: Row[] = [
     sectionTitle: "Skin oncology and vascular anomalies",
     q: "Which vascular malformation changes size with body position?",
     a: "A venous malformation, because it is compressible and fills with blood.",
-    e: "This behaviour is described in the source.",
+    e: "",
     p: "966"
   },
 
@@ -1954,9 +1954,9 @@ const rows: Row[] = [
     world: "Skin oncology and vascular anomalies",
     sectionId: "skin-oncology",
     sectionTitle: "Skin oncology and vascular anomalies",
-    q: "Why does the source recommend excision of halo nevi?",
+    q: "Why is excision of halo nevi recommended?",
     a: "Because of their similarity to melanoma and the possibility that melanoma may develop in an incomplete halo.",
-    e: "This rationale is given in the source.",
+    e: "",
     p: "979"
   },
 
@@ -1967,9 +1967,9 @@ const rows: Row[] = [
     world: "Skin oncology and vascular anomalies",
     sectionId: "skin-oncology",
     sectionTitle: "Skin oncology and vascular anomalies",
-    q: "Why does the source recommend excision of keratoacanthomas?",
-    a: "They grow rapidly over weeks and may regress spontaneously, but rarely progress to carcinoma; the source describes a firm flesh-coloured lesion that develops into a dome-shaped nodule with a central keratin plug.",
-    e: "The rationale and morphology are reproduced from the source.",
+    q: "Why is excision of keratoacanthomas recommended?",
+    a: "They grow rapidly over weeks and may regress spontaneously, but rarely progress to carcinoma; a firm flesh-coloured lesion that develops into a dome-shaped nodule with a central keratin plug.",
+    e: "",
     p: "967"
   },
 
@@ -1980,9 +1980,9 @@ const rows: Row[] = [
     world: "Skin grafts and substitutes",
     sectionId: "skin-grafting",
     sectionTitle: "Skin grafts and substitutes",
-    q: "At what time does the source state that collagen synthesis and breakdown reach a steady state during wound healing?",
+    q: "When do collagen synthesis and breakdown reach a steady state during wound healing?",
     a: "At 21 days.",
-    e: "The source gives 21 days.",
+    e: "",
     p: "986"
   },
 
@@ -1993,9 +1993,9 @@ const rows: Row[] = [
     world: "Skin grafts and substitutes",
     sectionId: "skin-grafting",
     sectionTitle: "Skin grafts and substitutes",
-    q: "For what proportion of scalp defects does the source consider tissue expansion most appropriate?",
+    q: "For what proportion of scalp defects is tissue expansion most appropriate?",
     a: "For defects greater than 15% of the scalp.",
-    e: "This threshold is stated in the source.",
+    e: "",
     p: "984"
   },
 
@@ -2007,8 +2007,8 @@ const rows: Row[] = [
     sectionId: "skin-grafting",
     sectionTitle: "Skin grafts and substitutes",
     q: "How resistant are cultured epithelial autografts to infection?",
-    a: "They have low resistance; the source gives 100–1,000 colonies/cm³ as the level required for infection.",
-    e: "The source gives this threshold and characterises resistance as low.",
+    a: "They have low resistance; 100–1,000 colonies/cm³ as the level required for infection.",
+    e: "",
     p: "980"
   },
 
@@ -2019,9 +2019,9 @@ const rows: Row[] = [
     world: "Skin grafts and substitutes",
     sectionId: "skin-grafting",
     sectionTitle: "Skin grafts and substitutes",
-    q: "Into which skin layer does the source recommend injecting bovine collagen?",
+    q: "Into which skin layer should bovine collagen be injected?",
     a: "The dermis.",
-    e: "The source specifies the dermis.",
+    e: "",
     p: "982"
   },
 
@@ -2032,9 +2032,9 @@ const rows: Row[] = [
     world: "Skin grafts and substitutes",
     sectionId: "skin-grafting",
     sectionTitle: "Skin grafts and substitutes",
-    q: "What advantage does the source describe for Integra in full-thickness burn coverage?",
-    a: "It allows the use of thinner autografts; the source states that Integra revascularises in 2–3 weeks.",
-    e: "This advantage and timing are given in the source.",
+    q: "What advantage is described for Integra in full-thickness burn coverage?",
+    a: "It allows the use of thinner autografts; Integra revascularises in 2–3 weeks.",
+    e: "",
     p: "969"
   },
 
@@ -2047,7 +2047,7 @@ const rows: Row[] = [
     sectionTitle: "Skin grafts and substitutes",
     q: "What advantages of unilaminar skin substitutes are listed?",
     a: "They can assist wound debridement, absorb fluid, decrease bacterial count and stimulate granulation.",
-    e: "These benefits are listed in the source.",
+    e: "",
     p: "982"
   },
 
@@ -2058,9 +2058,9 @@ const rows: Row[] = [
     world: "Skin grafts and substitutes",
     sectionId: "skin-grafting",
     sectionTitle: "Skin grafts and substitutes",
-    q: "What bacterial concentration does the source give as the threshold for infection of a split-thickness skin graft?",
+    q: "What bacterial concentration is given as the threshold for infection of a split-thickness skin graft?",
     a: "10⁴–10⁵ colonies/cm³.",
-    e: "This range is stated in the source.",
+    e: "",
     p: "980"
   },
 
@@ -2086,7 +2086,7 @@ const rows: Row[] = [
     sectionTitle: "Skin grafts and substitutes",
     q: "What is Apligraf composed of?",
     a: "A bilayer of neonatal epidermal keratinocytes and dermal fibroblasts within a bovine collagen matrix.",
-    e: "The components are listed in the source.",
+    e: "",
     p: "964"
   },
 
@@ -2099,7 +2099,7 @@ const rows: Row[] = [
     sectionTitle: "Skin grafts and substitutes",
     q: "What is Biobrane composed of?",
     a: "Nylon and silicone fabric coated with porcine collagen.",
-    e: "The source lists these components.",
+    e: "",
     p: "964"
   },
 
@@ -2112,7 +2112,7 @@ const rows: Row[] = [
     sectionTitle: "Skin grafts and substitutes",
     q: "What is Integra composed of?",
     a: "A dermal matrix of bovine collagen and shark-derived chondroitin sulfate covered by a silicone epidermal layer; the silicone is removed and a skin graft is placed on the dermal matrix.",
-    e: "This composition and staged use are described in the source.",
+    e: "",
     p: "964"
   },
 
@@ -2125,7 +2125,7 @@ const rows: Row[] = [
     sectionTitle: "Skin grafts and substitutes",
     q: "What is the average maturation time of Integra with simple gauze dressings only,?",
     a: "Three weeks, measured from application until removal of the silicone layer.",
-    e: "The source specifies three weeks and defines the interval.",
+    e: "",
     p: "986"
   },
 
@@ -2138,7 +2138,7 @@ const rows: Row[] = [
     sectionTitle: "Skin grafts and substitutes",
     q: "What is the main drawback of unilaminar skin substitutes?",
     a: "Poor mechanical protection.",
-    e: "The source identifies this limitation.",
+    e: "",
     p: "982"
   },
 
@@ -2151,7 +2151,7 @@ const rows: Row[] = [
     sectionTitle: "Skin grafts and substitutes",
     q: "What is TransCyte composed of?",
     a: "Neonatal dermal fibroblasts cultured on a thin silicone membrane bonded to nylon mesh and bovine collagen.",
-    e: "The source lists these components.",
+    e: "",
     p: "964"
   },
 
@@ -2162,7 +2162,7 @@ const rows: Row[] = [
     world: "Skin grafts and substitutes",
     sectionId: "skin-grafting",
     sectionTitle: "Skin grafts and substitutes",
-    q: "What mechanism does the source propose for silicone sheeting in scar improvement?",
+    q: "What mechanism is proposed for silicone sheeting in scar improvement?",
     a: "An increase in the static electronegative field.",
     e: "This is the mechanism.",
     p: "982"
@@ -2175,9 +2175,9 @@ const rows: Row[] = [
     world: "Skin grafts and substitutes",
     sectionId: "skin-grafting",
     sectionTitle: "Skin grafts and substitutes",
-    q: "What method does the source suggest for reconstructing the scalp after a 35% burn wound?",
+    q: "What method is suggested for reconstructing the scalp after a 35% burn wound?",
     a: "Tissue expansion.",
-    e: "The source gives tissue expansion for this scenario.",
+    e: "",
     p: "986"
   },
 
@@ -2190,7 +2190,7 @@ const rows: Row[] = [
     sectionTitle: "Skin grafts and substitutes",
     q: "Which characteristic of a full-thickness skin graft most affects inhibition of wound contraction?",
     a: "The fraction of dermis included in the graft.",
-    e: "The source identifies the dermal fraction as the key characteristic.",
+    e: "",
     p: "985"
   },
 
@@ -2203,7 +2203,7 @@ const rows: Row[] = [
     sectionTitle: "Skin grafts and substitutes",
     q: "Which dressing has a higher infection rate when applied to a skin-graft donor site: Duoderm or Biobrane?",
     a: "Biobrane.",
-    e: "The source identifies Biobrane as having the higher infection rate.",
+    e: "",
     p: "986"
   },
 
@@ -2214,7 +2214,7 @@ const rows: Row[] = [
     world: "Skin grafts and substitutes",
     sectionId: "skin-grafting",
     sectionTitle: "Skin grafts and substitutes",
-    q: "Which type of skin graft does the source recommend for dorsal hand burn contractures?",
+    q: "Which type of skin graft is recommended for dorsal hand burn contractures?",
     a: "A full-thickness skin graft.",
     e: "This is the graft type.",
     p: "983"
@@ -2229,7 +2229,7 @@ const rows: Row[] = [
     sectionTitle: "Skin grafts and substitutes",
     q: "Which type of skin graft grows commensurately with a child?",
     a: "A full-thickness skin graft.",
-    e: "This is the graft type identified in the source.",
+    e: "",
     p: "982"
   },
 
@@ -2242,7 +2242,7 @@ const rows: Row[] = [
     sectionTitle: "Liposuction techniques",
     q: "Compared with suction-assisted lipectomy, what complication is more likely with ultrasound-assisted liposuction?",
     a: "Thermal injury.",
-    e: "The source identifies thermal injury in addition to contour irregularities.",
+    e: "",
     p: "892"
   },
 
@@ -2253,9 +2253,9 @@ const rows: Row[] = [
     world: "Trunk & Lower Extremity",
     sectionId: "liposuction-techniques",
     sectionTitle: "Liposuction techniques",
-    q: "How does the source define the wet technique of liposuction?",
+    q: "How is the wet technique of liposuction defined?",
     a: "Injection of 100–300 cc of wetting solution per area, regardless of the amount of aspirate removed.",
-    e: "This is the source's definition.",
+    e: "",
     p: "892"
   },
 
@@ -2266,7 +2266,7 @@ const rows: Row[] = [
     world: "Trunk & Lower Extremity",
     sectionId: "abdominoplasty-complications",
     sectionTitle: "Abdominoplasty complications",
-    q: "In what proportion of patients undergoing abdominoplasty does the source report smoking-related complications?",
+    q: "What proportion of patients undergoing abdominoplasty experience smoking-related complications?",
     a: "50%.",
     e: "This is the proportion.",
     p: "892"
@@ -2294,7 +2294,7 @@ const rows: Row[] = [
     sectionTitle: "Arm contouring",
     q: "Laxity of which structure is associated with arm skin laxity after massive weight loss?",
     a: "The clavipectoral fascia.",
-    e: "This is the structure named in the source.",
+    e: "",
     p: "893"
   },
 
@@ -2305,9 +2305,9 @@ const rows: Row[] = [
     world: "Trunk & Lower Extremity",
     sectionId: "massive-weight-loss",
     sectionTitle: "Massive weight loss and body contouring",
-    q: "What body-contouring procedure does the source recommend for a patient who has lost 140 lb after gastric bypass?",
+    q: "What body-contouring procedure is recommended for a patient who has lost 140 lb after gastric bypass?",
     a: "Lower body lift.",
-    e: "This is the procedure specified in the source case.",
+    e: "",
     p: "893"
   },
 
@@ -2320,7 +2320,7 @@ const rows: Row[] = [
     sectionTitle: "Abdominoplasty and nerve injury",
     q: "What cutaneous territories are supplied by the genitofemoral nerve?",
     a: "Skin of the scrotum, mons pubis, labia and the superior portion of the femoral triangle.",
-    e: "The source lists these sensory territories.",
+    e: "",
     p: "891"
   },
 
@@ -2333,7 +2333,7 @@ const rows: Row[] = [
     sectionTitle: "Abdominoplasty and nerve injury",
     q: "What cutaneous territory does the iliohypogastric nerve supply?",
     a: "Skin of the lateral buttocks and abdomen above the pubis.",
-    e: "The source lists this sensory territory.",
+    e: "",
     p: "892"
   },
 
@@ -2346,7 +2346,7 @@ const rows: Row[] = [
     sectionTitle: "Abdominoplasty and nerve injury",
     q: "What cutaneous territory does the ilioinguinal nerve supply?",
     a: "The superomedial thigh and scrotum or mons pubis.",
-    e: "The source lists this sensory territory.",
+    e: "",
     p: "892"
   },
 
@@ -2359,7 +2359,7 @@ const rows: Row[] = [
     sectionTitle: "Abdominoplasty and nerve injury",
     q: "What cutaneous territory is supplied by the obturator nerve?",
     a: "The skin of the medial and lower thigh.",
-    e: "The source gives this sensory territory.",
+    e: "",
     p: "892"
   },
 
@@ -2371,8 +2371,8 @@ const rows: Row[] = [
     sectionId: "massive-weight-loss",
     sectionTitle: "Massive weight loss and body contouring",
     q: "What diagnosis should be considered in a disoriented patient after massive weight-loss surgery?",
-    a: "Wernicke–Korsakoff encephalopathy due to thiamine deficiency; the source states that treatment is intravenous thiamine.",
-    e: "The source links malnutrition after massive weight loss with thiamine deficiency and recommends intravenous thiamine.",
+    a: "Wernicke–Korsakoff encephalopathy due to thiamine deficiency; treatment is intravenous thiamine.",
+    e: "",
     p: "891"
   },
 
@@ -2383,9 +2383,9 @@ const rows: Row[] = [
     world: "Trunk & Lower Extremity",
     sectionId: "liposuction-techniques",
     sectionTitle: "Liposuction techniques",
-    q: "What fluid volume and blood proportion does the source associate with the wet technique?",
+    q: "What fluid volume and blood proportion are associated with the wet technique?",
     a: "300 mL of fluid per region, with 25% blood in the aspirate.",
-    e: "These values are stated in the source.",
+    e: "",
     p: "892"
   },
 
@@ -2398,7 +2398,7 @@ const rows: Row[] = [
     sectionTitle: "Liposuction techniques",
     q: "What infiltrate-to-aspirate ratio defines the superwet technique?",
     a: "A 1:1 ratio.",
-    e: "The source identifies a 1:1 infiltrate-to-aspirate ratio as superwet.",
+    e: "",
     p: "892"
   },
 
@@ -2424,7 +2424,7 @@ const rows: Row[] = [
     sectionTitle: "Abdominoplasty and nerve injury",
     q: "What is the course of the lateral femoral cutaneous nerve relevant to abdominoplasty?",
     a: "It arises from L2–L3, passes 1 cm medial to the ASIS, runs superficial to sartorius and branches anteriorly and posteriorly.",
-    e: "The course is reproduced from the source.",
+    e: "",
     p: "891"
   },
 
@@ -2437,7 +2437,7 @@ const rows: Row[] = [
     sectionTitle: "Arm contouring",
     q: "What is the most common complication of brachioplasty?",
     a: "Hypertrophic scarring, reported in as many as 40% of patients.",
-    e: "The source reports hypertrophic scarring as the most common complication.",
+    e: "",
     p: "891"
   },
 
@@ -2450,7 +2450,7 @@ const rows: Row[] = [
     sectionTitle: "Arm contouring",
     q: "What is the most frequent chronic complication after brachioplasty?",
     a: "Scar widening.",
-    e: "The source distinguishes this chronic complication from hypertrophic scarring as the most common overall complication.",
+    e: "",
     p: "893"
   },
 
@@ -2463,7 +2463,7 @@ const rows: Row[] = [
     sectionTitle: "Abdominoplasty complications",
     q: "What is the most frequent complication of abdominoplasty combined with liposuction?",
     a: "Seroma formation.",
-    e: "The source identifies seroma formation as the most frequent complication.",
+    e: "",
     p: "893"
   },
 
@@ -2476,7 +2476,7 @@ const rows: Row[] = [
     sectionTitle: 'Skin rejuvenation, resurfacing and laser safety',
     q: 'What is the priority when a patient develops erythema, grey drainage and early sepsis after liposuction?',
     a: 'Suspect necrotising infection and arrange urgent surgical exploration and debridement with systemic antibiotics.',
-    e: 'Do not delay for imaging when clinical suspicion is high. Rapid progression and systemic toxicity require emergency source control and multidisciplinary critical care.',
+    e: 'Do not delay for imaging when clinical suspicion is high.',
     p: '892',
   },
 
@@ -2502,7 +2502,7 @@ const rows: Row[] = [
     sectionTitle: "Body contouring and liposuction",
     q: "What procedure is appropriate in the example of a patient with good skin and muscle tone and localized excess fat?",
     a: "Suction lipectomy.",
-    e: "The source recommends suction lipectomy for this presentation.",
+    e: "",
     p: "893"
   },
 
@@ -2515,7 +2515,7 @@ const rows: Row[] = [
     sectionTitle: "Liposuction techniques",
     q: "What wetting-solution-to-aspirate ratio defines the tumescent technique?",
     a: "Two to three cc of wetting solution per 1 cc of aspirate.",
-    e: "The ratio is reproduced from the source.",
+    e: "",
     p: "892"
   },
 
@@ -2528,7 +2528,7 @@ const rows: Row[] = [
     sectionTitle: "Body contouring and liposuction",
     q: "When do serum lidocaine concentrations peak after liposuction?",
     a: "Approximately 12 hours postoperatively.",
-    e: "The source gives an approximate postoperative peak at 12 hours.",
+    e: "",
     p: "891"
   },
 
@@ -2541,7 +2541,7 @@ const rows: Row[] = [
     sectionTitle: "Abdominoplasty complications",
     q: "Which area of the abdominoplasty incision is most at risk for ischemia and necrosis?",
     a: "The suprapubic region; the lower midline flap is most at risk.",
-    e: "The source identifies the suprapubic lower midline flap as most vulnerable.",
+    e: "",
     p: "893"
   },
 
@@ -2552,9 +2552,9 @@ const rows: Row[] = [
     world: "Trunk & Lower Extremity",
     sectionId: 'skin-laser-high-yield',
     sectionTitle: 'Skin rejuvenation, resurfacing and laser safety',
-    q: 'Which fatal complication is highlighted as a leading cause of death after liposuction in the source?',
+    q: 'Which fatal complication is highlighted as a leading cause of death after liposuction?',
     a: 'Thromboembolism; abdominal-wall perforation, anaesthetic events and infection are also serious causes.',
-    e: 'Treat this as a source-era board point, not a universal current ranking. Prevention requires careful selection, VTE risk assessment and prophylaxis, safe technique and appropriate monitoring.',
+    e: 'This is a historical board teaching point, not a universal current ranking. Prevention requires careful selection, VTE risk assessment and prophylaxis, safe technique and appropriate monitoring.',
     p: '892',
   },
 
@@ -2604,9 +2604,9 @@ const rows: Row[] = [
     world: "Trunk & Lower Extremity",
     sectionId: "thigh-lift",
     sectionTitle: "Thigh lift",
-    q: "Which technique does the source state decreases recurrence after thigh lift?",
+    q: "Which technique is stated decreases recurrence after thigh lift?",
     a: "Superficial fascial system suspension, anchoring the skin flap to Colles fascia.",
-    e: "The source specifies superficial fascial system suspension and anchoring to Colles fascia.",
+    e: "",
     p: "892"
   },
 
@@ -2645,7 +2645,7 @@ const rows: Row[] = [
     sectionTitle: "Liposuction techniques",
     q: "With tumescence during suction lipectomy, what proportion of the aspirate is expected to be blood?",
     a: "Approximately 1%.",
-    e: "The source gives 1% of the total aspirate.",
+    e: "",
     p: "892"
   },
 
@@ -2656,9 +2656,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
-    q: "At what gestational age does the source state that fingernails become identifiable?",
+    q: "At what gestational age do fingernails become identifiable?",
     a: "At 17 weeks of gestation.",
-    e: "The source specifies the 17th week.",
+    e: "",
     p: "934"
   },
 
@@ -2671,7 +2671,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "Does Volkmann ischemic contracture involve the anterior interosseous nerve?",
     a: "No.",
-    e: "The source gives a direct negative answer.",
+    e: "",
     p: "938"
   },
 
@@ -2682,7 +2682,7 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
-    q: "How does the source classify lunate dislocations?",
+    q: "How is lunate dislocations classified?",
     a: "Midcarpal lunocapitate, complete lunate and perilunate dislocations.",
     e: "These are the three categories.",
     p: "937"
@@ -2695,9 +2695,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
-    q: "How does the source distinguish a complete lunate injury from a perilunate injury?",
+    q: "What is the difference between a complete lunate injury and a perilunate injury?",
     a: "A complete lunate injury includes radiolunate joint dislocation.",
-    e: "The source identifies concurrent radiolunate dislocation as the distinguishing feature.",
+    e: "",
     p: "937"
   },
 
@@ -2708,9 +2708,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
-    q: "How does the source distinguish preganglionic from postganglionic nerve injury?",
+    q: "What is the difference between preganglionic and postganglionic nerve injury?",
     a: "Preganglionic injury is associated with nerve-root avulsion and cannot be reconstructed with nerve repair or grafting. Sensory nerve conduction remains intact, while somatosensory-evoked potentials are absent.",
-    e: "This answer follows the source's distinction and test findings.",
+    e: "",
     p: "928"
   },
 
@@ -2721,9 +2721,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
-    q: "How does the source recommend treating lumbrical-plus deformity?",
+    q: "How should lumbrical-plus deformity be treated?",
     a: "Division of the lumbrical.",
-    e: "The source gives lumbrical division as treatment.",
+    e: "",
     p: "935"
   },
 
@@ -2736,7 +2736,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "How is the scaphoid vascularized, and which part is most vulnerable to avascular necrosis?",
     a: "Perforators enter distally and supply the proximal part last; proximal-pole fractures therefore have a high risk of avascular necrosis.",
-    e: "The vascular pattern and risk are described in the source.",
+    e: "",
     p: "937"
   },
 
@@ -2749,7 +2749,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "What are the common sites of ulnar nerve compression listed?",
     a: "Osborne band at the cubital tunnel, Guyon canal, arcade of Struthers and the origin of flexor carpi ulnaris.",
-    e: "These sites are listed in the source.",
+    e: "",
     p: "938"
   },
 
@@ -2775,7 +2775,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "What deformity is caused by the natatory cord in Dupuytren disease?",
     a: "Adduction contractures of the digits; the cord passes transversely across the palm at the level of the webspaces.",
-    e: "The source describes this course and effect.",
+    e: "",
     p: "934"
   },
 
@@ -2788,7 +2788,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "What effect does contraction of the spiral cord have on the digital neurovascular bundle?",
     a: "It displaces the bundle medially and superficially.",
-    e: "This displacement is stated in the source.",
+    e: "",
     p: "934"
   },
 
@@ -2799,9 +2799,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
-    q: "What initial step does the source recommend for a traumatic ulnar nerve injury with a 2-cm gap?",
-    a: "Ulnar nerve transposition to gain length; the source notes that it can provide up to 4 cm proximally and about 2 cm at the distal forearm and wrist.",
-    e: "The procedure and length figures are stated in the source.",
+    q: "What initial step is recommended for a traumatic ulnar nerve injury with a 2-cm gap?",
+    a: "Ulnar nerve transposition to gain length; it can provide up to 4 cm proximally and about 2 cm at the distal forearm and wrist.",
+    e: "",
     p: "934"
   },
 
@@ -2814,7 +2814,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "What is another name for the deep branch of the radial nerve?",
     a: "The posterior interosseous nerve.",
-    e: "The source gives this synonym.",
+    e: "",
     p: "938"
   },
 
@@ -2826,8 +2826,8 @@ const rows: Row[] = [
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
     q: "What is lumbrical-plus deformity?",
-    a: "PIP extension occurs when the patient attempts to make a fist; the source associates it with FDP release, particularly of the index finger.",
-    e: "The definition and described association follow the source.",
+    a: "PIP extension occurs when the patient attempts to make a fist; it with FDP release, particularly of the index finger.",
+    e: "",
     p: "935"
   },
 
@@ -2840,7 +2840,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "What is Osborne ligament, and why is it clinically relevant?",
     a: "A fascial band bridging the two heads of flexor carpi ulnaris and the medial epicondyle; it is a common site of ulnar nerve compression.",
-    e: "The source identifies it as a common ulnar nerve compression site.",
+    e: "",
     p: "928"
   },
 
@@ -2853,7 +2853,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "What is the arcade of Struthers?",
     a: "Fascial bands extending from the medial intermuscular septum that can compress the ulnar nerve.",
-    e: "This is the source's description.",
+    e: "",
     p: "938"
   },
 
@@ -2866,7 +2866,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "What is the clinical significance of preserved dorsoulnar hand sensation in ulnar nerve compression?",
     a: "The dorsoulnar hand is supplied by ulnar nerve fibres that arise approximately 6 cm proximal to Guyon canal.",
-    e: "The source uses this sensory territory to localize the level of compression.",
+    e: "",
     p: "938"
   },
 
@@ -2879,7 +2879,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "What is the most common organism causing septic arthritis of the hand or wrist?",
     a: "Staphylococcus aureus; Streptococcus is listed as the next most common.",
-    e: "The organism order follows the source.",
+    e: "",
     p: "935"
   },
 
@@ -2905,7 +2905,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "What symptoms suggest ulnar nerve compression at Guyon canal?",
     a: "Weak grip, limited finger abduction and adduction, difficulty crossing the fingers and reduced sensation in the ulnar-sided digits.",
-    e: "These symptoms are listed in the source.",
+    e: "",
     p: "938"
   },
 
@@ -2916,9 +2916,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
-    q: "What treatment does the source recommend for delayed rupture of a flexor tendon repair?",
+    q: "What treatment is recommended for delayed rupture of a flexor tendon repair?",
     a: "Staged tendon reconstruction, beginning with placement of a Hunter rod.",
-    e: "The source describes staged reconstruction with initial Hunter rod placement.",
+    e: "",
     p: "928"
   },
 
@@ -2931,7 +2931,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "When does upper-extremity development begin, and when is the hand recognizable?",
     a: "Upper-extremity development begins at 4 weeks; the hand is recognizable by the fifth week.",
-    e: "The timing is reproduced from the source.",
+    e: "",
     p: "934"
   },
 
@@ -2942,9 +2942,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
-    q: "Where does the source describe incisions for flexor tenosynovitis drainage?",
+    q: "Where should incisions be made for flexor tenosynovitis drainage?",
     a: "A palmar incision to inspect the proximal A1 pulley and a distal incision to visualise at least A4 and A5.",
-    e: "The source describes these proximal and distal exposure points.",
+    e: "",
     p: "936"
   },
 
@@ -2957,7 +2957,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "Where is Parona space located, and with which spaces does it communicate?",
     a: "Between pronator quadratus and the FDP tendons; it communicates with the radial and ulnar palmar bursae and the midpalmar space.",
-    e: "This anatomical description follows the source.",
+    e: "",
     p: "937"
   },
 
@@ -2970,7 +2970,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "Which anatomical sites can compress the radial nerve?",
     a: "Arcade of Frohse, vascular leash of Henry, ECRB, proximal supinator and distal supinator.",
-    e: "The source lists these compression sites.",
+    e: "",
     p: "938"
   },
 
@@ -2983,7 +2983,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "Which cords are most likely to cause a PIP contracture in fifth-finger Dupuytren disease?",
     a: "Central, lateral and spiral cords.",
-    e: "The source lists these three cords.",
+    e: "",
     p: "934"
   },
 
@@ -2996,7 +2996,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "Which Dupuytren cord primarily causes MP joint contracture?",
     a: "The pretendinous cord.",
-    e: "The source states that the pretendinous cord causes MP contracture but does not contribute to PIP contracture.",
+    e: "",
     p: "934"
   },
 
@@ -3009,7 +3009,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "Which embryological structure determines anterior–posterior limb morphology?",
     a: "The zone of polarizing activity.",
-    e: "This is the structure named in the source.",
+    e: "",
     p: "934"
   },
 
@@ -3022,7 +3022,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "Which embryological structure drives growth and differentiation of the developing limb?",
     a: "The apical ectodermal ridge.",
-    e: "The source identifies the apical ectodermal ridge as the structure responsible for limb growth and differentiation.",
+    e: "",
     p: "934"
   },
 
@@ -3035,7 +3035,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "Which flexor tendon repair zone is associated with the best prognosis?",
     a: "Zone V.",
-    e: "The source identifies zone V.",
+    e: "",
     p: "936"
   },
 
@@ -3048,7 +3048,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "Which fractures may accompany a greater-arc perilunate injury?",
     a: "Radial styloid, scaphoid, capitate, hamate, triquetrum and ulnar styloid fractures.",
-    e: "The source lists these associated fractures in high-energy greater-arc injuries.",
+    e: "",
     p: "937"
   },
 
@@ -3059,9 +3059,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
-    q: "Which organism does the source associate with human bite wounds to the hand?",
+    q: "Which organism is associated with human bite wounds to the hand?",
     a: "Eikenella corrodens.",
-    e: "The source names this organism.",
+    e: "",
     p: "935"
   },
 
@@ -3073,8 +3073,8 @@ const rows: Row[] = [
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
     q: "Which sites should be released when decompressing the median nerve in the forearm and wrist?",
-    a: "Lacertus fibrosus, the two heads of pronator teres, the proximal arch of FDS and the carpal canal; the source also lists the ligament of Struthers.",
-    e: "The source enumerates these potential compression sites.",
+    a: "Lacertus fibrosus, the two heads of pronator teres, the proximal arch of FDS and the carpal canal; the ligament of Struthers.",
+    e: "",
     p: "937"
   },
 
@@ -3087,7 +3087,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "Which structures are divided during release of the ulnar tunnel?",
     a: "The pisohamate ligament and volar carpal ligament.",
-    e: "These are the two structures named in the source.",
+    e: "",
     p: "927"
   },
 
@@ -3100,7 +3100,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "Which structures are involved in a lesser-arc perilunate injury?",
     a: "The scapholunate, lunotriquetral and lunocapitate intervals.",
-    e: "These intervals are listed in the source.",
+    e: "",
     p: "937"
   },
 
@@ -3111,9 +3111,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
-    q: "By what age does the source state that infants with syndactyly typically undergo release?",
+    q: "At what age is syndactyly release typically performed?",
     a: "Typically by 18 months.",
-    e: "The source gives this timing.",
+    e: "",
     p: "938"
   },
 
@@ -3124,9 +3124,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
-    q: "How does the source distinguish lymphedema praecox from lymphedema tarda?",
+    q: "What is the difference between lymphedema praecox and lymphedema tarda?",
     a: "Lymphedema praecox is a hereditary form that typically presents around puberty, is often bilateral and has a chronic course. Lymphedema tarda is primary lymphedema that begins in middle age.",
-    e: "The timing and clinical description follow the source.",
+    e: "",
     p: "927"
   },
 
@@ -3137,7 +3137,7 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
-    q: "How does the source distinguish simple from complex syndactyly?",
+    q: "What is the difference between simple and complex syndactyly?",
     a: "Complex syndactyly includes fusion of both skin and bone.",
     e: "This is the distinction.",
     p: "938"
@@ -3150,9 +3150,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
-    q: "In which patient group does the source describe Volkmann contracture?",
+    q: "In which patient group is Volkmann contracture seen?",
     a: "Children with supracondylar fractures associated with brachial artery compromise.",
-    e: "This population and association are described in the source.",
+    e: "",
     p: "951"
   },
 
@@ -3165,7 +3165,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "What are the three most common congenital hand anomalies listed?",
     a: "Polydactyly, syndactyly and trigger thumb.",
-    e: "The source lists these three anomalies.",
+    e: "",
     p: "933"
   },
 
@@ -3189,9 +3189,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
-    q: "What does the source state about genetic transmission of constriction band syndrome?",
+    q: "What is the pattern of genetic transmission of constriction band syndrome?",
     a: "It states that there is no genetic transmission.",
-    e: "This is the source's statement about recurrence risk in future siblings.",
+    e: "",
     p: "933"
   },
 
@@ -3202,9 +3202,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
-    q: "What features does the source associate with typical central hand deficiency?",
+    q: "What features are associated with typical central hand deficiency?",
     a: "Absence of the third ray; it is usually bilateral and may be associated with cleft lip/palate, congenital heart disease, syndactyly and foot involvement.",
-    e: "The associated findings are listed in the source.",
+    e: "",
     p: "938"
   },
 
@@ -3217,7 +3217,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "What features of Carpenter syndrome are listed?",
     a: "Simple syndactyly, brachydactyly, broad thumbs and craniosynostosis.",
-    e: "The feature list follows the source.",
+    e: "",
     p: "950"
   },
 
@@ -3230,7 +3230,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "What features of Pfeiffer syndrome are listed?",
     a: "Partial syndactyly, broad thumbs and midface hypoplasia.",
-    e: "The source lists these features.",
+    e: "",
     p: "950"
   },
 
@@ -3241,9 +3241,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
-    q: "What hand posture does the source describe in Volkmann contracture?",
+    q: "What hand posture is described in Volkmann contracture?",
     a: "Wrist flexion, thumb flexion and adduction, MP extension and PIP/DIP flexion.",
-    e: "The posture is reproduced from the source.",
+    e: "",
     p: "951"
   },
 
@@ -3254,9 +3254,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
-    q: "What inheritance pattern does the source give for syndactyly?",
+    q: "What inheritance pattern is given for syndactyly?",
     a: "Sporadic.",
-    e: "The source states that syndactyly is sporadic.",
+    e: "",
     p: "950"
   },
 
@@ -3269,7 +3269,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "What is a Stener lesion of the thumb?",
     a: "The ulnar collateral ligament of the thumb MP joint tears and retracts proximally, with the adductor aponeurosis interposed and preventing healing.",
-    e: "This is the anatomical description in the source.",
+    e: "",
     p: "951"
   },
 
@@ -3282,7 +3282,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "What is camptodactyly?",
     a: "A nontraumatic flexion deformity of the PIP joint, usually bilateral and involving the small finger.",
-    e: "This is the source's description.",
+    e: "",
     p: "938"
   },
 
@@ -3308,7 +3308,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "What is the anatomical basis of traumatic boutonniere deformity?",
     a: "Central slip disruption at the PIP joint with volar migration of the lateral bands; PIP flexion is accompanied by DIP extension.",
-    e: "This mechanism is described in the source.",
+    e: "",
     p: "950"
   },
 
@@ -3321,7 +3321,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "What is the most frequent finding in late Volkmann contracture?",
     a: "Flexor muscle fibrosis.",
-    e: "The source identifies flexor muscle fibrosis.",
+    e: "",
     p: "951"
   },
 
@@ -3334,7 +3334,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "What is the thumb status in type IV radial club hand?",
     a: "The thumb and radius are absent; the scaphoid and trapezium are usually absent, and index pollicization may be performed.",
-    e: "These anatomical findings and the reconstructive option are stated in the source.",
+    e: "",
     p: "954"
   },
 
@@ -3347,7 +3347,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "What is the treatment principle for the ulna in radial club hand surgery?",
     a: "Centralization of the ulna.",
-    e: "The source gives this operative principle.",
+    e: "",
     p: "954"
   },
 
@@ -3358,7 +3358,7 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
-    q: "What treatment does the source give for a Stener lesion?",
+    q: "What treatment is given for a Stener lesion?",
     a: "Open reduction and internal fixation.",
     e: "This is the treatment.",
     p: "951"
@@ -3373,7 +3373,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "Which associated anomalies are listed with amniotic band syndrome?",
     a: "Clubfoot, cleft lip/palate, craniofacial defects, hemangioma and meningocele.",
-    e: "The list is taken from the source.",
+    e: "",
     p: "933"
   },
 
@@ -3386,7 +3386,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "Which congenital deformity is associated with a delta phalanx?",
     a: "Clinodactyly.",
-    e: "This association is stated in the source.",
+    e: "",
     p: "950"
   },
 
@@ -3399,7 +3399,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "Which Dupuytren cord causes DIP joint contracture?",
     a: "The retrovascular cord, located dorsal to the neurovascular bundle and palmar to Cleland ligament.",
-    e: "The cord and its relationship to the neurovascular bundle are stated in the source.",
+    e: "",
     p: "950"
   },
 
@@ -3412,7 +3412,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "Which nerve is most commonly involved in Volkmann contracture?",
     a: "The median nerve.",
-    e: "The source identifies median nerve neuropathy as the most common.",
+    e: "",
     p: "951"
   },
 
@@ -3425,7 +3425,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "Which nonoperative options for Dupuytren disease are listed?",
     a: "Collagenase, cortisone, skeletal traction and extension splinting.",
-    e: "These options are listed in the source.",
+    e: "",
     p: "955"
   },
 
@@ -3436,9 +3436,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
-    q: "Which syndromes does the source list as associated with radial club hand?",
+    q: "Which syndromes are listed as associated with radial club hand?",
     a: "VATER, Holt–Oram and TAR syndromes.",
-    e: "The source lists these associations.",
+    e: "",
     p: "954"
   },
 
@@ -3451,7 +3451,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "A laceration over the thumb MP joint is likely to involve which extensor zone and tendon?",
     a: "Zone V; the EPL is likely to be injured.",
-    e: "This is the source's anatomical association.",
+    e: "",
     p: "953"
   },
 
@@ -3462,9 +3462,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
-    q: "At what age does the source recommend thumb reconstruction when the thumb is completely absent?",
+    q: "At what age is thumb reconstruction recommended when the thumb is completely absent?",
     a: "At 1 year of age.",
-    e: "The source specifies 1 year.",
+    e: "",
     p: "927"
   },
 
@@ -3477,7 +3477,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "How does C7 nerve compression present?",
     a: "Weakness in radial-nerve-supplied muscles, including triceps, and in median-nerve-distribution muscles such as pronator teres, FCR, FDS and FPL.",
-    e: "The source lists these muscle groups.",
+    e: "",
     p: "953"
   },
 
@@ -3490,7 +3490,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "How does the Gustilo–Anderson classification describe open lower-extremity fractures?",
     a: "Type I: low-energy injury with a soft-tissue defect under 1 cm. Type II: defect over 1 cm with moderate soft-tissue damage. Type III: defect over 1 cm with extensive soft-tissue damage. IIIA: local coverage possible; IIIB: local coverage not possible; IIIC: vascular injury requiring repair.",
-    e: "The card reproduces the source's classification and subtype definitions.",
+    e: "",
     p: "927"
   },
 
@@ -3501,9 +3501,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
-    q: "How does the source classify SLAC wrist?",
+    q: "How is SLAC wrist classified?",
     a: "Stage I: radioscaphoid; Stage II: radial midcarpal; Stage III: ulnar midcarpal; Stage IV: pancarpal.",
-    e: "The stages are reproduced from the source.",
+    e: "",
     p: "933"
   },
 
@@ -3515,8 +3515,8 @@ const rows: Row[] = [
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
     q: "What are the characteristic features and treatment of infantile digital fibromatosis?",
-    a: "Rapidly growing fibrous lesions on the lateral or dorsal fingers of children, with intracytoplasmic inclusion bodies on pathology; the source gives wide excision as treatment.",
-    e: "The description and treatment are stated in the source.",
+    a: "Rapidly growing fibrous lesions on the lateral or dorsal fingers of children, with intracytoplasmic inclusion bodies on pathology; wide excision as treatment.",
+    e: "",
     p: "927"
   },
 
@@ -3529,7 +3529,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "What are the components of CREST syndrome?",
     a: "Calcinosis, Raynaud phenomenon, oesophageal dysfunction, sclerodactyly and telangiectasias.",
-    e: "The acronym components are reproduced from the source.",
+    e: "",
     p: "953"
   },
 
@@ -3542,7 +3542,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "What flap can be used to cover an exposed dorsal IP joint of the thumb?",
     a: "The kite flap.",
-    e: "The source names the kite flap for this defect.",
+    e: "",
     p: "950"
   },
 
@@ -3553,9 +3553,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
-    q: "What hand findings does the source associate with scleroderma?",
+    q: "What hand findings are associated with scleroderma?",
     a: "Joint stiffness and shiny oedema of the hands; dysphagia may also be associated.",
-    e: "These features are listed in the source.",
+    e: "",
     p: "953"
   },
 
@@ -3566,7 +3566,7 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
-    q: "What initial management does the source recommend for lymphedema?",
+    q: "What initial management is recommended for lymphedema?",
     a: "Elevation and compression; intermittent pneumatic compression may also be considered.",
     e: "This is the initial management.",
     p: "927"
@@ -3594,7 +3594,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "What is the best diagnostic study for a high-flow vascular malformation in an extremity?",
     a: "Magnetic resonance angiography (MRA).",
-    e: "The source specifies MRA.",
+    e: "",
     p: "938"
   },
 
@@ -3607,7 +3607,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "What is the end-stage result of scapholunate dissociation?",
     a: "Scapholunate advanced collapse (SLAC) wrist.",
-    e: "The source identifies SLAC wrist as the end-stage result.",
+    e: "",
     p: "953"
   },
 
@@ -3620,7 +3620,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "What is the Littler flap?",
     a: "A neurovascular island flap based on the digital neurovascular bundle of the long or ring finger.",
-    e: "This is the source's description.",
+    e: "",
     p: "936"
   },
 
@@ -3646,7 +3646,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "What is the vascular basis of the kite flap?",
     a: "The first or second dorsal metacarpal artery.",
-    e: "The source identifies either dorsal metacarpal artery as the flap's basis.",
+    e: "",
     p: "950"
   },
 
@@ -3670,9 +3670,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
-    q: "What operative sequence does the source recommend for patients with rheumatoid arthritis affecting multiple joints of the upper limb?",
+    q: "What operative sequence is recommended for patients with rheumatoid arthritis affecting multiple joints of the upper limb?",
     a: "A proximal-to-distal sequence: elbow arthroplasty before wrist arthrodesis, followed by MP joint arthroplasties.",
-    e: "The sequence is reproduced from the source.",
+    e: "",
     p: "951"
   },
 
@@ -3683,9 +3683,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
-    q: "What procedure does the source list for unstable dorsal PIP joint dislocations?",
+    q: "What procedure is listed for unstable dorsal PIP joint dislocations?",
     a: "Volar plate arthroplasty.",
-    e: "This is the treatment named in the source.",
+    e: "",
     p: "953"
   },
 
@@ -3696,9 +3696,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
-    q: "What procedure does the source recommend for a dockworker with SLAC wrist and radioscaphoid arthrosis?",
+    q: "What procedure is recommended for a dockworker with SLAC wrist and radioscaphoid arthrosis?",
     a: "Scaphoid excision with four-corner arthrodesis of the lunate, capitate, hamate and triquetrum.",
-    e: "The source gives this procedure for the described high-demand worker.",
+    e: "",
     p: "933"
   },
 
@@ -3709,9 +3709,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
-    q: "What reconstruction option does the source give for a distal-third extremity defect with exposed bone?",
+    q: "What reconstruction option is given for a distal-third extremity defect with exposed bone?",
     a: "A fasciocutaneous flap.",
-    e: "The source specifies a fasciocutaneous flap.",
+    e: "",
     p: "935"
   },
 
@@ -3724,7 +3724,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "What shape does the lunate have on the AP radiograph in a perilunate dislocation?",
     a: "Triangular.",
-    e: "The source gives this radiographic appearance.",
+    e: "",
     p: "953"
   },
 
@@ -3735,9 +3735,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
-    q: "What tendon transfers does the source list for radial nerve palsy?",
+    q: "What tendon transfers are listed for radial nerve palsy?",
     a: "Pronator teres to ECRB for wrist extension; FCR, FCU or FDS (third and fourth digits) to EDC for finger extension; and PL or FCR to EPL for thumb extension.",
-    e: "The transfer options are reproduced from the source.",
+    e: "",
     p: "933"
   },
 
@@ -3748,9 +3748,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
-    q: "What treatment does the source describe for a volar PIP dislocation with volar subluxation of the middle phalanx?",
-    a: "Repair of the lateral band and central slip; the source describes this injury as classically irreducible by closed means.",
-    e: "The structures and treatment are stated in the source.",
+    q: "What treatment is described for a volar PIP dislocation with volar subluxation of the middle phalanx?",
+    a: "Repair of the lateral band and central slip; this injury as classically irreducible by closed means.",
+    e: "",
     p: "953"
   },
 
@@ -3761,7 +3761,7 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
-    q: "What treatment does the source describe for distal fingertip gangrene in severe peripheral vasculitis?",
+    q: "What treatment is described for distal fingertip gangrene in severe peripheral vasculitis?",
     a: "Venous bypass; amputation is reserved as a last resort.",
     e: "This is the sequence.",
     p: "953"
@@ -3774,9 +3774,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
-    q: "What treatment does the source recommend for split-nail deformity?",
+    q: "What treatment is recommended for split-nail deformity?",
     a: "Full-thickness nail grafting from the toe.",
-    e: "The source states that the injured nail bed does not support growth of a new nail plate and gives toe nail grafting as treatment.",
+    e: "",
     p: "938"
   },
 
@@ -3789,7 +3789,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "Which factors influence the success of digit replantation?",
     a: "Mechanism of injury is most important; crush and avulsion injuries have lower success rates. Cooling the amputated part improves success.",
-    e: "The source identifies mechanism and cooling as relevant factors.",
+    e: "",
     p: "938"
   },
 
@@ -3800,9 +3800,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
-    q: "Which flap does the source list for a volar thumb-pad defect?",
+    q: "Which flap is listed for a volar thumb-pad defect?",
     a: "A Moberg flap, a volar advancement flap composed entirely of palmar thumb skin.",
-    e: "This description is taken from the source.",
+    e: "",
     p: "933"
   },
 
@@ -3813,8 +3813,8 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
-    q: "Which flap does the source recommend for volar index-finger skin when dorsal skin of the long finger is unavailable?",
-    a: "A thenar flap; the source notes that the index and long fingers flex easily into the thenar crease.",
+    q: "Which flap is recommended for volar index-finger skin when dorsal skin of the long finger is unavailable?",
+    a: "A thenar flap; the index and long fingers flex easily into the thenar crease.",
     e: "This is the flap and rationale.",
     p: "933"
   },
@@ -3826,9 +3826,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
-    q: "Which flap option does the source give for volar skin defects of the ring and small fingers?",
+    q: "Which flap option is given for volar skin defects of the ring and small fingers?",
     a: "Hypothenar flaps.",
-    e: "The source names hypothenar flaps for these defects.",
+    e: "",
     p: "933"
   },
 
@@ -3853,8 +3853,8 @@ const rows: Row[] = [
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
     q: "Which nerve may be injured during harvest of a lateral gastrocnemius flap?",
-    a: "The common peroneal nerve; the source reports an incidence of approximately 8%.",
-    e: "The nerve and approximate incidence are given in the source.",
+    a: "The common peroneal nerve; an incidence of approximately 8%.",
+    e: "",
     p: "928"
   },
 
@@ -3867,7 +3867,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "Which structures are injured in a volar PIP joint dislocation?",
     a: "The volar plate, collateral ligament and accessory collateral ligament.",
-    e: "These structures are listed in the source.",
+    e: "",
     p: "953"
   },
 
@@ -3893,7 +3893,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "Which webspace is most frequently affected by syndactyly?",
     a: "The third webspace.",
-    e: "This is the webspace identified in the source.",
+    e: "",
     p: "950"
   },
 
@@ -3904,9 +3904,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and wrist clinical problems",
-    q: "After distal radius fracture fixation, what may cause thumb pain and numbness, and what treatment does the source list?",
-    a: "Acute carpal tunnel syndrome; the source lists carpal tunnel release.",
-    e: "This diagnosis and treatment are stated in the source.",
+    q: "After distal radius fracture fixation, what may cause thumb pain and numbness, and how is it treated?",
+    a: "Acute carpal tunnel syndrome; carpal tunnel release.",
+    e: "",
     p: "954"
   },
 
@@ -3917,7 +3917,7 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and wrist clinical problems",
-    q: "How does the source manage a stage I boutonnière deformity?",
+    q: "How is a stage I boutonnière deformity managed?",
     a: "Splint the PIP joint at 0 degrees.",
     e: "This is the treatment.",
     p: "955"
@@ -3930,9 +3930,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and wrist clinical problems",
-    q: "What advancement distance does the source give for a Moberg flap?",
+    q: "What advancement distance is given for a Moberg flap?",
     a: "Approximately 1.5 cm.",
-    e: "The source gives this advancement distance.",
+    e: "",
     p: "955"
   },
 
@@ -3945,7 +3945,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and wrist clinical problems",
     q: "What are the tendon borders of the anatomical snuffbox?",
     a: "Volar border: APL and EPB. Dorsal border: EPL.",
-    e: "The source lists these tendons as the borders.",
+    e: "",
     p: "953"
   },
 
@@ -3958,7 +3958,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and wrist clinical problems",
     q: "What clinical finding may be seen with a glomus tumour of the nail bed?",
     a: "Blue discolouration of the nail bed and distal phalanx erosion.",
-    e: "These findings are listed in the source.",
+    e: "",
     p: "952"
   },
 
@@ -3969,7 +3969,7 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and wrist clinical problems",
-    q: "What defects does the source describe as indications for a thenar flap?",
+    q: "What defects are described as indications for a thenar flap?",
     a: "Coverage of fingertip defects of the index and middle fingers.",
     e: "This is the indication.",
     p: "955"
@@ -3984,7 +3984,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and wrist clinical problems",
     q: "What does the Camitz opponensplasty involve?",
     a: "Transfer of palmaris longus to assist thumb abduction/opposition.",
-    e: "The source describes palmaris longus transfer as an abductorplasty.",
+    e: "",
     p: "954"
   },
 
@@ -3995,9 +3995,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and wrist clinical problems",
-    q: "What procedure does the source describe for osteomyelitis of the thumb proximal phalanx after EPL repair?",
+    q: "What procedure is described for osteomyelitis of the thumb proximal phalanx after EPL repair?",
     a: "Decortication, removal of all affected bone and IV antibiotics.",
-    e: "These treatment elements are listed in the source.",
+    e: "",
     p: "952"
   },
 
@@ -4010,7 +4010,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and wrist clinical problems",
     q: "What procedure may be considered before amputation in severe ischaemic peripheral vascular disease?",
     a: "Distal venous arterialisation bypass.",
-    e: "The source lists this procedure.",
+    e: "",
     p: "954"
   },
 
@@ -4021,9 +4021,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and wrist clinical problems",
-    q: "What radiographic appearance does the source describe for giant cell tumours of the hand?",
-    a: "Radiolucent, expansile lesions of the epiphysis; the source notes that the tumour may be multifocal.",
-    e: "This appearance is described in the source.",
+    q: "What radiographic appearance is described for giant cell tumours of the hand?",
+    a: "Radiolucent, expansile lesions of the epiphysis; the tumour may be multifocal.",
+    e: "",
     p: "955"
   },
 
@@ -4034,9 +4034,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and wrist clinical problems",
-    q: "What radiographic findings does the source describe in pantrapezial arthritis?",
+    q: "What radiographic findings are described in pantrapezial arthritis?",
     a: "Narrowing and arthritic changes at the CMC and STT joints.",
-    e: "These findings are listed in the source.",
+    e: "",
     p: "955"
   },
 
@@ -4047,9 +4047,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and wrist clinical problems",
-    q: "What reconstruction does the source suggest for a 2-year-old with a functional thumb but absence of the other digits at the MP level?",
+    q: "What reconstruction is suggested for a 2-year-old with a functional thumb but absence of the other digits at the MP level?",
     a: "Second toe-to-hand transfer.",
-    e: "This is the procedure specified in the source scenario.",
+    e: "",
     p: "952"
   },
 
@@ -4062,7 +4062,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and wrist clinical problems",
     q: "What role do the intrinsic muscles have in thumb extension?",
     a: "They can extend the thumb IP joint to a neutral position.",
-    e: "This function is stated in the source.",
+    e: "",
     p: "953"
   },
 
@@ -4074,8 +4074,8 @@ const rows: Row[] = [
     sectionId: "hand-surgery",
     sectionTitle: "Hand and wrist clinical problems",
     q: "Where are mucous cysts typically located in the hand?",
-    a: "At the DIP joint; the source describes them as ganglia associated with Heberden nodes.",
-    e: "This location and association are stated in the source.",
+    a: "At the DIP joint; them as ganglia associated with Heberden nodes.",
+    e: "",
     p: "952"
   },
 
@@ -4086,9 +4086,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and wrist clinical problems",
-    q: "Where does the source describe giant cell tumours of the hand as occurring?",
+    q: "Where do giant cell tumours of the hand occur?",
     a: "The palmar wrist, hand and fingers.",
-    e: "These locations are listed in the source.",
+    e: "",
     p: "952"
   },
 
@@ -4101,7 +4101,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and wrist clinical problems",
     q: "Where is the posterior interosseous nerve located at the wrist?",
     a: "Deep to the extensor tendons, in the radial floor of the fourth compartment, ulnar and deep to EPL.",
-    e: "This anatomical relationship is described in the source.",
+    e: "",
     p: "955"
   },
 
@@ -4112,9 +4112,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and wrist clinical problems",
-    q: "Which carpal bone is last to appear on radiographs, and at what age does the source give its appearance?",
+    q: "Which carpal bone is last to appear on radiographs, and at what age is given its appearance?",
     a: "The pisiform, at approximately 6.5 years.",
-    e: "The bone and age are stated in the source.",
+    e: "",
     p: "955"
   },
 
@@ -4127,7 +4127,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and wrist clinical problems",
     q: "Which carpal bones are first visible on radiographs?",
     a: "The capitate and hamate.",
-    e: "The source identifies these as the earliest visible carpal bones.",
+    e: "",
     p: "955"
   },
 
@@ -4138,9 +4138,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and wrist clinical problems",
-    q: "Which imaging study does the source list for evaluation of calcaneal osteomyelitis?",
+    q: "Which imaging study is listed for evaluation of calcaneal osteomyelitis?",
     a: "MRI.",
-    e: "The source specifies MRI.",
+    e: "",
     p: "952"
   },
 
@@ -4153,7 +4153,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and wrist clinical problems",
     q: "Which muscle is used in the Huber opponensplasty?",
     a: "Abductor digiti minimi.",
-    e: "The source names this muscle.",
+    e: "",
     p: "954"
   },
 
@@ -4164,9 +4164,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and wrist clinical problems",
-    q: "Which nerve graft does the source suggest for a 2.7-cm digital nerve defect?",
+    q: "Which nerve graft is suggested for a 2.7-cm digital nerve defect?",
     a: "The terminal branch of the posterior interosseous nerve.",
-    e: "This donor nerve is named in the source.",
+    e: "",
     p: "955"
   },
 
@@ -4177,9 +4177,9 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and wrist clinical problems",
-    q: "Which organism does the source associate with recurrent paronychia?",
+    q: "Which organism is associated with recurrent paronychia?",
     a: "Candida albicans.",
-    e: "The source names this organism.",
+    e: "",
     p: "955"
   },
 
@@ -4192,7 +4192,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and wrist clinical problems",
     q: "Which tendon is transferred in the Bunnell opponensplasty?",
     a: "The ring-finger FDS tendon.",
-    e: "This is the transfer named in the source.",
+    e: "",
     p: "954"
   },
 
@@ -4205,7 +4205,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and wrist clinical problems",
     q: "Which tendon is transferred in the Burkhalter opponensplasty?",
     a: "The EIP tendon.",
-    e: "The source identifies EIP transfer.",
+    e: "",
     p: "954"
   },
 
@@ -4229,7 +4229,7 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and wrist clinical problems",
-    q: "Why does the source state that a Moberg-type advancement flap cannot be used in the fingers?",
+    q: "Why can't a Moberg-type advancement flap be used in the fingers?",
     a: "The digits do not have the dual arterial supply described for the thumb.",
     e: "This is the anatomical limitation.",
     p: "955"
@@ -4243,7 +4243,7 @@ const rows: Row[] = [
     sectionId: "reconstructive-high-yield",
     sectionTitle: "Reconstructive anatomy, flaps and functional restoration",
     q: "After facial nerve transection, for how long may the distal nerve stump remain electrically stimulable?",
-    a: "The source describes approximately 72 hours, but this is a historical teaching point rather than a rigid clinical deadline.",
+    a: "approximately 72 hours, but this is a historical teaching point rather than a rigid clinical deadline.",
     e: "If immediate repair is not possible, identify and preserve the nerve ends. Timing and repair strategy depend on injury pattern, viability and operative findings.",
     p: "899"
   },
@@ -4270,7 +4270,7 @@ const rows: Row[] = [
     sectionTitle: 'Reconstructive anatomy, flaps and functional restoration',
     q: 'During which developmental period can microtia result from auricular maldevelopment?',
     a: 'During the first trimester, approximately 4.5–10 weeks of gestation.',
-    e: 'This is a high-yield embryological window from the source. Clinical assessment should also look for associated craniofacial and systemic anomalies.',
+    e: 'Clinical assessment should also look for associated craniofacial and systemic anomalies.',
     p: '883',
   },
 
@@ -4335,7 +4335,7 @@ const rows: Row[] = [
     sectionTitle: 'Reconstructive anatomy, flaps and functional restoration',
     q: 'On which surface of an avulsed pinna are arterial anastomoses most appropriately sought?',
     a: 'On the posterior surface, where the larger auricular arteries enter the pinna.',
-    e: 'The source highlights posterior entry of the larger vessels. In replantation, assess the mechanism, ischaemia time, available vessels and venous outflow, and plan microsurgical salvage urgently.',
+    e: 'In replantation, assess the mechanism, ischaemia time, available vessels and venous outflow, and plan microsurgical salvage urgently.',
     p: '880',
   },
 
@@ -4361,7 +4361,7 @@ const rows: Row[] = [
     sectionTitle: 'Reconstructive anatomy, flaps and functional restoration',
     q: 'What does a negative Jones I test followed by dye recovery on Jones II suggest?',
     a: 'The drainage pathway is not functioning normally, but irrigation demonstrates a patent route into the nose.',
-    e: 'Interpret the result with the irrigation endpoint and clinical findings; the source associates this pattern with nasolacrimal duct obstruction and consideration of DCR.',
+    e: '',
     p: '883–884',
   },
 
@@ -4387,7 +4387,7 @@ const rows: Row[] = [
     sectionTitle: 'Reconstructive anatomy, flaps and functional restoration',
     q: 'What is the reconstructive principle for cryptotia?',
     a: 'Release the buried superior auricle and recreate the retroauricular sulcus with local tissue or skin graft coverage.',
-    e: 'The exact technique depends on skin deficiency and cartilage position. The source describes detachment from the temporal skin and a retroauricular skin graft.',
+    e: 'The exact technique depends on skin deficiency and cartilage position.',
     p: '881',
   },
 
@@ -4425,8 +4425,8 @@ const rows: Row[] = [
     sectionId: 'reconstructive-high-yield',
     sectionTitle: 'Reconstructive anatomy, flaps and functional restoration',
     q: 'What timing and sequencing principles are given for microtia reconstruction?',
-    a: 'The source describes auricular reconstruction around 6–7 years; canal creation is usually staged after the auricle.',
-    e: 'Treat this as a source-era guide, not a universal rule. Timing depends on framework choice, rib-cartilage maturity, anatomy, hearing needs and the reconstructive team’s protocol.',
+    a: 'auricular reconstruction around 6–7 years; canal creation is usually staged after the auricle.',
+    e: 'This is a historical teaching guide, not a universal rule. Timing depends on framework choice, rib-cartilage maturity, anatomy, hearing needs and the reconstructive team’s protocol.',
     p: '882',
   },
 
@@ -4439,7 +4439,7 @@ const rows: Row[] = [
     sectionTitle: "Reconstructive anatomy, flaps and functional restoration",
     q: "What vector should a free gracilis transfer reproduce for smile reanimation?",
     a: "The vector should approximate the pull of the zygomaticus major muscle.",
-    e: "Position the muscle and its insertion to create a natural smile vector. Consider timing, nerve source, excursion, tension and rehabilitation.",
+    e: "Position the muscle and its insertion to create a natural smile vector.",
     p: "899"
   },
 
@@ -4634,7 +4634,7 @@ const rows: Row[] = [
     sectionTitle: "Microsurgery and flap surgery",
     q: "From which artery does the lateral circumflex femoral artery arise?",
     a: "The profunda femoris artery.",
-    e: "This origin is stated in the source.",
+    e: "",
     p: "962"
   },
 
@@ -4647,7 +4647,7 @@ const rows: Row[] = [
     sectionTitle: "Microsurgery and flap surgery",
     q: "From which artery does the saphenous artery arise?",
     a: "The descending genicular artery.",
-    e: "This origin is stated in the source.",
+    e: "",
     p: "962"
   },
 
@@ -4659,7 +4659,7 @@ const rows: Row[] = [
     sectionId: "microsurgery",
     sectionTitle: "Microsurgery and flap surgery",
     q: "Has a particular anticoagulation regimen or suture technique been consistently proven to improve microsurgical anastomotic patency or free-flap survival?",
-    a: "No. The source states that no form of anticoagulation or suture technique has been consistently proven superior.",
+    a: "No. no form of anticoagulation or suture technique has been consistently proven superior.",
     e: "This is the conclusion.",
     p: "960"
   },
@@ -4673,7 +4673,7 @@ const rows: Row[] = [
     sectionTitle: "Microsurgery and flap surgery",
     q: "How far above the lateral malleolus should the reversed sural flap pivot be placed?",
     a: "At least 5 cm above the lateral malleolus.",
-    e: "The source gives this distance to reduce the risk of disrupting peroneal perforators.",
+    e: "",
     p: "974"
   },
 
@@ -4684,7 +4684,7 @@ const rows: Row[] = [
     world: "Microsurgery and flap surgery",
     sectionId: "microsurgery",
     sectionTitle: "Microsurgery and flap surgery",
-    q: "What change in trunk flexion strength does the source describe after DIEP harvest?",
+    q: "What change in trunk flexion strength is described after DIEP harvest?",
     a: "A decrease in flexion strength.",
     e: "This is the functional change.",
     p: "974"
@@ -4697,9 +4697,9 @@ const rows: Row[] = [
     world: "Microsurgery and flap surgery",
     sectionId: "microsurgery",
     sectionTitle: "Microsurgery and flap surgery",
-    q: "What difference in postoperative analgesic use does the source report between DIEP and free TRAM breast reconstruction?",
+    q: "How does postoperative analgesic use differ between DIEP and free TRAM breast reconstruction?",
     a: "Less postoperative analgesic use after DIEP flap reconstruction.",
-    e: "The source reports lower analgesic use with DIEP.",
+    e: "",
     p: "974"
   },
 
@@ -4712,7 +4712,7 @@ const rows: Row[] = [
     sectionTitle: "Microsurgery and flap surgery",
     q: "What does the superficial femoral artery become at the knee?",
     a: "The popliteal artery.",
-    e: "The source gives this continuation.",
+    e: "",
     p: "962"
   },
 
@@ -4751,7 +4751,7 @@ const rows: Row[] = [
     sectionTitle: "Microsurgery and flap surgery",
     q: "What is the blood supply of the lateral arm flap and reverse lateral arm flap?",
     a: "Lateral arm flap: posterior radial collateral artery. Reverse lateral arm flap: radial recurrent artery.",
-    e: "The source distinguishes these two arterial supplies.",
+    e: "",
     p: "959"
   },
 
@@ -4764,7 +4764,7 @@ const rows: Row[] = [
     sectionTitle: "Microsurgery and flap surgery",
     q: "What is the blood supply of the parascapular flap?",
     a: "The circumflex scapular artery.",
-    e: "This is the vessel named in the source.",
+    e: "",
     p: "981"
   },
 
@@ -4777,7 +4777,7 @@ const rows: Row[] = [
     sectionTitle: "Microsurgery and flap surgery",
     q: "What is the dominant arterial supply of the gracilis flap?",
     a: "The ascending branch of the medial circumflex femoral artery.",
-    e: "The source specifies the ascending branch of the medial circumflex artery.",
+    e: "",
     p: "961"
   },
 
@@ -4790,7 +4790,7 @@ const rows: Row[] = [
     sectionTitle: "Microsurgery and flap surgery",
     q: "What Mathes–Nahai muscle-flap type is the gracilis, and what supplies its secondary pedicle?",
     a: "Type II; the secondary pedicle is supplied by the superficial femoral artery and vein.",
-    e: "The source describes one dominant and one secondary pedicle and names the secondary vessels.",
+    e: "",
     p: "969"
   },
 
@@ -4803,7 +4803,7 @@ const rows: Row[] = [
     sectionTitle: "Microsurgery and flap surgery",
     q: "What nerve supplies motor innervation to the gracilis muscle?",
     a: "The anterior branch of the obturator nerve.",
-    e: "The source states that the nerve travels between adductor longus and adductor brevis.",
+    e: "",
     p: "984"
   },
 
@@ -4829,7 +4829,7 @@ const rows: Row[] = [
     sectionTitle: "Microsurgery and flap surgery",
     q: "What provides venous drainage for the reversed radial forearm flap?",
     a: "The radial venae comitantes.",
-    e: "The source identifies these veins.",
+    e: "",
     p: "982"
   },
 
@@ -4840,9 +4840,9 @@ const rows: Row[] = [
     world: "Microsurgery and flap surgery",
     sectionId: "microsurgery",
     sectionTitle: "Microsurgery and flap surgery",
-    q: "What vascular risk does the source identify for microsurgery in patients with sickle cell disease?",
+    q: "What vascular risk is identified for microsurgery in patients with sickle cell disease?",
     a: "Sludging that can compromise flap perfusion.",
-    e: "The source describes sludging as the vascular concern.",
+    e: "",
     p: "960"
   },
 
@@ -4855,7 +4855,7 @@ const rows: Row[] = [
     sectionTitle: "Microsurgery and flap surgery",
     q: "When do approximately 90% of thrombotic complications in microsurgery occur?",
     a: "During the first 24 hours.",
-    e: "The source gives the first 24 hours as the period in which most thrombotic complications occur.",
+    e: "",
     p: "961"
   },
 
@@ -4868,7 +4868,7 @@ const rows: Row[] = [
     sectionTitle: "Microsurgery and flap surgery",
     q: "When is vascular compromise most likely to occur after free-flap reconstruction?",
     a: "At 1–2 days.",
-    e: "The source gives this postoperative interval.",
+    e: "",
     p: "961"
   },
 
@@ -4881,7 +4881,7 @@ const rows: Row[] = [
     sectionTitle: "Microsurgery and flap surgery",
     q: "Where do perforators arise to supply the osteocutaneous radial forearm flap?",
     a: "Between brachioradialis and flexor carpi radialis.",
-    e: "The source identifies this interval.",
+    e: "",
     p: "949"
   },
 
@@ -4892,9 +4892,9 @@ const rows: Row[] = [
     world: "Microsurgery and flap surgery",
     sectionId: "microsurgery",
     sectionTitle: "Microsurgery and flap surgery",
-    q: "Where does the sural nerve lie in relation to the short saphenous vein in the source description?",
+    q: "Where does the sural nerve lie in relation to the short saphenous vein?",
     a: "Lateral to the superficial sural artery and the short saphenous vein.",
-    e: "This anatomical relationship is stated in the source.",
+    e: "",
     p: "974"
   },
 
@@ -4907,7 +4907,7 @@ const rows: Row[] = [
     sectionTitle: "Microsurgery and flap surgery",
     q: "Which abdominal breast flap has the greatest and lowest functional morbidity?",
     a: "Greatest: bilateral pedicled TRAM. Lowest: free SIEA flap.",
-    e: "The comparison is reproduced from the source.",
+    e: "",
     p: "961"
   },
 
@@ -4920,7 +4920,7 @@ const rows: Row[] = [
     sectionTitle: "Microsurgery and flap surgery",
     q: "Which arteries supply the gastrocnemius muscle flap?",
     a: "The medial and lateral sural arteries.",
-    e: "The source lists both sural arteries.",
+    e: "",
     p: "980"
   },
 
@@ -4933,7 +4933,7 @@ const rows: Row[] = [
     sectionTitle: "Microsurgery and flap surgery",
     q: "Which artery supplies the rectus femoris flap?",
     a: "The lateral circumflex femoral artery.",
-    e: "This vessel is listed in the source.",
+    e: "",
     p: "969"
   },
 
@@ -4946,7 +4946,7 @@ const rows: Row[] = [
     sectionTitle: "Microsurgery and flap surgery",
     q: "Which artery supplies the vastus lateralis flap?",
     a: "The lateral circumflex femoral artery.",
-    e: "This vessel is listed in the source.",
+    e: "",
     p: "969"
   },
 
@@ -4957,9 +4957,9 @@ const rows: Row[] = [
     world: "Microsurgery and flap surgery",
     sectionId: "microsurgery",
     sectionTitle: "Microsurgery and flap surgery",
-    q: "Which flap does the source associate with greater fat necrosis: DIEP or free TRAM?",
+    q: "Which flap is associated with greater fat necrosis: DIEP or free TRAM?",
     a: "DIEP.",
-    e: "The source identifies DIEP as having greater fat necrosis.",
+    e: "",
     p: "974"
   },
 
@@ -4972,7 +4972,7 @@ const rows: Row[] = [
     sectionTitle: "Microsurgery and flap surgery",
     q: "Which flap has greater abdominal-wall morbidity: free TRAM or DIEP?",
     a: "Free TRAM.",
-    e: "The source identifies free TRAM as having greater abdominal-wall morbidity.",
+    e: "",
     p: "974"
   },
 
@@ -4985,7 +4985,7 @@ const rows: Row[] = [
     sectionTitle: "Microsurgery and flap surgery",
     q: "Which flap may be used for an ischial pressure sore when the ipsilateral profunda femoris artery has previously been ligated?",
     a: "The gluteal thigh flap, based on the inferior gluteal artery.",
-    e: "This is the flap and pedicle specified in the source.",
+    e: "",
     p: "982"
   },
 
@@ -4997,8 +4997,8 @@ const rows: Row[] = [
     sectionId: "microsurgery",
     sectionTitle: "Microsurgery and flap surgery",
     q: "Which free flap can provide bone and a sensate skin paddle for floor-of-mouth reconstruction?",
-    a: "The lateral arm flap; the source lists the radial collateral artery and posterior brachial cutaneous nerve (C5–C6).",
-    e: "These flap components are stated in the source.",
+    a: "The lateral arm flap; the radial collateral artery and posterior brachial cutaneous nerve (C5–C6).",
+    e: "",
     p: "981"
   },
 
@@ -5011,7 +5011,7 @@ const rows: Row[] = [
     sectionTitle: "Microsurgery and flap surgery",
     q: "Which head-and-neck free flap allows the greatest movement of skin in relation to bone?",
     a: "The scapular free flap.",
-    e: "The source identifies the scapular free flap.",
+    e: "",
     p: "983"
   },
 
@@ -5022,9 +5022,9 @@ const rows: Row[] = [
     world: "Microsurgery and flap surgery",
     sectionId: "microsurgery",
     sectionTitle: "Microsurgery and flap surgery",
-    q: "Which laser does the source recommend for carbonaceous material embedded in facial skin?",
+    q: "Which laser is recommended for carbonaceous material embedded in facial skin?",
     a: "Nd:YAG laser.",
-    e: "The source also mentions road asphalt and amateur tattoo ink as examples.",
+    e: "",
     p: "962"
   },
 
@@ -5037,7 +5037,7 @@ const rows: Row[] = [
     sectionTitle: "Microsurgery and flap surgery",
     q: "Which muscle may be included with an anterolateral thigh flap?",
     a: "Vastus lateralis.",
-    e: "The source identifies vastus lateralis.",
+    e: "",
     p: "961"
   },
 
@@ -5050,7 +5050,7 @@ const rows: Row[] = [
     sectionTitle: "Microsurgery and flap surgery",
     q: "Which nerve supplies the rectus femoris muscle?",
     a: "The femoral nerve.",
-    e: "The source identifies the femoral nerve.",
+    e: "",
     p: "984"
   },
 
@@ -5074,9 +5074,9 @@ const rows: Row[] = [
     world: "Microsurgery and flap surgery",
     sectionId: "microsurgery",
     sectionTitle: "Microsurgery and flap surgery",
-    q: "Which two muscle flaps does the source give as examples of type III muscle flaps?",
+    q: "Which two muscle flaps are given as examples of type III muscle flaps?",
     a: "Gluteus maximus and rectus abdominis.",
-    e: "The source lists both as type III muscle flaps with dual dominant pedicles.",
+    e: "",
     p: "970"
   },
 
@@ -5180,7 +5180,7 @@ const rows: Row[] = [
     sectionTitle: "Syndromic craniosynostosis and craniofacial dysplasia",
     q: "What are the characteristic craniofacial findings in Treacher Collins syndrome?",
     a: "Malar and mandibular hypoplasia, micrognathia, down-slanting palpebral fissures, lower-eyelid coloboma and external-ear abnormalities.",
-    e: "It is commonly associated with first- and second-arch developmental abnormalities and may cause airway, feeding, hearing and ocular problems. The source describes an autosomal-dominant inheritance pattern.",
+    e: "It is commonly associated with first- and second-arch developmental abnormalities and may cause airway, feeding, hearing and ocular problems.",
     p: "905, 909"
   },
 
@@ -5375,7 +5375,7 @@ const rows: Row[] = [
     sectionTitle: "Craniosynostosis and skull-shape patterns",
     q: "Which cranial suture fusion causes trigonocephaly?",
     a: "Premature fusion of the metopic suture, producing a triangular forehead and a palpable midline ridge.",
-    e: "Assess orbital shape, hypotelorism and associated intracranial or developmental concerns. The source notes an association with corpus callosum abnormalities; evaluate clinically rather than assuming this is present in every child.",
+    e: "Assess orbital shape, hypotelorism and associated intracranial or developmental concerns.",
     p: "906–908"
   },
 
@@ -5414,7 +5414,7 @@ const rows: Row[] = [
     sectionTitle: "Distraction osteogenesis principles",
     q: "Which technical principles help optimise bone formation during paediatric distraction osteogenesis?",
     a: "Preserve medullary blood supply with a low-energy corticotomy, avoid excessive immediate intraoperative distraction and ensure stable fixation.",
-    e: "The source highlights limiting immediate distraction to a small amount. The distraction rate and rhythm should be individualised to age, bone and site, with radiographic monitoring.",
+    e: "The distraction rate and rhythm should be individualised to age, bone and site, with radiographic monitoring.",
     p: "911"
   },
 
@@ -5505,7 +5505,7 @@ const rows: Row[] = [
     sectionTitle: "Mandibular fractures and occlusion",
     q: "How should bilateral subcondylar fractures be managed?",
     a: "Management is individualised; options include functional closed treatment with early mobilisation or ORIF in selected displaced fractures with significant malocclusion or loss of ramal height.",
-    e: "The source describes ORIF through preauricular approaches, but this should not be interpreted as mandatory for every bilateral subcondylar fracture. Consider age, displacement, occlusion and joint function.",
+    e: "Consider age, displacement, occlusion and joint function.",
     p: "920"
   },
 
@@ -5856,7 +5856,7 @@ const rows: Row[] = [
     sectionTitle: "Initial assessment and life-threatening injuries",
     q: "Why must cervical spine injury be considered in major or panfacial trauma?",
     a: "High-energy facial trauma can coexist with cervical spine injury; maintain spinal precautions until it is appropriately excluded.",
-    e: "The source reports a clinically important association with spinal injury. Assess neurological status and use imaging according to trauma protocols and mechanism.",
+    e: "Assess neurological status and use imaging according to trauma protocols and mechanism.",
     p: "921"
   },
 
@@ -5867,9 +5867,9 @@ const rows: Row[] = [
     world: "Burns and wound healing",
     sectionId: "burns",
     sectionTitle: "Burns and wound healing",
-    q: "After what period of open-wound healing does the source report a higher risk of hypertrophic scarring after burns?",
+    q: "After what period of open-wound healing is the risk of hypertrophic scarring higher after burns?",
     a: "After 3 weeks.",
-    e: "The source states that open wounds persisting beyond 3 weeks have a higher chance of hypertrophic scarring.",
+    e: "",
     p: "973"
   },
 
@@ -5880,9 +5880,9 @@ const rows: Row[] = [
     world: "Burns and wound healing",
     sectionId: "burns",
     sectionTitle: "Burns and wound healing",
-    q: "At what tissue bacterial concentration does the source state that wound sepsis occurs?",
+    q: "At what tissue bacterial concentration does wound sepsis occur?",
     a: "10⁵ organisms per gram of tissue.",
-    e: "The source gives this concentration.",
+    e: "",
     p: "973"
   },
 
@@ -5893,9 +5893,9 @@ const rows: Row[] = [
     world: "Burns and wound healing",
     sectionId: "burns",
     sectionTitle: "Burns and wound healing",
-    q: "How long does the source recommend splinting after an oral commissure electrical burn in a 3-year-old child?",
+    q: "For how long should splinting be continued after an oral commissure electrical burn in a 3-year-old child?",
     a: "Six months to prevent microstomia.",
-    e: "The source gives this duration and purpose.",
+    e: "",
     p: "981"
   },
 
@@ -5906,9 +5906,9 @@ const rows: Row[] = [
     world: "Burns and wound healing",
     sectionId: "burns",
     sectionTitle: "Burns and wound healing",
-    q: "What adverse effect and limitation does the source associate with silver nitrate?",
+    q: "What adverse effect and limitation is associated with silver nitrate?",
     a: "Hyponatremia; it penetrates tissue poorly.",
-    e: "Both points are stated in the source.",
+    e: "",
     p: "966"
   },
 
@@ -5919,9 +5919,9 @@ const rows: Row[] = [
     world: "Burns and wound healing",
     sectionId: "burns",
     sectionTitle: "Burns and wound healing",
-    q: "What adverse effect does the source associate with topical silver sulfadiazine?",
+    q: "What adverse effect is associated with topical silver sulfadiazine?",
     a: "Neutropenia.",
-    e: "The source lists neutropenia.",
+    e: "",
     p: "966"
   },
 
@@ -5932,9 +5932,9 @@ const rows: Row[] = [
     world: "Burns and wound healing",
     sectionId: "burns",
     sectionTitle: "Burns and wound healing",
-    q: "What adverse effects and useful property does the source associate with mafenide acetate (Sulfamylon)?",
+    q: "What adverse effects and useful property is associated with mafenide acetate (Sulfamylon)?",
     a: "It may cause metabolic acidosis and pain, but has excellent penetration of burn eschar.",
-    e: "The source lists these adverse effects and this property.",
+    e: "",
     p: "966"
   },
 
@@ -5947,7 +5947,7 @@ const rows: Row[] = [
     sectionTitle: "Burns and wound healing",
     q: "What are the three zones of burn injury from superficial to deep?",
     a: "Zone of coagulation, zone of stasis and zone of hyperemia.",
-    e: "The sequence is reproduced from the source.",
+    e: "",
     p: "973"
   },
 
@@ -5958,9 +5958,9 @@ const rows: Row[] = [
     world: "Burns and wound healing",
     sectionId: "burns",
     sectionTitle: "Burns and wound healing",
-    q: "What does the source list for treatment of phosphorus burns?",
+    q: "Which agents are used to treat phosphorus burns?",
     a: "Copper sulfate irrigation.",
-    e: "This is the agent named in the source.",
+    e: "",
     p: "979"
   },
 
@@ -5971,9 +5971,9 @@ const rows: Row[] = [
     world: "Burns and wound healing",
     sectionId: "burns",
     sectionTitle: "Burns and wound healing",
-    q: "What factor VIII level does the source require before major surgery in a patient with haemophilia A?",
+    q: "What factor VIII level is required before major surgery in a patient with haemophilia A?",
     a: "80% of normal factor VIII levels.",
-    e: "The source specifies 80% of normal.",
+    e: "",
     p: "973"
   },
 
@@ -5985,8 +5985,8 @@ const rows: Row[] = [
     sectionId: "burns",
     sectionTitle: "Burns and wound healing",
     q: "What happens to cardiac output after a burn injury?",
-    a: "It decreases, associated in the source with decreased plasma volume and increased systemic vascular resistance.",
-    e: "The source gives this haemodynamic response.",
+    a: "It decreases, associated with decreased plasma volume and increased systemic vascular resistance.",
+    e: "",
     p: "985"
   },
 
@@ -5998,8 +5998,8 @@ const rows: Row[] = [
     sectionId: "burns",
     sectionTitle: "Burns and wound healing",
     q: "What happens to glucose concentration after a burn injury?",
-    a: "It increases; the source states that glucose should not be added to resuscitation fluids.",
-    e: "This is the source's stated metabolic response and fluid note.",
+    a: "It increases; glucose should not be added to resuscitation fluids.",
+    e: "",
     p: "985"
   },
 
@@ -6010,9 +6010,9 @@ const rows: Row[] = [
     world: "Burns and wound healing",
     sectionId: "burns",
     sectionTitle: "Burns and wound healing",
-    q: "What immune changes does the source describe after a large second- or third-degree burn?",
+    q: "What immune changes are described after a large second- or third-degree burn?",
     a: "Decreased leukocyte function, T-helper lymphocyte production, immunoglobulins and B-lymphocyte activity; increased complement activation and T-suppressor lymphocytes, with decreased circulating complement.",
-    e: "This answer consolidates the changes listed in the source.",
+    e: "",
     p: "980"
   },
 
@@ -6036,9 +6036,9 @@ const rows: Row[] = [
     world: "Burns and wound healing",
     sectionId: "burns",
     sectionTitle: "Burns and wound healing",
-    q: "What is the best measure of fluid status in burn patients according to the source, and what adult urine-output target is given?",
+    q: "What is the best measure of fluid status in burn patients, and what adult urine-output target is given?",
     a: "Urine output; ideally 0.5 mL/kg/hour in adults.",
-    e: "The source identifies urine output and gives this target.",
+    e: "",
     p: "959"
   },
 
@@ -6051,7 +6051,7 @@ const rows: Row[] = [
     sectionTitle: "Burns and wound healing",
     q: "What is the initial treatment of frostbite?",
     a: "Rapid rewarming in a water bath at 104–108°F; avoid a radiant heat source.",
-    e: "The method and temperature range are given in the source.",
+    e: "",
     p: "960"
   },
 
@@ -6064,7 +6064,7 @@ const rows: Row[] = [
     sectionTitle: "Burns and wound healing",
     q: "What is the Parkland formula and how is the fluid divided over the first 24 hours?",
     a: "4 mL × body weight (kg) × %TBSA burned during the first 24 hours; give half in the first 8 hours and the remainder over the next 16 hours.",
-    e: "This reproduces the source's formula and timing. The source specifies second- and third-degree burns in its detailed description.",
+    e: "",
     p: "978"
   },
 
@@ -6075,9 +6075,9 @@ const rows: Row[] = [
     world: "Burns and wound healing",
     sectionId: "burns",
     sectionTitle: "Burns and wound healing",
-    q: "What pathological changes does the source describe in irradiated skin?",
+    q: "What pathological changes are described in irradiated skin?",
     a: "Reduced acute inflammatory response, fibroblast proliferation and neutrophil function; decreased tissue oxygenation; increased vessel thrombosis.",
-    e: "The listed changes are reproduced from the source.",
+    e: "",
     p: "959"
   },
 
@@ -6088,9 +6088,9 @@ const rows: Row[] = [
     world: "Burns and wound healing",
     sectionId: "burns",
     sectionTitle: "Burns and wound healing",
-    q: "What pressure mechanism does the source identify as the most important factor in decubitus ulcer development?",
+    q: "What pressure mechanism is identified as the most important factor in decubitus ulcer development?",
     a: "Prolonged pressure above end-capillary pressure, given as 32 mmHg.",
-    e: "This threshold is stated in the source.",
+    e: "",
     p: "959"
   },
 
@@ -6114,9 +6114,9 @@ const rows: Row[] = [
     world: "Burns and wound healing",
     sectionId: "burns",
     sectionTitle: "Burns and wound healing",
-    q: "What recurrence rate does the source report for an ischial pressure sore after debridement and coverage?",
+    q: "What is the recurrence rate for an ischial pressure sore after debridement and coverage?",
     a: "80% within 9–18 months.",
-    e: "The rate and time interval are reported in the source.",
+    e: "",
     p: "968"
   },
 
@@ -6127,7 +6127,7 @@ const rows: Row[] = [
     world: "Burns and wound healing",
     sectionId: "burns",
     sectionTitle: "Burns and wound healing",
-    q: "What treatment does the source list for a hydrofluoric acid burn?",
+    q: "What treatment is listed for a hydrofluoric acid burn?",
     a: "Administration of 10% calcium gluconate gel and local injection.",
     e: "This is the treatment.",
     p: "979"
@@ -6140,7 +6140,7 @@ const rows: Row[] = [
     world: "Burns and wound healing",
     sectionId: "burns",
     sectionTitle: "Burns and wound healing",
-    q: "What treatment does the source recommend for a burn on the dorsum of the hand?",
+    q: "What treatment is recommended for a burn on the dorsum of the hand?",
     a: "Early excision and split-thickness skin grafting.",
     e: "This is the treatment.",
     p: "974"
@@ -6155,7 +6155,7 @@ const rows: Row[] = [
     sectionTitle: "Burns and wound healing",
     q: "When does wound contracture begin and how long does it continue?",
     a: "It begins 4–5 days after injury and continues until at least 21 days after injury.",
-    e: "The timing is reproduced from the source.",
+    e: "",
     p: "967"
   },
 
@@ -6166,9 +6166,9 @@ const rows: Row[] = [
     world: "Burns and wound healing",
     sectionId: "burns",
     sectionTitle: "Burns and wound healing",
-    q: "Which agents does the source list for phenol burns?",
+    q: "Which agents are listed for phenol burns?",
     a: "Polyethylene glycol or vegetable oil.",
-    e: "These agents are listed in the source.",
+    e: "",
     p: "979"
   },
 
@@ -6180,8 +6180,8 @@ const rows: Row[] = [
     sectionId: "burns",
     sectionTitle: "Burns and wound healing",
     q: "Which cell type is predominantly involved in wound contracture?",
-    a: "Fibroblasts; the source also notes that TGF-β may contribute.",
-    e: "The source identifies fibroblasts and mentions TGF-β.",
+    a: "Fibroblasts; TGF-β may contribute.",
+    e: "",
     p: "967"
   },
 
@@ -6192,9 +6192,9 @@ const rows: Row[] = [
     world: "Burns and wound healing",
     sectionId: "burns",
     sectionTitle: "Burns and wound healing",
-    q: "Which clinical findings does the source list for systemic inflammatory response syndrome?",
+    q: "Which clinical findings are listed for systemic inflammatory response syndrome?",
     a: "Temperature below 96.8°F or above 101.5°F, pulse above 90/min, respiratory rate above 20/min, or leukocyte count below 4,000 or above 12,000.",
-    e: "The thresholds are transcribed from the source; they are historical source criteria.",
+    e: "",
     p: "973"
   },
 
@@ -6205,9 +6205,9 @@ const rows: Row[] = [
     world: "Burns and wound healing",
     sectionId: "burns",
     sectionTitle: "Burns and wound healing",
-    q: "Which dressing does the source recommend for ear burns to help prevent suppurative chondritis?",
+    q: "Which dressing is recommended for ear burns to help prevent suppurative chondritis?",
     a: "Mafenide acetate dressing changes.",
-    e: "The source specifies mafenide acetate.",
+    e: "",
     p: "986"
   },
 
@@ -6220,7 +6220,7 @@ const rows: Row[] = [
     sectionTitle: "Burns and wound healing",
     q: "Which humoral factor is described as stimulating collagen-producing fibroblasts?",
     a: "Transforming growth factor beta (TGF-β).",
-    e: "The source identifies TGF-β.",
+    e: "",
     p: "973"
   },
 
@@ -6231,9 +6231,9 @@ const rows: Row[] = [
     world: "Burns and wound healing",
     sectionId: "burns",
     sectionTitle: "Burns and wound healing",
-    q: "Which medication class does the source identify as useful in initial frostbite management?",
+    q: "Which medication class are identified as useful in initial frostbite management?",
     a: "NSAIDs, such as ibuprofen, for antiprostaglandin activity.",
-    e: "The source describes this mechanism and example.",
+    e: "",
     p: "960"
   },
 
@@ -6244,9 +6244,9 @@ const rows: Row[] = [
     world: "Burns and wound healing",
     sectionId: "burns",
     sectionTitle: "Burns and wound healing",
-    q: "Which three pathogens does the source list as the most common causes of burn-wound infection?",
+    q: "Which three pathogens are listed as the most common causes of burn-wound infection?",
     a: "MRSA, Pseudomonas and Klebsiella.",
-    e: "The three organisms are listed in the source.",
+    e: "",
     p: "960"
   },
 
@@ -6257,9 +6257,9 @@ const rows: Row[] = [
     world: "Comprehensive",
     sectionId: "comprehensive",
     sectionTitle: "Perioperative and comprehensive topics",
-    q: "An HIV-positive patient has painful erythematous vesicles on a fingertip. What diagnosis, diagnostic finding and treatment does the source describe?",
+    q: "An HIV-positive patient has painful erythematous vesicles on a fingertip. What are the diagnosis, diagnostic finding and treatment?",
     a: "Herpes simplex infection; Tzanck smear may show giant cells or intranuclear inclusions; treat with an antiviral such as acyclovir.",
-    e: "The diagnosis, diagnostic findings and example treatment are given in the source.",
+    e: "",
     p: "960"
   },
 
@@ -6270,9 +6270,9 @@ const rows: Row[] = [
     world: "Comprehensive",
     sectionId: "comprehensive",
     sectionTitle: "Perioperative and comprehensive topics",
-    q: "How does the source classify muscle flaps using the Mathes–Nahai system?",
+    q: "How is muscle flaps using the Mathes–Nahai system classified?",
     a: "Type I: one dominant pedicle. Type II: one dominant and one minor pedicle. Type III: two dominant pedicles. Type IV: multiple segmental pedicles. Type V: one dominant and minor segmental pedicles.",
-    e: "This is the classification reproduced from the source.",
+    e: "",
     p: "958"
   },
 
@@ -6283,9 +6283,9 @@ const rows: Row[] = [
     world: "Comprehensive",
     sectionId: "comprehensive",
     sectionTitle: "Perioperative and comprehensive topics",
-    q: "How does the source describe lower-face reanimation 3 years after Bell palsy when eye coverage is good?",
-    a: "Neurotised free muscle transfer using cross-facial nerve grafts; the source notes facial muscle atrophy after 18 months without innervation.",
-    e: "The timing and reconstructive option follow the source.",
+    q: "How is lower-face reanimation 3 years after Bell palsy when eye coverage is good described?",
+    a: "Neurotised free muscle transfer using cross-facial nerve grafts; facial muscle atrophy after 18 months without innervation.",
+    e: "",
     p: "957"
   },
 
@@ -6296,9 +6296,9 @@ const rows: Row[] = [
     world: "Comprehensive",
     sectionId: "comprehensive",
     sectionTitle: "Perioperative and comprehensive topics",
-    q: "How does the source distinguish management of scorpion stings in adults and children?",
+    q: "How does distinguish management of scorpion stings in adults and children?",
     a: "Adults: usually observation and cold compresses. Children: hospitalisation with monitoring for arrhythmias, muscle spasms and airway compromise.",
-    e: "This age-specific management is stated in the source.",
+    e: "",
     p: "980"
   },
 
@@ -6309,9 +6309,9 @@ const rows: Row[] = [
     world: "Comprehensive",
     sectionId: "comprehensive",
     sectionTitle: "Perioperative and comprehensive topics",
-    q: "How does the source recommend reversing epinephrine-induced vasoconstriction?",
+    q: "What is the recommended approach to reversing epinephrine-induced vasoconstriction?",
     a: "Injection of phentolamine.",
-    e: "This is the reversal agent named in the source.",
+    e: "",
     p: "959"
   },
 
@@ -6335,9 +6335,9 @@ const rows: Row[] = [
     world: "Comprehensive",
     sectionId: "comprehensive",
     sectionTitle: "Perioperative and comprehensive topics",
-    q: "What antibiotic prophylaxis does the source list for cat bites?",
-    a: "Amoxicillin–clavulanate; for penicillin allergy, the source lists moxifloxacin or ciprofloxacin with clindamycin.",
-    e: "These options are reproduced from the source and are not presented as an updated prescribing guideline.",
+    q: "What antibiotic prophylaxis are listed for cat bites?",
+    a: "Amoxicillin–clavulanate; for penicillin allergy, moxifloxacin or ciprofloxacin with clindamycin.",
+    e: "",
     p: "958"
   },
 
@@ -6350,7 +6350,7 @@ const rows: Row[] = [
     sectionTitle: "Perioperative and comprehensive topics",
     q: "What cellular process characterises growth in haemangiomas?",
     a: "Hyperplasia.",
-    e: "The source gives hyperplasia as the mechanism.",
+    e: "",
     p: "980"
   },
 
@@ -6363,7 +6363,7 @@ const rows: Row[] = [
     sectionTitle: "Perioperative and comprehensive topics",
     q: "What characterises amateur tattoos?",
     a: "Irregular placement of dye in the superficial dermis, with small pigment particles.",
-    e: "The source contrasts these with larger pigment particles in professional tattoos.",
+    e: "",
     p: "980"
   },
 
@@ -6374,9 +6374,9 @@ const rows: Row[] = [
     world: "Comprehensive",
     sectionId: "comprehensive",
     sectionTitle: "Perioperative and comprehensive topics",
-    q: "What does the source identify as the most common worldwide cause of secondary lymphedema?",
+    q: "What is the most common worldwide cause of secondary lymphedema?",
     a: "Filariasis due to Wuchereria bancrofti.",
-    e: "The source identifies this parasitic cause.",
+    e: "",
     p: "957"
   },
 
@@ -6402,7 +6402,7 @@ const rows: Row[] = [
     sectionTitle: "Perioperative and comprehensive topics",
     q: "What effect of garlic supplements on surgery is stated?",
     a: "Increased risk of bleeding.",
-    e: "The source identifies increased bleeding risk.",
+    e: "",
     p: "956"
   },
 
@@ -6413,9 +6413,9 @@ const rows: Row[] = [
     world: "Comprehensive",
     sectionId: "comprehensive",
     sectionTitle: "Perioperative and comprehensive topics",
-    q: "What equipment does the source list as essential in an office-based anesthesia suite?",
+    q: "What equipment is listed as essential in an office-based anesthesia suite?",
     a: "Suction, appropriately sized airway equipment including laryngoscope blades, positive-pressure ventilation, IV equipment, pharmacological antagonists, basic resuscitation medications and defibrillator equipment.",
-    e: "This is a concise consolidation of the equipment list in the source.",
+    e: "",
     p: "956"
   },
 
@@ -6426,9 +6426,9 @@ const rows: Row[] = [
     world: "Comprehensive",
     sectionId: "comprehensive",
     sectionTitle: "Perioperative and comprehensive topics",
-    q: "What fascial defect widths does the source state can be closed with component separation at different abdominal levels?",
+    q: "What fascial defect widths are stated can be closed with component separation at different abdominal levels?",
     a: "Epigastric region: 10 cm; mid-abdomen: 20 cm; lower abdomen: 6 cm.",
-    e: "These measurements are reproduced from the source.",
+    e: "",
     p: "957"
   },
 
@@ -6439,9 +6439,9 @@ const rows: Row[] = [
     world: "Comprehensive",
     sectionId: "comprehensive",
     sectionTitle: "Perioperative and comprehensive topics",
-    q: "What hair-cycle changes does the source associate with male-pattern alopecia?",
+    q: "What hair-cycle changes are associated with male-pattern alopecia?",
     a: "A lengthened telogen phase and a shortened anagen phase.",
-    e: "The source describes these changes.",
+    e: "",
     p: "956"
   },
 
@@ -6454,7 +6454,7 @@ const rows: Row[] = [
     sectionTitle: "Perioperative and comprehensive topics",
     q: "What initiates epithelial migration during healing of an incision?",
     a: "Loss of contact inhibition between cells.",
-    e: "This mechanism is stated in the source.",
+    e: "",
     p: "957"
   },
 
@@ -6465,9 +6465,9 @@ const rows: Row[] = [
     world: "Comprehensive",
     sectionId: "comprehensive",
     sectionTitle: "Perioperative and comprehensive topics",
-    q: "What is Kasabach–Merritt syndrome, and which treatments does the source list?",
-    a: "Marked thrombocytopenia associated with one or more haemangiomas; the source lists embolisation, compression, interferon, steroids or radiation.",
-    e: "This definition and treatment list are reproduced from the source.",
+    q: "What is Kasabach–Merritt syndrome, and which treatments are used?",
+    a: "Marked thrombocytopenia associated with one or more haemangiomas; embolisation, compression, interferon, steroids or radiation.",
+    e: "",
     p: "980"
   },
 
@@ -6480,7 +6480,7 @@ const rows: Row[] = [
     sectionTitle: "Perioperative and comprehensive topics",
     q: "What is the biochemical mechanism of impaired collagen formation in vitamin C deficiency?",
     a: "Vitamin C is required for hydroxylation of proline and lysine during collagen cross-linking.",
-    e: "The source describes this biochemical role.",
+    e: "",
     p: "958"
   },
 
@@ -6492,8 +6492,8 @@ const rows: Row[] = [
     sectionId: "comprehensive",
     sectionTitle: "Perioperative and comprehensive topics",
     q: "What is the Charles procedure for lower-extremity lymphedema?",
-    a: "Excision of skin down to fascia followed by immediate autografting using the excised skin; the source notes that it is rarely used.",
-    e: "This is the description in the source.",
+    a: "Excision of skin down to fascia followed by immediate autografting using the excised skin; it is rarely used.",
+    e: "",
     p: "957"
   },
 
@@ -6504,9 +6504,9 @@ const rows: Row[] = [
     world: "Comprehensive",
     sectionId: "comprehensive",
     sectionTitle: "Perioperative and comprehensive topics",
-    q: "What management does the source recommend after accidental digital self-injection of epinephrine with an autoinjector?",
-    a: "Observation; the source states that vasoconstriction lasts about 90 minutes and resolves spontaneously, with no documented digital necrosis in the cited account.",
-    e: "This answer reflects the 2016 source and should not replace assessment of a real injury or current local protocols.",
+    q: "What management is recommended after accidental digital self-injection of epinephrine with an autoinjector?",
+    a: "Observation; vasoconstriction lasts about 90 minutes and resolves spontaneously, with no documented digital necrosis in the cited account.",
+    e: "This historical teaching point should not replace assessment of a real injury or current local protocols.",
     p: "959"
   },
 
@@ -6517,9 +6517,9 @@ const rows: Row[] = [
     world: "Comprehensive",
     sectionId: "comprehensive",
     sectionTitle: "Perioperative and comprehensive topics",
-    q: "What pattern of hair growth after transplantation does the source describe?",
+    q: "What is the pattern of hair growth after transplantation?",
     a: "Initial growth for about one month, followed by hair loss; normal growth resumes after about 3 months, with permanent growth into the area by 6 months.",
-    e: "The timing sequence is reproduced from the source.",
+    e: "",
     p: "956"
   },
 
@@ -6530,7 +6530,7 @@ const rows: Row[] = [
     world: "Comprehensive",
     sectionId: "comprehensive",
     sectionTitle: "Perioperative and comprehensive topics",
-    q: "What procedure does the source recommend for a patient with Hamilton class VI alopecia?",
+    q: "What procedure is recommended for a patient with Hamilton class VI alopecia?",
     a: "Scalp reduction, followed by recreation of the anterior hairline.",
     e: "This is the procedure sequence.",
     p: "956"
@@ -6543,7 +6543,7 @@ const rows: Row[] = [
     world: "Comprehensive",
     sectionId: "comprehensive",
     sectionTitle: "Perioperative and comprehensive topics",
-    q: "What reduction in HIV transmission risk does the source report when AZT is used within 2 hours after a needlestick?",
+    q: "How much does AZT reduce HIV transmission risk when given within 2 hours after a needlestick?",
     a: "80%.",
     e: "This is the risk reduction.",
     p: "960"
@@ -6556,9 +6556,9 @@ const rows: Row[] = [
     world: "Comprehensive",
     sectionId: "comprehensive",
     sectionTitle: "Perioperative and comprehensive topics",
-    q: "What should be suspected when thrombotic events occur after heparin therapy, and what initial test does the source mention?",
+    q: "What should be suspected when thrombotic events occur after heparin therapy, and which initial test should be performed?",
     a: "Heparin-induced thrombocytopenia; check the platelet count first.",
-    e: "The source explicitly states this association and first check.",
+    e: "",
     p: "959"
   },
 
@@ -6569,9 +6569,9 @@ const rows: Row[] = [
     world: "Comprehensive",
     sectionId: "comprehensive",
     sectionTitle: "Perioperative and comprehensive topics",
-    q: "What smoking-cessation interval does the source advise around surgery?",
+    q: "What smoking-cessation interval is advised around surgery?",
     a: "Stop smoking 4–8 weeks before surgery and for 4 weeks after surgery.",
-    e: "This is the interval reported in the 2016 source; it is retained as a source-specific fact, not a current universal protocol.",
+    e: "This is a historical interval, not a current universal protocol.",
     p: "957"
   },
 
@@ -6582,7 +6582,7 @@ const rows: Row[] = [
     world: "Comprehensive",
     sectionId: "comprehensive",
     sectionTitle: "Perioperative and comprehensive topics",
-    q: "What topical treatment does the source list for doxorubicin extravasation?",
+    q: "What topical treatment is listed for doxorubicin extravasation?",
     a: "Topical dimethyl sulfoxide.",
     e: "This is the treatment.",
     p: "958"
@@ -6595,7 +6595,7 @@ const rows: Row[] = [
     world: "Comprehensive",
     sectionId: "comprehensive",
     sectionTitle: "Perioperative and comprehensive topics",
-    q: "What transmission rate after an HIV-contaminated needlestick does the source report?",
+    q: "What is the transmission rate after an HIV-contaminated needlestick?",
     a: "0.3%.",
     e: "This is the rate.",
     p: "960"
@@ -6609,7 +6609,7 @@ const rows: Row[] = [
     sectionId: "comprehensive",
     sectionTitle: "Perioperative and comprehensive topics",
     q: "When does the physician–patient relationship begin?",
-    a: "When a physician has any professional contact with a patient; the source notes that it need not be in person.",
+    a: "When a physician has any professional contact with a patient; it need not be in person.",
     e: "This is the definition.",
     p: "956"
   },
@@ -6621,9 +6621,9 @@ const rows: Row[] = [
     world: "Comprehensive",
     sectionId: "comprehensive",
     sectionTitle: "Perioperative and comprehensive topics",
-    q: "Which diagnosis should be ruled out after an electrical injury to an extremity, and what treatment does the source list?",
-    a: "Compartment syndrome; the source lists fasciotomy as treatment.",
-    e: "The diagnosis and treatment are stated in the source.",
+    q: "Which diagnosis should be ruled out after an electrical injury to an extremity, and how is it treated?",
+    a: "Compartment syndrome; fasciotomy as treatment.",
+    e: "",
     p: "957"
   },
 
@@ -6634,9 +6634,9 @@ const rows: Row[] = [
     world: "Comprehensive",
     sectionId: "comprehensive",
     sectionTitle: "Perioperative and comprehensive topics",
-    q: "Which factors does the source associate with increased complication rates when hydroxyapatite is used for cranioplasty?",
+    q: "Which factors are associated with increased complication rates when hydroxyapatite is used for cranioplasty?",
     a: "Radiation, paediatric patients, frontal-region defects and defects larger than 25 cm².",
-    e: "These risk factors are listed in the source.",
+    e: "",
     p: "957"
   },
 
@@ -6647,9 +6647,9 @@ const rows: Row[] = [
     world: "Comprehensive",
     sectionId: "comprehensive",
     sectionTitle: "Perioperative and comprehensive topics",
-    q: "Which flap does the source recommend for mid-thoracic spinal defects?",
+    q: "Which flap is recommended for mid-thoracic spinal defects?",
     a: "Latissimus dorsi flap.",
-    e: "The source specifies the latissimus dorsi flap.",
+    e: "",
     p: "958"
   },
 
@@ -6660,9 +6660,9 @@ const rows: Row[] = [
     world: "Comprehensive",
     sectionId: "comprehensive",
     sectionTitle: "Perioperative and comprehensive topics",
-    q: "Which genetic mutation does the source identify as the most common inherited risk factor for venous thromboembolism?",
+    q: "Which genetic mutation is identified as the most common inherited risk factor for venous thromboembolism?",
     a: "Factor V Leiden, associated with activated protein C resistance.",
-    e: "The source names Factor V Leiden.",
+    e: "",
     p: "956"
   },
 
@@ -6673,9 +6673,9 @@ const rows: Row[] = [
     world: "Comprehensive",
     sectionId: "comprehensive",
     sectionTitle: "Perioperative and comprehensive topics",
-    q: "Which induction agent does the source advise avoiding in significant burns, and why?",
+    q: "Which induction agent is advised avoiding in significant burns, and why?",
     a: "Succinylcholine, because it can cause hyperkalaemia through massive potassium release from skeletal muscle.",
-    e: "The source gives this mechanism and precaution.",
+    e: "",
     p: "957"
   },
 
@@ -6686,9 +6686,9 @@ const rows: Row[] = [
     world: "Comprehensive",
     sectionId: "comprehensive",
     sectionTitle: "Perioperative and comprehensive topics",
-    q: "Which organism does the source identify as the most common cause of cat-bite infection?",
+    q: "Which organism is identified as the most common cause of cat-bite infection?",
     a: "Pasteurella species.",
-    e: "This organism is named in the source.",
+    e: "",
     p: "958"
   },
 
@@ -6699,9 +6699,9 @@ const rows: Row[] = [
     world: "Comprehensive",
     sectionId: "comprehensive",
     sectionTitle: "Perioperative and comprehensive topics",
-    q: "Which phase of the hair cycle represents active growth, and what duration does the source give?",
-    a: "The anagen phase; the source gives a duration of 3 years.",
-    e: "The phase and duration are stated in the source.",
+    q: "Which phase of the hair cycle represents active growth, and how long does it last?",
+    a: "The anagen phase; a duration of 3 years.",
+    e: "",
     p: "956"
   },
 

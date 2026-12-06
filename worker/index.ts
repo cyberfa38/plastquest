@@ -248,6 +248,53 @@ export default {
         authentication: env.DB && env.BETTER_AUTH_SECRET ? "configured" : "not_configured",
         cloudProgress: env.DB ? "v1" : "not_configured",
       });
+      if (url.pathname === "/api/translate" && request.method === "POST") {
+        if (!env.DB) return json({ error: "database_not_configured" }, 503);
+        if (!env.GEMINI_API_KEY) return json({ error: "ai_not_configured" }, 503);
+        let body: any;
+        try { body = await request.json(); } catch { return json({ error: "invalid_json" }, 400); }
+        const contentType = String(body?.contentType || "");
+        const contentId = String(body?.contentId || "").trim();
+        const sourceText = typeof body?.sourceText === "string" ? body.sourceText.trim() : "";
+        const targetLang = String(body?.targetLang || "").toLowerCase();
+        const supportedLanguages = ["en", "tr", "es", "de", "fr"];
+        if (!["lesson", "flashcard", "case"].includes(contentType) || !contentId || contentId.length > 200 ||
+            !supportedLanguages.includes(targetLang) || !sourceText || sourceText.length > 16000) {
+          return json({ error: "invalid_translation_request" }, 400);
+        }
+        if (targetLang === "en") return json({ translation: sourceText, cached: true, sourceHash: null });
+        const promptVersion = "medical-translation-v1";
+        const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(sourceText));
+        const sourceHash = Array.from(new Uint8Array(digest)).map(byte => byte.toString(16).padStart(2, "0")).join("");
+        try {
+          const cached = await env.DB.prepare(
+            "SELECT translated_text FROM translation_cache WHERE content_type=? AND content_id=? AND source_hash=? AND target_lang=? AND prompt_version=?"
+          ).bind(contentType, contentId, sourceHash, targetLang, promptVersion).first<{ translated_text: string }>();
+          if (cached?.translated_text) {
+            await env.DB.prepare(
+              "UPDATE translation_cache SET updated_at=CURRENT_TIMESTAMP WHERE content_type=? AND content_id=? AND source_hash=? AND target_lang=? AND prompt_version=?"
+            ).bind(contentType, contentId, sourceHash, targetLang, promptVersion).run();
+            return json({ translation: cached.translated_text, cached: true, sourceHash });
+          }
+          const languageNames: Record<string, string> = { tr: "Turkish", es: "Spanish", de: "German", fr: "French" };
+          const prompt = `Translate the following plastic surgery educational content from English into ${languageNames[targetLang]}. Preserve clinical meaning, nuance, structure, headings, lists, units, numbers, and all source facts. Use precise, standard medical language. Keep internationally recognised medical terminology, anatomical names, eponyms, classifications, named procedures, drug names, and standard abbreviations in English where translating them could reduce precision; when useful, give a short target-language explanation after the English term. Do not add, remove, correct, infer, or summarise any medical information. Return only valid JSON: {"translation":"..."}.
+Content type: ${contentType}
+Source text:
+${sourceText}`;
+          const generated = (await callGemini(env, prompt, 5000)).text;
+          let parsed: any;
+          try { parsed = JSON.parse(generated); } catch { return json({ error: "translation_response_invalid" }, 502); }
+          const translation = typeof parsed?.translation === "string" ? parsed.translation.trim() : "";
+          if (!translation || translation.length > 40000) return json({ error: "translation_response_invalid" }, 502);
+          await env.DB.prepare(
+            "INSERT INTO translation_cache (content_type,content_id,source_hash,target_lang,prompt_version,translated_text) VALUES (?,?,?,?,?,?) ON CONFLICT(content_type,content_id,source_hash,target_lang,prompt_version) DO UPDATE SET translated_text=excluded.translated_text,updated_at=CURRENT_TIMESTAMP"
+          ).bind(contentType, contentId, sourceHash, targetLang, promptVersion, translation).run();
+          return json({ translation, cached: false, sourceHash });
+        } catch (error) {
+          console.error("Translation request failed", error instanceof Error ? error.message : String(error));
+          return json({ error: "translation_unavailable" }, 502);
+        }
+      }
       if(url.pathname==="/api/entitlements"&&request.method==="GET"){
         const sessionResult=await requireSession(request,env,url.origin);if(sessionResult.ok===false)return sessionResult.response;
         await ensureProfile(env,sessionResult.user);

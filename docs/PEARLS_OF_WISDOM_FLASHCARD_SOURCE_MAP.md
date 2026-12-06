@@ -484,3 +484,14 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_68_REVIEW.md`.
 - Cards remain `source-extracted`; internal review is not represented as independent specialist sign-off.
 - **Next Pearls flashcard chapter: Chapter 69 — Congenital Hand Surgery (printed p. 657 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 69: Congenital Hand Surgery
+- Inspected Pearls of Wisdom Chapter 69, printed pp. 657–664, and added **35 original flashcards** in `src/data/pearlsChapter69.ts`.
+- Coverage includes OMT classification; radial, central and ulnar polydactyly; Wassel thumb duplication; thumb partner selection and ligament/intrinsic balancing; syndactyly classification, timing, release principles, vascular limits and web creep; first-web contracture; constriction band syndrome; short digits; symphalangism; clinodactyly; camptodactyly; paediatric trigger thumb; macrodactyly; Blauth thumb hypoplasia; pollicization; opponensplasty; radial longitudinal deficiency and systemic associations; Poland hand findings; and Apert syndrome.
+- Existing Study Room mapping only: `congenital-hand-anomalies`, with existing section IDs verified. No lesson prose, checkpoints, MCQs, routes, XP or progression logic were modified.
+- Pearls content was cross-checked against the existing PLASTQUEST congenital-hand lesson and UEMS ETR PRAS Version 2/2024, Hand Surgery — Congenital Hand competencies, pp. 93–94.
+- Clinical safeguards: OMT is not conflated with older IFSSH or diagnosis-specific classifications; Wassel/Blauth are not treated as substitutes for anatomical assessment; thumb partner choice is individualised; syndactyly timing is growth- and vascular-risk based; angiography is not routine; constriction-related vascular compromise is treated as urgent; useful native function is prioritised over lengthening; camptodactyly and trigger-thumb age/angle cut-offs are not absolute; and radial-ray syndromic screening is multidisciplinary.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_69_REVIEW.md`.
+- Cards remain `source-extracted`; independent specialist sign-off is not claimed.
+- **Next Pearls flashcard chapter: Chapter 70 — Vascular Anomalies (printed p. 665 onward).**

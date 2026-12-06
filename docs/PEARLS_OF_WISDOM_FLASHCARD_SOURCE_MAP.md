@@ -12,7 +12,7 @@
 - Do not create cards merely to increase deck size. Omit low-value, ambiguous, outdated or poorly supported facts.
 - A book chapter may map to several Study Room lessons and vice versa. Existing Study Room checkpoints are not eligible for automatic conversion.
 
-**Sequence rule:** Continue in printed Pearls chapter order. Chapters 1–37 have been audited in the current sequential pass; the next chapter is Chapter 38 — Congenital Hand Anomalies. Chapter 1 was reviewed and intentionally produced no learner flashcards because its content is study-method advice rather than plastic-surgery knowledge. Existing cards from later chapters are preserved as historical additions; they do not change the next-chapter pointer.
+**Sequence rule:** Continue in printed Pearls chapter order. Chapters 1–36 have been audited in the current sequential pass; the current chapter under final CI verification is Chapter 37 — The Perionychium. Chapter 1 was reviewed and intentionally produced no learner flashcards because its content is study-method advice rather than plastic-surgery knowledge. Existing cards from later chapters are preserved as historical additions; they do not change the next-chapter pointer.
 
 **Status:** Direct = dedicated lesson; Partial/split = coverage distributed across lessons or scope differs; No dedicated lesson = no clear standalone equivalent identified. This is a catalogue-level map, not proof that every chapter has been fully extracted.
 
@@ -208,11 +208,11 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - **Next source chapter: Chapter 36 — Hand and Wrist Arthritis.**
 
 
-## 2026-12-06 — Pearls Chapter 37 completed
+## 2026-12-06 — Pearls Chapter 37 created; CI verification pending
 - Reviewed Chapter 37 — The Perionychium, printed pp. 343–352.
 - Created **29 original recall cards**. No Chapter 37 cards existed in the main deck before this pass.
 - Coverage: nail-unit anatomy and physiology, matrix-specific deformities, traumatic nail-bed injuries, subungual haematoma, Seymour fracture, paronychia, herpetic whitlow, nail tumours and nail-unit melanoma.
 - Study Room destination: `fingertip-nail-bed-injuries`; used only for routing and section taxonomy, not as a content source.
 - Current evidence corrections: no rigid 50% haematoma threshold for nail removal; chronic paronychia treated primarily as irritant dermatitis/barrier dysfunction; Seymour fracture managed as an open fracture with selective fixation; suspicious nail pigmentation requires appropriately planned matrix biopsy and stage-based treatment.
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_37_REVIEW.md`.
-- **Next source chapter: Chapter 38 — Congenital Hand Anomalies.**
+- Do not advance to Chapter 38 until all CI checks pass.

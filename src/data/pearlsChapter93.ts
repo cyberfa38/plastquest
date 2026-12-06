@@ -2374,7 +2374,7 @@ const rows: Row[] = [
     a: "The medial canthal tendon and its bony attachment, including the central fragment that carries the tendon.",
     e: "Loss of medial canthal support causes telecanthus and canthal malposition. Classify the injury by central fragment integrity and tendon attachment.",
     p: "902–904"
-  }
+  },
 
   {
     id: "bilateral-condylar-fracture-openbite",

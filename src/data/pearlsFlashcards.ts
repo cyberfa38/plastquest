@@ -2116,7 +2116,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:goals',
-    lessonId: "blepharoplasty", topic: "Blepharoplasty", world: 'Aesthetic Surgery',
+    lessonId: "blepharoplasty", topic: "Periorbital and Eyelid Surgery", world: 'Aesthetic Surgery',
     sectionId: "goals", sectionTitle: "Surgical goals",
     question: "What are the principal goals of contemporary blepharoplasty?",
     answer: "Correct skin excess, fat prolapse and eyelid laxity while preserving function, upper-lid fullness and a smooth lid–cheek transition.",
@@ -2127,7 +2127,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:dermatochalasis-vs-blepharochalasis',
-    lessonId: "blepharoplasty", topic: "Blepharoplasty", world: 'Aesthetic Surgery',
+    lessonId: "blepharoplasty", topic: "Periorbital and Eyelid Surgery", world: 'Aesthetic Surgery',
     sectionId: "dermatochalasis-vs-blepharochalasis", sectionTitle: "Definitions",
     question: "How do dermatochalasis and blepharochalasis differ?",
     answer: "Dermatochalasis is redundant, lax eyelid skin; blepharochalasis is recurrent eyelid oedema followed by tissue stretching and atrophy.",
@@ -2138,7 +2138,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:involutional-ptosis-mechanism',
-    lessonId: "blepharoptosis", topic: "Blepharoptosis", world: 'Aesthetic Surgery',
+    lessonId: "blepharoptosis", topic: "Periorbital and Eyelid Surgery", world: 'Aesthetic Surgery',
     sectionId: "involutional-ptosis-mechanism", sectionTitle: "Ptosis",
     question: "What is the usual anatomical cause of involutional (aponeurotic) ptosis?",
     answer: "Dehiscence, attenuation or disinsertion of the levator aponeurosis from the tarsus.",
@@ -2149,7 +2149,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:ptosis-preop-mrd1',
-    lessonId: "blepharoptosis", topic: "Blepharoptosis", world: 'Aesthetic Surgery',
+    lessonId: "blepharoptosis", topic: "Periorbital and Eyelid Surgery", world: 'Aesthetic Surgery',
     sectionId: "ptosis-preop-mrd1", sectionTitle: "Ptosis assessment",
     question: "Which measurement should be documented to quantify upper-eyelid ptosis?",
     answer: "Marginal reflex distance 1 (MRD1), from the corneal light reflex to the upper eyelid margin.",
@@ -2161,7 +2161,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
 
   {
     id: 'pearls:ch3:levator-function-measure',
-    lessonId: "blepharoptosis", topic: "Blepharoptosis", world: 'Aesthetic Surgery',
+    lessonId: "blepharoptosis", topic: "Periorbital and Eyelid Surgery", world: 'Aesthetic Surgery',
     sectionId: "levator-function-measure", sectionTitle: "Ptosis assessment",
     question: "How should levator function be measured accurately?",
     answer: "Measure upper-lid excursion from downgaze to upgaze while immobilising the brow to prevent frontalis compensation.",
@@ -2172,7 +2172,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:levator-function-ranges',
-    lessonId: "blepharoptosis", topic: "Blepharoptosis", world: 'Aesthetic Surgery',
+    lessonId: "blepharoptosis", topic: "Periorbital and Eyelid Surgery", world: 'Aesthetic Surgery',
     sectionId: "levator-function-ranges", sectionTitle: "Ptosis assessment",
     question: "In the chapter’s clinical grading, how is levator excursion interpreted?",
     answer: "Greater than 10 mm: good/normal; 5–10 mm: moderate; less than 5 mm: poor.",
@@ -2183,7 +2183,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:upper-lid-layers',
-    lessonId: "aesthetic-facial-anatomy", topic: "Periorbital anatomy", world: 'Aesthetic Surgery',
+    lessonId: "aesthetic-facial-anatomy", topic: "Periorbital and Eyelid Surgery", world: 'Aesthetic Surgery',
     sectionId: "upper-lid-layers", sectionTitle: "Eyelid anatomy",
     question: "From anterior to posterior, what are the principal layers of the upper eyelid?",
     answer: "Skin, orbicularis oculi, retro-orbicularis oculi fat, orbital septum, preaponeurotic fat, levator complex (with Müller muscle) and conjunctiva.",
@@ -2194,7 +2194,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:eyelid-lamellae',
-    lessonId: "eyelid-reconstruction", topic: "Eyelid reconstruction", world: 'Aesthetic Surgery',
+    lessonId: "eyelid-reconstruction", topic: "Periorbital and Eyelid Surgery", world: 'Aesthetic Surgery',
     sectionId: "eyelid-lamellae", sectionTitle: "Eyelid anatomy",
     question: "In the three-lamellar model, what forms the anterior, middle and posterior eyelid lamellae?",
     answer: "Anterior: skin and orbicularis. Middle: preseptal fat, orbital septum and postseptal fat. Posterior: tarsus, canthal support, retractors and conjunctiva.",
@@ -2205,7 +2205,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:septum-arcus-marginalis',
-    lessonId: "aesthetic-facial-anatomy", topic: "Periorbital anatomy", world: 'Aesthetic Surgery',
+    lessonId: "aesthetic-facial-anatomy", topic: "Periorbital and Eyelid Surgery", world: 'Aesthetic Surgery',
     sectionId: "septum-arcus-marginalis", sectionTitle: "Eyelid anatomy",
     question: "Where does the orbital septum attach at the orbital rim?",
     answer: "At the arcus marginalis.",
@@ -2216,7 +2216,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:lateral-canthal-tendon',
-    lessonId: "aesthetic-facial-anatomy", topic: "Periorbital anatomy", world: 'Aesthetic Surgery',
+    lessonId: "aesthetic-facial-anatomy", topic: "Periorbital and Eyelid Surgery", world: 'Aesthetic Surgery',
     sectionId: "lateral-canthal-tendon", sectionTitle: "Canthal support",
     question: "What is the key role of the lateral canthal tendon in eyelid support?",
     answer: "It anchors the upper and lower tarsal plates to the lateral orbital rim and contributes to the lateral canthal angle and lower-lid position.",
@@ -2227,7 +2227,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:lower-lid-retractors',
-    lessonId: "aesthetic-facial-anatomy", topic: "Periorbital anatomy", world: 'Aesthetic Surgery',
+    lessonId: "aesthetic-facial-anatomy", topic: "Periorbital and Eyelid Surgery", world: 'Aesthetic Surgery',
     sectionId: "lower-lid-retractors", sectionTitle: "Lower eyelid anatomy",
     question: "Which structures form the principal lower-eyelid retractor system?",
     answer: "The capsulopalpebral fascia and inferior tarsal muscle.",
@@ -2238,7 +2238,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:lockwood-ligament',
-    lessonId: "aesthetic-facial-anatomy", topic: "Periorbital anatomy", world: 'Aesthetic Surgery',
+    lessonId: "aesthetic-facial-anatomy", topic: "Periorbital and Eyelid Surgery", world: 'Aesthetic Surgery',
     sectionId: "lockwood-ligament", sectionTitle: "Lower eyelid anatomy",
     question: "What is the functional role of Lockwood’s ligament?",
     answer: "It acts as an inferior suspensory support for the globe and stabilises the lower eyelid, particularly on downgaze.",
@@ -2249,7 +2249,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:lower-lid-fat-pads',
-    lessonId: "aesthetic-facial-anatomy", topic: "Periorbital anatomy", world: 'Aesthetic Surgery',
+    lessonId: "aesthetic-facial-anatomy", topic: "Periorbital and Eyelid Surgery", world: 'Aesthetic Surgery',
     sectionId: "lower-lid-fat-pads", sectionTitle: "Orbital fat",
     question: "How many fat compartments are described in the lower eyelid?",
     answer: "Three: medial (nasal), central and lateral.",
@@ -2260,7 +2260,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:inferior-oblique-risk',
-    lessonId: "blepharoplasty", topic: "Blepharoplasty", world: 'Aesthetic Surgery',
+    lessonId: "blepharoplasty", topic: "Periorbital and Eyelid Surgery", world: 'Aesthetic Surgery',
     sectionId: "inferior-oblique-risk", sectionTitle: "Surgical anatomy",
     question: "Which extraocular muscle is at risk when dissecting between the medial and central lower-lid fat pads?",
     answer: "The inferior oblique muscle.",
@@ -2271,7 +2271,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:eyelid-arterial-supply',
-    lessonId: "aesthetic-facial-anatomy", topic: "Periorbital anatomy", world: 'Aesthetic Surgery',
+    lessonId: "aesthetic-facial-anatomy", topic: "Periorbital and Eyelid Surgery", world: 'Aesthetic Surgery',
     sectionId: "eyelid-arterial-supply", sectionTitle: "Vascular anatomy",
     question: "Which arterial systems contribute to eyelid blood supply?",
     answer: "Branches of both the internal carotid (ophthalmic) and external carotid systems.",
@@ -2282,7 +2282,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:eyelid-sensory-innervation',
-    lessonId: "aesthetic-facial-anatomy", topic: "Periorbital anatomy", world: 'Aesthetic Surgery',
+    lessonId: "aesthetic-facial-anatomy", topic: "Periorbital and Eyelid Surgery", world: 'Aesthetic Surgery',
     sectionId: "eyelid-sensory-innervation", sectionTitle: "Innervation",
     question: "Which trigeminal divisions provide most eyelid sensation?",
     answer: "V1 supplies most of the upper eyelid; V2 supplies most of the lower eyelid, with contributions from named medial and lateral branches.",
@@ -2293,7 +2293,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:tear-film-layers',
-    lessonId: "blepharoplasty", topic: "Blepharoplasty", world: 'Aesthetic Surgery',
+    lessonId: "blepharoplasty", topic: "Periorbital and Eyelid Surgery", world: 'Aesthetic Surgery',
     sectionId: "tear-film-layers", sectionTitle: "Ocular surface",
     question: "How is the tear film organised in the modern TFOS DEWS II model?",
     answer: "A superficial lipid layer overlies a mucoaqueous layer; mucin and aqueous components are treated as an integrated phase.",
@@ -2304,7 +2304,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:tear-trough-ligament',
-    lessonId: "aesthetic-facial-anatomy", topic: "Periorbital anatomy", world: 'Aesthetic Surgery',
+    lessonId: "aesthetic-facial-anatomy", topic: "Periorbital and Eyelid Surgery", world: 'Aesthetic Surgery',
     sectionId: "tear-trough-ligament", sectionTitle: "Retaining ligaments",
     question: "Which retaining structure contributes to the medial tear-trough depression?",
     answer: "The tear-trough ligament, an osteocutaneous attachment from the medial maxilla that extends laterally toward the orbicularis-retaining ligament.",
@@ -2315,7 +2315,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:preop-bleph-assessment',
-    lessonId: "blepharoplasty", topic: "Blepharoplasty", world: 'Aesthetic Surgery',
+    lessonId: "blepharoplasty", topic: "Periorbital and Eyelid Surgery", world: 'Aesthetic Surgery',
     sectionId: "preop-bleph-assessment", sectionTitle: "Preoperative assessment",
     question: "Which domains must be assessed before planning blepharoplasty?",
     answer: "Brow and forehead position; orbital prominence and visual function; eyelid skin, fat, ptosis and laxity; canthal position; midface support; ocular surface and tear function.",
@@ -2326,7 +2326,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:hertel-measurement',
-    lessonId: "blepharoplasty", topic: "Blepharoplasty", world: 'Aesthetic Surgery',
+    lessonId: "blepharoplasty", topic: "Periorbital and Eyelid Surgery", world: 'Aesthetic Surgery',
     sectionId: "hertel-measurement", sectionTitle: "Preoperative assessment",
     question: "What does a Hertel exophthalmometer measure?",
     answer: "The anterior projection of the globe relative to the lateral orbital rims.",
@@ -2337,7 +2337,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:upper-bleph-marking-principle',
-    lessonId: "blepharoplasty", topic: "Blepharoplasty", world: 'Aesthetic Surgery',
+    lessonId: "blepharoplasty", topic: "Periorbital and Eyelid Surgery", world: 'Aesthetic Surgery',
     sectionId: "upper-bleph-marking-principle", sectionTitle: "Operative planning",
     question: "What is the key safety principle when marking upper blepharoplasty skin excision?",
     answer: "Use a skin-pinch assessment to define redundant skin while preserving enough residual skin for complete, effortless eyelid closure.",
@@ -2348,7 +2348,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:asian-upper-lid-anatomy',
-    lessonId: "blepharoplasty", topic: "Blepharoplasty", world: 'Aesthetic Surgery',
+    lessonId: "blepharoplasty", topic: "Periorbital and Eyelid Surgery", world: 'Aesthetic Surgery',
     sectionId: "asian-upper-lid-anatomy", sectionTitle: "Anatomical variation",
     question: "What anatomical features may contribute to a low or absent supratarsal crease in some East Asian eyelids?",
     answer: "Less levator-aponeurosis insertion into the dermis, lower/variable preaponeurotic fat position and more frequent epicanthal folds; anatomy varies.",
@@ -2359,7 +2359,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:transconjunctival-approach',
-    lessonId: "blepharoplasty", topic: "Blepharoplasty", world: 'Aesthetic Surgery',
+    lessonId: "blepharoplasty", topic: "Periorbital and Eyelid Surgery", world: 'Aesthetic Surgery',
     sectionId: "transconjunctival-approach", sectionTitle: "Lower eyelid approach",
     question: "When is a transconjunctival approach to lower blepharoplasty particularly useful?",
     answer: "When lower-lid fat needs treatment without an external skin incision, especially when skin excess is limited.",
@@ -2370,7 +2370,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:orbitomalar-release',
-    lessonId: "aesthetic-facial-anatomy", topic: "Periorbital anatomy", world: 'Aesthetic Surgery',
+    lessonId: "aesthetic-facial-anatomy", topic: "Periorbital and Eyelid Surgery", world: 'Aesthetic Surgery',
     sectionId: "orbitomalar-release", sectionTitle: "Retaining ligaments",
     question: "Which retaining structure is released when lower-lid fat is redraped into the midface?",
     answer: "The orbitomalar ligament.",
@@ -2381,7 +2381,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:canthopexy-vs-canthoplasty',
-    lessonId: "blepharoplasty", topic: "Blepharoplasty", world: 'Aesthetic Surgery',
+    lessonId: "blepharoplasty", topic: "Periorbital and Eyelid Surgery", world: 'Aesthetic Surgery',
     sectionId: "canthopexy-vs-canthoplasty", sectionTitle: "Lower eyelid support",
     question: "How do lateral canthopexy and canthoplasty differ?",
     answer: "Canthopexy tightens/supports the tendon without dividing it; canthoplasty divides and repositions or reconstructs the canthal tendon.",
@@ -2392,7 +2392,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:lagophthalmos-definition',
-    lessonId: "blepharoplasty", topic: "Blepharoplasty", world: 'Aesthetic Surgery',
+    lessonId: "blepharoplasty", topic: "Periorbital and Eyelid Surgery", world: 'Aesthetic Surgery',
     sectionId: "lagophthalmos-definition", sectionTitle: "Complications",
     question: "What is lagophthalmos, and why is it important after blepharoplasty?",
     answer: "Incomplete eyelid closure.",
@@ -2403,7 +2403,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:ptosis-congenital-vs-aponeurotic',
-    lessonId: "blepharoptosis", topic: "Blepharoptosis", world: 'Aesthetic Surgery',
+    lessonId: "blepharoptosis", topic: "Periorbital and Eyelid Surgery", world: 'Aesthetic Surgery',
     sectionId: "ptosis-congenital-vs-aponeurotic", sectionTitle: "Ptosis surgery",
     question: "How does levator function typically differ between classic congenital ptosis and aponeurotic ptosis?",
     answer: "Classic congenital ptosis is associated with poor levator function; aponeurotic ptosis often has relatively preserved levator excursion despite a drooping lid.",
@@ -2414,7 +2414,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:myasthenic-ptosis-pattern',
-    lessonId: "blepharoptosis", topic: "Blepharoptosis", world: 'Aesthetic Surgery',
+    lessonId: "blepharoptosis", topic: "Periorbital and Eyelid Surgery", world: 'Aesthetic Surgery',
     sectionId: "myasthenic-ptosis-pattern", sectionTitle: "Differential diagnosis",
     question: "What clinical pattern should raise suspicion of myasthenia gravis in a patient with ptosis?",
     answer: "Fluctuating ptosis that becomes more pronounced with fatigue, often later in the day.",
@@ -2425,7 +2425,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:retrobulbar-haematoma-redflags',
-    lessonId: "blepharoplasty", topic: "Blepharoplasty", world: 'Aesthetic Surgery',
+    lessonId: "blepharoplasty", topic: "Periorbital and Eyelid Surgery", world: 'Aesthetic Surgery',
     sectionId: "retrobulbar-haematoma-redflags", sectionTitle: "Sight-threatening complications",
     question: "After blepharoplasty, which symptoms should trigger immediate concern for a retrobulbar haematoma?",
     answer: "Rapidly increasing orbital pain or pressure, reduced vision, visual-field disturbance, proptosis or a tense orbit.",
@@ -2436,7 +2436,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:lower-lid-malposition',
-    lessonId: "blepharoplasty", topic: "Blepharoplasty", world: 'Aesthetic Surgery',
+    lessonId: "blepharoplasty", topic: "Periorbital and Eyelid Surgery", world: 'Aesthetic Surgery',
     sectionId: "lower-lid-malposition", sectionTitle: "Complications",
     question: "What is a major functional complication of lower blepharoplasty, and what can it lead to?",
     answer: "Lower-eyelid malposition, including retraction or ectropion; it can cause scleral show, exposure symptoms and lagophthalmos.",
@@ -2447,7 +2447,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:postbleph-diplopia',
-    lessonId: "blepharoplasty", topic: "Blepharoplasty", world: 'Aesthetic Surgery',
+    lessonId: "blepharoplasty", topic: "Periorbital and Eyelid Surgery", world: 'Aesthetic Surgery',
     sectionId: "postbleph-diplopia", sectionTitle: "Complications",
     question: "What are two mechanisms of diplopia after blepharoplasty?",
     answer: "Usually transient oedema; persistent diplopia may follow electrocautery injury to the inferior or superior oblique.",
@@ -2458,7 +2458,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:chemosis',
-    lessonId: "blepharoplasty", topic: "Blepharoplasty", world: 'Aesthetic Surgery',
+    lessonId: "blepharoplasty", topic: "Periorbital and Eyelid Surgery", world: 'Aesthetic Surgery',
     sectionId: "chemosis", sectionTitle: "Complications",
     question: "What is chemosis after eyelid surgery?",
     answer: "Oedema of the conjunctiva.",

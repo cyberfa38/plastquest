@@ -375,7 +375,7 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - CI run `47654806524`: `npm install`, `npm run build` and `npm run worker:check` all passed; Chapter 55 is closed.
 
 
-## 2026-12-06 — Pearls Chapter 56 integrated; CI pending
+## 2026-12-06 — Pearls Chapter 56 integrated and closed
 - Reviewed Pearls of Wisdom Chapter 56, printed pp. 555–561, and added **35 original cards** across melanocytic, vascular, fibrous/inflammatory, premalignant and subcutaneous lesions.
 - Cross-checked against Janis *Essentials of Plastic Surgery*, 3rd ed., Chapters 22–23; Janis Q&A Companion, 2nd ed., Chapters 22–23; and UEMS ETR PRAS Version 2/2024 skin-related neoplasia and vascular-anomaly competencies.
 - Modernised or qualified outdated source claims: ISSVA terminology, propranolol for problematic infantile hemangiomas, Kasabach–Merritt association, CMN risk counselling, dysplastic-nevus margins and nevus sebaceous excision decisions.

@@ -800,6 +800,32 @@ const rows: Row[] = [
     p: '891',
   },
 
+
+  {
+    id: 'liposuction-selected-therapeutic-indications',
+    lessonId: 'liposuction',
+    topic: 'Suction lipectomy',
+    world: 'Aesthetic Surgery',
+    sectionId: 'lipo-assessment-anatomy',
+    sectionTitle: 'Assessment and anatomical planning',
+    q: 'Which non-cosmetic conditions may be treated with suction lipectomy in selected patients?',
+    a: 'Axillary hyperhidrosis, HIV-associated lipodystrophy, selected lymphoedema cases and Madelung disease.',
+    e: 'These are selected indications, not universal first-line treatments. Confirm the diagnosis, evidence, expected benefit and alternatives before offering surgery.',
+    p: '893',
+  },
+  {
+    id: 'madelung-disease-definition',
+    lessonId: 'liposuction',
+    topic: 'Suction lipectomy',
+    world: 'Aesthetic Surgery',
+    sectionId: 'lipo-assessment-anatomy',
+    sectionTitle: 'Assessment and anatomical planning',
+    q: 'What is Madelung disease?',
+    a: 'Benign symmetric lipomatosis with diffuse, non-encapsulated fat deposits, often around the neck, shoulders and upper trunk.',
+    e: 'It is distinct from ordinary localised lipomas. Assess the distribution, symptoms, comorbidities and recurrence risk before considering debulking.',
+    p: '893',
+  },
+
 ];
 
 export const chapter93Cards: PearlsCard[] = rows.map((r) => ({

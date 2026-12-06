@@ -10787,7 +10787,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
     "question": "Which patient-specific factors should be reviewed when choosing reconstruction in the setting of planned or previous PMRT?",
     "answer": "Oncological stage and treatment sequence, smoking, comorbidities, body habitus, skin quality, donor-site availability, desired breast size, patient preference and tolerance for staged procedures.",
     "explanation": "The same radiation exposure can have different consequences depending on tissue quality and reconstructive method. Shared decision-making should compare realistic risks rather than promise a complication-free option.",
-    "tags": "patient selection; PMRT; shared decision-making",
+    "tags": ["patient selection","PMRT","shared decision-making"],
     "sourceReviewStatus": "source-extracted",
     "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
     "sourceChapter": 26,

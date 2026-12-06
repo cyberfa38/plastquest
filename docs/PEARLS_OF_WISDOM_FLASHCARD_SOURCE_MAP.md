@@ -517,3 +517,14 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_71_REVIEW.md`.
 - Cards remain `source-extracted`; independent specialist sign-off is not claimed.
 - **Next Pearls flashcard chapter: Chapter 72 — Principles of Skin Grafting (printed p. 695 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 72: Principles of Skin Grafting
+- Inspected Chapter 72, printed pp. 694–696, and added **35 original flashcards** in `src/data/pearlsChapter72.ts`.
+- Topics: graft relationship and temporary coverage, composite grafts, STSG/FTSG selection, donor sites and defatting, primary/secondary contraction, meshing and ratio interpretation, bolster fixation, donor-site healing and dressings, graft take, recipient-bed requirements, failure and aftercare.
+- Study Room destination: `skin-soft-tissue-skin-grafting`; section IDs verified in `skinGraftingLessonScaffold`. No Study Room lesson prose, checkpoints, MCQs, routes or XP modified.
+- Contemporary cross-checks: 2024 meshed-vs-sheet STSG review (PMID 39429304); 2024 STSG donor-site review (PMID 39296609); 2025 updated STSG/FTSG clinical reviews; 2024 second-degree burn consensus.
+- Safeguards: composite-graft size and mesh expansion are not absolute; bolster duration is individualised; modern donor-site dressings are not reduced to named products; graft-take phases overlap; historical 10⁵ bacterial-count threshold is not a stand-alone decision rule.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_72_REVIEW.md`.
+- Cards remain `source-extracted`; independent specialist sign-off is not claimed.
+- **Next Pearls chapter:** Chapter 73 — Microsurgery and Flaps (printed p. 697 onward).

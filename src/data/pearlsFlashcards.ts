@@ -7131,7 +7131,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     "id": "pearls:ch23:two-stage-selection",
     "lessonId": "implant-based-breast-reconstruction",
-    "topic": "Implant-Based Breast Reconstruction",
+    "topic": "Implant-based and nipple–areolar reconstruction",
     "world": "Breast",
     "sectionId": "ibr-two-stage",
     "sectionTitle": "Two-stage reconstruction",
@@ -7152,7 +7152,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     "id": "pearls:ch23:expander-selection",
     "lessonId": "implant-based-breast-reconstruction",
-    "topic": "Implant-Based Breast Reconstruction",
+    "topic": "Implant-based and nipple–areolar reconstruction",
     "world": "Breast",
     "sectionId": "ibr-implant-choice",
     "sectionTitle": "Implant and expander selection",
@@ -7173,7 +7173,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     "id": "pearls:ch23:expander-placement-plane",
     "lessonId": "implant-based-breast-reconstruction",
-    "topic": "Implant-Based Breast Reconstruction",
+    "topic": "Implant-based and nipple–areolar reconstruction",
     "world": "Breast",
     "sectionId": "ibr-pocket-planes",
     "sectionTitle": "Pocket planes",
@@ -7194,7 +7194,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     "id": "pearls:ch23:initial-expander-fill",
     "lessonId": "implant-based-breast-reconstruction",
-    "topic": "Implant-Based Breast Reconstruction",
+    "topic": "Implant-based and nipple–areolar reconstruction",
     "world": "Breast",
     "sectionId": "ibr-two-stage",
     "sectionTitle": "Two-stage reconstruction",
@@ -7215,7 +7215,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     "id": "pearls:ch23:expansion-start",
     "lessonId": "implant-based-breast-reconstruction",
-    "topic": "Implant-Based Breast Reconstruction",
+    "topic": "Implant-based and nipple–areolar reconstruction",
     "world": "Breast",
     "sectionId": "ibr-two-stage",
     "sectionTitle": "Two-stage reconstruction",
@@ -7236,7 +7236,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     "id": "pearls:ch23:expansion-endpoints",
     "lessonId": "implant-based-breast-reconstruction",
-    "topic": "Implant-Based Breast Reconstruction",
+    "topic": "Implant-based and nipple–areolar reconstruction",
     "world": "Breast",
     "sectionId": "ibr-two-stage",
     "sectionTitle": "Two-stage reconstruction",
@@ -7257,7 +7257,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     "id": "pearls:ch23:expander-exchange",
     "lessonId": "implant-based-breast-reconstruction",
-    "topic": "Implant-Based Breast Reconstruction",
+    "topic": "Implant-based and nipple–areolar reconstruction",
     "world": "Breast",
     "sectionId": "ibr-two-stage",
     "sectionTitle": "Two-stage reconstruction",
@@ -7278,7 +7278,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     "id": "pearls:ch23:radiation-expander-port",
     "lessonId": "implant-based-breast-reconstruction",
-    "topic": "Implant-Based Breast Reconstruction",
+    "topic": "Implant-based and nipple–areolar reconstruction",
     "world": "Breast",
     "sectionId": "ibr-radiotherapy",
     "sectionTitle": "Radiotherapy",
@@ -7299,7 +7299,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     "id": "pearls:ch23:expander-removal",
     "lessonId": "implant-based-breast-reconstruction",
-    "topic": "Implant-Based Breast Reconstruction",
+    "topic": "Implant-based and nipple–areolar reconstruction",
     "world": "Breast",
     "sectionId": "ibr-infection-seroma",
     "sectionTitle": "Infection and seroma",
@@ -7321,7 +7321,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     "id": "pearls:ch23:nac-timing",
     "lessonId": "nipple-areolar-reconstruction",
-    "topic": "Nipple-Areolar Reconstruction",
+    "topic": "Implant-based and nipple–areolar reconstruction",
     "world": "Breast",
     "sectionId": "nac-timing",
     "sectionTitle": "Timing and prerequisites",
@@ -7342,7 +7342,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     "id": "pearls:ch23:nac-position",
     "lessonId": "nipple-areolar-reconstruction",
-    "topic": "Nipple-Areolar Reconstruction",
+    "topic": "Implant-based and nipple–areolar reconstruction",
     "world": "Breast",
     "sectionId": "nac-position",
     "sectionTitle": "Positioning and patient participation",
@@ -7363,7 +7363,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     "id": "pearls:ch23:nac-methods",
     "lessonId": "nipple-areolar-reconstruction",
-    "topic": "Nipple-Areolar Reconstruction",
+    "topic": "Implant-based and nipple–areolar reconstruction",
     "world": "Breast",
     "sectionId": "nac-other-flaps",
     "sectionTitle": "Nipple reconstruction techniques",
@@ -7385,7 +7385,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     "id": "pearls:ch23:nac-scarred-skin",
     "lessonId": "nipple-areolar-reconstruction",
-    "topic": "Nipple-Areolar Reconstruction",
+    "topic": "Implant-based and nipple–areolar reconstruction",
     "world": "Breast",
     "sectionId": "nac-other-flaps",
     "sectionTitle": "Nipple reconstruction techniques",
@@ -7407,7 +7407,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     "id": "pearls:ch23:nipple-sharing-drawbacks",
     "lessonId": "nipple-areolar-reconstruction",
-    "topic": "Nipple-Areolar Reconstruction",
+    "topic": "Implant-based and nipple–areolar reconstruction",
     "world": "Breast",
     "sectionId": "nac-nipple-sharing",
     "sectionTitle": "Nipple sharing",
@@ -7429,7 +7429,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     "id": "pearls:ch23:nipple-projection-loss",
     "lessonId": "nipple-areolar-reconstruction",
-    "topic": "Nipple-Areolar Reconstruction",
+    "topic": "Implant-based and nipple–areolar reconstruction",
     "world": "Breast",
     "sectionId": "nac-projection-loss",
     "sectionTitle": "Projection loss",
@@ -7450,7 +7450,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     "id": "pearls:ch23:projection-preservation",
     "lessonId": "nipple-areolar-reconstruction",
-    "topic": "Nipple-Areolar Reconstruction",
+    "topic": "Implant-based and nipple–areolar reconstruction",
     "world": "Breast",
     "sectionId": "nac-projection-loss",
     "sectionTitle": "Projection loss",
@@ -7472,7 +7472,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     "id": "pearls:ch23:areola-options",
     "lessonId": "nipple-areolar-reconstruction",
-    "topic": "Nipple-Areolar Reconstruction",
+    "topic": "Implant-based and nipple–areolar reconstruction",
     "world": "Breast",
     "sectionId": "nac-areola",
     "sectionTitle": "Areolar reconstruction",
@@ -7493,7 +7493,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     "id": "pearls:ch23:tattoo-pigment",
     "lessonId": "nipple-areolar-reconstruction",
-    "topic": "Nipple-Areolar Reconstruction",
+    "topic": "Implant-based and nipple–areolar reconstruction",
     "world": "Breast",
     "sectionId": "nac-areola",
     "sectionTitle": "Areolar reconstruction",
@@ -8701,7 +8701,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     "id": "pearls:ch23:expander-infection-decision",
     "lessonId": "implant-based-breast-reconstruction",
-    "topic": "Expander–implant reconstruction",
+    "topic": "Implant-based and nipple–areolar reconstruction",
     "world": "Breast",
     "sectionId": "ibr-infection-seroma",
     "sectionTitle": "Expander complications",
@@ -8722,7 +8722,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     "id": "pearls:ch23:implant-exchange-pocket-adjustment",
     "lessonId": "implant-based-breast-reconstruction",
-    "topic": "Expander–implant reconstruction",
+    "topic": "Implant-based and nipple–areolar reconstruction",
     "world": "Breast",
     "sectionId": "ibr-direct-to-implant",
     "sectionTitle": "Implant exchange",

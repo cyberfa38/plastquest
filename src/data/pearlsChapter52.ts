@@ -205,3 +205,6 @@ export const chapter52Cards: PearlsCard[] = [
     'Kinking, twisting, compression, excessive redundancy and tension, and obstruction of either arterial inflow or venous outflow.',
     'A technically patent anastomosis can still fail from mechanical obstruction. Ensure the pedicle has adequate length and a gentle course, avoid tight insetting, then return the head and neck to a neutral position and inspect again for kinking, twisting or compression before closure.',
     ['pedicle', 'kinking', 'compression', 'venous obstruction'], '516'),
+];
+
+export default chapter52Cards;

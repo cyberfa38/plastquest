@@ -585,3 +585,15 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_77_REVIEW.md`.
 - Cards remain `source-extracted`; independent specialist sign-off is not claimed.
 - **Next Pearls flashcard chapter: Chapter 78 — Aesthetic and Reconstructive Eyelid Surgery (printed p. 751 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 78: Aesthetic and Reconstructive Eyelid Surgery
+- Inspected Pearls of Wisdom Chapter 78, printed pp. 751–760, and added **21 flashcards** in `src/data/pearlsChapter78.ts`.
+- Integrated the deck into `src/data/pearlsFlashcards.ts`; 17 cards map to the existing Blepharoplasty lesson (`blepharoplasty`) and 4 to the existing Eyelid Reconstruction lesson (`head-neck-eyelid-reconstruction`) using verified section IDs. No Study Room lesson content or Knowledge Checks were modified.
+- Coverage includes orbicularis regional function and innervation, lacrimal pump anatomy, Whitnall’s tubercle/Eisler’s fat pad, upper-lid fat compartments, superior oblique injury risk, A-frame deformity, lid crease formation, transconjunctival approach details, upper-medial fat access, lower-lid skin–muscle flap planes, non-surgical rejuvenation, postoperative ectropion and lid-sharing flap details.
+- Duplication control: removed topics already taught by Pearls Chapter 3 and existing Blepharoplasty, Ptosis and Eyelid Reconstruction Knowledge Checks, including generic eyelid layers, ptosis measurements, lower-lid fat compartments, inferior oblique risk, transconjunctival selection, fat redistribution, retrobulbar emergency recognition/action, diplopia and chemosis. New cards focus on non-overlapping details.
+- Contemporary cross-checks: AAO EyeWiki Orbital Compartment Syndrome (updated 2026); AAO *3 Procedures for Eye-mergencies* (2025); Sobti & Joshi, *Facial Plast Surg* 2023, DOI 10.1055/s-0043-1761912; AAO lower eyelid blepharoplasty overview; 2026 *Safety Considerations in Blepharoplasty* review (PMID 42555303).
+- Safeguards: no outdated steroid/acetazolamide treatment is taught as a substitute for orbital decompression; periocular filler risks are stated; lower-lid ectropion treatment is cause-based; lid-sharing timing is approximate, not absolute; individualised eyelid anatomy and patient goals are emphasised.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_78_REVIEW.md`.
+- Cards remain `source-extracted`; independent specialist sign-off is not claimed.
+- **Next Pearls flashcard chapter: Chapter 79 — Nasal Reconstruction (printed p. 761 onward).**

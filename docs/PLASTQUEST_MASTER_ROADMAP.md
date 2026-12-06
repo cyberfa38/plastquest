@@ -5237,5 +5237,5 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Reconciled the 2016 source with the 2023 European BCC guideline and 2026 European cSCC guideline updates. Removed obsolete ingenol mebutate treatment advice, avoided fixed historical metastatic percentages and universal excision-margin rules, and updated advanced systemic treatment principles.
 - Mapped cards to the verified existing `skin-soft-tissue-non-melanoma-skin-cancer` lesson sections as destinations only. Study Room content, routes, checkpoints and Knowledge Checks were not used as source material or modified.
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_57_REVIEW.md`.
-- Technical closure pending all three CI gates: `npm install`, `npm run build` and `npm run worker:check`.
+- Technical closure complete: CI run [`47656150752`](https://github.com/cyberfa38/plastquest/actions/runs/47656150752) passed `npm install`, `npm run build` and `npm run worker:check`. Chapter 57 is closed.
 - **Next Pearls flashcard chapter: Chapter 58 — Malignant Melanoma: Basis and Treatment (printed p. 567 onward).**

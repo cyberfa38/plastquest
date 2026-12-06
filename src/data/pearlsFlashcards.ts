@@ -1158,8 +1158,8 @@ const chapter28Cards: PearlsFlashcard[] = [
     ["combined surgery","complications"], "245", 'clinically-validated'),
 ];
 
-export const pearlsFlashcards: PearlsFlashcard[
-  ...chapter28Cards,] = [
+export const pearlsFlashcards: PearlsFlashcard[] = [
+  ...chapter28Cards,
   ...chapter26Cards,
   ...chapter27Cards,
   {

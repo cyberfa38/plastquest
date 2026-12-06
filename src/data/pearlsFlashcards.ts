@@ -10252,9 +10252,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
     "world": "Breast",
     "sectionId": "abr-monitoring",
     "sectionTitle": "Postoperative flap monitoring",
-    "question": "How do arterial insufficiency and venous congestion typically differ on clinical examination of a free flap?",
-    "answer": "Arterial insufficiency tends to produce a pale, cool flap with delayed refill and poor bleeding; venous congestion tends to produce a blue, swollen flap with brisk refill and dark bleeding.",
-    "explanation": "These are patterns, not substitutes for urgent assessment. Doppler findings and serial clinical change help localise the problem, but suspected compromise requires immediate escalation.",
+    "question": "Which findings should raise concern for arterial inflow compromise in a free flap?",
+    "answer": "A pale, cool flap with delayed capillary refill, poor or absent pinprick bleeding and a weak or absent arterial Doppler signal.",
+    "explanation": "Arterial insufficiency differs from venous congestion, which more often produces a blue, swollen, tense flap with brisk refill and dark bleeding. Any suspected vascular compromise requires immediate microsurgical escalation.",
     "tags": [
       "arterial insufficiency",
       "venous congestion",
@@ -10287,27 +10287,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
     "sourcePages": "211–216",
     "sourceEdition": "3rd edition (2016)"
   },
-  {
-    "id": "pearls:ch25:abdominal-wall-morbidity",
-    "lessonId": "autologous-breast-reconstruction",
-    "topic": "Microsurgical Breast Reconstruction",
-    "world": "Breast",
-    "sectionId": "abr-complications-salvage",
-    "sectionTitle": "Abdominal donor-site morbidity",
-    "question": "Which abdominal-wall problems become more likely when rectus muscle or sheath is sacrificed during TRAM harvest?",
-    "answer": "Abdominal wall weakness, bulge and hernia.",
-    "explanation": "Donor-site morbidity rises with the amount of muscle and fascia harvested. Muscle-sparing techniques reduce this burden but should not compromise flap perfusion.",
-    "tags": [
-      "TRAM",
-      "abdominal wall",
-      "hernia"
-    ],
-    "sourceReviewStatus": "source-extracted",
-    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
-    "sourceChapter": 25,
-    "sourcePages": "211–216",
-    "sourceEdition": "3rd edition (2016)"
-  },
+
   {
     "id": "pearls:ch25:breast-footprint-shaping",
     "lessonId": "autologous-breast-reconstruction",

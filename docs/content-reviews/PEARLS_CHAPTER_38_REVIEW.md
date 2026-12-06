@@ -42,4 +42,4 @@
 - The existing rheumatoid-hand lesson review references Janis Essentials of Plastic Surgery (2022), Janis Q&A Companion (2023) and UEMS ETR PRAS 2024; those resources were not used as substitutes for the Pearls source in card construction.
 
 ## Release gate
-Do not mark Chapter 38 complete or advance the source-map pointer to Chapter 39 until `npm install`, `npm run build` and `npm run worker:check` pass on the integrated commit.
+All three CI checks passed on the integrated content and documentation commits: `npm install`, `npm run build` and `npm run worker:check`. Chapter 38 is complete; the source-map pointer now advances to Chapter 39 — Obstetrical Brachial Plexus Injuries.

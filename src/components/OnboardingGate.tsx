@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { ArrowRight, BookOpen, Check, Languages, Sparkles, Stethoscope, Target } from 'lucide-react';
+import { setAppLanguage, useI18n, type AppLanguage } from '../i18n';
 
 type Language = 'English' | 'Türkçe' | 'Español' | 'Deutsch' | 'Français';
 type Level = 'Medical student' | 'Resident' | 'Specialist';
@@ -8,7 +9,7 @@ type StartAt = 'Case Arena' | 'Flashcards';
 
 const DONE_KEY = 'plastquest-onboarding-v1';
 const START_KEY = 'plastquest-onboarding-next';
-const languageLocale: Record<Language, string> = { English: 'en', 'Türkçe': 'tr', Español: 'es', Deutsch: 'de', Français: 'fr' };
+const languageLocale: Record<Language, AppLanguage> = { English: 'en', 'Türkçe': 'tr', Español: 'es', Deutsch: 'de', Français: 'fr' };
 function getSavedLanguage(): Language {
   try {
     const saved = JSON.parse(localStorage.getItem('plastquest-preferences') || '{}').language;
@@ -32,6 +33,7 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
     try { return localStorage.getItem(DONE_KEY) === 'complete' || hasExistingJourney(); } catch { return true; }
   });
   useEffect(() => { try { const preferences = JSON.parse(localStorage.getItem('plastquest-preferences') || '{}'); if (preferences.language && languageLocale[preferences.language as Language]) document.documentElement.lang = languageLocale[preferences.language as Language]; } catch {} }, [complete]);
+  const { t } = useI18n();
   const [step, setStep] = useState(0);
   const [language, setLanguage] = useState<Language>(getSavedLanguage);
   const [level, setLevel] = useState<Level>('Resident');
@@ -42,6 +44,7 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
     try {
       localStorage.setItem(DONE_KEY, 'complete');
       localStorage.setItem('plastquest-preferences', JSON.stringify({ language, level, goal }));
+      setAppLanguage(languageLocale[language]);
       document.documentElement.lang = languageLocale[language];
       localStorage.setItem(START_KEY, startAt);
     } catch {}
@@ -56,10 +59,10 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
       <div className="onboarding-step-label">STEP {step + 1} / 3</div>
       {step === 0 ? <>
         <div className="onboarding-icon"><Languages size={22}/></div>
-        <h1 id="onboarding-title">{tr ? 'Dilini seç' : 'Choose your language'}</h1>
-        <p>{tr ? 'PLASTQUEST arayüz tercihlerini belirleyelim.' : 'Choose the language for your learning experience.'}</p>
+        <h1 id="onboarding-title">{t('onboarding.chooseLanguage')}</h1>
+        <p>{t('onboarding.languageDescription')}</p>
         <div className="onboarding-options">
-          {(['English','Türkçe','Español','Deutsch','Français'] as Language[]).map(item => <button key={item} className={language === item ? 'selected' : ''} onClick={() => setLanguage(item)}><span>{({English:'🇬🇧', 'Türkçe':'🇹🇷', Español:'🇪🇸', Deutsch:'🇩🇪', Français:'🇫🇷'} as Record<Language,string>)[item]} {item}</span>{language === item && <Check size={18}/>}</button>)}
+          {(['English','Türkçe','Español','Deutsch','Français'] as Language[]).map(item => <button key={item} className={language === item ? 'selected' : ''} onClick={() => { setLanguage(item); setAppLanguage(languageLocale[item]); }}><span>{({English:'🇬🇧', 'Türkçe':'🇹🇷', Español:'🇪🇸', Deutsch:'🇩🇪', Français:'🇫🇷'} as Record<Language,string>)[item]} {item}</span>{language === item && <Check size={18}/>}</button>)}
         </div>
       </> : step === 1 ? <>
         <div className="onboarding-icon"><Target size={22}/></div>

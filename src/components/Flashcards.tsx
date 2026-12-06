@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
+import TranslateButton from './TranslateButton';
+import { useI18n } from '../i18n';
 import { ArrowLeft, BookOpen, CheckCircle2, Layers, MousePointerClick, RotateCcw, Search, Sparkles } from 'lucide-react';
 import {
   flashcards, getFlashcardDecks, getFlashcardStats, selectFlashcardSession,
@@ -20,6 +22,8 @@ const ratingLabels: { value: FlashcardRating; label: string; hint: string }[] = 
 ];
 
 export default function Flashcards({ progress, onReview, initialCardId }: Props) {
+  const { t } = useI18n();
+  const localizedRatings = ratingLabels.map((item, i) => ({ ...item, label: t(['flashcards.again','flashcards.hard','flashcards.good','flashcards.easy'][i]), hint: t(['flashcards.forgot','flashcards.difficult','flashcards.remembered','flashcards.veryEasy'][i]) }));
   const [session, setSession] = useState<Flashcard[]>([]);
   const [index, setIndex] = useState(0);
   const [revealedCards, setRevealedCards] = useState<Record<string, boolean>>({});
@@ -112,9 +116,9 @@ export default function Flashcards({ progress, onReview, initialCardId }: Props)
     const goPrevious = () => setIndex(value => Math.max(0, value - 1));
     const toggleReveal = () => setRevealedCards(previous => ({ ...previous, [card.id]: !previous[card.id] }));
     return <div className="page flashcards-page">
-      <button className="back-link" onClick={leaveSession}><ArrowLeft size={15}/> Exit session</button>
+      <button className="back-link" onClick={leaveSession}><ArrowLeft size={15}/> {t('flashcards.exitSession')}</button>
       <section className="flash-session-head">
-        <div><div className="eyebrow"><Layers size={13}/> {sessionTitle.toUpperCase()}</div><h1>Quick recall</h1><p>{card.topic} · {card.sectionTitle}</p></div>
+        <div><div className="eyebrow"><Layers size={13}/> {sessionTitle.toUpperCase()}</div><h1>{t('flashcards.quickRecall')}</h1><p>{card.topic} · {card.sectionTitle}</p></div>
         <div className="flash-session-count">{index + 1}<small> / {session.length}</small></div>
       </section>
       <div className="flash-progress"><span style={{ width: ((index + 1) / session.length * 100) + '%' }}/></div>
@@ -132,23 +136,24 @@ export default function Flashcards({ progress, onReview, initialCardId }: Props)
         aria-label={revealed ? 'Return to question' : undefined}
         style={revealed ? { cursor: 'pointer' } : undefined}
       >
-        <div className="flashcard-kicker">{revealed ? 'ANSWER' : 'QUESTION'} · CARD {index + 1}</div>
+        <div className="flashcard-kicker">{revealed ? t('flashcards.answer') : t('flashcards.question')} · CARD {index + 1}</div>
         <h2>{revealed ? card.answer : card.question}</h2>
-        {revealed && card.explanation && <div className="flashcard-explanation"><b>Why it matters</b><p>{card.explanation}</p></div>}
+        {revealed && card.explanation && <div className="flashcard-explanation"><b>{t('flashcards.whyItMatters')}</b><p>{card.explanation}</p></div>}
         {!revealed
-          ? <button className="flash-reveal" onClick={() => setRevealedCards(previous => ({ ...previous, [card.id]: true }))}>Reveal answer</button>
-           : <><div className="flash-rating-label">{alreadyRated ? 'Already reviewed in this session' : 'How well did you remember?'}</div><span className="flashcard-flip-icon" aria-hidden="true"><MousePointerClick size={17}/></span></>}
+          ? <button className="flash-reveal" onClick={() => setRevealedCards(previous => ({ ...previous, [card.id]: true }))}>{t('flashcards.revealAnswer')}</button>
+           : <><div className="flash-rating-label">{alreadyRated ? t('flashcards.alreadyReviewed') : t('flashcards.howWell')}</div><span className="flashcard-flip-icon" aria-hidden="true"><MousePointerClick size={17}/></span></>}
       </section>
-      {revealed && !alreadyRated && <div className="flash-ratings">{ratingLabels.map(item =>
+      <TranslateButton contentType="flashcard" contentId={card.id} sourceText={revealed ? [card.answer, card.explanation || ''].filter(Boolean).join('\n\n') : card.question} />
+      {revealed && !alreadyRated && <div className="flash-ratings">{localizedRatings.map(item =>
         <button key={item.value} className={'flash-rating flash-rating-' + item.value} onClick={() => rate(item.value)}>
           <b>{item.label}</b><small>{item.hint}</small>
         </button>
       )}</div>}
       <div className="flash-session-navigation">
-        <button className="secondary-action" onClick={goPrevious} disabled={index === 0}><ArrowLeft size={15}/> Previous Card</button>
-        <button className="complete-topic" onClick={goNext}>{index + 1 === session.length ? 'Finish session' : 'Next Card'} <span aria-hidden="true">→</span></button>
+        <button className="secondary-action" onClick={goPrevious} disabled={index === 0} ><ArrowLeft size={15}/> {t('flashcards.previous')}</button>
+        <button className="complete-topic" onClick={goNext}>{index + 1 === session.length ? t('flashcards.finish') : t('flashcards.next')} <span aria-hidden="true">→</span></button>
       </div>
-      <div className="flash-session-foot"><span>{session.length - index - 1} cards after this</span><span>Reviewed {sessionReviewed} · Not reviewed yet {session.length - ratedCards.size}</span></div>
+      <div className="flash-session-foot"><span>{session.length - index - 1} {t('flashcards.cardsAfter')}</span><span>{t('flashcards.reviewed')} {sessionReviewed} · {t('flashcards.notReviewed')} {session.length - ratedCards.size}</span></div>
     </div>;
   }
 

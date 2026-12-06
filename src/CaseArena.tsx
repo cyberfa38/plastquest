@@ -1,5 +1,6 @@
 import { lazy, Suspense, useState } from 'react';
 import { ChevronRight, Image, Stethoscope, ArrowLeft } from 'lucide-react';
+import { useI18n } from './i18n';
 import {
   caseRegistry,
   getCaseWorlds,
@@ -22,13 +23,13 @@ type Props = {
   onChallengeScore?: (score: number, maxScore: number) => void;
 };
 
-const CaseLoading = () => (
-  <div className="page case-arena" aria-live="polite">
-    <p>Loading case experience…</p>
-  </div>
-);
+const CaseLoading = () => {
+  const { t } = useI18n();
+  return <div className="page case-arena" aria-live="polite"><p>{t('caseArena.loading')}</p></div>;
+};
 
 export default function CaseArena({ onExamComplete, initialCaseId, onChallengeScore }: Props) {
+  const { t } = useI18n();
   const [selected, setSelected] = useState<CaseRegistryEntry | null>(
     () => caseRegistry.find((item) => item.id === initialCaseId) ?? null,
   );
@@ -52,7 +53,7 @@ export default function CaseArena({ onExamComplete, initialCaseId, onChallengeSc
         return (
           <Suspense fallback={<CaseLoading />}>
             <>
-              <button className="back-link" onClick={backToLibrary}><ArrowLeft size={16} /> Case Arena</button>
+              <button className="back-link" onClick={backToLibrary}><ArrowLeft size={16} /> {t('nav.caseArena')}</button>
               <FacialTraumaBossExam onComplete={(result) => onCaseExamComplete('facial-trauma', result)} />
             </>
           </Suspense>
@@ -94,9 +95,9 @@ export default function CaseArena({ onExamComplete, initialCaseId, onChallengeSc
   return (
     <div className="page case-arena">
       <section className="curriculum-intro">
-        <div className="eyebrow"><Stethoscope size={14} /> IMAGE-FIRST CLINICAL REASONING</div>
-        <h1>Case Arena</h1>
-        <p>Train your mind to build a complete clinical answer from the first image.</p>
+        <div className="eyebrow"><Stethoscope size={14} /> {t('caseArena.imageFirst')}</div>
+        <h1>{t('nav.caseArena')}</h1>
+        <p>{t('caseArena.description')}</p>
       </section>
       <div className="case-filter">
         {worlds.map((world) => (
@@ -115,7 +116,7 @@ export default function CaseArena({ onExamComplete, initialCaseId, onChallengeSc
             <h3>{item.title}</h3>
             <p>{item.prompt}</p>
             <div className="case-tags">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-            <div className="case-card-bottom">Start case <ChevronRight size={15} /></div>
+            <div className="case-card-bottom">{t('caseArena.start')} <ChevronRight size={15} /></div>
           </button>
         ))}
       </div>

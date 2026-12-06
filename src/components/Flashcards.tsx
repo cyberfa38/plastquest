@@ -42,7 +42,7 @@ export default function Flashcards({ progress, onReview, initialCardId }: Props)
       );
       const highYieldTopics = matchingTopics
         .filter(topic => topic.cards.some(card => card.isHighYield))
-        .sort((a, b) => a.topic.replace(/\\s+High Yield$/i, '').localeCompare(b.topic.replace(/\\s+High Yield$/i, '')));
+        .sort((a, b) => a.topic.replace(/\s+High Yield$/i, '').localeCompare(b.topic.replace(/\s+High Yield$/i, '')));
       const regularTopics = matchingTopics
         .filter(topic => !topic.cards.some(card => card.isHighYield))
         .sort((a, b) => a.topic.localeCompare(b.topic));
@@ -196,7 +196,7 @@ export default function Flashcards({ progress, onReview, initialCardId }: Props)
         const deckCardCount = [...deck.highYieldTopics, ...deck.topics].reduce((sum, topic) => sum + topic.cards.length, 0);
         const renderTopic = (topic: typeof deck.topics[number]) => {
           const due = topic.cards.filter(card => progress[card.id] && Date.parse(progress[card.id].dueAt) <= Date.now()).length;
-          const childLabel = topic.topic.replace(/\\s+High Yield$/i, '');
+          const childLabel = topic.topic.replace(/\s+High Yield$/i, '');
           return <button key={topic.topic} onClick={() => startTopic(deck.world, topic.topic)}><span><b>{childLabel}</b><small>{topic.cards.length} cards · {due} due</small></span><span className="flash-topic-arrow">Start →</span></button>;
         };
         return <section className="flash-world" key={deck.world}>

@@ -341,7 +341,7 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - **Next source chapter: Chapter 53 — Surgical Management of Migraine Headaches (printed p. 517 onward).**
 
 
-## 2026-12-06 — Pearls Chapter 53 integrated; CI pending
+## 2026-12-06 — Pearls Chapter 53 integrated and closed
 - Reviewed the full Pearls of Wisdom Chapter 53, printed pp. 517–521.
 - Added **25 original cards** covering migraine diagnosis/aura, trigeminovascular pathophysiology, medical treatment, candidate selection, peripheral trigger theory, frontal/temporal/occipital/nasoseptal anatomy, nerve blocks, botulinum toxin, operative approaches, evidence and consent.
 - Cross-checked against Janis *Essentials of Plastic Surgery*, 3rd ed., Chapter 25 (pp. 315–328), Q&A Companion, 2nd ed., Chapter 25 (pp. 233–239), and UEMS ETR PRAS Version 2/2024 p. 92 (advanced nerve-related knowledge: principles of migraine surgery).
@@ -350,4 +350,5 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Historical outcome percentages were not carried forward as guaranteed results. Ongoing headache-specialist care and evidence limitations are explicit.
 - Cards map to existing `surgical-treatment-migraine-headaches` lesson sections only. Existing Study Room content was not used as source or template and no lesson, route, section, checkpoint or Knowledge Check was changed.
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_53_REVIEW.md`.
+- CI run `47653095713`: `npm install`, `npm run build` and `npm run worker:check` all passed. Chapter 53 is closed.
 - **Next source chapter: Chapter 54 — Dental Anatomy and Occlusion (p. 523 onward).**

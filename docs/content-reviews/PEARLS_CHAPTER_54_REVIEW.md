@@ -46,4 +46,6 @@
 
 ## Decision
 
-**Clinical/editorial review complete; technical closure pending CI.**
+**Closed — clinical/editorial review complete and CI passed.**
+
+- GitHub Actions run `47653597558`: `npm install`, `npm run build` and `npm run worker:check` all passed.

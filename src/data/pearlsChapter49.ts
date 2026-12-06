@@ -23,16 +23,7 @@ const card = (
 });
 
 export const chapter49Cards: PearlsCard[] = [
-  card('neural-crest-craniofacial', 'germ-layers', 'Germ layers and neural crest',
-    'Why are neural crest cells particularly important in craniofacial embryology?',
-    'They migrate into the facial prominences and pharyngeal arches and contribute extensively to craniofacial cartilage, bone, connective tissue and peripheral neural structures.',
-    'Craniofacial development depends on interactions between neural crest-derived mesenchyme and surrounding ectoderm, endoderm and mesoderm. Disturbed migration or signalling can produce complex craniofacial anomalies.',
-    ['neural crest', 'craniofacial development'], '475'),
-  card('pharyngeal-arch-components', 'pharyngeal-arches', 'Pharyngeal arch framework',
-    'Which four components should be identified when describing a pharyngeal arch?',
-    'A skeletal or cartilaginous element, a muscular component, an associated cranial nerve and an arterial component.',
-    'The original nerve supply remains associated with the arch musculature even when the muscles migrate. This framework helps organise the derivatives and predict clinical deficits.',
-    ['pharyngeal arches', 'nerve', 'artery', 'muscle'], '475–477'),
+
   card('six-arches-not-five', 'pharyngeal-arches', 'Pharyngeal arch framework',
     'How many pharyngeal arches are conventionally described in human development, and what happens to the fifth?',
     'Six arches are conventionally numbered; the fifth is rudimentary or absent and usually regresses without meaningful adult derivatives.',
@@ -168,11 +159,7 @@ export const chapter49Cards: PearlsCard[] = [
     'They arise at the first and second arch junction; the first three form anterior auricular structures and the last three form posterior auricular structures.',
     'The first arch contributes the tragus and anterior helix region. The second contributes the antihelix, antitragus and lobule. The external auditory canal develops separately from the first groove.',
     ['hillocks of His', 'auricle', 'first and second arches'], '480'),
-  card('auricular-hillock-derivatives', 'thyroid-ear', 'External ear development',
-    'Which auricular structures are classically associated with the first three and last three hillocks of His?',
-    'The first three form the tragus and much of the helix; the last three form the descending helix, antihelix and antitragus, with the lobule associated with the second-arch contribution.',
-    'Hillock contributions can be difficult to separate precisely in the mature ear because the hillocks merge and remodel. Use the first-arch anterior versus second-arch posterior pattern as the core recall point.',
-    ['tragus', 'helix', 'antihelix', 'antitragus'], '480'),
+
   card('thyroid-descent-thyroglossal-duct', 'thyroid-ear', 'Thyroid descent',
     'Where does the thyroid primordium begin, and along which route does it descend?',
     'It begins at the foramen caecum at the tongue base and descends in the midline through the thyroglossal duct to its final pretracheal position.',
@@ -213,11 +200,7 @@ export const chapter49Cards: PearlsCard[] = [
     'The maxillary, ethmoid and frontal sinuses develop from evaginations of the lateral nasal wall; the sphenoid sinus develops from a posterior evagination of the nasal capsule.',
     'The sinuses develop by progressive pneumatization and their size changes substantially during childhood. Do not use old textbook age milestones as rigid clinical cut-offs.',
     ['paranasal sinuses', 'lateral nasal wall', 'nasal capsule'], '480–481'),
-  card('sinuses-at-birth', 'clinical-integration', 'Paranasal sinus development',
-    'Which paranasal sinuses are present at birth in a clinically recognisable form?',
-    'The maxillary and ethmoid sinuses are present at birth; the frontal and sphenoid sinuses are not yet well pneumatized.',
-    'The maxillary and ethmoid sinuses are small at birth and continue to develop. Frontal and sphenoid pneumatization occurs later, with wide individual variation.',
-    ['maxillary sinus', 'ethmoid sinus', 'sinus development'], '481'),
+
 ];
 
 export default chapter49Cards;

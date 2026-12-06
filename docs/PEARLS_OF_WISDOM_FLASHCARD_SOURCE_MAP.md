@@ -680,3 +680,15 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_85_REVIEW.md`.
 - Cards remain `source-extracted`; independent specialist sign-off is not claimed.
 - **Next Pearls flashcard chapter: Chapter 86 — Lower Extremity Reconstruction—Soft-Tissue Concepts (printed p. 817 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 86: Lower Extremity Reconstruction—Soft-Tissue Concepts
+- Inspected Pearls of Wisdom Chapter 86, printed pp. 817–821, and added **26 original flashcards** in `src/data/pearlsChapter86.ts`.
+- Integrated the deck into `src/data/pearlsFlashcards.ts`; all cards map to verified sections of the existing Lower Extremity Reconstruction Study Room lesson (`lower-extremity-reconstruction`). No Study Room lesson content or Knowledge Checks were modified.
+- Coverage includes femoral triangle and leg compartment anatomy, foot sensory territories, plantaris tendon harvest risk, plantar reconstruction, gastrocnemius/soleus and tibialis anterior options, ALT anatomy, reverse sural flap technical planning, limb-salvage decision principles and congenital constriction bands.
+- Duplication control: avoided existing Study Room Knowledge Check stems on graft suitability, saphenous nerve preservation, Gustilo IIIC, NPWT timing, coverage timing, tibial blood supply, compartment delta pressure, degloving, medial gastrocnemius pedicle, gastrocnemius rotation, soleus reach, distal-third flap choice, monofilament, chronic wound goals, compression assessment, irradiated wounds, osteomyelitis, spare-parts planning and flap monitoring.
+- Contemporary cross-checks: 2023 AAOS Limb Salvage or Early Amputation guideline; LEAP insensate-foot study (PMID 16322607); 2019 plantar reconstruction systematic review (PMID 30921149); 2020 medial plantar flap comparison (PMID 32294068); NICE NG37; UEMS ETR PRAS Version 2/2024; Janis *Essentials of Plastic Surgery*, 3rd ed., Chapter 67.
+- Safeguards: ALT perforator coordinates and reverse sural pivot point are landmarks, not guarantees; plantar reconstruction is defect- and patient-specific; initial plantar insensation and MESS are not stand-alone amputation criteria; constriction-band release is urgent when progressive distal compromise is present.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_86_REVIEW.md`.
+- Cards remain `source-extracted`; independent specialist sign-off is not claimed.
+- **Next Pearls flashcard chapter: Chapter 87 — Lower Extremity Reconstruction—Orthopedic Concepts (printed p. 823 onward).**

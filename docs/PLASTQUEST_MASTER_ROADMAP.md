@@ -5250,3 +5250,14 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_58_REVIEW.md`.
 - Technical closure complete: CI run [`47656643667`](https://github.com/cyberfa38/plastquest/actions/runs/47656643667) passed `npm install`, `npm run build` and `npm run worker:check`. Chapter 58 is closed.
 - **Next Pearls flashcard chapter: Chapter 59 — Craniofacial Syndromes (printed p. 577 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 59: Craniofacial Syndromes
+- Audited Pearls Chapter 59, printed pp. 577–582, and added **34 original flashcards** in `src/data/pearlsChapter59.ts`.
+- Integrated the chapter deck into the main Pearls flashcard index. All 34 card IDs are unique.
+- Validated all 34 lesson/section destinations: 10 cards to existing Craniosynostosis / syndromes; 20 to existing Craniofacial clefts sections; 4 to existing Pierre Robin sequence sections.
+- Clinical content updated for contemporary genetic nomenclature, 22q11.2 testing and perioperative calcium monitoring, Stickler surveillance, syndromic airway assessment, and individualised craniofacial planning.
+- No Study Room lesson, lesson content, route, checkpoint or Knowledge Check was created or modified.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_59_REVIEW.md`. Source map updated.
+- Technical closure is pending CI; do not mark Chapter 59 closed until `npm install`, `npm run build` and `npm run worker:check` all pass.
+- **Next Pearls flashcard chapter: Chapter 60 — Craniosynostosis (printed p. 583 onward).**

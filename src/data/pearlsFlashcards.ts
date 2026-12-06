@@ -59,6 +59,7 @@ import { chapter85Cards } from './pearlsChapter85';
 import { chapter86Cards } from './pearlsChapter86';
 import { chapter87Cards } from './pearlsChapter87';
 import { chapter88Cards } from './pearlsChapter88';
+import { chapter89Cards } from './pearlsChapter89';
 
 export type PearlsFlashcard = Flashcard & {
   sourceTitle: string;
@@ -1284,6 +1285,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   ...chapter86Cards,
   ...chapter87Cards,
   ...chapter88Cards,
+  ...chapter89Cards,
   ...chapter28Cards,
   ...chapter26Cards,
   ...chapter27Cards,

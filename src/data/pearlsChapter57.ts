@@ -127,7 +127,7 @@ export const chapter57Cards: PearlsCard[] = [
   card('actinic-keratosis-treatment', 'scc-biology', 'Cutaneous SCC: biology and risk factors',
     'How are actinic keratoses treated?',
     'Isolated lesions may be treated with cryotherapy or curettage; field disease may be treated with topical 5-fluorouracil, imiquimod or photodynamic therapy, according to the site and patient.',
-    'Ingenol mebutate has been withdrawn in many jurisdictions because of safety concerns and should not be repeated as a current routine option from the older Pearls text. Biopsy lesions suspicious for invasive SCC.',
+    'Ingenol mebutate is no longer an appropriate routine option in the EU following withdrawal for safety concerns; do not repeat it as a current option from the older Pearls text. Biopsy lesions suspicious for invasive SCC.',
     ['actinic keratosis', 'field therapy', '5-FU'], '565–566'),
   card('bowen-disease', 'scc-biology', 'Cutaneous SCC: biology and risk factors',
     'What is Bowen disease?',

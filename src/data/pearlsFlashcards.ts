@@ -5832,7 +5832,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch15:lower-body-lift',
     lessonId: 'massive-weight-loss-body-contouring', topic: 'Body contouring', world: 'Aesthetic Surgery',
-    sectionId: 'circumferential-contouring', sectionTitle: 'Lower body lift',
+    sectionId: "belt-lift",
     question: "Which deformities are addressed by a lower body lift after massive weight loss?",
     answer: "Circumferential lower-trunk laxity, including abdominal excess, buttock ptosis and lateral thigh descent.",
     explanation: "The operation treats the lower trunk as a connected circumferential unit. Planning must balance anterior and posterior resection vectors, scar position, tissue perfusion and the patient's priorities. It is a contouring procedure, not a weight-loss operation.",
@@ -5843,7 +5843,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch15:lower-body-lift-vs-belt-lipectomy',
     lessonId: 'massive-weight-loss-body-contouring', topic: 'Body contouring', world: 'Aesthetic Surgery',
-    sectionId: 'circumferential-contouring', sectionTitle: 'Lower body lift versus belt lipectomy',
+    sectionId: "belt-lift",
     question: "What is the key planning difference between a lower body lift and a belt lipectomy?",
     answer: "A lower body lift prioritises lower scar placement and more effective buttock and lateral-thigh elevation; a belt lipectomy uses a higher circumferential excision to address more upper lumbar back excess.",
     explanation: "Terminology and exact designs vary between surgeons. The important distinction is the distribution of tissue excess and the direction of lift, not the label alone. Define the desired buttock, thigh, waist and back changes during standing examination and preoperative marking.",
@@ -5854,7 +5854,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch15:body-lift-staging',
     lessonId: 'massive-weight-loss-body-contouring', topic: 'Body contouring', world: 'Aesthetic Surgery',
-    sectionId: 'circumferential-contouring', sectionTitle: 'Staging and perioperative safety',
+    sectionId: "belt-technique",
     question: "Why are extensive post-bariatric body-contouring procedures often staged?",
     answer: "Staging limits operative duration and physiological burden while allowing recovery and reassessment between procedures.",
     explanation: "Plan according to comorbidity, nutritional status, thromboembolic risk, tissue distribution and patient priorities. Use appropriate VTE prophylaxis, warming, pressure-point protection and careful fluid management. A fixed number of stages or universal timing is not appropriate for every patient.",
@@ -5865,7 +5865,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch15:postbariatric-thiamine',
     lessonId: 'massive-weight-loss-body-contouring', topic: 'Body contouring', world: 'Aesthetic Surgery',
-    sectionId: 'postbariatric-nutrition', sectionTitle: 'Post-bariatric neurological deterioration',
+    sectionId: "nutrition",
     question: "A post-bariatric patient develops confusion and ataxia after body-contouring surgery. Which nutritional deficiency must be treated urgently?",
     answer: "Thiamine (vitamin B1) deficiency, with concern for Wernicke encephalopathy.",
     explanation: "Patients after bariatric surgery may have reduced intake, malabsorption or vomiting and can develop thiamine deficiency. In a compatible acute neurological presentation, give prompt parenteral thiamine according to emergency protocols; do not delay treatment while awaiting laboratory confirmation.",
@@ -5876,7 +5876,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch15:postbariatric-micronutrients',
     lessonId: 'massive-weight-loss-body-contouring', topic: 'Body contouring', world: 'Aesthetic Surgery',
-    sectionId: 'postbariatric-nutrition', sectionTitle: 'Nutritional assessment',
+    sectionId: "nutrition",
     question: "Which common micronutrient deficiencies should be considered before elective contouring after Roux-en-Y gastric bypass?",
     answer: "Iron, vitamin B12, folate, calcium and vitamin D deficiencies.",
     explanation: "The exact pattern depends on the bariatric procedure, diet and supplementation. Assess nutritional status and relevant laboratory markers, correct deficiencies and confirm adequate protein intake before extensive elective surgery. Do not rely on a single laboratory value as a complete measure of nutrition.",
@@ -5887,7 +5887,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch15:postbariatric-wound-risk',
     lessonId: 'massive-weight-loss-body-contouring', topic: 'Body contouring', world: 'Aesthetic Surgery',
-    sectionId: 'postbariatric-complications', sectionTitle: 'Wound complications',
+    sectionId: "complications-review",
     question: "What is a major driver of wound breakdown after extensive post-bariatric body contouring?",
     answer: "High closure tension combined with impaired tissue quality, nutritional deficits and large areas of dissection.",
     explanation: "Wound dehiscence may occur early from mechanical stress or later in association with seroma or infection. Optimise nutrition, plan tension vectors, manage dead space and counsel patients about staged recovery and wound-care demands.",
@@ -5898,7 +5898,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch15:post-weight-loss-breast',
     lessonId: 'massive-weight-loss-body-contouring', topic: 'Body contouring', world: 'Aesthetic Surgery',
-    sectionId: 'postbariatric-breast', sectionTitle: 'Breast deformity after weight loss',
+    sectionId: "breast",
     question: "What breast changes are commonly seen after massive weight loss?",
     answer: "Upper-pole deflation, ptosis, a low or mobile inframammary fold and lateral or axillary tissue excess.",
     explanation: "The deformity reflects loss of volume and skin-envelope laxity. Treatment planning often relies on parenchymal reshaping and soft-tissue suspension; implant choice must account for the quality and stability of the lower-pole support.",

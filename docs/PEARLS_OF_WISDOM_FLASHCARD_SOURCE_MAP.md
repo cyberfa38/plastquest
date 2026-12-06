@@ -43,7 +43,7 @@
 | 21 | Skin-Sparing Mastectomy (p.175) | Breast Cancer; Implant-Based Breast Reconstruction; Autologous Breast Reconstruction | Partial/split. Audited 2026-12-06; 12 original cards added to existing lesson. |
 | 22 | Nipple-Sparing Mastectomy (p.179) | Breast Cancer; Breast Assessment; Nipple-Areolar Reconstruction; Implant-Based Breast Reconstruction | Partial/split. |
 | 23 | Expander–Implant and Nipple–Areolar Reconstruction (p.181) | Implant-Based Breast Reconstruction; Nipple-Areolar Reconstruction; Secondary Breast Reconstruction | Direct/split. Audited 2026-12-06; added 18 original cards mapped to existing lessons. |
-| 24 | Breast Reconstruction: Alternative Flaps (p.195) | Autologous Breast Reconstruction; Basics of Flaps | Direct/partial. Audited 2026-12-06; added 18 original cards to existing Autologous Breast Reconstruction sections. |
+| 24 | Breast Reconstruction: Alternative Flaps (p.195) | Autologous Breast Reconstruction; Basics of Flaps | Direct/partial. Audited 2026-12-06; added 20 original cards to existing Autologous Breast Reconstruction sections. |
 | 25 | Breast Reconstruction: Microsurgery and Autologous Reconstruction (p.211) | Autologous Breast Reconstruction; Microsurgery; Perforator Flaps | Direct. |
 | 26 | Radiation Therapy and Reconstruction (p.217) | Breast Cancer; Autologous Breast Reconstruction; Implant-Based Breast Reconstruction; Secondary Breast Reconstruction | Partial/split. |
 | 27 | Gynecomastia (p.231) | Gynecomastia; Male Aesthetic Plastic Surgery | Direct. |

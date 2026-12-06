@@ -59,4 +59,6 @@
 
 ## Decision
 
-**Clinical/editorial review complete; technical closure pending CI.**
+**Closed — clinical/editorial review and technical verification complete.**
+
+CI run [`47656643667`](https://github.com/cyberfa38/plastquest/actions/runs/47656643667): `npm install`, `npm run build` and `npm run worker:check` all passed.

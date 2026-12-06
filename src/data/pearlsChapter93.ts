@@ -570,31 +570,6 @@ const rows: Row[] = [
   },
 
   {
-    id: "brca-risk-source",
-    lessonId: "breast-oncology",
-    topic: "Breast High Yield",
-    world: "Breast Surgery",
-    sectionId: "breast-pathology-and-oncology",
-    sectionTitle: "Breast pathology and oncologic considerations",
-    q: "What lifetime breast cancer risks does the source report for BRCA1 and BRCA2?",
-    a: "7% for men with BRCA2, 85% for women with BRCA1 and 60% for women with BRCA2.",
-    e: "These risk figures are reproduced from the source.",
-    p: "872, 877"
-  },
-  {
-    id: "phyllodes-tumour-source",
-    lessonId: "breast-oncology",
-    topic: "Breast High Yield",
-    world: "Breast Surgery",
-    sectionId: "breast-pathology-and-oncology",
-    sectionTitle: "Breast pathology and oncologic considerations",
-    q: "What is a phyllodes tumour, and how does the source describe its management?",
-    a: "It arises from periductal stromal cells; the source states that 90% are benign and describes local excision with close annual surveillance.",
-    e: "This reproduces the source's description and management.",
-    p: "877"
-  },
-
-  {
     id: "free-nipple-graft-criteria",
     lessonId: "breast-reduction",
     topic: "Breast High Yield",
@@ -699,6 +674,19 @@ const rows: Row[] = [
   },
 
   {
+    id: "phyllodes-tumour-source",
+    lessonId: "breast-oncology",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "breast-pathology-and-oncology",
+    sectionTitle: "Breast pathology and oncologic considerations",
+    q: "What is a phyllodes tumour, and how does the source describe its management?",
+    a: "It arises from periductal stromal cells; the source states that 90% are benign and describes local excision with close annual surveillance.",
+    e: "This reproduces the source's description and management.",
+    p: "877"
+  },
+
+  {
     id: "post-reduction-fat-necrosis",
     lessonId: "breast-pathology",
     topic: "Breast High Yield",
@@ -774,6 +762,19 @@ const rows: Row[] = [
     a: "The inframammary fold is the marking for the new nipple position; the anterior axillary fold is the lateral border of the breast footprint.",
     e: "These are the two landmarks stated in the source.",
     p: "873"
+  },
+
+  {
+    id: "brca-risk-source",
+    lessonId: "breast-oncology",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "breast-pathology-and-oncology",
+    sectionTitle: "Breast pathology and oncologic considerations",
+    q: "What lifetime breast cancer risks does the source report for BRCA1 and BRCA2?",
+    a: "7% for men with BRCA2, 85% for women with BRCA1 and 60% for women with BRCA2.",
+    e: "These risk figures are reproduced from the source.",
+    p: "872, 877"
   },
 
   {

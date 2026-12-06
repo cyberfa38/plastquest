@@ -5084,3 +5084,13 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Covered the staged reconstruction pathway, expander choice and fill safety, exchange planning, nipple flap principles, nipple sharing, projection loss and areolar tattoo/graft options. Avoided fixed historical complication rates and dated device rules.
 - Internal audit: `docs/content-reviews/PEARLS_CHAPTER_23_REVIEW.md`. Existing lesson interactions and MCQs were preserved.
 - **Next source chapter: Chapter 24 — Breast Reconstruction: Alternative Flaps (printed p. 195 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 24: Breast Reconstruction — Alternative Flaps
+- Completed the sequential audit of Pearls of Wisdom Chapter 24 (printed pp. 195–210), using the existing Autologous Breast Reconstruction and Basics of Flaps lessons as mapping destinations; no duplicate Study Room lesson, route, section, or Knowledge Check was created.
+- Added 18 original `pearls:ch24:` flashcards to existing Autologous Breast Reconstruction sections. Coverage focuses on the pedicled latissimus dorsi, pedicled TRAM, recipient-vessel options, TUG/PAP and SGAP/IGAP donor sites, donor-site selection and flap monitoring. Detailed perforator dissection and advanced microsurgical technique remain assigned to Chapter 25 to avoid duplication.
+- Cross-checked the chapter against Janis Essentials Chapter 57 (pp. 777–793), Q&A Companion Chapter 57 (pp. 517–526), the existing Basics of Flaps lesson and UEMS ETR PRAS 2024 autologous breast reconstruction competencies (pp. 39–40). Current clinical framing retained individualised flap selection, assessment of prior abdominal surgery, donor-site function, tissue quality, recipient vessel availability and urgency of free-flap compromise.
+- Avoided fixed universal volume, outcome and complication rates from the 2016 source. No learner-facing source citations or editorial validation states were added.
+- Existing Study Room content, Knowledge Checks, Reveal Answer interactions, routes and progress logic were preserved.
+- Internal audit: `docs/content-reviews/PEARLS_CHAPTER_24_REVIEW.md`.
+- **Next source chapter: Chapter 25 — Breast Reconstruction: Microsurgery and Autologous Reconstruction (printed p. 211 onward).**

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import TranslateButton from './TranslateButton';
 import { useI18n } from '../i18n';
+import { lightImpactHaptic } from '../utils/haptics';
 import { ArrowLeft, BookOpen, CheckCircle2, Layers, MousePointerClick, RotateCcw, Search, Sparkles } from 'lucide-react';
 import {
   flashcards, getFlashcardDecks, getFlashcardStats, selectFlashcardSession,
@@ -114,7 +115,7 @@ export default function Flashcards({ progress, onReview, initialCardId }: Props)
       else setIndex(value => value + 1);
     };
     const goPrevious = () => setIndex(value => Math.max(0, value - 1));
-    const toggleReveal = () => setRevealedCards(previous => ({ ...previous, [card.id]: !previous[card.id] }));
+    const toggleReveal = () => { void lightImpactHaptic(); setRevealedCards(previous => ({ ...previous, [card.id]: !previous[card.id] })); };
     return <div className="page flashcards-page">
       <button className="back-link" onClick={leaveSession}><ArrowLeft size={15}/> {t('flashcards.exitSession')}</button>
       <section className="flash-session-head">
@@ -140,7 +141,7 @@ export default function Flashcards({ progress, onReview, initialCardId }: Props)
         <h2>{revealed ? card.answer : card.question}</h2>
         {revealed && card.explanation && <div className="flashcard-explanation"><b>{t('flashcards.whyItMatters')}</b><p>{card.explanation}</p></div>}
         {!revealed
-          ? <button className="flash-reveal" onClick={() => setRevealedCards(previous => ({ ...previous, [card.id]: true }))}>{t('flashcards.revealAnswer')}</button>
+          ? <button className="flash-reveal" onClick={toggleReveal}>{t('flashcards.revealAnswer')}</button>
            : <><div className="flash-rating-label">{alreadyRated ? t('flashcards.alreadyReviewed') : t('flashcards.howWell')}</div><span className="flashcard-flip-icon" aria-hidden="true"><MousePointerClick size={17}/></span></>}
       </section>
       <TranslateButton contentType="flashcard" contentId={card.id} sourceText={revealed ? [card.answer, card.explanation || ''].filter(Boolean).join('\n\n') : card.question} />

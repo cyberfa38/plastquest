@@ -35,3 +35,9 @@
 ## Next step
 
 Continue sequentially with **Chapter 14 — Hair Removal/Hair Transplantation** (printed p. 107 onward).
+## Current-guidance and learner-facing language recheck — 2026-12-06
+- Removed the learner-facing question's attribution to a named textbook and removed the fixed 450–600-unit hourly hyaluronidase regimen from the HA vascular-occlusion card.
+- The card now tests the durable principle: prompt hyaluronidase treatment, reassessment of perfusion and repeat treatment under a current local protocol; no single dose is taught as universal.
+- Cross-checked against the 2025 rapid-access review (PMID 41026735; DOI 10.1097/PSN.0000000000000634) and the 2026 expert-informed algorithm (DOI 10.1093/asjof/ojag188). These sources support early high-dose/pulsed treatment but describe protocol variation and do not justify carrying a single historical dose into a universal flashcard answer.
+- Visual symptoms remain an immediate ophthalmic emergency; cutaneous protocols are not presented as a substitute for urgent ophthalmology/emergency transfer.
+- Scrubbed remaining learner-facing source names and source-attribution phrases in the previously authored supplementary cards. Provenance remains internal metadata and review documentation only.

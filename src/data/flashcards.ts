@@ -221,13 +221,19 @@ export function getFlashcardStats(
 
 export function getFlashcardDecks(cards: Flashcard[]) {
   const worlds = new Map<string, Map<string, Flashcard[]>>();
-  for (const card of cards) {
-    if (!worlds.has(card.world)) worlds.set(card.world, new Map());
+  const firstAppearance = new Map<string, number>();
+  cards.forEach((card, index) => {
+    if (!worlds.has(card.world)) {
+      worlds.set(card.world, new Map());
+      firstAppearance.set(card.world, index);
+    }
     const topics = worlds.get(card.world)!;
     if (!topics.has(card.topic)) topics.set(card.topic, []);
     topics.get(card.topic)!.push(card);
-  }
-  // Main headings follow the first Pearls chapter represented in each section.
+  });
+  // Main headings follow Pearls chapter order. If two worlds first appear
+  // in the same chapter, preserve their first appearance in the curated
+  // Pearls-ordered card list rather than applying an alphabetical tie-break.
   const worldOrder = [...worlds.entries()]
     .map(([world, topics]) => ({
       world,
@@ -235,8 +241,9 @@ export function getFlashcardDecks(cards: Flashcard[]) {
       firstChapter: Math.min(...[...topics.values()].flat().map(card =>
         card.sourceChapter ?? Number.MAX_SAFE_INTEGER
       )),
+      firstAppearance: firstAppearance.get(world) ?? Number.MAX_SAFE_INTEGER,
     }))
-    .sort((a, b) => a.firstChapter - b.firstChapter || a.world.localeCompare(b.world));
+    .sort((a, b) => a.firstChapter - b.firstChapter || a.firstAppearance - b.firstAppearance);
 
   return worldOrder.map(({ world, topics }) => ({
     world,

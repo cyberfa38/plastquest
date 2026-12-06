@@ -76,7 +76,7 @@
 | 54 | Dental Anatomy and Occlusion (pp.523–531) | Standalone Pearls chapter deck (`pearls-chapter-54`) | Direct; 27 cards. No dedicated Study Room lesson exists, so no unrelated lesson mapping was used. |
 | 55 | Local and Regional Flaps for Head and Neck Reconstruction (pp.533–551) | Standalone Pearls chapter deck (`pearls-chapter-55`) | Direct; 35 cards. No dedicated Study Room lesson exists for the complete topic; no unrelated lesson mapping used. |
 | 56 | Benign Skin Lesions (pp.555–561) | Standalone Pearls chapter deck (`pearls-chapter-56`) | Direct; 35 cards. No dedicated Study Room destination identified; no unrelated lesson mapping used. |
-| 57 | BCC and SCC (p.563) | Non-Melanoma Skin Cancer; Skin Cancer and Melanoma | Direct. |
+| 57 | Malignant Skin Lesions (Basal Cell and Squamous Cell Carcinoma) (pp.563–566) | Non-melanoma Skin Cancer (`skin-soft-tissue-non-melanoma-skin-cancer`) | Direct. 33 original cards; mapped to the verified existing lesson sections as destinations only. Study Room content was not used as a source or template. |
 | 58 | Malignant Melanoma (p.567) | Melanoma; Skin Cancer and Melanoma | Direct. |
 | 59 | Craniofacial Syndromes (p.577) | Craniofacial Syndromes; Pierre Robin Sequence; Craniofacial Clefts | Direct/partial. |
 | 60 | Craniosynostosis (p.583) | Craniosynostosis | Direct. |
@@ -382,3 +382,13 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Cards use standalone key `pearls-chapter-56`; no dedicated Study Room destination was found and no Study Room content was modified.
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_56_REVIEW.md`.
 - **Next source chapter: Chapter 57 — Malignant Skin Lesions (Basal Cell and Squamous Cell Carcinoma), p. 563 onward.**
+
+
+## 2026-12-06 — Pearls Chapter 57: Malignant Skin Lesions (Basal Cell and Squamous Cell Carcinoma)
+- Reviewed Pearls of Wisdom Chapter 57, printed pp. 563–566, and added **33 original cards** covering keratinocyte carcinoma foundations, BCC and cSCC risk, histology, biopsy, excision, Mohs, nodal assessment, reconstruction and advanced treatment.
+- Cross-checked against Janis *Essentials of Plastic Surgery*, 3rd ed., Chapter 20 (pp. 255–275); Janis Q&A Companion, 2nd ed., Chapter 20 (pp. 181–197); and UEMS ETR PRAS Version 2/2024 (pp. 127–132).
+- Updated the source-era teaching using the 2023 European BCC guideline and 2026 European cSCC guideline updates. Removed obsolete ingenol mebutate as a current EU actinic keratosis treatment; avoided fixed historical metastatic percentages and universal margin thresholds.
+- Confirmed the existing Non-melanoma Skin Cancer lesson as an exact destination only. Cards use its existing section IDs; no Study Room content, route, checkpoint or Knowledge Check was used as a source or modified.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_57_REVIEW.md`.
+- Technical closure pending successful `npm install`, `npm run build` and `npm run worker:check`.
+- **Next source chapter: Chapter 58 — Malignant Melanoma: Basis and Treatment (printed p. 567 onward).**

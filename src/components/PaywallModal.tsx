@@ -20,7 +20,7 @@ export default function PaywallModal({open,onClose}:Props){
    <div className="paywall-disclaimer"><b>Medical disclaimer</b><p>PLASTQUEST is an educational and exam-preparation tool. Its content is not medical advice and must not replace clinical judgement, local protocols, specialist supervision, or decisions made for individual patients.</p></div>
    <button className="paywall-restore" disabled title="Restore Purchases will be enabled with App Store receipt verification in Phase 5"><RotateCcw size={15}/> Restore Purchases <Lock size={13}/></button>
    <p className="paywall-billing-note">Subscriptions and Restore Purchases are not active yet. App Store purchase verification and subscription management are planned for Phase 5.</p>
-   <button className="ai-oral-start paywall-dismiss" onClick={onClose}>Continue with Free</button>
+   <button className="ai-oral-start lesson-primary-action paywall-dismiss" onClick={onClose}>Continue with Free</button>
   </section>
  </div>;
 }

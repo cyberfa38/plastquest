@@ -874,3 +874,49 @@ button.complete-topic:disabled,
 button.primary-action:disabled,
 button.ai-oral-start:disabled,
 button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
+
+
+/* Lesson Renderer contrast hotfix: checkpoint feedback */
+.lesson-checkpoint .lesson-checkpoint-answer{
+  margin-top:10px;
+  padding:12px;
+  border:0;
+  border-left:4px solid #0D9488;
+  border-radius:0 8px 8px 0;
+  background:rgba(13,148,136,.08);
+  color:#0F172A;
+  font-size:11px;
+  line-height:1.6;
+}
+.lesson-checkpoint .lesson-checkpoint-answer small{
+  display:block;
+  margin-top:7px;
+  color:#334155;
+  font-size:inherit;
+  line-height:1.6;
+}
+:root:not([data-theme="light"]) .lesson-checkpoint .lesson-checkpoint-answer{
+  border-left-color:#14B8A6;
+  background:rgba(20,184,166,.12);
+  color:#F8FAFC;
+}
+:root:not([data-theme="light"]) .lesson-checkpoint .lesson-checkpoint-answer small{
+  color:#CBD5E1;
+}
+
+/* Lesson Renderer primary action: keep the CTA legible in both themes */
+.lesson-section-card .lesson-section-footer button.lesson-primary-action{
+  background:#0D9488!important;
+  color:#FFFFFF!important;
+  border:none!important;
+  font-weight:700;
+}
+.lesson-section-card .lesson-section-footer button.lesson-primary-action:hover{
+  background:#0F766E!important;
+  color:#FFFFFF!important;
+}
+.lesson-section-card .lesson-section-footer button.lesson-primary-action:disabled{
+  background:#0D9488!important;
+  color:#FFFFFF!important;
+  opacity:.58;
+}

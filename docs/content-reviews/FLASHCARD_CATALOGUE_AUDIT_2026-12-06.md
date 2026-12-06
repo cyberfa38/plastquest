@@ -103,3 +103,11 @@ After the audit and release gate are closed, continue with **Pearls of Wisdom Ch
 - The attempted Chapter 26 batch was not derived and structured from the actual Pearls chapter and therefore did not meet the agreed workflow. Its 26 cards were removed from the catalogue.
 - The catalogue remains at **751 cards across 29 decks**, pending a proper Pearls-first Chapter 26 review.
 - The Chapter 26 review file is retained only as a withdrawn-draft notice. The canonical next chapter is Chapter 26, not Chapter 27.
+
+
+## Chapter 26 catalogue update — 2026-12-06
+- Added 80 original Chapter 26 cards in three new Pearls-derived topic decks: Radiation Biology and Treatment Principles (22), Radiation Injury and Head-and-Neck Reconstruction (29), and Breast Reconstruction and Radiotherapy (29).
+- Current catalogue: **831 cards across 32 learner-facing topic decks**. This supersedes the 751-card/29-deck snapshot recorded after Chapter 25 and the temporary 751-card count during Chapter 26 rollback.
+- Chapter 26 cards were derived directly from Pearls pp. 217–226. Study Room was not used to create, order or organise them.
+- Internal Chapter 26 review: `docs/content-reviews/PEARLS_CHAPTER_26_REVIEW.md`.
+- The source-map and roadmap continuation pointers now advance to Chapter 27. Build and Worker checks remain to be verified.

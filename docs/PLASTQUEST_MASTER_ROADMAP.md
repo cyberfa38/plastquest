@@ -5259,5 +5259,5 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Clinical content updated for contemporary genetic nomenclature, 22q11.2 testing and perioperative calcium monitoring, Stickler surveillance, syndromic airway assessment, and individualised craniofacial planning.
 - No Study Room lesson, lesson content, route, checkpoint or Knowledge Check was created or modified.
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_59_REVIEW.md`. Source map updated.
-- Technical closure is pending CI; do not mark Chapter 59 closed until `npm install`, `npm run build` and `npm run worker:check` all pass.
+- Technical closure complete: CI run [#3213](https://github.com/cyberfa38/plastquest/actions/runs/47658191741) passed `npm install`, `npm run build` and `npm run worker:check`. Chapter 59 is closed.
 - **Next Pearls flashcard chapter: Chapter 60 — Craniosynostosis (printed p. 583 onward).**

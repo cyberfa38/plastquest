@@ -67,7 +67,7 @@
 | 45 | Nerve Injury / Repair (p.429) | Peripheral Nerve Injuries; Peripheral Nerve Reconstruction; Nerve Transfers; Targeted Muscle Reinnervation | Direct/split. |
 | 46 | Facial Trauma (p.443) | Facial Trauma; Facial Soft-Tissue Trauma; Facial Fractures; Nasal Trauma; Eyelid/Ocular Emergencies; Ear Trauma | Direct/split. Facial and mandibular fracture topics remain separate. |
 | 47 | Facial Nerve Anatomy and Paralysis (p.455) | Aesthetic Facial Anatomy; Facial Reanimation; Facial Soft-Tissue Trauma | Partial/split. Completed 2026-12-06; 35 original cards integrated. CI passed on deck, index, review and source-map commits (`npm install`, `npm run build`, `npm run worker:check`). Internal review: `docs/content-reviews/PEARLS_CHAPTER_47_REVIEW.md`. |
-| 48 | Facial Paralysis: Static and Dynamic Treatment (p.465) | Facial Reanimation | Direct. Next chapter in the sequential pass; curation in progress. |
+| 48 | Facial Paralysis: Static and Dynamic Treatment (p.465) | Facial Reanimation | Direct. 35 original treatment-focused cards integrated 2026-12-06; clinical review complete, CI verification pending. Internal review: `docs/content-reviews/PEARLS_CHAPTER_48_REVIEW.md`. |
 | 49 | Head and Neck Embryology (p.475) | Head and Neck Embryology; Craniofacial Clefts; Congenital Midline Nasal Masses | Direct/partial. |
 | 50 | Head and Neck Cancer (p.483) | Head and Neck Cancer; Soft-Tissue Sarcoma; facial reconstruction lessons | Direct/partial. |
 | 51 | Salivary Gland Tumors (p.491) | Head and Neck Cancer; Facial Trauma (parotid/duct injury only) | Partial; no dedicated salivary tumour lesson identified. |
@@ -280,3 +280,14 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_47_REVIEW.md`.
 - Chapter 47 is closed: all five CI runs passed, including `npm install`, `npm run build` and `npm run worker:check` on the deck, main index, review and source-map commits.
 - **Next source chapter: Chapter 48 — Facial Paralysis: Static and Dynamic Treatment (printed p. 465 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 48 integrated; CI pending
+- Reviewed Pearls Chapter 48, printed pp. 465–474.
+- Created and integrated **35 original cards** covering static versus dynamic goals, brow and eyelid reconstruction, paralytic ectropion, nasal valve support, nerve transfers, babysitter strategy, regional temporalis transfer techniques, gracilis free functional muscle transfer, cross-face nerve grafting, lower-lip reconstruction, rehabilitation and counselling.
+- Cross-checked against Janis *Essentials of Plastic Surgery*, 3rd ed., Chapter 47; the 2nd-edition Q&A Companion Chapter 47; and UEMS ETR PRAS Version 2/2024, Facial Reanimation pp. 108–109 and Microsurgery pp. 121–124.
+- Avoided rigid historical denervation cut-offs and fixed outcome claims. Emphasised native muscle viability, patient-specific donor selection, differences between spontaneous cross-face input and bite-linked masseteric input, donor morbidity, ocular protection and the distinction between static support and active movement.
+- Study Room destination: `head-neck-facial-reanimation`; used only for routing and valid section taxonomy. No Study Room content was used as a source or modified.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_48_REVIEW.md`.
+- Structural validation: 35 unique cards; all section IDs resolve to existing facial reanimation lesson sections.
+- Chapter 48 remains open until all CI checks pass.

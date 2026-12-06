@@ -237,21 +237,31 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - All three CI checks passed on the integrated content and documentation commits: `npm install`, `npm run build` and `npm run worker:check`.
 
 
-## 2026-12-06 — Pearls Chapter 43 integrated; CI pending
+## 2026-12-06 — Pearls Chapter 43 completed
 - Reviewed Pearls Chapter 43, printed pp. 403–412.
 - Created and integrated 35 original replantation cards, with balanced coverage of selection, initial care, preservation, ischaemia, operative sequence, vessel assessment, vascular compromise, complications, outcomes and selected special-site replants.
 - Cross-checked against Janis *Essentials of Plastic Surgery*, 3rd ed., Chapter 85; the 2nd-edition Q&A Companion Chapter 85; and UEMS ETR PRAS Version 2/2024, Hand Surgery and Microsurgery competencies.
 - Avoided rigid universal ischaemia cut-offs, automatic contraindication rules and historical antithrombotic regimens. Emphasised ATLS, indirect cooling, urgent exploration for persistent arterial compromise, clinical monitoring and Aeromonas prevention with leech therapy.
 - Study Room destination: `replantation`; used only for routing and valid section taxonomy.
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_43_REVIEW.md`.
-- Chapter 43 is not considered closed until all CI checks pass.
+- All three CI checks passed: npm install, npm run build and npm run worker:check.
 
 
-## 2026-12-06 — Pearls Chapter 44 integrated; CI pending
+## 2026-12-06 — Pearls Chapter 44 completed
 - Reviewed Pearls Chapter 44, printed pp. 415–426.
 - Created and integrated 34 original toe-to-hand transfer cards covering indication and planning, donor selection, toe-transfer designs, metacarpal-hand reconstruction, vascular and sensory anatomy, recipient preparation, donor-foot morbidity and complications.
 - Cross-checked against Janis *Essentials of Plastic Surgery*, 3rd ed., Chapter 89; the 2nd-edition Q&A Companion Chapter 89; and UEMS ETR PRAS Version 2/2024, Hand Surgery pp. 84–85 and Microsurgery pp. 121–122.
 - Avoided fixed donor preference, rigid outcome percentages and assumptions about a constant FDMA course. Emphasised patient-specific donor selection, actual pedicle anatomy, recipient-site preservation and useful prehensile positioning.
 - Study Room destination: `thumb-reconstruction`; used only for routing and valid section taxonomy.
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_44_REVIEW.md`.
-- Chapter 44 is not considered closed until all CI checks pass.
+- All CI checks passed: npm install, npm run build and npm run worker:check.
+
+
+## 2026-12-06 — Pearls Chapter 45 integrated; CI pending
+- Reviewed Pearls Chapter 45, printed pp. 429–439.
+- Created and integrated 34 original cards on nerve microanatomy, Wallerian degeneration, Seddon/Sunderland classification, clinical assessment, electrodiagnostic timing, tension-free repair, graft selection, neuroma and selected entrapment syndromes.
+- Cross-checked against Janis *Essentials of Plastic Surgery*, 3rd ed., Chapter 94, pp. 1303–1315; the 2nd-edition Q&A Companion Chapter 94; and UEMS ETR PRAS Version 2/2024, Hand Surgery pp. 91–93 and Microsurgery pp. 121–123.
+- Distinguished Mackinnon–Dellon mixed grade VI from the original Sunderland I–V classification. Avoided presenting old conduit-length cutoffs or a fixed regeneration rate as universal guarantees. Emphasised time-dependent electrodiagnostics, tension-free repair and patient-specific graft selection.
+- Study Room destinations: `peripheral-nerve-injuries` and `peripheral-nerve-reconstruction`; used only for routing and valid section taxonomy.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_45_REVIEW.md`.
+- Chapter 45 is not considered closed until all CI checks pass.

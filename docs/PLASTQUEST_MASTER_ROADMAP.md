@@ -5129,8 +5129,13 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - **Next source chapter: Chapter 26 — Radiation Therapy and Reconstruction.**
 
 
-## 2026-12-06 — Chapter 26 workflow correction
-- A proposed Chapter 26 batch was built using Study Room lesson structure rather than deriving its topic taxonomy and cards from the Pearls of Wisdom chapter. This violated the agreed Pearls-first workflow.
-- Removed all 26 attempted Chapter 26 cards. Catalogue remains at **751 cards across 29 decks**.
-- Marked the prior Chapter 26 review draft as withdrawn. No claim of Chapter 26 completion or CI success is made.
-- Resume at **Pearls of Wisdom Chapter 26 — Radiation Therapy and Reconstruction**. First inspect the actual Pearls pages and establish subtopics from the source; then cross-check against Janis Essentials/Q&A, UEMS 2024 and current clinical evidence. Do not use Study Room as the source, sequence or deck taxonomy.
+## 2026-12-06 — Pearls Chapter 26: Radiation Therapy and Reconstruction
+- Completed the source-first review of Pearls Chapter 26, printed pp. 217–226, with references pp. 227–230. The subdeck structure was derived from the chapter's own content. Study Room was not used as a source, taxonomy, sequence or destination.
+- Added **80 original flashcards across three balanced decks**: Radiation Biology and Treatment Principles (22); Radiation Injury and Head-and-Neck Reconstruction (29); Breast Reconstruction and Radiotherapy (29).
+- Cross-checked breast reconstruction/radiotherapy against Janis Essentials, Janis Q&A Companion and UEMS ETR PRAS 2024. The UEMS curriculum includes the effects of ionising radiation on breast and implants, radiotherapy effects in autologous breast reconstruction, radiation effects on the chest wall and osteoradionecrosis, plus related flap/microsurgery competencies.
+- Updated time-sensitive PMRT content using the 2025 ASTRO/ASCO/SSO guideline: individualised indications and target volumes, preference for moderate hypofractionation, selective bolus use and organ-sparing planning. Removed the older fixed 50-Gy schedule, routine bolus framing and rigid nodal-field rules.
+- Updated osteoradionecrosis content using the 2024 ISOO-MASCC-ASCO guideline: current clinical/radiographic characterisation without a fixed exposed-bone duration, jaw dose ≥50 Gy as a risk marker, early dental assessment, indicated extraction ideally ≥2 weeks before RT only when oncologically safe, and lifelong oral prevention.
+- Excluded historical complication percentages, fixed paediatric radiation thresholds and universal reconstruction timing rules where the evidence is dated or decisions are individualised.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_26_REVIEW.md`. No Study Room lessons, routes, sections or Knowledge Checks were changed.
+- Current catalogue: **831 cards across 32 topic decks**. Build and Worker checks remain to be verified before claiming release readiness.
+- **Next source chapter: Chapter 27 — Gynecomastia (printed p. 231 onward).**

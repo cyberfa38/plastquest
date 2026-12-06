@@ -5062,3 +5062,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Internal audit: `docs/content-reviews/PEARLS_CHAPTER_21_REVIEW.md`.
 - Chapter 20 CI: flashcard and review runs 47576653751 and 47576681802 completed successfully. Roadmap and source-map runs 47576689944 and 47576694881 were still in progress at the start of this chapter audit and must be rechecked.
 - **Next source chapter: Chapter 22 — Nipple-Sparing Mastectomy (printed p. 179 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 22: Nipple-Sparing Mastectomy
+- Inspected Pearls of Wisdom, 3rd ed., Chapter 22, printed pp. 179–180. Cross-checked the SSM/NSM distinction and oncologic context against Janis Essentials Chapter 56 (p. 769), mastectomy flap viability and reconstruction decisions against the Q&A Companion Chapter 58 (pp. 527–533), and the UEMS ETR PRAS 2024 Breast Surgery curriculum (pp. 32–33).
+- Added 12 original `pearls:ch22:` cards mapped to existing Implant-Based Breast Reconstruction lesson sections. No new lesson, route, section or Knowledge Check was created.
+- Corrected older blanket selection rules: tumour-to-nipple distance is not treated as a universal absolute cutoff; positive nodes alone are not an automatic contraindication; ptosis, smoking, diabetes and obesity are risk modifiers rather than universal exclusions.
+- Emphasised retroareolar margin assessment, oncologic excision when nipple involvement is present, nipple vascular anatomy, incision planning, threatened nipple perfusion, reconstruction options and radiotherapy planning.
+- Avoided repeating fixed historical complication/recurrence percentages as universal contemporary estimates.
+- Existing lesson sections, Reveal Answer interactions and final Knowledge Check were preserved. No lesson edits were required.
+- Internal audit: `docs/content-reviews/PEARLS_CHAPTER_22_REVIEW.md`.
+- Chapter 21 CI runs 47576848046, 47576877746 and 47576886908 all completed successfully.
+- **Next source chapter: Chapter 23 — Expander–Implant and Nipple–Areolar Reconstruction (printed p. 181 onward).**

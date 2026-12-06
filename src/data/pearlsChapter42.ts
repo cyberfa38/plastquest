@@ -107,8 +107,8 @@ export const chapter42Cards: PearlsCard[] = [
 
   // Perilunate injury patterns
   card('mayfield-stage-sequence', 'carpal-instability-dislocations', 'ci-mayfield', 'Perilunate injury progression',
-    'What is the sequence of Mayfield progressive perilunate instability?',
-    'Stage I: scapholunate disruption; Stage II: capitolunate disruption through the space of Poirier; Stage III: lunotriquetral disruption; Stage IV: lunate dislocation.',
+    'Which ligament disruption marks stage III of Mayfield progressive perilunate instability?',
+    'Stage III is lunotriquetral ligament disruption, following capitolunate disruption and preceding lunate dislocation.',
     'The sequence describes progressive ligamentous failure around the lunate. It is a pattern-recognition framework for high-energy wrist trauma.',
     ['Mayfield stages', 'perilunate instability', 'space of Poirier'], '396–397'),
   card('lesser-vs-greater-arc', 'carpal-instability-dislocations', 'ci-arc-patterns', 'Perilunate injury patterns',

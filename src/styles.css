@@ -676,3 +676,20 @@
 .flash-session-navigation button:disabled{opacity:.35;cursor:not-allowed}
 .flash-session-navigation .complete-topic{margin:0}
 @media(max-width:480px){.flash-session-navigation button{flex:1;min-width:0;padding:10px 8px;font-size:10px}.flash-session-foot{flex-wrap:wrap}}
+
+
+/* Sprint 1A — mobile-first navigation and native safe-area handling */
+.module-loading{min-height:42vh;display:flex;align-items:center;justify-content:center;gap:12px;color:#9ba8ba;font-size:13px}
+.module-loading-spinner{width:18px;height:18px;border:2px solid #39465a;border-top-color:#9b8cff;border-radius:50%;animation:plastquest-spin .8s linear infinite}
+@keyframes plastquest-spin{to{transform:rotate(360deg)}}
+.mobile-tab-bar{display:none}
+@media(max-width:700px){
+  .main{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  .sidebar{bottom:calc(72px + env(safe-area-inset-bottom,0px));height:auto;min-height:0;overflow-y:auto}
+  .mobile-tab-bar{position:fixed;z-index:30;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid #283344;background:rgba(11,15,23,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  .mobile-tab{min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;border-radius:10px;background:transparent;color:#8794a7;font-size:9px;font-weight:700;letter-spacing:.02em}
+  .mobile-tab svg{flex:0 0 auto}
+  .mobile-tab.active{color:#c6baff;background:#7965e51c}
+  .mobile-tab:focus-visible{outline:2px solid #a99af6;outline-offset:2px}
+}
+@media(prefers-reduced-motion:reduce){.module-loading-spinner{animation:none}}

@@ -47,7 +47,7 @@ export default function TranslateButton({ contentType, contentId, sourceText }: 
   return <div className="translate-control">
     <button type="button" className="translate-button" onClick={translate} disabled={loading}>
       {showTranslation ? <RotateCcw size={15} /> : <Languages size={15} />}
-      {loading ? t('translate.translating') : showTranslation ? t('translate.original') : t('translate.button')}
+      {loading ? t('translate.translating') : showTranslation ? t('translate.hide') : t('translate.button')}
     </button>
     {showTranslation && <section className="translate-result" aria-live="polite">
       <div className="translate-result-label">{t('translate.translation')}</div>

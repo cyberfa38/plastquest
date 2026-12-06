@@ -46,5 +46,6 @@
   "translate.translation": "Übersetzung",
   "translate.error": "Die Übersetzung ist vorübergehend nicht verfügbar. Bitte erneut versuchen.",
   "onboarding.chooseLanguage": "Sprache auswählen",
-  "onboarding.languageDescription": "Wähle die Sprache für deine Lernerfahrung."
+  "onboarding.languageDescription": "Wähle die Sprache für deine Lernerfahrung.",
+  "translate.hide": "Übersetzung ausblenden"
 }

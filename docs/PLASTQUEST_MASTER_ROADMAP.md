@@ -5277,5 +5277,14 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Added **31 original clinically reviewed flashcards** in `src/data/pearlsChapter61.ts`: 16 Cleft Lip and 15 Cleft Palate.
 - All cards map to verified existing sections in the two relevant Study Room lessons. No Study Room lesson, route, section, checkpoint or Knowledge Check was created or modified.
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_61_REVIEW.md`. Source map updated.
-- CI verification pending; do not mark Chapter 61 closed until `npm install`, `npm run build` and `npm run worker:check` pass.
+- [x] CI #3225 passed all three required checks; documentation-only follow-up CI #3228 also passed all three required checks. Chapter 61 is closed.
 - **Next Pearls flashcard chapter: Chapter 62 — Velopharyngeal Inadequacy (printed p. 603 onward).**
+
+2026-12-06 — Pearls Chapter 62: Velopharyngeal Inadequacy
+- Inspected Pearls Chapter 62 (printed pp. 603–608 for the teaching content), Essentials of Plastic Surgery Q&A Companion Chapter 31 (pp. 281–288), and UEMS 2024 Secondary Speech Surgery competencies (pp. 56–57); cross-checked assessment principles against current ASHA cleft/resonance assessment guidance.
+- Added **35 original clinically reviewed flashcards** in `src/data/pearlsChapter62.ts`, covering terminology, causes, speech findings, closure anatomy and patterns, perceptual and instrumental assessment, hearing, nonoperative options, surgical principles, airway risk and clinical synthesis.
+- Mapped all cards to 12 verified existing sections of `velopharyngeal-dysfunction-assessment-and-management`. No Study Room lesson, route, section, checkpoint or Knowledge Check was created or modified.
+- Source-era closure-pattern percentages and rigid age thresholds were not presented as universal values. Chapter 63 remains the home for detailed pharyngoplasty techniques and broader speech-therapy content.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_62_REVIEW.md`. Source map updated.
+- CI verification pending for the Chapter 62 integration and documentation commits.
+- **Next Pearls flashcard chapter: Chapter 63 — Pharyngoplasty / Pharyngeal Flaps / Speech Therapy (printed p. 611 onward).**

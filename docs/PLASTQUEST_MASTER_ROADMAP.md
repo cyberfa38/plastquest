@@ -5173,3 +5173,14 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - No Study Room lesson content, route, section, checkpoint or Knowledge Check was changed.
 - Technical closure remains conditional on all three CI gates: `npm install`, `npm run build`, and `npm run worker:check`.
 - **Next Pearls flashcard chapter: Chapter 52 — Head and Neck Reconstruction (printed p. 509 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 52: Head and Neck Reconstruction
+- Completed source-first review of Pearls of Wisdom Chapter 52, printed pp. 509–516.
+- Added **35 original cards** and integrated them into the main Pearls flashcard index. Coverage includes mandible, buccal/oral cavity and tongue, pharyngoesophagus, recipient vessels and frozen neck, maxilla/midface, skull base, scalp and free-flap pedicle safety.
+- Cross-checked against Janis Essentials Chapters 45–46, Q&A Companion Chapters 45–46 and UEMS ETR PRAS Version 2/2024 Head and Neck reconstruction competencies (pp. 103–108) plus Microsurgery (p. 121).
+- Updated osteoradionecrosis/dental extraction content using the 2024 ISOO–MASCC–ASCO guideline. Removed historical fixed ORN risk and radiation-dose statements, and corrected routine prophylactic HBO advice.
+- Mapped cards to existing mandibular reconstruction, head-and-neck cancer, pharyngoesophageal reconstruction and scalp/calvarial lesson sections. Study Room content was not used to generate the cards; no lesson or route was edited.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_52_REVIEW.md`. Source map updated.
+- Technical closure pending successful `npm install`, `npm run build` and `npm run worker:check`.
+- **Next Pearls flashcard chapter: Chapter 53 — Surgical Management of Migraine Headaches (printed p. 517 onward).**

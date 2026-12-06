@@ -5182,7 +5182,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Updated osteoradionecrosis/dental extraction content using the 2024 ISOO–MASCC–ASCO guideline. Removed historical fixed ORN risk and radiation-dose statements, and corrected routine prophylactic HBO advice.
 - Mapped cards to existing mandibular reconstruction, head-and-neck cancer, pharyngoesophageal reconstruction and scalp/calvarial lesson sections. Study Room content was not used to generate the cards; no lesson or route was edited.
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_52_REVIEW.md`. Source map updated.
-- Technical closure pending successful `npm install`, `npm run build` and `npm run worker:check`.
+- CI run `47653095713`: `npm install`, `npm run build` and `npm run worker:check` all passed. Chapter 53 is closed.
 - **Next Pearls flashcard chapter: Chapter 53 — Surgical Management of Migraine Headaches (printed p. 517 onward).**
 
 

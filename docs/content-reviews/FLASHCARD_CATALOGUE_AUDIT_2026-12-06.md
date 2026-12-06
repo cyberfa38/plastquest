@@ -68,6 +68,11 @@ Rhinoplasty remains at 36 because the additional card is clinically distinct and
 - Source metadata remains internal; no learner-facing bibliography, source labels or editorial status badges were introduced.
 - The 2016 Pearls source is not treated as a current protocol. Time-sensitive treatment claims and historical numerical thresholds remain subject to current-source verification.
 
+## Supplementary-source and learner-facing content recheck
+- Reviewed the 27 supplementary cards whose provenance is Janis/Essentials/Q&A Companion rather than the Pearls primary source. They cover laser parameters and HSV prophylaxis, filler material selection and vascular complications, hair transplantation, brow-lift fixation/planes, otoplasty anatomy/timing, chemical-peel safety and chin implant selection.
+- Removed explicit learner-facing book/source attribution. Rewrote the HA filler vascular-occlusion card to remove a fixed historical dose and teach prompt treatment, perfusion reassessment and current local protocols.
+- Rechecked the related current literature: a 2025 rapid-access review (PMID 41026735; DOI 10.1097/PSN.0000000000000634) and a 2026 expert-informed algorithm (DOI 10.1093/asjof/ojag188) support prompt, repeated high-dose/pulsed treatment while reflecting protocol variation; the deck does not prescribe one universal dose.
+
 ## Remaining release gate
 
 - Run and verify the repository build and Worker checks after the final catalogue edits.

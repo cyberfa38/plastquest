@@ -2741,6 +2741,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
     sourceChapter: 93, sourcePages: '946', sourceEdition: '3rd edition (2016)',
   },
 
+  {
     id: 'pearls:ch33:definition',
     lessonId: 'hand-dupuytren-disease', topic: 'Dupuytren disease', world: 'Hand & Upper Extremity',
     sectionId: 'disease-definition', sectionTitle: 'Disease definition',

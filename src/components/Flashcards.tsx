@@ -139,6 +139,7 @@ export default function Flashcards({ progress, onReview, initialCardId }: Props)
           ? <button className="flash-reveal" onClick={() => setRevealedCards(previous => ({ ...previous, [card.id]: true }))}>Reveal answer</button>
            : <><div className="flash-rating-label">{alreadyRated ? 'Already reviewed in this session' : 'How well did you remember?'}</div><span className="flashcard-flip-icon" aria-hidden="true"><MousePointerClick size={17}/></span></>}
       </section>
+      <TranslateButton contentType="flashcard" contentId={card.id} sourceText={[card.question, card.answer, card.explanation || ''].filter(Boolean).join('\\n\\n')} />
       {revealed && !alreadyRated && <div className="flash-ratings">{ratingLabels.map(item =>
         <button key={item.value} className={'flash-rating flash-rating-' + item.value} onClick={() => rate(item.value)}>
           <b>{item.label}</b><small>{item.hint}</small>

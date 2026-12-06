@@ -663,3 +663,10 @@
 .flash-dashboard-panel button{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 @media(max-width:700px){.flash-stats{gap:6px}.flash-stats>div{padding:10px}.flash-stats b{font-size:20px}.flashcard{min-height:260px;padding:18px}.flashcard h2{margin:18px 0;font-size:20px}.flash-ratings{grid-template-columns:repeat(2,1fr)}.flash-topic-list{grid-template-columns:1fr}.flash-deck-tools{flex-direction:column}.flash-deck-tools select{max-width:none;padding:10px}.flash-dashboard-panel{align-items:flex-start;flex-direction:column}.flash-dashboard-panel button{width:100%;justify-content:center}.flash-session-head h1{font-size:24px}}
 
+
+/* Flashcard session navigation */
+.flash-session-navigation{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.flash-session-navigation button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:132px;cursor:pointer}
+.flash-session-navigation button:disabled{opacity:.35;cursor:not-allowed}
+.flash-session-navigation .complete-topic{margin:0}
+@media(max-width:480px){.flash-session-navigation button{flex:1;min-width:0;padding:10px 8px;font-size:10px}.flash-session-foot{flex-wrap:wrap}}

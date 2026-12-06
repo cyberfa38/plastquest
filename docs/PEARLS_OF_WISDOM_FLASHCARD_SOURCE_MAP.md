@@ -73,7 +73,7 @@
 | 51 | Salivary Gland Tumors (p.491) | Head and Neck Cancer (`head-neck-cancer-staging-management`, `hnc-salivary`) | Partial/direct destination. 34 original cards; dedicated salivary-gland section exists within the head-and-neck cancer lesson. |
 | 52 | Head and Neck Reconstruction (p.509) | Mandibular Reconstruction; Head and Neck Cancer (oral cavity/tongue/maxilla/skull base); Pharyngeal and Oesophageal Reconstruction; Scalp/Calvarial Reconstruction | Direct/split. 35 cards mapped to existing lessons and sections. |
 | 53 | Surgical Management of Migraine Headaches (pp.517–521) | Surgical Treatment of Migraine Headaches | Direct. 25 cards mapped to existing migraine lesson sections. |
-| 54 | Dental Anatomy and Occlusion (p.523) | Basic Oral Surgery; Facial Fractures; Mandibular Fractures; Mandibular Reconstruction | Partial/split. |
+| 54 | Dental Anatomy and Occlusion (pp.523–531) | Standalone Pearls chapter deck (`pearls-chapter-54`) | Direct; 27 cards. No dedicated Study Room lesson exists, so no unrelated lesson mapping was used. |
 | 55 | Local and Regional Flaps for Head and Neck Reconstruction (p.533) | Basics of Flaps; Cheek; Lip; Nasal; Eyelid; Ear; Scalp/Calvarial Reconstruction | Direct/split. |
 | 56 | Benign Skin Lesions (p.555) | Skin Anatomy; Benign and Premalignant Skin Lesions; Soft-Tissue Sarcoma | Direct/partial. |
 | 57 | BCC and SCC (p.563) | Non-Melanoma Skin Cancer; Skin Cancer and Melanoma | Direct. |
@@ -352,3 +352,12 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_53_REVIEW.md`.
 - CI run `47653095713`: `npm install`, `npm run build` and `npm run worker:check` all passed. Chapter 53 is closed.
 - **Next source chapter: Chapter 54 — Dental Anatomy and Occlusion (p. 523 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 54 integrated; CI pending
+- Reviewed Pearls of Wisdom Chapter 54, printed pp. 523–531 (core text pp. 525–531).
+- Added **27 original cards** on tooth structure, dental surfaces and directional terminology, overbite/overjet/crossbite/open bite, Angle molar classes, Class II divisions, archbar dental landmarks, clinical clues to pre-existing occlusion, and functional guidance.
+- Kept the deck within the chapter's dental anatomy and occlusion scope. No facial fracture content or facial trauma management cards were added.
+- No dedicated Study Room lesson exists for this subject. Cards use the standalone `pearls-chapter-54` key rather than being routed to an unrelated lesson; no Study Room content was changed or created.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_54_REVIEW.md`.
+- **Next source chapter: Chapter 55 — Local and Regional Flaps for Head and Neck Reconstruction (p. 533 onward).**

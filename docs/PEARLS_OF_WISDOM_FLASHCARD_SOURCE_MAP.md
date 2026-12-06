@@ -704,3 +704,16 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_87_REVIEW.md`.
 - Cards remain `source-extracted`; independent specialist sign-off is not claimed.
 - **Next Pearls flashcard chapter: Chapter 88 — Pressure Sores (printed p. 831 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 88: Pressure Sores
+- Inspected Pearls of Wisdom Chapter 88, printed pp. 831–834, and added **5 targeted flashcards** in `src/data/pearlsChapter88.ts`.
+- Integrated the deck into `src/data/pearlsFlashcards.ts`; all cards map to verified sections of the existing Pressure Sores Study Room lesson (`pressure-sores`). No Study Room lesson content or Knowledge Checks were modified.
+- The small deck is intentional: existing Study Room coverage already includes pressure injury mechanisms, sites, staging, Braden, prevention, osteomyelitis, NPWT, site-specific flaps, postoperative off-loading and oral-board structure.
+- New coverage: fever differential in spinal cord injury; spasticity mechanism and management; NGF/substance P pathway in denervated tissue; selected sensate flap use and the limits of recurrence evidence.
+- Duplication control: five unique IDs and stems, no invalid section mappings and no exact overlap with existing Pressure Sores checkpoint questions.
+- Safeguards: urinary/pulmonary infection are important fever sources but do not exclude wound sepsis; spasticity treatment is individualised and trigger-focused; NGF/substance P is a proposed mechanism rather than a clinical treatment; sensate flaps are not claimed to prevent recurrence.
+- Source alignment: Pearls Chapter 88 pp. 831–834; Janis *Essentials of Plastic Surgery*, 3rd ed., Chapter 66, pp. 890–901; Jones & Janis *Q&A Companion*, 2nd ed., Chapter 66, pp. 585–591; UEMS ETR PRAS Version 2/2024, general wound/flap competencies, pp. 135–137.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_88_REVIEW.md`.
+- Cards remain `source-extracted`; independent specialist sign-off is not claimed.
+- **Next Pearls flashcard chapter: Chapter 89 — Gender Confirmation Surgery (printed p. 835 onward).**

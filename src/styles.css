@@ -685,6 +685,7 @@
 .mobile-tab-bar{display:none}
 @media(max-width:700px){
   .main{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  .sidebar{bottom:calc(72px + env(safe-area-inset-bottom,0px));height:auto;min-height:0;overflow-y:auto}
   .mobile-tab-bar{position:fixed;z-index:30;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid #283344;background:rgba(11,15,23,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
   .mobile-tab{min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;border-radius:10px;background:transparent;color:#8794a7;font-size:9px;font-weight:700;letter-spacing:.02em}
   .mobile-tab svg{flex:0 0 auto}

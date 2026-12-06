@@ -21,21 +21,21 @@
 | Ch. | Book chapter (printed start) | Existing Study Room mapping | Status / notes |
 |---:|---|---|---|
 | 1 | Strategies for Studying (p.1) | No dedicated Study Room lesson | Reviewed; intentionally no flashcards. Study techniques belong in a separate study guide, not the clinical/surgical recall deck. |
-| 2 | History of Plastic Surgery (pp.9–13) | No dedicated Study Room lesson | Added 24 historical knowledge cards under the separate **Plastic Surgery Foundations** deck; removed the misleading Board Preparation / Board Study Strategies classification. Explanations now distinguish historical milestones and prevent common attribution/date mix-ups. |
-| 3 | Periorbital Region and Blepharoplasty (p.17) | Blepharoplasty; Blepharoptosis; Eyelid Reconstruction; Aesthetic Facial Anatomy | Partial/split. 35 cards are consolidated into one Periorbital and Eyelid Surgery learner deck, while retaining their distinct lesson/section mappings; facial fracture content remains excluded. |
-| 4 | Chemodenervation / BoNT-A (p.29) | Neurotoxins; Aesthetic Facial Anatomy | Direct/partial. Added 22 focused cards on mechanism, facial muscle anatomy, assessment, regional applications, adverse effects and safety. Excluded dated brand/FDA claims, fixed dosing and old storage recommendations. |
-| 5 | Brow Lift (p.35) | Brow Lift; Aesthetic Facial Anatomy | Direct. Added 24 original cards on brow muscle anatomy, retaining ligaments, temporal fascia, nerve preservation, operative planes, procedure selection and complications. |
-| 6 | Facelift / Rhytidectomy (p.41) | Face Lift; Neck Lift; Aesthetic Facial Anatomy | Direct/partial. Added 26 original cards on SMAS and retaining ligaments, facelift approaches, facial nerve safety, neck assessment, revision surgery and complications. Dated rates and drug regimens excluded. |
-| 7 | Otoplasty (p.51) | Related destination: Ear Reconstruction (`head-neck-ear-reconstruction`); no dedicated Otoplasty lesson | Added 22 original otoplasty cards on deformity analysis, Mustardé/Furnas sutures, cartilage mechanics, neonatal molding and complications. No microtia reconstruction content was added. |
-| 8 | Rhinoplasty (p.59) | Rhinoplasty; Secondary Rhinoplasty; Nasal Reconstruction; Nasal Trauma | Partial/split. |
-| 9 | Skin Resurfacing (p.69) | Skin Care; Lasers; Chemical Peels | Partial/split. |
-| 10 | Chemical Peels (p.77) | Chemical Peels; Skin Care | Direct. |
-| 11 | Alloplastic Augmentation of Facial Skeleton (p.85) | Genioplasty; Facial Analysis; Facial Fractures; Mandibular Reconstruction | Partial; keep augmentation separate from trauma/reconstruction. |
-| 12 | Lasers (p.91) | Lasers; Skin Care | Direct. |
-| 13 | Injectable Fillers (p.99) | Soft Tissue Fillers; Aesthetic Facial Anatomy | Direct. |
-| 14 | Hair Removal / Hair Transplantation (p.107) | Hair Transplantation | Partial; hair removal may lack a separate lesson. |
-| 15 | Body Contouring (p.115) | Abdominoplasty; Massive Weight Loss Body Contouring; Brachioplasty; Medial Thigh Lift; Liposuction; Buttock Augmentation | Direct/split. Audited 2026-12-06; 27 original cards added across existing lessons. |
-| 16 | Suction Lipectomy (p.125) | Liposuction; Massive Weight Loss Body Contouring | Direct. Audited 2026-12-06; 23 original cards added to existing Liposuction lesson. |
+| 2 | History of Plastic Surgery (pp.9–13) | No dedicated Study Room lesson | No dedicated Study Room lesson. Audited 2026-12-06; 29 cards remain in the separate Plastic Surgery Foundations deck. No learner-facing source attribution; history content stays standalone. |
+| 3 | Periorbital Region and Blepharoplasty (p.17) | Blepharoplasty; Blepharoptosis; Eyelid Reconstruction; Aesthetic Facial Anatomy | Partial/split. 35 cards are consolidated into one Periorbital and Eyelid Surgery learner deck; all lesson-backed cards now map to valid existing eyelid/blepharoplasty/ptosis sections. Facial fracture content remains excluded. |
+| 4 | Chemodenervation / BoNT-A (p.29) | Neurotoxins; Aesthetic Facial Anatomy | Direct/partial. 26 cards on mechanism, facial muscle anatomy, assessment, regional applications, adverse effects and safety; mapped to existing Neurotoxins sections. Dated brand/FDA claims, fixed dosing and old storage recommendations excluded. |
+| 5 | Brow Lift (p.35) | Brow Lift; Aesthetic Facial Anatomy | Direct. 29 cards on brow muscle anatomy, retaining ligaments, temporal fascia, nerve preservation, operative planes, procedure selection and complications; mapped to existing Brow Lift sections. |
+| 6 | Facelift / Rhytidectomy (p.41) | Face Lift; Neck Lift; Aesthetic Facial Anatomy | Direct/partial. 35 cards on SMAS and retaining ligaments, facelift approaches, facial nerve safety, neck assessment, revision surgery and complications; mapped to existing Face Lift sections. |
+| 7 | Otoplasty (p.51) | Related destination: Ear Reconstruction (`head-neck-ear-reconstruction`); no dedicated Otoplasty lesson | Related destination: Ear Reconstruction (`head-neck-ear-reconstruction`); no dedicated Otoplasty lesson. 31 cards; all now map to valid existing ear-reconstruction anatomy, assessment, deformity-correction, neonatal-planning or complication sections. |
+| 8 | Rhinoplasty (p.59) | Rhinoplasty; Secondary Rhinoplasty; Nasal Reconstruction; Nasal Trauma | Partial/split. 36 Rhinoplasty cards mapped to valid existing Rhinoplasty assessment, anatomy, airway, technique, graft and complication sections. No facial-fracture content included. |
+| 9 | Skin Resurfacing (p.69) | Skin Care; Lasers; Chemical Peels | Partial/split. 35 Skin Resurfacing cards; peel-specific items map to Chemical Peels, laser-specific items to the custom Lasers destination, and general assessment/dermabrasion items to existing Skin Care sections. |
+| 10 | Chemical Peels (p.77) | Chemical Peels; Skin Care | Direct. 32 Chemical Peels cards mapped to valid existing Chemical Peels sections; historical phenol/TCA information is framed with appropriate safety and individualisation caveats. |
+| 11 | Alloplastic Augmentation of Facial Skeleton (p.85) | Genioplasty; Facial Analysis; Facial Fractures; Mandibular Reconstruction | Partial; keep augmentation separate from trauma/reconstruction. 29 Alloplastic Facial Augmentation cards mapped to relevant existing Genioplasty implant-planning, operative-safety and complication sections. |
+| 12 | Lasers (p.91) | Lasers; Skin Care | Direct. 33 Lasers cards are grouped into one Aesthetic Surgery deck and retained under the custom Lasers destination because no dedicated interactive laser lesson exists. No false Skin Care section links remain. |
+| 13 | Injectable Fillers (p.99) | Soft Tissue Fillers; Aesthetic Facial Anatomy | Direct. 31 Soft-tissue Filler cards mapped to valid existing filler selection, product, technique, complication and vascular-management sections. Fixed historical hyaluronidase dosing removed. |
+| 14 | Hair Removal / Hair Transplantation (p.107) | Hair Transplantation | Partial; hair removal has no dedicated interactive lesson. 25 Hair Transplantation cards mapped to valid existing follicular anatomy, selection, donor, technique, graft, hairline, aftercare and complication sections. |
+| 15 | Body Contouring (p.115) | Abdominoplasty; Massive Weight Loss Body Contouring; Brachioplasty; Medial Thigh Lift; Liposuction; Buttock Augmentation | Direct/split. 27 Body Contouring cards mapped across existing Abdominoplasty, Massive Weight Loss, Male Aesthetic, Brachioplasty and Medial Thigh Lift sections. |
+| 16 | Suction Lipectomy (p.125) | Liposuction; Massive Weight Loss Body Contouring | Direct. 23 Suction Lipectomy cards mapped to valid existing Liposuction sections. Historical lidocaine dose ceilings are not presented as routine defaults. |
 | 17 | Breast Anatomy / Embryology (p.135) | Breast Anatomy and Embryology; Congenital Breast Deformities | Direct. Audited 2026-12-06; 20 cards retained in the balanced Breast Anatomy and Embryology deck. |
 | 18 | Breast Augmentation (p.143) | Breast Augmentation; Augmentation-Mastopexy | Direct. Audited 2026-12-06; expanded from 16 to 20 cards in the balanced Breast Augmentation deck. |
 | 19 | Breast Implant Efficacy and Safety (p.151) | Breast Augmentation; Implant-Based Breast Reconstruction; Secondary Breast Reconstruction | Partial/split. Audited 2026-12-06; expanded from 12 to 20 cards; related implant-safety cards are grouped in one learner deck. |
@@ -50,14 +50,14 @@
 | 28 | Breast Reduction and Mastopexy (p.239) | Breast Reduction; Mastopexy; Augmentation-Mastopexy | Direct. |
 | 29 | Hand Anatomy / Embryology (p.249) | Hand Anatomy and Biomechanics; Congenital Hand Anomalies | Direct/partial. |
 | 30 | Anesthesia (p.265) | Anesthesia; Pain Management in Plastic Surgery | Direct/partial. |
-| 31 | Hand Tumors (p.283) | Hand Masses; Soft-Tissue Sarcoma | Partial/split. Audited 2026-12-06; expanded from 19 to 20 cards, including a Hildreth-sign recall card for glomus tumour assessment. |
-| 32 | Infections of the Hand (p.293) | Hand Infections; Basic Hand Examination | Direct. Initial curation pilot. |
-| 33 | Dupuytren Contracture (p.305) | Dupuytren Disease; Hand Rehabilitation | Direct/partial. Audited 2026-12-06; expanded from 19 to 20 cards with a clinical decision card on limits of longstanding PIP contracture correction. |
-| 34 | Nerve Compression Syndromes (p.313) | Compression Neuropathies; Hand Anatomy and Biomechanics; Basic Hand Examination | Direct. |
+| 31 | Hand Tumors (p.283) | Hand Masses; Soft-Tissue Sarcoma | Partial/split. 20 Hand Masses cards mapped to valid existing tumour assessment, imaging/biopsy, benign bone, vascular and sarcoma sections; includes a Hildreth-sign clinical adjunct card. |
+| 32 | Infections of the Hand (p.293) | Hand Infections; Basic Hand Examination | Direct. 20 Hand Infections cards mapped to valid existing felon, flexor tenosynovitis, deep-space, septic arthritis, osteomyelitis and necrotising infection sections. |
+| 33 | Dupuytren Contracture (p.305) | Dupuytren Disease; Hand Rehabilitation | Direct/partial. 20 Dupuytren disease cards mapped to valid existing sections; includes a clinical decision card on limits of longstanding PIP contracture correction. |
+| 34 | Nerve Compression Syndromes (p.313) | Compression Neuropathies; Hand Anatomy and Biomechanics; Basic Hand Examination | Direct. 22 Nerve Compression cards mapped to existing Compression Neuropathies sections. |
 | 35 | Hand Fractures / Dislocations (p.327) | Carpal Bone Fractures; Carpal Instability; Distal Radius Fractures; Metacarpal/Phalangeal Fractures | Direct/split. |
 | 36 | Tendon Injuries (p.333) | Flexor Tendon Injuries; Extensor Tendon Injuries; Tendon Transfers; Hand Rehabilitation | Direct/split. |
 | 37 | The Perionychium (p.343) | Fingertip and Nail-Bed Injuries; Hand Infections | Partial/split. |
-| 38 | Rheumatoid Hand (p.353) | Rheumatoid Arthritis of the Hand; Tendon Transfers; Hand Rehabilitation | Direct/partial. Audited 2026-12-06; 17 rheumatoid-hand and 3 osteoarthritis-hand cards are grouped into one 20-card Hand Arthritis learner deck. |
+| 38 | Rheumatoid Hand (p.353) | Rheumatoid Arthritis of the Hand; Tendon Transfers; Hand Rehabilitation | Direct/partial. 17 rheumatoid-hand and 3 osteoarthritis-hand cards are grouped into one 20-card Hand Arthritis learner deck; disease-specific lesson mappings remain distinct. |
 | 39 | Obstetrical Brachial Plexus Injuries (p.365) | Brachial Plexus; Nerve Transfers; Congenital Hand Anomalies | Partial/split. |
 | 40 | Brachial Plexus (p.369) | Brachial Plexus; Peripheral Nerve Injuries; Nerve Transfers | Direct. |
 | 41 | Tendon Transfers (p.381) | Tendon Transfers; Hand Rehabilitation | Direct. |
@@ -112,7 +112,7 @@
 | 90 | Infiltration and Extravasation Injuries (p.841) | Trauma & Emergency; Compartment Syndrome; Upper Extremity Vascular; soft-tissue trauma lessons | Partial; no dedicated extravasation lesson identified. |
 | 91 | Basic Statistical Methods (p.853) | None | No clinical deck planned; possible separate research-literacy deck later. |
 | 92 | Special Topics in General Surgery (p.861) | Foundations; Anesthesia; Complication Prevention; relevant trauma/medical topics | Partial; inspect subtopics individually before card creation. |
-| 93 | High-Yield Topics (p.871) | Cross-curriculum | Cross-curriculum. Three osteoarthritis-related cards from Chapters 38/93 are grouped with rheumatoid-hand cards in the 20-card Hand Arthritis deck; no standalone one-to-three-card OA deck remains. |
+| 93 | High-Yield Topics (p.871) | Cross-curriculum | Cross-curriculum. Three osteoarthritis-related cards are grouped with rheumatoid-hand cards in the 20-card Hand Arthritis deck; no standalone micro-deck remains. |
 
 ## Initial curation pilot — Chapter 32
 - Study Room destination: Hand Infections (lesson id: hand-infections).

@@ -70,7 +70,7 @@ export default function Flashcards({ progress, onReview, initialCardId }: Props)
 
   const startTopic = (topic: string) => {
     const cards = selectFlashcardSession(flashcards, progress, sessionLimit, topic, false)
-      .sort((a, b) => a.sectionTitle.localeCompare(b.sectionTitle) || a.question.localeCompare(b.question));
+      .sort((a, b) => a.question.localeCompare(b.question) || a.sectionTitle.localeCompare(b.sectionTitle));
     start(cards, topic);
   };
 

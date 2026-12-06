@@ -11512,4 +11512,4 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
     "sourcePages": "211–216",
     "sourceEdition": "3rd edition (2016)"
   }
-];
+].sort((a, b) => a.sourceChapter - b.sourceChapter);

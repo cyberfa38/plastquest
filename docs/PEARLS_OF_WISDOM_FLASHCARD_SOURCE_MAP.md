@@ -656,3 +656,15 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_83_REVIEW.md`.
 - Cards remain `source-extracted`; independent specialist sign-off is not claimed.
 - **Next Pearls flashcard chapter: Chapter 84 — Chest and Abdominal Wall Reconstruction (printed p. 801 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 84: Chest and Abdominal Wall Reconstruction
+- Inspected Pearls of Wisdom Chapter 84, printed pp. 801–810, and added **21 flashcards** in `src/data/pearlsChapter84.ts`.
+- Integrated the deck into `src/data/pearlsFlashcards.ts`; 12 cards map to the existing Chest Wall Reconstruction lesson (`chest-wall-reconstruction`) and 9 to the existing Abdominal Wall Reconstruction lesson (`abdominal-wall-reconstruction`) using verified section IDs. No Study Room lesson content or Knowledge Checks were modified.
+- Coverage includes chest wall support types and location-specific stability, flap availability/pedicles, intercostal muscle reinforcement, BPF/empyema management, sternal wound risks, component separation advancement, perforator-sparing techniques, mesh material behaviour, loss-of-domain monitoring, regional abdominal flaps and desmoid tumour management.
+- Duplication control: omitted existing Knowledge Check stems on skeletal-reconstruction thresholds, PMMA concerns, chest wall classifications, pectoralis pedicle, long inferior sternal defect, omental dead-space choice, Eloesser flap, radiotherapy, abdominal mesh plane, anterior CS/TAR muscle releases, loss-of-domain risk, fistula, biologic mesh, intraperitoneal barrier and donor-site morbidity. Pearls Chapter 15 Huger vascular zones were not repeated. Posterior-trunk LD turnover content was excluded because the existing Posterior Trunk lesson already tests the segmental-perforator principle.
+- Contemporary cross-checks: Rosen et al., *JAMA Surg* 2022;157(4):293–301, DOI 10.1001/jamasurg.2021.6902 (synthetic vs biologic mesh RCT); 5–10 year follow-up 2025; Global Desmoid Tumor Working Group consensus, *Eur J Cancer* 2020;127:96–107; Dao et al., ASCO Educational Book 2026, DOI 10.1200/EDBK-26-520026; contemporary chest/abdominal wall reconstruction reviews.
+- Safeguards: chest wall size thresholds are guides rather than universal rules; rigid foreign material requires clean conditions and vascularised coverage; component-separation gains are estimates; selected retromuscular synthetic mesh use in contaminated repairs is supported by RCT evidence but is not generalised to uncontrolled infection; ePTFE infection handling is distinguished from polypropylene; desmoid tumour management begins with active surveillance in most cases.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_84_REVIEW.md`.
+- Cards remain `source-extracted`; independent specialist sign-off is not claimed.
+- **Next Pearls flashcard chapter: Chapter 85 — Lymphedema (printed p. 811 onward).**

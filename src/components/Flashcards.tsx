@@ -207,7 +207,7 @@ export default function Flashcards({ progress, onReview, initialCardId }: Props)
         return <section className="flash-world" key={deck.world}>
           <header><b>{deck.world}</b><small>{deckCardCount} cards</small></header>
           {deck.highYieldTopics.length > 0 && <section className="flash-high-yield">
-            <div className="flash-high-yield-heading"><b>High Yield</b><small>Chapter 93 · {deck.highYieldTopics.reduce((sum, topic) => sum + topic.cards.length, 0)} cards</small></div>
+            <div className="flash-high-yield-heading"><b>High Yield</b><small>{deck.highYieldTopics.reduce((sum, topic) => sum + topic.cards.length, 0)} cards</small></div>
             <div className="flash-topic-list">{deck.highYieldTopics.map(renderTopic)}</div>
           </section>}
           {deck.topics.length > 0 && <div className="flash-topic-list">{deck.topics.map(renderTopic)}</div>}

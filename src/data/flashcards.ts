@@ -31,9 +31,114 @@ export type Flashcard = {
 // Curated cards only. Study Room checkpoints are deliberately not auto-converted.
 // Pearls of Wisdom chapter order is the canonical editorial sequence.
 // Stable sorting preserves the curated order of cards within each chapter.
-export const flashcards: Flashcard[] = [...pearlsFlashcards].sort(
-  (a, b) => (a.sourceChapter ?? Number.MAX_SAFE_INTEGER) - (b.sourceChapter ?? Number.MAX_SAFE_INTEGER),
-);
+function getLearnerFacingDeck(card: Flashcard): Pick<Flashcard, 'world' | 'topic'> {
+  let { world, topic } = card;
+  const breastMicroTopics = new Set([
+    'Accessory breast tissue', 'Breast absence', 'Breast embryology', 'Breast hypoplasia',
+    'Congenital breast anomalies', 'Giant fibroadenoma', 'Gynecomastia',
+    'Juvenile breast hypertrophy', 'Poland syndrome', 'Tuberous breast',
+  ]);
+  if (world === 'Breast' && breastMicroTopics.has(topic)) {
+    topic = 'Congenital & Benign Breast Conditions';
+  }
+
+  if (world === 'Aesthetic Surgery' && topic === 'Blepharoptosis') {
+    return { world: 'Head & Neck', topic: 'Eyelid Surgery & Reconstruction' };
+  }
+  if (world === 'Head & Neck' && topic === 'Eyelid reconstruction') {
+    topic = 'Eyelid Surgery & Reconstruction';
+  }
+
+  const auricularReconstructionTopics = new Set([
+    'Ear reconstruction', 'Alloplastic auricular reconstruction',
+    'Auricular soft-tissue coverage', 'Autologous auricular reconstruction',
+  ]);
+  const congenitalEarTopics = new Set([
+    'Auricular anatomy and blood supply', 'Congenital auricular deformities',
+    'External ear anatomy and assessment', 'Microtia', 'Microtia and associated conditions',
+    'Microtia and auricular embryology', 'Microtia reconstruction planning',
+    'Neonatal ear moulding', 'Otoplasty complications', 'Otoplasty techniques',
+    'Prominent ear assessment',
+  ]);
+  if (world === 'Head & Neck' && auricularReconstructionTopics.has(topic)) {
+    topic = 'Auricular Reconstruction';
+  } else if (world === 'Head & Neck' && congenitalEarTopics.has(topic)) {
+    topic = 'Congenital Ear Conditions & Otoplasty';
+  }
+
+  if (world === 'Head & Neck' && ['Cleft lip', 'Cleft palate'].includes(topic)) {
+    topic = 'Cleft Lip & Palate';
+  }
+  const headNeckReconstructionTopics = new Set([
+    'Head and neck microsurgery', 'Hearing and temporal bone assessment',
+    'Maxillary and midface reconstruction', 'Oral cavity reconstruction',
+    'Pharyngoesophageal reconstruction', 'Skull base reconstruction',
+  ]);
+  if (world === 'Head & Neck' && headNeckReconstructionTopics.has(topic)) {
+    topic = 'Head & Neck Reconstruction';
+  }
+  if (world === 'Head & Neck' && ['Scalp reconstruction', 'Scalp and calvarial reconstruction'].includes(topic)) {
+    topic = 'Scalp & Calvarial Reconstruction';
+  }
+
+  if (world === 'Hand & Upper Extremity' && topic === 'Rheumatoid Hand') {
+    topic = 'Hand Arthritis';
+  }
+
+  if (world === 'Foundations' && ['Negative Pressure Wound Therapy', 'Tissue Expansion'].includes(topic)) {
+    topic = 'Soft-Tissue Reconstruction Adjuncts';
+  }
+  if (world === 'Foundations' && ['Flap principles and vascular anatomy', 'Perforator flap planning'].includes(topic)) {
+    topic = 'Flap Principles & Perforator Planning';
+  }
+  if (world === 'Foundations' && topic === 'Microsurgery') {
+    const principles = new Set([
+      'Indications and patient selection', 'Microvascular anastomosis', 'Vein grafts and size discrepancy',
+    ]);
+    topic = principles.has(card.sectionTitle)
+      ? 'Microsurgery: Principles & Anastomosis'
+      : 'Microsurgery: Equipment, Monitoring & Salvage';
+  }
+  if (world === 'Foundations' && topic === 'Perforator Flaps') {
+    const design = new Set([
+      '6. Perforator selection, flap design and elevation', '4. Workhorse flaps: ALT and DIEP',
+    ]);
+    topic = design.has(card.sectionTitle)
+      ? 'Perforator Flap Design & Workhorse Flaps'
+      : 'Perforator Flap Anatomy, Mapping & Salvage';
+  }
+
+  if (world === 'Skin & Soft Tissue' && topic === 'Giant congenital melanocytic nevus') {
+    topic = 'Melanocytic Nevi & Melanoma Risk';
+  }
+  if (world === 'Skin & Soft Tissue' && topic === 'Melanoma') {
+    const diagnosticSections = new Set([
+      'Melanoma biology and epidemiology', 'Clinical and histological subtypes',
+      'History and clinical examination',
+    ]);
+    topic = diagnosticSections.has(card.sectionTitle)
+      ? 'Melanocytic Nevi & Melanoma Risk'
+      : 'Melanoma: Staging, Treatment & Reconstruction';
+  }
+  if (['Scar Management', 'Wound Healing', 'Pressure Injuries', 'Pressure sores'].includes(topic)) {
+    world = 'Skin & Soft Tissue';
+    topic = 'Wound Healing, Scars & Pressure Injuries';
+  }
+
+  if (world === 'Trunk & Lower Extremity' && topic === 'Lower extremity reconstruction') {
+    topic = card.sourceChapter === 86
+      ? 'Lower Extremity Reconstruction: Soft-Tissue & Flap Concepts'
+      : 'Lower Extremity Reconstruction: Orthopaedic Concepts';
+  }
+
+  return { world, topic };
+}
+
+export const flashcards: Flashcard[] = pearlsFlashcards
+  .map(card => ({ ...card, ...getLearnerFacingDeck(card) }))
+  .sort((a, b) =>
+    (a.sourceChapter ?? Number.MAX_SAFE_INTEGER) - (b.sourceChapter ?? Number.MAX_SAFE_INTEGER),
+  );
 
 export function scheduleFlashcardReview(
   previous: FlashcardProgress | undefined,

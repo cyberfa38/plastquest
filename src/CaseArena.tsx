@@ -1,6 +1,7 @@
 import { lazy, Suspense, useState } from 'react';
 import { ChevronRight, Image, Stethoscope, ArrowLeft } from 'lucide-react';
 import { useI18n } from './i18n';
+import { selectionHaptic } from './utils/haptics';
 import {
   caseRegistry,
   getCaseWorlds,
@@ -101,14 +102,14 @@ export default function CaseArena({ onExamComplete, initialCaseId, onChallengeSc
       </section>
       <div className="case-filter">
         {worlds.map((world) => (
-          <button className={filter === world ? 'active' : ''} key={world} onClick={() => setFilter(world)}>
+          <button className={filter === world ? 'active' : ''} key={world} onClick={() => { void selectionHaptic(); setFilter(world); }}>
             {world}
           </button>
         ))}
       </div>
       <div className="case-grid">
         {visible.map((item) => (
-          <button className="case-card" key={item.id} onClick={() => setSelected(item)}>
+          <button className="case-card" key={item.id} onClick={() => { void selectionHaptic(); setSelected(item); }}>
             <div className="case-card-top">
               <span>{item.world}</span>
               <span className="case-image-icon"><Image size={16} /></span>

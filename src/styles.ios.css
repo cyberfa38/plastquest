@@ -1,0 +1,46 @@
+/* Phase 5 — native iOS safe-area, account deletion, legal views and purchase states */
+:root{
+  --pq-safe-top:env(safe-area-inset-top,0px);
+  --pq-safe-right:env(safe-area-inset-right,0px);
+  --pq-safe-bottom:env(safe-area-inset-bottom,0px);
+  --pq-safe-left:env(safe-area-inset-left,0px);
+}
+html,body,#root{min-height:100%;min-height:100dvh}
+.app-shell{min-height:100dvh}
+.main{padding-bottom:calc(18px + var(--pq-safe-bottom))}
+.mobile-tab-bar{padding-bottom:calc(7px + var(--pq-safe-bottom))}
+.onboarding-shell{min-height:100vh;min-height:100dvh;padding:calc(24px + var(--pq-safe-top)) calc(18px + var(--pq-safe-right)) calc(24px + var(--pq-safe-bottom)) calc(18px + var(--pq-safe-left))}
+.paywall-backdrop{min-height:100dvh;padding:calc(12px + var(--pq-safe-top)) calc(12px + var(--pq-safe-right)) calc(12px + var(--pq-safe-bottom)) calc(12px + var(--pq-safe-left));overflow-y:auto;align-items:center}
+.paywall-modal{max-height:calc(100dvh - var(--pq-safe-top) - var(--pq-safe-bottom) - 24px);max-height:calc(100dvh - var(--pq-safe-top) - var(--pq-safe-bottom) - 24px);overscroll-behavior:contain}
+.ai-oral-page{min-height:100dvh;padding-top:calc(22px + var(--pq-safe-top));padding-bottom:calc(24px + var(--pq-safe-bottom))}
+.legal-backdrop{position:fixed;inset:0;z-index:1300;display:grid;place-items:center;padding:calc(12px + var(--pq-safe-top)) calc(12px + var(--pq-safe-right)) calc(12px + var(--pq-safe-bottom)) calc(12px + var(--pq-safe-left));background:var(--shadow-color);backdrop-filter:blur(7px)}
+.legal-modal{display:flex;flex-direction:column;width:min(100%,620px);max-height:calc(100dvh - var(--pq-safe-top) - var(--pq-safe-bottom) - 24px);overflow:hidden;border:1px solid var(--border-strong);border-radius:18px;background:var(--surface);color:var(--text);box-shadow:0 24px 80px var(--shadow-color)}
+.legal-header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:18px 20px;border-bottom:1px solid var(--border)}
+.legal-header>div{display:grid;gap:7px}.legal-header span{display:flex;align-items:center;gap:6px;color:var(--accent-text);font-size:9px;font-weight:900;letter-spacing:.12em}
+.legal-header h2{margin:0;font:600 22px 'Space Grotesk';color:var(--text)}
+.legal-header button{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--border);border-radius:9px;background:var(--surface-raised);color:var(--text)}
+.legal-body{overflow-y:auto;overscroll-behavior:contain;padding:18px 20px;display:grid;gap:17px}
+.legal-body section{display:grid;gap:6px}.legal-body h3{margin:0;font:600 13px 'Space Grotesk';color:var(--text)}.legal-body p{margin:0;color:var(--text-secondary);font-size:11px;line-height:1.7}
+.legal-external-link a{color:var(--accent-text);text-decoration:underline}
+.legal-footer{padding:12px 20px calc(12px + var(--pq-safe-bottom));border-top:1px solid var(--border)} .legal-footer{display:grid;gap:10px}.legal-public-link{display:block;text-align:center;color:var(--accent-text);font-size:11px;font-weight:800;text-decoration:underline}.legal-footer button{width:100%;min-height:42px;border:0;border-radius:10px}
+.account-delete-trigger{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:9px 12px;border:1px solid var(--danger-border,var(--border));border-radius:9px;background:var(--surface-raised);color:var(--danger,#B91C1C);font-size:11px;font-weight:800}
+.account-delete-confirm{display:grid;gap:10px;margin-top:13px;padding:14px;border:1px solid var(--danger-border,var(--border));border-radius:12px;background:var(--surface-raised)}
+.account-delete-confirm>b{font-size:13px;color:var(--text)}.account-delete-confirm>p{margin:0;color:var(--text-secondary);font-size:11px;line-height:1.55}
+.account-delete-confirm label{display:grid;gap:6px;color:var(--text);font-size:10px;font-weight:800}
+.account-delete-confirm input{width:100%;padding:10px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--text)}
+.account-delete-confirm>div{display:flex;gap:8px;flex-wrap:wrap}.account-delete-confirm>div button{flex:1}
+.account-delete-confirm-button{padding:10px;border:1px solid var(--danger-border,var(--border));border-radius:9px;background:var(--danger,#B91C1C);color:white;font-size:10px;font-weight:900}
+.account-delete-confirm-button:disabled{opacity:.45;cursor:not-allowed}
+.account-legal-links>div,.paywall-legal-links{display:flex;gap:8px;flex-wrap:wrap}
+.account-legal-links button,.paywall-legal-links button{display:inline-flex;align-items:center;gap:6px;padding:9px 10px;border:1px solid var(--border);border-radius:9px;background:var(--surface-raised);color:var(--text-secondary);font-size:10px;font-weight:800}
+.paywall-plan-action{width:100%;min-height:38px;padding:8px;border:0;border-radius:9px;font-size:10px;font-weight:900}
+.paywall-plan-action:disabled{opacity:.45;cursor:not-allowed}
+.paywall-purchase-message{margin:10px 0;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:var(--surface-raised);font-size:11px;line-height:1.5;color:var(--text-secondary)}
+.paywall-purchase-message.error{border-color:var(--danger-border,var(--border));color:var(--danger,#B91C1C)}
+.paywall-purchase-message.success{border-color:var(--accent-border);color:var(--accent-text)}
+.paywall-legal-links{justify-content:center;margin:12px 0 4px}
+@media(max-width:520px){
+  .legal-modal{border-radius:15px}.legal-header{padding:15px}.legal-body{padding:15px;gap:14px}.legal-footer{padding:10px 15px calc(10px + var(--pq-safe-bottom))}
+  .account-legal-links button,.paywall-legal-links button{flex:1;justify-content:center;min-width:calc(50% - 8px)}
+  .paywall-plan-action{font-size:9px;padding:8px 5px}
+}

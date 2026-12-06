@@ -1536,6 +1536,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
     sourceTitle: 'Pearls of Wisdom: Plastic & Reconstructive Surgery Board Review',
     sourceChapter: 32, sourcePages: '303', sourceEdition: '3rd edition (2016)',
   },
+  {
     id: 'pearls:ch12:tattoo-wavelength-examples',
     topic: 'Lasers',
     world: 'Aesthetic Surgery',
@@ -2519,6 +2520,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
     sourceTitle: 'Pearls of Wisdom: Plastic & Reconstructive Surgery Board Review',
     sourceChapter: 31, sourcePages: '286', sourceEdition: '3rd edition (2016)',
   },
+  {
     id: 'pearls:ch38:surgical-goals',
     lessonId: 'hand-rheumatoid-arthritis', topic: 'Hand Arthritis', world: 'Hand & Upper Extremity',
     sectionId: 'rheumatoid-hand-surgery', sectionTitle: 'Surgical goals',
@@ -2705,6 +2707,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
     sourceTitle: 'Pearls of Wisdom: Plastic & Reconstructive Surgery Board Review',
     sourceChapter: 38, sourcePages: '355–356', sourceEdition: '3rd edition (2016)',
   },
+  {
     id: 'pearls:ch38:heberden-nodes',
     lessonId: 'hand-osteoarthritis', topic: 'Hand Arthritis', world: 'Hand & Upper Extremity',
     sectionId: 'heberden-nodes', sectionTitle: 'Heberden nodes',
@@ -2946,6 +2949,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
     sourceTitle: 'Pearls of Wisdom: Plastic & Reconstructive Surgery Board Review',
     sourceChapter: 33, sourcePages: '312', sourceEdition: '3rd edition (2016)',
   },
+  {
     id: 'pearls:ch34:focal-vs-diffuse',
     lessonId: 'hand-compression-neuropathies', topic: 'Nerve compression syndromes', world: 'Hand & Upper Extremity',
     sectionId: 'focal-vs-diffuse', sectionTitle: 'Electrodiagnostic localisation',
@@ -3518,6 +3522,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
     sourceTitle: 'Pearls of Wisdom: Plastic & Reconstructive Surgery Board Review',
     sourceChapter: 3, sourcePages: "18", sourceEdition: '3rd edition (2016)',
   },
+  {
     id: 'pearls:ch3:levator-function-measure',
     topic: 'Blepharoptosis',
     world: 'Aesthetic Surgery',
@@ -3909,6 +3914,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
     sourceTitle: 'Pearls of Wisdom: Plastic & Reconstructive Surgery Board Review',
     sourceChapter: 3, sourcePages: "25", sourceEdition: '3rd edition (2016)',
   },
+  {
     id: 'pearls:ch4:mechanism',
     topic: 'Neurotoxins',
     world: 'Aesthetic Surgery',
@@ -5432,6 +5438,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
     sourceTitle: 'Pearls of Wisdom: Plastic & Reconstructive Surgery Board Review',
     sourceChapter: 7, sourcePages: "57", sourceEdition: '3rd edition (2016)',
   },
+  {
     id: 'pearls:ch7:ear-vascular-supply',
     sectionTitle: "Auricular anatomy and innervation",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Ear reconstruction', world: 'Head & Neck',
@@ -10288,6 +10295,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
     "sourcePages": "151–156",
     "sourceEdition": "3rd edition (2016)"
   },
+  {
     "id": "pearls:ch19:bia-alcl-mass-workup",
     "lessonId": "breast-augmentation",
     "topic": "Breast implant safety",
@@ -10973,6 +10981,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
     "sourceEdition": "3rd edition (2016)"
   }
 ,
+  {
     id: 'pearls:ch31:glomus-hildreth-sign',
     lessonId: 'hand-masses',
     topic: 'Benign and malignant masses of the hand',
@@ -11532,6 +11541,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
     "sourcePages": "211–216",
     "sourceEdition": "3rd edition (2016)"
   },
+  {
     "id": "pearls:ch25:breast-footprint-shaping",
     "lessonId": "autologous-breast-reconstruction",
     "topic": "Microsurgical Breast Reconstruction",

@@ -153,8 +153,13 @@ function isReviewedQuestion(question: LessonQuestion): boolean {
     ['content-inspected', 'clinically-reviewed', 'approved'].includes(question.reviewStatus || '');
 }
 
+/**
+ * Conservative source-text heuristic, not a substitute for clinical curation.
+ * It only marks explicit emergency/safety vocabulary in the source question,
+ * its tags, answer or explanation; flagged items should be reviewed before release.
+ */
 function isCriticalSafetyQuestion(question: LessonQuestion): boolean {
-  const signals = [...(question.weakPointTags || []), question.sourceTopic || '', question.prompt].join(' ');
+  const signals = [...(question.weakPointTags || []), question.sourceTopic || '', question.prompt, question.answer, question.explanation].join(' ');
   return /airway|haemorrhage|hemorrhage|shock|compartment|vascular compromise|perfusion|ischaemia|ischemia|inhalation injury|resuscitation|\bATLS\b|\bABCDE\b|vision threat|orbital compartment|arterial injury|venous congestion|sepsis|life-threatening bleeding/i.test(signals);
 }
 

@@ -646,6 +646,12 @@
 .flash-world>header{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
 .flash-world>header b{font-size:12px}.flash-world>header small{font-size:10px;color:#8491a4}
 .flash-topic-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.flash-high-yield{border:1px solid #393451;background:#171626;border-radius:11px;padding:10px;margin-bottom:9px}
+.flash-high-yield-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.flash-high-yield-heading b{font:600 11px 'Space Grotesk';color:#d8ceff}
+.flash-high-yield-heading small{font-size:9px;color:#988dbd}
+.flash-high-yield .flash-topic-list{padding-left:8px}
+
 .flash-topic-list button{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;border:1px solid #283544;background:#151e29;color:#d1d9e5;border-radius:9px;padding:10px}
 .flash-topic-list button>span:first-child{min-width:0}
 .flash-topic-list b{display:block;font-size:10px;line-height:1.4}

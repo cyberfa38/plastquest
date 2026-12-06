@@ -20,7 +20,7 @@ Deck size: **21 cards** (12 chest wall, 9 abdominal wall).
 - Intercostal muscle flap reinforcement, bronchopleural fistula and empyema principles.
 - Sternal wound infection risk factors and selected rigid fixation.
 - Abdominal component separation advancement, perforator-sparing modifications and TAR advantages.
-- Polypropylene versus ePTFE incorporation and infection handling.
+- Polypropylene versus ePTFE incorporation and infection handling, with fascial closure plus underlay reinforcement.
 - Loss-of-domain physiological monitoring.
 - Regional abdominal wall flap options, skin versus musculofascial defects and desmoid tumour management.
 

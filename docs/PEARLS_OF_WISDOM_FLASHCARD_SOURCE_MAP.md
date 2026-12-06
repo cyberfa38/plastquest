@@ -729,3 +729,15 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_89_REVIEW.md`.
 - Cards remain `source-extracted`; independent specialist sign-off is not claimed.
 - **Next Pearls flashcard chapter: Chapter 90 — Infiltration and Extravasation Injuries (printed p. 841 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 90: Infiltration and Extravasation Injuries
+- Inspected Pearls of Wisdom Chapter 90, printed pp. 841–849, and added **29 targeted flashcards** in `src/data/pearlsChapter90.ts`.
+- Integrated the deck into `src/data/pearlsFlashcards.ts`; mapped cards to existing `soft-tissue-trauma` lesson sections. The repository has no dedicated extravasation lesson; this is the closest existing destination and is explicitly documented as a cross-topic mapping. No Study Room lesson content or Knowledge Checks were modified.
+- QA: 29 unique IDs and question stems; all mapped section IDs valid; no exact overlap with the existing 10 Study Room Knowledge Check prompts; no aggregate deck ID conflicts; exactly one import and one aggregate registration.
+- Coverage: terminology and classification; risk factors and recognition; immediate response and prevention; tissue injury mechanisms; vasopressor extravasation and phentolamine; drug-specific compresses; anthracycline/doxorubicin and dexrazoxane; vinca alkaloids and taxanes; hyaluronidase; Gault saline washout; surgery/compartment syndrome; central-line events; purple glove syndrome; delayed tissue injury and selected operative adjuncts.
+- Contemporary safeguards: use agent-specific rather than universal warm/cold compress rules; use current ONS/ASCO 2025 recommendations; dexrazoxane within 6 hours per current protocol; avoid embedding a universal drug dose; phentolamine for alpha-adrenergic vasopressor extravasation; do not treat Gault washout as routine; do not repeat the old Pearls necrosis intervals as fixed safe deadlines.
+- Sources: Pearls Chapter 90 pp. 841–849; ONS/ASCO antineoplastic extravasation guideline (2025; DOI 10.1200/OP-25-00579); eviQ extravasation procedure; IAEM peripheral vasopressor guideline (2024); UEMS ETR PRAS Version 2/2024 critical conditions pp. 151–152. Janis *Essentials* was checked for adjacent soft-tissue/arterial trauma material; no dedicated IV extravasation chapter identified.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_90_REVIEW.md`.
+- Cards remain `source-extracted`; independent specialist sign-off is not claimed.
+- **Next Pearls flashcard chapter: Chapter 91 — Basic Statistical Methods (printed p. 854 onward).**

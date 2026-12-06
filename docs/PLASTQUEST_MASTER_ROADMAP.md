@@ -5239,3 +5239,14 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_57_REVIEW.md`.
 - Technical closure complete: CI run [`47656150752`](https://github.com/cyberfa38/plastquest/actions/runs/47656150752) passed `npm install`, `npm run build` and `npm run worker:check`. Chapter 57 is closed.
 - **Next Pearls flashcard chapter: Chapter 58 — Malignant Melanoma: Basis and Treatment (printed p. 567 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 58: Malignant Melanoma
+- Completed source-first review of Pearls of Wisdom Chapter 58, printed pp. 567–573.
+- Added **35 original flashcards** and integrated them into the main Pearls flashcard index. Coverage includes melanoma risk and subtypes, clinical assessment, diagnostic biopsy, pathology, Breslow thickness, AJCC8 staging, imaging, wide local excision, SLNB, nodal and in-transit disease, systemic therapy, nail-unit melanoma, reconstruction and follow-up.
+- Cross-checked against Janis Essentials Chapter 20 (pp. 255–275), Q&A Companion Chapter 20 (pp. 181–197) and UEMS ETR PRAS Version 2/2024 (pp. 127–132).
+- Reconciled the 2016 source with the ESMO cutaneous melanoma guideline update approved November 2024 and the 2024 EADO/EDF/EORTC treatment guideline. Corrected outdated completion lymphadenectomy and systemic-treatment recommendations; aligned AJCC8, WLE margins, SLNB thresholds, imaging and contemporary adjuvant/neoadjuvant therapy.
+- Mapped cards to the verified existing `skin-soft-tissue-melanoma-focused` lesson sections as destinations only. Study Room content, routes, checkpoints and Knowledge Checks were not used as source material or modified.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_58_REVIEW.md`.
+- Technical closure pending all three CI gates: `npm install`, `npm run build` and `npm run worker:check`.
+- **Next Pearls flashcard chapter: Chapter 59 — Craniofacial Syndromes (printed p. 577 onward).**

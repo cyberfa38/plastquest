@@ -717,3 +717,15 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_88_REVIEW.md`.
 - Cards remain `source-extracted`; independent specialist sign-off is not claimed.
 - **Next Pearls flashcard chapter: Chapter 89 — Gender Confirmation Surgery (printed p. 835 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 89: Gender Confirmation Surgery
+- Inspected Pearls of Wisdom Chapter 89, printed pp. 835–840, and added **21 targeted flashcards** in `src/data/pearlsChapter89.ts`.
+- Integrated the deck into `src/data/pearlsFlashcards.ts`; all cards map to verified sections of the existing Gender Affirmation Surgery Study Room lesson (`gender-affirmation-surgery`). No Study Room lesson content or Knowledge Checks were modified.
+- Duplication control: 21 unique IDs and question stems, all valid section IDs, no exact overlap with the 20 existing Study Room MCQ prompts.
+- Added details beyond existing lesson checkpoints: hormone effects and fertility counselling; chest anatomy and binding; neoclitoris tissue source; bowel vaginoplasty trade-offs; rectal injury and rectovaginal fistula considerations; specific metoidioplasty releases and urethral flap; flap-specific donor, sensory and vascular considerations; nasal/mandibular morphology; voice feminisation.
+- Contemporary safeguards: no fixed hormone outcome is promised; morphology is described as population tendencies; bowel vaginoplasty is not presented as eliminating dilation; rectal injury/diversion management is individualised; flap choices are described as trade-offs; oestrogen is not routinely stopped by blanket rule.
+- Source alignment: Pearls Chapter 89 pp. 835–840; Janis *Essentials of Plastic Surgery*, 3rd ed., Chapter 126, pp. 1775–1796; Jones & Janis *Q&A Companion*, 2nd ed., Chapter 126, pp. 1126–1137; UEMS ETR PRAS Version 2/2024, pp. 82–83; WPATH SOC8 (2022); Association of Anaesthetists perioperative guidance (2024); phalloplasty systematic reviews (PMIDs 35442466, 36031521, 41133896).
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_89_REVIEW.md`.
+- Cards remain `source-extracted`; independent specialist sign-off is not claimed.
+- **Next Pearls flashcard chapter: Chapter 90 — Infiltration and Extravasation Injuries (printed p. 841 onward).**

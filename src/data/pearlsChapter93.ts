@@ -400,8 +400,8 @@ const rows: Row[] = [
   {
     id: 'dynamic-pectoralis-assessment',
     lessonId: 'breast-assessment',
-    topic: 'Skin & Laser High Yield',
-    world: 'Aesthetic Surgery',
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
     sectionId: 'skin-laser-high-yield',
     sectionTitle: 'Skin rejuvenation, resurfacing and laser safety',
     q: 'How can pectoralis major function be assessed dynamically after mastectomy?',
@@ -460,8 +460,8 @@ const rows: Row[] = [
   {
     id: 'galactorrhea-before-augmentation',
     lessonId: 'breast-assessment',
-    topic: 'Skin & Laser High Yield',
-    world: 'Aesthetic Surgery',
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
     sectionId: 'skin-laser-high-yield',
     sectionTitle: 'Skin rejuvenation, resurfacing and laser safety',
     q: 'How should spontaneous milky nipple discharge be assessed before elective breast augmentation?',
@@ -666,8 +666,8 @@ const rows: Row[] = [
   {
     id: 'post-reduction-mammographic-patterns',
     lessonId: 'breast-reduction',
-    topic: 'Skin & Laser High Yield',
-    world: 'Aesthetic Surgery',
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
     sectionId: 'skin-laser-high-yield',
     sectionTitle: 'Skin rejuvenation, resurfacing and laser safety',
     q: 'Which mammographic changes may be expected after reduction mammoplasty?',
@@ -678,8 +678,8 @@ const rows: Row[] = [
   {
     id: 'pectoralis-major-innervation',
     lessonId: 'breast-anatomy-embryology',
-    topic: 'Skin & Laser High Yield',
-    world: 'Aesthetic Surgery',
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
     sectionId: 'skin-laser-high-yield',
     sectionTitle: 'Skin rejuvenation, resurfacing and laser safety',
     q: 'Which nerves supply pectoralis major, and how do their territories differ?',
@@ -1828,6 +1828,577 @@ const rows: Row[] = [
     a: "High-energy facial trauma can coexist with cervical spine injury; maintain spinal precautions until it is appropriately excluded.",
     e: "The source reports a clinically important association with spinal injury. Assess neurological status and use imaging according to trauma protocols and mechanism.",
     p: "921"
+  },
+  {
+    id: "breast-carcinoma-after-reduction",
+    lessonId: "breast-reconstruction",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast pathology",
+    sectionTitle: "Breast pathology and oncologic considerations",
+    q: "What is the next step when a reduction mammaplasty specimen contains invasive ductal carcinoma?",
+    a: "Determine tumour margins and decide whether completion mastectomy is required.",
+    e: "Determine tumour margins and decide whether completion mastectomy is required.",
+    p: "871"
+  },
+
+  {
+    id: "explant-contouring-selection",
+    lessonId: "breast-aesthetic-surgery",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Implant removal and mastopexy",
+    sectionTitle: "Implant removal and mastopexy",
+    q: "What factors guide breast contouring after implant removal and whether it can be performed at the same operation?",
+    a: "Preoperative ptosis is important because it remains after implant removal; the source gives a minimum residual breast thickness of 4 cm for same-setting contouring and implant removal.",
+    e: "Preoperative ptosis remains unchanged after implant removal. The source specifies a minimum residual breast thickness of 4 cm for same-setting contouring and implant removal.",
+    p: "871"
+  },
+
+  {
+    id: "endoscopic-augmentation-malposition",
+    lessonId: "breast-augmentation",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast augmentation",
+    sectionTitle: "Breast augmentation",
+    q: "Compared with traditional transaxillary submuscular augmentation, what complication is reduced with endoscopic techniques?",
+    a: "Implant malposition.",
+    e: "Implant malposition.",
+    p: "871"
+  },
+
+  {
+    id: "cooper-ligament-ptosis",
+    lessonId: "breast-anatomy",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast anatomy",
+    sectionTitle: "Breast anatomy and landmarks",
+    q: "What structure becomes elongated and lax in breast ptosis?",
+    a: "The Cooper ligaments.",
+    e: "The Cooper ligaments.",
+    p: "871"
+  },
+
+  {
+    id: "fat-grafting-cpt-source",
+    lessonId: "breast-reconstruction",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast reconstruction",
+    sectionTitle: "Breast reconstruction",
+    q: "Which CPT code does the source give for fat grafting?",
+    a: "CPT 20926.",
+    e: "The source describes code 20926 for tissue grafts, including fat grafting.",
+    p: "871"
+  },
+
+  {
+    id: "implant-underfilling-rupture",
+    lessonId: "breast-augmentation",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast augmentation",
+    sectionTitle: "Breast augmentation",
+    q: "What may happen if a breast implant is underfilled below the manufacturer's recommended minimum?",
+    a: "Implant longevity may decrease and early rupture may occur.",
+    e: "The source associates underfilling below the manufacturer's recommended minimum with reduced implant longevity and early rupture.",
+    p: "872"
+  },
+
+  {
+    id: "extended-ld-breast-reconstruction",
+    lessonId: "breast-reconstruction",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast reconstruction",
+    sectionTitle: "Breast reconstruction",
+    q: "What advantage does an extended latissimus dorsi flap have over a standard latissimus dorsi flap in breast reconstruction?",
+    a: "A decreased need for an additional breast implant.",
+    e: "The source states that an extended latissimus dorsi flap decreases the need for adjuvant breast implantation.",
+    p: "872"
+  },
+
+  {
+    id: "liposuction-breast-reduction-fat",
+    lessonId: "breast-reduction",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast reduction",
+    sectionTitle: "Breast reduction",
+    q: "In what type of breast composition is reduction by liposuction most useful according to the source?",
+    a: "When approximately 50% of the breast is fat.",
+    e: "The source gives 50% as the fat proportion.",
+    p: "872"
+  },
+
+  {
+    id: "radiation-delayed-autologous-reconstruction",
+    lessonId: "breast-reconstruction",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast reconstruction",
+    sectionTitle: "Breast reconstruction",
+    q: "In a young patient undergoing mastectomy with postoperative radiation, what reconstruction timing and tissue type does the source favour?",
+    a: "Delayed reconstruction with autologous tissue.",
+    e: "The source recommends delayed autologous reconstruction in this setting.",
+    p: "872"
+  },
+
+  {
+    id: "tram-radiation-timing-complications",
+    lessonId: "breast-reconstruction",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast reconstruction",
+    sectionTitle: "Breast reconstruction",
+    q: "In the source's comparison of TRAM reconstruction before versus after radiation, how did early and late complications differ?",
+    a: "Early complications did not differ; late complications were more frequent with immediate reconstruction.",
+    e: "This reproduces the comparison stated in the source.",
+    p: "872"
+  },
+
+  {
+    id: "brca2-female-risk-source",
+    lessonId: "breast-oncology",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast pathology and oncology",
+    sectionTitle: "Breast pathology and oncologic considerations",
+    q: "What lifetime breast cancer risk does the source give for a woman with a BRCA2 mutation?",
+    a: "60%.",
+    e: "The source gives a 60% lifetime incidence.",
+    p: "872"
+  },
+
+  {
+    id: "lateral-pectoral-dissection-nac-sensation",
+    lessonId: "breast-anatomy",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast anatomy",
+    sectionTitle: "Breast anatomy and landmarks",
+    q: "What sensory complication may follow sharp dissection lateral to the lateral edge of pectoralis major during augmentation?",
+    a: "Numbness of the nipple–areola complex.",
+    e: "The source attributes NAC sensation to the fourth and fifth anterolateral intercostal nerves in this context.",
+    p: "872"
+  },
+
+  {
+    id: "breast-landmarks-nipple-footprint",
+    lessonId: "breast-anatomy",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast anatomy",
+    sectionTitle: "Breast anatomy and landmarks",
+    q: "What landmarks does the source identify for new nipple position and the lateral border of the breast footprint?",
+    a: "The inframammary fold is the marking for the new nipple position; the anterior axillary fold is the lateral border of the breast footprint.",
+    e: "These are the two landmarks stated in the source.",
+    p: "873"
+  },
+
+  {
+    id: "breast-sensory-innervation",
+    lessonId: "breast-anatomy",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast anatomy",
+    sectionTitle: "Breast anatomy and landmarks",
+    q: "What nerves provide sensation to the nipple–areola complex and other breast regions?",
+    a: "NAC sensation is mainly from the fourth intercostal nerve, with anterolateral branches of the third to fifth intercostal nerves also described. The source describes cervical branches from the third and fourth for the upper breast and anterior cutaneous branches for the medial and inferior breast.",
+    e: "The answer consolidates the source's separate descriptions of breast sensory territories.",
+    p: "873, 875"
+  },
+
+  {
+    id: "breast-ptosis-pseudoptosis-grades",
+    lessonId: "breast-reduction",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast reduction",
+    sectionTitle: "Breast reduction",
+    q: "How does the source define pseudoptosis and first- and second-degree breast ptosis?",
+    a: "In pseudoptosis, the nipple remains above the inframammary fold while the breast mass descends below the NAC. In first-degree ptosis, the NAC reaches the IMF. In second-degree ptosis, the nipple is below the IMF but is not the lowest point of the breast.",
+    e: "These definitions follow the source's descriptions.",
+    p: "873"
+  },
+
+  {
+    id: "polymastia-location",
+    lessonId: "breast-anatomy",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast anatomy",
+    sectionTitle: "Breast anatomy and landmarks",
+    q: "Where are accessory mammary structures most commonly found in polymastia?",
+    a: "In the axilla.",
+    e: "The source identifies the axilla as the most common location.",
+    p: "873"
+  },
+
+  {
+    id: "fibroadenoma-adolescent-asymmetry",
+    lessonId: "breast-pathology",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast pathology",
+    sectionTitle: "Breast pathology and oncologic considerations",
+    q: "What is the source's most common cause of progressive unilateral breast enlargement with a palpable mass in a teenage girl?",
+    a: "Fibroadenoma; the source states that it should be excised.",
+    e: "This is the diagnosis and management stated in the source.",
+    p: "873"
+  },
+
+  {
+    id: "nac-cyanosis-after-reduction",
+    lessonId: "breast-reduction",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast reduction",
+    sectionTitle: "Breast reduction",
+    q: "What is the first treatment for nipple–areola complex cyanosis after breast reduction?",
+    a: "Release the sutures surrounding the NAC and return to the operating room.",
+    e: "The source specifies release of the surrounding sutures and return to the OR.",
+    p: "873"
+  },
+
+  {
+    id: "free-nipple-graft-criteria",
+    lessonId: "breast-reduction",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast reduction",
+    sectionTitle: "Breast reduction",
+    q: "What criteria for free nipple grafting are listed in the source?",
+    a: "Reduction greater than 1,500 g, nipple transposition greater than 25 cm, and a history of smoking or diabetes.",
+    e: "These thresholds and risk factors are listed in the source.",
+    p: "873"
+  },
+
+  {
+    id: "mammography-implant-quality-factors",
+    lessonId: "breast-imaging",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast imaging",
+    sectionTitle: "Breast imaging and implant complications",
+    q: "What factors affect mammographic quality in patients with breast implants?",
+    a: "Implant position, capsular contracture and native breast volume.",
+    e: "The source lists these three factors.",
+    p: "873"
+  },
+
+  {
+    id: "gynecomastia-medication-causes",
+    lessonId: "gynecomastia",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Gynecomastia",
+    sectionTitle: "Gynecomastia",
+    q: "Which medications does the source list as possible causes of gynecomastia?",
+    a: "Tagamet, digoxin, minocycline and spironolactone.",
+    e: "Medication names are reproduced from the source.",
+    p: "874"
+  },
+
+  {
+    id: "lejour-reduction-principles",
+    lessonId: "breast-reduction",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast reduction",
+    sectionTitle: "Breast reduction",
+    q: "What are the key elements of the Lejour reduction mammaplasty described in the source?",
+    a: "Central vertical gland excision, skin excision in one direction and an upper pedicle; the resection endpoint is more difficult to determine.",
+    e: "These are the technical elements listed in the source.",
+    p: "874"
+  },
+
+  {
+    id: "sle-free-flap-hypercoagulability",
+    lessonId: "breast-reconstruction",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast reconstruction",
+    sectionTitle: "Breast reconstruction",
+    q: "Which condition does the source identify as increasing hypercoagulability risk in free-flap reconstruction?",
+    a: "Systemic lupus erythematosus (SLE).",
+    e: "The source specifically identifies SLE.",
+    p: "874"
+  },
+
+  {
+    id: "periareolar-mastopexy-areolar-widening",
+    lessonId: "breast-mastopexy",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Mastopexy",
+    sectionTitle: "Implant removal and mastopexy",
+    q: "What is the most frequent complication after periareolar mastopexy?",
+    a: "Areolar widening.",
+    e: "The source identifies areolar widening.",
+    p: "874"
+  },
+
+  {
+    id: "tuberous-breast-features-treatment",
+    lessonId: "breast-congenital-deformity",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Congenital breast deformities",
+    sectionTitle: "Congenital breast deformities",
+    q: "What features define a tuberous breast, and what treatment does the source describe?",
+    a: "Features include a constricted breast, narrow breast diameter, superiorly displaced IMF, enlarged areola and breast hypoplasia. Treatment includes augmentation, IMF adjustment, radial scoring of glandular tissue and areola reduction.",
+    e: "This combines the source's definition and treatment list without adding further options.",
+    p: "874"
+  },
+
+  {
+    id: "implant-long-term-reoperation-deflation-contracture",
+    lessonId: "breast-augmentation",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast augmentation",
+    sectionTitle: "Breast augmentation",
+    q: "What long-term implant outcomes are reported in the source?",
+    a: "The source reports additional procedures in 25% of patients within 13 years, annual deflation of 1%, and capsular contracture of approximately 20% to 25%.",
+    e: "These figures are presented as reported in the source.",
+    p: "874"
+  },
+
+  {
+    id: "free-tram-smoking-effects",
+    lessonId: "breast-reconstruction",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast reconstruction",
+    sectionTitle: "Breast reconstruction",
+    q: "Which outcomes are increased and which are not increased in smokers undergoing free TRAM reconstruction according to the source?",
+    a: "Increased: mastectomy-skin necrosis, abdominal-skin necrosis and hernia. Not increased: vessel thrombosis, fat necrosis, flap loss or wound infection.",
+    e: "The answer preserves the source's stated comparison.",
+    p: "875"
+  },
+
+  {
+    id: "gynecomastia-grades",
+    lessonId: "gynecomastia",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Gynecomastia",
+    sectionTitle: "Gynecomastia",
+    q: "How does the source grade gynecomastia?",
+    a: "Grade I: mild enlargement without redundant skin. Grade IIA: moderate enlargement without redundant skin. Grade IIB: moderate enlargement with skin redundancy. Grade III: marked enlargement with significant redundant skin.",
+    e: "The four grades are reproduced from the source.",
+    p: "875"
+  },
+
+  {
+    id: "gynecomastia-treatment-options",
+    lessonId: "gynecomastia",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Gynecomastia",
+    sectionTitle: "Gynecomastia",
+    q: "Which treatment methods for gynecomastia are listed in the source?",
+    a: "Suction lipectomy, concentric skin excision, amputation with free nipple grafting, and glandular resection with liposuction.",
+    e: "These are the listed methods.",
+    p: "875"
+  },
+
+  {
+    id: "delayed-mastopexy-after-explant",
+    lessonId: "breast-mastopexy",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Mastopexy",
+    sectionTitle: "Implant removal and mastopexy",
+    q: "What general indications for delayed mastopexy after implant explantation are listed in the source?",
+    a: "Marked ptosis requiring nipple elevation greater than 4 cm, breast mound thickness less than 4 cm, and smoking history.",
+    e: "These indications are reproduced from the source.",
+    p: "875"
+  },
+
+  {
+    id: "grade-two-ptosis-wise-mastopexy",
+    lessonId: "breast-mastopexy",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Mastopexy",
+    sectionTitle: "Implant removal and mastopexy",
+    q: "What procedure does the source describe for grade II breast ptosis requiring 2 to 4 cm of NAC repositioning?",
+    a: "Wise-pattern mastopexy.",
+    e: "The source associates 2 to 4 cm of NAC repositioning with Wise-pattern mastopexy.",
+    p: "875"
+  },
+
+  {
+    id: "pseudoptosis-wedge-excision",
+    lessonId: "breast-mastopexy",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Mastopexy",
+    sectionTitle: "Implant removal and mastopexy",
+    q: "What procedure does the source recommend for breast pseudoptosis?",
+    a: "Wedge excision from the inframammary fold.",
+    e: "The source specifies wedge excision from the IMF.",
+    p: "875"
+  },
+
+  {
+    id: "nipple-sparing-mastectomy-candidates",
+    lessonId: "breast-oncology",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast pathology and oncology",
+    sectionTitle: "Breast pathology and oncologic considerations",
+    q: "Which patients does the source list as candidates for nipple-sparing mastectomy?",
+    a: "Tumour size 3 cm or less, tumour at least 2 cm from the nipple, no multicentric disease and clinically negative nodes.",
+    e: "These are the criteria stated in the source.",
+    p: "875"
+  },
+
+  {
+    id: "tram-umbilicus-mesh-position",
+    lessonId: "breast-reconstruction",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast reconstruction",
+    sectionTitle: "Breast reconstruction",
+    q: "After bilateral TRAM elevation, what primarily supplies the umbilicus, and where does the source recommend placing mesh to reduce hernia recurrence?",
+    a: "The ligamentum teres primarily supplies the umbilicus. The source recommends mesh between the rectus muscle and posterior rectus sheath.",
+    e: "Both details are stated in the source.",
+    p: "875"
+  },
+
+  {
+    id: "breast-reduction-satisfaction-breastfeeding",
+    lessonId: "breast-reduction",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast reduction",
+    sectionTitle: "Breast reduction",
+    q: "What does the source identify as the greatest dissatisfaction after breast reduction, and what breastfeeding rate does it report?",
+    a: "Noticeable scarring; 30% breastfeeding.",
+    e: "Both points are reported in the source.",
+    p: "876"
+  },
+
+  {
+    id: "implant-rupture-mri-linguine",
+    lessonId: "breast-imaging",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast imaging",
+    sectionTitle: "Breast imaging and implant complications",
+    q: "What imaging study does the source recommend for silicone implant rupture, and what is the linguine sign?",
+    a: "MRI. The linguine sign consists of multiple curvilinear low-signal-intensity lines within high-signal-intensity silicone gel.",
+    e: "This reproduces the imaging description in the source.",
+    p: "876"
+  },
+
+  {
+    id: "post-reduction-fat-necrosis",
+    lessonId: "breast-pathology",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast pathology",
+    sectionTitle: "Breast pathology and oncologic considerations",
+    q: "What is the diagnosis of a firm, painless breast mass appearing six weeks after reduction mammaplasty?",
+    a: "Fat necrosis.",
+    e: "The source gives fat necrosis as the diagnosis.",
+    p: "876"
+  },
+
+  {
+    id: "chest-wall-deformities-breast",
+    lessonId: "breast-congenital-deformity",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Congenital breast deformities",
+    sectionTitle: "Congenital breast deformities",
+    q: "Which chest-wall abnormalities are described in the source, including Poland syndrome?",
+    a: "The source describes anterior thoracic hypoplasia, pectus excavatum, pectus carinatum, Poland syndrome and sternal cleft. Poland syndrome may include absence or hypoplasia of the sternal head of pectoralis, breast or nipple hypoplasia, ipsilateral upper-limb anomalies and chest-wall abnormalities.",
+    e: "This is a condensed transcription of the source's descriptions.",
+    p: "876"
+  },
+
+  {
+    id: "pubertal-gynecomastia-observation",
+    lessonId: "gynecomastia",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Gynecomastia",
+    sectionTitle: "Gynecomastia",
+    q: "What initial management does the source recommend for pubertal gynecomastia without other abnormalities?",
+    a: "Observation and follow-up in 12 months.",
+    e: "The source specifies observation and 12-month follow-up.",
+    p: "876"
+  },
+
+  {
+    id: "silicone-implant-age-source",
+    lessonId: "breast-augmentation",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast augmentation",
+    sectionTitle: "Breast augmentation",
+    q: "What minimum age for cosmetic silicone gel breast augmentation does the source report?",
+    a: "22 years.",
+    e: "The source states FDA approval for silicone gel breast implants in women aged 22 and older.",
+    p: "877"
+  },
+
+  {
+    id: "male-nac-position",
+    lessonId: "breast-anatomy",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast anatomy",
+    sectionTitle: "Breast anatomy and landmarks",
+    q: "What shape and location of the male nipple–areola complex does the source describe?",
+    a: "Oval, located at the fourth to fifth intercostal spaces.",
+    e: "This reproduces the source's description.",
+    p: "877"
+  },
+
+  {
+    id: "textured-smooth-implant-comparison",
+    lessonId: "breast-augmentation",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast augmentation",
+    sectionTitle: "Breast augmentation",
+    q: "How does the source compare textured and smooth silicone implants for rippling and capsular contracture?",
+    a: "Textured implants have an increased rate of rippling; the source states that capsular contracture is slightly less frequent with textured implants.",
+    e: "This comparison follows the source's true/false statements.",
+    p: "877"
+  },
+
+  {
+    id: "transaxillary-augmentation-nerve-injury",
+    lessonId: "breast-augmentation",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast augmentation",
+    sectionTitle: "Breast augmentation",
+    q: "Which nerves may be injured during transaxillary breast augmentation according to the source?",
+    a: "The intercostobrachial and medial brachial cutaneous nerves, which provide sensation to the medial upper arm.",
+    e: "The source identifies these nerves and sensory territory.",
+    p: "877"
+  },
+
+  {
+    id: "brca-risk-phyllodes",
+    lessonId: "breast-oncology",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast pathology and oncology",
+    sectionTitle: "Breast pathology and oncologic considerations",
+    q: "What BRCA-associated lifetime risks and phyllodes tumour features are given in the source?",
+    a: "The source gives 7% lifetime breast cancer risk for men with BRCA2, 85% for women with BRCA1 and 60% for women with BRCA2. Phyllodes tumours arise from periductal stromal cells; 90% are benign, and the source describes local excision and close annual surveillance.",
+    e: "This combines the source's BRCA risk figures and phyllodes description and management.",
+    p: "877"
   },
 ];
 

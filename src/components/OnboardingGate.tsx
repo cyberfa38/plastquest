@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { ArrowRight, BookOpen, Check, Languages, Sparkles, Stethoscope, Target } from 'lucide-react';
+import { setAppLanguage } from '../i18n';
 
 type Language = 'English' | 'Türkçe' | 'Español' | 'Deutsch' | 'Français';
 type Level = 'Medical student' | 'Resident' | 'Specialist';
@@ -42,6 +43,7 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
     try {
       localStorage.setItem(DONE_KEY, 'complete');
       localStorage.setItem('plastquest-preferences', JSON.stringify({ language, level, goal }));
+      setAppLanguage(languageLocale[language]);
       document.documentElement.lang = languageLocale[language];
       localStorage.setItem(START_KEY, startAt);
     } catch {}
@@ -59,7 +61,7 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
         <h1 id="onboarding-title">{tr ? 'Dilini seç' : 'Choose your language'}</h1>
         <p>{tr ? 'PLASTQUEST arayüz tercihlerini belirleyelim.' : 'Choose the language for your learning experience.'}</p>
         <div className="onboarding-options">
-          {(['English','Türkçe','Español','Deutsch','Français'] as Language[]).map(item => <button key={item} className={language === item ? 'selected' : ''} onClick={() => setLanguage(item)}><span>{({English:'🇬🇧', 'Türkçe':'🇹🇷', Español:'🇪🇸', Deutsch:'🇩🇪', Français:'🇫🇷'} as Record<Language,string>)[item]} {item}</span>{language === item && <Check size={18}/>}</button>)}
+          {(['English','Türkçe','Español','Deutsch','Français'] as Language[]).map(item => <button key={item} className={language === item ? 'selected' : ''} onClick={() => { setLanguage(item); setAppLanguage(languageLocale[item]); }}><span>{({English:'🇬🇧', 'Türkçe':'🇹🇷', Español:'🇪🇸', Deutsch:'🇩🇪', Français:'🇫🇷'} as Record<Language,string>)[item]} {item}</span>{language === item && <Check size={18}/>}</button>)}
         </div>
       </> : step === 1 ? <>
         <div className="onboarding-icon"><Target size={22}/></div>

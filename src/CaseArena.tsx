@@ -23,11 +23,10 @@ type Props = {
   onChallengeScore?: (score: number, maxScore: number) => void;
 };
 
-const CaseLoading = () => (
-  <div className="page case-arena" aria-live="polite">
-    <p>{t('caseArena.loading')}</p>
-  </div>
-);
+const CaseLoading = () => {
+  const { t } = useI18n();
+  return <div className="page case-arena" aria-live="polite"><p>{t('caseArena.loading')}</p></div>;
+};
 
 export default function CaseArena({ onExamComplete, initialCaseId, onChallengeScore }: Props) {
   const { t } = useI18n();

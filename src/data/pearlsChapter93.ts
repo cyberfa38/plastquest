@@ -570,15 +570,27 @@ const rows: Row[] = [
   },
 
   {
-    id: "brca-risk-phyllodes",
+    id: "brca-risk-source",
     lessonId: "breast-oncology",
     topic: "Breast High Yield",
     world: "Breast Surgery",
-    sectionId: "Breast pathology and oncology",
+    sectionId: "breast-pathology-and-oncology",
     sectionTitle: "Breast pathology and oncologic considerations",
-    q: "What BRCA-associated lifetime risks and phyllodes tumour features are given in the source?",
-    a: "The source gives 7% lifetime breast cancer risk for men with BRCA2, 85% for women with BRCA1 and 60% for women with BRCA2. Phyllodes tumours arise from periductal stromal cells; 90% are benign, and the source describes local excision and close annual surveillance.",
-    e: "This combines the source's BRCA risk figures and phyllodes description and management.",
+    q: "What lifetime breast cancer risks does the source report for BRCA1 and BRCA2?",
+    a: "7% for men with BRCA2, 85% for women with BRCA1 and 60% for women with BRCA2.",
+    e: "These risk figures are reproduced from the source.",
+    p: "872, 877"
+  },
+  {
+    id: "phyllodes-tumour-source",
+    lessonId: "breast-oncology",
+    topic: "Breast High Yield",
+    world: "Breast Surgery",
+    sectionId: "breast-pathology-and-oncology",
+    sectionTitle: "Breast pathology and oncologic considerations",
+    q: "What is a phyllodes tumour, and how does the source describe its management?",
+    a: "It arises from periductal stromal cells; the source states that 90% are benign and describes local excision with close annual surveillance.",
+    e: "This reproduces the source's description and management.",
     p: "877"
   },
 
@@ -765,19 +777,6 @@ const rows: Row[] = [
   },
 
   {
-    id: "brca2-female-risk-source",
-    lessonId: "breast-oncology",
-    topic: "Breast High Yield",
-    world: "Breast Surgery",
-    sectionId: "Breast pathology and oncology",
-    sectionTitle: "Breast pathology and oncologic considerations",
-    q: "What lifetime breast cancer risk does the source give for a woman with a BRCA2 mutation?",
-    a: "60%.",
-    e: "The source gives a 60% lifetime incidence.",
-    p: "872"
-  },
-
-  {
     id: "implant-long-term-reoperation-deflation-contracture",
     lessonId: "breast-augmentation",
     topic: "Breast High Yield",
@@ -915,7 +914,7 @@ const rows: Row[] = [
     sectionId: "Congenital breast deformities",
     sectionTitle: "Congenital breast deformities",
     q: "Which chest-wall abnormalities are described in the source, including Poland syndrome?",
-    a: "The source describes anterior thoracic hypoplasia, pectus excavatum, pectus carinatum, Poland syndrome and sternal cleft. Poland syndrome may include absence or hypoplasia of the sternal head of pectoralis, breast or nipple hypoplasia, ipsilateral upper-limb anomalies and chest-wall abnormalities.",
+    a: "Anterior thoracic hypoplasia is described with anterior chest-wall depression, posteriorly displaced ribs, ipsilateral breast hypoplasia and a superiorly displaced nipple complex. Pectus excavatum produces a concave anterior chest wall, usually in the lower third of the sternum. In pectus carinatum, the sternum and ribs are displaced anteriorly. Poland syndrome may include absence of the sternal head of pectoralis, breast or nipple hypoplasia and ipsilateral upper-limb anomalies. In sternal cleft, the sternum fails to fuse in the midline.",
     e: "This is a condensed transcription of the source's descriptions.",
     p: "876"
   },

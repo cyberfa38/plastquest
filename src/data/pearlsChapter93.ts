@@ -1395,7 +1395,7 @@ const rows: Row[] = [
     world: "Aesthetic Surgery",
     sectionId: "chemical-peels",
     sectionTitle: "Chemical peels",
-    q: "Which agent and concentration range is given for rejuvenation of fine facial rhytids?",
+    q: "Which agent and concentration range are used for rejuvenation of fine facial rhytids?",
     a: "Trichloroacetic acid (TCA), 15–35%.",
     e: "",
     p: "894"
@@ -1447,7 +1447,7 @@ const rows: Row[] = [
     world: "Aesthetic Surgery",
     sectionId: "dermabrasion",
     sectionTitle: "Dermabrasion and resurfacing",
-    q: "Which retinoid is used for skin preparation before dermabrasion, and what is stated about isotretinoin?",
+    q: "Which retinoid is used for skin preparation before dermabrasion, and what is the recommendation regarding isotretinoin?",
     a: "Tretinoin is used. Isotretinoin is contraindicated for one year before laser or dermabrasion because of scarring and delayed-healing risk.",
     e: "",
     p: "894"
@@ -4112,7 +4112,7 @@ const rows: Row[] = [
     world: "Hand Surgery",
     sectionId: "hand-surgery",
     sectionTitle: "Hand and wrist clinical problems",
-    q: "Which carpal bone is last to appear on radiographs, and at what age is given its appearance?",
+    q: "Which carpal bone is last to appear on radiographs, and at what age does it first appear?",
     a: "The pisiform, at approximately 6.5 years.",
     e: "",
     p: "955"
@@ -5906,7 +5906,7 @@ const rows: Row[] = [
     world: "Burns and wound healing",
     sectionId: "burns",
     sectionTitle: "Burns and wound healing",
-    q: "What adverse effect and limitation is associated with silver nitrate?",
+    q: "What adverse effect and limitation are associated with silver nitrate?",
     a: "Hyponatremia; it penetrates tissue poorly.",
     e: "",
     p: "966"
@@ -5932,7 +5932,7 @@ const rows: Row[] = [
     world: "Burns and wound healing",
     sectionId: "burns",
     sectionTitle: "Burns and wound healing",
-    q: "What adverse effects and useful property is associated with mafenide acetate (Sulfamylon)?",
+    q: "What adverse effects and useful property are associated with mafenide acetate (Sulfamylon)?",
     a: "It may cause metabolic acidosis and pain, but has excellent penetration of burn eschar.",
     e: "",
     p: "966"

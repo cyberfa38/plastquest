@@ -597,3 +597,15 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_78_REVIEW.md`.
 - Cards remain `source-extracted`; independent specialist sign-off is not claimed.
 - **Next Pearls flashcard chapter: Chapter 79 — Nasal Reconstruction (printed p. 761 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 79: Nasal Reconstruction
+- Inspected Pearls of Wisdom Chapter 79, printed pp. 761–764, and added **20 flashcards** in `src/data/pearlsChapter79.ts`.
+- Integrated the deck into `src/data/pearlsFlashcards.ts`; all cards map to the existing Nasal Reconstruction Study Room lesson (`head-neck-nasal-reconstruction`) using verified section IDs. No Study Room lesson content or Knowledge Checks were modified.
+- Coverage includes skin graft donor sites and limitations, secondary-intention healing, framework donor sources, cartilage warping, Zitelli bilobed flap design and dissection, nasolabial flap vascularity and staging, composite graft recipient-bed principles, forehead flap indication/division/donor site, nasal lining criteria/options, septal hinge-flap blood supply and free-flap lining for major defects.
+- Duplication control: omitted concepts already assessed by the existing nasal lesson Knowledge Checks (three-layer principle, 50% subunit rule, forehead flap blood supply and delayed thinning, septal door/pivot flap supply, alar support, soft-triangle options, composite graft selection, Rieger flap, alar case selection, nasolabial limitations, free-flap indication) and previous Pearls Chapter 8 nasal anatomy/rhinoplasty cards.
+- Contemporary cross-checks: StatPearls *Bilobed Flaps* (2023); *The Bilobed Flap — Critical Analysis and New Mathematically Precise Design* (2024, PMID 39224415); *Cartilage Warping in Rhinoplasty* (2024, PMCID PMC11013381); McGuire et al., *J Craniofac Surg* 2020, DOI 10.1097/SCS.0000000000006429; NCBI Bookshelf flap anatomy reviews; 2020 nasal cutaneous defect review (PMCID PMC7760386).
+- Safeguards: perichondrium removal is not presented as universal; bilobed angles and size thresholds are approximate; skin graft/secondary-intention selection is individualised; composite graft vascular-distance and flap division intervals are source-based guides rather than guarantees; free flaps are reserved for selected major defects.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_79_REVIEW.md`.
+- Cards remain `source-extracted`; independent specialist sign-off is not claimed.
+- **Next Pearls flashcard chapter: Chapter 80 — Mandibular Reconstruction (printed p. 765 onward).**

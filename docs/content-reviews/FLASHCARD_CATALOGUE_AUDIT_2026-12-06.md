@@ -122,8 +122,8 @@ After the audit and release gate are closed, continue with **Pearls of Wisdom Ch
 
 
 ## Chapter 28 catalogue update — 2026-12-06
-- Added 69 original Chapter 28 cards in three Pearls-derived decks: Reduction Mammoplasty: Patient Assessment and Operative Principles (23); NAC Perfusion, Complications and Revision (20); Mastopexy, Tuberous Breast and Augmentation-Mastopexy (26).
-- Current catalogue: **968 cards across 38 learner-facing topic decks** (899 cards/35 decks after Chapter 27, plus 69 cards/3 decks).
+- Added 70 original Chapter 28 cards in three Pearls-derived decks: Reduction Mammoplasty: Patient Assessment and Operative Principles (24); NAC Perfusion, Complications and Revision (20); Mastopexy, Tuberous Breast and Augmentation-Mastopexy (26).
+- Current catalogue: **969 cards across 38 learner-facing topic decks** (899 cards/35 decks after Chapter 27, plus 70 cards/3 decks).
 - Chapter 28 cards were derived directly from Pearls pp.239–245. Study Room was not used to create, order or organise them.
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_28_REVIEW.md`.
 - Chapter 26 duplicate export was corrected; the Chapter 26, 27 and 28 arrays are each spread into the exported catalogue once.

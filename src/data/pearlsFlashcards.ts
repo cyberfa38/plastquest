@@ -285,7 +285,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
     sectionId: 'resurfacing-hsv-prophylaxis', sectionTitle: 'Ablative resurfacing safety',
     question: 'What is the role of antiviral prophylaxis before perioral ablative laser resurfacing?',
     answer: 'Give antiviral prophylaxis to reduce HSV reactivation, even when the patient has no recognised history of cold sores.',
-    explanation: 'HSV reactivation is a recognised infectious complication after ablative resurfacing and may occur during re-epithelialisation. The Janis chapter describes starting prophylaxis before treatment and continuing through early healing; the exact drug and regimen should follow current local protocols and patient factors.',
+    explanation: 'HSV reactivation is a recognised infectious complication after ablative resurfacing and may occur during re-epithelialisation. Start prophylaxis before treatment and continue through early healing; choose the exact drug and regimen according to current local protocols and patient factors.',
     tags: ['lasers','resurfacing-hsv-prophylaxis'], sourceReviewStatus: 'source-extracted',
     sourceTitle: 'Janis Essentials of Plastic Surgery',
     sourceChapter: 11, sourcePages: '142', sourceEdition: '3rd edition (2022)',

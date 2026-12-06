@@ -57,3 +57,6 @@ The shared LessonRenderer keeps each checkpoint's reveal/hide state separate fro
 ## Limitations
 
 This is a source and educational-content audit, not independent specialist clinical sign-off. Final visual UI inspection remains with the project owner.
+## Flashcard catalogue quality gate — 2026-12-06
+- The Dupuytren recall deck was expanded from 19 to 20 cards with a clinical decision card on why longstanding PIP contractures may not be fully or safely correctable after fascial release.
+- The card reinforces realistic correction goals, secondary joint/volar soft-tissue contracture and neurovascular/joint-stability risks; it maps to the existing `pip-contracture` lesson section.

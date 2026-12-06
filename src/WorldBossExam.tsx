@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, CheckCircle2, Clock3, Crown, Heart, RotateCcw, Share2, Shield, Skull, Swords, Trophy, Zap } from 'lucide-react';
+import { ArrowLeft, Clock3, Crown, Heart, RotateCcw, Share2, Shield, Skull, Swords, Trophy, Zap } from 'lucide-react';
 import { errorHaptic, lightImpactHaptic, successHaptic } from './utils/haptics';
 import { buildBossSession, getBossWorlds, type BossLearnerLevel, type BossMode, type BossQuestion, type BossSession, type BossWorld } from './data/bossExamSources';
 import './styles.boss-exam.css';
@@ -43,7 +43,7 @@ async function shareScoreCard(result: RunResult, world: BossWorld, level: BossLe
   ctx.fillStyle = gradient; ctx.fillRect(0, 0, 1080, 1350);
   ctx.strokeStyle = '#4fe0bb'; ctx.lineWidth = 8; ctx.strokeRect(38, 38, 1004, 1274);
   ctx.fillStyle = '#8ca4bf'; ctx.font = '700 34px Arial'; ctx.fillText('PLASTQUEST  /  BOSS ARENA', 88, 142);
-  ctx.fillStyle = '#fff'; ctx.font = '800 82px Arial'; ctx.fillText(result.bossDefeated ? 'BOSS DEFEATED' : 'BOSS SURVIVED', 88, 310);
+  ctx.fillStyle = '#fff'; ctx.font = '800 82px Arial'; ctx.fillText(result.bossDefeated ? 'BOSS DEFEATED' : result.heartsRemaining <= 0 ? 'PLAYER DEFEATED' : 'BOSS SURVIVED', 88, 310);
   ctx.fillStyle = '#4fe0bb'; ctx.font = '700 48px Arial'; ctx.fillText(world.name.toUpperCase(), 92, 400);
   ctx.fillStyle = '#fff'; ctx.font = '800 190px Arial'; ctx.fillText(`${Math.round(result.score / Math.max(1, result.maxScore) * 100)}%`, 82, 690);
   ctx.fillStyle = '#b8c7d9'; ctx.font = '600 46px Arial'; ctx.fillText(`${result.score} / ${result.maxScore} correct decisions`, 92, 785);

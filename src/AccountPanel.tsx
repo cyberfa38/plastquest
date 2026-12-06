@@ -159,7 +159,7 @@ export default function AccountPanel({localName,onNameChange,xp,level,attempts,l
     const keys:string[]=[];for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key&&(key.startsWith('plastquest-state:')||key.startsWith('plastquest-lesson-progress:')||key==='plastquest-spaced-review-v1'))keys.push(key);}
     keys.forEach(key=>localStorage.removeItem(key));
    }catch{}
-   onRestore({});onNameChange('');
+   onRestore({done:[],completedTopics:[],xp:0,exams:{},aiOralHistory:[],flashcardProgress:{},studyProgress:{},masteryRecords:{},rewardLedger:[],earnedAchievementIds:[],completedQuestIds:[],lessonReviewQueue:[],lessonProgress:{}});onNameChange('');
    try{await authClient.signOut()}catch{}
    setDeleteConfirmOpen(false);setDeletePhrase('');setSyncStatus('idle');
    setMessage('Your account and linked PLASTQUEST records have been deleted.');setIsError(false);

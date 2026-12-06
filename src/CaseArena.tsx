@@ -54,7 +54,7 @@ export default function CaseArena({ onExamComplete, initialCaseId, onChallengeSc
         return (
           <Suspense fallback={<CaseLoading />}>
             <>
-              <button className="back-link" onClick={backToLibrary}><ArrowLeft size={16} /> Case Arena</button>
+              <button className="back-link" onClick={backToLibrary}><ArrowLeft size={16} /> {t('nav.caseArena')}</button>
               <FacialTraumaBossExam onComplete={(result) => onCaseExamComplete('facial-trauma', result)} />
             </>
           </Suspense>
@@ -117,7 +117,7 @@ export default function CaseArena({ onExamComplete, initialCaseId, onChallengeSc
             <h3>{item.title}</h3>
             <p>{item.prompt}</p>
             <div className="case-tags">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-            <div className="case-card-bottom">Start case <ChevronRight size={15} /></div>
+            <div className="case-card-bottom">{t('caseArena.start')} <ChevronRight size={15} /></div>
           </button>
         ))}
       </div>

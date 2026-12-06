@@ -13,6 +13,7 @@ export interface Env {
   OPENAI_API_KEY?: string;
   AI_EVALUATIONS_PER_DAY?: string;
   REVENUECAT_WEBHOOK_SECRET?: string;
+  REVENUECAT_WEBHOOK_AUTHORIZATION?: string;
   REVENUECAT_ENTITLEMENT_ID?: string;
 }
 interface D1Statement {
@@ -260,11 +261,35 @@ export default {
       if (url.pathname === "/api/webhooks/revenuecat" && request.method === "POST") {
         if (!env.DB) return json({ error: "database_not_configured" }, 503);
         if (!env.REVENUECAT_WEBHOOK_SECRET) return json({ error: "revenuecat_webhook_not_configured" }, 503);
-        const authorization = request.headers.get("authorization") || "";
-        const suppliedSecret = authorization.startsWith("Bearer ") ? authorization.slice(7) : authorization;
-        if (!constantTimeEqual(suppliedSecret, env.REVENUECAT_WEBHOOK_SECRET)) return json({ error: "invalid_webhook_authorization" }, 401);
+        const rawBody = await request.text();
+        const signatureHeader = request.headers.get("x-revenuecat-webhook-signature") || "";
+        const signatureParts = Object.fromEntries(signatureHeader.split(",").map((part:string) => {
+          const separator = part.indexOf("=");
+          return separator > 0 ? [part.slice(0, separator).trim(), part.slice(separator + 1).trim()] : ["", ""];
+        }));
+        const signatureTimestamp = signatureParts.t || "";
+        const suppliedSignature = signatureParts.v1 || "";
+        const timestampSeconds = Number(signatureTimestamp);
+        if (!/^\\d{10,13}$/.test(signatureTimestamp) || !/^[a-fA-F0-9]{64}$/.test(suppliedSignature) ||
+            !Number.isFinite(timestampSeconds) || Math.abs(Date.now() / 1000 - timestampSeconds) > 300) {
+          return json({ error: "invalid_webhook_signature" }, 401);
+        }
+        try {
+          const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.REVENUECAT_WEBHOOK_SECRET), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+          const signedBytes = new TextEncoder().encode(signatureTimestamp + "." + rawBody);
+          const digest = new Uint8Array(await crypto.subtle.sign("HMAC", key, signedBytes));
+          const expectedSignature = Array.from(digest).map(byte => byte.toString(16).padStart(2, "0")).join("");
+          if (!constantTimeEqual(suppliedSignature.toLowerCase(), expectedSignature)) return json({ error: "invalid_webhook_signature" }, 401);
+        } catch {
+          return json({ error: "webhook_signature_verification_failed" }, 401);
+        }
+        if (env.REVENUECAT_WEBHOOK_AUTHORIZATION) {
+          const authorization = request.headers.get("authorization") || "";
+          const suppliedAuthorization = authorization.startsWith("Bearer ") ? authorization.slice(7) : authorization;
+          if (!constantTimeEqual(suppliedAuthorization, env.REVENUECAT_WEBHOOK_AUTHORIZATION)) return json({ error: "invalid_webhook_authorization" }, 401);
+        }
         let payload: any;
-        try { payload = await request.json(); } catch { return json({ error: "invalid_json" }, 400); }
+        try { payload = JSON.parse(rawBody); } catch { return json({ error: "invalid_json" }, 400); }
         const event = payload?.event;
         const eventId = typeof event?.id === "string" ? event.id.trim() : "";
         const eventType = typeof event?.type === "string" ? event.type.trim().toUpperCase() : "";
@@ -273,24 +298,25 @@ export default {
           return json({ error: "invalid_revenuecat_event" }, 400);
         }
         const aliases = Array.isArray(event.aliases) ? event.aliases.filter((value: unknown): value is string => typeof value === "string" && value.length > 0 && value.length <= 200).slice(0, 20) : [];
-        const candidateIds = [...new Set([incomingAppUserId, ...aliases])];
+        const originalAppUserId = typeof event.original_app_user_id === 'string' ? event.original_app_user_id.trim() : '';
+        const candidateIds = [...new Set([incomingAppUserId, originalAppUserId, ...aliases].filter(Boolean))];
         const placeholders = candidateIds.map(() => "?").join(",");
         const account = await env.DB.prepare("SELECT id, name FROM user WHERE id IN (" + placeholders + ") LIMIT 1").bind(...candidateIds).first<{id:string;name:string}>();
         if (!account) return json({ error: "revenuecat_app_user_not_found" }, 404);
         const entitlementIds = Array.isArray(event.entitlement_ids) ? event.entitlement_ids.filter((value: unknown): value is string => typeof value === "string") : [];
         const requiredEntitlement = env.REVENUECAT_ENTITLEMENT_ID || "pro";
-        const hasProEntitlement = entitlementIds.includes(requiredEntitlement);
+        const hasProEntitlement = entitlementIds.includes(requiredEntitlement) || eventType === 'TEMPORARY_ENTITLEMENT_GRANT';
         const productId = typeof event.product_id === "string" ? event.product_id : null;
         const purchasedAt = Number(event.purchased_at_ms);
         const expirationAt = Number(event.expiration_at_ms);
         const gracePeriodAt = Number(event.grace_period_expiration_at_ms);
-        const periodStart = Number.isFinite(purchasedAt) && purchasedAt > 0 ? new Date(purchasedAt).toISOString() : null;
-        const periodEnd = Number.isFinite(expirationAt) && expirationAt > 0 ? new Date(expirationAt).toISOString() : null;
+        const periodStart = Number.isFinite(purchasedAt) && purchasedAt > 0 && purchasedAt < 8640000000000000 ? new Date(purchasedAt).toISOString() : null;
+        const periodEnd = Number.isFinite(expirationAt) && expirationAt > 0 && expirationAt < 8640000000000000 ? new Date(expirationAt).toISOString() : null;
         let nextPlan: "free" | "pro" | null = null;
         let nextStatus: string | null = null;
         let nextPeriodEnd = periodEnd;
         if (hasProEntitlement) {
-          if (["INITIAL_PURCHASE", "RENEWAL", "PRODUCT_CHANGE", "UNCANCELLATION", "NON_RENEWING_PURCHASE", "TEMPORARY_ENTITLEMENT_GRANT"].includes(eventType)) {
+          if (["INITIAL_PURCHASE", "RENEWAL", "PRODUCT_CHANGE", "UNCANCELLATION", "NON_RENEWING_PURCHASE", "TEMPORARY_ENTITLEMENT_GRANT", "SUBSCRIPTION_EXTENDED", "REFUND_REVERSED", "TRANSFER"].includes(eventType)) {
             nextPlan = "pro"; nextStatus = "active";
           } else if (eventType === "CANCELLATION") {
             nextPlan = "pro"; nextStatus = "cancelled";
@@ -299,7 +325,7 @@ export default {
           } else if (eventType === "SUBSCRIPTION_PAUSED") {
             nextPlan = "free"; nextStatus = "inactive";
           } else if (eventType === "BILLING_ISSUE") {
-            const graceActive = Number.isFinite(gracePeriodAt) && gracePeriodAt > Date.now();
+            const graceActive = Number.isFinite(gracePeriodAt) && gracePeriodAt > Date.now() && gracePeriodAt < 8640000000000000;
             nextPlan = graceActive ? "pro" : "free";
             nextStatus = graceActive ? "active" : "past_due";
             if (graceActive) nextPeriodEnd = new Date(gracePeriodAt).toISOString();

@@ -530,7 +530,7 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - **Next Pearls chapter:** Chapter 73 — Microsurgery and Flaps (printed p. 697 onward).
 
 ## 2026-12-06 — Pearls Chapter 73: Microsurgery and Flaps
-- Inspected Pearls of Wisdom Chapter 73, printed pp. 697–710, and added **44 original flashcards** in `src/data/pearlsChapter73.ts`.
+- Inspected Pearls of Wisdom Chapter 73, printed pp. 697–710, and added **68 original flashcards** in `src/data/pearlsChapter73.ts`.
 - Coverage includes flap definition and selection, tissue-specific ischaemia caveats, microvascular anastomotic configurations and suture techniques, size mismatch, supermicrosurgery, couplers, vessel handling and vasospasm, thrombosis and anticoagulant mechanisms, no-reflow, vein-graft adaptation, clinical and adjunct monitoring, urgent salvage, leech therapy, functional muscle tension, flap classifications, angiosomes, flap delay, and selected regional flap vascular anatomy.
 - Mapped only to verified existing Foundations destinations: `foundations-microsurgery`, `foundations-basics-of-flaps`, and `foundations-perforator-flaps`. Existing section IDs were checked directly in `lessonSchema.ts`. No Study Room lesson prose, checkpoints, Knowledge Checks, routes, XP or progression logic were modified.
 - Avoided duplication with Pearls Chapter 25's dedicated microsurgical breast reconstruction cards. Breast-specific DIEP/SIEA selection, recipient-vessel planning, ICG perfusion and venous superdrainage remain in Chapter 25.

@@ -9,7 +9,7 @@
 
 ## Scope and distribution
 
-Added **44 original flashcards** distributed across the existing Foundations lessons:
+Added **68 original flashcards** distributed across the existing Foundations lessons:
 
 - **Microsurgery — 30 cards:** flap definition and patient selection; ischaemia and preservation principles; anastomotic configuration and suture methods; size mismatch; supermicrosurgery; coupler selection; vessel handling and vasospasm; thrombosis and Virchow’s triad; anticoagulant mechanisms and limitations; no-reflow; Acland testing; vein graft remodelling; clinical monitoring; buried flaps; urgent salvage; leech therapy; functional muscle tension.
 - **Flap principles and vascular anatomy — 20 cards:** Mathes–Nahai muscle classification; angiosome concept; Cormack–Lamberty fasciocutaneous classification; random flaps and delay; arc of rotation; ischaemia–reperfusion injury; vascularised bone; gracilis, radial forearm, lateral arm, fibula, parascapular, latissimus, trapezius, pectoralis major, groin, paramedian forehead, nasolabial, deltopectoral and reverse sural flap anatomy; soleus/gastrocnemius selection.
@@ -46,7 +46,7 @@ The lesson assignments are complementary and use existing IDs only. No new Study
 
 ## Quality checks
 
-- **44 original cards**; IDs use the `pearls:ch73:` namespace.
+- **68 original cards**; IDs use the `pearls:ch73:` namespace.
 - Every card has internal chapter, page and edition provenance.
 - All destination lesson IDs and section IDs were verified against existing lesson scaffolds.
 - No Study Room teaching prose, checkpoints, Knowledge Checks, routes, XP or progression logic were changed.

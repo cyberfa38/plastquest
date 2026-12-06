@@ -354,10 +354,11 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - **Next source chapter: Chapter 54 — Dental Anatomy and Occlusion (p. 523 onward).**
 
 
-## 2026-12-06 — Pearls Chapter 54 integrated; CI pending
+## 2026-12-06 — Pearls Chapter 54 integrated and closed
 - Reviewed Pearls of Wisdom Chapter 54, printed pp. 523–531 (core text pp. 525–531).
 - Added **27 original cards** on tooth structure, dental surfaces and directional terminology, overbite/overjet/crossbite/open bite, Angle molar classes, Class II divisions, archbar dental landmarks, clinical clues to pre-existing occlusion, and functional guidance.
 - Kept the deck within the chapter's dental anatomy and occlusion scope. No facial fracture content or facial trauma management cards were added.
 - No dedicated Study Room lesson exists for this subject. Cards use the standalone `pearls-chapter-54` key rather than being routed to an unrelated lesson; no Study Room content was changed or created.
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_54_REVIEW.md`.
+- CI run `47653597558`: `npm install`, `npm run build` and `npm run worker:check` all passed; Chapter 54 is closed.
 - **Next source chapter: Chapter 55 — Local and Regional Flaps for Head and Neck Reconstruction (p. 533 onward).**

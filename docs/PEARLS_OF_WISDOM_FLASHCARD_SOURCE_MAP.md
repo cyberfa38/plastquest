@@ -12,7 +12,7 @@
 - Do not create cards merely to increase deck size. Omit low-value, ambiguous, outdated or poorly supported facts.
 - A book chapter may map to several Study Room lessons and vice versa. Existing Study Room checkpoints are not eligible for automatic conversion.
 
-**Sequence rule:** Continue in printed Pearls chapter order. Chapters 1–42 have been audited in the current sequential pass; Chapters 39, 40, 41 and 42 are closed only after successful CI verification. The next chapter is Chapter 43 — Replantation. Chapter 1 was reviewed and intentionally produced no learner flashcards because its content is study-method advice rather than plastic-surgery knowledge. Existing cards from later chapters are preserved as historical additions; they do not change the next-chapter pointer.
+**Sequence rule:** Continue in printed Pearls chapter order. Chapters 1–43 have been audited in the current sequential pass; Chapters 39, 40, 41 and 42 are closed after successful CI verification. Chapter 43 — Replantation is integrated and awaiting final CI verification. The next chapter is Chapter 44 — Toe-to-Hand Transfer. Chapter 1 was reviewed and intentionally produced no learner flashcards because its content is study-method advice rather than plastic-surgery knowledge. Existing cards from later chapters are preserved as historical additions; they do not change the next-chapter pointer.
 
 **Status:** Direct = dedicated lesson; Partial/split = coverage distributed across lessons or scope differs; No dedicated lesson = no clear standalone equivalent identified. This is a catalogue-level map, not proof that every chapter has been fully extracted.
 
@@ -235,3 +235,13 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Study Room destination: `brachial-plexus`; used only for routing and valid section taxonomy.
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_39_REVIEW.md`.
 - All three CI checks passed on the integrated content and documentation commits: `npm install`, `npm run build` and `npm run worker:check`.
+
+
+## 2026-12-06 — Pearls Chapter 43 integrated; CI pending
+- Reviewed Pearls Chapter 43, printed pp. 403–412.
+- Created and integrated 35 original replantation cards, with balanced coverage of selection, initial care, preservation, ischaemia, operative sequence, vessel assessment, vascular compromise, complications, outcomes and selected special-site replants.
+- Cross-checked against Janis *Essentials of Plastic Surgery*, 3rd ed., Chapter 85; the 2nd-edition Q&A Companion Chapter 85; and UEMS ETR PRAS Version 2/2024, Hand Surgery and Microsurgery competencies.
+- Avoided rigid universal ischaemia cut-offs, automatic contraindication rules and historical antithrombotic regimens. Emphasised ATLS, indirect cooling, urgent exploration for persistent arterial compromise, clinical monitoring and Aeromonas prevention with leech therapy.
+- Study Room destination: `replantation`; used only for routing and valid section taxonomy.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_43_REVIEW.md`.
+- Chapter 43 is not considered closed until all CI checks pass.

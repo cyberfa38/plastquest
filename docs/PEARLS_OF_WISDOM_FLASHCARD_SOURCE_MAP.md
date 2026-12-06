@@ -472,4 +472,4 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Existing Study Room lesson `head-neck-distraction-osteogenesis` was already present and mapped to Essentials Chapter 28, Q&A Chapter 28 and UEMS. Cards map to its existing section IDs only. No lesson prose, checkpoint, Knowledge Check, route or XP logic was modified.
 - No previous Pearls Chapter 64 flashcard deck was found in `pearlsFlashcards.ts`; this is the first dedicated Chapter 64 deck. Existing lesson MCQs and checkpoints remain separate and unchanged.
 - Source mapping and review status are recorded internally. The cards remain `source-extracted`; independent specialist sign-off is not claimed.
-- **Next Pearls flashcard chapter: Chapter 65 — Craniosynostosis (printed p. 625 onward).**
+- **Next Pearls flashcard chapter: Chapter 65 — Orthognathic Surgery (printed pp. 625–634).**

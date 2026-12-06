@@ -5150,3 +5150,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_27_REVIEW.md`. No Study Room assets changed.
 - Catalogue after Chapter 27: **899 cards across 35 topic decks**. Chapter 27 build and Worker checks are pending verification.
 - **Next source chapter: Chapter 28 — Breast Reduction and Mastopexy (printed p. 239 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 28: Breast Reduction and Mastopexy
+- Completed source-first review of Pearls Chapter 28, printed pp.239–245. Deck taxonomy follows the chapter's own content; Study Room was not used.
+- Added **69 original flashcards across three decks**: Reduction Mammoplasty: Patient Assessment and Operative Principles (23); NAC Perfusion, Complications and Revision (20); Mastopexy, Tuberous Breast and Augmentation-Mastopexy (26).
+- Cross-checked Janis Essentials, Janis Q&A Companion, UEMS ETR PRAS 2024 and the ASPS reduction mammaplasty guideline (2022; reaffirmed 2026).
+- Updated the teaching emphasis to symptom-driven indication, individualised risk counselling, inferior/superomedial pedicle options, NAC perfusion and sensation, histopathology, variable lactation outcomes, ptosis classification, tuberous breast correction and single-stage versus staged augmentation-mastopexy.
+- Removed rigid historical thresholds and fixed outcome percentages that should not be taught as universal rules.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_28_REVIEW.md`. No Study Room assets changed.
+- Catalogue after Chapter 28: **968 cards across 38 topic decks** (899 after Chapter 27 plus 69 new cards).
+- Chapter 26 duplicate export was fixed before Chapter 28 work; each of Chapters 26, 27 and 28 is now included once in the exported array.
+- **Next source chapter: Chapter 29 — Hand Anatomy / Embryology (printed p. 249 onward).**

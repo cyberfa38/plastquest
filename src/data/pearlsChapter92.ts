@@ -83,14 +83,6 @@ const rows: Row[] = [
     p: '862',
   },
   {
-    id: 'respiratory-quotient',
-    title: 'Respiratory quotient',
-    q: 'What is the respiratory quotient (RQ), and how can it help assess energy substrate utilisation?',
-    a: 'RQ is the ratio of carbon dioxide production to oxygen consumption. It is approximately 1.0 for carbohydrate oxidation and 0.7 for fat oxidation.',
-    e: 'An RQ above 1 can occur with net lipogenesis or overfeeding, particularly excess carbohydrate delivery. Interpret it with indirect calorimetry, clinical context and ventilator status; do not use an isolated RQ to prescribe a fixed macronutrient change.',
-    p: '862',
-  },
-  {
     id: 'radiation-enteritis',
     title: 'Radiation enteritis',
     q: 'What is the difference between acute and chronic radiation enteritis?',
@@ -192,14 +184,6 @@ const rows: Row[] = [
     q: 'When should an emergency front-of-neck airway be considered in an adult?',
     a: 'In a cannot-intubate, cannot-oxygenate emergency when oxygenation cannot be restored with available non-surgical airway techniques.',
     e: 'The exact technique follows the local difficult-airway algorithm and trained team practice. This is a time-critical rescue intervention, not an elective alternative to routine intubation.',
-    p: '864',
-  },
-  {
-    id: 'dexmedetomidine-propofol',
-    title: 'Dexmedetomidine versus propofol',
-    q: 'What is a key pharmacological difference between dexmedetomidine and propofol for procedural or ICU sedation?',
-    a: 'Dexmedetomidine is an alpha-2 agonist that can provide cooperative sedation with relatively limited respiratory depression; propofol produces rapid, titratable hypnosis but can cause significant respiratory and cardiovascular depression.',
-    e: 'Neither drug is universally preferable. Dexmedetomidine can cause bradycardia and hypotension and is not a substitute for adequate analgesia in every setting; propofol has no intrinsic analgesic effect.',
     p: '864',
   },
   {

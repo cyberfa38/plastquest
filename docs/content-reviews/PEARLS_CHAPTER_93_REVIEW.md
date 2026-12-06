@@ -59,5 +59,5 @@ The question section ends on printed p. 986; the reference list follows. Page pr
 - Clinical validation status remains `source-extracted`. This review does not claim independent specialist sign-off or current-guideline validation.
 - No facts should be added to fill a deck or meet a target card count. If a source answer is unclear or absent, retain that uncertainty rather than inventing an answer.
 
-**Chapter 93 status:** source question-page coverage through p. 986 is curated; final content and technical QA remain open until CI passes on the final commit.  
+**Chapter 93 status:** source question-page coverage through p. 986 is curated. Structural QA is complete, and final CI runs #3496, #3497 and #3498 passed `npm install`, `npm run build` and `npm run worker:check`. Chapter 93 is technically closed; clinical validation remains source-extracted and is not represented as independent specialist sign-off or current-guideline validation.  
 **Pearls sequence:** Chapters 1–93 are covered; this edition has no Chapter 94.

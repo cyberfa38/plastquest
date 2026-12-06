@@ -1493,6 +1493,318 @@ const rows: Row[] = [
   },
 
   {
+    id: "skin-pyogenic-granuloma-vascular-malformation",
+    lessonId: "skin-oncology",
+    topic: "Skin Oncology & Vascular Anomalies High Yield",
+    world: "Skin oncology and vascular anomalies",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "Are pyogenic granulomas true vascular malformations according to the source?",
+    a: "No. The source states that they receive their blood supply from capillaries.",
+    e: "This is the distinction given in the source.",
+    p: "968"
+  },
+
+  {
+    id: "skin-strawberry-hemangioma-source",
+    lessonId: "skin-oncology",
+    topic: "Skin Oncology & Vascular Anomalies High Yield",
+    world: "Skin oncology and vascular anomalies",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "How does the source classify a strawberry hemangioma?",
+    a: "As a venous malformation; the source also states that it does not grow commensurately with the child.",
+    e: "This classification and growth description reproduce the source and are retained as source-specific terminology.",
+    p: "968"
+  },
+
+  {
+    id: "skin-bcc-recurrence-sites",
+    lessonId: "skin-oncology",
+    topic: "Skin Oncology & Vascular Anomalies High Yield",
+    world: "Skin oncology and vascular anomalies",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "In which facial regions does the source report the highest recurrence of basal cell carcinoma?",
+    a: "Periorbital, periauricular and perinasal regions.",
+    e: "These sites are listed in the source.",
+    p: "969"
+  },
+
+  {
+    id: "skin-dermatofibroma",
+    lessonId: "skin-oncology",
+    topic: "Skin Oncology & Vascular Anomalies High Yield",
+    world: "Skin oncology and vascular anomalies",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "What are the typical clinical features of a dermatofibroma?",
+    a: "A small (under 1 cm), firm, symmetric, regular-appearing nodule, commonly on the anterior thighs and legs.",
+    e: "This description is reproduced from the source.",
+    p: "960"
+  },
+
+  {
+    id: "skin-lymphatic-bone-overgrowth",
+    lessonId: "skin-oncology",
+    topic: "Skin Oncology & Vascular Anomalies High Yield",
+    world: "Skin oncology and vascular anomalies",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "What bony change does the source describe adjacent to lymphatic malformations?",
+    a: "Bony overgrowth or hypertrophy; in the cervical region, the source notes possible maxillary and mandibular enlargement with open bite, prognathism and malocclusion.",
+    e: "This is the change described in the source.",
+    p: "975"
+  },
+
+  {
+    id: "skin-t3-melanoma-breslow",
+    lessonId: "skin-oncology",
+    topic: "Skin Oncology & Vascular Anomalies High Yield",
+    world: "Skin oncology and vascular anomalies",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "What Breslow thickness defines a T3 melanoma in the source?",
+    a: "1.5–4 mm.",
+    e: "This thickness range is stated in the source.",
+    p: "967"
+  },
+
+  {
+    id: "skin-proteus-syndrome",
+    lessonId: "skin-oncology",
+    topic: "Skin Oncology & Vascular Anomalies High Yield",
+    world: "Skin oncology and vascular anomalies",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "What features of Proteus syndrome are listed in the source?",
+    a: "Partial gigantism of the extremities, hemifacial hemihypertrophy, macrocephaly, subcutaneous lipomas and capillary, lymphatic or venous malformations.",
+    e: "The source lists these features.",
+    p: "979"
+  },
+
+  {
+    id: "skin-lymphatic-avm-first-line",
+    lessonId: "skin-oncology",
+    topic: "Skin Oncology & Vascular Anomalies High Yield",
+    world: "Skin oncology and vascular anomalies",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "What first-line interventions does the source list for large symptomatic macrocystic lymphatic malformations and for AVMs?",
+    a: "Sclerotherapy (for example, doxycycline) for lymphatic malformations; embolization for AVMs.",
+    e: "The source lists these interventions for the respective lesions.",
+    p: "967"
+  },
+
+  {
+    id: "skin-cutis-laxa",
+    lessonId: "skin-oncology",
+    topic: "Skin Oncology & Vascular Anomalies High Yield",
+    world: "Skin oncology and vascular anomalies",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "What is cutis laxa?",
+    a: "A rare disorder involving abnormal elastin fibres and lax skin that does not recoil after stretching; the source also notes increased hernia risk.",
+    e: "This description follows the source.",
+    p: "961"
+  },
+
+  {
+    id: "skin-muir-torre-syndrome",
+    lessonId: "skin-oncology",
+    topic: "Skin Oncology & Vascular Anomalies High Yield",
+    world: "Skin oncology and vascular anomalies",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "What is Muir–Torre syndrome?",
+    a: "An autosomal dominant syndrome associated with multiple cutaneous malignancies, including BCC, SCC and keratoacanthomas, as well as malignancies of the colon, bladder, ovary and kidneys.",
+    e: "This is the tumour spectrum listed in the source.",
+    p: "979"
+  },
+
+  {
+    id: "skin-fitzpatrick-sign-dermatofibroma",
+    lessonId: "skin-oncology",
+    topic: "Skin Oncology & Vascular Anomalies High Yield",
+    world: "Skin oncology and vascular anomalies",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "What is the Fitzpatrick sign, and with which lesion is it associated?",
+    a: "The skin dimples downward when the lesion is compressed laterally; this is associated with dermatofibroma.",
+    e: "This is the sign and association stated in the source.",
+    p: "960"
+  },
+
+  {
+    id: "skin-5fu-mechanism",
+    lessonId: "skin-oncology",
+    topic: "Skin Oncology & Vascular Anomalies High Yield",
+    world: "Skin oncology and vascular anomalies",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "What is the mechanism of action of topical 5-fluorouracil according to the source?",
+    a: "Direct inhibition of DNA synthesis.",
+    e: "This is the mechanism stated in the source.",
+    p: "960"
+  },
+
+  {
+    id: "skin-xeroderma-pigmentosum",
+    lessonId: "skin-oncology",
+    topic: "Skin Oncology & Vascular Anomalies High Yield",
+    world: "Skin oncology and vascular anomalies",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "What is xeroderma pigmentosum, and what is the source's key management principle?",
+    a: "An autosomal recessive defect in DNA repair that predisposes to skin malignancies after UV exposure; the source states that sun exposure should be avoided.",
+    e: "The definition and management principle are stated in the source.",
+    p: "961"
+  },
+
+  {
+    id: "skin-imiquimod-mechanism",
+    lessonId: "skin-oncology",
+    topic: "Skin Oncology & Vascular Anomalies High Yield",
+    world: "Skin oncology and vascular anomalies",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "What mechanism of action does the source propose for topical imiquimod?",
+    a: "Stimulation of host cytokine production and induction of tumour apoptosis.",
+    e: "The source describes this proposed mechanism.",
+    p: "960"
+  },
+
+  {
+    id: "skin-keloid-excision-recurrence",
+    lessonId: "skin-oncology",
+    topic: "Skin Oncology & Vascular Anomalies High Yield",
+    world: "Skin oncology and vascular anomalies",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "What recurrence rate does the source report after simple excision of a keloid?",
+    a: "At least 55%, with higher rates also reported.",
+    e: "The source gives this minimum recurrence rate.",
+    p: "962"
+  },
+
+  {
+    id: "skin-bcc-small-lesion-recurrence",
+    lessonId: "skin-oncology",
+    topic: "Skin Oncology & Vascular Anomalies High Yield",
+    world: "Skin oncology and vascular anomalies",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "What recurrence rate does the source report for a basal cell carcinoma smaller than 2 cm after initial treatment?",
+    a: "10%.",
+    e: "This is the rate reported in the source.",
+    p: "969"
+  },
+
+  {
+    id: "skin-ehlers-danlos",
+    lessonId: "skin-oncology",
+    topic: "Skin Oncology & Vascular Anomalies High Yield",
+    world: "Skin oncology and vascular anomalies",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "What tissue features and wound complications does the source associate with Ehlers–Danlos syndrome?",
+    a: "Skin and joint laxity due to an inherited collagen defect, with increased wound complications, hernia formation and wide, thin scars.",
+    e: "These features and complications are listed in the source.",
+    p: "961"
+  },
+
+  {
+    id: "skin-keratoacanthoma-location",
+    lessonId: "skin-oncology",
+    topic: "Skin Oncology & Vascular Anomalies High Yield",
+    world: "Skin oncology and vascular anomalies",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "Where do keratoacanthomas typically occur according to the source?",
+    a: "The face, neck and dorsal aspects of the arms.",
+    e: "These sites are listed in the source.",
+    p: "967"
+  },
+
+  {
+    id: "skin-macular-stain",
+    lessonId: "skin-oncology",
+    topic: "Skin Oncology & Vascular Anomalies High Yield",
+    world: "Skin oncology and vascular anomalies",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "Where does the source describe macular stains as occurring?",
+    a: "On the skin of neonates; the source notes that they are not true vascular naevi.",
+    e: "This distinction is stated in the source.",
+    p: "968"
+  },
+
+  {
+    id: "skin-uvb-carcinogenicity",
+    lessonId: "skin-oncology",
+    topic: "Skin Oncology & Vascular Anomalies High Yield",
+    world: "Skin oncology and vascular anomalies",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "Which component of sunlight does the source describe as more carcinogenic: UVB or UVA?",
+    a: "Ultraviolet B (290–320 nm) is described as more carcinogenic than ultraviolet A (320–400 nm).",
+    e: "The wavelength ranges and comparison follow the source.",
+    p: "960"
+  },
+
+  {
+    id: "skin-hidradenitis-dermal-structure",
+    lessonId: "skin-oncology",
+    topic: "Skin Oncology & Vascular Anomalies High Yield",
+    world: "Skin oncology and vascular anomalies",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "Which dermal structure does the source implicate in hidradenitis suppurativa?",
+    a: "Apocrine sweat glands.",
+    e: "The source names apocrine sweat glands.",
+    p: "960"
+  },
+
+  {
+    id: "skin-spider-angioma",
+    lessonId: "skin-oncology",
+    topic: "Skin Oncology & Vascular Anomalies High Yield",
+    world: "Skin oncology and vascular anomalies",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "Which vascular lesion has a central arteriole, and where does the source say it occurs?",
+    a: "Spider angioma; it occurs on the face in children and adults.",
+    e: "The source identifies the central vessel and distribution.",
+    p: "968"
+  },
+
+  {
+    id: "skin-vascular-malformation-position",
+    lessonId: "skin-oncology",
+    topic: "Skin Oncology & Vascular Anomalies High Yield",
+    world: "Skin oncology and vascular anomalies",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "Which vascular malformation changes size with body position according to the source?",
+    a: "A venous malformation, because it is compressible and fills with blood.",
+    e: "This behaviour is described in the source.",
+    p: "966"
+  },
+
+  {
+    id: "skin-keratoacanthoma-excision",
+    lessonId: "skin-oncology",
+    topic: "Skin Oncology & Vascular Anomalies High Yield",
+    world: "Skin oncology and vascular anomalies",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "Why does the source recommend excision of keratoacanthomas?",
+    a: "They grow rapidly over weeks and may regress spontaneously, but rarely progress to carcinoma; the source describes a firm flesh-coloured lesion that develops into a dome-shaped nodule with a central keratin plug.",
+    e: "The rationale and morphology are reproduced from the source.",
+    p: "967"
+  },
+
+  {
     id: "body-ual-thermal-injury",
     lessonId: "liposuction",
     topic: "Trunk & Lower Extremity High Yield",
@@ -3352,6 +3664,331 @@ const rows: Row[] = [
   },
 
   {
+    id: "micro-lcfa-origin",
+    lessonId: "microsurgery",
+    topic: "Microsurgery & Flap High Yield",
+    world: "Microsurgery and flap surgery",
+    sectionId: "microsurgery",
+    sectionTitle: "Microsurgery and flap surgery",
+    q: "From which artery does the lateral circumflex femoral artery arise?",
+    a: "The profunda femoris artery.",
+    e: "This origin is stated in the source.",
+    p: "962"
+  },
+
+  {
+    id: "micro-saphenous-artery-origin",
+    lessonId: "microsurgery",
+    topic: "Microsurgery & Flap High Yield",
+    world: "Microsurgery and flap surgery",
+    sectionId: "microsurgery",
+    sectionTitle: "Microsurgery and flap surgery",
+    q: "From which artery does the saphenous artery arise?",
+    a: "The descending genicular artery.",
+    e: "This origin is stated in the source.",
+    p: "962"
+  },
+
+  {
+    id: "micro-anticoagulation-patency",
+    lessonId: "microsurgery",
+    topic: "Microsurgery & Flap High Yield",
+    world: "Microsurgery and flap surgery",
+    sectionId: "microsurgery",
+    sectionTitle: "Microsurgery and flap surgery",
+    q: "Has a particular anticoagulation regimen or suture technique been consistently proven to improve microsurgical anastomotic patency or free-flap survival?",
+    a: "No. The source states that no form of anticoagulation or suture technique has been consistently proven superior.",
+    e: "This is the conclusion stated in the source.",
+    p: "960"
+  },
+
+  {
+    id: "micro-reversed-sural-pivot",
+    lessonId: "microsurgery",
+    topic: "Microsurgery & Flap High Yield",
+    world: "Microsurgery and flap surgery",
+    sectionId: "microsurgery",
+    sectionTitle: "Microsurgery and flap surgery",
+    q: "How far above the lateral malleolus should the reversed sural flap pivot be placed according to the source?",
+    a: "At least 5 cm above the lateral malleolus.",
+    e: "The source gives this distance to reduce the risk of disrupting peroneal perforators.",
+    p: "974"
+  },
+
+  {
+    id: "micro-diep-trunk-flexion",
+    lessonId: "microsurgery",
+    topic: "Microsurgery & Flap High Yield",
+    world: "Microsurgery and flap surgery",
+    sectionId: "microsurgery",
+    sectionTitle: "Microsurgery and flap surgery",
+    q: "What change in trunk flexion strength does the source describe after DIEP harvest?",
+    a: "A decrease in flexion strength.",
+    e: "This is the functional change listed in the source.",
+    p: "974"
+  },
+
+  {
+    id: "micro-diep-tram-analgesia",
+    lessonId: "microsurgery",
+    topic: "Microsurgery & Flap High Yield",
+    world: "Microsurgery and flap surgery",
+    sectionId: "microsurgery",
+    sectionTitle: "Microsurgery and flap surgery",
+    q: "What difference in postoperative analgesic use does the source report between DIEP and free TRAM breast reconstruction?",
+    a: "Less postoperative analgesic use after DIEP flap reconstruction.",
+    e: "The source reports lower analgesic use with DIEP.",
+    p: "974"
+  },
+
+  {
+    id: "micro-sfa-becomes-popliteal",
+    lessonId: "microsurgery",
+    topic: "Microsurgery & Flap High Yield",
+    world: "Microsurgery and flap surgery",
+    sectionId: "microsurgery",
+    sectionTitle: "Microsurgery and flap surgery",
+    q: "What does the superficial femoral artery become at the knee?",
+    a: "The popliteal artery.",
+    e: "The source gives this continuation.",
+    p: "962"
+  },
+
+  {
+    id: "micro-alt-arterial-supply",
+    lessonId: "microsurgery",
+    topic: "Microsurgery & Flap High Yield",
+    world: "Microsurgery and flap surgery",
+    sectionId: "microsurgery",
+    sectionTitle: "Microsurgery and flap surgery",
+    q: "What is the arterial supply of the anterolateral thigh flap in the source?",
+    a: "The descending branch of the lateral circumflex femoral artery.",
+    e: "This is the vessel listed in the source.",
+    p: "961"
+  },
+
+  {
+    id: "micro-tfl-arterial-supply",
+    lessonId: "microsurgery",
+    topic: "Microsurgery & Flap High Yield",
+    world: "Microsurgery and flap surgery",
+    sectionId: "microsurgery",
+    sectionTitle: "Microsurgery and flap surgery",
+    q: "What is the arterial supply of the tensor fascia lata flap?",
+    a: "The ascending branch of the lateral circumflex femoral artery.",
+    e: "This is the vessel listed in the source.",
+    p: "961"
+  },
+
+  {
+    id: "micro-lateral-arm-flap-supply",
+    lessonId: "microsurgery",
+    topic: "Microsurgery & Flap High Yield",
+    world: "Microsurgery and flap surgery",
+    sectionId: "microsurgery",
+    sectionTitle: "Microsurgery and flap surgery",
+    q: "What is the blood supply of the lateral arm flap and reverse lateral arm flap?",
+    a: "Lateral arm flap: posterior radial collateral artery. Reverse lateral arm flap: radial recurrent artery.",
+    e: "The source distinguishes these two arterial supplies.",
+    p: "959"
+  },
+
+  {
+    id: "micro-gracilis-arterial-supply",
+    lessonId: "microsurgery",
+    topic: "Microsurgery & Flap High Yield",
+    world: "Microsurgery and flap surgery",
+    sectionId: "microsurgery",
+    sectionTitle: "Microsurgery and flap surgery",
+    q: "What is the dominant arterial supply of the gracilis flap?",
+    a: "The medial femoral circumflex artery.",
+    e: "The source lists this vessel as the dominant supply.",
+    p: "961"
+  },
+
+  {
+    id: "micro-gracilis-type-pedicles",
+    lessonId: "microsurgery",
+    topic: "Microsurgery & Flap High Yield",
+    world: "Microsurgery and flap surgery",
+    sectionId: "microsurgery",
+    sectionTitle: "Microsurgery and flap surgery",
+    q: "What Mathes–Nahai muscle-flap type is the gracilis, and what supplies its secondary pedicle?",
+    a: "Type II; the secondary pedicle is supplied by the superficial femoral artery and vein.",
+    e: "The source describes one dominant and one secondary pedicle and names the secondary vessels.",
+    p: "969"
+  },
+
+  {
+    id: "micro-sickle-cell-risk",
+    lessonId: "microsurgery",
+    topic: "Microsurgery & Flap High Yield",
+    world: "Microsurgery and flap surgery",
+    sectionId: "microsurgery",
+    sectionTitle: "Microsurgery and flap surgery",
+    q: "What vascular risk does the source identify for microsurgery in patients with sickle cell disease?",
+    a: "Sludging that can compromise flap perfusion.",
+    e: "The source describes sludging as the vascular concern.",
+    p: "960"
+  },
+
+  {
+    id: "micro-thrombotic-complications-window",
+    lessonId: "microsurgery",
+    topic: "Microsurgery & Flap High Yield",
+    world: "Microsurgery and flap surgery",
+    sectionId: "microsurgery",
+    sectionTitle: "Microsurgery and flap surgery",
+    q: "When do approximately 90% of thrombotic complications in microsurgery occur?",
+    a: "During the first 24 hours.",
+    e: "The source gives the first 24 hours as the period in which most thrombotic complications occur.",
+    p: "961"
+  },
+
+  {
+    id: "micro-free-flap-compromise-timing",
+    lessonId: "microsurgery",
+    topic: "Microsurgery & Flap High Yield",
+    world: "Microsurgery and flap surgery",
+    sectionId: "microsurgery",
+    sectionTitle: "Microsurgery and flap surgery",
+    q: "When is vascular compromise most likely to occur after free-flap reconstruction according to the source?",
+    a: "At 1–2 days.",
+    e: "The source gives this postoperative interval.",
+    p: "961"
+  },
+
+  {
+    id: "micro-radial-forearm-osteocutaneous-perforators",
+    lessonId: "microsurgery",
+    topic: "Microsurgery & Flap High Yield",
+    world: "Microsurgery and flap surgery",
+    sectionId: "microsurgery",
+    sectionTitle: "Microsurgery and flap surgery",
+    q: "Where do perforators arise to supply the osteocutaneous radial forearm flap?",
+    a: "Between brachioradialis and flexor carpi radialis.",
+    e: "The source identifies this interval.",
+    p: "949"
+  },
+
+  {
+    id: "micro-sural-nerve-vein-relation",
+    lessonId: "microsurgery",
+    topic: "Microsurgery & Flap High Yield",
+    world: "Microsurgery and flap surgery",
+    sectionId: "microsurgery",
+    sectionTitle: "Microsurgery and flap surgery",
+    q: "Where does the sural nerve lie in relation to the short saphenous vein in the source description?",
+    a: "Lateral to the superficial sural artery and the short saphenous vein.",
+    e: "This anatomical relationship is stated in the source.",
+    p: "974"
+  },
+
+  {
+    id: "micro-abdominal-flap-morbidity",
+    lessonId: "microsurgery",
+    topic: "Microsurgery & Flap High Yield",
+    world: "Microsurgery and flap surgery",
+    sectionId: "microsurgery",
+    sectionTitle: "Microsurgery and flap surgery",
+    q: "Which abdominal breast flap has the greatest and lowest functional morbidity in the source?",
+    a: "Greatest: bilateral pedicled TRAM. Lowest: free SIEA flap.",
+    e: "The comparison is reproduced from the source.",
+    p: "961"
+  },
+
+  {
+    id: "micro-rectus-femoris-pedicle",
+    lessonId: "microsurgery",
+    topic: "Microsurgery & Flap High Yield",
+    world: "Microsurgery and flap surgery",
+    sectionId: "microsurgery",
+    sectionTitle: "Microsurgery and flap surgery",
+    q: "Which artery supplies the rectus femoris flap in the source?",
+    a: "The lateral circumflex femoral artery.",
+    e: "This vessel is listed in the source.",
+    p: "969"
+  },
+
+  {
+    id: "micro-vastus-lateralis-pedicle",
+    lessonId: "microsurgery",
+    topic: "Microsurgery & Flap High Yield",
+    world: "Microsurgery and flap surgery",
+    sectionId: "microsurgery",
+    sectionTitle: "Microsurgery and flap surgery",
+    q: "Which artery supplies the vastus lateralis flap in the source?",
+    a: "The lateral circumflex femoral artery.",
+    e: "This vessel is listed in the source.",
+    p: "969"
+  },
+
+  {
+    id: "micro-diep-fat-necrosis",
+    lessonId: "microsurgery",
+    topic: "Microsurgery & Flap High Yield",
+    world: "Microsurgery and flap surgery",
+    sectionId: "microsurgery",
+    sectionTitle: "Microsurgery and flap surgery",
+    q: "Which flap does the source associate with greater fat necrosis: DIEP or free TRAM?",
+    a: "DIEP.",
+    e: "The source identifies DIEP as having greater fat necrosis.",
+    p: "974"
+  },
+
+  {
+    id: "micro-tram-abdominal-wall-morbidity",
+    lessonId: "microsurgery",
+    topic: "Microsurgery & Flap High Yield",
+    world: "Microsurgery and flap surgery",
+    sectionId: "microsurgery",
+    sectionTitle: "Microsurgery and flap surgery",
+    q: "Which flap has greater abdominal-wall morbidity: free TRAM or DIEP?",
+    a: "Free TRAM.",
+    e: "The source identifies free TRAM as having greater abdominal-wall morbidity.",
+    p: "974"
+  },
+
+  {
+    id: "micro-carbonaceous-facial-debris-laser",
+    lessonId: "microsurgery",
+    topic: "Microsurgery & Flap High Yield",
+    world: "Microsurgery and flap surgery",
+    sectionId: "microsurgery",
+    sectionTitle: "Microsurgery and flap surgery",
+    q: "Which laser does the source recommend for carbonaceous material embedded in facial skin?",
+    a: "Nd:YAG laser.",
+    e: "The source also mentions road asphalt and amateur tattoo ink as examples.",
+    p: "962"
+  },
+
+  {
+    id: "micro-alt-muscle-harvest",
+    lessonId: "microsurgery",
+    topic: "Microsurgery & Flap High Yield",
+    world: "Microsurgery and flap surgery",
+    sectionId: "microsurgery",
+    sectionTitle: "Microsurgery and flap surgery",
+    q: "Which muscle may be included with an anterolateral thigh flap?",
+    a: "Vastus lateralis.",
+    e: "The source identifies vastus lateralis.",
+    p: "961"
+  },
+
+  {
+    id: "micro-type-three-muscle-flaps",
+    lessonId: "microsurgery",
+    topic: "Microsurgery & Flap High Yield",
+    world: "Microsurgery and flap surgery",
+    sectionId: "microsurgery",
+    sectionTitle: "Microsurgery and flap surgery",
+    q: "Which two muscle flaps does the source give as examples of type III muscle flaps?",
+    a: "Gluteus maximus and rectus abdominis.",
+    e: "The source lists both as type III muscle flaps with dual dominant pedicles.",
+    p: "970"
+  },
+
+  {
     id: "lambdoid-vs-positional-plagiocephaly",
     lessonId: "craniosynostosis",
     topic: "Craniofacial High Yield",
@@ -4129,6 +4766,292 @@ const rows: Row[] = [
     a: "High-energy facial trauma can coexist with cervical spine injury; maintain spinal precautions until it is appropriately excluded.",
     e: "The source reports a clinically important association with spinal injury. Assess neurological status and use imaging according to trauma protocols and mechanism.",
     p: "921"
+  },
+
+  {
+    id: "burn-secondary-healing-hypertrophic-scar",
+    lessonId: "burns",
+    topic: "Burns & Wound Healing High Yield",
+    world: "Burns and wound healing",
+    sectionId: "burns",
+    sectionTitle: "Burns and wound healing",
+    q: "After what period of open-wound healing does the source report a higher risk of hypertrophic scarring after burns?",
+    a: "After 3 weeks.",
+    e: "The source states that open wounds persisting beyond 3 weeks have a higher chance of hypertrophic scarring.",
+    p: "973"
+  },
+
+  {
+    id: "burn-wound-sepsis-organism-load",
+    lessonId: "burns",
+    topic: "Burns & Wound Healing High Yield",
+    world: "Burns and wound healing",
+    sectionId: "burns",
+    sectionTitle: "Burns and wound healing",
+    q: "At what tissue bacterial concentration does the source state that wound sepsis occurs?",
+    a: "10⁵ organisms per gram of tissue.",
+    e: "The source gives this concentration.",
+    p: "973"
+  },
+
+  {
+    id: "burn-silver-nitrate-adverse-effect",
+    lessonId: "burns",
+    topic: "Burns & Wound Healing High Yield",
+    world: "Burns and wound healing",
+    sectionId: "burns",
+    sectionTitle: "Burns and wound healing",
+    q: "What adverse effect and limitation does the source associate with silver nitrate?",
+    a: "Hyponatremia; it penetrates tissue poorly.",
+    e: "Both points are stated in the source.",
+    p: "966"
+  },
+
+  {
+    id: "burn-silver-sulfadiazine-adverse-effect",
+    lessonId: "burns",
+    topic: "Burns & Wound Healing High Yield",
+    world: "Burns and wound healing",
+    sectionId: "burns",
+    sectionTitle: "Burns and wound healing",
+    q: "What adverse effect does the source associate with topical silver sulfadiazine?",
+    a: "Neutropenia.",
+    e: "The source lists neutropenia.",
+    p: "966"
+  },
+
+  {
+    id: "burn-mafenide-adverse-effects",
+    lessonId: "burns",
+    topic: "Burns & Wound Healing High Yield",
+    world: "Burns and wound healing",
+    sectionId: "burns",
+    sectionTitle: "Burns and wound healing",
+    q: "What adverse effects and useful property does the source associate with mafenide acetate (Sulfamylon)?",
+    a: "It may cause metabolic acidosis and pain, but has excellent penetration of burn eschar.",
+    e: "The source lists these adverse effects and this property.",
+    p: "966"
+  },
+
+  {
+    id: "burn-zones-of-injury",
+    lessonId: "burns",
+    topic: "Burns & Wound Healing High Yield",
+    world: "Burns and wound healing",
+    sectionId: "burns",
+    sectionTitle: "Burns and wound healing",
+    q: "What are the three zones of burn injury from superficial to deep?",
+    a: "Zone of coagulation, zone of stasis and zone of hyperemia.",
+    e: "The sequence is reproduced from the source.",
+    p: "973"
+  },
+
+  {
+    id: "burn-factor-viii-major-surgery",
+    lessonId: "burns",
+    topic: "Burns & Wound Healing High Yield",
+    world: "Burns and wound healing",
+    sectionId: "burns",
+    sectionTitle: "Burns and wound healing",
+    q: "What factor VIII level does the source require before major surgery in a patient with haemophilia A?",
+    a: "80% of normal factor VIII levels.",
+    e: "The source specifies 80% of normal.",
+    p: "973"
+  },
+
+  {
+    id: "burn-marjolin-ulcer",
+    lessonId: "burns",
+    topic: "Burns & Wound Healing High Yield",
+    world: "Burns and wound healing",
+    sectionId: "burns",
+    sectionTitle: "Burns and wound healing",
+    q: "What is a Marjolin ulcer?",
+    a: "Malignant degeneration of the edge of a chronic wound into carcinoma.",
+    e: "This is the definition given in the source.",
+    p: "973"
+  },
+
+  {
+    id: "burn-fluid-status-urine-output",
+    lessonId: "burns",
+    topic: "Burns & Wound Healing High Yield",
+    world: "Burns and wound healing",
+    sectionId: "burns",
+    sectionTitle: "Burns and wound healing",
+    q: "What is the best measure of fluid status in burn patients according to the source, and what adult urine-output target is given?",
+    a: "Urine output; ideally 0.5 mL/kg/hour in adults.",
+    e: "The source identifies urine output and gives this target.",
+    p: "959"
+  },
+
+  {
+    id: "burn-frostbite-rewarming",
+    lessonId: "burns",
+    topic: "Burns & Wound Healing High Yield",
+    world: "Burns and wound healing",
+    sectionId: "burns",
+    sectionTitle: "Burns and wound healing",
+    q: "What is the initial treatment of frostbite in the source?",
+    a: "Rapid rewarming in a water bath at 104–108°F; avoid a radiant heat source.",
+    e: "The method and temperature range are given in the source.",
+    p: "960"
+  },
+
+  {
+    id: "burn-parkland-formula",
+    lessonId: "burns",
+    topic: "Burns & Wound Healing High Yield",
+    world: "Burns and wound healing",
+    sectionId: "burns",
+    sectionTitle: "Burns and wound healing",
+    q: "What is the Parkland formula and how is the fluid divided over the first 24 hours?",
+    a: "4 mL × body weight (kg) × %TBSA burned during the first 24 hours; give half in the first 8 hours and the remainder over the next 16 hours.",
+    e: "This reproduces the source's formula and timing. The source specifies second- and third-degree burns in its detailed description.",
+    p: "978"
+  },
+
+  {
+    id: "burn-radiated-skin-changes",
+    lessonId: "burns",
+    topic: "Burns & Wound Healing High Yield",
+    world: "Burns and wound healing",
+    sectionId: "burns",
+    sectionTitle: "Burns and wound healing",
+    q: "What pathological changes does the source describe in irradiated skin?",
+    a: "Reduced acute inflammatory response, fibroblast proliferation and neutrophil function; decreased tissue oxygenation; increased vessel thrombosis.",
+    e: "The listed changes are reproduced from the source.",
+    p: "959"
+  },
+
+  {
+    id: "burn-pressure-ulcer-pressure",
+    lessonId: "burns",
+    topic: "Burns & Wound Healing High Yield",
+    world: "Burns and wound healing",
+    sectionId: "burns",
+    sectionTitle: "Burns and wound healing",
+    q: "What pressure mechanism does the source identify as the most important factor in decubitus ulcer development?",
+    a: "Prolonged pressure above end-capillary pressure, given as 32 mmHg.",
+    e: "This threshold is stated in the source.",
+    p: "959"
+  },
+
+  {
+    id: "burn-contralateral-ischial-pressure-sore",
+    lessonId: "burns",
+    topic: "Burns & Wound Healing High Yield",
+    world: "Burns and wound healing",
+    sectionId: "burns",
+    sectionTitle: "Burns and wound healing",
+    q: "What pressure-related problem may develop after flap coverage of one ischial pressure sore?",
+    a: "A pressure sore may develop on the opposite side because weight is transferred to the contralateral side.",
+    e: "This is the complication described in the source.",
+    p: "973"
+  },
+
+  {
+    id: "burn-ischial-pressure-sore-recurrence",
+    lessonId: "burns",
+    topic: "Burns & Wound Healing High Yield",
+    world: "Burns and wound healing",
+    sectionId: "burns",
+    sectionTitle: "Burns and wound healing",
+    q: "What recurrence rate does the source report for an ischial pressure sore after debridement and coverage?",
+    a: "80% within 9–18 months.",
+    e: "The rate and time interval are reported in the source.",
+    p: "968"
+  },
+
+  {
+    id: "burn-dorsal-hand-treatment",
+    lessonId: "burns",
+    topic: "Burns & Wound Healing High Yield",
+    world: "Burns and wound healing",
+    sectionId: "burns",
+    sectionTitle: "Burns and wound healing",
+    q: "What treatment does the source recommend for a burn on the dorsum of the hand?",
+    a: "Early excision and split-thickness skin grafting.",
+    e: "This is the treatment stated in the source.",
+    p: "974"
+  },
+
+  {
+    id: "burn-contracture-timeline",
+    lessonId: "burns",
+    topic: "Burns & Wound Healing High Yield",
+    world: "Burns and wound healing",
+    sectionId: "burns",
+    sectionTitle: "Burns and wound healing",
+    q: "When does wound contracture begin and how long does it continue according to the source?",
+    a: "It begins 4–5 days after injury and continues until at least 21 days after injury.",
+    e: "The timing is reproduced from the source.",
+    p: "967"
+  },
+
+  {
+    id: "burn-contracture-cell",
+    lessonId: "burns",
+    topic: "Burns & Wound Healing High Yield",
+    world: "Burns and wound healing",
+    sectionId: "burns",
+    sectionTitle: "Burns and wound healing",
+    q: "Which cell type is predominantly involved in wound contracture?",
+    a: "Fibroblasts; the source also notes that TGF-β may contribute.",
+    e: "The source identifies fibroblasts and mentions TGF-β.",
+    p: "967"
+  },
+
+  {
+    id: "burn-sirs-criteria",
+    lessonId: "burns",
+    topic: "Burns & Wound Healing High Yield",
+    world: "Burns and wound healing",
+    sectionId: "burns",
+    sectionTitle: "Burns and wound healing",
+    q: "Which clinical findings does the source list for systemic inflammatory response syndrome?",
+    a: "Temperature below 96.8°F or above 101.5°F, pulse above 90/min, respiratory rate above 20/min, or leukocyte count below 4,000 or above 12,000.",
+    e: "The thresholds are transcribed from the source; they are historical source criteria.",
+    p: "973"
+  },
+
+  {
+    id: "burn-tgf-beta-fibroblasts",
+    lessonId: "burns",
+    topic: "Burns & Wound Healing High Yield",
+    world: "Burns and wound healing",
+    sectionId: "burns",
+    sectionTitle: "Burns and wound healing",
+    q: "Which humoral factor is described as stimulating collagen-producing fibroblasts?",
+    a: "Transforming growth factor beta (TGF-β).",
+    e: "The source identifies TGF-β.",
+    p: "973"
+  },
+
+  {
+    id: "burn-frostbite-nsaid",
+    lessonId: "burns",
+    topic: "Burns & Wound Healing High Yield",
+    world: "Burns and wound healing",
+    sectionId: "burns",
+    sectionTitle: "Burns and wound healing",
+    q: "Which medication class does the source identify as useful in initial frostbite management?",
+    a: "NSAIDs, such as ibuprofen, for antiprostaglandin activity.",
+    e: "The source describes this mechanism and example.",
+    p: "960"
+  },
+
+  {
+    id: "burn-infection-common-pathogens",
+    lessonId: "burns",
+    topic: "Burns & Wound Healing High Yield",
+    world: "Burns and wound healing",
+    sectionId: "burns",
+    sectionTitle: "Burns and wound healing",
+    q: "Which three pathogens does the source list as the most common causes of burn-wound infection?",
+    a: "MRSA, Pseudomonas and Klebsiella.",
+    e: "The three organisms are listed in the source.",
+    p: "960"
   },
 
 ];

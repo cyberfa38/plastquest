@@ -450,7 +450,7 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 
 
 ## 2026-12-06 — Pearls Chapter 63: Pharyngoplasty / Pharyngeal Flaps / Speech Therapy
-- Reviewed Pearls of Wisdom Chapter 63, printed pp. 611–618, and added **28 original recall cards** in `src/data/pearlsChapter63.ts`.
+- Reviewed Pearls of Wisdom Chapter 63, printed pp. 611–618, and added **30 original recall cards** in `src/data/pearlsChapter63.ts`.
 - Chapter 63 is deliberately complementary to Chapter 62 rather than a second general VPI deck. New emphasis includes Passavant's ridge and its functional level, soft-palate vascular anatomy, speech-sound mechanisms and compensatory errors, the cul-de-sac test, pressure-flow assessment, levator orientation and intravelar veloplasty, posterior pharyngeal flap layers and lining, retropharyngeal fascial boundaries, internal carotid risk, sphincter pharyngoplasty anatomy and variants, flap inset level, procedure selection and postoperative airway risk.
 - Compared the chapter with Janis *Essentials of Plastic Surgery*, 3rd ed., Chapter 31, pp. 389–399; Janis *Q&A Companion*, 2nd ed., Chapter 31, pp. 281–288; and UEMS ETR PRAS Version 2/2024, Secondary Speech Surgery, pp. 56–57.
 - Current speech-therapy distinctions were cross-checked against ASHA's Cleft Lip and Palate Practice Portal. Structural/obligatory errors are distinguished from learned compensatory articulation; the latter may persist after anatomical correction and require targeted therapy.

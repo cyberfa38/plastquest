@@ -51,8 +51,8 @@
 ## Quality checks
 
 - New IDs are unique and preserve the `pearls:ch25:` sequence.
-- All 29 cards have topic, world, question, answer, explanation and internal source metadata.
-- All 29 cards use existing `autologous-breast-reconstruction` lesson section IDs.
+- All 28 cards have topic, world, question, answer, explanation and internal source metadata.
+- All 28 cards use existing `autologous-breast-reconstruction` lesson section IDs.
 - Learner-facing source names and citations are not included.
 - Existing Chapter 24 cards and lesson interactions are unchanged.
 

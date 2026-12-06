@@ -5104,6 +5104,10 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Internal audit: `docs/content-reviews/BREAST_FLASHCARD_DISTRIBUTION_AUDIT.md`.
 - **Canonical Pearls sequence remains unchanged: next is Chapter 25 — Breast Reconstruction: Microsurgery and Autologous Reconstruction (printed p. 211 onward).**
 
+
+- Completed a second pass over the 27 supplementary Janis/Essentials/Q&A Companion cards. Removed learner-facing source/book attribution and rewrote the HA filler vascular-occlusion card to avoid a fixed historical dose; internal Chapter 13 review records the 2025–2026 current-literature cross-check.
+- All existing learner-facing source references identified in this pass were removed; provenance remains internal only.
+
 ## 2026-12-06 — Pre-Chapter 25 flashcard catalogue audit
 - Audited the complete existing flashcard catalogue: 723 cards across 28 learner-facing topic decks.
 - Consolidated the fragmented Periorbital/Eyelid and Hand Arthritis decks; balanced Skin Resurfacing/Chemical Peels; moved four hair-removal laser cards into the Aesthetic Surgery world; expanded Hand Masses and Dupuytren to 20 cards each with clinically distinct recall prompts.

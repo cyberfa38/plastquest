@@ -4776,8 +4776,8 @@ const rows: Row[] = [
     sectionId: "microsurgery",
     sectionTitle: "Microsurgery and flap surgery",
     q: "What is the dominant arterial supply of the gracilis flap?",
-    a: "The medial femoral circumflex artery.",
-    e: "The source lists this vessel as the dominant supply.",
+    a: "The ascending branch of the medial circumflex femoral artery.",
+    e: "The source specifies the ascending branch of the medial circumflex artery.",
     p: "961"
   },
 
@@ -6251,6 +6251,19 @@ const rows: Row[] = [
   },
 
   {
+    id: "comprehensive-herpetic-whitlow-hiv",
+    lessonId: "comprehensive",
+    topic: "Comprehensive & Perioperative High Yield",
+    world: "Comprehensive",
+    sectionId: "comprehensive",
+    sectionTitle: "Perioperative and comprehensive topics",
+    q: "An HIV-positive patient has painful erythematous vesicles on a fingertip. What diagnosis, diagnostic finding and treatment does the source describe?",
+    a: "Herpes simplex infection; Tzanck smear may show giant cells or intranuclear inclusions; treat with an antiviral such as acyclovir.",
+    e: "The diagnosis, diagnostic findings and example treatment are given in the source.",
+    p: "960"
+  },
+
+  {
     id: "comprehensive-mathes-nahai-flap-classification",
     lessonId: "comprehensive",
     topic: "Comprehensive & Perioperative High Yield",
@@ -6274,6 +6287,19 @@ const rows: Row[] = [
     a: "Neurotised free muscle transfer using cross-facial nerve grafts; the source notes facial muscle atrophy after 18 months without innervation.",
     e: "The timing and reconstructive option follow the source.",
     p: "957"
+  },
+
+  {
+    id: "comprehensive-scorpion-sting-management",
+    lessonId: "comprehensive",
+    topic: "Comprehensive & Perioperative High Yield",
+    world: "Comprehensive",
+    sectionId: "comprehensive",
+    sectionTitle: "Perioperative and comprehensive topics",
+    q: "How does the source distinguish management of scorpion stings in adults and children?",
+    a: "Adults: usually observation and cold compresses. Children: hospitalisation with monitoring for arrhythmias, muscle spasms and airway compromise.",
+    e: "This age-specific management is stated in the source.",
+    p: "980"
   },
 
   {
@@ -6313,6 +6339,32 @@ const rows: Row[] = [
     a: "Amoxicillin–clavulanate; for penicillin allergy, the source lists moxifloxacin or ciprofloxacin with clindamycin.",
     e: "These options are reproduced from the source and are not presented as an updated prescribing guideline.",
     p: "958"
+  },
+
+  {
+    id: "comprehensive-hemangioma-cellular-growth",
+    lessonId: "comprehensive",
+    topic: "Comprehensive & Perioperative High Yield",
+    world: "Comprehensive",
+    sectionId: "comprehensive",
+    sectionTitle: "Perioperative and comprehensive topics",
+    q: "What cellular process characterises growth in haemangiomas according to the source?",
+    a: "Hyperplasia.",
+    e: "The source gives hyperplasia as the mechanism.",
+    p: "980"
+  },
+
+  {
+    id: "comprehensive-amateur-tattoo-characteristics",
+    lessonId: "comprehensive",
+    topic: "Comprehensive & Perioperative High Yield",
+    world: "Comprehensive",
+    sectionId: "comprehensive",
+    sectionTitle: "Perioperative and comprehensive topics",
+    q: "What characterises amateur tattoos according to the source?",
+    a: "Irregular placement of dye in the superficial dermis, with small pigment particles.",
+    e: "The source contrasts these with larger pigment particles in professional tattoos.",
+    p: "980"
   },
 
   {
@@ -6407,6 +6459,19 @@ const rows: Row[] = [
   },
 
   {
+    id: "comprehensive-kasabach-merritt-syndrome",
+    lessonId: "comprehensive",
+    topic: "Comprehensive & Perioperative High Yield",
+    world: "Comprehensive",
+    sectionId: "comprehensive",
+    sectionTitle: "Perioperative and comprehensive topics",
+    q: "What is Kasabach–Merritt syndrome, and which treatments does the source list?",
+    a: "Marked thrombocytopenia associated with one or more haemangiomas; the source lists embolisation, compression, interferon, steroids or radiation.",
+    e: "This definition and treatment list are reproduced from the source.",
+    p: "980"
+  },
+
+  {
     id: "comprehensive-scurvy-collagen-crosslinking",
     lessonId: "comprehensive",
     topic: "Comprehensive & Perioperative High Yield",
@@ -6472,6 +6537,19 @@ const rows: Row[] = [
   },
 
   {
+    id: "comprehensive-azt-needlestick-risk-reduction",
+    lessonId: "comprehensive",
+    topic: "Comprehensive & Perioperative High Yield",
+    world: "Comprehensive",
+    sectionId: "comprehensive",
+    sectionTitle: "Perioperative and comprehensive topics",
+    q: "What reduction in HIV transmission risk does the source report when AZT is used within 2 hours after a needlestick?",
+    a: "80%.",
+    e: "This is the risk reduction reported in the source.",
+    p: "960"
+  },
+
+  {
     id: "comprehensive-heparin-induced-thrombocytopenia",
     lessonId: "comprehensive",
     topic: "Comprehensive & Perioperative High Yield",
@@ -6508,6 +6586,19 @@ const rows: Row[] = [
     a: "Topical dimethyl sulfoxide.",
     e: "This is the treatment listed in the source.",
     p: "958"
+  },
+
+  {
+    id: "comprehensive-hiv-needlestick-transmission",
+    lessonId: "comprehensive",
+    topic: "Comprehensive & Perioperative High Yield",
+    world: "Comprehensive",
+    sectionId: "comprehensive",
+    sectionTitle: "Perioperative and comprehensive topics",
+    q: "What transmission rate after an HIV-contaminated needlestick does the source report?",
+    a: "0.3%.",
+    e: "This is the rate stated in the source.",
+    p: "960"
   },
 
   {

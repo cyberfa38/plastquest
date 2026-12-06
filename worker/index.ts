@@ -271,7 +271,7 @@ export default {
         const signatureTimestamp = signatureParts.t || "";
         const suppliedSignature = signatureParts.v1 || "";
         const timestampSeconds = Number(signatureTimestamp);
-        if (!/^\d{10,13}$/.test(signatureTimestamp) || !/^[a-fA-F0-9]{64}$/.test(suppliedSignature) ||
+        if (!/^\d{10}$/.test(signatureTimestamp) || !/^[a-fA-F0-9]{64}$/.test(suppliedSignature) ||
             !Number.isFinite(timestampSeconds) || Math.abs(Date.now() / 1000 - timestampSeconds) > 300) {
           return json({ error: "invalid_webhook_signature" }, 401);
         }

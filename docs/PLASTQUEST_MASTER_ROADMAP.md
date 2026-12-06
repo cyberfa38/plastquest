@@ -5162,3 +5162,14 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Catalogue after Chapter 28: **969 cards across 38 topic decks** (899 after Chapter 27 plus 70 new cards).
 - Chapter 26 duplicate export was fixed before Chapter 28 work; each of Chapters 26, 27 and 28 is now included once in the exported array.
 - **Next source chapter: Chapter 29 — Hand Anatomy / Embryology (printed p. 249 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 51: Salivary Gland Tumors
+- Continued the separate Pearls-derived flashcard curation stream; this does not change the canonical Janis Essentials Study Room curriculum or its continuation pointer.
+- Added **34 original cards** for Pearls Chapter 51 (printed pp. 491–508), integrated into the main flashcard index and mapped to the existing `head-neck-cancer-staging-management` lesson section `hnc-salivary` strictly as a destination.
+- Cross-checked against Janis Essentials Chapter 38, Q&A Companion Chapter 38 and UEMS ETR PRAS 2024 general non-skin head-and-neck neoplasia competencies. No standalone salivary-specific UEMS competency was found or claimed.
+- Applied ASCO and ESMO–EURACAN salivary malignancy guidance to avoid outdated source-era absolutes: individualised imaging and biopsy, Milan cytology risk categories, safe facial nerve preservation, tailored parotidectomy extent, risk-based neck management and adjuvant RT.
+- Internal clinical/editorial review: `docs/content-reviews/PEARLS_CHAPTER_51_REVIEW.md`. Source map updated.
+- No Study Room lesson content, route, section, checkpoint or Knowledge Check was changed.
+- Technical closure remains conditional on all three CI gates: `npm install`, `npm run build`, and `npm run worker:check`.
+- **Next Pearls flashcard chapter: Chapter 52 — Head and Neck Reconstruction (printed p. 509 onward).**

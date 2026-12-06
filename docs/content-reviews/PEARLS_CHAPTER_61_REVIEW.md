@@ -2,7 +2,7 @@
 
 ## Internal content and mapping review
 
-**Status:** Content and mapping review completed; technical CI verification pending  
+**Status:** Closed — content, mapping and technical CI verification passed  
 **Source:** Pearls of Wisdom, 3rd ed. (2016), Chapter 61, printed pp. 595–602  
 **Cross-checks:** Existing PLASTQUEST Cleft Lip and Cleft Palate lesson scaffolds; UEMS 2024 cleft curriculum material; current clinical principles reviewed against established cleft-care practice.  
 **Deck:** 31 original cards (`pearls:ch61:*`): 16 Cleft Lip, 15 Cleft Palate.
@@ -46,4 +46,4 @@
 
 ## Technical verification
 
-Do not mark Chapter 61 closed until CI passes `npm install`, `npm run build` and `npm run worker:check`.
+**Technical verification:** GitHub Actions Build check #3225 (run `47659390081`) passed `npm install`, `npm run build` and `npm run worker:check`.

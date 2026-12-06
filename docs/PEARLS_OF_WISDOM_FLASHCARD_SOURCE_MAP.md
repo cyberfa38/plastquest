@@ -12,7 +12,7 @@
 - Do not create cards merely to increase deck size. Omit low-value, ambiguous, outdated or poorly supported facts.
 - A book chapter may map to several Study Room lessons and vice versa. Existing Study Room checkpoints are not eligible for automatic conversion.
 
-**Sequence rule:** Continue in printed Pearls chapter order. Chapters 1–38 have been audited in the current sequential pass; Chapter 39 — Obstetrical Brachial Plexus Injuries is under final CI verification. Chapter 1 was reviewed and intentionally produced no learner flashcards because its content is study-method advice rather than plastic-surgery knowledge. Existing cards from later chapters are preserved as historical additions; they do not change the next-chapter pointer.
+**Sequence rule:** Continue in printed Pearls chapter order. Chapters 1–39 have been audited in the current sequential pass; the next chapter is Chapter 40 — Brachial Plexus. Chapter 1 was reviewed and intentionally produced no learner flashcards because its content is study-method advice rather than plastic-surgery knowledge. Existing cards from later chapters are preserved as historical additions; they do not change the next-chapter pointer.
 
 **Status:** Direct = dedicated lesson; Partial/split = coverage distributed across lessons or scope differs; No dedicated lesson = no clear standalone equivalent identified. This is a catalogue-level map, not proof that every chapter has been fully extracted.
 
@@ -227,11 +227,11 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - All three CI checks passed on the integrated content and documentation commits: `npm install`, `npm run build` and `npm run worker:check`.
 
 
-## 2026-12-06 — Pearls Chapter 39 audit in progress
+## 2026-12-06 — Pearls Chapter 39 completed
 - Reviewed Pearls Chapter 39, printed pp. 365–368.
 - Created and integrated 26 original recall cards; no existing Chapter 39 cards were present.
 - Cross-checked referral, assessment, serial recovery, investigation and surgical timing principles against contemporary obstetric brachial plexus literature and the Canadian national guideline.
 - Avoided treating historical recovery percentages or the textbook's 3–6-month biceps threshold as universal rules. Emphasised early specialist referral, serial functional assessment and individualised decisions.
 - Study Room destination: `brachial-plexus`; used only for routing and valid section taxonomy.
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_39_REVIEW.md`.
-- Do not advance to Chapter 40 until all CI checks pass.
+- All three CI checks passed on the integrated content and documentation commits: `npm install`, `npm run build` and `npm run worker:check`.

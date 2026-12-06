@@ -136,7 +136,7 @@ export default function Flashcards({ progress, onReview, initialCardId }: Props)
       )}</div>}
       <div className="flash-session-navigation">
         <button className="secondary-action" onClick={goPrevious} disabled={index === 0}><ArrowLeft size={15}/> Previous Card</button>
-        <button className="complete-topic" onClick={goNext}>{index + 1 === session.length ? 'Finish session' : alreadyRated ? 'Next Card' : 'Skip card'} <span aria-hidden="true">→</span></button>
+        <button className="complete-topic" onClick={goNext}>{index + 1 === session.length ? 'Finish session' : 'Next Card'} <span aria-hidden="true">→</span></button>
       </div>
       <div className="flash-session-foot"><span>{session.length - index - 1} cards after this</span><span>Reviewed {sessionReviewed} · Not reviewed yet {session.length - ratedCards.size}</span></div>
     </div>;

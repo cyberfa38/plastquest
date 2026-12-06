@@ -104,10 +104,19 @@ export function getFlashcardDecks(cards: Flashcard[]) {
     if (!topics.has(card.topic)) topics.set(card.topic, []);
     topics.get(card.topic)!.push(card);
   }
-  return [...worlds.entries()].map(([world, topics]) => ({
-    world,
-    topics: [...topics.entries()].map(([topic, items]) => ({ topic, cards: items })),
-  }));
+  return [...worlds.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([world, topics]) => ({
+      world,
+      topics: [...topics.entries()]
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([topic, items]) => ({
+          topic,
+          cards: [...items].sort((a, b) =>
+            a.sectionTitle.localeCompare(b.sectionTitle) || a.question.localeCompare(b.question),
+          ),
+        })),
+    }));
 }
 
 export function selectFlashcardSession(

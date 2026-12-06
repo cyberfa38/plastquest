@@ -574,3 +574,14 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_76_REVIEW.md`.
 - Cards remain `source-extracted`; independent specialist sign-off is not claimed.
 - **Next Pearls flashcard chapter: Chapter 77 — Ear Reconstruction (printed p. 743 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 77: Ear Reconstruction
+- Inspected Pearls of Wisdom Chapter 77, printed pp. 743–750, and added **24 flashcards** in `src/data/pearlsChapter77.ts`.
+- Integrated the deck into `src/data/pearlsFlashcards.ts`; all cards map to the existing Ear Reconstruction Study Room lesson (`head-neck-ear-reconstruction`) using verified section IDs. No Study Room lesson content or Knowledge Checks were modified.
+- Coverage includes auricular cartilage/perichondrial biology, lymphatic drainage, local anaesthesia, auricular haematoma and cauliflower-ear pathogenesis, burn considerations, auricular SCC, skin/perichondrial and conchal defects, Antia–Buch/Tanzer/Converse/tubed pedicle/Banner/Dieffenbach techniques, lobule and split-earlobe repair, partial amputation and replantation, Brent/Nagata stages, microtia-associated conductive loss and framework/soft-tissue interaction.
+- Duplication control: avoided material already covered in Pearls Chapter 66 (embryology, baseline anatomy, congenital deformities, otoplasty, microtia planning/framework and TPF) and existing Ear Reconstruction lesson Knowledge Checks (framework anatomy, arterial supply, Arnold nerve, audiology, framework options, replantation, otoplasty and MDT planning).
+- Accuracy safeguards: corrected the source's auriculotemporal nerve error (V3, not V2) by not repeating it; described lymphatic drainage as variable; treated flap size/timing thresholds as approximate; contextualised historical mafenide advice for burns; avoided dated malignancy percentages; and framed leech therapy and replantation as specialist protocols.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_77_REVIEW.md`.
+- Cards remain `source-extracted`; independent specialist sign-off is not claimed.
+- **Next Pearls flashcard chapter: Chapter 78 — Aesthetic and Reconstructive Eyelid Surgery (printed p. 751 onward).**

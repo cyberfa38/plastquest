@@ -22,7 +22,7 @@
 |---:|---|---|---|
 | 1 | Strategies for Studying (p.1) | No dedicated Study Room lesson | Reviewed; intentionally no flashcards. Study techniques belong in a separate study guide, not the clinical/surgical recall deck. |
 | 2 | History of Plastic Surgery (pp.9–13) | No dedicated Study Room lesson | Added 24 historical knowledge cards under the separate **Plastic Surgery Foundations** deck; removed the misleading Board Preparation / Board Study Strategies classification. Explanations now distinguish historical milestones and prevent common attribution/date mix-ups. |
-| 3 | Periorbital Region and Blepharoplasty (p.17) | Blepharoplasty; Blepharoptosis; Eyelid Reconstruction; Aesthetic Facial Anatomy | Partial/split. Added 32 original cards on eyelid anatomy, lamellae, ptosis, fat compartments, ocular surface, operative planning and complications. Facial fracture content deliberately excluded. |
+| 3 | Periorbital Region and Blepharoplasty (p.17) | Blepharoplasty; Blepharoptosis; Eyelid Reconstruction; Aesthetic Facial Anatomy | Partial/split. 35 cards are consolidated into one Periorbital and Eyelid Surgery learner deck, while retaining their distinct lesson/section mappings; facial fracture content remains excluded. |
 | 4 | Chemodenervation / BoNT-A (p.29) | Neurotoxins; Aesthetic Facial Anatomy | Direct/partial. Added 22 focused cards on mechanism, facial muscle anatomy, assessment, regional applications, adverse effects and safety. Excluded dated brand/FDA claims, fixed dosing and old storage recommendations. |
 | 5 | Brow Lift (p.35) | Brow Lift; Aesthetic Facial Anatomy | Direct. Added 24 original cards on brow muscle anatomy, retaining ligaments, temporal fascia, nerve preservation, operative planes, procedure selection and complications. |
 | 6 | Facelift / Rhytidectomy (p.41) | Face Lift; Neck Lift; Aesthetic Facial Anatomy | Direct/partial. Added 26 original cards on SMAS and retaining ligaments, facelift approaches, facial nerve safety, neck assessment, revision surgery and complications. Dated rates and drug regimens excluded. |
@@ -50,14 +50,14 @@
 | 28 | Breast Reduction and Mastopexy (p.239) | Breast Reduction; Mastopexy; Augmentation-Mastopexy | Direct. |
 | 29 | Hand Anatomy / Embryology (p.249) | Hand Anatomy and Biomechanics; Congenital Hand Anomalies | Direct/partial. |
 | 30 | Anesthesia (p.265) | Anesthesia; Pain Management in Plastic Surgery | Direct/partial. |
-| 31 | Hand Tumors (p.283) | Hand Masses; Soft-Tissue Sarcoma | Partial/split. |
+| 31 | Hand Tumors (p.283) | Hand Masses; Soft-Tissue Sarcoma | Partial/split. Audited 2026-12-06; expanded from 19 to 20 cards, including a Hildreth-sign recall card for glomus tumour assessment. |
 | 32 | Infections of the Hand (p.293) | Hand Infections; Basic Hand Examination | Direct. Initial curation pilot. |
-| 33 | Dupuytren Contracture (p.305) | Dupuytren Disease; Hand Rehabilitation | Direct/partial. |
+| 33 | Dupuytren Contracture (p.305) | Dupuytren Disease; Hand Rehabilitation | Direct/partial. Audited 2026-12-06; expanded from 19 to 20 cards with a clinical decision card on limits of longstanding PIP contracture correction. |
 | 34 | Nerve Compression Syndromes (p.313) | Compression Neuropathies; Hand Anatomy and Biomechanics; Basic Hand Examination | Direct. |
 | 35 | Hand Fractures / Dislocations (p.327) | Carpal Bone Fractures; Carpal Instability; Distal Radius Fractures; Metacarpal/Phalangeal Fractures | Direct/split. |
 | 36 | Tendon Injuries (p.333) | Flexor Tendon Injuries; Extensor Tendon Injuries; Tendon Transfers; Hand Rehabilitation | Direct/split. |
 | 37 | The Perionychium (p.343) | Fingertip and Nail-Bed Injuries; Hand Infections | Partial/split. |
-| 38 | Rheumatoid Hand (p.353) | Rheumatoid Arthritis of the Hand; Tendon Transfers; Hand Rehabilitation | Direct/partial. |
+| 38 | Rheumatoid Hand (p.353) | Rheumatoid Arthritis of the Hand; Tendon Transfers; Hand Rehabilitation | Direct/partial. Audited 2026-12-06; 17 rheumatoid-hand and 3 osteoarthritis-hand cards are grouped into one 20-card Hand Arthritis learner deck. |
 | 39 | Obstetrical Brachial Plexus Injuries (p.365) | Brachial Plexus; Nerve Transfers; Congenital Hand Anomalies | Partial/split. |
 | 40 | Brachial Plexus (p.369) | Brachial Plexus; Peripheral Nerve Injuries; Nerve Transfers | Direct. |
 | 41 | Tendon Transfers (p.381) | Tendon Transfers; Hand Rehabilitation | Direct. |
@@ -112,7 +112,7 @@
 | 90 | Infiltration and Extravasation Injuries (p.841) | Trauma & Emergency; Compartment Syndrome; Upper Extremity Vascular; soft-tissue trauma lessons | Partial; no dedicated extravasation lesson identified. |
 | 91 | Basic Statistical Methods (p.853) | None | No clinical deck planned; possible separate research-literacy deck later. |
 | 92 | Special Topics in General Surgery (p.861) | Foundations; Anesthesia; Complication Prevention; relevant trauma/medical topics | Partial; inspect subtopics individually before card creation. |
-| 93 | High-Yield Topics (p.871) | Cross-curriculum | Not a standalone deck; map each fact to its clinical topic and avoid duplicates. |
+| 93 | High-Yield Topics (p.871) | Cross-curriculum | Cross-curriculum. Three osteoarthritis-related cards from Chapters 38/93 are grouped with rheumatoid-hand cards in the 20-card Hand Arthritis deck; no standalone one-to-three-card OA deck remains. |
 
 ## Initial curation pilot — Chapter 32
 - Study Room destination: Hand Infections (lesson id: hand-infections).

@@ -1840,11 +1840,9 @@ const rows: Row[] = [
     e: "Confirm the diagnosis and consider lesion-directed alternatives or other field therapies according to patient factors. Counsel about the expected inflammatory treatment response.",
     p: "896"
   }
-]
-
 ];
 
-export const chapter93Cards//: PearlsCard[] = rows.map((r) => ({
+export const chapter93Cards: PearlsCard[] = rows.map((r) => ({
   id: `pearls:ch93:${r.id}`,
   lessonId: r.lessonId,
   topic: r.topic,

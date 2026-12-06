@@ -114,12 +114,6 @@ export const chapter30Cards: PearlsCard[] = [
     '20% intravenous lipid emulsion, administered according to the current ASRA LAST checklist alongside airway support and modified resuscitation.',
     'LAST resuscitation differs from routine ACLS: summon help early, secure oxygenation and ventilation, treat seizures preferentially with benzodiazepines, and follow the current lipid-emulsion dosing algorithm. Do not rely on memory of an old textbook dose.',
     ['LAST','lipid emulsion','ASRA checklist'],'270'),
-  card('last-modified-resuscitation','local-anaesthetic-toxicity','LAST management',
-    'Why should standard cardiac-arrest drug routines not be applied uncritically during LAST resuscitation?',
-    'The physiology and drug responses differ; the ASRA LAST algorithm recommends modified resuscitation, early lipid emulsion and avoidance of selected drugs.',
-    'The current ASRA checklist is the cognitive aid for treatment. The 2016 textbook advice to manage toxicity with generic ACLS alone is incomplete.',
-    ['LAST','resuscitation','ASRA'],'270'),
-
   // Local infiltration, epinephrine and WALANT — 5
   card('epinephrine-local-anaesthetic-role','local-anaesthetic-techniques','Local infiltration',
     'How does epinephrine added to a local anaesthetic alter systemic uptake?',

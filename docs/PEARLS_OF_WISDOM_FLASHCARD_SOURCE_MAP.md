@@ -70,7 +70,7 @@
 | 48 | Facial Paralysis: Static and Dynamic Treatment (p.465) | Facial Reanimation | Direct. 35 original treatment-focused cards integrated 2026-12-06; clinical review and CI verification complete. Internal review: `docs/content-reviews/PEARLS_CHAPTER_48_REVIEW.md`. |
 | 49 | Head and Neck Embryology (p.475) | Head and Neck Embryology; Craniofacial Clefts; Congenital Midline Nasal Masses | Direct/partial. 35 original cards integrated 2026-12-06; clinical review and CI verification complete. Corrected source inaccuracies in pharyngeal arch numbering and first groove/pouch derivatives. Internal review: `docs/content-reviews/PEARLS_CHAPTER_49_REVIEW.md`. |
 | 50 | Head and Neck Cancer (p.483) | Head and Neck Cancer; Soft-Tissue Sarcoma; facial reconstruction lessons | Direct/partial. |
-| 51 | Salivary Gland Tumors (p.491) | Head and Neck Cancer; Facial Trauma (parotid/duct injury only) | Partial; no dedicated salivary tumour lesson identified. |
+| 51 | Salivary Gland Tumors (p.491) | Head and Neck Cancer (`head-neck-cancer-staging-management`, `hnc-salivary`) | Partial/direct destination. 34 original cards; dedicated salivary-gland section exists within the head-and-neck cancer lesson. |
 | 52 | Head and Neck Reconstruction (p.509) | Head and Neck Cancer; Cheek; Lip; Nasal; Tongue/Pharyngeal reconstruction; Basics of Flaps | Direct/split. |
 | 53 | Surgical Management of Migraine Headaches (p.517) | Surgical Treatment of Migraine Headaches | Direct. |
 | 54 | Dental Anatomy and Occlusion (p.523) | Basic Oral Surgery; Facial Fractures; Mandibular Fractures; Mandibular Reconstruction | Partial/split. |
@@ -316,3 +316,14 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_50_REVIEW.md`.
 - All CI checks passed on the deck, balancing, main-index integration and review commits: `npm install`, `npm run build` and `npm run worker:check`.
 - Chapter 50 is closed. **Next source chapter: Chapter 51 — Salivary Gland Tumors (printed p. 491 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 51 integrated; CI pending
+- Reviewed Pearls Chapter 51, printed pp. 491–508.
+- Created and integrated **34 original cards** covering salivary gland distribution and malignant potential, assessment and red flags, imaging and tissue diagnosis, Milan cytology risk categories, benign and malignant histologies, paediatric and minor-gland tumours, metastatic intraparotid nodes, parotid anatomy, facial nerve preservation/resection, parotidectomy extent, neck management, adjuvant radiotherapy, Frey syndrome, parapharyngeal-space tumours, reconstruction and long-term follow-up.
+- Cross-checked against Janis *Essentials of Plastic Surgery*, 3rd ed., Chapter 38 (salivary tumour section, pp. 513–515); Q&A Companion Chapter 38 (pp. 344–353); and UEMS ETR PRAS Version 2/2024, Non-skin-related Neoplasia of the Head and Neck, pp. 102–103. UEMS provides general head-and-neck neoplasia competencies rather than a separate salivary-gland tumour competency; this distinction is retained in the internal review.
+- Updated clinical framing using the ASCO salivary gland malignancy guideline and ESMO–EURACAN guideline. Corrected older overgeneralisation: core biopsy is not universally contraindicated; MRI/CT selection is question-driven; Milan cytology is risk stratification rather than certainty; functioning facial nerve preservation is preferred when a safe plane exists; extent of parotidectomy, elective neck treatment and postoperative RT are individualised.
+- Warthin tumour observation is included for selected secure, asymptomatic cases. Historical fast-neutron recommendations, fixed treatment regimens and historical staging examples were excluded.
+- Study Room destination: `head-neck-cancer-staging-management`, section `hnc-salivary`; used only for routing and valid section taxonomy. No lesson content, route, checkpoint or Knowledge Check was modified.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_51_REVIEW.md`.
+- **Next source chapter: Chapter 52 — Head and Neck Reconstruction (printed p. 509 onward).**

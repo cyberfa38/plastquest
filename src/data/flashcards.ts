@@ -24,6 +24,7 @@ export type Flashcard = {
   sourceReviewStatus: string;
   sourceTitle?: string;
   sourceChapter?: number;
+  isHighYield?: boolean;
   sourcePages?: string;
   sourceEdition?: string;
 };
@@ -33,6 +34,21 @@ export type Flashcard = {
 // Stable sorting preserves the curated order of cards within each chapter.
 function getLearnerFacingDeck(card: Flashcard): Pick<Flashcard, 'world' | 'topic'> {
   let { world, topic } = card;
+  // Place Chapter 93 high-yield groups inside the established curriculum worlds.
+  if (card.sourceChapter === 93) {
+    const chapter93Worlds: Record<string, string> = {
+      'Breast Surgery': 'Breast',
+      'Hand Surgery': 'Hand & Upper Extremity',
+      'Skin oncology and vascular anomalies': 'Skin & Soft Tissue',
+      'Skin grafts and substitutes': 'Skin & Soft Tissue',
+      'Microsurgery and flap surgery': 'Foundations',
+      'Craniofacial': 'Head & Neck',
+      'Trauma': 'Trauma & Emergency',
+      'Burns and wound healing': 'Skin & Soft Tissue',
+    };
+    world = chapter93Worlds[world] ?? world;
+  }
+
   // Consolidate the trunk and lower-extremity book section under one learner-facing heading.
   if (world === 'Trunk') world = 'Trunk & Lower Extremity';
   const breastMicroTopics = new Set([
@@ -137,7 +153,7 @@ function getLearnerFacingDeck(card: Flashcard): Pick<Flashcard, 'world' | 'topic
 }
 
 export const flashcards: Flashcard[] = pearlsFlashcards
-  .map(card => ({ ...card, ...getLearnerFacingDeck(card) }))
+  .map(card => ({ ...card, ...getLearnerFacingDeck(card), isHighYield: card.sourceChapter === 93 }))
   .sort((a, b) =>
     (a.sourceChapter ?? Number.MAX_SAFE_INTEGER) - (b.sourceChapter ?? Number.MAX_SAFE_INTEGER),
   );

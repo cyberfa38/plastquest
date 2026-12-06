@@ -262,6 +262,7 @@ export default {
         if (!env.DB) return json({ error: "database_not_configured" }, 503);
         if (!env.REVENUECAT_WEBHOOK_SECRET) return json({ error: "revenuecat_webhook_not_configured" }, 503);
         const rawBody = await request.text();
+        if (rawBody.length > 262144) return json({ error: "webhook_payload_too_large" }, 413);
         const signatureHeader = request.headers.get("x-revenuecat-webhook-signature") || "";
         const signatureParts = Object.fromEntries(signatureHeader.split(",").map((part:string) => {
           const separator = part.indexOf("=");
@@ -332,7 +333,7 @@ export default {
           }
         }
         const eventTimestamp = Number(event.event_timestamp_ms);
-        const timestamp = Number.isFinite(eventTimestamp) && eventTimestamp > 0 ? Math.trunc(eventTimestamp) : null;
+        const timestamp = Number.isFinite(eventTimestamp) && eventTimestamp > 0 && eventTimestamp < 8640000000000000 ? Math.trunc(eventTimestamp) : null;
         const statements = [
           env.DB.prepare("INSERT OR IGNORE INTO subscription_events(event_id,event_type,app_user_id,product_id,entitlement_ids_json,event_timestamp_ms,payload_json) VALUES(?,?,?,?,?,?,?)")
             .bind(eventId,eventType,account.id,productId,JSON.stringify(entitlementIds),timestamp,JSON.stringify(payload)),

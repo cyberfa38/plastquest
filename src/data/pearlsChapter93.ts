@@ -34,7 +34,7 @@ const rows: Row[] = [
     a: 'Cervical fat removal combined with platysmaplasty and appropriate skin redraping.',
     e: 'The source highlights fat removal and platysmaplasty. Tailor the operation to skin quality, deep and superficial fat, digastric or submandibular prominence and platysmal laxity.',
     p: '889',
-  },,
+  },
   {
     id: 'postbleph-asymmetric-lower-lids',
     lessonId: 'blepharoplasty',
@@ -46,7 +46,7 @@ const rows: Row[] = [
     a: 'Use conservative measures first, such as taping or Frost sutures; consider surgery if malposition persists.',
     e: 'Exclude exposure and corneal risk. Persistent cases may require lateral tarsal strip, canthal revision or selected posterior lamellar procedures based on the deformity.',
     p: '885',
-  },,
+  },
   {
     id: 'ptosis-classification',
     lessonId: 'blepharoptosis',
@@ -58,7 +58,7 @@ const rows: Row[] = [
     a: 'Aponeurotic, myogenic, neurogenic and mechanical.',
     e: 'Classify the cause before selecting surgery. Document MRD1, levator excursion, ocular surface status, pupils, motility and associated neurological signs.',
     p: '884',
-  },,
+  },
   {
     id: 'postbleph-lower-lid-retraction-mechanism',
     lessonId: 'blepharoplasty',
@@ -70,7 +70,7 @@ const rows: Row[] = [
     a: 'Cicatricial adhesion between the orbital septum and capsulopalpebral fascia, canthal laxity or midface descent.',
     e: 'Distinguish retraction from eversion. Assess anterior and posterior lamellar shortage, canthal support and midface position before planning release or reconstruction.',
     p: '884',
-  },,
+  },
   {
     id: 'inverted-v-deformity',
     lessonId: 'rhinoplasty',
@@ -96,7 +96,7 @@ const rows: Row[] = [
     a: 'Ptosis with good levator function, a high or attenuated lid crease and thinning of upper-lid skin.',
     e: 'The levator muscle may function well despite its disinserted or attenuated aponeurosis. Levator advancement is a common corrective approach when the diagnosis is confirmed.',
     p: '885–886',
-  },,
+  },
   {
     id: 'recurrent-prominent-ear-suture-failure',
     lessonId: 'head-neck-ear-reconstruction',
@@ -108,7 +108,7 @@ const rows: Row[] = [
     a: 'Failure or loss of the sutures maintaining the antihelical fold.',
     e: 'Assess whether recurrence is due to suture failure, cartilage memory, inadequate conchal correction or an unaddressed lobule before planning revision.',
     p: '883',
-  },,
+  },
   {
     id: 'constricted-ear-correction',
     lessonId: 'head-neck-ear-reconstruction',
@@ -120,7 +120,7 @@ const rows: Row[] = [
     a: 'Release the helical-scaphal constriction and reposition or advance the released helical cartilage.',
     e: 'The operation depends on severity and the deficient tissue components. More severe deformities may need cartilage grafting and skin coverage rather than simple setback.',
     p: '881',
-  },,
+  },
   {
     id: 'anterior-platysmal-band-management',
     lessonId: 'face-lift',
@@ -132,7 +132,7 @@ const rows: Row[] = [
     a: 'Midline platysmaplasty with plication of the medial platysma edges.',
     e: 'Assess the platysma, submental fat, skin excess and cervicomental angle. The procedure should address the actual anatomical contributors rather than relying on liposuction alone.',
     p: '890',
-  },,
+  },
   {
     id: 'postbleph-lagophthalmos-management',
     lessonId: 'blepharoplasty',
@@ -144,7 +144,7 @@ const rows: Row[] = [
     a: 'Frequent ocular lubrication and corneal surface protection.',
     e: 'Check for exposure keratopathy and the cause of incomplete closure. Urgent ophthalmic review is needed if the cornea is threatened; definitive correction depends on the cause and severity.',
     p: '886',
-  },,
+  },
   {
     id: 'stahl-ear-correction',
     lessonId: 'head-neck-ear-reconstruction',
@@ -156,7 +156,7 @@ const rows: Row[] = [
     a: 'Reposition or reshape the prominent third crus to restore a normal antihelical contour.',
     e: 'Define the abnormal cartilage fold before choosing cartilage weakening, sutures or a combination. Avoid flattening the normal antihelix.',
     p: '881–882',
-  },,
+  },
   {
     id: 'lower-lid-scleral-show-canthopexy',
     lessonId: 'blepharoplasty',
@@ -168,7 +168,7 @@ const rows: Row[] = [
     a: 'Lower-lid blepharoplasty with lateral canthal support, such as canthopexy, in a suitable patient.',
     e: 'Confirm the cause of scleral show and assess lid tone, globe prominence, dry eye and canthal tendon laxity. Avoid skin over-resection and choose support according to the degree of laxity.',
     p: '884',
-  },,
+  },
   {
     id: 'ptotic-lacrimal-gland-browlift',
     lessonId: 'brow-lift',
@@ -180,7 +180,7 @@ const rows: Row[] = [
     a: 'A ptotic lacrimal gland; reposition and suspend it rather than excising it.',
     e: 'Recognise the gland before removing apparent lateral orbital fullness. Unnecessary resection can compromise tear production and ocular surface health.',
     p: '888',
-  },,
+  },
   {
     id: 'paediatric-severe-ptosis-frontalis-sling',
     lessonId: 'blepharoptosis',
@@ -192,7 +192,7 @@ const rows: Row[] = [
     a: 'Frontalis suspension.',
     e: 'In children, assess visual-axis obstruction and amblyopia risk. Timing and material choice depend on age, levator function, brow function and ocular surface safety.',
     p: '884',
-  },,
+  },
   {
     id: 'levator-aponeurosis-advancement-scenario',
     lessonId: 'blepharoptosis',
@@ -204,7 +204,7 @@ const rows: Row[] = [
     a: 'Levator aponeurosis advancement or resuturing.',
     e: 'Good levator excursion supports an aponeurotic repair. Confirm the diagnosis and set the lid height while checking contour, symmetry and closure.',
     p: '884',
-  },,
+  },
   {
     id: 'hanging-columella-correction',
     lessonId: 'rhinoplasty',
@@ -216,7 +216,7 @@ const rows: Row[] = [
     a: 'The caudal septum and medial crura may be conservatively shortened or repositioned after identifying the cause.',
     e: 'Assess septal length, medial-crural position, tip support and the upper-lip relationship. Avoid a one-size-fits-all resection because excessive shortening can weaken tip support.',
     p: '877',
-  },,
+  },
   {
     id: 'fasanella-servat-indication',
     lessonId: 'blepharoptosis',
@@ -228,7 +228,7 @@ const rows: Row[] = [
     a: 'For mild ptosis, typically less than 2 mm, with good levator function.',
     e: 'It is a posterior approach that resects Müller muscle and conjunctiva, sometimes including a small tarsal component. Select patients carefully and consider ocular surface status.',
     p: '884–886',
-  },,
+  },
   {
     id: 'frontalis-suspension-poor-levator',
     lessonId: 'blepharoptosis',
@@ -240,7 +240,7 @@ const rows: Row[] = [
     a: 'When levator function is very poor, commonly below about 4 mm, especially with substantial ptosis.',
     e: 'A brow suspension recruits frontalis to elevate the lid. Assess Bell phenomenon, corneal sensation and closure because exposure risk is important.',
     p: '884',
-  },,
+  },
   {
     id: 'female-brow-peak-landmark',
     lessonId: 'brow-lift',
@@ -252,7 +252,7 @@ const rows: Row[] = [
     a: 'Around the lateral limbus to lateral canthal region.',
     e: 'This is a traditional reference, not a fixed rule. Assess baseline anatomy, facial identity, asymmetry and patient preference; avoid creating an overarched or surprised appearance.',
     p: '887',
-  },,
+  },
   {
     id: 'secondary-rhytidectomy-hairline-risk',
     lessonId: 'face-lift',
@@ -264,7 +264,7 @@ const rows: Row[] = [
     a: 'Hairline distortion, including temporal hairline recession, sideburn loss and alopecia.',
     e: 'The source does not describe higher rates of haematoma, hypertrophic scarring or skin slough overall. Plan incisions around the altered hairline and previously elevated skin flaps.',
     p: '888',
-  },,
+  },
   {
     id: 'high-hairline-open-browlift',
     lessonId: 'brow-lift',
@@ -276,7 +276,7 @@ const rows: Row[] = [
     a: 'An open brow lift through a hairline incision.',
     e: 'Choose the approach according to hairline position, forehead height, scalp mobility, desired elevation vector and scar tolerance.',
     p: '888',
-  },,
+  },
   {
     id: 'corrugator-botox-ptosis',
     lessonId: 'blepharoptosis',
@@ -302,7 +302,7 @@ const rows: Row[] = [
     a: 'A superiorly based nasolabial flap may suit a lateral alar defect; cheek advancement may suit selected lateral-wall defects above the ala.',
     e: 'Choose by defect size, depth, lining and framework loss, adjacent tissue laxity and subunit boundaries. A skin flap alone does not replace missing lining or structural support.',
     p: '877',
-  },,
+  },
   {
     id: 'nasal-tip-sensory-innervation',
     lessonId: 'rhinoplasty',
@@ -314,7 +314,7 @@ const rows: Row[] = [
     a: 'The external nasal branch of the anterior ethmoidal nerve, from the nasociliary division of V1.',
     e: 'The infraorbital nerve (V2) supplies much of the lower lateral nose and columella; supratrochlear and infratrochlear branches of V1 supply the upper dorsum and radix.',
     p: '879',
-  },,
+  },
   {
     id: 'levator-resection-moderate-ptosis',
     lessonId: 'blepharoptosis',
@@ -326,7 +326,7 @@ const rows: Row[] = [
     a: 'Levator resection or advancement, tailored to the degree of ptosis and levator excursion.',
     e: 'The source describes levator resection for a 3 mm ptosis with 4–10 mm function. Use the complete examination rather than a threshold alone.',
     p: '884',
-  },,
+  },
   {
     id: 'horner-ptosis-phenylephrine',
     lessonId: 'blepharoptosis',
@@ -338,7 +338,7 @@ const rows: Row[] = [
     a: 'Topical phenylephrine can stimulate Müller muscle and produce temporary lid elevation.',
     e: 'A response may help assess the contribution of Müller muscle before selected posterior ptosis procedures. Investigate the underlying Horner syndrome appropriately.',
     p: '886',
-  },,
+  },
   {
     id: 'blepharoplasty-dry-eye-risk-factors',
     lessonId: 'blepharoplasty',
@@ -350,7 +350,7 @@ const rows: Row[] = [
     a: 'Exophthalmos, scleral show, lower-lid hypotonia and maxillary hypoplasia.',
     e: 'Ask about baseline ocular symptoms and contact lens use; assess closure, tear film and lid position. Tailor skin resection and canthal support to protect the ocular surface.',
     p: '885',
-  },,
+  },
   {
     id: 'endoscopic-browlift-sensory-effect',
     lessonId: 'brow-lift',
@@ -362,7 +362,7 @@ const rows: Row[] = [
     a: 'Changes in scalp sensibility.',
     e: 'The extent and pattern of sensory change still depend on dissection, nerve handling and fixation. Counsel patients about temporary or persistent numbness.',
     p: '888',
-  },,
+  },
   {
     id: 'thick-skin-rhinoplasty',
     lessonId: 'rhinoplasty',
@@ -374,7 +374,7 @@ const rows: Row[] = [
     a: 'It is less likely to redrape closely over the underlying framework, limiting visible tip refinement.',
     e: 'Set realistic expectations and preserve adequate structural support. Aggressive cartilage resection to compensate for a thick envelope can create weakness without producing predictable definition.',
     p: '878',
-  },,
+  },
   {
     id: 'auricular-hematoma-aspiration',
     lessonId: 'head-neck-ear-reconstruction',
@@ -386,7 +386,7 @@ const rows: Row[] = [
     a: 'The haematoma may reaccumulate; evacuation must be followed by secure compression or a bolster to eliminate dead space.',
     e: 'A persistent collection separates perichondrium from cartilage and risks cartilage necrosis and deformity. Reassess promptly for recurrence and infection.',
     p: '880',
-  },,
+  },
   {
     id: "dermabrasion-depth",
     lessonId: "dermabrasion",
@@ -398,7 +398,7 @@ const rows: Row[] = [
     a: "It is performed to the papillary dermis or upper portion of the dermis, with depth controlled by the clinical endpoint.",
     e: "Excessive depth increases the risk of scarring and pigmentary change. Treat selected scars and rhytids with careful attention to skin thickness and anatomic subunits.",
     p: "895"
-  },,
+  },
   {
     id: 'dynamic-pectoralis-assessment',
     lessonId: 'breast-assessment',
@@ -410,7 +410,7 @@ const rows: Row[] = [
     a: 'Ask the patient to place both hands on the hips and press inward against resistance; observe and palpate the pectoral contraction.',
     e: 'Compare both sides for muscle bulk, contraction and animation. Interpret the finding alongside operative history and the planned implant or reconstruction plane; this manoeuvre does not replace imaging when structural injury is suspected.',
     p: '872',
-  },,
+  },
   {
     id: "alpha-hydroxy-acid-mechanism",
     lessonId: "chemical-peels",
@@ -422,7 +422,7 @@ const rows: Row[] = [
     a: "They reduce corneocyte cohesion and promote desquamation of the stratum corneum.",
     e: "The depth of effect depends on concentration, pH, vehicle and contact time. Irritation and pigmentary change are possible, particularly with excessive exposure.",
     p: "895"
-  },,
+  },
   {
     id: "retinoid-ap1-mechanism",
     lessonId: "skin-care",
@@ -434,7 +434,7 @@ const rows: Row[] = [
     a: "They modulate gene expression, including AP-1-related pathways, and reduce matrix metalloproteinase activity while supporting dermal collagen.",
     e: "Clinical effects develop over time and include improved fine rhytids and skin texture. Irritation and photosensitivity precautions should be discussed.",
     p: "895"
-  },,
+  },
   {
     id: "hydroquinone-tyrosinase",
     lessonId: "skin-care",
@@ -446,7 +446,7 @@ const rows: Row[] = [
     a: "It inhibits melanogenesis, mainly through inhibition of tyrosinase-mediated melanin synthesis.",
     e: "Use an appropriate regimen and monitor for irritation or exogenous ochronosis with prolonged unsupervised use. Sun protection is essential.",
     p: "895"
-  },,
+  },
   {
     id: 'chin-implant-bone-resorption-salvage',
     lessonId: 'genioplasty',
@@ -458,7 +458,7 @@ const rows: Row[] = [
     a: 'Remove the implant, address the bony defect and consider bone grafting with sliding genioplasty.',
     e: 'Define the extent of erosion and the underlying skeletal deficiency with examination and imaging. The reconstructive plan must restore contour and correct the original deformity.',
     p: '889',
-  },,
+  },
   {
     id: 'galactorrhea-before-augmentation',
     lessonId: 'breast-assessment',
@@ -483,7 +483,7 @@ const rows: Row[] = [
     a: 'No. A standard mini-abdominoplasty generally leaves the umbilicus in its original position.',
     e: 'The operation is suited to selected patients with limited lower abdominal skin excess. A full procedure may be needed when upper abdominal laxity or significant rectus diastasis is present.',
     p: '893',
-  },,
+  },
   {
     id: "topical-vitamin-c-mechanism",
     lessonId: "skin-care",
@@ -495,7 +495,7 @@ const rows: Row[] = [
     a: "It provides antioxidant activity against UV-related free radicals and supports collagen synthesis.",
     e: "Formulation stability and penetration affect efficacy. It complements, but does not replace, broad-spectrum photoprotection.",
     p: "895"
-  },,
+  },
   {
     id: 'genioplasty-mentalis-repair-lower-incisor-show',
     lessonId: 'genioplasty',
@@ -521,7 +521,7 @@ const rows: Row[] = [
     a: "Tretinoin can increase dermal collagen, including type I and III collagen, and improve dermal thickness and elasticity over time.",
     e: "The response is gradual and depends on concentration, adherence and tolerability. Counsel about irritation, gradual introduction and photoprotection.",
     p: "895–896"
-  },,
+  },
   {
     id: "laser-resurfacing-hsv",
     lessonId: "laser-resurfacing",
@@ -533,7 +533,7 @@ const rows: Row[] = [
     a: "Reactivation of latent herpes simplex virus is an important complication; antiviral prophylaxis is commonly considered for perioral resurfacing.",
     e: "Assess history and extent of treatment, and follow an appropriate prophylaxis protocol. Also monitor for bacterial infection and delayed epithelialisation.",
     p: "894–896"
-  },,
+  },
   {
     id: "icepick-acne-scar-treatment",
     lessonId: "acne-scar-treatment",
@@ -545,7 +545,7 @@ const rows: Row[] = [
     a: "Punch excision is a useful option for selected deep ice-pick scars.",
     e: "Choose treatment by scar morphology. Broad rolling scars and boxcar scars require different approaches; combine methods when appropriate.",
     p: "895"
-  },,
+  },
   {
     id: 'madelung-disease-definition',
     lessonId: 'liposuction',
@@ -570,7 +570,7 @@ const rows: Row[] = [
     a: 'Suspect necrotising infection and arrange urgent surgical exploration and debridement with systemic antibiotics.',
     e: 'Do not delay for imaging when clinical suspicion is high. Rapid progression and systemic toxicity require emergency source control and multidisciplinary critical care.',
     p: '892',
-  },,
+  },
   {
     id: 'supraumbilical-bulge-after-abdominoplasty',
     lessonId: 'abdominoplasty',
@@ -582,7 +582,7 @@ const rows: Row[] = [
     a: 'Residual rectus diastasis or inadequate plication of the rectus muscle complex.',
     e: 'Assess the abdominal wall dynamically and distinguish muscle separation from visceral or focal hernia. Correct the underlying anatomy rather than removing more skin.',
     p: '893',
-  },,
+  },
   {
     id: 'chin-implant-occlusion-assessment',
     lessonId: 'genioplasty',
@@ -594,7 +594,7 @@ const rows: Row[] = [
     a: 'The patient’s dental occlusion.',
     e: 'Identify mandibular skeletal discrepancy or malocclusion before treating the chin as an isolated aesthetic deficiency. Orthognathic correction may be more appropriate.',
     p: '888',
-  },,
+  },
   {
     id: "tca-peel-hyperpigmentation",
     lessonId: "chemical-peels",
@@ -606,7 +606,7 @@ const rows: Row[] = [
     a: "Post-inflammatory hyperpigmentation is an important risk, especially in darker Fitzpatrick skin types.",
     e: "Pre-treatment assessment, sun protection, careful depth control and appropriate patient selection reduce risk. Hypopigmentation and scarring are also possible with excessive depth.",
     p: "894"
-  },,
+  },
   {
     id: "phenol-peel-cardiac-risk",
     lessonId: "chemical-peels",
@@ -618,7 +618,7 @@ const rows: Row[] = [
     a: "Cardiac arrhythmia is a recognised systemic risk due to phenol absorption.",
     e: "Use careful patient selection, controlled application and appropriate cardiac monitoring according to the concentration and treated surface area.",
     p: "894"
-  },,
+  },
   {
     id: "actinic-keratosis-field-treatment",
     lessonId: "skin-oncology",
@@ -642,7 +642,7 @@ const rows: Row[] = [
     a: 'Thromboembolism; abdominal-wall perforation, anaesthetic events and infection are also serious causes.',
     e: 'Treat this as a source-era board point, not a universal current ranking. Prevention requires careful selection, VTE risk assessment and prophylaxis, safe technique and appropriate monitoring.',
     p: '892',
-  },,
+  },
   {
     id: 'jumping-genioplasty-indication',
     lessonId: 'genioplasty',
@@ -654,7 +654,7 @@ const rows: Row[] = [
     a: 'A jumping genioplasty.',
     e: 'Assess occlusion, mandibular position and the direction of the chin deficiency. The choice of osteotomy must match the three-dimensional deformity.',
     p: '887',
-  },,
+  },
   {
     id: 'autologous-fat-graft-survival',
     lessonId: 'fat-grafting',
@@ -680,7 +680,7 @@ const rows: Row[] = [
     a: 'Parenchymal redistribution, architectural distortion and scarring, focal asymmetry, fat necrosis, oil cysts and evolving dystrophic calcifications.',
     e: 'These findings can mimic malignancy. Compare with prior studies and use diagnostic imaging or biopsy when a finding is new, suspicious or not confidently explained; continue routine screening according to age and individual risk.',
     p: '873',
-  },,
+  },
   {
     id: 'pectoralis-major-innervation',
     lessonId: 'breast-anatomy-embryology',
@@ -692,7 +692,7 @@ const rows: Row[] = [
     a: 'The lateral pectoral nerve (C5–C7) supplies mainly the clavicular and upper sternocostal fibres; the medial pectoral nerve (C8–T1) supplies pectoralis minor and much of the lower sternocostal pectoralis major.',
     e: 'The two nerves communicate and their territories overlap. The medial pectoral nerve commonly pierces pectoralis minor before reaching pectoralis major. Preserve the neurovascular anatomy during axillary and chest-wall dissection.',
     p: '872',
-  },,
+  },
   {
     id: 'liposuction-selected-therapeutic-indications',
     lessonId: 'liposuction',
@@ -704,7 +704,7 @@ const rows: Row[] = [
     a: 'Axillary hyperhidrosis, HIV-associated lipodystrophy, selected lymphoedema cases and Madelung disease.',
     e: 'These are selected indications, not universal first-line treatments. Confirm the diagnosis, evidence, expected benefit and alternatives before offering surgery.',
     p: '893',
-  },,
+  },
   {
     id: 'osseous-genioplasty-vs-chin-implant',
     lessonId: 'genioplasty',
@@ -716,7 +716,7 @@ const rows: Row[] = [
     a: 'Osseous genioplasty; a chin implant primarily augments the anteroposterior dimension.',
     e: 'Analyse the lower facial height, occlusion and mandibular position. An implant cannot reliably correct a true vertical skeletal deficiency.',
     p: '888',
-  },,
+  },
   {
     id: 'umbilical-skin-vascular-supply',
     lessonId: 'abdominoplasty',
@@ -728,7 +728,7 @@ const rows: Row[] = [
     a: 'Deep inferior epigastric perforators, vessels associated with the ligamentum teres and the medial umbilical ligament.',
     e: 'Preserve the relevant vascular connections during flap elevation and umbilical transposition. Previous surgery and scar patterns can alter the expected blood supply.',
     p: '893',
-  },,
+  },
   {
     id: "co2-eryag-water-absorption",
     lessonId: "laser-resurfacing",
@@ -740,7 +740,7 @@ const rows: Row[] = [
     a: "Er:YAG has a higher absorption by water and shorter pulse characteristics, allowing more superficial, precise ablation with less residual thermal damage.",
     e: "The actual effect depends on pulse duration, fluence, spot size and treatment settings. Balance ablation depth with haemostasis and recovery.",
     p: "894"
-  },,
+  },
   {
     id: 'abdominoplasty-vte-risk',
     lessonId: 'abdominoplasty',
@@ -752,7 +752,7 @@ const rows: Row[] = [
     a: 'Abdominoplasty is a high-risk aesthetic procedure for VTE, particularly with patient and combined-procedure risk factors.',
     e: 'Use individual risk stratification, mechanical and pharmacological prophylaxis when indicated, early mobilisation and careful operative planning; do not rely on a single procedure ranking.',
     p: '891',
-  },,
+  },
   {
     id: "facial-nerve-distal-stimulation-window",
     lessonId: "facial-nerve-reconstruction",
@@ -764,7 +764,7 @@ const rows: Row[] = [
     a: "The source describes approximately 72 hours, but this is a historical teaching point rather than a rigid clinical deadline.",
     e: "If immediate repair is not possible, identify and preserve the nerve ends. Timing and repair strategy depend on injury pattern, viability and operative findings.",
     p: "899"
-  },,
+  },
   {
     id: 'microtia-inner-ear-hearing',
     lessonId: 'head-neck-ear-reconstruction',
@@ -776,7 +776,7 @@ const rows: Row[] = [
     a: 'No. The inner ear is often preserved; conductive hearing loss commonly relates to external or middle-ear abnormalities.',
     e: 'Do not assume normal hearing: arrange age-appropriate audiological assessment and evaluate the external auditory canal and middle ear.',
     p: '880',
-  },,
+  },
   {
     id: 'microtia-developmental-window',
     lessonId: 'head-neck-ear-reconstruction',
@@ -788,7 +788,7 @@ const rows: Row[] = [
     a: 'During the first trimester, approximately 4.5–10 weeks of gestation.',
     e: 'This is a high-yield embryological window from the source. Clinical assessment should also look for associated craniofacial and systemic anomalies.',
     p: '883',
-  },,
+  },
   {
     id: 'antia-buch-helical-rim',
     lessonId: 'head-neck-ear-reconstruction',
@@ -800,7 +800,7 @@ const rows: Row[] = [
     a: 'Selected helical-rim defects, using adjacent chondrocutaneous advancement from the helical and postauricular regions.',
     e: 'Plan the advancement to preserve helical continuity and avoid excessive ear shortening or distortion. Defect size and location determine whether another reconstruction is preferable.',
     p: '880',
-  },,
+  },
   {
     id: "mandibular-osteoradionecrosis-fracture",
     lessonId: "mandibular-reconstruction",
@@ -812,7 +812,7 @@ const rows: Row[] = [
     a: "Segmental mandibulectomy with vascularised free-tissue reconstruction is often required.",
     e: "Define the extent of necrotic bone and soft-tissue disease. Reconstruction must restore continuity, lining and external coverage while considering prior radiotherapy and recipient vessels.",
     p: "899"
-  },,
+  },
   {
     id: 'upper-ear-burn-framework',
     lessonId: 'head-neck-ear-reconstruction',
@@ -824,7 +824,7 @@ const rows: Row[] = [
     a: 'Restore the framework with costal cartilage, cover it with a temporoparietal fascia flap and provide skin graft coverage.',
     e: 'Assess the scarred recipient bed, hairline, vascularity and available skin. The framework, vascularised cover and external skin are separate reconstructive requirements.',
     p: '883',
-  },,
+  },
   {
     id: "central-upper-lip-large-defect",
     lessonId: "lip-reconstruction",
@@ -836,7 +836,7 @@ const rows: Row[] = [
     a: "A combination of bilateral Karapandzic flaps and a central Abbe flap may be used in selected cases.",
     e: "Plan oral aperture, sphincter function, vermilion alignment, philtral anatomy and microstomia risk. The exact design depends on defect geometry and tissue availability.",
     p: "899"
-  },,
+  },
   {
     id: 'avulsed-pinna-arterial-anastomosis',
     lessonId: 'head-neck-ear-reconstruction',
@@ -848,7 +848,7 @@ const rows: Row[] = [
     a: 'On the posterior surface, where the larger auricular arteries enter the pinna.',
     e: 'The source highlights posterior entry of the larger vessels. In replantation, assess the mechanism, ischaemia time, available vessels and venous outflow, and plan microsurgical salvage urgently.',
     p: '880',
-  },,
+  },
   {
     id: 'involutional-ectropion-mechanism',
     lessonId: 'eyelid-reconstruction',
@@ -860,7 +860,7 @@ const rows: Row[] = [
     a: 'Horizontal lid laxity, canthal tendon attenuation and disinsertion or laxity of the lower-lid retractors.',
     e: 'Examine snap-back, distraction, medial and lateral canthal tendon support, and the position of the punctum. Identify all contributing components before choosing repair.',
     p: '883',
-  },,
+  },
   {
     id: 'jones-test-dcr-interpretation',
     lessonId: 'eyelid-reconstruction',
@@ -872,7 +872,7 @@ const rows: Row[] = [
     a: 'The drainage pathway is not functioning normally, but irrigation demonstrates a patent route into the nose.',
     e: 'Interpret the result with the irrigation endpoint and clinical findings; the source associates this pattern with nasolacrimal duct obstruction and consideration of DCR.',
     p: '883–884',
-  },,
+  },
   {
     id: "upper-lip-philtrum-abbe-flap",
     lessonId: "lip-reconstruction",
@@ -884,7 +884,7 @@ const rows: Row[] = [
     a: "A central Abbe flap may help recreate philtral tissue and improve upper-lip length and competence in selected cases.",
     e: "Plan the flap around oral competence, lip proportions, pedicle division timing and the lower-lip donor site. Avoid over-tightening or reducing oral aperture.",
     p: "903"
-  },,
+  },
   {
     id: 'cryptotia-release-reconstruction',
     lessonId: 'head-neck-ear-reconstruction',
@@ -896,7 +896,7 @@ const rows: Row[] = [
     a: 'Release the buried superior auricle and recreate the retroauricular sulcus with local tissue or skin graft coverage.',
     e: 'The exact technique depends on skin deficiency and cartilage position. The source describes detachment from the temporal skin and a retroauricular skin graft.',
     p: '881',
-  },,
+  },
   {
     id: 'chemical-burn-cicatricial-ectropion',
     lessonId: 'eyelid-reconstruction',
@@ -908,7 +908,7 @@ const rows: Row[] = [
     a: 'Release the scar contracture and replace deficient anterior lamella with a full-thickness skin graft.',
     e: 'Restore adequate skin length and support. Assess the posterior lamella and canthal tendons as well; a skin graft alone is not sufficient if deeper shortening or horizontal laxity persists.',
     p: '883',
-  },,
+  },
   {
     id: 'orbital-floor-orif-posterior-lamella-shortening',
     lessonId: 'eyelid-reconstruction',
@@ -920,7 +920,7 @@ const rows: Row[] = [
     a: 'Shortening or scarring of the posterior lamella, including the capsulopalpebral fascia and conjunctiva.',
     e: 'Assess vertical shortage, canthal support and midface position. Reconstruction may require scar release and posterior lamellar lengthening with appropriate support.',
     p: '885',
-  },,
+  },
   {
     id: 'microtia-reconstruction-timing-canal',
     lessonId: 'head-neck-ear-reconstruction',
@@ -932,7 +932,7 @@ const rows: Row[] = [
     a: 'The source describes auricular reconstruction around 6–7 years; canal creation is usually staged after the auricle.',
     e: 'Treat this as a source-era guide, not a universal rule. Timing depends on framework choice, rib-cartilage maturity, anatomy, hearing needs and the reconstructive team’s protocol.',
     p: '882',
-  },,
+  },
   {
     id: "facial-reanimation-gracilis-vector",
     lessonId: "facial-reanimation",
@@ -944,7 +944,7 @@ const rows: Row[] = [
     a: "The vector should approximate the pull of the zygomaticus major muscle.",
     e: "Position the muscle and its insertion to create a natural smile vector. Consider timing, nerve source, excursion, tension and rehabilitation.",
     p: "899"
-  },,
+  },
   {
     id: "marginal-vs-segmental-mandibulectomy",
     lessonId: "mandibular-reconstruction",
@@ -956,7 +956,7 @@ const rows: Row[] = [
     a: "Marginal mandibulectomy may be considered when tumour abuts the mandible without invading its medullary bone and adequate clearance is achievable; bone invasion generally requires segmental resection.",
     e: "The decision depends on imaging, intraoperative findings, tumour biology, mandibular height and the ability to obtain clear margins. Do not use a single contact-versus-invasion rule without full assessment.",
     p: "898"
-  },,
+  },
   {
     id: "bone-anchored-hearing-aid-ear-reconstruction",
     lessonId: "ear-reconstruction",
@@ -968,7 +968,7 @@ const rows: Row[] = [
     a: "It is generally planned after the auricular reconstruction when the implant site may overlap the operative field or future framework position.",
     e: "Coordinate the sequence with otology and the reconstructive team. Assess hearing rehabilitation needs and the planned incision, framework and mastoid anatomy.",
     p: "898"
-  },,
+  },
   {
     id: 'common-canaliculus-medial-canthal-tendon',
     lessonId: 'eyelid-reconstruction',
@@ -980,7 +980,7 @@ const rows: Row[] = [
     a: 'It enters the lacrimal sac posterior to the medial canthal tendon.',
     e: 'This relationship is important during medial canthal and lacrimal surgery. Protect the canaliculi and lacrimal sac when dissecting around the medial canthus.',
     p: '883',
-  },,
+  },
   {
     id: "medial-canthus-reconstruction-fixation",
     lessonId: "eyelid-reconstruction",
@@ -992,7 +992,7 @@ const rows: Row[] = [
     a: "Posterior and superior to the posterior crest of the lacrimal fossa, restoring the normal posterior vector.",
     e: "Accurate posterior positioning is essential to avoid telecanthus and poor eyelid apposition. Assess the lacrimal drainage system and medial orbital support.",
     p: "897"
-  },,
+  },
   {
     id: 'auricular-hillocks-derivatives',
     lessonId: 'head-neck-ear-reconstruction',
@@ -1004,7 +1004,7 @@ const rows: Row[] = [
     a: 'First arch: tragus, helical root and superior helix. Second arch: antihelix, antitragus, inferior helix and lobule.',
     e: 'The six hillocks form around the first pharyngeal cleft. Their fusion and migration help explain the complex anatomy of congenital auricular anomalies.',
     p: '881',
-  },,
+  },
   {
     id: "facial-nerve-parotid-landmark",
     lessonId: "head-neck-parotid",
@@ -1016,7 +1016,7 @@ const rows: Row[] = [
     a: "The tympanomastoid suture is a useful landmark for locating the facial nerve trunk.",
     e: "Combine landmarks with careful dissection and stimulation as appropriate. Anatomical variation is common; never rely on a single landmark alone.",
     p: "918"
-  },,
+  },
   {
     id: 'goldenhar-microtia-association',
     lessonId: 'head-neck-ear-reconstruction',
@@ -1028,7 +1028,7 @@ const rows: Row[] = [
     a: 'Hemifacial microsomia, microtia, preauricular tags or sinuses, mandibular hypoplasia and cervical vertebral anomalies.',
     e: 'Also called oculo-auriculo-vertebral spectrum. Assess hearing, eyes, facial skeletal development and the cervical spine as part of multidisciplinary care.',
     p: '881',
-  },,
+  },
   {
     id: "hemiglossectomy-radial-forearm-flap",
     lessonId: "tongue-reconstruction",
@@ -1040,7 +1040,7 @@ const rows: Row[] = [
     a: "A radial forearm free flap is a common option because it provides thin, pliable tissue with a long pedicle.",
     e: "The final choice depends on defect volume, tongue mobility, donor-site factors and the need to restore speech and swallowing.",
     p: "897"
-  },,
+  },
   {
     id: 'nasal-skin-vascular-supply',
     lessonId: 'head-neck-nasal-reconstruction',
@@ -1052,7 +1052,7 @@ const rows: Row[] = [
     a: 'External carotid: facial artery branches, including lateral nasal and superior labial. Internal carotid: dorsal nasal and anterior ethmoidal branches.',
     e: 'The nasal skin has a rich anastomotic network. Vascularity varies by region and prior surgery; plan incisions and flaps with the relevant pedicle and tissue layers in mind.',
     p: '879',
-  },,
+  },
   {
     id: "nasal-lining-mucoperichondrial-flap",
     lessonId: "nasal-reconstruction",
@@ -1064,7 +1064,7 @@ const rows: Row[] = [
     a: "A mucoperichondrial flap based on the anterior ethmoidal arterial supply may provide lining in selected defects.",
     e: "A full-thickness nasal reconstruction requires lining, structural support and external cover. Confirm the defect extent and vascular pedicle before choosing the lining flap.",
     p: "898"
-  },,
+  },
   {
     id: "branchial-fistula-hypoglossal-risk",
     lessonId: "head-neck-congenital",
@@ -1076,7 +1076,7 @@ const rows: Row[] = [
     a: "The hypoglossal nerve (CN XII) may be at risk because the tract courses superiorly in the neck and crosses its path.",
     e: "Map the tract and adjacent carotid, hypoglossal and glossopharyngeal anatomy. Protect the nerve during complete excision.",
     p: "899"
-  },,
+  },
   {
     id: 'auricular-sensory-nerve-territories',
     lessonId: 'head-neck-ear-reconstruction',
@@ -1102,7 +1102,7 @@ const rows: Row[] = [
     a: 'Lateral canthal tightening or canthoplasty, often with a lateral tarsal strip; selected cases need a lateral wedge.',
     e: 'Treat horizontal laxity and retractor disinsertion when present. Add medial spindle or anterior lamellar lengthening only when the examination identifies those specific problems.',
     p: '883',
-  },,
+  },
   {
     id: 'facial-palsy-eyelid-protection',
     lessonId: 'eyelid-reconstruction',
@@ -1114,7 +1114,7 @@ const rows: Row[] = [
     a: 'Orbicularis weakness causes lagophthalmos and may cause paralytic ectropion, exposing the cornea.',
     e: 'Assess corneal sensation and exposure. Use lubrication and nocturnal protection, and escalate to temporary or definitive eyelid loading, canthal support or tarsorrhaphy when required.',
     p: '884',
-  },,
+  },
   {
     id: "lambdoid-vs-positional-plagiocephaly",
     lessonId: "craniosynostosis",
@@ -1126,7 +1126,7 @@ const rows: Row[] = [
     a: "Lambdoid synostosis typically produces a trapezoid skull, occipital flattening, a palpable suture ridge and inferior displacement of the ear. Positional plagiocephaly more often produces a parallelogram shape with anterior displacement of the ipsilateral ear.",
     e: "Use overall skull shape, ear position, mastoid prominence and suture examination; confirm uncertain cases with appropriate imaging.",
     p: "913–914"
-  },,
+  },
   {
     id: "sna-snb-differential",
     lessonId: "orthognathic-surgery",
@@ -1138,7 +1138,7 @@ const rows: Row[] = [
     a: "A reduced SNA with a relatively normal SNB suggests maxillary retrusion; a normal SNA with reduced SNB suggests mandibular retrusion.",
     e: "Interpret angles alongside occlusion, facial profile, vertical pattern and dentoalveolar compensation. Population norms and cranial-base variation limit reliance on a single measurement.",
     p: "911, 922"
-  },,
+  },
   {
     id: "primary-palate-embryology",
     lessonId: "cleft-lip-palate",
@@ -1150,7 +1150,7 @@ const rows: Row[] = [
     a: "The primary palate develops from the intermaxillary segment; clefting reflects failure of normal fusion between the medial nasal and maxillary components.",
     e: "The primary palate includes the premaxillary region anterior to the incisive foramen. Distinguish primary from secondary palate defects when describing a cleft.",
     p: "897, 917"
-  },,
+  },
   {
     id: "vertical-maxillary-excess-treatment",
     lessonId: "orthognathic-surgery",
@@ -1162,7 +1162,7 @@ const rows: Row[] = [
     a: "Le Fort I maxillary impaction, with genioplasty when required to improve chin projection and lower facial balance.",
     e: "Plan using incisor show, lip competence, occlusion, maxillary position, mandibular autorotation and facial proportions. The operation must be based on cephalometric and clinical assessment.",
     p: "915"
-  },,
+  },
   {
     id: "cleft-lip-alar-displacement",
     lessonId: "cleft-lip-palate",
@@ -1174,7 +1174,7 @@ const rows: Row[] = [
     a: "Laterally, inferiorly and posteriorly.",
     e: "The deficient piriform rim contributes to loss of alar support. Assess the nasal floor, septum, alar cartilage, columella and maxillary segment position.",
     p: "905"
-  },,
+  },
   {
     id: "hemifacial-microsomia-macrostomia-priority",
     lessonId: "craniofacial-anomalies",
@@ -1186,7 +1186,7 @@ const rows: Row[] = [
     a: "Macrostomia may be corrected early to restore oral competence and commissure anatomy; skeletal reconstruction is planned according to growth and functional needs.",
     e: "Treatment is staged and individualised. Assess the mandible, soft tissue, facial nerve, ear and hearing, airway and feeding.",
     p: "907"
-  },,
+  },
   {
     id: "frontonasal-encephalocele-communication",
     lessonId: "craniofacial-anomalies",
@@ -1198,7 +1198,7 @@ const rows: Row[] = [
     a: "The foramen cecum region.",
     e: "A midline nasal mass must be investigated for intracranial communication before biopsy or excision. MRI and CT are selected according to the suspected soft-tissue and bony anatomy.",
     p: "918"
-  },,
+  },
   {
     id: "treacher-collins-phenotype",
     lessonId: "craniofacial-anomalies",
@@ -1210,7 +1210,7 @@ const rows: Row[] = [
     a: "Malar and mandibular hypoplasia, micrognathia, down-slanting palpebral fissures, lower-eyelid coloboma and external-ear abnormalities.",
     e: "It is commonly associated with first- and second-arch developmental abnormalities and may cause airway, feeding, hearing and ocular problems. The source describes an autosomal-dominant inheritance pattern.",
     p: "905, 909"
-  },,
+  },
   {
     id: "pierre-robin-sequence-triad",
     lessonId: "cleft-lip-palate",
@@ -1222,7 +1222,7 @@ const rows: Row[] = [
     a: "Micrognathia or retrognathia, glossoptosis and upper-airway obstruction; cleft palate is frequently associated.",
     e: "The immediate concern is airway compromise, especially during sleep and feeding. Assess respiratory effort, oxygenation, feeding and associated airway anomalies.",
     p: "908, 912"
-  },,
+  },
   {
     id: "craniofacial-distraction-zones",
     lessonId: "distraction-osteogenesis",
@@ -1234,7 +1234,7 @@ const rows: Row[] = [
     a: "A central fibrous zone, adjacent transitional zones of progressive ossification, and peripheral zones of more mature remodelling bone.",
     e: "Successful distraction depends on stable fixation, an adequate latency period, controlled distraction rate and rhythm, and sufficient consolidation.",
     p: "905"
-  },,
+  },
   {
     id: "binder-syndrome-features",
     lessonId: "craniofacial-anomalies",
@@ -1246,7 +1246,7 @@ const rows: Row[] = [
     a: "Nasomaxillary hypoplasia, a flat nasal dorsum and tip, short or retracted columella, deficient anterior nasal spine and Class III malocclusion.",
     e: "Assess nasal airway, maxillary position, occlusion and facial profile. Treatment may require staged nasal and skeletal reconstruction.",
     p: "912, 923"
-  },,
+  },
   {
     id: "nasal-mass-differential",
     lessonId: "craniofacial-anomalies",
@@ -1258,7 +1258,7 @@ const rows: Row[] = [
     a: "An encephalocele may be soft, compressible, bluish and pulsatile, and may transilluminate; a positive Furstenberg sign can occur.",
     e: "Clinical examination alone is not sufficient. Imaging is required to define intracranial communication and plan safe management.",
     p: "904"
-  },,
+  },
   {
     id: "secondary-palate-embryology",
     lessonId: "cleft-lip-palate",
@@ -1270,7 +1270,7 @@ const rows: Row[] = [
     a: "Failure of the palatal shelves to elevate and fuse with each other and with the nasal septum.",
     e: "The secondary palate forms posterior to the incisive foramen. The levator muscle sling is abnormally oriented in cleft palate and must be reconstructed to restore velopharyngeal function.",
     p: "897, 917"
-  },,
+  },
   {
     id: "sagittal-synostosis-scaphocephaly",
     lessonId: "craniosynostosis",
@@ -1282,7 +1282,7 @@ const rows: Row[] = [
     a: "Scaphocephaly: a long, narrow, keel-shaped skull with anteroposterior elongation.",
     e: "Sagittal synostosis is the commonest isolated single-suture craniosynostosis. Examine the entire skull and assess for raised intracranial pressure and associated anomalies.",
     p: "906, 911–912"
-  },,
+  },
   {
     id: "midline-nasal-mass-imaging",
     lessonId: "craniofacial-anomalies",
@@ -1294,7 +1294,7 @@ const rows: Row[] = [
     a: "Obtain appropriate imaging to exclude an intracranial connection, such as an encephalocele.",
     e: "Do not biopsy or blindly excise a suspected midline dermoid or encephalocele before defining its extent and intracranial relationship.",
     p: "899, 904, 918"
-  },,
+  },
   {
     id: "pierre-robin-initial-airway",
     lessonId: "cleft-lip-palate",
@@ -1306,7 +1306,7 @@ const rows: Row[] = [
     a: "Prone or side positioning may relieve obstruction by allowing the tongue to fall forward, with close monitoring.",
     e: "This is not a substitute for a structured airway assessment. If obstruction persists, investigate synchronous airway lesions and escalate to nasopharyngeal airway, tongue–lip adhesion, mandibular distraction or tracheostomy according to severity.",
     p: "908, 912"
-  },,
+  },
   {
     id: "apert-vs-crouzon",
     lessonId: "craniosynostosis",
@@ -1318,7 +1318,7 @@ const rows: Row[] = [
     a: "Apert syndrome has characteristic syndactyly of the hands and feet; Crouzon syndrome generally has normal extremities.",
     e: "Both may have craniosynostosis, midface retrusion and exorbitism. Assess airway, vision, intracranial pressure, hearing and limb anomalies.",
     p: "907, 909, 917"
-  },,
+  },
   {
     id: "levator-sling-cleft-palate",
     lessonId: "cleft-lip-palate",
@@ -1330,7 +1330,7 @@ const rows: Row[] = [
     a: "Reconstruct the levator veli palatini into a transverse muscular sling to support velopharyngeal closure.",
     e: "The levator is the principal muscle for elevating the soft palate. Abnormal anterior insertion and orientation contribute to VPI; the tensor veli palatini is not the main muscle of velopharyngeal closure.",
     p: "922"
-  },,
+  },
   {
     id: "pierre-robin-escalation",
     lessonId: "cleft-lip-palate",
@@ -1342,7 +1342,7 @@ const rows: Row[] = [
     a: "A nasopharyngeal airway, tongue–lip adhesion, mandibular distraction osteogenesis or tracheostomy may be considered.",
     e: "Choose according to the site and severity of obstruction, polysomnography, associated airway anomalies, feeding and the infant’s overall condition. Mandibular distraction is most useful when tongue-base obstruction is driven by mandibular deficiency.",
     p: "908, 912"
-  },,
+  },
   {
     id: "bicoronal-synostosis-brachycephaly",
     lessonId: "craniosynostosis",
@@ -1354,7 +1354,7 @@ const rows: Row[] = [
     a: "Brachycephaly or turribrachycephaly, with a shortened anteroposterior dimension and increased vertical height.",
     e: "The forehead is typically broad and flattened. Coronal synostosis may be syndromic, particularly with FGFR-related conditions.",
     p: "906, 908, 922"
-  },,
+  },
   {
     id: "goldenhar-hemifacial-microsomia",
     lessonId: "craniofacial-anomalies",
@@ -1366,7 +1366,7 @@ const rows: Row[] = [
     a: "Hemifacial microsomia, mandibular hypoplasia, microtia or preauricular tags, epibulbar dermoids and cervical vertebral or scapular anomalies.",
     e: "This is part of the oculo-auriculo-vertebral spectrum. Assess facial symmetry, hearing, eyes, spine and airway; severity may be unilateral or bilateral.",
     p: "905, 907"
-  },,
+  },
   {
     id: "van-der-woude-syndrome",
     lessonId: "cleft-lip-palate",
@@ -1378,7 +1378,7 @@ const rows: Row[] = [
     a: "Lower-lip pits associated with cleft lip and/or palate.",
     e: "It is an inherited clefting syndrome. Examine the lower lip and take a family history; provide genetic counselling and assess associated anomalies.",
     p: "912"
-  },,
+  },
   {
     id: "metopic-synostosis-trigonocephaly",
     lessonId: "craniosynostosis",
@@ -1390,7 +1390,7 @@ const rows: Row[] = [
     a: "Premature fusion of the metopic suture, producing a triangular forehead and a palpable midline ridge.",
     e: "Assess orbital shape, hypotelorism and associated intracranial or developmental concerns. The source notes an association with corpus callosum abnormalities; evaluate clinically rather than assuming this is present in every child.",
     p: "906–908"
-  },,
+  },
   {
     id: "cleft-lip-embryology",
     lessonId: "cleft-lip-palate",
@@ -1402,7 +1402,7 @@ const rows: Row[] = [
     a: "The maxillary prominence fails to fuse with the medial nasal prominence.",
     e: "This explains the relationship of the cleft to the philtrum and nasal ala. A complete unilateral cleft also affects the underlying alveolus and piriform rim.",
     p: "917"
-  },,
+  },
   {
     id: "velopharyngeal-closure-muscles",
     lessonId: "cleft-lip-palate",
@@ -1414,7 +1414,7 @@ const rows: Row[] = [
     a: "Levator veli palatini, musculus uvulae, palatopharyngeus and the superior pharyngeal constrictor.",
     e: "The tensor veli palatini mainly tenses the palate and assists Eustachian tube function; it is not a primary velopharyngeal sphincter muscle.",
     p: "922"
-  },,
+  },
   {
     id: "pediatric-distraction-bone-formation",
     lessonId: "distraction-osteogenesis",
@@ -1426,7 +1426,7 @@ const rows: Row[] = [
     a: "Preserve medullary blood supply with a low-energy corticotomy, avoid excessive immediate intraoperative distraction and ensure stable fixation.",
     e: "The source highlights limiting immediate distraction to a small amount. The distraction rate and rhythm should be individualised to age, bone and site, with radiographic monitoring.",
     p: "911"
-  },,
+  },
   {
     id: "tessier-three-cleft",
     lessonId: "craniofacial-anomalies",
@@ -1438,7 +1438,7 @@ const rows: Row[] = [
     a: "Tessier No. 3, a naso-ocular cleft involving the region between the medial upper lip, nasal ala and medial canthus.",
     e: "The deformity may include nasal shortening, medial canthal displacement and nasolacrimal abnormalities. Define the full soft-tissue and skeletal extent before reconstruction.",
     p: "902, 917"
-  },,
+  },
   {
     id: "tessier-seven-macrostomia",
     lessonId: "craniofacial-anomalies",
@@ -1450,7 +1450,7 @@ const rows: Row[] = [
     a: "Tessier No. 7, a lateral facial cleft extending from the oral commissure toward the ear and often associated with zygomatic arch hypoplasia.",
     e: "Assess facial nerve function, commissure position, orbicularis continuity, mandibular development and associated first- and second-arch anomalies.",
     p: "902, 917–918"
-  },,
+  },
   {
     id: "cleft-maxillary-advancement-vpi",
     lessonId: "cleft-lip-palate",
@@ -1462,7 +1462,7 @@ const rows: Row[] = [
     a: "Advancing the maxilla increases the distance the soft palate must reach to achieve closure, potentially unmasking or worsening velopharyngeal insufficiency.",
     e: "Assess speech, nasoendoscopy or videofluoroscopy, palatal mobility and existing VPI before planning advancement. The risk is particularly relevant in patients with pre-existing cleft-related midface hypoplasia.",
     p: "897, 905, 914"
-  },,
+  },
   {
     id: "large-midface-advancement-distraction",
     lessonId: "distraction-osteogenesis",
@@ -1474,7 +1474,7 @@ const rows: Row[] = [
     a: "It permits gradual advancement of a large distance while allowing soft tissues to adapt; it is often considered for movements exceeding approximately 10 mm.",
     e: "The vector, device, airway, occlusion, stability and risk of relapse must be planned. The exact threshold is case-dependent rather than an absolute rule.",
     p: "907, 914"
-  },,
+  },
   {
     id: "retrobulbar-haematoma-emergency",
     lessonId: "orbital-trauma",
@@ -1486,7 +1486,7 @@ const rows: Row[] = [
     a: "Perform urgent lateral canthotomy and cantholysis for suspected orbital compartment syndrome.",
     e: "This is a vision-threatening emergency. Do not delay decompression for imaging when the diagnosis is clinically clear; obtain urgent ophthalmology support and reassess vision and pressure.",
     p: "897, 923"
-  },,
+  },
   {
     id: "frontal-sinus-anterior-table",
     lessonId: "frontal-sinus-fractures",
@@ -1498,7 +1498,7 @@ const rows: Row[] = [
     a: "Selected nondisplaced or minimally displaced injuries may be observed; displaced contour deformity may require anterior-table repair.",
     e: "Management depends on displacement, cosmetic deformity, posterior-table integrity, CSF leak and outflow-tract patency. Follow-up is required for delayed complications.",
     p: "919"
-  },,
+  },
   {
     id: "bilateral-subcondylar-treatment",
     lessonId: "mandibular-fractures",
@@ -1510,7 +1510,7 @@ const rows: Row[] = [
     a: "Management is individualised; options include functional closed treatment with early mobilisation or ORIF in selected displaced fractures with significant malocclusion or loss of ramal height.",
     e: "The source describes ORIF through preauricular approaches, but this should not be interpreted as mandatory for every bilateral subcondylar fracture. Consider age, displacement, occlusion and joint function.",
     p: "920"
-  },,
+  },
   {
     id: "noe-persistent-epiphora-workup",
     lessonId: "naso-orbito-ethmoid-fractures",
@@ -1522,7 +1522,7 @@ const rows: Row[] = [
     a: "Assess lacrimal drainage, commonly with dacryocystography or other appropriate lacrimal imaging; perform dacryocystorhinostomy if obstruction is confirmed and symptoms persist.",
     e: "Exclude ocular surface causes and eyelid malposition. DCR is not automatic for every NOE fracture.",
     p: "904"
-  },,
+  },
   {
     id: "midface-condyle-fixation-sequence",
     lessonId: "panfacial-fractures",
@@ -1534,7 +1534,7 @@ const rows: Row[] = [
     a: "Stabilise and restore the mandibular/condylar framework first when needed to establish the occlusal reference, then reconstruct the midface.",
     e: "The sequence is guided by fracture pattern and the reliability of occlusion. Some cases require a bottom-up or outside-in approach; no single sequence fits every panfacial injury.",
     p: "911"
-  },,
+  },
   {
     id: "noe-lacrimal-system-management",
     lessonId: "naso-orbito-ethmoid-fractures",
@@ -1546,7 +1546,7 @@ const rows: Row[] = [
     a: "No. The lacrimal system is generally observed unless there is evidence of direct injury or persistent obstruction.",
     e: "Avoid unnecessary manipulation. Assess medial canthal tendon position and epiphora; persistent symptoms require targeted investigation.",
     p: "904"
-  },,
+  },
   {
     id: "mandibular-fracture-cervical-spine",
     lessonId: "mandibular-fractures",
@@ -1558,7 +1558,7 @@ const rows: Row[] = [
     a: "Cervical spine injury; maintain precautions and investigate according to the trauma mechanism and examination.",
     e: "Do not focus solely on the facial skeleton. Also assess airway, intracranial injury, thoracic trauma and other associated injuries.",
     p: "903"
-  },,
+  },
   {
     id: "orbital-blowout-operative-indications",
     lessonId: "orbital-trauma",
@@ -1570,7 +1570,7 @@ const rows: Row[] = [
     a: "Persistent symptomatic diplopia, positive forced-duction testing or clinically significant extraocular muscle entrapment are important indications.",
     e: "Also assess enophthalmos, hypoglobus, defect size, paediatric trapdoor injury and the evolution of symptoms. Timing depends on the injury and clinical course.",
     p: "914"
-  },,
+  },
   {
     id: "orbital-apex-syndrome-distinction",
     lessonId: "orbital-trauma",
@@ -1582,7 +1582,7 @@ const rows: Row[] = [
     a: "Orbital apex syndrome includes optic nerve dysfunction and visual loss in addition to the cranial nerve deficits of superior orbital fissure syndrome.",
     e: "Any reduction in visual acuity or colour vision, or a relative afferent pupillary defect, requires urgent specialist assessment.",
     p: "909–910, 919"
-  },,
+  },
   {
     id: "frontal-sinus-fracture-complications",
     lessonId: "frontal-sinus-fractures",
@@ -1594,7 +1594,7 @@ const rows: Row[] = [
     a: "Early complications include CSF leak, meningitis and sinusitis; late complications include mucocele, osteomyelitis and orbital infection.",
     e: "Long-term follow-up is important, particularly when the outflow tract is injured or sinus drainage is uncertain.",
     p: "920"
-  },,
+  },
   {
     id: "zmc-late-enophthalmos-cause",
     lessonId: "zygomaticomaxillary-complex-fractures",
@@ -1606,7 +1606,7 @@ const rows: Row[] = [
     a: "Inadequate reduction with persistent increase in orbital volume or malposition of the orbital walls.",
     e: "Assess CT for orbital volume, posterior ledge position, implant placement and ZMC alignment. Late enophthalmos is not simply a soft-tissue problem.",
     p: "918, 923"
-  },,
+  },
   {
     id: "septal-haematoma-saddle-nose",
     lessonId: "nasal-trauma",
@@ -1618,7 +1618,7 @@ const rows: Row[] = [
     a: "Septal cartilage necrosis, potentially causing septal perforation and saddle-nose deformity.",
     e: "This is why early recognition and drainage are essential after nasal trauma, particularly in children.",
     p: "901"
-  },,
+  },
   {
     id: "panfacial-trauma-cervical-injury",
     lessonId: "panfacial-fractures",
@@ -1630,7 +1630,7 @@ const rows: Row[] = [
     a: "Cervical spine injury, in addition to traumatic brain injury and other multisystem injuries.",
     e: "Use the trauma protocol and maintain spinal precautions until clearance. A facial injury can distract from life-threatening associated injuries.",
     p: "921"
-  },,
+  },
   {
     id: "facial-trauma-primary-survey",
     lessonId: "facial-trauma",
@@ -1642,7 +1642,7 @@ const rows: Row[] = [
     a: "Follow the trauma primary survey: secure the airway while protecting the cervical spine, assess breathing and circulation, then disability and exposure.",
     e: "Facial bleeding, swelling, unstable midface or mandibular injuries, loose teeth and blood or vomit can rapidly threaten the airway. Do not let facial reconstruction priorities delay resuscitation.",
     p: "921"
-  },,
+  },
   {
     id: "septal-haematoma-urgent-drainage",
     lessonId: "nasal-trauma",
@@ -1654,7 +1654,7 @@ const rows: Row[] = [
     a: "Urgent incision and drainage, with appropriate evacuation, haemostasis and measures to prevent re-accumulation.",
     e: "A septal haematoma separates the mucoperichondrium from cartilage, risking cartilage necrosis and infection. Arrange prompt reassessment and antibiotics when clinically indicated.",
     p: "901"
-  },,
+  },
   {
     id: "frontal-sinus-outflow-obstruction",
     lessonId: "frontal-sinus-fractures",
@@ -1666,7 +1666,7 @@ const rows: Row[] = [
     a: "Consider frontal sinus obliteration or another definitive outflow strategy according to the injury pattern and specialist assessment.",
     e: "Remove sinus mucosa when obliteration is chosen and ensure the nasofrontal outflow tract is securely excluded. Modern management is individualised and may include endoscopic approaches.",
     p: "903, 919"
-  },,
+  },
   {
     id: "noe-fracture-medial-canthal-tendon",
     lessonId: "naso-orbito-ethmoid-fractures",
@@ -1694,7 +1694,7 @@ const rows: Row[] = [
     a: "Anterior open bite due to loss of posterior mandibular vertical height.",
     e: "Assess ramal height, mandibular range of motion, pain and associated symphyseal or parasymphyseal fractures.",
     p: "905"
-  },,
+  },
   {
     id: "unilateral-condylar-fracture-signs",
     lessonId: "mandibular-fractures",
@@ -1706,7 +1706,7 @@ const rows: Row[] = [
     a: "The chin deviates toward the fractured side, with premature molar contact on that side and a contralateral posterior open bite.",
     e: "The pattern reflects loss of posterior ramal height and unopposed contralateral muscle pull. Confirm with appropriate imaging and assess mandibular movement.",
     p: "905, 920"
-  },,
+  },
   {
     id: "superior-orbital-fissure-syndrome",
     lessonId: "orbital-trauma",
@@ -1718,7 +1718,7 @@ const rows: Row[] = [
     a: "Cranial nerves III, IV, V1 and VI, causing ophthalmoplegia, ptosis and sensory loss over the forehead and upper eyelid.",
     e: "Vision is usually preserved if the optic nerve is not involved. Assess visual acuity, pupils, ocular movements and V1 sensation.",
     p: "909–910, 919"
-  },,
+  },
   {
     id: "orbital-blowout-ct-assessment",
     lessonId: "orbital-trauma",
@@ -1730,7 +1730,7 @@ const rows: Row[] = [
     a: "Define the floor defect, herniated orbital contents, muscle entrapment, globe position and associated facial fractures.",
     e: "A large defect or reduced orbital support increases the risk of delayed enophthalmos, but imaging must be interpreted with the clinical examination and ocular motility findings.",
     p: "914"
-  },,
+  },
   {
     id: "frontal-sinus-cranialization-indications",
     lessonId: "frontal-sinus-fractures",
@@ -1742,7 +1742,7 @@ const rows: Row[] = [
     a: "Severe posterior-table comminution, significant dural injury or persistent CSF leak may require cranialization.",
     e: "This is a joint decision with neurosurgery. The operation includes management of the posterior table, sinus mucosa, nasofrontal outflow tract and dural defect.",
     p: "902–903, 919"
-  },,
+  },
   {
     id: "zmc-reduction-key-landmark",
     lessonId: "zygomaticomaxillary-complex-fractures",
@@ -1754,7 +1754,7 @@ const rows: Row[] = [
     a: "The lateral orbital wall, including alignment around the sphenozygomatic region, is a useful key landmark.",
     e: "Do not rely only on the frontozygomatic suture or infraorbital rim. Check malar projection, orbital volume, arch contour and occlusion.",
     p: "915"
-  },,
+  },
   {
     id: "mandibular-fracture-common-sites",
     lessonId: "mandibular-fractures",
@@ -1766,7 +1766,7 @@ const rows: Row[] = [
     a: "The angle, body and parasymphysis are common sites; the condyle is also frequently involved, especially with transmitted force.",
     e: "Examine the entire mandible because fractures may be multiple. Assess occlusion, dentition, inferior alveolar nerve function and associated cervical spine injury.",
     p: "916, 922"
-  },,
+  },
   {
     id: "retrobulbar-haematoma-release-structure",
     lessonId: "orbital-trauma",
@@ -1778,7 +1778,7 @@ const rows: Row[] = [
     a: "The lateral canthal tendon is released by lateral canthotomy, followed by inferior cantholysis when required.",
     e: "The aim is rapid reduction of orbital pressure and restoration of perfusion. Confirm adequate release and reassess vision immediately.",
     p: "923"
-  },,
+  },
   {
     id: "zmc-three-point-fixation",
     lessonId: "zygomaticomaxillary-complex-fractures",
@@ -1790,7 +1790,7 @@ const rows: Row[] = [
     a: "The frontozygomatic suture, infraorbital rim and zygomaticomaxillary buttress.",
     e: "The number and location of fixation points depend on fracture stability and comminution. Restore malar projection, orbital volume and arch position, then reassess occlusion and ocular function.",
     p: "906"
-  },,
+  },
   {
     id: "condylar-fracture-pediatric-growth",
     lessonId: "mandibular-fractures",
@@ -1802,7 +1802,7 @@ const rows: Row[] = [
     a: "The mandibular condyle is an important growth region; injury can cause growth disturbance, asymmetry and later malocclusion.",
     e: "Management aims to restore function and movement while minimising ankylosis and growth disturbance. Treatment is usually more conservative in children than in adults, depending on displacement and function.",
     p: "920"
-  },,
+  },
   {
     id: "mandibular-fracture-muscle-displacement",
     lessonId: "mandibular-fractures",
@@ -1814,7 +1814,7 @@ const rows: Row[] = [
     a: "Suprahyoid muscle forces, including the digastric and geniohyoid, can pull the anterior segment inferiorly and posteriorly.",
     e: "Displacement depends on fracture orientation and muscle attachments. Evaluate airway, floor of mouth, tongue position and occlusion.",
     p: "906, 908, 913"
-  },,
+  },
   {
     id: "panfacial-occlusion-reference",
     lessonId: "panfacial-fractures",
@@ -1826,7 +1826,7 @@ const rows: Row[] = [
     a: "Occlusion provides a key reference for restoring mandibular position, lower facial height and maxillomandibular relationships.",
     e: "Use dental models, arch bars or other occlusal references when appropriate. Re-establish stable facial buttresses and verify symmetry, projection and orbital dimensions.",
     p: "906, 911"
-  },,
+  },
   {
     id: "panfacial-trauma-cervical-spine",
     lessonId: "facial-trauma",

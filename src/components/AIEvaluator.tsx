@@ -1,22 +1,24 @@
 import {useState} from 'react';
 import {Sparkles,CheckCircle2,AlertTriangle,Target} from 'lucide-react';
+import PaywallModal from './PaywallModal';
 type Evaluation={score:number;maxScore:number;overall:string;strengths:string[];missingPoints:string[];criticalOmissions:string[];clinicalReasoning:string;communication:string;improvedAnswer:string;nextDrill:string;weakPointTags:string[]};
 type Props={topic:string;question:string;answer:string;rubric?:string;referenceAnswer?:string;sourceContext?:string};
 export default function AIEvaluator({topic,question,answer,rubric,referenceAnswer,sourceContext}:Props){
  const [loading,setLoading]=useState(false);
  const [result,setResult]=useState<Evaluation|null>(null);
  const [error,setError]=useState('');
+ const [paywallOpen,setPaywallOpen]=useState(false);
  async function evaluate(){
   setLoading(true);setError('');setResult(null);
   try{
    const r=await fetch('/api/ai/evaluate',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({topic,question,answer,rubric,referenceAnswer,sourceContext})});
    const data=await r.json();
-   if(!r.ok)throw new Error(data.message||data.error||'Evaluation failed');
+   if(!r.ok){if(r.status===429&&data.error==='ai_quota_exceeded')setPaywallOpen(true);throw new Error(data.message||data.error||'Evaluation failed')}
    setResult(data.evaluation);
   }catch(e){setError(e instanceof Error?e.message:'Unable to evaluate answer');}
   finally{setLoading(false);}
  }
- return <div className="ai-evaluator">
+ return <><div className="ai-evaluator">
   <button className="ai-evaluate-button" onClick={evaluate} disabled={loading||answer.trim().length<15}>
    <Sparkles size={17}/>{loading?'AI Examiner is evaluating…':'Evaluate my answer with AI'}
   </button>
@@ -33,5 +35,5 @@ export default function AIEvaluator({topic,question,answer,rubric,referenceAnswe
    {result.weakPointTags?.length>0&&<div className="ai-eval-tags"><b>Weak points detected:</b>{result.weakPointTags.map(tag=><span key={tag}>{tag}</span>)}</div>}
    <small className="ai-eval-disclaimer">AI feedback is a learning aid. Verify medical content against the approved source and curriculum.</small>
   </section>}
- </div>;
+ </div><PaywallModal open={paywallOpen} onClose={()=>setPaywallOpen(false)}/></>;
 }

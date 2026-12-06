@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Sparkles, Brain, GraduationCap, Swords, MessageCircle, Zap, BookOpen, RotateCcw } from 'lucide-react';
+import PaywallModal from './PaywallModal';
 
 type Props = { topic: string; context?: string };
 type TutorResponse = {
@@ -21,6 +22,7 @@ export default function AITutorPanel({ topic, context = '' }: Props) {
  const [busy, setBusy] = useState(false);
  const [result, setResult] = useState<TutorResponse | null>(null);
  const [error, setError] = useState('');
+ const [paywallOpen,setPaywallOpen]=useState(false);
  async function ask(q = question) {
   if (!q.trim()) return;
   setBusy(true); setError('');
@@ -30,13 +32,13 @@ export default function AITutorPanel({ topic, context = '' }: Props) {
     body: JSON.stringify({ topic, mode, question: q, context }),
    });
    const payload = await response.json();
-   if (!response.ok) throw new Error(payload.message || payload.error || 'AI request failed');
+   if (!response.ok) { if(response.status===429&&payload.error==='ai_quota_exceeded')setPaywallOpen(true); throw new Error(payload.message || payload.error || 'AI request failed'); }
    setResult(payload.response); setQuestion('');
   } catch (e) { setError(e instanceof Error ? e.message : 'AI unavailable'); }
   finally { setBusy(false); }
  }
  return (
-  <section className="ai-tutor-panel ai-tutor-v2">
+  <><section className="ai-tutor-panel ai-tutor-v2">
    <header className="ai-tutor-header"><div className="ai-tutor-mark"><Sparkles /></div><div><strong>PLASTQUEST AI TUTOR</strong><small>Learn · understand · recall · apply</small></div></header>
    <div className="ai-tutor-modes">
     {modes.map((m) => { const Icon = m.icon; return <button key={m.id} className={mode === m.id ? 'active' : ''} onClick={() => setMode(m.id)}><Icon size={15}/>{m.label}</button>; })}
@@ -57,6 +59,6 @@ export default function AITutorPanel({ topic, context = '' }: Props) {
     {result.miniRecall && result.miniRecall.length > 0 && <section className="ai-tutor-recall"><h4>Active recall</h4>{result.miniRecall.map((item, i) => { const parts = item.split('|'); return <details key={i}><summary>Question {i + 1}: {parts[0]}</summary><p>{parts.slice(1).join('|') || 'Try to answer before revealing the explanation.'}</p></details>; })}</section>}
     {result.followUpQuestion && <div className="ai-tutor-followup"><b>Next challenge</b><p>{result.followUpQuestion}</p><button onClick={() => { setMode('challenge'); setQuestion(result.followUpQuestion || ''); }}>Try this question</button></div>}
    </div>}
-  </section>
+  </section><PaywallModal open={paywallOpen} onClose={()=>setPaywallOpen(false)}/></>
  );
 }

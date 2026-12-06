@@ -55,3 +55,6 @@ The shared LessonRenderer keeps each checkpoint's reveal/hide state separate fro
 ## Limitations
 
 This is a source and educational-content audit, not independent specialist clinical sign-off. Final visual UI inspection remains with the project owner.
+## Flashcard catalogue quality gate — 2026-12-06
+- The hand-mass recall deck was expanded from 19 to 20 cards with a focused Hildreth-sign card for glomus tumour assessment. It maps to the existing `vascular-tumours` lesson section.
+- The added card frames Hildreth sign as a supportive clinical adjunct, not a stand-alone diagnostic test.

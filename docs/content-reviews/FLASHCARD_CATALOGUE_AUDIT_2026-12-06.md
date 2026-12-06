@@ -128,3 +128,21 @@ After the audit and release gate are closed, continue with **Pearls of Wisdom Ch
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_28_REVIEW.md`.
 - Chapter 26 duplicate export was corrected; the Chapter 26, 27 and 28 arrays are each spread into the exported catalogue once.
 - Build and Worker checks for the Chapter 28 commits are pending final verification.
+
+
+## Final global catalogue consolidation — 2026-12-06
+
+The complete sequential Pearls pass through Chapter 93 and supplementary cards are now included in the global learner-facing audit.
+
+- **Final catalogue:** 2,976 curated cards across **105 visible topic decks**.
+- **Integrity:** 2,976 unique IDs; 2,976 unique normalised question stems; all required card fields present.
+- **Alphabetical order:** cards are ordered by question text within every learner-facing deck and within active topic sessions.
+- **Deck-size policy:** no learner-facing deck below 20 cards. All decks contain 20–35 cards except one documented exception: **Rhinoplasty (36)**. Its 36 cards cover distinct clinical objectives; moving one card would create an artificial fragment or misclassify its learning objective.
+- **Micro-deck consolidation:** the previous 44 sub-20-card lists were consolidated into coherent learner-facing groups. The original `lessonId` and `sectionId` values remain unchanged, so Study Room routing and source-to-lesson traceability are preserved. Only the learner-facing `world`/`topic` grouping is normalised.
+- **Balanced splits:** Microsurgery (20/21), Perforator Flaps (23/24), and Lower Extremity Reconstruction (26 soft-tissue/flap concepts; 24 orthopaedic concepts) were divided by their clinical learning objectives rather than truncated.
+- **Other coherent consolidations:** congenital/benign breast conditions (35); auricular reconstruction (34); congenital ear conditions/otoplasty (26); cleft lip/palate (31); eyelid surgery/reconstruction (23); head-and-neck reconstruction (23); scalp/calvarial reconstruction (21); hand arthritis (32); flap principles/perforator planning (27); soft-tissue reconstruction adjuncts (22); wound healing/scars/pressure injuries (33); and two melanocytic/melanoma decks (25 and 26).
+- **Duplicate-stem corrections:** four repeated question stems were differentiated into complementary prompts: pseudogynecomastia after massive weight loss; Mayfield stage III perilunate instability; associated assessment in Pfeiffer syndrome; and the laboratory pattern of Kasabach–Merritt phenomenon.
+- **Clinical traceability:** card IDs, answers, explanations, source metadata, lesson mappings and section mappings were retained. No Study Room lesson content or Knowledge Check was modified by the catalogue normalisation.
+- **Automated release gate:** `scripts/check-flashcard-catalogue.mjs` now loads the actual TypeScript catalogue and verifies required metadata, unique IDs, unique question stems, alphabetical learner-facing order, and the minimum deck size. It permits only the documented 36-card Rhinoplasty exception; any new micro-deck or unapproved oversized deck fails the build.
+
+The global catalogue audit is structurally complete. This is not independent specialist sign-off for every individual card; source-derived clinical content remains subject to the source-review status recorded on each card.

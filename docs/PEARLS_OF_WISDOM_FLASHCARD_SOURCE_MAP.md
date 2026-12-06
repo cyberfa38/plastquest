@@ -528,3 +528,15 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_72_REVIEW.md`.
 - Cards remain `source-extracted`; independent specialist sign-off is not claimed.
 - **Next Pearls chapter:** Chapter 73 — Microsurgery and Flaps (printed p. 697 onward).
+
+## 2026-12-06 — Pearls Chapter 73: Microsurgery and Flaps
+- Inspected Pearls of Wisdom Chapter 73, printed pp. 697–710, and added **44 original flashcards** in `src/data/pearlsChapter73.ts`.
+- Coverage includes flap definition and selection, tissue-specific ischaemia caveats, microvascular anastomotic configurations and suture techniques, size mismatch, supermicrosurgery, couplers, vessel handling and vasospasm, thrombosis and anticoagulant mechanisms, no-reflow, vein-graft adaptation, clinical and adjunct monitoring, urgent salvage, leech therapy, functional muscle tension, flap classifications, angiosomes, flap delay, and selected regional flap vascular anatomy.
+- Mapped only to verified existing Foundations destinations: `foundations-microsurgery`, `foundations-basics-of-flaps`, and `foundations-perforator-flaps`. Existing section IDs were checked directly in `lessonSchema.ts`. No Study Room lesson prose, checkpoints, Knowledge Checks, routes, XP or progression logic were modified.
+- Avoided duplication with Pearls Chapter 25's dedicated microsurgical breast reconstruction cards. Breast-specific DIEP/SIEA selection, recipient-vessel planning, ICG perfusion and venous superdrainage remain in Chapter 25.
+- Contemporary cross-checks: 2025 mechanical-versus-manual venous anastomosis meta-analysis (PMID 40713241); 2026 single-centre venous-coupler randomised trial (DOI 10.1186/s44452-026-00036-6); 2025 retrospective extremity free-flap re-exploration cohort (PMID 41942431).
+- Safeguards: fixed warm-ischaemia times, survival percentages and vessel-mismatch ratios are not treated as guarantees; end-to-end and end-to-side choices are context-dependent; antithrombotic and thrombolytic drugs are not promoted as routine regimens; implantable Doppler signal loss is not equated automatically with flap failure; leech therapy is restricted to selected venous congestion and includes infection/bleeding caveats; regional flap anatomy is contextualised where older one-vessel descriptions are incomplete.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_73_REVIEW.md`.
+- Cards remain `source-extracted`; independent specialist sign-off is not claimed.
+- **Next Pearls flashcard chapter: Chapter 74 — Perforator Flaps (printed p. 713 onward).**
+

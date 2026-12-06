@@ -128,7 +128,7 @@ export const chapter35Cards: PearlsCard[] = [
     'Displacement, comminution, proximal-pole involvement, carpal malalignment or associated ligament injury.',
     'The textbook lists historical angular and gap thresholds; modern assessment integrates fracture morphology on CT, carpal alignment and clinical context rather than relying on one measurement.',
     ['scaphoid', 'instability', 'CT'], '330–331'),
-  card('scaphoid-humpback-disi', 'metacarpal-base', 'Scaphoid malunion',
+  card('scaphoid-humpback-disi', 'imaging', 'Scaphoid malunion',
     'What carpal alignment pattern may develop with a scaphoid waist nonunion and humpback deformity?',
     'Dorsal intercalated segment instability (DISI), with extension of the lunate.',
     'Loss of scaphoid length and flexion of the distal fragment alters the scaphoid-lunate relationship. Assess the lateral radiograph and the scapholunate angle.',

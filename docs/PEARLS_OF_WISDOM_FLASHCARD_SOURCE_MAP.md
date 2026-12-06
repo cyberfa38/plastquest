@@ -390,5 +390,5 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Updated the source-era teaching using the 2023 European BCC guideline and 2026 European cSCC guideline updates. Removed obsolete ingenol mebutate as a current EU actinic keratosis treatment; avoided fixed historical metastatic percentages and universal margin thresholds.
 - Confirmed the existing Non-melanoma Skin Cancer lesson as an exact destination only. Cards use its existing section IDs; no Study Room content, route, checkpoint or Knowledge Check was used as a source or modified.
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_57_REVIEW.md`.
-- Technical closure pending successful `npm install`, `npm run build` and `npm run worker:check`.
+- Technical closure complete: CI run [`47656150752`](https://github.com/cyberfa38/plastquest/actions/runs/47656150752) passed `npm install`, `npm run build` and `npm run worker:check`. Chapter 57 is closed.
 - **Next source chapter: Chapter 58 — Malignant Melanoma: Basis and Treatment (printed p. 567 onward).**

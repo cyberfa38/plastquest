@@ -93,7 +93,7 @@ Rhinoplasty remains at 36 because the additional card is clinically distinct and
 After the audit and release gate are closed, continue with **Pearls of Wisdom Chapter 25 — Breast Reconstruction: Microsurgery and Autologous Reconstruction (printed p. 211 onward)**. The canonical Pearls sequence is unchanged.
 
 ## Post-Chapter 25 catalogue update — 2026-12-06
-- Added 29 Chapter 25 cards in a new **Microsurgical Breast Reconstruction** deck, mapped to existing autologous reconstruction lesson sections.
+- Added 28 Chapter 25 cards in a new **Microsurgical Breast Reconstruction** deck, mapped to existing autologous reconstruction lesson sections.
 - Current catalogue after Chapter 25: **752 cards across 29 learner-facing topic decks**. The pre-Chapter 25 structural audit snapshot remains 723 cards across 28 decks.
-- The new microsurgical deck has 29 cards; the existing Autologous Breast Reconstruction deck remains 20 cards. The two decks are distinct to avoid inflating one broad deck beyond the 20–35 target.
+- The new microsurgical deck has 28 cards; the existing Autologous Breast Reconstruction deck remains 20 cards. The two decks are distinct to avoid inflating one broad deck beyond the 20–35 target.
 - Internal Chapter 25 review: `docs/content-reviews/PEARLS_CHAPTER_25_REVIEW.md`.

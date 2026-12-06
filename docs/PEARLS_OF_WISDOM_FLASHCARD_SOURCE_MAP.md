@@ -362,3 +362,12 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_54_REVIEW.md`.
 - CI run `47653597558`: `npm install`, `npm run build` and `npm run worker:check` all passed; Chapter 54 is closed.
 - **Next source chapter: Chapter 55 — Local and Regional Flaps for Head and Neck Reconstruction (p. 533 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 55 integrated; CI pending
+- Reviewed Pearls of Wisdom Chapter 55, printed pp. 533–551, and added **35 original cards** covering local flap mechanics, nasal, lip and cheek reconstruction, regional flaps, and scalp/forehead reconstruction.
+- Cross-checked relevant principles against Janis *Essentials of Plastic Surgery*, 3rd ed., Chapters 4, 39, 41 and 42; Janis Q&A Companion, 2nd ed., local flap, nasal, cheek and scalp reconstruction sections; and UEMS ETR PRAS Version 2/2024 reconstructive and craniofacial competencies.
+- Modernised source-era absolutes: random-flap ratios and lip closure percentages are not guarantees; the 50% nasal subunit rule is not treated as mandatory; composite grafts are restricted to selected small defects; pedicle integrity and oncologic clearance are considered together for the submental flap.
+- Cards use standalone key `pearls-chapter-55`; no dedicated Study Room destination was assumed and no Study Room content was modified.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_55_REVIEW.md`.
+- **Next source chapter: Chapter 56 — Benign Skin Lesions (printed p. 555 onward).**

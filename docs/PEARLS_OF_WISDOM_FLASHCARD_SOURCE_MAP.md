@@ -495,3 +495,14 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_69_REVIEW.md`.
 - Cards remain `source-extracted`; independent specialist sign-off is not claimed.
 - **Next Pearls flashcard chapter: Chapter 70 — Vascular Anomalies (printed p. 665 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 70: Vascular Anomalies
+- Inspected Pearls of Wisdom Chapter 70, printed pp. 665–672, and added **35 original flashcards** in `src/data/pearlsChapter70.ts`.
+- Coverage includes ISSVA terminology; vascular tumours versus malformations; infantile and congenital haemangiomas; high-risk features and propranolol safety; KHE/Kasabach–Merritt phenomenon; pyogenic granuloma; capillary malformation and Sturge–Weber; lymphatic and venous malformations; sclerotherapy; AVM classification, staging, imaging and nidus-based treatment; and vascular overgrowth syndromes.
+- Existing Study Room mapping only: `skin-soft-tissue-vascular-anomalies`; destination section IDs were checked against the existing lesson scaffold. No Study Room lesson prose, checkpoints, MCQs, routes, XP or progression logic were modified.
+- The 2016 Pearls content was cross-checked against the AAP infantile haemangioma guideline (2019), the updated ISSVA living classification (2025), Canadian Paediatric Society vascular anomalies guidance (2022), the Japanese vascular anomalies guideline published in 2026, and a 2026 interventional radiology review.
+- Clinical safeguards: current ISSVA terminology is preferred; propranolol is first-line systemic treatment for most problematic infantile haemangiomas; feeding/hypoglycaemia precautions are included; congenital haemangioma RICH/NICH/PICH is separated from IH; Kasabach–Merritt is linked to KHE/tufted angioma rather than ordinary IH; macrocystic/microcystic LM treatment is individualised; TEK is distinguished from TIE2 protein; AVM treatment is planned around nidus and angioarchitecture; and Klippel–Trenaunay is distinguished from fast-flow Parkes Weber.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_70_REVIEW.md`.
+- Cards remain `source-extracted`; independent specialist sign-off is not claimed.
+- **Next Pearls flashcard chapter: Chapter 71 — Peripheral Nerve Injuries (printed p. 673 onward).**

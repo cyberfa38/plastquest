@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { createAuthClient } from 'better-auth/react';
-import { ShieldCheck, Cloud, UserRound, LogOut, RefreshCw, DownloadCloud, CheckCircle2 } from 'lucide-react';
+import { ShieldCheck, Cloud, UserRound, LogOut, RefreshCw, DownloadCloud, CheckCircle2, Trash2, FileText, Stethoscope } from 'lucide-react';
 import { ThemeSwitcher } from './contexts/ThemeContext';
+import LegalDocuments, { type LegalDocument } from './components/LegalDocuments';
 
 const authClient = createAuthClient({ baseURL: window.location.origin });
 type LocalProgress = Record<string, unknown> & { done?: string[]; completedTopics?: string[]; xp?: number; exams?: Record<string, any>; memberName?: string };
@@ -117,6 +118,8 @@ export default function AccountPanel({localName,onNameChange,xp,level,attempts,l
  const [email,setEmail]=useState('');const [password,setPassword]=useState('');const [name,setName]=useState(localName);
  const [message,setMessage]=useState('');const [busy,setBusy]=useState(false);const [isError,setIsError]=useState(false);
  const [syncStatus,setSyncStatus]=useState<'idle'|'synced'|'pending'|'error'>('idle');
+ const [deleteConfirmOpen,setDeleteConfirmOpen]=useState(false);const [deletePhrase,setDeletePhrase]=useState('');
+ const [legalDocument,setLegalDocument]=useState<LegalDocument|null>(null);
  const sessionQuery=authClient.useSession();const session=sessionQuery.data?.session;const user=sessionQuery.data?.user;
  useEffect(()=>{if(user){const displayName=(user.name||user.email?.split('@')[0]||'PLASTQUEST Resident').trim();if(displayName&&displayName!==localName)onNameChange(displayName)}},[user?.name,user?.email,localName,onNameChange]);
  const submit=async(e:React.FormEvent)=>{e.preventDefault();setMessage('');setIsError(false);setBusy(true);try{
@@ -145,12 +148,33 @@ export default function AccountPanel({localName,onNameChange,xp,level,attempts,l
   restoreLessonReviews(combined);restoreLessonProgress(combined);onRestore(combined);setSyncStatus('synced');setMessage('Lesson progress and spaced reviews synced safely across devices.');setIsError(false);
  }catch(e){setSyncStatus('error');setMessage(e instanceof Error?e.message:'Sync failed.');setIsError(true)}finally{setBusy(false)}};
  const restore=async()=>{setBusy(true);setMessage('');try{const data=await cloudGet();if(!data.synced||!data.progress?.progress){setMessage('No cloud snapshot exists yet. Use Sync Progress to create one.');return;}const combined=data.progress.progress;restoreLessonReviews(combined);onRestore(combined);setMessage('Cloud lesson progress and spaced reviews restored to this account/device.');setSyncStatus('synced');setIsError(false);}catch(e){setMessage(e instanceof Error?e.message:'Restore failed.');setSyncStatus('error');setIsError(true)}finally{setBusy(false)}};
+ const deleteAccount=async()=>{
+  if(deletePhrase!=='DELETE')return;
+  setBusy(true);setMessage('');setIsError(false);
+  try{
+   const response=await fetch('/api/account',{method:'DELETE',credentials:'include'});
+   const result=await response.json().catch(()=>({}));
+   if(!response.ok)throw new Error(result.error||'Account deletion failed.');
+   try{
+    const keys:string[]=[];for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key&&(key.startsWith('plastquest-state:')||key.startsWith('plastquest-lesson-progress:')||key==='plastquest-spaced-review-v1'))keys.push(key);}
+    keys.forEach(key=>localStorage.removeItem(key));
+   }catch{}
+   onRestore({});onNameChange('');
+   try{await authClient.signOut()}catch{}
+   setDeleteConfirmOpen(false);setDeletePhrase('');setSyncStatus('idle');
+   setMessage('Your account and linked PLASTQUEST records have been deleted.');setIsError(false);
+  }catch(error){setMessage(error instanceof Error?error.message:'Account deletion failed.');setIsError(true)}
+  finally{setBusy(false)}
+ };
+
  return <><section className="account-card account-theme-card"><div><div className="eyebrow">PERSONAL PREFERENCE</div><h2>Appearance</h2><p>Choose light, dark or follow your device setting.</p></div><ThemeSwitcher/></section><div className="account-grid"><section className="account-card"><div className="eyebrow"><ShieldCheck size={14}/> SECURE ACCOUNT</div>
-  {user?<><div className="account-user"><div className="avatar">{(user.name||user.email||'U').slice(0,1).toUpperCase()}</div><div><b>{user.name||'PLASTQUEST member'}</b><small>{user.email}</small></div></div><p>Your authenticated session is active. Cloud progress is scoped to your account.</p><button className="account-primary" onClick={logout} disabled={busy}><LogOut size={14} style={{verticalAlign:'-2px',marginRight:7}}/>{busy?'Please wait…':'Sign out'}</button></>
+  {user?<><div className="account-user"><div className="avatar">{(user.name||user.email||'U').slice(0,1).toUpperCase()}</div><div><b>{user.name||'PLASTQUEST member'}</b><small>{user.email}</small></div></div><p>Your authenticated session is active. Cloud progress is scoped to your account.</p><button className="account-primary" onClick={logout} disabled={busy}><LogOut size={14} style={{verticalAlign:'-2px',marginRight:7}}/>{busy?'Please wait…':'Sign out'}</button><button type="button" className="account-delete-trigger" onClick={()=>{setDeleteConfirmOpen(true);setDeletePhrase('')}} disabled={busy}><Trash2 size={14}/> Delete Account</button>{deleteConfirmOpen&&<div className="account-delete-confirm" role="group" aria-label="Confirm account deletion"><b>Delete your PLASTQUEST account permanently?</b><p>This removes your account, cloud learning progress, AI evaluation history and Pro entitlement records. This action cannot be undone. Your Apple subscription must be cancelled separately in Apple account settings.</p><label>Type DELETE to confirm<input value={deletePhrase} onChange={e=>setDeletePhrase(e.target.value)} autoComplete="off" /></label><div><button type="button" className="secondary-action" onClick={()=>{setDeleteConfirmOpen(false);setDeletePhrase('')}} disabled={busy}>Cancel</button><button type="button" className="account-delete-confirm-button" onClick={deleteAccount} disabled={busy||deletePhrase!=='DELETE'}>{busy?'Deleting…':'Permanently delete account'}</button></div></div>}</>
   :<><div className="account-tabs"><button className={mode==='signin'?'active':''} onClick={()=>{setMode('signin');setMessage('')}}>Sign in</button><button className={mode==='signup'?'active':''} onClick={()=>{setMode('signup');setMessage('')}}>Create account</button></div><form className="account-form" onSubmit={submit}>{mode==='signup'&&<input value={name} onChange={e=>{setName(e.target.value);onNameChange(e.target.value)}} placeholder="Display name" autoComplete="name"/>}<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="Email address" autoComplete="email"/><input type="password" required minLength={8} value={password} onChange={e=>setPassword(e.target.value)} placeholder="Password (min. 8 characters)" autoComplete={mode==='signup'?'new-password':'current-password'}/><button className="account-primary" disabled={busy}>{busy?'Please wait…':mode==='signup'?'Create account':'Sign in'}</button></form><div className="auth-actions" style={{display:"flex",flexDirection:"column",gap:12,width:"100%",marginTop:12}}><button type="button" className="account-primary google-signin" onClick={googleLogin} disabled={busy} style={{width:"100%",margin:0}}>Continue with Google</button><button type="button" className="secondary-action" onClick={verifySession} disabled={busy} style={{width:"100%",margin:0}}>Verify sign-in status</button></div><p className="account-auth-status"><b>Session status:</b> {sessionQuery.data?"Signed in. Your session is active.":"Not signed in. Use Google or email, then verify your session here."}</p></>}
   {message&&<p className={'account-message '+(isError?'error':'success')}>{message}</p>}</section>
  <section className="account-card"><div className="eyebrow"><Cloud size={14}/> LOCAL PROGRESS</div><h2>Current journey</h2><p>Local save remains available offline. Sync merges records with the cloud snapshot.</p><div className="account-summary"><div><b>{xp}</b><small>Total XP</small></div><div><b>Level {level}</b><small>Current level</small></div><div><b>{attempts}</b><small>Boss attempts</small></div></div>
   {user&&<div className="cloud-actions"><button className="account-primary" disabled={busy} onClick={sync}><RefreshCw size={15} style={{verticalAlign:'-2px',marginRight:6}}/>{busy?'Working…':'Sync Progress'}</button><button className="secondary-action" disabled={busy} onClick={restore}><DownloadCloud size={15} style={{verticalAlign:'-2px',marginRight:6}}/>Merge Cloud Save</button><div className="sync-indicator">{syncStatus==='synced'?<><CheckCircle2 size={14}/> Synced</>:syncStatus==='pending'?<>Sync pending…</>:syncStatus==='error'?'Sync error':'Not synced yet'}</div></div>}
  </section></div>
+ <section className="account-card account-legal-links"><div className="eyebrow">LEGAL & SAFETY</div><h2>Policies and notices</h2><div><button type="button" onClick={()=>setLegalDocument('privacy')}><ShieldCheck size={15}/> Privacy Policy</button><button type="button" onClick={()=>setLegalDocument('terms')}><FileText size={15}/> Terms of Use</button><button type="button" onClick={()=>setLegalDocument('medical')}><Stethoscope size={15}/> Medical Disclaimer</button></div></section>
+ <LegalDocuments open={legalDocument} onClose={()=>setLegalDocument(null)}/>
  <section className="account-card account-roadmap"><div className="eyebrow">MEMBER EXPERIENCE</div><h2>Cloud progress v1</h2><div className="account-roadmap-item"><ShieldCheck size={18}/><div><b>Authentication & session protection</b><small>Better Auth session required for cloud endpoints</small></div></div><div className="account-roadmap-item"><Cloud size={18}/><div><b>Versioned snapshots</b><small>Snapshot idempotency · account-scoped D1 storage · merge-on-sync</small></div></div><div className="account-roadmap-item"><UserRound size={18}/><div><b>Membership tiers</b><small>Entitlements and payment integration remain future work</small></div></div><p className="account-message">Cloud snapshots are backups of the current client progression model. Server-authoritative XP event validation will be a later hardening step.</p></section></>;
 }

@@ -3898,6 +3898,344 @@ const rows: Row[] = [
   },
 
   {
+    id: "hand-acute-cts-after-distal-radius-orif",
+    lessonId: "hand-surgery",
+    topic: "Hand & Wrist Clinical Problems High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and wrist clinical problems",
+    q: "After distal radius fracture fixation, what may cause thumb pain and numbness, and what treatment does the source list?",
+    a: "Acute carpal tunnel syndrome; the source lists carpal tunnel release.",
+    e: "This diagnosis and treatment are stated in the source.",
+    p: "954"
+  },
+
+  {
+    id: "hand-boutonniere-stage-one",
+    lessonId: "hand-surgery",
+    topic: "Hand & Wrist Clinical Problems High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and wrist clinical problems",
+    q: "How does the source manage a stage I boutonnière deformity?",
+    a: "Splint the PIP joint at 0 degrees.",
+    e: "This is the treatment stated in the source.",
+    p: "955"
+  },
+
+  {
+    id: "hand-moberg-advancement-length",
+    lessonId: "hand-surgery",
+    topic: "Hand & Wrist Clinical Problems High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and wrist clinical problems",
+    q: "What advancement distance does the source give for a Moberg flap?",
+    a: "Approximately 1.5 cm.",
+    e: "The source gives this advancement distance.",
+    p: "955"
+  },
+
+  {
+    id: "hand-anatomic-snuffbox-borders",
+    lessonId: "hand-surgery",
+    topic: "Hand & Wrist Clinical Problems High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and wrist clinical problems",
+    q: "What are the tendon borders of the anatomical snuffbox?",
+    a: "Volar border: APL and EPB. Dorsal border: EPL.",
+    e: "The source lists these tendons as the borders.",
+    p: "953"
+  },
+
+  {
+    id: "hand-glomus-tumour-clinical-sign",
+    lessonId: "hand-surgery",
+    topic: "Hand & Wrist Clinical Problems High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and wrist clinical problems",
+    q: "What clinical finding may be seen with a glomus tumour of the nail bed?",
+    a: "Blue discolouration of the nail bed and distal phalanx erosion.",
+    e: "These findings are listed in the source.",
+    p: "952"
+  },
+
+  {
+    id: "hand-thenar-flap-fingertip-defects",
+    lessonId: "hand-surgery",
+    topic: "Hand & Wrist Clinical Problems High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and wrist clinical problems",
+    q: "What defects does the source describe as indications for a thenar flap?",
+    a: "Coverage of fingertip defects of the index and middle fingers.",
+    e: "This is the indication stated in the source.",
+    p: "955"
+  },
+
+  {
+    id: "hand-camitz-opponensplasty",
+    lessonId: "hand-surgery",
+    topic: "Hand & Wrist Clinical Problems High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and wrist clinical problems",
+    q: "What does the Camitz opponensplasty involve according to the source?",
+    a: "Transfer of palmaris longus to assist thumb abduction/opposition.",
+    e: "The source describes palmaris longus transfer as an abductorplasty.",
+    p: "954"
+  },
+
+  {
+    id: "hand-thumb-osteomyelitis-after-epl",
+    lessonId: "hand-surgery",
+    topic: "Hand & Wrist Clinical Problems High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and wrist clinical problems",
+    q: "What procedure does the source describe for osteomyelitis of the thumb proximal phalanx after EPL repair?",
+    a: "Decortication, removal of all affected bone and IV antibiotics.",
+    e: "These treatment elements are listed in the source.",
+    p: "952"
+  },
+
+  {
+    id: "hand-venous-arterialization-before-amputation",
+    lessonId: "hand-surgery",
+    topic: "Hand & Wrist Clinical Problems High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and wrist clinical problems",
+    q: "What procedure may be considered before amputation in severe ischaemic peripheral vascular disease according to the source?",
+    a: "Distal venous arterialisation bypass.",
+    e: "The source lists this procedure.",
+    p: "954"
+  },
+
+  {
+    id: "hand-giant-cell-tumour-radiograph",
+    lessonId: "hand-surgery",
+    topic: "Hand & Wrist Clinical Problems High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and wrist clinical problems",
+    q: "What radiographic appearance does the source describe for giant cell tumours of the hand?",
+    a: "Radiolucent, expansile lesions of the epiphysis; the source notes that the tumour may be multifocal.",
+    e: "This appearance is described in the source.",
+    p: "955"
+  },
+
+  {
+    id: "hand-pantrapezial-arthritis-xray",
+    lessonId: "hand-surgery",
+    topic: "Hand & Wrist Clinical Problems High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and wrist clinical problems",
+    q: "What radiographic findings does the source describe in pantrapezial arthritis?",
+    a: "Narrowing and arthritic changes at the CMC and STT joints.",
+    e: "These findings are listed in the source.",
+    p: "955"
+  },
+
+  {
+    id: "hand-adactyly-toe-transfer",
+    lessonId: "hand-surgery",
+    topic: "Hand & Wrist Clinical Problems High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and wrist clinical problems",
+    q: "What reconstruction does the source suggest for a 2-year-old with a functional thumb but absence of the other digits at the MP level?",
+    a: "Second toe-to-hand transfer.",
+    e: "This is the procedure specified in the source scenario.",
+    p: "952"
+  },
+
+  {
+    id: "hand-thumb-intrinsics-extension",
+    lessonId: "hand-surgery",
+    topic: "Hand & Wrist Clinical Problems High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and wrist clinical problems",
+    q: "What role do the intrinsic muscles have in thumb extension according to the source?",
+    a: "They can extend the thumb IP joint to a neutral position.",
+    e: "This function is stated in the source.",
+    p: "953"
+  },
+
+  {
+    id: "hand-mucous-cyst-location",
+    lessonId: "hand-surgery",
+    topic: "Hand & Wrist Clinical Problems High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and wrist clinical problems",
+    q: "Where are mucous cysts typically located in the hand?",
+    a: "At the DIP joint; the source describes them as ganglia associated with Heberden nodes.",
+    e: "This location and association are stated in the source.",
+    p: "952"
+  },
+
+  {
+    id: "hand-giant-cell-tumour-location",
+    lessonId: "hand-surgery",
+    topic: "Hand & Wrist Clinical Problems High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and wrist clinical problems",
+    q: "Where does the source describe giant cell tumours of the hand as occurring?",
+    a: "The palmar wrist, hand and fingers.",
+    e: "These locations are listed in the source.",
+    p: "952"
+  },
+
+  {
+    id: "hand-posterior-interosseous-nerve-location",
+    lessonId: "hand-surgery",
+    topic: "Hand & Wrist Clinical Problems High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and wrist clinical problems",
+    q: "Where is the posterior interosseous nerve located at the wrist?",
+    a: "Deep to the extensor tendons, in the radial floor of the fourth compartment, ulnar and deep to EPL.",
+    e: "This anatomical relationship is described in the source.",
+    p: "955"
+  },
+
+  {
+    id: "hand-last-carpal-ossification",
+    lessonId: "hand-surgery",
+    topic: "Hand & Wrist Clinical Problems High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and wrist clinical problems",
+    q: "Which carpal bone is last to appear on radiographs, and at what age does the source give its appearance?",
+    a: "The pisiform, at approximately 6.5 years.",
+    e: "The bone and age are stated in the source.",
+    p: "955"
+  },
+
+  {
+    id: "hand-earliest-carpal-ossification",
+    lessonId: "hand-surgery",
+    topic: "Hand & Wrist Clinical Problems High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and wrist clinical problems",
+    q: "Which carpal bones are first visible on radiographs according to the source?",
+    a: "The capitate and hamate.",
+    e: "The source identifies these as the earliest visible carpal bones.",
+    p: "955"
+  },
+
+  {
+    id: "hand-calcaneal-osteomyelitis-imaging",
+    lessonId: "hand-surgery",
+    topic: "Hand & Wrist Clinical Problems High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and wrist clinical problems",
+    q: "Which imaging study does the source list for evaluation of calcaneal osteomyelitis?",
+    a: "MRI.",
+    e: "The source specifies MRI.",
+    p: "952"
+  },
+
+  {
+    id: "hand-huber-opponensplasty",
+    lessonId: "hand-surgery",
+    topic: "Hand & Wrist Clinical Problems High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and wrist clinical problems",
+    q: "Which muscle is used in the Huber opponensplasty?",
+    a: "Abductor digiti minimi.",
+    e: "The source names this muscle.",
+    p: "954"
+  },
+
+  {
+    id: "hand-digital-nerve-graft-source",
+    lessonId: "hand-surgery",
+    topic: "Hand & Wrist Clinical Problems High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and wrist clinical problems",
+    q: "Which nerve graft does the source suggest for a 2.7-cm digital nerve defect?",
+    a: "The terminal branch of the posterior interosseous nerve.",
+    e: "This donor nerve is named in the source.",
+    p: "955"
+  },
+
+  {
+    id: "hand-recurrent-paronychia-organism",
+    lessonId: "hand-surgery",
+    topic: "Hand & Wrist Clinical Problems High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and wrist clinical problems",
+    q: "Which organism does the source associate with recurrent paronychia?",
+    a: "Candida albicans.",
+    e: "The source names this organism.",
+    p: "955"
+  },
+
+  {
+    id: "hand-bunnell-opponensplasty",
+    lessonId: "hand-surgery",
+    topic: "Hand & Wrist Clinical Problems High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and wrist clinical problems",
+    q: "Which tendon is transferred in the Bunnell opponensplasty?",
+    a: "The ring-finger FDS tendon.",
+    e: "This is the transfer named in the source.",
+    p: "954"
+  },
+
+  {
+    id: "hand-burkhalter-opponensplasty",
+    lessonId: "hand-surgery",
+    topic: "Hand & Wrist Clinical Problems High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and wrist clinical problems",
+    q: "Which tendon is transferred in the Burkhalter opponensplasty?",
+    a: "The EIP tendon.",
+    e: "The source identifies EIP transfer.",
+    p: "954"
+  },
+
+  {
+    id: "hand-phalen-miller-opponensplasty",
+    lessonId: "hand-surgery",
+    topic: "Hand & Wrist Clinical Problems High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and wrist clinical problems",
+    q: "Which tendon transfer is described as the Phalen–Miller opponensplasty?",
+    a: "Transfer of the ECU tendon.",
+    e: "This is the transfer given in the source.",
+    p: "954"
+  },
+
+  {
+    id: "hand-moberg-digits-limitation",
+    lessonId: "hand-surgery",
+    topic: "Hand & Wrist Clinical Problems High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and wrist clinical problems",
+    q: "Why does the source state that a Moberg-type advancement flap cannot be used in the fingers?",
+    a: "The digits do not have the dual arterial supply described for the thumb.",
+    e: "This is the anatomical limitation stated in the source.",
+    p: "955"
+  },
+
+  {
     id: "facial-nerve-distal-stimulation-window",
     lessonId: "facial-nerve-reconstruction",
     topic: "Reconstructive High Yield",

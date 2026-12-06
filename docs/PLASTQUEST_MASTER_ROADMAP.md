@@ -5129,9 +5129,8 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - **Next source chapter: Chapter 26 — Radiation Therapy and Reconstruction.**
 
 
-## 2026-12-06 — Pearls of Wisdom Chapter 26 flashcard release
-- Added 26 original `pearls:ch26:` cards to the **Radiation Therapy and Reconstruction** deck. The cards cover radiation principles, tissue effects, PMRT planning, reconstruction timing and implant/autologous outcomes.
-- Mapped cards to existing Breast Cancer, Autologous Breast Reconstruction, Implant-Based Breast Reconstruction and Secondary Breast Reconstruction lesson sections. No duplicate lesson or Knowledge Check was created.
-- Updated the canonical Pearls source map and recorded the clinical/editorial audit in `docs/content-reviews/PEARLS_CHAPTER_26_REVIEW.md`.
-- Catalogue after Chapter 26: **777 cards across 30 topic decks**. All 26 new card IDs and lesson/section mappings passed structural validation; CI verification is tracked by GitHub Actions for this commit.
-- **Next Pearls source chapter: Chapter 27 — Gynecomastia (printed p. 231 onward).**
+## 2026-12-06 — Chapter 26 workflow correction
+- A proposed Chapter 26 batch was built using Study Room lesson structure rather than deriving its topic taxonomy and cards from the Pearls of Wisdom chapter. This violated the agreed Pearls-first workflow.
+- Removed all 26 attempted Chapter 26 cards. Catalogue remains at **751 cards across 29 decks**.
+- Marked the prior Chapter 26 review draft as withdrawn. No claim of Chapter 26 completion or CI success is made.
+- Resume at **Pearls of Wisdom Chapter 26 — Radiation Therapy and Reconstruction**. First inspect the actual Pearls pages and establish subtopics from the source; then cross-check against Janis Essentials/Q&A, UEMS 2024 and current clinical evidence. Do not use Study Room as the source, sequence or deck taxonomy.

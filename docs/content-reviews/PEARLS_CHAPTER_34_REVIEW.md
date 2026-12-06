@@ -5,14 +5,14 @@
 
 ## Scope and deck balance
 - Reviewed the complete Chapter 34 text and relevant figures on printed pages 313–324; references are on pp. 324–326.
-- Preserved 22 existing cards and added 9 original recall cards: 31 total.
+- Preserved 22 existing cards and added 10 original recall cards: **32 total**.
 - All cards remain in the Pearls Chapter 34 source order through the global `sourceChapter` sort; existing IDs were preserved.
 - Study Room lesson `hand-compression-neuropathies` is a destination only. Its content was not used to generate these cards.
 
 ## Existing coverage retained
 Electrodiagnostic localisation and double-crush hypothesis; neurogenic TOS lower-trunk pattern and medial-forearm distinction; ulnar compression sites, Osborne ligament and cubital tunnel anatomy; Froment sign; Guyon canal sensory sparing and boundaries; median nerve compression syndromes, CTS sensory distribution and carpal tunnel boundaries; pronator teres anatomy; AIN muscles and OK-sign deficit; arcade of Fröhse, radial tunnel versus PIN; Wartenberg syndrome; vascular leash of Henry.
 
-## Nine additions
+## Ten additions
 1. CTS-6 as a validated clinical diagnostic tool in typical CTS.
 2. Selective use of nerve conduction studies and ultrasound for uncertain, atypical or recurrent CTS.
 3. Counselling that corticosteroid injection may give short-term relief but does not provide durable long-term improvement.
@@ -21,7 +21,8 @@ Electrodiagnostic localisation and double-crush hypothesis; neurogenic TOS lower
 6. Budapest clinical criteria for CRPS.
 7. Three-phase bone scintigraphy is not required and is not diagnostic for CRPS.
 8. Individualised cubital tunnel operative selection; no universal requirement for transposition.
-9. Clinical distinction of proximal median nerve compression from CTS, and superficial radial sensory neuropathy from de Quervain disease.
+9. Clinical distinction of proximal median nerve compression from CTS.
+10. Clinical distinction of superficial radial sensory neuropathy (Wartenberg syndrome) from de Quervain disease.
 
 ## Corrections and safeguards
 - Did not carry forward the source's fixed CTS motor latency and elbow conduction thresholds as universal diagnostic cut-offs.

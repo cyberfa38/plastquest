@@ -1,13 +1,20 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { ArrowRight, BookOpen, Check, Languages, Sparkles, Stethoscope, Target } from 'lucide-react';
 
-type Language = 'English' | 'Türkçe';
+type Language = 'English' | 'Türkçe' | 'Español' | 'Deutsch' | 'Français';
 type Level = 'Medical student' | 'Resident' | 'Specialist';
-type Goal = 'EBOPRAS preparation' | 'Clinical knowledge' | 'Daily practice';
+type Goal = 'EBOPRAS preparation' | 'ABPS preparation' | 'Clinical knowledge' | 'Daily practice';
 type StartAt = 'Case Arena' | 'Flashcards';
 
 const DONE_KEY = 'plastquest-onboarding-v1';
 const START_KEY = 'plastquest-onboarding-next';
+const languageLocale: Record<Language, string> = { English: 'en', 'Türkçe': 'tr', Español: 'es', Deutsch: 'de', Français: 'fr' };
+function getSavedLanguage(): Language {
+  try {
+    const saved = JSON.parse(localStorage.getItem('plastquest-preferences') || '{}').language;
+    return ['English', 'Türkçe', 'Español', 'Deutsch', 'Français'].includes(saved) ? saved as Language : 'English';
+  } catch { return 'English'; }
+}
 
 function hasExistingJourney() {
   try {
@@ -24,9 +31,9 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
   const [complete, setComplete] = useState(() => {
     try { return localStorage.getItem(DONE_KEY) === 'complete' || hasExistingJourney(); } catch { return true; }
   });
-  useEffect(() => { try { const preferences = JSON.parse(localStorage.getItem('plastquest-preferences') || '{}'); if (preferences.language) document.documentElement.lang = preferences.language === 'Türkçe' ? 'tr' : 'en'; } catch {} }, [complete]);
+  useEffect(() => { try { const preferences = JSON.parse(localStorage.getItem('plastquest-preferences') || '{}'); if (preferences.language && languageLocale[preferences.language as Language]) document.documentElement.lang = languageLocale[preferences.language as Language]; } catch {} }, [complete]);
   const [step, setStep] = useState(0);
-  const [language, setLanguage] = useState<Language>('English');
+  const [language, setLanguage] = useState<Language>(getSavedLanguage);
   const [level, setLevel] = useState<Level>('Resident');
   const [goal, setGoal] = useState<Goal>('EBOPRAS preparation');
   const [startAt, setStartAt] = useState<StartAt>('Case Arena');
@@ -35,7 +42,7 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
     try {
       localStorage.setItem(DONE_KEY, 'complete');
       localStorage.setItem('plastquest-preferences', JSON.stringify({ language, level, goal }));
-      document.documentElement.lang = language === 'Türkçe' ? 'tr' : 'en';
+      document.documentElement.lang = languageLocale[language];
       localStorage.setItem(START_KEY, startAt);
     } catch {}
     setComplete(true);
@@ -52,14 +59,14 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
         <h1 id="onboarding-title">{tr ? 'Dilini seç' : 'Choose your language'}</h1>
         <p>{tr ? 'PLASTQUEST arayüz tercihlerini belirleyelim.' : 'Choose the language for your learning experience.'}</p>
         <div className="onboarding-options">
-          {(['English','Türkçe'] as Language[]).map(item => <button key={item} className={language === item ? 'selected' : ''} onClick={() => setLanguage(item)}><span>{item === 'English' ? '🇬🇧' : '🇹🇷'} {item}</span>{language === item && <Check size={18}/>}</button>)}
+          {(['English','Türkçe','Español','Deutsch','Français'] as Language[]).map(item => <button key={item} className={language === item ? 'selected' : ''} onClick={() => setLanguage(item)}><span>{({English:'🇬🇧', 'Türkçe':'🇹🇷', Español:'🇪🇸', Deutsch:'🇩🇪', Français:'🇫🇷'} as Record<Language,string>)[item]} {item}</span>{language === item && <Check size={18}/>}</button>)}
         </div>
       </> : step === 1 ? <>
         <div className="onboarding-icon"><Target size={22}/></div>
         <h1 id="onboarding-title">{tr ? 'Seviyeni ve hedefini seç' : 'Set your level and goal'}</h1>
         <p>{tr ? 'İçeriğini ve günlük rotanı buna göre şekillendirelim.' : 'We will use this to shape your learning journey.'}</p>
         <label className="onboarding-field"><span>{tr ? 'Mevcut seviye' : 'Your level'}</span><select value={level} onChange={e => setLevel(e.target.value as Level)}><option>Medical student</option><option>Resident</option><option>Specialist</option></select></label>
-        <label className="onboarding-field"><span>{tr ? 'Ana hedefin' : 'Main goal'}</span><select value={goal} onChange={e => setGoal(e.target.value as Goal)}><option>EBOPRAS preparation</option><option>Clinical knowledge</option><option>Daily practice</option></select></label>
+        <label className="onboarding-field"><span>{tr ? 'Ana hedefin' : 'Main goal'}</span><select value={goal} onChange={e => setGoal(e.target.value as Goal)}><option>EBOPRAS preparation</option><option>ABPS preparation</option><option>Clinical knowledge</option><option>Daily practice</option></select></label>
       </> : <>
         <div className="onboarding-icon"><Sparkles size={22}/></div>
         <h1 id="onboarding-title">{tr ? 'İlk görevine başla' : 'Start your first mission'}</h1>

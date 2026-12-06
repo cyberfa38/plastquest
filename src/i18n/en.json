@@ -46,5 +46,6 @@
   "translate.translation": "Translation",
   "translate.error": "Translation is temporarily unavailable. Please try again.",
   "onboarding.chooseLanguage": "Choose your language",
-  "onboarding.languageDescription": "Choose the language for your learning experience."
+  "onboarding.languageDescription": "Choose the language for your learning experience.",
+  "translate.hide": "Hide translation"
 }

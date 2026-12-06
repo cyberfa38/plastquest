@@ -44,6 +44,6 @@
 - No Study Room content or progression logic was changed.
 - Cards remain `source-extracted`; this review is not represented as independent specialist sign-off.
 
-## Remaining release gate
+## Release gate — passed
 
-Verify `npm install`, `npm run build` and `npm run worker:check` on the final integrated commit.
+The final integrated Chapter 68 commit passed `npm install`, `npm run build` and `npm run worker:check` in GitHub Actions run [#3268](https://github.com/cyberfa38/plastquest/actions/runs/47664613805).

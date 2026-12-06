@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import TranslateButton from './TranslateButton';
 import { ArrowLeft, BookOpen, CheckCircle2, Layers, MousePointerClick, RotateCcw, Search, Sparkles } from 'lucide-react';
 import {
   flashcards, getFlashcardDecks, getFlashcardStats, selectFlashcardSession,

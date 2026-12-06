@@ -1,18 +1,21 @@
 import fs from 'node:fs';
 
 const catalog = fs.readFileSync('src/data/caseCatalog.ts', 'utf8');
-const arena = fs.readFileSync('src/CaseArena.tsx', 'utf8');
+const registry = fs.readFileSync('src/data/caseRegistry.ts', 'utf8');
+const caseContent = fs.readFileSync('src/data/caseContent.ts', 'utf8');
 const detailed = fs.readFileSync('src/DetailedTraumaCase.tsx', 'utf8');
 
 const caseIds = [...catalog.matchAll(/id:'([^']+)'/g)].map((m) => m[1]);
 const dedicated = new Set(['trauma-humerus', 'trauma-ankle-3c']);
-// Route IDs are explicit selected.id dispatches and .includes() route arrays.
-const routed = new Set([...arena.matchAll(/'([^']+)'/g)].map((m) => m[1]));
-for (const match of arena.matchAll(/\[([^\]]+)\]\.includes\(selected\?\.id/g)) {
-  for (const id of match[1].matchAll(/'([^']+)'/g)) routed.add(id[1]);
-}
-// Dedicated Boss Exam route handlers count as valid routes even if case details are handled separately.
-const missingRoutes = caseIds.filter((id) => !dedicated.has(id) && !arena.includes(id) && !detailed.includes(id));
+const routeOverrides = new Map(
+  [...registry.matchAll(/'([^']+)':\s*'(gustilo|radial-humerus|facial-trauma-boss|panfacial-boss|universal)'/g)]
+    .map((match) => [match[1], match[2]]),
+);
+const defaultDetailedRoute = /DEFAULT_CASE_EXPERIENCE:\s*CaseExperience\s*=\s*'detailed'/.test(registry);
+const missingRoutes = caseIds.filter((id) => !routeOverrides.has(id) && !defaultDetailedRoute);
+const unknownRouteIds = [...routeOverrides.keys()].filter((id) => !caseIds.includes(id));
+const universalIds = [...routeOverrides.entries()].filter(([, route]) => route === 'universal').map(([id]) => id);
+const missingUniversalContent = universalIds.filter((id) => !caseContent.includes(`'${id}': {`));
 
 const dataFiles = [
   'src/data/detailedTraumaCases.ts',
@@ -77,6 +80,14 @@ const missingResolvers = requiredResolvers.filter((name) => !detailed.includes(n
 
 if (caseIds.length !== 50) {
   console.error(`Expected 50 catalog cases; found ${caseIds.length}.`);
+  process.exitCode = 1;
+}
+if (unknownRouteIds.length) {
+  console.error('Case registry contains unknown IDs:', unknownRouteIds.join(', '));
+  process.exitCode = 1;
+}
+if (missingUniversalContent.length) {
+  console.error('Universal cases missing structured content:', missingUniversalContent.join(', '));
   process.exitCode = 1;
 }
 if (missingRoutes.length) {

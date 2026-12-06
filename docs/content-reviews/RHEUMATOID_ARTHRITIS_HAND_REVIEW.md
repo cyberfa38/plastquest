@@ -55,3 +55,5 @@ The shared LessonRenderer keeps each checkpoint's reveal/hide state separate fro
 ## Limitations
 
 This is a source and educational-content audit, not independent specialist clinical sign-off. Final visual UI inspection remains with the project owner.
+## Flashcard catalogue quality gate — 2026-12-06
+- Rheumatoid-hand recall cards are grouped with the three osteoarthritis-hand recall cards in one 20-card **Hand Arthritis** learner deck. This removes the one-to-three-card OA subdeck without conflating the distinct disease mechanisms or lesson mappings.

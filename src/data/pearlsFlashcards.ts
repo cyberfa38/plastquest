@@ -4517,7 +4517,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:peel-depth-classification',
-    lessonId: 'skin-care', topic: 'Skin Resurfacing', world: 'Aesthetic Surgery',
+    lessonId: 'skin-care', topic: 'Chemical Peels', world: 'Aesthetic Surgery',
     sectionId: 'peel-depth', sectionTitle: 'Peel depth',
     question: "How are chemical peels classified by the depth of tissue injury?",
     answer: "Superficial peels reach the epidermis or papillary dermis; medium-depth peels reach the upper reticular dermis; deep peels reach the mid-reticular dermis.",
@@ -4539,7 +4539,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:antiviral-prophylaxis',
-    lessonId: 'skin-care', topic: 'Skin Resurfacing', world: 'Aesthetic Surgery',
+    lessonId: 'skin-care', topic: 'Chemical Peels', world: 'Aesthetic Surgery',
     sectionId: 'preoperative-safety', sectionTitle: 'Preoperative safety',
     question: "What infection prophylaxis is recommended before deeper facial chemical resurfacing?",
     answer: "Antiviral prophylaxis against herpes simplex should be prescribed; Janis recommends it for all patients undergoing deeper chemical peels, regardless of reported history.",

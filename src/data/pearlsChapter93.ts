@@ -3326,6 +3326,32 @@ const rows: Row[] = [
   },
 
   {
+    id: "hand-radial-club-hand-type-iv-thumb",
+    lessonId: "hand-surgery",
+    topic: "Hand Congenital & Deformity High Yield",
+    world: "Hand and extremity surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What is the thumb status in type IV radial club hand according to the source?",
+    a: "The thumb and radius are absent; the scaphoid and trapezium are usually absent, and index pollicization may be performed.",
+    e: "These anatomical findings and the reconstructive option are stated in the source.",
+    p: "954"
+  },
+
+  {
+    id: "hand-radial-club-hand-ulna-centralization",
+    lessonId: "hand-surgery",
+    topic: "Hand Congenital & Deformity High Yield",
+    world: "Hand and extremity surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What is the treatment principle for the ulna in radial club hand surgery?",
+    a: "Centralization of the ulna.",
+    e: "The source gives this operative principle.",
+    p: "954"
+  },
+
+  {
     id: "hand-stener-lesion-treatment",
     lessonId: "hand-surgery",
     topic: "Hand Congenital & Deformity High Yield",
@@ -3391,6 +3417,45 @@ const rows: Row[] = [
   },
 
   {
+    id: "hand-dupuytren-nonoperative-options",
+    lessonId: "hand-surgery",
+    topic: "Hand Congenital & Deformity High Yield",
+    world: "Hand and extremity surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "Which nonoperative options for Dupuytren disease are listed in the source?",
+    a: "Collagenase, cortisone, skeletal traction and extension splinting.",
+    e: "These options are listed in the source.",
+    p: "955"
+  },
+
+  {
+    id: "hand-radial-club-hand-associated-syndromes",
+    lessonId: "hand-surgery",
+    topic: "Hand Congenital & Deformity High Yield",
+    world: "Hand and extremity surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "Which syndromes does the source list as associated with radial club hand?",
+    a: "VATER, Holt–Oram and TAR syndromes.",
+    e: "The source lists these associations.",
+    p: "954"
+  },
+
+  {
+    id: "hand-thumb-mp-laceration-zone",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand and extremity surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "A laceration over the thumb MP joint is likely to involve which extensor zone and tendon?",
+    a: "Zone V; the EPL is likely to be injured.",
+    e: "This is the source's anatomical association.",
+    p: "953"
+  },
+
+  {
     id: "hand-absent-thumb-reconstruction-age",
     lessonId: "hand-surgery",
     topic: "Hand Trauma & Reconstruction High Yield",
@@ -3401,6 +3466,19 @@ const rows: Row[] = [
     a: "At 1 year of age.",
     e: "The source specifies 1 year.",
     p: "927"
+  },
+
+  {
+    id: "hand-c7-compression-pattern",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand and extremity surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "How does C7 nerve compression present according to the source?",
+    a: "Weakness in radial-nerve-supplied muscles, including triceps, and in median-nerve-distribution muscles such as pronator teres, FCR, FDS and FPL.",
+    e: "The source lists these muscle groups.",
+    p: "953"
   },
 
   {
@@ -3443,6 +3521,19 @@ const rows: Row[] = [
   },
 
   {
+    id: "hand-crest-components",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand and extremity surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What are the components of CREST syndrome?",
+    a: "Calcinosis, Raynaud phenomenon, oesophageal dysfunction, sclerodactyly and telangiectasias.",
+    e: "The acronym components are reproduced from the source.",
+    p: "953"
+  },
+
+  {
     id: "hand-kite-flap-thumb",
     lessonId: "hand-surgery",
     topic: "Hand Trauma & Reconstruction High Yield",
@@ -3453,6 +3544,19 @@ const rows: Row[] = [
     a: "The kite flap.",
     e: "The source names the kite flap for this defect.",
     p: "950"
+  },
+
+  {
+    id: "hand-scleroderma-hand-features",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand and extremity surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What hand findings does the source associate with scleroderma?",
+    a: "Joint stiffness and shiny oedema of the hands; dysphagia may also be associated.",
+    e: "These features are listed in the source.",
+    p: "953"
   },
 
   {
@@ -3469,6 +3573,19 @@ const rows: Row[] = [
   },
 
   {
+    id: "hand-kienbock-disease",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand and extremity surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What is Kienböck disease?",
+    a: "Avascular necrosis of the lunate.",
+    e: "This is the definition stated in the source.",
+    p: "953"
+  },
+
+  {
     id: "hand-high-flow-malformation-imaging",
     lessonId: "hand-surgery",
     topic: "Hand Trauma & Reconstruction High Yield",
@@ -3479,6 +3596,19 @@ const rows: Row[] = [
     a: "Magnetic resonance angiography (MRA).",
     e: "The source specifies MRA.",
     p: "938"
+  },
+
+  {
+    id: "hand-slac-end-stage-scapholunate",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand and extremity surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What is the end-stage result of scapholunate dissociation?",
+    a: "Scapholunate advanced collapse (SLAC) wrist.",
+    e: "The source identifies SLAC wrist as the end-stage result.",
+    p: "953"
   },
 
   {
@@ -3547,6 +3677,19 @@ const rows: Row[] = [
   },
 
   {
+    id: "hand-unstable-dorsal-pip-treatment",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand and extremity surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What procedure does the source list for unstable dorsal PIP joint dislocations?",
+    a: "Volar plate arthroplasty.",
+    e: "This is the treatment named in the source.",
+    p: "953"
+  },
+
+  {
     id: "hand-slac-dockworker-treatment",
     lessonId: "hand-surgery",
     topic: "Hand Trauma & Reconstruction High Yield",
@@ -3573,6 +3716,19 @@ const rows: Row[] = [
   },
 
   {
+    id: "hand-perilunate-lunate-shape",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand and extremity surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What shape does the lunate have on the AP radiograph in a perilunate dislocation according to the source?",
+    a: "Triangular.",
+    e: "The source gives this radiographic appearance.",
+    p: "953"
+  },
+
+  {
     id: "hand-radial-nerve-palsy-tendon-transfers",
     lessonId: "hand-surgery",
     topic: "Hand Trauma & Reconstruction High Yield",
@@ -3583,6 +3739,32 @@ const rows: Row[] = [
     a: "Pronator teres to ECRB for wrist extension; FCR, FCU or FDS (third and fourth digits) to EDC for finger extension; and PL or FCR to EPL for thumb extension.",
     e: "The transfer options are reproduced from the source.",
     p: "933"
+  },
+
+  {
+    id: "hand-volar-pip-dislocation-treatment",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand and extremity surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What treatment does the source describe for a volar PIP dislocation with volar subluxation of the middle phalanx?",
+    a: "Repair of the lateral band and central slip; the source describes this injury as classically irreducible by closed means.",
+    e: "The structures and treatment are stated in the source.",
+    p: "953"
+  },
+
+  {
+    id: "hand-vasculitis-digital-gangrene",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand and extremity surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What treatment does the source describe for distal fingertip gangrene in severe peripheral vasculitis?",
+    a: "Venous bypass; amputation is reserved as a last resort.",
+    e: "This is the sequence stated in the source.",
+    p: "953"
   },
 
   {
@@ -3674,6 +3856,19 @@ const rows: Row[] = [
     a: "The common peroneal nerve; the source reports an incidence of approximately 8%.",
     e: "The nerve and approximate incidence are given in the source.",
     p: "928"
+  },
+
+  {
+    id: "hand-volar-pip-dislocation-injuries",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand and extremity surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "Which structures are injured in a volar PIP joint dislocation according to the source?",
+    a: "The volar plate, collateral ligament and accessory collateral ligament.",
+    e: "These structures are listed in the source.",
+    p: "953"
   },
 
   {

@@ -46,5 +46,6 @@
   "translate.translation": "Çeviri",
   "translate.error": "Çeviri şu anda kullanılamıyor. Lütfen tekrar deneyin.",
   "onboarding.chooseLanguage": "Dilini seç",
-  "onboarding.languageDescription": "Öğrenme deneyimin için arayüz dilini seç."
+  "onboarding.languageDescription": "Öğrenme deneyimin için arayüz dilini seç.",
+  "translate.hide": "Çeviriyi gizle"
 }

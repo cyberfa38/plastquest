@@ -692,3 +692,15 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_86_REVIEW.md`.
 - Cards remain `source-extracted`; independent specialist sign-off is not claimed.
 - **Next Pearls flashcard chapter: Chapter 87 — Lower Extremity Reconstruction—Orthopedic Concepts (printed p. 823 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 87: Lower Extremity Reconstruction—Orthopedic Concepts
+- Inspected Pearls of Wisdom Chapter 87, printed pp. 823–828, and added **24 original flashcards** in `src/data/pearlsChapter87.ts`.
+- Integrated the deck into `src/data/pearlsFlashcards.ts`; all cards map to verified sections of the existing Lower Extremity Reconstruction Study Room lesson (`lower-extremity-reconstruction`). No Study Room lesson content or Knowledge Checks were modified.
+- Coverage includes thigh compartment anatomy, foot biomechanics, periarticular bone sarcoma reconstruction, common peroneal nerve injury, large tibial bone defects, Masquelet technique, Ilizarov distraction, bone viability and amputation levels.
+- Duplication control: excluded existing Study Room questions on Gustilo/open-fracture management, MESS and limb-salvage decisions, insensate foot, Charcot neuroarthropathy, Girdlestone procedure, lower-leg compartment syndrome, osteomyelitis microbiology and soft-tissue flap selection.
+- Contemporary cross-checks: 2025 Masquelet induced-membrane review (DOI 10.1007/s00068-025-02815-9); 2023 posterior tibialis tendon-transfer review (PMID 38033929); traumatic peroneal nerve systematic review (PMID 35020680); 2025 transtibial amputation length review (PMCID PMC12629382); 2026 musculoskeletal tumour soft-tissue reconstruction systematic review (PMID 42659742); Janis *Essentials of Plastic Surgery*, 3rd ed., Chapter 67; UEMS ETR PRAS Version 2/2024.
+- Safeguards: Lisfranc level corrected to the tarsometatarsal joints; transtibial length and Ilizarov rates are presented as planning guides rather than rigid rules; Charcot and Girdlestone content was excluded because existing lessons already cover them.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_87_REVIEW.md`.
+- Cards remain `source-extracted`; independent specialist sign-off is not claimed.
+- **Next Pearls flashcard chapter: Chapter 88 — Pressure Sores (printed p. 831 onward).**

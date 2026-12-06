@@ -6785,7 +6785,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
     sourceChapter: 20, sourcePages: '158–160', sourceEdition: '3rd edition (2016)',
   },
   {
-    id: 'pearls:ch20:birads-management', lessonId: 'breast-cancer', topic: 'Breast imaging', world: 'Breast',
+    id: 'pearls:ch20:birads-management', lessonId: 'breast-cancer', topic: 'Breast cancer', world: 'Breast',
     sectionId: 'bc-imaging', sectionTitle: 'Breast imaging and biopsy',
     question: "How should BI-RADS 3, 4 and 5 findings generally guide the next step?",
     answer: "BI-RADS 3 is probably benign and usually enters short-interval imaging follow-up; BI-RADS 4 is suspicious and requires tissue diagnosis to be considered; BI-RADS 5 is highly suggestive of malignancy and requires prompt biopsy and management.",
@@ -6795,7 +6795,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
     sourceChapter: 20, sourcePages: '159', sourceEdition: '3rd edition (2016)',
   },
   {
-    id: 'pearls:ch20:microcalcifications-mammography', lessonId: 'breast-cancer', topic: 'Breast imaging', world: 'Breast',
+    id: 'pearls:ch20:microcalcifications-mammography', lessonId: 'breast-cancer', topic: 'Breast cancer', world: 'Breast',
     sectionId: 'bc-imaging', sectionTitle: 'Breast imaging and biopsy',
     question: "Why is mammography important when assessing suspicious breast microcalcifications?",
     answer: "Mammography is the key modality for detecting and characterising many microcalcification patterns; ultrasound may not demonstrate the calcifications themselves.",
@@ -6805,7 +6805,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
     sourceChapter: 20, sourcePages: '159–160', sourceEdition: '3rd edition (2016)',
   },
   {
-    id: 'pearls:ch20:phyllodes-clinical-pattern', lessonId: 'breast-cancer', topic: 'Phyllodes tumour', world: 'Breast',
+    id: 'pearls:ch20:phyllodes-clinical-pattern', lessonId: 'breast-cancer', topic: 'Breast cancer', world: 'Breast',
     sectionId: 'bc-pathology', sectionTitle: 'Histological types and in-situ disease',
     question: "A young or middle-aged patient presents with a rapidly enlarging, usually painless breast mass. Which fibroepithelial tumour should be considered?",
     answer: "A phyllodes tumour, which contains both stromal and epithelial components and may be benign, borderline or malignant.",
@@ -6815,7 +6815,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
     sourceChapter: 20, sourcePages: '161–162', sourceEdition: '3rd edition (2016)',
   },
   {
-    id: 'pearls:ch20:phyllodes-axillary-staging', lessonId: 'breast-cancer', topic: 'Phyllodes tumour', world: 'Breast',
+    id: 'pearls:ch20:phyllodes-axillary-staging', lessonId: 'breast-cancer', topic: 'Breast cancer', world: 'Breast',
     sectionId: 'bc-pathology', sectionTitle: 'Histological types and in-situ disease',
     question: "Why is routine sentinel lymph node biopsy or axillary dissection not usually indicated for a phyllodes tumour?",
     answer: "Phyllodes tumours spread predominantly by the haematogenous route rather than through regional lymph nodes; axillary surgery is therefore not routine unless there is a separate clinical indication.",
@@ -6825,7 +6825,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
     sourceChapter: 20, sourcePages: '162', sourceEdition: '3rd edition (2016)',
   },
   {
-    id: 'pearls:ch20:classic-lcis-risk', lessonId: 'breast-cancer', topic: 'High-risk breast lesions', world: 'Breast',
+    id: 'pearls:ch20:classic-lcis-risk', lessonId: 'breast-cancer', topic: 'Breast cancer', world: 'Breast',
     sectionId: 'bc-pathology', sectionTitle: 'Histological types and in-situ disease',
     question: "How should classic lobular carcinoma in situ (LCIS) be understood in relation to future breast cancer risk?",
     answer: "Classic LCIS is generally a marker of increased bilateral breast cancer risk rather than an obligate precursor confined to the biopsied site.",
@@ -6835,7 +6835,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
     sourceChapter: 20, sourcePages: '163–164', sourceEdition: '3rd edition (2016)',
   },
   {
-    id: 'pearls:ch20:dcis-slnb-mastectomy', lessonId: 'breast-cancer', topic: 'DCIS', world: 'Breast',
+    id: 'pearls:ch20:dcis-slnb-mastectomy', lessonId: 'breast-cancer', topic: 'Breast cancer', world: 'Breast',
     sectionId: 'bc-axilla', sectionTitle: 'Axillary staging: sentinel node and dissection',
     question: "Why is sentinel lymph node biopsy commonly considered when mastectomy is performed for DCIS, but not routinely for a standard lumpectomy?",
     answer: "Mastectomy can disrupt lymphatic drainage and make later sentinel node mapping unreliable if occult invasion is found; after breast-conserving excision, delayed sentinel node staging may remain feasible.",
@@ -6845,7 +6845,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
     sourceChapter: 20, sourcePages: '164', sourceEdition: '3rd edition (2016)',
   },
   {
-    id: 'pearls:ch20:dcis-radiotherapy-purpose', lessonId: 'breast-cancer', topic: 'DCIS', world: 'Breast',
+    id: 'pearls:ch20:dcis-radiotherapy-purpose', lessonId: 'breast-cancer', topic: 'Breast cancer', world: 'Breast',
     sectionId: 'bc-radiotherapy', sectionTitle: 'Radiotherapy and reconstructive implications',
     question: "What is the principal demonstrated benefit of whole-breast radiotherapy after breast-conserving excision of DCIS?",
     answer: "It reduces ipsilateral in-breast recurrence, including recurrent DCIS and invasive cancer, but has not demonstrated an overall-survival benefit in this setting.",
@@ -6855,7 +6855,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
     sourceChapter: 20, sourcePages: '164–165', sourceEdition: '3rd edition (2016)',
   },
   {
-    id: 'pearls:ch20:mri-selective-staging', lessonId: 'breast-cancer', topic: 'Breast imaging', world: 'Breast',
+    id: 'pearls:ch20:mri-selective-staging', lessonId: 'breast-cancer', topic: 'Breast cancer', world: 'Breast',
     sectionId: 'bc-imaging', sectionTitle: 'Breast imaging and biopsy',
     question: "When can breast MRI be useful for staging a newly diagnosed breast cancer, rather than as a routine test for every patient?",
     answer: "MRI may be useful when defining disease extent or suspected multifocality could change breast-conservation planning, and in selected patients before or after neoadjuvant therapy to assess response.",
@@ -6865,7 +6865,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
     sourceChapter: 20, sourcePages: '165', sourceEdition: '3rd edition (2016)',
   },
   {
-    id: 'pearls:ch20:paget-diagnostic-biopsy', lessonId: 'breast-cancer', topic: 'Uncommon presentations', world: 'Breast',
+    id: 'pearls:ch20:paget-diagnostic-biopsy', lessonId: 'breast-cancer', topic: 'Breast cancer', world: 'Breast',
     sectionId: 'bc-special-situations', sectionTitle: 'Special situations: male, inflammatory and pregnancy-associated disease',
     question: "A patient has persistent unilateral nipple eczema, ulceration or bleeding. What diagnosis must be excluded and how is the nipple assessed?",
     answer: "Exclude mammary Paget disease; obtain a full-thickness biopsy of the involved nipple–areolar skin and investigate for underlying DCIS or invasive carcinoma with appropriate breast imaging.",
@@ -6875,7 +6875,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
     sourceChapter: 20, sourcePages: '171–172', sourceEdition: '3rd edition (2016)',
   },
   {
-    id: 'pearls:ch20:inflammatory-breast-cancer-clinical', lessonId: 'breast-cancer', topic: 'Uncommon presentations', world: 'Breast',
+    id: 'pearls:ch20:inflammatory-breast-cancer-clinical', lessonId: 'breast-cancer', topic: 'Breast cancer', world: 'Breast',
     sectionId: 'bc-special-situations', sectionTitle: 'Special situations: male, inflammatory and pregnancy-associated disease',
     question: "Which clinical pattern should raise suspicion for inflammatory breast cancer?",
     answer: "Rapid-onset diffuse erythema and oedema involving a substantial part of the breast, often with peau d’orange, warmth and breast enlargement; the diagnosis is primarily clinical and requires tissue confirmation of malignancy.",
@@ -6885,7 +6885,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
     sourceChapter: 20, sourcePages: '172', sourceEdition: '3rd edition (2016)',
   },
   {
-    id: 'pearls:ch20:inflammatory-cancer-treatment-sequence', lessonId: 'breast-cancer', topic: 'Uncommon presentations', world: 'Breast',
+    id: 'pearls:ch20:inflammatory-cancer-treatment-sequence', lessonId: 'breast-cancer', topic: 'Breast cancer', world: 'Breast',
     sectionId: 'bc-special-situations', sectionTitle: 'Special situations: male, inflammatory and pregnancy-associated disease',
     question: "What is the usual multimodality treatment sequence for non-metastatic inflammatory breast cancer?",
     answer: "Primary systemic therapy followed by mastectomy with appropriate axillary management and postmastectomy radiotherapy, coordinated by the specialist MDT.",
@@ -6895,7 +6895,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
     sourceChapter: 20, sourcePages: '172', sourceEdition: '3rd edition (2016)',
   },
   {
-    id: 'pearls:ch20:male-breast-cancer-risk', lessonId: 'breast-cancer', topic: 'Male breast cancer', world: 'Breast',
+    id: 'pearls:ch20:male-breast-cancer-risk', lessonId: 'breast-cancer', topic: 'Breast cancer', world: 'Breast',
     sectionId: 'bc-special-situations', sectionTitle: 'Special situations: male, inflammatory and pregnancy-associated disease',
     question: "Which inherited susceptibility gene is particularly important in male breast cancer, and does ordinary gynaecomastia itself confer increased cancer risk?",
     answer: "BRCA2 is an important inherited susceptibility gene in male breast cancer; gynaecomastia itself is not considered a breast cancer risk factor.",
@@ -6905,7 +6905,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
     sourceChapter: 20, sourcePages: '170', sourceEdition: '3rd edition (2016)',
   },
   {
-    id: 'pearls:ch20:stewart-treves-syndrome', lessonId: 'breast-cancer', topic: 'Late treatment-related complications', world: 'Breast',
+    id: 'pearls:ch20:stewart-treves-syndrome', lessonId: 'breast-cancer', topic: 'Breast cancer', world: 'Breast',
     sectionId: 'bc-follow-up', sectionTitle: 'Surveillance, communication and survivorship',
     question: "What is Stewart–Treves syndrome in a patient previously treated for breast cancer?",
     answer: "An angiosarcoma arising in a chronically lymphoedematous limb, classically the upper limb after axillary treatment for breast cancer.",
@@ -6915,7 +6915,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
     sourceChapter: 20, sourcePages: '170–171', sourceEdition: '3rd edition (2016)',
   },
   {
-    id: 'pearls:ch20:oncofertility-referral', lessonId: 'breast-cancer', topic: 'Systemic treatment and survivorship', world: 'Breast',
+    id: 'pearls:ch20:oncofertility-referral', lessonId: 'breast-cancer', topic: 'Breast cancer', world: 'Breast',
     sectionId: 'bc-systemic', sectionTitle: 'Neoadjuvant and adjuvant systemic therapy',
     question: "When should fertility preservation be discussed with a premenopausal patient who may receive gonadotoxic systemic therapy?",
     answer: "Before systemic treatment begins, with timely referral to a fertility specialist so that options such as oocyte or embryo cryopreservation can be discussed without avoidable treatment delay.",

@@ -143,7 +143,7 @@ const rows = [
     "lesson": "pressure-sores",
     "topic": "Pressure Injuries",
     "world": "Trunk & Lower Extremity",
-    "section": "ps-treatment-principles",
+    "section": "ps-operative-goals",
     "title": "Pressure injury treatment principles",
     "q": "What must be optimised before definitive flap reconstruction of a sacral pressure injury?",
     "a": "Pressure off-loading, nutrition and medical optimisation, infection control, serial debridement when required, hygiene and a sustainable postoperative prevention plan.",

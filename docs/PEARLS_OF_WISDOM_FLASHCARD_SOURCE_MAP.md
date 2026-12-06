@@ -112,7 +112,7 @@
 | 90 | Infiltration and Extravasation Injuries (p.841) | Trauma & Emergency; Compartment Syndrome; Upper Extremity Vascular; soft-tissue trauma lessons | Partial; no dedicated extravasation lesson identified. |
 | 91 | Basic Statistical Methods (p.853) | None | No clinical deck planned; possible separate research-literacy deck later. |
 | 92 | Special Topics in General Surgery (p.861) | Foundations; Anesthesia; Complication Prevention; relevant trauma/medical topics | Partial; inspect subtopics individually before card creation. |
-| 93 | High-Yield Topics (p.871) | Cross-curriculum | Cross-curriculum. Three osteoarthritis-related cards are grouped with rheumatoid-hand cards in the 20-card Hand Arthritis deck; no standalone micro-deck remains. |
+| 93 | High-Yield Topics (p.871) | Multiple existing lessons across Aesthetic Surgery, Head & Neck, Craniofacial and Trauma | 150 cards consolidated into five learner-facing decks of 30 cards each: Aesthetic High Yield; Skin & Laser High Yield; Reconstructive High Yield; Craniofacial High Yield; Facial Trauma High Yield. Facial fracture content is included in the Facial Trauma deck. Internal lesson/section mappings are preserved; no tiny learner-facing decks. |
 
 ## Initial curation pilot — Chapter 32
 - Study Room destination: Hand Infections (lesson id: hand-infections).
@@ -765,3 +765,13 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_92_REVIEW.md`.
 - Cards remain `source-extracted`; independent specialist sign-off is not claimed.
 - **Next Pearls flashcard chapter: Chapter 93 — High-Yield Topics (printed p. 871 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 93: High-Yield Topics
+- Reviewed Pearls of Wisdom Chapter 93, beginning on printed p. 871, and consolidated **150 original flashcards** in `src/data/pearlsChapter93.ts`.
+- Learner-facing catalogue structure: **five topic decks with exactly 30 cards each** — Aesthetic High Yield; Skin & Laser High Yield; Reconstructive High Yield; Craniofacial High Yield; and Facial Trauma High Yield. Questions are alphabetically ordered within each topic deck to make browsing predictable. No 1-card or other micro-decks are exposed to learners.
+- Facial trauma coverage explicitly includes facial fractures: orbital, frontal sinus, naso-orbito-ethmoid, zygomaticomaxillary complex, mandibular/condylar and panfacial injuries, alongside airway/primary-survey and associated-injury priorities.
+- All 150 card IDs are unique within Chapter 93. Chapter 93 is imported once and registered once in `src/data/pearlsFlashcards.ts`. The aggregate Flashcards grouping is based on learner-facing world/topic, not `sectionId`; existing `lessonId` and `sectionId` mappings are retained as Study Room routing metadata.
+- Editorial safeguard: topic deck size is a catalogue constraint, not a reason to invent or pad facts. Cards remain concise, original recall prompts with source-page provenance. The chapter’s internal clinical validation status remains `source-extracted`; this review does not claim independent specialist sign-off.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_93_REVIEW.md`.
+- **Pearls of Wisdom Chapters 1–93 are now covered in the sequential flashcard pass. There is no Chapter 94 in this edition; the Pearls chapter sequence is complete.**

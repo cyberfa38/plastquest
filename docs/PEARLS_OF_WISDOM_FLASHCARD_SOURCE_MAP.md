@@ -633,3 +633,15 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_81_REVIEW.md`.
 - Cards remain `source-extracted`; independent specialist sign-off is not claimed.
 - **Next Pearls flashcard chapter: Chapter 82 — Lip Reconstruction (printed p. 785 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 82: Lip Reconstruction
+- Inspected Pearls of Wisdom Chapter 82, printed pp. 785–792, and added **21 flashcards** in `src/data/pearlsChapter82.ts`.
+- Integrated the deck into `src/data/pearlsFlashcards.ts`; all cards map to the existing Lip Reconstruction Study Room lesson (`head-neck-lip-reconstruction`) using verified section IDs. No Study Room lesson content or Knowledge Checks were modified.
+- Coverage includes perioral subunits, lymphatic drainage, muscle actions, vermilion border technique, primary-closure guides, Abbe and Estlander flap details, Gillies/McGregor and Bernard–Burow–Webster designs, Karapandzic extent, lower-lip oncologic incision design, commissure electrical burns, hair-bearing upper-lip options and total lower-lip radial forearm reconstruction with palmaris longus sling.
+- Duplication control: avoided existing Lip Reconstruction Knowledge Checks on sphincter, sensory supply, labial artery/orbicularis relation, primary-closure decisions, Abbe/Estlander indications, Karapandzic/BB-Webster principles, free-flap limitations and oncologic priorities. Also avoided Pearls Chapter 13 lip nerve blocks and Chapter 6 marginal mandibular nerve injury card.
+- Contemporary cross-checks: Owens et al., *Semin Plast Surg* 2024, DOI 10.1055/s-0044-1792107 (PMCID PMC11651870); Shukla et al., *Curr Opin Otolaryngol Head Neck Surg* 2023, DOI 10.1097/MOO.0000000000000926; 2025 local-flap complications systematic review (PMCID PMC12208948); Canady et al., *Plast Reconstr Surg* 1996, oral commissure burns in children.
+- Safeguards: closure percentages, oral aperture, flap widths and division timing are guides rather than absolutes; no universal oncologic margin is taught; labial artery bleeding timing after electrical burns is described as variable during eschar separation; total lower-lip reconstruction includes static support but does not claim to recreate dynamic sphincter function automatically.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_82_REVIEW.md`.
+- Cards remain `source-extracted`; independent specialist sign-off is not claimed.
+- **Next Pearls flashcard chapter: Chapter 83 — Tongue Reconstruction (printed p. 793 onward).**

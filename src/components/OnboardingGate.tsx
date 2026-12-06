@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { ArrowRight, BookOpen, Check, Languages, Sparkles, Stethoscope, Target } from 'lucide-react';
-import { setAppLanguage, useI18n } from '../i18n';
+import { setAppLanguage, useI18n, type AppLanguage } from '../i18n';
 
 type Language = 'English' | 'Türkçe' | 'Español' | 'Deutsch' | 'Français';
 type Level = 'Medical student' | 'Resident' | 'Specialist';
@@ -9,7 +9,7 @@ type StartAt = 'Case Arena' | 'Flashcards';
 
 const DONE_KEY = 'plastquest-onboarding-v1';
 const START_KEY = 'plastquest-onboarding-next';
-const languageLocale: Record<Language, string> = { English: 'en', 'Türkçe': 'tr', Español: 'es', Deutsch: 'de', Français: 'fr' };
+const languageLocale: Record<Language, AppLanguage> = { English: 'en', 'Türkçe': 'tr', Español: 'es', Deutsch: 'de', Français: 'fr' };
 function getSavedLanguage(): Language {
   try {
     const saved = JSON.parse(localStorage.getItem('plastquest-preferences') || '{}').language;

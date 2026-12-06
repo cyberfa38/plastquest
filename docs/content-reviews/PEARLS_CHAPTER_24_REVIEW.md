@@ -22,7 +22,7 @@ The flashcards are mapped to the existing Autologous Breast Reconstruction secti
 
 ## Flashcards added
 
-Added 18 original `pearls:ch24:` cards:
+Added 20 original `pearls:ch24:` cards:
 - **Latissimus dorsi (5):** dominant thoracodorsal pedicle, Mathes–Nahai type V pattern, implant-assisted volume, donor-site seroma and shoulder function.
 - **TRAM and donor-site selection (4):** superior epigastric basis of pedicled TRAM, distal perfusion vulnerability, abdominal wall morbidity and previous abdominoplasty.
 - **Recipient vessels (3):** internal mammary recipient vessels, conditional thoracodorsal alternatives and cephalic vein turndown.
@@ -46,7 +46,7 @@ All cards include internal chapter/page provenance and map to existing lesson ID
 
 ## Verification scope
 
-- 18 new Chapter 24 cards prepared.
+- 20 new Chapter 24 cards prepared.
 - Chapter 24 cards use existing lesson and section identifiers.
 - No new lesson, route, section, checkpoint or Knowledge Check was introduced.
 - Existing lesson content and Reveal Answer behaviour were not modified.

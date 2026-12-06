@@ -12,7 +12,7 @@
 - Do not create cards merely to increase deck size. Omit low-value, ambiguous, outdated or poorly supported facts.
 - A book chapter may map to several Study Room lessons and vice versa. Existing Study Room checkpoints are not eligible for automatic conversion.
 
-**Sequence rule:** Continue in printed Pearls chapter order. Chapters 1–22 have been audited in the current sequential pass; the next chapter is Chapter 23 — Expander–Implant and Nipple–Areolar Reconstruction. Chapter 1 was reviewed and intentionally produced no learner flashcards because its content is study-method advice rather than plastic-surgery knowledge. Existing cards from later chapters are preserved as historical additions; they do not change the next-chapter pointer.
+**Sequence rule:** Continue in printed Pearls chapter order. Chapters 1–23 have been audited in the current sequential pass; the next chapter is Chapter 24 — Breast Reconstruction: Alternative Flaps. Chapter 1 was reviewed and intentionally produced no learner flashcards because its content is study-method advice rather than plastic-surgery knowledge. Existing cards from later chapters are preserved as historical additions; they do not change the next-chapter pointer.
 
 **Status:** Direct = dedicated lesson; Partial/split = coverage distributed across lessons or scope differs; No dedicated lesson = no clear standalone equivalent identified. This is a catalogue-level map, not proof that every chapter has been fully extracted.
 
@@ -42,7 +42,7 @@
 | 20 | Breast Cancer (p.157) | Breast Cancer; Oncoplastic Breast Surgery; Breast Assessment | Direct/partial. Audited 2026-12-06; 16 original cards added to existing lesson. |
 | 21 | Skin-Sparing Mastectomy (p.175) | Breast Cancer; Implant-Based Breast Reconstruction; Autologous Breast Reconstruction | Partial/split. Audited 2026-12-06; 12 original cards added to existing lesson. |
 | 22 | Nipple-Sparing Mastectomy (p.179) | Breast Cancer; Breast Assessment; Nipple-Areolar Reconstruction; Implant-Based Breast Reconstruction | Partial/split. |
-| 23 | Expander–Implant and Nipple–Areolar Reconstruction (p.181) | Implant-Based Breast Reconstruction; Nipple-Areolar Reconstruction; Secondary Breast Reconstruction | Direct/split. |
+| 23 | Expander–Implant and Nipple–Areolar Reconstruction (p.181) | Implant-Based Breast Reconstruction; Nipple-Areolar Reconstruction; Secondary Breast Reconstruction | Direct/split. Audited 2026-12-06; added 18 original cards mapped to existing lessons. |
 | 24 | Breast Reconstruction: Alternative Flaps (p.195) | Autologous Breast Reconstruction; Basics of Flaps | Direct/partial. |
 | 25 | Breast Reconstruction: Microsurgery and Autologous Reconstruction (p.211) | Autologous Breast Reconstruction; Microsurgery; Perforator Flaps | Direct. |
 | 26 | Radiation Therapy and Reconstruction (p.217) | Breast Cancer; Autologous Breast Reconstruction; Implant-Based Breast Reconstruction; Secondary Breast Reconstruction | Partial/split. |

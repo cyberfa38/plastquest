@@ -436,3 +436,14 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_61_REVIEW.md`.
 - Technical closure pending CI: `npm install`, `npm run build` and `npm run worker:check`.
 - **Next Pearls flashcard chapter: Chapter 62 — Velopharyngeal Inadequacy (printed p.603 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 62: Velopharyngeal Inadequacy
+- Audited Pearls of Wisdom Chapter 62, printed pp. 603–608, and created **35 original clinically reviewed cards** in `src/data/pearlsChapter62.ts`.
+- Cross-checked against Janis *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed., Chapter 31, pp. 281–288; UEMS ETR PRAS Version 2/2024, Secondary Speech Surgery, pp. 56–57; and current ASHA cleft/resonance assessment guidance.
+- Coverage includes mechanism-based VPD terminology, perceptual speech assessment, closure physiology, nasendoscopy, videofluoroscopy, nasometry, hearing, speech therapy/prostheses, surgical selection, airway risk and 22q11.2-associated carotid considerations.
+- Mapped to 12 verified sections in the existing `velopharyngeal-dysfunction-assessment-and-management` lesson. No Study Room lesson, route, section, checkpoint or Knowledge Check was created or modified.
+- Avoided universal age thresholds and source-era percentages; nasometry is not described as anatomical imaging, and surgery is selected using anatomy, closure pattern, gap, prior surgery and airway risk.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_62_REVIEW.md`.
+- CI run [#3234](https://github.com/cyberfa38/plastquest/actions/runs/47660082614) passed `npm install`, `npm run build` and `npm run worker:check`. Chapter 62 is closed.
+- **Next Pearls flashcard chapter: Chapter 63 — Pharyngoplasty / Pharyngeal Flaps / Speech Therapy (printed p. 611 onward).**

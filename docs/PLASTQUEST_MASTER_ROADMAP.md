@@ -5103,3 +5103,12 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - No Study Room lesson, route, section, Knowledge Check, or Reveal Answer interaction was created or removed. This was a flashcard coverage and deck-taxonomy correction only.
 - Internal audit: `docs/content-reviews/BREAST_FLASHCARD_DISTRIBUTION_AUDIT.md`.
 - **Canonical Pearls sequence remains unchanged: next is Chapter 25 — Breast Reconstruction: Microsurgery and Autologous Reconstruction (printed p. 211 onward).**
+
+## 2026-12-06 — Pre-Chapter 25 flashcard catalogue audit
+- Audited the complete existing flashcard catalogue: 723 cards across 28 learner-facing topic decks.
+- Consolidated the fragmented Periorbital/Eyelid and Hand Arthritis decks; balanced Skin Resurfacing/Chemical Peels; moved four hair-removal laser cards into the Aesthetic Surgery world; expanded Hand Masses and Dupuytren to 20 cards each with clinically distinct recall prompts.
+- Final deck counts are recorded in `docs/content-reviews/FLASHCARD_CATALOGUE_AUDIT_2026-12-06.md`. All 28 decks now contain 20–36 cards; Rhinoplasty remains at 36 because splitting one card would create a misleading micro-deck.
+- Structural scan found no duplicate IDs, no exact duplicate question stems, and no missing question/answer/explanation/topic/world/lesson/section/source metadata. This is a structural check, not independent specialist validation.
+- Preserved stable IDs, lesson/section mappings, Study Room content, Reveal Answer and Knowledge Check interactions. No lesson or route was added or removed.
+- The Breast distribution audit remains documented in `docs/content-reviews/BREAST_FLASHCARD_DISTRIBUTION_AUDIT.md`.
+- **Do not proceed to Chapter 25 until the remaining targeted card-level review and all CI gates are complete.** Canonical next chapter remains Chapter 25 — Breast Reconstruction: Microsurgery and Autologous Reconstruction.

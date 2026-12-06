@@ -2,7 +2,7 @@
 
 ## Internal content and mapping review
 
-**Status:** Content and mapping review completed; technical CI verification pending  
+**Status:** Closed — content, mapping and technical CI verification passed  
 **Primary source:** *Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom*, 3rd ed. (2016), Chapter 62, printed pp. 603–608 (chapter references continue on pp. 609–610).  
 **Cross-checks:** *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023), Chapter 31, pp. 281–288; UEMS PRAS European Training Requirements, Version 2/2024, Secondary Speech Surgery, pp. 56–57; ASHA comprehensive cleft/resonance assessment guidance.  
 **Deck:** 35 original cards (`pearls:ch62:*`).
@@ -47,4 +47,4 @@
 
 ## Technical verification
 
-Do not mark Chapter 62 closed until GitHub Actions passes `npm install`, `npm run build` and `npm run worker:check` on the integrated current HEAD.
+GitHub Actions run [#3234](https://github.com/cyberfa38/plastquest/actions/runs/47660082614) passed `npm install`, `npm run build` and `npm run worker:check` on integrated HEAD `f1b18b6c829cadfd203bb39015446483e3d6033d`. Chapter 62 is closed.

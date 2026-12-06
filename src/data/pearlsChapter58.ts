@@ -199,9 +199,5 @@ export const chapter58Cards: PearlsCard[] = [
     'Prioritise clear oncological margins, then select direct closure, grafting or local/regional/free flap reconstruction according to the defect, anatomical site and functional requirements.',
     'For lentigo maligna or lesions with uncertain peripheral clearance, staged reconstruction or delayed tissue rearrangement may be appropriate. Coordinate SLNB and reconstruction with the melanoma MDT.',
     ['melanoma', 'reconstruction', 'oncologic clearance'], '568–569, 573'),
-  card('melanoma-unknown-primary', 'advanced', 'Advanced melanoma and systemic therapy',
-    'How should metastatic melanoma be approached when no cutaneous primary lesion is identified?',
-    'Confirm the metastatic diagnosis histologically, perform appropriate staging and molecular testing, and manage according to the metastatic pattern and current melanoma pathway.',
-    'Melanoma of unknown primary is a recognised presentation. The absence of a visible primary does not reduce the need for full staging, MDT review and stage-appropriate systemic treatment.',
-    ['melanoma of unknown primary', 'metastatic melanoma', 'staging'], '572'),
+
 ];

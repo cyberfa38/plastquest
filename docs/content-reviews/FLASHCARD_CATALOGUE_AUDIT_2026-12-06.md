@@ -99,9 +99,7 @@ After the audit and release gate are closed, continue with **Pearls of Wisdom Ch
 - Internal Chapter 25 review: `docs/content-reviews/PEARLS_CHAPTER_25_REVIEW.md`.
 
 
-## Post-Chapter 26 catalogue update — 2026-12-06
-- Added 26 Chapter 26 cards in a new **Radiation Therapy and Reconstruction** deck, mapped across existing Breast Cancer, Autologous Breast Reconstruction, Implant-Based Breast Reconstruction and Secondary Breast Reconstruction lesson sections.
-- Current catalogue after Chapter 26: **777 cards across 30 learner-facing topic decks** (751 cards across 29 decks after Chapter 25, plus 26 Chapter 26 cards).
-- Card ID uniqueness and all 26 lesson/section mappings were checked against the current source files; no duplicate IDs or invalid mappings were found.
-- Internal Chapter 26 review: `docs/content-reviews/PEARLS_CHAPTER_26_REVIEW.md`.
-- **Next canonical source chapter: Chapter 27 — Gynecomastia (printed p. 231 onward).**
+## Chapter 26 correction — 2026-12-06
+- The attempted Chapter 26 batch was not derived and structured from the actual Pearls chapter and therefore did not meet the agreed workflow. Its 26 cards were removed from the catalogue.
+- The catalogue remains at **751 cards across 29 decks**, pending a proper Pearls-first Chapter 26 review.
+- The Chapter 26 review file is retained only as a withdrawn-draft notice. The canonical next chapter is Chapter 26, not Chapter 27.

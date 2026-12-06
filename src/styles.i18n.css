@@ -1,0 +1,9 @@
+/* Phase 4: language picker and on-demand translation surfaces */
+.language-picker{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 9px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);font-size:11px;font-weight:700}
+.language-picker select{max-width:94px;border:0;outline:0;background:transparent;color:inherit;font:inherit}
+.translate-control{display:grid;gap:8px;margin:12px 0}
+.translate-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:max-content;min-height:36px;padding:8px 13px;border:1px solid var(--accent);border-radius:9px;background:var(--accent);color:#fff;font-size:11px;font-weight:800;cursor:pointer}
+.translate-button:disabled{opacity:.6;cursor:wait}
+.translate-result{padding:13px 14px;border:1px solid var(--accent-border);border-radius:12px;background:var(--surface-raised);color:var(--text);font-size:12px;line-height:1.65;white-space:pre-wrap}
+.translate-result-label{margin-bottom:6px;color:var(--accent-text);font-size:9px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.translate-error{margin:0;color:var(--danger,var(--text-secondary));font-size:11px}

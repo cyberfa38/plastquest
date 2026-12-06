@@ -5215,5 +5215,16 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Applied clinical safeguards to historical rules and thresholds; no universal flap ratio or defect percentage is presented as an absolute indication.
 - No dedicated Study Room lesson was used as a false destination. No Study Room lesson, route, section, checkpoint or Knowledge Check was created or modified.
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_55_REVIEW.md`. Source map updated.
-- Technical closure pending successful `npm install`, `npm run build` and `npm run worker:check`.
+- Technical closure complete: `npm install`, `npm run build` and `npm run worker:check` all passed in CI run `47654806524`. Chapter 55 is closed.
 - **Next Pearls flashcard chapter: Chapter 56 — Benign Skin Lesions (printed p. 555 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 56: Benign Skin Lesions
+- Completed source-first review of Pearls of Wisdom Chapter 56, printed pp. 555–561.
+- Added **35 original cards** and integrated them into the main Pearls flashcard index. Coverage includes melanocytic nevi, vascular lesions, benign fibrous/inflammatory lesions, premalignant lesions and benign subcutaneous lesions.
+- Cross-checked against Janis Essentials Chapters 22–23, Q&A Companion Chapters 22–23, and UEMS ETR PRAS 2024 skin-neoplasia/vascular-anomaly competencies.
+- Applied clinical safeguards to source-era content: ISSVA terminology, propranolol as first-line systemic therapy for most problematic infantile hemangiomas, correct Kasabach–Merritt association, individualised CMN and dysplastic-nevus management, and risk-based nevus sebaceous excision.
+- No dedicated Study Room lesson was identified for this topic. Cards use a standalone Pearls chapter key; no unrelated Study Room lesson or route was created or edited.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_56_REVIEW.md`. Source map updated.
+- Technical closure pending successful `npm install`, `npm run build` and `npm run worker:check`.
+- **Next Pearls flashcard chapter: Chapter 57 — Malignant Skin Lesions (Basal Cell and Squamous Cell Carcinoma), printed p. 563 onward.**

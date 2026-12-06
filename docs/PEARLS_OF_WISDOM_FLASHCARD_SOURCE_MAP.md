@@ -12,7 +12,7 @@
 - Do not create cards merely to increase deck size. Omit low-value, ambiguous, outdated or poorly supported facts.
 - A book chapter may map to several Study Room lessons and vice versa. Existing Study Room checkpoints are not eligible for automatic conversion.
 
-**Sequence rule:** Continue in printed Pearls chapter order. Chapters 1–37 have been audited in the current sequential pass; Chapter 38 — Rheumatoid Hand is under final CI verification. Chapter 1 was reviewed and intentionally produced no learner flashcards because its content is study-method advice rather than plastic-surgery knowledge. Existing cards from later chapters are preserved as historical additions; they do not change the next-chapter pointer.
+**Sequence rule:** Continue in printed Pearls chapter order. Chapters 1–38 have been audited in the current sequential pass; the next chapter is Chapter 39 — Obstetrical Brachial Plexus Injuries. Chapter 1 was reviewed and intentionally produced no learner flashcards because its content is study-method advice rather than plastic-surgery knowledge. Existing cards from later chapters are preserved as historical additions; they do not change the next-chapter pointer.
 
 **Status:** Direct = dedicated lesson; Partial/split = coverage distributed across lessons or scope differs; No dedicated lesson = no clear standalone equivalent identified. This is a catalogue-level map, not proof that every chapter has been fully extracted.
 
@@ -218,10 +218,10 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - All three CI checks passed: npm install, npm run build and npm run worker:check.
 
 
-## 2026-12-06 — Pearls Chapter 38 audit in progress
+## 2026-12-06 — Pearls Chapter 38 completed
 - Re-inspected Pearls Chapter 38, printed pp. 353–364, and audited the 17 existing rheumatoid-hand cards plus the Heberden-node card.
 - Added 12 new clinically reviewed cards; Chapter 38 now contributes 30 cards. The complete Hand Arthritis learner deck contains 32 cards including two Chapter 93 thumb-OA cards.
 - Updated medical-management content to the 2025 EULAR treat-to-target recommendations. Avoided reproducing dated drug lists, fixed surgical timelines, historical implant chronology and rigid deformity algorithms.
 - Study Room destination: `hand-rheumatoid-arthritis`; used only for routing and valid section taxonomy.
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_38_REVIEW.md`.
-- Do not advance to Chapter 39 until all CI checks pass.
+- All three CI checks passed on the integrated content and documentation commits: `npm install`, `npm run build` and `npm run worker:check`.

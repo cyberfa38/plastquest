@@ -8163,7 +8163,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
     sectionTitle: "Regional contouring and fat transfer",
     lessonId: "male-aesthetic-plastic-surgery",
     sectionId: "regional-contouring-fat-transfer",
-    question: "How does pseudogynecomastia differ from true gynecomastia?",
+    question: "After massive weight loss, which tissue components should be assessed in persistent male breast enlargement?",
     answer: "Pseudogynecomastia is predominantly adipose tissue beneath the breast skin, whereas true gynecomastia includes proliferation of glandular tissue.",
     explanation: "After massive weight loss, residual fat and redundant skin may remain around the nipple–areola complex. Clinical examination distinguishes a soft fatty contour from a firmer subareolar glandular disc; mixed patterns can occur.",
     tags: ["pseudogynecomastia","gynecomastia","post-bariatric"], sourceReviewStatus: 'source-extracted',

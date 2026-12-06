@@ -257,11 +257,25 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - All CI checks passed: npm install, npm run build and npm run worker:check.
 
 
-## 2026-12-06 — Pearls Chapter 45 integrated; CI pending
+## 2026-12-06 — Pearls Chapter 45 completed
 - Reviewed Pearls Chapter 45, printed pp. 429–439.
 - Created and integrated 34 original cards on nerve microanatomy, Wallerian degeneration, Seddon/Sunderland classification, clinical assessment, electrodiagnostic timing, tension-free repair, graft selection, neuroma and selected entrapment syndromes.
 - Cross-checked against Janis *Essentials of Plastic Surgery*, 3rd ed., Chapter 94, pp. 1303–1315; the 2nd-edition Q&A Companion Chapter 94; and UEMS ETR PRAS Version 2/2024, Hand Surgery pp. 91–93 and Microsurgery pp. 121–123.
 - Distinguished Mackinnon–Dellon mixed grade VI from the original Sunderland I–V classification. Avoided presenting old conduit-length cutoffs or a fixed regeneration rate as universal guarantees. Emphasised time-dependent electrodiagnostics, tension-free repair and patient-specific graft selection.
 - Study Room destinations: `peripheral-nerve-injuries` and `peripheral-nerve-reconstruction`; used only for routing and valid section taxonomy.
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_45_REVIEW.md`.
-- Chapter 45 is not considered closed until all CI checks pass.
+- All CI checks passed: npm install, npm run build and npm run worker:check.
+
+
+## 2026-12-06 — Pearls Chapter 46 intentionally skipped
+- Chapter 46 — Facial Trauma (printed p.443) was not converted into flashcards because facial fracture topics are excluded from the PLASTQUEST flashcard scope.
+- Proceeded in the canonical sequence to Chapter 47.
+
+## 2026-12-06 — Pearls Chapter 47 integrated; CI pending
+- Reviewed Pearls Chapter 47, printed pp. 455–464.
+- Created and integrated 35 original cards covering facial nerve anatomy, intratemporal and extratemporal localisation, terminal branches and surgical danger zones, central versus peripheral palsy, Bell palsy, clinical grading, investigations, eye protection and early nerve repair.
+- Cross-checked against Janis *Essentials of Plastic Surgery*, 3rd ed., Chapter 47, pp. 634–655; the 2nd-edition Q&A Companion Chapter 47; and UEMS ETR PRAS Version 2/2024, Facial Reanimation pp. 108–109.
+- Avoided fixed branching assumptions, treated Pitanguy's line as an approximate landmark, and framed EMG/ENoG and reinnervation timing in clinical context. Detailed static and dynamic reanimation options are reserved for Chapter 48 to prevent duplication.
+- Study Room destinations: `head-neck-facial-reanimation` and `aesthetic-facial-anatomy`; used only for routing and valid section taxonomy.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_47_REVIEW.md`.
+- Chapter 47 is not considered closed until all CI checks pass.

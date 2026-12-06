@@ -768,7 +768,7 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 
 
 ## 2026-12-06 — Pearls Chapter 93: High-Yield Topics
-- Audited the Chapter 93 question section from printed p. 871 through p. 986 and expanded `src/data/pearlsChapter93.ts` to **438 flashcards**. The reference list begins after the question section on p. 986.
+- Audited the Chapter 93 question section from printed p. 871 through p. 986 and expanded `src/data/pearlsChapter93.ts` to **507 flashcards**. The reference list follows the question section on p. 986.
 - Current learner-facing topic groups (all alphabetically ordered):
   - Aesthetic High Yield — 35
   - Breast Aesthetic & Reduction High Yield — 27
@@ -778,17 +778,19 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
   - Skin Grafting & Tissue Substitutes High Yield — 20
   - Trunk & Lower Extremity High Yield — 32
   - Hand Anatomy, Nerve & Tendon High Yield — 35
-  - Hand Congenital & Deformity High Yield — 22
-  - Hand Trauma & Reconstruction High Yield — 24
+  - Hand Congenital & Deformity High Yield — 26
+  - Hand Trauma & Reconstruction High Yield — 35
+  - Hand & Wrist Clinical Problems High Yield — 26
   - Reconstructive High Yield — 30
   - Microsurgery & Flap High Yield — 35
   - Craniofacial High Yield — 30
   - Facial Trauma High Yield — 30
   - Burns & Wound Healing High Yield — 30
-- Breast content is split into two coherent decks; Trunk & Lower Extremity remains combined. Hand content is split into anatomy/nerve/tendon, congenital/deformity, and trauma/reconstruction decks. Additional groups cover microsurgery/flaps, burns/wound healing, skin oncology/vascular anomalies, and grafts/substitutes.
-- Source coverage reviewed includes aesthetic and breast high-yield topics (pp. 871–890), body contouring and skin/laser (pp. 891–896), craniofacial and facial trauma topics (pp. 897–926), hand/extremity surgery (pp. 927–951), and microsurgery, burns, wound healing, vascular anomalies, skin oncology and graft substitutes (pp. 959–986). Page references are retained on cards.
+  - Comprehensive & Perioperative High Yield — 28
+- Breast content is split into two coherent decks; Trunk & Lower Extremity remains combined. Hand content is organised into anatomy/nerve/tendon, congenital/deformity, trauma/reconstruction, and hand/wrist clinical-problem decks. Additional groups cover microsurgery/flaps, burns/wound healing, skin oncology/vascular anomalies, grafts/substitutes, and comprehensive/perioperative topics.
+- Source coverage reviewed includes aesthetic and breast high-yield topics (pp. 871–890), body contouring and skin/laser (pp. 891–896), craniofacial and facial trauma topics (pp. 897–926), hand/extremity and wrist surgery (pp. 927–955), comprehensive/perioperative topics (pp. 956–960), and microsurgery, burns, wound healing, vascular anomalies, skin oncology and graft substitutes (pp. 959–986).
 - Facial trauma includes facial fractures: orbital, frontal sinus, naso-orbito-ethmoid, zygomaticomaxillary complex, mandibular/condylar and panfacial injuries, alongside initial trauma assessment and associated-injury priorities.
-- Structural QA: all 438 card IDs and question stems are unique; all 15 groups are alphabetically ordered and contain 20–35 cards; no blank question, answer, source-page or lesson-routing fields were found.
+- Structural QA: all 507 card IDs and question stems are unique; all 17 groups are alphabetically ordered and contain 20–35 cards; no blank question, answer, source-page or lesson-routing fields were found.
 - Editorial safeguard: deck-size policy is not a reason to invent or pad facts. Cards remain original, concise recall prompts with source-page provenance. Their review status remains `source-extracted`; this review does not claim independent specialist sign-off or current-guideline validation.
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_93_REVIEW.md`.
 - **Chapter 93 is in final technical/content QA. Pearls of Wisdom Chapters 1–93 are covered in the sequential pass; this edition has no Chapter 94.**

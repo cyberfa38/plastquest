@@ -10,17 +10,17 @@
 |---|---:|
 | Breast anatomy and embryology | 20 |
 | Breast augmentation | 20 |
-| Breast implant safety | 21 |
+| Breast implant safety | 20 |
 | Breast cancer | 25 |
 | Skin-sparing mastectomy | 20 |
 | Nipple-sparing mastectomy | 20 |
 | Implant-based and nipple–areolar reconstruction | 20 |
 | Autologous Breast Reconstruction | 20 |
-| **Total** | **166** |
+| **Total** | **165** |
 
 ## Changes made
 
-- Added 40 original cards across Pearls Chapters 18–23.
+- Added 39 original cards across Pearls Chapters 18–23.
 - Expanded Breast augmentation from 16 to 20 cards.
 - Expanded Breast implant safety from 12 to 21 cards.
 - Expanded Breast cancer from 16 to 25 cards.

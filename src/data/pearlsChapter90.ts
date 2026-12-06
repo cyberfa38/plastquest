@@ -288,7 +288,7 @@ export const chapter90Cards: PearlsCard[] = rows.map((r) => ({
   id: `pearls:ch90:${r.id}`,
   lessonId: lesson,
   topic: 'Infiltration and extravasation injuries',
-  world: 'Hand & Upper Extremity',
+  world: 'Trauma & Emergency',
   sectionId: r.section,
   sectionTitle: r.title,
   question: r.q,

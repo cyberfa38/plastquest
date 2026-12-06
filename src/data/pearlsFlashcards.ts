@@ -866,7 +866,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch14:hair-removal-contrast',
-    lessonId: 'foundations-lasers-in-plastic-surgery', topic: 'Lasers', world: 'Foundations',
+    lessonId: 'foundations-lasers-in-plastic-surgery', topic: 'Lasers', world: 'Aesthetic Surgery',
     sectionId: 'hair-tattoo', sectionTitle: 'Laser hair removal patient selection',
     question: 'Which hair and skin combination traditionally gives the greatest contrast for laser hair removal?',
     answer: 'Dark terminal hair against relatively light skin.',
@@ -877,7 +877,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch14:gray-hair-laser',
-    lessonId: 'foundations-lasers-in-plastic-surgery', topic: 'Lasers', world: 'Foundations',
+    lessonId: 'foundations-lasers-in-plastic-surgery', topic: 'Lasers', world: 'Aesthetic Surgery',
     sectionId: 'hair-tattoo', sectionTitle: 'Laser hair removal limitations',
     question: 'Why does laser hair removal respond poorly to white or grey hair?',
     answer: 'White and grey hair contain little or no melanin for the laser to target.',
@@ -888,7 +888,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch14:ndyag-dark-phototype',
-    lessonId: 'foundations-lasers-in-plastic-surgery', topic: 'Lasers', world: 'Foundations',
+    lessonId: 'foundations-lasers-in-plastic-surgery', topic: 'Lasers', world: 'Aesthetic Surgery',
     sectionId: 'hair-tattoo', sectionTitle: 'Laser hair removal in darker skin',
     question: 'Which laser wavelength is commonly preferred for hair reduction in darker Fitzpatrick phototypes?',
     answer: 'Long-pulsed Nd:YAG at 1064 nm.',
@@ -943,7 +943,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch14:ipl-not-laser',
-    lessonId: 'foundations-lasers-in-plastic-surgery', topic: 'Lasers', world: 'Foundations',
+    lessonId: 'foundations-lasers-in-plastic-surgery', topic: 'Lasers', world: 'Aesthetic Surgery',
     sectionId: 'ipl-not-laser', sectionTitle: 'Hair removal devices',
     question: 'Why should intense pulsed light (IPL) not be described as a laser?',
     answer: 'IPL emits broadband, noncoherent light rather than a single laser wavelength.',
@@ -1164,7 +1164,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
 
   {
     id: 'pearls:ch38:surgical-goals',
-    lessonId: 'hand-rheumatoid-arthritis', topic: 'Rheumatoid arthritis of the hand', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-rheumatoid-arthritis', topic: 'Hand Arthritis', world: 'Hand & Upper Extremity',
     sectionId: 'rheumatoid-hand-surgery', sectionTitle: 'Surgical goals',
     question: 'What are the three main goals of surgery for the rheumatoid hand?',
     answer: 'Pain relief, restoration of function and cosmetic improvement.',
@@ -1175,7 +1175,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch38:cervical-spine-screen',
-    lessonId: 'hand-rheumatoid-arthritis', topic: 'Rheumatoid arthritis of the hand', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-rheumatoid-arthritis', topic: 'Hand Arthritis', world: 'Hand & Upper Extremity',
     sectionId: 'preoperative-assessment', sectionTitle: 'Preoperative assessment',
     question: 'What important spinal region must be assessed before surgery in a patient with rheumatoid arthritis?',
     answer: 'The cervical spine, particularly for atlantoaxial instability.',
@@ -1186,7 +1186,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch38:ra-vs-oa-pattern',
-    lessonId: 'hand-rheumatoid-arthritis', topic: 'Rheumatoid arthritis of the hand', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-rheumatoid-arthritis', topic: 'Hand Arthritis', world: 'Hand & Upper Extremity',
     sectionId: 'joint-distribution', sectionTitle: 'Joint distribution',
     question: 'Which hand joints are classically involved in rheumatoid arthritis, compared with hand osteoarthritis?',
     answer: 'Rheumatoid arthritis commonly affects the MCP and PIP joints; osteoarthritis commonly affects the DIP joints and thumb base (1st CMC).',
@@ -1197,7 +1197,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch38:wrist-druj',
-    lessonId: 'hand-rheumatoid-arthritis', topic: 'Rheumatoid arthritis of the hand', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-rheumatoid-arthritis', topic: 'Hand Arthritis', world: 'Hand & Upper Extremity',
     sectionId: 'rheumatoid-wrist', sectionTitle: 'Rheumatoid wrist',
     question: 'Which joint is most commonly affected in rheumatoid arthritis, and which wrist compartment is particularly involved?',
     answer: 'The wrist is the most commonly affected joint; the distal radioulnar joint (DRUJ) is a particularly frequent site.',
@@ -1208,7 +1208,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch38:early-presentation',
-    lessonId: 'hand-rheumatoid-arthritis', topic: 'Rheumatoid arthritis of the hand', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-rheumatoid-arthritis', topic: 'Hand Arthritis', world: 'Hand & Upper Extremity',
     sectionId: 'clinical-presentation', sectionTitle: 'Clinical presentation',
     question: 'What is a typical early clinical presentation of rheumatoid arthritis?',
     answer: 'Insidious onset of morning stiffness with polyarthropathy, commonly involving the hands and feet.',
@@ -1219,7 +1219,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch38:flexor-nodules',
-    lessonId: 'hand-rheumatoid-arthritis', topic: 'Rheumatoid arthritis of the hand', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-rheumatoid-arthritis', topic: 'Hand Arthritis', world: 'Hand & Upper Extremity',
     sectionId: 'flexor-tendon', sectionTitle: 'Flexor tendon involvement',
     question: 'What can reduce active finger flexion in a patient with rheumatoid arthritis?',
     answer: 'Synovial nodules within the flexor tendons and their retinacular system.',
@@ -1230,7 +1230,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch38:tendon-rupture-mechanisms',
-    lessonId: 'hand-rheumatoid-arthritis', topic: 'Rheumatoid arthritis of the hand', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-rheumatoid-arthritis', topic: 'Hand Arthritis', world: 'Hand & Upper Extremity',
     sectionId: 'tendon-complications', sectionTitle: 'Tendon complications',
     question: 'What three mechanisms contribute to tendon rupture in the rheumatoid hand?',
     answer: 'Attrition over bony prominences, inflammatory infiltration (synovitis) and ischaemia from compressive synovium.',
@@ -1241,7 +1241,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch38:radial-sagittal-band',
-    lessonId: 'hand-rheumatoid-arthritis', topic: 'Rheumatoid arthritis of the hand', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-rheumatoid-arthritis', topic: 'Hand Arthritis', world: 'Hand & Upper Extremity',
     sectionId: 'extensor-tendon', sectionTitle: 'Extensor tendon instability',
     question: 'In rheumatoid arthritis, rupture of which sagittal band is more common, and in which direction do the extensor tendons displace?',
     answer: 'The radial sagittal band; the extensor tendons displace ulnarly.',
@@ -1252,7 +1252,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch38:vaughn-jackson',
-    lessonId: 'hand-rheumatoid-arthritis', topic: 'Rheumatoid arthritis of the hand', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-rheumatoid-arthritis', topic: 'Hand Arthritis', world: 'Hand & Upper Extremity',
     sectionId: 'vaughn-jackson-syndrome', sectionTitle: 'Vaughn–Jackson syndrome',
     question: 'What is Vaughn–Jackson syndrome?',
     answer: 'Sequential attritional rupture of the ulnar-sided extensor tendons, associated with an irregular or prominent distal ulna.',
@@ -1263,7 +1263,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch38:caput-ulnae',
-    lessonId: 'hand-rheumatoid-arthritis', topic: 'Rheumatoid arthritis of the hand', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-rheumatoid-arthritis', topic: 'Hand Arthritis', world: 'Hand & Upper Extremity',
     sectionId: 'caput-ulnae', sectionTitle: 'Caput ulnae syndrome',
     question: 'What are the characteristic components of caput ulnae syndrome in rheumatoid arthritis?',
     answer: 'Dorsal dislocation of the distal ulna, supination of the carpus on the radius and volar subluxation of the extensor carpi ulnaris tendon.',
@@ -1274,7 +1274,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch38:scallop-sign',
-    lessonId: 'hand-rheumatoid-arthritis', topic: 'Rheumatoid arthritis of the hand', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-rheumatoid-arthritis', topic: 'Hand Arthritis', world: 'Hand & Upper Extremity',
     sectionId: 'scallop-sign', sectionTitle: 'Scallop sign',
     question: 'What does the scallop sign on wrist radiographs indicate in rheumatoid arthritis?',
     answer: 'Erosion of the radial sigmoid notch with a sclerotic border; it is a warning sign of impending extensor tendon rupture.',
@@ -1285,7 +1285,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch38:mannerfelt-lesion',
-    lessonId: 'hand-rheumatoid-arthritis', topic: 'Rheumatoid arthritis of the hand', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-rheumatoid-arthritis', topic: 'Hand Arthritis', world: 'Hand & Upper Extremity',
     sectionId: 'mannerfelt-lesion', sectionTitle: 'Mannerfelt–Norman syndrome',
     question: 'What is Mannerfelt–Norman syndrome?',
     answer: 'Attritional rupture of the flexor pollicis longus (FPL) tendon in rheumatoid arthritis.',
@@ -1296,7 +1296,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch38:pin-palsy',
-    lessonId: 'hand-rheumatoid-arthritis', topic: 'Rheumatoid arthritis of the hand', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-rheumatoid-arthritis', topic: 'Hand Arthritis', world: 'Hand & Upper Extremity',
     sectionId: 'posterior-interosseous-nerve', sectionTitle: 'Posterior interosseous nerve palsy',
     question: 'In a patient with rheumatoid arthritis who cannot extend all fingers and the thumb IP joint, what nerve lesion should be considered?',
     answer: 'Posterior interosseous nerve (PIN) palsy, which may be associated with synovitis around the elbow.',
@@ -1307,7 +1307,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch38:swan-neck',
-    lessonId: 'hand-rheumatoid-arthritis', topic: 'Rheumatoid arthritis of the hand', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-rheumatoid-arthritis', topic: 'Hand Arthritis', world: 'Hand & Upper Extremity',
     sectionId: 'digital-deformities', sectionTitle: 'Digital deformities',
     question: 'What is the classic swan-neck deformity in the rheumatoid finger?',
     answer: 'Hyperextension of the PIP joint with flexion of the DIP joint.',
@@ -1318,7 +1318,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch38:boutonniere',
-    lessonId: 'hand-rheumatoid-arthritis', topic: 'Rheumatoid arthritis of the hand', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-rheumatoid-arthritis', topic: 'Hand Arthritis', world: 'Hand & Upper Extremity',
     sectionId: 'digital-deformities', sectionTitle: 'Digital deformities',
     question: 'What is the classic boutonnière deformity in the rheumatoid finger?',
     answer: 'Flexion of the PIP joint with hyperextension of the DIP joint.',
@@ -1329,7 +1329,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch38:rheumatoid-thumb-boutonniere',
-    lessonId: 'hand-rheumatoid-arthritis', topic: 'Rheumatoid arthritis of the hand', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-rheumatoid-arthritis', topic: 'Hand Arthritis', world: 'Hand & Upper Extremity',
     sectionId: 'rheumatoid-thumb', sectionTitle: 'Rheumatoid thumb',
     question: 'What is the most common rheumatoid thumb deformity described in the classic hand-surgery literature?',
     answer: 'A boutonnière pattern: MCP joint flexion with IP joint hyperextension.',
@@ -1340,7 +1340,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch38:rheumatoid-wrist-alignment',
-    lessonId: 'hand-rheumatoid-arthritis', topic: 'Rheumatoid arthritis of the hand', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-rheumatoid-arthritis', topic: 'Hand Arthritis', world: 'Hand & Upper Extremity',
     sectionId: 'wrist-deformity', sectionTitle: 'Rheumatoid wrist deformity',
     question: 'How does the carpus typically deform relative to the radius in progressive rheumatoid wrist disease?',
     answer: 'The carpus tends to supinate and subluxate volarly and ulnarly, with secondary radial deviation of the metacarpals.',
@@ -1352,7 +1352,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
 
   {
     id: 'pearls:ch38:heberden-nodes',
-    lessonId: 'hand-osteoarthritis', topic: 'Osteoarthritis of the hand', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-osteoarthritis', topic: 'Hand Arthritis', world: 'Hand & Upper Extremity',
     sectionId: 'heberden-nodes', sectionTitle: 'Heberden nodes',
     question: 'Where are Heberden nodes found in the osteoarthritic hand?',
     answer: 'At the distal interphalangeal (DIP) joints.',
@@ -1363,7 +1363,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch93:thumb-oa-joints',
-    lessonId: 'hand-osteoarthritis', topic: 'Osteoarthritis of the hand', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-osteoarthritis', topic: 'Hand Arthritis', world: 'Hand & Upper Extremity',
     sectionId: 'thumb-oa-distribution', sectionTitle: 'Thumb osteoarthritis',
     question: 'Which joints may be involved in osteoarthritis of the thumb?',
     answer: 'The first carpometacarpal (CMC), scaphotrapeziotrapezoid (STT) and radiocarpal joints.',
@@ -1374,7 +1374,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch93:volar-beak-ligament',
-    lessonId: 'hand-osteoarthritis', topic: 'Osteoarthritis of the hand', world: 'Hand & Upper Extremity',
+    lessonId: 'hand-osteoarthritis', topic: 'Hand Arthritis', world: 'Hand & Upper Extremity',
     sectionId: 'thumb-oa-pathomechanics', sectionTitle: 'Thumb CMC pathomechanics',
     question: 'Which ligament failure is described as an early structural change in thumb CMC osteoarthritis?',
     answer: 'Failure of the volar beak ligament (deep anterior oblique ligament).',
@@ -5624,7 +5624,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
   id: 'pearls:ch3:horner-syndrome',
   lessonId: 'blepharoptosis',
-  topic: 'Blepharoptosis',
+  topic: 'Periorbital and Eyelid Surgery',
   world: 'Aesthetic Surgery',
   sectionId: 'ptosis-neurologic-assessment',
   sectionTitle: 'Neurologic causes of ptosis',
@@ -5646,7 +5646,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
   id: 'pearls:ch3:herings-law-ptosis',
   lessonId: 'blepharoptosis',
-  topic: 'Blepharoptosis',
+  topic: 'Periorbital and Eyelid Surgery',
   world: 'Aesthetic Surgery',
   sectionId: 'ptosis-preop-assessment',
   sectionTitle: 'Preoperative assessment',
@@ -5667,7 +5667,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   {
   id: 'pearls:ch3:retrobulbar-emergency-action',
   lessonId: 'blepharoplasty',
-  topic: 'Blepharoplasty',
+  topic: 'Periorbital and Eyelid Surgery',
   world: 'Aesthetic Surgery',
   sectionId: 'retrobulbar-haematoma-redflags',
   sectionTitle: 'Sight-threatening complications',
@@ -8718,5 +8718,41 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
     "sourceChapter": 23,
     "sourcePages": "181–194",
     "sourceEdition": "3rd edition (2016)"
+  }
+,
+
+  {
+    id: 'pearls:ch31:glomus-hildreth-sign',
+    lessonId: 'hand-masses',
+    topic: 'Benign and malignant masses of the hand',
+    world: 'Hand & Upper Extremity',
+    sectionId: 'vascular-tumours',
+    sectionTitle: 'Vascular tumours',
+    question: 'How does a positive Hildreth sign support the diagnosis of a glomus tumour?',
+    answer: 'A proximal tourniquet reduces the characteristic pain and pinpoint tenderness; pain returns after the tourniquet is released.',
+    explanation: 'The test is a useful clinical adjunct when a small subungual lesion is suspected, but it does not replace careful examination and imaging when the diagnosis or extent is uncertain.',
+    tags: ['glomus tumour', 'Hildreth sign', 'subungual tumour'],
+    sourceReviewStatus: 'source-extracted',
+    sourceTitle: 'Pearls of Wisdom: Plastic & Reconstructive Surgery Board Review',
+    sourceChapter: 31,
+    sourcePages: '283–292',
+    sourceEdition: '3rd edition (2016)',
+  },
+  {
+    id: 'pearls:ch33:pip-contracture-correction-limits',
+    lessonId: 'hand-dupuytren-disease',
+    topic: 'Dupuytren disease',
+    world: 'Hand & Upper Extremity',
+    sectionId: 'pip-contracture',
+    sectionTitle: 'PIP contracture',
+    question: 'Why may full correction of a longstanding PIP flexion contracture in Dupuytren disease be unsafe or unattainable?',
+    answer: 'Secondary joint and volar soft-tissue contracture may persist after fascial release, while forceful correction can endanger the digital neurovascular bundle and joint stability.',
+    explanation: 'Set a realistic correction goal based on chronicity, joint changes and neurovascular tolerance. Avoid aggressive extension that trades residual contracture for ischaemia, stiffness or an unstable PIP joint.',
+    tags: ['PIP contracture', 'surgical correction', 'neurovascular safety'],
+    sourceReviewStatus: 'source-extracted',
+    sourceTitle: 'Pearls of Wisdom: Plastic & Reconstructive Surgery Board Review',
+    sourceChapter: 33,
+    sourcePages: '305–312',
+    sourceEdition: '3rd edition (2016)',
   }
 ];

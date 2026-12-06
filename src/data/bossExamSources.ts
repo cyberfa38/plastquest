@@ -63,7 +63,7 @@ const worlds: BossWorldDefinition[] = [
     caseMatches: item => item.world === 'Breast' || item.tags.some(tag => /breast|gynecomastia/i.test(tag)),
   },
   {
-    id: 'hand', name: 'Hand Surgery', emoji: '✋',
+    id: 'hand-surgery', name: 'Hand Surgery', emoji: '✋',
     description: 'Hand anatomy, examination, biomechanics and acute injury decisions',
     sources: [
       () => import('../LearningEngine/basicHandExaminationLesson').then(m => m.basicHandExaminationLesson),
@@ -231,7 +231,15 @@ export async function buildBossSession(worldId: string, level: BossLearnerLevel)
   }
 
   const count = Math.min(targetQuestionCount(level), eligible.length, 20);
-  const questions = shuffle(eligible).slice(0, count);
+  const difficultyRank = (question: BossQuestion) => ({ foundational: 0, core: 1, advanced: 2, board: 3 }[question.difficulty] ?? 1);
+  const ordered = shuffle(eligible).sort((a, b) => difficultyRank(a) - difficultyRank(b));
+  const firstCut = Math.ceil(ordered.length / 3);
+  const secondCut = Math.ceil(ordered.length * 2 / 3);
+  const phasePools = [ordered.slice(0, firstCut), ordered.slice(firstCut, secondCut), ordered.slice(secondCut)];
+  const basePerPhase = Math.floor(count / 3);
+  const phaseTargets = [basePerPhase, basePerPhase, basePerPhase];
+  for (let i = 0; i < count % 3; i++) phaseTargets[i] += 1;
+  const questions = phasePools.flatMap((pool, index) => shuffle(pool).slice(0, phaseTargets[index]));
   const world: BossWorld = {
     id: definition.id,
     name: definition.name,

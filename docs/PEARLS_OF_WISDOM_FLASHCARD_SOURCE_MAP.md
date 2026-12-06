@@ -12,7 +12,7 @@
 - Do not create cards merely to increase deck size. Omit low-value, ambiguous, outdated or poorly supported facts.
 - A book chapter may map to several Study Room lessons and vice versa. Existing Study Room checkpoints are not eligible for automatic conversion.
 
-**Sequence rule:** Continue in printed Pearls chapter order. Chapters 1–34 have been audited in the current sequential pass; the next chapter is Chapter 35 — Hand Fractures/Dislocations. Chapter 1 was reviewed and intentionally produced no learner flashcards because its content is study-method advice rather than plastic-surgery knowledge. Existing cards from later chapters are preserved as historical additions; they do not change the next-chapter pointer.
+**Sequence rule:** Continue in printed Pearls chapter order. Chapters 1–35 have been audited in the current sequential pass; the next chapter is Chapter 36 — Hand and Wrist Arthritis. Chapter 1 was reviewed and intentionally produced no learner flashcards because its content is study-method advice rather than plastic-surgery knowledge. Existing cards from later chapters are preserved as historical additions; they do not change the next-chapter pointer.
 
 **Status:** Direct = dedicated lesson; Partial/split = coverage distributed across lessons or scope differs; No dedicated lesson = no clear standalone equivalent identified. This is a catalogue-level map, not proof that every chapter has been fully extracted.
 
@@ -161,6 +161,7 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 
 ## Sixth curation batch — Chapter 34 Nerve Compression Syndromes
 - Study Room destination: Compression Neuropathies (lesson id: `hand-compression-neuropathies`).
+- Final deck count after retrospective reconciliation: 22 original cards plus 10 additional cards = **32 cards**. The 10 additional cards are in `src/data/pearlsChapter34Additional.ts`; the internal review records their individual objectives.
 - Printed pages inspected: 313–326.
 - Added 22 original recall cards on electrodiagnostic localisation, double-crush hypothesis, lower-trunk TOS, ulnar nerve compression sites, cubital tunnel/Osborne ligament, Froment sign, Guyon canal sensory sparing and boundaries, median nerve syndromes, carpal tunnel anatomy/distribution, pronator syndrome, AIN, PIN/radial tunnel, Wartenberg syndrome and the vascular leash of Henry.
 - Avoided dated numerical thresholds, provocative-test sensitivity claims, prevalence percentages and rigid treatment algorithms from the 2016 edition.
@@ -196,3 +197,12 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_28_REVIEW.md`.
 - Catalogue after Chapter 28: **969 cards across 38 learner-facing topic decks**.
 - **Next source chapter: Chapter 29 — Hand Anatomy / Embryology (printed p. 249 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 35 completed
+- Reviewed Pearls Chapter 35, printed pp. 327–332.
+- Created 30 original recall cards covering finger and metacarpal fractures, PIP/MCP dislocations, scaphoid and carpal injury patterns, clinical examination, imaging and safe immobilisation.
+- Cross-checked contemporary fracture decision principles; avoided treating historical angular thresholds or fragment-size rules as universal operative indications.
+- Study Room destination: `metacarpal-phalangeal-fractures`; it was used only for routing, not as a content source.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_35_REVIEW.md`.
+- **Next source chapter: Chapter 36 — Hand and Wrist Arthritis.**

@@ -66,4 +66,10 @@ const oversized = visible.filter(deck => deck.count > 35);
 console.log(`Flashcard catalogue audit: ${flashcards.length} cards, ${visible.length} visible decks, ${ids.size} unique IDs, ${stems.size} unique question stems.`);
 console.log(`Deck-size review: ${micro.length} decks below 20 cards; ${oversized.length} decks above 35 cards.`);
 for (const deck of visible) console.log(`  ${deck.world} / ${deck.topic}: ${deck.count} cards`);
+for (const deck of [...micro, ...oversized]) {
+  const cards = flashcards.filter(card => card.world === deck.world && card.topic === deck.topic);
+  const sections = new Map();
+  for (const card of cards) sections.set(card.sectionTitle, (sections.get(card.sectionTitle) || 0) + 1);
+  console.log(`  DETAIL ${deck.world} / ${deck.topic}: ${[...sections].map(([name, count]) => `${name} (${count})`).join('; ')}`);
+}
 console.log('Flashcard catalogue structural audit passed: required metadata, unique IDs/stems and alphabetical learner-facing order verified.');

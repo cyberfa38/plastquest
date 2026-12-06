@@ -479,19 +479,6 @@ const rows: Row[] = [
   },
 
   {
-    id: "tram-umbilicus-mesh-position",
-    lessonId: "breast-reconstruction",
-    topic: "Breast Reconstruction & Pathology High Yield",
-    world: "Breast Surgery",
-    sectionId: "Breast reconstruction",
-    sectionTitle: "Breast reconstruction",
-    q: "After bilateral TRAM elevation, what primarily supplies the umbilicus, and where does the source recommend placing mesh to reduce hernia recurrence?",
-    a: "The ligamentum teres primarily supplies the umbilicus. The source recommends mesh between the rectus muscle and posterior rectus sheath.",
-    e: "Both details are stated in the source.",
-    p: "875"
-  },
-
-  {
     id: "endoscopic-augmentation-malposition",
     lessonId: "breast-augmentation",
     topic: "Breast Aesthetic & Reduction High Yield",
@@ -502,19 +489,6 @@ const rows: Row[] = [
     a: "Implant malposition.",
     e: "Implant malposition.",
     p: "871"
-  },
-
-  {
-    id: 'dynamic-pectoralis-assessment',
-    lessonId: 'breast-assessment',
-    topic: "Breast Reconstruction & Pathology High Yield",
-    world: "Breast Surgery",
-    sectionId: 'skin-laser-high-yield',
-    sectionTitle: 'Skin rejuvenation, resurfacing and laser safety',
-    q: 'How can pectoralis major function be assessed dynamically after mastectomy?',
-    a: 'Ask the patient to place both hands on the hips and press inward against resistance; observe and palpate the pectoral contraction.',
-    e: 'Compare both sides for muscle bulk, contraction and animation. Interpret the finding alongside operative history and the planned implant or reconstruction plane; this manoeuvre does not replace imaging when structural injury is suspected.',
-    p: '872',
   },
 
   {
@@ -557,45 +531,6 @@ const rows: Row[] = [
   },
 
   {
-    id: 'galactorrhea-before-augmentation',
-    lessonId: 'breast-assessment',
-    topic: "Breast Reconstruction & Pathology High Yield",
-    world: "Breast Surgery",
-    sectionId: 'skin-laser-high-yield',
-    sectionTitle: 'Skin rejuvenation, resurfacing and laser safety',
-    q: 'How should spontaneous milky nipple discharge be assessed before elective breast augmentation?',
-    a: 'Clarify pregnancy or recent lactation and medication use; assess prolactin, thyroid and renal function as clinically indicated.',
-    e: 'Also characterise laterality, spontaneity and duct number. Persistent unilateral, single-duct, bloody or serous discharge needs a breast-focused diagnostic pathway rather than being attributed to hyperprolactinaemia.',
-    p: '873',
-  },
-
-  {
-    id: "radiation-delayed-autologous-reconstruction",
-    lessonId: "breast-reconstruction",
-    topic: "Breast Reconstruction & Pathology High Yield",
-    world: "Breast Surgery",
-    sectionId: "Breast reconstruction",
-    sectionTitle: "Breast reconstruction",
-    q: "In a young patient undergoing mastectomy with postoperative radiation, what reconstruction timing and tissue type does the source favour?",
-    a: "Delayed reconstruction with autologous tissue.",
-    e: "The source recommends delayed autologous reconstruction in this setting.",
-    p: "872"
-  },
-
-  {
-    id: "tram-radiation-timing-complications",
-    lessonId: "breast-reconstruction",
-    topic: "Breast Reconstruction & Pathology High Yield",
-    world: "Breast Surgery",
-    sectionId: "Breast reconstruction",
-    sectionTitle: "Breast reconstruction",
-    q: "In the source's comparison of TRAM reconstruction before versus after radiation, how did early and late complications differ?",
-    a: "Early complications did not differ; late complications were more frequent with immediate reconstruction.",
-    e: "This reproduces the comparison stated in the source.",
-    p: "872"
-  },
-
-  {
     id: "liposuction-breast-reduction-fat",
     lessonId: "breast-reduction",
     topic: "Breast Aesthetic & Reduction High Yield",
@@ -605,19 +540,6 @@ const rows: Row[] = [
     q: "In what type of breast composition is reduction by liposuction most useful according to the source?",
     a: "When approximately 50% of the breast is fat.",
     e: "The source gives 50% as the fat proportion.",
-    p: "872"
-  },
-
-  {
-    id: "extended-ld-breast-reconstruction",
-    lessonId: "breast-reconstruction",
-    topic: "Breast Reconstruction & Pathology High Yield",
-    world: "Breast Surgery",
-    sectionId: "Breast reconstruction",
-    sectionTitle: "Breast reconstruction",
-    q: "What advantage does an extended latissimus dorsi flap have over a standard latissimus dorsi flap in breast reconstruction?",
-    a: "A decreased need for an additional breast implant.",
-    e: "The source states that an extended latissimus dorsi flap decreases the need for adjuvant breast implantation.",
     p: "872"
   },
 
@@ -658,19 +580,6 @@ const rows: Row[] = [
     a: "Noticeable scarring; 30% breastfeeding.",
     e: "Both points are reported in the source.",
     p: "876"
-  },
-
-  {
-    id: "mammography-implant-quality-factors",
-    lessonId: "breast-imaging",
-    topic: "Breast Reconstruction & Pathology High Yield",
-    world: "Breast Surgery",
-    sectionId: "Breast imaging",
-    sectionTitle: "Breast imaging and implant complications",
-    q: "What factors affect mammographic quality in patients with breast implants?",
-    a: "Implant position, capsular contracture and native breast volume.",
-    e: "The source lists these three factors.",
-    p: "873"
   },
 
   {
@@ -739,32 +648,6 @@ const rows: Row[] = [
   },
 
   {
-    id: "phyllodes-tumour-source",
-    lessonId: "breast-oncology",
-    topic: "Breast Reconstruction & Pathology High Yield",
-    world: "Breast Surgery",
-    sectionId: "breast-pathology-and-oncology",
-    sectionTitle: "Breast pathology and oncologic considerations",
-    q: "What is a phyllodes tumour, and how does the source describe its management?",
-    a: "It arises from periductal stromal cells; the source states that 90% are benign and describes local excision with close annual surveillance.",
-    e: "This reproduces the source's description and management.",
-    p: "877"
-  },
-
-  {
-    id: "post-reduction-fat-necrosis",
-    lessonId: "breast-pathology",
-    topic: "Breast Reconstruction & Pathology High Yield",
-    world: "Breast Surgery",
-    sectionId: "Breast pathology",
-    sectionTitle: "Breast pathology and oncologic considerations",
-    q: "What is the diagnosis of a firm, painless breast mass appearing six weeks after reduction mammaplasty?",
-    a: "Fat necrosis.",
-    e: "The source gives fat necrosis as the diagnosis.",
-    p: "876"
-  },
-
-  {
     id: "nac-cyanosis-after-reduction",
     lessonId: "breast-reduction",
     topic: "Breast Aesthetic & Reduction High Yield",
@@ -791,32 +674,6 @@ const rows: Row[] = [
   },
 
   {
-    id: "breast-carcinoma-after-reduction",
-    lessonId: "breast-reconstruction",
-    topic: "Breast Reconstruction & Pathology High Yield",
-    world: "Breast Surgery",
-    sectionId: "Breast pathology",
-    sectionTitle: "Breast pathology and oncologic considerations",
-    q: "What is the next step when a reduction mammaplasty specimen contains invasive ductal carcinoma?",
-    a: "Determine tumour margins and decide whether completion mastectomy is required.",
-    e: "Determine tumour margins and decide whether completion mastectomy is required.",
-    p: "871"
-  },
-
-  {
-    id: "fibroadenoma-adolescent-asymmetry",
-    lessonId: "breast-pathology",
-    topic: "Breast Reconstruction & Pathology High Yield",
-    world: "Breast Surgery",
-    sectionId: "Breast pathology",
-    sectionTitle: "Breast pathology and oncologic considerations",
-    q: "What is the source's most common cause of progressive unilateral breast enlargement with a palpable mass in a teenage girl?",
-    a: "Fibroadenoma; the source states that it should be excised.",
-    e: "This is the diagnosis and management stated in the source.",
-    p: "873"
-  },
-
-  {
     id: "breast-landmarks-nipple-footprint",
     lessonId: "breast-anatomy",
     topic: "Breast Aesthetic & Reduction High Yield",
@@ -827,19 +684,6 @@ const rows: Row[] = [
     a: "The inframammary fold is the marking for the new nipple position; the anterior axillary fold is the lateral border of the breast footprint.",
     e: "These are the two landmarks stated in the source.",
     p: "873"
-  },
-
-  {
-    id: "brca-risk-source",
-    lessonId: "breast-oncology",
-    topic: "Breast Reconstruction & Pathology High Yield",
-    world: "Breast Surgery",
-    sectionId: "breast-pathology-and-oncology",
-    sectionTitle: "Breast pathology and oncologic considerations",
-    q: "What lifetime breast cancer risks does the source report for BRCA1 and BRCA2?",
-    a: "7% for men with BRCA2, 85% for women with BRCA1 and 60% for women with BRCA2.",
-    e: "These risk figures are reproduced from the source.",
-    p: "872, 877"
   },
 
   {
@@ -882,19 +726,6 @@ const rows: Row[] = [
   },
 
   {
-    id: "breast-sensory-innervation",
-    lessonId: "breast-anatomy",
-    topic: "Breast Reconstruction & Pathology High Yield",
-    world: "Breast Surgery",
-    sectionId: "Breast anatomy",
-    sectionTitle: "Breast anatomy and landmarks",
-    q: "What nerves provide sensation to the nipple–areola complex and other breast regions?",
-    a: "NAC sensation is mainly from the fourth intercostal nerve, with anterolateral branches of the third to fifth intercostal nerves also described. The source describes cervical branches from the third and fourth for the upper breast and anterior cutaneous branches for the medial and inferior breast.",
-    e: "The answer consolidates the source's separate descriptions of breast sensory territories.",
-    p: "873, 875"
-  },
-
-  {
     id: "grade-two-ptosis-wise-mastopexy",
     lessonId: "breast-mastopexy",
     topic: "Breast Aesthetic & Reduction High Yield",
@@ -918,19 +749,6 @@ const rows: Row[] = [
     a: "Wedge excision from the inframammary fold.",
     e: "The source specifies wedge excision from the IMF.",
     p: "875"
-  },
-
-  {
-    id: "lateral-pectoral-dissection-nac-sensation",
-    lessonId: "breast-anatomy",
-    topic: "Breast Reconstruction & Pathology High Yield",
-    world: "Breast Surgery",
-    sectionId: "Breast anatomy",
-    sectionTitle: "Breast anatomy and landmarks",
-    q: "What sensory complication may follow sharp dissection lateral to the lateral edge of pectoralis major during augmentation?",
-    a: "Numbness of the nipple–areola complex.",
-    e: "The source attributes NAC sensation to the fourth and fifth anterolateral intercostal nerves in this context.",
-    p: "872"
   },
 
   {
@@ -973,6 +791,227 @@ const rows: Row[] = [
   },
 
   {
+    id: "fat-grafting-cpt-source",
+    lessonId: "breast-reconstruction",
+    topic: "Breast Aesthetic & Reduction High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast reconstruction",
+    sectionTitle: "Breast reconstruction",
+    q: "Which CPT code does the source give for fat grafting?",
+    a: "CPT 20926.",
+    e: "The source describes code 20926 for tissue grafts, including fat grafting.",
+    p: "871"
+  },
+
+  {
+    id: "gynecomastia-medication-causes",
+    lessonId: "gynecomastia",
+    topic: "Breast Aesthetic & Reduction High Yield",
+    world: "Breast Surgery",
+    sectionId: "Gynecomastia",
+    sectionTitle: "Gynecomastia",
+    q: "Which medications does the source list as possible causes of gynecomastia?",
+    a: "Tagamet, digoxin, minocycline and spironolactone.",
+    e: "Medication names are reproduced from the source.",
+    p: "874"
+  },
+
+  {
+    id: "gynecomastia-treatment-options",
+    lessonId: "gynecomastia",
+    topic: "Breast Aesthetic & Reduction High Yield",
+    world: "Breast Surgery",
+    sectionId: "Gynecomastia",
+    sectionTitle: "Gynecomastia",
+    q: "Which treatment methods for gynecomastia are listed in the source?",
+    a: "Suction lipectomy, concentric skin excision, amputation with free nipple grafting, and glandular resection with liposuction.",
+    e: "These are the listed methods.",
+    p: "875"
+  },
+
+  {
+    id: "tram-umbilicus-mesh-position",
+    lessonId: "breast-reconstruction",
+    topic: "Breast Reconstruction & Pathology High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast reconstruction",
+    sectionTitle: "Breast reconstruction",
+    q: "After bilateral TRAM elevation, what primarily supplies the umbilicus, and where does the source recommend placing mesh to reduce hernia recurrence?",
+    a: "The ligamentum teres primarily supplies the umbilicus. The source recommends mesh between the rectus muscle and posterior rectus sheath.",
+    e: "Both details are stated in the source.",
+    p: "875"
+  },
+
+  {
+    id: 'dynamic-pectoralis-assessment',
+    lessonId: 'breast-assessment',
+    topic: "Breast Reconstruction & Pathology High Yield",
+    world: "Breast Surgery",
+    sectionId: 'skin-laser-high-yield',
+    sectionTitle: 'Skin rejuvenation, resurfacing and laser safety',
+    q: 'How can pectoralis major function be assessed dynamically after mastectomy?',
+    a: 'Ask the patient to place both hands on the hips and press inward against resistance; observe and palpate the pectoral contraction.',
+    e: 'Compare both sides for muscle bulk, contraction and animation. Interpret the finding alongside operative history and the planned implant or reconstruction plane; this manoeuvre does not replace imaging when structural injury is suspected.',
+    p: '872',
+  },
+
+  {
+    id: 'galactorrhea-before-augmentation',
+    lessonId: 'breast-assessment',
+    topic: "Breast Reconstruction & Pathology High Yield",
+    world: "Breast Surgery",
+    sectionId: 'skin-laser-high-yield',
+    sectionTitle: 'Skin rejuvenation, resurfacing and laser safety',
+    q: 'How should spontaneous milky nipple discharge be assessed before elective breast augmentation?',
+    a: 'Clarify pregnancy or recent lactation and medication use; assess prolactin, thyroid and renal function as clinically indicated.',
+    e: 'Also characterise laterality, spontaneity and duct number. Persistent unilateral, single-duct, bloody or serous discharge needs a breast-focused diagnostic pathway rather than being attributed to hyperprolactinaemia.',
+    p: '873',
+  },
+
+  {
+    id: "radiation-delayed-autologous-reconstruction",
+    lessonId: "breast-reconstruction",
+    topic: "Breast Reconstruction & Pathology High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast reconstruction",
+    sectionTitle: "Breast reconstruction",
+    q: "In a young patient undergoing mastectomy with postoperative radiation, what reconstruction timing and tissue type does the source favour?",
+    a: "Delayed reconstruction with autologous tissue.",
+    e: "The source recommends delayed autologous reconstruction in this setting.",
+    p: "872"
+  },
+
+  {
+    id: "tram-radiation-timing-complications",
+    lessonId: "breast-reconstruction",
+    topic: "Breast Reconstruction & Pathology High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast reconstruction",
+    sectionTitle: "Breast reconstruction",
+    q: "In the source's comparison of TRAM reconstruction before versus after radiation, how did early and late complications differ?",
+    a: "Early complications did not differ; late complications were more frequent with immediate reconstruction.",
+    e: "This reproduces the comparison stated in the source.",
+    p: "872"
+  },
+
+  {
+    id: "extended-ld-breast-reconstruction",
+    lessonId: "breast-reconstruction",
+    topic: "Breast Reconstruction & Pathology High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast reconstruction",
+    sectionTitle: "Breast reconstruction",
+    q: "What advantage does an extended latissimus dorsi flap have over a standard latissimus dorsi flap in breast reconstruction?",
+    a: "A decreased need for an additional breast implant.",
+    e: "The source states that an extended latissimus dorsi flap decreases the need for adjuvant breast implantation.",
+    p: "872"
+  },
+
+  {
+    id: "mammography-implant-quality-factors",
+    lessonId: "breast-imaging",
+    topic: "Breast Reconstruction & Pathology High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast imaging",
+    sectionTitle: "Breast imaging and implant complications",
+    q: "What factors affect mammographic quality in patients with breast implants?",
+    a: "Implant position, capsular contracture and native breast volume.",
+    e: "The source lists these three factors.",
+    p: "873"
+  },
+
+  {
+    id: "phyllodes-tumour-source",
+    lessonId: "breast-oncology",
+    topic: "Breast Reconstruction & Pathology High Yield",
+    world: "Breast Surgery",
+    sectionId: "breast-pathology-and-oncology",
+    sectionTitle: "Breast pathology and oncologic considerations",
+    q: "What is a phyllodes tumour, and how does the source describe its management?",
+    a: "It arises from periductal stromal cells; the source states that 90% are benign and describes local excision with close annual surveillance.",
+    e: "This reproduces the source's description and management.",
+    p: "877"
+  },
+
+  {
+    id: "post-reduction-fat-necrosis",
+    lessonId: "breast-pathology",
+    topic: "Breast Reconstruction & Pathology High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast pathology",
+    sectionTitle: "Breast pathology and oncologic considerations",
+    q: "What is the diagnosis of a firm, painless breast mass appearing six weeks after reduction mammaplasty?",
+    a: "Fat necrosis.",
+    e: "The source gives fat necrosis as the diagnosis.",
+    p: "876"
+  },
+
+  {
+    id: "breast-carcinoma-after-reduction",
+    lessonId: "breast-reconstruction",
+    topic: "Breast Reconstruction & Pathology High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast pathology",
+    sectionTitle: "Breast pathology and oncologic considerations",
+    q: "What is the next step when a reduction mammaplasty specimen contains invasive ductal carcinoma?",
+    a: "Determine tumour margins and decide whether completion mastectomy is required.",
+    e: "Determine tumour margins and decide whether completion mastectomy is required.",
+    p: "871"
+  },
+
+  {
+    id: "fibroadenoma-adolescent-asymmetry",
+    lessonId: "breast-pathology",
+    topic: "Breast Reconstruction & Pathology High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast pathology",
+    sectionTitle: "Breast pathology and oncologic considerations",
+    q: "What is the source's most common cause of progressive unilateral breast enlargement with a palpable mass in a teenage girl?",
+    a: "Fibroadenoma; the source states that it should be excised.",
+    e: "This is the diagnosis and management stated in the source.",
+    p: "873"
+  },
+
+  {
+    id: "brca-risk-source",
+    lessonId: "breast-oncology",
+    topic: "Breast Reconstruction & Pathology High Yield",
+    world: "Breast Surgery",
+    sectionId: "breast-pathology-and-oncology",
+    sectionTitle: "Breast pathology and oncologic considerations",
+    q: "What lifetime breast cancer risks does the source report for BRCA1 and BRCA2?",
+    a: "7% for men with BRCA2, 85% for women with BRCA1 and 60% for women with BRCA2.",
+    e: "These risk figures are reproduced from the source.",
+    p: "872, 877"
+  },
+
+  {
+    id: "breast-sensory-innervation",
+    lessonId: "breast-anatomy",
+    topic: "Breast Reconstruction & Pathology High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast anatomy",
+    sectionTitle: "Breast anatomy and landmarks",
+    q: "What nerves provide sensation to the nipple–areola complex and other breast regions?",
+    a: "NAC sensation is mainly from the fourth intercostal nerve, with anterolateral branches of the third to fifth intercostal nerves also described. The source describes cervical branches from the third and fourth for the upper breast and anterior cutaneous branches for the medial and inferior breast.",
+    e: "The answer consolidates the source's separate descriptions of breast sensory territories.",
+    p: "873, 875"
+  },
+
+  {
+    id: "lateral-pectoral-dissection-nac-sensation",
+    lessonId: "breast-anatomy",
+    topic: "Breast Reconstruction & Pathology High Yield",
+    world: "Breast Surgery",
+    sectionId: "Breast anatomy",
+    sectionTitle: "Breast anatomy and landmarks",
+    q: "What sensory complication may follow sharp dissection lateral to the lateral edge of pectoralis major during augmentation?",
+    a: "Numbness of the nipple–areola complex.",
+    e: "The source attributes NAC sensation to the fourth and fifth anterolateral intercostal nerves in this context.",
+    p: "872"
+  },
+
+  {
     id: "chest-wall-deformities-breast",
     lessonId: "breast-congenital-deformity",
     topic: "Breast Reconstruction & Pathology High Yield",
@@ -999,19 +1038,6 @@ const rows: Row[] = [
   },
 
   {
-    id: "fat-grafting-cpt-source",
-    lessonId: "breast-reconstruction",
-    topic: "Breast Aesthetic & Reduction High Yield",
-    world: "Breast Surgery",
-    sectionId: "Breast reconstruction",
-    sectionTitle: "Breast reconstruction",
-    q: "Which CPT code does the source give for fat grafting?",
-    a: "CPT 20926.",
-    e: "The source describes code 20926 for tissue grafts, including fat grafting.",
-    p: "871"
-  },
-
-  {
     id: 'post-reduction-mammographic-patterns',
     lessonId: 'breast-reduction',
     topic: "Breast Reconstruction & Pathology High Yield",
@@ -1022,19 +1048,6 @@ const rows: Row[] = [
     a: 'Parenchymal redistribution, architectural distortion and scarring, focal asymmetry, fat necrosis, oil cysts and evolving dystrophic calcifications.',
     e: 'These findings can mimic malignancy. Compare with prior studies and use diagnostic imaging or biopsy when a finding is new, suspicious or not confidently explained; continue routine screening according to age and individual risk.',
     p: '873',
-  },
-
-  {
-    id: "gynecomastia-medication-causes",
-    lessonId: "gynecomastia",
-    topic: "Breast Aesthetic & Reduction High Yield",
-    world: "Breast Surgery",
-    sectionId: "Gynecomastia",
-    sectionTitle: "Gynecomastia",
-    q: "Which medications does the source list as possible causes of gynecomastia?",
-    a: "Tagamet, digoxin, minocycline and spironolactone.",
-    e: "Medication names are reproduced from the source.",
-    p: "874"
   },
 
   {
@@ -1090,19 +1103,6 @@ const rows: Row[] = [
   },
 
   {
-    id: "gynecomastia-treatment-options",
-    lessonId: "gynecomastia",
-    topic: "Breast Aesthetic & Reduction High Yield",
-    world: "Breast Surgery",
-    sectionId: "Gynecomastia",
-    sectionTitle: "Gynecomastia",
-    q: "Which treatment methods for gynecomastia are listed in the source?",
-    a: "Suction lipectomy, concentric skin excision, amputation with free nipple grafting, and glandular resection with liposuction.",
-    e: "These are the listed methods.",
-    p: "875"
-  },
-
-  {
     id: "dermabrasion-depth",
     lessonId: "dermabrasion",
     topic: "Skin & Laser High Yield",
@@ -1112,6 +1112,19 @@ const rows: Row[] = [
     q: "At what depth is conventional facial dermabrasion generally performed?",
     a: "It is performed to the papillary dermis or upper portion of the dermis, with depth controlled by the clinical endpoint.",
     e: "Excessive depth increases the risk of scarring and pigmentary change. Treat selected scars and rhytids with careful attention to skin thickness and anatomic subunits.",
+    p: "895"
+  },
+
+  {
+    id: "skin-hair-follicle-level",
+    lessonId: "skin-care",
+    topic: "Skin & Laser High Yield",
+    world: "Aesthetic Surgery",
+    sectionId: "skin-anatomy",
+    sectionTitle: "Skin anatomy",
+    q: "At what skin level does the source locate hair follicles?",
+    a: "At the subcutaneous level.",
+    e: "The source gives the subcutaneous level.",
     p: "895"
   },
 
@@ -1155,6 +1168,32 @@ const rows: Row[] = [
   },
 
   {
+    id: "skin-botulinum-a-vs-b",
+    lessonId: "skin-care",
+    topic: "Skin & Laser High Yield",
+    world: "Aesthetic Surgery",
+    sectionId: "injectables",
+    sectionTitle: "Injectables and facial rejuvenation",
+    q: "How does the source compare botulinum toxin type A with type B?",
+    a: "Type B has a lower pH, causing more injection pain, shorter duration, quicker onset and greater diffusion.",
+    e: "These comparative features are reproduced from the source.",
+    p: "896"
+  },
+
+  {
+    id: "skin-botox-albumin-sensitivity",
+    lessonId: "skin-care",
+    topic: "Skin & Laser High Yield",
+    world: "Aesthetic Surgery",
+    sectionId: "injectables",
+    sectionTitle: "Injectables and facial rejuvenation",
+    q: "In which patients does the source advise against botulinum toxin injection?",
+    a: "Patients with egg or albumin sensitivity.",
+    e: "This contraindication is stated in the source.",
+    p: "894"
+  },
+
+  {
     id: "topical-vitamin-c-mechanism",
     lessonId: "skin-care",
     topic: "Skin & Laser High Yield",
@@ -1168,6 +1207,19 @@ const rows: Row[] = [
   },
 
   {
+    id: "skin-tretinoin-collagen",
+    lessonId: "skin-care",
+    topic: "Skin & Laser High Yield",
+    world: "Aesthetic Surgery",
+    sectionId: "topical-agents",
+    sectionTitle: "Topical agents and photoaging",
+    q: "What collagen change does the source report with tretinoin treatment for periorbital rhytids?",
+    a: "Increased type III collagen over 6–12 months, with up to an 80% increase.",
+    e: "This figure and time interval are stated in the source.",
+    p: "896"
+  },
+
+  {
     id: "tretinoin-collagen-effect",
     lessonId: "skin-care",
     topic: "Skin & Laser High Yield",
@@ -1178,6 +1230,19 @@ const rows: Row[] = [
     a: "Tretinoin can increase dermal collagen, including type I and III collagen, and improve dermal thickness and elasticity over time.",
     e: "The response is gradual and depends on concentration, adherence and tolerability. Counsel about irritation, gradual introduction and photoprotection.",
     p: "895–896"
+  },
+
+  {
+    id: "skin-gorlin-syndrome",
+    lessonId: "skin-oncology",
+    topic: "Skin & Laser High Yield",
+    world: "Aesthetic Surgery",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology",
+    q: "What features of Gorlin syndrome are listed in the source?",
+    a: "Nevoid basal cell carcinoma syndrome with autosomal dominant inheritance, multiple basal cell carcinomas, mandibular cysts and intracranial calcifications.",
+    e: "This is a concise consolidation of the source's feature list.",
+    p: "896"
   },
 
   {
@@ -1203,6 +1268,45 @@ const rows: Row[] = [
     q: "What is a useful procedural option for a narrow, deep ice-pick acne scar?",
     a: "Punch excision is a useful option for selected deep ice-pick scars.",
     e: "Choose treatment by scar morphology. Broad rolling scars and boxcar scars require different approaches; combine methods when appropriate.",
+    p: "895"
+  },
+
+  {
+    id: "skin-pachydermoperiostosis",
+    lessonId: "skin-oncology",
+    topic: "Skin & Laser High Yield",
+    world: "Aesthetic Surgery",
+    sectionId: "skin-disorders",
+    sectionTitle: "Skin disorders",
+    q: "What is pachydermoperiostosis?",
+    a: "A genetic syndrome resulting in enlargement of the hands, feet, eyelids and toes.",
+    e: "This is the source's description.",
+    p: "895"
+  },
+
+  {
+    id: "skin-botox-mechanism",
+    lessonId: "skin-care",
+    topic: "Skin & Laser High Yield",
+    world: "Aesthetic Surgery",
+    sectionId: "injectables",
+    sectionTitle: "Injectables and facial rejuvenation",
+    q: "What is the mechanism of action of botulinum toxin according to the source?",
+    a: "It prevents acetylcholine uptake.",
+    e: "This is the mechanism stated in the source.",
+    p: "894"
+  },
+
+  {
+    id: "skin-botox-onset-duration",
+    lessonId: "skin-care",
+    topic: "Skin & Laser High Yield",
+    world: "Aesthetic Surgery",
+    sectionId: "injectables",
+    sectionTitle: "Injectables and facial rejuvenation",
+    q: "What onset and duration of effect does the source report for botulinum toxin?",
+    a: "Onset begins in 3–7 days and the effect lasts 4–6 months.",
+    e: "These timings are reproduced from the source.",
     p: "895"
   },
 
@@ -1233,6 +1337,19 @@ const rows: Row[] = [
   },
 
   {
+    id: "skin-bovine-collagen-test",
+    lessonId: "skin-care",
+    topic: "Skin & Laser High Yield",
+    world: "Aesthetic Surgery",
+    sectionId: "injectables",
+    sectionTitle: "Injectables and facial rejuvenation",
+    q: "What test does the source recommend before using bovine collagen fillers?",
+    a: "A skin test to assess for an allergic reaction.",
+    e: "The source specifies a skin test.",
+    p: "896"
+  },
+
+  {
     id: "actinic-keratosis-field-treatment",
     lessonId: "skin-oncology",
     topic: "Skin & Laser High Yield",
@@ -1243,6 +1360,110 @@ const rows: Row[] = [
     a: "Topical 5-fluorouracil is an established field treatment option.",
     e: "Confirm the diagnosis and consider lesion-directed alternatives or other field therapies according to patient factors. Counsel about the expected inflammatory treatment response.",
     p: "896"
+  },
+
+  {
+    id: "skin-keloid-itch-treatment",
+    lessonId: "skin-care",
+    topic: "Skin & Laser High Yield",
+    world: "Aesthetic Surgery",
+    sectionId: "scars-keloids",
+    sectionTitle: "Scars and keloids",
+    q: "What treatment does the source give for burning and itching associated with keloids?",
+    a: "Intralesional steroid injection.",
+    e: "This is the treatment stated in the source.",
+    p: "895"
+  },
+
+  {
+    id: "skin-tca-fine-rhytids",
+    lessonId: "chemical-peels",
+    topic: "Skin & Laser High Yield",
+    world: "Aesthetic Surgery",
+    sectionId: "chemical-peels",
+    sectionTitle: "Chemical peels",
+    q: "Which agent and concentration range does the source give for rejuvenation of fine facial rhytids?",
+    a: "Trichloroacetic acid (TCA), 15–35%.",
+    e: "The source gives TCA at 15–35%.",
+    p: "894"
+  },
+
+  {
+    id: "skin-hydroquinone-before-dermabrasion",
+    lessonId: "dermabrasion",
+    topic: "Skin & Laser High Yield",
+    world: "Aesthetic Surgery",
+    sectionId: "dermabrasion",
+    sectionTitle: "Dermabrasion and resurfacing",
+    q: "Which agents are administered before dermabrasion to prevent hyperpigmentation?",
+    a: "Hydroquinones.",
+    e: "The source names hydroquinones.",
+    p: "894"
+  },
+
+  {
+    id: "skin-bcc-morpheaform-mohs",
+    lessonId: "skin-oncology",
+    topic: "Skin & Laser High Yield",
+    world: "Aesthetic Surgery",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology",
+    q: "Which basal cell carcinoma subtype requires additional excision using Mohs technique according to the source?",
+    a: "Morpheaform (sclerosing) basal cell carcinoma.",
+    e: "The source identifies the morpheaform or sclerosing subtype.",
+    p: "893"
+  },
+
+  {
+    id: "skin-blue-green-tattoo-lasers",
+    lessonId: "laser-resurfacing",
+    topic: "Skin & Laser High Yield",
+    world: "Aesthetic Surgery",
+    sectionId: "tattoo-lasers",
+    sectionTitle: "Tattoo laser treatment",
+    q: "Which lasers does the source list for blue-green tattoo pigments?",
+    a: "Q-switched Nd:YAG and alexandrite lasers.",
+    e: "Both are listed in the source.",
+    p: "895"
+  },
+
+  {
+    id: "skin-retinoid-preparation",
+    lessonId: "dermabrasion",
+    topic: "Skin & Laser High Yield",
+    world: "Aesthetic Surgery",
+    sectionId: "dermabrasion",
+    sectionTitle: "Dermabrasion and resurfacing",
+    q: "Which retinoid is used for skin preparation before dermabrasion, and what does the source state about isotretinoin?",
+    a: "Tretinoin is used. The source states that isotretinoin is contraindicated for one year before laser or dermabrasion because of scarring and delayed-healing risk.",
+    e: "This reproduces the source's stated preparation and precaution.",
+    p: "894"
+  },
+
+  {
+    id: "skin-ndyag-colours",
+    lessonId: "laser-resurfacing",
+    topic: "Skin & Laser High Yield",
+    world: "Aesthetic Surgery",
+    sectionId: "tattoo-lasers",
+    sectionTitle: "Tattoo laser treatment",
+    q: "Which tattoo pigment colours does the source associate with the Nd:YAG laser?",
+    a: "Red, brown and orange.",
+    e: "These colours are listed in the source.",
+    p: "895"
+  },
+
+  {
+    id: "skin-ruby-laser-colours",
+    lessonId: "laser-resurfacing",
+    topic: "Skin & Laser High Yield",
+    world: "Aesthetic Surgery",
+    sectionId: "tattoo-lasers",
+    sectionTitle: "Tattoo laser treatment",
+    q: "Which tattoo pigments does the source associate with the Q-switched ruby laser?",
+    a: "Purple and violet pigments.",
+    e: "These colours are listed in the source.",
+    p: "895"
   },
 
   {
@@ -1259,6 +1480,58 @@ const rows: Row[] = [
   },
 
   {
+    id: "skin-fitzpatrick-risk",
+    lessonId: "chemical-peels",
+    topic: "Skin & Laser High Yield",
+    world: "Aesthetic Surgery",
+    sectionId: "chemical-peels",
+    sectionTitle: "Chemical peels",
+    q: "Why is Fitzpatrick skin typing important before chemical peeling, and which types does the source identify as at risk for pigmentary change?",
+    a: "It helps assess the risk of pigmentary changes after chemical peeling. The source identifies Fitzpatrick types IV, V and VI as at risk.",
+    e: "The risk groups are reproduced from the source.",
+    p: "896"
+  },
+
+  {
+    id: "body-ual-thermal-injury",
+    lessonId: "liposuction",
+    topic: "Trunk & Lower Extremity High Yield",
+    world: "Trunk & Lower Extremity",
+    sectionId: "liposuction-techniques",
+    sectionTitle: "Liposuction techniques",
+    q: "Compared with suction-assisted lipectomy, what complication is more likely with ultrasound-assisted liposuction?",
+    a: "Thermal injury.",
+    e: "The source identifies thermal injury in addition to contour irregularities.",
+    p: "892"
+  },
+
+  {
+    id: "body-wet-technique-definition",
+    lessonId: "liposuction",
+    topic: "Trunk & Lower Extremity High Yield",
+    world: "Trunk & Lower Extremity",
+    sectionId: "liposuction-techniques",
+    sectionTitle: "Liposuction techniques",
+    q: "How does the source define the wet technique of liposuction?",
+    a: "Injection of 100–300 cc of wetting solution per area, regardless of the amount of aspirate removed.",
+    e: "This is the source's definition.",
+    p: "892"
+  },
+
+  {
+    id: "body-smoking-abdominoplasty",
+    lessonId: "abdominoplasty",
+    topic: "Trunk & Lower Extremity High Yield",
+    world: "Trunk & Lower Extremity",
+    sectionId: "abdominoplasty-complications",
+    sectionTitle: "Abdominoplasty complications",
+    q: "In what proportion of patients undergoing abdominoplasty does the source report smoking-related complications?",
+    a: "50%.",
+    e: "This is the proportion reported in the source.",
+    p: "892"
+  },
+
+  {
     id: 'mini-abdominoplasty-umbilicus',
     lessonId: 'abdominoplasty',
     topic: "Trunk & Lower Extremity High Yield",
@@ -1272,6 +1545,123 @@ const rows: Row[] = [
   },
 
   {
+    id: "body-clavipectoral-fascia-arm-laxity",
+    lessonId: "abdominoplasty",
+    topic: "Trunk & Lower Extremity High Yield",
+    world: "Trunk & Lower Extremity",
+    sectionId: "brachioplasty",
+    sectionTitle: "Arm contouring",
+    q: "Laxity of which structure is associated with arm skin laxity after massive weight loss?",
+    a: "The clavipectoral fascia.",
+    e: "This is the structure named in the source.",
+    p: "893"
+  },
+
+  {
+    id: "body-lower-body-lift-massive-loss",
+    lessonId: "abdominoplasty",
+    topic: "Trunk & Lower Extremity High Yield",
+    world: "Trunk & Lower Extremity",
+    sectionId: "massive-weight-loss",
+    sectionTitle: "Massive weight loss and body contouring",
+    q: "What body-contouring procedure does the source recommend for a patient who has lost 140 lb after gastric bypass?",
+    a: "Lower body lift.",
+    e: "This is the procedure specified in the source case.",
+    p: "893"
+  },
+
+  {
+    id: "body-genitofemoral-nerve",
+    lessonId: "abdominoplasty",
+    topic: "Trunk & Lower Extremity High Yield",
+    world: "Trunk & Lower Extremity",
+    sectionId: "abdominoplasty-nerve-risk",
+    sectionTitle: "Abdominoplasty and nerve injury",
+    q: "What cutaneous territories are supplied by the genitofemoral nerve in the source?",
+    a: "Skin of the scrotum, mons pubis, labia and the superior portion of the femoral triangle.",
+    e: "The source lists these sensory territories.",
+    p: "891"
+  },
+
+  {
+    id: "body-iliohypogastric-nerve",
+    lessonId: "abdominoplasty",
+    topic: "Trunk & Lower Extremity High Yield",
+    world: "Trunk & Lower Extremity",
+    sectionId: "abdominoplasty-nerve-risk",
+    sectionTitle: "Abdominoplasty and nerve injury",
+    q: "What cutaneous territory does the iliohypogastric nerve supply?",
+    a: "Skin of the lateral buttocks and abdomen above the pubis.",
+    e: "The source lists this sensory territory.",
+    p: "892"
+  },
+
+  {
+    id: "body-ilioinguinal-nerve",
+    lessonId: "abdominoplasty",
+    topic: "Trunk & Lower Extremity High Yield",
+    world: "Trunk & Lower Extremity",
+    sectionId: "abdominoplasty-nerve-risk",
+    sectionTitle: "Abdominoplasty and nerve injury",
+    q: "What cutaneous territory does the ilioinguinal nerve supply?",
+    a: "The superomedial thigh and scrotum or mons pubis.",
+    e: "The source lists this sensory territory.",
+    p: "892"
+  },
+
+  {
+    id: "body-obturator-nerve",
+    lessonId: "abdominoplasty",
+    topic: "Trunk & Lower Extremity High Yield",
+    world: "Trunk & Lower Extremity",
+    sectionId: "abdominoplasty-nerve-risk",
+    sectionTitle: "Abdominoplasty and nerve injury",
+    q: "What cutaneous territory is supplied by the obturator nerve in the source?",
+    a: "The skin of the medial and lower thigh.",
+    e: "The source gives this sensory territory.",
+    p: "892"
+  },
+
+  {
+    id: "body-wernicke-after-weight-loss",
+    lessonId: "abdominoplasty",
+    topic: "Trunk & Lower Extremity High Yield",
+    world: "Trunk & Lower Extremity",
+    sectionId: "massive-weight-loss",
+    sectionTitle: "Massive weight loss and body contouring",
+    q: "What diagnosis should be considered in a disoriented patient after massive weight-loss surgery?",
+    a: "Wernicke–Korsakoff encephalopathy due to thiamine deficiency; the source states that treatment is intravenous thiamine.",
+    e: "The source links malnutrition after massive weight loss with thiamine deficiency and recommends intravenous thiamine.",
+    p: "891"
+  },
+
+  {
+    id: "body-wet-technique-300ml",
+    lessonId: "liposuction",
+    topic: "Trunk & Lower Extremity High Yield",
+    world: "Trunk & Lower Extremity",
+    sectionId: "liposuction-techniques",
+    sectionTitle: "Liposuction techniques",
+    q: "What fluid volume and blood proportion does the source associate with the wet technique?",
+    a: "300 mL of fluid per region, with 25% blood in the aspirate.",
+    e: "These values are stated in the source.",
+    p: "892"
+  },
+
+  {
+    id: "body-superwet-ratio",
+    lessonId: "liposuction",
+    topic: "Trunk & Lower Extremity High Yield",
+    world: "Trunk & Lower Extremity",
+    sectionId: "liposuction-techniques",
+    sectionTitle: "Liposuction techniques",
+    q: "What infiltrate-to-aspirate ratio defines the superwet technique?",
+    a: "A 1:1 ratio.",
+    e: "The source identifies a 1:1 infiltrate-to-aspirate ratio as superwet.",
+    p: "892"
+  },
+
+  {
     id: 'madelung-disease-definition',
     lessonId: 'liposuction',
     topic: "Trunk & Lower Extremity High Yield",
@@ -1282,6 +1672,58 @@ const rows: Row[] = [
     a: 'Benign symmetric lipomatosis with diffuse, non-encapsulated fat deposits, often around the neck, shoulders and upper trunk.',
     e: 'It is distinct from ordinary localised lipomas. Assess the distribution, symptoms, comorbidities and recurrence risk before considering debulking.',
     p: '893',
+  },
+
+  {
+    id: "body-lfcn-course",
+    lessonId: "abdominoplasty",
+    topic: "Trunk & Lower Extremity High Yield",
+    world: "Trunk & Lower Extremity",
+    sectionId: "abdominoplasty-nerve-risk",
+    sectionTitle: "Abdominoplasty and nerve injury",
+    q: "What is the course of the lateral femoral cutaneous nerve relevant to abdominoplasty?",
+    a: "It arises from L2–L3, passes 1 cm medial to the ASIS, runs superficial to sartorius and branches anteriorly and posteriorly.",
+    e: "The course is reproduced from the source.",
+    p: "891"
+  },
+
+  {
+    id: "body-brachioplasty-common-complication",
+    lessonId: "abdominoplasty",
+    topic: "Trunk & Lower Extremity High Yield",
+    world: "Trunk & Lower Extremity",
+    sectionId: "brachioplasty",
+    sectionTitle: "Arm contouring",
+    q: "What is the most common complication of brachioplasty according to the source?",
+    a: "Hypertrophic scarring, reported in as many as 40% of patients.",
+    e: "The source reports hypertrophic scarring as the most common complication.",
+    p: "891"
+  },
+
+  {
+    id: "body-brachioplasty-scar-widening",
+    lessonId: "abdominoplasty",
+    topic: "Trunk & Lower Extremity High Yield",
+    world: "Trunk & Lower Extremity",
+    sectionId: "brachioplasty",
+    sectionTitle: "Arm contouring",
+    q: "What is the most frequent chronic complication after brachioplasty?",
+    a: "Scar widening.",
+    e: "The source distinguishes this chronic complication from hypertrophic scarring as the most common overall complication.",
+    p: "893"
+  },
+
+  {
+    id: "body-abdominoplasty-seroma",
+    lessonId: "abdominoplasty",
+    topic: "Trunk & Lower Extremity High Yield",
+    world: "Trunk & Lower Extremity",
+    sectionId: "abdominoplasty-complications",
+    sectionTitle: "Abdominoplasty complications",
+    q: "What is the most frequent complication of abdominoplasty combined with liposuction?",
+    a: "Seroma formation.",
+    e: "The source identifies seroma formation as the most frequent complication.",
+    p: "893"
   },
 
   {
@@ -1311,6 +1753,58 @@ const rows: Row[] = [
   },
 
   {
+    id: "body-suction-lipectomy-localized-fat",
+    lessonId: "liposuction",
+    topic: "Trunk & Lower Extremity High Yield",
+    world: "Trunk & Lower Extremity",
+    sectionId: "body-contouring",
+    sectionTitle: "Body contouring and liposuction",
+    q: "What procedure is appropriate in the source's example of a patient with good skin and muscle tone and localized excess fat?",
+    a: "Suction lipectomy.",
+    e: "The source recommends suction lipectomy for this presentation.",
+    p: "893"
+  },
+
+  {
+    id: "body-tumescent-ratio",
+    lessonId: "liposuction",
+    topic: "Trunk & Lower Extremity High Yield",
+    world: "Trunk & Lower Extremity",
+    sectionId: "liposuction-techniques",
+    sectionTitle: "Liposuction techniques",
+    q: "What wetting-solution-to-aspirate ratio defines the tumescent technique?",
+    a: "Two to three cc of wetting solution per 1 cc of aspirate.",
+    e: "The ratio is reproduced from the source.",
+    p: "892"
+  },
+
+  {
+    id: "body-lidocaine-peak",
+    lessonId: "liposuction",
+    topic: "Trunk & Lower Extremity High Yield",
+    world: "Trunk & Lower Extremity",
+    sectionId: "body-contouring",
+    sectionTitle: "Body contouring and liposuction",
+    q: "When do serum lidocaine concentrations peak after liposuction?",
+    a: "Approximately 12 hours postoperatively.",
+    e: "The source gives an approximate postoperative peak at 12 hours.",
+    p: "891"
+  },
+
+  {
+    id: "body-suprapubic-necrosis",
+    lessonId: "abdominoplasty",
+    topic: "Trunk & Lower Extremity High Yield",
+    world: "Trunk & Lower Extremity",
+    sectionId: "abdominoplasty-complications",
+    sectionTitle: "Abdominoplasty complications",
+    q: "Which area of the abdominoplasty incision is most at risk for ischemia and necrosis?",
+    a: "The suprapubic region; the lower midline flap is most at risk.",
+    e: "The source identifies the suprapubic lower midline flap as most vulnerable.",
+    p: "893"
+  },
+
+  {
     id: 'liposuction-fatal-complication',
     lessonId: 'liposuction',
     topic: "Trunk & Lower Extremity High Yield",
@@ -1337,6 +1831,19 @@ const rows: Row[] = [
   },
 
   {
+    id: "body-abdominoplasty-nerves",
+    lessonId: "abdominoplasty",
+    topic: "Trunk & Lower Extremity High Yield",
+    world: "Trunk & Lower Extremity",
+    sectionId: "abdominoplasty-nerve-risk",
+    sectionTitle: "Abdominoplasty and nerve injury",
+    q: "Which nerves are at risk during abdominoplasty according to the source?",
+    a: "Ilioinguinal, iliohypogastric and intercostal nerves.",
+    e: "These are the nerves listed in the source.",
+    p: "893"
+  },
+
+  {
     id: 'liposuction-selected-therapeutic-indications',
     lessonId: 'liposuction',
     topic: "Trunk & Lower Extremity High Yield",
@@ -1347,6 +1854,19 @@ const rows: Row[] = [
     a: 'Axillary hyperhidrosis, HIV-associated lipodystrophy, selected lymphoedema cases and Madelung disease.',
     e: 'These are selected indications, not universal first-line treatments. Confirm the diagnosis, evidence, expected benefit and alternatives before offering surgery.',
     p: '893',
+  },
+
+  {
+    id: "body-thigh-lift-sfs",
+    lessonId: "abdominoplasty",
+    topic: "Trunk & Lower Extremity High Yield",
+    world: "Trunk & Lower Extremity",
+    sectionId: "thigh-lift",
+    sectionTitle: "Thigh lift",
+    q: "Which technique does the source state decreases recurrence after thigh lift?",
+    a: "Superficial fascial system suspension, anchoring the skin flap to Colles fascia.",
+    e: "The source specifies superficial fascial system suspension and anchoring to Colles fascia.",
+    p: "892"
   },
 
   {
@@ -1373,6 +1893,19 @@ const rows: Row[] = [
     a: 'Abdominoplasty is a high-risk aesthetic procedure for VTE, particularly with patient and combined-procedure risk factors.',
     e: 'Use individual risk stratification, mechanical and pharmacological prophylaxis when indicated, early mobilisation and careful operative planning; do not rely on a single procedure ranking.',
     p: '891',
+  },
+
+  {
+    id: "body-tumescent-blood-loss",
+    lessonId: "liposuction",
+    topic: "Trunk & Lower Extremity High Yield",
+    world: "Trunk & Lower Extremity",
+    sectionId: "liposuction-techniques",
+    sectionTitle: "Liposuction techniques",
+    q: "With tumescence during suction lipectomy, what proportion of the aspirate is expected to be blood?",
+    a: "Approximately 1%.",
+    e: "The source gives 1% of the total aspirate.",
+    p: "892"
   },
 
   {
@@ -2545,498 +3078,6 @@ const rows: Row[] = [
     p: "921"
   },
 
-  {
-    id: "body-lidocaine-peak",
-    lessonId: "pearls-chapter-93",
-    topic: "Trunk & Lower Extremity High Yield",
-    world: "Trunk & Lower Extremity",
-    sectionId: "body-contouring",
-    sectionTitle: "Body contouring and liposuction",
-    q: "When do serum lidocaine concentrations peak after liposuction?",
-    a: "Approximately 12 hours postoperatively.",
-    e: "The source gives an approximate postoperative peak at 12 hours.",
-    p: "891"
-  },
-  {
-    id: "body-wernicke-after-weight-loss",
-    lessonId: "pearls-chapter-93",
-    topic: "Trunk & Lower Extremity High Yield",
-    world: "Trunk & Lower Extremity",
-    sectionId: "massive-weight-loss",
-    sectionTitle: "Massive weight loss and body contouring",
-    q: "What diagnosis should be considered in a disoriented patient after massive weight-loss surgery?",
-    a: "Wernicke–Korsakoff encephalopathy due to thiamine deficiency; the source states that treatment is intravenous thiamine.",
-    e: "The source links malnutrition after massive weight loss with thiamine deficiency and recommends intravenous thiamine.",
-    p: "891"
-  },
-  {
-    id: "body-brachioplasty-common-complication",
-    lessonId: "pearls-chapter-93",
-    topic: "Trunk & Lower Extremity High Yield",
-    world: "Trunk & Lower Extremity",
-    sectionId: "brachioplasty",
-    sectionTitle: "Arm contouring",
-    q: "What is the most common complication of brachioplasty according to the source?",
-    a: "Hypertrophic scarring, reported in as many as 40% of patients.",
-    e: "The source reports hypertrophic scarring as the most common complication.",
-    p: "891"
-  },
-  {
-    id: "body-lfcn-course",
-    lessonId: "pearls-chapter-93",
-    topic: "Trunk & Lower Extremity High Yield",
-    world: "Trunk & Lower Extremity",
-    sectionId: "abdominoplasty-nerve-risk",
-    sectionTitle: "Abdominoplasty and nerve injury",
-    q: "What is the course of the lateral femoral cutaneous nerve relevant to abdominoplasty?",
-    a: "It arises from L2–L3, passes 1 cm medial to the ASIS, runs superficial to sartorius and branches anteriorly and posteriorly.",
-    e: "The course is reproduced from the source.",
-    p: "891"
-  },
-  {
-    id: "body-genitofemoral-nerve",
-    lessonId: "pearls-chapter-93",
-    topic: "Trunk & Lower Extremity High Yield",
-    world: "Trunk & Lower Extremity",
-    sectionId: "abdominoplasty-nerve-risk",
-    sectionTitle: "Abdominoplasty and nerve injury",
-    q: "What cutaneous territories are supplied by the genitofemoral nerve in the source?",
-    a: "Skin of the scrotum, mons pubis, labia and the superior portion of the femoral triangle.",
-    e: "The source lists these sensory territories.",
-    p: "891"
-  },
-  {
-    id: "body-iliohypogastric-nerve",
-    lessonId: "pearls-chapter-93",
-    topic: "Trunk & Lower Extremity High Yield",
-    world: "Trunk & Lower Extremity",
-    sectionId: "abdominoplasty-nerve-risk",
-    sectionTitle: "Abdominoplasty and nerve injury",
-    q: "What cutaneous territory does the iliohypogastric nerve supply?",
-    a: "Skin of the lateral buttocks and abdomen above the pubis.",
-    e: "The source lists this sensory territory.",
-    p: "892"
-  },
-  {
-    id: "body-ilioinguinal-nerve",
-    lessonId: "pearls-chapter-93",
-    topic: "Trunk & Lower Extremity High Yield",
-    world: "Trunk & Lower Extremity",
-    sectionId: "abdominoplasty-nerve-risk",
-    sectionTitle: "Abdominoplasty and nerve injury",
-    q: "What cutaneous territory does the ilioinguinal nerve supply?",
-    a: "The superomedial thigh and scrotum or mons pubis.",
-    e: "The source lists this sensory territory.",
-    p: "892"
-  },
-  {
-    id: "body-obturator-nerve",
-    lessonId: "pearls-chapter-93",
-    topic: "Trunk & Lower Extremity High Yield",
-    world: "Trunk & Lower Extremity",
-    sectionId: "abdominoplasty-nerve-risk",
-    sectionTitle: "Abdominoplasty and nerve injury",
-    q: "What cutaneous territory is supplied by the obturator nerve in the source?",
-    a: "The skin of the medial and lower thigh.",
-    e: "The source gives this sensory territory.",
-    p: "892"
-  },
-  {
-    id: "body-tumescent-blood-loss",
-    lessonId: "pearls-chapter-93",
-    topic: "Trunk & Lower Extremity High Yield",
-    world: "Trunk & Lower Extremity",
-    sectionId: "liposuction-techniques",
-    sectionTitle: "Liposuction techniques",
-    q: "With tumescence during suction lipectomy, what proportion of the aspirate is expected to be blood?",
-    a: "Approximately 1%.",
-    e: "The source gives 1% of the total aspirate.",
-    p: "892"
-  },
-  {
-    id: "body-wet-technique-300ml",
-    lessonId: "pearls-chapter-93",
-    topic: "Trunk & Lower Extremity High Yield",
-    world: "Trunk & Lower Extremity",
-    sectionId: "liposuction-techniques",
-    sectionTitle: "Liposuction techniques",
-    q: "What fluid volume and blood proportion does the source associate with the wet technique?",
-    a: "300 mL of fluid per region, with 25% blood in the aspirate.",
-    e: "These values are stated in the source.",
-    p: "892"
-  },
-  {
-    id: "body-smoking-abdominoplasty",
-    lessonId: "pearls-chapter-93",
-    topic: "Trunk & Lower Extremity High Yield",
-    world: "Trunk & Lower Extremity",
-    sectionId: "abdominoplasty-complications",
-    sectionTitle: "Abdominoplasty complications",
-    q: "In what proportion of patients undergoing abdominoplasty does the source report smoking-related complications?",
-    a: "50%.",
-    e: "This is the proportion reported in the source.",
-    p: "892"
-  },
-  {
-    id: "body-ual-thermal-injury",
-    lessonId: "pearls-chapter-93",
-    topic: "Trunk & Lower Extremity High Yield",
-    world: "Trunk & Lower Extremity",
-    sectionId: "liposuction-techniques",
-    sectionTitle: "Liposuction techniques",
-    q: "Compared with suction-assisted lipectomy, what complication is more likely with ultrasound-assisted liposuction?",
-    a: "Thermal injury.",
-    e: "The source identifies thermal injury in addition to contour irregularities.",
-    p: "892"
-  },
-  {
-    id: "body-superwet-ratio",
-    lessonId: "pearls-chapter-93",
-    topic: "Trunk & Lower Extremity High Yield",
-    world: "Trunk & Lower Extremity",
-    sectionId: "liposuction-techniques",
-    sectionTitle: "Liposuction techniques",
-    q: "What infiltrate-to-aspirate ratio defines the superwet technique?",
-    a: "A 1:1 ratio.",
-    e: "The source identifies a 1:1 infiltrate-to-aspirate ratio as superwet.",
-    p: "892"
-  },
-  {
-    id: "body-tumescent-ratio",
-    lessonId: "pearls-chapter-93",
-    topic: "Trunk & Lower Extremity High Yield",
-    world: "Trunk & Lower Extremity",
-    sectionId: "liposuction-techniques",
-    sectionTitle: "Liposuction techniques",
-    q: "What wetting-solution-to-aspirate ratio defines the tumescent technique?",
-    a: "Two to three cc of wetting solution per 1 cc of aspirate.",
-    e: "The ratio is reproduced from the source.",
-    p: "892"
-  },
-  {
-    id: "body-wet-technique-definition",
-    lessonId: "pearls-chapter-93",
-    topic: "Trunk & Lower Extremity High Yield",
-    world: "Trunk & Lower Extremity",
-    sectionId: "liposuction-techniques",
-    sectionTitle: "Liposuction techniques",
-    q: "How does the source define the wet technique of liposuction?",
-    a: "Injection of 100–300 cc of wetting solution per area, regardless of the amount of aspirate removed.",
-    e: "This is the source's definition.",
-    p: "892"
-  },
-  {
-    id: "body-thigh-lift-sfs",
-    lessonId: "pearls-chapter-93",
-    topic: "Trunk & Lower Extremity High Yield",
-    world: "Trunk & Lower Extremity",
-    sectionId: "thigh-lift",
-    sectionTitle: "Thigh lift",
-    q: "Which technique does the source state decreases recurrence after thigh lift?",
-    a: "Superficial fascial system suspension, anchoring the skin flap to Colles fascia.",
-    e: "The source specifies superficial fascial system suspension and anchoring to Colles fascia.",
-    p: "892"
-  },
-  {
-    id: "body-brachioplasty-scar-widening",
-    lessonId: "pearls-chapter-93",
-    topic: "Trunk & Lower Extremity High Yield",
-    world: "Trunk & Lower Extremity",
-    sectionId: "brachioplasty",
-    sectionTitle: "Arm contouring",
-    q: "What is the most frequent chronic complication after brachioplasty?",
-    a: "Scar widening.",
-    e: "The source distinguishes this chronic complication from hypertrophic scarring as the most common overall complication.",
-    p: "893"
-  },
-  {
-    id: "body-abdominoplasty-nerves",
-    lessonId: "pearls-chapter-93",
-    topic: "Trunk & Lower Extremity High Yield",
-    world: "Trunk & Lower Extremity",
-    sectionId: "abdominoplasty-nerve-risk",
-    sectionTitle: "Abdominoplasty and nerve injury",
-    q: "Which nerves are at risk during abdominoplasty according to the source?",
-    a: "Ilioinguinal, iliohypogastric and intercostal nerves.",
-    e: "These are the nerves listed in the source.",
-    p: "893"
-  },
-  {
-    id: "body-lower-body-lift-massive-loss",
-    lessonId: "pearls-chapter-93",
-    topic: "Trunk & Lower Extremity High Yield",
-    world: "Trunk & Lower Extremity",
-    sectionId: "massive-weight-loss",
-    sectionTitle: "Massive weight loss and body contouring",
-    q: "What body-contouring procedure does the source recommend for a patient who has lost 140 lb after gastric bypass?",
-    a: "Lower body lift.",
-    e: "This is the procedure specified in the source case.",
-    p: "893"
-  },
-  {
-    id: "body-suction-lipectomy-localized-fat",
-    lessonId: "pearls-chapter-93",
-    topic: "Trunk & Lower Extremity High Yield",
-    world: "Trunk & Lower Extremity",
-    sectionId: "body-contouring",
-    sectionTitle: "Body contouring and liposuction",
-    q: "What procedure is appropriate in the source's example of a patient with good skin and muscle tone and localized excess fat?",
-    a: "Suction lipectomy.",
-    e: "The source recommends suction lipectomy for this presentation.",
-    p: "893"
-  },
-  {
-    id: "body-suprapubic-necrosis",
-    lessonId: "pearls-chapter-93",
-    topic: "Trunk & Lower Extremity High Yield",
-    world: "Trunk & Lower Extremity",
-    sectionId: "abdominoplasty-complications",
-    sectionTitle: "Abdominoplasty complications",
-    q: "Which area of the abdominoplasty incision is most at risk for ischemia and necrosis?",
-    a: "The suprapubic region; the lower midline flap is most at risk.",
-    e: "The source identifies the suprapubic lower midline flap as most vulnerable.",
-    p: "893"
-  },
-  {
-    id: "body-clavipectoral-fascia-arm-laxity",
-    lessonId: "pearls-chapter-93",
-    topic: "Trunk & Lower Extremity High Yield",
-    world: "Trunk & Lower Extremity",
-    sectionId: "brachioplasty",
-    sectionTitle: "Arm contouring",
-    q: "Laxity of which structure is associated with arm skin laxity after massive weight loss?",
-    a: "The clavipectoral fascia.",
-    e: "This is the structure named in the source.",
-    p: "893"
-  },
-  {
-    id: "body-abdominoplasty-seroma",
-    lessonId: "pearls-chapter-93",
-    topic: "Trunk & Lower Extremity High Yield",
-    world: "Trunk & Lower Extremity",
-    sectionId: "abdominoplasty-complications",
-    sectionTitle: "Abdominoplasty complications",
-    q: "What is the most frequent complication of abdominoplasty combined with liposuction?",
-    a: "Seroma formation.",
-    e: "The source identifies seroma formation as the most frequent complication.",
-    p: "893"
-  },
-  {
-    id: "skin-bcc-morpheaform-mohs",
-    lessonId: "pearls-chapter-93",
-    topic: "Skin & Laser High Yield",
-    world: "Aesthetic Surgery",
-    sectionId: "skin-oncology",
-    sectionTitle: "Skin oncology",
-    q: "Which basal cell carcinoma subtype requires additional excision using Mohs technique according to the source?",
-    a: "Morpheaform (sclerosing) basal cell carcinoma.",
-    e: "The source identifies the morpheaform or sclerosing subtype.",
-    p: "893"
-  },
-  {
-    id: "skin-botox-albumin-sensitivity",
-    lessonId: "pearls-chapter-93",
-    topic: "Skin & Laser High Yield",
-    world: "Aesthetic Surgery",
-    sectionId: "injectables",
-    sectionTitle: "Injectables and facial rejuvenation",
-    q: "In which patients does the source advise against botulinum toxin injection?",
-    a: "Patients with egg or albumin sensitivity.",
-    e: "This contraindication is stated in the source.",
-    p: "894"
-  },
-  {
-    id: "skin-tca-fine-rhytids",
-    lessonId: "pearls-chapter-93",
-    topic: "Skin & Laser High Yield",
-    world: "Aesthetic Surgery",
-    sectionId: "chemical-peels",
-    sectionTitle: "Chemical peels",
-    q: "Which agent and concentration range does the source give for rejuvenation of fine facial rhytids?",
-    a: "Trichloroacetic acid (TCA), 15–35%.",
-    e: "The source gives TCA at 15–35%.",
-    p: "894"
-  },
-  {
-    id: "skin-hydroquinone-before-dermabrasion",
-    lessonId: "pearls-chapter-93",
-    topic: "Skin & Laser High Yield",
-    world: "Aesthetic Surgery",
-    sectionId: "dermabrasion",
-    sectionTitle: "Dermabrasion and resurfacing",
-    q: "Which agents are administered before dermabrasion to prevent hyperpigmentation?",
-    a: "Hydroquinones.",
-    e: "The source names hydroquinones.",
-    p: "894"
-  },
-  {
-    id: "skin-retinoid-preparation",
-    lessonId: "pearls-chapter-93",
-    topic: "Skin & Laser High Yield",
-    world: "Aesthetic Surgery",
-    sectionId: "dermabrasion",
-    sectionTitle: "Dermabrasion and resurfacing",
-    q: "Which retinoid is used for skin preparation before dermabrasion, and what does the source state about isotretinoin?",
-    a: "Tretinoin is used. The source states that isotretinoin is contraindicated for one year before laser or dermabrasion because of scarring and delayed-healing risk.",
-    e: "This reproduces the source's stated preparation and precaution.",
-    p: "894"
-  },
-  {
-    id: "skin-botox-mechanism",
-    lessonId: "pearls-chapter-93",
-    topic: "Skin & Laser High Yield",
-    world: "Aesthetic Surgery",
-    sectionId: "injectables",
-    sectionTitle: "Injectables and facial rejuvenation",
-    q: "What is the mechanism of action of botulinum toxin according to the source?",
-    a: "It prevents acetylcholine uptake.",
-    e: "This is the mechanism stated in the source.",
-    p: "894"
-  },
-  {
-    id: "skin-botox-onset-duration",
-    lessonId: "pearls-chapter-93",
-    topic: "Skin & Laser High Yield",
-    world: "Aesthetic Surgery",
-    sectionId: "injectables",
-    sectionTitle: "Injectables and facial rejuvenation",
-    q: "What onset and duration of effect does the source report for botulinum toxin?",
-    a: "Onset begins in 3–7 days and the effect lasts 4–6 months.",
-    e: "These timings are reproduced from the source.",
-    p: "895"
-  },
-  {
-    id: "skin-pachydermoperiostosis",
-    lessonId: "pearls-chapter-93",
-    topic: "Skin & Laser High Yield",
-    world: "Aesthetic Surgery",
-    sectionId: "skin-disorders",
-    sectionTitle: "Skin disorders",
-    q: "What is pachydermoperiostosis?",
-    a: "A genetic syndrome resulting in enlargement of the hands, feet, eyelids and toes.",
-    e: "This is the source's description.",
-    p: "895"
-  },
-  {
-    id: "skin-hair-follicle-level",
-    lessonId: "pearls-chapter-93",
-    topic: "Skin & Laser High Yield",
-    world: "Aesthetic Surgery",
-    sectionId: "skin-anatomy",
-    sectionTitle: "Skin anatomy",
-    q: "At what skin level does the source locate hair follicles?",
-    a: "At the subcutaneous level.",
-    e: "The source gives the subcutaneous level.",
-    p: "895"
-  },
-  {
-    id: "skin-keloid-itch-treatment",
-    lessonId: "pearls-chapter-93",
-    topic: "Skin & Laser High Yield",
-    world: "Aesthetic Surgery",
-    sectionId: "scars-keloids",
-    sectionTitle: "Scars and keloids",
-    q: "What treatment does the source give for burning and itching associated with keloids?",
-    a: "Intralesional steroid injection.",
-    e: "This is the treatment stated in the source.",
-    p: "895"
-  },
-  {
-    id: "skin-blue-green-tattoo-lasers",
-    lessonId: "pearls-chapter-93",
-    topic: "Skin & Laser High Yield",
-    world: "Aesthetic Surgery",
-    sectionId: "tattoo-lasers",
-    sectionTitle: "Tattoo laser treatment",
-    q: "Which lasers does the source list for blue-green tattoo pigments?",
-    a: "Q-switched Nd:YAG and alexandrite lasers.",
-    e: "Both are listed in the source.",
-    p: "895"
-  },
-  {
-    id: "skin-ndyag-colours",
-    lessonId: "pearls-chapter-93",
-    topic: "Skin & Laser High Yield",
-    world: "Aesthetic Surgery",
-    sectionId: "tattoo-lasers",
-    sectionTitle: "Tattoo laser treatment",
-    q: "Which tattoo pigment colours does the source associate with the Nd:YAG laser?",
-    a: "Red, brown and orange.",
-    e: "These colours are listed in the source.",
-    p: "895"
-  },
-  {
-    id: "skin-ruby-laser-colours",
-    lessonId: "pearls-chapter-93",
-    topic: "Skin & Laser High Yield",
-    world: "Aesthetic Surgery",
-    sectionId: "tattoo-lasers",
-    sectionTitle: "Tattoo laser treatment",
-    q: "Which tattoo pigments does the source associate with the Q-switched ruby laser?",
-    a: "Purple and violet pigments.",
-    e: "These colours are listed in the source.",
-    p: "895"
-  },
-  {
-    id: "skin-gorlin-syndrome",
-    lessonId: "pearls-chapter-93",
-    topic: "Skin & Laser High Yield",
-    world: "Aesthetic Surgery",
-    sectionId: "skin-oncology",
-    sectionTitle: "Skin oncology",
-    q: "What features of Gorlin syndrome are listed in the source?",
-    a: "Nevoid basal cell carcinoma syndrome with autosomal dominant inheritance, multiple basal cell carcinomas, mandibular cysts and intracranial calcifications.",
-    e: "This is a concise consolidation of the source's feature list.",
-    p: "896"
-  },
-  {
-    id: "skin-fitzpatrick-risk",
-    lessonId: "pearls-chapter-93",
-    topic: "Skin & Laser High Yield",
-    world: "Aesthetic Surgery",
-    sectionId: "chemical-peels",
-    sectionTitle: "Chemical peels",
-    q: "Why is Fitzpatrick skin typing important before chemical peeling, and which types does the source identify as at risk for pigmentary change?",
-    a: "It helps assess the risk of pigmentary changes after chemical peeling. The source identifies Fitzpatrick types IV, V and VI as at risk.",
-    e: "The risk groups are reproduced from the source.",
-    p: "896"
-  },
-  {
-    id: "skin-tretinoin-collagen",
-    lessonId: "pearls-chapter-93",
-    topic: "Skin & Laser High Yield",
-    world: "Aesthetic Surgery",
-    sectionId: "topical-agents",
-    sectionTitle: "Topical agents and photoaging",
-    q: "What collagen change does the source report with tretinoin treatment for periorbital rhytids?",
-    a: "Increased type III collagen over 6–12 months, with up to an 80% increase.",
-    e: "This figure and time interval are stated in the source.",
-    p: "896"
-  },
-  {
-    id: "skin-botulinum-a-vs-b",
-    lessonId: "pearls-chapter-93",
-    topic: "Skin & Laser High Yield",
-    world: "Aesthetic Surgery",
-    sectionId: "injectables",
-    sectionTitle: "Injectables and facial rejuvenation",
-    q: "How does the source compare botulinum toxin type A with type B?",
-    a: "Type B has a lower pH, causing more injection pain, shorter duration, quicker onset and greater diffusion.",
-    e: "These comparative features are reproduced from the source.",
-    p: "896"
-  },
-  {
-    id: "skin-bovine-collagen-test",
-    lessonId: "pearls-chapter-93",
-    topic: "Skin & Laser High Yield",
-    world: "Aesthetic Surgery",
-    sectionId: "injectables",
-    sectionTitle: "Injectables and facial rejuvenation",
-    q: "What test does the source recommend before using bovine collagen fillers?",
-    a: "A skin test to assess for an allergic reaction.",
-    e: "The source specifies a skin test.",
-    p: "896"
-  },
 ];
 
 export const chapter93Cards: PearlsCard[] = rows.map((r) => ({

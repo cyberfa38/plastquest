@@ -218,3 +218,4 @@ export const chapter68Cards: PearlsCard[] = [
     'Possible staged procedures and revision, achievable symmetry, scars, future breast development, pregnancy, breastfeeding potential and changes with ageing.',
     'The patient’s priorities and psychological burden matter as much as the anatomical measurements. Avoid promising permanent symmetry in a developing breast.',
     ['counselling', 'symmetry', 'breastfeeding'], '654'),
+];

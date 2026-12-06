@@ -22,7 +22,7 @@ html,body,#root{min-height:100%;min-height:100dvh}
 .legal-body{overflow-y:auto;overscroll-behavior:contain;padding:18px 20px;display:grid;gap:17px}
 .legal-body section{display:grid;gap:6px}.legal-body h3{margin:0;font:600 13px 'Space Grotesk';color:var(--text)}.legal-body p{margin:0;color:var(--text-secondary);font-size:11px;line-height:1.7}
 .legal-external-link a{color:var(--accent-text);text-decoration:underline}
-.legal-footer{padding:12px 20px calc(12px + var(--pq-safe-bottom));border-top:1px solid var(--border)}.legal-footer button{width:100%;min-height:42px;border:0;border-radius:10px}
+.legal-footer{padding:12px 20px calc(12px + var(--pq-safe-bottom));border-top:1px solid var(--border)} .legal-footer{display:grid;gap:10px}.legal-public-link{display:block;text-align:center;color:var(--accent-text);font-size:11px;font-weight:800;text-decoration:underline}.legal-footer button{width:100%;min-height:42px;border:0;border-radius:10px}
 .account-delete-trigger{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:9px 12px;border:1px solid var(--danger-border,var(--border));border-radius:9px;background:var(--surface-raised);color:var(--danger,#B91C1C);font-size:11px;font-weight:800}
 .account-delete-confirm{display:grid;gap:10px;margin-top:13px;padding:14px;border:1px solid var(--danger-border,var(--border));border-radius:12px;background:var(--surface-raised)}
 .account-delete-confirm>b{font-size:13px;color:var(--text)}.account-delete-confirm>p{margin:0;color:var(--text-secondary);font-size:11px;line-height:1.55}

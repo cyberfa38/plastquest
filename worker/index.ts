@@ -270,9 +270,6 @@ export default {
             "SELECT translated_text FROM translation_cache WHERE content_type=? AND content_id=? AND source_hash=? AND target_lang=? AND prompt_version=?"
           ).bind(contentType, contentId, sourceHash, targetLang, promptVersion).first<{ translated_text: string }>();
           if (cached?.translated_text) {
-            await env.DB.prepare(
-              "UPDATE translation_cache SET updated_at=CURRENT_TIMESTAMP WHERE content_type=? AND content_id=? AND source_hash=? AND target_lang=? AND prompt_version=?"
-            ).bind(contentType, contentId, sourceHash, targetLang, promptVersion).run();
             return json({ translation: cached.translated_text, cached: true, sourceHash });
           }
           if (!env.GEMINI_API_KEY) return json({ error: "ai_not_configured" }, 503);

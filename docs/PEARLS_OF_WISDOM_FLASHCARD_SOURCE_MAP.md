@@ -550,3 +550,15 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Cards remain `source-extracted`; independent specialist sign-off is not claimed.
 - **Next Pearls flashcard chapter: Chapter 75 — Vascular Composite Allotransplantation (printed p. 727 onward).**
 
+
+
+## 2026-12-06 — Pearls Chapter 75: Vascular Composite Allotransplantation
+- Inspected Pearls of Wisdom Chapter 75, printed pp. 727–731, and added **29 original flashcards** in `src/data/pearlsChapter75.ts`.
+- Integrated the deck into `src/data/pearlsFlashcards.ts` and mapped every card to the existing VCA and Transplant Immunology lesson (`foundations-vca-transplant-immunology`) using verified section IDs. No Study Room lesson, section, checkpoint, Knowledge Check, route, XP or progression logic was created or modified.
+- Coverage includes VCA terminology and placement, tissue-compartment immunogenicity, indirect allorecognition and chronic vasculopathy, surveillance limitations, immunosuppressive drug mechanisms, tolerance, mixed chimerism, viral screening, graft-versus-host disease, candidate selection, ethics and graft-loss contingency planning.
+- Duplication control: existing VCA lesson Knowledge Checks already test graft categories, HLA classes, direct recognition, hyperacute and acute rejection, Banff grading, tacrolimus-based maintenance and PTLD. These direct question-answer targets were not recreated.
+- Contemporary cross-checks: Klimitz et al., *Clin Plast Surg* (2026), PMID 41265955; Brito et al., *BMC Plast Reconstr Surg* (2026), DOI 10.1186/s44452-026-00035-7; Schilirò et al., *Curr Opin Organ Transplant* (2026), PMID 42681971; 2026 VCA diagnostic modalities review, PMID 42292360; TSANZ Clinical Guidelines, Version 1.16 (April 2026), VCA section.
+- Safeguards: tacrolimus-based triple therapy is described as current common practice, not a universal prescription; renal, metabolic, infectious and oncologic risks are emphasised; skin biopsy is useful but cannot exclude all antibody-mediated, mucosal or chronic vascular injury; Banff and chronic rejection frameworks are evolving; tolerance and costimulation blockade remain investigational; historical viral serology lists are not presented as a complete modern protocol; candidate selection is individualised and compared with prosthetic/conventional reconstruction.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_75_REVIEW.md`.
+- Cards remain `source-extracted`; independent specialist sign-off is not claimed.
+- **Next Pearls flashcard chapter: Chapter 76 — Burn Care (printed p. 733 onward).**

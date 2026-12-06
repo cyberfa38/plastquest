@@ -5912,6 +5912,370 @@ const rows: Row[] = [
     p: "960"
   },
 
+  {
+    id: "comprehensive-mathes-nahai-flap-classification",
+    lessonId: "comprehensive",
+    topic: "Comprehensive & Perioperative High Yield",
+    world: "Comprehensive",
+    sectionId: "comprehensive",
+    sectionTitle: "Perioperative and comprehensive topics",
+    q: "How does the source classify muscle flaps using the Mathes–Nahai system?",
+    a: "Type I: one dominant pedicle. Type II: one dominant and one minor pedicle. Type III: two dominant pedicles. Type IV: multiple segmental pedicles. Type V: one dominant and minor segmental pedicles.",
+    e: "This is the classification reproduced from the source.",
+    p: "958"
+  },
+
+  {
+    id: "comprehensive-delayed-facial-reanimation",
+    lessonId: "comprehensive",
+    topic: "Comprehensive & Perioperative High Yield",
+    world: "Comprehensive",
+    sectionId: "comprehensive",
+    sectionTitle: "Perioperative and comprehensive topics",
+    q: "How does the source describe lower-face reanimation 3 years after Bell palsy when eye coverage is good?",
+    a: "Neurotised free muscle transfer using cross-facial nerve grafts; the source notes facial muscle atrophy after 18 months without innervation.",
+    e: "The timing and reconstructive option follow the source.",
+    p: "957"
+  },
+
+  {
+    id: "comprehensive-phentolamine-epinephrine",
+    lessonId: "comprehensive",
+    topic: "Comprehensive & Perioperative High Yield",
+    world: "Comprehensive",
+    sectionId: "comprehensive",
+    sectionTitle: "Perioperative and comprehensive topics",
+    q: "How does the source recommend reversing epinephrine-induced vasoconstriction?",
+    a: "Injection of phentolamine.",
+    e: "This is the reversal agent named in the source.",
+    p: "959"
+  },
+
+  {
+    id: "comprehensive-adjacent-transfer-coding",
+    lessonId: "comprehensive",
+    topic: "Comprehensive & Perioperative High Yield",
+    world: "Comprehensive",
+    sectionId: "comprehensive",
+    sectionTitle: "Perioperative and comprehensive topics",
+    q: "If a lesion is excised and an adjacent tissue transfer is used for closure at the same operation, how does the source describe coding?",
+    a: "Code the flap closure only, not both the excision and adjacent tissue transfer.",
+    e: "This is the coding rule stated in the source.",
+    p: "956"
+  },
+
+  {
+    id: "comprehensive-cat-bite-prophylaxis",
+    lessonId: "comprehensive",
+    topic: "Comprehensive & Perioperative High Yield",
+    world: "Comprehensive",
+    sectionId: "comprehensive",
+    sectionTitle: "Perioperative and comprehensive topics",
+    q: "What antibiotic prophylaxis does the source list for cat bites?",
+    a: "Amoxicillin–clavulanate; for penicillin allergy, the source lists moxifloxacin or ciprofloxacin with clindamycin.",
+    e: "These options are reproduced from the source and are not presented as an updated prescribing guideline.",
+    p: "958"
+  },
+
+  {
+    id: "comprehensive-secondary-lymphedema-worldwide",
+    lessonId: "comprehensive",
+    topic: "Comprehensive & Perioperative High Yield",
+    world: "Comprehensive",
+    sectionId: "comprehensive",
+    sectionTitle: "Perioperative and comprehensive topics",
+    q: "What does the source identify as the most common worldwide cause of secondary lymphedema?",
+    a: "Filariasis due to Wuchereria bancrofti.",
+    e: "The source identifies this parasitic cause.",
+    p: "957"
+  },
+
+  {
+    id: "comprehensive-five-alpha-reductase",
+    lessonId: "comprehensive",
+    topic: "Comprehensive & Perioperative High Yield",
+    world: "Comprehensive",
+    sectionId: "comprehensive",
+    sectionTitle: "Perioperative and comprehensive topics",
+    q: "What effect does increased 5-alpha-reductase activity have according to the source?",
+    a: "Alopecia.",
+    e: "This is the effect stated in the source.",
+    p: "956"
+  },
+
+  {
+    id: "comprehensive-garlic-bleeding",
+    lessonId: "comprehensive",
+    topic: "Comprehensive & Perioperative High Yield",
+    world: "Comprehensive",
+    sectionId: "comprehensive",
+    sectionTitle: "Perioperative and comprehensive topics",
+    q: "What effect of garlic supplements on surgery is stated in the source?",
+    a: "Increased risk of bleeding.",
+    e: "The source identifies increased bleeding risk.",
+    p: "956"
+  },
+
+  {
+    id: "comprehensive-office-anesthesia-equipment",
+    lessonId: "comprehensive",
+    topic: "Comprehensive & Perioperative High Yield",
+    world: "Comprehensive",
+    sectionId: "comprehensive",
+    sectionTitle: "Perioperative and comprehensive topics",
+    q: "What equipment does the source list as essential in an office-based anesthesia suite?",
+    a: "Suction, appropriately sized airway equipment including laryngoscope blades, positive-pressure ventilation, IV equipment, pharmacological antagonists, basic resuscitation medications and defibrillator equipment.",
+    e: "This is a concise consolidation of the equipment list in the source.",
+    p: "956"
+  },
+
+  {
+    id: "comprehensive-component-separation-closure-width",
+    lessonId: "comprehensive",
+    topic: "Comprehensive & Perioperative High Yield",
+    world: "Comprehensive",
+    sectionId: "comprehensive",
+    sectionTitle: "Perioperative and comprehensive topics",
+    q: "What fascial defect widths does the source state can be closed with component separation at different abdominal levels?",
+    a: "Epigastric region: 10 cm; mid-abdomen: 20 cm; lower abdomen: 6 cm.",
+    e: "These measurements are reproduced from the source.",
+    p: "957"
+  },
+
+  {
+    id: "comprehensive-male-pattern-hair-cycle",
+    lessonId: "comprehensive",
+    topic: "Comprehensive & Perioperative High Yield",
+    world: "Comprehensive",
+    sectionId: "comprehensive",
+    sectionTitle: "Perioperative and comprehensive topics",
+    q: "What hair-cycle changes does the source associate with male-pattern alopecia?",
+    a: "A lengthened telogen phase and a shortened anagen phase.",
+    e: "The source describes these changes.",
+    p: "956"
+  },
+
+  {
+    id: "comprehensive-epithelial-migration",
+    lessonId: "comprehensive",
+    topic: "Comprehensive & Perioperative High Yield",
+    world: "Comprehensive",
+    sectionId: "comprehensive",
+    sectionTitle: "Perioperative and comprehensive topics",
+    q: "What initiates epithelial migration during healing of an incision according to the source?",
+    a: "Loss of contact inhibition between cells.",
+    e: "This mechanism is stated in the source.",
+    p: "957"
+  },
+
+  {
+    id: "comprehensive-scurvy-collagen-crosslinking",
+    lessonId: "comprehensive",
+    topic: "Comprehensive & Perioperative High Yield",
+    world: "Comprehensive",
+    sectionId: "comprehensive",
+    sectionTitle: "Perioperative and comprehensive topics",
+    q: "What is the biochemical mechanism of impaired collagen formation in vitamin C deficiency?",
+    a: "Vitamin C is required for hydroxylation of proline and lysine during collagen cross-linking.",
+    e: "The source describes this biochemical role.",
+    p: "958"
+  },
+
+  {
+    id: "comprehensive-charles-procedure",
+    lessonId: "comprehensive",
+    topic: "Comprehensive & Perioperative High Yield",
+    world: "Comprehensive",
+    sectionId: "comprehensive",
+    sectionTitle: "Perioperative and comprehensive topics",
+    q: "What is the Charles procedure for lower-extremity lymphedema?",
+    a: "Excision of skin down to fascia followed by immediate autografting using the excised skin; the source notes that it is rarely used.",
+    e: "This is the description in the source.",
+    p: "957"
+  },
+
+  {
+    id: "comprehensive-epipen-digital-injection",
+    lessonId: "comprehensive",
+    topic: "Comprehensive & Perioperative High Yield",
+    world: "Comprehensive",
+    sectionId: "comprehensive",
+    sectionTitle: "Perioperative and comprehensive topics",
+    q: "What management does the source recommend after accidental digital self-injection of epinephrine with an autoinjector?",
+    a: "Observation; the source states that vasoconstriction lasts about 90 minutes and resolves spontaneously, with no documented digital necrosis in the cited account.",
+    e: "This answer reflects the 2016 source and should not replace assessment of a real injury or current local protocols.",
+    p: "959"
+  },
+
+  {
+    id: "comprehensive-hair-transplant-growth",
+    lessonId: "comprehensive",
+    topic: "Comprehensive & Perioperative High Yield",
+    world: "Comprehensive",
+    sectionId: "comprehensive",
+    sectionTitle: "Perioperative and comprehensive topics",
+    q: "What pattern of hair growth after transplantation does the source describe?",
+    a: "Initial growth for about one month, followed by hair loss; normal growth resumes after about 3 months, with permanent growth into the area by 6 months.",
+    e: "The timing sequence is reproduced from the source.",
+    p: "956"
+  },
+
+  {
+    id: "comprehensive-hamilton-six-alopecia",
+    lessonId: "comprehensive",
+    topic: "Comprehensive & Perioperative High Yield",
+    world: "Comprehensive",
+    sectionId: "comprehensive",
+    sectionTitle: "Perioperative and comprehensive topics",
+    q: "What procedure does the source recommend for a patient with Hamilton class VI alopecia?",
+    a: "Scalp reduction, followed by recreation of the anterior hairline.",
+    e: "This is the procedure sequence given in the source.",
+    p: "956"
+  },
+
+  {
+    id: "comprehensive-heparin-induced-thrombocytopenia",
+    lessonId: "comprehensive",
+    topic: "Comprehensive & Perioperative High Yield",
+    world: "Comprehensive",
+    sectionId: "comprehensive",
+    sectionTitle: "Perioperative and comprehensive topics",
+    q: "What should be suspected when thrombotic events occur after heparin therapy, and what initial test does the source mention?",
+    a: "Heparin-induced thrombocytopenia; check the platelet count first.",
+    e: "The source explicitly states this association and first check.",
+    p: "959"
+  },
+
+  {
+    id: "comprehensive-smoking-cessation-window",
+    lessonId: "comprehensive",
+    topic: "Comprehensive & Perioperative High Yield",
+    world: "Comprehensive",
+    sectionId: "comprehensive",
+    sectionTitle: "Perioperative and comprehensive topics",
+    q: "What smoking-cessation interval does the source advise around surgery?",
+    a: "Stop smoking 4–8 weeks before surgery and for 4 weeks after surgery.",
+    e: "This is the interval reported in the 2016 source; it is retained as a source-specific fact, not a current universal protocol.",
+    p: "957"
+  },
+
+  {
+    id: "comprehensive-doxorubicin-extravasation",
+    lessonId: "comprehensive",
+    topic: "Comprehensive & Perioperative High Yield",
+    world: "Comprehensive",
+    sectionId: "comprehensive",
+    sectionTitle: "Perioperative and comprehensive topics",
+    q: "What topical treatment does the source list for doxorubicin extravasation?",
+    a: "Topical dimethyl sulfoxide.",
+    e: "This is the treatment listed in the source.",
+    p: "958"
+  },
+
+  {
+    id: "comprehensive-physician-patient-relationship",
+    lessonId: "comprehensive",
+    topic: "Comprehensive & Perioperative High Yield",
+    world: "Comprehensive",
+    sectionId: "comprehensive",
+    sectionTitle: "Perioperative and comprehensive topics",
+    q: "When does the physician–patient relationship begin according to the source?",
+    a: "When a physician has any professional contact with a patient; the source notes that it need not be in person.",
+    e: "This is the definition given in the source.",
+    p: "956"
+  },
+
+  {
+    id: "comprehensive-electrical-injury-compartment",
+    lessonId: "comprehensive",
+    topic: "Comprehensive & Perioperative High Yield",
+    world: "Comprehensive",
+    sectionId: "comprehensive",
+    sectionTitle: "Perioperative and comprehensive topics",
+    q: "Which diagnosis should be ruled out after an electrical injury to an extremity, and what treatment does the source list?",
+    a: "Compartment syndrome; the source lists fasciotomy as treatment.",
+    e: "The diagnosis and treatment are stated in the source.",
+    p: "957"
+  },
+
+  {
+    id: "comprehensive-hydroxyapatite-cranioplasty-risk",
+    lessonId: "comprehensive",
+    topic: "Comprehensive & Perioperative High Yield",
+    world: "Comprehensive",
+    sectionId: "comprehensive",
+    sectionTitle: "Perioperative and comprehensive topics",
+    q: "Which factors does the source associate with increased complication rates when hydroxyapatite is used for cranioplasty?",
+    a: "Radiation, paediatric patients, frontal-region defects and defects larger than 25 cm².",
+    e: "These risk factors are listed in the source.",
+    p: "957"
+  },
+
+  {
+    id: "comprehensive-mid-thoracic-spinal-flap",
+    lessonId: "comprehensive",
+    topic: "Comprehensive & Perioperative High Yield",
+    world: "Comprehensive",
+    sectionId: "comprehensive",
+    sectionTitle: "Perioperative and comprehensive topics",
+    q: "Which flap does the source recommend for mid-thoracic spinal defects?",
+    a: "Latissimus dorsi flap.",
+    e: "The source specifies the latissimus dorsi flap.",
+    p: "958"
+  },
+
+  {
+    id: "comprehensive-factor-v-leiden",
+    lessonId: "comprehensive",
+    topic: "Comprehensive & Perioperative High Yield",
+    world: "Comprehensive",
+    sectionId: "comprehensive",
+    sectionTitle: "Perioperative and comprehensive topics",
+    q: "Which genetic mutation does the source identify as the most common inherited risk factor for venous thromboembolism?",
+    a: "Factor V Leiden, associated with activated protein C resistance.",
+    e: "The source names Factor V Leiden.",
+    p: "956"
+  },
+
+  {
+    id: "comprehensive-succinylcholine-burns",
+    lessonId: "comprehensive",
+    topic: "Comprehensive & Perioperative High Yield",
+    world: "Comprehensive",
+    sectionId: "comprehensive",
+    sectionTitle: "Perioperative and comprehensive topics",
+    q: "Which induction agent does the source advise avoiding in significant burns, and why?",
+    a: "Succinylcholine, because it can cause hyperkalaemia through massive potassium release from skeletal muscle.",
+    e: "The source gives this mechanism and precaution.",
+    p: "957"
+  },
+
+  {
+    id: "comprehensive-cat-bite-organism",
+    lessonId: "comprehensive",
+    topic: "Comprehensive & Perioperative High Yield",
+    world: "Comprehensive",
+    sectionId: "comprehensive",
+    sectionTitle: "Perioperative and comprehensive topics",
+    q: "Which organism does the source identify as the most common cause of cat-bite infection?",
+    a: "Pasteurella species.",
+    e: "This organism is named in the source.",
+    p: "958"
+  },
+
+  {
+    id: "comprehensive-anagen-duration",
+    lessonId: "comprehensive",
+    topic: "Comprehensive & Perioperative High Yield",
+    world: "Comprehensive",
+    sectionId: "comprehensive",
+    sectionTitle: "Perioperative and comprehensive topics",
+    q: "Which phase of the hair cycle represents active growth, and what duration does the source give?",
+    a: "The anagen phase; the source gives a duration of 3 years.",
+    e: "The phase and duration are stated in the source.",
+    p: "956"
+  },
+
 ];
 
 export const chapter93Cards: PearlsCard[] = rows.map((r) => ({

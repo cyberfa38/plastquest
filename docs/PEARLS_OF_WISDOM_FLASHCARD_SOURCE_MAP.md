@@ -562,3 +562,15 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_75_REVIEW.md`.
 - Cards remain `source-extracted`; independent specialist sign-off is not claimed.
 - **Next Pearls flashcard chapter: Chapter 76 — Burn Care (printed p. 733 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 76: Burn Care
+- Inspected Pearls of Wisdom Chapter 76, printed pp. 733–742, and added **27 original flashcards** in `src/data/pearlsChapter76.ts`.
+- Integrated the deck into `src/data/pearlsFlashcards.ts` and mapped every card to the existing Burns Study Room lesson (`skin-soft-tissue-burns`) using verified section IDs. No Study Room lesson prose, sections, checkpoints, Knowledge Checks, routes, XP or progression logic were modified.
+- Coverage includes systemic burn response and critical-care risks; inhalation injury and cyanide suspicion; electrical and chemical injury specifics; hydrofluoric acid toxicity; frostbite; excision and temporary coverage; dermal templates and cultured epithelial autograft; anti-contracture positioning; facial grafting; scalp alopecia; neck contracture sequencing; eyelid ectropion; local flap release; and exfoliative mimics.
+- Duplication control: the existing Burns lesson Knowledge Checks cover the basic assessment/resuscitation/referral/escharotomy/early excision/coverage/rehabilitation concepts. Pearls Chapters 71–72 already cover graft take, imbibition, inosculation, graft failure and contraction; overlapping Chapter 76 graft-biology cards were removed before integration.
+- Contemporary cross-checks: ABA burn-shock resuscitation guideline (2024; PMID 38051821); current ABA burn referral guidelines; Wilderness Medical Society frostbite guideline update (2024; PMID 38577729); Maryland EMS hydrofluoric acid protocol (2024); ABA guideline summary in *American Family Physician* (2025); 2025 acute burn management review (DOI 10.1097/TA.0000000000004559).
+- Safeguards: the 2016 Parkland 4 mL/kg/%TBSA formula is not presented as a default current prescription; ABA 2024 recommends considering 2 mL/kg/%TBSA as the initial adult strategy for burns ≥20% TBSA with titration. Historical referral criteria are updated; facial flash burns alone do not mandate intubation; cyanide antidote is reserved for compatible severe toxicity; chemical neutralisation is discouraged; HF treatment is protocol-directed with systemic monitoring; frostbite rewarming uses 37–39°C and must avoid refreezing; tPA/iloprost are reserved for selected severe cases; two-week excision and fixed dermal-template timelines are not absolute; reconstruction choices are individualised.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_76_REVIEW.md`.
+- Cards remain `source-extracted`; independent specialist sign-off is not claimed.
+- **Next Pearls flashcard chapter: Chapter 77 — Ear Reconstruction (printed p. 743 onward).**

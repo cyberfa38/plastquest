@@ -78,7 +78,7 @@
 | 56 | Benign Skin Lesions (pp.555–561) | Standalone Pearls chapter deck (`pearls-chapter-56`) | Direct; 35 cards. No dedicated Study Room destination identified; no unrelated lesson mapping used. |
 | 57 | Malignant Skin Lesions (Basal Cell and Squamous Cell Carcinoma) (pp.563–566) | Non-melanoma Skin Cancer (`skin-soft-tissue-non-melanoma-skin-cancer`) | Direct. 33 original cards; mapped to the verified existing lesson sections as destinations only. Study Room content was not used as a source or template. |
 | 58 | Malignant Melanoma: Basis and Treatment (pp.567–573) | Melanoma (`skin-soft-tissue-melanoma-focused`) | Direct. 35 original cards; mapped to the verified existing lesson sections as destinations only. Study Room content was not used as a source or template. |
-| 59 | Craniofacial Syndromes (p.577) | Craniofacial Syndromes; Pierre Robin Sequence; Craniofacial Clefts | Direct/partial. |
+| 59 | Craniofacial Syndromes (p.577) | Craniosynostosis (`syndromes`); Craniofacial clefts (`associated-syndromes`, `assessment-priorities`, `tessier-overview`); Pierre Robin sequence (`prs-associated-conditions`, `prs-airway-first`, `prs-investigations`, `prs-stepwise-options`) | Split mapping. 34 original clinically reviewed cards; source scope kept distinct from Chapters 60 (Craniosynostosis), 61 (Cleft Lip/Palate) and 64 (Distraction Osteogenesis). No new Study Room lesson, route or Knowledge Check. |
 | 60 | Craniosynostosis (p.583) | Craniosynostosis | Direct. |
 | 61 | Cleft Lip and Palate (p.595) | Cleft Lip; Cleft Palate; Craniofacial Clefts | Direct/split. |
 | 62 | Velopharyngeal Inadequacy (p.603) | Velopharyngeal Dysfunction; Pierre Robin Sequence | Direct/partial. |
@@ -402,3 +402,15 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_58_REVIEW.md`.
 - Technical closure complete: CI run [`47656643667`](https://github.com/cyberfa38/plastquest/actions/runs/47656643667) passed `npm install`, `npm run build` and `npm run worker:check`. Chapter 58 is closed.
 - **Next source chapter: Chapter 59 — Craniofacial Syndromes (printed p. 577 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 59: Craniofacial Syndromes
+- Audited the complete Pearls of Wisdom Chapter 59 (printed pp. 577–582).
+- Added **34 original clinically reviewed cards** to `src/data/pearlsChapter59.ts` and integrated them into the main Pearls flashcard index.
+- Coverage includes syndromic craniosynostosis pattern recognition and molecular associations; Pierre Robin and Stickler; Van der Woude; Treacher–Collins and Nager; Möbius; 22q11.2 deletion syndrome; craniofacial microsomia/OMENS and Goldenhar; Parry–Romberg; hypertelorism; Binder phenotype; Tessier 3/11; PHACE and CHARGE; and associated screening priorities.
+- Mapped cards only to verified existing Study Room sections. Study Room content, lessons, routes, checkpoints and Knowledge Checks were not modified.
+- Current clinical cross-checks include GeneReviews Treacher–Collins and Stickler syndrome; 22q11.2 deletion syndrome clinical recommendations (2023) and AAP health supervision report (2025); the craniofacial microsomia guideline; and current craniosynostosis molecular references.
+- Corrected dated or overly absolute Pearls statements: genetic diagnosis uses current variant/gene terminology rather than legacy chromosome bands; 22q11.2 deletion detection is not presented as FISH-only; perioperative calcium surveillance is not limited to a fixed six-hour test; Pierre Robin procedures are selected only after airway-level assessment; craniosynostosis operation choice and timing are individualised.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_59_REVIEW.md`.
+- Technical closure pending CI: `npm install`, `npm run build` and `npm run worker:check`.
+- **Next source chapter: Chapter 60 — Craniosynostosis (printed p. 583 onward).**

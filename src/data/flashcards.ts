@@ -113,7 +113,7 @@ export function getFlashcardDecks(cards: Flashcard[]) {
         .map(([topic, items]) => ({
           topic,
           cards: [...items].sort((a, b) =>
-            a.sectionTitle.localeCompare(b.sectionTitle) || a.question.localeCompare(b.question),
+            a.question.localeCompare(b.question) || a.sectionTitle.localeCompare(b.sectionTitle),
           ),
         })),
     }));

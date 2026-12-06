@@ -86,7 +86,7 @@ const ch26 = (
 ): PearlsFlashcard => ({
   id: `pearls:ch26:${id}`,
   lessonId: 'pearls-chapter-26',
-  topic, world, sectionId, sectionTitle, question, answer, explanation, tags,
+  topic, world: world === 'Reconstruction' ? 'Head & Neck' : world, sectionId, sectionTitle, question, answer, explanation, tags,
   sourceReviewStatus: status,
   sourceTitle: 'Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom',
   sourceChapter: 26, sourcePages: pages, sourceEdition: '3rd edition (2016)',

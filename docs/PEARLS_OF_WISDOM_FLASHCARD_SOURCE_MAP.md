@@ -74,8 +74,8 @@
 | 52 | Head and Neck Reconstruction (p.509) | Mandibular Reconstruction; Head and Neck Cancer (oral cavity/tongue/maxilla/skull base); Pharyngeal and Oesophageal Reconstruction; Scalp/Calvarial Reconstruction | Direct/split. 35 cards mapped to existing lessons and sections. |
 | 53 | Surgical Management of Migraine Headaches (pp.517–521) | Surgical Treatment of Migraine Headaches | Direct. 25 cards mapped to existing migraine lesson sections. |
 | 54 | Dental Anatomy and Occlusion (pp.523–531) | Standalone Pearls chapter deck (`pearls-chapter-54`) | Direct; 27 cards. No dedicated Study Room lesson exists, so no unrelated lesson mapping was used. |
-| 55 | Local and Regional Flaps for Head and Neck Reconstruction (p.533) | Basics of Flaps; Cheek; Lip; Nasal; Eyelid; Ear; Scalp/Calvarial Reconstruction | Direct/split. |
-| 56 | Benign Skin Lesions (p.555) | Skin Anatomy; Benign and Premalignant Skin Lesions; Soft-Tissue Sarcoma | Direct/partial. |
+| 55 | Local and Regional Flaps for Head and Neck Reconstruction (pp.533–551) | Standalone Pearls chapter deck (`pearls-chapter-55`) | Direct; 35 cards. No dedicated Study Room lesson exists for the complete topic; no unrelated lesson mapping used. |
+| 56 | Benign Skin Lesions (pp.555–561) | Standalone Pearls chapter deck (`pearls-chapter-56`) | Direct; 35 cards. No dedicated Study Room destination identified; no unrelated lesson mapping used. |
 | 57 | BCC and SCC (p.563) | Non-Melanoma Skin Cancer; Skin Cancer and Melanoma | Direct. |
 | 58 | Malignant Melanoma (p.567) | Melanoma; Skin Cancer and Melanoma | Direct. |
 | 59 | Craniofacial Syndromes (p.577) | Craniofacial Syndromes; Pierre Robin Sequence; Craniofacial Clefts | Direct/partial. |
@@ -373,3 +373,12 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - **Next source chapter: Chapter 56 — Benign Skin Lesions (printed p. 555 onward).**
 
 - CI run `47654806524`: `npm install`, `npm run build` and `npm run worker:check` all passed; Chapter 55 is closed.
+
+
+## 2026-12-06 — Pearls Chapter 56 integrated; CI pending
+- Reviewed Pearls of Wisdom Chapter 56, printed pp. 555–561, and added **35 original cards** across melanocytic, vascular, fibrous/inflammatory, premalignant and subcutaneous lesions.
+- Cross-checked against Janis *Essentials of Plastic Surgery*, 3rd ed., Chapters 22–23; Janis Q&A Companion, 2nd ed., Chapters 22–23; and UEMS ETR PRAS Version 2/2024 skin-related neoplasia and vascular-anomaly competencies.
+- Modernised or qualified outdated source claims: ISSVA terminology, propranolol for problematic infantile hemangiomas, Kasabach–Merritt association, CMN risk counselling, dysplastic-nevus margins and nevus sebaceous excision decisions.
+- Cards use standalone key `pearls-chapter-56`; no dedicated Study Room destination was found and no Study Room content was modified.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_56_REVIEW.md`.
+- **Next source chapter: Chapter 57 — Malignant Skin Lesions (Basal Cell and Squamous Cell Carcinoma), p. 563 onward.**

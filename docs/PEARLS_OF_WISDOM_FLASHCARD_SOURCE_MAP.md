@@ -66,8 +66,8 @@
 | 44 | Toe-to-Hand Transfer (p.415) | Thumb Reconstruction; possible coverage within reconstruction lessons | Partial; verify dedicated coverage before mapping individual cards. |
 | 45 | Nerve Injury / Repair (p.429) | Peripheral Nerve Injuries; Peripheral Nerve Reconstruction; Nerve Transfers; Targeted Muscle Reinnervation | Direct/split. |
 | 46 | Facial Trauma (p.443) | Facial Trauma; Facial Soft-Tissue Trauma; Facial Fractures; Nasal Trauma; Eyelid/Ocular Emergencies; Ear Trauma | Direct/split. Facial and mandibular fracture topics remain separate. |
-| 47 | Facial Nerve Anatomy and Paralysis (p.455) | Aesthetic Facial Anatomy; Facial Reanimation; Facial Soft-Tissue Trauma | Partial/split. |
-| 48 | Facial Paralysis: Static and Dynamic Treatment (p.465) | Facial Reanimation | Direct. |
+| 47 | Facial Nerve Anatomy and Paralysis (p.455) | Aesthetic Facial Anatomy; Facial Reanimation; Facial Soft-Tissue Trauma | Partial/split. Completed 2026-12-06; 35 original cards integrated. CI passed on deck, index, review and source-map commits (`npm install`, `npm run build`, `npm run worker:check`). Internal review: `docs/content-reviews/PEARLS_CHAPTER_47_REVIEW.md`. |
+| 48 | Facial Paralysis: Static and Dynamic Treatment (p.465) | Facial Reanimation | Direct. Next chapter in the sequential pass; curation in progress. |
 | 49 | Head and Neck Embryology (p.475) | Head and Neck Embryology; Craniofacial Clefts; Congenital Midline Nasal Masses | Direct/partial. |
 | 50 | Head and Neck Cancer (p.483) | Head and Neck Cancer; Soft-Tissue Sarcoma; facial reconstruction lessons | Direct/partial. |
 | 51 | Salivary Gland Tumors (p.491) | Head and Neck Cancer; Facial Trauma (parotid/duct injury only) | Partial; no dedicated salivary tumour lesson identified. |
@@ -278,4 +278,5 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Avoided fixed branching assumptions, treated Pitanguy's line as an approximate landmark, and framed EMG/ENoG and reinnervation timing in clinical context. Detailed static and dynamic reanimation options are reserved for Chapter 48 to prevent duplication.
 - Study Room destinations: `head-neck-facial-reanimation` and `aesthetic-facial-anatomy`; used only for routing and valid section taxonomy.
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_47_REVIEW.md`.
-- Chapter 47 is not considered closed until all CI checks pass.
+- Chapter 47 is closed: all five CI runs passed, including `npm install`, `npm run build` and `npm run worker:check` on the deck, main index, review and source-map commits.
+- **Next source chapter: Chapter 48 — Facial Paralysis: Static and Dynamic Treatment (printed p. 465 onward).**

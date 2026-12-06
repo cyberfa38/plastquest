@@ -6765,7 +6765,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
     sourceChapter: 19, sourcePages: '152–156', sourceEdition: '3rd edition (2016)',
   },
   {
-    id: 'pearls:ch20:risk-model-purpose', lessonId: 'breast-cancer', topic: 'Breast cancer risk assessment', world: 'Breast',
+    id: 'pearls:ch20:risk-model-purpose', lessonId: 'breast-cancer', topic: 'Breast cancer', world: 'Breast',
     sectionId: 'bc-risk-genetics', sectionTitle: 'Risk factors and inherited susceptibility',
     question: "Why should a breast cancer risk model be selected according to the clinical question and the patient's family history?",
     answer: "Risk models use different inputs and estimate different outcomes; for example, the Gail model estimates individual risk using selected personal and biopsy factors, whereas family-history-based models incorporate more extensive pedigree information.",
@@ -6775,7 +6775,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
     sourceChapter: 20, sourcePages: '157–158', sourceEdition: '3rd edition (2016)',
   },
   {
-    id: 'pearls:ch20:high-risk-mri-screening', lessonId: 'breast-cancer', topic: 'Breast cancer screening', world: 'Breast',
+    id: 'pearls:ch20:high-risk-mri-screening', lessonId: 'breast-cancer', topic: 'Breast cancer', world: 'Breast',
     sectionId: 'bc-risk-genetics', sectionTitle: 'Risk factors and inherited susceptibility',
     question: "For a woman at substantially increased inherited breast cancer risk, what is the role of annual breast MRI?",
     answer: "Annual contrast-enhanced breast MRI is generally added to mammographic screening for women meeting high-risk criteria, such as a pathogenic BRCA1/2 variant or sufficiently high lifetime risk.",
@@ -7931,6 +7931,812 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
     "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
     "sourceChapter": 24,
     "sourcePages": "201–205",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch18:implant-selection-envelope-fit",
+    "lessonId": "breast-augmentation",
+    "topic": "Breast augmentation",
+    "world": "Breast",
+    "sectionId": "ba-implant-types",
+    "sectionTitle": "Implant selection",
+    "question": "How should implant volume be selected when the patient's desired size conflicts with the capacity of the soft-tissue envelope?",
+    "answer": "Prioritise safe fit to the breast base and tissue capacity; do not force the requested volume.",
+    "explanation": "An implant that exceeds the envelope can cause excessive tension, malposition, thinning, visible edges and long-term tissue damage. Discuss the achievable range and alternatives rather than treating a cup-size request as a surgical measurement.",
+    "tags": [
+      "implant selection",
+      "soft-tissue envelope"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 18,
+    "sourcePages": "143–150",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch18:implant-profile-width",
+    "lessonId": "breast-augmentation",
+    "topic": "Breast augmentation",
+    "world": "Breast",
+    "sectionId": "ba-measurements",
+    "sectionTitle": "Preoperative measurements",
+    "question": "Why should implant projection or profile be considered only after defining the appropriate implant base width?",
+    "answer": "Base width establishes the footprint; projection is then selected to achieve the desired volume within that footprint.",
+    "explanation": "Choosing profile first can produce an implant that is too wide or too narrow for the chest and breast base. Match dimensions to anatomy, tissue coverage and patient goals.",
+    "tags": [
+      "base width",
+      "implant profile"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 18,
+    "sourcePages": "143–150",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch18:augmentation-ptosis-choice",
+    "lessonId": "breast-augmentation",
+    "topic": "Breast augmentation",
+    "world": "Breast",
+    "sectionId": "ba-measurements",
+    "sectionTitle": "Preoperative measurements",
+    "question": "A patient has significant nipple ptosis and a large skin envelope. Why may augmentation alone fail to achieve the desired breast shape?",
+    "answer": "An implant adds volume but does not reliably correct a substantial excess skin envelope or nipple malposition.",
+    "explanation": "The patient may need mastopexy, staged augmentation-mastopexy or another tailored approach. Explain the trade-off between one-stage convenience and the risks of combining procedures.",
+    "tags": [
+      "ptosis",
+      "augmentation-mastopexy"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 18,
+    "sourcePages": "143–150",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch18:implant-malposition-prevention",
+    "lessonId": "breast-augmentation",
+    "topic": "Breast augmentation",
+    "world": "Breast",
+    "sectionId": "ba-malposition-deformity",
+    "sectionTitle": "Implant malposition",
+    "question": "Which operative planning principle helps prevent lateral or medial implant malposition?",
+    "answer": "Create a pocket that matches the planned implant dimensions and preserve the appropriate breast boundaries.",
+    "explanation": "Over-dissection weakens the medial or lateral pocket limits; under-dissection can distort the fold or compress the implant. Pocket design should be deliberate and adjusted to chest-wall anatomy.",
+    "tags": [
+      "implant malposition",
+      "pocket dissection"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 18,
+    "sourcePages": "143–150",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch19:bia-alcl-presentation",
+    "lessonId": "breast-augmentation",
+    "topic": "Breast implant safety",
+    "world": "Breast",
+    "sectionId": "ba-cancer-screening-bia-alcl",
+    "sectionTitle": "Implant-associated malignancy",
+    "question": "What delayed clinical change around a breast implant should prompt assessment for BIA-ALCL?",
+    "answer": "A new late-onset peri-implant seroma, swelling, mass or capsular change, particularly years after implantation.",
+    "explanation": "BIA-ALCL often presents with a delayed fluid collection but may also present as a mass or regional lymphadenopathy. Do not treat a late seroma as routine without appropriate imaging and fluid/tissue assessment.",
+    "tags": [
+      "BIA-ALCL",
+      "late seroma"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 19,
+    "sourcePages": "151–156",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch19:bia-alcl-diagnostic-sample",
+    "lessonId": "breast-augmentation",
+    "topic": "Breast implant safety",
+    "world": "Breast",
+    "sectionId": "ba-cancer-screening-bia-alcl",
+    "sectionTitle": "Implant-associated malignancy",
+    "question": "Why should a suspected BIA-ALCL seroma be adequately sampled before definitive treatment?",
+    "answer": "Diagnosis depends on cytological and immunophenotypic assessment of the peri-implant fluid.",
+    "explanation": "Send an adequate fresh sample for cytology, cell block and CD30 immunohistochemistry, with ALK assessment. Inadequate sampling can delay diagnosis and compromise planning.",
+    "tags": [
+      "BIA-ALCL",
+      "CD30",
+      "seroma"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 19,
+    "sourcePages": "151–156",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch19:bia-alcl-mass-workup",
+    "lessonId": "breast-augmentation",
+    "topic": "Breast implant safety",
+    "world": "Breast",
+    "sectionId": "ba-cancer-screening-bia-alcl",
+    "sectionTitle": "Implant-associated malignancy",
+    "question": "A patient with a breast implant has a capsular mass but little or no seroma. What is the key diagnostic principle?",
+    "answer": "A capsular mass still requires imaging and tissue diagnosis; absence of a seroma does not exclude implant-associated malignancy.",
+    "explanation": "BIA-ALCL can present as a mass, and other rare capsule-associated malignancies have been reported. Obtain appropriate imaging and biopsy rather than relying on fluid aspiration alone.",
+    "tags": [
+      "capsular mass",
+      "BIA-ALCL",
+      "biopsy"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 19,
+    "sourcePages": "151–156",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch19:bia-scc-warning-signs",
+    "lessonId": "breast-augmentation",
+    "topic": "Breast implant safety",
+    "world": "Breast",
+    "sectionId": "ibr-bia-alcl",
+    "sectionTitle": "Implant-associated malignancy",
+    "question": "What persistent symptoms or findings should raise concern for rare breast implant-associated squamous cell carcinoma?",
+    "answer": "A late peri-implant fluid collection, capsular mass, pain, swelling or skin change warrants investigation.",
+    "explanation": "BIA-SCC is rare and its incidence and risk factors remain uncertain. The practical lesson is to investigate persistent or unusual late capsule-related symptoms and obtain pathology.",
+    "tags": [
+      "BIA-SCC",
+      "capsule",
+      "late symptoms"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 19,
+    "sourcePages": "151–156",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch19:implant-rupture-extracapsular",
+    "lessonId": "breast-augmentation",
+    "topic": "Breast implant safety",
+    "world": "Breast",
+    "sectionId": "ba-rupture-imaging",
+    "sectionTitle": "Implant rupture",
+    "question": "How does extracapsular silicone rupture differ from intracapsular rupture?",
+    "answer": "Extracapsular rupture means silicone has escaped beyond the fibrous capsule into surrounding tissues; intracapsular rupture remains contained within the capsule.",
+    "explanation": "Extracapsular silicone may migrate locally and produce granulomas or lymph-node silicone. Imaging interpretation and management depend on extent, symptoms and patient factors.",
+    "tags": [
+      "silicone rupture",
+      "extracapsular"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 19,
+    "sourcePages": "151–156",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch19:capsular-contracture-clinical",
+    "lessonId": "breast-augmentation",
+    "topic": "Breast implant safety",
+    "world": "Breast",
+    "sectionId": "ba-postoperative",
+    "sectionTitle": "Capsular contracture",
+    "question": "Which clinical changes suggest clinically significant capsular contracture after augmentation?",
+    "answer": "Increasing firmness, distortion, displacement or pain around the implant.",
+    "explanation": "Capsular contracture is a clinical diagnosis graded by severity and functional/aesthetic impact. Assess for infection, rupture and other causes of late change before selecting observation, capsulectomy or implant exchange.",
+    "tags": [
+      "capsular contracture",
+      "Baker"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 19,
+    "sourcePages": "151–156",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch19:implant-infection-biofilm",
+    "lessonId": "implant-based-breast-reconstruction",
+    "topic": "Breast implant safety",
+    "world": "Breast",
+    "sectionId": "ibr-infection-seroma",
+    "sectionTitle": "Implant infection",
+    "question": "Why can an established implant infection be difficult to eradicate with antibiotics alone?",
+    "answer": "Bacterial biofilm can persist on the implant surface and reduce the effectiveness of antimicrobial treatment.",
+    "explanation": "Assess severity, organism, soft-tissue condition and implant exposure. Salvage may be possible in selected cases, but uncontrolled infection or compromised coverage may require explantation and delayed reconstruction.",
+    "tags": [
+      "biofilm",
+      "implant infection"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 19,
+    "sourcePages": "151–156",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch19:implant-surveillance-symptom-vs-integrity",
+    "lessonId": "breast-augmentation",
+    "topic": "Breast implant safety",
+    "world": "Breast",
+    "sectionId": "ba-postoperative",
+    "sectionTitle": "Implant surveillance",
+    "question": "Should routine imaging for silicone implant integrity replace age-appropriate breast cancer screening?",
+    "answer": "No. Implant-integrity imaging and breast cancer screening answer different clinical questions.",
+    "explanation": "Ultrasound or MRI may assess silicone implant integrity, while mammography and other breast imaging follow the patient's cancer-risk and screening pathway. Make sure patients understand both plans.",
+    "tags": [
+      "implant surveillance",
+      "breast screening"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 19,
+    "sourcePages": "151–156",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch19:implant-record-card",
+    "lessonId": "breast-augmentation",
+    "topic": "Breast implant safety",
+    "world": "Breast",
+    "sectionId": "ba-consent-summary",
+    "sectionTitle": "Implant documentation",
+    "question": "Which implant details should be recorded to support future surveillance and complication assessment?",
+    "answer": "Manufacturer, model, surface, fill, dimensions, serial or lot identifiers, placement plane and operative details.",
+    "explanation": "Accurate device records help identify the implant if a safety alert or complication arises and support informed decisions during revision surgery.",
+    "tags": [
+      "implant record",
+      "device traceability"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 19,
+    "sourcePages": "151–156",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch20:triple-assessment",
+    "lessonId": "breast-cancer",
+    "topic": "Breast cancer",
+    "world": "Breast",
+    "sectionId": "bc-imaging",
+    "sectionTitle": "Breast cancer assessment",
+    "question": "What are the three components of triple assessment for a suspicious breast lesion?",
+    "answer": "Clinical assessment, breast imaging and pathological assessment.",
+    "explanation": "Concordance between the three components is essential. A benign biopsy result that does not explain suspicious clinical or imaging findings requires further evaluation rather than reassurance.",
+    "tags": [
+      "triple assessment",
+      "concordance"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 20,
+    "sourcePages": "157–174",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch20:core-biopsy-before-treatment",
+    "lessonId": "breast-cancer",
+    "topic": "Breast cancer",
+    "world": "Breast",
+    "sectionId": "bc-pathology",
+    "sectionTitle": "Breast cancer assessment",
+    "question": "Why is image-guided core needle biopsy preferred before planning definitive treatment for a suspicious breast mass?",
+    "answer": "It establishes histology and provides tissue for predictive biomarker testing before treatment decisions.",
+    "explanation": "Treatment planning may depend on invasive versus in-situ disease, tumour type, grade and receptor status. Avoid proceeding to definitive surgery based only on imaging or cytology when core tissue is indicated.",
+    "tags": [
+      "core needle biopsy",
+      "biomarkers"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 20,
+    "sourcePages": "157–174",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch20:receptor-status",
+    "lessonId": "breast-cancer",
+    "topic": "Breast cancer",
+    "world": "Breast",
+    "sectionId": "bc-systemic",
+    "sectionTitle": "Tumour biology",
+    "question": "Which tumour biomarkers are routinely important in planning systemic treatment for invasive breast cancer?",
+    "answer": "Oestrogen receptor, progesterone receptor and HER2 status.",
+    "explanation": "These biomarkers influence endocrine and HER2-directed treatment decisions. Histological grade and proliferation indices may add context but do not replace receptor testing.",
+    "tags": [
+      "ER",
+      "PR",
+      "HER2"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 20,
+    "sourcePages": "157–174",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch20:sentinel-node-concept",
+    "lessonId": "breast-cancer",
+    "topic": "Breast cancer",
+    "world": "Breast",
+    "sectionId": "bc-axilla",
+    "sectionTitle": "Axillary management",
+    "question": "What is the principle behind sentinel lymph node biopsy in clinically node-negative invasive breast cancer?",
+    "answer": "It identifies the first draining node or nodes most likely to receive lymphatic spread from the primary tumour.",
+    "explanation": "The sentinel node provides staging information with less morbidity than routine axillary dissection. The need for further axillary treatment depends on tumour, nodal burden, operation and current guideline criteria.",
+    "tags": [
+      "sentinel lymph node",
+      "axillary staging"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 20,
+    "sourcePages": "157–174",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch20:axillary-dissection-morbidity",
+    "lessonId": "breast-cancer",
+    "topic": "Breast cancer",
+    "world": "Breast",
+    "sectionId": "bc-axilla",
+    "sectionTitle": "Axillary management",
+    "question": "Which important long-term morbidity should be discussed before axillary lymph node dissection?",
+    "answer": "Upper-limb lymphoedema, sensory disturbance, pain and shoulder dysfunction.",
+    "explanation": "Risk depends on the extent of axillary treatment and interaction with regional nodal radiotherapy. Use the least morbid oncologically appropriate approach and provide prevention and early-management advice.",
+    "tags": [
+      "axillary dissection",
+      "lymphoedema"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 20,
+    "sourcePages": "157–174",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch20:breast-conservation-selection",
+    "lessonId": "breast-cancer",
+    "topic": "Breast cancer",
+    "world": "Breast",
+    "sectionId": "bc-surgery",
+    "sectionTitle": "Breast cancer surgery",
+    "question": "What factors determine whether breast-conserving surgery is oncologically and technically appropriate?",
+    "answer": "Tumour extent relative to breast size, ability to achieve clear margins, suitability for radiotherapy, disease distribution and patient preference.",
+    "explanation": "Breast conservation is not defined by tumour size alone. Oncoplastic techniques can extend options in selected patients, but margin feasibility, radiotherapy and expected deformity must be considered.",
+    "tags": [
+      "breast conservation",
+      "oncoplastic"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 20,
+    "sourcePages": "157–174",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch20:margin-positive-next-step",
+    "lessonId": "breast-cancer",
+    "topic": "Breast cancer",
+    "world": "Breast",
+    "sectionId": "bc-surgery",
+    "sectionTitle": "Breast cancer surgery",
+    "question": "What should happen when final pathology shows an involved margin after breast-conserving surgery?",
+    "answer": "Review the pathology and imaging concordance, then consider re-excision or completion mastectomy according to disease extent and feasibility.",
+    "explanation": "Do not assume radiotherapy compensates for an involved margin. The decision should follow the disease type, margin definition, residual calcification, breast volume and multidisciplinary discussion.",
+    "tags": [
+      "positive margin",
+      "re-excision"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 20,
+    "sourcePages": "157–174",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch20:neoadjuvant-response-assessment",
+    "lessonId": "breast-cancer",
+    "topic": "Breast cancer",
+    "world": "Breast",
+    "sectionId": "bc-systemic",
+    "sectionTitle": "Neoadjuvant therapy",
+    "question": "Why should the tumour and axilla be documented carefully before starting neoadjuvant systemic therapy?",
+    "answer": "Baseline clinical and imaging documentation allows response assessment and helps plan definitive breast and axillary surgery.",
+    "explanation": "Marking the primary tumour and, when appropriate, biopsy-proven positive nodes before treatment can help locate the original disease site after a major response.",
+    "tags": [
+      "neoadjuvant therapy",
+      "tumour marking"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 20,
+    "sourcePages": "157–174",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch20:invasive-vs-dcis",
+    "lessonId": "breast-cancer",
+    "topic": "Breast cancer",
+    "world": "Breast",
+    "sectionId": "bc-pathology",
+    "sectionTitle": "Breast pathology",
+    "question": "What is the key pathological distinction between ductal carcinoma in situ and invasive breast carcinoma?",
+    "answer": "DCIS is confined within the ductal-lobular system without stromal invasion; invasive carcinoma has breached the basement membrane into surrounding stroma.",
+    "explanation": "The distinction affects staging, axillary assessment and systemic treatment planning. A diagnosis of DCIS on core biopsy may be upgraded if invasive disease is found at excision.",
+    "tags": [
+      "DCIS",
+      "invasive carcinoma"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 20,
+    "sourcePages": "157–174",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch21:mastectomy-flap-plane",
+    "lessonId": "implant-based-breast-reconstruction",
+    "topic": "Skin-sparing mastectomy",
+    "world": "Breast",
+    "sectionId": "ibr-mastectomy-flap",
+    "sectionTitle": "Mastectomy flap technique",
+    "question": "What is the reconstructive consequence of leaving excessive glandular tissue in a skin-sparing mastectomy flap?",
+    "answer": "Residual breast tissue may compromise oncologic clearance and can contribute to residual tissue-related concerns.",
+    "explanation": "The goal is not simply to make the flap thick; it is to remove breast parenchyma while preserving a viable subcutaneous vascular layer. Balance oncologic completeness with perfusion.",
+    "tags": [
+      "mastectomy flap",
+      "residual gland"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 21,
+    "sourcePages": "175–178",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch21:mastectomy-flap-undermining",
+    "lessonId": "implant-based-breast-reconstruction",
+    "topic": "Skin-sparing mastectomy",
+    "world": "Breast",
+    "sectionId": "ibr-mastectomy-flap",
+    "sectionTitle": "Mastectomy flap technique",
+    "question": "Why should thermal injury and excessive traction be minimised during mastectomy flap elevation?",
+    "answer": "They can damage the subdermal vascular plexus and increase skin-flap necrosis risk.",
+    "explanation": "A technically intact flap may still have impaired microcirculation. Gentle handling, appropriate plane and avoidance of unnecessary thinning support healing and implant coverage.",
+    "tags": [
+      "subdermal plexus",
+      "flap viability"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 21,
+    "sourcePages": "175–178",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch21:immediate-vs-delayed-reconstruction",
+    "lessonId": "implant-based-breast-reconstruction",
+    "topic": "Skin-sparing mastectomy",
+    "world": "Breast",
+    "sectionId": "ibr-selection",
+    "sectionTitle": "Reconstruction timing",
+    "question": "Which patient and treatment factors may favour delayed rather than immediate breast reconstruction?",
+    "answer": "Uncertain skin viability, active infection, need for complex oncologic treatment, major comorbidity or a patient preference to defer reconstruction.",
+    "explanation": "Timing is individualised. Immediate reconstruction can be appropriate for many patients, but it should not compromise oncologic treatment or force reconstruction through an unsafe soft-tissue envelope.",
+    "tags": [
+      "immediate reconstruction",
+      "delayed reconstruction"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 21,
+    "sourcePages": "175–178",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch21:smoking-cessation",
+    "lessonId": "implant-based-breast-reconstruction",
+    "topic": "Skin-sparing mastectomy",
+    "world": "Breast",
+    "sectionId": "ibr-selection",
+    "sectionTitle": "Risk optimisation",
+    "question": "Why is smoking cessation important before skin-sparing mastectomy with immediate reconstruction?",
+    "answer": "Smoking impairs tissue oxygenation and wound healing and increases the risk of skin-flap necrosis and infection.",
+    "explanation": "Assess nicotine exposure, explain the reconstructive consequences and follow local perioperative cessation pathways. Do not rely on a single risk factor in isolation.",
+    "tags": [
+      "smoking",
+      "wound healing"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 21,
+    "sourcePages": "175–178",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch21:mastectomy-flap-necrosis-management",
+    "lessonId": "implant-based-breast-reconstruction",
+    "topic": "Skin-sparing mastectomy",
+    "world": "Breast",
+    "sectionId": "ibr-infection-seroma",
+    "sectionTitle": "Mastectomy flap complications",
+    "question": "How should a small area of mastectomy skin-flap necrosis be managed?",
+    "answer": "Management depends on depth, extent, infection, implant exposure and the patient's oncologic timeline; options range from wound care and debridement to reconstruction modification or implant removal.",
+    "explanation": "Early recognition and close review are essential. A threatened implant or expanding necrosis requires prompt escalation rather than prolonged observation.",
+    "tags": [
+      "skin necrosis",
+      "wound management"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 21,
+    "sourcePages": "175–178",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch21:seroma-after-mastectomy",
+    "lessonId": "implant-based-breast-reconstruction",
+    "topic": "Skin-sparing mastectomy",
+    "world": "Breast",
+    "sectionId": "ibr-infection-seroma",
+    "sectionTitle": "Mastectomy complications",
+    "question": "What clinical features help distinguish an uncomplicated postoperative seroma from a possible infection?",
+    "answer": "Assess pain, erythema, warmth, fever, wound changes, fluid character and systemic condition.",
+    "explanation": "A seroma may be sterile, but infection can threaten the reconstruction. Investigate and manage according to clinical severity, culture findings and implant involvement.",
+    "tags": [
+      "seroma",
+      "infection"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 21,
+    "sourcePages": "175–178",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch21:oncologic-margin-priority",
+    "lessonId": "implant-based-breast-reconstruction",
+    "topic": "Skin-sparing mastectomy",
+    "world": "Breast",
+    "sectionId": "ibr-selection",
+    "sectionTitle": "Oncologic principles",
+    "question": "What is the overriding principle when reconstructive planning conflicts with the required mastectomy skin or glandular excision?",
+    "answer": "Oncologic safety takes priority over preservation of the skin envelope or reconstructive convenience.",
+    "explanation": "Reconstruction should adapt to the necessary cancer operation, not dictate an inadequate resection. Coordinate the plan with the breast surgeon and oncology team.",
+    "tags": [
+      "oncologic safety",
+      "skin preservation"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 21,
+    "sourcePages": "175–178",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch21:skin-envelope-reconstruction-planning",
+    "lessonId": "implant-based-breast-reconstruction",
+    "topic": "Skin-sparing mastectomy",
+    "world": "Breast",
+    "sectionId": "ibr-selection",
+    "sectionTitle": "Reconstructive planning",
+    "question": "Which features of the native breast skin envelope should be documented before skin-sparing mastectomy?",
+    "answer": "Skin quality, scars, ptosis, breast size, nipple position, previous irradiation, perfusion risks and planned incision pattern.",
+    "explanation": "These features influence whether immediate implant, staged expander or autologous reconstruction is appropriate and whether skin reduction or a staged mastopexy is needed.",
+    "tags": [
+      "skin envelope",
+      "preoperative planning"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 21,
+    "sourcePages": "175–178",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch22:nsm-perfusion-preservation",
+    "lessonId": "implant-based-breast-reconstruction",
+    "topic": "Nipple-Sparing Mastectomy",
+    "world": "Breast",
+    "sectionId": "ibr-mastectomy-flap",
+    "sectionTitle": "Nipple perfusion",
+    "question": "Why is preservation of the subdermal vascular plexus particularly important during nipple-sparing mastectomy?",
+    "answer": "The nipple–areola complex depends on preserved dermal and subdermal vascular connections after glandular tissue removal.",
+    "explanation": "Excessive thinning, undermining or incision-related disruption can cause partial or complete nipple necrosis. Maintain an appropriate dissection plane while ensuring adequate glandular excision.",
+    "tags": [
+      "NAC perfusion",
+      "subdermal plexus"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 22,
+    "sourcePages": "179–180",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch22:nsm-tumour-nipple-distance",
+    "lessonId": "implant-based-breast-reconstruction",
+    "topic": "Nipple-Sparing Mastectomy",
+    "world": "Breast",
+    "sectionId": "ibr-selection",
+    "sectionTitle": "Oncologic selection",
+    "question": "Why should tumour-to-nipple distance not be used as the sole criterion for nipple-sparing mastectomy?",
+    "answer": "Nipple involvement is determined by the total clinical, imaging and pathological assessment, not distance alone.",
+    "explanation": "Modern selection is individualised; retroareolar margin status and disease pattern are important. A seemingly favourable distance does not override evidence of nipple involvement.",
+    "tags": [
+      "tumour nipple distance",
+      "selection"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 22,
+    "sourcePages": "179–180",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch22:nsm-incision-perfusion",
+    "lessonId": "implant-based-breast-reconstruction",
+    "topic": "Nipple-Sparing Mastectomy",
+    "world": "Breast",
+    "sectionId": "ibr-mastectomy-flap",
+    "sectionTitle": "Incision planning",
+    "question": "How can incision location influence nipple–areola complex viability during NSM?",
+    "answer": "Incisions that interrupt key periareolar or dermal vascular connections can increase ischaemia risk.",
+    "explanation": "Choose an approach that permits safe glandular removal while preserving perfusion; incision choice must also account for breast size, ptosis, scars and surgeon access.",
+    "tags": [
+      "incision",
+      "NAC ischaemia"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 22,
+    "sourcePages": "179–180",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch22:nsm-conversion-to-ssm",
+    "lessonId": "implant-based-breast-reconstruction",
+    "topic": "Nipple-Sparing Mastectomy",
+    "world": "Breast",
+    "sectionId": "ibr-selection",
+    "sectionTitle": "Intraoperative decision-making",
+    "question": "When should a planned nipple-sparing mastectomy be converted to skin-sparing mastectomy?",
+    "answer": "When oncologic clearance or nipple viability cannot be safely achieved.",
+    "explanation": "Nipple preservation is not an absolute goal. Positive retroareolar pathology, convincing tumour involvement or irreversible ischaemia may require nipple excision to protect oncologic or reconstructive outcomes.",
+    "tags": [
+      "conversion",
+      "nipple excision"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 22,
+    "sourcePages": "179–180",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch22:nsm-large-ptotic-breast",
+    "lessonId": "implant-based-breast-reconstruction",
+    "topic": "Nipple-Sparing Mastectomy",
+    "world": "Breast",
+    "sectionId": "ibr-selection",
+    "sectionTitle": "Large and ptotic breasts",
+    "question": "What staged strategies may make NSM feasible in selected patients with large or ptotic breasts?",
+    "answer": "Staged reduction or mastopexy before NSM, or selected delayed approaches, may improve nipple position and perfusion planning.",
+    "explanation": "These strategies introduce additional scars, timing and oncologic considerations. Selection requires coordinated planning and should not be presented as suitable for every patient.",
+    "tags": [
+      "ptosis",
+      "staged mastopexy"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 22,
+    "sourcePages": "179–180",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch22:nsm-postoperative-nac-monitoring",
+    "lessonId": "implant-based-breast-reconstruction",
+    "topic": "Nipple-Sparing Mastectomy",
+    "world": "Breast",
+    "sectionId": "ibr-mastectomy-flap",
+    "sectionTitle": "Postoperative monitoring",
+    "question": "Which early postoperative changes require urgent review of a preserved nipple–areola complex?",
+    "answer": "Progressive duskiness, pallor, coolness, delayed capillary refill, blistering or epidermolysis.",
+    "explanation": "Early recognition may allow correction of compression or tension and timely wound management. Monitor the nipple separately from the surrounding mastectomy skin flap.",
+    "tags": [
+      "NAC monitoring",
+      "ischaemia"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 22,
+    "sourcePages": "179–180",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch22:nsm-sensation-expectations",
+    "lessonId": "nipple-areolar-reconstruction",
+    "topic": "Nipple-Sparing Mastectomy",
+    "world": "Breast",
+    "sectionId": "nar-outcomes",
+    "sectionTitle": "Patient counselling",
+    "question": "Does nipple-sparing mastectomy reliably preserve normal nipple sensation and erectile function?",
+    "answer": "No. The nipple may remain anatomically present but sensation and erectile function are often reduced or lost.",
+    "explanation": "Counselling should distinguish anatomical preservation from functional preservation and include the possibility of altered sensation, numbness and nipple necrosis.",
+    "tags": [
+      "nipple sensation",
+      "counselling"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 22,
+    "sourcePages": "179–180",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch22:nsm-reconstruction-plane-choice",
+    "lessonId": "implant-based-breast-reconstruction",
+    "topic": "Nipple-Sparing Mastectomy",
+    "world": "Breast",
+    "sectionId": "ibr-direct-to-implant",
+    "sectionTitle": "Reconstruction planning",
+    "question": "What factors influence the choice between prepectoral and subpectoral reconstruction after NSM?",
+    "answer": "Mastectomy flap quality and perfusion, tissue thickness, implant coverage, patient anatomy, animation concerns and planned radiotherapy.",
+    "explanation": "Neither plane is universally best. Select the plane that offers safe coverage and an acceptable functional and aesthetic trade-off for the individual patient.",
+    "tags": [
+      "prepectoral",
+      "subpectoral",
+      "NSM"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 22,
+    "sourcePages": "179–180",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch23:expander-infection-decision",
+    "lessonId": "implant-based-breast-reconstruction",
+    "topic": "Expander–implant reconstruction",
+    "world": "Breast",
+    "sectionId": "ibr-infection-seroma",
+    "sectionTitle": "Expander complications",
+    "question": "Which findings suggest that an infected tissue expander may not be safely salvageable?",
+    "answer": "Systemic illness, uncontrolled infection, threatened or exposed device, progressive skin compromise or failure to respond to appropriate treatment.",
+    "explanation": "Salvage decisions depend on infection severity, organism, soft-tissue coverage and response to treatment. Do not persist with an expander when source control or tissue viability is inadequate.",
+    "tags": [
+      "tissue expander",
+      "infection",
+      "salvage"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 23,
+    "sourcePages": "181–194",
+    "sourceEdition": "3rd edition (2016)"
+  },
+  {
+    "id": "pearls:ch23:implant-exchange-pocket-adjustment",
+    "lessonId": "implant-based-breast-reconstruction",
+    "topic": "Expander–implant reconstruction",
+    "world": "Breast",
+    "sectionId": "ibr-direct-to-implant",
+    "sectionTitle": "Implant exchange",
+    "question": "What should be reassessed at the time of expander-to-implant exchange before selecting the final implant?",
+    "answer": "Breast footprint, pocket dimensions, skin-envelope quality, inframammary fold, symmetry, scars and any radiotherapy-related change.",
+    "explanation": "The final implant should fit the healed envelope rather than simply match the expander volume. Pocket adjustment and staged revision may be needed to improve position and contour.",
+    "tags": [
+      "implant exchange",
+      "pocket revision"
+    ],
+    "sourceReviewStatus": "source-extracted",
+    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
+    "sourceChapter": 23,
+    "sourcePages": "181–194",
     "sourceEdition": "3rd edition (2016)"
   }
 ];

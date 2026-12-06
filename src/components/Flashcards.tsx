@@ -41,10 +41,10 @@ export default function Flashcards({ progress, onReview, initialCardId }: Props)
         topic.topic.toLowerCase().includes(search.toLowerCase())
       );
       const highYieldTopics = matchingTopics
-        .filter(topic => topic.cards.some(card => card.sourceChapter === 93))
+        .filter(topic => topic.cards.some(card => card.isHighYield))
         .sort((a, b) => a.topic.replace(/\\s+High Yield$/i, '').localeCompare(b.topic.replace(/\\s+High Yield$/i, '')));
       const regularTopics = matchingTopics
-        .filter(topic => !topic.cards.some(card => card.sourceChapter === 93))
+        .filter(topic => !topic.cards.some(card => card.isHighYield))
         .sort((a, b) => a.topic.localeCompare(b.topic));
       return { ...deck, highYieldTopics, topics: regularTopics };
     })

@@ -1,15 +1,31 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Sparkles } from 'lucide-react';
 import { ArrowLeft, ChevronLeft, ChevronRight, Eye, ShieldAlert, Brain } from 'lucide-react';
 import type { CaseItem } from './data/caseCatalog';
-import { traumaCaseContent } from './data/caseContent';
-import { cleftLipDeepCase } from './data/cleftLipDeep';
+import type { UniversalCaseContent } from './data/caseContent';
 import AITutorPanel from './components/AITutorPanel';
 
 type Props = { selected: CaseItem; onBack: () => void; onChallengeScore?: (score:number,maxScore:number)=>void };
 const modes = ['LEARN', 'RECALL', 'APPLY', 'PRESENT', 'DRAW', 'EXAMINER'] as const;
 export default function UniversalCase({ selected, onBack, onChallengeScore }: Props) {
-  const content = traumaCaseContent[selected.id];
+  const [content, setContent] = useState<UniversalCaseContent | null>(null);
+  const [contentLoading, setContentLoading] = useState(true);
+  useEffect(() => {
+    let active = true;
+    setContent(null);
+    setContentLoading(true);
+    void import('./data/caseContent')
+      .then(({ traumaCaseContent }) => {
+        if (active) setContent(traumaCaseContent[selected.id] ?? null);
+      })
+      .catch(() => {
+        if (active) setContent(null);
+      })
+      .finally(() => {
+        if (active) setContentLoading(false);
+      });
+    return () => { active = false; };
+  }, [selected.id]);
   const [mode, setMode] = useState<typeof modes[number]>('LEARN');
   const [section, setSection] = useState(0);
   const [revealed, setRevealed] = useState(false);
@@ -21,7 +37,8 @@ export default function UniversalCase({ selected, onBack, onChallengeScore }: Pr
   const sections = content?.sections ?? [];
   const current = sections[section];
   const modelAnswer = sections.map((s,i)=>`${i+1}. ${s.title}: ${s.bullets.slice(0,2).join(' ')}`).join('\n\n');
-  const drawingSteps = selected.id.includes('tibia') || selected.id.includes('leg-') || selected.id==='trauma-ankle-3c' ? ['Draw the defect and label exposed bone, soft-tissue loss, zone of injury and fracture.','Sketch vascular assessment and recipient-vessel options.','Draw the sequence: debridement → stabilisation → vascular repair if needed → definitive flap coverage.','Compare local muscle flap with free ALT/latissimus and explain how defect size/location changes your choice.'] : selected.id==='hand-degloving' ? ['Draw the dorsal hand and outline the degloving defect.','Label exposed extensor tendons, stripped paratenon, bone/joints and tendon gap.','Sketch coverage and explain why a skin graft alone is unsuitable.','Show reconstruction sequence and protected rehabilitation.'] : selected.id==='facial-trauma-nerve' ? ['Draw facial nerve branches and mark wound/possible injury level.','Map examination: forehead, eye closure, smile, lip movement and platysma.','Sketch corneal protection and nerve repair/graft decision pathway.','Add delayed reanimation options if function does not recover.'] : selected.id==='cleft-lip' ? cleftLipDeepCase.drawingSteps : ['Draw the defect and identify missing tissue layers/structures.','Label key anatomy and structures to protect/reconstruct.','Sketch your chosen reconstruction and one alternative.','Write operative sequence and two major complications.'];
+  const drawingSteps = selected.id.includes('tibia') || selected.id.includes('leg-') || selected.id==='trauma-ankle-3c' ? ['Draw the defect and label exposed bone, soft-tissue loss, zone of injury and fracture.','Sketch vascular assessment and recipient-vessel options.','Draw the sequence: debridement → stabilisation → vascular repair if needed → definitive flap coverage.','Compare local muscle flap with free ALT/latissimus and explain how defect size/location changes your choice.'] : selected.id==='hand-degloving' ? ['Draw the dorsal hand and outline the degloving defect.','Label exposed extensor tendons, stripped paratenon, bone/joints and tendon gap.','Sketch coverage and explain why a skin graft alone is unsuitable.','Show reconstruction sequence and protected rehabilitation.'] : selected.id==='facial-trauma-nerve' ? ['Draw facial nerve branches and mark wound/possible injury level.','Map examination: forehead, eye closure, smile, lip movement and platysma.','Sketch corneal protection and nerve repair/graft decision pathway.','Add delayed reanimation options if function does not recover.'] : ['Draw the defect and identify missing tissue layers/structures.','Label key anatomy and structures to protect/reconstruct.','Sketch your chosen reconstruction and one alternative.','Write operative sequence and two major complications.'];
+  if (contentLoading) return <div className="page case-arena"><p>Loading case content…</p></div>;
   if (!content) return <div className="page case-arena"><button className="back-link" onClick={onBack}><ArrowLeft size={16}/> Case library</button><section className="case-workspace"><h1>{selected.title}</h1><p>This case is queued for detailed source-based content. The universal case framework is ready.</p></section></div>;
   return <div className="page case-arena">
     <button className="back-link" onClick={onBack}><ArrowLeft size={16}/> Case library</button>

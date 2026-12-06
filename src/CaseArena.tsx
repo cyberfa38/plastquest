@@ -1,25 +1,124 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { ChevronRight, Image, Stethoscope, ArrowLeft } from 'lucide-react';
-import UniversalCase from './UniversalCase';
-import GustiloCase from './GustiloCase';
-import RadialHumerusCase from './RadialHumerusCase';
-import DetailedTraumaCase from './DetailedTraumaCase';
-import FacialTraumaBossExam from './FacialTraumaBossExam';
-import PanfacialBossExam from './PanfacialBossExam';
+import {
+  caseRegistry,
+  getCaseWorlds,
+  getCasesByWorld,
+  type CaseRegistryEntry,
+} from './data/caseRegistry';
 
-import { cases, type CaseItem } from './data/caseCatalog';
-type RematchQuestion={title:string;question:string;options:string[];correct:number;feedback:string;source:string};
-type ExamResult={score:number;maxScore:number;missed:RematchQuestion[]};
-type Props={onExamComplete?:(caseId:string,result:ExamResult)=>void;initialCaseId?:string;onChallengeScore?:(score:number,maxScore:number)=>void};
-export default function CaseArena({onExamComplete,initialCaseId,onChallengeScore}:Props){
- const [selected,setSelected]=useState<CaseItem|null>(()=>cases.find(c=>c.id===initialCaseId)||null);const [filter,setFilter]=useState('All');
- const worlds=['All',...Array.from(new Set(cases.map(c=>c.world)))];
- const visible=cases.filter(c=>filter==='All'||c.world===filter);
- if(selected?.id==='trauma-ankle-3c')return <GustiloCase onBack={()=>setSelected(null)}/>;
- if(selected?.id==='trauma-humerus')return <RadialHumerusCase onBack={()=>setSelected(null)}/>;
- if(selected?.id==='facial-trauma')return <><button className="back-link" onClick={()=>setSelected(null)}><ArrowLeft size={16}/> Case Arena</button><FacialTraumaBossExam onComplete={result=>{onExamComplete?.('facial-trauma',result);onChallengeScore?.(result.score,result.maxScore)}}/></>;
- if(selected?.id==='panfacial-trauma')return <><button className="back-link" onClick={()=>setSelected(null)}><ArrowLeft size={16}/> Case Arena</button><PanfacialBossExam onComplete={result=>{onExamComplete?.('panfacial-trauma',result);onChallengeScore?.(result.score,result.maxScore)}}/></>;
- if(['trauma-tibia-3c','trauma-leg-middle','trauma-leg-distal','trauma-plantar-crush','hand-degloving','facial-trauma','panfacial-trauma','facial-trauma-nerve','hand-metacarpal','hand-jersey','nasal-amputation','burn-electrical','burn-hot-water','burn-hand-necrosis','burn-escharotomy','burn-scalp','breast-reduction','breast-radiation','breast-tubular','breast-gynecomastia','cleft-lip','syndactyly','giant-nevus','haemangioma-eye','poland','oral-scc','dfsp-back','melanoma','massive-weight-loss','abdominoplasty-fdl','sternum-defect','scalp-radiation','blepharoplasty','rhinoplasty','case-review-lip-cancer','hand-degloving-2','hand-flexor-tendon','hand-tendon-transfer','hand-combined-median-ulnar','hand-peripheral-nerve-repair','brachial-plexus-trauma','obstetric-brachial-plexus-palsy','hand-opponensplasty','hand-ulnar-claw','hand-extensor-tendon','hand-digital-nerve','hand-arterial-injury','facial-palsy'].includes(selected?.id||''))return <DetailedTraumaCase caseId={selected!.id} onBack={()=>setSelected(null)} onExamComplete={(completedCaseId,result)=>{onExamComplete?.(completedCaseId,result);onChallengeScore?.(result.score,result.maxScore)}}/>;
- if(!selected)return <div className="page case-arena"><section className="curriculum-intro"><div className="eyebrow"><Stethoscope size={14}/> IMAGE-FIRST CLINICAL REASONING</div><h1>Case Arena</h1><p>Train your mind to build a complete clinical answer from the first image.</p></section><div className="case-filter">{worlds.map(w=><button className={filter===w?'active':''} key={w} onClick={()=>setFilter(w)}>{w}</button>)}</div><div className="case-grid">{visible.map(c=><button className="case-card" key={c.id} onClick={()=>{setSelected(c)}}><div className="case-card-top"><span>{c.world}</span><span className="case-image-icon"><Image size={16}/></span></div><h3>{c.title}</h3><p>{c.prompt}</p><div className="case-tags">{c.tags.map(t=><span key={t}>{t}</span>)}</div><div className="case-card-bottom">Start case <ChevronRight size={15}/></div></button>)}</div></div>;
- return <UniversalCase selected={selected} onBack={()=>{setSelected(null)}} onChallengeScore={onChallengeScore}/>;
+const UniversalCase = lazy(() => import('./UniversalCase'));
+const GustiloCase = lazy(() => import('./GustiloCase'));
+const RadialHumerusCase = lazy(() => import('./RadialHumerusCase'));
+const DetailedTraumaCase = lazy(() => import('./DetailedTraumaCase'));
+const FacialTraumaBossExam = lazy(() => import('./FacialTraumaBossExam'));
+const PanfacialBossExam = lazy(() => import('./PanfacialBossExam'));
+
+type RematchQuestion = { title: string; question: string; options: string[]; correct: number; feedback: string; source: string };
+type ExamResult = { score: number; maxScore: number; missed: RematchQuestion[] };
+type Props = {
+  onExamComplete?: (caseId: string, result: ExamResult) => void;
+  initialCaseId?: string;
+  onChallengeScore?: (score: number, maxScore: number) => void;
+};
+
+const CaseLoading = () => (
+  <div className="page case-arena" aria-live="polite">
+    <p>Loading case experience…</p>
+  </div>
+);
+
+export default function CaseArena({ onExamComplete, initialCaseId, onChallengeScore }: Props) {
+  const [selected, setSelected] = useState<CaseRegistryEntry | null>(
+    () => caseRegistry.find((item) => item.id === initialCaseId) ?? null,
+  );
+  const [filter, setFilter] = useState('All');
+  const worlds = getCaseWorlds();
+  const visible = getCasesByWorld(filter);
+  const backToLibrary = () => setSelected(null);
+
+  if (selected) {
+    const onCaseExamComplete = (caseId: string, result: ExamResult) => {
+      onExamComplete?.(caseId, result);
+      onChallengeScore?.(result.score, result.maxScore);
+    };
+
+    switch (selected.experience) {
+      case 'gustilo':
+        return <Suspense fallback={<CaseLoading />}><GustiloCase onBack={backToLibrary} /></Suspense>;
+      case 'radial-humerus':
+        return <Suspense fallback={<CaseLoading />}><RadialHumerusCase onBack={backToLibrary} /></Suspense>;
+      case 'facial-trauma-boss':
+        return (
+          <Suspense fallback={<CaseLoading />}>
+            <>
+              <button className="back-link" onClick={backToLibrary}><ArrowLeft size={16} /> Case Arena</button>
+              <FacialTraumaBossExam onComplete={(result) => onCaseExamComplete('facial-trauma', result)} />
+            </>
+          </Suspense>
+        );
+      case 'panfacial-boss':
+        return (
+          <Suspense fallback={<CaseLoading />}>
+            <>
+              <button className="back-link" onClick={backToLibrary}><ArrowLeft size={16} /> Case Arena</button>
+              <PanfacialBossExam onComplete={(result) => onCaseExamComplete('panfacial-trauma', result)} />
+            </>
+          </Suspense>
+        );
+      case 'universal':
+        return (
+          <Suspense fallback={<CaseLoading />}>
+            <UniversalCase
+              key={selected.id}
+              selected={selected}
+              onBack={backToLibrary}
+              onChallengeScore={onChallengeScore}
+            />
+          </Suspense>
+        );
+      case 'detailed':
+      default:
+        return (
+          <Suspense fallback={<CaseLoading />}>
+            <DetailedTraumaCase
+              caseId={selected.id}
+              onBack={backToLibrary}
+              onExamComplete={onCaseExamComplete}
+            />
+          </Suspense>
+        );
+    }
+  }
+
+  return (
+    <div className="page case-arena">
+      <section className="curriculum-intro">
+        <div className="eyebrow"><Stethoscope size={14} /> IMAGE-FIRST CLINICAL REASONING</div>
+        <h1>Case Arena</h1>
+        <p>Train your mind to build a complete clinical answer from the first image.</p>
+      </section>
+      <div className="case-filter">
+        {worlds.map((world) => (
+          <button className={filter === world ? 'active' : ''} key={world} onClick={() => setFilter(world)}>
+            {world}
+          </button>
+        ))}
+      </div>
+      <div className="case-grid">
+        {visible.map((item) => (
+          <button className="case-card" key={item.id} onClick={() => setSelected(item)}>
+            <div className="case-card-top">
+              <span>{item.world}</span>
+              <span className="case-image-icon"><Image size={16} /></span>
+            </div>
+            <h3>{item.title}</h3>
+            <p>{item.prompt}</p>
+            <div className="case-tags">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+            <div className="case-card-bottom">Start case <ChevronRight size={15} /></div>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
 }

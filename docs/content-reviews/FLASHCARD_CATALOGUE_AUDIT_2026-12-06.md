@@ -111,3 +111,11 @@ After the audit and release gate are closed, continue with **Pearls of Wisdom Ch
 - Chapter 26 cards were derived directly from Pearls pp. 217–226. Study Room was not used to create, order or organise them.
 - Internal Chapter 26 review: `docs/content-reviews/PEARLS_CHAPTER_26_REVIEW.md`.
 - The source-map and roadmap continuation pointers now advance to Chapter 27. Build and Worker checks remain to be verified.
+
+
+## Chapter 27 catalogue update — 2026-12-06
+- Added 68 original Chapter 27 cards in three Pearls-derived decks: Gynecomastia: Clinical Foundations and Aetiology (22); Gynecomastia: Diagnostic Work-up and Non-operative Management (23); Gynecomastia: Surgical Planning and Techniques (23).
+- Current catalogue: **899 cards across 35 learner-facing topic decks** (831 cards/32 decks after Chapter 26, plus 68 cards/3 decks).
+- Chapter 27 cards were derived directly from Pearls pp. 231–238. Study Room was not used to create, order or organise them.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_27_REVIEW.md`.
+- Build and Worker checks for the Chapter 27 commit are pending verification.

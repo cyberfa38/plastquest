@@ -84,7 +84,6 @@ const rows: Row[] = [
     p: '880',
   },
 
-,
   {
     id: 'aponeurotic-ptosis-clinical-signs',
     lessonId: 'blepharoptosis',
@@ -290,7 +289,6 @@ const rows: Row[] = [
     p: '884',
   },
 
-,
   {
     id: 'nasal-local-flap-selection',
     lessonId: 'head-neck-nasal-reconstruction',
@@ -471,7 +469,6 @@ const rows: Row[] = [
     e: 'Also characterise laterality, spontaneity and duct number. Persistent unilateral, single-duct, bloody or serous discharge needs a breast-focused diagnostic pathway rather than being attributed to hyperprolactinaemia.',
     p: '873',
   },
-,
   {
     id: 'mini-abdominoplasty-umbilicus',
     lessonId: 'abdominoplasty',
@@ -509,7 +506,6 @@ const rows: Row[] = [
     p: '889',
   },
 
-,
   {
     id: "tretinoin-collagen-effect",
     lessonId: "skin-care",
@@ -558,7 +554,6 @@ const rows: Row[] = [
     e: 'It is distinct from ordinary localised lipomas. Assess the distribution, symptoms, comorbidities and recurrence risk before considering debulking.',
     p: '893',
   },
-,
   {
     id: 'liposuction-necrotizing-fasciitis-red-flags',
     lessonId: 'liposuction',
@@ -668,7 +663,6 @@ const rows: Row[] = [
     p: '891',
   },
 
-,
   {
     id: 'post-reduction-mammographic-patterns',
     lessonId: 'breast-reduction',
@@ -1090,7 +1084,6 @@ const rows: Row[] = [
     p: '882–883',
   },
 
-,
   {
     id: 'involutional-ectropion-correction',
     lessonId: 'eyelid-reconstruction',

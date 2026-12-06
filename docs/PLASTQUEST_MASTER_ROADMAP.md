@@ -5261,3 +5261,12 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_59_REVIEW.md`. Source map updated.
 - Technical closure complete: CI run [#3213](https://github.com/cyberfa38/plastquest/actions/runs/47658191741) passed `npm install`, `npm run build` and `npm run worker:check`. Chapter 59 is closed.
 - **Next Pearls flashcard chapter: Chapter 60 — Craniosynostosis (printed p. 583 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 60: Craniosynostosis
+- Audited Pearls Chapter 60 (printed pp. 583–594) against Essentials Chapter 26 (pp. 329–345), Q&A Companion Chapter 26, the existing Craniosynostosis Study Room lesson and UEMS 2024 (pp. 63–64).
+- Added **30 original clinically reviewed flashcards** in `src/data/pearlsChapter60.ts` and integrated them into the main index.
+- All cards map to existing sections in the `craniosynostosis` lesson. No Study Room lesson, content, route, section, checkpoint or Knowledge Check was modified.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_60_REVIEW.md`. Source map updated.
+- CI verification pending; do not mark Chapter 60 closed until `npm install`, `npm run build` and `npm run worker:check` pass.
+- **Next Pearls flashcard chapter: Chapter 61 — Cleft Lip and Palate (printed p. 595 onward).**

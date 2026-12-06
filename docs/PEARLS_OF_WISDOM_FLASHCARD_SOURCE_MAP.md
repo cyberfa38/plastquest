@@ -79,7 +79,7 @@
 | 57 | Malignant Skin Lesions (Basal Cell and Squamous Cell Carcinoma) (pp.563–566) | Non-melanoma Skin Cancer (`skin-soft-tissue-non-melanoma-skin-cancer`) | Direct. 33 original cards; mapped to the verified existing lesson sections as destinations only. Study Room content was not used as a source or template. |
 | 58 | Malignant Melanoma: Basis and Treatment (pp.567–573) | Melanoma (`skin-soft-tissue-melanoma-focused`) | Direct. 35 original cards; mapped to the verified existing lesson sections as destinations only. Study Room content was not used as a source or template. |
 | 59 | Craniofacial Syndromes (p.577) | Craniosynostosis (`syndromes`); Craniofacial clefts (`associated-syndromes`, `assessment-priorities`, `tessier-overview`); Pierre Robin sequence (`prs-associated-conditions`, `prs-airway-first`, `prs-investigations`, `prs-stepwise-options`) | Split mapping. 34 original clinically reviewed cards; source scope kept distinct from Chapters 60 (Craniosynostosis), 61 (Cleft Lip/Palate) and 64 (Distraction Osteogenesis). No new Study Room lesson, route or Knowledge Check. |
-| 60 | Craniosynostosis (p.583) | Craniosynostosis | Direct. |
+| 60 | Craniosynostosis (p.583) | Existing `craniosynostosis` lesson: `definition-growth`, `single-suture`, `positional-differential`, `syndromes`, `raised-icp`, `team-goals`, `timing-techniques`, `perioperative`, `clinical-plan` | Direct. 30 original clinically reviewed cards; no Study Room lesson or route created. Kept distinct from Chapter 59 syndrome-recognition deck. |
 | 61 | Cleft Lip and Palate (p.595) | Cleft Lip; Cleft Palate; Craniofacial Clefts | Direct/split. |
 | 62 | Velopharyngeal Inadequacy (p.603) | Velopharyngeal Dysfunction; Pierre Robin Sequence | Direct/partial. |
 | 63 | Pharyngoplasty / Pharyngeal Flaps / Speech Therapy (p.611) | Velopharyngeal Dysfunction; Pharyngeal/Oesophageal Reconstruction | Partial/split. |
@@ -414,3 +414,14 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_59_REVIEW.md`.
 - Technical closure pending CI: `npm install`, `npm run build` and `npm run worker:check`.
 - **Next source chapter: Chapter 60 — Craniosynostosis (printed p. 583 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 60: Craniosynostosis
+- Audited Pearls of Wisdom Chapter 60, printed pp. 583–594, against Essentials of Plastic Surgery Chapter 26 (pp. 329–345), its Q&A Companion, the existing craniosynostosis Study Room lesson and UEMS ETR PRAS Version 2/2024 (pp. 63–64).
+- Added **30 original clinically reviewed cards** in `src/data/pearlsChapter60.ts` and integrated them into the main Pearls flashcard index.
+- Coverage: suture growth and appositional remodelling; synostotic versus deformational plagiocephaly; single-suture head shapes; syndromic patterns; multifactorial raised ICP; family counselling and MDT; operative timing and options; sagittal sinus/blood-loss risk and early/late complications.
+- Mapped to verified existing sections in the `craniosynostosis` lesson only. No Study Room lesson, route, section or Knowledge Check was created or modified.
+- Updated source-era fixed timing and helmet statements to individualised, protocol-dependent decision principles. Legacy molecular chromosome shorthand is not presented as current genetic diagnosis.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_60_REVIEW.md`.
+- Technical closure pending CI: `npm install`, `npm run build` and `npm run worker:check`.
+- **Next Pearls flashcard chapter: Chapter 61 — Cleft Lip and Palate (printed p. 595 onward).**

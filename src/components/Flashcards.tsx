@@ -12,29 +12,6 @@ type Props = {
 };
 
 const sessionSizes = [{ value: 'all', label: 'All' }, { value: 5, label: '5' }, { value: 10, label: '10' }, { value: 20, label: '20' }] as const;
-const getTopicDisplayLabel = (topic: string) => {
-  const labels: Record<string, string> = {
-    'Aesthetic High Yield': 'High Yield',
-    'Breast Aesthetic & Reduction High Yield': 'High Yield — Aesthetic & Reduction',
-    'Breast Reconstruction & Pathology High Yield': 'High Yield — Reconstruction & Pathology',
-    'Skin & Laser High Yield': 'High Yield',
-    'Skin Oncology & Vascular Anomalies High Yield': 'High Yield',
-    'Skin Grafting & Tissue Substitutes High Yield': 'High Yield',
-    'Trunk & Lower Extremity High Yield': 'High Yield',
-    'Hand Anatomy, Nerve & Tendon High Yield': 'High Yield — Anatomy, Nerve & Tendon',
-    'Hand Congenital & Deformity High Yield': 'High Yield — Congenital & Deformity',
-    'Hand Trauma & Reconstruction High Yield': 'High Yield — Trauma & Reconstruction',
-    'Hand & Wrist Clinical Problems High Yield': 'High Yield — Clinical Problems',
-    'Reconstructive High Yield': 'High Yield',
-    'Microsurgery & Flap High Yield': 'High Yield',
-    'Craniofacial High Yield': 'High Yield',
-    'Facial Trauma High Yield': 'High Yield',
-    'Burns & Wound Healing High Yield': 'High Yield',
-    'Comprehensive & Perioperative High Yield': 'High Yield',
-  };
-  return labels[topic] ?? topic;
-};
-
 const ratingLabels: { value: FlashcardRating; label: string; hint: string }[] = [
   { value: 'again', label: 'Again', hint: 'I forgot' },
   { value: 'hard', label: 'Hard', hint: 'Difficult' },
@@ -62,8 +39,7 @@ export default function Flashcards({ progress, onReview, initialCardId }: Props)
     .map(deck => ({
       ...deck,
       topics: deck.topics.filter(topic =>
-        topic.topic.toLowerCase().includes(search.toLowerCase()) ||
-        getTopicDisplayLabel(topic.topic).toLowerCase().includes(search.toLowerCase())
+        topic.topic.toLowerCase().includes(search.toLowerCase())
       ),
     }))
     .filter(deck => deck.topics.length > 0);
@@ -94,10 +70,11 @@ export default function Flashcards({ progress, onReview, initialCardId }: Props)
     start(cards, 'New Cards');
   };
 
-  const startTopic = (topic: string) => {
-    const cards = selectFlashcardSession(flashcards, progress, sessionLimit, topic, false)
+  const startTopic = (world: string, topic: string) => {
+    const topicCards = flashcards.filter(card => card.world === world && card.topic === topic);
+    const cards = selectFlashcardSession(topicCards, progress, sessionLimit, topic, false)
       .sort((a, b) => a.question.localeCompare(b.question) || a.sectionTitle.localeCompare(b.sectionTitle));
-    start(cards, topic);
+    start(cards, `${world} · ${topic}`);
   };
 
   const rate = (rating: FlashcardRating) => {
@@ -213,7 +190,7 @@ export default function Flashcards({ progress, onReview, initialCardId }: Props)
         <header><b>{deck.world}</b><small>{deck.topics.reduce((sum, topic) => sum + topic.cards.length, 0)} cards</small></header>
         <div className="flash-topic-list">{deck.topics.map(topic => {
           const due = topic.cards.filter(card => progress[card.id] && Date.parse(progress[card.id].dueAt) <= Date.now()).length;
-          return <button key={topic.topic} onClick={() => startTopic(topic.topic)}><span><b>{getTopicDisplayLabel(topic.topic)}</b><small>{topic.cards.length} cards · {due} due</small></span><span className="flash-topic-arrow">Start →</span></button>;
+          return <button key={topic.topic} onClick={() => startTopic(deck.world, topic.topic)}><span><b>{topic.topic}</b><small>{topic.cards.length} cards · {due} due</small></span><span className="flash-topic-arrow">Start →</span></button>;
         })}</div>
       </section>)}
     </section>

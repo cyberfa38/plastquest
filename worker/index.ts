@@ -122,10 +122,10 @@ async function ensureProfile(env: Env, user: { id: string; name?: string | null 
 }
 
 type AiFeature = "ai_oral_exam" | "ai_evaluator" | "ai_tutor";
-type EntitlementRow = { plan:"free"|"pro"; status:string; source:string; product_id:string|null; current_period_start:string|null; current_period_end:string|null };
+type EntitlementRow = { plan:"free"|"pro"; status:string; source:string; provider:string|null; product_id:string|null; current_period_start:string|null; current_period_end:string|null };
 const AI_DAILY_LIMITS:Record<"free"|"pro",Record<AiFeature,number>>={free:{ai_oral_exam:8,ai_evaluator:3,ai_tutor:10},pro:{ai_oral_exam:80,ai_evaluator:30,ai_tutor:100}};
 function activePlan(row:EntitlementRow|null):"free"|"pro"{if(!row||row.plan!=="pro"||!["active","trialing","cancelled"].includes(row.status))return"free";if(row.current_period_end&&Date.parse(row.current_period_end)<=Date.now())return"free";if(row.status==="cancelled"&&!row.current_period_end)return"free";return"pro"}
-async function getEntitlement(env:Env,userId:string){await env.DB!.prepare("INSERT OR IGNORE INTO user_entitlements(user_id,plan,status,source) VALUES(?,'free','active','default')").bind(userId).run();const row=await env.DB!.prepare("SELECT plan,status,source,product_id,current_period_start,current_period_end FROM user_entitlements WHERE user_id=?").bind(userId).first<EntitlementRow>();return{row,plan:activePlan(row)}}
+async function getEntitlement(env:Env,userId:string){await ensureProfile(env,{id:userId});await env.DB!.prepare("INSERT OR IGNORE INTO user_entitlements(user_id,plan,status,source) VALUES(?,'free','active','default')").bind(userId).run();const row=await env.DB!.prepare("SELECT plan,status,source,provider,product_id,current_period_start,current_period_end FROM user_entitlements WHERE user_id=?").bind(userId).first<EntitlementRow>();return{row,plan:activePlan(row)}}
 async function readAiUsage(env:Env,userId:string,feature:AiFeature,date=new Date().toISOString().slice(0,10)){return await env.DB!.prepare("SELECT used,reserved FROM ai_feature_usage WHERE user_id=? AND feature=? AND usage_date=?").bind(userId,feature,date).first<{used:number;reserved:number}>()||{used:0,reserved:0}}
 async function reserveAiUsage(env:Env,userId:string,feature:AiFeature,limit:number){
  const date=new Date().toISOString().slice(0,10),now=new Date().toISOString(),expires=new Date(Date.now()+600000).toISOString(),id=crypto.randomUUID();
@@ -148,7 +148,7 @@ async function settleAiReservation(env:Env,userId:string,id:string,outcome:"comm
 async function entitlementPayload(env:Env,userId:string){
  const ent=await getEntitlement(env,userId),features={} as Record<AiFeature,{limit:number;used:number;reserved:number;remaining:number}>;
  for(const feature of ["ai_oral_exam","ai_evaluator","ai_tutor"] as AiFeature[]){const usage=await readAiUsage(env,userId,feature),limit=AI_DAILY_LIMITS[ent.plan][feature];features[feature]={limit,used:usage.used,reserved:usage.reserved,remaining:Math.max(0,limit-usage.used-usage.reserved)}}
- return{plan:ent.plan,status:ent.row?.status||"active",source:ent.row?.source||"default",productId:ent.row?.product_id||null,currentPeriodStart:ent.row?.current_period_start||null,currentPeriodEnd:ent.row?.current_period_end||null,features,billing:{provider:"app_store_pending",purchasesEnabled:false,restorePurchasesEnabled:false},resetsAt:"00:00 UTC"}
+ return{plan:ent.plan,status:ent.row?.status||"active",source:ent.row?.source||"default",provider:ent.row?.provider||null,productId:ent.row?.product_id||null,currentPeriodStart:ent.row?.current_period_start||null,currentPeriodEnd:ent.row?.current_period_end||null,features,billing:{provider:"app_store_pending",purchasesEnabled:false,restorePurchasesEnabled:false},resetsAt:"00:00 UTC"}
 }
 
 export default {
@@ -495,7 +495,8 @@ Return ONLY valid JSON with keys: {"answer":"markdown explanation","keyPoints":[
         if(env.DB){
           await env.DB.prepare("INSERT INTO ai_evaluations (id, user_id, topic, question, answer, score, evaluation_json, weak_point_tags_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?)").bind(evaluationId, user.id, topic || "General", question, answer, evaluation.score, JSON.stringify(evaluation), JSON.stringify(evaluation.weakPointTags || [])).run();
         }
-        return json({ evaluation, evaluationId, usage: { used: (usage?.count || 0) + 1, limit: dailyLimit } });
+        const usageAfter=await readAiUsage(env,user.id,"ai_evaluator",today);
+        return json({ evaluation, evaluationId, usage: { used: usageAfter.used, limit: quota.limit, remaining: Math.max(0,quota.limit-usageAfter.used), plan: entitlement.plan } });
       }
       if (url.pathname === "/api/audio/transcription-usage" && request.method === "GET") {
         const sessionResult = await requireSession(request, env, url.origin);

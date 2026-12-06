@@ -5228,3 +5228,14 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_56_REVIEW.md`. Source map updated.
 - Technical closure complete: CI run [`47655260414`](https://github.com/cyberfa38/plastquest/actions/runs/47655260414) passed `npm install`, `npm run build` and `npm run worker:check`. Chapter 56 is closed.
 - **Next Pearls flashcard chapter: Chapter 57 — Malignant Skin Lesions (Basal Cell and Squamous Cell Carcinoma), printed p. 563 onward.**
+
+
+## 2026-12-06 — Pearls Chapter 57: Malignant Skin Lesions (Basal Cell and Squamous Cell Carcinoma)
+- Completed source-first review of Pearls of Wisdom Chapter 57, printed pp. 563–566.
+- Added **33 original flashcards** and integrated them into the main Pearls flashcard index. Coverage includes keratinocyte carcinoma foundations, BCC and cSCC risk factors, histological patterns, biopsy, excision, Mohs surgery, nodal staging, reconstruction and advanced disease.
+- Cross-checked against Janis Essentials Chapter 20 (pp. 255–275), Q&A Companion Chapter 20 (pp. 181–197) and UEMS ETR PRAS Version 2/2024 (pp. 127–132).
+- Reconciled the 2016 source with the 2023 European BCC guideline and 2026 European cSCC guideline updates. Removed obsolete ingenol mebutate treatment advice, avoided fixed historical metastatic percentages and universal excision-margin rules, and updated advanced systemic treatment principles.
+- Mapped cards to the verified existing `skin-soft-tissue-non-melanoma-skin-cancer` lesson sections as destinations only. Study Room content, routes, checkpoints and Knowledge Checks were not used as source material or modified.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_57_REVIEW.md`.
+- Technical closure pending all three CI gates: `npm install`, `npm run build` and `npm run worker:check`.
+- **Next Pearls flashcard chapter: Chapter 58 — Malignant Melanoma: Basis and Treatment (printed p. 567 onward).**

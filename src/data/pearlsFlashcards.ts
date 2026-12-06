@@ -8033,27 +8033,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
     "sourcePages": "151–156",
     "sourceEdition": "3rd edition (2016)"
   },
-  {
-    "id": "pearls:ch19:bia-alcl-diagnostic-sample",
-    "lessonId": "breast-augmentation",
-    "topic": "Breast implant safety",
-    "world": "Breast",
-    "sectionId": "ba-cancer-screening-bia-alcl",
-    "sectionTitle": "Implant-associated malignancy",
-    "question": "Why should a suspected BIA-ALCL seroma be adequately sampled before definitive treatment?",
-    "answer": "Diagnosis depends on cytological and immunophenotypic assessment of the peri-implant fluid.",
-    "explanation": "Send an adequate fresh sample for cytology, cell block and CD30 immunohistochemistry, with ALK assessment. Inadequate sampling can delay diagnosis and compromise planning.",
-    "tags": [
-      "BIA-ALCL",
-      "CD30",
-      "seroma"
-    ],
-    "sourceReviewStatus": "source-extracted",
-    "sourceTitle": "Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom",
-    "sourceChapter": 19,
-    "sourcePages": "151–156",
-    "sourceEdition": "3rd edition (2016)"
-  },
+
   {
     "id": "pearls:ch19:bia-alcl-mass-workup",
     "lessonId": "breast-augmentation",

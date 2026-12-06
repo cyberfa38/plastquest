@@ -5186,7 +5186,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   },
   {
     id: 'pearls:ch7:indications',
-    sectionTitle: "Indications",
+    sectionTitle: "Ear deformity assessment and operative planning",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "clinical-assessment",
     question: "Which auricular deformities commonly lead patients to seek otoplasty?",
@@ -5198,7 +5198,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   },
   {
     id: 'pearls:ch7:prominent-ear-causes',
-    sectionTitle: "Deformity analysis",
+    sectionTitle: "Ear deformity assessment and operative planning",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "clinical-assessment",
     question: "Which three anatomical abnormalities commonly contribute to a prominent ear?",
@@ -5210,7 +5210,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   },
   {
     id: 'pearls:ch7:antihelix-deficiency',
-    sectionTitle: "Deformity analysis",
+    sectionTitle: "Cartilage reshaping and setback techniques",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "deformity-correction",
     question: "Which two broad techniques can correct an underdeveloped antihelical fold?",
@@ -5222,7 +5222,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   },
   {
     id: 'pearls:ch7:mustarde-principle',
-    sectionTitle: "Suture techniques",
+    sectionTitle: "Cartilage reshaping and setback techniques",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "deformity-correction",
     question: "What is the purpose of Mustardé sutures in otoplasty?",
@@ -5234,7 +5234,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   },
   {
     id: 'pearls:ch7:mustarde-suture-plane',
-    sectionTitle: "Suture techniques",
+    sectionTitle: "Cartilage reshaping and setback techniques",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "deformity-correction",
     question: "Which tissues should Mustardé sutures capture, and which layer should they avoid?",
@@ -5246,7 +5246,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   },
   {
     id: 'pearls:ch7:gibson-principle',
-    sectionTitle: "Cartilage mechanics",
+    sectionTitle: "Cartilage reshaping and setback techniques",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "deformity-correction",
     question: "What is Gibson’s principle as applied to otoplasty?",
@@ -5258,7 +5258,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   },
   {
     id: 'pearls:ch7:stenstrom-technique',
-    sectionTitle: "Cartilage mechanics",
+    sectionTitle: "Cartilage reshaping and setback techniques",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "deformity-correction",
     question: "What is Stenström’s technique?",
@@ -5270,7 +5270,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   },
   {
     id: 'pearls:ch7:scoring-selectivity',
-    sectionTitle: "Cartilage mechanics",
+    sectionTitle: "Cartilage reshaping and setback techniques",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "deformity-correction",
     question: "Why is routine cartilage scoring not necessary in every otoplasty?",
@@ -5282,9 +5282,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   },
   {
     id: 'pearls:ch7:conchal-assessment',
-    sectionTitle: "Conchal correction",
+    sectionTitle: "Ear deformity assessment and operative planning",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
-    sectionId: "deformity-correction",
+    sectionId: "clinical-assessment",
     question: "How should the surgeon assess whether conchal reduction or setback is required?",
     answer: "Examine the ear from behind to assess conchal depth, concha–mastoid angulation and cartilage thickness.",
     explanation: "The posterior view reveals the conchal contribution to prominence. Correcting only the antihelix will leave residual middle-third prominence if the concha is the main cause.",
@@ -5294,7 +5294,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   },
   {
     id: 'pearls:ch7:conchal-reduction-vs-setback',
-    sectionTitle: "Conchal correction",
+    sectionTitle: "Cartilage reshaping and setback techniques",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "deformity-correction",
     question: "What is the difference between conchal reduction and conchal setback?",
@@ -5306,7 +5306,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   },
   {
     id: 'pearls:ch7:furnas-sutures',
-    sectionTitle: "Suture techniques",
+    sectionTitle: "Cartilage reshaping and setback techniques",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "deformity-correction",
     question: "What are Furnas sutures, and what do they correct?",
@@ -5318,7 +5318,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   },
   {
     id: 'pearls:ch7:furnas-pitfalls',
-    sectionTitle: "Suture techniques",
+    sectionTitle: "Cartilage reshaping and setback techniques",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "deformity-correction",
     question: "What can happen if Furnas sutures are placed too posteriorly or too low?",
@@ -5330,9 +5330,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   },
   {
     id: 'pearls:ch7:lobule-assessment',
-    sectionTitle: "Deformity analysis",
+    sectionTitle: "Ear deformity assessment and operative planning",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
-    sectionId: "lobule-and-special",
+    sectionId: "clinical-assessment",
     question: "Why must the lobule be reassessed after correcting the antihelix and concha?",
     answer: "The lobule may remain prominent or become more obvious after the upper two-thirds of the ear are set back.",
     explanation: "A technically successful upper-ear correction can leave a residual lower-pole deformity. Assess the whole auricle from front, side and behind before finishing.",
@@ -5342,9 +5342,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   },
   {
     id: 'pearls:ch7:lobule-setback',
-    sectionTitle: "Lobular correction",
+    sectionTitle: "Cartilage reshaping and setback techniques",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
-    sectionId: "lobule-and-special",
+    sectionId: "deformity-correction",
     question: "Which structure is repositioned in the Webster method of lobular setback?",
     answer: "The tail of the helix.",
     explanation: "The lower pole may be prominent because of lobular position rather than conchal or antihelical anatomy. Identify the underlying cause before adding a lobular procedure.",
@@ -5354,7 +5354,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   },
   {
     id: 'pearls:ch7:neonatal-molding-window',
-    sectionTitle: "Nonsurgical treatment",
+    sectionTitle: "Neonatal molding and congenital ear care",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "microtia-planning",
     question: "When should nonsurgical molding for a congenital auricular deformity ideally begin?",
@@ -5366,7 +5366,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   },
   {
     id: 'pearls:ch7:molding-limit',
-    sectionTitle: "Nonsurgical treatment",
+    sectionTitle: "Neonatal molding and congenital ear care",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "microtia-planning",
     question: "What is the main limitation of neonatal ear molding?",
@@ -5378,7 +5378,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   },
   {
     id: 'pearls:ch7:molding-pressure',
-    sectionTitle: "Nonsurgical treatment",
+    sectionTitle: "Neonatal molding and congenital ear care",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "microtia-planning",
     question: "What complication must be checked for during frequent reviews of an ear-molding device?",
@@ -5390,7 +5390,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   },
   {
     id: 'pearls:ch7:hidden-helix',
-    sectionTitle: "Overcorrection",
+    sectionTitle: "Complications, contour and revision",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "complications",
     question: "What is the hidden-helix deformity after otoplasty?",
@@ -5402,7 +5402,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   },
   {
     id: 'pearls:ch7:telephone-deformity',
-    sectionTitle: "Contour complications",
+    sectionTitle: "Complications, contour and revision",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "complications",
     question: "What causes the telephone deformity after otoplasty?",
@@ -5414,7 +5414,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   },
   {
     id: 'pearls:ch7:early-pain-haematoma',
-    sectionTitle: "Postoperative complications",
+    sectionTitle: "Complications, contour and revision",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "complications",
     question: "A patient develops severe acute pain during the first 24 hours after otoplasty. What complication must be excluded urgently?",
@@ -5426,7 +5426,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   },
   {
     id: 'pearls:ch7:chondritis-risk',
-    sectionTitle: "Infection",
+    sectionTitle: "Complications, contour and revision",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "complications",
     question: "Why is early recognition and treatment of infection after otoplasty important?",
@@ -5438,9 +5438,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   },
   {
     id: 'pearls:ch7:otoplasty-success',
-    sectionTitle: "Operative assessment",
+    sectionTitle: "Ear deformity assessment and operative planning",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
-    sectionId: "clinical-planning",
+    sectionId: "clinical-assessment",
     question: "What is the key intraoperative principle for achieving a natural otoplasty result?",
     answer: "Assess and correct each ear according to its individual deformity, then inspect both ears from frontal, lateral and posterior views.",
     explanation: "Symmetry is judged in three dimensions. A single frontal view can miss excessive conchal flattening, residual lobular prominence or an overcorrected helix.",
@@ -5451,7 +5451,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
 
   {
     id: 'pearls:ch7:ear-vascular-supply',
-    sectionTitle: "Auricular anatomy",
+    sectionTitle: "Auricular vascular and sensory anatomy",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "auricular-anatomy",
     question: "Which arteries provide the principal blood supply to the external ear?",
@@ -5463,7 +5463,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   },
   {
     id: 'pearls:ch7:great-auricular-nerve',
-    sectionTitle: "Auricular sensory anatomy",
+    sectionTitle: "Auricular vascular and sensory anatomy",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "auricular-anatomy",
     question: "Which sensory nerve supplies most of the external ear, and where does it originate?",
@@ -5475,7 +5475,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   },
   {
     id: 'pearls:ch7:auriculotemporal-nerve',
-    sectionTitle: "Auricular sensory anatomy",
+    sectionTitle: "Auricular vascular and sensory anatomy",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "auricular-anatomy",
     question: "Which nerve supplies sensation to the tragus and root of the helix?",
@@ -5487,7 +5487,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   },
   {
     id: 'pearls:ch7:timing-otoplasty',
-    sectionTitle: "Timing and patient selection",
+    sectionTitle: "Ear deformity assessment and operative planning",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "clinical-assessment",
     question: "At what age is elective otoplasty commonly considered in a child, and what should guide the timing?",
@@ -5499,7 +5499,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   },
   {
     id: 'pearls:ch7:preoperative-ear-assessment',
-    sectionTitle: "Preoperative assessment",
+    sectionTitle: "Ear deformity assessment and operative planning",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "clinical-assessment",
     question: "Which anatomical components must be assessed before planning correction of a prominent ear?",
@@ -5511,7 +5511,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   },
   {
     id: 'pearls:ch7:posterior-skin-excision',
-    sectionTitle: "Operative principles",
+    sectionTitle: "Cartilage reshaping and setback techniques",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "deformity-correction",
     question: "Should posterior skin excision be used to reduce the projection of a prominent ear?",
@@ -5523,7 +5523,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   },
   {
     id: 'pearls:ch7:otoplasty-suture-extrusion',
-    sectionTitle: "Late complications",
+    sectionTitle: "Complications, contour and revision",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "complications",
     question: "A patient develops a tender, palpable or exposed knot behind the ear months after Mustardé otoplasty. What is the likely problem?",
@@ -5535,7 +5535,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   },
   {
     id: 'pearls:ch7:chondritis-management',
-    sectionTitle: "Infection complications",
+    sectionTitle: "Complications, contour and revision",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "complications",
     question: "How should established auricular chondritis after otoplasty be managed?",
@@ -5547,9 +5547,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   },
   {
     id: 'pearls:ch7:avoid-over-setback',
-    sectionTitle: "Aesthetic endpoints",
+    sectionTitle: "Complications, contour and revision",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
-    sectionId: "clinical-planning",
+    sectionId: "complications",
     question: "What two findings help prevent an overcorrected, unnatural otoplasty result?",
     answer: "The helix should remain visible lateral to the antihelix on frontal view, and the ear should not be set too close to the scalp.",
     explanation: "A natural result preserves the helical rim and postauricular sulcus rather than maximising setback. This is particularly important in boys, in whom excessive setback can create an unnatural appearance.",

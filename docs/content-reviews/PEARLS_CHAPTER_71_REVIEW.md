@@ -39,5 +39,8 @@
 - Cards remain `source-extracted`; independent specialist sign-off is not claimed.
 - No Study Room lesson prose or progression logic modified.
 
+## Next chapter
+The next chapter in the uploaded Pearls source is **Chapter 72 — Principles of Skin Grafting**, beginning at printed p. 695. This was confirmed from the source contents immediately following Chapter 71.
+
 ## Release gate
 Verify `npm install`, `npm run build` and `npm run worker:check` on the final integrated commit.

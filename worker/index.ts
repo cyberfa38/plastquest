@@ -301,8 +301,10 @@ export default {
         const aliases = Array.isArray(event.aliases) ? event.aliases.filter((value: unknown): value is string => typeof value === "string" && value.length > 0 && value.length <= 200).slice(0, 20) : [];
         const originalAppUserId = typeof event.original_app_user_id === 'string' ? event.original_app_user_id.trim() : '';
         const candidateIds = [...new Set([incomingAppUserId, originalAppUserId, ...aliases].filter(Boolean))];
-        const placeholders = candidateIds.map(() => "?").join(",");
-        const account = await env.DB.prepare("SELECT id, name FROM user WHERE id IN (" + placeholders + ") LIMIT 1").bind(...candidateIds).first<{id:string;name:string}>();
+        const directAccount = await env.DB.prepare("SELECT id, name FROM user WHERE id=?").bind(incomingAppUserId).first<{id:string;name:string}>();
+        const fallbackIds = candidateIds.filter(id => id !== incomingAppUserId);
+        const fallbackPlaceholders = fallbackIds.map(() => "?").join(",");
+        const account = directAccount || (fallbackIds.length ? await env.DB.prepare("SELECT id, name FROM user WHERE id IN (" + fallbackPlaceholders + ") LIMIT 1").bind(...fallbackIds).first<{id:string;name:string}>() : null);
         if (!account) return json({ error: "revenuecat_app_user_not_found" }, 404);
         const entitlementIds = Array.isArray(event.entitlement_ids) ? event.entitlement_ids.filter((value: unknown): value is string => typeof value === "string") : [];
         const requiredEntitlement = env.REVENUECAT_ENTITLEMENT_ID || "pro";

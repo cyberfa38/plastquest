@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { ArrowRight, BookOpen, Check, Languages, Sparkles, Stethoscope, Target } from 'lucide-react';
 
 type Language = 'English' | 'Türkçe';
@@ -24,6 +24,7 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
   const [complete, setComplete] = useState(() => {
     try { return localStorage.getItem(DONE_KEY) === 'complete' || hasExistingJourney(); } catch { return true; }
   });
+  useEffect(() => { try { const preferences = JSON.parse(localStorage.getItem('plastquest-preferences') || '{}'); if (preferences.language) document.documentElement.lang = preferences.language === 'Türkçe' ? 'tr' : 'en'; } catch {} }, [complete]);
   const [step, setStep] = useState(0);
   const [language, setLanguage] = useState<Language>('English');
   const [level, setLevel] = useState<Level>('Resident');
@@ -34,6 +35,7 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
     try {
       localStorage.setItem(DONE_KEY, 'complete');
       localStorage.setItem('plastquest-preferences', JSON.stringify({ language, level, goal }));
+      document.documentElement.lang = language === 'Türkçe' ? 'tr' : 'en';
       localStorage.setItem(START_KEY, startAt);
     } catch {}
     setComplete(true);

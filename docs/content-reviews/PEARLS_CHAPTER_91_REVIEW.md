@@ -3,10 +3,10 @@
 Date: 2026-12-06  
 Primary source: *Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom*, 3rd edition (2016), Chapter 91, printed pages 853–860.  
 Destination: independent **Research & Evidence** flashcard deck; no Study Room lesson exists for this topic and none was created.  
-Deck size: **35 cards**.
+Deck size: **34 cards**.
 
 ## Scope and integration
-- Added `src/data/pearlsChapter91.ts` with 35 original, paraphrased recall cards.
+- Added `src/data/pearlsChapter91.ts` with 34 original, paraphrased recall cards.
 - Integrated `chapter91Cards` into `src/data/pearlsFlashcards.ts`; canonical chapter sorting remains controlled by `sourceChapter`.
 - The deck uses the internal grouping key `lessonId: 'pearls-chapter-91'`, `world: 'Research & Evidence'`, and `topic: 'Basic Statistical Methods'`. This is a deck grouping key, not a claim that a Study Room lesson exists.
 - No Study Room lesson, lesson section, objective, Knowledge Check, progression, XP or navigation was created or modified.
@@ -41,7 +41,7 @@ Deck size: **35 cards**.
 - Evidence hierarchies are not treated as absolute: the clinical question, risk of bias, precision, consistency and applicability matter.
 
 ## Integration and duplication QA
-- 35 rows; each card has a unique `pearls:ch91:` ID.
+- 34 rows; each card has a unique `pearls:ch91:` ID.
 - Each card carries Pearls chapter/page provenance and the internal `source-extracted` status.
 - No Study Room Knowledge Check questions were converted into cards.
 - No Study Room lesson content or curriculum structure was changed.

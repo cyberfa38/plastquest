@@ -799,7 +799,6 @@ const chapter27Cards: PearlsFlashcard[] = [
 export const pearlsFlashcards: PearlsFlashcard[] = [
   ...chapter26Cards,
   ...chapter27Cards,
-  ...chapter26Cards,
   {
     id: 'pearls:ch32:felon-definition',
     sectionTitle: 'Felon',

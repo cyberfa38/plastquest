@@ -41,6 +41,6 @@
 - Central index sorted by source chapter.
 - No Study Room content or progression logic changed.
 
-## Release gate
+## Release gate — passed
 
-Verify `npm install`, `npm run build` and `npm run worker:check` on the final integrated commit.
+The final integrated Chapter 69 commit passed `npm install`, `npm run build` and `npm run worker:check` in GitHub Actions run [#3273](https://github.com/cyberfa38/plastquest/actions/runs/47664851471).

@@ -888,7 +888,7 @@ const rows: Row[] = [
     world: "Breast Surgery",
     sectionId: "Breast reconstruction",
     sectionTitle: "Breast reconstruction",
-    q: "In the source's comparison of TRAM reconstruction before versus after radiation, how did early and late complications differ?",
+    q: "In the comparison of TRAM reconstruction before versus after radiation, how did early and late complications differ?",
     a: "Early complications did not differ; late complications were more frequent with immediate reconstruction.",
     e: "This reproduces the comparison stated in the source.",
     p: "872"
@@ -966,7 +966,7 @@ const rows: Row[] = [
     world: "Breast Surgery",
     sectionId: "Breast pathology",
     sectionTitle: "Breast pathology and oncologic considerations",
-    q: "What is the source's most common cause of progressive unilateral breast enlargement with a palpable mass in a teenage girl?",
+    q: "What is the most common cause of progressive unilateral breast enlargement with a palpable mass in a teenage girl?",
     a: "Fibroadenoma; the source states that it should be excised.",
     e: "This is the diagnosis and management.",
     p: "873"
@@ -1720,7 +1720,7 @@ const rows: Row[] = [
     world: "Skin oncology and vascular anomalies",
     sectionId: "skin-oncology",
     sectionTitle: "Skin oncology and vascular anomalies",
-    q: "What is xeroderma pigmentosum, and what is the source's key management principle?",
+    q: "What is xeroderma pigmentosum, and what is the key management principle?",
     a: "An autosomal recessive defect in DNA repair that predisposes to skin malignancies after UV exposure; the source states that sun exposure should be avoided.",
     e: "The definition and management principle are stated in the source.",
     p: "961"
@@ -2500,7 +2500,7 @@ const rows: Row[] = [
     world: "Trunk & Lower Extremity",
     sectionId: "body-contouring",
     sectionTitle: "Body contouring and liposuction",
-    q: "What procedure is appropriate in the source's example of a patient with good skin and muscle tone and localized excess fat?",
+    q: "What procedure is appropriate in the example of a patient with good skin and muscle tone and localized excess fat?",
     a: "Suction lipectomy.",
     e: "The source recommends suction lipectomy for this presentation.",
     p: "893"

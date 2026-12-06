@@ -741,3 +741,15 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_90_REVIEW.md`.
 - Cards remain `source-extracted`; independent specialist sign-off is not claimed.
 - **Next Pearls flashcard chapter: Chapter 91 — Basic Statistical Methods (printed p. 854 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 91: Basic Statistical Methods
+- Inspected Pearls of Wisdom Chapter 91, printed pp. 853–860, and added **35 original flashcards** in `src/data/pearlsChapter91.ts`.
+- Integrated `chapter91Cards` into `src/data/pearlsFlashcards.ts`. The repository has no appropriate existing Study Room lesson for biostatistics/research methods; following the explicit decision, this is an independent **Research & Evidence** deck using the internal grouping key `pearls-chapter-91`. No Study Room lesson was created or modified.
+- Coverage: descriptive statistics; mean/median/mode; SD versus SE; range and IQR; variable types; test selection; parametric assumptions; independent and paired t-tests; Mann–Whitney U and Wilcoxon signed-rank; ANOVA, Kruskal–Wallis and repeated-measures methods; chi-square/Fisher exact; P values and confidence intervals; correlation and regression; logistic regression; Type I/II errors and power; sample-size planning; evidence-based medicine and evidence hierarchies; sensitivity, specificity, PPV/NPV; selection, confounding, measurement, recall and lead-time bias.
+- Accuracy safeguards: P value is not the probability that the null hypothesis is true; frequentist 95% CI interpretation is stated correctly; test selection is based on design, pairedness, outcome type and assumptions rather than a simplistic variable-type lookup; Mann–Whitney is not automatically a median test; chi-square/Fisher selection uses expected counts; non-significance is not proof of no effect; predictive values are prevalence-dependent; correlation is not causation; evidence hierarchies are question- and quality-dependent.
+- Duplication/integration QA to be completed against the full repository and CI before chapter closure. Cards are not converted from Study Room checkpoints.
+- Contemporary cross-checks: University of Sheffield MASH, Choosing a Hypothesis Test (updated 2026); Song et al., *How to choose and interpret a statistical test?* (2021, PMCID PMC8483143); Kim, *Choosing Statistical Tests* (2015, PMCID PMC2996580); Cochrane Handbook bias taxonomy; ASA Statement on P-values; current clinical interpretation overview in NCBI Bookshelf.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_91_REVIEW.md`.
+- Cards remain `source-extracted`; independent specialist sign-off is not claimed.
+- **Next Pearls flashcard chapter: Chapter 92 — Special Topics in General Surgery (printed p. 861 onward).**

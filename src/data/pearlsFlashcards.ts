@@ -1191,6 +1191,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   ...chapter38AdditionalCards,
   ...chapter39Cards,
   ...chapter40Cards,
+  ...chapter41Cards,
   ...chapter28Cards,
   ...chapter26Cards,
   ...chapter27Cards,

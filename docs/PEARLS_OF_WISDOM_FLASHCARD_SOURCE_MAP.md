@@ -506,3 +506,14 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_70_REVIEW.md`.
 - Cards remain `source-extracted`; independent specialist sign-off is not claimed.
 - **Next Pearls flashcard chapter: Chapter 71 — Wound Healing/Keloids and Negative Pressure Wound Therapy (printed p. 676 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 71: Wound Healing, Keloids and NPWT
+- Inspected Chapter 71, printed pp. 676–691, and added **35 original flashcards** in `src/data/pearlsChapter71.ts`.
+- Topics: wound biology, chronic wounds, impaired healing, reconstructive ladder, pressure injury staging and principles, keloid versus hypertrophic scar, keloid adjuvants, graft take/failure/contraction, tissue expansion, NPWT indications/safety/settings, graft bolstering and open abdomen.
+- Existing Study Room destinations: `skin-soft-tissue-wound-closure`, `skin-soft-tissue-scar-management`, `foundations-negative-pressure-wound-therapy`, and `pressure-sores`; section IDs verified. No Study Room prose, checkpoints, MCQs, routes or XP modified.
+- Contemporary cross-checks: 2025 NPWT skin-graft RCT meta-analysis (PMID 39932531); 2026 NPWT clinical review and StatPearls update; AAFP 2024 keloid/hypertrophic scar review; 2025 closed-incision NPWT consensus.
+- Safeguards: old time/pressure thresholds are not universal; MRI is useful but bone histology is the reference standard for pressure-ulcer osteomyelitis; keloid excision alone is not definitive; high-dose vitamin A is not endorsed as routine steroid countermeasure; NPWT does not replace debridement or source control; −125 mmHg is not universal; exposed vulnerable structures and open-abdomen viscera require protection.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_71_REVIEW.md`.
+- Cards remain `source-extracted`; independent specialist sign-off is not claimed.
+- **Next chapter:** verify Pearls sequence from the uploaded source before proceeding.

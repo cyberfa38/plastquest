@@ -12,7 +12,7 @@
 - Do not create cards merely to increase deck size. Omit low-value, ambiguous, outdated or poorly supported facts.
 - A book chapter may map to several Study Room lessons and vice versa. Existing Study Room checkpoints are not eligible for automatic conversion.
 
-**Sequence rule:** Continue in printed Pearls chapter order. Chapters 1–25 have been audited in the current sequential pass; the next chapter is Chapter 26 — Radiation Therapy and Reconstruction. Chapter 1 was reviewed and intentionally produced no learner flashcards because its content is study-method advice rather than plastic-surgery knowledge. Existing cards from later chapters are preserved as historical additions; they do not change the next-chapter pointer.
+**Sequence rule:** Continue in printed Pearls chapter order. Chapters 1–26 have been audited in the current sequential pass; the next chapter is Chapter 27 — Gynecomastia. Chapter 1 was reviewed and intentionally produced no learner flashcards because its content is study-method advice rather than plastic-surgery knowledge. Existing cards from later chapters are preserved as historical additions; they do not change the next-chapter pointer.
 
 **Status:** Direct = dedicated lesson; Partial/split = coverage distributed across lessons or scope differs; No dedicated lesson = no clear standalone equivalent identified. This is a catalogue-level map, not proof that every chapter has been fully extracted.
 
@@ -45,7 +45,7 @@
 | 23 | Expander–Implant and Nipple–Areolar Reconstruction (p.181) | Implant-Based Breast Reconstruction; Nipple-Areolar Reconstruction; Secondary Breast Reconstruction | Direct/split. Audited 2026-12-06; 18 existing cards plus 2 additions consolidated into one 20-card implant-based and nipple–areolar reconstruction deck. |
 | 24 | Breast Reconstruction: Alternative Flaps (p.195) | Autologous Breast Reconstruction; Basics of Flaps | Direct/partial. Audited 2026-12-06; 20 cards retained in the balanced Autologous Breast Reconstruction deck. |
 | 25 | Breast Reconstruction: Microsurgery and Autologous Reconstruction (p.211) | Autologous Breast Reconstruction; Microsurgery; Perforator Flaps | Direct. Audited 2026-12-06; added 28 original cards to a separate Microsurgical Breast Reconstruction deck, mapped to existing autologous reconstruction sections. No duplicate lesson or Knowledge Check. |
-| 26 | Radiation Therapy and Reconstruction (p.217) | To be determined from Pearls chapter content | Not yet audited in the sequential Pearls flashcard workflow. Do not use Study Room lesson structure to define this chapter's card topics, subdecks or sequence. |
+| 26 | Radiation Therapy and Reconstruction (p.217) | Not used for flashcard curation | Audited 2026-12-06 directly from Pearls pp.217–226. Added 80 original cards in three Pearls-derived decks: Radiation Biology and Treatment Principles (22), Radiation Injury and Head-and-Neck Reconstruction (29), and Breast Reconstruction and Radiotherapy (29). No Study Room lesson structure, taxonomy or content was used. |
 | 27 | Gynecomastia (p.231) | Gynecomastia; Male Aesthetic Plastic Surgery | Direct. |
 | 28 | Breast Reduction and Mastopexy (p.239) | Breast Reduction; Mastopexy; Augmentation-Mastopexy | Direct. |
 | 29 | Hand Anatomy / Embryology (p.249) | Hand Anatomy and Biomechanics; Congenital Hand Anomalies | Direct/partial. |
@@ -168,8 +168,10 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 
 
 
-## 2026-12-06 — Workflow correction
-- A Chapter 26 card batch was briefly added using Study Room lesson sections as its topic taxonomy and destination structure. This did not follow the agreed Pearls-first flashcard workflow and has been removed from the learner catalogue.
-- Chapter 26 is therefore **not completed**. Resume from the original Pearls of Wisdom Chapter 26 source pages, establish the chapter's own subtopic structure from the book, then cross-check content against Janis/UEMS/current evidence.
-- Study Room is not the source, sequencing authority or taxonomy for Pearls flashcards. Existing lesson links are not to be used to decide what cards to create.
-- The canonical next chapter remains **Chapter 26 — Radiation Therapy and Reconstruction (printed p. 217)**.
+## 2026-12-06 — Pearls Chapter 26 completed
+- Audited Pearls Chapter 26 (printed pp. 217–226) directly from the source and reviewed its references (pp. 227–230).
+- Added 80 original cards across three Pearls-derived decks: Radiation Biology and Treatment Principles (22), Radiation Injury and Head-and-Neck Reconstruction (29), and Breast Reconstruction and Radiotherapy (29).
+- Cross-checked breast reconstruction and radiation topics against Janis Essentials, Janis Q&A Companion and UEMS ETR PRAS 2024. Updated PMRT and osteoradionecrosis content against current 2025 and 2024 multisociety guidelines.
+- The Study Room was not used as a source, taxonomy, sequence or destination. No Study Room assets were modified.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_26_REVIEW.md`.
+- **Next source chapter: Chapter 27 — Gynecomastia (printed p. 231 onward).**

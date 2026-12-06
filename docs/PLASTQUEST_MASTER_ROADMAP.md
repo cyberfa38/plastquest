@@ -5127,3 +5127,11 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Avoided fixed perforator counts, universal CTA/MRA rules, fixed recipient-vessel dimensions and historical outcome percentages. Recipient-vessel and imaging choices are individualised.
 - Internal audit: `docs/content-reviews/PEARLS_CHAPTER_25_REVIEW.md`.
 - **Next source chapter: Chapter 26 — Radiation Therapy and Reconstruction.**
+
+
+## 2026-12-06 — Pearls of Wisdom Chapter 26 flashcard release
+- Added 26 original `pearls:ch26:` cards to the **Radiation Therapy and Reconstruction** deck. The cards cover radiation principles, tissue effects, PMRT planning, reconstruction timing and implant/autologous outcomes.
+- Mapped cards to existing Breast Cancer, Autologous Breast Reconstruction, Implant-Based Breast Reconstruction and Secondary Breast Reconstruction lesson sections. No duplicate lesson or Knowledge Check was created.
+- Updated the canonical Pearls source map and recorded the clinical/editorial audit in `docs/content-reviews/PEARLS_CHAPTER_26_REVIEW.md`.
+- Catalogue after Chapter 26: **777 cards across 30 topic decks**. All 26 new card IDs and lesson/section mappings passed structural validation; CI verification is tracked by GitHub Actions for this commit.
+- **Next Pearls source chapter: Chapter 27 — Gynecomastia (printed p. 231 onward).**

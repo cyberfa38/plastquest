@@ -5248,5 +5248,5 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Reconciled the 2016 source with the ESMO cutaneous melanoma guideline update approved November 2024 and the 2024 EADO/EDF/EORTC treatment guideline. Corrected outdated completion lymphadenectomy and systemic-treatment recommendations; aligned AJCC8, WLE margins, SLNB thresholds, imaging and contemporary adjuvant/neoadjuvant therapy.
 - Mapped cards to the verified existing `skin-soft-tissue-melanoma-focused` lesson sections as destinations only. Study Room content, routes, checkpoints and Knowledge Checks were not used as source material or modified.
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_58_REVIEW.md`.
-- Technical closure pending all three CI gates: `npm install`, `npm run build` and `npm run worker:check`.
+- Technical closure complete: CI run [`47656643667`](https://github.com/cyberfa38/plastquest/actions/runs/47656643667) passed `npm install`, `npm run build` and `npm run worker:check`. Chapter 58 is closed.
 - **Next Pearls flashcard chapter: Chapter 59 — Craniofacial Syndromes (printed p. 577 onward).**

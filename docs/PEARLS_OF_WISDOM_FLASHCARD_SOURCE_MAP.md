@@ -621,3 +621,15 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_80_REVIEW.md`.
 - Cards remain `source-extracted`; independent specialist sign-off is not claimed.
 - **Next Pearls flashcard chapter: Chapter 81 — Scalp and Calvarial Reconstruction (printed p. 777 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 81: Scalp and Calvarial Reconstruction
+- Inspected Pearls of Wisdom Chapter 81, printed pp. 777–784, and added **20 flashcards** in `src/data/pearlsChapter81.ts`.
+- Integrated the deck into `src/data/pearlsFlashcards.ts`; all cards map to the existing Scalp and Calvarial Reconstruction Study Room lesson (`scalp-calvarial-reconstruction`) using verified section IDs. No Study Room lesson content or Knowledge Checks were modified.
+- Coverage includes aplasia cutis congenita, partial-thickness scalp defects, local/regional flaps, safe galeal scoring depth, pericranial flaps, calvarial circulation, free-flap selection, recipient vessels, postoperative care, scalp replantation, autologous calvarial bone donor sites, alloplastic implant coverage/infection and acellular matrices.
+- Duplication control: excluded existing scalp lesson Knowledge Checks on scalp layers/vessels/sensation, tissue expansion, galeal scoring direction, Orticochea/pinwheel, split-calvarial donor region, PEEK/material-specific questions, replantation indication/contraindication, near-total flap options, calvarial goals and exposed-calvarium graft take. Also excluded Pearls Chapter 14 scalp-expansion/hair-transplant cards and Chapter 5 temporal fascia/forehead nerve content.
+- Contemporary cross-checks: Pekcan et al., *Microsurgery* 2024, DOI 10.1002/micr.31211 (recipient-vessel meta-analysis); 2023 latissimus dorsi scalp reconstruction series (PMCID PMC10142007); Korhonen et al., *J Hosp Infect* 2026, DOI 10.1016/j.jhin.2025.04.040 (selected implant-retaining infection management); 2024 titanium mesh exposure consensus (PMCID PMC11497842); 2024 autologous cranioplasty systematic review (PMID 39495337).
+- Safeguards: recipient vessel choice is case-specific rather than a rigid superficial-temporal-first rule; local flap size ratios are approximate; replantation anastomosis counts are not universal; infected cranioplasty may require staged removal but selected retention/revision is possible; acellular matrices still need a suitable vascularised bed.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_81_REVIEW.md`.
+- Cards remain `source-extracted`; independent specialist sign-off is not claimed.
+- **Next Pearls flashcard chapter: Chapter 82 — Lip Reconstruction (printed p. 785 onward).**

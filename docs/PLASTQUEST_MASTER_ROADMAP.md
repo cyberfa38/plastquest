@@ -5139,3 +5139,14 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_26_REVIEW.md`. No Study Room lessons, routes, sections or Knowledge Checks were changed.
 - Current catalogue: **831 cards across 32 topic decks**. Build and Worker checks remain to be verified before claiming release readiness.
 - **Next source chapter: Chapter 27 — Gynecomastia (printed p. 231 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 27: Gynecomastia
+- Completed source-first review of Pearls Chapter 27, printed pp. 231–238. Deck taxonomy follows the chapter's own content; Study Room was not used.
+- Added **68 original flashcards across three decks**: Gynecomastia: Clinical Foundations and Aetiology (22); Gynecomastia: Diagnostic Work-up and Non-operative Management (23); Gynecomastia: Surgical Planning and Techniques (23).
+- Cross-checked Janis Essentials Chapter 55, Janis Q&A Companion Chapter 55 and UEMS ETR PRAS Version 2/2024. Updated dated clinical recommendations using 2026 SIAMS, 2019 EAA and ACR male breast imaging guidance.
+- Clarified that typical gynecomastia does not require routine breast imaging under ACR criteria, while SIAMS 2026 suggests ultrasound in younger men; the variation is retained explicitly. Testicular ultrasound and the updated endocrine work-up are represented as guideline-based recommendations.
+- Removed outdated blanket claims about tamoxifen, aromatase inhibitors, danazol, testosterone and fixed adolescent surgery timing.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_27_REVIEW.md`. No Study Room assets changed.
+- Catalogue after Chapter 27: **899 cards across 35 topic decks**. Chapter 27 build and Worker checks are pending verification.
+- **Next source chapter: Chapter 28 — Breast Reduction and Mastopexy (printed p. 239 onward).**

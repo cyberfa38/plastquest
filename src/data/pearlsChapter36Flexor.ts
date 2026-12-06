@@ -103,7 +103,7 @@ export const chapter36FlexorCards: PearlsCard[] = [
     'A short purchase can pull through and weaken the repair.',
     'The ideal purchase depends on tendon dimensions and suture technique. The textbook’s fixed distance should not be treated as a universal measurement.',
     ['core suture', 'purchase length', 'repair strength'], '336'),
-  card('controlled-mobilisation', 'rehabilitation', 'Flexor tendon rehabilitation',
+  card('controlled-mobilisation', 'rehab-protocols', 'Flexor tendon rehabilitation',
     'What is the central rehabilitation principle after flexor tendon repair?',
     'Early, protected and controlled tendon mobilisation under a specialist hand-therapy protocol.',
     'Mobilisation helps limit adhesions and maintain glide, but the protocol must match repair strength, injury pattern, associated structures and patient adherence. Unprotected forceful flexion risks rupture.',

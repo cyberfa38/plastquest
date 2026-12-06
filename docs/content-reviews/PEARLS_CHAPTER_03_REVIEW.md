@@ -37,3 +37,6 @@
 - Existing IDs and review history preserved.
 - Source provenance remains internal and is not shown in learner-facing card content.
 - Next audit target: Chapter 4 — Chemodenervation (printed p. 29).
+## Flashcard catalogue quality gate — 2026-12-06
+- The 35 Chapter 3 cards are now grouped under one learner-facing **Periorbital and Eyelid Surgery** deck. The underlying lesson and section IDs remain distinct, so the taxonomy change does not collapse the clinical teaching structure.
+- The consolidated deck includes blepharoplasty, ptosis, periorbital anatomy, eyelid reconstruction and sight-threatening postoperative complications. No card was deleted to achieve the grouping.

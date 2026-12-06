@@ -1519,6 +1519,19 @@ const rows: Row[] = [
   },
 
   {
+    id: "skin-nevus-ito-distribution",
+    lessonId: "skin-oncology",
+    topic: "Skin Oncology & Vascular Anomalies High Yield",
+    world: "Skin oncology and vascular anomalies",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "In which cutaneous nerve territories does the source locate nevus of Ito?",
+    a: "The lateral brachiocutaneous and supraclavicular nerve territories.",
+    e: "These territories are listed in the source.",
+    p: "983"
+  },
+
+  {
     id: "skin-bcc-recurrence-sites",
     lessonId: "skin-oncology",
     topic: "Skin Oncology & Vascular Anomalies High Yield",
@@ -1597,6 +1610,32 @@ const rows: Row[] = [
   },
 
   {
+    id: "skin-hutchinson-freckle",
+    lessonId: "skin-oncology",
+    topic: "Skin Oncology & Vascular Anomalies High Yield",
+    world: "Skin oncology and vascular anomalies",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "What is a Hutchinson freckle?",
+    a: "Lentigo maligna melanoma; the source describes it as confined to the epidermis, with invasive melanoma reported in 5–30%.",
+    e: "The terminology and figures are reproduced from the source.",
+    p: "980"
+  },
+
+  {
+    id: "skin-ephelis-definition",
+    lessonId: "skin-oncology",
+    topic: "Skin Oncology & Vascular Anomalies High Yield",
+    world: "Skin oncology and vascular anomalies",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "What is an ephelis?",
+    a: "A pigmented freckle with a normal number of melanocytes and an increased concentration of melanin.",
+    e: "This is the definition stated in the source.",
+    p: "983"
+  },
+
+  {
     id: "skin-cutis-laxa",
     lessonId: "skin-oncology",
     topic: "Skin Oncology & Vascular Anomalies High Yield",
@@ -1662,6 +1701,45 @@ const rows: Row[] = [
   },
 
   {
+    id: "skin-spf-uvb-limitation",
+    lessonId: "skin-oncology",
+    topic: "Skin Oncology & Vascular Anomalies High Yield",
+    world: "Skin oncology and vascular anomalies",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "What limitation of SPF rating does the source highlight?",
+    a: "SPF rates UVB protection, not UVA protection.",
+    e: "This is the limitation stated in the source.",
+    p: "985"
+  },
+
+  {
+    id: "skin-cutaneous-horn-malignancy",
+    lessonId: "skin-oncology",
+    topic: "Skin Oncology & Vascular Anomalies High Yield",
+    world: "Skin oncology and vascular anomalies",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "What malignant association does the source report for cutaneous horns?",
+    a: "They may contain malignant cells; the source reports that 20% are associated with premalignant conditions.",
+    e: "The source gives this association and percentage.",
+    p: "980"
+  },
+
+  {
+    id: "skin-nevus-jadassohn-malignancy",
+    lessonId: "skin-oncology",
+    topic: "Skin Oncology & Vascular Anomalies High Yield",
+    world: "Skin oncology and vascular anomalies",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "What malignant potential does the source report for nevus sebaceus of Jadassohn?",
+    a: "The source reports that 15% develop basal cell carcinoma.",
+    e: "This percentage is reproduced from the source.",
+    p: "983"
+  },
+
+  {
     id: "skin-imiquimod-mechanism",
     lessonId: "skin-oncology",
     topic: "Skin Oncology & Vascular Anomalies High Yield",
@@ -1714,6 +1792,19 @@ const rows: Row[] = [
   },
 
   {
+    id: "skin-hemangioma-upper-lid-visual-axis",
+    lessonId: "skin-oncology",
+    topic: "Skin Oncology & Vascular Anomalies High Yield",
+    world: "Skin oncology and vascular anomalies",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "What treatment does the source give for an upper-eyelid hemangioma obstructing the visual axis?",
+    a: "Excision; the source notes that amblyopia may develop in as little as one week.",
+    e: "This is the source's treatment and stated urgency.",
+    p: "983"
+  },
+
+  {
     id: "skin-keratoacanthoma-location",
     lessonId: "skin-oncology",
     topic: "Skin Oncology & Vascular Anomalies High Yield",
@@ -1724,6 +1815,19 @@ const rows: Row[] = [
     a: "The face, neck and dorsal aspects of the arms.",
     e: "These sites are listed in the source.",
     p: "967"
+  },
+
+  {
+    id: "skin-nevus-jadassohn-location",
+    lessonId: "skin-oncology",
+    topic: "Skin Oncology & Vascular Anomalies High Yield",
+    world: "Skin oncology and vascular anomalies",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "Where does nevus sebaceus of Jadassohn typically occur according to the source?",
+    a: "On the scalp and face.",
+    e: "These sites are stated in the source.",
+    p: "983"
   },
 
   {
@@ -1740,6 +1844,32 @@ const rows: Row[] = [
   },
 
   {
+    id: "skin-spitz-nevus-location",
+    lessonId: "skin-oncology",
+    topic: "Skin Oncology & Vascular Anomalies High Yield",
+    world: "Skin oncology and vascular anomalies",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "Where does the source describe Spitz nevi as occurring in children and adults?",
+    a: "In children, the head and neck; in adults, the extremities.",
+    e: "The age-related distribution is stated in the source.",
+    p: "980"
+  },
+
+  {
+    id: "skin-erythroplasia-queyrat-site",
+    lessonId: "skin-oncology",
+    topic: "Skin Oncology & Vascular Anomalies High Yield",
+    world: "Skin oncology and vascular anomalies",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "Which anatomical site is affected by erythroplasia of Queyrat?",
+    a: "The penis; the source describes it as part of Bowen disease.",
+    e: "The anatomical site and relationship are stated in the source.",
+    p: "984"
+  },
+
+  {
     id: "skin-uvb-carcinogenicity",
     lessonId: "skin-oncology",
     topic: "Skin Oncology & Vascular Anomalies High Yield",
@@ -1753,6 +1883,19 @@ const rows: Row[] = [
   },
 
   {
+    id: "skin-nevus-ota-distribution",
+    lessonId: "skin-oncology",
+    topic: "Skin Oncology & Vascular Anomalies High Yield",
+    world: "Skin oncology and vascular anomalies",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "Which cutaneous lesion does the source associate with the distribution of the trigeminal nerve, and which divisions are involved?",
+    a: "Nevus of Ota, involving V1 and V2.",
+    e: "The source gives this distribution.",
+    p: "983"
+  },
+
+  {
     id: "skin-hidradenitis-dermal-structure",
     lessonId: "skin-oncology",
     topic: "Skin Oncology & Vascular Anomalies High Yield",
@@ -1763,6 +1906,19 @@ const rows: Row[] = [
     a: "Apocrine sweat glands.",
     e: "The source names apocrine sweat glands.",
     p: "960"
+  },
+
+  {
+    id: "skin-zinc-oxide-protection",
+    lessonId: "skin-oncology",
+    topic: "Skin Oncology & Vascular Anomalies High Yield",
+    world: "Skin oncology and vascular anomalies",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "Which topical agent does the source identify as providing protection against both UVA and UVB?",
+    a: "Zinc oxide.",
+    e: "The source lists zinc oxide for UVA and UVB protection.",
+    p: "985"
   },
 
   {
@@ -1792,6 +1948,19 @@ const rows: Row[] = [
   },
 
   {
+    id: "skin-halo-nevus-excision",
+    lessonId: "skin-oncology",
+    topic: "Skin Oncology & Vascular Anomalies High Yield",
+    world: "Skin oncology and vascular anomalies",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "Why does the source recommend excision of halo nevi?",
+    a: "Because of their similarity to melanoma and the possibility that melanoma may develop in an incomplete halo.",
+    e: "This rationale is given in the source.",
+    p: "979"
+  },
+
+  {
     id: "skin-keratoacanthoma-excision",
     lessonId: "skin-oncology",
     topic: "Skin Oncology & Vascular Anomalies High Yield",
@@ -1802,6 +1971,266 @@ const rows: Row[] = [
     a: "They grow rapidly over weeks and may regress spontaneously, but rarely progress to carcinoma; the source describes a firm flesh-coloured lesion that develops into a dome-shaped nodule with a central keratin plug.",
     e: "The rationale and morphology are reproduced from the source.",
     p: "967"
+  },
+
+  {
+    id: "graft-collagen-steady-state",
+    lessonId: "skin-grafting",
+    topic: "Skin Grafting & Tissue Substitutes High Yield",
+    world: "Skin grafts and substitutes",
+    sectionId: "skin-grafting",
+    sectionTitle: "Skin grafts and substitutes",
+    q: "At what time does the source state that collagen synthesis and breakdown reach a steady state during wound healing?",
+    a: "At 21 days.",
+    e: "The source gives 21 days.",
+    p: "986"
+  },
+
+  {
+    id: "graft-scalp-expansion-large-defect",
+    lessonId: "skin-grafting",
+    topic: "Skin Grafting & Tissue Substitutes High Yield",
+    world: "Skin grafts and substitutes",
+    sectionId: "skin-grafting",
+    sectionTitle: "Skin grafts and substitutes",
+    q: "For what proportion of scalp defects does the source consider tissue expansion most appropriate?",
+    a: "For defects greater than 15% of the scalp.",
+    e: "This threshold is stated in the source.",
+    p: "984"
+  },
+
+  {
+    id: "graft-cultured-epithelial-autograft-infection",
+    lessonId: "skin-grafting",
+    topic: "Skin Grafting & Tissue Substitutes High Yield",
+    world: "Skin grafts and substitutes",
+    sectionId: "skin-grafting",
+    sectionTitle: "Skin grafts and substitutes",
+    q: "How resistant are cultured epithelial autografts to infection according to the source?",
+    a: "They have low resistance; the source gives 100–1,000 colonies/cm³ as the level required for infection.",
+    e: "The source gives this threshold and characterises resistance as low.",
+    p: "980"
+  },
+
+  {
+    id: "graft-bovine-collagen-injection-layer",
+    lessonId: "skin-grafting",
+    topic: "Skin Grafting & Tissue Substitutes High Yield",
+    world: "Skin grafts and substitutes",
+    sectionId: "skin-grafting",
+    sectionTitle: "Skin grafts and substitutes",
+    q: "Into which skin layer does the source recommend injecting bovine collagen?",
+    a: "The dermis.",
+    e: "The source specifies the dermis.",
+    p: "982"
+  },
+
+  {
+    id: "graft-integra-burn-advantage",
+    lessonId: "skin-grafting",
+    topic: "Skin Grafting & Tissue Substitutes High Yield",
+    world: "Skin grafts and substitutes",
+    sectionId: "skin-grafting",
+    sectionTitle: "Skin grafts and substitutes",
+    q: "What advantage does the source describe for Integra in full-thickness burn coverage?",
+    a: "It allows the use of thinner autografts; the source states that Integra revascularises in 2–3 weeks.",
+    e: "This advantage and timing are given in the source.",
+    p: "969"
+  },
+
+  {
+    id: "graft-unilaminar-substitute-advantages",
+    lessonId: "skin-grafting",
+    topic: "Skin Grafting & Tissue Substitutes High Yield",
+    world: "Skin grafts and substitutes",
+    sectionId: "skin-grafting",
+    sectionTitle: "Skin grafts and substitutes",
+    q: "What advantages of unilaminar skin substitutes are listed in the source?",
+    a: "They can assist wound debridement, absorb fluid, decrease bacterial count and stimulate granulation.",
+    e: "These benefits are listed in the source.",
+    p: "982"
+  },
+
+  {
+    id: "graft-stsg-infection-threshold",
+    lessonId: "skin-grafting",
+    topic: "Skin Grafting & Tissue Substitutes High Yield",
+    world: "Skin grafts and substitutes",
+    sectionId: "skin-grafting",
+    sectionTitle: "Skin grafts and substitutes",
+    q: "What bacterial concentration does the source give as the threshold for infection of a split-thickness skin graft?",
+    a: "10⁴–10⁵ colonies/cm³.",
+    e: "This range is stated in the source.",
+    p: "980"
+  },
+
+  {
+    id: "graft-alloderm-composition",
+    lessonId: "skin-grafting",
+    topic: "Skin Grafting & Tissue Substitutes High Yield",
+    world: "Skin grafts and substitutes",
+    sectionId: "skin-grafting",
+    sectionTitle: "Skin grafts and substitutes",
+    q: "What is AlloDerm composed of?",
+    a: "Lyophilised cellular cadaveric dermis.",
+    e: "This is the composition stated in the source.",
+    p: "964"
+  },
+
+  {
+    id: "graft-apligraf-composition",
+    lessonId: "skin-grafting",
+    topic: "Skin Grafting & Tissue Substitutes High Yield",
+    world: "Skin grafts and substitutes",
+    sectionId: "skin-grafting",
+    sectionTitle: "Skin grafts and substitutes",
+    q: "What is Apligraf composed of?",
+    a: "A bilayer of neonatal epidermal keratinocytes and dermal fibroblasts within a bovine collagen matrix.",
+    e: "The components are listed in the source.",
+    p: "964"
+  },
+
+  {
+    id: "graft-biobrane-composition",
+    lessonId: "skin-grafting",
+    topic: "Skin Grafting & Tissue Substitutes High Yield",
+    world: "Skin grafts and substitutes",
+    sectionId: "skin-grafting",
+    sectionTitle: "Skin grafts and substitutes",
+    q: "What is Biobrane composed of?",
+    a: "Nylon and silicone fabric coated with porcine collagen.",
+    e: "The source lists these components.",
+    p: "964"
+  },
+
+  {
+    id: "graft-integra-composition",
+    lessonId: "skin-grafting",
+    topic: "Skin Grafting & Tissue Substitutes High Yield",
+    world: "Skin grafts and substitutes",
+    sectionId: "skin-grafting",
+    sectionTitle: "Skin grafts and substitutes",
+    q: "What is Integra composed of according to the source?",
+    a: "A dermal matrix of bovine collagen and shark-derived chondroitin sulfate covered by a silicone epidermal layer; the silicone is removed and a skin graft is placed on the dermal matrix.",
+    e: "This composition and staged use are described in the source.",
+    p: "964"
+  },
+
+  {
+    id: "graft-integra-maturation-time",
+    lessonId: "skin-grafting",
+    topic: "Skin Grafting & Tissue Substitutes High Yield",
+    world: "Skin grafts and substitutes",
+    sectionId: "skin-grafting",
+    sectionTitle: "Skin grafts and substitutes",
+    q: "What is the average maturation time of Integra with simple gauze dressings only, according to the source?",
+    a: "Three weeks, measured from application until removal of the silicone layer.",
+    e: "The source specifies three weeks and defines the interval.",
+    p: "986"
+  },
+
+  {
+    id: "graft-unilaminar-substitute-drawback",
+    lessonId: "skin-grafting",
+    topic: "Skin Grafting & Tissue Substitutes High Yield",
+    world: "Skin grafts and substitutes",
+    sectionId: "skin-grafting",
+    sectionTitle: "Skin grafts and substitutes",
+    q: "What is the main drawback of unilaminar skin substitutes according to the source?",
+    a: "Poor mechanical protection.",
+    e: "The source identifies this limitation.",
+    p: "982"
+  },
+
+  {
+    id: "graft-transcyte-composition",
+    lessonId: "skin-grafting",
+    topic: "Skin Grafting & Tissue Substitutes High Yield",
+    world: "Skin grafts and substitutes",
+    sectionId: "skin-grafting",
+    sectionTitle: "Skin grafts and substitutes",
+    q: "What is TransCyte composed of?",
+    a: "Neonatal dermal fibroblasts cultured on a thin silicone membrane bonded to nylon mesh and bovine collagen.",
+    e: "The source lists these components.",
+    p: "964"
+  },
+
+  {
+    id: "graft-silicone-sheeting-mechanism",
+    lessonId: "skin-grafting",
+    topic: "Skin Grafting & Tissue Substitutes High Yield",
+    world: "Skin grafts and substitutes",
+    sectionId: "skin-grafting",
+    sectionTitle: "Skin grafts and substitutes",
+    q: "What mechanism does the source propose for silicone sheeting in scar improvement?",
+    a: "An increase in the static electronegative field.",
+    e: "This is the mechanism described in the source.",
+    p: "982"
+  },
+
+  {
+    id: "graft-scalp-burn-reconstruction",
+    lessonId: "skin-grafting",
+    topic: "Skin Grafting & Tissue Substitutes High Yield",
+    world: "Skin grafts and substitutes",
+    sectionId: "skin-grafting",
+    sectionTitle: "Skin grafts and substitutes",
+    q: "What method does the source suggest for reconstructing the scalp after a 35% burn wound?",
+    a: "Tissue expansion.",
+    e: "The source gives tissue expansion for this scenario.",
+    p: "986"
+  },
+
+  {
+    id: "graft-dermis-inhibits-contraction",
+    lessonId: "skin-grafting",
+    topic: "Skin Grafting & Tissue Substitutes High Yield",
+    world: "Skin grafts and substitutes",
+    sectionId: "skin-grafting",
+    sectionTitle: "Skin grafts and substitutes",
+    q: "Which characteristic of a full-thickness skin graft most affects inhibition of wound contraction?",
+    a: "The fraction of dermis included in the graft.",
+    e: "The source identifies the dermal fraction as the key characteristic.",
+    p: "985"
+  },
+
+  {
+    id: "graft-biobrane-donor-infection",
+    lessonId: "skin-grafting",
+    topic: "Skin Grafting & Tissue Substitutes High Yield",
+    world: "Skin grafts and substitutes",
+    sectionId: "skin-grafting",
+    sectionTitle: "Skin grafts and substitutes",
+    q: "Which dressing has a higher infection rate when applied to a skin-graft donor site: Duoderm or Biobrane?",
+    a: "Biobrane.",
+    e: "The source identifies Biobrane as having the higher infection rate.",
+    p: "986"
+  },
+
+  {
+    id: "graft-ftsg-dorsal-hand-contracture",
+    lessonId: "skin-grafting",
+    topic: "Skin Grafting & Tissue Substitutes High Yield",
+    world: "Skin grafts and substitutes",
+    sectionId: "skin-grafting",
+    sectionTitle: "Skin grafts and substitutes",
+    q: "Which type of skin graft does the source recommend for dorsal hand burn contractures?",
+    a: "A full-thickness skin graft.",
+    e: "This is the graft type listed in the source.",
+    p: "983"
+  },
+
+  {
+    id: "graft-full-thickness-growth-child",
+    lessonId: "skin-grafting",
+    topic: "Skin Grafting & Tissue Substitutes High Yield",
+    world: "Skin grafts and substitutes",
+    sectionId: "skin-grafting",
+    sectionTitle: "Skin grafts and substitutes",
+    q: "Which type of skin graft grows commensurately with a child?",
+    a: "A full-thickness skin graft.",
+    e: "This is the graft type identified in the source.",
+    p: "982"
   },
 
   {
@@ -3794,6 +4223,19 @@ const rows: Row[] = [
   },
 
   {
+    id: "micro-parascapular-flap-supply",
+    lessonId: "microsurgery",
+    topic: "Microsurgery & Flap High Yield",
+    world: "Microsurgery and flap surgery",
+    sectionId: "microsurgery",
+    sectionTitle: "Microsurgery and flap surgery",
+    q: "What is the blood supply of the parascapular flap?",
+    a: "The circumflex scapular artery.",
+    e: "This is the vessel named in the source.",
+    p: "981"
+  },
+
+  {
     id: "micro-gracilis-arterial-supply",
     lessonId: "microsurgery",
     topic: "Microsurgery & Flap High Yield",
@@ -3817,6 +4259,45 @@ const rows: Row[] = [
     a: "Type II; the secondary pedicle is supplied by the superficial femoral artery and vein.",
     e: "The source describes one dominant and one secondary pedicle and names the secondary vessels.",
     p: "969"
+  },
+
+  {
+    id: "micro-gracilis-motor-innervation",
+    lessonId: "microsurgery",
+    topic: "Microsurgery & Flap High Yield",
+    world: "Microsurgery and flap surgery",
+    sectionId: "microsurgery",
+    sectionTitle: "Microsurgery and flap surgery",
+    q: "What nerve supplies motor innervation to the gracilis muscle?",
+    a: "The anterior branch of the obturator nerve.",
+    e: "The source states that the nerve travels between adductor longus and adductor brevis.",
+    p: "984"
+  },
+
+  {
+    id: "micro-tfl-motor-innervation",
+    lessonId: "microsurgery",
+    topic: "Microsurgery & Flap High Yield",
+    world: "Microsurgery and flap surgery",
+    sectionId: "microsurgery",
+    sectionTitle: "Microsurgery and flap surgery",
+    q: "What nerve supplies motor innervation to the tensor fascia lata?",
+    a: "The inferior branch of the superior gluteal nerve.",
+    e: "This is the motor supply listed in the source.",
+    p: "984"
+  },
+
+  {
+    id: "micro-reversed-radial-forearm-venous-drainage",
+    lessonId: "microsurgery",
+    topic: "Microsurgery & Flap High Yield",
+    world: "Microsurgery and flap surgery",
+    sectionId: "microsurgery",
+    sectionTitle: "Microsurgery and flap surgery",
+    q: "What provides venous drainage for the reversed radial forearm flap?",
+    a: "The radial venae comitantes.",
+    e: "The source identifies these veins.",
+    p: "982"
   },
 
   {
@@ -3898,6 +4379,19 @@ const rows: Row[] = [
   },
 
   {
+    id: "micro-gastrocnemius-flap-arteries",
+    lessonId: "microsurgery",
+    topic: "Microsurgery & Flap High Yield",
+    world: "Microsurgery and flap surgery",
+    sectionId: "microsurgery",
+    sectionTitle: "Microsurgery and flap surgery",
+    q: "Which arteries supply the gastrocnemius muscle flap?",
+    a: "The medial and lateral sural arteries.",
+    e: "The source lists both sural arteries.",
+    p: "980"
+  },
+
+  {
     id: "micro-rectus-femoris-pedicle",
     lessonId: "microsurgery",
     topic: "Microsurgery & Flap High Yield",
@@ -3950,6 +4444,45 @@ const rows: Row[] = [
   },
 
   {
+    id: "micro-gluteal-thigh-flap-ischial",
+    lessonId: "microsurgery",
+    topic: "Microsurgery & Flap High Yield",
+    world: "Microsurgery and flap surgery",
+    sectionId: "microsurgery",
+    sectionTitle: "Microsurgery and flap surgery",
+    q: "Which flap may be used for an ischial pressure sore when the ipsilateral profunda femoris artery has previously been ligated?",
+    a: "The gluteal thigh flap, based on the inferior gluteal artery.",
+    e: "This is the flap and pedicle specified in the source.",
+    p: "982"
+  },
+
+  {
+    id: "micro-lateral-arm-sensate-bone-flap",
+    lessonId: "microsurgery",
+    topic: "Microsurgery & Flap High Yield",
+    world: "Microsurgery and flap surgery",
+    sectionId: "microsurgery",
+    sectionTitle: "Microsurgery and flap surgery",
+    q: "Which free flap can provide bone and a sensate skin paddle for floor-of-mouth reconstruction?",
+    a: "The lateral arm flap; the source lists the radial collateral artery and posterior brachial cutaneous nerve (C5–C6).",
+    e: "These flap components are stated in the source.",
+    p: "981"
+  },
+
+  {
+    id: "micro-scapular-flap-skin-bone-mobility",
+    lessonId: "microsurgery",
+    topic: "Microsurgery & Flap High Yield",
+    world: "Microsurgery and flap surgery",
+    sectionId: "microsurgery",
+    sectionTitle: "Microsurgery and flap surgery",
+    q: "Which head-and-neck free flap allows the greatest movement of skin in relation to bone according to the source?",
+    a: "The scapular free flap.",
+    e: "The source identifies the scapular free flap.",
+    p: "983"
+  },
+
+  {
     id: "micro-carbonaceous-facial-debris-laser",
     lessonId: "microsurgery",
     topic: "Microsurgery & Flap High Yield",
@@ -3973,6 +4506,32 @@ const rows: Row[] = [
     a: "Vastus lateralis.",
     e: "The source identifies vastus lateralis.",
     p: "961"
+  },
+
+  {
+    id: "micro-rectus-femoris-motor-innervation",
+    lessonId: "microsurgery",
+    topic: "Microsurgery & Flap High Yield",
+    world: "Microsurgery and flap surgery",
+    sectionId: "microsurgery",
+    sectionTitle: "Microsurgery and flap surgery",
+    q: "Which nerve supplies the rectus femoris muscle?",
+    a: "The femoral nerve.",
+    e: "The source identifies the femoral nerve.",
+    p: "984"
+  },
+
+  {
+    id: "micro-lateral-arm-humerus",
+    lessonId: "microsurgery",
+    topic: "Microsurgery & Flap High Yield",
+    world: "Microsurgery and flap surgery",
+    sectionId: "microsurgery",
+    sectionTitle: "Microsurgery and flap surgery",
+    q: "Which part of the humerus is used in the lateral arm flap?",
+    a: "The posterolateral portion.",
+    e: "This is the anatomical portion given in the source.",
+    p: "981"
   },
 
   {
@@ -4795,6 +5354,19 @@ const rows: Row[] = [
   },
 
   {
+    id: "burn-oral-commissure-electrical-splint",
+    lessonId: "burns",
+    topic: "Burns & Wound Healing High Yield",
+    world: "Burns and wound healing",
+    sectionId: "burns",
+    sectionTitle: "Burns and wound healing",
+    q: "How long does the source recommend splinting after an oral commissure electrical burn in a 3-year-old child?",
+    a: "Six months to prevent microstomia.",
+    e: "The source gives this duration and purpose.",
+    p: "981"
+  },
+
+  {
     id: "burn-silver-nitrate-adverse-effect",
     lessonId: "burns",
     topic: "Burns & Wound Healing High Yield",
@@ -4847,6 +5419,19 @@ const rows: Row[] = [
   },
 
   {
+    id: "burn-phosphorus-chemical",
+    lessonId: "burns",
+    topic: "Burns & Wound Healing High Yield",
+    world: "Burns and wound healing",
+    sectionId: "burns",
+    sectionTitle: "Burns and wound healing",
+    q: "What does the source list for treatment of phosphorus burns?",
+    a: "Copper sulfate irrigation.",
+    e: "This is the agent named in the source.",
+    p: "979"
+  },
+
+  {
     id: "burn-factor-viii-major-surgery",
     lessonId: "burns",
     topic: "Burns & Wound Healing High Yield",
@@ -4857,6 +5442,45 @@ const rows: Row[] = [
     a: "80% of normal factor VIII levels.",
     e: "The source specifies 80% of normal.",
     p: "973"
+  },
+
+  {
+    id: "burn-cardiac-output-response",
+    lessonId: "burns",
+    topic: "Burns & Wound Healing High Yield",
+    world: "Burns and wound healing",
+    sectionId: "burns",
+    sectionTitle: "Burns and wound healing",
+    q: "What happens to cardiac output after a burn injury according to the source?",
+    a: "It decreases, associated in the source with decreased plasma volume and increased systemic vascular resistance.",
+    e: "The source gives this haemodynamic response.",
+    p: "985"
+  },
+
+  {
+    id: "burn-glucose-response",
+    lessonId: "burns",
+    topic: "Burns & Wound Healing High Yield",
+    world: "Burns and wound healing",
+    sectionId: "burns",
+    sectionTitle: "Burns and wound healing",
+    q: "What happens to glucose concentration after a burn injury according to the source?",
+    a: "It increases; the source states that glucose should not be added to resuscitation fluids.",
+    e: "This is the source's stated metabolic response and fluid note.",
+    p: "985"
+  },
+
+  {
+    id: "burn-large-burn-immune-effects",
+    lessonId: "burns",
+    topic: "Burns & Wound Healing High Yield",
+    world: "Burns and wound healing",
+    sectionId: "burns",
+    sectionTitle: "Burns and wound healing",
+    q: "What immune changes does the source describe after a large second- or third-degree burn?",
+    a: "Decreased leukocyte function, T-helper lymphocyte production, immunoglobulins and B-lymphocyte activity; increased complement activation and T-suppressor lymphocytes, with decreased circulating complement.",
+    e: "This answer consolidates the changes listed in the source.",
+    p: "980"
   },
 
   {
@@ -4964,6 +5588,19 @@ const rows: Row[] = [
   },
 
   {
+    id: "burn-hydrofluoric-acid",
+    lessonId: "burns",
+    topic: "Burns & Wound Healing High Yield",
+    world: "Burns and wound healing",
+    sectionId: "burns",
+    sectionTitle: "Burns and wound healing",
+    q: "What treatment does the source list for a hydrofluoric acid burn?",
+    a: "Administration of 10% calcium gluconate gel and local injection.",
+    e: "This is the treatment stated in the source.",
+    p: "979"
+  },
+
+  {
     id: "burn-dorsal-hand-treatment",
     lessonId: "burns",
     topic: "Burns & Wound Healing High Yield",
@@ -4990,6 +5627,19 @@ const rows: Row[] = [
   },
 
   {
+    id: "burn-phenol-chemical",
+    lessonId: "burns",
+    topic: "Burns & Wound Healing High Yield",
+    world: "Burns and wound healing",
+    sectionId: "burns",
+    sectionTitle: "Burns and wound healing",
+    q: "Which agents does the source list for phenol burns?",
+    a: "Polyethylene glycol or vegetable oil.",
+    e: "These agents are listed in the source.",
+    p: "979"
+  },
+
+  {
     id: "burn-contracture-cell",
     lessonId: "burns",
     topic: "Burns & Wound Healing High Yield",
@@ -5013,6 +5663,19 @@ const rows: Row[] = [
     a: "Temperature below 96.8°F or above 101.5°F, pulse above 90/min, respiratory rate above 20/min, or leukocyte count below 4,000 or above 12,000.",
     e: "The thresholds are transcribed from the source; they are historical source criteria.",
     p: "973"
+  },
+
+  {
+    id: "burn-ear-mafenide-dressing",
+    lessonId: "burns",
+    topic: "Burns & Wound Healing High Yield",
+    world: "Burns and wound healing",
+    sectionId: "burns",
+    sectionTitle: "Burns and wound healing",
+    q: "Which dressing does the source recommend for ear burns to help prevent suppurative chondritis?",
+    a: "Mafenide acetate dressing changes.",
+    e: "The source specifies mafenide acetate.",
+    p: "986"
   },
 
   {

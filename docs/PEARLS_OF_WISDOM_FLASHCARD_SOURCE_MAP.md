@@ -668,3 +668,15 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_84_REVIEW.md`.
 - Cards remain `source-extracted`; independent specialist sign-off is not claimed.
 - **Next Pearls flashcard chapter: Chapter 85 — Lymphedema (printed p. 811 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 85: Lymphedema
+- Inspected Pearls of Wisdom Chapter 85, printed pp. 811–816, and added **21 flashcards** in `src/data/pearlsChapter85.ts`.
+- Integrated the deck into `src/data/pearlsFlashcards.ts`; all cards map to the existing Lymphedema Study Room lesson (`lymphedema`) using verified section IDs. No Study Room lesson content or Knowledge Checks were modified.
+- Coverage includes lymphedema tarda and additional genetic syndromes, secondary causes/BCRL risk factors, cellulitis, differential diagnosis, lymphoscintigraphy, obesity-related lymphatic dysfunction, LVA technical principles, VLNT mechanisms/donor basins, ILR/LYMPHA, lymphatic vessel transplantation, Charles procedure, genital/truncal lymphedema, venepuncture precautions and combined breast reconstruction/VLNT.
+- Duplication control: avoided existing Knowledge Checks on definition, lymphangion, muscle pump, ISL stages, Milroy/Meige, filariasis, Stewart–Treves, Stemmer sign, ICG/MRL, CDT, LVA selection, liposuction and VLNT donor-site precautions. No prior Pearls deck contained lymphedema-specific cards.
+- Contemporary cross-checks: ISL 2023 consensus, *Lymphology* 2023;56(4):133–151, DOI 10.2458/lymph.6372; Bowman & Rockson 2024 genetic review, DOI 10.1097/HCO.0000000000001116; Hahn et al. 2025 LVA/VLNT outcomes meta-analysis, PMID 40066947; Read et al. 2026 ILR meta-analysis, PMID 42803604, DOI 10.1002/micr.70295; Jungbauer et al. 2025 long-term cellulitis meta-analysis, PMID 41071856; HSE and NCCN guidance on at-risk limb procedures.
+- Safeguards: old BCRL incidence figures are not presented as universal; obesity thresholds are approximate; VLNT is not reduced to a simple pump mechanism; ILR evidence is promising but largely observational; venepuncture/BP are not absolute contraindications; Charles procedure is reserved for end-stage disease.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_85_REVIEW.md`.
+- Cards remain `source-extracted`; independent specialist sign-off is not claimed.
+- **Next Pearls flashcard chapter: Chapter 86 — Lower Extremity Reconstruction—Soft-Tissue Concepts (printed p. 817 onward).**

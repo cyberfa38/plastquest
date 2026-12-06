@@ -7,8 +7,8 @@ Deck size: **20 cards**.
 
 ## Scope and mapping
 - Added `src/data/pearlsChapter83.ts` and integrated `chapter83Cards` into `src/data/pearlsFlashcards.ts`.
-- **15 cards** map to the existing Head and Neck Cancer lesson, section `hnc-reconstruction`.
-- **5 cards** map to the existing Pharyngeal and Oesophageal Reconstruction lesson, sections `regional-anatomy` and `rehabilitation-and-follow-up`.
+- **16 cards** map to the existing Head and Neck Cancer lesson, section `hnc-reconstruction`.
+- **4 cards** map to the existing Pharyngeal and Oesophageal Reconstruction lesson, section `rehabilitation-and-follow-up`.
 - The repository does not contain a dedicated tongue-reconstruction Study Room lesson. This is a deliberate partial/split mapping to the closest existing sections; no new lesson, section, route, checkpoint or Knowledge Check was created.
 - All destination lesson and section IDs were verified. No Study Room lesson prose, sections, objectives, navigation, XP or progression logic were modified.
 

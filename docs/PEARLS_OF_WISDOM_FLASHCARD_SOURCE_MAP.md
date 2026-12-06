@@ -505,4 +505,4 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Clinical safeguards: current ISSVA terminology is preferred; propranolol is first-line systemic treatment for most problematic infantile haemangiomas; feeding/hypoglycaemia precautions are included; congenital haemangioma RICH/NICH/PICH is separated from IH; Kasabach–Merritt is linked to KHE/tufted angioma rather than ordinary IH; macrocystic/microcystic LM treatment is individualised; TEK is distinguished from TIE2 protein; AVM treatment is planned around nidus and angioarchitecture; and Klippel–Trenaunay is distinguished from fast-flow Parkes Weber.
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_70_REVIEW.md`.
 - Cards remain `source-extracted`; independent specialist sign-off is not claimed.
-- **Next Pearls flashcard chapter: Chapter 71 — Peripheral Nerve Injuries (printed p. 673 onward).**
+- **Next Pearls flashcard chapter: Chapter 71 — Wound Healing/Keloids and Negative Pressure Wound Therapy (printed p. 676 onward).**

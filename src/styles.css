@@ -756,7 +756,7 @@ button,input,select,textarea{font:inherit}
 .onboarding-actions{display:flex;justify-content:space-between;gap:10px;margin-top:28px}
 .onboarding-back,.onboarding-next{min-height:46px;border-radius:11px;padding:0 17px;font-size:12px;font-weight:800}
 .onboarding-back{border:1px solid var(--border);background:var(--surface-raised);color:var(--text-muted)}
-.onboarding-next{margin-left:auto;display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--accent);background:var(--accent);color:var(--text-on-accent)}
+.onboarding-next{margin-left:auto;display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--accent-button);background:var(--accent-button);color:var(--text-on-accent)}
 .onboarding-footnote{text-align:center;color:var(--text-subtle);font-size:10px;margin-top:22px}
 @media(max-width:700px){.theme-switcher.compact .theme-switcher-control{height:34px;padding:0 6px;gap:4px}.theme-switcher.compact select{min-width:54px;font-size:10px}.account-theme-card{align-items:flex-start;flex-direction:column}.onboarding-card{border-radius:18px}}
 @media(prefers-reduced-motion:reduce){.onboarding-card *{transition:none!important;animation:none!important}}

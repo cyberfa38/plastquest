@@ -5108,7 +5108,6 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Completed a second pass over the 27 supplementary Janis/Essentials/Q&A Companion cards. Removed learner-facing source/book attribution and rewrote the HA filler vascular-occlusion card to avoid a fixed historical dose; internal Chapter 13 review records the 2025–2026 current-literature cross-check.
 - All existing learner-facing source references identified in this pass were removed; provenance remains internal only.
 
-- Corrected 398 legacy lesson/section mappings and validated all 656 cards assigned to existing lesson modules against their live section IDs; zero invalid section references remain. The 67 History/Lasers cards retain explicit custom destinations where no dedicated interactive lesson exists.
 
 ## 2026-12-06 — Pre-Chapter 25 flashcard catalogue audit
 - Audited the complete existing flashcard catalogue: 723 cards across 28 learner-facing topic decks.
@@ -5117,4 +5116,5 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Structural scan found no duplicate IDs, no exact duplicate question stems, and no missing question/answer/explanation/topic/world/lesson/section/source metadata. This is a structural check, not independent specialist validation.
 - Preserved stable IDs, lesson/section mappings, Study Room content, Reveal Answer and Knowledge Check interactions. No lesson or route was added or removed.
 - The Breast distribution audit remains documented in `docs/content-reviews/BREAST_FLASHCARD_DISTRIBUTION_AUDIT.md`.
+- Corrected 398 legacy lesson/section mappings and validated all 656 cards assigned to existing lesson modules against their live section IDs; zero invalid section references remain. The 67 History/Lasers cards retain explicit custom destinations where no dedicated interactive lesson exists.
 - **Do not proceed to Chapter 25 until the remaining targeted card-level review and all CI gates are complete.** Canonical next chapter remains Chapter 25 — Breast Reconstruction: Microsurgery and Autologous Reconstruction.

@@ -5226,5 +5226,5 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Applied clinical safeguards to source-era content: ISSVA terminology, propranolol as first-line systemic therapy for most problematic infantile hemangiomas, correct Kasabach–Merritt association, individualised CMN and dysplastic-nevus management, and risk-based nevus sebaceous excision.
 - No dedicated Study Room lesson was identified for this topic. Cards use a standalone Pearls chapter key; no unrelated Study Room lesson or route was created or edited.
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_56_REVIEW.md`. Source map updated.
-- Technical closure pending successful `npm install`, `npm run build` and `npm run worker:check`.
+- Technical closure complete: CI run [`47655260414`](https://github.com/cyberfa38/plastquest/actions/runs/47655260414) passed `npm install`, `npm run build` and `npm run worker:check`. Chapter 56 is closed.
 - **Next Pearls flashcard chapter: Chapter 57 — Malignant Skin Lesions (Basal Cell and Squamous Cell Carcinoma), printed p. 563 onward.**

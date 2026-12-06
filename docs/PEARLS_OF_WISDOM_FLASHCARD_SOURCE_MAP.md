@@ -77,7 +77,7 @@
 | 55 | Local and Regional Flaps for Head and Neck Reconstruction (pp.533–551) | Standalone Pearls chapter deck (`pearls-chapter-55`) | Direct; 35 cards. No dedicated Study Room lesson exists for the complete topic; no unrelated lesson mapping used. |
 | 56 | Benign Skin Lesions (pp.555–561) | Standalone Pearls chapter deck (`pearls-chapter-56`) | Direct; 35 cards. No dedicated Study Room destination identified; no unrelated lesson mapping used. |
 | 57 | Malignant Skin Lesions (Basal Cell and Squamous Cell Carcinoma) (pp.563–566) | Non-melanoma Skin Cancer (`skin-soft-tissue-non-melanoma-skin-cancer`) | Direct. 33 original cards; mapped to the verified existing lesson sections as destinations only. Study Room content was not used as a source or template. |
-| 58 | Malignant Melanoma (p.567) | Melanoma; Skin Cancer and Melanoma | Direct. |
+| 58 | Malignant Melanoma: Basis and Treatment (pp.567–573) | Melanoma (`skin-soft-tissue-melanoma-focused`) | Direct. 35 original cards; mapped to the verified existing lesson sections as destinations only. Study Room content was not used as a source or template. |
 | 59 | Craniofacial Syndromes (p.577) | Craniofacial Syndromes; Pierre Robin Sequence; Craniofacial Clefts | Direct/partial. |
 | 60 | Craniosynostosis (p.583) | Craniosynostosis | Direct. |
 | 61 | Cleft Lip and Palate (p.595) | Cleft Lip; Cleft Palate; Craniofacial Clefts | Direct/split. |
@@ -392,3 +392,13 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_57_REVIEW.md`.
 - Technical closure complete: CI run [`47656150752`](https://github.com/cyberfa38/plastquest/actions/runs/47656150752) passed `npm install`, `npm run build` and `npm run worker:check`. Chapter 57 is closed.
 - **Next source chapter: Chapter 58 — Malignant Melanoma: Basis and Treatment (printed p. 567 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 58: Malignant Melanoma
+- Reviewed Pearls of Wisdom Chapter 58, printed pp. 567–573, and added **35 original cards** covering melanoma biology and subtypes, risk assessment, biopsy/pathology, Breslow staging, imaging, wide excision, SLNB, regional disease, systemic therapy, nail-unit melanoma, reconstruction and follow-up.
+- Cross-checked against Janis *Essentials of Plastic Surgery*, 3rd ed., Chapter 20 (pp. 255–275); Janis Q&A Companion, 2nd ed., Chapter 20 (pp. 181–197); and UEMS ETR PRAS Version 2/2024 (pp. 127–132).
+- Reconciled source-era recommendations with the ESMO cutaneous melanoma guideline updated November 2024 (published 2025) and the 2024 EADO/EDF/EORTC treatment guideline. Key corrections include AJCC8 staging, current WLE margins, risk-based SLNB thresholds, no routine completion lymphadenectomy after positive SLNB, stage-adapted imaging and contemporary adjuvant/neoadjuvant systemic therapy.
+- Confirmed the existing Melanoma lesson `skin-soft-tissue-melanoma-focused` as an exact destination only. Cards map to its existing section IDs; no Study Room content, route, checkpoint or Knowledge Check was used as a source or modified.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_58_REVIEW.md`.
+- Technical closure pending successful `npm install`, `npm run build` and `npm run worker:check`.
+- **Next source chapter: Chapter 59 — Craniofacial Syndromes (printed p. 577 onward).**

@@ -5184,3 +5184,15 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_52_REVIEW.md`. Source map updated.
 - Technical closure pending successful `npm install`, `npm run build` and `npm run worker:check`.
 - **Next Pearls flashcard chapter: Chapter 53 — Surgical Management of Migraine Headaches (printed p. 517 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 53: Surgical Management of Migraine Headaches
+- Completed source-first review of Pearls of Wisdom Chapter 53, printed pp. 517–521.
+- Added **25 original cards** and integrated them into the main Pearls flashcard index.
+- Cross-checked against Janis Essentials Chapter 25 (pp. 315–328), Q&A Companion Chapter 25 (pp. 233–239) and UEMS ETR PRAS Version 2/2024 p. 92 (advanced nerve-related knowledge).
+- Updated older diagnostic language to contemporary ICHD-3 framing; maintained neurologist-led diagnosis and strict multidisciplinary candidate selection.
+- Qualified the peripheral trigger hypothesis, nerve-block/Botox localisation, and intranasal contact-point indications. Historical outcome percentages are not represented as guaranteed results.
+- Mapped all cards to existing migraine lesson sections. No Study Room content, route, section, checkpoint or Knowledge Check was edited or created.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_53_REVIEW.md`. Source map updated.
+- Technical closure pending successful `npm install`, `npm run build` and `npm run worker:check`.
+- **Next Pearls flashcard chapter: Chapter 54 — Dental Anatomy and Occlusion (printed p. 523 onward).**

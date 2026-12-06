@@ -12,7 +12,7 @@
 - Do not create cards merely to increase deck size. Omit low-value, ambiguous, outdated or poorly supported facts.
 - A book chapter may map to several Study Room lessons and vice versa. Existing Study Room checkpoints are not eligible for automatic conversion.
 
-**Sequence rule:** Continue in printed Pearls chapter order. Chapters 1–26 have been audited in the current sequential pass; the next chapter is Chapter 27 — Gynecomastia. Chapter 1 was reviewed and intentionally produced no learner flashcards because its content is study-method advice rather than plastic-surgery knowledge. Existing cards from later chapters are preserved as historical additions; they do not change the next-chapter pointer.
+**Sequence rule:** Continue in printed Pearls chapter order. Chapters 1–27 have been audited in the current sequential pass; the next chapter is Chapter 28 — Breast Reduction and Mastopexy. Chapter 1 was reviewed and intentionally produced no learner flashcards because its content is study-method advice rather than plastic-surgery knowledge. Existing cards from later chapters are preserved as historical additions; they do not change the next-chapter pointer.
 
 **Status:** Direct = dedicated lesson; Partial/split = coverage distributed across lessons or scope differs; No dedicated lesson = no clear standalone equivalent identified. This is a catalogue-level map, not proof that every chapter has been fully extracted.
 
@@ -46,7 +46,7 @@
 | 24 | Breast Reconstruction: Alternative Flaps (p.195) | Autologous Breast Reconstruction; Basics of Flaps | Direct/partial. Audited 2026-12-06; 20 cards retained in the balanced Autologous Breast Reconstruction deck. |
 | 25 | Breast Reconstruction: Microsurgery and Autologous Reconstruction (p.211) | Autologous Breast Reconstruction; Microsurgery; Perforator Flaps | Direct. Audited 2026-12-06; added 28 original cards to a separate Microsurgical Breast Reconstruction deck, mapped to existing autologous reconstruction sections. No duplicate lesson or Knowledge Check. |
 | 26 | Radiation Therapy and Reconstruction (p.217) | Not used for flashcard curation | Audited 2026-12-06 directly from Pearls pp.217–226. Added 80 original cards in three Pearls-derived decks: Radiation Biology and Treatment Principles (22), Radiation Injury and Head-and-Neck Reconstruction (29), and Breast Reconstruction and Radiotherapy (29). No Study Room lesson structure, taxonomy or content was used. |
-| 27 | Gynecomastia (p.231) | Gynecomastia; Male Aesthetic Plastic Surgery | Direct. |
+| 27 | Gynecomastia (p.231) | Gynecomastia: Clinical Foundations and Aetiology (22); Gynecomastia: Diagnostic Work-up and Non-operative Management (23); Gynecomastia: Surgical Planning and Techniques (23) | Audited 2026-12-06 directly from Pearls pp.231–238. Added 68 original cards in three Pearls-derived decks. Cross-checked against Janis Essentials/Q&A Companion, UEMS ETR PRAS 2024, 2026 SIAMS, 2019 EAA and ACR male breast imaging guidance. Study Room not used. |
 | 28 | Breast Reduction and Mastopexy (p.239) | Breast Reduction; Mastopexy; Augmentation-Mastopexy | Direct. |
 | 29 | Hand Anatomy / Embryology (p.249) | Hand Anatomy and Biomechanics; Congenital Hand Anomalies | Direct/partial. |
 | 30 | Anesthesia (p.265) | Anesthesia; Pain Management in Plastic Surgery | Direct/partial. |
@@ -175,3 +175,13 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - The Study Room was not used as a source, taxonomy, sequence or destination. No Study Room assets were modified.
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_26_REVIEW.md`.
 - **Next source chapter: Chapter 27 — Gynecomastia (printed p. 231 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 27 completed
+- Reviewed Pearls Chapter 27, printed pp. 231–238, including the chapter references.
+- Added 68 original cards across three chapter-derived decks: Clinical Foundations and Aetiology (22); Diagnostic Work-up and Non-operative Management (23); Surgical Planning and Techniques (23).
+- Cross-checked against Janis Essentials of Plastic Surgery (Chapter 55), Janis Q&A Companion (Chapter 55), UEMS ETR PRAS Version 2/2024, 2019 EAA guidance, the 2026 SIAMS guideline and ACR symptomatic male breast imaging criteria.
+- Updated older textbook advice on adolescent observation/surgical timing, medication therapy, laboratory evaluation, testicular ultrasound and breast imaging. Different guideline approaches to breast ultrasound are explicitly acknowledged rather than falsely presented as universal consensus.
+- No Study Room lessons, taxonomy, Knowledge Checks or routes were used or changed.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_27_REVIEW.md`.
+- **Next source chapter: Chapter 28 — Breast Reduction and Mastopexy (printed p. 239 onward).**

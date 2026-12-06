@@ -44,7 +44,7 @@
 | 22 | Nipple-Sparing Mastectomy (p.179) | Breast Cancer; Breast Assessment; Nipple-Areolar Reconstruction; Implant-Based Breast Reconstruction | Partial/split. Audited 2026-12-06; expanded from 12 to 20 cards in the Nipple-sparing mastectomy deck. |
 | 23 | Expander–Implant and Nipple–Areolar Reconstruction (p.181) | Implant-Based Breast Reconstruction; Nipple-Areolar Reconstruction; Secondary Breast Reconstruction | Direct/split. Audited 2026-12-06; 18 existing cards plus 2 additions consolidated into one 20-card implant-based and nipple–areolar reconstruction deck. |
 | 24 | Breast Reconstruction: Alternative Flaps (p.195) | Autologous Breast Reconstruction; Basics of Flaps | Direct/partial. Audited 2026-12-06; 20 cards retained in the balanced Autologous Breast Reconstruction deck. |
-| 25 | Breast Reconstruction: Microsurgery and Autologous Reconstruction (p.211) | Autologous Breast Reconstruction; Microsurgery; Perforator Flaps | Direct. |
+| 25 | Breast Reconstruction: Microsurgery and Autologous Reconstruction (p.211) | Autologous Breast Reconstruction; Microsurgery; Perforator Flaps | Direct. Audited 2026-12-06; added 29 original cards to a separate Microsurgical Breast Reconstruction deck, mapped to existing autologous reconstruction sections. No duplicate lesson or Knowledge Check. |
 | 26 | Radiation Therapy and Reconstruction (p.217) | Breast Cancer; Autologous Breast Reconstruction; Implant-Based Breast Reconstruction; Secondary Breast Reconstruction | Partial/split. |
 | 27 | Gynecomastia (p.231) | Gynecomastia; Male Aesthetic Plastic Surgery | Direct. |
 | 28 | Breast Reduction and Mastopexy (p.239) | Breast Reduction; Mastopexy; Augmentation-Mastopexy | Direct. |

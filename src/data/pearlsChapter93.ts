@@ -590,7 +590,7 @@ const rows: Row[] = [
     sectionId: "Implant removal and mastopexy",
     sectionTitle: "Implant removal and mastopexy",
     q: "What factors guide breast contouring after implant removal and whether it can be performed at the same operation?",
-    a: "Preoperative ptosis is important because it remains after implant removal; a minimum residual breast thickness of 4 cm for same-setting contouring and implant removal.",
+    a: "Preoperative ptosis is important because it remains after implant removal. A minimum residual breast thickness of 4 cm is specified for same-setting contouring and implant removal.",
     e: "Preoperative ptosis remains unchanged after implant removal.",
     p: "871"
   },
@@ -694,7 +694,7 @@ const rows: Row[] = [
     sectionId: "Breast augmentation",
     sectionTitle: "Breast augmentation",
     q: "What long-term implant outcomes are reported?",
-    a: "additional procedures in 25% of patients within 13 years, annual deflation of 1%, and capsular contracture of approximately 20% to 25%.",
+    a: "Long-term outcomes include additional procedures in 25% of patients within 13 years, annual deflation of 1%, and capsular contracture of approximately 20% to 25%.",
     e: "",
     p: "874"
   },
@@ -837,7 +837,7 @@ const rows: Row[] = [
     sectionId: "Breast reconstruction",
     sectionTitle: "Breast reconstruction",
     q: "After bilateral TRAM elevation, what primarily supplies the umbilicus, and where should mesh be placed to reduce hernia recurrence?",
-    a: "The ligamentum teres primarily supplies the umbilicus. mesh between the rectus muscle and posterior rectus sheath.",
+    a: "The ligamentum teres primarily supplies the umbilicus. Mesh should be placed between the rectus muscle and posterior rectus sheath.",
     e: "",
     p: "875"
   },
@@ -928,7 +928,7 @@ const rows: Row[] = [
     sectionId: "breast-pathology-and-oncology",
     sectionTitle: "Breast pathology and oncologic considerations",
     q: "What is a phyllodes tumour, and how is it managed?",
-    a: "It arises from periductal stromal cells; 90% are benign and describes local excision with close annual surveillance.",
+    a: "It arises from periductal stromal cells; 90% are benign, and management is local excision with close annual surveillance.",
     e: "",
     p: "877"
   },
@@ -993,7 +993,7 @@ const rows: Row[] = [
     sectionId: "Breast anatomy",
     sectionTitle: "Breast anatomy and landmarks",
     q: "What nerves provide sensation to the nipple–areola complex and other breast regions?",
-    a: "NAC sensation is mainly from the fourth intercostal nerve, with anterolateral branches of the third to fifth intercostal nerves also described. cervical branches from the third and fourth for the upper breast and anterior cutaneous branches for the medial and inferior breast.",
+    a: "NAC sensation is mainly from the fourth intercostal nerve, with anterolateral branches of the third to fifth intercostal nerves also described. Cervical branches from the third and fourth supply the upper breast; anterior cutaneous branches supply the medial and inferior breast.",
     e: "",
     p: "873, 875"
   },
@@ -1448,7 +1448,7 @@ const rows: Row[] = [
     sectionId: "dermabrasion",
     sectionTitle: "Dermabrasion and resurfacing",
     q: "Which retinoid is used for skin preparation before dermabrasion, and what is stated about isotretinoin?",
-    a: "Tretinoin is used. isotretinoin is contraindicated for one year before laser or dermabrasion because of scarring and delayed-healing risk.",
+    a: "Tretinoin is used. Isotretinoin is contraindicated for one year before laser or dermabrasion because of scarring and delayed-healing risk.",
     e: "",
     p: "894"
   },
@@ -1513,7 +1513,7 @@ const rows: Row[] = [
     sectionId: "chemical-peels",
     sectionTitle: "Chemical peels",
     q: "Why is Fitzpatrick skin typing important before chemical peeling, and which Fitzpatrick types are at risk for pigmentary change?",
-    a: "It helps assess the risk of pigmentary changes after chemical peeling. Fitzpatrick types IV, V and VI as at risk.",
+    a: "It helps assess the risk of pigmentary changes after chemical peeling. Fitzpatrick types IV, V and VI are at risk.",
     e: "",
     p: "896"
   },
@@ -1526,7 +1526,7 @@ const rows: Row[] = [
     sectionId: "skin-oncology",
     sectionTitle: "Skin oncology and vascular anomalies",
     q: "Are pyogenic granulomas true vascular malformations?",
-    a: "No. they receive their blood supply from capillaries.",
+    a: "No. They receive their blood supply from capillaries.",
     e: "This is the distinction.",
     p: "968"
   },
@@ -1591,7 +1591,7 @@ const rows: Row[] = [
     sectionId: "skin-oncology",
     sectionTitle: "Skin oncology and vascular anomalies",
     q: "What bony change is described adjacent to lymphatic malformations?",
-    a: "Bony overgrowth or hypertrophy; in the cervical region, possible maxillary and mandibular enlargement with open bite, prognathism and malocclusion.",
+    a: "Bony overgrowth or hypertrophy; in the cervical region, maxillary and mandibular enlargement may occur with open bite, prognathism and malocclusion.",
     e: "This is the change.",
     p: "975"
   },
@@ -1643,7 +1643,7 @@ const rows: Row[] = [
     sectionId: "skin-oncology",
     sectionTitle: "Skin oncology and vascular anomalies",
     q: "What is a Hutchinson freckle?",
-    a: "Lentigo maligna melanoma; it as confined to the epidermis, with invasive melanoma reported in 5–30%.",
+    a: "Lentigo maligna melanoma; it is confined to the epidermis, with invasive melanoma reported in 5–30%.",
     e: "",
     p: "980"
   },
@@ -1669,7 +1669,7 @@ const rows: Row[] = [
     sectionId: "skin-oncology",
     sectionTitle: "Skin oncology and vascular anomalies",
     q: "What is cutis laxa?",
-    a: "A rare disorder involving abnormal elastin fibres and lax skin that does not recoil after stretching; increased hernia risk.",
+    a: "A rare disorder involving abnormal elastin fibres and lax skin that does not recoil after stretching; it is associated with increased hernia risk.",
     e: "",
     p: "961"
   },
@@ -1877,7 +1877,7 @@ const rows: Row[] = [
     sectionId: "skin-oncology",
     sectionTitle: "Skin oncology and vascular anomalies",
     q: "Which anatomical site is affected by erythroplasia of Queyrat?",
-    a: "The penis; it as part of Bowen disease.",
+    a: "The penis; it is part of Bowen disease.",
     e: "",
     p: "984"
   },
@@ -1968,7 +1968,7 @@ const rows: Row[] = [
     sectionId: "skin-oncology",
     sectionTitle: "Skin oncology and vascular anomalies",
     q: "Why is excision of keratoacanthomas recommended?",
-    a: "They grow rapidly over weeks and may regress spontaneously, but rarely progress to carcinoma; a firm flesh-coloured lesion that develops into a dome-shaped nodule with a central keratin plug.",
+    a: "They grow rapidly over weeks and may regress spontaneously, but rarely progress to carcinoma. A firm flesh-coloured lesion develops into a dome-shaped nodule with a central keratin plug.",
     e: "",
     p: "967"
   },
@@ -2007,7 +2007,7 @@ const rows: Row[] = [
     sectionId: "skin-grafting",
     sectionTitle: "Skin grafts and substitutes",
     q: "How resistant are cultured epithelial autografts to infection?",
-    a: "They have low resistance; 100–1,000 colonies/cm³ as the level required for infection.",
+    a: "They have low resistance; infection occurs at 100–1,000 colonies/cm³.",
     e: "",
     p: "980"
   },
@@ -2800,7 +2800,7 @@ const rows: Row[] = [
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
     q: "What initial step is recommended for a traumatic ulnar nerve injury with a 2-cm gap?",
-    a: "Ulnar nerve transposition to gain length; it can provide up to 4 cm proximally and about 2 cm at the distal forearm and wrist.",
+    a: "Ulnar nerve transposition can gain length, providing up to 4 cm proximally and about 2 cm at the distal forearm and wrist.",
     e: "",
     p: "934"
   },
@@ -2826,7 +2826,7 @@ const rows: Row[] = [
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
     q: "What is lumbrical-plus deformity?",
-    a: "PIP extension occurs when the patient attempts to make a fist; it with FDP release, particularly of the index finger.",
+    a: "PIP extension occurs when the patient attempts to make a fist; this is associated with FDP release, particularly of the index finger.",
     e: "",
     p: "935"
   },
@@ -3073,7 +3073,7 @@ const rows: Row[] = [
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
     q: "Which sites should be released when decompressing the median nerve in the forearm and wrist?",
-    a: "Lacertus fibrosus, the two heads of pronator teres, the proximal arch of FDS and the carpal canal; the ligament of Struthers.",
+    a: "Lacertus fibrosus, the two heads of pronator teres, the proximal arch of FDS and the carpal canal. Other sites include the ligament of Struthers.",
     e: "",
     p: "937"
   },
@@ -3515,7 +3515,7 @@ const rows: Row[] = [
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
     q: "What are the characteristic features and treatment of infantile digital fibromatosis?",
-    a: "Rapidly growing fibrous lesions on the lateral or dorsal fingers of children, with intracytoplasmic inclusion bodies on pathology; wide excision as treatment.",
+    a: "Rapidly growing fibrous lesions on the lateral or dorsal fingers of children, with intracytoplasmic inclusion bodies on pathology; wide excision is the treatment.",
     e: "",
     p: "927"
   },
@@ -3749,7 +3749,7 @@ const rows: Row[] = [
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
     q: "What treatment is described for a volar PIP dislocation with volar subluxation of the middle phalanx?",
-    a: "Repair of the lateral band and central slip; this injury as classically irreducible by closed means.",
+    a: "Repair of the lateral band and central slip; this injury is classically irreducible by closed means.",
     e: "",
     p: "953"
   },
@@ -3814,7 +3814,7 @@ const rows: Row[] = [
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
     q: "Which flap is recommended for volar index-finger skin when dorsal skin of the long finger is unavailable?",
-    a: "A thenar flap; the index and long fingers flex easily into the thenar crease.",
+    a: "A thenar flap; the index and long fingers can flex easily into the thenar crease.",
     e: "This is the flap and rationale.",
     p: "933"
   },
@@ -3853,7 +3853,7 @@ const rows: Row[] = [
     sectionId: "hand-surgery",
     sectionTitle: "Hand and extremity surgery",
     q: "Which nerve may be injured during harvest of a lateral gastrocnemius flap?",
-    a: "The common peroneal nerve; an incidence of approximately 8%.",
+    a: "The common peroneal nerve is at risk, with an incidence of approximately 8%.",
     e: "",
     p: "928"
   },
@@ -3905,7 +3905,7 @@ const rows: Row[] = [
     sectionId: "hand-surgery",
     sectionTitle: "Hand and wrist clinical problems",
     q: "After distal radius fracture fixation, what may cause thumb pain and numbness, and how is it treated?",
-    a: "Acute carpal tunnel syndrome; carpal tunnel release.",
+    a: "Acute carpal tunnel syndrome; treatment is carpal tunnel release.",
     e: "",
     p: "954"
   },
@@ -4074,7 +4074,7 @@ const rows: Row[] = [
     sectionId: "hand-surgery",
     sectionTitle: "Hand and wrist clinical problems",
     q: "Where are mucous cysts typically located in the hand?",
-    a: "At the DIP joint; them as ganglia associated with Heberden nodes.",
+    a: "At the DIP joint; these are ganglia associated with Heberden nodes.",
     e: "",
     p: "952"
   },
@@ -4243,7 +4243,7 @@ const rows: Row[] = [
     sectionId: "reconstructive-high-yield",
     sectionTitle: "Reconstructive anatomy, flaps and functional restoration",
     q: "After facial nerve transection, for how long may the distal nerve stump remain electrically stimulable?",
-    a: "approximately 72 hours, but this is a historical teaching point rather than a rigid clinical deadline.",
+    a: "The interval is approximately 72 hours, but this is a historical teaching point rather than a rigid clinical deadline.",
     e: "If immediate repair is not possible, identify and preserve the nerve ends. Timing and repair strategy depend on injury pattern, viability and operative findings.",
     p: "899"
   },
@@ -4425,7 +4425,7 @@ const rows: Row[] = [
     sectionId: 'reconstructive-high-yield',
     sectionTitle: 'Reconstructive anatomy, flaps and functional restoration',
     q: 'What timing and sequencing principles are given for microtia reconstruction?',
-    a: 'auricular reconstruction around 6–7 years; canal creation is usually staged after the auricle.',
+    a: 'Auricular reconstruction is performed around 6–7 years; canal creation is usually staged after the auricle.',
     e: 'This is a historical teaching guide, not a universal rule. Timing depends on framework choice, rib-cartilage maturity, anatomy, hearing needs and the reconstructive team’s protocol.',
     p: '882',
   },
@@ -4659,7 +4659,7 @@ const rows: Row[] = [
     sectionId: "microsurgery",
     sectionTitle: "Microsurgery and flap surgery",
     q: "Has a particular anticoagulation regimen or suture technique been consistently proven to improve microsurgical anastomotic patency or free-flap survival?",
-    a: "No. no form of anticoagulation or suture technique has been consistently proven superior.",
+    a: "No. No form of anticoagulation or suture technique has been consistently proven superior.",
     e: "This is the conclusion.",
     p: "960"
   },
@@ -4997,7 +4997,7 @@ const rows: Row[] = [
     sectionId: "microsurgery",
     sectionTitle: "Microsurgery and flap surgery",
     q: "Which free flap can provide bone and a sensate skin paddle for floor-of-mouth reconstruction?",
-    a: "The lateral arm flap; the radial collateral artery and posterior brachial cutaneous nerve (C5–C6).",
+    a: "The lateral arm flap, based on the radial collateral artery and posterior brachial cutaneous nerve (C5–C6).",
     e: "",
     p: "981"
   },
@@ -5985,7 +5985,7 @@ const rows: Row[] = [
     sectionId: "burns",
     sectionTitle: "Burns and wound healing",
     q: "What happens to cardiac output after a burn injury?",
-    a: "It decreases, associated with decreased plasma volume and increased systemic vascular resistance.",
+    a: "It decreases because plasma volume decreases and systemic vascular resistance increases.",
     e: "",
     p: "985"
   },
@@ -6180,7 +6180,7 @@ const rows: Row[] = [
     sectionId: "burns",
     sectionTitle: "Burns and wound healing",
     q: "Which cell type is predominantly involved in wound contracture?",
-    a: "Fibroblasts; TGF-β may contribute.",
+    a: "Fibroblasts; TGF-β may also contribute.",
     e: "",
     p: "967"
   },
@@ -6284,7 +6284,7 @@ const rows: Row[] = [
     sectionId: "comprehensive",
     sectionTitle: "Perioperative and comprehensive topics",
     q: "How is lower-face reanimation 3 years after Bell palsy when eye coverage is good described?",
-    a: "Neurotised free muscle transfer using cross-facial nerve grafts; facial muscle atrophy after 18 months without innervation.",
+    a: "Neurotised free muscle transfer using cross-facial nerve grafts; without innervation, facial muscles atrophy after 18 months.",
     e: "",
     p: "957"
   },
@@ -6336,7 +6336,7 @@ const rows: Row[] = [
     sectionId: "comprehensive",
     sectionTitle: "Perioperative and comprehensive topics",
     q: "What antibiotic prophylaxis are listed for cat bites?",
-    a: "Amoxicillin–clavulanate; for penicillin allergy, moxifloxacin or ciprofloxacin with clindamycin.",
+    a: "Amoxicillin–clavulanate; for penicillin allergy, use moxifloxacin or ciprofloxacin with clindamycin.",
     e: "",
     p: "958"
   },
@@ -6466,7 +6466,7 @@ const rows: Row[] = [
     sectionId: "comprehensive",
     sectionTitle: "Perioperative and comprehensive topics",
     q: "What is Kasabach–Merritt syndrome, and which treatments are used?",
-    a: "Marked thrombocytopenia associated with one or more haemangiomas; embolisation, compression, interferon, steroids or radiation.",
+    a: "Marked thrombocytopenia associated with one or more haemangiomas; treatment options include embolisation, compression, interferon, steroids or radiation.",
     e: "",
     p: "980"
   },
@@ -6492,7 +6492,7 @@ const rows: Row[] = [
     sectionId: "comprehensive",
     sectionTitle: "Perioperative and comprehensive topics",
     q: "What is the Charles procedure for lower-extremity lymphedema?",
-    a: "Excision of skin down to fascia followed by immediate autografting using the excised skin; it is rarely used.",
+    a: "Excision of skin down to fascia followed by immediate autografting using the excised skin; this procedure is rarely used.",
     e: "",
     p: "957"
   },
@@ -6609,7 +6609,7 @@ const rows: Row[] = [
     sectionId: "comprehensive",
     sectionTitle: "Perioperative and comprehensive topics",
     q: "When does the physician–patient relationship begin?",
-    a: "When a physician has any professional contact with a patient; it need not be in person.",
+    a: "When a physician has any professional contact with a patient; this need not be in person.",
     e: "This is the definition.",
     p: "956"
   },
@@ -6622,7 +6622,7 @@ const rows: Row[] = [
     sectionId: "comprehensive",
     sectionTitle: "Perioperative and comprehensive topics",
     q: "Which diagnosis should be ruled out after an electrical injury to an extremity, and how is it treated?",
-    a: "Compartment syndrome; fasciotomy as treatment.",
+    a: "Compartment syndrome; treatment is fasciotomy.",
     e: "",
     p: "957"
   },
@@ -6700,7 +6700,7 @@ const rows: Row[] = [
     sectionId: "comprehensive",
     sectionTitle: "Perioperative and comprehensive topics",
     q: "Which phase of the hair cycle represents active growth, and how long does it last?",
-    a: "The anagen phase; a duration of 3 years.",
+    a: "The anagen phase; it lasts approximately 3 years.",
     e: "",
     p: "956"
   },

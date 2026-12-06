@@ -41,7 +41,7 @@ This repository now contains the Capacitor/RevenueCat integration layer. The fol
 
 - Replace the publisher/legal entity and privacy contact placeholders in the in-app Privacy Policy with the actual publisher details.
 - Have the Privacy Policy and Terms reviewed for the publisher's jurisdiction and actual operational practices. Complete App Store privacy disclosures and data collection declarations.
-- Add working public Privacy Policy and Terms URLs to App Store Connect. The in-app views are also available from Account and Paywall.
+- Add working public Privacy Policy and Terms URLs to App Store Connect. The static public legal page is served at `/legal.html` with `#privacy`, `#terms` and `#medical` anchors; the same views are also available from Account and Paywall.
 - Configure App Store screenshots, app icon, age rating, support URL, review notes and demo account if required.
 - Test account deletion in the production-like environment and ensure the account deletion path is discoverable while signed in.
 - Confirm the medical disclaimer is visible and consistent with the intended educational-only use.

@@ -5204,5 +5204,5 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Kept all content within the chapter's scope; excluded facial fracture and facial trauma management content.
 - No dedicated Study Room lesson exists for this topic. Cards use a standalone chapter key; no unrelated lesson mapping was invented and no Study Room lesson or route was created or edited.
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_54_REVIEW.md`. Source map updated.
-- Technical closure pending successful `npm install`, `npm run build` and `npm run worker:check`.
+- CI run `47653597558`: `npm install`, `npm run build` and `npm run worker:check` all passed. Chapter 54 is closed.
 - **Next Pearls flashcard chapter: Chapter 55 — Local and Regional Flaps for Head and Neck Reconstruction (printed p. 533 onward).**

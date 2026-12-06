@@ -250,7 +250,6 @@ export default {
       });
       if (url.pathname === "/api/translate" && request.method === "POST") {
         if (!env.DB) return json({ error: "database_not_configured" }, 503);
-        if (!env.GEMINI_API_KEY) return json({ error: "ai_not_configured" }, 503);
         let body: any;
         try { body = await request.json(); } catch { return json({ error: "invalid_json" }, 400); }
         const contentType = String(body?.contentType || "");
@@ -276,6 +275,7 @@ export default {
             ).bind(contentType, contentId, sourceHash, targetLang, promptVersion).run();
             return json({ translation: cached.translated_text, cached: true, sourceHash });
           }
+          if (!env.GEMINI_API_KEY) return json({ error: "ai_not_configured" }, 503);
           const languageNames: Record<string, string> = { tr: "Turkish", es: "Spanish", de: "German", fr: "French" };
           const prompt = `Translate the following plastic surgery educational content from English into ${languageNames[targetLang]}. Preserve clinical meaning, nuance, structure, headings, lists, units, numbers, and all source facts. Use precise, standard medical language. Keep internationally recognised medical terminology, anatomical names, eponyms, classifications, named procedures, drug names, and standard abbreviations in English where translating them could reduce precision; when useful, give a short target-language explanation after the English term. Do not add, remove, correct, infer, or summarise any medical information. Return only valid JSON: {"translation":"..."}.
 Content type: ${contentType}

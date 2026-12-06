@@ -1,5 +1,7 @@
 import type { Flashcard } from './flashcards';
 
+// Additional Pearls-derived recall cards; management points are cross-checked against contemporary evidence.
+
 type PearlsCard = Flashcard & {
   sourceTitle: string;
   sourceChapter: number;

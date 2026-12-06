@@ -61,7 +61,7 @@ export async function loadPurchaseOptions(userId: string): Promise<PurchasesAvai
       price: match.product.priceString || '',
     }];
   });
-  return { available: options.length > 0, platform: configured.platform, reason: options.length ? undefined : 'products_not_configured', options };
+  return { available: true, platform: configured.platform, reason: options.length ? undefined : 'products_not_configured', options };
 }
 
 export async function purchasePlan(userId: string, plan: PurchasePlan): Promise<{ customerInfo: unknown; productIdentifier: string }> {

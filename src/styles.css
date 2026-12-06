@@ -784,3 +784,93 @@ body,.app-shell{background:var(--bg)}
  .mobile-tab.active{background:rgba(13,148,136,.12);color:var(--accent-text)}
  :root[data-theme="dark"] .mobile-tab.active{background:rgba(20,184,166,.14);color:var(--accent-text)}
 }
+
+
+/* Dashboard gamification polish — compact, mobile-first home */
+.dashboard-page{padding-top:clamp(16px,3vw,28px)}
+.dashboard-hud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px}
+.dashboard-hud-item{min-width:0;display:flex;align-items:center;gap:9px;padding:11px 12px;border:1px solid var(--border);border-radius:13px;background:var(--surface);color:var(--accent-text)}
+.dashboard-hud-item>span{display:grid;gap:2px;min-width:0}
+.dashboard-hud-item small{font-size:8px;letter-spacing:.09em;font-weight:800;color:var(--text-muted)}
+.dashboard-hud-item b{font-size:13px;line-height:1.2;color:var(--text);white-space:nowrap}
+.dashboard-hud-item b em{font-size:9px;font-style:normal;font-weight:500;color:var(--text-muted)}
+.dashboard-health{color:#0D9488}
+.dashboard-xp{color:#0D9488}
+.daily-challenge-hero{margin:0 0 22px}
+.daily-challenge-button{width:100%;display:flex;flex-direction:column;align-items:stretch;gap:9px;padding:18px;border:1px solid rgba(13,148,136,.35);border-radius:18px;text-align:left;color:#fff;background:linear-gradient(135deg,#0F766E 0%,#0D9488 58%,#115E59 100%);box-shadow:0 12px 28px rgba(13,148,136,.18)}
+.daily-challenge-button:hover{filter:brightness(1.04);transform:translateY(-1px)}
+.daily-challenge-kicker{display:flex;align-items:center;gap:7px;font-size:9px;font-weight:800;letter-spacing:.12em;color:rgba(255,255,255,.88)}
+.daily-challenge-kicker>span{margin-left:auto;padding:4px 7px;border:1px solid rgba(255,255,255,.3);border-radius:99px}
+.daily-challenge-title{font:700 clamp(21px,4vw,27px) 'Space Grotesk';letter-spacing:-.03em}
+.daily-challenge-description{font-size:11px;line-height:1.5;color:rgba(255,255,255,.84)}
+.daily-challenge-case{display:flex;align-items:center;gap:8px;margin-top:4px;padding-top:12px;border-top:1px solid rgba(255,255,255,.24);font-size:11px;color:#fff}
+.daily-challenge-case>b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.daily-challenge-case>span{margin-left:auto;display:flex;align-items:center;gap:3px;white-space:nowrap;font-size:8px;font-weight:800;letter-spacing:.08em}
+.dashboard-mode-section{margin:0 0 20px}
+.dashboard-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.dashboard-section-heading>div>span{font-size:9px;font-weight:800;letter-spacing:.13em;color:var(--accent-text)}
+.dashboard-section-heading h2{margin:4px 0 0;font:600 19px 'Space Grotesk';color:var(--text)}
+.dashboard-level-pill{padding:6px 9px;border:1px solid var(--border);border-radius:99px;background:var(--surface);color:var(--text-muted);font-size:9px;font-weight:800}
+.dashboard-mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dashboard-mode-card{position:relative;min-width:0;min-height:142px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:5px;padding:14px;border:1px solid var(--border);border-radius:16px;background:var(--surface);color:var(--text);text-align:left;box-shadow:0 5px 16px var(--shadow-color);transition:transform .16s ease,border-color .16s ease}
+.dashboard-mode-card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.dashboard-mode-icon{display:grid;place-items:center;width:38px;height:38px;margin-bottom:auto;border-radius:12px;background:var(--accent-soft);color:var(--accent-text)}
+.dashboard-mode-title{font:700 15px 'Space Grotesk';line-height:1.2}
+.dashboard-mode-subtitle{font-size:10px;color:var(--text-muted);line-height:1.35}
+.dashboard-mode-arrow{position:absolute;right:13px;bottom:15px;color:var(--text-muted)}
+.dashboard-pro-badge{position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:3px;padding:4px 6px;border-radius:99px;background:rgba(245,158,11,.15);color:#B45309;font-size:8px;font-weight:900;letter-spacing:.06em}
+:root:not([data-theme="light"]) .dashboard-pro-badge{color:#FBBF24}
+.dashboard-more{margin-top:18px;border:1px solid var(--border);border-radius:14px;background:var(--surface);overflow:hidden}
+.dashboard-more>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:13px 15px;cursor:pointer;list-style:none;color:var(--text);font-size:11px;font-weight:700}
+.dashboard-more>summary::-webkit-details-marker{display:none}
+.dashboard-more>summary:after{content:"＋";color:var(--accent-text);font-size:17px}
+.dashboard-more[open]>summary:after{content:"−"}
+.dashboard-more-content{padding:0 13px 14px;border-top:1px solid var(--border)}
+.dashboard-more-content>.welcome{padding-top:16px}
+.dashboard-more-content .stats-grid{margin-top:8px}
+@media(max-width:700px){
+ .dashboard-page{padding:14px 14px calc(90px + env(safe-area-inset-bottom,0px))}
+ .dashboard-hud{gap:6px;margin-bottom:12px}
+ .dashboard-hud-item{gap:6px;padding:9px 7px;border-radius:11px}
+ .dashboard-hud-item svg{width:15px;height:15px;flex-shrink:0}
+ .dashboard-hud-item small{font-size:7px}
+ .dashboard-hud-item b{font-size:11px}
+ .daily-challenge-button{padding:16px;border-radius:16px}
+ .daily-challenge-title{font-size:22px}
+ .dashboard-mode-grid{gap:8px}
+ .dashboard-mode-card{min-height:132px;padding:12px;border-radius:14px}
+ .dashboard-mode-title{font-size:14px}
+ .dashboard-mode-subtitle{font-size:9px;max-width:calc(100% - 12px)}
+ .dashboard-mode-arrow{right:10px;bottom:12px;width:14px;height:14px}
+ .dashboard-pro-badge{top:9px;right:9px}
+ .dashboard-more-content{padding-left:9px;padding-right:9px}
+}
+@media(max-width:360px){
+ .dashboard-hud-item{gap:4px;padding:8px 5px}
+ .dashboard-hud-item b{font-size:10px}
+ .dashboard-mode-card{min-height:124px;padding:10px}
+}
+ 
+/* Consistent high-contrast surgical-teal primary actions in both themes */
+button.complete-topic,
+button.primary-action,
+.lesson-section-card .lesson-section-footer .complete-topic,
+.learning-pilot .complete-topic,
+.learning-pilot .pilot-footer .primary-action,
+button.ai-oral-start,
+button.ai-evaluate-button{
+ background:#0D9488!important;
+ color:#FFFFFF!important;
+ border:1px solid #0D9488!important;
+ box-shadow:0 5px 16px rgba(13,148,136,.18);
+}
+button.complete-topic:hover,
+button.primary-action:hover,
+.learning-pilot .complete-topic:hover,
+.learning-pilot .pilot-footer .primary-action:hover,
+button.ai-oral-start:hover,
+button.ai-evaluate-button:hover{background:#0F766E!important;border-color:#0F766E!important;color:#FFFFFF!important}
+button.complete-topic:disabled,
+button.primary-action:disabled,
+button.ai-oral-start:disabled,
+button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}

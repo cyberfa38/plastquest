@@ -473,3 +473,14 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - No previous Pearls Chapter 64 flashcard deck was found in `pearlsFlashcards.ts`; this is the first dedicated Chapter 64 deck. Existing lesson MCQs and checkpoints remain separate and unchanged.
 - Source mapping and review status are recorded internally. The cards remain `source-extracted`; independent specialist sign-off is not claimed.
 - **Next Pearls flashcard chapter: Chapter 65 — Orthognathic Surgery (printed pp. 625–634).**
+
+
+## 2026-12-06 — Pearls Chapter 68: Congenital Breast
+- Inspected Pearls of Wisdom Chapter 68, printed pp. 649–655, and added **35 original flashcards** in `src/data/pearlsChapter68.ts`.
+- Coverage includes mammary embryology and pubertal hormonal development; true gynecomastia versus pseudogynecomastia; hormonal and secondary causes; medication review; genital examination; targeted investigations; classification and operative selection; timing and complications; juvenile/virginal hypertrophy; giant fibroadenoma; polythelia/polymastia; amastia/amazia/athelia; Poland syndrome; tuberous breast; unilateral hypoplasia; synmastia; and counselling.
+- Existing lesson mapping only: `gynecomastia`, `congenital-breast-deformities`, and `breast-anatomy-embryology`. Existing section IDs were inspected and verified. No Study Room lesson prose, checkpoints, MCQs, routes or XP logic were modified.
+- The 2016 Pearls content was cross-checked against UEMS ETR PRAS Version 2/2024 breast competencies and the 2026 SIAMS clinical practice guideline for gynecomastia (PMID 42258023; DOI 10.1007/s40618-026-02915-2).
+- Clinical safeguards: gynecomastia work-up is targeted; testicular examination is retained; current medication review replaces an unranked historical drug list; observation and surgical timing are individualised; Klinefelter-associated cancer risk is not expressed as a universal “20-fold” individual risk; liposuction is not assumed to remove dense gland; the historical prohibition of Wise-pattern skin excision is not repeated as an absolute rule; prepubertal breast enlargement and rapidly growing adolescent masses trigger appropriate diagnostic assessment; accessory nipple excision and congenital reconstruction timing are not tied to rigid ages; Poland syndrome donor-muscle availability is assessed; and tuberous-breast classification systems are not conflated.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_68_REVIEW.md`.
+- Cards remain `source-extracted`; internal review is not represented as independent specialist sign-off.
+- **Next Pearls flashcard chapter: Chapter 69 — Congenital Hand Surgery (printed p. 657 onward).**

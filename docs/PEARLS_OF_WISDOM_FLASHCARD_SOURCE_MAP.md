@@ -12,7 +12,7 @@
 - Do not create cards merely to increase deck size. Omit low-value, ambiguous, outdated or poorly supported facts.
 - A book chapter may map to several Study Room lessons and vice versa. Existing Study Room checkpoints are not eligible for automatic conversion.
 
-**Sequence rule:** Continue in printed Pearls chapter order. Chapters 1–24 have been audited in the current sequential pass; the next chapter is Chapter 25 — Breast Reconstruction: Microsurgery and Autologous Reconstruction. Chapter 1 was reviewed and intentionally produced no learner flashcards because its content is study-method advice rather than plastic-surgery knowledge. Existing cards from later chapters are preserved as historical additions; they do not change the next-chapter pointer.
+**Sequence rule:** Continue in printed Pearls chapter order. Chapters 1–26 have been audited in the current sequential pass; the next chapter is Chapter 27 — Gynecomastia. Chapter 1 was reviewed and intentionally produced no learner flashcards because its content is study-method advice rather than plastic-surgery knowledge. Existing cards from later chapters are preserved as historical additions; they do not change the next-chapter pointer.
 
 **Status:** Direct = dedicated lesson; Partial/split = coverage distributed across lessons or scope differs; No dedicated lesson = no clear standalone equivalent identified. This is a catalogue-level map, not proof that every chapter has been fully extracted.
 
@@ -45,7 +45,7 @@
 | 23 | Expander–Implant and Nipple–Areolar Reconstruction (p.181) | Implant-Based Breast Reconstruction; Nipple-Areolar Reconstruction; Secondary Breast Reconstruction | Direct/split. Audited 2026-12-06; 18 existing cards plus 2 additions consolidated into one 20-card implant-based and nipple–areolar reconstruction deck. |
 | 24 | Breast Reconstruction: Alternative Flaps (p.195) | Autologous Breast Reconstruction; Basics of Flaps | Direct/partial. Audited 2026-12-06; 20 cards retained in the balanced Autologous Breast Reconstruction deck. |
 | 25 | Breast Reconstruction: Microsurgery and Autologous Reconstruction (p.211) | Autologous Breast Reconstruction; Microsurgery; Perforator Flaps | Direct. Audited 2026-12-06; added 28 original cards to a separate Microsurgical Breast Reconstruction deck, mapped to existing autologous reconstruction sections. No duplicate lesson or Knowledge Check. |
-| 26 | Radiation Therapy and Reconstruction (p.217) | Breast Cancer; Autologous Breast Reconstruction; Implant-Based Breast Reconstruction; Secondary Breast Reconstruction | Partial/split. |
+| 26 | Radiation Therapy and Reconstruction (p.217) | Breast Cancer; Autologous Breast Reconstruction; Implant-Based Breast Reconstruction; Secondary Breast Reconstruction; Head and Neck Cancer; Scalp and Calvarial Reconstruction | Partial/split. Audited 2026-12-06; 26 original cards cover radiation principles and delivery, chronic tissue injury, PMRT fields, MDT planning, timing, implant/autologous outcomes and secondary correction. Cards map only to existing lesson sections; no duplicate lesson or checkpoint was created. |
 | 27 | Gynecomastia (p.231) | Gynecomastia; Male Aesthetic Plastic Surgery | Direct. |
 | 28 | Breast Reduction and Mastopexy (p.239) | Breast Reduction; Mastopexy; Augmentation-Mastopexy | Direct. |
 | 29 | Hand Anatomy / Embryology (p.249) | Hand Anatomy and Biomechanics; Congenital Hand Anomalies | Direct/partial. |
@@ -165,3 +165,11 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Added 22 original recall cards on electrodiagnostic localisation, double-crush hypothesis, lower-trunk TOS, ulnar nerve compression sites, cubital tunnel/Osborne ligament, Froment sign, Guyon canal sensory sparing and boundaries, median nerve syndromes, carpal tunnel anatomy/distribution, pronator syndrome, AIN, PIN/radial tunnel, Wartenberg syndrome and the vascular leash of Henry.
 - Avoided dated numerical thresholds, provocative-test sensitivity claims, prevalence percentages and rigid treatment algorithms from the 2016 edition.
 - Internal editorial status only; no source or validation label in learner-facing UI.
+
+
+## 2026-12-06 — Pearls Chapter 26: Radiation Therapy and Reconstruction
+- Audited Chapter 26 (printed pp. 217–226) against Janis *Essentials of Plastic Surgery*, Chapters 56–58, the Janis Q&A Companion Chapters 57–58, UEMS ETR PRAS 2024 breast reconstruction competencies, the 2025 Ontario Health breast reconstruction guideline and current PMRT guidance.
+- Added 26 original `pearls:ch26:` cards to a single Radiation Therapy and Reconstruction deck. Coverage includes ionising radiation, absorbed dose, radiosensitivity, fractionation, external beam/brachytherapy, bolus, chronic irradiated-tissue changes, wound healing, PMRT target volumes, multidisciplinary planning, immediate/delayed/delayed-immediate reconstruction, implant and autologous outcomes, expander-versus-implant irradiation trade-offs, recipient-vessel assessment and fat grafting.
+- Time-sensitive statements from the 2016 source were not carried forward as fixed protocols. In particular, PMRT is not an absolute contraindication to reconstruction; timing after radiation is individualised by tissue recovery; radiation-field decisions and expander/implant sequencing are not presented as universal algorithms.
+- Existing Breast Cancer, Autologous Breast Reconstruction, Implant-Based Breast Reconstruction and Secondary Breast Reconstruction lessons and sections were reused. No Study Room lesson, route, Knowledge Check or Reveal Answer interaction was duplicated.
+- **Next source chapter: Chapter 27 — Gynecomastia (printed p. 231 onward).**

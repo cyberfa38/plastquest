@@ -3192,18 +3192,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
     sourceTitle: 'Pearls of Wisdom: Plastic & Reconstructive Surgery Board Review',
     sourceChapter: 34, sourcePages: '323', sourceEdition: '3rd edition (2016)',
   },
-
-
-
-
-
-
-
-
-
-
-
-
+  {
     id: 'pearls:ch2:plastic-term',
     lessonId: 'pearls-history-of-plastic-surgery', topic: 'History of Plastic Surgery', world: 'Plastic Surgery Foundations',
     sectionId: 'plastic-term', sectionTitle: 'Terminology',
@@ -7730,7 +7719,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
     tags: ['lasers', 'fractional-scar-laser'], sourceReviewStatus: 'source-extracted',
     sourceTitle: 'Pearls of Wisdom: Plastic & Reconstructive Surgery Board Review',
     sourceChapter: 12, sourcePages: '96', sourceEdition: '3rd edition (2016)',
-  },  id: 'pearls:ch2:paulus-aegineta',
+  },
+  {
+  id: 'pearls:ch2:paulus-aegineta',
   lessonId: 'pearls-history-of-plastic-surgery',
   topic: 'History of Plastic Surgery',
   world: 'Plastic Surgery Foundations',
@@ -7749,7 +7740,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   sourceChapter: 2,
   sourcePages: '10',
   sourceEdition: '3rd edition (2016)'
-},  id: 'pearls:ch2:renaissance-vesalius',
+},
+  {
+  id: 'pearls:ch2:renaissance-vesalius',
   lessonId: 'pearls-history-of-plastic-surgery',
   topic: 'History of Plastic Surgery',
   world: 'Plastic Surgery Foundations',
@@ -7768,7 +7761,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   sourceChapter: 2,
   sourcePages: '10',
   sourceEdition: '3rd edition (2016)'
-},  id: 'pearls:ch2:modern-times-periods',
+},
+  {
+  id: 'pearls:ch2:modern-times-periods',
   lessonId: 'pearls-history-of-plastic-surgery',
   topic: 'History of Plastic Surgery',
   world: 'Plastic Surgery Foundations',
@@ -7786,7 +7781,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   sourceChapter: 2,
   sourcePages: '11',
   sourceEdition: '3rd edition (2016)'
-},  id: 'pearls:ch2:wwii-specialty-expansion',
+},
+  {
+  id: 'pearls:ch2:wwii-specialty-expansion',
   lessonId: 'pearls-history-of-plastic-surgery',
   topic: 'History of Plastic Surgery',
   world: 'Plastic Surgery Foundations',
@@ -7806,7 +7803,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   sourceChapter: 2,
   sourcePages: '12',
   sourceEdition: '3rd edition (2016)'
-},  id: 'pearls:ch2:microsurgery-limiting-factor',
+},
+  {
+  id: 'pearls:ch2:microsurgery-limiting-factor',
   lessonId: 'pearls-history-of-plastic-surgery',
   topic: 'History of Plastic Surgery',
   world: 'Plastic Surgery Foundations',
@@ -7825,7 +7824,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   sourceChapter: 2,
   sourcePages: '13',
   sourceEdition: '3rd edition (2016)'
-},  id: 'pearls:ch3:horner-syndrome',
+},
+  {
+  id: 'pearls:ch3:horner-syndrome',
   lessonId: "blepharoptosis",
   topic: 'Blepharoptosis',
   world: 'Aesthetic Surgery',
@@ -7845,7 +7846,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   sourceChapter: 3,
   sourcePages: '18',
   sourceEdition: '3rd edition (2016)'
-},  id: 'pearls:ch3:herings-law-ptosis',
+},
+  {
+  id: 'pearls:ch3:herings-law-ptosis',
   lessonId: "blepharoptosis",
   topic: 'Blepharoptosis',
   world: 'Aesthetic Surgery',
@@ -7864,7 +7867,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = ([
   sourceChapter: 3,
   sourcePages: '26',
   sourceEdition: '3rd edition (2016)'
-},  id: 'pearls:ch3:retrobulbar-emergency-action',
+},
+  {
+  id: 'pearls:ch3:retrobulbar-emergency-action',
   lessonId: "blepharoplasty",
   topic: 'Blepharoplasty',
   world: 'Aesthetic Surgery',

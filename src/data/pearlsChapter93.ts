@@ -1909,6 +1909,526 @@ const rows: Row[] = [
   },
 
   {
+    id: "hand-fingernail-embryology",
+    lessonId: "hand-surgery",
+    topic: "Hand Anatomy, Nerve & Tendon High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "At what gestational age does the source state that fingernails become identifiable?",
+    a: "At 17 weeks of gestation.",
+    e: "The source specifies the 17th week.",
+    p: "934"
+  },
+
+  {
+    id: "hand-preganglionic-postganglionic-injury",
+    lessonId: "hand-surgery",
+    topic: "Hand Anatomy, Nerve & Tendon High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "How does the source distinguish preganglionic from postganglionic nerve injury?",
+    a: "Preganglionic injury is associated with nerve-root avulsion and cannot be reconstructed with nerve repair or grafting. Sensory nerve conduction remains intact, while somatosensory-evoked potentials are absent.",
+    e: "This answer follows the source's distinction and test findings.",
+    p: "928"
+  },
+
+  {
+    id: "hand-lumbrical-plus-treatment",
+    lessonId: "hand-surgery",
+    topic: "Hand Anatomy, Nerve & Tendon High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "How does the source recommend treating lumbrical-plus deformity?",
+    a: "Division of the lumbrical.",
+    e: "The source gives lumbrical division as treatment.",
+    p: "935"
+  },
+
+  {
+    id: "hand-kanavel-signs",
+    lessonId: "hand-surgery",
+    topic: "Hand Anatomy, Nerve & Tendon High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What are the Kanavel signs of flexor tenosynovitis?",
+    a: "Fusiform finger swelling, a partially flexed resting posture, tenderness over the flexor tendon sheath and pain with passive extension.",
+    e: "These are the four signs listed in the source.",
+    p: "936"
+  },
+
+  {
+    id: "hand-dupuytren-natatory-cord",
+    lessonId: "hand-surgery",
+    topic: "Hand Anatomy, Nerve & Tendon High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What deformity is caused by the natatory cord in Dupuytren disease?",
+    a: "Adduction contractures of the digits; the cord passes transversely across the palm at the level of the webspaces.",
+    e: "The source describes this course and effect.",
+    p: "934"
+  },
+
+  {
+    id: "hand-dupuytren-spiral-cord-bundle",
+    lessonId: "hand-surgery",
+    topic: "Hand Anatomy, Nerve & Tendon High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What effect does contraction of the spiral cord have on the digital neurovascular bundle?",
+    a: "It displaces the bundle medially and superficially.",
+    e: "This displacement is stated in the source.",
+    p: "934"
+  },
+
+  {
+    id: "hand-ulnar-nerve-gap-transposition",
+    lessonId: "hand-surgery",
+    topic: "Hand Anatomy, Nerve & Tendon High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What initial step does the source recommend for a traumatic ulnar nerve injury with a 2-cm gap?",
+    a: "Ulnar nerve transposition to gain length; the source notes that it can provide up to 4 cm proximally and about 2 cm at the distal forearm and wrist.",
+    e: "The procedure and length figures are stated in the source.",
+    p: "934"
+  },
+
+  {
+    id: "hand-lumbrical-plus-deformity",
+    lessonId: "hand-surgery",
+    topic: "Hand Anatomy, Nerve & Tendon High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What is lumbrical-plus deformity?",
+    a: "PIP extension occurs when the patient attempts to make a fist; the source associates it with FDP release, particularly of the index finger.",
+    e: "The definition and described association follow the source.",
+    p: "935"
+  },
+
+  {
+    id: "hand-osborne-ligament",
+    lessonId: "hand-surgery",
+    topic: "Hand Anatomy, Nerve & Tendon High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What is Osborne ligament, and why is it clinically relevant?",
+    a: "A fascial band bridging the two heads of flexor carpi ulnaris and the medial epicondyle; it is a common site of ulnar nerve compression.",
+    e: "The source identifies it as a common ulnar nerve compression site.",
+    p: "928"
+  },
+
+  {
+    id: "hand-septic-arthritis-organism",
+    lessonId: "hand-surgery",
+    topic: "Hand Anatomy, Nerve & Tendon High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What is the most common organism causing septic arthritis of the hand or wrist in the source?",
+    a: "Staphylococcus aureus; Streptococcus is listed as the next most common.",
+    e: "The organism order follows the source.",
+    p: "935"
+  },
+
+  {
+    id: "hand-flexor-tendon-delayed-rupture",
+    lessonId: "hand-surgery",
+    topic: "Hand Anatomy, Nerve & Tendon High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What treatment does the source recommend for delayed rupture of a flexor tendon repair?",
+    a: "Staged tendon reconstruction, beginning with placement of a Hunter rod.",
+    e: "The source describes staged reconstruction with initial Hunter rod placement.",
+    p: "928"
+  },
+
+  {
+    id: "hand-upper-limb-development-timing",
+    lessonId: "hand-surgery",
+    topic: "Hand Anatomy, Nerve & Tendon High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "When does upper-extremity development begin, and when is the hand recognizable?",
+    a: "Upper-extremity development begins at 4 weeks; the hand is recognizable by the fifth week.",
+    e: "The timing is reproduced from the source.",
+    p: "934"
+  },
+
+  {
+    id: "hand-flexor-tenosynovitis-incisions",
+    lessonId: "hand-surgery",
+    topic: "Hand Anatomy, Nerve & Tendon High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "Where does the source describe incisions for flexor tenosynovitis drainage?",
+    a: "A palmar incision to inspect the proximal A1 pulley and a distal incision to visualise at least A4 and A5.",
+    e: "The source describes these proximal and distal exposure points.",
+    p: "936"
+  },
+
+  {
+    id: "hand-dupuytren-pip-cords",
+    lessonId: "hand-surgery",
+    topic: "Hand Anatomy, Nerve & Tendon High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "Which cords are most likely to cause a PIP contracture in fifth-finger Dupuytren disease?",
+    a: "Central, lateral and spiral cords.",
+    e: "The source lists these three cords.",
+    p: "934"
+  },
+
+  {
+    id: "hand-dupuytren-mp-contracture",
+    lessonId: "hand-surgery",
+    topic: "Hand Anatomy, Nerve & Tendon High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "Which Dupuytren cord primarily causes MP joint contracture according to the source?",
+    a: "The pretendinous cord.",
+    e: "The source states that the pretendinous cord causes MP contracture but does not contribute to PIP contracture.",
+    p: "934"
+  },
+
+  {
+    id: "hand-limb-anterior-posterior-zpa",
+    lessonId: "hand-surgery",
+    topic: "Hand Anatomy, Nerve & Tendon High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "Which embryological structure determines anterior–posterior limb morphology?",
+    a: "The zone of polarizing activity.",
+    e: "This is the structure named in the source.",
+    p: "934"
+  },
+
+  {
+    id: "hand-limb-development-aer",
+    lessonId: "hand-surgery",
+    topic: "Hand Anatomy, Nerve & Tendon High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "Which embryological structure drives growth and differentiation of the developing limb?",
+    a: "The apical ectodermal ridge.",
+    e: "The source identifies the apical ectodermal ridge as the structure responsible for limb growth and differentiation.",
+    p: "934"
+  },
+
+  {
+    id: "hand-flexor-repair-best-zone",
+    lessonId: "hand-surgery",
+    topic: "Hand Anatomy, Nerve & Tendon High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "Which flexor tendon repair zone is associated with the best prognosis in the source?",
+    a: "Zone V.",
+    e: "The source identifies zone V.",
+    p: "936"
+  },
+
+  {
+    id: "hand-human-bite-organism",
+    lessonId: "hand-surgery",
+    topic: "Hand Anatomy, Nerve & Tendon High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "Which organism does the source associate with human bite wounds to the hand?",
+    a: "Eikenella corrodens.",
+    e: "The source names this organism.",
+    p: "935"
+  },
+
+  {
+    id: "hand-ulnar-tunnel-release-structures",
+    lessonId: "hand-surgery",
+    topic: "Hand Anatomy, Nerve & Tendon High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "Which structures are divided during release of the ulnar tunnel according to the source?",
+    a: "The pisohamate ligament and volar carpal ligament.",
+    e: "These are the two structures named in the source.",
+    p: "927"
+  },
+
+  {
+    id: "hand-absent-thumb-reconstruction-age",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "At what age does the source recommend thumb reconstruction when the thumb is completely absent?",
+    a: "At 1 year of age.",
+    e: "The source specifies 1 year.",
+    p: "927"
+  },
+
+  {
+    id: "hand-gustilo-classification",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "How does the Gustilo–Anderson classification describe open lower-extremity fractures?",
+    a: "Type I: low-energy injury with a soft-tissue defect under 1 cm. Type II: defect over 1 cm with moderate soft-tissue damage. Type III: defect over 1 cm with extensive soft-tissue damage. IIIA: local coverage possible; IIIB: local coverage not possible; IIIC: vascular injury requiring repair.",
+    e: "The card reproduces the source's classification and subtype definitions.",
+    p: "927"
+  },
+
+  {
+    id: "hand-slac-classification",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "How does the source classify SLAC wrist?",
+    a: "Stage I: radioscaphoid; Stage II: radial midcarpal; Stage III: ulnar midcarpal; Stage IV: pancarpal.",
+    e: "The stages are reproduced from the source.",
+    p: "933"
+  },
+
+  {
+    id: "hand-lymphedema-praecox-tarda",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "How does the source distinguish lymphedema praecox from lymphedema tarda?",
+    a: "Lymphedema praecox is a hereditary form that typically presents around puberty, is often bilateral and has a chronic course. Lymphedema tarda is primary lymphedema that begins in middle age.",
+    e: "The timing and clinical description follow the source.",
+    p: "927"
+  },
+
+  {
+    id: "hand-infantile-digital-fibromatosis",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What are the characteristic features and treatment of infantile digital fibromatosis?",
+    a: "Rapidly growing fibrous lesions on the lateral or dorsal fingers of children, with intracytoplasmic inclusion bodies on pathology; the source gives wide excision as treatment.",
+    e: "The description and treatment are stated in the source.",
+    p: "927"
+  },
+
+  {
+    id: "hand-congenital-three-common-anomalies",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What are the three most common congenital hand anomalies listed in the source?",
+    a: "Polydactyly, syndactyly and trigger thumb.",
+    e: "The source lists these three anomalies.",
+    p: "933"
+  },
+
+  {
+    id: "hand-constriction-band-recurrence",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What does the source state about genetic transmission of constriction band syndrome?",
+    a: "It states that there is no genetic transmission.",
+    e: "This is the source's statement about recurrence risk in future siblings.",
+    p: "933"
+  },
+
+  {
+    id: "hand-initial-lymphedema-management",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What initial management does the source recommend for lymphedema?",
+    a: "Elevation and compression; intermittent pneumatic compression may also be considered.",
+    e: "This is the initial management listed in the source.",
+    p: "927"
+  },
+
+  {
+    id: "hand-littler-flap",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What is the Littler flap?",
+    a: "A neurovascular island flap based on the digital neurovascular bundle of the long or ring finger.",
+    e: "This is the source's description.",
+    p: "936"
+  },
+
+  {
+    id: "hand-ring-avulsion-failure",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What is the next step after failure of ring-avulsion replantation according to the source?",
+    a: "Ray amputation, including most or all of the metacarpal.",
+    e: "This is the management stated in the source.",
+    p: "936"
+  },
+
+  {
+    id: "hand-gustilo-iiic-insensate-foot",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What management option should be considered for a Gustilo IIIC injury with an insensate foot in the source?",
+    a: "Below-knee amputation.",
+    e: "This is the option stated in the source.",
+    p: "927"
+  },
+
+  {
+    id: "hand-slac-dockworker-treatment",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What procedure does the source recommend for a dockworker with SLAC wrist and radioscaphoid arthrosis?",
+    a: "Scaphoid excision with four-corner arthrodesis of the lunate, capitate, hamate and triquetrum.",
+    e: "The source gives this procedure for the described high-demand worker.",
+    p: "933"
+  },
+
+  {
+    id: "hand-distal-third-exposed-bone-flap",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What reconstruction option does the source give for a distal-third extremity defect with exposed bone?",
+    a: "A fasciocutaneous flap.",
+    e: "The source specifies a fasciocutaneous flap.",
+    p: "935"
+  },
+
+  {
+    id: "hand-radial-nerve-palsy-tendon-transfers",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "What tendon transfers does the source list for radial nerve palsy?",
+    a: "Pronator teres to ECRB for wrist extension; FCR, FCU or FDS (third and fourth digits) to EDC for finger extension; and PL or FCR to EPL for thumb extension.",
+    e: "The transfer options are reproduced from the source.",
+    p: "933"
+  },
+
+  {
+    id: "hand-amniotic-band-associated-anomalies",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "Which associated anomalies are listed with amniotic band syndrome?",
+    a: "Clubfoot, cleft lip/palate, craniofacial defects, hemangioma and meningocele.",
+    e: "The list is taken from the source.",
+    p: "933"
+  },
+
+  {
+    id: "hand-moberg-thumb-pulp",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "Which flap does the source list for a volar thumb-pad defect?",
+    a: "A Moberg flap, a volar advancement flap composed entirely of palmar thumb skin.",
+    e: "This description is taken from the source.",
+    p: "933"
+  },
+
+  {
+    id: "hand-thenar-flap-index-volar",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "Which flap does the source recommend for volar index-finger skin when dorsal skin of the long finger is unavailable?",
+    a: "A thenar flap; the source notes that the index and long fingers flex easily into the thenar crease.",
+    e: "This is the flap and rationale stated in the source.",
+    p: "933"
+  },
+
+  {
+    id: "hand-hypothenar-flap-ring-small",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "Which flap option does the source give for volar skin defects of the ring and small fingers?",
+    a: "Hypothenar flaps.",
+    e: "The source names hypothenar flaps for these defects.",
+    p: "933"
+  },
+
+  {
+    id: "hand-gastrocnemius-flap-coverage",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "Which leg defects can be covered by a gastrocnemius flap according to the source?",
+    a: "Upper-third and some middle-third leg defects.",
+    e: "This is the coverage territory described in the source.",
+    p: "935"
+  },
+
+  {
+    id: "hand-lateral-gastrocnemius-nerve-risk",
+    lessonId: "hand-surgery",
+    topic: "Hand Trauma & Reconstruction High Yield",
+    world: "Hand Surgery",
+    sectionId: "hand-surgery",
+    sectionTitle: "Hand and extremity surgery",
+    q: "Which nerve may be injured during harvest of a lateral gastrocnemius flap?",
+    a: "The common peroneal nerve; the source reports an incidence of approximately 8%.",
+    e: "The nerve and approximate incidence are given in the source.",
+    p: "928"
+  },
+
+  {
     id: "facial-nerve-distal-stimulation-window",
     lessonId: "facial-nerve-reconstruction",
     topic: "Reconstructive High Yield",
@@ -3078,486 +3598,6 @@ const rows: Row[] = [
     p: "921"
   },
 
-  {
-    id: "hand-gustilo-classification",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "How does the Gustilo–Anderson classification describe open lower-extremity fractures?",
-    a: "Type I: low-energy injury with a soft-tissue defect under 1 cm. Type II: defect over 1 cm with moderate soft-tissue damage. Type III: defect over 1 cm with extensive soft-tissue damage. IIIA: local coverage possible; IIIB: local coverage not possible; IIIC: vascular injury requiring repair.",
-    e: "The card reproduces the source's classification and subtype definitions.",
-    p: "927"
-  },
-  {
-    id: "hand-gustilo-iiic-insensate-foot",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "What management option should be considered for a Gustilo IIIC injury with an insensate foot in the source?",
-    a: "Below-knee amputation.",
-    e: "This is the option stated in the source.",
-    p: "927"
-  },
-  {
-    id: "hand-lymphedema-praecox-tarda",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "How does the source distinguish lymphedema praecox from lymphedema tarda?",
-    a: "Lymphedema praecox is a hereditary form that typically presents around puberty, is often bilateral and has a chronic course. Lymphedema tarda is primary lymphedema that begins in middle age.",
-    e: "The timing and clinical description follow the source.",
-    p: "927"
-  },
-  {
-    id: "hand-infantile-digital-fibromatosis",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "What are the characteristic features and treatment of infantile digital fibromatosis?",
-    a: "Rapidly growing fibrous lesions on the lateral or dorsal fingers of children, with intracytoplasmic inclusion bodies on pathology; the source gives wide excision as treatment.",
-    e: "The description and treatment are stated in the source.",
-    p: "927"
-  },
-  {
-    id: "hand-initial-lymphedema-management",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "What initial management does the source recommend for lymphedema?",
-    a: "Elevation and compression; intermittent pneumatic compression may also be considered.",
-    e: "This is the initial management listed in the source.",
-    p: "927"
-  },
-  {
-    id: "hand-absent-thumb-reconstruction-age",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "At what age does the source recommend thumb reconstruction when the thumb is completely absent?",
-    a: "At 1 year of age.",
-    e: "The source specifies 1 year.",
-    p: "927"
-  },
-  {
-    id: "hand-ulnar-tunnel-release-structures",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "Which structures are divided during release of the ulnar tunnel according to the source?",
-    a: "The pisohamate ligament and volar carpal ligament.",
-    e: "These are the two structures named in the source.",
-    p: "927"
-  },
-  {
-    id: "hand-osborne-ligament",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "What is Osborne ligament, and why is it clinically relevant?",
-    a: "A fascial band bridging the two heads of flexor carpi ulnaris and the medial epicondyle; it is a common site of ulnar nerve compression.",
-    e: "The source identifies it as a common ulnar nerve compression site.",
-    p: "928"
-  },
-  {
-    id: "hand-lateral-gastrocnemius-nerve-risk",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "Which nerve may be injured during harvest of a lateral gastrocnemius flap?",
-    a: "The common peroneal nerve; the source reports an incidence of approximately 8%.",
-    e: "The nerve and approximate incidence are given in the source.",
-    p: "928"
-  },
-  {
-    id: "hand-preganglionic-postganglionic-injury",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "How does the source distinguish preganglionic from postganglionic nerve injury?",
-    a: "Preganglionic injury is associated with nerve-root avulsion and cannot be reconstructed with nerve repair or grafting. Sensory nerve conduction remains intact, while somatosensory-evoked potentials are absent.",
-    e: "This answer follows the source's distinction and test findings.",
-    p: "928"
-  },
-  {
-    id: "hand-flexor-tendon-delayed-rupture",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "What treatment does the source recommend for delayed rupture of a flexor tendon repair?",
-    a: "Staged tendon reconstruction, beginning with placement of a Hunter rod.",
-    e: "The source describes staged reconstruction with initial Hunter rod placement.",
-    p: "928"
-  },
-  {
-    id: "hand-congenital-three-common-anomalies",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "What are the three most common congenital hand anomalies listed in the source?",
-    a: "Polydactyly, syndactyly and trigger thumb.",
-    e: "The source lists these three anomalies.",
-    p: "933"
-  },
-  {
-    id: "hand-constriction-band-recurrence",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "What does the source state about genetic transmission of constriction band syndrome?",
-    a: "It states that there is no genetic transmission.",
-    e: "This is the source's statement about recurrence risk in future siblings.",
-    p: "933"
-  },
-  {
-    id: "hand-amniotic-band-associated-anomalies",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "Which associated anomalies are listed with amniotic band syndrome?",
-    a: "Clubfoot, cleft lip/palate, craniofacial defects, hemangioma and meningocele.",
-    e: "The list is taken from the source.",
-    p: "933"
-  },
-  {
-    id: "hand-radial-nerve-palsy-tendon-transfers",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "What tendon transfers does the source list for radial nerve palsy?",
-    a: "Pronator teres to ECRB for wrist extension; FCR, FCU or FDS (third and fourth digits) to EDC for finger extension; and PL or FCR to EPL for thumb extension.",
-    e: "The transfer options are reproduced from the source.",
-    p: "933"
-  },
-  {
-    id: "hand-thenar-flap-index-volar",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "Which flap does the source recommend for volar index-finger skin when dorsal skin of the long finger is unavailable?",
-    a: "A thenar flap; the source notes that the index and long fingers flex easily into the thenar crease.",
-    e: "This is the flap and rationale stated in the source.",
-    p: "933"
-  },
-  {
-    id: "hand-hypothenar-flap-ring-small",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "Which flap option does the source give for volar skin defects of the ring and small fingers?",
-    a: "Hypothenar flaps.",
-    e: "The source names hypothenar flaps for these defects.",
-    p: "933"
-  },
-  {
-    id: "hand-moberg-thumb-pulp",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "Which flap does the source list for a volar thumb-pad defect?",
-    a: "A Moberg flap, a volar advancement flap composed entirely of palmar thumb skin.",
-    e: "This description is taken from the source.",
-    p: "933"
-  },
-  {
-    id: "hand-slac-dockworker-treatment",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "What procedure does the source recommend for a dockworker with SLAC wrist and radioscaphoid arthrosis?",
-    a: "Scaphoid excision with four-corner arthrodesis of the lunate, capitate, hamate and triquetrum.",
-    e: "The source gives this procedure for the described high-demand worker.",
-    p: "933"
-  },
-  {
-    id: "hand-slac-classification",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "How does the source classify SLAC wrist?",
-    a: "Stage I: radioscaphoid; Stage II: radial midcarpal; Stage III: ulnar midcarpal; Stage IV: pancarpal.",
-    e: "The stages are reproduced from the source.",
-    p: "933"
-  },
-  {
-    id: "hand-limb-development-aer",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "Which embryological structure drives growth and differentiation of the developing limb?",
-    a: "The apical ectodermal ridge.",
-    e: "The source identifies the apical ectodermal ridge as the structure responsible for limb growth and differentiation.",
-    p: "934"
-  },
-  {
-    id: "hand-limb-anterior-posterior-zpa",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "Which embryological structure determines anterior–posterior limb morphology?",
-    a: "The zone of polarizing activity.",
-    e: "This is the structure named in the source.",
-    p: "934"
-  },
-  {
-    id: "hand-upper-limb-development-timing",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "When does upper-extremity development begin, and when is the hand recognizable?",
-    a: "Upper-extremity development begins at 4 weeks; the hand is recognizable by the fifth week.",
-    e: "The timing is reproduced from the source.",
-    p: "934"
-  },
-  {
-    id: "hand-fingernail-embryology",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "At what gestational age does the source state that fingernails become identifiable?",
-    a: "At 17 weeks of gestation.",
-    e: "The source specifies the 17th week.",
-    p: "934"
-  },
-  {
-    id: "hand-ulnar-nerve-gap-transposition",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "What initial step does the source recommend for a traumatic ulnar nerve injury with a 2-cm gap?",
-    a: "Ulnar nerve transposition to gain length; the source notes that it can provide up to 4 cm proximally and about 2 cm at the distal forearm and wrist.",
-    e: "The procedure and length figures are stated in the source.",
-    p: "934"
-  },
-  {
-    id: "hand-dupuytren-pip-cords",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "Which cords are most likely to cause a PIP contracture in fifth-finger Dupuytren disease?",
-    a: "Central, lateral and spiral cords.",
-    e: "The source lists these three cords.",
-    p: "934"
-  },
-  {
-    id: "hand-dupuytren-spiral-cord-bundle",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "What effect does contraction of the spiral cord have on the digital neurovascular bundle?",
-    a: "It displaces the bundle medially and superficially.",
-    e: "This displacement is stated in the source.",
-    p: "934"
-  },
-  {
-    id: "hand-dupuytren-mp-contracture",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "Which Dupuytren cord primarily causes MP joint contracture according to the source?",
-    a: "The pretendinous cord.",
-    e: "The source states that the pretendinous cord causes MP contracture but does not contribute to PIP contracture.",
-    p: "934"
-  },
-  {
-    id: "hand-dupuytren-natatory-cord",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "What deformity is caused by the natatory cord in Dupuytren disease?",
-    a: "Adduction contractures of the digits; the cord passes transversely across the palm at the level of the webspaces.",
-    e: "The source describes this course and effect.",
-    p: "934"
-  },
-  {
-    id: "hand-septic-arthritis-organism",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "What is the most common organism causing septic arthritis of the hand or wrist in the source?",
-    a: "Staphylococcus aureus; Streptococcus is listed as the next most common.",
-    e: "The organism order follows the source.",
-    p: "935"
-  },
-  {
-    id: "hand-human-bite-organism",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "Which organism does the source associate with human bite wounds to the hand?",
-    a: "Eikenella corrodens.",
-    e: "The source names this organism.",
-    p: "935"
-  },
-  {
-    id: "hand-distal-third-exposed-bone-flap",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "What reconstruction option does the source give for a distal-third extremity defect with exposed bone?",
-    a: "A fasciocutaneous flap.",
-    e: "The source specifies a fasciocutaneous flap.",
-    p: "935"
-  },
-  {
-    id: "hand-gastrocnemius-flap-coverage",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "Which leg defects can be covered by a gastrocnemius flap according to the source?",
-    a: "Upper-third and some middle-third leg defects.",
-    e: "This is the coverage territory described in the source.",
-    p: "935"
-  },
-  {
-    id: "hand-lumbrical-plus-deformity",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "What is lumbrical-plus deformity?",
-    a: "PIP extension occurs when the patient attempts to make a fist; the source associates it with FDP release, particularly of the index finger.",
-    e: "The definition and described association follow the source.",
-    p: "935"
-  },
-  {
-    id: "hand-lumbrical-plus-treatment",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "How does the source recommend treating lumbrical-plus deformity?",
-    a: "Division of the lumbrical.",
-    e: "The source gives lumbrical division as treatment.",
-    p: "935"
-  },
-  {
-    id: "hand-kanavel-signs",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "What are the Kanavel signs of flexor tenosynovitis?",
-    a: "Fusiform finger swelling, a partially flexed resting posture, tenderness over the flexor tendon sheath and pain with passive extension.",
-    e: "These are the four signs listed in the source.",
-    p: "936"
-  },
-  {
-    id: "hand-flexor-tenosynovitis-incisions",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "Where does the source describe incisions for flexor tenosynovitis drainage?",
-    a: "A palmar incision to inspect the proximal A1 pulley and a distal incision to visualise at least A4 and A5.",
-    e: "The source describes these proximal and distal exposure points.",
-    p: "936"
-  },
-  {
-    id: "hand-flexor-repair-best-zone",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "Which flexor tendon repair zone is associated with the best prognosis in the source?",
-    a: "Zone V.",
-    e: "The source identifies zone V.",
-    p: "936"
-  },
-  {
-    id: "hand-ring-avulsion-failure",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "What is the next step after failure of ring-avulsion replantation according to the source?",
-    a: "Ray amputation, including most or all of the metacarpal.",
-    e: "This is the management stated in the source.",
-    p: "936"
-  },
-  {
-    id: "hand-littler-flap",
-    lessonId: "hand-surgery",
-    topic: "Hand & Extremities High Yield",
-    world: "Hand Surgery",
-    sectionId: "hand-surgery",
-    sectionTitle: "Hand and extremity surgery",
-    q: "What is the Littler flap?",
-    a: "A neurovascular island flap based on the digital neurovascular bundle of the long or ring finger.",
-    e: "This is the source's description.",
-    p: "936"
-  },
 ];
 
 export const chapter93Cards: PearlsCard[] = rows.map((r) => ({

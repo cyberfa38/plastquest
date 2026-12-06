@@ -41,4 +41,6 @@
 - Cards remain `source-extracted`; this internal review is not represented as independent specialist sign-off.
 
 ## Release gate
+Next source chapter confirmed from the Pearls contents: **Chapter 71 — Wound Healing/Keloids and Negative Pressure Wound Therapy**, beginning at printed p. 676.
+
 Verify `npm install`, `npm run build` and `npm run worker:check` on the final integrated commit.

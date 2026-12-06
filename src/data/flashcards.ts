@@ -33,6 +33,8 @@ export type Flashcard = {
 // Stable sorting preserves the curated order of cards within each chapter.
 function getLearnerFacingDeck(card: Flashcard): Pick<Flashcard, 'world' | 'topic'> {
   let { world, topic } = card;
+  // Consolidate the trunk and lower-extremity book section under one learner-facing heading.
+  if (world === 'Trunk') world = 'Trunk & Lower Extremity';
   const breastMicroTopics = new Set([
     'Accessory breast tissue', 'Breast absence', 'Breast embryology', 'Breast hypoplasia',
     'Congenital breast anomalies', 'Giant fibroadenoma', 'Gynecomastia',
@@ -209,19 +211,33 @@ export function getFlashcardDecks(cards: Flashcard[]) {
     if (!topics.has(card.topic)) topics.set(card.topic, []);
     topics.get(card.topic)!.push(card);
   }
-  return [...worlds.entries()]
-    .sort(([a], [b]) => a.localeCompare(b))
+  // Main headings follow the first Pearls chapter represented in each section.
+  const worldOrder = [...worlds.entries()]
     .map(([world, topics]) => ({
       world,
-      topics: [...topics.entries()]
-        .sort(([a], [b]) => a.localeCompare(b))
-        .map(([topic, items]) => ({
-          topic,
-          cards: [...items].sort((a, b) =>
-            a.question.localeCompare(b.question) || a.sectionTitle.localeCompare(b.sectionTitle),
-          ),
-        })),
-    }));
+      topics,
+      firstChapter: Math.min(...[...topics.values()].flat().map(card =>
+        card.sourceChapter ?? Number.MAX_SAFE_INTEGER
+      )),
+    }))
+    .sort((a, b) => a.firstChapter - b.firstChapter || a.world.localeCompare(b.world));
+
+  return worldOrder.map(({ world, topics }) => ({
+    world,
+    topics: [...topics.entries()]
+      .sort(([a], [b]) => {
+        const aHighYield = /\bhigh[ -]?yield\b/i.test(a);
+        const bHighYield = /\bhigh[ -]?yield\b/i.test(b);
+        if (aHighYield !== bHighYield) return aHighYield ? -1 : 1;
+        return a.localeCompare(b);
+      })
+      .map(([topic, items]) => ({
+        topic,
+        cards: [...items].sort((a, b) =>
+          a.question.localeCompare(b.question) || a.sectionTitle.localeCompare(b.sectionTitle),
+        ),
+      })),
+  }));
 }
 
 export function selectFlashcardSession(

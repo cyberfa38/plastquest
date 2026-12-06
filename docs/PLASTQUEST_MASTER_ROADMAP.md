@@ -5194,7 +5194,7 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Qualified the peripheral trigger hypothesis, nerve-block/Botox localisation, and intranasal contact-point indications. Historical outcome percentages are not represented as guaranteed results.
 - Mapped all cards to existing migraine lesson sections. No Study Room content, route, section, checkpoint or Knowledge Check was edited or created.
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_53_REVIEW.md`. Source map updated.
-- Technical closure pending successful `npm install`, `npm run build` and `npm run worker:check`.
+- Technical closure complete: `npm install`, `npm run build` and `npm run worker:check` all passed in CI run `47654806524`. Chapter 55 is closed.
 - **Next Pearls flashcard chapter: Chapter 54 — Dental Anatomy and Occlusion (printed p. 523 onward).**
 
 

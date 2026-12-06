@@ -5,7 +5,7 @@ const sourceTitle = 'Plastic and Reconstructive Surgery Board Review: Pearls of 
 const card = (
   id: string, lessonId: string, sectionId: string, sectionTitle: string,
   question: string, answer: string, explanation: string, tags: string[], sourcePages: string,
-): Flashcard & { sourceTitle: string; sourceChapter: number; sourcePages: string; sourceEdition: string } => ({
+): Flashcard & { sourceTitle: string; sourceChapter: number; sourcePages: string; sourceEdition: string; sourceReviewStatus: 'clinically-validated' } => ({
   id: `pearls:ch59:${id}`, lessonId, topic: 'Craniofacial syndromes', world: 'Head & Neck', sectionId, sectionTitle,
   question, answer, explanation, tags, sourceReviewStatus: 'clinically-validated',
   sourceTitle, sourceChapter: 59, sourcePages, sourceEdition: '3rd edition (2016)',

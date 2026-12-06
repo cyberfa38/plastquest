@@ -100,11 +100,6 @@ export const chapter70Cards: PearlsCard[] = [
     'A congenital low-flow capillary anomaly that persists and may darken, thicken or become nodular with age.',
     'The historical term “port-wine stain” is discouraged in favour of capillary malformation. Some lesions are associated with tissue overgrowth or syndromic disease; describe distribution and associated findings.',
     ['capillary-malformation','natural-history'], '670'),
-  card('capillary-gnaq', 'capillary', 'Capillary malformation and Sturge–Weber syndrome',
-    'Which somatic gene alteration is commonly associated with isolated port-wine capillary malformation?',
-    'A somatic activating variant in GNAQ is commonly associated.',
-    'The genetic finding is not required for routine clinical diagnosis. Molecular mechanisms vary across capillary malformation subtypes and syndromic patterns.',
-    ['gnaq','molecular-genetics'], '670'),
   card('sturge-weber', 'capillary', 'Capillary malformation and Sturge–Weber syndrome',
     'Which findings define the major clinical concerns in Sturge–Weber syndrome?',
     'A facial capillary malformation in a trigeminal distribution with possible glaucoma and leptomeningeal vascular involvement.',
@@ -195,9 +190,5 @@ export const chapter70Cards: PearlsCard[] = [
     'RASA1 is a major associated gene; EPHB4 is also implicated in a related CM-AVM phenotype.',
     'Multiple small capillary malformations may coexist with deeper fast-flow AVMs or AV fistulas. Consider family history and specialist genetic assessment when the phenotype suggests an inherited syndrome.',
     ['cm-avm','rasa1','ephb4'], '671–672'),
-  card('overgrowth-assessment', 'syndromes', 'Combined malformations and overgrowth syndromes',
-    'Which domains should be assessed in a patient with a vascular malformation and limb overgrowth?',
-    'Limb length and circumference, gait and function, venous drainage, lymphatic symptoms, pain, thrombosis, skin integrity and possible cardiac effects in extensive fast-flow disease.',
-    'The reconstructive plan should account for growth, limb discrepancy, chronic venous or lymphatic insufficiency and the risk of compromising important venous pathways.',
-    ['limb-overgrowth','functional-assessment','venous-drainage'], '672'),
+
 ];

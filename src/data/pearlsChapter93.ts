@@ -721,7 +721,7 @@ const rows: Row[] = [
     sectionTitle: "Breast augmentation",
     q: "What is the minimum age for cosmetic silicone gel breast augmentation?",
     a: "22 years.",
-    e: "",
+    e: "Historical FDA approval threshold: women aged 22 years and older.",
     p: "877"
   },
 
@@ -799,7 +799,7 @@ const rows: Row[] = [
     sectionTitle: "Breast reconstruction",
     q: "Which CPT code is given for fat grafting?",
     a: "CPT 20926.",
-    e: "",
+    e: "CPT 20926 covers tissue grafts, including fat grafting.",
     p: "871"
   },
 
@@ -1007,7 +1007,7 @@ const rows: Row[] = [
     sectionTitle: "Breast anatomy and landmarks",
     q: "What sensory complication may follow sharp dissection lateral to the lateral edge of pectoralis major during augmentation?",
     a: "Numbness of the nipple–areola complex.",
-    e: "",
+    e: "The fourth and fifth anterolateral intercostal nerves contribute to NAC sensation in this region.",
     p: "872"
   },
 
@@ -2242,7 +2242,7 @@ const rows: Row[] = [
     sectionTitle: "Liposuction techniques",
     q: "Compared with suction-assisted lipectomy, what complication is more likely with ultrasound-assisted liposuction?",
     a: "Thermal injury.",
-    e: "",
+    e: "Contour irregularities may also occur.",
     p: "892"
   },
 
@@ -2450,7 +2450,7 @@ const rows: Row[] = [
     sectionTitle: "Arm contouring",
     q: "What is the most frequent chronic complication after brachioplasty?",
     a: "Scar widening.",
-    e: "",
+    e: "Scar widening is a chronic complication, distinct from hypertrophic scarring, which is the most common overall complication.",
     p: "893"
   },
 
@@ -2866,7 +2866,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "What is the clinical significance of preserved dorsoulnar hand sensation in ulnar nerve compression?",
     a: "The dorsoulnar hand is supplied by ulnar nerve fibres that arise approximately 6 cm proximal to Guyon canal.",
-    e: "",
+    e: "This sensory territory helps localize the level of compression.",
     p: "938"
   },
 
@@ -2996,7 +2996,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "Which Dupuytren cord primarily causes MP joint contracture?",
     a: "The pretendinous cord.",
-    e: "",
+    e: "The pretendinous cord causes MP contracture but does not contribute to PIP contracture.",
     p: "934"
   },
 
@@ -3191,7 +3191,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "What is the pattern of genetic transmission of constriction band syndrome?",
     a: "It states that there is no genetic transmission.",
-    e: "",
+    e: "This is relevant when counselling families about recurrence risk in future siblings.",
     p: "933"
   },
 
@@ -3776,7 +3776,7 @@ const rows: Row[] = [
     sectionTitle: "Hand and extremity surgery",
     q: "What treatment is recommended for split-nail deformity?",
     a: "Full-thickness nail grafting from the toe.",
-    e: "",
+    e: "The injured nail bed does not support growth of a new nail plate.",
     p: "938"
   },
 
@@ -4361,7 +4361,7 @@ const rows: Row[] = [
     sectionTitle: 'Reconstructive anatomy, flaps and functional restoration',
     q: 'What does a negative Jones I test followed by dye recovery on Jones II suggest?',
     a: 'The drainage pathway is not functioning normally, but irrigation demonstrates a patent route into the nose.',
-    e: '',
+    e: 'This pattern suggests nasolacrimal duct obstruction; consider DCR in the appropriate clinical setting.',
     p: '883–884',
   },
 
@@ -4673,7 +4673,7 @@ const rows: Row[] = [
     sectionTitle: "Microsurgery and flap surgery",
     q: "How far above the lateral malleolus should the reversed sural flap pivot be placed?",
     a: "At least 5 cm above the lateral malleolus.",
-    e: "",
+    e: "This distance helps reduce the risk of disrupting peroneal perforators.",
     p: "974"
   },
 
@@ -4790,7 +4790,7 @@ const rows: Row[] = [
     sectionTitle: "Microsurgery and flap surgery",
     q: "What Mathes–Nahai muscle-flap type is the gracilis, and what supplies its secondary pedicle?",
     a: "Type II; the secondary pedicle is supplied by the superficial femoral artery and vein.",
-    e: "",
+    e: "The gracilis has one dominant and one secondary pedicle.",
     p: "969"
   },
 
@@ -4803,7 +4803,7 @@ const rows: Row[] = [
     sectionTitle: "Microsurgery and flap surgery",
     q: "What nerve supplies motor innervation to the gracilis muscle?",
     a: "The anterior branch of the obturator nerve.",
-    e: "",
+    e: "The nerve travels between adductor longus and adductor brevis.",
     p: "984"
   },
 
@@ -5024,7 +5024,7 @@ const rows: Row[] = [
     sectionTitle: "Microsurgery and flap surgery",
     q: "Which laser is recommended for carbonaceous material embedded in facial skin?",
     a: "Nd:YAG laser.",
-    e: "",
+    e: "Examples include road asphalt and amateur tattoo pigment.",
     p: "962"
   },
 
@@ -5076,7 +5076,7 @@ const rows: Row[] = [
     sectionTitle: "Microsurgery and flap surgery",
     q: "Which two muscle flaps are given as examples of type III muscle flaps?",
     a: "Gluteus maximus and rectus abdominis.",
-    e: "",
+    e: "Both have dual dominant pedicles.",
     p: "970"
   },
 
@@ -6064,7 +6064,7 @@ const rows: Row[] = [
     sectionTitle: "Burns and wound healing",
     q: "What is the Parkland formula and how is the fluid divided over the first 24 hours?",
     a: "4 mL × body weight (kg) × %TBSA burned during the first 24 hours; give half in the first 8 hours and the remainder over the next 16 hours.",
-    e: "",
+    e: "The formula applies to second- and third-degree burns.",
     p: "978"
   },
 
@@ -6194,7 +6194,7 @@ const rows: Row[] = [
     sectionTitle: "Burns and wound healing",
     q: "Which clinical findings are listed for systemic inflammatory response syndrome?",
     a: "Temperature below 96.8°F or above 101.5°F, pulse above 90/min, respiratory rate above 20/min, or leukocyte count below 4,000 or above 12,000.",
-    e: "",
+    e: "These are historical criteria; use current clinical definitions in practice.",
     p: "973"
   },
 
@@ -6337,7 +6337,7 @@ const rows: Row[] = [
     sectionTitle: "Perioperative and comprehensive topics",
     q: "What antibiotic prophylaxis are listed for cat bites?",
     a: "Amoxicillin–clavulanate; for penicillin allergy, use moxifloxacin or ciprofloxacin with clindamycin.",
-    e: "",
+    e: "This is a historical board-review regimen, not an updated prescribing guideline.",
     p: "958"
   },
 
@@ -6363,7 +6363,7 @@ const rows: Row[] = [
     sectionTitle: "Perioperative and comprehensive topics",
     q: "What characterises amateur tattoos?",
     a: "Irregular placement of dye in the superficial dermis, with small pigment particles.",
-    e: "",
+    e: "Professional tattoos contain larger pigment particles.",
     p: "980"
   },
 

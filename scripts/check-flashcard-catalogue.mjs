@@ -20,7 +20,7 @@ require.extensions['.ts'] = (module, filename) => {
     throw new Error(ts.formatDiagnosticsWithColorAndContext(errors, {
       getCurrentDirectory: () => process.cwd(),
       getCanonicalFileName: name => name,
-      getNewLine: () => '\\n',
+      getNewLine: () => '\n',
     }));
   }
   module._compile(result.outputText, filename);
@@ -41,11 +41,11 @@ for (const [index, card] of flashcards.entries()) {
   }
   if (ids.has(card.id)) throw new Error(`Duplicate flashcard ID: ${card.id} (also ${ids.get(card.id)})`);
   ids.set(card.id, label);
-  const stem = String(card.question || '').trim().replace(/\\s+/g, ' ').toLocaleLowerCase('en');
+  const stem = String(card.question || '').trim().replace(/\s+/g, ' ').toLocaleLowerCase('en');
   if (stems.has(stem)) throw new Error(`Duplicate question stem: "${card.question}" (${stems.get(stem)} and ${label})`);
   stems.set(stem, label);
 }
-if (missing.length) throw new Error(`Flashcard catalogue has incomplete records:\\n${missing.slice(0, 30).join('\\n')}`);
+if (missing.length) throw new Error(`Flashcard catalogue has incomplete records:\n${missing.slice(0, 30).join('\n')}`);
 
 const decks = getFlashcardDecks(flashcards);
 const visible = decks.flatMap(world => world.topics.map(topic => ({

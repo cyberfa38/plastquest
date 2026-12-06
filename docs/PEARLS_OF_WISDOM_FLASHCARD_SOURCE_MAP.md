@@ -400,5 +400,5 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Reconciled source-era recommendations with the ESMO cutaneous melanoma guideline updated November 2024 (published 2025) and the 2024 EADO/EDF/EORTC treatment guideline. Key corrections include AJCC8 staging, current WLE margins, risk-based SLNB thresholds, no routine completion lymphadenectomy after positive SLNB, stage-adapted imaging and contemporary adjuvant/neoadjuvant systemic therapy.
 - Confirmed the existing Melanoma lesson `skin-soft-tissue-melanoma-focused` as an exact destination only. Cards map to its existing section IDs; no Study Room content, route, checkpoint or Knowledge Check was used as a source or modified.
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_58_REVIEW.md`.
-- Technical closure pending successful `npm install`, `npm run build` and `npm run worker:check`.
+- Technical closure complete: CI run [`47656643667`](https://github.com/cyberfa38/plastquest/actions/runs/47656643667) passed `npm install`, `npm run build` and `npm run worker:check`. Chapter 58 is closed.
 - **Next source chapter: Chapter 59 — Craniofacial Syndromes (printed p. 577 onward).**

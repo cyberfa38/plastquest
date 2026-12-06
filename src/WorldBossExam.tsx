@@ -185,7 +185,7 @@ export default function WorldBossExam({ onExamComplete }: Props) {
       <section className={'boss-result-card ' + (result.bossDefeated ? 'boss-result-victory' : 'boss-result-survival')}>
         <div className="boss-result-kicker">{session.world.emoji} {session.world.name.toUpperCase()} · RUN COMPLETE</div>
         <div className="boss-result-icon">{result.bossDefeated ? <Trophy size={42}/> : <Skull size={42}/>}</div>
-        <div className="boss-result-status">{result.bossDefeated ? 'BOSS DEFEATED' : 'BOSS SURVIVED'}</div>
+        <div className="boss-result-status">{result.bossDefeated ? 'BOSS DEFEATED' : result.heartsRemaining <= 0 ? 'PLAYER DEFEATED' : 'BOSS SURVIVED'}</div>
         <div className="boss-result-score">{percent}<small>%</small></div>
         <div className="boss-result-fraction">{result.score} / {result.maxScore} correct decisions</div>
         <div className="boss-result-stats"><div><b>x{result.bestCombo}</b><small>Best combo</small></div><div><b>{result.heartsRemaining}/3</b><small>Hearts left</small></div><div><b>{result.missed.length}</b><small>Weak points</small></div></div>

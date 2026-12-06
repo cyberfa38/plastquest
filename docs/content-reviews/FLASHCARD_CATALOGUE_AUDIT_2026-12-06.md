@@ -94,6 +94,6 @@ After the audit and release gate are closed, continue with **Pearls of Wisdom Ch
 
 ## Post-Chapter 25 catalogue update — 2026-12-06
 - Added 28 Chapter 25 cards in a new **Microsurgical Breast Reconstruction** deck, mapped to existing autologous reconstruction lesson sections.
-- Current catalogue after Chapter 25: **752 cards across 29 learner-facing topic decks**. The pre-Chapter 25 structural audit snapshot remains 723 cards across 28 decks.
+- Current catalogue after Chapter 25: **751 cards across 29 learner-facing topic decks**. The pre-Chapter 25 structural audit snapshot remains 723 cards across 28 decks.
 - The new microsurgical deck has 28 cards; the existing Autologous Breast Reconstruction deck remains 20 cards. The two decks are distinct to avoid inflating one broad deck beyond the 20–35 target.
 - Internal Chapter 25 review: `docs/content-reviews/PEARLS_CHAPTER_25_REVIEW.md`.

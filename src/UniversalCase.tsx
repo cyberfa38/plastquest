@@ -9,7 +9,8 @@ import { useI18n } from './i18n';
 
 type Props = { selected: CaseItem; onBack: () => void; onChallengeScore?: (score:number,maxScore:number)=>void };
 const modes = ['LEARN', 'RECALL', 'APPLY', 'PRESENT', 'DRAW', 'EXAMINER'] as const;
-export default function UniversalCase({ selected, onBack, onChallengeScore }: Props) {\n  const { t } = useI18n();
+export default function UniversalCase({ selected, onBack, onChallengeScore }: Props) {
+  const { t } = useI18n();
   const [content, setContent] = useState<UniversalCaseContent | null>(null);
   const [contentLoading, setContentLoading] = useState(true);
   useEffect(() => {

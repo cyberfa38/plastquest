@@ -6,8 +6,8 @@
 
 ## Scope and destination
 
-- Added **29 original** recall cards with stable IDs `pearls:ch25:`.
-- New learner-facing deck: **Microsurgical Breast Reconstruction** (29 cards).
+- Added **28 original** recall cards with stable IDs `pearls:ch25:`.
+- New learner-facing deck: **Microsurgical Breast Reconstruction** (28 cards).
 - Existing **Autologous Breast Reconstruction** deck remains separate at 20 cards.
 - All cards map to existing sections in `autologous-breast-reconstruction`; no new Study Room lesson, route, section, Knowledge Check or Reveal Answer interaction was created.
 - Chapter 24's existing TUG/PAP, SGAP/IGAP, donor-site selection and broad recipient-vessel cards were retained. Chapter 25 focuses on microsurgical decision-making and avoids duplicating those basic definitions.

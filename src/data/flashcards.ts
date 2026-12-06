@@ -133,10 +133,6 @@ function getLearnerFacingDeck(card: Flashcard): Pick<Flashcard, 'world' | 'topic
       : 'Lower Extremity Reconstruction: Orthopaedic Concepts';
   }
 
-  // Chapter 93 cards are presented as one High Yield child deck under each
-  // existing curriculum world. The world remains the parent heading.
-  if (card.sourceChapter === 93) topic = 'High Yield';
-
   return { world, topic };
 }
 

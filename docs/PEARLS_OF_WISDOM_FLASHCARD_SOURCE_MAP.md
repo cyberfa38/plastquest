@@ -314,4 +314,5 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Detailed salivary gland tumour management is reserved for Chapter 51 to avoid overlap. Study Room destination: `head-neck-cancer-staging-management`; used only for routing and valid section taxonomy.
 - Structural validation: 35 unique cards; every section ID resolves to the existing lesson.
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_50_REVIEW.md`.
-- Chapter 50 remains open until all CI checks pass.
+- All CI checks passed on the deck, balancing, main-index integration and review commits: `npm install`, `npm run build` and `npm run worker:check`.
+- Chapter 50 is closed. **Next source chapter: Chapter 51 — Salivary Gland Tumors (printed p. 491 onward).**

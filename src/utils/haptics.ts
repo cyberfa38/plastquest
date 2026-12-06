@@ -7,7 +7,7 @@ async function safelyRun(action: () => Promise<unknown>): Promise<void> {
 }
 
 export function selectionHaptic(): Promise<void> {
-  return safelyRun(() => Haptics.selectionStart());
+  return safelyRun(() => Haptics.impact({ style: ImpactStyle.Light }));
 }
 
 export function lightImpactHaptic(): Promise<void> {

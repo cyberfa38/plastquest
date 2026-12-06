@@ -22,7 +22,8 @@ const ratingLabels: { value: FlashcardRating; label: string; hint: string }[] = 
 export default function Flashcards({ progress, onReview, initialCardId }: Props) {
   const [session, setSession] = useState<Flashcard[]>([]);
   const [index, setIndex] = useState(0);
-  const [revealed, setRevealed] = useState(false);
+  const [revealedCards, setRevealedCards] = useState<Record<string, boolean>>({});
+  const [ratedCards, setRatedCards] = useState<Set<string>>(new Set());
   const [completed, setCompleted] = useState(false);
   const [sessionReviewed, setSessionReviewed] = useState(0);
   const [sessionSize, setSessionSize] = useState<number | 'all'>('all');
@@ -44,7 +45,8 @@ export default function Flashcards({ progress, onReview, initialCardId }: Props)
   const start = (cards: Flashcard[], title: string) => {
     setSession(cards);
     setIndex(0);
-    setRevealed(false);
+    setRevealedCards({});
+    setRatedCards(new Set());
     setCompleted(cards.length === 0);
     setSessionReviewed(0);
     setSessionTitle(title);
@@ -73,10 +75,10 @@ export default function Flashcards({ progress, onReview, initialCardId }: Props)
 
   const rate = (rating: FlashcardRating) => {
     const card = session[index];
-    if (!card) return;
+    if (!card || ratedCards.has(card.id)) return;
     onReview(card, rating);
+    setRatedCards(previous => new Set(previous).add(card.id));
     setSessionReviewed(value => value + 1);
-    setRevealed(false);
     if (index + 1 >= session.length) setCompleted(true);
     else setIndex(value => value + 1);
   };
@@ -84,12 +86,21 @@ export default function Flashcards({ progress, onReview, initialCardId }: Props)
   const leaveSession = () => {
     setSession([]);
     setCompleted(false);
-    setRevealed(false);
+    setRevealedCards({});
+    setRatedCards(new Set());
     setIndex(0);
   };
 
   if (session.length > 0 && !completed) {
     const card = session[index];
+    const revealed = !!revealedCards[card.id];
+    const alreadyRated = ratedCards.has(card.id);
+    const goNext = () => {
+      if (index + 1 >= session.length) setCompleted(true);
+      else setIndex(value => value + 1);
+    };
+    const goPrevious = () => setIndex(value => Math.max(0, value - 1));
+    const toggleReveal = () => setRevealedCards(previous => ({ ...previous, [card.id]: !previous[card.id] }));
     return <div className="page flashcards-page">
       <button className="back-link" onClick={leaveSession}><ArrowLeft size={15}/> Exit session</button>
       <section className="flash-session-head">
@@ -99,11 +110,11 @@ export default function Flashcards({ progress, onReview, initialCardId }: Props)
       <div className="flash-progress"><span style={{ width: ((index + 1) / session.length * 100) + '%' }}/></div>
       <section
         className={'flashcard' + (revealed ? ' flashcard-clickable' : '')}
-        onClick={() => { if (revealed) setRevealed(false); }}
+        onClick={() => { if (revealed) toggleReveal(); }}
         onKeyDown={event => {
           if (revealed && (event.key === 'Enter' || event.key === ' ')) {
             event.preventDefault();
-            setRevealed(false);
+            toggleReveal();
           }
         }}
         role={revealed ? 'button' : undefined}
@@ -115,15 +126,19 @@ export default function Flashcards({ progress, onReview, initialCardId }: Props)
         <h2>{revealed ? card.answer : card.question}</h2>
         {revealed && card.explanation && <div className="flashcard-explanation"><b>Why it matters</b><p>{card.explanation}</p></div>}
         {!revealed
-          ? <button className="flash-reveal" onClick={() => setRevealed(true)}>Reveal answer</button>
-           : <><div className="flash-rating-label">How well did you remember?</div><span className="flashcard-flip-icon" aria-hidden="true"><MousePointerClick size={17}/></span></>}
+          ? <button className="flash-reveal" onClick={() => setRevealedCards(previous => ({ ...previous, [card.id]: true }))}>Reveal answer</button>
+           : <><div className="flash-rating-label">{alreadyRated ? 'Already reviewed in this session' : 'How well did you remember?'}</div><span className="flashcard-flip-icon" aria-hidden="true"><MousePointerClick size={17}/></span></>}
       </section>
-      {revealed && <div className="flash-ratings">{ratingLabels.map(item =>
+      {revealed && !alreadyRated && <div className="flash-ratings">{ratingLabels.map(item =>
         <button key={item.value} className={'flash-rating flash-rating-' + item.value} onClick={() => rate(item.value)}>
           <b>{item.label}</b><small>{item.hint}</small>
         </button>
       )}</div>}
-      <div className="flash-session-foot"><span>{session.length - index - 1} cards after this</span><span>Reviewed {sessionReviewed} in this session</span></div>
+      <div className="flash-session-navigation">
+        <button className="secondary-action" onClick={goPrevious} disabled={index === 0}><ArrowLeft size={15}/> Previous Card</button>
+        <button className="complete-topic" onClick={goNext}>{index + 1 === session.length ? 'Finish session' : alreadyRated ? 'Next Card' : 'Skip card'} <span aria-hidden="true">→</span></button>
+      </div>
+      <div className="flash-session-foot"><span>{session.length - index - 1} cards after this</span><span>Reviewed {sessionReviewed} · Not reviewed yet {session.length - ratedCards.size}</span></div>
     </div>;
   }
 
@@ -133,7 +148,7 @@ export default function Flashcards({ progress, onReview, initialCardId }: Props)
         <div className="flash-complete-icon"><CheckCircle2 size={30}/></div>
         <div className="eyebrow">SESSION COMPLETE</div>
         <h1>Nice work.</h1>
-        <p>You reviewed {sessionReviewed} {sessionReviewed === 1 ? 'card' : 'cards'} in {sessionTitle}.</p>
+        <p>You reviewed {sessionReviewed} {sessionReviewed === 1 ? 'card' : 'cards'} and skipped {session.length - ratedCards.size} in {sessionTitle}.</p>
         <div className="flash-complete-stats"><div><b>{sessionReviewed}</b><small>Reviewed</small></div><div><b>{stats.due}</b><small>Due now</small></div><div><b>{stats.mastered}</b><small>Mastered</small></div></div>
         <button className="complete-topic" onClick={leaveSession}>Back to Flashcards</button>
       </section>

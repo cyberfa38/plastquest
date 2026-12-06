@@ -516,4 +516,4 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Safeguards: old time/pressure thresholds are not universal; MRI is useful but bone histology is the reference standard for pressure-ulcer osteomyelitis; keloid excision alone is not definitive; high-dose vitamin A is not endorsed as routine steroid countermeasure; NPWT does not replace debridement or source control; −125 mmHg is not universal; exposed vulnerable structures and open-abdomen viscera require protection.
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_71_REVIEW.md`.
 - Cards remain `source-extracted`; independent specialist sign-off is not claimed.
-- **Next chapter:** verify Pearls sequence from the uploaded source before proceeding.
+- **Next Pearls flashcard chapter: Chapter 72 — Principles of Skin Grafting (printed p. 695 onward).**

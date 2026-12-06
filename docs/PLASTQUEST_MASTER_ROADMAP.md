@@ -5118,3 +5118,12 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - The Breast distribution audit remains documented in `docs/content-reviews/BREAST_FLASHCARD_DISTRIBUTION_AUDIT.md`.
 - Corrected 398 legacy lesson/section mappings and validated all 656 cards assigned to existing lesson modules against their live section IDs; zero invalid section references remain. The 67 History/Lasers cards retain explicit custom destinations where no dedicated interactive lesson exists.
 - **Do not proceed to Chapter 25 until the remaining targeted card-level review and all CI gates are complete.** Canonical next chapter remains Chapter 25 — Breast Reconstruction: Microsurgery and Autologous Reconstruction.
+
+## 2026-12-06 — Pearls Chapter 25: Breast Reconstruction — Microsurgery and Autologous Reconstruction
+- Audited Pearls of Wisdom Chapter 25 (printed pp. 211–216) and cross-checked microsurgical competencies against Janis Essentials Chapter 57 (pp. 777–793), Q&A Companion Chapter 57 (pp. 519–525) and UEMS ETR PRAS 2024.
+- Added 29 original `pearls:ch25:` flashcards to a separate 29-card **Microsurgical Breast Reconstruction** deck. The existing 20-card **Autologous Breast Reconstruction** deck remains intact.
+- Mapped all new cards to existing Autologous Breast Reconstruction lesson sections. No duplicate lesson, route, section, Knowledge Check or Reveal Answer interaction was created.
+- Coverage includes free TRAM versus pedicled TRAM, MS-TRAM/DIEP decisions, perforator selection and imaging, prior abdominal surgery, SIEA/SIEV, venous congestion, ICG, recipient-vessel strategy, thigh and Rubens donor-site considerations, monitoring, salvage and backup planning.
+- Avoided fixed perforator counts, universal CTA/MRA rules, fixed recipient-vessel dimensions and historical outcome percentages. Recipient-vessel and imaging choices are individualised.
+- Internal audit: `docs/content-reviews/PEARLS_CHAPTER_25_REVIEW.md`.
+- **Next source chapter: Chapter 26 — Radiation Therapy and Reconstruction.**

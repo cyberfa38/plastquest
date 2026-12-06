@@ -68,7 +68,7 @@
 | 46 | Facial Trauma (p.443) | Facial Trauma; Facial Soft-Tissue Trauma; Facial Fractures; Nasal Trauma; Eyelid/Ocular Emergencies; Ear Trauma | Direct/split. Facial and mandibular fracture topics remain separate. |
 | 47 | Facial Nerve Anatomy and Paralysis (p.455) | Aesthetic Facial Anatomy; Facial Reanimation; Facial Soft-Tissue Trauma | Partial/split. Completed 2026-12-06; 35 original cards integrated. CI passed on deck, index, review and source-map commits (`npm install`, `npm run build`, `npm run worker:check`). Internal review: `docs/content-reviews/PEARLS_CHAPTER_47_REVIEW.md`. |
 | 48 | Facial Paralysis: Static and Dynamic Treatment (p.465) | Facial Reanimation | Direct. 35 original treatment-focused cards integrated 2026-12-06; clinical review and CI verification complete. Internal review: `docs/content-reviews/PEARLS_CHAPTER_48_REVIEW.md`. |
-| 49 | Head and Neck Embryology (p.475) | Head and Neck Embryology; Craniofacial Clefts; Congenital Midline Nasal Masses | Direct/partial. |
+| 49 | Head and Neck Embryology (p.475) | Head and Neck Embryology; Craniofacial Clefts; Congenital Midline Nasal Masses | Direct/partial. 35 original cards integrated 2026-12-06; clinical review complete, CI verification pending. Corrected source inaccuracies in pharyngeal arch numbering and first groove/pouch derivatives. Internal review: `docs/content-reviews/PEARLS_CHAPTER_49_REVIEW.md`. |
 | 50 | Head and Neck Cancer (p.483) | Head and Neck Cancer; Soft-Tissue Sarcoma; facial reconstruction lessons | Direct/partial. |
 | 51 | Salivary Gland Tumors (p.491) | Head and Neck Cancer; Facial Trauma (parotid/duct injury only) | Partial; no dedicated salivary tumour lesson identified. |
 | 52 | Head and Neck Reconstruction (p.509) | Head and Neck Cancer; Cheek; Lip; Nasal; Tongue/Pharyngeal reconstruction; Basics of Flaps | Direct/split. |
@@ -292,3 +292,14 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Structural validation: 35 unique cards; all section IDs resolve to existing facial reanimation lesson sections.
 - All CI checks passed on the deck, balancing, main-index integration and review commits: `npm install`, `npm run build` and `npm run worker:check`.
 - Chapter 48 is closed. **Next source chapter: Chapter 49 — Head and Neck Embryology (printed p. 475 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 49 integrated; CI pending
+- Reviewed Pearls Chapter 49, printed pp. 475–481.
+- Created and integrated **35 original cards** on pharyngeal arch derivatives, grooves and pouches, branchial cleft anomalies, facial prominences, primary/secondary palate, tongue, auricular hillocks, thyroid descent, congenital midline nasal masses and paranasal sinus development.
+- Cross-checked against Janis *Essentials of Plastic Surgery*, 3rd ed., Chapter 24, pp. 309–314; the 2nd-edition Q&A Companion Chapter 24, pp. 227–232; and the UEMS ETR PRAS Version 2/2024 head-and-neck/craniofacial competencies.
+- Corrected significant source inaccuracies: conventional six-arch numbering (fifth rudimentary), first groove versus first pouch derivatives, and tympanic membrane contributions. Clarified the caudal pouch/ultimobranchial body terminology, Meckel cartilage versus mandibular ossification, and clinical safety for congenital midline nasal masses.
+- Study Room destination: `head-neck-embryology`; used only for routing and valid section taxonomy. Existing lesson content was not modified.
+- Structural validation: 35 unique cards; every section ID resolves to the existing lesson scaffold.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_49_REVIEW.md`.
+- Chapter 49 remains open until all CI checks pass.

@@ -304,3 +304,14 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_49_REVIEW.md`.
 - All CI checks passed on the deck, balancing, main-index integration and review commits: `npm install`, `npm run build` and `npm run worker:check`.
 - Chapter 49 is closed. **Next source chapter: Chapter 50 — Head and Neck Cancer (printed p. 483 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 50 integrated; CI pending
+- Reviewed Pearls Chapter 50, printed pp. 483–490.
+- Created and integrated **35 original cards** covering head and neck cancer assessment, oral cavity and oropharyngeal SCC, HPV/p16 and EBV associations, neck mass work-up, cervical nodal management, neck dissection, adjuvant treatment, mandibular and maxillary reconstruction, laryngeal cancer, osteoradionecrosis and juvenile nasopharyngeal angiofibroma.
+- Cross-checked against Janis *Essentials of Plastic Surgery*, 3rd ed., Chapter 38, pp. 505–516; the 2nd-edition Q&A Companion Chapter 38, pp. 344–353; and UEMS ETR PRAS Version 2/2024, Non-skin-related Head and Neck Neoplasia pp. 102–103 and Reconstruction pp. 103–104.
+- Historical 2016 TNM examples, fixed nodal-risk percentages, routine open neck-mass biopsy, blanket panendoscopy/random biopsy, universal postoperative RT rules and routine hyperbaric oxygen claims were not carried forward. Current site-specific staging and HPV-associated oropharyngeal pathways are emphasised.
+- Detailed salivary gland tumour management is reserved for Chapter 51 to avoid overlap. Study Room destination: `head-neck-cancer-staging-management`; used only for routing and valid section taxonomy.
+- Structural validation: 35 unique cards; every section ID resolves to the existing lesson.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_50_REVIEW.md`.
+- Chapter 50 remains open until all CI checks pass.

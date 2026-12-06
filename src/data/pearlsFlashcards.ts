@@ -12,6 +12,7 @@ import { chapter37Cards } from './pearlsChapter37';
 import { chapter38AdditionalCards } from './pearlsChapter38Additional';
 import { chapter39Cards } from './pearlsChapter39';
 import { chapter40Cards } from './pearlsChapter40';
+import { chapter41Cards } from './pearlsChapter41';
 
 export type PearlsFlashcard = Flashcard & {
   sourceTitle: string;

@@ -10,6 +10,9 @@
 - Learner-facing topic decks: **28**
 - Duplicate card IDs: **0**
 - Cards missing a question, answer, explanation, topic, world, lesson mapping, section mapping or source provenance field: **0**
+- Existing lesson/section references validated against their current lesson schemas: **656 cards checked, 0 invalid section IDs**.
+- Cards in the standalone History and Lasers custom destinations: **67**; these topics do not currently have a dedicated interactive lesson, so their custom identifiers are retained rather than falsely mapped to unrelated lesson sections.
+- Legacy lesson/section mapping corrections made during this pass: **398 cards**.
 - Exact duplicate question stems: **0**
 - All cards retain stable IDs and internal provenance. The `pearls:` ID prefix is a legacy stable identifier and is not a guarantee that the source metadata is Pearls; supplementary Janis/Essentials cards retain their actual source title/chapter metadata.
 
@@ -72,6 +75,12 @@ Rhinoplasty remains at 36 because the additional card is clinically distinct and
 - Reviewed the 27 supplementary cards whose provenance is Janis/Essentials/Q&A Companion rather than the Pearls primary source. They cover laser parameters and HSV prophylaxis, filler material selection and vascular complications, hair transplantation, brow-lift fixation/planes, otoplasty anatomy/timing, chemical-peel safety and chin implant selection.
 - Removed explicit learner-facing book/source attribution. Rewrote the HA filler vascular-occlusion card to remove a fixed historical dose and teach prompt treatment, perfusion reassessment and current local protocols.
 - Rechecked the related current literature: a 2025 rapid-access review (PMID 41026735; DOI 10.1097/PSN.0000000000000634) and a 2026 expert-informed algorithm (DOI 10.1093/asjof/ojag188) support prompt, repeated high-dose/pulsed treatment while reflecting protocol variation; the deck does not prescribe one universal dose.
+
+## Lesson mapping validation
+- Compared the flashcard destinations against the current section IDs in the corresponding Study Room lesson modules.
+- Corrected 398 legacy lesson/section mappings, including Otoplasty, hand infections, hand masses, filler complications, hair transplantation, periorbital/eyelid surgery, neurotoxins, brow lift, facelift, rhinoplasty, craniofacial implants and body-contouring topics.
+- Validated all 656 cards assigned to an existing lesson module: no invalid section IDs remain. The 67 cards in History of Plastic Surgery and Lasers retain intentional custom destinations because there is no dedicated interactive lesson module for those topics.
+- Existing lesson content and Knowledge Check interactions were not modified.
 
 ## Remaining release gate
 

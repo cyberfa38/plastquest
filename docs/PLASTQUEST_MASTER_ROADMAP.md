@@ -1,6 +1,6 @@
 # PLASTQUEST Master Product Roadmap
 **Status:** Living roadmap — authoritative continuation point  
-**Last updated:** 2026-12-06 — Pearls Chapters 2–4 retrospective quality audit  
+**Last updated:** 2026-12-06 — Pearls Chapter 23 flashcard audit  
 **North star:** Become the most useful plastic surgery learning platform across the learner journey—from first exposure to plastic surgery through residency, fellowship, specialist practice, and board preparation.
 
 > PLASTQUEST is a knowledge and clinical-reasoning platform first, an exam simulator second, and a game that makes consistent learning rewarding throughout.
@@ -5074,3 +5074,13 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Internal audit: `docs/content-reviews/PEARLS_CHAPTER_22_REVIEW.md`.
 - Chapter 21 CI runs 47576848046, 47576877746 and 47576886908 all completed successfully.
 - **Next source chapter: Chapter 23 — Expander–Implant and Nipple–Areolar Reconstruction (printed p. 181 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 23: Expander–Implant and Nipple–Areolar Reconstruction
+- Rechecked Chapter 22 flashcard, review and roadmap CI; all three completed successfully. The source-map CI also completed successfully.
+- Inspected Pearls of Wisdom Chapter 23 (printed pp. 181–194), cross-checked expander/implant decisions against Janis Essentials Chapter 58 (pp. 794–804) and the Q&A Companion Chapter 58 (pp. 527–533), and nipple reconstruction against Q&A Companion Chapter 60 (pp. 541–547). Mapped UEMS ETR PRAS 2024 implant-based competencies (pp. 37–38).
+- Added 18 original `pearls:ch23:` flashcards to existing Implant-Based Breast Reconstruction and Nipple-Areolar Reconstruction lesson sections. No new lesson, route, section or Knowledge Check was created.
+- Corrected historical overgeneralisation: expansion timing and fill volumes are individualised; initial fill is limited by flap perfusion and tension; complete submuscular coverage has a lower-pole expansion trade-off; expander-port radiotherapy effects depend on planning; nipple reconstruction timing and positioning are patient- and mound-specific.
+- Covered the staged reconstruction pathway, expander choice and fill safety, exchange planning, nipple flap principles, nipple sharing, projection loss and areolar tattoo/graft options. Avoided fixed historical complication rates and dated device rules.
+- Internal audit: `docs/content-reviews/PEARLS_CHAPTER_23_REVIEW.md`. Existing lesson interactions and MCQs were preserved.
+- **Next source chapter: Chapter 24 — Breast Reconstruction: Alternative Flaps (printed p. 195 onward).**

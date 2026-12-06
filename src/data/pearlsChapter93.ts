@@ -1298,6 +1298,19 @@ const rows: Row[] = [
   },
 
   {
+    id: "skin-spf-uvb-limitation",
+    lessonId: "skin-oncology",
+    topic: "Skin & Laser High Yield",
+    world: "Aesthetic Surgery",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "What limitation of SPF rating does the source highlight?",
+    a: "SPF rates UVB protection, not UVA protection.",
+    e: "This is the limitation stated in the source.",
+    p: "985"
+  },
+
+  {
     id: "skin-botox-onset-duration",
     lessonId: "skin-care",
     topic: "Skin & Laser High Yield",
@@ -1464,6 +1477,19 @@ const rows: Row[] = [
     a: "Purple and violet pigments.",
     e: "These colours are listed in the source.",
     p: "895"
+  },
+
+  {
+    id: "skin-zinc-oxide-protection",
+    lessonId: "skin-oncology",
+    topic: "Skin & Laser High Yield",
+    world: "Aesthetic Surgery",
+    sectionId: "skin-oncology",
+    sectionTitle: "Skin oncology and vascular anomalies",
+    q: "Which topical agent does the source identify as providing protection against both UVA and UVB?",
+    a: "Zinc oxide.",
+    e: "The source lists zinc oxide for UVA and UVB protection.",
+    p: "985"
   },
 
   {
@@ -1701,19 +1727,6 @@ const rows: Row[] = [
   },
 
   {
-    id: "skin-spf-uvb-limitation",
-    lessonId: "skin-oncology",
-    topic: "Skin Oncology & Vascular Anomalies High Yield",
-    world: "Skin oncology and vascular anomalies",
-    sectionId: "skin-oncology",
-    sectionTitle: "Skin oncology and vascular anomalies",
-    q: "What limitation of SPF rating does the source highlight?",
-    a: "SPF rates UVB protection, not UVA protection.",
-    e: "This is the limitation stated in the source.",
-    p: "985"
-  },
-
-  {
     id: "skin-cutaneous-horn-malignancy",
     lessonId: "skin-oncology",
     topic: "Skin Oncology & Vascular Anomalies High Yield",
@@ -1906,19 +1919,6 @@ const rows: Row[] = [
     a: "Apocrine sweat glands.",
     e: "The source names apocrine sweat glands.",
     p: "960"
-  },
-
-  {
-    id: "skin-zinc-oxide-protection",
-    lessonId: "skin-oncology",
-    topic: "Skin Oncology & Vascular Anomalies High Yield",
-    world: "Skin oncology and vascular anomalies",
-    sectionId: "skin-oncology",
-    sectionTitle: "Skin oncology and vascular anomalies",
-    q: "Which topical agent does the source identify as providing protection against both UVA and UVB?",
-    a: "Zinc oxide.",
-    e: "The source lists zinc oxide for UVA and UVB protection.",
-    p: "985"
   },
 
   {

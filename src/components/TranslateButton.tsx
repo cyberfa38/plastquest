@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Languages, RotateCcw } from 'lucide-react';
 import { useI18n } from '../i18n';
 
@@ -14,6 +14,12 @@ export default function TranslateButton({ contentType, contentId, sourceText }: 
   const [showTranslation, setShowTranslation] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    setTranslated('');
+    setShowTranslation(false);
+    setError('');
+  }, [contentType, contentId, sourceText, language]);
 
   if (language === 'en' || !sourceText.trim()) return null;
 

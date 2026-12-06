@@ -62,7 +62,7 @@ export default function LegalDocuments({ open, onClose }: Props) {
       <div className="legal-body">{doc.sections.map(section => <section key={section.heading}><h3>{section.heading}</h3><p>{section.body}</p></section>)}
         {open === 'terms' && <p className="legal-external-link">Apple Standard Licensed Application End User License Agreement: <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noreferrer">View Apple Standard EULA</a>.</p>}
       </div>
-      <footer className="legal-footer"><button type="button" className="lesson-primary-action" onClick={onClose}>Close</button></footer>
+      <footer className="legal-footer"><a className="legal-public-link" href={"/legal.html#" + open} target="_blank" rel="noreferrer">Open public legal page</a><button type="button" className="lesson-primary-action" onClick={onClose}>Close</button></footer>
     </section>
   </div>;
 }

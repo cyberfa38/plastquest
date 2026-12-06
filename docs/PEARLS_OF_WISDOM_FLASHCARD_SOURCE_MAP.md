@@ -71,7 +71,7 @@
 | 49 | Head and Neck Embryology (p.475) | Head and Neck Embryology; Craniofacial Clefts; Congenital Midline Nasal Masses | Direct/partial. 35 original cards integrated 2026-12-06; clinical review and CI verification complete. Corrected source inaccuracies in pharyngeal arch numbering and first groove/pouch derivatives. Internal review: `docs/content-reviews/PEARLS_CHAPTER_49_REVIEW.md`. |
 | 50 | Head and Neck Cancer (p.483) | Head and Neck Cancer; Soft-Tissue Sarcoma; facial reconstruction lessons | Direct/partial. |
 | 51 | Salivary Gland Tumors (p.491) | Head and Neck Cancer (`head-neck-cancer-staging-management`, `hnc-salivary`) | Partial/direct destination. 34 original cards; dedicated salivary-gland section exists within the head-and-neck cancer lesson. |
-| 52 | Head and Neck Reconstruction (p.509) | Head and Neck Cancer; Cheek; Lip; Nasal; Tongue/Pharyngeal reconstruction; Basics of Flaps | Direct/split. |
+| 52 | Head and Neck Reconstruction (p.509) | Mandibular Reconstruction; Head and Neck Cancer (oral cavity/tongue/maxilla/skull base); Pharyngeal and Oesophageal Reconstruction; Scalp/Calvarial Reconstruction | Direct/split. 35 cards mapped to existing lessons and sections. |
 | 53 | Surgical Management of Migraine Headaches (p.517) | Surgical Treatment of Migraine Headaches | Direct. |
 | 54 | Dental Anatomy and Occlusion (p.523) | Basic Oral Surgery; Facial Fractures; Mandibular Fractures; Mandibular Reconstruction | Partial/split. |
 | 55 | Local and Regional Flaps for Head and Neck Reconstruction (p.533) | Basics of Flaps; Cheek; Lip; Nasal; Eyelid; Ear; Scalp/Calvarial Reconstruction | Direct/split. |
@@ -327,3 +327,15 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Study Room destination: `head-neck-cancer-staging-management`, section `hnc-salivary`; used only for routing and valid section taxonomy. No lesson content, route, checkpoint or Knowledge Check was modified.
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_51_REVIEW.md`.
 - **Next source chapter: Chapter 52 — Head and Neck Reconstruction (printed p. 509 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 52 integrated; CI pending
+- Reviewed the complete Pearls of Wisdom Chapter 52, printed pp. 509–516.
+- Added **35 original cards** spanning mandibular reconstruction, oral cavity/buccal and tongue reconstruction, pharyngoesophageal reconstruction, recipient-vessel planning and frozen neck, maxillary/midface reconstruction, skull base reconstruction, scalp coverage and free-flap pedicle safety.
+- Cross-checked mandibular content against Janis *Essentials of Plastic Surgery* Chapter 45 (pp. 605–614) and Q&A Companion Chapter 45 (p. 408 onward); pharyngoesophageal content against Janis Chapter 46 (pp. 615–633) and Q&A Companion Chapter 46 (p. 416 onward).
+- Mapped curriculum coverage to UEMS ETR PRAS Version 2/2024, Head and Neck reconstruction competencies (pp. 103–108) and Microsurgery (p. 121).
+- Applied the 2024 ISOO–MASCC–ASCO ORN guideline: pre-RT dental assessment; an indicated extraction should ideally allow at least two weeks of healing only when this does not delay oncologically necessary RT; post-RT decisions should consider the actual jaw dose and volume; routine prophylactic HBO is not recommended. Removed the Pearls-era fixed ORN risk percentage and universal radiation-dose claims.
+- Corrected historical overgeneralisation: nonvascularised grafts are limited to selected healthy beds; plate-only reconstruction is not a universal definitive solution; fibula harvest requires appropriate vascular assessment; obturator and vascularised reconstruction are both valid in selected maxillectomy defects; recipient-vessel choice is individualised; pedicle mechanics require a dynamic position check.
+- Cards map to existing mandibular reconstruction, head-and-neck cancer, pharyngoesophageal reconstruction and scalp/calvarial lessons. Study Room content was not used as a source or template; no lesson, route, section, checkpoint or Knowledge Check was changed.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_52_REVIEW.md`.
+- **Next source chapter: Chapter 53 — Surgical Management of Migraine Headaches (printed p. 517 onward).**

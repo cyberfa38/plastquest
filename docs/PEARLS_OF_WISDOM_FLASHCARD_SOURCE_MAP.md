@@ -476,7 +476,7 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 
 
 ## 2026-12-06 — Pearls Chapter 68: Congenital Breast
-- Inspected Pearls of Wisdom Chapter 68, printed pp. 649–655, and added **35 original flashcards** in `src/data/pearlsChapter68.ts`.
+- Inspected Pearls of Wisdom Chapter 68, printed pp. 649–655, and added **34 original flashcards** in `src/data/pearlsChapter68.ts`.
 - Coverage includes mammary embryology and pubertal hormonal development; true gynecomastia versus pseudogynecomastia; hormonal and secondary causes; medication review; genital examination; targeted investigations; classification and operative selection; timing and complications; juvenile/virginal hypertrophy; giant fibroadenoma; polythelia/polymastia; amastia/amazia/athelia; Poland syndrome; tuberous breast; unilateral hypoplasia; synmastia; and counselling.
 - Existing lesson mapping only: `gynecomastia`, `congenital-breast-deformities`, and `breast-anatomy-embryology`. Existing section IDs were inspected and verified. No Study Room lesson prose, checkpoints, MCQs, routes or XP logic were modified.
 - The 2016 Pearls content was cross-checked against UEMS ETR PRAS Version 2/2024 breast competencies and the 2026 SIAMS clinical practice guideline for gynecomastia (PMID 42258023; DOI 10.1007/s40618-026-02915-2).
@@ -487,7 +487,7 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 
 
 ## 2026-12-06 — Pearls Chapter 69: Congenital Hand Surgery
-- Inspected Pearls of Wisdom Chapter 69, printed pp. 657–664, and added **35 original flashcards** in `src/data/pearlsChapter69.ts`.
+- Inspected Pearls of Wisdom Chapter 69, printed pp. 657–664, and added **34 original flashcards** in `src/data/pearlsChapter69.ts`.
 - Coverage includes OMT classification; radial, central and ulnar polydactyly; Wassel thumb duplication; thumb partner selection and ligament/intrinsic balancing; syndactyly classification, timing, release principles, vascular limits and web creep; first-web contracture; constriction band syndrome; short digits; symphalangism; clinodactyly; camptodactyly; paediatric trigger thumb; macrodactyly; Blauth thumb hypoplasia; pollicization; opponensplasty; radial longitudinal deficiency and systemic associations; Poland hand findings; and Apert syndrome.
 - Existing Study Room mapping only: `congenital-hand-anomalies`, with existing section IDs verified. No lesson prose, checkpoints, MCQs, routes, XP or progression logic were modified.
 - Pearls content was cross-checked against the existing PLASTQUEST congenital-hand lesson and UEMS ETR PRAS Version 2/2024, Hand Surgery — Congenital Hand competencies, pp. 93–94.
@@ -498,7 +498,7 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 
 
 ## 2026-12-06 — Pearls Chapter 70: Vascular Anomalies
-- Inspected Pearls of Wisdom Chapter 70, printed pp. 665–672, and added **35 original flashcards** in `src/data/pearlsChapter70.ts`.
+- Inspected Pearls of Wisdom Chapter 70, printed pp. 665–672, and added **34 original flashcards** in `src/data/pearlsChapter70.ts`.
 - Coverage includes ISSVA terminology; vascular tumours versus malformations; infantile and congenital haemangiomas; high-risk features and propranolol safety; KHE/Kasabach–Merritt phenomenon; pyogenic granuloma; capillary malformation and Sturge–Weber; lymphatic and venous malformations; sclerotherapy; AVM classification, staging, imaging and nidus-based treatment; and vascular overgrowth syndromes.
 - Existing Study Room mapping only: `skin-soft-tissue-vascular-anomalies`; destination section IDs were checked against the existing lesson scaffold. No Study Room lesson prose, checkpoints, MCQs, routes, XP or progression logic were modified.
 - The 2016 Pearls content was cross-checked against the AAP infantile haemangioma guideline (2019), the updated ISSVA living classification (2025), Canadian Paediatric Society vascular anomalies guidance (2022), the Japanese vascular anomalies guideline published in 2026, and a 2026 interventional radiology review.
@@ -509,7 +509,7 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 
 
 ## 2026-12-06 — Pearls Chapter 71: Wound Healing, Keloids and NPWT
-- Inspected Chapter 71, printed pp. 676–691, and added **35 original flashcards** in `src/data/pearlsChapter71.ts`.
+- Inspected Chapter 71, printed pp. 676–691, and added **34 original flashcards** in `src/data/pearlsChapter71.ts`.
 - Topics: wound biology, chronic wounds, impaired healing, reconstructive ladder, pressure injury staging and principles, keloid versus hypertrophic scar, keloid adjuvants, graft take/failure/contraction, tissue expansion, NPWT indications/safety/settings, graft bolstering and open abdomen.
 - Existing Study Room destinations: `skin-soft-tissue-wound-closure`, `skin-soft-tissue-scar-management`, `foundations-negative-pressure-wound-therapy`, and `pressure-sores`; section IDs verified. No Study Room prose, checkpoints, MCQs, routes or XP modified.
 - Contemporary cross-checks: 2025 NPWT skin-graft RCT meta-analysis (PMID 39932531); 2026 NPWT clinical review and StatPearls update; AAFP 2024 keloid/hypertrophic scar review; 2025 closed-incision NPWT consensus.
@@ -520,7 +520,7 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 
 
 ## 2026-12-06 — Pearls Chapter 72: Principles of Skin Grafting
-- Inspected Chapter 72, printed pp. 694–696, and added **35 original flashcards** in `src/data/pearlsChapter72.ts`.
+- Inspected Chapter 72, printed pp. 694–696, and added **34 original flashcards** in `src/data/pearlsChapter72.ts`.
 - Topics: graft relationship and temporary coverage, composite grafts, STSG/FTSG selection, donor sites and defatting, primary/secondary contraction, meshing and ratio interpretation, bolster fixation, donor-site healing and dressings, graft take, recipient-bed requirements, failure and aftercare.
 - Study Room destination: `skin-soft-tissue-skin-grafting`; section IDs verified in `skinGraftingLessonScaffold`. No Study Room lesson prose, checkpoints, MCQs, routes or XP modified.
 - Contemporary cross-checks: 2024 meshed-vs-sheet STSG review (PMID 39429304); 2024 STSG donor-site review (PMID 39296609); 2025 updated STSG/FTSG clinical reviews; 2024 second-degree burn consensus.
@@ -744,7 +744,7 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 
 
 ## 2026-12-06 — Pearls Chapter 91: Basic Statistical Methods
-- Inspected Pearls of Wisdom Chapter 91, printed pp. 853–860, and added **35 original flashcards** in `src/data/pearlsChapter91.ts`.
+- Inspected Pearls of Wisdom Chapter 91, printed pp. 853–860, and added **34 original flashcards** in `src/data/pearlsChapter91.ts`.
 - Integrated `chapter91Cards` into `src/data/pearlsFlashcards.ts`. The repository has no appropriate existing Study Room lesson for biostatistics/research methods; following the explicit decision, this is an independent **Research & Evidence** deck using the internal grouping key `pearls-chapter-91`. No Study Room lesson was created or modified.
 - Coverage: descriptive statistics; mean/median/mode; SD versus SE; range and IQR; variable types; test selection; parametric assumptions; independent and paired t-tests; Mann–Whitney U and Wilcoxon signed-rank; ANOVA, Kruskal–Wallis and repeated-measures methods; chi-square/Fisher exact; P values and confidence intervals; correlation and regression; logistic regression; Type I/II errors and power; sample-size planning; evidence-based medicine and evidence hierarchies; sensitivity, specificity, PPV/NPV; selection, confounding, measurement, recall and lead-time bias.
 - Accuracy safeguards: P value is not the probability that the null hypothesis is true; frequentist 95% CI interpretation is stated correctly; test selection is based on design, pairedness, outcome type and assumptions rather than a simplistic variable-type lookup; Mann–Whitney is not automatically a median test; chi-square/Fisher selection uses expected counts; non-significance is not proof of no effect; predictive values are prevalence-dependent; correlation is not causation; evidence hierarchies are question- and quality-dependent.

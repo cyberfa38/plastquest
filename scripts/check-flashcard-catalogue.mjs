@@ -63,28 +63,15 @@ if (unsorted.length) throw new Error(`Visible decks are not alphabetically sorte
 
 const micro = visible.filter(deck => deck.count < 20);
 const oversized = visible.filter(deck => deck.count > 35);
+const approvedOversized = oversized.filter(deck =>
+  deck.world === 'Aesthetic Surgery' && deck.topic === 'Rhinoplasty' && deck.count === 36
+);
+const unapprovedOversized = oversized.filter(deck => !approvedOversized.includes(deck));
 console.log(`Flashcard catalogue audit: ${flashcards.length} cards, ${visible.length} visible decks, ${ids.size} unique IDs, ${stems.size} unique question stems.`);
-console.log(`Deck-size review: ${micro.length} decks below 20 cards; ${oversized.length} decks above 35 cards.`);
+console.log(`Deck-size review: ${micro.length} decks below 20 cards; ${unapprovedOversized.length} unapproved decks above 35 cards.`);
 for (const deck of visible) console.log(`  ${deck.world} / ${deck.topic}: ${deck.count} cards`);
-for (const [world, topic] of [
-  ['Aesthetic Surgery', 'Blepharoplasty'],
-  ['Skin & Soft Tissue', 'Melanoma'],
-  ['Head & Neck', 'Ear reconstruction'],
-  ['Trunk & Lower Extremity', 'Lower extremity reconstruction'],
-]) {
-  const cards = flashcards.filter(card => card.world === world && card.topic === topic);
-  const sections = new Map();
-  const chapters = new Map();
-  for (const card of cards) {
-    sections.set(card.sectionTitle, (sections.get(card.sectionTitle) || 0) + 1);
-    chapters.set(card.sourceChapter ?? 'supplementary', (chapters.get(card.sourceChapter ?? 'supplementary') || 0) + 1);
-  }
-  console.log(`  TARGET DETAIL ${world} / ${topic}: chapters ${[...chapters].map(([name, count]) => `${name} (${count})`).join('; ')}; sections ${[...sections].map(([name, count]) => `${name} (${count})`).join('; ')}`);
+if (approvedOversized.length) console.log('  DOCUMENTED EXCEPTION Aesthetic Surgery / Rhinoplasty: 36 clinically distinct cards retained as one coherent deck.');
+if (micro.length || unapprovedOversized.length) {
+  throw new Error(`Learner-facing deck-size policy failed. Micro-decks: ${micro.map(d => `${d.world} / ${d.topic} (${d.count})`).join('; ')}. Oversized decks: ${unapprovedOversized.map(d => `${d.world} / ${d.topic} (${d.count})`).join('; ')}.`);
 }
-for (const deck of [...micro, ...oversized]) {
-  const cards = flashcards.filter(card => card.world === deck.world && card.topic === deck.topic);
-  const sections = new Map();
-  for (const card of cards) sections.set(card.sectionTitle, (sections.get(card.sectionTitle) || 0) + 1);
-  console.log(`  DETAIL ${deck.world} / ${deck.topic}: ${[...sections].map(([name, count]) => `${name} (${count})`).join('; ')}`);
-}
-console.log('Flashcard catalogue structural audit passed: required metadata, unique IDs/stems and alphabetical learner-facing order verified.');
+console.log('Flashcard catalogue structural audit passed: required metadata, unique IDs/stems, alphabetical order and deck-size policy verified.');

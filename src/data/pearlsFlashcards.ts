@@ -16,6 +16,7 @@ export type PearlsFlashcard = Flashcard & {
 export const pearlsFlashcards: PearlsFlashcard[] = [
   {
     id: 'pearls:ch32:felon-definition',
+    sectionTitle: 'Felon',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
     sectionId: "felon",
     question: 'What anatomical feature defines a felon?',
@@ -27,6 +28,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch32:felon-organism',
+    sectionTitle: 'Felon',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
     sectionId: "felon",
     question: 'Which pathogen is most commonly associated with a felon?',
@@ -38,6 +40,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch32:felon-incisions',
+    sectionTitle: 'Felon',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
     sectionId: "felon",
     question: 'Which incision patterns are described for drainage of a felon?',
@@ -49,6 +52,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch32:fishmouth-risk',
+    sectionTitle: 'Felon',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
     sectionId: "felon",
     question: 'Why should a fish-mouth incision be avoided when draining a felon?',
@@ -71,6 +75,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch32:flexor-sheath-anatomy',
+    sectionTitle: 'Pyogenic flexor tenosynovitis',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
     sectionId: "flexor-tenosynovitis",
     question: 'Between which layers does pyogenic flexor tenosynovitis develop?',
@@ -82,6 +87,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch32:kanavel-signs',
+    sectionTitle: 'Pyogenic flexor tenosynovitis',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
     sectionId: "flexor-tenosynovitis",
     question: 'What four examination findings make up Kanavel’s signs?',
@@ -93,6 +99,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch32:tenosynovitis-markers',
+    sectionTitle: 'Pyogenic flexor tenosynovitis',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
     sectionId: "flexor-tenosynovitis",
     question: 'Which inflammatory blood tests may support the diagnosis of pyogenic flexor tenosynovitis?',
@@ -104,6 +111,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch32:radial-ulnar-bursa',
+    sectionTitle: 'Palmar bursae',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
     sectionId: "deep-space-anatomy",
     question: 'Which digits have flexor sheaths that communicate with the palmar bursae?',
@@ -115,6 +123,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch32:horseshoe-abscess',
+    sectionTitle: 'Deep-space infection',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
     sectionId: "deep-space-anatomy",
     question: 'What anatomical connection produces a horseshoe abscess of the hand?',
@@ -126,6 +135,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch32:parona-spread',
+    sectionTitle: 'Deep-space infection',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
     sectionId: "deep-space-anatomy",
     question: 'A patient with little-finger flexor sheath infection develops acute carpal tunnel symptoms. What extension should be suspected?',
@@ -137,6 +147,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch32:collar-button',
+    sectionTitle: 'Deep-space infection',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
     sectionId: "deep-space-abscess",
     question: 'What is the characteristic anatomical pattern of a collar-button abscess?',
@@ -148,6 +159,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch32:collar-button-posture',
+    sectionTitle: 'Deep-space infection',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
     sectionId: "deep-space-abscess",
     question: 'What resting digit posture may help distinguish a collar-button abscess from a simple dorsal subcutaneous abscess?',
@@ -159,6 +171,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch32:deep-space-organisms',
+    sectionTitle: 'Deep-space infection',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
     sectionId: "deep-space-abscess",
     question: 'Which broad bacterial groups are commonly implicated in deep-space hand infections?',
@@ -170,6 +183,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch32:thenar-thumb-posture',
+    sectionTitle: 'Thenar-space infection',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
     sectionId: "deep-space-abscess",
     question: 'Why may the thumb rest in marked abduction in a thenar-space infection?',
@@ -181,6 +195,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch32:infection-mimics',
+    sectionTitle: 'Differential diagnosis',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
     sectionId: "infection-overview",
     question: 'Name four non-infectious or alternative conditions that can mimic a hand infection.',
@@ -192,6 +207,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch32:septic-arthritis-organism',
+    sectionTitle: 'Septic arthritis',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
     sectionId: "septic-arthritis",
     question: 'Which organism is the leading cause of septic arthritis in the hand and wrist?',
@@ -203,6 +219,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch32:septic-arthritis-diagnosis',
+    sectionTitle: 'Septic arthritis',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
     sectionId: "septic-arthritis",
     question: 'What investigation provides definitive microbiological assessment in suspected septic arthritis?',
@@ -214,6 +231,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch32:hand-osteomyelitis-site',
+    sectionTitle: 'Osteomyelitis',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
     sectionId: "osteomyelitis-and-implants",
     question: 'Which bone region is a common site of osteomyelitis in the hand?',
@@ -225,6 +243,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch32:necrotising-fasciitis',
+    sectionTitle: 'Necrotising infection',
     lessonId: 'hand-infections', topic: 'Hand infections', world: 'Hand & Upper Extremity',
     sectionId: "necrotising-infection",
     question: 'Which organism is classically associated with necrotising fasciitis?',
@@ -237,6 +256,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
 
   {
     id: 'pearls:ch12:tattoo-wavelength-examples',
+    topic: 'Lasers',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Tattoo wavelength selection',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "tattoo-wavelength-examples",
     question: 'Which Q-switched wavelengths are commonly matched to dark versus red-orange tattoo pigments?',
@@ -248,6 +270,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch12:hair-removal-wavelengths',
+    topic: 'Lasers',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Laser hair reduction',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "hair-removal-wavelengths",
     question: 'Which wavelengths are commonly used for laser hair reduction, and which is often preferred in darker phototypes?',
@@ -259,6 +284,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch12:spot-size-penetration',
+    topic: 'Lasers',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Laser parameters',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "spot-size-penetration",
     question: 'How does increasing laser spot size generally affect penetration depth in tissue?',
@@ -270,6 +298,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch12:trt-target-size',
+    topic: 'Lasers',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Thermal relaxation time',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "trt-target-size",
     question: 'How does target diameter influence its thermal relaxation time?',
@@ -281,6 +312,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch12:resurfacing-hsv-prophylaxis',
+    topic: 'Lasers',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Ablative resurfacing safety',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "resurfacing-hsv-prophylaxis",
     question: 'What is the role of antiviral prophylaxis before perioral ablative laser resurfacing?',
@@ -523,6 +557,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch13:janis-ha-occlusion-regimen',
+    sectionTitle: 'Hyaluronic acid vascular compromise',
     lessonId: 'soft-tissue-fillers', topic: 'Soft-tissue fillers', world: 'Aesthetic Surgery',
     sectionId: "stf-vascular-management",
     question: "What treatment principle guides hyaluronidase use for suspected cutaneous vascular occlusion caused by an HA filler?",
@@ -535,6 +570,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch13:janis-occlusion-adjuncts-vision',
+    sectionTitle: 'Vascular compromise and visual symptoms',
     lessonId: 'soft-tissue-fillers', topic: 'Soft-tissue fillers', world: 'Aesthetic Surgery',
     sectionId: "stf-vascular-management",
     question: 'What is the priority when a patient develops visual symptoms during or after facial filler injection?',
@@ -569,6 +605,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch13:static-vs-dynamic-rhytids',
+    sectionTitle: 'Filler indications',
     lessonId: 'soft-tissue-fillers', topic: 'Soft-tissue fillers', world: 'Aesthetic Surgery',
     sectionId: "stf-selection",
     question: 'How do you choose between a soft-tissue filler and a neuromodulator for facial rhytids?',
@@ -580,6 +617,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch13:ha-g-prime',
+    sectionTitle: 'Hyaluronic acid filler rheology',
     lessonId: 'soft-tissue-fillers', topic: 'Soft-tissue fillers', world: 'Aesthetic Surgery',
     sectionId: "stf-ha-properties",
     question: 'What does G′ (elastic modulus) tell you when selecting a hyaluronic acid filler?',
@@ -591,6 +629,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch13:filler-contraindications',
+    sectionTitle: 'Patient selection',
     lessonId: 'soft-tissue-fillers', topic: 'Soft-tissue fillers', world: 'Aesthetic Surgery',
     sectionId: "stf-contraindications",
     question: 'Which local condition is a reason to defer elective filler injection?',
@@ -602,6 +641,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch13:pmma-skin-test',
+    sectionTitle: 'Permanent fillers',
     lessonId: 'soft-tissue-fillers', topic: 'Soft-tissue fillers', world: 'Aesthetic Surgery',
     sectionId: "stf-pmma-fat",
     question: "Why may a bovine-collagen-coated PMMA filler require a pre-injection skin test?",
@@ -613,6 +653,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch13:vascular-occlusion-first-actions',
+    sectionTitle: 'Vascular occlusion response',
     lessonId: 'soft-tissue-fillers', topic: 'Soft-tissue fillers', world: 'Aesthetic Surgery',
     sectionId: "stf-vascular-management",
     question: 'What are the first actions when vascular occlusion is suspected during filler injection?',
@@ -624,6 +665,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch13:ha-filler-reversibility',
+    sectionTitle: 'Filler complications',
     lessonId: 'soft-tissue-fillers', topic: 'Soft-tissue fillers', world: 'Aesthetic Surgery',
     sectionId: "stf-ha",
     question: 'Which commonly used filler class can be enzymatically dissolved with hyaluronidase?',
@@ -866,6 +908,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch14:hair-removal-contrast',
+    topic: 'Lasers',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Laser hair removal patient selection',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "hair-tattoo",
     question: 'Which hair and skin combination traditionally gives the greatest contrast for laser hair removal?',
@@ -877,6 +922,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch14:gray-hair-laser',
+    topic: 'Lasers',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Laser hair removal limitations',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "hair-tattoo",
     question: 'Why does laser hair removal respond poorly to white or grey hair?',
@@ -888,6 +936,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch14:ndyag-dark-phototype',
+    topic: 'Lasers',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Laser hair removal in darker skin',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "hair-tattoo",
     question: 'Which laser wavelength is commonly preferred for hair reduction in darker Fitzpatrick phototypes?',
@@ -899,6 +950,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch14:post-transplant-shedding',
+    sectionTitle: 'Post-transplant hair growth',
     lessonId: 'hair-transplantation', topic: 'Hair transplantation', world: 'Aesthetic Surgery',
     sectionId: "ht-aftercare",
     question: 'Why may transplanted hair shafts shed during the first weeks after hair transplantation?',
@@ -910,6 +962,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch14:fue-transection-risk',
+    sectionTitle: 'FUE harvesting',
     lessonId: 'hair-transplantation', topic: 'Hair transplantation', world: 'Aesthetic Surgery',
     sectionId: "ht-techniques",
     question: 'Why can follicular transection occur during FUE harvesting?',
@@ -921,6 +974,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch14:fut-scalp-laxity',
+    sectionTitle: 'FUT donor planning',
     lessonId: 'hair-transplantation', topic: 'Hair transplantation', world: 'Aesthetic Surgery',
     sectionId: "ht-donor",
     question: 'Which donor-site factor is particularly important before harvesting a FUT strip?',
@@ -932,6 +986,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch14:postoperative-graft-protection',
+    sectionTitle: 'Postoperative care',
     lessonId: 'hair-transplantation', topic: 'Hair transplantation', world: 'Aesthetic Surgery',
     sectionId: "ht-aftercare",
     question: 'How should the scalp be washed during the early postoperative period after hair transplantation?',
@@ -943,6 +998,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch14:ipl-not-laser',
+    topic: 'Lasers',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Hair removal devices',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "ipl-not-laser",
     question: 'Why should intense pulsed light (IPL) not be described as a laser?',
@@ -954,6 +1012,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch31:glomus-triad',
+    sectionTitle: 'Glomus tumour',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
     sectionId: "vascular-tumours",
     question: 'Which three clinical features strongly suggest a subungual glomus tumour?',
@@ -965,6 +1024,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch31:mucous-cyst',
+    sectionTitle: 'Digital mucous cyst',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
     sectionId: "mucous-cyst-carpal-boss",
     question: 'A dorsal DIP-joint cyst is associated with a longitudinal nail groove. What is the likely diagnosis?',
@@ -976,6 +1036,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch31:common-hand-masses',
+    sectionTitle: 'Common hand masses',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
     sectionId: "mass-framework",
     question: 'What are the two most common masses of the hand?',
@@ -987,6 +1048,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch31:gctts-origin',
+    sectionTitle: 'Tenosynovial giant cell tumour',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
     sectionId: "giant-cell-tendon-sheath",
     question: 'From which structure does a localized tenosynovial giant cell tumour of the hand commonly arise?',
@@ -998,6 +1060,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch31:schwannoma-neurofibroma',
+    sectionTitle: 'Peripheral nerve tumours',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
     sectionId: "peripheral-nerve-tumours",
     question: 'What is the key anatomical difference between a schwannoma and a neurofibroma?',
@@ -1009,6 +1072,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch31:mpnst-nf1',
+    sectionTitle: 'Malignant peripheral nerve sheath tumour',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
     sectionId: "mpnst",
     question: 'Which genetic syndrome is a major risk factor for malignant peripheral nerve sheath tumour?',
@@ -1020,6 +1084,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch31:enchondroma-common',
+    sectionTitle: 'Enchondroma',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
     sectionId: "enchondroma",
     question: 'What is the most common benign primary bone tumour of the hand?',
@@ -1031,6 +1096,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch31:enchondroma-fracture',
+    sectionTitle: 'Enchondroma',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
     sectionId: "enchondroma",
     question: 'How may an otherwise silent phalangeal enchondroma first become clinically apparent?',
@@ -1042,6 +1108,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch31:ollier-maffucci',
+    sectionTitle: 'Enchondromatosis syndromes',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
     sectionId: "benign-bone-overview",
     question: 'How do Ollier disease and Maffucci syndrome differ?',
@@ -1053,6 +1120,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch31:osteoid-osteoma-pain',
+    sectionTitle: 'Osteoid osteoma',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
     sectionId: "other-benign-bone",
     question: 'What pain pattern is characteristic of an osteoid osteoma?',
@@ -1064,6 +1132,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch31:giant-cell-bone-distal-radius',
+    sectionTitle: 'Giant cell tumour of bone',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
     sectionId: "giant-cell-bone",
     question: 'Which primary bone tumour classically presents as a painful, expansile lytic lesion around the distal radius?',
@@ -1075,6 +1144,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch31:scc-hand',
+    sectionTitle: 'Cutaneous malignancy',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
     sectionId: "cutaneous-malignancy",
     question: 'Which cutaneous malignancy is classically the most common malignant tumour of the hand?',
@@ -1086,6 +1156,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch31:dfsp-presentation',
+    sectionTitle: 'Dermatofibrosarcoma protuberans',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
     sectionId: "soft-tissue-sarcoma-redflags",
     question: 'What is the typical clinical appearance of dermatofibrosarcoma protuberans (DFSP)?',
@@ -1097,6 +1168,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch31:epithelioid-sarcoma-spread',
+    sectionTitle: 'Epithelioid sarcoma',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
     sectionId: "sarcoma-subtypes",
     question: 'What pattern of local spread makes epithelioid sarcoma of the hand particularly challenging?',
@@ -1108,6 +1180,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch31:soft-tissue-mass-imaging',
+    sectionTitle: 'Tumour imaging',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
     sectionId: "sarcoma-imaging-biopsy",
     question: 'Which imaging modality is preferred for local characterisation and staging of a suspicious deep soft-tissue mass in the hand?',
@@ -1119,6 +1192,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch31:sarcoma-core-biopsy',
+    sectionTitle: 'Safe tumour biopsy',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
     sectionId: "sarcoma-imaging-biopsy",
     question: 'What is the usual biopsy method for a suspected soft-tissue sarcoma?',
@@ -1130,6 +1204,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch31:biopsy-incision',
+    sectionTitle: 'Safe tumour biopsy',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
     sectionId: "sarcoma-imaging-biopsy",
     question: 'If an open biopsy incision is required for an extremity tumour, how should it generally be oriented?',
@@ -1141,6 +1216,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch31:ct-vs-mri',
+    sectionTitle: 'Tumour imaging',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
     sectionId: "sarcoma-imaging-biopsy",
     question: 'In upper-extremity tumour assessment, what additional detail is CT particularly useful for?',
@@ -1152,6 +1228,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch31:vascular-malformation-not-neoplasm',
+    sectionTitle: 'Vascular lesions',
     lessonId: 'hand-masses', topic: 'Benign and malignant masses of the hand', world: 'Hand & Upper Extremity',
     sectionId: "vascular-tumours",
     question: 'Are vascular malformations true neoplasms?',
@@ -2116,6 +2193,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:goals',
+    topic: "Periorbital and Eyelid Surgery",
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Surgical goals",
     lessonId: "blepharoplasty",
     sectionId: "bl-definitions",
     question: "What are the principal goals of contemporary blepharoplasty?",
@@ -2127,6 +2207,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:dermatochalasis-vs-blepharochalasis',
+    topic: "Periorbital and Eyelid Surgery",
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Definitions",
     lessonId: "blepharoplasty",
     sectionId: "bl-definitions",
     question: "How do dermatochalasis and blepharochalasis differ?",
@@ -2138,6 +2221,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:involutional-ptosis-mechanism',
+    topic: "Periorbital and Eyelid Surgery",
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Ptosis",
     lessonId: "blepharoptosis",
     sectionId: "bp-acquired-patterns",
     question: "What is the usual anatomical cause of involutional (aponeurotic) ptosis?",
@@ -2149,6 +2235,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:ptosis-preop-mrd1',
+    topic: "Periorbital and Eyelid Surgery",
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Ptosis assessment",
     lessonId: "blepharoptosis",
     sectionId: "bp-measurements",
     question: "Which measurement should be documented to quantify upper-eyelid ptosis?",
@@ -2161,6 +2250,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
 
   {
     id: 'pearls:ch3:levator-function-measure',
+    topic: "Periorbital and Eyelid Surgery",
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Ptosis assessment",
     lessonId: "blepharoptosis",
     sectionId: "bp-levator-function",
     question: "How should levator function be measured accurately?",
@@ -2172,6 +2264,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:levator-function-ranges',
+    topic: "Periorbital and Eyelid Surgery",
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Ptosis assessment",
     lessonId: "blepharoptosis",
     sectionId: "bp-levator-function",
     question: "How is levator excursion generally categorised as good, moderate or poor?",
@@ -2183,6 +2278,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:upper-lid-layers',
+    topic: "Periorbital and Eyelid Surgery",
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Eyelid anatomy",
     lessonId: "eyelid-reconstruction",
     sectionId: "lamellar-anatomy",
     question: "From anterior to posterior, what are the principal layers of the upper eyelid?",
@@ -2194,6 +2292,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:eyelid-lamellae',
+    topic: "Periorbital and Eyelid Surgery",
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Eyelid anatomy",
     lessonId: "eyelid-reconstruction",
     sectionId: "lamellar-anatomy",
     question: "In the three-lamellar model, what forms the anterior, middle and posterior eyelid lamellae?",
@@ -2205,6 +2306,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:septum-arcus-marginalis',
+    topic: "Periorbital and Eyelid Surgery",
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Eyelid anatomy",
     lessonId: "eyelid-reconstruction",
     sectionId: "lamellar-anatomy",
     question: "Where does the orbital septum attach at the orbital rim?",
@@ -2216,6 +2320,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:lateral-canthal-tendon',
+    topic: "Periorbital and Eyelid Surgery",
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Canthal support",
     lessonId: "eyelid-reconstruction",
     sectionId: "functional-anatomy",
     question: "What is the key role of the lateral canthal tendon in eyelid support?",
@@ -2227,6 +2334,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:lower-lid-retractors',
+    topic: "Periorbital and Eyelid Surgery",
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Lower eyelid anatomy",
     lessonId: "eyelid-reconstruction",
     sectionId: "functional-anatomy",
     question: "Which structures form the principal lower-eyelid retractor system?",
@@ -2238,6 +2348,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:lockwood-ligament',
+    topic: "Periorbital and Eyelid Surgery",
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Lower eyelid anatomy",
     lessonId: "eyelid-reconstruction",
     sectionId: "functional-anatomy",
     question: "What is the functional role of Lockwood’s ligament?",
@@ -2249,6 +2362,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:lower-lid-fat-pads',
+    topic: "Periorbital and Eyelid Surgery",
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Orbital fat",
     lessonId: "eyelid-reconstruction",
     sectionId: "functional-anatomy",
     question: "How many fat compartments are described in the lower eyelid?",
@@ -2260,6 +2376,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:inferior-oblique-risk',
+    topic: "Periorbital and Eyelid Surgery",
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Surgical anatomy",
     lessonId: "blepharoplasty",
     sectionId: "bl-fat",
     question: "Which extraocular muscle is at risk when dissecting between the medial and central lower-lid fat pads?",
@@ -2271,6 +2390,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:eyelid-arterial-supply',
+    topic: "Periorbital and Eyelid Surgery",
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Vascular anatomy",
     lessonId: "eyelid-reconstruction",
     sectionId: "vascular-nerve",
     question: "Which arterial systems contribute to eyelid blood supply?",
@@ -2282,6 +2404,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:eyelid-sensory-innervation',
+    topic: "Periorbital and Eyelid Surgery",
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Innervation",
     lessonId: "eyelid-reconstruction",
     sectionId: "vascular-nerve",
     question: "Which trigeminal divisions provide most eyelid sensation?",
@@ -2293,6 +2418,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:tear-film-layers',
+    topic: "Periorbital and Eyelid Surgery",
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Ocular surface",
     lessonId: "blepharoplasty",
     sectionId: "bl-ocular",
     question: "How is the tear film organised in the modern TFOS DEWS II model?",
@@ -2304,6 +2432,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:tear-trough-ligament',
+    topic: "Periorbital and Eyelid Surgery",
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Retaining ligaments",
     lessonId: "eyelid-reconstruction",
     sectionId: "planning-principles",
     question: "Which retaining structure contributes to the medial tear-trough depression?",
@@ -2315,6 +2446,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:preop-bleph-assessment',
+    topic: "Periorbital and Eyelid Surgery",
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Preoperative assessment",
     lessonId: "blepharoplasty",
     sectionId: "bl-upper-exam",
     question: "Which domains must be assessed before planning blepharoplasty?",
@@ -2326,6 +2460,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:hertel-measurement',
+    topic: "Periorbital and Eyelid Surgery",
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Preoperative assessment",
     lessonId: "blepharoplasty",
     sectionId: "bl-ocular",
     question: "What does a Hertel exophthalmometer measure?",
@@ -2337,6 +2474,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:upper-bleph-marking-principle',
+    topic: "Periorbital and Eyelid Surgery",
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Operative planning",
     lessonId: "blepharoplasty",
     sectionId: "bl-markings",
     question: "What is the key safety principle when marking upper blepharoplasty skin excision?",
@@ -2348,6 +2488,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:asian-upper-lid-anatomy',
+    topic: "Periorbital and Eyelid Surgery",
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Anatomical variation",
     lessonId: "blepharoplasty",
     sectionId: "bl-asian",
     question: "What anatomical features may contribute to a low or absent supratarsal crease in some East Asian eyelids?",
@@ -2359,6 +2502,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:transconjunctival-approach',
+    topic: "Periorbital and Eyelid Surgery",
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Lower eyelid approach",
     lessonId: "blepharoplasty",
     sectionId: "bl-lower-approach",
     question: "When is a transconjunctival approach to lower blepharoplasty particularly useful?",
@@ -2370,6 +2516,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:orbitomalar-release',
+    topic: "Periorbital and Eyelid Surgery",
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Retaining ligaments",
     lessonId: "eyelid-reconstruction",
     sectionId: "planning-principles",
     question: "Which retaining structure is released when lower-lid fat is redraped into the midface?",
@@ -2381,6 +2530,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:canthopexy-vs-canthoplasty',
+    topic: "Periorbital and Eyelid Surgery",
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Lower eyelid support",
     lessonId: "blepharoplasty",
     sectionId: "bl-canthal",
     question: "How do lateral canthopexy and canthoplasty differ?",
@@ -2392,6 +2544,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:lagophthalmos-definition',
+    topic: "Periorbital and Eyelid Surgery",
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Complications",
     lessonId: "blepharoplasty",
     sectionId: "bl-complications",
     question: "What is lagophthalmos, and why is it important after blepharoplasty?",
@@ -2403,6 +2558,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:ptosis-congenital-vs-aponeurotic',
+    topic: "Periorbital and Eyelid Surgery",
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Ptosis surgery",
     lessonId: "blepharoptosis",
     sectionId: "bp-classification",
     question: "How does levator function typically differ between classic congenital ptosis and aponeurotic ptosis?",
@@ -2414,6 +2572,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:myasthenic-ptosis-pattern',
+    topic: "Periorbital and Eyelid Surgery",
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Differential diagnosis",
     lessonId: "blepharoptosis",
     sectionId: "bp-examination",
     question: "What clinical pattern should raise suspicion of myasthenia gravis in a patient with ptosis?",
@@ -2425,6 +2586,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:retrobulbar-haematoma-redflags',
+    topic: "Periorbital and Eyelid Surgery",
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Sight-threatening complications",
     lessonId: "blepharoplasty",
     sectionId: "bl-retrobulbar",
     question: "After blepharoplasty, which symptoms should trigger immediate concern for a retrobulbar haematoma?",
@@ -2436,6 +2600,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:lower-lid-malposition',
+    topic: "Periorbital and Eyelid Surgery",
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Complications",
     lessonId: "blepharoplasty",
     sectionId: "bl-complications",
     question: "What is a major functional complication of lower blepharoplasty, and what can it lead to?",
@@ -2447,6 +2614,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:postbleph-diplopia',
+    topic: "Periorbital and Eyelid Surgery",
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Complications",
     lessonId: "blepharoplasty",
     sectionId: "bl-complications",
     question: "What are two mechanisms of diplopia after blepharoplasty?",
@@ -2458,6 +2628,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch3:chemosis',
+    topic: "Periorbital and Eyelid Surgery",
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Complications",
     lessonId: "blepharoplasty",
     sectionId: "bl-complications",
     question: "What is chemosis after eyelid surgery?",
@@ -2470,6 +2643,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
 
   {
     id: 'pearls:ch4:mechanism',
+    topic: 'Neurotoxins',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Mechanism",
     lessonId: "neurotoxins",
     sectionId: "nt-overview",
     question: "How does botulinum toxin type A reduce dynamic facial rhytids?",
@@ -2481,6 +2657,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch4:onset-peak',
+    topic: 'Neurotoxins',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Pharmacology",
     lessonId: "neurotoxins",
     sectionId: "nt-onset-duration",
     question: "When does the clinical effect of facial BoNT-A usually begin, and when is the peak effect assessed?",
@@ -2492,6 +2671,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch4:duration-facial',
+    topic: 'Neurotoxins',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Pharmacology",
     lessonId: "neurotoxins",
     sectionId: "nt-onset-duration",
     question: "How long does the aesthetic effect of facial BoNT-A commonly last?",
@@ -2503,6 +2685,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch4:concentration-volume',
+    topic: 'Neurotoxins',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Injection principles",
     lessonId: "neurotoxins",
     sectionId: "nt-preparation",
     question: "Why does injection concentration and volume matter when administering BoNT-A?",
@@ -2514,6 +2699,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch4:preinjection-assessment',
+    topic: 'Neurotoxins',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Patient assessment",
     lessonId: "neurotoxins",
     sectionId: "nt-assessment",
     question: "What should be documented before an aesthetic BoNT-A treatment?",
@@ -2525,6 +2713,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch4:brow-depressors',
+    topic: 'Neurotoxins',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Facial muscle anatomy",
     lessonId: "neurotoxins",
     sectionId: "nt-forehead",
     question: "Which muscles are the principal brow depressors?",
@@ -2536,6 +2727,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch4:brow-elevator',
+    topic: 'Neurotoxins',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Facial muscle anatomy",
     lessonId: "neurotoxins",
     sectionId: "nt-forehead",
     question: "Which muscle is the principal elevator of the brow?",
@@ -2547,6 +2741,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch4:orbicularis-regions',
+    topic: 'Neurotoxins',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Facial muscle anatomy",
     lessonId: "neurotoxins",
     sectionId: "nt-periorbital",
     question: "What are the three anatomical regions of orbicularis oculi from superficial peripheral to deep central?",
@@ -2558,6 +2755,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch4:upper-lid-elevators',
+    topic: 'Neurotoxins',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Facial muscle anatomy",
     lessonId: "neurotoxins",
     sectionId: "nt-periorbital",
     question: "Which muscles elevate the upper eyelid, and what is the secondary contribution of the brow?",
@@ -2569,6 +2769,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch4:post-toxin-ptosis',
+    topic: 'Neurotoxins',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Complications",
     lessonId: "neurotoxins",
     sectionId: "nt-complications",
     question: "What are the two principal mechanisms of upper-eyelid ptosis after glabellar or forehead BoNT-A?",
@@ -2580,6 +2783,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch4:mephisto-brow',
+    topic: 'Neurotoxins',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Complications",
     lessonId: "neurotoxins",
     sectionId: "nt-complications",
     question: "What produces the Mephisto (Spock) brow after BoNT-A?",
@@ -2591,6 +2797,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch4:total-brow-depression',
+    topic: 'Neurotoxins',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Complications",
     lessonId: "neurotoxins",
     sectionId: "nt-forehead",
     question: "Why can excessive frontalis treatment cause overall brow descent?",
@@ -2602,6 +2811,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch4:bunny-lines',
+    topic: 'Neurotoxins',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Regional applications",
     lessonId: "neurotoxins",
     sectionId: "nt-bunny-nose",
     question: "Which muscles contribute to bunny lines on the lateral nasal dorsum?",
@@ -2613,6 +2825,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch4:mentalis-peau-orange',
+    topic: 'Neurotoxins',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Regional applications",
     lessonId: "neurotoxins",
     sectionId: "nt-lower-face",
     question: "Which muscle causes a peau d’orange appearance of the chin, and which nearby muscles must be protected?",
@@ -2624,6 +2839,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch4:perioral-overtreatment',
+    topic: 'Neurotoxins',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Regional applications",
     lessonId: "neurotoxins",
     sectionId: "nt-perioral",
     question: "What functional problems can follow excessive BoNT-A weakening of the perioral muscles?",
@@ -2635,6 +2853,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch4:platysmal-bands',
+    topic: 'Neurotoxins',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Regional applications",
     lessonId: "neurotoxins",
     sectionId: "nt-neck",
     question: "Which muscle produces visible platysmal bands, and in which cases may BoNT-A help?",
@@ -2646,6 +2867,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch4:local-adverse-effects',
+    topic: 'Neurotoxins',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Adverse effects",
     lessonId: "neurotoxins",
     sectionId: "nt-complications",
     question: "What are common local adverse effects after percutaneous BoNT-A injection?",
@@ -2657,6 +2881,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch4:distant-spread-symptoms',
+    topic: 'Neurotoxins',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Safety",
     lessonId: "neurotoxins",
     sectionId: "nt-complications",
     question: "Which symptoms may indicate distant spread of botulinum toxin effect?",
@@ -2668,6 +2895,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch4:neuromuscular-risk',
+    topic: 'Neurotoxins',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Patient selection",
     lessonId: "neurotoxins",
     sectionId: "nt-contraindications",
     question: "Why do neuromuscular-junction disorders require particular caution before BoNT-A treatment?",
@@ -2679,6 +2909,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch4:drug-interactions',
+    topic: 'Neurotoxins',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Safety",
     lessonId: "neurotoxins",
     sectionId: "nt-contraindications",
     question: "Which medication groups may potentiate the effect of BoNT-A?",
@@ -2690,6 +2923,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch4:injection-site-contraindication',
+    topic: 'Neurotoxins',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Patient selection",
     lessonId: "neurotoxins",
     sectionId: "nt-contraindications",
     question: "Which two patient or site factors are clear reasons not to proceed with BoNT-A injection?",
@@ -2701,6 +2937,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch4:medical-setting',
+    topic: 'Neurotoxins',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Patient safety",
     lessonId: "neurotoxins",
     sectionId: "nt-regulatory",
     question: "Why should BoNT-A injections be performed in an appropriate clinical setting rather than a social or informal setting?",
@@ -2712,6 +2951,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch4:brand-unit-noninterchangeability',
+    topic: 'Neurotoxins',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Dosing and formulations",
     lessonId: "neurotoxins",
     sectionId: "nt-products",
     question: "Why must units of different botulinum toxin preparations not be converted directly?",
@@ -2723,6 +2965,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch4:reconstitution-storage',
+    topic: 'Neurotoxins',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Preparation and handling",
     lessonId: "neurotoxins",
     sectionId: "nt-preparation",
     question: "What is the safe default for handling reconstituted BoNT-A?",
@@ -2734,6 +2979,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch4:crow-feet-snap-test',
+    topic: 'Neurotoxins',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Patient assessment",
     lessonId: "neurotoxins",
     sectionId: "nt-periorbital",
     question: "What lower-eyelid assessment is important before treating lateral canthal lines with BoNT-A?",
@@ -2745,6 +2993,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch4:units-of-botulinum-toxin',
+    topic: 'Neurotoxins',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Dosing and formulations",
     lessonId: "neurotoxins",
     sectionId: "nt-serotypes",
     question: "What does one unit of botulinum toxin represent in the biological potency assay?",
@@ -2756,6 +3007,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch5:indications',
+    topic: 'Brow Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Indications",
     lessonId: "brow-lift",
     sectionId: "br-selection",
     question: "Which findings support consideration of surgical upper-face rejuvenation?",
@@ -2767,6 +3021,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch5:frontalis-function',
+    topic: 'Brow Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Muscle anatomy",
     lessonId: "brow-lift",
     sectionId: "br-anatomy",
     question: "What is the principal action of the frontalis muscle?",
@@ -2778,6 +3035,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch5:brow-depressors',
+    topic: 'Brow Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Muscle anatomy",
     lessonId: "brow-lift",
     sectionId: "br-anatomy",
     question: "Which muscles contribute to brow depression?",
@@ -2789,6 +3049,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch5:corrugator-attachments',
+    topic: 'Brow Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Muscle anatomy",
     lessonId: "brow-lift",
     sectionId: "br-anatomy",
     question: "Where does the corrugator supercilii originate and insert?",
@@ -2800,6 +3063,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch5:corrugator-resection-effect',
+    topic: 'Brow Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Operative anatomy",
     lessonId: "brow-lift",
     sectionId: "br-muscle",
     question: "What contour change can follow excessive corrugator resection?",
@@ -2811,6 +3077,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch5:supratrochlear-nerve',
+    topic: 'Brow Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Nerve preservation",
     lessonId: "brow-lift",
     sectionId: "br-innervation",
     question: "Which sensory nerve is particularly at risk during medial corrugator resection?",
@@ -2822,6 +3091,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch5:procerus-anatomy',
+    topic: 'Brow Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Muscle anatomy",
     lessonId: "brow-lift",
     sectionId: "br-anatomy",
     question: "Where does the procerus originate, and what brow movement does it produce?",
@@ -2833,6 +3105,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch5:brow-strain',
+    topic: 'Brow Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Preoperative assessment",
     lessonId: "brow-lift",
     sectionId: "br-assessment",
     question: "What does visible brow strain suggest during assessment for upper-eyelid surgery?",
@@ -2844,6 +3119,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch5:supraorbital-adhesions',
+    topic: 'Brow Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Retaining ligaments",
     lessonId: "brow-lift",
     sectionId: "br-planes",
     question: "Where do the supraorbital ligamentous adhesions run, and where do they terminate laterally?",
@@ -2855,6 +3133,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch5:tla-sentinel-vein',
+    topic: 'Brow Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Retaining ligaments",
     lessonId: "brow-lift",
     sectionId: "br-planes",
     question: "What important structures are clustered around the temporal ligamentous adhesion?",
@@ -2866,6 +3147,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch5:temporal-fascia-layers',
+    topic: 'Brow Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Temporal anatomy",
     lessonId: "brow-lift",
     sectionId: "br-anatomy",
     question: "From superficial to deep, what are the principal fascial layers of the temple?",
@@ -2877,6 +3161,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch5:tpf-continuity',
+    topic: 'Brow Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Temporal anatomy",
     lessonId: "brow-lift",
     sectionId: "br-anatomy",
     question: "Which facial and scalp structures are continuous with the superficial temporal fascia?",
@@ -2888,6 +3175,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch5:frontal-branch-course',
+    topic: 'Brow Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Nerve preservation",
     lessonId: "brow-lift",
     sectionId: "br-innervation",
     question: "In which fascial layer does the frontal branch of the facial nerve travel in the temple?",
@@ -2899,6 +3189,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch5:forehead-sensory-nerves',
+    topic: 'Brow Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Nerve anatomy",
     lessonId: "brow-lift",
     sectionId: "br-innervation",
     question: "Which two nerves provide most forehead sensation, and where do they usually emerge?",
@@ -2910,6 +3203,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch5:sentinel-vein-significance',
+    topic: 'Brow Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Operative anatomy",
     lessonId: "brow-lift",
     sectionId: "br-planes",
     question: "Why is the sentinel vein an important landmark during endoscopic brow lift?",
@@ -2921,6 +3217,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch5:corrugator-transbleph',
+    topic: 'Brow Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Operative approach",
     lessonId: "brow-lift",
     sectionId: "br-approaches",
     question: "Through which plane can the corrugator be approached via an upper blepharoplasty incision?",
@@ -2932,6 +3231,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch5:endoscopic-relative-contra',
+    topic: 'Brow Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Patient selection",
     lessonId: "brow-lift",
     sectionId: "br-selection",
     question: "Which forehead features can make an endoscopic brow lift technically difficult?",
@@ -2943,6 +3245,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch5:high-forehead-advancement',
+    topic: 'Brow Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Operative options",
     lessonId: "brow-lift",
     sectionId: "br-approaches",
     question: "What procedure can lower a high hairline while rejuvenating the forehead?",
@@ -2954,6 +3259,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch5:postbleph-brow-descent',
+    topic: 'Brow Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Combined planning",
     lessonId: "brow-lift",
     sectionId: "br-differential",
     question: "Why can the brow appear lower after upper blepharoplasty even when the brow was not directly operated on?",
@@ -2965,6 +3273,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch5:internal-browpexy',
+    topic: 'Brow Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Operative options",
     lessonId: "brow-lift",
     sectionId: "br-approaches",
     question: "What is the main role and limitation of internal browpexy through an upper blepharoplasty incision?",
@@ -2976,6 +3287,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch5:temporal-lift-indications',
+    topic: 'Brow Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Operative options",
     lessonId: "brow-lift",
     sectionId: "br-selection",
     question: "Which findings are typical indications for a temporal lift?",
@@ -2987,6 +3301,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch5:endoscopic-dissection-plane',
+    topic: 'Brow Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Operative anatomy",
     lessonId: "brow-lift",
     sectionId: "br-planes",
     question: "What are the principal dissection planes in an endoscopic brow lift?",
@@ -2998,6 +3315,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch5:frontal-branch-neuropraxia',
+    topic: 'Brow Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Complications",
     lessonId: "brow-lift",
     sectionId: "br-complications",
     question: "What is a likely explanation for temporary unilateral brow weakness after blunt endoscopic brow-lift dissection in the sentinel-vein region?",
@@ -3009,6 +3329,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch5:brow-fixation-options',
+    topic: 'Brow Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Fixation",
     lessonId: "brow-lift",
     sectionId: "br-fixation",
     question: "Name common methods used to secure the elevated brow during endoscopic brow lift.",
@@ -3020,6 +3343,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch5:normal-brow-position',
+    topic: 'Brow Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Aesthetic assessment",
     lessonId: "brow-lift",
     sectionId: "br-assessment",
     question: "How should normal brow position be assessed before planning a brow lift?",
@@ -3031,6 +3357,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch5:corrugator-dual-innervation',
+    topic: 'Brow Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Motor nerve anatomy",
     lessonId: "brow-lift",
     sectionId: "br-innervation",
     question: "How is the corrugator supercilii innervated, and why does this matter during selective denervation?",
@@ -3042,6 +3371,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch5:mephisto-brow',
+    topic: 'Brow Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Aesthetic complications",
     lessonId: "brow-lift",
     sectionId: "br-complications",
     question: "What causes the Mephisto brow after botulinum toxin treatment, and how can it be corrected?",
@@ -3053,6 +3385,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch5:elastic-band-principle',
+    topic: 'Brow Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Fixation mechanics",
     lessonId: "brow-lift",
     sectionId: "br-fixation",
     question: "What does the elastic-band principle explain in brow-lift fixation?",
@@ -3064,6 +3399,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch5:temporal-dissection-plane',
+    topic: 'Brow Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Nerve-safe dissection",
     lessonId: "brow-lift",
     sectionId: "br-planes",
     question: "In which plane should temporal dissection proceed during an endoscopic brow lift to protect the frontal branch?",
@@ -3075,6 +3413,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch6:ageing-factors',
+    topic: 'Face Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Ageing",
     lessonId: "face-lift",
     sectionId: "fl-ageing",
     question: "Which broad factors contribute to facial ageing relevant to facelift planning?",
@@ -3086,6 +3427,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch6:poor-result-factors',
+    topic: 'Face Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Patient selection",
     lessonId: "face-lift",
     sectionId: "fl-risk",
     question: "Which skin and tissue features can limit the quality of a facelift result?",
@@ -3097,6 +3441,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch6:smas-continuity',
+    topic: 'Face Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "SMAS anatomy",
     lessonId: "face-lift",
     sectionId: "fl-smas",
     question: "From superior to inferior, which structures are continuous with the SMAS?",
@@ -3108,6 +3455,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch6:deep-temporal-fascia',
+    topic: 'Face Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Fascial anatomy",
     lessonId: "face-lift",
     sectionId: "fl-smas",
     question: "What happens to the deep temporal fascia as it continues inferiorly?",
@@ -3119,6 +3469,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch6:retaining-ligaments-types',
+    topic: 'Face Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Retaining ligaments",
     lessonId: "face-lift",
     sectionId: "fl-ageing",
     question: "Which three retaining-ligament groups are emphasised in facelift anatomy?",
@@ -3130,6 +3483,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch6:retaining-ligaments-effects',
+    topic: 'Face Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Retaining ligaments",
     lessonId: "face-lift",
     sectionId: "fl-ageing",
     question: "Which ageing changes are associated with the zygomatic, masseteric cutaneous and orbicularis retaining ligaments?",
@@ -3141,6 +3497,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch6:skin-smas-vectors',
+    topic: 'Face Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Lift vectors",
     lessonId: "face-lift",
     sectionId: "fl-vectors",
     question: "How do the typical vectors of skin redraping and SMAS repositioning differ in facelift surgery?",
@@ -3152,6 +3511,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch6:skin-only-vs-smas',
+    topic: 'Face Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Facelift techniques",
     lessonId: "face-lift",
     sectionId: "fl-skinonly",
     question: "What is the main limitation of a skin-only facelift?",
@@ -3163,6 +3525,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch6:smas-plication',
+    topic: 'Face Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Facelift techniques",
     lessonId: "face-lift",
     sectionId: "fl-smas",
     question: "In which patient may SMAS plication be particularly useful?",
@@ -3174,6 +3539,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch6:formal-smas-elevation',
+    topic: 'Face Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Facelift techniques",
     lessonId: "face-lift",
     sectionId: "fl-smas",
     question: "What is the potential advantage of formal SMAS elevation compared with plication alone?",
@@ -3185,6 +3553,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch6:lateral-smasectomy',
+    topic: 'Face Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Facelift techniques",
     lessonId: "face-lift",
     sectionId: "fl-smas",
     question: "What is the defining manoeuvre in a lateral SMASectomy?",
@@ -3196,6 +3567,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch6:macs-lift',
+    topic: 'Face Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Facelift techniques",
     lessonId: "face-lift",
     sectionId: "fl-macs",
     question: "What is the key suspension principle of a MACS lift?",
@@ -3207,6 +3581,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch6:deep-plane-principle',
+    topic: 'Face Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Facelift techniques",
     lessonId: "face-lift",
     sectionId: "fl-deepplane",
     question: "What distinguishes a deep-plane facelift from separate skin and SMAS mobilisation?",
@@ -3218,6 +3595,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch6:subperiosteal-limit',
+    topic: 'Face Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Facelift techniques",
     lessonId: "face-lift",
     sectionId: "fl-subperiosteal",
     question: "Which facial region is principally addressed by a subperiosteal facelift through a temporal or lower-lid approach?",
@@ -3229,6 +3609,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch6:secondary-facelift',
+    topic: 'Face Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Revision surgery",
     lessonId: "face-lift",
     sectionId: "fl-secondary",
     question: "What makes dissection during a secondary facelift more demanding than during a primary facelift?",
@@ -3240,6 +3623,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch6:facial-nerve-branches',
+    topic: 'Face Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Nerve preservation",
     lessonId: "face-lift",
     sectionId: "fl-nerves",
     question: "Which facial nerve branch is described as the most frequently injured during rhytidectomy, and why may the deficit be clinically subtle?",
@@ -3251,6 +3637,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch6:temporal-branch-safety',
+    topic: 'Face Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Nerve preservation",
     lessonId: "face-lift",
     sectionId: "fl-nerves",
     question: "What are the safe-plane principles for protecting the temporal branch during facelift dissection?",
@@ -3262,6 +3651,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch6:marginal-mandibular',
+    topic: 'Face Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Nerve preservation",
     lessonId: "face-lift",
     sectionId: "fl-nerves",
     question: "Which lower-lip movements are weakened by marginal mandibular nerve injury?",
@@ -3273,6 +3665,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch6:great-auricular-nerve',
+    topic: 'Face Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Sensory nerve preservation",
     lessonId: "face-lift",
     sectionId: "fl-nerves",
     question: "Where is the great auricular nerve particularly vulnerable during facelift surgery, and what does it supply?",
@@ -3284,6 +3679,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch6:cervical-vs-marginal',
+    topic: 'Face Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Postoperative assessment",
     lessonId: "face-lift",
     sectionId: "fl-nerves",
     question: "How can lower-face examination help distinguish cervical branch injury from marginal mandibular nerve injury?",
@@ -3295,6 +3693,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch6:immediate-nerve-weakness',
+    topic: 'Face Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Postoperative assessment",
     lessonId: "face-lift",
     sectionId: "fl-nerves",
     question: "What is a common explanation for motor weakness appearing within hours after facelift surgery?",
@@ -3306,6 +3707,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch6:neck-deformity-causes',
+    topic: 'Face Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Neck assessment",
     lessonId: "face-lift",
     sectionId: "fl-neck",
     question: "What anatomical factors can produce an obtuse cervicomental angle?",
@@ -3317,6 +3721,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch6:submental-incision',
+    topic: 'Face Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Neck rejuvenation",
     lessonId: "face-lift",
     sectionId: "fl-neck",
     question: "When may a submental incision be needed during lower-face and neck rejuvenation?",
@@ -3328,6 +3735,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch6:neck-liposuction-selection',
+    topic: 'Face Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Neck rejuvenation",
     lessonId: "face-lift",
     sectionId: "fl-neck",
     question: "In which patients is neck liposuction most effective as a primary contouring manoeuvre?",
@@ -3339,6 +3749,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch6:conservative-neck-fat',
+    topic: 'Face Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Neck rejuvenation",
     lessonId: "face-lift",
     sectionId: "fl-neck",
     question: "Why should fat removal during neck rejuvenation be conservative?",
@@ -3350,6 +3763,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch6:haematoma-facelift',
+    topic: 'Face Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Complications",
     lessonId: "face-lift",
     sectionId: "fl-haematoma",
     question: "What is the most common major early complication after facelift, and what is the definitive treatment of an established haematoma?",
@@ -3361,6 +3777,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch6:facial-flap-perfusion',
+    topic: 'Face Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Flap vascularity",
     lessonId: "face-lift",
     sectionId: "fl-skin",
     question: "Why should medial facial skin-flap dissection be conservative during a facelift?",
@@ -3372,6 +3791,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch6:malar-fat-vascularity',
+    topic: 'Face Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Midface mobilisation",
     lessonId: "face-lift",
     sectionId: "fl-skin",
     question: "How can aggressive mobilisation of the malar fat pad cause postoperative cheek hollowing?",
@@ -3383,6 +3805,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch6:haematoma-risk-factors',
+    topic: 'Face Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Complications",
     lessonId: "face-lift",
     sectionId: "fl-haematoma",
     question: "Which perioperative factors increase the risk of haematoma after rhytidectomy?",
@@ -3394,6 +3819,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch6:great-auricular-symptomatic-injury',
+    topic: 'Face Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Sensory nerve complications",
     lessonId: "face-lift",
     sectionId: "fl-nerves",
     question: "Which sensory nerve injury is a particularly common symptomatic nerve complication of facelift surgery?",
@@ -3405,6 +3833,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch6:skin-slough-risk',
+    topic: 'Face Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Complications",
     lessonId: "face-lift",
     sectionId: "fl-skin",
     question: "What technical and patient factors predispose to skin-flap dehiscence or slough after facelift?",
@@ -3416,6 +3847,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch6:alopecia-hairline-distortion',
+    topic: 'Face Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Incision and scar complications",
     lessonId: "face-lift",
     sectionId: "fl-incisions",
     question: "What are common causes of alopecia or hairline distortion after facelift surgery?",
@@ -3427,6 +3861,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch6:pixie-ear',
+    topic: 'Face Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Auricular complications",
     lessonId: "face-lift",
     sectionId: "fl-ear",
     question: "How can a pixie-ear deformity be prevented during facelift closure?",
@@ -3438,6 +3875,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch6:male-facelift-incision',
+    topic: 'Face Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Male facelift",
     lessonId: "face-lift",
     sectionId: "fl-incisions",
     question: "Why is a pretragal incision often favoured over a retrotragal incision in male facelift patients?",
@@ -3449,6 +3889,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch6:subperiosteal-facelift-selection',
+    topic: 'Face Lift',
+    world: 'Aesthetic Surgery',
+    sectionTitle: "Technique selection",
     lessonId: "face-lift",
     sectionId: "fl-subperiosteal",
     question: "Which patient is a reasonable candidate for an isolated subperiosteal midface lift?",
@@ -3460,6 +3903,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch7:indications',
+    sectionTitle: "Indications",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "clinical-assessment",
     question: "Which auricular deformities commonly lead patients to seek otoplasty?",
@@ -3471,6 +3915,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch7:prominent-ear-causes',
+    sectionTitle: "Deformity analysis",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "clinical-assessment",
     question: "Which three anatomical abnormalities commonly contribute to a prominent ear?",
@@ -3482,6 +3927,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch7:antihelix-deficiency',
+    sectionTitle: "Deformity analysis",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "deformity-correction",
     question: "Which two broad techniques can correct an underdeveloped antihelical fold?",
@@ -3493,6 +3939,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch7:mustarde-principle',
+    sectionTitle: "Suture techniques",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "deformity-correction",
     question: "What is the purpose of Mustardé sutures in otoplasty?",
@@ -3504,6 +3951,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch7:mustarde-suture-plane',
+    sectionTitle: "Suture techniques",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "deformity-correction",
     question: "Which tissues should Mustardé sutures capture, and which layer should they avoid?",
@@ -3515,6 +3963,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch7:gibson-principle',
+    sectionTitle: "Cartilage mechanics",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "deformity-correction",
     question: "What is Gibson’s principle as applied to otoplasty?",
@@ -3526,6 +3975,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch7:stenstrom-technique',
+    sectionTitle: "Cartilage mechanics",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "deformity-correction",
     question: "What is Stenström’s technique?",
@@ -3537,6 +3987,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch7:scoring-selectivity',
+    sectionTitle: "Cartilage mechanics",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "deformity-correction",
     question: "Why is routine cartilage scoring not necessary in every otoplasty?",
@@ -3548,6 +3999,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch7:conchal-assessment',
+    sectionTitle: "Conchal correction",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "deformity-correction",
     question: "How should the surgeon assess whether conchal reduction or setback is required?",
@@ -3559,6 +4011,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch7:conchal-reduction-vs-setback',
+    sectionTitle: "Conchal correction",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "deformity-correction",
     question: "What is the difference between conchal reduction and conchal setback?",
@@ -3570,6 +4023,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch7:furnas-sutures',
+    sectionTitle: "Suture techniques",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "deformity-correction",
     question: "What are Furnas sutures, and what do they correct?",
@@ -3581,6 +4035,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch7:furnas-pitfalls',
+    sectionTitle: "Suture techniques",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "deformity-correction",
     question: "What can happen if Furnas sutures are placed too posteriorly or too low?",
@@ -3592,6 +4047,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch7:lobule-assessment',
+    sectionTitle: "Deformity analysis",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "lobule-and-special",
     question: "Why must the lobule be reassessed after correcting the antihelix and concha?",
@@ -3603,6 +4059,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch7:lobule-setback',
+    sectionTitle: "Lobular correction",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "lobule-and-special",
     question: "Which structure is repositioned in the Webster method of lobular setback?",
@@ -3614,6 +4071,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch7:neonatal-molding-window',
+    sectionTitle: "Nonsurgical treatment",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "microtia-planning",
     question: "When should nonsurgical molding for a congenital auricular deformity ideally begin?",
@@ -3625,6 +4083,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch7:molding-limit',
+    sectionTitle: "Nonsurgical treatment",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "microtia-planning",
     question: "What is the main limitation of neonatal ear molding?",
@@ -3636,6 +4095,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch7:molding-pressure',
+    sectionTitle: "Nonsurgical treatment",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "microtia-planning",
     question: "What complication must be checked for during frequent reviews of an ear-molding device?",
@@ -3647,6 +4107,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch7:hidden-helix',
+    sectionTitle: "Overcorrection",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "complications",
     question: "What is the hidden-helix deformity after otoplasty?",
@@ -3658,6 +4119,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch7:telephone-deformity',
+    sectionTitle: "Contour complications",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "complications",
     question: "What causes the telephone deformity after otoplasty?",
@@ -3669,6 +4131,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch7:early-pain-haematoma',
+    sectionTitle: "Postoperative complications",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "complications",
     question: "A patient develops severe acute pain during the first 24 hours after otoplasty. What complication must be excluded urgently?",
@@ -3680,6 +4143,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch7:chondritis-risk',
+    sectionTitle: "Infection",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "complications",
     question: "Why is early recognition and treatment of infection after otoplasty important?",
@@ -3691,6 +4155,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch7:otoplasty-success',
+    sectionTitle: "Operative assessment",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "clinical-planning",
     question: "What is the key intraoperative principle for achieving a natural otoplasty result?",
@@ -3703,6 +4168,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
 
   {
     id: 'pearls:ch7:ear-vascular-supply',
+    sectionTitle: "Auricular anatomy",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "auricular-anatomy",
     question: "Which arteries provide the principal blood supply to the external ear?",
@@ -3714,6 +4180,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch7:great-auricular-nerve',
+    sectionTitle: "Auricular sensory anatomy",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "auricular-anatomy",
     question: "Which sensory nerve supplies most of the external ear, and where does it originate?",
@@ -3725,6 +4192,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch7:auriculotemporal-nerve',
+    sectionTitle: "Auricular sensory anatomy",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "auricular-anatomy",
     question: "Which nerve supplies sensation to the tragus and root of the helix?",
@@ -3736,6 +4204,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch7:timing-otoplasty',
+    sectionTitle: "Timing and patient selection",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "clinical-assessment",
     question: "At what age is elective otoplasty commonly considered in a child, and what should guide the timing?",
@@ -3747,6 +4216,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch7:preoperative-ear-assessment',
+    sectionTitle: "Preoperative assessment",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "clinical-assessment",
     question: "Which anatomical components must be assessed before planning correction of a prominent ear?",
@@ -3758,6 +4228,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch7:posterior-skin-excision',
+    sectionTitle: "Operative principles",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "deformity-correction",
     question: "Should posterior skin excision be used to reduce the projection of a prominent ear?",
@@ -3769,6 +4240,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch7:otoplasty-suture-extrusion',
+    sectionTitle: "Late complications",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "complications",
     question: "A patient develops a tender, palpable or exposed knot behind the ear months after Mustardé otoplasty. What is the likely problem?",
@@ -3780,6 +4252,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch7:chondritis-management',
+    sectionTitle: "Infection complications",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "complications",
     question: "How should established auricular chondritis after otoplasty be managed?",
@@ -3791,6 +4264,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch7:avoid-over-setback',
+    sectionTitle: "Aesthetic endpoints",
     lessonId: 'head-neck-ear-reconstruction', topic: 'Otoplasty', world: 'Aesthetic Surgery',
     sectionId: "clinical-planning",
     question: "What two findings help prevent an overcorrected, unnatural otoplasty result?",
@@ -3802,6 +4276,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch8:rhinoplasty-indications',
+    topic: 'Rhinoplasty',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Indications',
     lessonId: "rhinoplasty",
     sectionId: "rh-assessment-goals",
     question: "What are the three broad indications for rhinoplasty?",
@@ -3813,6 +4290,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch8:skin-envelope',
+    topic: 'Rhinoplasty',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Nasal soft-tissue envelope',
     lessonId: "rhinoplasty",
     sectionId: "rh-skin-envelope",
     question: "How does nasal skin differ between the upper two-thirds and lower third?",
@@ -3824,6 +4304,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch8:tip-blood-supply',
+    topic: 'Rhinoplasty',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Vascular anatomy',
     lessonId: "rhinoplasty",
     sectionId: "rh-vascular-nerve",
     question: "Which arterial territories contribute to nasal-tip perfusion?",
@@ -3835,6 +4318,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch8:lateral-nasal-vessel-risk',
+    topic: 'Rhinoplasty',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Vascular anatomy',
     lessonId: "rhinoplasty",
     sectionId: "rh-vascular-nerve",
     question: "Why must alar-base resection respect the lateral nasal vessels?",
@@ -3846,6 +4332,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch8:nasal-sensory-innervation',
+    topic: 'Rhinoplasty',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Sensory innervation',
     lessonId: "rhinoplasty",
     sectionId: "rh-vascular-nerve",
     question: "Which nerve supplies sensation to the distal dorsum and nasal tip?",
@@ -3857,6 +4346,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch8:nasal-vaults',
+    topic: 'Rhinoplasty',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Nasal framework',
     lessonId: "rhinoplasty",
     sectionId: "rh-anatomy-vaults",
     question: "What are the three structural vaults of the nose?",
@@ -3868,6 +4360,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch8:keystone-area',
+    topic: 'Rhinoplasty',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Nasal framework',
     lessonId: "rhinoplasty",
     sectionId: "rh-anatomy-vaults",
     question: "Which structures meet at the keystone area?",
@@ -3879,6 +4374,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch8:scroll-area',
+    topic: 'Rhinoplasty',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Nasal framework',
     lessonId: "rhinoplasty",
     sectionId: "rh-anatomy-vaults",
     question: "What is the scroll area in nasal anatomy?",
@@ -3890,6 +4388,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch8:tip-support-mechanisms',
+    topic: 'Rhinoplasty',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Tip support',
     lessonId: "rhinoplasty",
     sectionId: "rh-tip-support",
     question: "Which three anatomical structures contribute to nasal-tip support?",
@@ -3901,6 +4402,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch8:internal-nasal-valve',
+    topic: 'Rhinoplasty',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Nasal airway',
     lessonId: "rhinoplasty",
     sectionId: "rh-internal-valve",
     question: "What forms the internal nasal valve?",
@@ -3912,6 +4416,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch8:spreader-graft-function',
+    topic: 'Rhinoplasty',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Nasal valve reconstruction',
     lessonId: "rhinoplasty",
     sectionId: "rh-grafts",
     question: "What are the main functions of spreader grafts?",
@@ -3923,6 +4430,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch8:external-nasal-valve',
+    topic: 'Rhinoplasty',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Nasal airway',
     lessonId: "rhinoplasty",
     sectionId: "rh-external-valve",
     question: "What structures bound the external nasal valve?",
@@ -3934,6 +4444,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch8:alar-batten-graft',
+    topic: 'Rhinoplasty',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Nasal valve reconstruction',
     lessonId: "rhinoplasty",
     sectionId: "rh-grafts",
     question: "What problem does an alar batten graft address?",
@@ -3945,6 +4458,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch8:septal-components',
+    topic: 'Rhinoplasty',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Septal anatomy',
     lessonId: "rhinoplasty",
     sectionId: "rh-septum-turbinates",
     question: "Which four structures form the nasal septum?",
@@ -3956,6 +4472,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch8:cribriform-plate-risk',
+    topic: 'Rhinoplasty',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Septal surgery safety',
     lessonId: "rhinoplasty",
     sectionId: "rh-septum-functional",
     question: "What serious complication can follow injury to the cribriform plate during septal surgery?",
@@ -3967,6 +4486,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch8:septal-perforation-symptoms',
+    topic: 'Rhinoplasty',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Septal complications',
     lessonId: "rhinoplasty",
     sectionId: "rh-septum-functional",
     question: "Which symptoms suggest a symptomatic septal perforation?",
@@ -3978,6 +4500,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch8:turbinates-function',
+    topic: 'Rhinoplasty',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Nasal airway',
     lessonId: "rhinoplasty",
     sectionId: "rh-septum-turbinates",
     question: "What are the main physiological roles of the nasal turbinates?",
@@ -3989,6 +4514,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch8:open-vs-closed-exposure',
+    topic: 'Rhinoplasty',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Surgical approaches',
     lessonId: "rhinoplasty",
     sectionId: "rh-approaches",
     question: "What is the principal exposure advantage of open rhinoplasty?",
@@ -4000,6 +4528,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch8:endonasal-approach',
+    topic: 'Rhinoplasty',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Surgical approaches',
     lessonId: "rhinoplasty",
     sectionId: "rh-approaches",
     question: "What is the main advantage of an endonasal rhinoplasty approach?",
@@ -4011,6 +4542,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch8:septal-l-strut',
+    topic: 'Rhinoplasty',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Cartilage harvest',
     lessonId: "rhinoplasty",
     sectionId: "rh-septum-functional",
     question: "What is the purpose of preserving an L-strut during septal cartilage harvest?",
@@ -4022,6 +4556,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch8:inverted-v',
+    topic: 'Rhinoplasty',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Middle-vault complications',
     lessonId: "rhinoplasty",
     sectionId: "rh-complications",
     question: "What causes an inverted-V deformity after dorsal reduction?",
@@ -4033,6 +4570,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch8:saddle-nose',
+    topic: 'Rhinoplasty',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Structural complications',
     lessonId: "rhinoplasty",
     sectionId: "rh-complications",
     question: "Which structural failure produces a saddle-nose deformity?",
@@ -4044,6 +4584,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch8:tip-suture-difference',
+    topic: 'Rhinoplasty',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Tip refinement',
     lessonId: "rhinoplasty",
     sectionId: "rh-tip-techniques",
     question: "How do transdomal and interdomal sutures differ?",
@@ -4055,6 +4598,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch8:columellar-strut',
+    topic: 'Rhinoplasty',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Tip support grafts',
     lessonId: "rhinoplasty",
     sectionId: "rh-grafts",
     question: "Where is a columellar strut graft positioned?",
@@ -4066,6 +4612,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch8:graft-donor-selection',
+    topic: 'Rhinoplasty',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Cartilage grafts',
     lessonId: "rhinoplasty",
     sectionId: "rh-grafts",
     question: "Which autologous cartilage source is usually preferred when adequate septum is available?",
@@ -4077,6 +4626,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch8:osteotomy-indications',
+    topic: 'Rhinoplasty',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Bony vault',
     lessonId: "rhinoplasty",
     sectionId: "rh-osteotomies",
     question: "What are the principal indications for nasal osteotomies?",
@@ -4088,6 +4640,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch8:preoperative-rhinoplasty-assessment',
+    topic: 'Rhinoplasty',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Preoperative assessment',
     lessonId: "rhinoplasty",
     sectionId: "rh-assessment-goals",
     question: "What must be established before planning rhinoplasty?",
@@ -4099,6 +4654,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch8:systematic-nasal-analysis',
+    topic: 'Rhinoplasty',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Nasal analysis',
     lessonId: "rhinoplasty",
     sectionId: "rh-nasal-analysis",
     question: "Which views should be used for a systematic preoperative nasal analysis?",
@@ -4110,6 +4668,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch8:airway-obstruction-causes',
+    topic: 'Rhinoplasty',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Nasal airway',
     lessonId: "rhinoplasty",
     sectionId: "rh-airway-history",
     question: "Which common structural causes of nasal obstruction should be assessed before rhinoplasty?",
@@ -4121,6 +4682,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch8:cottle-test',
+    topic: 'Rhinoplasty',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Nasal airway',
     lessonId: "rhinoplasty",
     sectionId: "rh-external-valve",
     question: "What does improvement in breathing during the Cottle manoeuvre suggest?",
@@ -4132,6 +4696,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch8:rhinomanometry',
+    topic: 'Rhinoplasty',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Nasal airway',
     lessonId: "rhinoplasty",
     sectionId: "rh-airway-exam",
     question: "Which objective test can quantify nasal airway resistance and airflow?",
@@ -4143,6 +4710,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch8:dorsal-aesthetic-lines',
+    topic: 'Rhinoplasty',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Nasal aesthetics',
     lessonId: "rhinoplasty",
     sectionId: "rh-nasal-analysis",
     question: "Where should the dorsal aesthetic lines run on the frontal view?",
@@ -4154,6 +4724,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch8:septal-haematoma',
+    topic: 'Rhinoplasty',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Septal complications',
     lessonId: "rhinoplasty",
     sectionId: "rh-complications",
     question: "Why is a septal haematoma an urgent finding after nasal trauma or septal surgery?",
@@ -4165,6 +4738,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch8:component-dorsal-reduction',
+    topic: 'Rhinoplasty',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Dorsal reduction',
     lessonId: "rhinoplasty",
     sectionId: "rh-dorsum",
     question: "Why is a component approach used for dorsal hump reduction?",
@@ -4176,6 +4752,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch8:osteotomy-sequence',
+    topic: 'Rhinoplasty',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Bony vault',
     lessonId: "rhinoplasty",
     sectionId: "rh-osteotomies",
     question: "When both medial and lateral osteotomies are planned, which is generally performed first?",
@@ -4187,6 +4766,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch8:costal-cartilage-warping',
+    topic: 'Rhinoplasty',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Cartilage grafts',
     lessonId: "rhinoplasty",
     sectionId: "rh-grafts",
     question: "What is an important limitation of autologous costal cartilage in rhinoplasty?",
@@ -4198,6 +4780,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:modalities',
+    topic: 'Skin Resurfacing',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Core concepts',
     lessonId: "skin-care",
     sectionId: "clinical-synthesis",
     question: "Which three modalities are identified as the principal skin-resurfacing methods?",
@@ -4209,6 +4794,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:indication-pair',
+    topic: 'Skin Resurfacing',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Indications',
     lessonId: "skin-care",
     sectionId: "skin-history",
     question: "Which two broad concerns are especially suited to skin resurfacing?",
@@ -4220,6 +4808,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:fitzpatrick-basis',
+    topic: 'Skin Resurfacing',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Skin assessment',
     lessonId: "skin-care",
     sectionId: "skin-examination",
     question: "What two features define the Fitzpatrick skin phototype?",
@@ -4231,6 +4822,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:fitzpatrick-pigment-risk',
+    topic: 'Skin Resurfacing',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Skin assessment',
     lessonId: "skin-care",
     sectionId: "skin-examination",
     question: "Which Fitzpatrick phototypes generally have a greater risk of post-resurfacing dyspigmentation?",
@@ -4242,6 +4836,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:grenz-zone',
+    topic: 'Skin Resurfacing',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Wound response',
     lessonId: "skin-care",
     sectionId: "skin-examination",
     question: "What is the Grenz zone in chronically sun-damaged skin?",
@@ -4253,6 +4850,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:recent-procedure-risk',
+    topic: 'Skin Resurfacing',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Patient selection',
     lessonId: "skin-care",
     sectionId: "skin-history",
     question: "Why does a recent facelift matter when planning full-face resurfacing?",
@@ -4264,6 +4864,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:isotretinoin-risk',
+    topic: 'Skin Resurfacing',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Patient selection',
     lessonId: "chemical-peels",
     sectionId: "cp-contraindications",
     question: "What is the key concern when considering resurfacing in a patient taking or recently taking isotretinoin?",
@@ -4275,6 +4878,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:contraindications-infection',
+    topic: 'Skin Resurfacing',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Patient selection',
     lessonId: "chemical-peels",
     sectionId: "cp-contraindications",
     question: "Why should active facial herpes simplex infection be addressed before resurfacing?",
@@ -4286,6 +4892,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:contraindications-healing',
+    topic: 'Skin Resurfacing',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Patient selection',
     lessonId: "chemical-peels",
     sectionId: "cp-contraindications",
     question: "Which patient factors raise concern for poor healing or excessive scarring after resurfacing?",
@@ -4297,6 +4906,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:chemical-peel-definition',
+    topic: 'Skin Resurfacing',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Chemical injury',
     lessonId: "chemical-peels",
     sectionId: "cp-depth",
     question: "What is a chemical peel?",
@@ -4308,6 +4920,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:peel-depth-factors',
+    topic: 'Skin Resurfacing',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Chemical injury',
     lessonId: "chemical-peels",
     sectionId: "cp-depth-factors",
     question: "Name four factors that influence chemical-peel depth.",
@@ -4319,6 +4934,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:phenol-predictability',
+    topic: 'Skin Resurfacing',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Chemical injury',
     lessonId: "chemical-peels",
     sectionId: "cp-phenol-history",
     question: "Which chemical peeling agent is associated with a relatively predictable depth of injury when applied using a controlled technique?",
@@ -4330,6 +4948,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:tyrosinase',
+    topic: 'Skin Resurfacing',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Pigment biology',
     lessonId: "chemical-peels",
     sectionId: "cp-preconditioning",
     question: "What is the role of tyrosinase in melanogenesis?",
@@ -4341,6 +4962,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:hydroquinone-purpose',
+    topic: 'Skin Resurfacing',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Pigment management',
     lessonId: "chemical-peels",
     sectionId: "cp-preconditioning",
     question: "Why may hydroquinone be used before selected resurfacing procedures?",
@@ -4352,6 +4976,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:aha-acids',
+    topic: 'Skin Resurfacing',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Chemical agents',
     lessonId: "chemical-peels",
     sectionId: "cp-aha",
     question: "Which common acids belong to the alpha-hydroxy acid group?",
@@ -4363,6 +4990,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:aha-indications',
+    topic: 'Skin Resurfacing',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Chemical agents',
     lessonId: "chemical-peels",
     sectionId: "cp-aha",
     question: "What are the principal indications for superficial AHA peels?",
@@ -4374,6 +5004,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:jessner-composition',
+    topic: 'Skin Resurfacing',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Chemical agents',
     lessonId: "chemical-peels",
     sectionId: "cp-jessner",
     question: "What are the classic components of Jessner’s solution?",
@@ -4385,6 +5018,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:tca-depth',
+    topic: 'Skin Resurfacing',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Chemical agents',
     lessonId: "chemical-peels",
     sectionId: "cp-tca",
     question: "What determines the depth of a trichloroacetic acid peel?",
@@ -4396,6 +5032,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:phenol-pigment',
+    topic: 'Skin Resurfacing',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Deep peel complications',
     lessonId: "chemical-peels",
     sectionId: "cp-phenol-risk",
     question: "What is a recognised long-lasting pigmentary complication of phenol peeling?",
@@ -4407,6 +5046,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:phenol-cardiac',
+    topic: 'Skin Resurfacing',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Deep peel safety',
     lessonId: "chemical-peels",
     sectionId: "cp-phenol-risk",
     question: "What is the major systemic safety concern with extensive phenol peeling?",
@@ -4418,6 +5060,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:laser-principle',
+    topic: 'Skin Resurfacing',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Laser physics',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "laser-principle",
     question: "How does laser resurfacing produce tissue injury?",
@@ -4429,6 +5074,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:chromophores',
+    topic: 'Skin Resurfacing',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Laser physics',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "chromophores",
     question: "What determines which laser wavelength is absorbed by a tissue?",
@@ -4440,6 +5088,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:laser-safety',
+    topic: 'Skin Resurfacing',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Laser safety',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "laser-safety",
     question: "What are two essential non-skin safety concerns during laser resurfacing?",
@@ -4451,6 +5102,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:co2-vs-eryag',
+    topic: 'Skin Resurfacing',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Laser selection',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "co2-vs-eryag",
     question: "Compared with Er:YAG, what is the key tissue-effect difference of an ablative CO₂ laser?",
@@ -4462,6 +5116,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:laser-hyperpigmentation',
+    topic: 'Skin Resurfacing',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Laser complications',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "laser-hyperpigmentation",
     question: "What is a common pigmentary complication after laser resurfacing?",
@@ -4473,6 +5130,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:dermabrasion-definition',
+    topic: 'Skin Resurfacing',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Mechanical resurfacing',
     lessonId: "skin-care",
     sectionId: "clinical-synthesis",
     question: "What is dermabrasion?",
@@ -4484,6 +5144,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:dermabrasion-depth',
+    topic: 'Skin Resurfacing',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Mechanical resurfacing',
     lessonId: "skin-care",
     sectionId: "clinical-synthesis",
     question: "Which factors control the depth of dermabrasion?",
@@ -4495,6 +5158,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:dermabrasion-indications',
+    topic: 'Skin Resurfacing',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Mechanical resurfacing',
     lessonId: "skin-care",
     sectionId: "clinical-synthesis",
     question: "Which conditions are classically treated with dermabrasion?",
@@ -4506,6 +5172,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:microdermabrasion',
+    topic: 'Skin Resurfacing',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Mechanical resurfacing',
     lessonId: "skin-care",
     sectionId: "clinical-synthesis",
     question: "How does microdermabrasion differ from traditional dermabrasion?",
@@ -4517,6 +5186,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:peel-depth-classification',
+    topic: 'Chemical Peels',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Peel depth',
     lessonId: "chemical-peels",
     sectionId: "cp-depth",
     question: "How are chemical peels classified by the depth of tissue injury?",
@@ -4528,6 +5200,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:woods-lamp-pigment-depth',
+    topic: 'Skin Resurfacing',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Preoperative assessment',
     lessonId: "chemical-peels",
     sectionId: "cp-assessment",
     question: "How can a Wood’s lamp help assess facial dyschromia before a chemical peel?",
@@ -4539,6 +5214,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:antiviral-prophylaxis',
+    topic: 'Chemical Peels',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Preoperative safety',
     lessonId: "chemical-peels",
     sectionId: "cp-safety",
     question: "What infection prophylaxis is recommended before deeper facial chemical resurfacing?",
@@ -4550,6 +5228,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:absolute-peel-contraindications',
+    topic: 'Skin Resurfacing',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Patient selection',
     lessonId: "chemical-peels",
     sectionId: "cp-contraindications",
     question: "Which findings are absolute contraindications to a deep chemical peel?",
@@ -4561,6 +5242,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:relative-peel-contraindications',
+    topic: 'Skin Resurfacing',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Patient selection',
     lessonId: "chemical-peels",
     sectionId: "cp-contraindications",
     question: "Which factors are relative contraindications to medium- or deep-depth resurfacing?",
@@ -4572,6 +5256,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:phenol-systemic-risk',
+    topic: 'Skin Resurfacing',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Deep peel safety',
     lessonId: "chemical-peels",
     sectionId: "cp-phenol-risk",
     question: "Why does extensive phenol peeling require systemic monitoring?",
@@ -4583,6 +5270,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:resurfacing-aftercare',
+    topic: 'Skin Resurfacing',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Postoperative care',
     lessonId: "chemical-peels",
     sectionId: "cp-aftercare",
     question: "Why should patients avoid picking or scrubbing peeling skin after resurfacing?",
@@ -4594,6 +5284,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch9:resurfacing-after-facelift',
+    topic: 'Skin Resurfacing',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Procedure timing',
     lessonId: "chemical-peels",
     sectionId: "cp-assessment",
     question: "Why should full-face resurfacing be delayed after a facelift that involved skin undermining?",
@@ -4605,6 +5298,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch10:baker-formula-components',
+    topic: 'Chemical Peels',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Phenol–croton oil formulations',
     lessonId: "chemical-peels",
     sectionId: "cp-phenol-history",
     question: "Which four components make up the traditional Baker phenol–croton oil formula?",
@@ -4616,6 +5312,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch10:croton-oil-active',
+    topic: 'Chemical Peels',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Phenol–croton oil formulations',
     lessonId: "chemical-peels",
     sectionId: "cp-phenol-history",
     question: "Which component chiefly determines injury depth in phenol–croton oil peeling?",
@@ -4627,6 +5326,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch10:hetter-principle',
+    topic: 'Chemical Peels',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Phenol–croton oil formulations',
     lessonId: "chemical-peels",
     sectionId: "cp-phenol-history",
     question: "What was the key contribution of Hetter’s refinement of the Baker peel?",
@@ -4638,6 +5340,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch10:jessner-tca-priming',
+    topic: 'Chemical Peels',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Combination peels',
     lessonId: "chemical-peels",
     sectionId: "cp-jessner",
     question: "Why may Jessner solution be applied before TCA?",
@@ -4649,6 +5354,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch10:tca-frost-endpoint',
+    topic: 'Chemical Peels',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Clinical endpoints',
     lessonId: "chemical-peels",
     sectionId: "cp-tca",
     question: "What frosting pattern suggests a deep TCA injury reaching the mid-reticular dermis?",
@@ -4660,6 +5368,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch10:glycolic-endpoint',
+    topic: 'Chemical Peels',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Clinical endpoints',
     lessonId: "chemical-peels",
     sectionId: "cp-aha",
     question: "During a glycolic acid peel, what does a white patch indicate?",
@@ -4671,6 +5382,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch10:tca-dermal-buffer',
+    topic: 'Chemical Peels',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'TCA tissue interaction',
     lessonId: "chemical-peels",
     sectionId: "cp-tca",
     question: "What limits systemic toxicity after cutaneous TCA application?",
@@ -4682,6 +5396,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch10:phenol-arrhythmia-warning',
+    topic: 'Chemical Peels',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Phenol safety',
     lessonId: "chemical-peels",
     sectionId: "cp-phenol-risk",
     question: "Which acute systemic complication is a key warning sign during phenol peeling?",
@@ -4693,6 +5410,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch10:phenol-disposition',
+    topic: 'Chemical Peels',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Phenol safety',
     lessonId: "chemical-peels",
     sectionId: "cp-phenol-risk",
     question: "How is absorbed phenol eliminated from the body?",
@@ -4704,6 +5424,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch10:phenol-pigment-sequence',
+    topic: 'Chemical Peels',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Pigmentary sequelae',
     lessonId: "chemical-peels",
     sectionId: "cp-phenol-risk",
     question: "What pigmentary sequence may follow a deep phenol peel?",
@@ -4715,6 +5438,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch10:phenol-laryngeal-oedema',
+    topic: 'Chemical Peels',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Deep-peel complications',
     lessonId: "chemical-peels",
     sectionId: "cp-phenol-risk",
     question: "Which potentially serious airway complication is associated with deep phenol peeling?",
@@ -4726,6 +5452,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch10:phenol-tca-tradeoff',
+    topic: 'Chemical Peels',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Choosing the peel',
     lessonId: "chemical-peels",
     sectionId: "cp-phenol-risk",
     question: "What is the main trade-off when comparing deep phenol with TCA peeling?",
@@ -4737,6 +5466,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch10:peel-re-epithelialisation',
+    topic: 'Chemical Peels',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Healing after peeling',
     lessonId: "chemical-peels",
     sectionId: "cp-aftercare",
     question: "What is the key biological event that restores the epidermal barrier after a chemical peel?",
@@ -4748,6 +5480,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch10:retinoid-preconditioning',
+    topic: 'Chemical Peels',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Retinoids and preconditioning',
     lessonId: "chemical-peels",
     sectionId: "cp-preconditioning",
     question: "Why may topical tretinoin be used before a selected chemical peel?",
@@ -4759,6 +5494,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch10:tretinoin-stratum-corneum',
+    topic: 'Chemical Peels',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Retinoid effects',
     lessonId: "chemical-peels",
     sectionId: "cp-preconditioning",
     question: "What does tretinoin do to the stratum corneum?",
@@ -4770,6 +5508,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch10:tretinoin-dermal-collagen',
+    topic: 'Chemical Peels',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Retinoid effects',
     lessonId: "chemical-peels",
     sectionId: "cp-preconditioning",
     question: "Which dermal matrix changes are associated with long-term topical tretinoin use?",
@@ -4781,6 +5522,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch10:retinoid-ap1',
+    topic: 'Chemical Peels',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Retinoid mechanisms',
     lessonId: "chemical-peels",
     sectionId: "cp-preconditioning",
     question: "How do retinoids reduce photoageing-related matrix degradation?",
@@ -4792,6 +5536,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch10:retinol-vs-tretinoin',
+    topic: 'Chemical Peels',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Retinoid pharmacology',
     lessonId: "chemical-peels",
     sectionId: "cp-preconditioning",
     question: "What is the key pharmacological difference between retinol and tretinoin?",
@@ -4803,6 +5550,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch10:photoaged-histology',
+    topic: 'Chemical Peels',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Photoaged skin',
     lessonId: "chemical-peels",
     sectionId: "cp-assessment",
     question: "Name two characteristic histological changes in photoaged skin.",
@@ -4814,6 +5564,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch10:melasma-pattern',
+    topic: 'Chemical Peels',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Pigmentary disorders',
     lessonId: "chemical-peels",
     sectionId: "cp-assessment",
     question: "What is the typical clinical distribution of melasma?",
@@ -4825,6 +5578,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch10:peel-complications',
+    topic: 'Chemical Peels',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Complications',
     lessonId: "chemical-peels",
     sectionId: "cp-sequelae",
     question: "Which major complication groups should be discussed before any chemical peel?",
@@ -4836,6 +5592,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch10:tca-complications',
+    topic: 'Chemical Peels',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Complications',
     lessonId: "chemical-peels",
     sectionId: "cp-sequelae",
     question: "What are three important complications of TCA peeling?",
@@ -4847,6 +5606,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch10:phenol-atrophy',
+    topic: 'Chemical Peels',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Deep-peel complications',
     lessonId: "chemical-peels",
     sectionId: "cp-sequelae",
     question: "Which tissue-level late complication is associated with deep phenol peeling?",
@@ -4858,6 +5620,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch10:scar-treatment-options',
+    topic: 'Chemical Peels',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Managing complications',
     lessonId: "chemical-peels",
     sectionId: "cp-sequelae",
     question: "What is the principle of treating a hypertrophic scar after chemical peeling?",
@@ -4869,6 +5634,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch10:jessner-composition',
+    topic: 'Chemical Peels',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Combination peels',
     lessonId: "chemical-peels",
     sectionId: "cp-jessner",
     question: "Which agents are combined in the traditional Jessner solution?",
@@ -4880,6 +5648,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch10:depth-determinants',
+    topic: 'Chemical Peels',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Depth control',
     lessonId: "chemical-peels",
     sectionId: "cp-depth-factors",
     question: "Which procedural factors, beyond agent concentration, alter chemical-peel depth?",
@@ -4891,6 +5662,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch10:tca-high-concentration-risk',
+    topic: 'Chemical Peels',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'TCA limitations',
     lessonId: "chemical-peels",
     sectionId: "cp-tca",
     question: "Why is high-concentration TCA generally avoided for routine deep facial peeling?",
@@ -4902,6 +5676,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch10:topical-anaesthetic-depth',
+    topic: 'Chemical Peels',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Analgesia and peel depth',
     lessonId: "chemical-peels",
     sectionId: "cp-analgesia",
     question: "Why can topical anaesthetic application increase the depth of a TCA peel?",
@@ -4913,6 +5690,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch10:phenol-liver-risk',
+    topic: 'Chemical Peels',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Phenol systemic safety',
     lessonId: "chemical-peels",
     sectionId: "cp-phenol-risk",
     question: "Why does significant liver disease require particular caution before a deep phenol peel?",
@@ -4924,6 +5704,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch10:phenol-application-staging',
+    topic: 'Chemical Peels',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Phenol systemic safety',
     lessonId: "chemical-peels",
     sectionId: "cp-phenol-risk",
     question: "What is the safety rationale for staging extensive phenol peeling by facial aesthetic units?",
@@ -4935,6 +5718,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch11:biomaterial-osteoconduction',
+    topic: 'Alloplastic Facial Augmentation',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Osteoconduction',
     lessonId: "genioplasty",
     sectionId: "gn-overview",
     question: 'What does osteoconduction mean in craniofacial biomaterials?',
@@ -4946,6 +5732,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch11:biomaterial-osteoinduction',
+    topic: 'Alloplastic Facial Augmentation',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Osteoinduction',
     lessonId: "genioplasty",
     sectionId: "gn-overview",
     question: 'What is osteoinduction?',
@@ -4957,6 +5746,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch11:biomaterial-classes',
+    topic: 'Alloplastic Facial Augmentation',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Pediatric biomaterials',
     lessonId: "genioplasty",
     sectionId: "gn-overview",
     question: 'Which broad biomaterial groups are discussed for craniofacial reconstruction in children?',
@@ -4968,6 +5760,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch11:biomaterial-load-bearing',
+    topic: 'Alloplastic Facial Augmentation',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Load-bearing reconstruction',
     lessonId: "genioplasty",
     sectionId: "gn-overview",
     question: "Which biomaterial is suitable when load-bearing support is required in craniofacial reconstruction?",
@@ -4979,6 +5774,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch11:pediatric-material-selection',
+    topic: 'Alloplastic Facial Augmentation',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Pediatric material selection',
     lessonId: "genioplasty",
     sectionId: "gn-overview",
     question: 'Which three factors guide the choice between autologous bone and biomaterials in the paediatric craniofacial skeleton?',
@@ -4990,6 +5788,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch11:adult-augmentation-indications',
+    topic: 'Alloplastic Facial Augmentation',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Adult indications',
     lessonId: "genioplasty",
     sectionId: "gn-implant-indications",
     question: 'What are the main indications for alloplastic facial skeletal augmentation in adults?',
@@ -5001,6 +5802,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch11:common-implant-sites',
+    topic: 'Alloplastic Facial Augmentation',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Common implant sites',
     lessonId: "genioplasty",
     sectionId: "gn-implant-indications",
     question: 'Which facial regions are common sites for alloplastic skeletal augmentation?',
@@ -5012,6 +5816,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch11:smooth-porous-response',
+    topic: 'Alloplastic Facial Augmentation',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Implant tissue response',
     lessonId: "genioplasty",
     sectionId: "gn-implant-indications",
     question: 'How does soft-tissue response differ between smooth silicone and porous polyethylene implants?',
@@ -5023,6 +5830,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch11:silicone-removal',
+    topic: 'Alloplastic Facial Augmentation',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Silicone implants',
     lessonId: "genioplasty",
     sectionId: "gn-implant-approaches",
     question: 'Why can a smooth silicone facial implant be easier to remove than a porous implant?',
@@ -5034,6 +5844,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch11:porous-removal',
+    topic: 'Alloplastic Facial Augmentation',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Porous polyethylene',
     lessonId: "genioplasty",
     sectionId: "gn-implant-approaches",
     question: 'What is the principal removal disadvantage of porous polyethylene facial implants?',
@@ -5045,6 +5858,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch11:subperiosteal-plane',
+    topic: 'Alloplastic Facial Augmentation',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Implant placement plane',
     lessonId: "genioplasty",
     sectionId: "gn-implant-approaches",
     question: "In which anatomical plane are adult facial skeletal augmentation implants commonly placed?",
@@ -5056,6 +5872,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch11:infraorbital-nerve',
+    topic: 'Alloplastic Facial Augmentation',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Infraorbital augmentation',
     lessonId: "genioplasty",
     sectionId: "gn-operative-safety",
     question: 'Which nerve must be identified and protected during infraorbital rim implant placement?',
@@ -5067,6 +5886,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch11:infraorbital-negative-vector',
+    topic: 'Alloplastic Facial Augmentation',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Negative-vector midface',
     lessonId: "genioplasty",
     sectionId: "gn-skeletal-assessment",
     question: 'Which implant region can improve skeletal deficiency in a negative-vector midface?',
@@ -5078,6 +5900,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch11:paranasal-augmentation-effects',
+    topic: 'Alloplastic Facial Augmentation',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Paranasal augmentation',
     lessonId: "genioplasty",
     sectionId: "gn-implant-indications",
     question: 'What four aesthetic effects can paranasal augmentation produce?',
@@ -5089,6 +5914,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch11:paranasal-incision',
+    topic: 'Alloplastic Facial Augmentation',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Paranasal approach',
     lessonId: "genioplasty",
     sectionId: "gn-implant-approaches",
     question: 'Where should the medial end of an intraoral incision for paranasal implant placement be positioned?',
@@ -5100,6 +5928,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch11:malar-approaches',
+    topic: 'Alloplastic Facial Augmentation',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Malar augmentation',
     lessonId: "genioplasty",
     sectionId: "gn-implant-approaches",
     question: 'Which broad access routes are described for malar implant placement?',
@@ -5111,6 +5942,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch11:malar-malposition',
+    topic: 'Alloplastic Facial Augmentation',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Malar implant complications',
     lessonId: "genioplasty",
     sectionId: "gn-complications",
     question: 'What is a common complication after malar implant placement?',
@@ -5122,6 +5956,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch11:chin-implant-approaches',
+    topic: 'Alloplastic Facial Augmentation',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Chin implant approaches',
     lessonId: "genioplasty",
     sectionId: "gn-implant-approaches",
     question: 'Which two access routes are described for chin implant placement?',
@@ -5133,6 +5970,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch11:intraoral-chin-pitfalls',
+    topic: 'Alloplastic Facial Augmentation',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Intraoral chin approach',
     lessonId: "genioplasty",
     sectionId: "gn-implant-approaches",
     question: 'What are three potential disadvantages of an intraoral approach for chin implant placement?',
@@ -5144,6 +5984,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch11:chin-sensory-complication',
+    topic: 'Alloplastic Facial Augmentation',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Chin implant complications',
     lessonId: "genioplasty",
     sectionId: "gn-complications",
     question: 'Which sensory disturbance is a recognised complication after chin implant placement?',
@@ -5155,6 +5998,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch11:implant-complications',
+    topic: 'Alloplastic Facial Augmentation',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'General implant complications',
     lessonId: "genioplasty",
     sectionId: "gn-complications",
     question: 'Name five recognised complications of alloplastic facial skeletal augmentation.',
@@ -5166,6 +6012,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch11:implant-infection-management',
+    topic: 'Alloplastic Facial Augmentation',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Implant infection',
     lessonId: "genioplasty",
     sectionId: "gn-complications",
     question: 'How should an established infection around a facial skeletal implant be managed?',
@@ -5177,6 +6026,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch11:implant-migration-prevention',
+    topic: 'Alloplastic Facial Augmentation',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Implant positioning',
     lessonId: "genioplasty",
     sectionId: "gn-implant-position",
     question: 'What technical factors help reduce facial implant malposition or migration?',
@@ -5188,6 +6040,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch11:chin-implant-selection',
+    topic: 'Alloplastic Facial Augmentation',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Patient selection',
     lessonId: "genioplasty",
     sectionId: "gn-implant-indications",
     question: 'Which patient is the best candidate for alloplastic chin augmentation?',
@@ -5199,6 +6054,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch11:chin-implant-contraindications',
+    topic: 'Alloplastic Facial Augmentation',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Patient selection',
     lessonId: "genioplasty",
     sectionId: "gn-implant-indications",
     question: 'Which skeletal or dental findings make an isolated chin implant an unsuitable solution?',
@@ -5210,6 +6068,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch11:silicone-bone-erosion',
+    topic: 'Alloplastic Facial Augmentation',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Implant-related bone changes',
     lessonId: "genioplasty",
     sectionId: "gn-complications",
     question: 'What important long-term skeletal complication can occur beneath a silicone chin implant?',
@@ -5221,6 +6082,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch11:porous-polyethylene-benefits',
+    topic: 'Alloplastic Facial Augmentation',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Porous polyethylene',
     lessonId: "genioplasty",
     sectionId: "gn-implant-indications",
     question: 'What are the principal advantages of porous polyethylene facial implants?',
@@ -5232,6 +6096,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch11:autologous-over-alloplast',
+    topic: 'Alloplastic Facial Augmentation',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Material selection',
     lessonId: "genioplasty",
     sectionId: "gn-implant-indications",
     question: 'When should autologous tissue be favoured over an alloplastic facial implant?',
@@ -5243,6 +6110,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch11:chin-implant-malposition',
+    topic: 'Alloplastic Facial Augmentation',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Implant positioning',
     lessonId: "genioplasty",
     sectionId: "gn-complications",
     question: 'How can a superiorly positioned chin implant cause harm beyond an unsatisfactory contour?',
@@ -5254,6 +6124,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch12:fluence-definition',
+    topic: 'Lasers',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Fluence',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "fluence-definition",
     question: 'What does laser fluence measure?',
@@ -5265,6 +6138,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch12:irradiance-definition',
+    topic: 'Lasers',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Irradiance',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "irradiance-definition",
     question: 'What does laser irradiance (power density) measure?',
@@ -5276,6 +6152,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch12:pulse-duration-selective',
+    topic: 'Lasers',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Selective photothermolysis',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "pulse-duration-selective",
     question: 'For selective photothermolysis, how should pulse duration relate to the target\'s thermal relaxation time?',
@@ -5287,6 +6166,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch12:chromophores-skin',
+    topic: 'Lasers',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Chromophores',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "chromophores-skin",
     question: 'What are the three principal cutaneous laser chromophores?',
@@ -5298,6 +6180,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch12:ablative-nonablative',
+    topic: 'Lasers',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Ablative versus non-ablative',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "ablative-nonablative",
     question: 'What is the key tissue-level difference between ablative and non-ablative laser treatment?',
@@ -5309,6 +6194,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch12:continuous-wave-risk',
+    topic: 'Lasers',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Continuous-wave lasers',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "continuous-wave-risk",
     question: 'Why can continuous-wave laser delivery produce substantial collateral thermal damage?',
@@ -5320,6 +6208,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch12:q-switched-pulse',
+    topic: 'Lasers',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Q-switched lasers',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "q-switched-pulse",
     question: 'What is the defining pulse characteristic of a Q-switched laser?',
@@ -5331,6 +6222,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch12:skin-cooling',
+    topic: 'Lasers',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Epidermal cooling',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "skin-cooling",
     question: 'How can epidermal cooling improve selectivity during laser treatment?',
@@ -5342,6 +6236,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch12:pdl-target',
+    topic: 'Lasers',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Pulsed-dye laser',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "pdl-target",
     question: 'Which chromophore is the principal target of the pulsed-dye laser?',
@@ -5353,6 +6250,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch12:pdl-indications',
+    topic: 'Lasers',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Pulsed-dye indications',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "pdl-indications",
     question: 'Which cutaneous lesions are classic indications for pulsed-dye laser treatment?',
@@ -5364,6 +6264,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch12:qs-tattoo-principle',
+    topic: 'Lasers',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Tattoo removal',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "qs-tattoo-principle",
     question: 'Why are Q-switched lasers useful for tattoo removal?',
@@ -5375,6 +6278,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch12:tattoo-wavelength-selection',
+    topic: 'Lasers',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Tattoo wavelength selection',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "tattoo-wavelength-selection",
     question: 'What principle guides wavelength selection for multicolour tattoo removal?',
@@ -5386,6 +6292,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch12:iron-oxide-darkening',
+    topic: 'Lasers',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Paradoxical tattoo darkening',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "iron-oxide-darkening",
     question: 'Why can some flesh-coloured, white or red tattoo pigments darken after laser exposure?',
@@ -5397,6 +6306,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch12:hair-removal-chromophore',
+    topic: 'Lasers',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Laser hair reduction',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "hair-removal-chromophore",
     question: 'Which chromophore is targeted during laser hair reduction?',
@@ -5408,6 +6320,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch12:hair-anagen',
+    topic: 'Lasers',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Hair cycle',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "hair-anagen",
     question: 'During which hair-growth phase is laser hair reduction generally most effective?',
@@ -5419,6 +6334,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch12:ipl-not-laser',
+    topic: 'Lasers',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'IPL',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "ipl-not-laser",
     question: 'Why is intense pulsed light (IPL) not technically a laser?',
@@ -5430,6 +6348,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch12:co2-water',
+    topic: 'Lasers',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'CO₂ laser',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "co2-water",
     question: 'Which chromophore is the principal target of the carbon dioxide laser in skin?',
@@ -5441,6 +6362,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch12:fractional-photothermolysis',
+    topic: 'Lasers',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Fractional photothermolysis',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "fractional-photothermolysis",
     question: 'What is the tissue pattern created by fractional photothermolysis?',
@@ -5452,6 +6376,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch12:ablative-complications',
+    topic: 'Lasers',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Ablative laser complications',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "ablative-complications",
     question: 'What pigmentary complication is commonly seen after ablative laser resurfacing?',
@@ -5463,6 +6390,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch12:nonfractional-late-risk',
+    topic: 'Lasers',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Non-fractionated resurfacing',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "nonfractional-late-risk",
     question: 'What late pigmentary complication can follow fully ablative, non-fractionated resurfacing?',
@@ -5474,6 +6404,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch12:laser-herpes',
+    topic: 'Lasers',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Herpes reactivation',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "laser-herpes",
     question: 'Why should a history of orolabial herpes be assessed before perioral ablative resurfacing?',
@@ -5485,6 +6418,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch12:erbium-water-absorption',
+    topic: 'Lasers',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Er:YAG tissue effect',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "erbium-water-absorption",
     question: 'Why does Er:YAG resurfacing generally produce less residual thermal injury than CO₂ resurfacing?',
@@ -5496,6 +6432,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch12:vascular-scar-laser',
+    topic: 'Lasers',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Scar laser selection',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "vascular-scar-laser",
     question: 'Which laser is commonly used to reduce erythema in a red, hypervascular scar, and what does it not correct?',
@@ -5507,6 +6446,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch12:fractional-scar-laser',
+    topic: 'Lasers',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Scar remodelling',
     lessonId: "foundations-lasers-in-plastic-surgery",
     sectionId: "fractional-scar-laser",
     question: 'What is the rationale for fractional ablative laser treatment of hypertrophic or acne scars?',
@@ -5688,6 +6630,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
 },
   {
     id: 'pearls:ch15:abdominal-vascular-zones',
+    topic: 'Body contouring',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Abdominal wall vascularity',
     lessonId: "abdominoplasty",
     sectionId: "vascular-zones",
     question: "What are Huger’s three vascular zones of the abdominal wall?",
@@ -5699,6 +6644,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch15:abdominoplasty-flap-perfusion',
+    topic: 'Body contouring',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Abdominoplasty flap perfusion',
     lessonId: "abdominoplasty",
     sectionId: "vascular-zones",
     question: "After elevation of a standard abdominoplasty flap, which vascular territory becomes the main source of perfusion?",
@@ -5710,6 +6658,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch15:lateral-femoral-cutaneous-nerve',
+    topic: 'Body contouring',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Nerve injury',
     lessonId: "abdominoplasty",
     sectionId: "nerves-umbilicus",
     question: "Which nerve is particularly vulnerable near the ASIS during abdominoplasty?",
@@ -5721,6 +6672,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch15:abdominal-wall-nerves',
+    topic: 'Body contouring',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Abdominal wall nerves',
     lessonId: "abdominoplasty",
     sectionId: "nerves-umbilicus",
     question: "Which additional nerves should be considered at risk during lower abdominal dissection and closure?",
@@ -5732,6 +6686,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch15:subcostal-scar-risk',
+    topic: 'Body contouring',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Previous abdominal scars',
     lessonId: "abdominoplasty",
     sectionId: "scar-assessment",
     question: "Why is a previous upper abdominal subcostal scar important when planning abdominoplasty?",
@@ -5743,6 +6700,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch15:panniculectomy-indication',
+    topic: 'Body contouring',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Panniculectomy',
     lessonId: "abdominoplasty",
     sectionId: "indications-selection",
     question: "What is the principal distinction between panniculectomy and a full abdominoplasty?",
@@ -5754,6 +6714,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch15:mini-vs-full-abdominoplasty',
+    topic: 'Body contouring',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Abdominoplasty patterns',
     lessonId: "abdominoplasty",
     sectionId: "indications-selection",
     question: "Which anatomical findings favour a full rather than a mini-abdominoplasty?",
@@ -5765,6 +6728,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch15:umbilical-float',
+    topic: 'Body contouring',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Umbilical float',
     lessonId: "abdominoplasty",
     sectionId: "variants",
     question: "What is the defining feature of an umbilical-float abdominoplasty?",
@@ -5776,6 +6742,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch15:suprapubic-ischemia',
+    topic: 'Body contouring',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Flap ischaemia',
     lessonId: "abdominoplasty",
     sectionId: "complications",
     question: "Which part of the abdominal flap is particularly vulnerable to ischaemia after abdominoplasty?",
@@ -5787,6 +6756,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch15:combined-lipoabdominoplasty-risk',
+    topic: 'Body contouring',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Combined procedures',
     lessonId: "abdominoplasty",
     sectionId: "lipoabdominoplasty",
     question: "Why does combining liposuction with abdominoplasty require careful control of flap undermining?",
@@ -5798,6 +6770,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch15:abdominoplasty-seroma',
+    topic: 'Body contouring',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Seroma',
     lessonId: "abdominoplasty",
     sectionId: "complications",
     question: "What is the usual first-line management of a clinically significant postoperative seroma after abdominoplasty?",
@@ -5809,6 +6784,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch15:smoking-abdominoplasty',
+    topic: 'Body contouring',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Smoking and wound healing',
     lessonId: "abdominoplasty",
     sectionId: "contraindications",
     question: "Why should elective abdominoplasty be deferred in an active smoker?",
@@ -5820,6 +6798,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch15:fleur-de-lis-indication',
+    topic: 'Body contouring',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Fleur-de-lis abdominoplasty',
     lessonId: "abdominoplasty",
     sectionId: "variants",
     question: "Which pattern of skin excess is best addressed by a fleur-de-lis abdominoplasty?",
@@ -5831,6 +6812,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch15:lower-body-lift',
+    sectionTitle: 'Lower body lift',
     lessonId: 'massive-weight-loss-body-contouring', topic: 'Body contouring', world: 'Aesthetic Surgery',
     sectionId: "belt-lift",
     question: "Which deformities are addressed by a lower body lift after massive weight loss?",
@@ -5842,6 +6824,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch15:lower-body-lift-vs-belt-lipectomy',
+    sectionTitle: 'Lower body lift versus belt lipectomy',
     lessonId: 'massive-weight-loss-body-contouring', topic: 'Body contouring', world: 'Aesthetic Surgery',
     sectionId: "belt-lift",
     question: "What is the key planning difference between a lower body lift and a belt lipectomy?",
@@ -5853,6 +6836,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch15:body-lift-staging',
+    sectionTitle: 'Staging and perioperative safety',
     lessonId: 'massive-weight-loss-body-contouring', topic: 'Body contouring', world: 'Aesthetic Surgery',
     sectionId: "belt-technique",
     question: "Why are extensive post-bariatric body-contouring procedures often staged?",
@@ -5864,6 +6848,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch15:postbariatric-thiamine',
+    sectionTitle: 'Post-bariatric neurological deterioration',
     lessonId: 'massive-weight-loss-body-contouring', topic: 'Body contouring', world: 'Aesthetic Surgery',
     sectionId: "nutrition",
     question: "A post-bariatric patient develops confusion and ataxia after body-contouring surgery. Which nutritional deficiency must be treated urgently?",
@@ -5875,6 +6860,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch15:postbariatric-micronutrients',
+    sectionTitle: 'Nutritional assessment',
     lessonId: 'massive-weight-loss-body-contouring', topic: 'Body contouring', world: 'Aesthetic Surgery',
     sectionId: "nutrition",
     question: "Which common micronutrient deficiencies should be considered before elective contouring after Roux-en-Y gastric bypass?",
@@ -5886,6 +6872,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch15:postbariatric-wound-risk',
+    sectionTitle: 'Wound complications',
     lessonId: 'massive-weight-loss-body-contouring', topic: 'Body contouring', world: 'Aesthetic Surgery',
     sectionId: "complications-review",
     question: "What is a major driver of wound breakdown after extensive post-bariatric body contouring?",
@@ -5897,6 +6884,7 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch15:post-weight-loss-breast',
+    sectionTitle: 'Breast deformity after weight loss',
     lessonId: 'massive-weight-loss-body-contouring', topic: 'Body contouring', world: 'Aesthetic Surgery',
     sectionId: "breast",
     question: "What breast changes are commonly seen after massive weight loss?",
@@ -5908,6 +6896,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch15:pseudogynecomastia',
+    topic: 'Body contouring',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Pseudogynecomastia',
     lessonId: "male-aesthetic-plastic-surgery",
     sectionId: "gynecomastia-evaluation",
     question: "How does pseudogynecomastia differ from true gynecomastia?",
@@ -5919,6 +6910,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch15:brachioplasty-ptosis-mechanism',
+    topic: 'Body contouring',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Arm ptosis',
     lessonId: "brachioplasty",
     sectionId: "brach-anatomy",
     question: "What anatomical change contributes to upper-arm skin ptosis after massive weight loss?",
@@ -5930,6 +6924,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch15:brachioplasty-nerve-risk',
+    topic: 'Body contouring',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Brachioplasty nerve injury',
     lessonId: "brachioplasty",
     sectionId: "brach-nerves",
     question: "Which sensory nerve is particularly at risk during brachioplasty?",
@@ -5941,6 +6938,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch15:brachioplasty-scar',
+    topic: 'Body contouring',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Brachioplasty complications',
     lessonId: "brachioplasty",
     sectionId: "brach-complications",
     question: "What is a common long-term aesthetic problem after brachioplasty?",
@@ -5952,6 +6952,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch15:medial-thigh-lift-fixation',
+    topic: 'Body contouring',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Medial thigh lift fixation',
     lessonId: "medial-thigh-lift",
     sectionId: "mtl-colles-fixation",
     question: "How can a medial thigh lift reduce downward scar migration and recurrent ptosis?",
@@ -5963,6 +6966,9 @@ export const pearlsFlashcards: PearlsFlashcard[] = [
   },
   {
     id: 'pearls:ch15:thigh-lift-lymphatic-risk',
+    topic: 'Body contouring',
+    world: 'Aesthetic Surgery',
+    sectionTitle: 'Thigh lift lymphatic anatomy',
     lessonId: "medial-thigh-lift",
     sectionId: "mtl-femoral-triangle",
     question: "Why should deep dissection in the femoral triangle be avoided during medial thigh lift?",

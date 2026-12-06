@@ -540,3 +540,13 @@ The primary sequence is the printed chapter order of Pearls of Wisdom, not the S
 - Cards remain `source-extracted`; independent specialist sign-off is not claimed.
 - **Next Pearls flashcard chapter: Chapter 74 — Perforator Flaps (printed p. 713 onward).**
 
+## 2026-12-06 — Pearls Chapter 74: Perforator Flaps
+- Inspected Pearls of Wisdom Chapter 74, printed pp. 713–724, and added **47 original flashcards** in `src/data/pearlsChapter74.ts`.
+- Integrated the deck into `src/data/pearlsFlashcards.ts` and mapped every card to the existing Foundations → Perforator Flaps lesson (`foundations-perforator-flaps`) using verified section IDs.
+- Coverage includes perforator vascular basis and terminology, donor selection, Doppler/duplex/CTA/MRA roles, free-style and pedicled perforator flaps, perforator thrombosis and salvage, thinning, supermicrosurgery, sensate flaps, ALT variants and alternatives, TDAP, MSAP, DCIP, medial plantar, SCIA, PAP and chimeric designs.
+- Duplication control: Chapter 73's general microsurgery/anastomosis/monitoring content and Chapter 25's breast-specific DIEP/SIEA recipient-vessel and venous-superdrainage content were not recreated. Chapter 74 cards reinforce perforator-specific selection and operative concepts without editing the Study Room lesson itself.
+- Clinical safeguards: the historical >1 mm perforator guide, ALT landmarks and dimensions, and 1 cm thinning cuff are not absolute rules; handheld Doppler is not treated as definitive anatomical mapping; CTA is not mandatory for every case; source-era thrombolytic/heparin regimens are not recommended as routine protocols; blind thrombus flushing is discouraged; donor-site and perforator variations prompt reassessment rather than persistence with unsafe anatomy.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_74_REVIEW.md`.
+- Cards remain `source-extracted`; independent specialist sign-off is not claimed.
+- **Next Pearls flashcard chapter: Chapter 75 — Vascular Composite Allotransplantation (printed p. 727 onward).**
+

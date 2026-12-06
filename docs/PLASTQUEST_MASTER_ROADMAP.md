@@ -5159,6 +5159,6 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Updated the teaching emphasis to symptom-driven indication, individualised risk counselling, inferior/superomedial pedicle options, NAC perfusion and sensation, histopathology, variable lactation outcomes, ptosis classification, tuberous breast correction and single-stage versus staged augmentation-mastopexy.
 - Removed rigid historical thresholds and fixed outcome percentages that should not be taught as universal rules.
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_28_REVIEW.md`. No Study Room assets changed.
-- Catalogue after Chapter 28: **968 cards across 38 topic decks** (899 after Chapter 27 plus 69 new cards).
+- Catalogue after Chapter 28: **969 cards across 38 topic decks** (899 after Chapter 27 plus 70 new cards).
 - Chapter 26 duplicate export was fixed before Chapter 28 work; each of Chapters 26, 27 and 28 is now included once in the exported array.
 - **Next source chapter: Chapter 29 — Hand Anatomy / Embryology (printed p. 249 onward).**

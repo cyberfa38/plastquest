@@ -5270,3 +5270,12 @@ The uploaded Janis *Essentials of Plastic Surgery*, 3rd edition (2022) Markdown 
 - Internal review: `docs/content-reviews/PEARLS_CHAPTER_60_REVIEW.md`. Source map updated.
 - CI verification pending; do not mark Chapter 60 closed until `npm install`, `npm run build` and `npm run worker:check` pass.
 - **Next Pearls flashcard chapter: Chapter 61 — Cleft Lip and Palate (printed p. 595 onward).**
+
+
+## 2026-12-06 — Pearls Chapter 61: Cleft Lip and Palate
+- Audited Pearls Chapter 61 (printed pp. 595–602), using the existing Cleft Lip and Cleft Palate Study Room lesson structures and UEMS 2024 cleft curriculum material for clinical alignment.
+- Added **31 original clinically reviewed flashcards** in `src/data/pearlsChapter61.ts`: 16 Cleft Lip and 15 Cleft Palate.
+- All cards map to verified existing sections in the two relevant Study Room lessons. No Study Room lesson, route, section, checkpoint or Knowledge Check was created or modified.
+- Internal review: `docs/content-reviews/PEARLS_CHAPTER_61_REVIEW.md`. Source map updated.
+- CI verification pending; do not mark Chapter 61 closed until `npm install`, `npm run build` and `npm run worker:check` pass.
+- **Next Pearls flashcard chapter: Chapter 62 — Velopharyngeal Inadequacy (printed p. 603 onward).**

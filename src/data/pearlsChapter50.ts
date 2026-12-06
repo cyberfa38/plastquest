@@ -73,11 +73,7 @@ export const chapter50Cards: PearlsCard[] = [
     'Epstein–Barr virus (EBV).',
     'EBV association is clinically relevant to diagnosis and selected biomarker pathways. Nasopharyngeal carcinoma is commonly treated with radiotherapy and systemic therapy; surgery is generally reserved for selected salvage situations.',
     ['EBV', 'nasopharyngeal carcinoma'], '484'),
-  card('neck-levels-overview', 'hnc-neck-levels', 'Cervical lymph node levels',
-    'Which cervical nodal levels are most relevant to routine upper aerodigestive tract cancer neck management?',
-    'Levels I–V describe the major lateral cervical nodal basins; level VI describes the central compartment.',
-    'Level I is submental/submandibular, II upper jugular, III middle jugular, IV lower jugular, V posterior triangle and VI central compartment. Exact boundaries should be applied using a recognised neck-level atlas.',
-    ['neck levels', 'cervical lymph nodes', 'level I–VI'], '484, 488'),
+
   card('level-i-iii-oral-cavity', 'hnc-neck-levels', 'Lymphatic drainage',
     'Which nodal levels are commonly addressed in a selective neck dissection for an oral cavity primary?',
     'Levels I–III are commonly included for many oral cavity primaries, with extension based on subsite, stage, midline proximity and nodal findings.',

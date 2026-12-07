@@ -584,7 +584,7 @@ export default {
             // Telemetry is best-effort and must never delay or fail translation.
           }));
         };
-        const promptVersion = "medical-translation-v3-lossless-chunks";
+        const promptVersion = "medical-translation-v4-glossary-prefetch";
         const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(sourceText));
         const sourceHash = Array.from(new Uint8Array(digest)).map(byte => byte.toString(16).padStart(2, "0")).join("");
         const languageNames: Record<string, string> = { tr: "Turkish", es: "Spanish", de: "German", fr: "French" };
@@ -737,6 +737,7 @@ export default {
 This is segment ${index + 1} of ${chunks.length}. Translate the complete segment; do not summarise.
 Preserve every clinical fact, qualification, negation, differential, instruction, heading, list item, table-like structure, number, unit, dose, measurement and relationship exactly.
 Use precise standard medical language. Keep internationally recognised anatomical terms, eponyms, classifications, named procedures, drug names and standard abbreviations in English when translation could reduce precision; add a concise target-language explanation only when needed.
+For Turkish, use these terms consistently when context supports them: flap = flep; pedicle = pedikül; perforator = perforatör; skin graft = deri grefti; donor site = donör saha; recipient site = alıcı saha; wound bed = yara yatağı; dehiscence = yara ayrışması (dehiscence); sentinel lymph node = sentinel lenf nodu; tissue expander = doku genişletici; free flap = serbest flep; local flap = lokal flep. Keep the English term in parentheses when it is a standard exam term or when a Turkish equivalent may be ambiguous. This glossary is a consistency guide, not permission to alter the source meaning.
 Do not add, omit, correct, infer, simplify or reinterpret medical information. Preserve paragraph and list order.
 Return only valid JSON in this exact shape: {"translation":"..."}.
 CONTENT SEGMENT:

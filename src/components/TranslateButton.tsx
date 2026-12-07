@@ -25,6 +25,48 @@ export default function TranslateButton({ contentType, contentId, sourceText }: 
   const [error, setError] = useState('');
   const generation = useRef(0);
   const abortRef = useRef<AbortController | null>(null);
+  const requestStartedAtRef = useRef<number | null>(null);
+  const firstVisibleMsRef = useRef<number | null>(null);
+  const firstChunkCacheStatusRef = useRef<'hit' | 'miss' | 'unknown'>('unknown');
+  const pendingTelemetryRef = useRef<{ totalMs: number; resultStatus: 'success' | 'partial' | 'error'; finished: boolean } | null>(null);
+  const telemetrySentRef = useRef(false);
+
+  const flushTelemetry = () => {
+    const pending = pendingTelemetryRef.current;
+    if (!pending?.finished || telemetrySentRef.current || requestStartedAtRef.current === null) return;
+    telemetrySentRef.current = true;
+    void fetch('/api/translate/telemetry', {
+      method: 'POST',
+      credentials: 'include',
+      keepalive: true,
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        contentType,
+        targetLang: language,
+        firstChunkCacheStatus: firstChunkCacheStatusRef.current,
+        firstVisibleMs: firstVisibleMsRef.current,
+        totalMs: pending.totalMs,
+        resultStatus: pending.resultStatus
+      })
+    }).catch(() => { /* Telemetry is best-effort and must never affect translation. */ });
+  };
+
+  useEffect(() => {
+    if (!translated || requestStartedAtRef.current === null || firstVisibleMsRef.current !== null) return;
+    let secondFrame = 0;
+    const firstFrame = window.requestAnimationFrame(() => {
+      secondFrame = window.requestAnimationFrame(() => {
+        if (firstVisibleMsRef.current === null && requestStartedAtRef.current !== null) {
+          firstVisibleMsRef.current = Math.max(0, Math.round(performance.now() - requestStartedAtRef.current));
+          flushTelemetry();
+        }
+      });
+    });
+    return () => {
+      window.cancelAnimationFrame(firstFrame);
+      if (secondFrame) window.cancelAnimationFrame(secondFrame);
+    };
+  }, [translated]);
 
   useEffect(() => {
     generation.current += 1;
@@ -78,6 +120,14 @@ export default function TranslateButton({ contentType, contentId, sourceText }: 
     setProgress('');
     setTranslated('');
     setShowTranslation(true);
+    requestStartedAtRef.current = performance.now();
+    firstVisibleMsRef.current = null;
+    firstChunkCacheStatusRef.current = 'unknown';
+    pendingTelemetryRef.current = null;
+    telemetrySentRef.current = false;
+    let telemetryResultStatus: 'success' | 'partial' | 'error' = 'success';
+    let telemetryEligible = true;
+
     const completed = new Map<number, string>();
     const separators = new Map<number, string>();
     const failed = new Set<number>();
@@ -87,6 +137,7 @@ export default function TranslateButton({ contentType, contentId, sourceText }: 
 
     const applyChunk = (event: Extract<StreamEvent, { type: 'chunk' }>) => {
       completed.set(event.index, event.translation);
+      if (event.index === 0) firstChunkCacheStatusRef.current = event.cached ? 'hit' : 'miss';
       separators.set(event.index, event.separatorAfter || '');
       expectedTotal = event.total;
       let ordered = '';
@@ -130,6 +181,7 @@ export default function TranslateButton({ contentType, contentId, sourceText }: 
               await writeTranslationCache(cacheKey, full);
               if (requestGeneration === generation.current) { setTranslated(full); setProgress(''); }
             } else if (requestGeneration === generation.current) {
+              telemetryResultStatus = 'partial';
               setError(busyFailure ? t('translate.busy') : t('translate.error'));
               setProgress('');
             }
@@ -153,12 +205,24 @@ export default function TranslateButton({ contentType, contentId, sourceText }: 
         if (requestGeneration === generation.current) setTranslated(payload.translation);
       }
     } catch (err) {
-      if (err instanceof Error && err.name === 'AbortError') return;
+      if (err instanceof Error && err.name === 'AbortError') {
+        telemetryEligible = false;
+        return;
+      }
+      telemetryResultStatus = 'error';
       if (requestGeneration === generation.current) {
         if (!completed.size) setShowTranslation(false);
         setError(err instanceof Error && err.message === 'translation_busy_retry' ? t('translate.busy') : t('translate.error'));
       }
     } finally {
+      if (telemetryEligible && requestStartedAtRef.current !== null) {
+        pendingTelemetryRef.current = {
+          totalMs: Math.max(0, Math.round(performance.now() - requestStartedAtRef.current)),
+          resultStatus: telemetryResultStatus,
+          finished: true
+        };
+        flushTelemetry();
+      }
       if (requestGeneration === generation.current) {
         setLoading(false);
         if (!failed.size) setProgress('');

@@ -45,6 +45,7 @@
   "translate.original": "Englisches Original",
   "translate.translation": "Übersetzung",
   "translate.error": "Die Übersetzung ist vorübergehend nicht verfügbar. Bitte erneut versuchen.",
+  "translate.busy": "Dieser Inhalt wird gerade in einer anderen Anfrage übersetzt. Bitte versuchen Sie es gleich erneut.",
   "onboarding.chooseLanguage": "Sprache auswählen",
   "onboarding.languageDescription": "Wähle die Sprache für deine Lernerfahrung.",
   "translate.hide": "Übersetzung ausblenden",

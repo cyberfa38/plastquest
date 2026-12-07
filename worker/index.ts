@@ -9,12 +9,15 @@ export interface Env {
   GOOGLE_CLIENT_SECRET?: string;
   GEMINI_API_KEY?: string;
   GEMINI_MODEL?: string;
+  TRANSLATION_DAILY_CHAR_BUDGET?: string;
+  TRANSLATION_DAILY_CHUNK_BUDGET?: string;
   AI?: { run(model: string, input: Record<string, unknown>): Promise<any> };
   OPENAI_API_KEY?: string;
   AI_EVALUATIONS_PER_DAY?: string;
   REVENUECAT_WEBHOOK_SECRET?: string;
   REVENUECAT_WEBHOOK_AUTHORIZATION?: string;
   REVENUECAT_ENTITLEMENT_ID?: string;
+  TRANSLATION_METRICS_ADMIN_EMAILS?: string;
 }
 interface D1Statement {
   bind(...values: unknown[]): D1Statement;
@@ -34,14 +37,16 @@ type TranslationExecutionContext = { waitUntil(promise: Promise<unknown>): void 
 
 async function recordTranslationMetric(
   db: D1Database,
-  metric: { day: string; contentType: string; targetLang: string; cacheStatus: string; resultStatus: string; model: string; totalMs: number; providerMs: number; cacheLookupMs: number; sourceChars: number }
+  metric: { day: string; contentType: string; targetLang: string; cacheStatus: string; resultStatus: string; model: string; totalMs: number; providerMs: number; cacheLookupMs: number; sourceChars: number; firstChunkMs?: number | null; chunks?: number; failedChunks?: number }
 ): Promise<void> {
   await db.prepare(
     `INSERT INTO translation_performance_daily
       (day, content_type, target_lang, cache_status, result_status, model,
        request_count, total_ms_sum, provider_ms_sum, cache_lookup_ms_sum,
-       max_total_ms, max_provider_ms, source_chars_sum)
-     VALUES (?, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?, ?)
+       max_total_ms, max_provider_ms, source_chars_sum,
+       first_chunk_ms_sum, first_chunk_samples, max_first_chunk_ms,
+       chunks_sum, failed_chunks_sum)
+     VALUES (?, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
      ON CONFLICT(day, content_type, target_lang, cache_status, result_status, model)
      DO UPDATE SET
        request_count = request_count + 1,
@@ -50,10 +55,17 @@ async function recordTranslationMetric(
        cache_lookup_ms_sum = cache_lookup_ms_sum + excluded.cache_lookup_ms_sum,
        max_total_ms = MAX(max_total_ms, excluded.max_total_ms),
        max_provider_ms = MAX(max_provider_ms, excluded.max_provider_ms),
-       source_chars_sum = source_chars_sum + excluded.source_chars_sum`
+       source_chars_sum = source_chars_sum + excluded.source_chars_sum,
+       first_chunk_ms_sum = first_chunk_ms_sum + excluded.first_chunk_ms_sum,
+       first_chunk_samples = first_chunk_samples + excluded.first_chunk_samples,
+       max_first_chunk_ms = MAX(max_first_chunk_ms, excluded.max_first_chunk_ms),
+       chunks_sum = chunks_sum + excluded.chunks_sum,
+       failed_chunks_sum = failed_chunks_sum + excluded.failed_chunks_sum`
   ).bind(metric.day, metric.contentType, metric.targetLang, metric.cacheStatus,
     metric.resultStatus, metric.model, metric.totalMs, metric.providerMs,
-    metric.cacheLookupMs, metric.totalMs, metric.providerMs, metric.sourceChars).run();
+    metric.cacheLookupMs, metric.totalMs, metric.providerMs, metric.sourceChars,
+    metric.firstChunkMs ?? 0, metric.firstChunkMs == null ? 0 : 1, metric.firstChunkMs ?? 0,
+    metric.chunks ?? 0, metric.failedChunks ?? 0).run();
 }
 
 type RankingPeriod = "weekly" | "monthly" | "lifetime";
@@ -222,7 +234,7 @@ export default {
             const location = authResponse.headers.get("location");
             const redirectPath = location ? (()=>{try{return new URL(location,url.origin).pathname}catch{return "invalid_location"}})() : null;
             const setCookie = authResponse.headers.get("set-cookie") || "";
-            const cookieNames = setCookie.split(/,\\s*(?=[^;,]+=)/).map(part=>part.split(";")[0].split("=")[0].trim()).filter(Boolean);
+            const cookieNames = setCookie.split(/,\s*(?=[^;,]+=)/).map(part=>part.split(";")[0].split("=")[0].trim()).filter(Boolean);
             await env.DB.prepare("INSERT INTO oauth_debug_logs (event,method,path,has_code,has_state,provider_error,status,redirect_path,has_set_cookie,cookie_names) VALUES (?,?,?,?,?,?,?,?,?,?)")
               .bind("callback_response",request.method,url.pathname,url.searchParams.has("code")?1:0,url.searchParams.has("state")?1:0,url.searchParams.get("error"),authResponse.status,redirectPath,setCookie?1:0,JSON.stringify(cookieNames)).run();
           } catch (e) { console.error("[PLASTQUEST OAuth audit response write failed]",e instanceof Error?e.message:String(e)); }
@@ -395,6 +407,90 @@ export default {
           return json({ error: "account_deletion_failed" }, 500);
         }
       }
+      if (url.pathname === "/api/admin/translation-metrics/access" && request.method === "GET") {
+        const sessionResult = await requireSession(request, env, url.origin);
+        if (sessionResult.ok === false) return sessionResult.response;
+        const allowedEmails = (env.TRANSLATION_METRICS_ADMIN_EMAILS || "").split(",").map(value => value.trim().toLowerCase()).filter(Boolean);
+        const userEmail = (sessionResult.user.email || "").trim().toLowerCase();
+        return allowedEmails.includes(userEmail) ? json({ allowed: true }) : json({ error: "forbidden" }, 403);
+      }
+      if (url.pathname === "/api/admin/translation-metrics" && request.method === "GET") {
+        const sessionResult = await requireSession(request, env, url.origin);
+        if (sessionResult.ok === false) return sessionResult.response;
+        const allowedEmails = (env.TRANSLATION_METRICS_ADMIN_EMAILS || "").split(",").map(value => value.trim().toLowerCase()).filter(Boolean);
+        const userEmail = (sessionResult.user.email || "").trim().toLowerCase();
+        if (!userEmail || !allowedEmails.includes(userEmail)) return json({ error: "forbidden" }, 403);
+        if (!env.DB) return json({ error: "database_not_configured" }, 503);
+        const requestedDays = Number.parseInt(url.searchParams.get("days") || "14", 10);
+        const days = Number.isFinite(requestedDays) ? Math.min(90, Math.max(1, requestedDays)) : 14;
+        const since = new Date(Date.now() - (days - 1) * 86400000).toISOString().slice(0, 10);
+        const [client, server] = await Promise.all([
+          env.DB.prepare(
+            `SELECT day, SUM(request_count) AS requests,
+                    SUM(first_visible_ms_sum) AS first_visible_ms_sum,
+                    SUM(first_visible_samples) AS first_visible_samples,
+                    MAX(max_first_visible_ms) AS max_first_visible_ms,
+                    SUM(total_ms_sum) AS total_ms_sum,
+                    SUM(total_ms_samples) AS total_ms_samples,
+                    MAX(max_total_ms) AS max_total_ms
+             FROM translation_client_performance_daily
+             WHERE day >= ? GROUP BY day ORDER BY day`
+          ).bind(since).all(),
+          env.DB.prepare(
+            `SELECT day, SUM(request_count) AS requests,
+                    SUM(first_chunk_ms_sum) AS first_chunk_ms_sum,
+                    SUM(first_chunk_samples) AS first_chunk_samples,
+                    MAX(max_first_chunk_ms) AS max_first_chunk_ms,
+                    SUM(provider_ms_sum) AS provider_ms_sum,
+                    SUM(chunks_sum) AS chunks_sum,
+                    SUM(failed_chunks_sum) AS failed_chunks_sum,
+                    SUM(CASE WHEN cache_status = 'hit' THEN request_count ELSE 0 END) AS cache_hit_requests
+             FROM translation_performance_daily
+             WHERE day >= ? GROUP BY day ORDER BY day`
+          ).bind(since).all()
+        ]);
+        return json({ days, since, client: client.results, server: server.results });
+      }
+      if (url.pathname === "/api/translate/telemetry" && request.method === "POST") {
+        const sessionResult = await requireSession(request, env, url.origin);
+        if (sessionResult.ok === false) return sessionResult.response;
+        if (!env.DB) return json({ error: "database_not_configured" }, 503);
+        let body: any;
+        try { body = await request.json(); } catch { return json({ error: "invalid_json" }, 400); }
+        const contentType = String(body?.contentType || "");
+        const targetLang = String(body?.targetLang || "").toLowerCase();
+        const cacheStatus = String(body?.firstChunkCacheStatus || "unknown");
+        const resultStatus = String(body?.resultStatus || "");
+        const firstVisibleMs = body?.firstVisibleMs == null ? null : Number(body.firstVisibleMs);
+        const totalMs = Number(body?.totalMs);
+        if (!["lesson", "flashcard", "case"].includes(contentType) ||
+            !["tr", "es", "de", "fr"].includes(targetLang) ||
+            !["hit", "miss", "unknown"].includes(cacheStatus) ||
+            !["success", "partial", "error"].includes(resultStatus) ||
+            !Number.isFinite(totalMs) || totalMs < 0 || totalMs > 600000 ||
+            (firstVisibleMs !== null && (!Number.isFinite(firstVisibleMs) || firstVisibleMs < 0 || firstVisibleMs > 300000))) {
+          return json({ error: "invalid_translation_telemetry" }, 400);
+        }
+        const day = new Date().toISOString().slice(0, 10);
+        await env.DB.prepare(
+          `INSERT INTO translation_client_performance_daily
+            (day, content_type, target_lang, first_chunk_cache_status, result_status,
+             request_count, first_visible_ms_sum, first_visible_samples, max_first_visible_ms,
+             total_ms_sum, total_ms_samples, max_total_ms)
+           VALUES (?, ?, ?, ?, ?, 1, ?, ?, ?, ?, 1, ?)
+           ON CONFLICT(day, content_type, target_lang, first_chunk_cache_status, result_status)
+           DO UPDATE SET
+             request_count = request_count + 1,
+             first_visible_ms_sum = first_visible_ms_sum + excluded.first_visible_ms_sum,
+             first_visible_samples = first_visible_samples + excluded.first_visible_samples,
+             max_first_visible_ms = MAX(max_first_visible_ms, excluded.max_first_visible_ms),
+             total_ms_sum = total_ms_sum + excluded.total_ms_sum,
+             total_ms_samples = total_ms_samples + 1,
+             max_total_ms = MAX(max_total_ms, excluded.max_total_ms)`
+        ).bind(day, contentType, targetLang, cacheStatus, resultStatus,
+          firstVisibleMs ?? 0, firstVisibleMs === null ? 0 : 1, firstVisibleMs ?? 0, Math.round(totalMs), Math.round(totalMs)).run();
+        return json({ recorded: true }, 202);
+      }
       if (url.pathname === "/api/translate" && request.method === "POST") {
         if (!env.DB) return json({ error: "database_not_configured" }, 503);
         let body: any;
@@ -409,6 +505,7 @@ export default {
           return json({ error: "invalid_translation_request" }, 400);
         }
         if (targetLang === "en") return json({ translation: sourceText, cached: true, sourceHash: null });
+
         const startedAt = Date.now();
         let cacheLookupMs = 0;
         let providerMs = 0;
@@ -426,60 +523,228 @@ export default {
             // Telemetry is best-effort and must never delay or fail translation.
           }));
         };
-        const promptVersion = "medical-translation-v1";
+        const promptVersion = "medical-translation-v3-lossless-chunks";
         const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(sourceText));
         const sourceHash = Array.from(new Uint8Array(digest)).map(byte => byte.toString(16).padStart(2, "0")).join("");
-        try {
-          const cacheStartedAt = Date.now();
-          const cached = await env.DB.prepare(
-            "SELECT translated_text FROM translation_cache WHERE content_type=? AND content_id=? AND source_hash=? AND target_lang=? AND prompt_version=?"
-          ).bind(contentType, contentId, sourceHash, targetLang, promptVersion).first<{ translated_text: string }>();
-          cacheLookupMs = Date.now() - cacheStartedAt;
-          if (cached?.translated_text) {
-            cacheStatus = "hit";
-            recordMetric();
-            return json({ translation: cached.translated_text, cached: true, sourceHash });
+        const languageNames: Record<string, string> = { tr: "Turkish", es: "Spanish", de: "German", fr: "French" };
+
+        // Split on paragraph boundaries first; only split oversized paragraphs at
+        // sentence/word boundaries. This keeps headings, lists and clinical units together.
+        const splitForTranslation = (source: string, maxChars = 4200): Array<{ text: string; separatorAfter: string }> => {
+          const chunks: Array<{ text: string; separatorAfter: string }> = [];
+          let cursor = 0;
+          while (cursor < source.length) {
+            if (source.length - cursor <= maxChars) {
+              chunks.push({ text: source.slice(cursor), separatorAfter: "" });
+              break;
+            }
+            const limit = cursor + maxChars;
+            const window = source.slice(cursor, limit);
+            const minBoundary = Math.floor(maxChars * 0.55);
+            let bodyEnd = -1;
+            let separatorEnd = -1;
+            const paragraph = /\n[\t ]*\n+/g;
+            let match: RegExpExecArray | null;
+            while ((match = paragraph.exec(window)) !== null) {
+              if (match.index >= minBoundary) { bodyEnd = cursor + match.index; separatorEnd = bodyEnd + match[0].length; }
+            }
+            if (bodyEnd < 0) {
+              const sentence = /[.!?](?:["')\]]*)[\t ]+/g;
+              while ((match = sentence.exec(window)) !== null) {
+                if (match.index >= minBoundary) { bodyEnd = cursor + match.index + match[0].trimEnd().length; separatorEnd = cursor + match.index + match[0].length; }
+              }
+            }
+            if (bodyEnd < 0) {
+              const whitespace = /\s+/g;
+              while ((match = whitespace.exec(window)) !== null) {
+                if (match.index >= minBoundary) { bodyEnd = cursor + match.index; separatorEnd = bodyEnd + match[0].length; }
+              }
+            }
+            if (bodyEnd <= cursor) { bodyEnd = limit; separatorEnd = limit; }
+            chunks.push({ text: source.slice(cursor, bodyEnd), separatorAfter: source.slice(bodyEnd, separatorEnd) });
+            cursor = separatorEnd;
           }
-          if (!env.GEMINI_API_KEY) {
-            resultStatus = "not_configured";
-            recordMetric();
-            return json({ error: "ai_not_configured" }, 503);
-          }
-          const languageNames: Record<string, string> = { tr: "Turkish", es: "Spanish", de: "German", fr: "French" };
-          const prompt = `Translate the following plastic surgery educational content from English into ${languageNames[targetLang]}. Preserve clinical meaning, nuance, structure, headings, lists, units, numbers, and all source facts. Use precise, standard medical language. Keep internationally recognised medical terminology, anatomical names, eponyms, classifications, named procedures, drug names, and standard abbreviations in English where translating them could reduce precision; when useful, give a short target-language explanation after the English term. Do not add, remove, correct, infer, or summarise any medical information. Return only valid JSON: {"translation":"..."}.
-Content type: ${contentType}
-Source text:
-${sourceText}`;
-          const providerStartedAt = Date.now();
-          let generated: string;
-          try {
-            generated = (await callGemini(env, prompt, 5000, { models: [modelName], maxAttempts: 2, retryDelayMs: 250 })).text;
-          } finally {
-            providerMs = Date.now() - providerStartedAt;
-          }
-          let parsed: any;
-          try { parsed = JSON.parse(generated); } catch {
-            resultStatus = "invalid_model_response";
-            recordMetric();
-            return json({ error: "translation_response_invalid" }, 502);
-          }
-          const translation = typeof parsed?.translation === "string" ? parsed.translation.trim() : "";
-          if (!translation || translation.length > 40000) {
-            resultStatus = "invalid_model_response";
-            recordMetric();
-            return json({ error: "translation_response_invalid" }, 502);
-          }
-          await env.DB.prepare(
-            "INSERT INTO translation_cache (content_type,content_id,source_hash,target_lang,prompt_version,translated_text) VALUES (?,?,?,?,?,?) ON CONFLICT(content_type,content_id,source_hash,target_lang,prompt_version) DO UPDATE SET translated_text=excluded.translated_text,updated_at=CURRENT_TIMESTAMP"
-          ).bind(contentType, contentId, sourceHash, targetLang, promptVersion, translation).run();
+          return chunks.length ? chunks : [{ text: source, separatorAfter: "" }];
+        };
+
+        if (!env.GEMINI_API_KEY) {
+          resultStatus = "not_configured";
           recordMetric();
-          return json({ translation, cached: false, sourceHash });
-        } catch (error) {
-          resultStatus = "error";
-          recordMetric();
-          console.error("Translation request failed", error instanceof Error ? error.message : String(error));
-          return json({ error: "translation_unavailable" }, 502);
+          return json({ error: "ai_not_configured" }, 503);
         }
+
+        const chunks = splitForTranslation(sourceText);
+        const workerCount = Math.min(3, chunks.length);
+        const encoder = new TextEncoder();
+        let streamController: ReadableStreamDefaultController<Uint8Array> | null = null;
+        let cacheHitCount = 0;
+        let nextIndex = 0;
+        let failedChunks = 0;
+        let firstChunkMs: number | null = null;
+        const emit = (event: Record<string, unknown>) => {
+          if (!streamController) return;
+          streamController.enqueue(encoder.encode(`data: ${JSON.stringify(event)}\n\n`));
+        };
+        const stream = new ReadableStream<Uint8Array>({
+          start(controller) {
+            streamController = controller;
+            const run = async () => {
+              const translateWorker = async () => {
+                while (true) {
+                  const index = nextIndex++;
+                  if (index >= chunks.length) return;
+                  const chunk = chunks[index].text;
+                  try {
+                    const chunkDigest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(chunk));
+                    const chunkHash = Array.from(new Uint8Array(chunkDigest)).map(byte => byte.toString(16).padStart(2, "0")).join("");
+                    const lookupStarted = Date.now();
+                    const cached = await env.DB!.prepare(
+                      "SELECT translated_text FROM translation_cache WHERE content_type=? AND content_id=? AND source_hash=? AND target_lang=? AND prompt_version=?"
+                    ).bind(contentType, contentId, chunkHash, targetLang, promptVersion).first<{ translated_text: string }>();
+                    cacheLookupMs += Date.now() - lookupStarted;
+                    if (cached?.translated_text) {
+                      cacheHitCount++;
+                      if (index === 0 && firstChunkMs === null) firstChunkMs = Date.now() - startedAt;
+                      emit({ type: "chunk", index, total: chunks.length, translation: cached.translated_text, separatorAfter: chunks[index].separatorAfter, cached: true });
+                      continue;
+                    }
+
+                    // Acquire a short D1 lease so concurrent requests across isolates
+                    // share one provider call for this exact content/language/prompt chunk.
+                    const ownerToken = crypto.randomUUID();
+                    const leaseExpiry = Math.floor(Date.now() / 1000) + 120;
+                    const lease = await env.DB!.prepare(
+                      `INSERT INTO translation_inflight
+                        (content_type, content_id, source_hash, target_lang, prompt_version, owner_token, lease_expires_at)
+                       VALUES (?, ?, ?, ?, ?, ?, ?)
+                       ON CONFLICT(content_type, content_id, source_hash, target_lang, prompt_version)
+                       DO UPDATE SET owner_token=excluded.owner_token, lease_expires_at=excluded.lease_expires_at
+                       WHERE translation_inflight.lease_expires_at < ?`
+                    ).bind(contentType, contentId, chunkHash, targetLang, promptVersion, ownerToken, leaseExpiry, Math.floor(Date.now() / 1000)).run();
+                    const ownsLease = (lease.meta?.changes ?? 0) > 0;
+                    if (!ownsLease) {
+                      // Another request is translating this exact chunk. Wait for its
+                      // D1 cache write instead of starting a duplicate Gemini request.
+                      let sharedTranslation: string | null = null;
+                      const waitStarted = Date.now();
+                      while (Date.now() - waitStarted < 90000) {
+                        await new Promise(resolve => setTimeout(resolve, 500));
+                        const shared = await env.DB!.prepare(
+                          "SELECT translated_text FROM translation_cache WHERE content_type=? AND content_id=? AND source_hash=? AND target_lang=? AND prompt_version=?"
+                        ).bind(contentType, contentId, chunkHash, targetLang, promptVersion).first<{ translated_text: string }>();
+                        if (shared?.translated_text) { sharedTranslation = shared.translated_text; break; }
+                        const activeLease = await env.DB!.prepare(
+                          "SELECT lease_expires_at FROM translation_inflight WHERE content_type=? AND content_id=? AND source_hash=? AND target_lang=? AND prompt_version=?"
+                        ).bind(contentType, contentId, chunkHash, targetLang, promptVersion).first<{ lease_expires_at: number }>();
+                        if (!activeLease || activeLease.lease_expires_at < Math.floor(Date.now() / 1000)) break;
+                      }
+                      if (!sharedTranslation) throw new Error("translation_inflight_timeout");
+                      cacheHitCount++;
+                      if (index === 0 && firstChunkMs === null) firstChunkMs = Date.now() - startedAt;
+                      emit({ type: "chunk", index, total: chunks.length, translation: sharedTranslation, separatorAfter: chunks[index].separatorAfter, cached: true });
+                      continue;
+                    }
+                    try {
+                      // Recheck after acquiring the lease: the previous owner may have
+                      // completed between our initial cache lookup and lease acquisition.
+                      const secondCheck = await env.DB!.prepare(
+                        "SELECT translated_text FROM translation_cache WHERE content_type=? AND content_id=? AND source_hash=? AND target_lang=? AND prompt_version=?"
+                      ).bind(contentType, contentId, chunkHash, targetLang, promptVersion).first<{ translated_text: string }>();
+                      if (secondCheck?.translated_text) {
+                        cacheHitCount++;
+                        if (index === 0 && firstChunkMs === null) firstChunkMs = Date.now() - startedAt;
+                        emit({ type: "chunk", index, total: chunks.length, translation: secondCheck.translated_text, separatorAfter: chunks[index].separatorAfter, cached: true });
+                        continue;
+                      }
+
+                    const dailyCharBudget = Math.max(1, Number.parseInt(env.TRANSLATION_DAILY_CHAR_BUDGET || "1000000", 10) || 1000000);
+                    const dailyChunkBudget = Math.max(1, Number.parseInt(env.TRANSLATION_DAILY_CHUNK_BUDGET || "300", 10) || 300);
+                    const budgetDay = new Date().toISOString().slice(0, 10);
+                    const reservation = await env.DB!.prepare(
+                      `INSERT INTO translation_usage_daily (day, provider_chunks, source_chars)
+                       VALUES (?, 1, ?)
+                       ON CONFLICT(day) DO UPDATE SET
+                         provider_chunks = provider_chunks + 1,
+                         source_chars = source_chars + excluded.source_chars,
+                         updated_at = CURRENT_TIMESTAMP
+                       WHERE provider_chunks + 1 <= ? AND source_chars + excluded.source_chars <= ?`
+                    ).bind(budgetDay, chunk.length, dailyChunkBudget, dailyCharBudget).run();
+                    if ((reservation.meta?.changes ?? 0) === 0) throw new Error("translation_daily_limit_reached");
+
+                    const prompt = `Translate this segment of a plastic surgery educational document from English into ${languageNames[targetLang]}.
+This is segment ${index + 1} of ${chunks.length}. Translate the complete segment; do not summarise.
+Preserve every clinical fact, qualification, negation, differential, instruction, heading, list item, table-like structure, number, unit, dose, measurement and relationship exactly.
+Use precise standard medical language. Keep internationally recognised anatomical terms, eponyms, classifications, named procedures, drug names and standard abbreviations in English when translation could reduce precision; add a concise target-language explanation only when needed.
+Do not add, omit, correct, infer, simplify or reinterpret medical information. Preserve paragraph and list order.
+Return only valid JSON in this exact shape: {"translation":"..."}.
+CONTENT SEGMENT:
+${chunk}`;
+                    const providerStarted = Date.now();
+                    let generated: string;
+                    try {
+                      generated = (await callGemini(env, prompt, 3000, { models: [modelName], maxAttempts: 2, retryDelayMs: 200 })).text;
+                    } finally {
+                      providerMs += Date.now() - providerStarted;
+                    }
+                    let parsed: any;
+                    try { parsed = JSON.parse(generated); } catch { throw new Error("translation_response_invalid"); }
+                    const translation = typeof parsed?.translation === "string" ? parsed.translation.trim() : "";
+                    if (!translation || translation.length > 16000) throw new Error("translation_response_invalid");
+                    await env.DB!.prepare(
+                      "INSERT INTO translation_cache (content_type,content_id,source_hash,target_lang,prompt_version,translated_text) VALUES (?,?,?,?,?,?) ON CONFLICT(content_type,content_id,source_hash,target_lang,prompt_version) DO UPDATE SET translated_text=excluded.translated_text,updated_at=CURRENT_TIMESTAMP"
+                    ).bind(contentType, contentId, chunkHash, targetLang, promptVersion, translation).run();
+                    if (index === 0 && firstChunkMs === null) firstChunkMs = Date.now() - startedAt;
+                    emit({ type: "chunk", index, total: chunks.length, translation, separatorAfter: chunks[index].separatorAfter, cached: false });
+                    } finally {
+                      await env.DB!.prepare(
+                        "DELETE FROM translation_inflight WHERE content_type=? AND content_id=? AND source_hash=? AND target_lang=? AND prompt_version=? AND owner_token=?"
+                      ).bind(contentType, contentId, chunkHash, targetLang, promptVersion, ownerToken).run().catch(() => {});
+                    }
+                  } catch (error) {
+                    failedChunks++;
+                    const code = error instanceof Error && error.message === "translation_response_invalid"
+                      ? "translation_response_invalid"
+                      : error instanceof Error && error.message === "translation_daily_limit_reached"
+                        ? "translation_daily_limit_reached" : error instanceof Error && error.message === "translation_inflight_timeout"
+                          ? "translation_busy_retry" : "translation_unavailable";
+                    emit({ type: "chunk_error", index, total: chunks.length, error: code });
+                  }
+                }
+              };
+
+              await Promise.all(Array.from({ length: workerCount }, () => translateWorker()));
+              cacheStatus = cacheHitCount === chunks.length ? "hit" : "miss";
+              resultStatus = failedChunks ? "partial" : "success";
+              const metric = {
+                day: new Date().toISOString().slice(0, 10), contentType, targetLang,
+                cacheStatus, resultStatus, model: modelName,
+                totalMs: Math.max(0, Date.now() - startedAt), providerMs, cacheLookupMs,
+                sourceChars: sourceText.length, chunks: chunks.length, failedChunks,
+                firstChunkMs
+              };
+              ctx?.waitUntil(recordTranslationMetric(env.DB!, metric).catch(() => {}));
+              emit({ type: "done", total: chunks.length, failedChunks, complete: failedChunks === 0, sourceHash });
+              streamController?.close();
+              streamController = null;
+            };
+            void run().catch(error => {
+              console.error("Translation stream failed", error instanceof Error ? error.message : String(error));
+              try { emit({ type: "fatal", error: "translation_unavailable" }); streamController?.close(); } catch {}
+              streamController = null;
+            });
+          },
+          cancel() { streamController = null; }
+        });
+
+        return new Response(stream, {
+          status: 200,
+          headers: {
+            "content-type": "text/event-stream; charset=utf-8",
+            "cache-control": "no-cache, no-transform",
+            "x-accel-buffering": "no",
+            "x-content-type-options": "nosniff"
+          }
+        });
       }
       if(url.pathname==="/api/entitlements"&&request.method==="GET"){
         const sessionResult=await requireSession(request,env,url.origin);if(sessionResult.ok===false)return sessionResult.response;
@@ -812,7 +1077,7 @@ Return ONLY valid JSON with keys: {"answer":"markdown explanation","keyPoints":[
         await settleAiReservation(env,sessionResult.user.id,quota.reservationId,"committed");
         if(stage==="continue"&&history.length>=5&&env.DB){
           const evaluationId=crypto.randomUUID();
-          const oralEvaluation={score:Math.max(0,Math.min(10,result.score)),maxScore:10,overall:result.summary||"Live oral examination completed.",strengths:result.strengths||[],missingPoints:result.criticalOmissions||[],criticalOmissions:result.criticalOmissions||[],clinicalReasoning:"Assessed across the interactive oral exam.",communication:"Assessed across the interactive oral exam.",improvedAnswer:result.idealOralAnswer||((result.questionReviews||[]).map((q:any)=>q.idealAnswer||"").filter(Boolean).join("\\n\\n")),nextDrill:"Repeat this topic using the model answers and examiner expected points.",weakPointTags:result.weakPointTags||[],rubricScores:result.rubricScores||{},questionReviews:result.questionReviews||[],caseSummary:result.caseSummary||"",prioritizedAssessment:result.prioritizedAssessment||[],focusedHistoryAndExamination:result.focusedHistoryAndExamination||[],investigations:result.investigations||[],likelyDiagnosisAndClassification:result.likelyDiagnosisAndClassification||"",stepByStepManagement:result.stepByStepManagement||[],biologicalOptimization:result.biologicalOptimization||[],perioperativePlan:result.perioperativePlan||[],complicationsAndMonitoring:result.complicationsAndMonitoring||[],rehabilitationAndFollowUp:result.rehabilitationAndFollowUp||[],idealOralAnswer:result.idealOralAnswer||""};
+          const oralEvaluation={score:Math.max(0,Math.min(10,result.score)),maxScore:10,overall:result.summary||"Live oral examination completed.",strengths:result.strengths||[],missingPoints:result.criticalOmissions||[],criticalOmissions:result.criticalOmissions||[],clinicalReasoning:"Assessed across the interactive oral exam.",communication:"Assessed across the interactive oral exam.",improvedAnswer:result.idealOralAnswer||((result.questionReviews||[]).map((q:any)=>q.idealAnswer||"").filter(Boolean).join("\n\n")),nextDrill:"Repeat this topic using the model answers and examiner expected points.",weakPointTags:result.weakPointTags||[],rubricScores:result.rubricScores||{},questionReviews:result.questionReviews||[],caseSummary:result.caseSummary||"",prioritizedAssessment:result.prioritizedAssessment||[],focusedHistoryAndExamination:result.focusedHistoryAndExamination||[],investigations:result.investigations||[],likelyDiagnosisAndClassification:result.likelyDiagnosisAndClassification||"",stepByStepManagement:result.stepByStepManagement||[],biologicalOptimization:result.biologicalOptimization||[],perioperativePlan:result.perioperativePlan||[],complicationsAndMonitoring:result.complicationsAndMonitoring||[],rehabilitationAndFollowUp:result.rehabilitationAndFollowUp||[],idealOralAnswer:result.idealOralAnswer||""};
           const transcript=history.map(t=>"Examiner: "+t.question+"\
 Candidate: "+t.answer).join("\
 \

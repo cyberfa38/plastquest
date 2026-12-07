@@ -31,6 +31,23 @@ npm install
 npm run dev
 ```
 
+
+### Translation performance and Gemini usage guard
+
+Translations are streamed in source order and cached in D1 by content, source hash, target language and prompt version. The client also keeps a bounded IndexedDB cache for repeat/offline reads. Cache hits do not call Gemini.
+
+The Worker applies a global UTC-day safety budget to **cache-miss chunks only**:
+
+- `TRANSLATION_DAILY_CHAR_BUDGET`: maximum source characters sent to the provider per UTC day (default: `1000000`).
+- `TRANSLATION_DAILY_CHUNK_BUDGET`: maximum provider-bound chunks per UTC day (default: `300`).
+
+Set these as Cloudflare Worker environment variables to tune the shared application budget. The two limits are independent; reaching either prevents further provider calls until the next UTC day. Failed provider attempts still count because they consume provider capacity. Cached translations remain available after the limit is reached.
+
+- Concurrent misses for the same exact chunk use a D1 lease. One request calls Gemini; other requests wait for the shared cache result. The lease is keyed by content ID, chunk hash, language and prompt version, and expires automatically if a Worker stops unexpectedly.
+- A request waiting on another in-flight translation does not reserve daily provider budget or call Gemini. If the owner fails or the lease expires without a cache result, the waiting request returns a retryable busy error rather than silently launching duplicate work.
+
+D1 migration `0015_translation_daily_budget.sql` creates the aggregate counter table. Production deployment applies pending D1 migrations before deploying the Worker. Daily counters contain only aggregate chunk and character totals, not user IDs or translation text.
+
 ## Validation
 
 ```bash
@@ -67,7 +84,7 @@ Never place the RevenueCat webhook signing secret in a `VITE_*` variable. Vite v
 
 ## D1 migrations
 
-The repository migration history currently includes `0001` through `0013`. Apply migrations through Wrangler; do not edit or renumber already-applied migration files.
+The repository migration history currently includes `0001` through `0017`. Apply migrations through Wrangler; do not edit or renumber already-applied migration files.
 
 Local:
 ```bash
@@ -80,6 +97,18 @@ npm run d1:migrate:remote
 ```
 
 The production deploy workflow applies pending remote migrations before deploying the Worker. A successful build/deploy is not a substitute for end-to-end testing of authentication, purchases, webhook delivery or restore flows.
+
+## Translation performance telemetry
+
+Client timing is recorded only for authenticated translation requests. The Worker stores daily aggregates (request counts, first-render timing, total duration and cache outcome); it does not store account IDs, content IDs, source text or translated text. Local IndexedDB cache hits do not generate a telemetry request.
+
+The Translation Metrics page is protected by the Worker-side email allowlist. Configure the comma-separated account email addresses allowed to view it:
+
+```bash
+npx wrangler secret put TRANSLATION_METRICS_ADMIN_EMAILS
+```
+
+Enter one or more verified account email addresses separated by commas. Do not expose this allowlist through a `VITE_*` variable. The dashboard remains inaccessible until the Worker secret is configured and migration `0017` has been applied.
 
 ## iOS
 

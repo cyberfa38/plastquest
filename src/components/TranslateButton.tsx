@@ -1,80 +1,233 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Languages, RotateCcw } from 'lucide-react';
 import { useI18n } from '../i18n';
-
-const translationRequests = new Map<string, Promise<string>>();
+import { readTranslationCache, writeTranslationCache } from '../utils/translationCache';
 
 async function translationCacheKey(contentType: string, contentId: string, sourceText: string, language: string): Promise<string> {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(sourceText));
   const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
-  return `plastquest:translation:${contentType}:${contentId}:${language}:${hash}`;
+  return `plastquest:translation:v2:${contentType}:${contentId}:${language}:${hash}`;
 }
 
-type Props = {
-  contentType: 'lesson' | 'flashcard' | 'case';
-  contentId: string;
-  sourceText: string;
-};
+type Props = { contentType: 'lesson' | 'flashcard' | 'case'; contentId: string; sourceText: string };
+type StreamEvent =
+  | { type: 'chunk'; index: number; total: number; translation: string; separatorAfter: string; cached: boolean }
+  | { type: 'chunk_error'; index: number; total: number; error: string }
+  | { type: 'done'; total: number; failedChunks: number; complete: boolean; sourceHash: string }
+  | { type: 'fatal'; error: string };
 
 export default function TranslateButton({ contentType, contentId, sourceText }: Props) {
   const { language, t } = useI18n();
   const [translated, setTranslated] = useState('');
   const [showTranslation, setShowTranslation] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [progress, setProgress] = useState('');
   const [error, setError] = useState('');
+  const generation = useRef(0);
+  const abortRef = useRef<AbortController | null>(null);
+  const requestStartedAtRef = useRef<number | null>(null);
+  const firstVisibleMsRef = useRef<number | null>(null);
+  const firstChunkCacheStatusRef = useRef<'hit' | 'miss' | 'unknown'>('unknown');
+  const pendingTelemetryRef = useRef<{ totalMs: number; resultStatus: 'success' | 'partial' | 'error'; finished: boolean } | null>(null);
+  const telemetrySentRef = useRef(false);
+
+  const flushTelemetry = () => {
+    const pending = pendingTelemetryRef.current;
+    if (!pending?.finished || telemetrySentRef.current || requestStartedAtRef.current === null) return;
+    telemetrySentRef.current = true;
+    void fetch('/api/translate/telemetry', {
+      method: 'POST',
+      credentials: 'include',
+      keepalive: true,
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        contentType,
+        targetLang: language,
+        firstChunkCacheStatus: firstChunkCacheStatusRef.current,
+        firstVisibleMs: firstVisibleMsRef.current,
+        totalMs: pending.totalMs,
+        resultStatus: pending.resultStatus
+      })
+    }).catch(() => { /* Telemetry is best-effort and must never affect translation. */ });
+  };
 
   useEffect(() => {
+    if (!translated || requestStartedAtRef.current === null || firstVisibleMsRef.current !== null) return;
+    let secondFrame = 0;
+    const firstFrame = window.requestAnimationFrame(() => {
+      secondFrame = window.requestAnimationFrame(() => {
+        if (firstVisibleMsRef.current === null && requestStartedAtRef.current !== null) {
+          firstVisibleMsRef.current = Math.max(0, Math.round(performance.now() - requestStartedAtRef.current));
+          flushTelemetry();
+        }
+      });
+    });
+    return () => {
+      window.cancelAnimationFrame(firstFrame);
+      if (secondFrame) window.cancelAnimationFrame(secondFrame);
+    };
+  }, [translated]);
+
+  useEffect(() => {
+    generation.current += 1;
+    abortRef.current?.abort();
     setTranslated('');
     setShowTranslation(false);
+    setLoading(false);
+    setProgress('');
     setError('');
+    return () => abortRef.current?.abort();
   }, [contentType, contentId, sourceText, language]);
 
   if (language === 'en' || !sourceText.trim()) return null;
 
   const translate = async () => {
-    if (translated) {
-      setShowTranslation(value => !value);
-      return;
-    }
-    const cacheKey = await translationCacheKey(contentType, contentId, sourceText, language);
+    if (translated && !error) { setShowTranslation(value => !value); return; }
+    const requestGeneration = generation.current;
+    // Give immediate feedback while hashing the source and checking IndexedDB.
+    setLoading(true);
+    setShowTranslation(true);
+    setProgress(t('translate.translating'));
+    setError('');
+    let cacheKey: string;
     try {
-      const cached = sessionStorage.getItem(cacheKey);
+      cacheKey = await translationCacheKey(contentType, contentId, sourceText, language);
+      if (requestGeneration !== generation.current) return;
+      const cached = await readTranslationCache(cacheKey);
+      if (requestGeneration !== generation.current) return;
       if (cached) {
         setTranslated(cached);
         setShowTranslation(true);
+        setLoading(false);
+        setProgress('');
         return;
       }
-    } catch { /* Browser storage is optional. */ }
+    } catch {
+      if (requestGeneration === generation.current) {
+        setLoading(false);
+        setShowTranslation(false);
+        setProgress('');
+        setError(t('translate.error'));
+      }
+      return;
+    }
 
+    const controller = new AbortController();
+    abortRef.current?.abort();
+    abortRef.current = controller;
     setLoading(true);
     setError('');
-    try {
-      let request = translationRequests.get(cacheKey);
-      if (!request) {
-        request = (async () => {
-          const response = await fetch('/api/translate', {
-            method: 'POST',
-            credentials: 'include',
-            headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ contentType, contentId, sourceText, targetLang: language }),
-          });
-          const payload = await response.json();
-          if (!response.ok || typeof payload.translation !== 'string') {
-            throw new Error(payload.error || 'translation_failed');
-          }
-          try { sessionStorage.setItem(cacheKey, payload.translation); } catch { /* Cache is best-effort. */ }
-          return payload.translation as string;
-        })();
-        translationRequests.set(cacheKey, request);
+    setProgress('');
+    setTranslated('');
+    setShowTranslation(true);
+    requestStartedAtRef.current = performance.now();
+    firstVisibleMsRef.current = null;
+    firstChunkCacheStatusRef.current = 'unknown';
+    pendingTelemetryRef.current = null;
+    telemetrySentRef.current = false;
+    let telemetryResultStatus: 'success' | 'partial' | 'error' = 'success';
+    let telemetryEligible = true;
+
+    const completed = new Map<number, string>();
+    const separators = new Map<number, string>();
+    const failed = new Set<number>();
+    let busyFailure = false;
+    let expectedTotal = 0;
+    let done = false;
+
+    const applyChunk = (event: Extract<StreamEvent, { type: 'chunk' }>) => {
+      completed.set(event.index, event.translation);
+      if (event.index === 0) firstChunkCacheStatusRef.current = event.cached ? 'hit' : 'miss';
+      separators.set(event.index, event.separatorAfter || '');
+      expectedTotal = event.total;
+      let ordered = '';
+      for (let index = 0; index < expectedTotal && completed.has(index); index += 1) ordered += completed.get(index)! + (separators.get(index) || '');
+      if (requestGeneration === generation.current) {
+        setTranslated(ordered);
+        setProgress(`${completed.size}/${expectedTotal}`);
       }
-      const value = await request;
-      setTranslated(value);
-      setShowTranslation(true);
-    } catch {
-      setError(t('translate.error'));
+    };
+
+    try {
+      const response = await fetch('/api/translate', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'content-type': 'application/json', accept: 'text/event-stream, application/json' },
+        body: JSON.stringify({ contentType, contentId, sourceText, targetLang: language }),
+        signal: controller.signal
+      });
+      if (!response.ok) {
+        let code = 'translation_failed';
+        try { code = (await response.json()).error || code; } catch { /* Non-JSON error. */ }
+        throw new Error(code);
+      }
+
+      if (response.headers.get('content-type')?.includes('text/event-stream') && response.body) {
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+        const handleFrame = async (frame: string) => {
+          const data = frame.split('\n').filter(line => line.startsWith('data:')).map(line => line.slice(5).trim()).join('\n');
+          if (!data) return;
+          const event = JSON.parse(data) as StreamEvent;
+          if (event.type === 'chunk') applyChunk(event);
+          else if (event.type === 'chunk_error') { failed.add(event.index); if (event.error === 'translation_busy_retry') busyFailure = true; expectedTotal = event.total; }
+          else if (event.type === 'fatal') throw new Error(event.error);
+          else if (event.type === 'done') {
+            done = true;
+            expectedTotal = event.total;
+            if (event.complete && completed.size === event.total) {
+              const full = Array.from({ length: event.total }, (_, index) => (completed.get(index) || '') + (separators.get(index) || '')).join('');
+              await writeTranslationCache(cacheKey, full);
+              if (requestGeneration === generation.current) { setTranslated(full); setProgress(''); }
+            } else if (requestGeneration === generation.current) {
+              telemetryResultStatus = 'partial';
+              setError(busyFailure ? t('translate.busy') : t('translate.error'));
+              setProgress('');
+            }
+          }
+        };
+        while (true) {
+          const { value, done: streamDone } = await reader.read();
+          if (streamDone) break;
+          buffer += decoder.decode(value, { stream: true });
+          const frames = buffer.split('\n\n');
+          buffer = frames.pop() || '';
+          for (const frame of frames) await handleFrame(frame);
+        }
+        buffer += decoder.decode();
+        if (buffer.trim()) await handleFrame(buffer);
+        if (!done) throw new Error('translation_stream_incomplete');
+      } else {
+        const payload = await response.json();
+        if (typeof payload.translation !== 'string') throw new Error(payload.error || 'translation_failed');
+        await writeTranslationCache(cacheKey, payload.translation);
+        if (requestGeneration === generation.current) setTranslated(payload.translation);
+      }
+    } catch (err) {
+      if (err instanceof Error && err.name === 'AbortError') {
+        telemetryEligible = false;
+        return;
+      }
+      telemetryResultStatus = 'error';
+      if (requestGeneration === generation.current) {
+        if (!completed.size) setShowTranslation(false);
+        setError(err instanceof Error && err.message === 'translation_busy_retry' ? t('translate.busy') : t('translate.error'));
+      }
     } finally {
-      translationRequests.delete(cacheKey);
-      setLoading(false);
+      if (telemetryEligible && requestStartedAtRef.current !== null) {
+        pendingTelemetryRef.current = {
+          totalMs: Math.max(0, Math.round(performance.now() - requestStartedAtRef.current)),
+          resultStatus: telemetryResultStatus,
+          finished: true
+        };
+        flushTelemetry();
+      }
+      if (requestGeneration === generation.current) {
+        setLoading(false);
+        if (!failed.size) setProgress('');
+      }
+      if (abortRef.current === controller) abortRef.current = null;
     }
   };
 
@@ -84,8 +237,9 @@ export default function TranslateButton({ contentType, contentId, sourceText }: 
       {loading ? t('translate.translating') : showTranslation ? t('translate.hide') : t('translate.button')}
     </button>
     {showTranslation && <section className="translate-result" aria-live="polite">
-      <div className="translate-result-label">{t('translate.translation')}</div>
+      <div className="translate-result-label">{t('translate.translation')}{progress ? ` · ${progress}` : ''}</div>
       <div>{translated}</div>
+      {loading && <p className="translate-progress" role="status">{t('translate.translating')}</p>}
     </section>}
     {error && <p className="translate-error" role="alert">{error}</p>}
   </div>;

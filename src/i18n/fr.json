@@ -45,6 +45,7 @@
   "translate.original": "Original anglais",
   "translate.translation": "Traduction",
   "translate.error": "La traduction est temporairement indisponible. Veuillez réessayer.",
+  "translate.busy": "Une autre requête traduit déjà ce contenu. Veuillez réessayer dans un instant.",
   "onboarding.chooseLanguage": "Choisissez votre langue",
   "onboarding.languageDescription": "Choisissez la langue de votre expérience d’apprentissage.",
   "translate.hide": "Masquer la traduction",

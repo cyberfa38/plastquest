@@ -94,5 +94,16 @@
   "boardReadiness.action.study": "Study weakest topic",
   "boardReadiness.action.case": "Open clinical cases",
   "boardReadiness.action.oral": "Practice with AI",
-  "boardReadiness.samples": "performance signals"
+  "boardReadiness.samples": "performance signals",
+  "boardReadiness.disclaimer": "Readiness is an estimate from recorded activity, not a prediction of examination outcome. Categories with fewer than three scored signals show no percentage.",
+  "boardReadiness.category.congenital": "Congenital",
+  "boardReadiness.category.trauma": "Trauma",
+  "boardReadiness.category.burns": "Burns",
+  "boardReadiness.category.hand": "Hand Surgery",
+  "boardReadiness.category.tumours": "Tumours",
+  "boardReadiness.category.reconstruction": "Reconstruction",
+  "boardReadiness.category.aesthetic": "Aesthetic",
+  "boardReadiness.category.breast": "Breast",
+  "boardReadiness.moderate": "Moderate confidence",
+  "boardReadiness.high": "High confidence"
 }

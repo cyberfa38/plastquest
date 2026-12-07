@@ -94,5 +94,16 @@
   "boardReadiness.action.study": "Schwächstes Thema lernen",
   "boardReadiness.action.case": "Klinische Fälle öffnen",
   "boardReadiness.action.oral": "Mit KI üben",
-  "boardReadiness.samples": "Leistungssignale"
+  "boardReadiness.samples": "Leistungssignale",
+  "boardReadiness.disclaimer": "Die Bereitschaft ist eine Schätzung aus aufgezeichneten Aktivitäten, keine Prüfungsergebnisprognose. Bei weniger als drei bewerteten Signalen wird kein Prozentwert angezeigt.",
+  "boardReadiness.category.congenital": "Angeboren",
+  "boardReadiness.category.trauma": "Trauma",
+  "boardReadiness.category.burns": "Verbrennungen",
+  "boardReadiness.category.hand": "Handchirurgie",
+  "boardReadiness.category.tumours": "Tumoren",
+  "boardReadiness.category.reconstruction": "Rekonstruktion",
+  "boardReadiness.category.aesthetic": "Ästhetik",
+  "boardReadiness.category.breast": "Brust",
+  "boardReadiness.moderate": "Mittlere Sicherheit",
+  "boardReadiness.high": "Hohe Sicherheit"
 }

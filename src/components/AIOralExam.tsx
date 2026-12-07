@@ -52,10 +52,9 @@ export default function AIOralExam({onComplete,initialTopic,onQuotaReached}:Prop
    if(!r.ok){
     if(r.status===429&&(d.error==='ai_quota_exceeded'||d.error==='quota_exceeded')){onQuotaReached?.();throw new Error('Your daily AI Oral Exam quota is used up. Upgrade options are available in PLASTQUEST Pro.')}
     if(r.status===401)throw new Error('Please sign in or create a PLASTQUEST account first. Your exam session requires an authenticated account.');
-    if(r.status===503&&d.error==='auth_not_configured')throw new Error('Server authentication is not configured.');
-    if(d.error==='ai_not_configured')throw new Error('Gemini API key is missing from Worker secrets.');
-    if(d.error==='ai_provider_error')throw new Error('Gemini provider rejected the request (HTTP '+(d.providerStatus||'unknown')+'). Details: '+(d.providerDetail||'Check model access and quota in Google AI Studio.'));
-    throw new Error('Oral exam unavailable: '+(d.message||d.error||r.status)+(d.providerStatus?' (provider HTTP '+d.providerStatus+')':''));
+    if(typeof d.message==='string'&&d.message.trim())throw new Error(d.message);
+    if(r.status===502||r.status===503)throw new Error('The oral examination is temporarily unavailable. Your saved session is safe—please try again shortly.');
+    throw new Error('We could not continue this exam step. Please try again.');
    }
    fetch('/api/entitlements',{credentials:'include'}).then(x=>x.ok?x.json():null).then(x=>{if(x)setEntitlements(x)}).catch(()=>{});
    return d as OralExamResponse;

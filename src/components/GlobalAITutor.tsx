@@ -40,14 +40,17 @@ export default function GlobalAITutor({ page, studyTopic, sectionId, onOpenMembe
         method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ topic, mode, question, context: [learningContext, prior ? 'Recent conversation (for continuity only):\n' + prior : ''].filter(Boolean).join('\n\n').slice(0, 6000) }),
       });
-      const payload = await response.json();
+      let payload: any = null;
+      try { payload = await response.json(); } catch { payload = null; }
       if (!response.ok) {
-        if (response.status === 401 || payload.error === 'unauthorized') setAccountRequired(true);
-        if (response.status === 429 && payload.error === 'ai_quota_exceeded') setPaywallOpen(true);
-        throw new Error(payload.message || payload.error || 'AI request failed');
+        if (response.status === 401) { setAccountRequired(true); throw new Error('unauthorized'); }
+        if (response.status === 429 && payload?.error === 'ai_quota_exceeded') { setPaywallOpen(true); throw new Error('ai_quota_exceeded'); }
+        if (response.status === 502 || response.status === 503) throw new Error('ai_temporarily_unavailable');
+        throw new Error('ai_request_failed');
       }
-      const result = payload.response || {};
-      const text = typeof result.answer === 'string' ? result.answer : 'I could not format a response. Please try again.';
+      const result = payload?.response;
+      if (!result || typeof result.answer !== 'string' || !result.answer.trim()) throw new Error('ai_invalid_response');
+      const text = result.answer;
       setMessages(current => [...current, { id: crypto.randomUUID(), role: 'assistant', text, keyPoints: result.keyPoints, examPearls: result.examPearls, sourceBasis: result.sourceBasis, followUpQuestion: result.followUpQuestion }]);
       setFailedQuestion('');
     } catch (err) {

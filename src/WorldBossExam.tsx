@@ -210,7 +210,7 @@ export default function WorldBossExam({ onExamComplete }: Props) {
         <button className="secondary-action" onClick={backToArena}>Choose another boss</button>
       </div>
       {loadError && <div className="boss-error" role="alert">{loadError}</div>}
-      {result.missed.length > 0 && <section className="boss-weak-points"><h2>Weak points to rematch</h2>{result.missed.map(item => <article key={item.id}><span>{item.topic}</span><b>{item.title}</b><p>{item.question}</p><small>Source: {item.source}</small></article>)}</section>}
+      {result.missed.length > 0 && <section className="boss-weak-points"><h2>Weak points to rematch</h2>{result.missed.map(item => <article key={item.id}><span>{item.topic}</span><b>{item.title}</b><p>{item.question}</p></article>)}</section>}
     </div>;
   }
 
@@ -244,7 +244,7 @@ export default function WorldBossExam({ onExamComplete }: Props) {
       <div className="boss-answer-options">{question.options.map((option, index) => <button key={index} className={'boss-answer-option ' + (choice === index ? 'selected' : '') + (answered && index === question.correct ? ' correct' : '') + (answered && choice === index && index !== question.correct ? ' incorrect' : '')} disabled={answered} onClick={() => { void lightImpactHaptic(); setChoice(index); }}>{option}</button>)}</div>
       {answered && <div className={'boss-answer-feedback ' + (choice === question.correct && !timedOut ? 'is-correct' : 'is-wrong')}>
         <b>{timedOut ? 'TIME EXPIRED' : choice === question.correct ? 'DIRECT HIT' : question.criticalSafety ? 'CRITICAL SAFETY ERROR · HEART LOST' : 'BOSS BLOCKED THE ATTACK'}</b>
-        <p>{question.feedback}</p><small>Source: {question.source}</small>
+        <p>{question.feedback}</p>
       </div>}
       <div className="boss-question-actions">{!answered
         ? <button className="complete-topic" disabled={choice === null} onClick={() => resolveAnswer(choice)}><Shield size={15}/> Lock decision</button>

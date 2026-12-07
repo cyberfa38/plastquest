@@ -107,7 +107,7 @@ export default function TranslateButton({ contentType, contentId, sourceText }: 
             done = true;
             expectedTotal = event.total;
             if (event.complete && completed.size === event.total) {
-              const full = Array.from({ length: event.total }, (_, index) => completed.get(index) || '').join('\n\n');
+              const full = Array.from({ length: event.total }, (_, index) => (completed.get(index) || '') + (separators.get(index) || '')).join('');
               await writeTranslationCache(cacheKey, full);
               if (requestGeneration === generation.current) { setTranslated(full); setProgress(''); }
             } else if (requestGeneration === generation.current) {

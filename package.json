@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/check-case-routing.mjs && python3 scripts/test-ai-quota.py && node scripts/check-case-review-index.mjs && node scripts/check-wound-healing-quality.mjs && node scripts/check-lesson-search-index.mjs && node scripts/check-study-room-coverage.mjs && node scripts/check-lesson-checkpoints.mjs && node scripts/check-flashcard-provenance.mjs && node scripts/check-flashcard-catalogue.mjs && tsc -b && tsc -p tsconfig.worker.json && vite build",
+    "build": "node scripts/check-case-routing.mjs && python3 scripts/test-ai-quota.py && node scripts/check-case-review-index.mjs && node scripts/check-wound-healing-quality.mjs && node scripts/check-lesson-search-index.mjs && node scripts/check-study-room-coverage.mjs && node scripts/check-lesson-checkpoints.mjs && node scripts/check-flashcard-provenance.mjs && node scripts/check-flashcard-catalogue.mjs && tsc -b && tsc -p tsconfig.worker.json && vite build && npm run test:ai-api",
     "preview": "vite preview",
     "deploy": "npm run build && wrangler deploy",
     "dev:worker": "npm run build && wrangler dev",
@@ -15,7 +15,8 @@
     "cap:sync": "cap sync",
     "cap:ios": "cap add ios --packagemanager SPM",
     "cap:open:ios": "cap open ios",
-    "test:ai-quota": "python3 scripts/test-ai-quota.py"
+    "test:ai-quota": "python3 scripts/test-ai-quota.py",
+    "test:ai-api": "vitest run --config vitest.config.ts"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
@@ -34,6 +35,10 @@
     "typescript": "^5.7.2",
     "vite": "^6.0.1",
     "wrangler": "^4.0.0",
-    "@capacitor/cli": "^8.6.3"
+    "@capacitor/cli": "^8.6.3",
+    "@cloudflare/vitest-plugin": "^1.10.3",
+    "vitest": "^5.1.2",
+    "msw": "^3.0.8",
+    "@msw/cloudflare": "^0.2.0"
   }
 }

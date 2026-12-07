@@ -91,8 +91,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
   });
 
   it("releases the Tutor reservation when Gemini returns a non-retryable error", async () => {
-    const cookie = await createAuthenticatedUser();
-    const userId = await userIdFromCookie(cookie);
+    const { cookie, userId } = await createAuthenticatedUser();
     mockGemini({}, 400);
 
     const response = await postAi("/api/ai/tutor", cookie, {
@@ -106,8 +105,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
   });
 
   it("persists a new Oral Exam session and consumes exactly one session credit", async () => {
-    const cookie = await createAuthenticatedUser();
-    const userId = await userIdFromCookie(cookie);
+    const { cookie, userId } = await createAuthenticatedUser();
     mockGemini({
       nextQuestion: "A patient presents with a full-thickness defect. How would you assess it?",
       examinerFeedback: "Start with a structured assessment.",

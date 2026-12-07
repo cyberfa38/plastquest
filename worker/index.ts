@@ -462,7 +462,7 @@ ${sourceText}`;
           const providerStartedAt = Date.now();
           let generated: string;
           try {
-            generated = (await callGemini(env, prompt, 5000)).text;
+            generated = (await callGemini(env, prompt, 5000, { models: [modelName], maxAttempts: 2, retryDelayMs: 250 })).text;
           } finally {
             providerMs = Date.now() - providerStartedAt;
           }

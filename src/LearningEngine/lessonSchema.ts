@@ -31,7 +31,7 @@ export interface LessonSection {
   checkpoint?: { question: string; expectedAnswer: string; explanation?: string };
 }
 
-export interface LessonQuestion { id:string; type:'single-best-answer'; prompt:string; options:string[]; correctIndex:number; answer:string; explanation:string; sourceTopic?:string; previewOnly?:boolean; weakPointTags?:string[]; difficulty?:'foundational'|'core'|'advanced'|'board'; reviewStatus?:'draft'|'source-mapped'|'content-inspected'|'clinically-reviewed'|'approved'; clinicalReviewer?:string; sourceId?:string; }
+export interface LessonQuestion { /** Set true only after explicit clinical review of a safety-critical item. */ criticalSafety?: boolean; id:string; type:'single-best-answer'; prompt:string; options:string[]; correctIndex:number; answer:string; explanation:string; sourceTopic?:string; previewOnly?:boolean; weakPointTags?:string[]; difficulty?:'foundational'|'core'|'advanced'|'board'; reviewStatus?:'draft'|'source-mapped'|'content-inspected'|'clinically-reviewed'|'approved'; clinicalReviewer?:string; sourceId?:string; }
 
 export interface PlasticSurgeryLesson {
   id: string;

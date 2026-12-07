@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""Regression tests for PLASTQUEST's D1 AI quota reservation SQL.
+
+Uses Python's standard-library SQLite against the real migration schema. No
+Cloudflare account, production database, user session, or Gemini API is used.
+"""
+import concurrent.futures
+import pathlib
+import sqlite3
+import tempfile
+import threading
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+WORKER = (ROOT / "worker" / "index.ts").read_text(encoding="utf-8")
+MIGRATION = ROOT / "migrations" / "0010_ai_feature_usage.sql"
+
+def check(condition, message):
+    if not condition:
+        raise AssertionError(message)
+
+def connect(path):
+    db = sqlite3.connect(path, timeout=15, isolation_level=None)
+    db.execute("PRAGMA foreign_keys=ON")
+    return db
+
+def setup(path):
+    db = connect(path)
+    db.executescript("""
+      CREATE TABLE member_profiles(user_id TEXT PRIMARY KEY);
+    """)
+    db.executescript(MIGRATION.read_text(encoding="utf-8"))
+    db.execute("INSERT INTO member_profiles(user_id) VALUES('quota-test-user')")
+    db.close()
+
+def reserve(path, user, feature, limit, reservation_id, now="2026-12-07T12:00:00.000Z"):
+    db = connect(path)
+    date = now[:10]
+    expires = "2026-12-07T12:10:00.000Z"
+    try:
+        db.execute("BEGIN IMMEDIATE")
+        db.execute("""UPDATE ai_feature_usage
+          SET reserved=MAX(0,reserved-(SELECT COUNT(*) FROM ai_usage_reservations
+            WHERE user_id=? AND feature=? AND usage_date=? AND status='reserved' AND expires_at<=?)),
+            updated_at=CURRENT_TIMESTAMP
+          WHERE user_id=? AND feature=? AND usage_date=?""",
+          (user, feature, date, now, user, feature, date))
+        db.execute("""UPDATE ai_usage_reservations SET status='expired'
+          WHERE user_id=? AND feature=? AND usage_date=? AND status='reserved' AND expires_at<=?""",
+          (user, feature, date, now))
+        db.execute("""INSERT OR IGNORE INTO ai_feature_usage(user_id,feature,usage_date,used,reserved)
+          VALUES(?,?,?,0,0)""", (user, feature, date))
+        cur = db.execute("""INSERT INTO ai_usage_reservations(id,user_id,feature,usage_date,status,expires_at)
+          SELECT ?,?,?,?,'reserved',? WHERE
+          (SELECT used+reserved FROM ai_feature_usage WHERE user_id=? AND feature=? AND usage_date=?)<?""",
+          (reservation_id, user, feature, date, expires, user, feature, date, limit))
+        if cur.rowcount:
+            db.execute("""UPDATE ai_feature_usage SET reserved=reserved+1,updated_at=CURRENT_TIMESTAMP
+              WHERE user_id=? AND feature=? AND usage_date=? AND EXISTS
+              (SELECT 1 FROM ai_usage_reservations WHERE id=? AND status='reserved')""",
+              (user, feature, date, reservation_id))
+        db.execute("COMMIT")
+        return cur.rowcount == 1
+    except Exception:
+        db.execute("ROLLBACK")
+        raise
+    finally:
+        db.close()
+
+def settle(path, user, reservation_id, outcome):
+    db = connect(path)
+    try:
+        db.execute("BEGIN IMMEDIATE")
+        db.execute("""UPDATE ai_feature_usage SET reserved=MAX(0,reserved-1),
+          used=used+?,updated_at=CURRENT_TIMESTAMP WHERE EXISTS(
+          SELECT 1 FROM ai_usage_reservations r WHERE r.id=? AND r.user_id=?
+          AND r.status='reserved' AND r.user_id=ai_feature_usage.user_id
+          AND r.feature=ai_feature_usage.feature AND r.usage_date=ai_feature_usage.usage_date)""",
+          (1 if outcome == "committed" else 0, reservation_id, user))
+        db.execute("""UPDATE ai_usage_reservations SET status=?
+          WHERE id=? AND user_id=? AND status='reserved'""",
+          (outcome, reservation_id, user))
+        db.execute("COMMIT")
+    except Exception:
+        db.execute("ROLLBACK")
+        raise
+    finally:
+        db.close()
+
+def usage(path, user="quota-test-user", feature="ai_tutor", date="2026-12-07"):
+    db = connect(path)
+    row = db.execute("""SELECT used,reserved FROM ai_feature_usage
+      WHERE user_id=? AND feature=? AND usage_date=?""", (user, feature, date)).fetchone()
+    db.close()
+    return row or (0, 0)
+
+def main():
+    # Guard the test against silently drifting away from the Worker implementation.
+    for fragment in (
+        "INSERT INTO ai_usage_reservations(id,user_id,feature,usage_date,status,expires_at) SELECT",
+        "used+reserved",
+        "SET reserved=MAX(0,reserved-1),used=used+?",
+        "status='reserved'",
+        "expires_at<=?",
+    ):
+        check(fragment in WORKER, f"Worker quota SQL changed; review test fixture: {fragment}")
+    check(MIGRATION.exists(), "AI quota migration is missing")
+
+    with tempfile.TemporaryDirectory(prefix="plastquest-ai-quota-") as tmp:
+        path = str(pathlib.Path(tmp) / "quota.sqlite")
+        setup(path)
+
+        # Simultaneous reservations cannot exceed a one-credit free limit.
+        barrier = threading.Barrier(20)
+        def contender(i):
+            barrier.wait()
+            return reserve(path, "quota-test-user", "ai_tutor", 1, f"race-{i}")
+        with concurrent.futures.ThreadPoolExecutor(max_workers=20) as pool:
+            results = list(pool.map(contender, range(20)))
+        check(sum(results) == 1, f"Concurrency limit breached: {sum(results)} reservations")
+        check(usage(path) == (0, 1), f"Unexpected reserved counters: {usage(path)}")
+
+        # Commit consumes exactly one credit; a repeated settlement is a no-op.
+        db = connect(path)
+        reservation = db.execute("SELECT id FROM ai_usage_reservations WHERE status='reserved'").fetchone()[0]
+        db.close()
+        settle(path, "quota-test-user", reservation, "committed")
+        settle(path, "quota-test-user", reservation, "committed")
+        check(usage(path) == (1, 0), f"Commit/idempotency failed: {usage(path)}")
+
+        # A failed provider/save path releases the reservation without consuming credit.
+        check(reserve(path, "quota-test-user", "ai_evaluator", 3, "release-case"), "Expected reservation")
+        settle(path, "quota-test-user", "release-case", "released")
+        settle(path, "quota-test-user", "release-case", "released")
+        check(usage(path, feature="ai_evaluator") == (0, 0), "Release consumed quota or leaked reservation")
+
+        # The free limit is enforced after previous credits have been committed.
+        check(reserve(path, "quota-test-user", "ai_oral_exam", 1, "oral-once"), "First oral exam should reserve")
+        settle(path, "quota-test-user", "oral-once", "committed")
+        check(not reserve(path, "quota-test-user", "ai_oral_exam", 1, "oral-twice"),
+              "Free oral exam limit was exceeded")
+
+        # Expired reservations are cleared and can no longer block today's quota.
+        check(reserve(path, "quota-test-user", "ai_tutor", 2, "expires-soon"), "Expected reservation")
+        db = connect(path)
+        db.execute("UPDATE ai_usage_reservations SET expires_at='2026-12-07T11:00:00.000Z' WHERE id='expires-soon'")
+        db.close()
+        check(reserve(path, "quota-test-user", "ai_tutor", 2, "after-expiry"),
+              "Expired reservation should be reclaimed")
+        check(usage(path) == (1, 1), f"Expiry cleanup counters incorrect: {usage(path)}")
+
+    print("AI quota regression tests passed (SQLite; no production or Gemini calls).")
+
+if __name__ == "__main__":
+    main()

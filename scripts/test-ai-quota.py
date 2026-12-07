@@ -93,6 +93,76 @@ def usage(path, user="quota-test-user", feature="ai_tutor", date="2026-12-07"):
     db.close()
     return row or (0, 0)
 
+def section(start, end):
+    begin = WORKER.find(start)
+    check(begin >= 0, f"Worker route/function missing: {start}")
+    finish = WORKER.find(end, begin + len(start))
+    check(finish > begin, f"Worker section boundary missing: {end}")
+    return WORKER[begin:finish]
+
+def ordered(source, *fragments):
+    positions = [source.find(fragment) for fragment in fragments]
+    check(all(position >= 0 for position in positions),
+          f"Expected route contract fragment missing: {fragments}")
+    check(positions == sorted(positions),
+          f"Quota lifecycle order changed: {fragments}")
+
+def test_worker_route_contracts():
+    # These are source-level route contract tests, deliberately avoiding auth,
+    # external Gemini calls, and production D1. They catch accidental changes
+    # to the critical reserve/provider/persist/settle ordering.
+    tutor = section('if (url.pathname === "/api/ai/tutor"', 'if (url.pathname === "/api/ai/evaluate"')
+    ordered(tutor,
+        'if (!question) return json({ error: "question_required" }, 400);',
+        'reserveAiUsage(env,sessionResult.user.id,"ai_tutor"',
+        'callGemini(env,prompt,2200)',
+        'settleAiReservation(env,sessionResult.user.id,quota.reservationId,"committed")')
+    check('catch(e){await settleAiReservation(env,sessionResult.user.id,quota.reservationId,"released")' in tutor,
+          "Tutor provider/parse failures must release the reservation")
+
+    evaluator = section('if (url.pathname === "/api/ai/evaluate"', 'if (url.pathname === "/api/audio/transcription-usage"')
+    ordered(evaluator,
+        'reserveAiUsage(env,user.id,"ai_evaluator"',
+        'callGemini(env,examinerInstructions,1800)',
+        'INSERT INTO ai_evaluations',
+        'settleAiReservation(env,user.id,quota.reservationId,"committed")')
+    for fragment in (
+        'settleAiReservation(env,user.id,quota.reservationId,"released")',
+        'return json({error:"ai_evaluation_save_failed"',
+        'Your daily evaluation credit has not been consumed.',
+    ):
+        check(fragment in evaluator, f"Evaluator failure refund contract missing: {fragment}")
+
+    oral = section('if (url.pathname === "/api/ai/oral-exam" && request.method === "POST")',
+                   'if (url.pathname === "/api/ai/summary"')
+    check('stage==="start"\n          ? await reserveAiUsage(env,sessionResult.user.id,"ai_oral_exam",oralExamLimit)' in oral,
+          "Oral Exam must reserve quota only at start")
+    check('reservationId:null as string|null' in oral,
+          "Oral Exam continue requests must not create a quota reservation")
+    ordered(oral,
+        'callGemini(env,prompt',
+        'INSERT INTO ai_oral_exam_sessions',
+        'settleAiReservation(env,sessionResult.user.id,quota.reservationId,"committed")')
+    check('oral_exam_session_save_failed' in oral and
+          'settleAiReservation(env,sessionResult.user.id,quota.reservationId,"released")' in oral,
+          "Oral Exam session-save failure must release a start reservation")
+    check('oral_exam_evaluation_history_save_failed' in oral,
+          "Secondary history failure must not invalidate a durably completed exam")
+
+    entitlement = section('async function getEntitlement(', 'async function readAiUsage(')
+    check('profile?.role==="admin"' in entitlement and 'adminEmails.includes(email)' in entitlement,
+          "Admin role and configured admin email must both be recognized")
+    check('plan:isAdmin?"pro":activePlan(row)' in entitlement,
+          "Admin entitlement must override subscription plan")
+
+    limits = section('const AI_DAILY_LIMITS:', 'function activePlan(')
+    for fragment in (
+        'ai_oral_exam:1,ai_evaluator:3,ai_tutor:10',
+        'ai_oral_exam:30,ai_evaluator:300,ai_tutor:300',
+    ):
+        check(fragment in limits, f"Expected Free/Pro quota limits missing: {fragment}")
+
+
 def main():
     # Guard the test against silently drifting away from the Worker implementation.
     for fragment in (
@@ -104,6 +174,7 @@ def main():
     ):
         check(fragment in WORKER, f"Worker quota SQL changed; review test fixture: {fragment}")
     check(MIGRATION.exists(), "AI quota migration is missing")
+    test_worker_route_contracts()
 
     with tempfile.TemporaryDirectory(prefix="plastquest-ai-quota-") as tmp:
         path = str(pathlib.Path(tmp) / "quota.sqlite")
@@ -148,7 +219,7 @@ def main():
               "Expired reservation should be reclaimed")
         check(usage(path) == (1, 1), f"Expiry cleanup counters incorrect: {usage(path)}")
 
-    print("AI quota regression tests passed (SQLite; no production or Gemini calls).")
+    print("AI quota regression tests passed (SQLite + Worker route contracts; no production or Gemini calls).")
 
 if __name__ == "__main__":
     main()

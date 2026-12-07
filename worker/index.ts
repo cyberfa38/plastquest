@@ -1072,7 +1072,7 @@ MODE: ${mode}
 LEARNER QUESTION: ${question}
 LEARNING SOURCE CONTEXT: ${context || "No source excerpt supplied."}
 
-SOURCE INTEGRITY: If context is supplied, use it as the primary basis and preserve its terminology and claims. Separate source-supported information from supplemental general medical knowledge. Never invent citations, book titles, chapters, pages, guidelines, measurements, classifications or source statements. If the source does not specify a requested detail, say "Not specified in the supplied learning context." Label supplemental knowledge clearly. If practice or anatomy varies, explain the variation and decision factors. Do not state precise prevalence percentages, incidence ranges, distances, or fixed anatomical hotspot coordinates unless they are explicitly supported by supplied source context. When estimates vary across studies, explain the qualitative pattern and state that reported proportions vary; never invent a citation to support a number.
+SOURCE INTEGRITY: Treat supplied learning context as a trusted reference library, not as the only permitted source of knowledge. First use it to inform and ground the answer. If it does not directly cover the exact question, answer from your best reliable general plastic-surgery and medical knowledge instead of refusing or producing a separate source-only answer. Integrate relevant source information and general knowledge into ONE coherent, polished clinical answer; do not split the response into "the source says" versus "my knowledge says" sections. Never attribute supplemental knowledge to the supplied sources. Never invent citations, book titles, chapters, pages, guidelines, measurements, classifications or source statements. If the user explicitly asks what the supplied source says, report only what that source supports and clearly state when a detail is not specified. If practice or anatomy varies, explain the variation and decision factors. Do not state precise prevalence percentages, incidence ranges, distances, or fixed anatomical hotspot coordinates unless you have reliable support. When estimates vary across studies, explain the qualitative pattern and state that reported proportions vary; never invent a citation to support a number.
 
 SPECIALIST REASONING: Start by directly answering the exact question in the learner's language. Preserve standard English surgical terms in parentheses when answering in another language. For anatomy, be precise about origin, course, tissue plane, muscular/intermuscular relationships, perforator pattern, venous drainage, nerves and anatomical variations. For flap questions, cover indications, vascular basis, pedicle/perforator anatomy, design, dissection plane, structures to preserve, reach, donor-site morbidity, limitations and complications when relevant. For clinical cases, use this sequence: immediate safety, focused history/examination, investigations and why, diagnosis/classification, treatment options with decision criteria, operative principles, complications and postoperative care. For trauma, start with ATLS/ABCDE. For reconstruction, explain defect and patient factors before choosing a reconstructive option. For oral boards, identify critical omissions and justify major decisions. If the learner's message is incomplete or ambiguous, ask one focused clarification instead of guessing.
 
@@ -1083,13 +1083,14 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
         const requestId=crypto.randomUUID();
         let failureStage="provider";
         try {
-          const output=(await callGemini(env,prompt,2800,{models:["gemini-3.8-flash","gemini-3.5-flash-lite"],maxAttempts:2,retryDelayMs:400,timeoutMs:10000})).text;
+          const generated=await callGemini(env,prompt,2800,{models:["gemini-3.8-flash","gemini-3.5-flash-lite"],maxAttempts:2,retryDelayMs:400,timeoutMs:10000});
+          const output=generated.text;
           failureStage="response_parse";
           const response=JSON.parse(output);
           if(!response||typeof response.answer!=="string"||!response.answer.trim())throw new Error("mentor_response_schema_invalid");
           failureStage="quota_settlement";
           await settleAiReservation(env,sessionResult.user.id,quota.reservationId,"committed");
-          return json({response,usage:{limit:quota.limit,plan:entitlement.plan,model:output.model}});
+          return json({response,usage:{limit:quota.limit,plan:entitlement.plan,model:generated.model}});
         } catch(e) {
           await settleAiReservation(env,sessionResult.user.id,quota.reservationId,"released");
           const internalCode=e instanceof Error?e.message:"ai_tutor_failed";

@@ -478,7 +478,7 @@ export default {
           const chunks = splitForTranslation(sourceText);
           const translatedChunks = new Array<string>(chunks.length);
           let nextIndex = 0;
-          let hadCacheHit = false;
+          let cacheHitCount = 0;
           const workerCount = Math.min(3, chunks.length);
 
           const translateWorker = async () => {
@@ -494,7 +494,7 @@ export default {
               ).bind(contentType, contentId, chunkHash, targetLang, promptVersion).first<{ translated_text: string }>();
               cacheLookupMs += Date.now() - lookupStarted;
               if (cached?.translated_text) {
-                hadCacheHit = true;
+                cacheHitCount++;
                 translatedChunks[index] = cached.translated_text;
                 continue;
               }
@@ -526,11 +526,11 @@ ${chunk}`;
           };
 
           await Promise.all(Array.from({ length: workerCount }, () => translateWorker()));
-          cacheStatus = hadCacheHit ? "hit" : "miss";
+          cacheStatus = cacheHitCount === chunks.length ? "hit" : "miss";
           recordMetric();
           return json({
             translation: translatedChunks.join("\\n\\n"),
-            cached: hadCacheHit && translatedChunks.every(Boolean),
+            cached: cacheHitCount === chunks.length,
             sourceHash,
             chunks: chunks.length
           });

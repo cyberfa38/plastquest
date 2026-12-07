@@ -173,7 +173,7 @@ function adaptQuestion(lesson: PlasticSurgeryLesson, question: LessonQuestion): 
   return {
     id: lesson.id + ':' + question.id,
     topic: lesson.topic,
-    title: question.sourceTopic || lesson.topic,
+    title: cleanBoardText(question.sourceTopic || lesson.topic),
     question: cleanBoardText(question.prompt),
     options: question.options.map(cleanBoardText),
     correct: question.correctIndex,

@@ -1227,18 +1227,24 @@ Return ONLY valid JSON with keys: {"answer":"markdown explanation","keyPoints":[
         const providerStartedAt=Date.now();let textOutput:string;try{const generated=await callGemini(env,prompt,stage==="start"?450:isFinal?4200:650,{maxAttempts:1,retryDelayMs:0,timeoutMs:20000});textOutput=generated.text;console.log("oral_exam_timing",JSON.stringify({stage,final:isFinal,model:generated.model,providerMs:Date.now()-providerStartedAt,historyTurns:history.length,promptChars:prompt.length,outputChars:textOutput.length}));}catch(e){console.warn("oral_exam_provider_failure",JSON.stringify({stage,final:isFinal,providerMs:Date.now()-providerStartedAt,error:e instanceof Error?e.message:"unknown"}));if(quota.reservationId)await settleAiReservation(env,sessionResult.user.id,quota.reservationId,"released");const message=e instanceof Error?e.message:"gemini_provider_error";return json({error:message.startsWith("gemini_provider_error:")?"ai_provider_error":message,providerStatus:message.startsWith("gemini_provider_error:")?Number(message.split(":")[1]):undefined,providerDetail:message.startsWith("gemini_provider_error:")?message.split(":").slice(2).join(":").slice(0,240):undefined},502)}
         let result:any;try{result=JSON.parse(textOutput)}catch{if(quota.reservationId)await settleAiReservation(env,sessionResult.user.id,quota.reservationId,"released");return json({error:"ai_response_not_json"},502)}
         if((stage==="start"&&typeof result.nextQuestion!=="string")||(stage==="continue"&&history.length<5&&typeof result.nextQuestion!=="string")||(stage==="continue"&&history.length>=5&&typeof result.score!=="number")){if(quota.reservationId)await settleAiReservation(env,sessionResult.user.id,quota.reservationId,"released");return json({error:"ai_response_schema_invalid"},502)}
-        if(quota.reservationId)await settleAiReservation(env,sessionResult.user.id,quota.reservationId,"committed");
-        if (stage === "start") {
-          const newSessionId = crypto.randomUUID();
-          await env.DB!.prepare("INSERT INTO ai_oral_exam_sessions (id,user_id,topic,exam_profile,status,turns_json,current_question,feedback) VALUES (?,?,?,?,'active','[]',?,'')").bind(newSessionId,sessionResult.user.id,topic,examProfile,result.nextQuestion).run();
-          result.sessionId = newSessionId;
-        } else if (isFinal) {
-          await env.DB!.prepare("UPDATE ai_oral_exam_sessions SET status='completed',turns_json=?,current_question='',feedback=?,pending_question='',pending_answer='',result_json=?,completed_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP WHERE id=? AND user_id=? AND status='active'").bind(JSON.stringify(history),result.examinerFeedback||"",JSON.stringify(result),oralSessionId,sessionResult.user.id).run();
-          result.sessionId = oralSessionId;
-        } else {
-          await env.DB!.prepare("UPDATE ai_oral_exam_sessions SET turns_json=?,current_question=?,feedback=?,pending_question='',pending_answer='',updated_at=CURRENT_TIMESTAMP WHERE id=? AND user_id=? AND status='active'").bind(JSON.stringify(history),result.nextQuestion,result.examinerFeedback||"",oralSessionId,sessionResult.user.id).run();
-          result.sessionId = oralSessionId;
+        try {
+          if (stage === "start") {
+            const newSessionId = crypto.randomUUID();
+            await env.DB!.prepare("INSERT INTO ai_oral_exam_sessions (id,user_id,topic,exam_profile,status,turns_json,current_question,feedback) VALUES (?,?,?,?,'active','[]',?,'')").bind(newSessionId,sessionResult.user.id,topic,examProfile,result.nextQuestion).run();
+            result.sessionId = newSessionId;
+          } else if (isFinal) {
+            await env.DB!.prepare("UPDATE ai_oral_exam_sessions SET status='completed',turns_json=?,current_question='',feedback=?,pending_question='',pending_answer='',result_json=?,completed_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP WHERE id=? AND user_id=? AND status='active'").bind(JSON.stringify(history),result.examinerFeedback||"",JSON.stringify(result),oralSessionId,sessionResult.user.id).run();
+            result.sessionId = oralSessionId;
+          } else {
+            await env.DB!.prepare("UPDATE ai_oral_exam_sessions SET turns_json=?,current_question=?,feedback=?,pending_question='',pending_answer='',updated_at=CURRENT_TIMESTAMP WHERE id=? AND user_id=? AND status='active'").bind(JSON.stringify(history),result.nextQuestion,result.examinerFeedback||"",oralSessionId,sessionResult.user.id).run();
+            result.sessionId = oralSessionId;
+          }
+        } catch (error) {
+          if(quota.reservationId)await settleAiReservation(env,sessionResult.user.id,quota.reservationId,"released");
+          console.error("oral_exam_session_save_failed",error instanceof Error?error.message:"unknown");
+          return json({error:"oral_exam_session_save_failed",message:"Your exam answer could not be saved. Please retry; your daily exam credit has not been consumed."},503);
         }
+        if(quota.reservationId)await settleAiReservation(env,sessionResult.user.id,quota.reservationId,"committed");
         if(stage==="continue"&&history.length>=5&&env.DB){
           const evaluationId=crypto.randomUUID();
           const oralEvaluation={score:Math.max(0,Math.min(10,result.score)),maxScore:10,overall:result.summary||"Live oral examination completed.",strengths:result.strengths||[],missingPoints:result.criticalOmissions||[],criticalOmissions:result.criticalOmissions||[],clinicalReasoning:"Assessed across the interactive oral exam.",communication:"Assessed across the interactive oral exam.",improvedAnswer:result.idealOralAnswer||((result.questionReviews||[]).map((q:any)=>q.idealAnswer||"").filter(Boolean).join("\n\n")),nextDrill:"Repeat this topic using the model answers and examiner expected points.",weakPointTags:result.weakPointTags||[],rubricScores:result.rubricScores||{},questionReviews:result.questionReviews||[],caseSummary:result.caseSummary||"",prioritizedAssessment:result.prioritizedAssessment||[],focusedHistoryAndExamination:result.focusedHistoryAndExamination||[],investigations:result.investigations||[],likelyDiagnosisAndClassification:result.likelyDiagnosisAndClassification||"",stepByStepManagement:result.stepByStepManagement||[],biologicalOptimization:result.biologicalOptimization||[],perioperativePlan:result.perioperativePlan||[],complicationsAndMonitoring:result.complicationsAndMonitoring||[],rehabilitationAndFollowUp:result.rehabilitationAndFollowUp||[],idealOralAnswer:result.idealOralAnswer||""};

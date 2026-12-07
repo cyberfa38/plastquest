@@ -81,6 +81,7 @@ export default function TranslateButton({ contentType, contentId, sourceText }: 
     const completed = new Map<number, string>();
     const separators = new Map<number, string>();
     const failed = new Set<number>();
+    let busyFailure = false;
     let expectedTotal = 0;
     let done = false;
 
@@ -119,7 +120,7 @@ export default function TranslateButton({ contentType, contentId, sourceText }: 
           if (!data) return;
           const event = JSON.parse(data) as StreamEvent;
           if (event.type === 'chunk') applyChunk(event);
-          else if (event.type === 'chunk_error') { failed.add(event.index); expectedTotal = event.total; }
+          else if (event.type === 'chunk_error') { failed.add(event.index); if (event.error === 'translation_busy_retry') busyFailure = true; expectedTotal = event.total; }
           else if (event.type === 'fatal') throw new Error(event.error);
           else if (event.type === 'done') {
             done = true;
@@ -129,7 +130,7 @@ export default function TranslateButton({ contentType, contentId, sourceText }: 
               await writeTranslationCache(cacheKey, full);
               if (requestGeneration === generation.current) { setTranslated(full); setProgress(''); }
             } else if (requestGeneration === generation.current) {
-              setError(t('translate.error'));
+              setError(busyFailure ? t('translate.busy') : t('translate.error'));
               setProgress('');
             }
           }
@@ -155,7 +156,7 @@ export default function TranslateButton({ contentType, contentId, sourceText }: 
       if (err instanceof Error && err.name === 'AbortError') return;
       if (requestGeneration === generation.current) {
         if (!completed.size) setShowTranslation(false);
-        setError(t('translate.error'));
+        setError(err instanceof Error && err.message === 'translation_busy_retry' ? t('translate.busy') : t('translate.error'));
       }
     } finally {
       if (requestGeneration === generation.current) {

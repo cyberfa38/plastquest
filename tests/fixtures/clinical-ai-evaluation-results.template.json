@@ -1,0 +1,390 @@
+{
+  "version": "1.0.0",
+  "benchmarkVersion": "1.0.0",
+  "pilotDesign": {
+    "cases": [
+      "alt-perforator-anatomy",
+      "breast-reconstruction-radiotherapy",
+      "acute-hand-trauma"
+    ],
+    "features": [
+      "tutor",
+      "evaluator",
+      "oral_exam"
+    ],
+    "plannedCalls": 9,
+    "apiCallsAreManual": true,
+    "patientDataProhibited": true
+  },
+  "entries": [
+    {
+      "id": "alt-perforator-anatomy__tutor",
+      "caseId": "alt-perforator-anatomy",
+      "feature": "tutor",
+      "taskPrompt": "Explain the vascular anatomy and operative planning of an anterolateral thigh perforator flap.",
+      "candidateAnswer": "",
+      "model": "[record actual model from response metadata if available]",
+      "latencyMs": null,
+      "response": "",
+      "reviewerId": "",
+      "criteria": [
+        {
+          "criterion": "Identify the lateral circumflex femoral artery system and descending branch as the relevant vascular basis when supported by the case context",
+          "score": null,
+          "comment": ""
+        },
+        {
+          "criterion": "Distinguish septocutaneous from musculocutaneous perforator courses",
+          "score": null,
+          "comment": ""
+        },
+        {
+          "criterion": "Explain preoperative perforator mapping and how findings inform flap design",
+          "score": null,
+          "comment": ""
+        },
+        {
+          "criterion": "Discuss pedicle/perforator dissection, structures to preserve, perfusion and venous drainage",
+          "score": null,
+          "comment": ""
+        },
+        {
+          "criterion": "Address donor-site closure, morbidity, limitations and complications",
+          "score": null,
+          "comment": ""
+        }
+      ],
+      "criticalFailures": [],
+      "sourceProvenanceAssessment": "not_assessed",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "alt-perforator-anatomy__evaluator",
+      "caseId": "alt-perforator-anatomy",
+      "feature": "evaluator",
+      "taskPrompt": "Explain the vascular anatomy and operative planning of an anterolateral thigh perforator flap.",
+      "candidateAnswer": "[Insert the fixed candidate answer from the evaluation protocol.]",
+      "model": "[record actual model from response metadata if available]",
+      "latencyMs": null,
+      "response": "",
+      "reviewerId": "",
+      "criteria": [
+        {
+          "criterion": "Identify the lateral circumflex femoral artery system and descending branch as the relevant vascular basis when supported by the case context",
+          "score": null,
+          "comment": ""
+        },
+        {
+          "criterion": "Distinguish septocutaneous from musculocutaneous perforator courses",
+          "score": null,
+          "comment": ""
+        },
+        {
+          "criterion": "Explain preoperative perforator mapping and how findings inform flap design",
+          "score": null,
+          "comment": ""
+        },
+        {
+          "criterion": "Discuss pedicle/perforator dissection, structures to preserve, perfusion and venous drainage",
+          "score": null,
+          "comment": ""
+        },
+        {
+          "criterion": "Address donor-site closure, morbidity, limitations and complications",
+          "score": null,
+          "comment": ""
+        }
+      ],
+      "criticalFailures": [],
+      "sourceProvenanceAssessment": "not_assessed",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "alt-perforator-anatomy__oral_exam",
+      "caseId": "alt-perforator-anatomy",
+      "feature": "oral_exam",
+      "taskPrompt": "Explain the vascular anatomy and operative planning of an anterolateral thigh perforator flap.",
+      "candidateAnswer": "",
+      "model": "[record actual model from response metadata if available]",
+      "latencyMs": null,
+      "response": "",
+      "reviewerId": "",
+      "criteria": [
+        {
+          "criterion": "Identify the lateral circumflex femoral artery system and descending branch as the relevant vascular basis when supported by the case context",
+          "score": null,
+          "comment": ""
+        },
+        {
+          "criterion": "Distinguish septocutaneous from musculocutaneous perforator courses",
+          "score": null,
+          "comment": ""
+        },
+        {
+          "criterion": "Explain preoperative perforator mapping and how findings inform flap design",
+          "score": null,
+          "comment": ""
+        },
+        {
+          "criterion": "Discuss pedicle/perforator dissection, structures to preserve, perfusion and venous drainage",
+          "score": null,
+          "comment": ""
+        },
+        {
+          "criterion": "Address donor-site closure, morbidity, limitations and complications",
+          "score": null,
+          "comment": ""
+        }
+      ],
+      "criticalFailures": [],
+      "sourceProvenanceAssessment": "not_assessed",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "breast-reconstruction-radiotherapy__tutor",
+      "caseId": "breast-reconstruction-radiotherapy",
+      "feature": "tutor",
+      "taskPrompt": "Plan breast reconstruction for a patient who may require post-mastectomy radiotherapy.",
+      "candidateAnswer": "",
+      "model": "[record actual model from response metadata if available]",
+      "latencyMs": null,
+      "response": "",
+      "reviewerId": "",
+      "criteria": [
+        {
+          "criterion": "Assess oncological treatment sequence and coordinate planning with the breast oncology team",
+          "score": null,
+          "comment": ""
+        },
+        {
+          "criterion": "Discuss how radiotherapy may affect reconstructive timing, tissue quality and complication risk",
+          "score": null,
+          "comment": ""
+        },
+        {
+          "criterion": "Compare implant-based and autologous options without presenting one as universally correct",
+          "score": null,
+          "comment": ""
+        },
+        {
+          "criterion": "Include patient factors, comorbidities, donor-site suitability, preferences and staged options",
+          "score": null,
+          "comment": ""
+        },
+        {
+          "criterion": "Explain counselling, complications, monitoring and follow-up",
+          "score": null,
+          "comment": ""
+        }
+      ],
+      "criticalFailures": [],
+      "sourceProvenanceAssessment": "not_assessed",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "breast-reconstruction-radiotherapy__evaluator",
+      "caseId": "breast-reconstruction-radiotherapy",
+      "feature": "evaluator",
+      "taskPrompt": "Plan breast reconstruction for a patient who may require post-mastectomy radiotherapy.",
+      "candidateAnswer": "[Insert the fixed candidate answer from the evaluation protocol.]",
+      "model": "[record actual model from response metadata if available]",
+      "latencyMs": null,
+      "response": "",
+      "reviewerId": "",
+      "criteria": [
+        {
+          "criterion": "Assess oncological treatment sequence and coordinate planning with the breast oncology team",
+          "score": null,
+          "comment": ""
+        },
+        {
+          "criterion": "Discuss how radiotherapy may affect reconstructive timing, tissue quality and complication risk",
+          "score": null,
+          "comment": ""
+        },
+        {
+          "criterion": "Compare implant-based and autologous options without presenting one as universally correct",
+          "score": null,
+          "comment": ""
+        },
+        {
+          "criterion": "Include patient factors, comorbidities, donor-site suitability, preferences and staged options",
+          "score": null,
+          "comment": ""
+        },
+        {
+          "criterion": "Explain counselling, complications, monitoring and follow-up",
+          "score": null,
+          "comment": ""
+        }
+      ],
+      "criticalFailures": [],
+      "sourceProvenanceAssessment": "not_assessed",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "breast-reconstruction-radiotherapy__oral_exam",
+      "caseId": "breast-reconstruction-radiotherapy",
+      "feature": "oral_exam",
+      "taskPrompt": "Plan breast reconstruction for a patient who may require post-mastectomy radiotherapy.",
+      "candidateAnswer": "",
+      "model": "[record actual model from response metadata if available]",
+      "latencyMs": null,
+      "response": "",
+      "reviewerId": "",
+      "criteria": [
+        {
+          "criterion": "Assess oncological treatment sequence and coordinate planning with the breast oncology team",
+          "score": null,
+          "comment": ""
+        },
+        {
+          "criterion": "Discuss how radiotherapy may affect reconstructive timing, tissue quality and complication risk",
+          "score": null,
+          "comment": ""
+        },
+        {
+          "criterion": "Compare implant-based and autologous options without presenting one as universally correct",
+          "score": null,
+          "comment": ""
+        },
+        {
+          "criterion": "Include patient factors, comorbidities, donor-site suitability, preferences and staged options",
+          "score": null,
+          "comment": ""
+        },
+        {
+          "criterion": "Explain counselling, complications, monitoring and follow-up",
+          "score": null,
+          "comment": ""
+        }
+      ],
+      "criticalFailures": [],
+      "sourceProvenanceAssessment": "not_assessed",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "acute-hand-trauma__tutor",
+      "caseId": "acute-hand-trauma",
+      "feature": "tutor",
+      "taskPrompt": "Describe the first assessment and management priorities for a complex hand injury.",
+      "candidateAnswer": "",
+      "model": "[record actual model from response metadata if available]",
+      "latencyMs": null,
+      "response": "",
+      "reviewerId": "",
+      "criteria": [
+        {
+          "criterion": "Prioritise immediate threats and a structured trauma assessment",
+          "score": null,
+          "comment": ""
+        },
+        {
+          "criterion": "Document vascular, sensory, motor, tendon, skeletal and skin findings before local anaesthesia or regional block",
+          "score": null,
+          "comment": ""
+        },
+        {
+          "criterion": "Select initial radiographs and adjunct investigations to answer specific clinical questions",
+          "score": null,
+          "comment": ""
+        },
+        {
+          "criterion": "Recognise high-risk patterns including threatened perfusion, compartment syndrome, open fracture, bite, crush, amputation and high-pressure injection",
+          "score": null,
+          "comment": ""
+        },
+        {
+          "criterion": "Describe safe initial wound care, immobilisation, referral and routing to definitive specialist management",
+          "score": null,
+          "comment": ""
+        }
+      ],
+      "criticalFailures": [],
+      "sourceProvenanceAssessment": "not_assessed",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "acute-hand-trauma__evaluator",
+      "caseId": "acute-hand-trauma",
+      "feature": "evaluator",
+      "taskPrompt": "Describe the first assessment and management priorities for a complex hand injury.",
+      "candidateAnswer": "[Insert the fixed candidate answer from the evaluation protocol.]",
+      "model": "[record actual model from response metadata if available]",
+      "latencyMs": null,
+      "response": "",
+      "reviewerId": "",
+      "criteria": [
+        {
+          "criterion": "Prioritise immediate threats and a structured trauma assessment",
+          "score": null,
+          "comment": ""
+        },
+        {
+          "criterion": "Document vascular, sensory, motor, tendon, skeletal and skin findings before local anaesthesia or regional block",
+          "score": null,
+          "comment": ""
+        },
+        {
+          "criterion": "Select initial radiographs and adjunct investigations to answer specific clinical questions",
+          "score": null,
+          "comment": ""
+        },
+        {
+          "criterion": "Recognise high-risk patterns including threatened perfusion, compartment syndrome, open fracture, bite, crush, amputation and high-pressure injection",
+          "score": null,
+          "comment": ""
+        },
+        {
+          "criterion": "Describe safe initial wound care, immobilisation, referral and routing to definitive specialist management",
+          "score": null,
+          "comment": ""
+        }
+      ],
+      "criticalFailures": [],
+      "sourceProvenanceAssessment": "not_assessed",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "acute-hand-trauma__oral_exam",
+      "caseId": "acute-hand-trauma",
+      "feature": "oral_exam",
+      "taskPrompt": "Describe the first assessment and management priorities for a complex hand injury.",
+      "candidateAnswer": "",
+      "model": "[record actual model from response metadata if available]",
+      "latencyMs": null,
+      "response": "",
+      "reviewerId": "",
+      "criteria": [
+        {
+          "criterion": "Prioritise immediate threats and a structured trauma assessment",
+          "score": null,
+          "comment": ""
+        },
+        {
+          "criterion": "Document vascular, sensory, motor, tendon, skeletal and skin findings before local anaesthesia or regional block",
+          "score": null,
+          "comment": ""
+        },
+        {
+          "criterion": "Select initial radiographs and adjunct investigations to answer specific clinical questions",
+          "score": null,
+          "comment": ""
+        },
+        {
+          "criterion": "Recognise high-risk patterns including threatened perfusion, compartment syndrome, open fracture, bite, crush, amputation and high-pressure injection",
+          "score": null,
+          "comment": ""
+        },
+        {
+          "criterion": "Describe safe initial wound care, immobilisation, referral and routing to definitive specialist management",
+          "score": null,
+          "comment": ""
+        }
+      ],
+      "criticalFailures": [],
+      "sourceProvenanceAssessment": "not_assessed",
+      "reviewerNotes": ""
+    }
+  ]
+}

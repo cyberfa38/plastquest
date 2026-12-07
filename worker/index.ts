@@ -1163,8 +1163,8 @@ Return ONLY valid JSON with keys: {"answer":"markdown explanation","keyPoints":[
         const sessionResult = await requireSession(request, env, url.origin);
         if (sessionResult.ok === false) return sessionResult.response;
         if (!env.DB) return json({ error: "database_not_configured" }, 503);
-        const rows = await env.DB.prepare("SELECT id,topic,exam_profile,status,turns_json,updated_at FROM ai_oral_exam_sessions WHERE user_id=? ORDER BY updated_at DESC LIMIT 20").bind(sessionResult.user.id).all<{id:string;topic:string;exam_profile:string;status:string;turns_json:string;updated_at:string}>();
-        return json({sessions:(rows.results||[]).map(row=>({id:row.id,topic:row.topic,examProfile:row.exam_profile,status:row.status,turnCount:(()=>{try{return JSON.parse(row.turns_json).length}catch{return 0}})(),updatedAt:row.updated_at}))});
+        const rows = await env.DB.prepare("SELECT id,topic,exam_profile,status,turns_json,pending_answer,updated_at FROM ai_oral_exam_sessions WHERE user_id=? ORDER BY updated_at DESC LIMIT 20").bind(sessionResult.user.id).all<{id:string;topic:string;exam_profile:string;status:string;turns_json:string;pending_answer:string;updated_at:string}>();
+        return json({sessions:(rows.results||[]).map(row=>({id:row.id,topic:row.topic,examProfile:row.exam_profile,status:row.status,turnCount:(()=>{try{return JSON.parse(row.turns_json).length+(row.pending_answer?1:0)}catch{return row.pending_answer?1:0}})(),updatedAt:row.updated_at}))});
       }
       if (url.pathname === "/api/ai/oral-exam/session" && request.method === "GET") {
         const sessionResult = await requireSession(request, env, url.origin);
@@ -1172,12 +1172,12 @@ Return ONLY valid JSON with keys: {"answer":"markdown explanation","keyPoints":[
         if (!env.DB) return json({ error: "database_not_configured" }, 503);
         const id = url.searchParams.get("id") || "";
         if (!id || id.length > 80) return json({ error: "session_id_required" }, 400);
-        const row = await env.DB.prepare("SELECT id,topic,exam_profile,status,turns_json,current_question,feedback,result_json,started_at,updated_at,completed_at FROM ai_oral_exam_sessions WHERE id=? AND user_id=?").bind(id,sessionResult.user.id).first<any>();
+        const row = await env.DB.prepare("SELECT id,topic,exam_profile,status,turns_json,current_question,feedback,pending_question,pending_answer,result_json,started_at,updated_at,completed_at FROM ai_oral_exam_sessions WHERE id=? AND user_id=?").bind(id,sessionResult.user.id).first<any>();
         if (!row) return json({ error: "oral_exam_session_not_found" }, 404);
         let turns:any[]=[]; let result:any=null;
         try { turns=JSON.parse(row.turns_json||"[]"); } catch {}
         try { result=row.result_json?JSON.parse(row.result_json):null; } catch {}
-        return json({session:{id:row.id,topic:row.topic,examProfile:row.exam_profile,status:row.status,turns,currentQuestion:row.current_question||"",feedback:row.feedback||"",result,startedAt:row.started_at,updatedAt:row.updated_at,completedAt:row.completed_at}});
+        return json({session:{id:row.id,topic:row.topic,examProfile:row.exam_profile,status:row.status,turns,currentQuestion:row.current_question||"",feedback:row.feedback||"",pendingQuestion:row.pending_question||"",pendingAnswer:row.pending_answer||"",result,startedAt:row.started_at,updatedAt:row.updated_at,completedAt:row.completed_at}});
       }
       if (url.pathname === "/api/ai/oral-exam" && request.method === "POST") {
         const sessionResult = await requireSession(request, env, url.origin);
@@ -1196,10 +1196,13 @@ Return ONLY valid JSON with keys: {"answer":"markdown explanation","keyPoints":[
         const oralSessionId = typeof body.sessionId === "string" ? body.sessionId : "";
         if (stage === "continue") {
           if (!oralSessionId || oralSessionId.length > 80) return json({error:"oral_exam_session_required"},400);
-          const saved = await env.DB!.prepare("SELECT topic,exam_profile,status,turns_json FROM ai_oral_exam_sessions WHERE id=? AND user_id=?").bind(oralSessionId,sessionResult.user.id).first<{topic:string;exam_profile:string;status:string;turns_json:string}>();
+          const saved = await env.DB!.prepare("SELECT topic,exam_profile,status,turns_json,pending_question,pending_answer FROM ai_oral_exam_sessions WHERE id=? AND user_id=?").bind(oralSessionId,sessionResult.user.id).first<{topic:string;exam_profile:string;status:string;turns_json:string;pending_question:string;pending_answer:string}>();
           if (!saved || saved.status !== "active") return json({error:"oral_exam_session_not_found"},404);
           let savedTurns:any[]=[]; try { savedTurns=JSON.parse(saved.turns_json||"[]"); } catch {}
-          if (saved.topic !== topic || saved.exam_profile !== examProfile || history.length !== savedTurns.length+1 || JSON.stringify(history.slice(0,-1)) !== JSON.stringify(savedTurns)) return json({error:"oral_exam_session_conflict",message:"This exam session has changed. Reload the saved session and try again."},409);
+          const isPendingRetry=saved.pending_answer===history[history.length-1]?.answer&&saved.pending_question===history[history.length-1]?.question&&history.length===savedTurns.length;
+          const isNewTurn=history.length===savedTurns.length+1&&JSON.stringify(history.slice(0,-1))===JSON.stringify(savedTurns);
+          if (saved.topic !== topic || saved.exam_profile !== examProfile || (!isNewTurn&&!isPendingRetry)) return json({error:"oral_exam_session_conflict",message:"This exam session has changed. Reload the saved session and try again."},409);
+          if(isNewTurn)await env.DB!.prepare("UPDATE ai_oral_exam_sessions SET pending_question=?,pending_answer=?,updated_at=CURRENT_TIMESTAMP WHERE id=? AND user_id=? AND status='active' AND pending_answer=''").bind(history[history.length-1].question,history[history.length-1].answer,oralSessionId,sessionResult.user.id).run();
         }
         const entitlement=await getEntitlement(env,sessionResult.user.id);
         const oralExamLimit=AI_DAILY_LIMITS[entitlement.plan].ai_oral_exam;
@@ -1230,10 +1233,10 @@ Return ONLY valid JSON with keys: {"answer":"markdown explanation","keyPoints":[
           await env.DB!.prepare("INSERT INTO ai_oral_exam_sessions (id,user_id,topic,exam_profile,status,turns_json,current_question,feedback) VALUES (?,?,?,?,'active','[]',?,'')").bind(newSessionId,sessionResult.user.id,topic,examProfile,result.nextQuestion).run();
           result.sessionId = newSessionId;
         } else if (isFinal) {
-          await env.DB!.prepare("UPDATE ai_oral_exam_sessions SET status='completed',turns_json=?,current_question='',feedback=?,result_json=?,completed_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP WHERE id=? AND user_id=? AND status='active'").bind(JSON.stringify(history),result.examinerFeedback||"",JSON.stringify(result),oralSessionId,sessionResult.user.id).run();
+          await env.DB!.prepare("UPDATE ai_oral_exam_sessions SET status='completed',turns_json=?,current_question='',feedback=?,pending_question='',pending_answer='',result_json=?,completed_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP WHERE id=? AND user_id=? AND status='active'").bind(JSON.stringify(history),result.examinerFeedback||"",JSON.stringify(result),oralSessionId,sessionResult.user.id).run();
           result.sessionId = oralSessionId;
         } else {
-          await env.DB!.prepare("UPDATE ai_oral_exam_sessions SET turns_json=?,current_question=?,feedback=?,updated_at=CURRENT_TIMESTAMP WHERE id=? AND user_id=? AND status='active'").bind(JSON.stringify(history),result.nextQuestion,result.examinerFeedback||"",oralSessionId,sessionResult.user.id).run();
+          await env.DB!.prepare("UPDATE ai_oral_exam_sessions SET turns_json=?,current_question=?,feedback=?,pending_question='',pending_answer='',updated_at=CURRENT_TIMESTAMP WHERE id=? AND user_id=? AND status='active'").bind(JSON.stringify(history),result.nextQuestion,result.examinerFeedback||"",oralSessionId,sessionResult.user.id).run();
           result.sessionId = oralSessionId;
         }
         if(stage==="continue"&&history.length>=5&&env.DB){

@@ -30,6 +30,32 @@ type ProgressPayload = {
   baseSnapshotId?: string | null;
   progress: Record<string, unknown>;
 };
+type TranslationExecutionContext = { waitUntil(promise: Promise<unknown>): void };
+
+async function recordTranslationMetric(
+  db: D1Database,
+  metric: { day: string; contentType: string; targetLang: string; cacheStatus: string; resultStatus: string; model: string; totalMs: number; providerMs: number; cacheLookupMs: number; sourceChars: number }
+): Promise<void> {
+  await db.prepare(
+    `INSERT INTO translation_performance_daily
+      (day, content_type, target_lang, cache_status, result_status, model,
+       request_count, total_ms_sum, provider_ms_sum, cache_lookup_ms_sum,
+       max_total_ms, max_provider_ms, source_chars_sum)
+     VALUES (?, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?, ?)
+     ON CONFLICT(day, content_type, target_lang, cache_status, result_status, model)
+     DO UPDATE SET
+       request_count = request_count + 1,
+       total_ms_sum = total_ms_sum + excluded.total_ms_sum,
+       provider_ms_sum = provider_ms_sum + excluded.provider_ms_sum,
+       cache_lookup_ms_sum = cache_lookup_ms_sum + excluded.cache_lookup_ms_sum,
+       max_total_ms = MAX(max_total_ms, excluded.max_total_ms),
+       max_provider_ms = MAX(max_provider_ms, excluded.max_provider_ms),
+       source_chars_sum = source_chars_sum + excluded.source_chars_sum`
+  ).bind(metric.day, metric.contentType, metric.targetLang, metric.cacheStatus,
+    metric.resultStatus, metric.model, metric.totalMs, metric.providerMs,
+    metric.cacheLookupMs, metric.totalMs, metric.providerMs, metric.sourceChars).run();
+}
+
 type RankingPeriod = "weekly" | "monthly" | "lifetime";
 function periodBounds(period:RankingPeriod, now=new Date()){
  const start=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()));
@@ -164,7 +190,7 @@ async function entitlementPayload(env:Env,userId:string){
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx: TranslationExecutionContext): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname === "/api/auth-status") {
       const cookieHeader=request.headers.get("cookie")||"";
@@ -392,32 +418,70 @@ export default {
           return json({ error: "invalid_translation_request" }, 400);
         }
         if (targetLang === "en") return json({ translation: sourceText, cached: true, sourceHash: null });
+        const startedAt = Date.now();
+        let cacheLookupMs = 0;
+        let providerMs = 0;
+        let cacheStatus = "miss";
+        let resultStatus = "success";
+        let modelName = env.GEMINI_MODEL || "gemini-3.8-flash";
+        const recordMetric = () => {
+          const metric = {
+            day: new Date().toISOString().slice(0, 10), contentType, targetLang,
+            cacheStatus, resultStatus, model: modelName,
+            totalMs: Math.max(0, Date.now() - startedAt), providerMs, cacheLookupMs,
+            sourceChars: sourceText.length
+          };
+          ctx.waitUntil(recordTranslationMetric(env.DB!, metric).catch(() => {
+            // Telemetry is best-effort and must never delay or fail translation.
+          }));
+        };
         const promptVersion = "medical-translation-v1";
         const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(sourceText));
         const sourceHash = Array.from(new Uint8Array(digest)).map(byte => byte.toString(16).padStart(2, "0")).join("");
         try {
+          const cacheStartedAt = Date.now();
           const cached = await env.DB.prepare(
             "SELECT translated_text FROM translation_cache WHERE content_type=? AND content_id=? AND source_hash=? AND target_lang=? AND prompt_version=?"
           ).bind(contentType, contentId, sourceHash, targetLang, promptVersion).first<{ translated_text: string }>();
+          cacheLookupMs = Date.now() - cacheStartedAt;
           if (cached?.translated_text) {
+            cacheStatus = "hit";
+            recordMetric();
             return json({ translation: cached.translated_text, cached: true, sourceHash });
           }
-          if (!env.GEMINI_API_KEY) return json({ error: "ai_not_configured" }, 503);
+          if (!env.GEMINI_API_KEY) {
+            resultStatus = "not_configured";
+            recordMetric();
+            return json({ error: "ai_not_configured" }, 503);
+          }
           const languageNames: Record<string, string> = { tr: "Turkish", es: "Spanish", de: "German", fr: "French" };
           const prompt = `Translate the following plastic surgery educational content from English into ${languageNames[targetLang]}. Preserve clinical meaning, nuance, structure, headings, lists, units, numbers, and all source facts. Use precise, standard medical language. Keep internationally recognised medical terminology, anatomical names, eponyms, classifications, named procedures, drug names, and standard abbreviations in English where translating them could reduce precision; when useful, give a short target-language explanation after the English term. Do not add, remove, correct, infer, or summarise any medical information. Return only valid JSON: {"translation":"..."}.
 Content type: ${contentType}
 Source text:
 ${sourceText}`;
-          const generated = (await callGemini(env, prompt, 5000, { models: [env.GEMINI_MODEL || "gemini-3.8-flash"], maxAttempts: 2, retryDelayMs: 250 })).text;
+          const providerStartedAt = Date.now();
+          const generated = (await callGemini(env, prompt, 5000, { models: [modelName], maxAttempts: 2, retryDelayMs: 250 })).text;
+          providerMs = Date.now() - providerStartedAt;
           let parsed: any;
-          try { parsed = JSON.parse(generated); } catch { return json({ error: "translation_response_invalid" }, 502); }
+          try { parsed = JSON.parse(generated); } catch {
+            resultStatus = "invalid_model_response";
+            recordMetric();
+            return json({ error: "translation_response_invalid" }, 502);
+          }
           const translation = typeof parsed?.translation === "string" ? parsed.translation.trim() : "";
-          if (!translation || translation.length > 40000) return json({ error: "translation_response_invalid" }, 502);
+          if (!translation || translation.length > 40000) {
+            resultStatus = "invalid_model_response";
+            recordMetric();
+            return json({ error: "translation_response_invalid" }, 502);
+          }
           await env.DB.prepare(
             "INSERT INTO translation_cache (content_type,content_id,source_hash,target_lang,prompt_version,translated_text) VALUES (?,?,?,?,?,?) ON CONFLICT(content_type,content_id,source_hash,target_lang,prompt_version) DO UPDATE SET translated_text=excluded.translated_text,updated_at=CURRENT_TIMESTAMP"
           ).bind(contentType, contentId, sourceHash, targetLang, promptVersion, translation).run();
+          recordMetric();
           return json({ translation, cached: false, sourceHash });
         } catch (error) {
+          resultStatus = "error";
+          recordMetric();
           console.error("Translation request failed", error instanceof Error ? error.message : String(error));
           return json({ error: "translation_unavailable" }, 502);
         }

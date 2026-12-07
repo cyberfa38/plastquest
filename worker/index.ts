@@ -17,6 +17,7 @@ export interface Env {
   REVENUECAT_WEBHOOK_SECRET?: string;
   REVENUECAT_WEBHOOK_AUTHORIZATION?: string;
   REVENUECAT_ENTITLEMENT_ID?: string;
+  TRANSLATION_METRICS_ADMIN_EMAILS?: string;
 }
 interface D1Statement {
   bind(...values: unknown[]): D1Statement;
@@ -405,6 +406,43 @@ export default {
           console.error("Account deletion failed", error instanceof Error ? error.message : String(error));
           return json({ error: "account_deletion_failed" }, 500);
         }
+      }
+      if (url.pathname === "/api/admin/translation-metrics" && request.method === "GET") {
+        const sessionResult = await requireSession(request, env, url.origin);
+        if (sessionResult.ok === false) return sessionResult.response;
+        const allowedEmails = (env.TRANSLATION_METRICS_ADMIN_EMAILS || "").split(",").map(value => value.trim().toLowerCase()).filter(Boolean);
+        const userEmail = (sessionResult.user.email || "").trim().toLowerCase();
+        if (!userEmail || !allowedEmails.includes(userEmail)) return json({ error: "forbidden" }, 403);
+        if (!env.DB) return json({ error: "database_not_configured" }, 503);
+        const requestedDays = Number.parseInt(url.searchParams.get("days") || "14", 10);
+        const days = Number.isFinite(requestedDays) ? Math.min(90, Math.max(1, requestedDays)) : 14;
+        const since = new Date(Date.now() - (days - 1) * 86400000).toISOString().slice(0, 10);
+        const [client, server] = await Promise.all([
+          env.DB.prepare(
+            `SELECT day, SUM(request_count) AS requests,
+                    SUM(first_visible_ms_sum) AS first_visible_ms_sum,
+                    SUM(first_visible_samples) AS first_visible_samples,
+                    MAX(max_first_visible_ms) AS max_first_visible_ms,
+                    SUM(total_ms_sum) AS total_ms_sum,
+                    SUM(total_ms_samples) AS total_ms_samples,
+                    MAX(max_total_ms) AS max_total_ms
+             FROM translation_client_performance_daily
+             WHERE day >= ? GROUP BY day ORDER BY day`
+          ).bind(since).all(),
+          env.DB.prepare(
+            `SELECT day, SUM(request_count) AS requests,
+                    SUM(first_chunk_ms_sum) AS first_chunk_ms_sum,
+                    SUM(first_chunk_samples) AS first_chunk_samples,
+                    MAX(max_first_chunk_ms) AS max_first_chunk_ms,
+                    SUM(provider_ms_sum) AS provider_ms_sum,
+                    SUM(chunks_sum) AS chunks_sum,
+                    SUM(failed_chunks_sum) AS failed_chunks_sum,
+                    SUM(CASE WHEN cache_status = 'hit' THEN request_count ELSE 0 END) AS cache_hit_requests
+             FROM translation_performance_daily
+             WHERE day >= ? GROUP BY day ORDER BY day`
+          ).bind(since).all()
+        ]);
+        return json({ days, since, client: client.results, server: server.results });
       }
       if (url.pathname === "/api/translate/telemetry" && request.method === "POST") {
         const sessionResult = await requireSession(request, env, url.origin);

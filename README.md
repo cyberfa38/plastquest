@@ -133,3 +133,10 @@ Clinical questions and teaching content must remain traceable to approved source
 5. Validate institutional licensing and additional board-exam pathways.
 
 PLASTQUEST aims to publish original, referenced educational material and does not reproduce copyrighted textbooks wholesale.
+
+
+## Native iOS preparation
+
+The web/PWA brand icon is also the single source for Capacitor's native app icon. On macOS with Xcode installed, run `npm run cap:ios:prepare` once to create the iOS project, generate the iOS icon and launch-screen assets, and sync the web bundle and Capacitor plugins. For subsequent web/plugin updates, run `npm run build && npx cap sync ios`. Open the native project with `npm run cap:open:ios`; signing, provisioning, archive, and TestFlight distribution require an Apple Developer account and Xcode on macOS.
+
+The iOS bundle identifier is `com.plastquest.app`; the display name is `PLASTQUEST`.

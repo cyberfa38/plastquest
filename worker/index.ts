@@ -1094,11 +1094,17 @@ Return ONLY valid JSON with keys: {"answer":"markdown explanation","keyPoints":[
         try{outputText=(await callGemini(env,examinerInstructions,1800)).text}catch(e){await settleAiReservation(env,user.id,quota.reservationId,"released");const message=e instanceof Error?e.message:"gemini_provider_error";return json({error:message.startsWith("gemini_provider_error:")?"ai_provider_error":message,providerStatus:message.startsWith("gemini_provider_error:")?Number(message.split(":")[1]):undefined},502)}
         let evaluation:any;try{evaluation=JSON.parse(outputText)}catch{await settleAiReservation(env,user.id,quota.reservationId,"released");return json({error:"ai_response_not_json"},502)}
         if(typeof evaluation.score!=="number"||!Array.isArray(evaluation.missingPoints)||typeof evaluation.improvedAnswer!=="string"){await settleAiReservation(env,user.id,quota.reservationId,"released");return json({error:"ai_response_schema_invalid"},502)}
-        await settleAiReservation(env,user.id,quota.reservationId,"committed");
         const evaluationId=crypto.randomUUID();
-        if(env.DB){
-          await env.DB.prepare("INSERT INTO ai_evaluations (id, user_id, topic, question, answer, score, evaluation_json, weak_point_tags_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?)").bind(evaluationId, user.id, topic || "General", question, answer, evaluation.score, JSON.stringify(evaluation), JSON.stringify(evaluation.weakPointTags || [])).run();
+        try {
+          if(env.DB){
+            await env.DB.prepare("INSERT INTO ai_evaluations (id, user_id, topic, question, answer, score, evaluation_json, weak_point_tags_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?)").bind(evaluationId, user.id, topic || "General", question, answer, evaluation.score, JSON.stringify(evaluation), JSON.stringify(evaluation.weakPointTags || [])).run();
+          }
+        } catch (error) {
+          await settleAiReservation(env,user.id,quota.reservationId,"released");
+          console.error("ai_evaluation_save_failed",error instanceof Error?error.message:"unknown");
+          return json({error:"ai_evaluation_save_failed",message:"Your evaluation could not be saved. Your daily evaluation credit has not been consumed."},503);
         }
+        await settleAiReservation(env,user.id,quota.reservationId,"committed");
         const usageAfter=await readAiUsage(env,user.id,"ai_evaluator",today);
         return json({ evaluation, evaluationId, usage: { used: usageAfter.used, limit: quota.limit, remaining: Math.max(0,quota.limit-usageAfter.used), plan: entitlement.plan } });
       }

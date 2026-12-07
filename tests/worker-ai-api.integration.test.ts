@@ -131,4 +131,99 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     });
     expect(await usageFor(userId, "ai_oral_exam")).toEqual({ used: 1, reserved: 0 });
   });
+
+  it("saves an Evaluator result before committing its credit", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    mockGemini({
+      score: 7.5, maxScore: 10, overall: "A structured answer with a few important omissions.",
+      strengths: ["Clear assessment"], missingPoints: ["Vascular examination"], criticalOmissions: [],
+      clinicalReasoning: "The reasoning is mostly appropriate.", communication: "The answer is structured.",
+      improvedAnswer: "I would begin with a focused history and examination.",
+      nextDrill: "Practise the vascular assessment.", weakPointTags: ["vascular-assessment"],
+    });
+    const response = await postAi("/api/ai/evaluate", cookie, {
+      topic: "Lower limb trauma", question: "How would you assess this patient?",
+      answer: "I would assess the limb, check perfusion and sensation, and document the findings.",
+    });
+    expect(response.status).toBe(200);
+    const body = await response.json() as { evaluationId: string; evaluation: { score: number }; usage: { used: number } };
+    expect(body.evaluation.score).toBe(7.5);
+    expect(body.evaluationId).toBeTruthy();
+    expect(body.usage.used).toBe(1);
+    const saved = await env.DB.prepare(
+      "SELECT score, weak_point_tags_json FROM ai_evaluations WHERE id=? AND user_id=?"
+    ).bind(body.evaluationId, userId).first<{ score: number; weak_point_tags_json: string }>();
+    expect(saved?.score).toBe(7.5);
+    expect(JSON.parse(saved!.weak_point_tags_json)).toContain("vascular-assessment");
+    expect(await usageFor(userId, "ai_evaluator")).toEqual({ used: 1, reserved: 0 });
+  });
+
+  it("rejects an Evaluator request at the Free daily limit without calling Gemini", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    const today = new Date().toISOString().slice(0, 10);
+    await env.DB.prepare(
+      "INSERT INTO ai_feature_usage (user_id, feature, usage_date, used, reserved) VALUES (?, 'ai_evaluator', ?, 3, 0)"
+    ).bind(userId, today).run();
+    let providerCalls = 0;
+    network.use(http.post(GEMINI_URL, () => {
+      providerCalls += 1;
+      return geminiSuccess({});
+    }));
+    const response = await postAi("/api/ai/evaluate", cookie, {
+      topic: "Hand trauma", question: "How would you assess this injury?",
+      answer: "I would assess the wound, circulation, sensation and tendon function.",
+    });
+    expect(response.status).toBe(429);
+    expect((await response.json() as { error: string }).error).toBe("ai_quota_exceeded");
+    expect(providerCalls).toBe(0);
+    expect(await usageFor(userId, "ai_evaluator")).toEqual({ used: 3, reserved: 0 });
+  });
+
+  it("continues and reloads an Oral Exam session without consuming another session credit", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    mockGemini({ nextQuestion: "What investigations would you request first?" });
+    const started = await postAi("/api/ai/oral-exam", cookie, {
+      stage: "start", topic: "Hand trauma", examProfile: "EBOPRAS",
+    });
+    expect(started.status).toBe(200);
+    const startBody = await started.json() as { sessionId: string; nextQuestion: string };
+    expect(startBody.sessionId).toBeTruthy();
+
+    mockGemini({
+      nextQuestion: "How would the findings change your management?",
+      examinerFeedback: "Good start. Explain the purpose of each investigation.",
+    });
+    const continued = await postAi("/api/ai/oral-exam", cookie, {
+      stage: "continue", sessionId: startBody.sessionId, topic: "Hand trauma",
+      examProfile: "EBOPRAS",
+      history: [{ question: startBody.nextQuestion, answer: "I would request radiographs and assess vascular and tendon function." }],
+    });
+    expect(continued.status).toBe(200);
+    const continueBody = await continued.json() as { nextQuestion: string };
+    expect(continueBody.nextQuestion).toContain("management");
+
+    const detail = await exports.default.fetch(new Request(
+      `https://example.com/api/ai/oral-exam/session?id=${encodeURIComponent(startBody.sessionId)}`,
+      { headers: { cookie, origin: "https://example.com" } },
+    ));
+    expect(detail.status).toBe(200);
+    const detailBody = await detail.json() as { session: { status: string; turns: Array<{ question: string; answer: string }>; currentQuestion: string; pendingAnswer: string } };
+    expect(detailBody.session.status).toBe("active");
+    expect(detailBody.session.turns).toHaveLength(1);
+    expect(detailBody.session.turns[0].answer).toContain("radiographs");
+    expect(detailBody.session.currentQuestion).toContain("management");
+    expect(detailBody.session.pendingAnswer).toBe("");
+
+    const list = await exports.default.fetch(new Request(
+      "https://example.com/api/ai/oral-exam/sessions",
+      { headers: { cookie, origin: "https://example.com" } },
+    ));
+    expect(list.status).toBe(200);
+    const listBody = await list.json() as { sessions: Array<{ id: string; status: string; turnCount: number }> };
+    expect(listBody.sessions.some((session) =>
+      session.id === startBody.sessionId && session.status === "active" && session.turnCount === 1
+    )).toBe(true);
+    expect(await usageFor(userId, "ai_oral_exam")).toEqual({ used: 1, reserved: 0 });
+  });
+
 });

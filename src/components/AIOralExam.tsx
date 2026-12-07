@@ -2,11 +2,12 @@ import {useEffect,useRef,useState} from 'react';
 import {Send,RotateCcw,Sparkles,ShieldAlert} from 'lucide-react';
 type Turn={question:string;answer:string};
 type OralRecord={date:string;topic:string;score:number;maxScore:number;xpAwarded:number;weakPoints:string[];rubricScores?:Record<string,number>};type ExamProfile='EBOPRAS'|'ABPS';type Entitlements={plan:'free'|'pro';features?:{ai_oral_exam?:{limit:number;used:number;remaining:number}};resetsAt?:string};type Props={onComplete?:(record:OralRecord)=>void;initialTopic?:string|null;onQuotaReached?:()=>void};type QuestionReview={question:string;candidateAnswer:string;missingPoints:string[];idealAnswer:string;expectedPoints:string[];whyItMatters:string};type OralExamResponse={caseSummary?:string;prioritizedAssessment?:string[];focusedHistoryAndExamination?:string[];investigations?:{test:string;purpose:string;expectedFinding:string}[];likelyDiagnosisAndClassification?:string;stepByStepManagement?:{step:string;action:string;rationale:string}[];biologicalOptimization?:string[];perioperativePlan?:string[];complicationsAndMonitoring?:{complication:string;monitoring:string;action:string}[];rehabilitationAndFollowUp?:string[];idealOralAnswer?:string;nextQuestion?:string;examinerFeedback?:string;finished?:boolean;summary?:string;score?:number;maxScore?:number;strengths?:string[];criticalOmissions?:string[];weakPointTags?:string[];rubricScores?:Record<string,number>;questionReviews?:QuestionReview[]};
-const topics=["Hand injury","Breast reconstruction","Burns","Cleft lip and palate","Free flap complications","Peripheral nerve injury","Flexor tendon injury"];
+const topics=["Hand injury","Panfacial trauma","Breast reconstruction","Burns","Cleft lip and palate","Free flap complications","Peripheral nerve injury","Flexor tendon injury"];
 export default function AIOralExam({onComplete,initialTopic,onQuotaReached}:Props){
- const availableTopics=initialTopic&&!topics.includes(initialTopic)?[initialTopic,...topics]:topics;
  const [topic,setTopic]=useState(initialTopic||topics[0]);
  const [examProfile,setExamProfile]=useState<ExamProfile>('EBOPRAS');
+ const availableTopics=(examProfile==='EBOPRAS'?topics.filter(item=>item!=='Panfacial trauma'):topics);
+
  const [entitlements,setEntitlements]=useState<Entitlements|null>(null);
  const [examStartedAt,setExamStartedAt]=useState<number|null>(null);
  const [questionStartedAt,setQuestionStartedAt]=useState<number|null>(null);

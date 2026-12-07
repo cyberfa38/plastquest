@@ -190,7 +190,7 @@ async function entitlementPayload(env:Env,userId:string){
 }
 
 export default {
-  async fetch(request: Request, env: Env, ctx: TranslationExecutionContext): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx?: TranslationExecutionContext): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname === "/api/auth-status") {
       const cookieHeader=request.headers.get("cookie")||"";
@@ -431,7 +431,7 @@ export default {
             totalMs: Math.max(0, Date.now() - startedAt), providerMs, cacheLookupMs,
             sourceChars: sourceText.length
           };
-          ctx.waitUntil(recordTranslationMetric(env.DB!, metric).catch(() => {
+          ctx?.waitUntil(recordTranslationMetric(env.DB!, metric).catch(() => {
             // Telemetry is best-effort and must never delay or fail translation.
           }));
         };
@@ -460,8 +460,12 @@ Content type: ${contentType}
 Source text:
 ${sourceText}`;
           const providerStartedAt = Date.now();
-          const generated = (await callGemini(env, prompt, 5000, { models: [modelName], maxAttempts: 2, retryDelayMs: 250 })).text;
-          providerMs = Date.now() - providerStartedAt;
+          let generated: string;
+          try {
+            generated = (await callGemini(env, prompt, 5000, { models: [modelName], maxAttempts: 2, retryDelayMs: 250 })).text;
+          } finally {
+            providerMs = Date.now() - providerStartedAt;
+          }
           let parsed: any;
           try { parsed = JSON.parse(generated); } catch {
             resultStatus = "invalid_model_response";

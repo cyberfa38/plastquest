@@ -43,9 +43,8 @@ export type BossSession = {
 const worlds: BossWorldDefinition[] = [
   {
     id: 'head-neck', name: 'Head & Neck', emoji: '🧠',
-    description: 'Facial trauma, oncologic assessment and regional reconstruction',
+    description: 'Head and neck oncology, lip and nasal reconstruction',
     sources: [
-      () => import('../LearningEngine/facialTraumaLesson').then(m => m.facialTraumaLesson),
       () => import('../LearningEngine/headNeckCancerLesson').then(m => m.headNeckCancerLesson),
       () => import('../LearningEngine/lipReconstructionLesson').then(m => m.lipReconstructionLesson),
       () => import('../LearningEngine/nasalReconstructionLesson').then(m => m.nasalReconstructionLesson),
@@ -153,11 +152,7 @@ function isReviewedQuestion(question: LessonQuestion): boolean {
     ['content-inspected', 'clinically-reviewed', 'approved'].includes(question.reviewStatus || '');
 }
 
-/**
- * Conservative source-text heuristic, not a substitute for clinical curation.
- * It only marks explicit emergency/safety vocabulary in the source question,
- * its tags, answer or explanation; flagged items should be reviewed before release.
- */
+/** Heart-loss penalties require an explicit clinician-reviewed source flag. */
 function isCriticalSafetyQuestion(question: LessonQuestion): boolean {
   // Heart-loss penalties require explicit clinical curation. Keyword matching can
   // miss dangerous omissions or misclassify context, so it must never decide this.
@@ -231,11 +226,13 @@ export async function buildBossSession(worldId: string, level: BossLearnerLevel)
   );
   const unique = [...new Map(pool.map(question => [question.id, question])).values()];
   const filtered = unique.filter(question => levelFilter(level, question));
-  const eligible = filtered.length >= 15 ? filtered : unique;
-  if (eligible.length < 15) {
-    throw new Error('This world does not yet have 15 source-reviewed questions. No questions were invented.');
+  // Never silently mix lower-level questions into a higher-level session.
+  // If this level has too few reviewed questions, keep the world unavailable until its pool is ready.
+  if (filtered.length < 15) {
+    throw new Error(`This world has only ${filtered.length} eligible ${level.replace('-', ' ')} questions. At least 15 are required; no questions were invented or borrowed from another level.`);
   }
 
+  const eligible = filtered;
   const count = Math.min(targetQuestionCount(level), eligible.length, 20);
   const difficultyRanks: Record<string, number> = { foundational: 0, core: 1, advanced: 2, board: 3 };
   const difficultyRank = (question: BossQuestion) => difficultyRanks[question.difficulty] ?? 1;

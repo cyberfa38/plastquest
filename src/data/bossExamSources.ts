@@ -43,13 +43,13 @@ export type BossSession = {
 const worlds: BossWorldDefinition[] = [
   {
     id: 'head-neck', name: 'Head & Neck', emoji: '🧠',
-    description: 'Head and neck oncology, lip and nasal reconstruction',
+    description: 'Facial trauma, head and neck oncology, lip and nasal reconstruction',
     sources: [
       () => import('../LearningEngine/headNeckCancerLesson').then(m => m.headNeckCancerLesson),
       () => import('../LearningEngine/softTissueSarcomaLesson').then(m => m.softTissueSarcomaLesson),
       () => import('../LearningEngine/giantHairyNevusLesson').then(m => m.giantHairyNevusLesson),
     ],
-    caseMatches: item => /face|head|neck|lip|nose|oral|cancer/i.test(item.tags.join(' ') + ' ' + item.title) || item.world === 'Face Cancer',
+    caseMatches: item => /face|head|neck|lip|nose|oral|cancer|mandible|maxilla|zygoma|le fort|orbital fracture|facial fracture|facial trauma/i.test(item.tags.join(' ') + ' ' + item.title) || item.world === 'Face Cancer' || item.world === 'Facial Trauma',
   },
   {
     id: 'breast', name: 'Breast', emoji: '🫶',

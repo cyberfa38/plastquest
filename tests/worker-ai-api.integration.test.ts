@@ -162,6 +162,9 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     const { cookie, userId } = await createAuthenticatedUser();
     const today = new Date().toISOString().slice(0, 10);
     await env.DB.prepare(
+      "INSERT OR IGNORE INTO member_profiles (user_id, display_name) VALUES (?, 'Quota Test')"
+    ).bind(userId).run();
+    await env.DB.prepare(
       "INSERT INTO ai_feature_usage (user_id, feature, usage_date, used, reserved) VALUES (?, 'ai_evaluator', ?, 3, 0)"
     ).bind(userId, today).run();
     let providerCalls = 0;

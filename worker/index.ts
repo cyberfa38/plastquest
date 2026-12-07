@@ -436,7 +436,7 @@ export default {
             // Telemetry is best-effort and must never delay or fail translation.
           }));
         };
-        const promptVersion = "medical-translation-v2-chunk";
+        const promptVersion = "medical-translation-v3-lossless-chunks";
         const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(sourceText));
         const sourceHash = Array.from(new Uint8Array(digest)).map(byte => byte.toString(16).padStart(2, "0")).join("");
         const languageNames: Record<string, string> = { tr: "Turkish", es: "Spanish", de: "German", fr: "French" };

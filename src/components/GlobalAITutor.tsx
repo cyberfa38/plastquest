@@ -52,8 +52,10 @@ export default function GlobalAITutor({ page, studyTopic, sectionId, onOpenMembe
       setFailedQuestion('');
     } catch (err) {
       const message = err instanceof Error ? err.message : '';
-      setError(message === 'ai_quota_exceeded' ? 'You have reached today’s Mentor limit. Your usage will reset tomorrow.' : accountRequired ? 'Create a free PLASTQUEST account to start learning with Mentor.' : 'Mentor is having a brief connection issue. Your message is saved—please try again.');
-      setFailedQuestion(message === 'ai_quota_exceeded' || accountRequired ? '' : question);
+      const needsAccount = message === 'unauthorized';
+      if (needsAccount) setAccountRequired(true);
+      setError(message === 'ai_quota_exceeded' ? 'You have reached today’s Mentor limit. Your usage will reset tomorrow.' : needsAccount ? 'Create a free PLASTQUEST account to start learning with Mentor.' : 'Mentor is having a brief connection issue. Your message is saved—please try again.');
+      setFailedQuestion(message === 'ai_quota_exceeded' || needsAccount ? '' : question);
     } finally {
       setBusy(false);
     }

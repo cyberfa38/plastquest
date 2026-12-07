@@ -37,7 +37,9 @@ export default function AITutorPanel({ topic, context = '' }: Props) {
    setResult(payload.response); setQuestion('');
   } catch (e) {
    const code = e instanceof Error ? e.message : '';
-   setError(code === 'ai_quota_exceeded' ? 'You have reached today’s AI Tutor limit.' : accountRequired ? 'Create a free PLASTQUEST account to use AI Tutor.' : 'AI Tutor is temporarily unavailable. Your question is still here—please try again shortly.');
+   const needsAccount = code === 'unauthorized';
+   if (needsAccount) setAccountRequired(true);
+   setError(code === 'ai_quota_exceeded' ? 'You have reached today’s AI Tutor limit.' : needsAccount ? 'Create a free PLASTQUEST account to use AI Tutor.' : 'AI Tutor is temporarily unavailable. Your question is still here—please try again shortly.');
   }
   finally { setBusy(false); }
  }

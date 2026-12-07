@@ -16,7 +16,9 @@
     "cap:ios": "cap add ios --packagemanager SPM",
     "cap:open:ios": "cap open ios",
     "test:ai-quota": "python3 scripts/test-ai-quota.py",
-    "test:ai-api": "vitest run --config vitest.config.ts"
+    "test:ai-api": "vitest run --config vitest.config.ts",
+    "cap:ios:prepare": "npm run build && npx cap add ios && npm run cap:ios:assets && npx cap sync ios",
+    "cap:ios:assets": "node scripts/prepare-ios-assets.mjs && npx capacitor-assets generate --ios"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
@@ -26,7 +28,9 @@
     "@capacitor/core": "^8.6.3",
     "@capacitor/ios": "^8.6.3",
     "@capacitor/haptics": "^8.0.2",
-    "@revenuecat/purchases-capacitor": "^15.1.0"
+    "@revenuecat/purchases-capacitor": "^15.1.0",
+    "@capacitor/splash-screen": "^8.0.0",
+    "@capacitor/status-bar": "^8.0.0"
   },
   "devDependencies": {
     "@types/react": "^18.3.12",
@@ -39,6 +43,7 @@
     "@cloudflare/vitest-plugin": "^1.10.3",
     "vitest": "^5.1.2",
     "msw": "^3.0.8",
-    "@msw/cloudflare": "^0.2.0"
+    "@msw/cloudflare": "^0.2.0",
+    "@capacitor/assets": "^4.0.0"
   }
 }

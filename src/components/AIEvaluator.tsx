@@ -9,13 +9,24 @@ export default function AIEvaluator({topic,question,answer,rubric,referenceAnswe
  const [error,setError]=useState('');
  const [paywallOpen,setPaywallOpen]=useState(false);
  async function evaluate(){
-  setLoading(true);setError('');setResult(null);
+  setLoading(true);setError('');
   try{
    const r=await fetch('/api/ai/evaluate',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({topic,question,answer,rubric,referenceAnswer,sourceContext})});
-   const data=await r.json();
-   if(!r.ok){if(r.status===429&&data.error==='ai_quota_exceeded')setPaywallOpen(true);throw new Error(data.message||data.error||'Evaluation failed')}
+   let data:any=null;
+   try{data=await r.json()}catch{data=null}
+   if(!r.ok){
+    if(r.status===429&&data?.error==='ai_quota_exceeded'){setPaywallOpen(true);throw new Error('You have reached today’s AI evaluation limit. Your quota will reset tomorrow.')}
+    if(r.status===401)throw new Error('Please sign in to use AI Examiner.');
+    if(r.status===502||r.status===503)throw new Error('AI Examiner is temporarily unavailable. Your answer is safe—please try again shortly.');
+    if(typeof data?.message==='string'&&data.message.trim()&&r.status<500)throw new Error(data.message);
+    throw new Error('We could not complete this evaluation. Your answer is safe—please try again.');
+   }
+   if(!data?.evaluation||typeof data.evaluation.score!=='number')throw new Error('The evaluation could not be displayed. Your answer is safe—please try again.');
    setResult(data.evaluation);
-  }catch(e){setError(e instanceof Error?e.message:'Unable to evaluate answer');}
+  }catch(e){
+   const message=e instanceof Error?e.message:'';
+   setError(message.startsWith('You have reached today')||message.startsWith('Please sign in')||message.startsWith('AI Examiner is temporarily')||message.startsWith('We could not complete')||message.startsWith('The evaluation could not be displayed')?message:'AI Examiner is temporarily unavailable. Your answer is safe—please try again shortly.');
+  }
   finally{setLoading(false);}
  }
  return <><div className="ai-evaluator">

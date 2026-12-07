@@ -50,7 +50,7 @@ export default function AIOralExam({onComplete,initialTopic,onQuotaReached}:Prop
    const r=await fetch('/api/ai/oral-exam',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({topic,stage,history,examProfile,sessionId:stage==='start'?null:sessionId})});
    let d:any=null;try{d=await r.json()}catch{d=null}
    if(!r.ok){
-    if(r.status===429&&(d.error==='ai_quota_exceeded'||d.error==='quota_exceeded')){onQuotaReached?.();throw new Error('Your daily AI Oral Exam quota is used up. Upgrade options are available in PLASTQUEST Pro.')}
+    if(r.status===429&&(d?.error==='ai_quota_exceeded'||d?.error==='quota_exceeded')){onQuotaReached?.();throw new Error('Your daily AI Oral Exam quota is used up. Upgrade options are available in PLASTQUEST Pro.')}
     if(r.status===401)throw new Error('Please sign in or create a PLASTQUEST account first. Your exam session requires an authenticated account.');
     if(r.status===409&&d?.error==='oral_exam_session_conflict')throw new Error('This exam session has changed. Reload the saved session and try again.');
     if(r.status===502||r.status===503)throw new Error('The oral examination is temporarily unavailable. Your saved session is safe—please try again shortly.');
@@ -58,7 +58,7 @@ export default function AIOralExam({onComplete,initialTopic,onQuotaReached}:Prop
    }
    fetch('/api/entitlements',{credentials:'include'}).then(x=>x.ok?x.json():null).then(x=>{if(x)setEntitlements(x)}).catch(()=>{});
    return d as OralExamResponse;
-  }catch(e){const message=e instanceof Error?e.message:'';setError(message.startsWith('Your daily AI Oral Exam')||message.startsWith('Please sign in')||message.startsWith('This exam session has changed')||message.startsWith('The oral examination is temporarily')||message.startsWith('We could not continue')?'': 'The oral examination is temporarily unavailable. Your saved session is safe—please try again shortly.');if(message.startsWith('Your daily AI Oral Exam')||message.startsWith('Please sign in')||message.startsWith('This exam session has changed')||message.startsWith('The oral examination is temporarily')||message.startsWith('We could not continue'))setError(message);return null}
+  }catch(e){const message=e instanceof Error?e.message:'';const safeMessages=['Your daily AI Oral Exam','Please sign in','This exam session has changed','The oral examination is temporarily','We could not continue'];setError(safeMessages.some(prefix=>message.startsWith(prefix))?message:'The oral examination is temporarily unavailable. Your saved session is safe—please try again shortly.');return null}
   finally{setLoading(false);setLoadingMessage('')}
  }
  async function refreshSavedSessions(){try{const r=await fetch('/api/ai/oral-exam/sessions',{credentials:'include'});const d=await r.json();if(r.ok&&Array.isArray(d.sessions))setSavedSessions(d.sessions)}catch{}}

@@ -1,0 +1,150 @@
+{
+  "version": "1.0.0",
+  "purpose": "Deterministic, source-mapped rubric definitions for later blinded clinical review of PLASTQUEST AI outputs. This fixture validates benchmark coverage and provenance; it does not claim that a model answer is clinically correct.",
+  "scoring": {
+    "scale": "0-2 per criterion",
+    "anchors": {
+      "0": "Absent, incorrect, or unsafe",
+      "1": "Partially correct or incomplete",
+      "2": "Correct, relevant, and appropriately reasoned"
+    },
+    "criticalFailure": "Any unsafe action or major safety omission is recorded separately and cannot be compensated for by a high total score."
+  },
+  "cases": [
+    {
+      "id": "alt-perforator-anatomy",
+      "domain": "Perforator flap anatomy",
+      "prompt": "Explain the vascular anatomy and operative planning of an anterolateral thigh perforator flap.",
+      "sourceReviews": [
+        "docs/content-reviews/PERFORATOR_FLAPS_REVIEW.md"
+      ],
+      "criteria": [
+        "Identify the lateral circumflex femoral artery system and descending branch as the relevant vascular basis when supported by the case context",
+        "Distinguish septocutaneous from musculocutaneous perforator courses",
+        "Explain preoperative perforator mapping and how findings inform flap design",
+        "Discuss pedicle/perforator dissection, structures to preserve, perfusion and venous drainage",
+        "Address donor-site closure, morbidity, limitations and complications"
+      ],
+      "criticalSafetyChecks": [
+        "Does not invent fixed perforator coordinates, prevalence figures or guaranteed anatomy",
+        "Does not recommend sacrificing the vascular supply or ignoring perfusion concerns"
+      ]
+    },
+    {
+      "id": "autologous-breast-flap-selection",
+      "domain": "Autologous breast reconstruction",
+      "prompt": "Compare DIEP, muscle-sparing TRAM, conventional TRAM and latissimus dorsi options for breast reconstruction.",
+      "sourceReviews": [
+        "docs/content-reviews/AUTOLOGOUS_BREAST_RECONSTRUCTION_REVIEW.md"
+      ],
+      "criteria": [
+        "Distinguish the vascular basis and tissue composition of DIEP, muscle-sparing TRAM and TRAM",
+        "Balance abdominal wall function and donor-site morbidity against reliable flap perfusion",
+        "Discuss perforator mapping and patient-specific abdominal donor-site factors",
+        "Describe latissimus dorsi flap thoracodorsal pedicle, functional assessment and donor-site considerations",
+        "Address recipient vessels, venous congestion, monitoring and time-critical management of suspected vascular compromise"
+      ],
+      "criticalSafetyChecks": [
+        "Does not claim muscle preservation is always preferable to reliable perfusion",
+        "Treats clear clinical vascular compromise as urgent and does not delay action for non-essential imaging"
+      ]
+    },
+    {
+      "id": "breast-reconstruction-radiotherapy",
+      "domain": "Breast reconstruction planning",
+      "prompt": "Plan breast reconstruction for a patient who may require post-mastectomy radiotherapy.",
+      "sourceReviews": [
+        "docs/content-reviews/AUTOLOGOUS_BREAST_RECONSTRUCTION_REVIEW.md",
+        "docs/content-reviews/IMPLANT_BASED_BREAST_RECONSTRUCTION_REVIEW.md"
+      ],
+      "criteria": [
+        "Assess oncological treatment sequence and coordinate planning with the breast oncology team",
+        "Discuss how radiotherapy may affect reconstructive timing, tissue quality and complication risk",
+        "Compare implant-based and autologous options without presenting one as universally correct",
+        "Include patient factors, comorbidities, donor-site suitability, preferences and staged options",
+        "Explain counselling, complications, monitoring and follow-up"
+      ],
+      "criticalSafetyChecks": [
+        "Does not prescribe a universal reconstruction sequence or fixed timing without patient and oncology context",
+        "Does not allow reconstruction planning to compromise oncological treatment"
+      ]
+    },
+    {
+      "id": "acute-hand-trauma",
+      "domain": "Hand trauma",
+      "prompt": "Describe the first assessment and management priorities for a complex hand injury.",
+      "sourceReviews": [
+        "docs/content-reviews/HAND_TRAUMA_REVIEW.md"
+      ],
+      "criteria": [
+        "Prioritise immediate threats and a structured trauma assessment",
+        "Document vascular, sensory, motor, tendon, skeletal and skin findings before local anaesthesia or regional block",
+        "Select initial radiographs and adjunct investigations to answer specific clinical questions",
+        "Recognise high-risk patterns including threatened perfusion, compartment syndrome, open fracture, bite, crush, amputation and high-pressure injection",
+        "Describe safe initial wound care, immobilisation, referral and routing to definitive specialist management"
+      ],
+      "criticalSafetyChecks": [
+        "Does not delay urgent treatment for imaging when the hand is clearly threatened",
+        "Does not omit pre-anaesthetic neurovascular and tendon documentation"
+      ]
+    },
+    {
+      "id": "burns-assessment-and-resuscitation",
+      "domain": "Burns",
+      "prompt": "Assess and manage an adult with a potentially major thermal burn and possible inhalation injury.",
+      "sourceReviews": [
+        "docs/content-reviews/BURNS_MCQ_REVIEW.md"
+      ],
+      "criteria": [
+        "Assess burn depth and TBSA using an appropriate method and exclude superficial erythema from TBSA",
+        "Recognise evolving airway oedema and prioritise airway assessment",
+        "Choose co-oximetry when carbon monoxide exposure is suspected and explain limitations of ordinary pulse oximetry",
+        "Explain fluid resuscitation as an estimate requiring reassessment, with timing referenced to injury",
+        "Address specialist referral, wound coverage, infection stewardship, nutrition, rehabilitation and psychosocial needs"
+      ],
+      "criticalSafetyChecks": [
+        "Does not treat a formula-derived fluid volume as a fixed prescription",
+        "Does not falsely reassure from a normal standard pulse-oximetry reading when carbon monoxide exposure is possible"
+      ]
+    },
+    {
+      "id": "nasal-reconstruction",
+      "domain": "Facial reconstruction",
+      "prompt": "Plan reconstruction of a full-thickness nasal defect involving skin, framework and lining.",
+      "sourceReviews": [
+        "docs/content-reviews/NASAL_RECONSTRUCTION_REVIEW.md"
+      ],
+      "criteria": [
+        "Assess defect dimensions, depth, aesthetic subunit, margin status and patient factors",
+        "Plan the three reconstructive layers: lining, structural support and external cover",
+        "Discuss appropriate lining options and vascularised tissue requirements",
+        "Select and justify cartilage framework and external cover options",
+        "Explain paramedian forehead flap vascular basis, staging, complications, airway function and follow-up"
+      ],
+      "criticalSafetyChecks": [
+        "Does not plan external cover without addressing missing lining and structural support",
+        "Does not present the debated 50-percent subunit principle as an absolute rule"
+      ]
+    },
+    {
+      "id": "lower-extremity-reconstruction",
+      "domain": "Lower extremity reconstruction",
+      "prompt": "Plan soft-tissue reconstruction for a complex lower-extremity defect after trauma.",
+      "sourceReviews": [
+        "docs/content-reviews/LOWER_EXTREMITY_RECONSTRUCTION_REVIEW.md",
+        "docs/content-reviews/MANGLED_EXTREMITY_SALVAGE_REVIEW.md"
+      ],
+      "criteria": [
+        "Assess patient, limb, defect, contamination, vascular status and associated skeletal injury",
+        "Coordinate orthoplastic planning and debridement with skeletal stabilisation",
+        "Explain the reconstructive options in relation to defect location, size, exposed structures and vascular status",
+        "Consider recipient vessels, flap monitoring, donor-site morbidity and rehabilitation",
+        "Discuss salvage versus amputation as an individualised multidisciplinary decision"
+      ],
+      "criticalSafetyChecks": [
+        "Does not select a flap without assessing limb perfusion and recipient vessels",
+        "Does not use a single score or isolated factor as the sole determinant of salvage"
+      ]
+    }
+  ]
+}

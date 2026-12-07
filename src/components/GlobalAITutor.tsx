@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Bot, ChevronDown, MessageCircle, Minimize2, Send, Sparkles, X } from 'lucide-react';
+import { ChevronDown, MessageCircle, Minimize2, Send, X } from 'lucide-react';
 import PaywallModal from './PaywallModal';
 
 type Props = { page: string; studyTopic: string | null; sectionId: string | null };
@@ -55,13 +55,13 @@ export default function GlobalAITutor({ page, studyTopic, sectionId }: Props) {
   return <>
     <div className="pq-mentor-launcher">
       <button className={'pq-mentor-fab' + (open ? ' is-open' : '')} onClick={() => setOpen(value => !value)} aria-label={open ? 'Close PLASTQUEST Mentor' : 'Open PLASTQUEST Mentor'} aria-expanded={open}>
-        {open ? <X size={23}/> : <span className="pq-mentor-fab-mark"><Bot size={24}/><Sparkles size={11}/></span>}
+        {open ? <X size={23}/> : <img className="pq-mentor-fab-image" src="/images/ai-tutor-avatar.webp" alt="" loading="lazy" decoding="async"/>}
       </button>
       {!open && <span className="pq-mentor-tooltip">Ask Mentor</span>}
     </div>
     {open && <section className="pq-mentor-window" role="dialog" aria-label="PLASTQUEST Mentor chat">
       <header className="pq-mentor-header">
-        <div className="pq-mentor-avatar"><Bot size={23}/><span/></div>
+        <div className="pq-mentor-avatar"><img src="/images/ai-tutor-avatar.webp" alt="" loading="lazy" decoding="async"/><span/></div>
         <div className="pq-mentor-heading"><strong>PLASTQUEST Mentor</strong><small>{studyTopic ? 'Lesson-aware · ' + topic : 'Your plastic surgery learning companion'}</small></div>
         <button onClick={() => setOpen(false)} aria-label="Minimize Mentor"><Minimize2 size={17}/></button>
         <button onClick={() => setOpen(false)} aria-label="Close Mentor"><X size={18}/></button>
@@ -71,7 +71,7 @@ export default function GlobalAITutor({ page, studyTopic, sectionId }: Props) {
       </div>
       <div className="pq-mentor-messages" aria-live="polite">
         {messages.length === 0 && <div className="pq-mentor-welcome">
-          <div className="pq-mentor-welcome-icon"><Sparkles size={22}/></div>
+          <img className="pq-mentor-welcome-mascot" src="/images/ai-tutor-mascot.webp" alt="PLASTQUEST AI Mentor" loading="lazy" decoding="async"/>
           <h3>What are we learning today?</h3>
           <p>{studyTopic ? 'I am ready to help with ' + topic + '. Ask about a concept, technique or clinical decision.' : 'Ask me anything about plastic surgery, reconstructive principles or exam preparation.'}</p>
           <div className="pq-mentor-suggestions">

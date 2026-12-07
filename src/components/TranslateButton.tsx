@@ -42,13 +42,31 @@ export default function TranslateButton({ contentType, contentId, sourceText }: 
   const translate = async () => {
     if (translated && !error) { setShowTranslation(value => !value); return; }
     const requestGeneration = generation.current;
-    const cacheKey = await translationCacheKey(contentType, contentId, sourceText, language);
-    if (requestGeneration !== generation.current) return;
-    const cached = await readTranslationCache(cacheKey);
-    if (cached) {
-      setTranslated(cached);
-      setShowTranslation(true);
-      setError('');
+    // Give immediate feedback while hashing the source and checking IndexedDB.
+    setLoading(true);
+    setShowTranslation(true);
+    setProgress(t('translate.translating'));
+    setError('');
+    let cacheKey: string;
+    try {
+      cacheKey = await translationCacheKey(contentType, contentId, sourceText, language);
+      if (requestGeneration !== generation.current) return;
+      const cached = await readTranslationCache(cacheKey);
+      if (requestGeneration !== generation.current) return;
+      if (cached) {
+        setTranslated(cached);
+        setShowTranslation(true);
+        setLoading(false);
+        setProgress('');
+        return;
+      }
+    } catch {
+      if (requestGeneration === generation.current) {
+        setLoading(false);
+        setShowTranslation(false);
+        setProgress('');
+        setError(t('translate.error'));
+      }
       return;
     }
 

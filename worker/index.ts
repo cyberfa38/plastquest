@@ -746,8 +746,9 @@ ${chunk}`;
                     try {
                       const generatedResult = await callGemini(env, prompt, 3000, {
                         models: modelName === "gemini-3.5-flash-lite" ? [modelName] : [modelName, "gemini-3.5-flash-lite"],
-                        maxAttempts: 2,
-                        retryDelayMs: 1000
+                        maxAttempts: 1,
+                        retryDelayMs: 0,
+                        timeoutMs: 10000
                       });
                       actualModelName = generatedResult.model;
                       generated = generatedResult.text;

@@ -159,8 +159,9 @@ function isReviewedQuestion(question: LessonQuestion): boolean {
  * its tags, answer or explanation; flagged items should be reviewed before release.
  */
 function isCriticalSafetyQuestion(question: LessonQuestion): boolean {
-  const signals = [...(question.weakPointTags || []), question.sourceTopic || '', question.prompt, question.answer, question.explanation].join(' ');
-  return /airway|haemorrhage|hemorrhage|shock|compartment|vascular compromise|perfusion|ischaemia|ischemia|inhalation injury|resuscitation|\bATLS\b|\bABCDE\b|vision threat|orbital compartment|arterial injury|venous congestion|sepsis|life-threatening bleeding/i.test(signals);
+  // Heart-loss penalties require explicit clinical curation. Keyword matching can
+  // miss dangerous omissions or misclassify context, so it must never decide this.
+  return question.criticalSafety === true;
 }
 
 function adaptQuestion(lesson: PlasticSurgeryLesson, question: LessonQuestion): BossQuestion {

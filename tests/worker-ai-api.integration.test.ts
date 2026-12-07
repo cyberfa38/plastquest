@@ -229,4 +229,49 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(await usageFor(userId, "ai_oral_exam")).toEqual({ used: 1, reserved: 0 });
   });
 
+
+  it("allows only one concurrent Tutor request to consume the final Free credit", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    const today = new Date().toISOString().slice(0, 10);
+    await env.DB.prepare(
+      "INSERT OR IGNORE INTO member_profiles (user_id, display_name) VALUES (?, 'Concurrency Test')"
+    ).bind(userId).run();
+    await env.DB.prepare(
+      "INSERT INTO ai_feature_usage (user_id, feature, usage_date, used, reserved) VALUES (?, 'ai_tutor', ?, 9, 0)"
+    ).bind(userId, today).run();
+
+    let providerCalls = 0;
+    network.use(http.post(GEMINI_URL, () => {
+      providerCalls += 1;
+      return geminiSuccess({
+        answer: "A flap depends on its vascular pedicle.",
+        keyPoints: ["Identify the pedicle"],
+        examPearls: [],
+        memoryHook: "",
+        miniRecall: [],
+        clinicalApplication: "",
+        sourceBasis: "General knowledge only",
+        followUpQuestion: "How do you assess flap perfusion?",
+      });
+    }));
+
+    const requests = await Promise.all([
+      postAi("/api/ai/tutor", cookie, {
+        topic: "Flap physiology", mode: "teach",
+        question: "Explain the vascular basis of a flap.",
+      }),
+      postAi("/api/ai/tutor", cookie, {
+        topic: "Flap physiology", mode: "teach",
+        question: "How do you assess flap perfusion?",
+      }),
+    ]);
+
+    const statuses = requests.map((response) => response.status).sort((a, b) => a - b);
+    expect(statuses).toEqual([200, 429]);
+    const rejected = requests.find((response) => response.status === 429)!;
+    expect((await rejected.json() as { error: string }).error).toBe("ai_quota_exceeded");
+    expect(providerCalls).toBe(1);
+    expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 10, reserved: 0 });
+  });
+
 });

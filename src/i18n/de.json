@@ -84,5 +84,15 @@
   "studyRoom.challengeTopic": "Dieses Thema mit dem KI-Prüfer üben",
   "studyRoom.openOral": "KI-Prüfung öffnen",
   "studyRoom.chooseSession": "WÄHLE DEINE SITZUNG",
-  "studyRoom.selectTopic": "Thema auswählen"
+  "studyRoom.selectTopic": "Thema auswählen",
+  "boardReadiness.title": "Board-Bereitschaftskarte",
+  "boardReadiness.subtitle": "Acht Bereiche auf Basis deiner Leistung.",
+  "boardReadiness.access": "Board-Bereitschaft",
+  "boardReadiness.lowConfidence": "Geringe Sicherheit",
+  "boardReadiness.insufficient": "Unzureichende Daten",
+  "boardReadiness.priority": "Verbesserungspriorität",
+  "boardReadiness.action.study": "Schwächstes Thema lernen",
+  "boardReadiness.action.case": "Klinische Fälle öffnen",
+  "boardReadiness.action.oral": "Mit KI üben",
+  "boardReadiness.samples": "Leistungssignale"
 }

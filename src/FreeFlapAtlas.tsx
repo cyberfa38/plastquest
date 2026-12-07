@@ -10,7 +10,7 @@ import './styles.free-flap-atlas.css';
 type Props={onAward?:(xp:number)=>void};
 type Drill={question:string;options:string[];answer:number;why:string;flap:string};
 const drills:Drill[]=freeFlaps.flatMap(f=>[
- {question:`Which is the dominant vascular pedicle of the ${f.name} flap?`,options:[f.pedicle,'Thoracodorsal artery','Radial artery','Peroneal artery'].sort((a,b)=>a.localeCompare(b)),answer:0,why:f.pedicle,flap:f.id},
+ {question:`Which is the dominant vascular pedicle of the ${f.name} flap?`,options:[f.pedicle,'Thoracodorsal artery','Radial artery','Peroneal artery'],answer:0,why:f.pedicle,flap:f.id},
  ...(f.mathes? [{question:`What is the Mathes–Nahai classification of ${f.name}?`,options:[`Type ${f.mathes}`,'Type 1','Type 3','Type 5'].filter((v,i,a)=>a.indexOf(v)===i),answer:0,why:`Type ${f.mathes}: vascular pattern shown in the schematic.`,flap:f.id}]:[]),
  {question:`Which defect is a characteristic indication for the ${f.name} flap?`,options:[f.indications[0],'A defect requiring no vascularised tissue','A defect suitable only for a skin graft','A defect with no reconstructive requirement'],answer:0,why:f.indications.join('; '),flap:f.id}
 ]);

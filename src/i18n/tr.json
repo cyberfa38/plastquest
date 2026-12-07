@@ -84,5 +84,15 @@
   "studyRoom.challengeTopic": "Bu konuyu AI Examiner ile çalış",
   "studyRoom.openOral": "AI Sözlü Sınavı Aç",
   "studyRoom.chooseSession": "OTURUMUNU SEÇ",
-  "studyRoom.selectTopic": "Bir konu seç"
+  "studyRoom.selectTopic": "Bir konu seç",
+  "boardReadiness.title": "Board Hazırlık Haritası",
+  "boardReadiness.subtitle": "Sekiz alan. Performans verilerine dayalı değerlendirme.",
+  "boardReadiness.access": "Board Hazırlık Haritası",
+  "boardReadiness.lowConfidence": "Düşük güven",
+  "boardReadiness.insufficient": "Yetersiz veri",
+  "boardReadiness.priority": "Geliştirilmesi gereken öncelik",
+  "boardReadiness.action.study": "En zayıf konuyu çalış",
+  "boardReadiness.action.case": "Klinik vakaları aç",
+  "boardReadiness.action.oral": "AI ile pratik yap",
+  "boardReadiness.samples": "performans verisi"
 }

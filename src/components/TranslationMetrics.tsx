@@ -81,7 +81,7 @@ export default function TranslationMetrics() {
         <div className="stat-card"><div className="stat-label"><Clock3 size={13} /> CLIENT FIRST RENDER</div><div className="stat-value">{ms(summary.firstVisible)}</div><small>Measured from request start to first rendered frame</small></div>
         <div className="stat-card"><div className="stat-label"><Zap size={13} /> SERVER FIRST CHUNK</div><div className="stat-value">{ms(summary.serverFirst)}</div><small>First source-ordered chunk ready on server</small></div>
         <div className="stat-card"><div className="stat-label"><Gauge size={13} /> CLIENT TOTAL</div><div className="stat-value">{ms(summary.clientTotal)}</div><small>Request start to translation completion</small></div>
-        <div className="stat-card"><div className="stat-label">SERVER CACHE HIT RATE</div><div className="stat-value">{summary.cacheRate == null ? '—' : `${summary.cacheRate}%`}</div><small>{summary.requests.toLocaleString()} server requests</small></div>
+        <div className="stat-card"><div className="stat-label">FULL REQUEST CACHE HIT RATE</div><div className="stat-value">{summary.cacheRate == null ? '—' : `${summary.cacheRate}%`}</div><small>{summary.requests.toLocaleString()} server requests</small></div>
       </section>
       <section className="section-heading"><div><div className="eyebrow">DAILY BREAKDOWN</div><h2>Latency and reliability</h2></div></section>
       {rows.length === 0 ? <div className="exam-empty">No translation telemetry has been recorded for this period yet.</div> : <div className="translation-metrics-table-wrap"><table className="translation-metrics-table">

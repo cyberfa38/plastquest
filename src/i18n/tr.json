@@ -94,5 +94,16 @@
   "boardReadiness.action.study": "En zayıf konuyu çalış",
   "boardReadiness.action.case": "Klinik vakaları aç",
   "boardReadiness.action.oral": "AI ile pratik yap",
-  "boardReadiness.samples": "performans verisi"
+  "boardReadiness.samples": "performans verisi",
+  "boardReadiness.disclaimer": "Hazırlık puanı kayıtlı performansın tahminidir; sınav sonucunu öngörmez. Üçten az puanlanmış sinyal bulunan kategorilerde yüzde gösterilmez.",
+  "boardReadiness.category.congenital": "Konjenital",
+  "boardReadiness.category.trauma": "Travma",
+  "boardReadiness.category.burns": "Yanıklar",
+  "boardReadiness.category.hand": "El Cerrahisi",
+  "boardReadiness.category.tumours": "Tümörler",
+  "boardReadiness.category.reconstruction": "Rekonstrüksiyon",
+  "boardReadiness.category.aesthetic": "Estetik",
+  "boardReadiness.category.breast": "Meme",
+  "boardReadiness.moderate": "Orta güven",
+  "boardReadiness.high": "Yüksek güven"
 }

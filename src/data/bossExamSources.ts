@@ -161,11 +161,11 @@ function isCriticalSafetyQuestion(question: LessonQuestion): boolean {
 
 function cleanBoardText(value: string): string {
   return value
-    .replace(/\\bAccording to (?:the )?source,?\\s*/gi, '')
-    .replace(/\\bBased on UEMS(?:\\s+\\d{4})?,?\\s*/gi, '')
-    .replace(/\\bIn this chapter,?\\s*/gi, '')
-    .replace(/\\bAccording to our curriculum,?\\s*/gi, '')
-    .replace(/\\s{2,}/g, ' ')
+    .replace(/\bAccording to (?:the )?source,?\s*/gi, '')
+    .replace(/\bBased on UEMS(?:\s+\d{4})?,?\s*/gi, '')
+    .replace(/\bIn this chapter,?\s*/gi, '')
+    .replace(/\bAccording to our curriculum,?\s*/gi, '')
+    .replace(/\s{2,}/g, ' ')
     .trim();
 }
 
@@ -174,11 +174,11 @@ function adaptQuestion(lesson: PlasticSurgeryLesson, question: LessonQuestion): 
     id: lesson.id + ':' + question.id,
     topic: lesson.topic,
     title: question.sourceTopic || lesson.topic,
-    question: question.prompt,
-    options: question.options,
+    question: cleanBoardText(question.prompt),
+    options: question.options.map(cleanBoardText),
     correct: question.correctIndex,
-    feedback: [question.answer, question.explanation].filter(Boolean).join('\n\n'),
-    source: question.sourceId || lesson.sources.map(source => source.sourceId).filter(Boolean).join(', ') || lesson.topic,
+    feedback: [question.answer, question.explanation].filter(Boolean).map(cleanBoardText).join('\n\n'),
+    source: '',
     difficulty: question.difficulty || 'core',
     criticalSafety: isCriticalSafetyQuestion(question),
   };

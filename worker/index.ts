@@ -34,14 +34,16 @@ type TranslationExecutionContext = { waitUntil(promise: Promise<unknown>): void 
 
 async function recordTranslationMetric(
   db: D1Database,
-  metric: { day: string; contentType: string; targetLang: string; cacheStatus: string; resultStatus: string; model: string; totalMs: number; providerMs: number; cacheLookupMs: number; sourceChars: number }
+  metric: { day: string; contentType: string; targetLang: string; cacheStatus: string; resultStatus: string; model: string; totalMs: number; providerMs: number; cacheLookupMs: number; sourceChars: number; firstChunkMs?: number | null; chunks?: number; failedChunks?: number }
 ): Promise<void> {
   await db.prepare(
     `INSERT INTO translation_performance_daily
       (day, content_type, target_lang, cache_status, result_status, model,
        request_count, total_ms_sum, provider_ms_sum, cache_lookup_ms_sum,
-       max_total_ms, max_provider_ms, source_chars_sum)
-     VALUES (?, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?, ?)
+       max_total_ms, max_provider_ms, source_chars_sum,
+       first_chunk_ms_sum, first_chunk_samples, max_first_chunk_ms,
+       chunks_sum, failed_chunks_sum)
+     VALUES (?, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
      ON CONFLICT(day, content_type, target_lang, cache_status, result_status, model)
      DO UPDATE SET
        request_count = request_count + 1,
@@ -50,10 +52,17 @@ async function recordTranslationMetric(
        cache_lookup_ms_sum = cache_lookup_ms_sum + excluded.cache_lookup_ms_sum,
        max_total_ms = MAX(max_total_ms, excluded.max_total_ms),
        max_provider_ms = MAX(max_provider_ms, excluded.max_provider_ms),
-       source_chars_sum = source_chars_sum + excluded.source_chars_sum`
+       source_chars_sum = source_chars_sum + excluded.source_chars_sum,
+       first_chunk_ms_sum = first_chunk_ms_sum + excluded.first_chunk_ms_sum,
+       first_chunk_samples = first_chunk_samples + excluded.first_chunk_samples,
+       max_first_chunk_ms = MAX(max_first_chunk_ms, excluded.max_first_chunk_ms),
+       chunks_sum = chunks_sum + excluded.chunks_sum,
+       failed_chunks_sum = failed_chunks_sum + excluded.failed_chunks_sum`
   ).bind(metric.day, metric.contentType, metric.targetLang, metric.cacheStatus,
     metric.resultStatus, metric.model, metric.totalMs, metric.providerMs,
-    metric.cacheLookupMs, metric.totalMs, metric.providerMs, metric.sourceChars).run();
+    metric.cacheLookupMs, metric.totalMs, metric.providerMs, metric.sourceChars,
+    metric.firstChunkMs ?? 0, metric.firstChunkMs == null ? 0 : 1, metric.firstChunkMs ?? 0,
+    metric.chunks ?? 0, metric.failedChunks ?? 0).run();
 }
 
 type RankingPeriod = "weekly" | "monthly" | "lifetime";

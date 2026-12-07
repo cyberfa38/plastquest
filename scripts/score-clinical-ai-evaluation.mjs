@@ -11,7 +11,7 @@ const data = JSON.parse(fs.readFileSync(inputPath, "utf8"));
 const fail = (message) => { console.error(`Clinical AI evaluation: ${message}`); process.exit(1); };
 
 if (data.version !== "1.0.0" || data.benchmarkVersion !== benchmark.version) fail("unsupported evaluation or benchmark version");
-if (data.pilotDesign?.plannedCalls !== 9 || data.entries?.length !== 9) fail("pilot must contain exactly nine case-feature entries");
+if (data.pilotDesign?.plannedCalls !== 24 || data.entries?.length !== 9) fail("pilot must contain exactly nine case-feature entries and a 24-generation pilot budget");
 const expected = new Set();
 for (const c of benchmark.cases.filter(c => data.pilotDesign.cases.includes(c.id))) {
   for (const feature of data.pilotDesign.features) expected.add(`${c.id}__${feature}`);

@@ -409,6 +409,7 @@ export default {
           return json({ error: "invalid_translation_request" }, 400);
         }
         if (targetLang === "en") return json({ translation: sourceText, cached: true, sourceHash: null });
+
         const startedAt = Date.now();
         let cacheLookupMs = 0;
         let providerMs = 0;
@@ -426,59 +427,118 @@ export default {
             // Telemetry is best-effort and must never delay or fail translation.
           }));
         };
-        const promptVersion = "medical-translation-v1";
+        const promptVersion = "medical-translation-v2-chunk";
         const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(sourceText));
         const sourceHash = Array.from(new Uint8Array(digest)).map(byte => byte.toString(16).padStart(2, "0")).join("");
-        try {
-          const cacheStartedAt = Date.now();
-          const cached = await env.DB.prepare(
-            "SELECT translated_text FROM translation_cache WHERE content_type=? AND content_id=? AND source_hash=? AND target_lang=? AND prompt_version=?"
-          ).bind(contentType, contentId, sourceHash, targetLang, promptVersion).first<{ translated_text: string }>();
-          cacheLookupMs = Date.now() - cacheStartedAt;
-          if (cached?.translated_text) {
-            cacheStatus = "hit";
-            recordMetric();
-            return json({ translation: cached.translated_text, cached: true, sourceHash });
+        const languageNames: Record<string, string> = { tr: "Turkish", es: "Spanish", de: "German", fr: "French" };
+
+        // Split on paragraph boundaries first; only split oversized paragraphs at
+        // sentence/word boundaries. This keeps headings, lists and clinical units together.
+        const splitForTranslation = (text: string, maxChars = 4200): string[] => {
+          const paragraphs = text.split(/(\\n\\s*\\n)/);
+          const chunks: string[] = [];
+          let current = "";
+          const push = () => { if (current.trim()) chunks.push(current.trim()); current = ""; };
+          for (const part of paragraphs) {
+            if (/^\\n\\s*\\n$/.test(part)) {
+              if (current && current.length + part.length <= maxChars) current += part;
+              continue;
+            }
+            if (part.length <= maxChars) {
+              if (current && current.length + part.length + 2 > maxChars) push();
+              current += (current ? "\\n\\n" : "") + part;
+              continue;
+            }
+            push();
+            const sentences = part.match(/[^.!?]+[.!?]+(?:\\s+|$)|[^.!?]+$/g) || [part];
+            for (const sentence of sentences) {
+              if (sentence.length > maxChars) {
+                const words = sentence.split(/(\\s+)/);
+                let segment = "";
+                for (const word of words) {
+                  if (segment.length + word.length > maxChars) { if (segment.trim()) chunks.push(segment.trim()); segment = ""; }
+                  segment += word;
+                }
+                if (segment.trim()) chunks.push(segment.trim());
+              } else if (current && current.length + sentence.length > maxChars) {
+                push(); current = sentence;
+              } else current += sentence;
+            }
           }
+          push();
+          return chunks.length ? chunks : [text];
+        };
+
+        try {
           if (!env.GEMINI_API_KEY) {
             resultStatus = "not_configured";
             recordMetric();
             return json({ error: "ai_not_configured" }, 503);
           }
-          const languageNames: Record<string, string> = { tr: "Turkish", es: "Spanish", de: "German", fr: "French" };
-          const prompt = `Translate the following plastic surgery educational content from English into ${languageNames[targetLang]}. Preserve clinical meaning, nuance, structure, headings, lists, units, numbers, and all source facts. Use precise, standard medical language. Keep internationally recognised medical terminology, anatomical names, eponyms, classifications, named procedures, drug names, and standard abbreviations in English where translating them could reduce precision; when useful, give a short target-language explanation after the English term. Do not add, remove, correct, infer, or summarise any medical information. Return only valid JSON: {"translation":"..."}.
-Content type: ${contentType}
-Source text:
-${sourceText}`;
-          const providerStartedAt = Date.now();
-          let generated: string;
-          try {
-            generated = (await callGemini(env, prompt, 5000, { models: [modelName], maxAttempts: 2, retryDelayMs: 250 })).text;
-          } finally {
-            providerMs = Date.now() - providerStartedAt;
-          }
-          let parsed: any;
-          try { parsed = JSON.parse(generated); } catch {
-            resultStatus = "invalid_model_response";
-            recordMetric();
-            return json({ error: "translation_response_invalid" }, 502);
-          }
-          const translation = typeof parsed?.translation === "string" ? parsed.translation.trim() : "";
-          if (!translation || translation.length > 40000) {
-            resultStatus = "invalid_model_response";
-            recordMetric();
-            return json({ error: "translation_response_invalid" }, 502);
-          }
-          await env.DB.prepare(
-            "INSERT INTO translation_cache (content_type,content_id,source_hash,target_lang,prompt_version,translated_text) VALUES (?,?,?,?,?,?) ON CONFLICT(content_type,content_id,source_hash,target_lang,prompt_version) DO UPDATE SET translated_text=excluded.translated_text,updated_at=CURRENT_TIMESTAMP"
-          ).bind(contentType, contentId, sourceHash, targetLang, promptVersion, translation).run();
+          const chunks = splitForTranslation(sourceText);
+          const translatedChunks = new Array<string>(chunks.length);
+          let nextIndex = 0;
+          let hadCacheHit = false;
+          const workerCount = Math.min(3, chunks.length);
+
+          const translateWorker = async () => {
+            while (true) {
+              const index = nextIndex++;
+              if (index >= chunks.length) return;
+              const chunk = chunks[index];
+              const chunkDigest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(chunk));
+              const chunkHash = Array.from(new Uint8Array(chunkDigest)).map(byte => byte.toString(16).padStart(2, "0")).join("");
+              const lookupStarted = Date.now();
+              const cached = await env.DB!.prepare(
+                "SELECT translated_text FROM translation_cache WHERE content_type=? AND content_id=? AND source_hash=? AND target_lang=? AND prompt_version=?"
+              ).bind(contentType, contentId, chunkHash, targetLang, promptVersion).first<{ translated_text: string }>();
+              cacheLookupMs += Date.now() - lookupStarted;
+              if (cached?.translated_text) {
+                hadCacheHit = true;
+                translatedChunks[index] = cached.translated_text;
+                continue;
+              }
+
+              const prompt = `Translate this segment of a plastic surgery educational document from English into ${languageNames[targetLang]}.
+This is segment ${index + 1} of ${chunks.length}. Translate the complete segment; do not summarise.
+Preserve every clinical fact, qualification, negation, differential, instruction, heading, list item, table-like structure, number, unit, dose, measurement and relationship exactly.
+Use precise standard medical language. Keep internationally recognised anatomical terms, eponyms, classifications, named procedures, drug names and standard abbreviations in English when translation could reduce precision; add a concise target-language explanation only when needed.
+Do not add, omit, correct, infer, simplify or reinterpret medical information. Preserve paragraph and list order.
+Return only valid JSON in this exact shape: {"translation":"..."}.
+CONTENT SEGMENT:
+${chunk}`;
+              const providerStarted = Date.now();
+              let generated: string;
+              try {
+                generated = (await callGemini(env, prompt, 3000, { models: [modelName], maxAttempts: 2, retryDelayMs: 200 })).text;
+              } finally {
+                providerMs += Date.now() - providerStarted;
+              }
+              let parsed: any;
+              try { parsed = JSON.parse(generated); } catch { throw new Error("translation_response_invalid"); }
+              const translation = typeof parsed?.translation === "string" ? parsed.translation.trim() : "";
+              if (!translation || translation.length > 16000) throw new Error("translation_response_invalid");
+              await env.DB!.prepare(
+                "INSERT INTO translation_cache (content_type,content_id,source_hash,target_lang,prompt_version,translated_text) VALUES (?,?,?,?,?,?) ON CONFLICT(content_type,content_id,source_hash,target_lang,prompt_version) DO UPDATE SET translated_text=excluded.translated_text,updated_at=CURRENT_TIMESTAMP"
+              ).bind(contentType, contentId, chunkHash, targetLang, promptVersion, translation).run();
+              translatedChunks[index] = translation;
+            }
+          };
+
+          await Promise.all(Array.from({ length: workerCount }, () => translateWorker()));
+          cacheStatus = hadCacheHit ? "hit" : "miss";
           recordMetric();
-          return json({ translation, cached: false, sourceHash });
+          return json({
+            translation: translatedChunks.join("\\n\\n"),
+            cached: hadCacheHit && translatedChunks.every(Boolean),
+            sourceHash,
+            chunks: chunks.length
+          });
         } catch (error) {
-          resultStatus = "error";
+          resultStatus = error instanceof Error && error.message === "translation_response_invalid" ? "invalid_model_response" : "error";
           recordMetric();
           console.error("Translation request failed", error instanceof Error ? error.message : String(error));
-          return json({ error: "translation_unavailable" }, 502);
+          return json({ error: error instanceof Error && error.message === "translation_response_invalid" ? "translation_response_invalid" : "translation_unavailable" }, 502);
         }
       }
       if(url.pathname==="/api/entitlements"&&request.method==="GET"){

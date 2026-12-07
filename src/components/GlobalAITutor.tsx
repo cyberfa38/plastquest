@@ -13,6 +13,7 @@ export default function GlobalAITutor({ page, studyTopic, sectionId }: Props) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [failedQuestion, setFailedQuestion] = useState('');
   const [paywallOpen, setPaywallOpen] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
   const topic = studyTopic ? studyTopic.split('::').slice(1).join(' · ') : 'Plastic Surgery';
@@ -22,13 +23,13 @@ export default function GlobalAITutor({ page, studyTopic, sectionId }: Props) {
 
   useEffect(() => { if (open) endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }); }, [messages, busy, open]);
 
-  async function sendMessage(event?: FormEvent) {
+  async function sendMessage(event?: FormEvent, retryQuestion?: string) {
     event?.preventDefault();
-    const question = draft.trim();
+    const question = retryQuestion || draft.trim();
     if (!question || busy) return;
     const userMessage: Message = { id: crypto.randomUUID(), role: 'user', text: question };
     const prior = messages.slice(-8).map(m => (m.role === 'user' ? 'Learner: ' : 'Mentor: ') + m.text).join('\n\n');
-    setMessages(current => [...current, userMessage]);
+    if (!retryQuestion) setMessages(current => [...current, userMessage]);
     setDraft('');
     setError('');
     setBusy(true);
@@ -45,8 +46,11 @@ export default function GlobalAITutor({ page, studyTopic, sectionId }: Props) {
       const result = payload.response || {};
       const text = typeof result.answer === 'string' ? result.answer : 'I could not format a response. Please try again.';
       setMessages(current => [...current, { id: crypto.randomUUID(), role: 'assistant', text, keyPoints: result.keyPoints, examPearls: result.examPearls, sourceBasis: result.sourceBasis, followUpQuestion: result.followUpQuestion }]);
+      setFailedQuestion('');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'AI unavailable');
+      const message = err instanceof Error ? err.message : '';
+      setError(message === 'ai_quota_exceeded' ? 'You have reached today’s Mentor limit. Your usage will reset tomorrow.' : message === 'unauthorized' ? 'Your session has expired. Please sign in again to continue.' : 'Mentor is having a brief connection issue. Your message is saved—please try again.');
+      setFailedQuestion(message === 'ai_quota_exceeded' || message === 'unauthorized' ? '' : question);
     } finally {
       setBusy(false);
     }
@@ -86,7 +90,7 @@ export default function GlobalAITutor({ page, studyTopic, sectionId }: Props) {
           {message.followUpQuestion && <button className="pq-mentor-followup" onClick={() => { setMode('challenge'); setDraft(message.followUpQuestion || ''); }}>{message.followUpQuestion} <ChevronDown size={13}/></button>}
         </article>)}
         {busy && <div className="pq-mentor-typing"><span/><span/><span/> Mentor is thinking…</div>}
-        {error && <div className="pq-mentor-error">{error} <button onClick={() => setError('')}>Dismiss</button></div>}
+        {error && <div className="pq-mentor-error" role="status">{error}{failedQuestion && <button type="button" onClick={() => { setError(''); void sendMessage(undefined, failedQuestion); }}>Try again</button>}<button type="button" onClick={() => setError('')}>Dismiss</button></div>}
         <div ref={endRef}/>
       </div>
       <form className="pq-mentor-composer" onSubmit={sendMessage}>

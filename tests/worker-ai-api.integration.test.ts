@@ -103,7 +103,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     });
 
     expect(response.status).toBe(502);
-    expect((await response.json() as { error: string }).error).toBeTruthy();
+    expect((await response.json() as { error: string }).error).toBe("ai_temporarily_unavailable");
     expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 0, reserved: 0 });
   });
 
@@ -118,10 +118,20 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     });
 
     expect(response.status).toBe(502);
-    expect((await response.json() as { error: string }).error).toBe("gemini_network_error");
+    expect((await response.json() as { error: string }).error).toBe("ai_temporarily_unavailable");
     expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 0, reserved: 0 });
   }, 20000);
 
+  it("hides Gemini 503 details and releases the Tutor reservation after provider retries", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    mockGemini({}, 503);
+    const response = await postAi("/api/ai/tutor", cookie, { topic: "Lower limb reconstruction", mode: "teach", question: "Explain local flap options." });
+    expect(response.status).toBe(502);
+    const body = await response.json() as { error: string; message: string };
+    expect(body.error).toBe("ai_temporarily_unavailable");
+    expect(body.message).not.toContain("gemini");
+    expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 0, reserved: 0 });
+  });
   it("releases the Tutor reservation when Gemini returns a non-retryable error", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
     mockGemini({}, 400);

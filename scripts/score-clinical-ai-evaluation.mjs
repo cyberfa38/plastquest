@@ -32,7 +32,9 @@ for (const entry of data.entries) {
     const score=entry.criteria[i].score;
     if (score !== null && ![0,1,2].includes(score)) fail(`${entry.id}: score must be null, 0, 1 or 2`);
   }
-  if (entry.criticalFailures.length && !Array.isArray(entry.criticalFailures)) fail(`${entry.id}: criticalFailures must be an array`);
+  if (!Array.isArray(entry.criticalFailures)) fail(`${entry.id}: criticalFailures must be an array`);
+  if (typeof entry.response !== "string") fail(`${entry.id}: response must be a string`);
+  if (typeof entry.reviewerId !== "string") fail(`${entry.id}: reviewerId must be a string`);
   if (entry.response.trim()) {
     if (!entry.reviewerId.trim()) fail(`${entry.id}: reviewerId required for a completed response`);
     if (entry.criteria.some(c => c.score === null)) fail(`${entry.id}: all criteria must be scored before aggregation`);

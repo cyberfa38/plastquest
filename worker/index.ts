@@ -489,6 +489,7 @@ ${sourceText}`;
           console.error("Translation request failed", error instanceof Error ? error.message : String(error));
           return json({ error: "translation_unavailable" }, 502);
         }
+      }
       if(url.pathname==="/api/entitlements"&&request.method==="GET"){
         const sessionResult=await requireSession(request,env,url.origin);if(sessionResult.ok===false)return sessionResult.response;
         await ensureProfile(env,sessionResult.user);

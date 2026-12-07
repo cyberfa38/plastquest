@@ -45,6 +45,7 @@
   "translate.original": "Original English",
   "translate.translation": "Translation",
   "translate.error": "Translation is temporarily unavailable. Please try again.",
+  "translate.busy": "Another request is translating this content. Please try again in a moment.",
   "onboarding.chooseLanguage": "Choose your language",
   "onboarding.languageDescription": "Choose the language for your learning experience.",
   "translate.hide": "Hide translation",

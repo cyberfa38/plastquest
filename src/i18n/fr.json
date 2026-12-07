@@ -84,5 +84,15 @@
   "studyRoom.challengeTopic": "Travailler ce sujet avec l’examinateur IA",
   "studyRoom.openOral": "Ouvrir l’oral IA",
   "studyRoom.chooseSession": "CHOISISSEZ VOTRE SESSION",
-  "studyRoom.selectTopic": "Choisir un sujet"
+  "studyRoom.selectTopic": "Choisir un sujet",
+  "boardReadiness.title": "Carte de préparation Board",
+  "boardReadiness.subtitle": "Huit domaines fondés sur vos performances.",
+  "boardReadiness.access": "Carte de préparation",
+  "boardReadiness.lowConfidence": "Faible confiance",
+  "boardReadiness.insufficient": "Données insuffisantes",
+  "boardReadiness.priority": "Priorité à améliorer",
+  "boardReadiness.action.study": "Étudier le sujet le plus faible",
+  "boardReadiness.action.case": "Ouvrir les cas cliniques",
+  "boardReadiness.action.oral": "S’entraîner avec l’IA",
+  "boardReadiness.samples": "indicateurs de performance"
 }

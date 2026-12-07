@@ -1,18 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Languages, RotateCcw } from 'lucide-react';
 import { useI18n } from '../i18n';
-
-function readTranslationCache(key: string): string | null {
-  for (const storage of [window.localStorage, window.sessionStorage]) {
-    try { const value = storage.getItem(key); if (value) return value; } catch { /* Storage is optional. */ }
-  }
-  return null;
-}
-
-function writeTranslationCache(key: string, value: string): void {
-  try { window.localStorage.setItem(key, value); } catch { /* Quota/private mode. */ }
-  try { window.sessionStorage.setItem(key, value); } catch { /* Best-effort fallback. */ }
-}
+import { readTranslationCache, writeTranslationCache } from '../utils/translationCache';
 
 async function translationCacheKey(contentType: string, contentId: string, sourceText: string, language: string): Promise<string> {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(sourceText));
@@ -55,7 +44,7 @@ export default function TranslateButton({ contentType, contentId, sourceText }: 
     const requestGeneration = generation.current;
     const cacheKey = await translationCacheKey(contentType, contentId, sourceText, language);
     if (requestGeneration !== generation.current) return;
-    const cached = readTranslationCache(cacheKey);
+    const cached = await readTranslationCache(cacheKey);
     if (cached) {
       setTranslated(cached);
       setShowTranslation(true);
@@ -117,7 +106,7 @@ export default function TranslateButton({ contentType, contentId, sourceText }: 
             expectedTotal = event.total;
             if (event.complete && completed.size === event.total) {
               const full = Array.from({ length: event.total }, (_, index) => completed.get(index) || '').join('\\n\\n');
-              writeTranslationCache(cacheKey, full);
+              await writeTranslationCache(cacheKey, full);
               if (requestGeneration === generation.current) { setTranslated(full); setProgress(''); }
             } else if (requestGeneration === generation.current) {
               setError(t('translate.error'));
@@ -139,7 +128,7 @@ export default function TranslateButton({ contentType, contentId, sourceText }: 
       } else {
         const payload = await response.json();
         if (typeof payload.translation !== 'string') throw new Error(payload.error || 'translation_failed');
-        writeTranslationCache(cacheKey, payload.translation);
+        await writeTranslationCache(cacheKey, payload.translation);
         if (requestGeneration === generation.current) setTranslated(payload.translation);
       }
     } catch (err) {

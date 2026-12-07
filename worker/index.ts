@@ -157,7 +157,9 @@ async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600, opti
           : "provider_error";
         lastNetworkFailure = false;
         lastTimeout = false;
-        if (!transient.has(response.status)) break;
+        // A 429/quota exhaustion is model-specific for this request: do not
+        // spend more attempts on the exhausted model; move directly to fallback.
+        if (lastCategory === "rate_limited" || !transient.has(response.status)) break;
       } catch (error) {
         if (error instanceof Error && ["gemini_invalid_response", "gemini_empty_response"].includes(error.message)) throw error;
         lastTimeout = timedOut;

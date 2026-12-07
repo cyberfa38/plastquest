@@ -395,4 +395,39 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(await usageFor(userId, "ai_oral_exam")).toEqual({ used: 1, reserved: 0 });
   });
 
+
+  it("switches immediately to Flash-Lite when the primary Gemini model is rate limited", async () => {
+    const { cookie } = await createAuthenticatedUser();
+    const requestedModels: string[] = [];
+    network.use(http.post(GEMINI_URL, ({ request }) => {
+      const model = new URL(request.url).pathname.split("/models/")[1].split(":")[0];
+      requestedModels.push(model);
+      if (model === "gemini-3.8-flash") {
+        return HttpResponse.json({ error: { status: "RESOURCE_EXHAUSTED" } }, { status: 429 });
+      }
+      return geminiSuccess({
+        answer: "The ALT flap is commonly supplied by perforators from the descending branch of the lateral circumflex femoral artery.",
+        keyPoints: ["Identify perforator course", "Trace the pedicle safely"],
+        examPearls: [],
+        memoryHook: "",
+        miniRecall: [],
+        clinicalApplication: "",
+        sourceBasis: "General knowledge only",
+        followUpQuestion: "",
+      });
+    }));
+
+    const response = await postAi("/api/ai/tutor", cookie, {
+      topic: "ALT flap",
+      mode: "teach",
+      question: "Explain the vascular anatomy of the ALT flap.",
+    });
+
+    expect(response.status).toBe(200);
+    const body = await response.json() as { usage: { model: string }; response: { answer: string } };
+    expect(body.usage.model).toBe("gemini-3.5-flash-lite");
+    expect(body.response.answer).toContain("descending branch");
+    expect(requestedModels).toEqual(["gemini-3.8-flash", "gemini-3.5-flash-lite"]);
+  });
+
 });

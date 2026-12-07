@@ -3,7 +3,7 @@ import { ChevronDown, MessageCircle, Minimize2, Send, X } from 'lucide-react';
 import PaywallModal from './PaywallModal';
 
 type Props = { page: string; studyTopic: string | null; sectionId: string | null; onOpenMembership: () => void };
-type Message = { id: string; role: 'user' | 'assistant'; text: string; keyPoints?: string[]; examPearls?: string[]; sourceBasis?: string; followUpQuestion?: string };
+type Message = { id: string; role: 'user' | 'assistant'; text: string; keyPoints?: string[]; examPearls?: string[]; sourceBasis?: string; followUpQuestion?: string; model?: string };
 const modes = [{ id: 'teach', label: 'Teach' }, { id: 'clinical', label: 'Clinical' }, { id: 'challenge', label: 'Challenge' }, { id: 'explain', label: 'Simple' }, { id: 'recall', label: 'Recall' }];
 
 export default function GlobalAITutor({ page, studyTopic, sectionId, onOpenMembership }: Props) {
@@ -48,7 +48,7 @@ export default function GlobalAITutor({ page, studyTopic, sectionId, onOpenMembe
       }
       const result = payload.response || {};
       const text = typeof result.answer === 'string' ? result.answer : 'I could not format a response. Please try again.';
-      setMessages(current => [...current, { id: crypto.randomUUID(), role: 'assistant', text, keyPoints: result.keyPoints, examPearls: result.examPearls, sourceBasis: result.sourceBasis, followUpQuestion: result.followUpQuestion }]);
+      setMessages(current => [...current, { id: crypto.randomUUID(), role: 'assistant', text, keyPoints: result.keyPoints, examPearls: result.examPearls, sourceBasis: result.sourceBasis, followUpQuestion: result.followUpQuestion, model: typeof payload.usage?.model === 'string' ? payload.usage.model : undefined }]);
       setFailedQuestion('');
     } catch (err) {
       const message = err instanceof Error ? err.message : '';
@@ -91,7 +91,7 @@ export default function GlobalAITutor({ page, studyTopic, sectionId, onOpenMembe
           <div className="pq-mentor-bubble">{message.text}</div>
           {message.keyPoints?.length ? <div className="pq-mentor-extra"><b>Key points</b><ul>{message.keyPoints.map((point, i) => <li key={i}>{point}</li>)}</ul></div> : null}
           {message.examPearls?.length ? <div className="pq-mentor-extra"><b>Exam pearls</b><ul>{message.examPearls.map((point, i) => <li key={i}>{point}</li>)}</ul></div> : null}
-          {message.sourceBasis && <small className="pq-mentor-source">{message.sourceBasis}</small>}
+          {message.sourceBasis && <small className="pq-mentor-source">{message.sourceBasis}</small>}{message.model && <small className="pq-mentor-source">AI model: {message.model === 'gemini-3.5-flash-lite' ? 'Gemini 3.5 Flash-Lite' : message.model === 'gemini-3.8-flash' ? 'Gemini 3.8 Flash' : message.model}</small>}
           {message.followUpQuestion && <button className="pq-mentor-followup" onClick={() => { setMode('challenge'); setDraft(message.followUpQuestion || ''); }}>{message.followUpQuestion} <ChevronDown size={13}/></button>}
         </article>)}
         {busy && <div className="pq-mentor-typing"><span/><span/><span/> Mentor is thinking…</div>}

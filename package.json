@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/check-case-routing.mjs && python3 scripts/test-ai-quota.py && node scripts/check-case-review-index.mjs && node scripts/check-wound-healing-quality.mjs && node scripts/check-lesson-search-index.mjs && node scripts/check-study-room-coverage.mjs && node scripts/check-lesson-checkpoints.mjs && node scripts/check-flashcard-provenance.mjs && node scripts/check-flashcard-catalogue.mjs && tsc -b && tsc -p tsconfig.worker.json && vite build && npm run test:ai-api",
+    "build": "node scripts/check-case-routing.mjs && python3 scripts/test-ai-quota.py && node scripts/check-case-review-index.mjs && node scripts/check-wound-healing-quality.mjs && node scripts/check-lesson-search-index.mjs && node scripts/check-study-room-coverage.mjs && node scripts/check-lesson-checkpoints.mjs && node scripts/check-flashcard-provenance.mjs && node scripts/check-flashcard-catalogue.mjs && node scripts/check-clinical-quality-benchmark.mjs && tsc -b && tsc -p tsconfig.worker.json && vite build && npm run test:ai-api",
     "preview": "vite preview",
     "deploy": "npm run build && wrangler deploy",
     "dev:worker": "npm run build && wrangler dev",
@@ -16,6 +16,7 @@
     "cap:ios": "cap add ios --packagemanager SPM",
     "cap:open:ios": "cap open ios",
     "test:ai-quota": "python3 scripts/test-ai-quota.py",
+    "test:clinical-quality": "node scripts/check-clinical-quality-benchmark.mjs",
     "test:ai-api": "vitest run --config vitest.config.ts",
     "cap:ios:prepare": "npm run build && npx cap add ios && npm run cap:ios:assets && npx cap sync ios",
     "cap:ios:assets": "node scripts/prepare-ios-assets.mjs && npx capacitor-assets generate --ios"

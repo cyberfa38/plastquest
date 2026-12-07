@@ -6,7 +6,7 @@ import { readTranslationCache, writeTranslationCache } from '../utils/translatio
 async function translationCacheKey(contentType: string, contentId: string, sourceText: string, language: string): Promise<string> {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(sourceText));
   const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
-  return `plastquest:translation:v2:${contentType}:${contentId}:${language}:${hash}`;
+  return `plastquest:translation:v3:${contentType}:${contentId}:${language}:${hash}`;
 }
 
 type Props = { contentType: 'lesson' | 'flashcard' | 'case'; contentId: string; sourceText: string };

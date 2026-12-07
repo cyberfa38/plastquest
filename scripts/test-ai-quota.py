@@ -120,7 +120,7 @@ def test_worker_route_contracts():
     check('await settleAiReservation(env,sessionResult.user.id,quota.reservationId,"released")' in tutor,
           "Tutor provider/parse failures must release the reservation")
 
-    check('const AI_PROVIDER_OPTIONS = { models: ["gemini-3.8-flash", "gemini-3.5-flash-lite"], maxAttempts: 2, retryDelayMs: 400, timeoutMs: 10000 } as const;' in WORKER,
+    check('const AI_PROVIDER_OPTIONS = { models: ["gemini-3.8-flash", "gemini-3.5-flash-lite"], maxAttempts: 2, retryDelayMs: 400, timeoutMs: 10000 };' in WORKER,
           "All AI features must share the bounded provider retry and timeout policy")
     check('const AI_CLINICAL_RELIABILITY_POLICY = `CLINICAL RELIABILITY:' in WORKER,
           "Shared clinical reliability policy is missing")

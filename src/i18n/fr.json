@@ -94,5 +94,16 @@
   "boardReadiness.action.study": "Étudier le sujet le plus faible",
   "boardReadiness.action.case": "Ouvrir les cas cliniques",
   "boardReadiness.action.oral": "S’entraîner avec l’IA",
-  "boardReadiness.samples": "indicateurs de performance"
+  "boardReadiness.samples": "indicateurs de performance",
+  "boardReadiness.disclaimer": "La préparation est une estimation de l’activité enregistrée, pas une prédiction du résultat. Aucun pourcentage sous trois signaux notés.",
+  "boardReadiness.category.congenital": "Congénital",
+  "boardReadiness.category.trauma": "Traumatologie",
+  "boardReadiness.category.burns": "Brûlures",
+  "boardReadiness.category.hand": "Chirurgie de la main",
+  "boardReadiness.category.tumours": "Tumeurs",
+  "boardReadiness.category.reconstruction": "Reconstruction",
+  "boardReadiness.category.aesthetic": "Esthétique",
+  "boardReadiness.category.breast": "Sein",
+  "boardReadiness.moderate": "Confiance modérée",
+  "boardReadiness.high": "Confiance élevée"
 }

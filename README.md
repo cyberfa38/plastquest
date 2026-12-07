@@ -31,6 +31,20 @@ npm install
 npm run dev
 ```
 
+
+### Translation performance and Gemini usage guard
+
+Translations are streamed in source order and cached in D1 by content, source hash, target language and prompt version. The client also keeps a bounded IndexedDB cache for repeat/offline reads. Cache hits do not call Gemini.
+
+The Worker applies a global UTC-day safety budget to **cache-miss chunks only**:
+
+- `TRANSLATION_DAILY_CHAR_BUDGET`: maximum source characters sent to the provider per UTC day (default: `1000000`).
+- `TRANSLATION_DAILY_CHUNK_BUDGET`: maximum provider-bound chunks per UTC day (default: `300`).
+
+Set these as Cloudflare Worker environment variables to tune the shared application budget. The two limits are independent; reaching either prevents further provider calls until the next UTC day. Failed provider attempts still count because they consume provider capacity. Cached translations remain available after the limit is reached.
+
+D1 migration `0015_translation_daily_budget.sql` creates the aggregate counter table. Production deployment applies pending D1 migrations before deploying the Worker. Daily counters contain only aggregate chunk and character totals, not user IDs or translation text.
+
 ## Validation
 
 ```bash

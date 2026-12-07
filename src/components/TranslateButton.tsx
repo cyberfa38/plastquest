@@ -4,6 +4,25 @@ import { useI18n } from '../i18n';
 
 const translationRequests = new Map<string, Promise<string>>();
 
+function readTranslationCache(key: string): string | null {
+  // localStorage survives app restarts; sessionStorage remains a fallback for
+  // private browsing modes that restrict persistent storage.
+  for (const storage of [window.localStorage, window.sessionStorage]) {
+    try {
+      const value = storage.getItem(key);
+      if (value) return value;
+    } catch { /* Storage is optional. */ }
+  }
+  return null;
+}
+
+function writeTranslationCache(key: string, value: string): void {
+  // Persist successful translations across visits so users do not pay the
+  // provider latency again for content they have already translated.
+  try { window.localStorage.setItem(key, value); } catch { /* Quota/private mode. */ }
+  try { window.sessionStorage.setItem(key, value); } catch { /* Best-effort fallback. */ }
+}
+
 async function translationCacheKey(contentType: string, contentId: string, sourceText: string, language: string): Promise<string> {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(sourceText));
   const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
@@ -38,7 +57,7 @@ export default function TranslateButton({ contentType, contentId, sourceText }: 
     }
     const cacheKey = await translationCacheKey(contentType, contentId, sourceText, language);
     try {
-      const cached = sessionStorage.getItem(cacheKey);
+      const cached = readTranslationCache(cacheKey);
       if (cached) {
         setTranslated(cached);
         setShowTranslation(true);
@@ -62,7 +81,7 @@ export default function TranslateButton({ contentType, contentId, sourceText }: 
           if (!response.ok || typeof payload.translation !== 'string') {
             throw new Error(payload.error || 'translation_failed');
           }
-          try { sessionStorage.setItem(cacheKey, payload.translation); } catch { /* Cache is best-effort. */ }
+          writeTranslationCache(cacheKey, payload.translation);
           return payload.translation as string;
         })();
         translationRequests.set(cacheKey, request);

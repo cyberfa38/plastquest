@@ -45,6 +45,7 @@
   "translate.original": "Original en inglés",
   "translate.translation": "Traducción",
   "translate.error": "La traducción no está disponible temporalmente. Inténtalo de nuevo.",
+  "translate.busy": "Otra solicitud está traduciendo este contenido. Inténtalo de nuevo en un momento.",
   "onboarding.chooseLanguage": "Elige tu idioma",
   "onboarding.languageDescription": "Elige el idioma de la interfaz.",
   "translate.hide": "Ocultar traducción",

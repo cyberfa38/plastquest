@@ -9,6 +9,8 @@ CREATE TABLE IF NOT EXISTS ai_oral_exam_sessions (
   turns_json TEXT NOT NULL DEFAULT '[]',
   current_question TEXT NOT NULL DEFAULT '',
   feedback TEXT NOT NULL DEFAULT '',
+  pending_question TEXT NOT NULL DEFAULT '',
+  pending_answer TEXT NOT NULL DEFAULT '',
   result_json TEXT,
   started_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,

@@ -127,7 +127,7 @@ def test_worker_route_contracts():
     evaluator = section('if (url.pathname === "/api/ai/evaluate"', 'if (url.pathname === "/api/audio/transcription-usage"')
     ordered(evaluator,
         'reserveAiUsage(env,user.id,"ai_evaluator"',
-        'callGemini(env,examinerInstructions,1800,AI_PROVIDER_OPTIONS)',
+        'callGemini(env,examinerInstructions,1800,{...AI_PROVIDER_OPTIONS,expectJson:true,validateJson:',
         'INSERT INTO ai_evaluations',
         'settleAiReservation(env,user.id,quota.reservationId,"committed")')
     for fragment in (

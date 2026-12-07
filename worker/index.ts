@@ -97,7 +97,7 @@ function periodBounds(period:RankingPeriod, now=new Date()){
 const XP_CAPS:Record<string,{amount:number;daily:number}>={learn:{amount:10,daily:100},recall:{amount:15,daily:150},case:{amount:30,daily:180},oral:{amount:25,daily:150},review:{amount:10,daily:100},boss:{amount:50,daily:250},quest:{amount:60,daily:300},achievement:{amount:100,daily:300}};
 
 
-async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600, options: { models?: string[]; maxAttempts?: number; retryDelayMs?: number; timeoutMs?: number } = {}): Promise<{text:string;status?:number}> {
+async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600, options: { models?: string[]; maxAttempts?: number; retryDelayMs?: number; timeoutMs?: number } = {}): Promise<{text:string;status?:number;model:string}> {
   if (!env.GEMINI_API_KEY) throw new Error("gemini_not_configured");
   const models = options.models?.length ? options.models : ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
   const maxAttempts = Math.max(1, Math.min(3, options.maxAttempts ?? 3));
@@ -110,7 +110,9 @@ async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600, opti
   let lastCategory = "provider_error";
   let lastNetworkFailure = false;
   let lastTimeout = false;
+  let lastModel = models[0] || "unknown";
   for (const model of models) {
+    lastModel = model;
     for (let attempt = 0; attempt < maxAttempts; attempt++) {
       const controller = new AbortController();
       let timedOut = false;
@@ -133,7 +135,7 @@ async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600, opti
           try { payload = await response.json(); } catch { throw new Error("gemini_invalid_response"); }
           const text = (payload?.candidates?.[0]?.content?.parts || []).map((part:any)=>part.text || "").join("").trim();
           if (!text) throw new Error("gemini_empty_response");
-          return { text, status: response.status };
+          return { text, status: response.status, model };
         }
         lastStatus = response.status;
         let providerStatus = "";
@@ -166,7 +168,7 @@ async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600, opti
   }
   if (lastTimeout) throw new Error("gemini_timeout");
   if (lastNetworkFailure) throw new Error("gemini_network_error");
-  throw new Error(`gemini_provider_error:${lastStatus || 503}:${lastCategory}`);
+  throw new Error(`gemini_provider_error:${lastStatus || 503}:${lastCategory}:${lastModel}`);
 }
 function constantTimeEqual(left: string, right: string): boolean {
   const a = new TextEncoder().encode(left), b = new TextEncoder().encode(right);
@@ -570,10 +572,11 @@ export default {
         let cacheStatus = "miss";
         let resultStatus = "success";
         const modelName = env.GEMINI_MODEL || "gemini-3.8-flash";
+        let actualModelName = modelName;
         const recordMetric = () => {
           const metric = {
             day: new Date().toISOString().slice(0, 10), contentType, targetLang,
-            cacheStatus, resultStatus, model: modelName,
+            cacheStatus, resultStatus, model: actualModelName,
             totalMs: Math.max(0, Date.now() - startedAt), providerMs, cacheLookupMs,
             sourceChars: sourceText.length
           };
@@ -741,7 +744,13 @@ ${chunk}`;
                     const providerStarted = Date.now();
                     let generated: string;
                     try {
-                      generated = (await callGemini(env, prompt, 3000, { models: [modelName], maxAttempts: 2, retryDelayMs: 300 })).text;
+                      const generatedResult = await callGemini(env, prompt, 3000, {
+                        models: modelName === "gemini-3.5-flash-lite" ? [modelName] : [modelName, "gemini-3.5-flash-lite"],
+                        maxAttempts: 2,
+                        retryDelayMs: 1000
+                      });
+                      actualModelName = generatedResult.model;
+                      generated = generatedResult.text;
                     } finally {
                       providerCallMs = Date.now() - providerStarted;
                       providerMs += providerCallMs;
@@ -763,11 +772,12 @@ ${chunk}`;
                   } catch (error) {
                     failedChunks++;
                     const rawCode = error instanceof Error ? error.message : "unknown_error";
-                    const providerMatch = rawCode.match(/^gemini_provider_error:(\d+):([a-z_]+)$/);
+                    const providerMatch = rawCode.match(/^gemini_provider_error:(\d+):([a-z_]+)(?::([a-z0-9.-]+))?$/);
+                    const failureModel = providerMatch?.[3] || actualModelName;
                     const providerCategory = providerMatch?.[2] || (rawCode === "gemini_timeout" ? "timeout" : rawCode === "gemini_network_error" ? "network_error" : "other");
                     if (rawCode.startsWith("gemini_provider_error:") || rawCode === "gemini_timeout" || rawCode === "gemini_network_error") {
                       const diagnostic = {
-                        model: modelName,
+                        model: failureModel,
                         status: providerMatch ? Number(providerMatch[1]) : null,
                         category: providerCategory,
                         contentType,
@@ -783,7 +793,7 @@ ${chunk}`;
                         ? providerCategory : "other";
                       ctx?.waitUntil(recordTranslationProviderFailure(env.DB!, {
                         day: new Date().toISOString().slice(0, 10),
-                        model: modelName,
+                        model: failureModel,
                         category: safeCategory,
                         statusCode: diagnostic.status,
                         contentType,

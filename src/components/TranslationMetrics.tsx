@@ -1,0 +1,105 @@
+import { useEffect, useMemo, useState } from 'react';
+import { Activity, Clock3, Gauge, RefreshCw, Zap } from 'lucide-react';
+
+type ClientDay = {
+  day: string; requests: number; first_visible_ms_sum: number; first_visible_samples: number;
+  max_first_visible_ms: number; total_ms_sum: number; total_ms_samples: number; max_total_ms: number;
+};
+type ServerDay = {
+  day: string; requests: number; first_chunk_ms_sum: number; first_chunk_samples: number;
+  max_first_chunk_ms: number; provider_ms_sum: number; chunks_sum: number;
+  failed_chunks_sum: number; cache_hit_requests: number;
+};
+type Metrics = { days: number; since: string; client: ClientDay[]; server: ServerDay[] };
+
+const avg = (sum: number, count: number) => count ? Math.round(sum / count) : null;
+const ms = (value: number | null) => value == null ? '—' : value < 1000 ? `${value} ms` : `${(value / 1000).toFixed(1)} s`;
+
+export default function TranslationMetrics() {
+  const [metrics, setMetrics] = useState<Metrics | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [days, setDays] = useState(14);
+
+  const load = async (range = days) => {
+    setLoading(true);
+    setError('');
+    try {
+      const response = await fetch(`/api/admin/translation-metrics?days=${range}`, { credentials: 'include', cache: 'no-store' });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(response.status === 403 ? 'This account is not authorised to view translation metrics.' : payload.error || 'Metrics could not be loaded.');
+      setMetrics(payload as Metrics);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Metrics could not be loaded.');
+      setMetrics(null);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => { void load(days); }, [days]);
+
+  const summary = useMemo(() => {
+    const client = metrics?.client || [];
+    const server = metrics?.server || [];
+    const firstSum = client.reduce((sum, row) => sum + row.first_visible_ms_sum, 0);
+    const firstCount = client.reduce((sum, row) => sum + row.first_visible_samples, 0);
+    const totalSum = client.reduce((sum, row) => sum + row.total_ms_sum, 0);
+    const totalCount = client.reduce((sum, row) => sum + row.total_ms_samples, 0);
+    const serverFirstSum = server.reduce((sum, row) => sum + row.first_chunk_ms_sum, 0);
+    const serverFirstCount = server.reduce((sum, row) => sum + row.first_chunk_samples, 0);
+    const requests = server.reduce((sum, row) => sum + row.requests, 0);
+    const cacheHits = server.reduce((sum, row) => sum + row.cache_hit_requests, 0);
+    return {
+      firstVisible: avg(firstSum, firstCount),
+      clientTotal: avg(totalSum, totalCount),
+      serverFirst: avg(serverFirstSum, serverFirstCount),
+      cacheRate: requests ? Math.round(cacheHits / requests * 100) : null,
+      requests
+    };
+  }, [metrics]);
+
+  const rows = useMemo(() => {
+    const map = new Map<string, { client?: ClientDay; server?: ServerDay }>();
+    metrics?.client.forEach(row => map.set(row.day, { ...map.get(row.day), client: row }));
+    metrics?.server.forEach(row => map.set(row.day, { ...map.get(row.day), server: row }));
+    return [...map.entries()].sort((a, b) => b[0].localeCompare(a[0]));
+  }, [metrics]);
+
+  return <div className="page translation-metrics-page">
+    <section className="curriculum-intro">
+      <div className="eyebrow"><Activity size={14} /> OPERATIONS · TRANSLATION</div>
+      <h1>Translation Performance</h1>
+      <p>Aggregate server and client timings. No source text, translated text, user IDs or content IDs are stored.</p>
+    </section>
+    <div className="translation-metrics-toolbar">
+      <label>Period <select value={days} onChange={event => setDays(Number(event.target.value))}><option value={7}>Last 7 days</option><option value={14}>Last 14 days</option><option value={30}>Last 30 days</option><option value={90}>Last 90 days</option></select></label>
+      <button type="button" onClick={() => void load()} disabled={loading}><RefreshCw size={15} /> Refresh</button>
+    </div>
+    {loading ? <div className="exam-empty">Loading translation metrics…</div> : error ? <div className="exam-empty" role="alert">{error}</div> : <>
+      <section className="stats-grid translation-metrics-stats">
+        <div className="stat-card"><div className="stat-label"><Clock3 size={13} /> CLIENT FIRST RENDER</div><div className="stat-value">{ms(summary.firstVisible)}</div><small>Measured from request start to first rendered frame</small></div>
+        <div className="stat-card"><div className="stat-label"><Zap size={13} /> SERVER FIRST CHUNK</div><div className="stat-value">{ms(summary.serverFirst)}</div><small>First source-ordered chunk ready on server</small></div>
+        <div className="stat-card"><div className="stat-label"><Gauge size={13} /> CLIENT TOTAL</div><div className="stat-value">{ms(summary.clientTotal)}</div><small>Request start to translation completion</small></div>
+        <div className="stat-card"><div className="stat-label">SERVER CACHE HIT RATE</div><div className="stat-value">{summary.cacheRate == null ? '—' : `${summary.cacheRate}%`}</div><small>{summary.requests.toLocaleString()} server requests</small></div>
+      </section>
+      <section className="section-heading"><div><div className="eyebrow">DAILY BREAKDOWN</div><h2>Latency and reliability</h2></div></section>
+      {rows.length === 0 ? <div className="exam-empty">No translation telemetry has been recorded for this period yet.</div> : <div className="translation-metrics-table-wrap"><table className="translation-metrics-table">
+        <thead><tr><th>Date</th><th>Client first render</th><th>Server first chunk</th><th>Client total</th><th>Requests</th><th>Cache hit</th><th>Failed chunks</th></tr></thead>
+        <tbody>{rows.map(([day, row]) => {
+          const c = row.client, s = row.server;
+          return <tr key={day}>
+            <td>{day}</td>
+            <td>{ms(c ? avg(c.first_visible_ms_sum, c.first_visible_samples) : null)}</td>
+            <td>{ms(s ? avg(s.first_chunk_ms_sum, s.first_chunk_samples) : null)}</td>
+            <td>{ms(c ? avg(c.total_ms_sum, c.total_ms_samples) : null)}</td>
+            <td>{(c?.requests || s?.requests || 0).toLocaleString()}</td>
+            <td>{s?.requests ? `${Math.round(s.cache_hit_requests / s.requests * 100)}%` : '—'}</td>
+            <td>{s?.failed_chunks_sum ?? '—'}</td>
+          </tr>;
+        })}</tbody>
+      </table></div>}
+      <p className="translation-metrics-note">Client first-render timing is an approximation based on the first rendered frame after the first ordered translation chunk. Local IndexedDB cache hits are intentionally excluded because they do not contact the server.</p>
+    </>}
+  </div>;
+}

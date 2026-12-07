@@ -1,6 +1,7 @@
 import {useMemo} from 'react';
 import {Activity,ArrowRight,BookOpen,Brain,Flame,Hand,HeartPulse,Microscope,Scissors,Shield,Target,TrendingUp} from 'lucide-react';
 import './styles.board-readiness.css';
+import {caseRegistry} from './data/caseRegistry';
 export type ReadinessState={
  completedTopics?:string[];studyProgress?:Record<string,{topic:string;completedStages:number[];mastery:number;attempts:number}>;
  flashcardProgress?:Record<string,{lastRating:'again'|'hard'|'good'|'easy';lastReviewedAt:string;repetitions:number}>;
@@ -27,7 +28,7 @@ export function calculateBoardReadiness(state:ReadinessState):ReadinessResult[]{
   const topicKeys=[...new Set([...completed,...study.map(([k])=>k)])].filter(k=>matches(cat,k));
   const studyVals=topicKeys.map(k=>{const rec=study.find(([key])=>key===k)?.[1];return rec?Math.min(100,Math.max(0,rec.mastery)):completed.includes(k)?100:0;});
   const flashVals=flash.filter(([id])=>matches(cat,id)).map(([,v])=>({score:v.lastRating==='easy'?100:v.lastRating==='good'?80:v.lastRating==='hard'?50:0,weight:1}));
-  const caseIds=done.filter(id=>{const c=caseRegistryLite[id];return !!c&&matches(cat,c);});
+  const caseIds=done.filter(id=>{const item=caseRegistry.find(c=>c.id===id);return !!item&&matches(cat,[item.world,item.title,...item.tags].join(' '));});
   const bossVals=exam.filter(([id])=>matches(cat,id)).map(([,e])=>e.maxScore>0?Math.max(0,Math.min(100,e.bestScore/e.maxScore*100)):null).filter((v):v is number=>v!==null);
   const oralVals=oral.filter(r=>matches(cat,r.topic)).map(r=>r.maxScore>0?Math.max(0,Math.min(100,r.score/r.maxScore*100)):null).filter((v):v is number=>v!==null);
   const sources={study:studyVals.length,flashcards:flashVals.length,cases:caseIds.length,boss:bossVals.length,oral:oralVals.length};
@@ -44,7 +45,6 @@ export function calculateBoardReadiness(state:ReadinessState):ReadinessResult[]{
   return {id:cat.id,name:cat.name,score,confidence,samples,weakest,action,sources};
  });
 }
-const caseRegistryLite:Record<string,string>={'trauma-humerus':'Trauma','trauma-ankle-3c':'Trauma','trauma-tibia-3c':'Trauma','trauma-leg-middle':'Trauma','trauma-leg-distal':'Trauma','hand-degloving':'Trauma Hand Surgery','hand-metacarpal':'Hand Surgery','hand-jersey':'Hand Surgery','hand-degloving-2':'Hand Surgery','facial-trauma':'Trauma','panfacial-trauma':'Trauma'};
 export default function BoardReadinessMap({state,onNavigate}:{state:ReadinessState;onNavigate:(action:string,topic:string)=>void}){
  const results=useMemo(()=>calculateBoardReadiness(state),[state]);
  return <div className="page board-readiness-page"><header className="readiness-hero"><div className="readiness-eyebrow"><Target size={15}/> BOARD PREPARATION · PERFORMANCE MAP</div><h1>Board Readiness Map</h1><p>Eight domains. Evidence from your own learning and assessment history. No score is displayed when the available data is insufficient.</p><div className="readiness-summary"><strong>{results.filter(r=>r.score!==null).length}<small>/8</small></strong><span>domains with enough data to estimate readiness</span></div></header><section className="readiness-grid">{results.map(r=>{const cat=categories.find(c=>c.id===r.id)!;const Icon=cat.icon;return <article className="readiness-card" key={r.id}><div className="readiness-card-top"><span className="readiness-icon"><Icon size={19}/></span><span className={'readiness-confidence '+r.confidence.toLowerCase().replaceAll(' ','-')}>{r.confidence}</span></div><h2>{r.name}</h2><div className="readiness-score-row">{r.score===null?<strong className="readiness-no-score">—</strong>:<strong>{r.score}<small>%</small></strong>}<span>{r.score===null?'Not enough evidence':'Estimated readiness'}</span></div>{r.score!==null&&<div className="readiness-meter"><span style={{width:r.score+'%'}}/></div>}<div className="readiness-evidence"><span>{r.samples} performance signals</span><span>{r.sources.study} study · {r.sources.flashcards} recall · {r.sources.cases} cases · {r.sources.boss+r.sources.oral} exams</span></div><div className="readiness-weak"><small>PRIORITY TO IMPROVE</small><b>{r.weakest}</b></div><button onClick={()=>onNavigate(r.action,r.weakest)}><span>{r.action==='AI Oral Exam'?'Practice with AI':r.action==='Case Arena'?'Open clinical cases':'Study weakest topic'}</span><ArrowRight size={16}/></button></article>})}</section><p className="readiness-footnote">Readiness is an estimate from recorded activity, not a prediction of examination outcome. Categories with fewer than three recorded performance signals are shown without a percentage.</p></div>;

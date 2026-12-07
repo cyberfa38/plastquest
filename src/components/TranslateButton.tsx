@@ -6,10 +6,77 @@ import { readTranslationCache, writeTranslationCache } from '../utils/translatio
 async function translationCacheKey(contentType: string, contentId: string, sourceText: string, language: string): Promise<string> {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(sourceText));
   const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
-  return `plastquest:translation:v2:${contentType}:${contentId}:${language}:${hash}`;
+  return `plastquest:translation:v3:${contentType}:${contentId}:${language}:${hash}`;
 }
 
 type Props = { contentType: 'lesson' | 'flashcard' | 'case'; contentId: string; sourceText: string };
+
+let translationPrefetchInProgress = false;
+
+/** Warm exactly one likely-next lesson translation; the server and browser caches remain authoritative. */
+export async function prefetchTranslation(contentType: Props['contentType'], contentId: string, sourceText: string, language: string): Promise<void> {
+  if (language === 'en' || !sourceText.trim()) return;
+  let cacheKey: string;
+  try {
+    cacheKey = await translationCacheKey(contentType, contentId, sourceText, language);
+    if (await readTranslationCache(cacheKey)) return;
+  } catch { return; }
+  if (translationPrefetchInProgress) return;
+  translationPrefetchInProgress = true;
+  try {
+    const response = await fetch('/api/translate', {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'content-type': 'application/json', accept: 'text/event-stream, application/json' },
+      body: JSON.stringify({ contentType, contentId, sourceText, targetLang: language })
+    });
+    if (!response.ok) return;
+    if (response.headers.get('content-type')?.includes('text/event-stream') && response.body) {
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      const chunks = new Map<number, string>();
+      const separators = new Map<number, string>();
+      let total = 0;
+      let complete = false;
+      let buffer = '';
+      const consume = async (frame: string) => {
+        const data = frame.split('\n').filter(line => line.startsWith('data:')).map(line => line.slice(5).trim()).join('\n');
+        if (!data) return;
+        const event = JSON.parse(data) as StreamEvent;
+        if (event.type === 'chunk') {
+          total = event.total;
+          chunks.set(event.index, event.translation);
+          separators.set(event.index, event.separatorAfter || '');
+        } else if (event.type === 'done') {
+          total = event.total;
+          complete = event.complete && chunks.size === event.total;
+        } else if (event.type === 'fatal' || event.type === 'chunk_error') {
+          complete = false;
+        }
+      };
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const frames = buffer.split('\n\n');
+        buffer = frames.pop() || '';
+        for (const frame of frames) await consume(frame);
+      }
+      buffer += decoder.decode();
+      if (buffer.trim()) await consume(buffer);
+      if (!complete || !total || chunks.size !== total) return;
+      const full = Array.from({ length: total }, (_, index) => (chunks.get(index) || '') + (separators.get(index) || '')).join('');
+      await writeTranslationCache(cacheKey, full);
+    } else {
+      const payload = await response.json();
+      if (typeof payload.translation === 'string') await writeTranslationCache(cacheKey, payload.translation);
+    }
+  } catch {
+    // Prefetch is opportunistic: never interrupt reading or surface background errors.
+  } finally {
+    translationPrefetchInProgress = false;
+  }
+}
 type StreamEvent =
   | { type: 'chunk'; index: number; total: number; translation: string; separatorAfter: string; cached: boolean }
   | { type: 'chunk_error'; index: number; total: number; error: string }
@@ -234,7 +301,7 @@ export default function TranslateButton({ contentType, contentId, sourceText }: 
   return <div className="translate-control">
     <button type="button" className="translate-button" onClick={translate} disabled={loading}>
       {showTranslation ? <RotateCcw size={15} /> : <Languages size={15} />}
-      {loading ? t('translate.translating') : showTranslation ? t('translate.hide') : t('translate.button')}
+      {loading ? t('translate.translating') : error ? t('translate.retry') : showTranslation ? t('translate.hide') : t('translate.button')}
     </button>
     {showTranslation && <section className="translate-result" aria-live="polite">
       <div className="translate-result-label">{t('translate.translation')}{progress ? ` · ${progress}` : ''}</div>

@@ -45,6 +45,7 @@
   "translate.original": "Orijinal İngilizce",
   "translate.translation": "Çeviri",
   "translate.error": "Çeviri şu anda kullanılamıyor. Lütfen tekrar deneyin.",
+  "translate.retry": "Yeniden dene",
   "translate.busy": "Bu içerik başka bir istekte çevriliyor. Lütfen birazdan tekrar deneyin.",
   "onboarding.chooseLanguage": "Dilini seç",
   "onboarding.languageDescription": "Öğrenme deneyimin için arayüz dilini seç.",

@@ -95,7 +95,7 @@ export default function GlobalAITutor({ page, studyTopic, sectionId, onOpenMembe
           {message.followUpQuestion && <button className="pq-mentor-followup" onClick={() => { setMode('challenge'); setDraft(message.followUpQuestion || ''); }}>{message.followUpQuestion} <ChevronDown size={13}/></button>}
         </article>)}
         {busy && <div className="pq-mentor-typing"><span/><span/><span/> Mentor is thinking…</div>}
-        {error && <div className="pq-mentor-error" role="status"><span>{error}</span>{accountRequired && <div className="pq-mentor-signup-cta"><small>Free account: 10 AI Mentor questions per day. Pro: 300 per day.</small><button type="button" onClick={onOpenMembership}>Create free account</button></div>}{failedQuestion && <button type="button" onClick={() => { setError(''); void sendMessage(undefined, failedQuestion); }}>Try again</button>}<button type="button" onClick={() => setError('')}>Dismiss</button></div>}
+        {error && <div className="pq-mentor-error" role="status"><span>{error}</span>{accountRequired && <div className="pq-mentor-signup-cta"><small>Free account: 10 AI Mentor questions per day. Pro: 300 per day.</small><button type="button" onClick={() => { setOpen(false); onOpenMembership(); }}>Create free account</button></div>}{failedQuestion && <button type="button" onClick={() => { setError(''); void sendMessage(undefined, failedQuestion); }}>Try again</button>}<button type="button" onClick={() => setError('')}>Dismiss</button></div>}
         <div ref={endRef}/>
       </div>
       <form className="pq-mentor-composer" onSubmit={sendMessage}>

@@ -407,6 +407,13 @@ export default {
           return json({ error: "account_deletion_failed" }, 500);
         }
       }
+      if (url.pathname === "/api/admin/translation-metrics/access" && request.method === "GET") {
+        const sessionResult = await requireSession(request, env, url.origin);
+        if (sessionResult.ok === false) return sessionResult.response;
+        const allowedEmails = (env.TRANSLATION_METRICS_ADMIN_EMAILS || "").split(",").map(value => value.trim().toLowerCase()).filter(Boolean);
+        const userEmail = (sessionResult.user.email || "").trim().toLowerCase();
+        return allowedEmails.includes(userEmail) ? json({ allowed: true }) : json({ error: "forbidden" }, 403);
+      }
       if (url.pathname === "/api/admin/translation-metrics" && request.method === "GET") {
         const sessionResult = await requireSession(request, env, url.origin);
         if (sessionResult.ok === false) return sessionResult.response;

@@ -734,7 +734,7 @@ ${chunk}`;
                   } catch (error) {
                     failedChunks++;
                     const rawCode = error instanceof Error ? error.message : "unknown_error";
-                    const providerMatch = rawCode.match(/^gemini_provider_error:(\\d+):([a-z_]+)$/);
+                    const providerMatch = rawCode.match(/^gemini_provider_error:(\d+):([a-z_]+)$/);
                     const providerCategory = providerMatch?.[2] || (rawCode === "gemini_timeout" ? "timeout" : rawCode === "gemini_network_error" ? "network_error" : "other");
                     if (rawCode.startsWith("gemini_provider_error:") || rawCode === "gemini_timeout" || rawCode === "gemini_network_error") {
                       console.warn("[PLASTQUEST translation provider failure]", {

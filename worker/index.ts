@@ -524,6 +524,54 @@ export default {
                       continue;
                     }
 
+                    // Acquire a short D1 lease so concurrent requests across isolates
+                    // share one provider call for this exact content/language/prompt chunk.
+                    const ownerToken = crypto.randomUUID();
+                    const leaseExpiry = Math.floor(Date.now() / 1000) + 120;
+                    const lease = await env.DB!.prepare(
+                      `INSERT INTO translation_inflight
+                        (content_type, content_id, source_hash, target_lang, prompt_version, owner_token, lease_expires_at)
+                       VALUES (?, ?, ?, ?, ?, ?, ?)
+                       ON CONFLICT(content_type, content_id, source_hash, target_lang, prompt_version)
+                       DO UPDATE SET owner_token=excluded.owner_token, lease_expires_at=excluded.lease_expires_at
+                       WHERE translation_inflight.lease_expires_at < ?`
+                    ).bind(contentType, contentId, chunkHash, targetLang, promptVersion, ownerToken, leaseExpiry, Math.floor(Date.now() / 1000)).run();
+                    const ownsLease = (lease.meta?.changes ?? 0) > 0;
+                    if (!ownsLease) {
+                      // Another request is translating this exact chunk. Wait for its
+                      // D1 cache write instead of starting a duplicate Gemini request.
+                      let sharedTranslation: string | null = null;
+                      const waitStarted = Date.now();
+                      while (Date.now() - waitStarted < 90000) {
+                        await new Promise(resolve => setTimeout(resolve, 500));
+                        const shared = await env.DB!.prepare(
+                          "SELECT translated_text FROM translation_cache WHERE content_type=? AND content_id=? AND source_hash=? AND target_lang=? AND prompt_version=?"
+                        ).bind(contentType, contentId, chunkHash, targetLang, promptVersion).first<{ translated_text: string }>();
+                        if (shared?.translated_text) { sharedTranslation = shared.translated_text; break; }
+                        const activeLease = await env.DB!.prepare(
+                          "SELECT lease_expires_at FROM translation_inflight WHERE content_type=? AND content_id=? AND source_hash=? AND target_lang=? AND prompt_version=?"
+                        ).bind(contentType, contentId, chunkHash, targetLang, promptVersion).first<{ lease_expires_at: number }>();
+                        if (!activeLease || activeLease.lease_expires_at < Math.floor(Date.now() / 1000)) break;
+                      }
+                      if (!sharedTranslation) throw new Error("translation_inflight_timeout");
+                      cacheHitCount++;
+                      if (firstChunkMs === null) firstChunkMs = Date.now() - startedAt;
+                      emit({ type: "chunk", index, total: chunks.length, translation: sharedTranslation, separatorAfter: chunks[index].separatorAfter, cached: true });
+                      continue;
+                    }
+                    try {
+                      // Recheck after acquiring the lease: the previous owner may have
+                      // completed between our initial cache lookup and lease acquisition.
+                      const secondCheck = await env.DB!.prepare(
+                        "SELECT translated_text FROM translation_cache WHERE content_type=? AND content_id=? AND source_hash=? AND target_lang=? AND prompt_version=?"
+                      ).bind(contentType, contentId, chunkHash, targetLang, promptVersion).first<{ translated_text: string }>();
+                      if (secondCheck?.translated_text) {
+                        cacheHitCount++;
+                        if (firstChunkMs === null) firstChunkMs = Date.now() - startedAt;
+                        emit({ type: "chunk", index, total: chunks.length, translation: secondCheck.translated_text, separatorAfter: chunks[index].separatorAfter, cached: true });
+                        continue;
+                      }
+
                     const dailyCharBudget = Math.max(1, Number.parseInt(env.TRANSLATION_DAILY_CHAR_BUDGET || "1000000", 10) || 1000000);
                     const dailyChunkBudget = Math.max(1, Number.parseInt(env.TRANSLATION_DAILY_CHUNK_BUDGET || "300", 10) || 300);
                     const budgetDay = new Date().toISOString().slice(0, 10);
@@ -562,12 +610,18 @@ ${chunk}`;
                     ).bind(contentType, contentId, chunkHash, targetLang, promptVersion, translation).run();
                     if (firstChunkMs === null) firstChunkMs = Date.now() - startedAt;
                     emit({ type: "chunk", index, total: chunks.length, translation, separatorAfter: chunks[index].separatorAfter, cached: false });
+                    } finally {
+                      await env.DB!.prepare(
+                        "DELETE FROM translation_inflight WHERE content_type=? AND content_id=? AND source_hash=? AND target_lang=? AND prompt_version=? AND owner_token=?"
+                      ).bind(contentType, contentId, chunkHash, targetLang, promptVersion, ownerToken).run().catch(() => {});
+                    }
                   } catch (error) {
                     failedChunks++;
                     const code = error instanceof Error && error.message === "translation_response_invalid"
                       ? "translation_response_invalid"
                       : error instanceof Error && error.message === "translation_daily_limit_reached"
-                        ? "translation_daily_limit_reached" : "translation_unavailable";
+                        ? "translation_daily_limit_reached" : error instanceof Error && error.message === "translation_inflight_timeout"
+                          ? "translation_busy_retry" : "translation_unavailable";
                     emit({ type: "chunk_error", index, total: chunks.length, error: code });
                   }
                 }

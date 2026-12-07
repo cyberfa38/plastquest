@@ -84,7 +84,7 @@ Never place the RevenueCat webhook signing secret in a `VITE_*` variable. Vite v
 
 ## D1 migrations
 
-The repository migration history currently includes `0001` through `0013`. Apply migrations through Wrangler; do not edit or renumber already-applied migration files.
+The repository migration history currently includes `0001` through `0017`. Apply migrations through Wrangler; do not edit or renumber already-applied migration files.
 
 Local:
 ```bash
@@ -97,6 +97,18 @@ npm run d1:migrate:remote
 ```
 
 The production deploy workflow applies pending remote migrations before deploying the Worker. A successful build/deploy is not a substitute for end-to-end testing of authentication, purchases, webhook delivery or restore flows.
+
+## Translation performance telemetry
+
+Client timing is recorded only for authenticated translation requests. The Worker stores daily aggregates (request counts, first-render timing, total duration and cache outcome); it does not store account IDs, content IDs, source text or translated text. Local IndexedDB cache hits do not generate a telemetry request.
+
+The Translation Metrics page is protected by the Worker-side email allowlist. Configure the comma-separated account email addresses allowed to view it:
+
+```bash
+npx wrangler secret put TRANSLATION_METRICS_ADMIN_EMAILS
+```
+
+Enter one or more verified account email addresses separated by commas. Do not expose this allowlist through a `VITE_*` variable. The dashboard remains inaccessible until the Worker secret is configured and migration `0017` has been applied.
 
 ## iOS
 

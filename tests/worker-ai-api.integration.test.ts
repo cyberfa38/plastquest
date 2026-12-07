@@ -34,7 +34,10 @@ async function createAuthenticatedUser() {
     .filter(Boolean)
     .join("; ");
   expect(cookie).toContain("session_token=");
-  return cookie;
+  const user = await env.DB.prepare("SELECT id FROM user WHERE email=?")
+    .bind(email).first<{ id: string }>();
+  expect(user?.id).toBeTruthy();
+  return { cookie, userId: user!.id };
 }
 
 async function postAi(path: string, cookie: string, body: unknown) {
@@ -56,29 +59,13 @@ async function usageFor(userId: string, feature: string) {
   return row || { used: 0, reserved: 0 };
 }
 
-async function userIdFromCookie(cookie: string) {
-  const response = await exports.default.fetch(new Request("https://example.com/api/auth-status", {
-    headers: { cookie, origin: "https://example.com" },
-  }));
-  expect(response.status).toBe(200);
-  const data = await response.json() as { sessionFound: boolean };
-  expect(data.sessionFound).toBe(true);
-  const token = cookie.split(";").map((part) => part.trim()).find((part) => part.includes("session_token="));
-  expect(token).toBeTruthy();
-  const session = await env.DB.prepare("SELECT userId FROM session WHERE token=?")
-    .bind(token!.slice(token!.indexOf("=") + 1)).first<{ userId: string }>();
-  expect(session?.userId).toBeTruthy();
-  return session!.userId;
-}
-
 afterEach(() => {
   // MSW handlers are reset by the shared setup file. Each test creates a fresh user.
 });
 
 describe("AI routes through the real Worker runtime and isolated D1", () => {
   it("commits one Tutor credit after a successful mocked Gemini response", async () => {
-    const cookie = await createAuthenticatedUser();
-    const userId = await userIdFromCookie(cookie);
+    const { cookie, userId } = await createAuthenticatedUser();
     mockGemini({
       answer: "The flap is supplied by its named vascular pedicle.",
       keyPoints: ["Identify the pedicle", "Assess perfusion", "Protect venous drainage"],

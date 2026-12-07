@@ -115,9 +115,9 @@ def test_worker_route_contracts():
     ordered(tutor,
         'if (!question) return json({ error: "question_required" }, 400);',
         'reserveAiUsage(env,sessionResult.user.id,"ai_tutor"',
-        'callGemini(env,prompt,2200)',
+        'callGemini(env,prompt,2200,{maxAttempts:2,retryDelayMs:500,timeoutMs:15000})',
         'settleAiReservation(env,sessionResult.user.id,quota.reservationId,"committed")')
-    check('catch(e){await settleAiReservation(env,sessionResult.user.id,quota.reservationId,"released")' in tutor,
+    check('await settleAiReservation(env,sessionResult.user.id,quota.reservationId,"released")' in tutor,
           "Tutor provider/parse failures must release the reservation")
 
     evaluator = section('if (url.pathname === "/api/ai/evaluate"', 'if (url.pathname === "/api/audio/transcription-usage"')

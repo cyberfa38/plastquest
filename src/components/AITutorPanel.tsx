@@ -34,7 +34,10 @@ export default function AITutorPanel({ topic, context = '' }: Props) {
    const payload = await response.json();
    if (!response.ok) { if(response.status===429&&payload.error==='ai_quota_exceeded')setPaywallOpen(true); throw new Error(payload.message || payload.error || 'AI request failed'); }
    setResult(payload.response); setQuestion('');
-  } catch (e) { setError(e instanceof Error ? e.message : 'AI unavailable'); }
+  } catch (e) {
+   const code = e instanceof Error ? e.message : '';
+   setError(code === 'ai_quota_exceeded' ? 'You have reached today’s AI Tutor limit.' : code === 'unauthorized' ? 'Your session has expired. Please sign in again.' : 'AI Tutor is temporarily unavailable. Your question is still here—please try again shortly.');
+  }
   finally { setBusy(false); }
  }
  return (

@@ -4,6 +4,9 @@ on:
   pull_request:
     branches:
       - main
+  push:
+    branches:
+      - fix/ai-clinical-policy-and-model-transparency
   workflow_dispatch:
 
 permissions:

@@ -115,7 +115,7 @@ def test_worker_route_contracts():
     ordered(tutor,
         'if (!question) return json({ error: "question_required" }, 400);',
         'reserveAiUsage(env,sessionResult.user.id,"ai_tutor"',
-        'callGemini(env,prompt,2800,{models:["gemini-3.8-flash","gemini-3.5-flash-lite"],maxAttempts:2,retryDelayMs:400,timeoutMs:10000})',
+        'callGemini(env,prompt,2800,{models:["gemini-3.8-flash","gemini-3.5-flash-lite"],maxAttempts:2,retryDelayMs:400,timeoutMs:10000,expectJson:true,validateJson:',
         'settleAiReservation(env,sessionResult.user.id,quota.reservationId,"committed")')
     check('await settleAiReservation(env,sessionResult.user.id,quota.reservationId,"released")' in tutor,
           "Tutor provider/parse failures must release the reservation")
@@ -127,7 +127,7 @@ def test_worker_route_contracts():
     evaluator = section('if (url.pathname === "/api/ai/evaluate"', 'if (url.pathname === "/api/audio/transcription-usage"')
     ordered(evaluator,
         'reserveAiUsage(env,user.id,"ai_evaluator"',
-        'callGemini(env,examinerInstructions,1800,AI_PROVIDER_OPTIONS)',
+        'callGemini(env,examinerInstructions,1800,{...AI_PROVIDER_OPTIONS,expectJson:true,validateJson:',
         'INSERT INTO ai_evaluations',
         'settleAiReservation(env,user.id,quota.reservationId,"committed")')
     for fragment in (

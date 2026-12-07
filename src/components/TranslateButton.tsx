@@ -11,7 +11,7 @@ async function translationCacheKey(contentType: string, contentId: string, sourc
 
 type Props = { contentType: 'lesson' | 'flashcard' | 'case'; contentId: string; sourceText: string };
 type StreamEvent =
-  | { type: 'chunk'; index: number; total: number; translation: string; cached: boolean }
+  | { type: 'chunk'; index: number; total: number; translation: string; separatorAfter: string; cached: boolean }
   | { type: 'chunk_error'; index: number; total: number; error: string }
   | { type: 'done'; total: number; failedChunks: number; complete: boolean; sourceHash: string }
   | { type: 'fatal'; error: string };
@@ -61,15 +61,17 @@ export default function TranslateButton({ contentType, contentId, sourceText }: 
     setTranslated('');
     setShowTranslation(true);
     const completed = new Map<number, string>();
+    const separators = new Map<number, string>();
     const failed = new Set<number>();
     let expectedTotal = 0;
     let done = false;
 
     const applyChunk = (event: Extract<StreamEvent, { type: 'chunk' }>) => {
       completed.set(event.index, event.translation);
+      separators.set(event.index, event.separatorAfter || '');
       expectedTotal = event.total;
-      const ordered: string[] = [];
-      for (let index = 0; index < expectedTotal && completed.has(index); index += 1) ordered.push(completed.get(index)!);
+      let ordered = '';
+      for (let index = 0; index < expectedTotal && completed.has(index); index += 1) ordered += completed.get(index)! + (separators.get(index) || '');
       if (requestGeneration === generation.current) {
         setTranslated(ordered.join('\n\n'));
         setProgress(`${completed.size}/${expectedTotal}`);

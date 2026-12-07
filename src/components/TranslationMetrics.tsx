@@ -10,7 +10,16 @@ type ServerDay = {
   max_first_chunk_ms: number; provider_ms_sum: number; chunks_sum: number;
   failed_chunks_sum: number; cache_hit_requests: number;
 };
-type Metrics = { days: number; since: string; client: ClientDay[]; server: ServerDay[] };
+type ProviderFailureSummary = { category: string; count: number };
+type ProviderFailure = {
+  created_at: string; model: string; category: string; status_code: number | null;
+  content_type: string; target_lang: string; chunk_index: number; chunk_count: number;
+  source_chars: number; provider_ms: number;
+};
+type Metrics = {
+  days: number; since: string; client: ClientDay[]; server: ServerDay[];
+  providerFailureSummary: ProviderFailureSummary[]; providerFailures: ProviderFailure[];
+};
 
 const avg = (sum: number, count: number) => count ? Math.round(sum / count) : null;
 const ms = (value: number | null) => value == null ? '—' : value < 1000 ? `${value} ms` : `${(value / 1000).toFixed(1)} s`;
@@ -99,7 +108,25 @@ export default function TranslationMetrics() {
           </tr>;
         })}</tbody>
       </table></div>}
-      <p className="translation-metrics-note">Client first-render timing is an approximation based on the first rendered frame after the first ordered translation chunk. Local IndexedDB cache hits are intentionally excluded because they do not contact the server.</p>
+      <section className="section-heading"><div><div className="eyebrow">GEMINI PROVIDER DIAGNOSTICS</div><h2>Provider failures</h2></div></section>
+      {(metrics?.providerFailureSummary || []).length === 0 ? <div className="exam-empty">No provider failures have been recorded for this period.</div> : <>
+        <div className="translation-metrics-toolbar">
+          {(metrics?.providerFailureSummary || []).map(item => <span key={item.category} className="translation-metrics-note">{item.category.replaceAll('_', ' ')}: <strong>{item.count}</strong></span>)}
+        </div>
+        <div className="translation-metrics-table-wrap"><table className="translation-metrics-table">
+          <thead><tr><th>Time (UTC)</th><th>Category</th><th>HTTP</th><th>Model</th><th>Type / language</th><th>Chunk</th><th>Provider time</th></tr></thead>
+          <tbody>{(metrics?.providerFailures || []).map((failure, index) => <tr key={`${failure.created_at}-${index}`}>
+            <td>{failure.created_at}</td>
+            <td>{failure.category.replaceAll('_', ' ')}</td>
+            <td>{failure.status_code ?? '—'}</td>
+            <td>{failure.model}</td>
+            <td>{failure.content_type} / {failure.target_lang.toUpperCase()}</td>
+            <td>{failure.chunk_index + 1} / {failure.chunk_count}</td>
+            <td>{ms(failure.provider_ms)}</td>
+          </tr>)}</tbody>
+        </table></div>
+      </>}
+      <p className="translation-metrics-note">Provider diagnostics contain technical metadata only. No user IDs, content IDs, source text, prompts, API keys or translated text are stored. Client first-render timing is an approximation based on the first rendered frame after the first ordered translation chunk. Local IndexedDB cache hits are intentionally excluded because they do not contact the server.</p>
     </>}
   </div>;
 }

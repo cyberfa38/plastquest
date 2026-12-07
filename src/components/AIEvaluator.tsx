@@ -6,6 +6,7 @@ type Props={topic:string;question:string;answer:string;rubric?:string;referenceA
 export default function AIEvaluator({topic,question,answer,rubric,referenceAnswer,sourceContext}:Props){
  const [loading,setLoading]=useState(false);
  const [result,setResult]=useState<Evaluation|null>(null);
+ const [model,setModel]=useState('');
  const [error,setError]=useState('');
  const [paywallOpen,setPaywallOpen]=useState(false);
  async function evaluate(){
@@ -14,7 +15,7 @@ export default function AIEvaluator({topic,question,answer,rubric,referenceAnswe
    const r=await fetch('/api/ai/evaluate',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({topic,question,answer,rubric,referenceAnswer,sourceContext})});
    const data=await r.json();
    if(!r.ok){if(r.status===429&&data.error==='ai_quota_exceeded')setPaywallOpen(true);throw new Error(data.message||data.error||'Evaluation failed')}
-   setResult(data.evaluation);
+   setResult(data.evaluation);setModel(typeof data.usage?.model==='string'?data.usage.model:'');
   }catch(e){setError(e instanceof Error?e.message:'Unable to evaluate answer');}
   finally{setLoading(false);}
  }
@@ -25,6 +26,7 @@ export default function AIEvaluator({topic,question,answer,rubric,referenceAnswe
   {error&&<div className="ai-eval-error"><AlertTriangle size={16}/>{error}</div>}
   {result&&<section className="ai-eval-result">
    <header className="ai-eval-score"><div><span>AI EXAMINER SCORE</span><strong>{result.score.toFixed(1)}<small> / {result.maxScore}</small></strong></div><p>{result.overall}</p></header>
+   {model&&<small className="ai-eval-disclaimer">AI model: {model}</small>}
    {result.strengths?.length>0&&<div className="ai-eval-section positive"><h4><CheckCircle2 size={16}/> What you did well</h4><ul>{result.strengths.map((x,i)=><li key={i}>{x}</li>)}</ul></div>}
    {result.criticalOmissions?.length>0&&<div className="ai-eval-section critical"><h4><AlertTriangle size={16}/> Critical omissions</h4><ul>{result.criticalOmissions.map((x,i)=><li key={i}>{x}</li>)}</ul></div>}
    {result.missingPoints?.length>0&&<div className="ai-eval-section missing"><h4><Target size={16}/> Points to add</h4><ul>{result.missingPoints.map((x,i)=><li key={i}>{x}</li>)}</ul></div>}

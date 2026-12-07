@@ -10,9 +10,12 @@ export default defineConfig({
     cloudflareTest(async () => {
       const migrations = await readD1Migrations(path.join(root, "migrations"));
       return {
+        main: "./worker/index.ts",
         remoteBindings: false,
-        wrangler: { configPath: "./wrangler.jsonc" },
         miniflare: {
+          compatibilityDate: "2026-11-30",
+          compatibilityFlags: ["nodejs_compat"],
+          d1Databases: { DB: "plastquest-integration-test-db" },
           bindings: {
             BETTER_AUTH_SECRET: "plastquest-integration-test-secret-not-for-production",
             BETTER_AUTH_URL: "https://example.com",

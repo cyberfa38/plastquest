@@ -111,13 +111,13 @@ export default function TranslationMetrics() {
       <section className="section-heading"><div><div className="eyebrow">GEMINI PROVIDER DIAGNOSTICS</div><h2>Provider failures</h2></div></section>
       {(metrics?.providerFailureSummary || []).length === 0 ? <div className="exam-empty">No provider failures have been recorded for this period.</div> : <>
         <div className="translation-metrics-toolbar">
-          {(metrics?.providerFailureSummary || []).map(item => <span key={item.category} className="translation-metrics-note">{item.category.replaceAll('_', ' ')}: <strong>{item.count}</strong></span>)}
+          {(metrics?.providerFailureSummary || []).map(item => <span key={item.category} className="translation-metrics-note">{item.category.replace(/_/g, ' ')}: <strong>{item.count}</strong></span>)}
         </div>
         <div className="translation-metrics-table-wrap"><table className="translation-metrics-table">
           <thead><tr><th>Time (UTC)</th><th>Category</th><th>HTTP</th><th>Model</th><th>Type / language</th><th>Chunk</th><th>Provider time</th></tr></thead>
           <tbody>{(metrics?.providerFailures || []).map((failure, index) => <tr key={`${failure.created_at}-${index}`}>
             <td>{failure.created_at}</td>
-            <td>{failure.category.replaceAll('_', ' ')}</td>
+            <td>{failure.category.replace(/_/g, ' ')}</td>
             <td>{failure.status_code ?? '—'}</td>
             <td>{failure.model}</td>
             <td>{failure.content_type} / {failure.target_lang.toUpperCase()}</td>

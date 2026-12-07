@@ -46,8 +46,8 @@ const worlds: BossWorldDefinition[] = [
     description: 'Head and neck oncology, lip and nasal reconstruction',
     sources: [
       () => import('../LearningEngine/headNeckCancerLesson').then(m => m.headNeckCancerLesson),
-      () => import('../LearningEngine/lipReconstructionLesson').then(m => m.lipReconstructionLesson),
-      () => import('../LearningEngine/nasalReconstructionLesson').then(m => m.nasalReconstructionLesson),
+      () => import('../LearningEngine/softTissueSarcomaLesson').then(m => m.softTissueSarcomaLesson),
+      () => import('../LearningEngine/giantHairyNevusLesson').then(m => m.giantHairyNevusLesson),
     ],
     caseMatches: item => /face|head|neck|lip|nose|oral|cancer/i.test(item.tags.join(' ') + ' ' + item.title) || item.world === 'Face Cancer',
   },

@@ -139,9 +139,29 @@ async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600, opti
         });
         if (response.ok) {
           let payload: any;
-          try { payload = await response.json(); } catch { throw new Error("gemini_invalid_response"); }
+          try {
+            payload = await response.json();
+          } catch {
+            // A successful HTTP status with an unreadable provider body is still
+            // a failed generation. Move to the fallback model instead of
+            // surfacing a one-off parse error to the learner.
+            lastStatus = response.status;
+            lastCategory = "invalid_response";
+            lastNetworkFailure = false;
+            lastTimeout = false;
+            break;
+          }
           const text = (payload?.candidates?.[0]?.content?.parts || []).map((part:any)=>part.text || "").join("").trim();
-          if (!text) throw new Error("gemini_empty_response");
+          if (!text) {
+            // Gemini can return HTTP 200 without candidate text (for example,
+            // a blocked/empty candidate). Treat it as a provider failure and
+            // try the configured fallback model once.
+            lastStatus = response.status;
+            lastCategory = "empty_response";
+            lastNetworkFailure = false;
+            lastTimeout = false;
+            break;
+          }
           return { text, status: response.status, model };
         }
         lastStatus = response.status;

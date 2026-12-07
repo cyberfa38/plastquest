@@ -39,7 +39,7 @@ export default function AITutorPanel({ topic, context = '' }: Props) {
  }
  return (
   <><section className="ai-tutor-panel ai-tutor-v2">
-   <header className="ai-tutor-header"><div className="ai-tutor-mark"><Sparkles /></div><div><strong>PLASTQUEST AI TUTOR</strong><small>Learn · understand · recall · apply</small></div></header>
+   <header className="ai-tutor-header"><div className="ai-tutor-mark"><img src="/images/ai-tutor-mascot.webp" alt="" loading="lazy" decoding="async"/></div><div><strong>PLASTQUEST AI TUTOR</strong><small>Learn · understand · recall · apply</small></div></header>
    <div className="ai-tutor-modes">
     {modes.map((m) => { const Icon = m.icon; return <button key={m.id} className={mode === m.id ? 'active' : ''} onClick={() => setMode(m.id)}><Icon size={15}/>{m.label}</button>; })}
    </div>

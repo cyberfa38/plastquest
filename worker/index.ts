@@ -126,7 +126,7 @@ async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600, opti
           headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
           body: JSON.stringify({
             contents: [{ role: "user", parts: [{ text: prompt }] }],
-            generationConfig: { responseMimeType: "application/json", temperature: 0.2, maxOutputTokens }
+            generationConfig: { responseMimeType: "application/json", maxOutputTokens }
           }),
           signal: controller.signal
         });

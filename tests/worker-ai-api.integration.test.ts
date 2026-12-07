@@ -132,6 +132,20 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(body.message).not.toContain("gemini");
     expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 0, reserved: 0 });
   });
+  it("omits unsupported temperature generation config for Gemini 3.x", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    let config: Record<string, unknown> | undefined;
+    network.use(http.post(GEMINI_URL, async ({ request }) => {
+      const body = await request.json() as { generationConfig?: Record<string, unknown> };
+      config = body.generationConfig;
+      return geminiSuccess({ answer: "A flap is tissue transferred with its own blood supply.", keyPoints: ["Vascularity is preserved"], examPearls: [], memoryHook: "", miniRecall: [], clinicalApplication: "", sourceBasis: "General knowledge only", followUpQuestion: "" });
+    }));
+    const response = await postAi("/api/ai/tutor", cookie, { topic: "Flap physiology", mode: "teach", question: "Define a flap." });
+    expect(response.status).toBe(200);
+    expect(config).toEqual({ responseMimeType: "application/json", maxOutputTokens: 2800 });
+    expect(config).not.toHaveProperty("temperature");
+    expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 1, reserved: 0 });
+  });
   it("fails over from Gemini 3.8 Flash to 3.6 Flash for Tutor responses", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
     const seen: string[] = [];

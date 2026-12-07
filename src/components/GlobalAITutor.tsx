@@ -1,0 +1,100 @@
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { Bot, ChevronDown, MessageCircle, Minimize2, Send, Sparkles, X } from 'lucide-react';
+import PaywallModal from './PaywallModal';
+
+type Props = { page: string; studyTopic: string | null; sectionId: string | null };
+type Message = { id: string; role: 'user' | 'assistant'; text: string; keyPoints?: string[]; examPearls?: string[]; sourceBasis?: string; followUpQuestion?: string };
+const modes = [{ id: 'teach', label: 'Teach' }, { id: 'clinical', label: 'Clinical' }, { id: 'challenge', label: 'Challenge' }, { id: 'explain', label: 'Simple' }, { id: 'recall', label: 'Recall' }];
+
+export default function GlobalAITutor({ page, studyTopic, sectionId }: Props) {
+  const [open, setOpen] = useState(false);
+  const [mode, setMode] = useState('teach');
+  const [draft, setDraft] = useState('');
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [paywallOpen, setPaywallOpen] = useState(false);
+  const endRef = useRef<HTMLDivElement>(null);
+  const topic = studyTopic ? studyTopic.split('::').slice(1).join(' · ') : 'Plastic Surgery';
+  const learningContext = studyTopic
+    ? 'Active Study Room lesson: ' + studyTopic.replace('::', ' · ') + (sectionId ? '. Current section: ' + sectionId : '') + '. Answer in relation to this lesson. Do not pretend the full lesson text was supplied.'
+    : 'Current app area: ' + page + '. The learner is using the global PLASTQUEST Mentor.';
+
+  useEffect(() => { if (open) endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }); }, [messages, busy, open]);
+
+  async function sendMessage(event?: FormEvent) {
+    event?.preventDefault();
+    const question = draft.trim();
+    if (!question || busy) return;
+    const userMessage: Message = { id: crypto.randomUUID(), role: 'user', text: question };
+    const prior = messages.slice(-8).map(m => (m.role === 'user' ? 'Learner: ' : 'Mentor: ') + m.text).join('\n\n');
+    setMessages(current => [...current, userMessage]);
+    setDraft('');
+    setError('');
+    setBusy(true);
+    try {
+      const response = await fetch('/api/ai/tutor', {
+        method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ topic, mode, question, context: [learningContext, prior ? 'Recent conversation (for continuity only):\n' + prior : ''].filter(Boolean).join('\n\n').slice(0, 6000) }),
+      });
+      const payload = await response.json();
+      if (!response.ok) {
+        if (response.status === 429 && payload.error === 'ai_quota_exceeded') setPaywallOpen(true);
+        throw new Error(payload.message || payload.error || 'AI request failed');
+      }
+      const result = payload.response || {};
+      const text = typeof result.answer === 'string' ? result.answer : 'I could not format a response. Please try again.';
+      setMessages(current => [...current, { id: crypto.randomUUID(), role: 'assistant', text, keyPoints: result.keyPoints, examPearls: result.examPearls, sourceBasis: result.sourceBasis, followUpQuestion: result.followUpQuestion }]);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'AI unavailable');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return <>
+    <div className="pq-mentor-launcher">
+      <button className={'pq-mentor-fab' + (open ? ' is-open' : '')} onClick={() => setOpen(value => !value)} aria-label={open ? 'Close PLASTQUEST Mentor' : 'Open PLASTQUEST Mentor'} aria-expanded={open}>
+        {open ? <X size={23}/> : <span className="pq-mentor-fab-mark"><Bot size={24}/><Sparkles size={11}/></span>}
+      </button>
+      {!open && <span className="pq-mentor-tooltip">Ask Mentor</span>}
+    </div>
+    {open && <section className="pq-mentor-window" role="dialog" aria-label="PLASTQUEST Mentor chat">
+      <header className="pq-mentor-header">
+        <div className="pq-mentor-avatar"><Bot size={23}/><span/></div>
+        <div className="pq-mentor-heading"><strong>PLASTQUEST Mentor</strong><small>{studyTopic ? 'Lesson-aware · ' + topic : 'Your plastic surgery learning companion'}</small></div>
+        <button onClick={() => setOpen(false)} aria-label="Minimize Mentor"><Minimize2 size={17}/></button>
+        <button onClick={() => setOpen(false)} aria-label="Close Mentor"><X size={18}/></button>
+      </header>
+      <div className="pq-mentor-modebar" aria-label="Tutor mode">
+        {modes.map(item => <button key={item.id} className={mode === item.id ? 'active' : ''} onClick={() => setMode(item.id)}>{item.label}</button>)}
+      </div>
+      <div className="pq-mentor-messages" aria-live="polite">
+        {messages.length === 0 && <div className="pq-mentor-welcome">
+          <div className="pq-mentor-welcome-icon"><Sparkles size={22}/></div>
+          <h3>What are we learning today?</h3>
+          <p>{studyTopic ? 'I am ready to help with ' + topic + '. Ask about a concept, technique or clinical decision.' : 'Ask me anything about plastic surgery, reconstructive principles or exam preparation.'}</p>
+          <div className="pq-mentor-suggestions">
+            {['Explain the key principles', 'Give me a clinical approach', 'Ask me an exam question'].map((q, i) => <button key={q} onClick={() => { setMode(i === 1 ? 'clinical' : i === 2 ? 'challenge' : 'teach'); setDraft(q); }}>{q}</button>)}
+          </div>
+        </div>}
+        {messages.map(message => <article key={message.id} className={'pq-mentor-message ' + message.role}>
+          <div className="pq-mentor-bubble">{message.text}</div>
+          {message.keyPoints?.length ? <div className="pq-mentor-extra"><b>Key points</b><ul>{message.keyPoints.map((point, i) => <li key={i}>{point}</li>)}</ul></div> : null}
+          {message.examPearls?.length ? <div className="pq-mentor-extra"><b>Exam pearls</b><ul>{message.examPearls.map((point, i) => <li key={i}>{point}</li>)}</ul></div> : null}
+          {message.sourceBasis && <small className="pq-mentor-source">{message.sourceBasis}</small>}
+          {message.followUpQuestion && <button className="pq-mentor-followup" onClick={() => { setMode('challenge'); setDraft(message.followUpQuestion || ''); }}>{message.followUpQuestion} <ChevronDown size={13}/></button>}
+        </article>)}
+        {busy && <div className="pq-mentor-typing"><span/><span/><span/> Mentor is thinking…</div>}
+        {error && <div className="pq-mentor-error">{error} <button onClick={() => setError('')}>Dismiss</button></div>}
+        <div ref={endRef}/>
+      </div>
+      <form className="pq-mentor-composer" onSubmit={sendMessage}>
+        <textarea value={draft} onChange={event => setDraft(event.target.value)} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); void sendMessage(); } }} placeholder="Ask your Mentor…" rows={2} disabled={busy}/>
+        <button type="submit" disabled={busy || !draft.trim()} aria-label="Send message"><Send size={17}/></button>
+      </form>
+      <footer className="pq-mentor-footnote"><MessageCircle size={12}/> Educational support · Verify clinical decisions with trusted sources</footer>
+    </section>}
+    <PaywallModal open={paywallOpen} onClose={() => setPaywallOpen(false)}/>
+  </>;
+}

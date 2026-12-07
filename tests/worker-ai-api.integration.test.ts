@@ -396,6 +396,40 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
   });
 
 
+  it("falls back when the primary Gemini model returns HTTP 200 without usable candidate text", async () => {
+    const { cookie } = await createAuthenticatedUser();
+    const requestedModels: string[] = [];
+    network.use(http.post(GEMINI_URL, ({ request }) => {
+      const model = new URL(request.url).pathname.split("/models/")[1].split(":")[0];
+      requestedModels.push(model);
+      if (model === "gemini-3.8-flash") {
+        return HttpResponse.json({ candidates: [{ content: { parts: [] } }] });
+      }
+      return geminiSuccess({
+        answer: "The ALT flap is supplied by perforators from the descending branch of the lateral circumflex femoral artery.",
+        keyPoints: ["Identify the perforator course", "Trace the pedicle"],
+        examPearls: [],
+        memoryHook: "",
+        miniRecall: [],
+        clinicalApplication: "",
+        sourceBasis: "General knowledge only",
+        followUpQuestion: "",
+      });
+    }));
+
+    const response = await postAi("/api/ai/tutor", cookie, {
+      topic: "ALT flap",
+      mode: "teach",
+      question: "Explain the vascular basis of the ALT flap.",
+    });
+
+    expect(response.status).toBe(200);
+    const body = await response.json() as { response: { answer: string }; usage: Record<string, unknown> };
+    expect(body.response.answer).toContain("descending branch");
+    expect(body.usage).not.toHaveProperty("model");
+    expect(requestedModels).toEqual(["gemini-3.8-flash", "gemini-3.5-flash-lite"]);
+  });
+
   it("switches immediately to Flash-Lite when the primary Gemini model is rate limited", async () => {
     const { cookie } = await createAuthenticatedUser();
     const requestedModels: string[] = [];
@@ -424,8 +458,8 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     });
 
     expect(response.status).toBe(200);
-    const body = await response.json() as { usage: { model: string }; response: { answer: string } };
-    expect(body.usage.model).toBe("gemini-3.5-flash-lite");
+    const body = await response.json() as { usage: Record<string, unknown>; response: { answer: string } };
+    expect(body.usage).not.toHaveProperty("model");
     expect(body.response.answer).toContain("descending branch");
     expect(requestedModels).toEqual(["gemini-3.8-flash", "gemini-3.5-flash-lite"]);
   });

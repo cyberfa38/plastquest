@@ -71,7 +71,7 @@ export default function TranslateButton({ contentType, contentId, sourceText }: 
       const ordered: string[] = [];
       for (let index = 0; index < expectedTotal && completed.has(index); index += 1) ordered.push(completed.get(index)!);
       if (requestGeneration === generation.current) {
-        setTranslated(ordered.join('\\n\\n'));
+        setTranslated(ordered.join('\n\n'));
         setProgress(`${completed.size}/${expectedTotal}`);
       }
     };
@@ -95,7 +95,7 @@ export default function TranslateButton({ contentType, contentId, sourceText }: 
         const decoder = new TextDecoder();
         let buffer = '';
         const handleFrame = (frame: string) => {
-          const data = frame.split('\\n').filter(line => line.startsWith('data:')).map(line => line.slice(5).trim()).join('\\n');
+          const data = frame.split('\n').filter(line => line.startsWith('data:')).map(line => line.slice(5).trim()).join('\n');
           if (!data) return;
           const event = JSON.parse(data) as StreamEvent;
           if (event.type === 'chunk') applyChunk(event);
@@ -105,7 +105,7 @@ export default function TranslateButton({ contentType, contentId, sourceText }: 
             done = true;
             expectedTotal = event.total;
             if (event.complete && completed.size === event.total) {
-              const full = Array.from({ length: event.total }, (_, index) => completed.get(index) || '').join('\\n\\n');
+              const full = Array.from({ length: event.total }, (_, index) => completed.get(index) || '').join('\n\n');
               await writeTranslationCache(cacheKey, full);
               if (requestGeneration === generation.current) { setTranslated(full); setProgress(''); }
             } else if (requestGeneration === generation.current) {
@@ -118,7 +118,7 @@ export default function TranslateButton({ contentType, contentId, sourceText }: 
           const { value, done: streamDone } = await reader.read();
           if (streamDone) break;
           buffer += decoder.decode(value, { stream: true });
-          const frames = buffer.split('\\n\\n');
+          const frames = buffer.split('\n\n');
           buffer = frames.pop() || '';
           for (const frame of frames) handleFrame(frame);
         }

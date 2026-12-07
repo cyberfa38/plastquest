@@ -69,6 +69,20 @@ async function recordTranslationMetric(
     metric.chunks ?? 0, metric.failedChunks ?? 0).run();
 }
 
+async function recordTranslationProviderFailure(
+  db: D1Database,
+  failure: { day: string; model: string; category: string; statusCode: number | null; contentType: string; targetLang: string; chunkIndex: number; chunkCount: number; sourceChars: number; providerMs: number }
+): Promise<void> {
+  await db.prepare(
+    `INSERT INTO translation_provider_failures
+      (day, model, category, status_code, content_type, target_lang,
+       chunk_index, chunk_count, source_chars, provider_ms)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+  ).bind(failure.day, failure.model, failure.category, failure.statusCode,
+    failure.contentType, failure.targetLang, failure.chunkIndex, failure.chunkCount,
+    failure.sourceChars, failure.providerMs).run();
+}
+
 type RankingPeriod = "weekly" | "monthly" | "lifetime";
 function periodBounds(period:RankingPeriod, now=new Date()){
  const start=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()));
@@ -455,7 +469,7 @@ export default {
         const requestedDays = Number.parseInt(url.searchParams.get("days") || "14", 10);
         const days = Number.isFinite(requestedDays) ? Math.min(90, Math.max(1, requestedDays)) : 14;
         const since = new Date(Date.now() - (days - 1) * 86400000).toISOString().slice(0, 10);
-        const [client, server] = await Promise.all([
+        const [client, server, providerFailureSummary, providerFailures] = await Promise.all([
           env.DB.prepare(
             `SELECT day, SUM(request_count) AS requests,
                     SUM(first_visible_ms_sum) AS first_visible_ms_sum,
@@ -478,9 +492,22 @@ export default {
                     SUM(CASE WHEN cache_status = 'hit' THEN request_count ELSE 0 END) AS cache_hit_requests
              FROM translation_performance_daily
              WHERE day >= ? GROUP BY day ORDER BY day`
+          ).bind(since).all(),
+          env.DB.prepare(
+            `SELECT category, COUNT(*) AS count
+             FROM translation_provider_failures
+             WHERE day >= ? GROUP BY category ORDER BY count DESC`
+          ).bind(since).all(),
+          env.DB.prepare(
+            `SELECT created_at, model, category, status_code, content_type, target_lang,
+                    chunk_index, chunk_count, source_chars, provider_ms
+             FROM translation_provider_failures
+             WHERE day >= ? ORDER BY id DESC LIMIT 50`
           ).bind(since).all()
         ]);
-        return json({ days, since, client: client.results, server: server.results });
+        return json({ days, since, client: client.results, server: server.results,
+          providerFailureSummary: providerFailureSummary.results,
+          providerFailures: providerFailures.results });
       }
       if (url.pathname === "/api/translate/telemetry" && request.method === "POST") {
         const sessionResult = await requireSession(request, env, url.origin);
@@ -625,6 +652,7 @@ export default {
                   const index = nextIndex++;
                   if (index >= chunks.length) return;
                   const chunk = chunks[index].text;
+                  let providerCallMs = 0;
                   try {
                     const chunkDigest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(chunk));
                     const chunkHash = Array.from(new Uint8Array(chunkDigest)).map(byte => byte.toString(16).padStart(2, "0")).join("");
@@ -715,7 +743,8 @@ ${chunk}`;
                     try {
                       generated = (await callGemini(env, prompt, 3000, { models: [modelName], maxAttempts: 2, retryDelayMs: 300 })).text;
                     } finally {
-                      providerMs += Date.now() - providerStarted;
+                      providerCallMs = Date.now() - providerStarted;
+                      providerMs += providerCallMs;
                     }
                     let parsed: any;
                     try { parsed = JSON.parse(generated); } catch { throw new Error("translation_response_invalid"); }
@@ -737,7 +766,7 @@ ${chunk}`;
                     const providerMatch = rawCode.match(/^gemini_provider_error:(\d+):([a-z_]+)$/);
                     const providerCategory = providerMatch?.[2] || (rawCode === "gemini_timeout" ? "timeout" : rawCode === "gemini_network_error" ? "network_error" : "other");
                     if (rawCode.startsWith("gemini_provider_error:") || rawCode === "gemini_timeout" || rawCode === "gemini_network_error") {
-                      console.warn("[PLASTQUEST translation provider failure]", {
+                      const diagnostic = {
                         model: modelName,
                         status: providerMatch ? Number(providerMatch[1]) : null,
                         category: providerCategory,
@@ -746,7 +775,26 @@ ${chunk}`;
                         chunkIndex: index,
                         chunkCount: chunks.length,
                         sourceChars: chunk.length,
-                      });
+                        providerMs: providerCallMs,
+                      };
+                      console.warn("[PLASTQUEST translation provider failure]", diagnostic);
+                      const safeCategory = ["rate_limited", "access_denied", "model_not_found",
+                        "provider_unavailable", "provider_error", "timeout", "network_error"].includes(providerCategory)
+                        ? providerCategory : "other";
+                      ctx?.waitUntil(recordTranslationProviderFailure(env.DB!, {
+                        day: new Date().toISOString().slice(0, 10),
+                        model: modelName,
+                        category: safeCategory,
+                        statusCode: diagnostic.status,
+                        contentType,
+                        targetLang,
+                        chunkIndex: index,
+                        chunkCount: chunks.length,
+                        sourceChars: chunk.length,
+                        providerMs: providerCallMs,
+                      }).catch(() => {
+                        // Diagnostics are best-effort and must never interrupt translation.
+                      }));
                     }
                     const code = rawCode === "translation_response_invalid"
                       ? "translation_response_invalid"

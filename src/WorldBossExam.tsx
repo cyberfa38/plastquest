@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, Clock3, Crown, Heart, RotateCcw, Share2, Shield, Skull, Swords, Trophy, Zap } from 'lucide-react';
 import { errorHaptic, lightImpactHaptic, successHaptic } from './utils/haptics';
-import { buildBossSession, getBossWorlds, type BossLearnerLevel, type BossMode, type BossQuestion, type BossSession, type BossWorld } from './data/bossExamSources';
+import { buildBossSession, getBossWorldQuestionCounts, getBossWorlds, type BossLearnerLevel, type BossMode, type BossQuestion, type BossSession, type BossWorld } from './data/bossExamSources';
 import './styles.boss-exam.css';
 
 type RematchQuestion = Pick<BossQuestion, 'title' | 'question' | 'options' | 'correct' | 'feedback' | 'source'>;
@@ -69,6 +69,7 @@ export default function WorldBossExam({ onExamComplete }: Props) {
   const [mode, setMode] = useState<BossMode>('standard');
   const [session, setSession] = useState<BossSession | null>(null);
   const [loadingWorld, setLoadingWorld] = useState<string | null>(null);
+  const [questionCounts, setQuestionCounts] = useState<Record<string, number>>({});
   const [loadError, setLoadError] = useState('');
   const [questionIndex, setQuestionIndex] = useState(0);
   const [choice, setChoice] = useState<number | null>(null);
@@ -83,6 +84,17 @@ export default function WorldBossExam({ onExamComplete }: Props) {
   const [timedOut, setTimedOut] = useState(false);
   const [result, setResult] = useState<RunResult | null>(null);
   const [sharing, setSharing] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    setQuestionCounts({});
+    void getBossWorldQuestionCounts(level).then(counts => {
+      if (active) setQuestionCounts(counts);
+    }).catch(() => {
+      if (active) setQuestionCounts({});
+    });
+    return () => { active = false; };
+  }, [level]);
 
   const question = session?.questions[questionIndex] || null;
   const totalQuestions = session?.questions.length || 0;
@@ -170,11 +182,11 @@ export default function WorldBossExam({ onExamComplete }: Props) {
       <div className="boss-level-hint">{levels.find(item => item.value === level)?.hint} <span>·</span> {modes.find(item => item.value === mode)?.hint}</div>
     </section>
     {loadError && <div className="boss-error" role="alert">{loadError}</div>}
-    <div className="boss-world-grid">{worlds.map(world => <button className="boss-world-card" key={world.id} onClick={() => void start(world)} disabled={loadingWorld !== null}>
-      <div className="boss-world-card-top"><span className="boss-world-emoji">{world.emoji}</span><span className="boss-world-count">15–20 QUESTIONS</span></div>
+    <div className="boss-world-grid">{worlds.map(world => <button className="boss-world-card" key={world.id} onClick={() => void start(world)} disabled={loadingWorld !== null || questionCounts[world.id] === 0}>
+      <div className="boss-world-card-top"><span className="boss-world-emoji">{world.emoji}</span><span className="boss-world-count">{questionCounts[world.id] === undefined ? "CHECKING…" : `${questionCounts[world.id]} QUESTIONS`}</span></div>
       <h2>{world.name}</h2><p>{world.description}</p>
       <div className="boss-world-meta"><span>{world.sourceCount} Study Room sources</span><span>{world.caseCount} case files</span></div>
-      <div className="boss-world-cta">{loadingWorld === world.id ? 'Building your arena…' : 'Enter arena'} <span>→</span></div>
+      <div className="boss-world-cta">{loadingWorld === world.id ? 'Building your arena…' : questionCounts[world.id] === 0 ? 'Questions coming soon' : 'Enter arena'} <span>→</span></div>
     </button>)}</div>
   </div>;
 
@@ -198,7 +210,7 @@ export default function WorldBossExam({ onExamComplete }: Props) {
         <button className="secondary-action" onClick={backToArena}>Choose another boss</button>
       </div>
       {loadError && <div className="boss-error" role="alert">{loadError}</div>}
-      {result.missed.length > 0 && <section className="boss-weak-points"><h2>Weak points to rematch</h2>{result.missed.map(item => <article key={item.id}><span>{item.topic}</span><b>{item.title}</b><p>{item.question}</p><small>Source: {item.source}</small></article>)}</section>}
+      {result.missed.length > 0 && <section className="boss-weak-points"><h2>Weak points to rematch</h2>{result.missed.map(item => <article key={item.id}><span>{item.topic}</span><b>{item.title}</b><p>{item.question}</p></article>)}</section>}
     </div>;
   }
 
@@ -232,7 +244,7 @@ export default function WorldBossExam({ onExamComplete }: Props) {
       <div className="boss-answer-options">{question.options.map((option, index) => <button key={index} className={'boss-answer-option ' + (choice === index ? 'selected' : '') + (answered && index === question.correct ? ' correct' : '') + (answered && choice === index && index !== question.correct ? ' incorrect' : '')} disabled={answered} onClick={() => { void lightImpactHaptic(); setChoice(index); }}>{option}</button>)}</div>
       {answered && <div className={'boss-answer-feedback ' + (choice === question.correct && !timedOut ? 'is-correct' : 'is-wrong')}>
         <b>{timedOut ? 'TIME EXPIRED' : choice === question.correct ? 'DIRECT HIT' : question.criticalSafety ? 'CRITICAL SAFETY ERROR · HEART LOST' : 'BOSS BLOCKED THE ATTACK'}</b>
-        <p>{question.feedback}</p><small>Source: {question.source}</small>
+        <p>{question.feedback}</p>
       </div>}
       <div className="boss-question-actions">{!answered
         ? <button className="complete-topic" disabled={choice === null} onClick={() => resolveAnswer(choice)}><Shield size={15}/> Lock decision</button>

@@ -186,7 +186,7 @@ async function settleAiReservation(env:Env,userId:string,id:string,outcome:"comm
 async function entitlementPayload(env:Env,userId:string){
  const ent=await getEntitlement(env,userId),features={} as Record<AiFeature,{limit:number;used:number;reserved:number;remaining:number}>;
  for(const feature of ["ai_oral_exam","ai_evaluator","ai_tutor"] as AiFeature[]){const usage=await readAiUsage(env,userId,feature),limit=AI_DAILY_LIMITS[ent.plan][feature];features[feature]={limit,used:usage.used,reserved:usage.reserved,remaining:Math.max(0,limit-usage.used-usage.reserved)}}
- return{plan:ent.plan,status:ent.row?.status||"active",source:ent.row?.source||"default",provider:ent.row?.provider||null,productId:ent.row?.product_id||null,currentPeriodStart:ent.row?.current_period_start||null,currentPeriodEnd:ent.row?.current_period_end||null,features,billing:{provider:"app_store_pending",purchasesEnabled:false,restorePurchasesEnabled:false},resetsAt:"00:00 UTC"}
+ return{plan:ent.plan,status:ent.row?.status||"active",source:ent.row?.source||"default",provider:ent.row?.provider||null,productId:ent.row?.product_id||null,currentPeriodStart:ent.row?.current_period_start||null,currentPeriodEnd:ent.row?.current_period_end||null,features,billing:{provider:env.REVENUECAT_WEBHOOK_SECRET && env.REVENUECAT_ENTITLEMENT_ID ? "revenuecat" : "not_configured",purchasesEnabled:Boolean(env.REVENUECAT_WEBHOOK_SECRET && env.REVENUECAT_ENTITLEMENT_ID),restorePurchasesEnabled:Boolean(env.REVENUECAT_WEBHOOK_SECRET && env.REVENUECAT_ENTITLEMENT_ID)},resetsAt:"00:00 UTC"}
 }
 
 export default {
@@ -199,17 +199,8 @@ export default {
       const cookieNames=cookieHeader.split(";").map(x=>x.trim().split("=")[0]).filter(Boolean);
       return json({ configured: !!env.DB && !!env.BETTER_AUTH_SECRET, googleConfigured: !!env.GOOGLE_CLIENT_ID && !!env.GOOGLE_CLIENT_SECRET, databaseConfigured: !!env.DB, secretConfigured: !!env.BETTER_AUTH_SECRET, requestOrigin: url.origin, canonicalAuthUrl: env.BETTER_AUTH_URL || "https://plastquest.frknyldz38.workers.dev", cookiePresent:cookieHeader.length>0,cookieNames,sessionFound,sessionError });
     }
-    if (url.pathname === "/api/auth-debug" && request.method === "GET") {
-      if (!env.DB) return json({ endpoint: "oauth-debug-v2", error: "database_not_configured" }, 503);
-      try {
-        await env.DB.prepare("CREATE TABLE IF NOT EXISTS oauth_debug_logs (id INTEGER PRIMARY KEY AUTOINCREMENT, event TEXT NOT NULL, method TEXT NOT NULL, path TEXT NOT NULL, has_code INTEGER NOT NULL DEFAULT 0, has_state INTEGER NOT NULL DEFAULT 0, provider_error TEXT, status INTEGER, redirect_path TEXT, has_set_cookie INTEGER DEFAULT 0, cookie_names TEXT, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)").run();
-        try { await env.DB.prepare("ALTER TABLE oauth_debug_logs ADD COLUMN has_set_cookie INTEGER DEFAULT 0").run(); } catch {}
-        try { await env.DB.prepare("ALTER TABLE oauth_debug_logs ADD COLUMN cookie_names TEXT").run(); } catch {}
-        const rows = await env.DB.prepare("SELECT id, event, method, path, has_code, has_state, provider_error, status, redirect_path, has_set_cookie, cookie_names, created_at FROM oauth_debug_logs ORDER BY id DESC LIMIT 12").all();
-        return json({ endpoint: "oauth-debug-v2", deployed: true, logs: rows.results || [] });
-      } catch (error) {
-        return json({ endpoint: "oauth-debug-v2", error: "debug_query_failed", detail: error instanceof Error ? error.message : String(error) }, 500);
-      }
+    if (url.pathname === "/api/auth-debug") {
+      return json({ error: "not_found" }, 404);
     }
     if (url.pathname.startsWith("/api/auth/")) {
       if (!env.DB || !env.BETTER_AUTH_SECRET) return json({ error: "auth_not_configured" }, 503);

@@ -30,6 +30,11 @@ jobs:
         run: npm install
 
       - name: Build application
+        env:
+          VITE_REVENUECAT_IOS_API_KEY: ${{ secrets.VITE_REVENUECAT_IOS_API_KEY }}
+          VITE_REVENUECAT_MONTHLY_PRODUCT_ID: ${{ vars.VITE_REVENUECAT_MONTHLY_PRODUCT_ID }}
+          VITE_REVENUECAT_YEARLY_PRODUCT_ID: ${{ vars.VITE_REVENUECAT_YEARLY_PRODUCT_ID }}
+          VITE_REVENUECAT_ENTITLEMENT_ID: ${{ vars.VITE_REVENUECAT_ENTITLEMENT_ID }}
         run: npm run build
 
       - name: Validate Cloudflare credentials

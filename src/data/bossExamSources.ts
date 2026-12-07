@@ -43,16 +43,16 @@ export type BossSession = {
 const worlds: BossWorldDefinition[] = [
   {
     id: 'head-neck', name: 'Head & Neck', emoji: '🧠',
-    description: 'Facial trauma and fractures, head and neck oncology, lip and nasal reconstruction',
+    description: 'Facial trauma, head and neck oncology, lip and nasal reconstruction',
     sources: [
+      () => import('../LearningEngine/headNeckCancerLesson').then(m => m.headNeckCancerLesson),
+      () => import('../LearningEngine/softTissueSarcomaLesson').then(m => m.softTissueSarcomaLesson),
+      () => import('../LearningEngine/giantHairyNevusLesson').then(m => m.giantHairyNevusLesson),
       () => import('../LearningEngine/facialTraumaLesson').then(m => m.facialTraumaLesson),
       () => import('../LearningEngine/facialFracturesLesson').then(m => m.facialFracturesLesson),
       () => import('../LearningEngine/mandibularFracturesLesson').then(m => m.mandibularFracturesLesson),
-      () => import('../LearningEngine/headNeckCancerLesson').then(m => m.headNeckCancerLesson),
-      () => import('../LearningEngine/lipReconstructionLesson').then(m => m.lipReconstructionLesson),
-      () => import('../LearningEngine/nasalReconstructionLesson').then(m => m.nasalReconstructionLesson),
     ],
-    caseMatches: item => /face|head|neck|lip|nose|oral|cancer/i.test(item.tags.join(' ') + ' ' + item.title) || item.world === 'Face Cancer',
+    caseMatches: item => /face|head|neck|lip|nose|oral|cancer|mandible|maxilla|zygoma|le fort|orbital fracture|facial fracture|facial trauma/i.test(item.tags.join(' ') + ' ' + item.title) || item.world === 'Face Cancer' || item.world === 'Facial Trauma',
   },
   {
     id: 'breast', name: 'Breast', emoji: '🫶',
@@ -162,16 +162,26 @@ function isCriticalSafetyQuestion(question: LessonQuestion): boolean {
   return question.criticalSafety === true;
 }
 
+function cleanBoardText(value: string): string {
+  return value
+    .replace(/\bAccording to (?:the )?source,?\s*/gi, '')
+    .replace(/\bBased on UEMS(?:\s+\d{4})?,?\s*/gi, '')
+    .replace(/\bIn this chapter,?\s*/gi, '')
+    .replace(/\bAccording to our curriculum,?\s*/gi, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
 function adaptQuestion(lesson: PlasticSurgeryLesson, question: LessonQuestion): BossQuestion {
   return {
     id: lesson.id + ':' + question.id,
     topic: lesson.topic,
-    title: question.sourceTopic || lesson.topic,
-    question: question.prompt,
-    options: question.options,
+    title: cleanBoardText(question.sourceTopic || lesson.topic),
+    question: cleanBoardText(question.prompt),
+    options: question.options.map(cleanBoardText),
     correct: question.correctIndex,
-    feedback: [question.answer, question.explanation].filter(Boolean).join('\n\n'),
-    source: question.sourceId || lesson.sources.map(source => source.sourceId).filter(Boolean).join(', ') || lesson.topic,
+    feedback: [question.answer, question.explanation].filter(Boolean).map(cleanBoardText).join('\n\n'),
+    source: '',
     difficulty: question.difficulty || 'core',
     criticalSafety: isCriticalSafetyQuestion(question),
   };
@@ -181,6 +191,24 @@ function levelFilter(level: BossLearnerLevel, question: BossQuestion): boolean {
   if (level === 'medical-student') return ['foundational', 'core'].includes(question.difficulty);
   if (level === 'junior-resident') return ['core', 'advanced'].includes(question.difficulty);
   return ['core', 'advanced', 'board'].includes(question.difficulty);
+}
+
+async function loadEligibleQuestions(world: BossWorldDefinition, level: BossLearnerLevel): Promise<BossQuestion[]> {
+  const loaded = await Promise.all(world.sources.map(async load => {
+    try { return await load(); } catch { return null; }
+  }));
+  const lessons = loaded.filter((lesson): lesson is PlasticSurgeryLesson => !!lesson);
+  const pool = lessons.flatMap(lesson =>
+    (lesson.knowledgeCheck || [])
+      .filter(isReviewedQuestion)
+      .map(question => adaptQuestion(lesson, question))
+  );
+  return [...new Map(pool.map(question => [question.id, question])).values()].filter(question => levelFilter(level, question));
+}
+
+export async function getBossWorldQuestionCounts(level: BossLearnerLevel): Promise<Record<string, number>> {
+  const entries = await Promise.all(worlds.map(async world => [world.id, (await loadEligibleQuestions(world, level)).length] as const));
+  return Object.fromEntries(entries);
 }
 
 function targetQuestionCount(level: BossLearnerLevel): number {
@@ -218,21 +246,11 @@ export async function buildBossSession(worldId: string, level: BossLearnerLevel)
   const definition = worlds.find(world => world.id === worldId);
   if (!definition) throw new Error('Boss world not found.');
 
-  const loaded = await Promise.all(definition.sources.map(async load => {
-    try { return await load(); } catch { return null; }
-  }));
-  const lessons = loaded.filter((lesson): lesson is PlasticSurgeryLesson => !!lesson);
-  const pool = lessons.flatMap(lesson =>
-    (lesson.knowledgeCheck || [])
-      .filter(isReviewedQuestion)
-      .map(question => adaptQuestion(lesson, question))
-  );
-  const unique = [...new Map(pool.map(question => [question.id, question])).values()];
-  const filtered = unique.filter(question => levelFilter(level, question));
+  const filtered = await loadEligibleQuestions(definition, level);
   // Never silently mix lower-level questions into a higher-level session.
-  // If this level has too few reviewed questions, keep the world unavailable until its pool is ready.
-  if (filtered.length < 15) {
-    throw new Error(`This world has only ${filtered.length} eligible ${level.replace('-', ' ')} questions. At least 15 are required; no questions were invented or borrowed from another level.`);
+  // Use the full eligible pool when it is smaller than the target; never borrow questions from another level.
+  if (filtered.length === 0) {
+    throw new Error(`No reviewed questions are currently available for ${definition.name} at ${level.replace('-', ' ')} level.`);
   }
 
   const eligible = filtered;

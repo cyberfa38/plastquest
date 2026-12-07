@@ -1258,8 +1258,15 @@ Return ONLY valid JSON with keys: {"answer":"markdown explanation","keyPoints":[
 Candidate: "+t.answer).join("\
 \
 ");
-          await env.DB.prepare("INSERT INTO ai_evaluations (id, user_id, topic, question, answer, score, evaluation_json, weak_point_tags_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?)").bind(evaluationId,sessionResult.user.id,"Live Oral Exam: "+topic,"Interactive five-question oral exam",transcript,oralEvaluation.score,JSON.stringify(oralEvaluation),JSON.stringify(oralEvaluation.weakPointTags)).run();
-          result.evaluationId=evaluationId;
+          try {
+            await env.DB.prepare("INSERT INTO ai_evaluations (id, user_id, topic, question, answer, score, evaluation_json, weak_point_tags_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?)").bind(evaluationId,sessionResult.user.id,"Live Oral Exam: "+topic,"Interactive five-question oral exam",transcript,oralEvaluation.score,JSON.stringify(oralEvaluation),JSON.stringify(oralEvaluation.weakPointTags)).run();
+            result.evaluationId=evaluationId;
+          } catch (error) {
+            // The completed exam is already durably saved in ai_oral_exam_sessions.
+            // Do not turn a successful exam into an API failure or refund its credit
+            // merely because the secondary analytics/history row could not be written.
+            console.error("oral_exam_evaluation_history_save_failed",error instanceof Error?error.message:"unknown");
+          }
         }
         return json(result);
       }

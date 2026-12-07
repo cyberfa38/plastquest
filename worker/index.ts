@@ -222,7 +222,7 @@ export default {
             const location = authResponse.headers.get("location");
             const redirectPath = location ? (()=>{try{return new URL(location,url.origin).pathname}catch{return "invalid_location"}})() : null;
             const setCookie = authResponse.headers.get("set-cookie") || "";
-            const cookieNames = setCookie.split(/,\\s*(?=[^;,]+=)/).map(part=>part.split(";")[0].split("=")[0].trim()).filter(Boolean);
+            const cookieNames = setCookie.split(/,\s*(?=[^;,]+=)/).map(part=>part.split(";")[0].split("=")[0].trim()).filter(Boolean);
             await env.DB.prepare("INSERT INTO oauth_debug_logs (event,method,path,has_code,has_state,provider_error,status,redirect_path,has_set_cookie,cookie_names) VALUES (?,?,?,?,?,?,?,?,?,?)")
               .bind("callback_response",request.method,url.pathname,url.searchParams.has("code")?1:0,url.searchParams.has("state")?1:0,url.searchParams.get("error"),authResponse.status,redirectPath,setCookie?1:0,JSON.stringify(cookieNames)).run();
           } catch (e) { console.error("[PLASTQUEST OAuth audit response write failed]",e instanceof Error?e.message:String(e)); }
@@ -435,25 +435,25 @@ export default {
         // Split on paragraph boundaries first; only split oversized paragraphs at
         // sentence/word boundaries. This keeps headings, lists and clinical units together.
         const splitForTranslation = (text: string, maxChars = 4200): string[] => {
-          const paragraphs = text.split(/(\\n\\s*\\n)/);
+          const paragraphs = text.split(/(\n\s*\n)/);
           const chunks: string[] = [];
           let current = "";
           const push = () => { if (current.trim()) chunks.push(current.trim()); current = ""; };
           for (const part of paragraphs) {
-            if (/^\\n\\s*\\n$/.test(part)) {
+            if (/^\n\s*\n$/.test(part)) {
               if (current && current.length + part.length <= maxChars) current += part;
               continue;
             }
             if (part.length <= maxChars) {
               if (current && current.length + part.length + 2 > maxChars) push();
-              current += (current ? "\\n\\n" : "") + part;
+              current += (current ? "\n\n" : "") + part;
               continue;
             }
             push();
-            const sentences = part.match(/[^.!?]+[.!?]+(?:\\s+|$)|[^.!?]+$/g) || [part];
+            const sentences = part.match(/[^.!?]+[.!?]+(?:\s+|$)|[^.!?]+$/g) || [part];
             for (const sentence of sentences) {
               if (sentence.length > maxChars) {
-                const words = sentence.split(/(\\s+)/);
+                const words = sentence.split(/(\s+)/);
                 let segment = "";
                 for (const word of words) {
                   if (segment.length + word.length > maxChars) { if (segment.trim()) chunks.push(segment.trim()); segment = ""; }
@@ -485,7 +485,7 @@ export default {
         let firstChunkMs: number | null = null;
         const emit = (event: Record<string, unknown>) => {
           if (!streamController) return;
-          streamController.enqueue(encoder.encode(`data: ${JSON.stringify(event)}\\n\\n`));
+          streamController.enqueue(encoder.encode(`data: ${JSON.stringify(event)}\n\n`));
         };
         const stream = new ReadableStream<Uint8Array>({
           start(controller) {
@@ -909,7 +909,7 @@ Return ONLY valid JSON with keys: {"answer":"markdown explanation","keyPoints":[
         await settleAiReservation(env,sessionResult.user.id,quota.reservationId,"committed");
         if(stage==="continue"&&history.length>=5&&env.DB){
           const evaluationId=crypto.randomUUID();
-          const oralEvaluation={score:Math.max(0,Math.min(10,result.score)),maxScore:10,overall:result.summary||"Live oral examination completed.",strengths:result.strengths||[],missingPoints:result.criticalOmissions||[],criticalOmissions:result.criticalOmissions||[],clinicalReasoning:"Assessed across the interactive oral exam.",communication:"Assessed across the interactive oral exam.",improvedAnswer:result.idealOralAnswer||((result.questionReviews||[]).map((q:any)=>q.idealAnswer||"").filter(Boolean).join("\\n\\n")),nextDrill:"Repeat this topic using the model answers and examiner expected points.",weakPointTags:result.weakPointTags||[],rubricScores:result.rubricScores||{},questionReviews:result.questionReviews||[],caseSummary:result.caseSummary||"",prioritizedAssessment:result.prioritizedAssessment||[],focusedHistoryAndExamination:result.focusedHistoryAndExamination||[],investigations:result.investigations||[],likelyDiagnosisAndClassification:result.likelyDiagnosisAndClassification||"",stepByStepManagement:result.stepByStepManagement||[],biologicalOptimization:result.biologicalOptimization||[],perioperativePlan:result.perioperativePlan||[],complicationsAndMonitoring:result.complicationsAndMonitoring||[],rehabilitationAndFollowUp:result.rehabilitationAndFollowUp||[],idealOralAnswer:result.idealOralAnswer||""};
+          const oralEvaluation={score:Math.max(0,Math.min(10,result.score)),maxScore:10,overall:result.summary||"Live oral examination completed.",strengths:result.strengths||[],missingPoints:result.criticalOmissions||[],criticalOmissions:result.criticalOmissions||[],clinicalReasoning:"Assessed across the interactive oral exam.",communication:"Assessed across the interactive oral exam.",improvedAnswer:result.idealOralAnswer||((result.questionReviews||[]).map((q:any)=>q.idealAnswer||"").filter(Boolean).join("\n\n")),nextDrill:"Repeat this topic using the model answers and examiner expected points.",weakPointTags:result.weakPointTags||[],rubricScores:result.rubricScores||{},questionReviews:result.questionReviews||[],caseSummary:result.caseSummary||"",prioritizedAssessment:result.prioritizedAssessment||[],focusedHistoryAndExamination:result.focusedHistoryAndExamination||[],investigations:result.investigations||[],likelyDiagnosisAndClassification:result.likelyDiagnosisAndClassification||"",stepByStepManagement:result.stepByStepManagement||[],biologicalOptimization:result.biologicalOptimization||[],perioperativePlan:result.perioperativePlan||[],complicationsAndMonitoring:result.complicationsAndMonitoring||[],rehabilitationAndFollowUp:result.rehabilitationAndFollowUp||[],idealOralAnswer:result.idealOralAnswer||""};
           const transcript=history.map(t=>"Examiner: "+t.question+"\
 Candidate: "+t.answer).join("\
 \

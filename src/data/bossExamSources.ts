@@ -43,8 +43,11 @@ export type BossSession = {
 const worlds: BossWorldDefinition[] = [
   {
     id: 'head-neck', name: 'Head & Neck', emoji: '🧠',
-    description: 'Head and neck oncology, lip and nasal reconstruction',
+    description: 'Facial trauma and fractures, head and neck oncology, lip and nasal reconstruction',
     sources: [
+      () => import('../LearningEngine/facialTraumaLesson').then(m => m.facialTraumaLesson),
+      () => import('../LearningEngine/facialFracturesLesson').then(m => m.facialFracturesLesson),
+      () => import('../LearningEngine/mandibularFracturesLesson').then(m => m.mandibularFracturesLesson),
       () => import('../LearningEngine/headNeckCancerLesson').then(m => m.headNeckCancerLesson),
       () => import('../LearningEngine/lipReconstructionLesson').then(m => m.lipReconstructionLesson),
       () => import('../LearningEngine/nasalReconstructionLesson').then(m => m.nasalReconstructionLesson),

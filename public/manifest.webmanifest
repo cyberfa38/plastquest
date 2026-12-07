@@ -1,1 +1,17 @@
-{"name":"PLASTQUEST — Plastic Surgery Mastery RPG","short_name":"PLASTQUEST","description":"Learn plastic surgery. Think like a plastic surgeon. Present like a specialist.","start_url":"/","display":"standalone","background_color":"#090c11","theme_color":"#090c11"}
+{
+  "name": "PLASTQUEST — Plastic Surgery Mastery RPG",
+  "short_name": "PLASTQUEST",
+  "description": "Learn plastic surgery. Think like a plastic surgeon. Present like a specialist.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090c11",
+  "theme_color": "#0B1120",
+  "icons": [
+    {
+      "src": "/plastquest-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

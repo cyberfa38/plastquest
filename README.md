@@ -2,66 +2,105 @@
 
 **Mission:** Learn plastic surgery. Think like a plastic surgeon. Present like a specialist.
 
-Mobile-first learning platform for plastic surgery residents, built around competency-based learning, clinical cases, oral examination practice, and spaced repetition.
+PLASTQUEST is a mobile-first plastic surgery learning platform for medical students, residents, board candidates and practising specialists. Its learning loop connects structured study, active recall, clinical application and oral-exam performance.
 
-## v0.1 Foundation
-- React + TypeScript + Vite
-- Responsive dark med-tech RPG dashboard
-- 8 curriculum worlds
-- XP, level progression, daily quest completion
-- Local browser persistence for prototype progress
-- Boss Exam score records, XP, weak-point tracking and adaptive Rematch Quests
-- PWA manifest foundation
-- Cloudflare Worker API (`/api/health`, `/api/meta`, authenticated `/api/me` and `/api/profile`, cloud progress snapshot routes)
-- Better Auth email/password authentication scaffold with protected account endpoints
-- Cloudflare Workers static asset deployment configuration
-- EU D1 schema migrations for member profiles, Better Auth, and cloud progress snapshots
+## Product experience
+
+- **Study Room:** curriculum-based lessons and knowledge checks.
+- **Flashcards:** active recall and spaced review.
+- **Case Arena:** structured clinical case practice.
+- **Boss Arena:** reviewed question pools, learner levels and timed or untimed challenge modes.
+- **AI Oral Exam, Evaluator and Tutor:** interactive practice with server-side usage limits.
+- **Progression:** XP, quests, streaks, weak-point review and adaptive rematches.
+- **Accounts and sync:** Better Auth with Cloudflare Worker and EU D1 persistence.
+- **Translation:** server translation endpoint with D1 cache and privacy-safe aggregate performance metrics.
+- **Membership:** Free/Pro entitlement model and RevenueCat integration points for iOS.
 
 ## Learning loop
-Learn → Recall → Apply → Present → Defend → Revisit
+
+Learn → Recall → Apply → Present → Defend → Improve
 
 ## Curriculum worlds
+
 Congenital · Trauma · Burns · Hand Surgery · Tumours · Reconstruction · Aesthetic · Breast
 
-## Run locally
+## Local development
+
 ```bash
 npm install
 npm run dev
 ```
 
-## Build
+## Validation
+
 ```bash
 npm run build
-```
-
-## Deploy to Cloudflare Workers
-The repository includes `wrangler.jsonc`, configured to serve the Vite build output in `dist` as static assets, route API requests to the Worker, and bind the EU D1 database. The repository includes Better Auth and protected profile/progress endpoints. Production authentication and cloud sync are not yet verified: deployment secrets, remote migrations and end-to-end tests remain outstanding.
-
-```bash
-npm run deploy
-```
-
-## Worker / D1 development
-
-```bash
-npm run dev:worker
-npm run d1:migrate:local
-npm run d1:migrate:remote
 npm run worker:check
 ```
 
-D1 database: `plastquest-db` (EU jurisdiction, Eastern Europe primary). Earlier setup recorded migration `0001_member_progress.sql` as applied; remote status of the newer authentication and progress-sync migrations must be re-verified before production testing.
+The build runs the content-quality and routing checks, TypeScript checks for the app and Worker, and the Vite production build. `worker:check` runs Wrangler's deployment dry-run.
 
-For Git-connected deployments, configure the build command as `npm run build` and the deploy command as `npx wrangler deploy` (if the Cloudflare setup asks for separate commands).
+## Cloudflare architecture and deployment
+
+- Vite static assets are built into `dist`.
+- `worker/index.ts` serves the same-origin `/api/*` routes.
+- `wrangler.jsonc` binds the EU D1 database `plastquest-db`.
+- D1 migrations are stored in `migrations/` and are applied in order.
+- `.github/workflows/deploy.yml` runs on pushes to `main`: install, build, apply pending remote D1 migrations, then deploy the Worker and assets.
+
+Required GitHub Actions secrets:
+- `CLOUDFLARE_API_TOKEN`
+- `CLOUDFLARE_ACCOUNT_ID`
+- `VITE_REVENUECAT_IOS_API_KEY` (public iOS SDK key; embedded in the iOS client bundle)
+
+Optional GitHub Actions variables:
+- `VITE_REVENUECAT_MONTHLY_PRODUCT_ID`
+- `VITE_REVENUECAT_YEARLY_PRODUCT_ID`
+- `VITE_REVENUECAT_ENTITLEMENT_ID` (defaults to `pro`)
+
+Configure Worker-side RevenueCat webhook settings separately:
+- `REVENUECAT_WEBHOOK_SECRET` as a Worker secret.
+- `REVENUECAT_WEBHOOK_AUTHORIZATION` as an optional Worker secret.
+- `REVENUECAT_ENTITLEMENT_ID` as a Worker variable, matching the RevenueCat entitlement identifier.
+
+Never place the RevenueCat webhook signing secret in a `VITE_*` variable. Vite variables are public client configuration.
+
+## D1 migrations
+
+The repository migration history currently includes `0001` through `0013`. Apply migrations through Wrangler; do not edit or renumber already-applied migration files.
+
+Local:
+```bash
+npm run d1:migrate:local
+```
+
+Remote (review the target and pending migration list before applying manually):
+```bash
+npm run d1:migrate:remote
+```
+
+The production deploy workflow applies pending remote migrations before deploying the Worker. A successful build/deploy is not a substitute for end-to-end testing of authentication, purchases, webhook delivery or restore flows.
+
+## iOS
+
+Capacitor configuration is present in `capacitor.config.ts`. Generate/sync the native iOS project with the Capacitor CLI, then configure Apple signing, App Store Connect products and RevenueCat offerings before TestFlight distribution.
+
+```bash
+npm run cap:sync
+npm run cap:ios
+npm run cap:open:ios
+```
+
+## Content integrity
+
+Clinical questions and teaching content must remain traceable to approved source material and review status. Do not invent unsupported clinical facts or silently replace source-specific guidance. Educational content is not a substitute for clinical judgement or local protocols.
 
 ## Roadmap
-1. Foundation and dashboard
-2. Study engine and curriculum topic pages
-3. Case Arena
-4. Oral Examiner mode
-5. Membership/authentication: sign-up, login, password reset, profile, protected content and admin/founder roles
-6. Cloud persistence per authenticated user (Cloudflare Worker API + D1; Better Auth planned)
-7. Membership entitlements / subscription tiers and premium access controls
-8. Adaptive spaced repetition, Rematch Quest mastery and analytics
 
-Educational material will be original, referenced learning content; copyrighted textbooks will not be reproduced wholesale.
+1. Stabilize clinical question pools, security and billing configuration.
+2. Validate complete learner journeys and the iOS purchase lifecycle.
+3. Run a small TestFlight beta and measure activation, retention and learning outcomes.
+4. Expand premium learning pathways and interactive anatomy/reconstruction tools.
+5. Validate institutional licensing and additional board-exam pathways.
+
+PLASTQUEST aims to publish original, referenced educational material and does not reproduce copyrighted textbooks wholesale.

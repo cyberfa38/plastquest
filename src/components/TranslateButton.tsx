@@ -94,7 +94,7 @@ export default function TranslateButton({ contentType, contentId, sourceText }: 
         const reader = response.body.getReader();
         const decoder = new TextDecoder();
         let buffer = '';
-        const handleFrame = (frame: string) => {
+        const handleFrame = async (frame: string) => {
           const data = frame.split('\n').filter(line => line.startsWith('data:')).map(line => line.slice(5).trim()).join('\n');
           if (!data) return;
           const event = JSON.parse(data) as StreamEvent;
@@ -120,10 +120,10 @@ export default function TranslateButton({ contentType, contentId, sourceText }: 
           buffer += decoder.decode(value, { stream: true });
           const frames = buffer.split('\n\n');
           buffer = frames.pop() || '';
-          for (const frame of frames) handleFrame(frame);
+          for (const frame of frames) await handleFrame(frame);
         }
         buffer += decoder.decode();
-        if (buffer.trim()) handleFrame(buffer);
+        if (buffer.trim()) await handleFrame(buffer);
         if (!done) throw new Error('translation_stream_incomplete');
       } else {
         const payload = await response.json();

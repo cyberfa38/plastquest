@@ -443,39 +443,41 @@ export default {
 
         // Split on paragraph boundaries first; only split oversized paragraphs at
         // sentence/word boundaries. This keeps headings, lists and clinical units together.
-        const splitForTranslation = (text: string, maxChars = 4200): string[] => {
-          const paragraphs = text.split(/(\n\s*\n)/);
-          const chunks: string[] = [];
-          let current = "";
-          const push = () => { if (current.trim()) chunks.push(current.trim()); current = ""; };
-          for (const part of paragraphs) {
-            if (/^\n\s*\n$/.test(part)) {
-              if (current && current.length + part.length <= maxChars) current += part;
-              continue;
+        const splitForTranslation = (source: string, maxChars = 4200): Array<{ text: string; separatorAfter: string }> => {
+          const chunks: Array<{ text: string; separatorAfter: string }> = [];
+          let cursor = 0;
+          while (cursor < source.length) {
+            if (source.length - cursor <= maxChars) {
+              chunks.push({ text: source.slice(cursor), separatorAfter: "" });
+              break;
             }
-            if (part.length <= maxChars) {
-              if (current && current.length + part.length + 2 > maxChars) push();
-              current += (current ? "\n\n" : "") + part;
-              continue;
+            const limit = cursor + maxChars;
+            const window = source.slice(cursor, limit);
+            const minBoundary = Math.floor(maxChars * 0.55);
+            let bodyEnd = -1;
+            let separatorEnd = -1;
+            const paragraph = /\n[\t ]*\n+/g;
+            let match: RegExpExecArray | null;
+            while ((match = paragraph.exec(window)) !== null) {
+              if (match.index >= minBoundary) { bodyEnd = cursor + match.index; separatorEnd = bodyEnd + match[0].length; }
             }
-            push();
-            const sentences = part.match(/[^.!?]+[.!?]+(?:\s+|$)|[^.!?]+$/g) || [part];
-            for (const sentence of sentences) {
-              if (sentence.length > maxChars) {
-                const words = sentence.split(/(\s+)/);
-                let segment = "";
-                for (const word of words) {
-                  if (segment.length + word.length > maxChars) { if (segment.trim()) chunks.push(segment.trim()); segment = ""; }
-                  segment += word;
-                }
-                if (segment.trim()) chunks.push(segment.trim());
-              } else if (current && current.length + sentence.length > maxChars) {
-                push(); current = sentence;
-              } else current += sentence;
+            if (bodyEnd < 0) {
+              const sentence = /[.!?](?:["')\]]*)[\t ]+/g;
+              while ((match = sentence.exec(window)) !== null) {
+                if (match.index >= minBoundary) { bodyEnd = cursor + match.index + match[0].trimEnd().length; separatorEnd = cursor + match.index + match[0].length; }
+              }
             }
+            if (bodyEnd < 0) {
+              const whitespace = /\s+/g;
+              while ((match = whitespace.exec(window)) !== null) {
+                if (match.index >= minBoundary) { bodyEnd = cursor + match.index; separatorEnd = bodyEnd + match[0].length; }
+              }
+            }
+            if (bodyEnd <= cursor) { bodyEnd = limit; separatorEnd = limit; }
+            chunks.push({ text: source.slice(cursor, bodyEnd), separatorAfter: source.slice(bodyEnd, separatorEnd) });
+            cursor = separatorEnd;
           }
-          push();
-          return chunks.length ? chunks : [text];
+          return chunks.length ? chunks : [{ text: source, separatorAfter: "" }];
         };
 
         if (!env.GEMINI_API_KEY) {
@@ -504,7 +506,7 @@ export default {
                 while (true) {
                   const index = nextIndex++;
                   if (index >= chunks.length) return;
-                  const chunk = chunks[index];
+                  const chunk = chunks[index].text;
                   try {
                     const chunkDigest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(chunk));
                     const chunkHash = Array.from(new Uint8Array(chunkDigest)).map(byte => byte.toString(16).padStart(2, "0")).join("");
@@ -516,7 +518,7 @@ export default {
                     if (cached?.translated_text) {
                       cacheHitCount++;
                       if (firstChunkMs === null) firstChunkMs = Date.now() - startedAt;
-                      emit({ type: "chunk", index, total: chunks.length, translation: cached.translated_text, cached: true });
+                      emit({ type: "chunk", index, total: chunks.length, translation: cached.translated_text, separatorAfter: chunks[index].separatorAfter, cached: true });
                       continue;
                     }
 
@@ -543,7 +545,7 @@ ${chunk}`;
                       "INSERT INTO translation_cache (content_type,content_id,source_hash,target_lang,prompt_version,translated_text) VALUES (?,?,?,?,?,?) ON CONFLICT(content_type,content_id,source_hash,target_lang,prompt_version) DO UPDATE SET translated_text=excluded.translated_text,updated_at=CURRENT_TIMESTAMP"
                     ).bind(contentType, contentId, chunkHash, targetLang, promptVersion, translation).run();
                     if (firstChunkMs === null) firstChunkMs = Date.now() - startedAt;
-                    emit({ type: "chunk", index, total: chunks.length, translation, cached: false });
+                    emit({ type: "chunk", index, total: chunks.length, translation, separatorAfter: chunks[index].separatorAfter, cached: false });
                   } catch (error) {
                     failedChunks++;
                     const code = error instanceof Error && error.message === "translation_response_invalid"

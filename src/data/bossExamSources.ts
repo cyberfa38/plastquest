@@ -245,7 +245,7 @@ export async function buildBossSession(worldId: string, level: BossLearnerLevel)
 
   const filtered = await loadEligibleQuestions(definition, level);
   // Never silently mix lower-level questions into a higher-level session.
-  // If this level has too few reviewed questions, keep the world unavailable until its pool is ready.
+  // Use the full eligible pool when it is smaller than the target; never borrow questions from another level.
   if (filtered.length === 0) {
     throw new Error(`No reviewed questions are currently available for ${definition.name} at ${level.replace('-', ' ')} level.`);
   }

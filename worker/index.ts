@@ -205,7 +205,6 @@ async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600, opti
         // spend more attempts on the exhausted model; move directly to fallback.
         if (lastCategory === "rate_limited" || !transient.has(response.status)) break;
       } catch (error) {
-        if (error instanceof Error && ["gemini_invalid_response", "gemini_empty_response"].includes(error.message)) throw error;
         lastTimeout = timedOut;
         lastNetworkFailure = !timedOut;
         lastStatus = 0;
@@ -1155,7 +1154,7 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
       if (url.pathname === "/api/ai/evaluate" && request.method === "POST") {
         const sessionResult = await requireSession(request, env, url.origin);
         if (sessionResult.ok === false) return sessionResult.response;
-        if (!env.GEMINI_API_KEY) return json({ error: "ai_not_configured", message: "Gemini examiner is not configured on the server yet." }, 503);
+        if (!env.GEMINI_API_KEY) return json({ error: "ai_not_configured", message: "The AI examiner is temporarily unavailable. Please try again later." }, 503);
         const user = sessionResult.user;
         let body: unknown; try { body = await request.json(); } catch { return json({ error: "invalid_json" }, 400); }
         const input = body as { topic?: unknown; question?: unknown; answer?: unknown; rubric?: unknown; referenceAnswer?: unknown; sourceContext?: unknown };

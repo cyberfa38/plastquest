@@ -159,6 +159,16 @@ function isCriticalSafetyQuestion(question: LessonQuestion): boolean {
   return question.criticalSafety === true;
 }
 
+function cleanBoardText(value: string): string {
+  return value
+    .replace(/\\bAccording to (?:the )?source,?\\s*/gi, '')
+    .replace(/\\bBased on UEMS(?:\\s+\\d{4})?,?\\s*/gi, '')
+    .replace(/\\bIn this chapter,?\\s*/gi, '')
+    .replace(/\\bAccording to our curriculum,?\\s*/gi, '')
+    .replace(/\\s{2,}/g, ' ')
+    .trim();
+}
+
 function adaptQuestion(lesson: PlasticSurgeryLesson, question: LessonQuestion): BossQuestion {
   return {
     id: lesson.id + ':' + question.id,

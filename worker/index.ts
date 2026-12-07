@@ -519,7 +519,7 @@ export default {
                     cacheLookupMs += Date.now() - lookupStarted;
                     if (cached?.translated_text) {
                       cacheHitCount++;
-                      if (firstChunkMs === null) firstChunkMs = Date.now() - startedAt;
+                      if (index === 0 && firstChunkMs === null) firstChunkMs = Date.now() - startedAt;
                       emit({ type: "chunk", index, total: chunks.length, translation: cached.translated_text, separatorAfter: chunks[index].separatorAfter, cached: true });
                       continue;
                     }
@@ -555,7 +555,7 @@ export default {
                       }
                       if (!sharedTranslation) throw new Error("translation_inflight_timeout");
                       cacheHitCount++;
-                      if (firstChunkMs === null) firstChunkMs = Date.now() - startedAt;
+                      if (index === 0 && firstChunkMs === null) firstChunkMs = Date.now() - startedAt;
                       emit({ type: "chunk", index, total: chunks.length, translation: sharedTranslation, separatorAfter: chunks[index].separatorAfter, cached: true });
                       continue;
                     }
@@ -567,7 +567,7 @@ export default {
                       ).bind(contentType, contentId, chunkHash, targetLang, promptVersion).first<{ translated_text: string }>();
                       if (secondCheck?.translated_text) {
                         cacheHitCount++;
-                        if (firstChunkMs === null) firstChunkMs = Date.now() - startedAt;
+                        if (index === 0 && firstChunkMs === null) firstChunkMs = Date.now() - startedAt;
                         emit({ type: "chunk", index, total: chunks.length, translation: secondCheck.translated_text, separatorAfter: chunks[index].separatorAfter, cached: true });
                         continue;
                       }
@@ -608,7 +608,7 @@ ${chunk}`;
                     await env.DB!.prepare(
                       "INSERT INTO translation_cache (content_type,content_id,source_hash,target_lang,prompt_version,translated_text) VALUES (?,?,?,?,?,?) ON CONFLICT(content_type,content_id,source_hash,target_lang,prompt_version) DO UPDATE SET translated_text=excluded.translated_text,updated_at=CURRENT_TIMESTAMP"
                     ).bind(contentType, contentId, chunkHash, targetLang, promptVersion, translation).run();
-                    if (firstChunkMs === null) firstChunkMs = Date.now() - startedAt;
+                    if (index === 0 && firstChunkMs === null) firstChunkMs = Date.now() - startedAt;
                     emit({ type: "chunk", index, total: chunks.length, translation, separatorAfter: chunks[index].separatorAfter, cached: false });
                     } finally {
                       await env.DB!.prepare(

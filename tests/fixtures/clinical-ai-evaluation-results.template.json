@@ -12,7 +12,7 @@
       "evaluator",
       "oral_exam"
     ],
-    "plannedCalls": 9,
+    "plannedCalls": 24,
     "apiCallsAreManual": true,
     "patientDataProhibited": true
   },

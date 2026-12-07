@@ -23,20 +23,23 @@ export default function AITutorPanel({ topic, context = '' }: Props) {
  const [result, setResult] = useState<TutorResponse | null>(null);
  const [error, setError] = useState('');
  const [paywallOpen,setPaywallOpen]=useState(false);
+ const [accountRequired,setAccountRequired]=useState(false);
  async function ask(q = question) {
   if (!q.trim()) return;
-  setBusy(true); setError('');
+  setBusy(true); setError(''); setAccountRequired(false);
   try {
    const response = await fetch('/api/ai/tutor', {
     method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ topic, mode, question: q, context }),
    });
    const payload = await response.json();
-   if (!response.ok) { if(response.status===429&&payload.error==='ai_quota_exceeded')setPaywallOpen(true); throw new Error(payload.message || payload.error || 'AI request failed'); }
+   if (!response.ok) { if(response.status===401||payload.error==='unauthorized')setAccountRequired(true); if(response.status===429&&payload.error==='ai_quota_exceeded')setPaywallOpen(true); throw new Error(payload.message || payload.error || 'AI request failed'); }
    setResult(payload.response); setQuestion('');
   } catch (e) {
    const code = e instanceof Error ? e.message : '';
-   setError(code === 'ai_quota_exceeded' ? 'You have reached today’s AI Tutor limit.' : code === 'unauthorized' ? 'Your session has expired. Please sign in again.' : 'AI Tutor is temporarily unavailable. Your question is still here—please try again shortly.');
+   const needsAccount = code === 'unauthorized';
+   if (needsAccount) setAccountRequired(true);
+   setError(code === 'ai_quota_exceeded' ? 'You have reached today’s AI Tutor limit.' : needsAccount ? 'Create a free PLASTQUEST account to use AI Tutor.' : 'AI Tutor is temporarily unavailable. Your question is still here—please try again shortly.');
   }
   finally { setBusy(false); }
  }
@@ -51,7 +54,7 @@ export default function AITutorPanel({ topic, context = '' }: Props) {
    </div>
    <textarea value={question} onChange={(e) => setQuestion(e.target.value)} placeholder={mode === 'challenge' ? 'Give me a difficult question and challenge my reasoning…' : mode === 'recall' ? 'Test my recall. Ask one question at a time…' : 'Ask about this topic, request an algorithm, compare techniques, or explain a concept…'} rows={3}/>
    <button className="ai-tutor-submit" disabled={busy || !question.trim()} onClick={() => ask()}><Sparkles size={16}/>{busy ? 'Building your learning response…' : 'Ask AI tutor'}</button>
-   {error && <p className="ai-tutor-error">{error}</p>}
+   {error && <div className="ai-tutor-error" role="status"><p>{error}</p>{accountRequired && <><small>Free account: 10 AI Tutor questions per day. Pro: 300 per day.</small><button type="button" onClick={()=>window.dispatchEvent(new Event('plastquest:open-membership'))}>Create free account</button></>}</div>}
    {result && <div className="ai-tutor-result">
     <h3>Learning response</h3><div className="ai-tutor-answer">{result.answer}</div>
     {result.sourceBasis && <div className="ai-tutor-source-note"><BookOpen size={15}/><span>{result.sourceBasis}</span></div>}

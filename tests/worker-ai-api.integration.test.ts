@@ -146,7 +146,21 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(config).not.toHaveProperty("temperature");
     expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 1, reserved: 0 });
   });
-  it("fails over from Gemini 3.8 Flash to 3.6 Flash for Tutor responses", async () => {
+  it("retries a transient Gemini 503 once before returning a Tutor response", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    let attempts = 0;
+    network.use(http.post(GEMINI_URL, () => {
+      attempts += 1;
+      if (attempts === 1) return HttpResponse.json({ error: { status: "UNAVAILABLE" } }, { status: 503 });
+      return geminiSuccess({ answer: "ALT flap perforators may be septocutaneous or musculocutaneous; musculocutaneous perforators commonly traverse vastus lateralis.", keyPoints: ["Trace the descending branch of the LCFA", "Identify the perforator course", "Preserve venae comitantes"], examPearls: [], memoryHook: "", miniRecall: [], clinicalApplication: "", sourceBasis: "General knowledge only", followUpQuestion: "How do you distinguish septocutaneous from musculocutaneous perforators?" });
+    }));
+    const response = await postAi("/api/ai/tutor", cookie, { topic: "ALT flap anatomy", mode: "teach", question: "Describe the perforator course." });
+    expect(response.status).toBe(200);
+    expect(attempts).toBe(2);
+    expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 1, reserved: 0 });
+  });
+
+  it("fails over from Gemini 3.8 Flash to Gemini 3.5 Flash-Lite for Tutor responses", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
     const seen: string[] = [];
     network.use(http.post(GEMINI_URL, ({ request }) => {
@@ -157,7 +171,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     }));
     const response = await postAi("/api/ai/tutor", cookie, { topic: "ALT flap anatomy", mode: "challenge", question: "Where do the perforators usually pass?" });
     expect(response.status).toBe(200);
-    expect(seen).toEqual(["gemini-3.8-flash", "gemini-3.6-flash"]);
+    expect(seen).toEqual(["gemini-3.8-flash", "gemini-3.8-flash", "gemini-3.5-flash-lite"]);
     expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 1, reserved: 0 });
   });
   it("releases the Tutor reservation when Gemini returns a non-retryable error", async () => {

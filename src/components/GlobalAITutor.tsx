@@ -2,11 +2,11 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ChevronDown, MessageCircle, Minimize2, Send, X } from 'lucide-react';
 import PaywallModal from './PaywallModal';
 
-type Props = { page: string; studyTopic: string | null; sectionId: string | null };
+type Props = { page: string; studyTopic: string | null; sectionId: string | null; onOpenMembership: () => void };
 type Message = { id: string; role: 'user' | 'assistant'; text: string; keyPoints?: string[]; examPearls?: string[]; sourceBasis?: string; followUpQuestion?: string };
 const modes = [{ id: 'teach', label: 'Teach' }, { id: 'clinical', label: 'Clinical' }, { id: 'challenge', label: 'Challenge' }, { id: 'explain', label: 'Simple' }, { id: 'recall', label: 'Recall' }];
 
-export default function GlobalAITutor({ page, studyTopic, sectionId }: Props) {
+export default function GlobalAITutor({ page, studyTopic, sectionId, onOpenMembership }: Props) {
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState('teach');
   const [draft, setDraft] = useState('');
@@ -15,6 +15,7 @@ export default function GlobalAITutor({ page, studyTopic, sectionId }: Props) {
   const [error, setError] = useState('');
   const [failedQuestion, setFailedQuestion] = useState('');
   const [paywallOpen, setPaywallOpen] = useState(false);
+  const [accountRequired, setAccountRequired] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
   const topic = studyTopic ? studyTopic.split('::').slice(1).join(' · ') : 'Plastic Surgery';
   const learningContext = studyTopic
@@ -32,6 +33,7 @@ export default function GlobalAITutor({ page, studyTopic, sectionId }: Props) {
     if (!retryQuestion) setMessages(current => [...current, userMessage]);
     setDraft('');
     setError('');
+    setAccountRequired(false);
     setBusy(true);
     try {
       const response = await fetch('/api/ai/tutor', {
@@ -40,6 +42,7 @@ export default function GlobalAITutor({ page, studyTopic, sectionId }: Props) {
       });
       const payload = await response.json();
       if (!response.ok) {
+        if (response.status === 401 || payload.error === 'unauthorized') setAccountRequired(true);
         if (response.status === 429 && payload.error === 'ai_quota_exceeded') setPaywallOpen(true);
         throw new Error(payload.message || payload.error || 'AI request failed');
       }
@@ -49,8 +52,10 @@ export default function GlobalAITutor({ page, studyTopic, sectionId }: Props) {
       setFailedQuestion('');
     } catch (err) {
       const message = err instanceof Error ? err.message : '';
-      setError(message === 'ai_quota_exceeded' ? 'You have reached today’s Mentor limit. Your usage will reset tomorrow.' : message === 'unauthorized' ? 'Your session has expired. Please sign in again to continue.' : 'Mentor is having a brief connection issue. Your message is saved—please try again.');
-      setFailedQuestion(message === 'ai_quota_exceeded' || message === 'unauthorized' ? '' : question);
+      const needsAccount = message === 'unauthorized';
+      if (needsAccount) setAccountRequired(true);
+      setError(message === 'ai_quota_exceeded' ? 'You have reached today’s Mentor limit. Your usage will reset tomorrow.' : needsAccount ? 'Create a free PLASTQUEST account to start learning with Mentor.' : 'Mentor is having a brief connection issue. Your message is saved—please try again.');
+      setFailedQuestion(message === 'ai_quota_exceeded' || needsAccount ? '' : question);
     } finally {
       setBusy(false);
     }
@@ -90,7 +95,7 @@ export default function GlobalAITutor({ page, studyTopic, sectionId }: Props) {
           {message.followUpQuestion && <button className="pq-mentor-followup" onClick={() => { setMode('challenge'); setDraft(message.followUpQuestion || ''); }}>{message.followUpQuestion} <ChevronDown size={13}/></button>}
         </article>)}
         {busy && <div className="pq-mentor-typing"><span/><span/><span/> Mentor is thinking…</div>}
-        {error && <div className="pq-mentor-error" role="status">{error}{failedQuestion && <button type="button" onClick={() => { setError(''); void sendMessage(undefined, failedQuestion); }}>Try again</button>}<button type="button" onClick={() => setError('')}>Dismiss</button></div>}
+        {error && <div className="pq-mentor-error" role="status"><span>{error}</span>{accountRequired && <div className="pq-mentor-signup-cta"><small>Free account: 10 AI Mentor questions per day. Pro: 300 per day.</small><button type="button" onClick={() => { setOpen(false); onOpenMembership(); }}>Create free account</button></div>}{failedQuestion && <button type="button" onClick={() => { setError(''); void sendMessage(undefined, failedQuestion); }}>Try again</button>}<button type="button" onClick={() => setError('')}>Dismiss</button></div>}
         <div ref={endRef}/>
       </div>
       <form className="pq-mentor-composer" onSubmit={sendMessage}>

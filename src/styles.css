@@ -1064,7 +1064,7 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
 .pq-mentor-typing span:nth-child(2){animation-delay:.2s}.pq-mentor-typing span:nth-child(3){animation-delay:.4s}
 @keyframes pqMentorPulse{to{opacity:.25;transform:translateY(-3px)}}
 .pq-mentor-error{font-size:10px;color:var(--danger,#e56b72);padding:8px;border-radius:9px;background:rgba(220,70,80,.08)}
-.pq-mentor-error button{margin-left:8px;border:0;background:none;color:inherit;text-decoration:underline}
+.pq-mentor-error button{margin-left:8px;border:0;background:none;color:inherit;text-decoration:underline}.pq-mentor-signup-cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}.pq-mentor-signup-cta small{flex:1 1 100%;color:var(--text-muted);font-size:10px}.pq-mentor-signup-cta button{margin:0!important;padding:7px 11px;border-radius:9px;background:var(--accent);color:#071b1b!important;font-weight:700;text-decoration:none!important}
 .pq-mentor-composer{display:flex;align-items:flex-end;gap:8px;padding:10px 12px;border-top:1px solid var(--border);background:var(--surface)}
 .pq-mentor-composer textarea{flex:1;min-width:0;resize:none;max-height:100px;border:1px solid var(--border);border-radius:12px;padding:10px 11px;background:var(--background,var(--surface));color:var(--text);font:inherit;font-size:12px;line-height:1.4;outline:none}
 .pq-mentor-composer textarea:focus{border-color:var(--accent-border)}

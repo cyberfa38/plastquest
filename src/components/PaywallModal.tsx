@@ -6,7 +6,7 @@ import { loadPurchaseOptions, purchasePlan, restorePurchases, type PurchasesAvai
 
 type Props = { open: boolean; onClose: () => void };
 type Entitlements = { plan: 'free' | 'pro'; features?: Record<string, { limit: number; used: number; reserved: number; remaining: number }> };
-const benefits = ['Higher daily AI Oral Exam allowance (80 responses)','Higher daily AI Evaluator allowance (30 evaluations)','Higher daily AI Tutor allowance (100 requests)','Detailed five-domain examiner scorecard','Critical omissions and question-by-question review'];
+const benefits = ['AI Oral Exam: 30 daily sessions (Free: 1)','AI Evaluator: 300 daily evaluations (Free: 3)','AI Tutor: 300 daily questions (Free: 10)','Detailed five-domain examiner scorecard','Critical omissions and question-by-question review'];
 
 async function readSessionUserId(): Promise<string | null> {
   const response = await fetch('/api/auth/get-session', { credentials: 'include', cache: 'no-store' });

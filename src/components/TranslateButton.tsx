@@ -1,24 +1,15 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Languages, RotateCcw } from 'lucide-react';
 import { useI18n } from '../i18n';
 
-const translationRequests = new Map<string, Promise<string>>();
-
 function readTranslationCache(key: string): string | null {
-  // localStorage survives app restarts; sessionStorage remains a fallback for
-  // private browsing modes that restrict persistent storage.
   for (const storage of [window.localStorage, window.sessionStorage]) {
-    try {
-      const value = storage.getItem(key);
-      if (value) return value;
-    } catch { /* Storage is optional. */ }
+    try { const value = storage.getItem(key); if (value) return value; } catch { /* Storage is optional. */ }
   }
   return null;
 }
 
 function writeTranslationCache(key: string, value: string): void {
-  // Persist successful translations across visits so users do not pay the
-  // provider latency again for content they have already translated.
   try { window.localStorage.setItem(key, value); } catch { /* Quota/private mode. */ }
   try { window.sessionStorage.setItem(key, value); } catch { /* Best-effort fallback. */ }
 }
@@ -29,71 +20,140 @@ async function translationCacheKey(contentType: string, contentId: string, sourc
   return `plastquest:translation:${contentType}:${contentId}:${language}:${hash}`;
 }
 
-type Props = {
-  contentType: 'lesson' | 'flashcard' | 'case';
-  contentId: string;
-  sourceText: string;
-};
+type Props = { contentType: 'lesson' | 'flashcard' | 'case'; contentId: string; sourceText: string };
+type StreamEvent =
+  | { type: 'chunk'; index: number; total: number; translation: string; cached: boolean }
+  | { type: 'chunk_error'; index: number; total: number; error: string }
+  | { type: 'done'; total: number; failedChunks: number; complete: boolean; sourceHash: string }
+  | { type: 'fatal'; error: string };
 
 export default function TranslateButton({ contentType, contentId, sourceText }: Props) {
   const { language, t } = useI18n();
   const [translated, setTranslated] = useState('');
   const [showTranslation, setShowTranslation] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [progress, setProgress] = useState('');
   const [error, setError] = useState('');
+  const generation = useRef(0);
+  const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
+    generation.current += 1;
+    abortRef.current?.abort();
     setTranslated('');
     setShowTranslation(false);
+    setLoading(false);
+    setProgress('');
     setError('');
+    return () => abortRef.current?.abort();
   }, [contentType, contentId, sourceText, language]);
 
   if (language === 'en' || !sourceText.trim()) return null;
 
   const translate = async () => {
-    if (translated) {
-      setShowTranslation(value => !value);
+    if (translated && !error) { setShowTranslation(value => !value); return; }
+    const requestGeneration = generation.current;
+    const cacheKey = await translationCacheKey(contentType, contentId, sourceText, language);
+    if (requestGeneration !== generation.current) return;
+    const cached = readTranslationCache(cacheKey);
+    if (cached) {
+      setTranslated(cached);
+      setShowTranslation(true);
+      setError('');
       return;
     }
-    const cacheKey = await translationCacheKey(contentType, contentId, sourceText, language);
-    try {
-      const cached = readTranslationCache(cacheKey);
-      if (cached) {
-        setTranslated(cached);
-        setShowTranslation(true);
-        return;
-      }
-    } catch { /* Browser storage is optional. */ }
 
+    const controller = new AbortController();
+    abortRef.current?.abort();
+    abortRef.current = controller;
     setLoading(true);
     setError('');
-    try {
-      let request = translationRequests.get(cacheKey);
-      if (!request) {
-        request = (async () => {
-          const response = await fetch('/api/translate', {
-            method: 'POST',
-            credentials: 'include',
-            headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ contentType, contentId, sourceText, targetLang: language }),
-          });
-          const payload = await response.json();
-          if (!response.ok || typeof payload.translation !== 'string') {
-            throw new Error(payload.error || 'translation_failed');
-          }
-          writeTranslationCache(cacheKey, payload.translation);
-          return payload.translation as string;
-        })();
-        translationRequests.set(cacheKey, request);
+    setProgress('');
+    setTranslated('');
+    setShowTranslation(true);
+    const completed = new Map<number, string>();
+    const failed = new Set<number>();
+    let expectedTotal = 0;
+    let done = false;
+
+    const applyChunk = (event: Extract<StreamEvent, { type: 'chunk' }>) => {
+      completed.set(event.index, event.translation);
+      expectedTotal = event.total;
+      const ordered: string[] = [];
+      for (let index = 0; index < expectedTotal && completed.has(index); index += 1) ordered.push(completed.get(index)!);
+      if (requestGeneration === generation.current) {
+        setTranslated(ordered.join('\\n\\n'));
+        setProgress(`${completed.size}/${expectedTotal}`);
       }
-      const value = await request;
-      setTranslated(value);
-      setShowTranslation(true);
-    } catch {
-      setError(t('translate.error'));
+    };
+
+    try {
+      const response = await fetch('/api/translate', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'content-type': 'application/json', accept: 'text/event-stream, application/json' },
+        body: JSON.stringify({ contentType, contentId, sourceText, targetLang: language }),
+        signal: controller.signal
+      });
+      if (!response.ok) {
+        let code = 'translation_failed';
+        try { code = (await response.json()).error || code; } catch { /* Non-JSON error. */ }
+        throw new Error(code);
+      }
+
+      if (response.headers.get('content-type')?.includes('text/event-stream') && response.body) {
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+        const handleFrame = (frame: string) => {
+          const data = frame.split('\\n').filter(line => line.startsWith('data:')).map(line => line.slice(5).trim()).join('\\n');
+          if (!data) return;
+          const event = JSON.parse(data) as StreamEvent;
+          if (event.type === 'chunk') applyChunk(event);
+          else if (event.type === 'chunk_error') { failed.add(event.index); expectedTotal = event.total; }
+          else if (event.type === 'fatal') throw new Error(event.error);
+          else if (event.type === 'done') {
+            done = true;
+            expectedTotal = event.total;
+            if (event.complete && completed.size === event.total) {
+              const full = Array.from({ length: event.total }, (_, index) => completed.get(index) || '').join('\\n\\n');
+              writeTranslationCache(cacheKey, full);
+              if (requestGeneration === generation.current) { setTranslated(full); setProgress(''); }
+            } else if (requestGeneration === generation.current) {
+              setError(t('translate.error'));
+              setProgress('');
+            }
+          }
+        };
+        while (true) {
+          const { value, done: streamDone } = await reader.read();
+          if (streamDone) break;
+          buffer += decoder.decode(value, { stream: true });
+          const frames = buffer.split('\\n\\n');
+          buffer = frames.pop() || '';
+          for (const frame of frames) handleFrame(frame);
+        }
+        buffer += decoder.decode();
+        if (buffer.trim()) handleFrame(buffer);
+        if (!done) throw new Error('translation_stream_incomplete');
+      } else {
+        const payload = await response.json();
+        if (typeof payload.translation !== 'string') throw new Error(payload.error || 'translation_failed');
+        writeTranslationCache(cacheKey, payload.translation);
+        if (requestGeneration === generation.current) setTranslated(payload.translation);
+      }
+    } catch (err) {
+      if (err instanceof Error && err.name === 'AbortError') return;
+      if (requestGeneration === generation.current) {
+        if (!completed.size) setShowTranslation(false);
+        setError(t('translate.error'));
+      }
     } finally {
-      translationRequests.delete(cacheKey);
-      setLoading(false);
+      if (requestGeneration === generation.current) {
+        setLoading(false);
+        if (!failed.size) setProgress('');
+      }
+      if (abortRef.current === controller) abortRef.current = null;
     }
   };
 
@@ -103,8 +163,9 @@ export default function TranslateButton({ contentType, contentId, sourceText }: 
       {loading ? t('translate.translating') : showTranslation ? t('translate.hide') : t('translate.button')}
     </button>
     {showTranslation && <section className="translate-result" aria-live="polite">
-      <div className="translate-result-label">{t('translate.translation')}</div>
+      <div className="translate-result-label">{t('translate.translation')}{progress ? ` · ${progress}` : ''}</div>
       <div>{translated}</div>
+      {loading && <p className="translate-progress" role="status">{t('translate.translating')}</p>}
     </section>}
     {error && <p className="translate-error" role="alert">{error}</p>}
   </div>;

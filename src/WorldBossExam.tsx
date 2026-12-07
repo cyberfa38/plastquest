@@ -1,82 +1,244 @@
-import {useState} from 'react';
-import { lightImpactHaptic, successHaptic, errorHaptic } from './utils/haptics';
-import {Shield, Trophy, ChevronRight, RotateCcw} from 'lucide-react';
-import { breastBossExamPilot, type BossExamQuestion } from './data/bossExamRegistry';
+import { useEffect, useMemo, useState } from 'react';
+import { ArrowLeft, Clock3, Crown, Heart, RotateCcw, Share2, Shield, Skull, Swords, Trophy, Zap } from 'lucide-react';
+import { errorHaptic, lightImpactHaptic, successHaptic } from './utils/haptics';
+import { buildBossSession, getBossWorlds, type BossLearnerLevel, type BossMode, type BossQuestion, type BossSession, type BossWorld } from './data/bossExamSources';
+import './styles.boss-exam.css';
 
-type Q = BossExamQuestion;
-type BossModule = { id?: string; name: string; emoji: string; topics: string[]; questions: Q[] };
-type Result={score:number;maxScore:number;missed:Q[]};
-type Props={onExamComplete?:(id:string,result:Result)=>void};
-const modules: BossModule[]=[
-{name:'Congenital',emoji:'🧬',topics:['Cleft lip and palate','Craniosynostosis','Pierre Robin sequence','Microtia','Hypospadias','Vascular anomalies'],questions:[
-{topic:'Cleft lip and palate',title:'Cleft team',question:'What is the key principle in long-term cleft care?',options:['One operation solves all problems','Multidisciplinary, staged care addressing feeding, speech, hearing, dentition, facial growth and psychosocial needs','Delay all treatment until adulthood','Focus only on lip appearance'],correct:1,feedback:'Cleft care is longitudinal and multidisciplinary, with timing coordinated across growth, speech, hearing, dental and psychosocial needs.',source:'PLASTQUEST curriculum synthesis'},
-{topic:'Craniosynostosis',title:'Early assessment',question:'An infant has a suspected single-suture craniosynostosis. What should guide evaluation?',options:['Head shape alone; no developmental review','Suture pattern, head growth, intracranial pressure risk, vision, development and syndrome assessment','Wait for fontanel closure','Treat every case with the same operation'],correct:1,feedback:'Assess morphology, growth, raised ICP risk, ophthalmology, development and syndromic features; imaging and timing depend on the presentation.',source:'PLASTQUEST curriculum synthesis'},
-{topic:'Pierre Robin sequence',title:'Airway first',question:'In Pierre Robin sequence with respiratory distress, what is the priority?',options:['Correct the cleft palate immediately','Assess and stabilise airway and feeding; use a stepwise airway strategy','Observe weight only','Mandibular distraction in every patient'],correct:1,feedback:'Airway and feeding safety drive early management. Treatment is individualised from positioning and support to surgical options.',source:'PLASTQUEST curriculum synthesis'},
-{topic:'Microtia and ear reconstruction',title:'Reconstruction planning',question:'Which factor strongly influences timing and choice of microtia reconstruction?',options:['Ignore the contralateral ear and skin envelope','Age, rib cartilage availability or implant option, skin envelope, hearing rehabilitation and patient preference','Reconstruct before evaluating hearing','Use one technique for every grade'],correct:1,feedback:'Plan reconstruction around anatomy, skin, cartilage availability, hearing, associated atresia and patient/family preferences.',source:'PLASTQUEST curriculum synthesis'},
-{topic:'Hypospadias',title:'Hypospadias assessment',question:'Before planning hypospadias repair, which assessment is important?',options:['Only meatal position','Meatal location, curvature, penile anatomy, urinary function and associated anomalies when indicated','Immediate repair without examination','Only cosmetic assessment'],correct:1,feedback:'Define anatomy and functional issues, assess curvature and associated anomalies, and plan repair according to severity.',source:'PLASTQUEST curriculum synthesis'}
-,{topic:"Vascular anomalies",title:"Vascular anomaly classification",question:"A congenital vascular lesion is assessed. Which framework best guides diagnosis and management?",options:["Call every lesion a haemangioma","Distinguish vascular tumour from malformation, assess flow/extent and symptoms, and plan multidisciplinary care","Excise all lesions immediately","Treat based on colour only"],correct:1,feedback:"Classification by biology and flow, extent, symptoms and associated features guides investigations and treatment.",source:"PLASTQUEST curriculum synthesis"}
-]},
-{name:'Trauma',emoji:'🩹',topics:['ATLS','Facial fractures','Nasal trauma','Soft-tissue injuries','Tendon and nerve injuries','Mangling hand and limb'],questions:[
-{topic:'ATLS and primary survey',title:'Primary survey',question:'A polytrauma patient arrives with an open limb injury. What comes first?',options:['Definitive flap planning','ABCDE, control life-threatening bleeding, C-spine and associated injuries','Detailed wound measurements','Immediate radiographs before resuscitation'],correct:1,feedback:'Prioritise life-threatening problems using ATLS; haemorrhage control and limb-threatening issues follow in context.',source:'PLASTQUEST curriculum synthesis'},
-{topic:'Facial fractures',title:'Vision threat',question:'Facial trauma with proptosis, pain and deteriorating vision suggests an emergency. What should you do?',options:['Wait for CT','Recognise possible orbital compartment syndrome and decompress urgently when indicated without imaging delay','Schedule elective repair','Treat as isolated fracture'],correct:1,feedback:'Vision-threatening orbital pressure is time-critical. Clinical recognition and urgent decompression must not be delayed for imaging.',source:'PLASTQUEST curriculum synthesis'},
-{topic:'Nasal trauma',title:'Septal haematoma',question:'After nasal trauma, which finding requires urgent treatment?',options:['Mild bruising','Septal haematoma','Minor swelling','Small superficial abrasion'],correct:1,feedback:'A septal haematoma requires prompt drainage and follow-up to prevent cartilage necrosis and deformity.',source:'PLASTQUEST curriculum synthesis'},
-{topic:'Soft-tissue injuries',title:'Wound assessment',question:'Before definitive closure of a complex wound, what must be assessed?',options:['Skin edges only','Contamination, tissue viability, depth, exposed structures, neurovascular status and mechanism','Only wound length','Only time since injury'],correct:1,feedback:'Systematically assess mechanism, contamination, viability, structures, perfusion and function; debridement and closure strategy are individualised.',source:'PLASTQUEST curriculum synthesis'},
-{topic:'Tendon, nerve and mangling injuries',title:'Functional examination',question:'What should be documented before anaesthesia in a hand injury?',options:['Only capillary refill','Motor, sensory, tendon function, perfusion and comparative examination','Only radiographs','Only pain score'],correct:1,feedback:'Document tendon function, motor and sensory status, vascularity and injury pattern before intervention where possible.',source:'PLASTQUEST curriculum synthesis'}
-,{topic:"Mangling hand and limb",title:"Limb salvage assessment",question:"A mangled extremity is presented. Which factors should inform salvage versus amputation?",options:["Injury score alone","Perfusion, tissue viability, contamination, skeletal/nerve injury, function, patient factors, resources and shared decision-making","Age alone","Always attempt salvage"],correct:1,feedback:"Use a holistic assessment and multidisciplinary discussion; injury scores should not dictate the decision alone.",source:"PLASTQUEST curriculum synthesis"}
-]},
-{name:'Burns',emoji:'🔥',topics:['TBSA and depth','Fluid resuscitation','Inhalation injury','Escharotomy','Excision and grafting','Scar management'],questions:[
-{topic:'Burn assessment',title:'Burn mapping',question:'Initial burn assessment should include:',options:['TBSA only','Mechanism, depth, TBSA, special areas, inhalation injury and associated trauma','Only photographs','Only pain score'],correct:1,feedback:'Assess mechanism, depth, extent, special sites, inhalation injury and associated trauma; reassess evolving depth.',source:'PLASTQUEST curriculum synthesis'},
-{topic:'Fluid resuscitation',title:'Resuscitation endpoints',question:'During major burn resuscitation, which approach is appropriate?',options:['Use formula alone without reassessment','Calculate a starting estimate and titrate to physiological endpoints, urine output and clinical response','Give no fluid until surgery','Use the same volume for all patients'],correct:1,feedback:'Formulas are starting points. Titrate fluid to response and avoid under- or over-resuscitation.',source:'PLASTQUEST curriculum synthesis'},
-{topic:'Inhalation injury',title:'Airway risk',question:'A burn patient has facial burns, soot and progressive hoarseness. What is the concern?',options:['Isolated skin injury','Evolving airway oedema; early airway assessment and securing the airway when indicated','Wait for stridor','Discharge if oxygen saturation is normal'],correct:1,feedback:'Airway oedema can progress. Early assessment and timely airway protection are important when clinical signs suggest risk.',source:'PLASTQUEST curriculum synthesis'},
-{topic:'Escharotomy',title:'Circumferential burn',question:'A circumferential limb burn causes worsening perfusion. What is the indicated consideration?',options:['Elevation alone indefinitely','Urgent escharotomy when constriction compromises perfusion, with reassessment','Wait for demarcation','Apply a tighter dressing'],correct:1,feedback:'Recognise constriction and perform escharotomy when indicated; reassess perfusion and consider deeper compartment issues.',source:'PLASTQUEST curriculum synthesis'},
-{topic:'Excision and grafting',title:'Definitive wound care',question:'For a deep burn unlikely to heal in an acceptable time, the general strategy is:',options:['Indefinite conservative care','Assess for excision and coverage with graft/flap as indicated, then rehabilitation and scar prevention','Close with sutures regardless of defect','Avoid rehabilitation'],correct:1,feedback:'Plan timely wound closure appropriate to depth and site; rehabilitation, splinting, scar prevention and long-term review are essential.',source:'PLASTQUEST curriculum synthesis'}
-,{topic:"Scar management",title:"Scar prevention",question:"After burn wound closure, long-term care should include:",options:["No follow-up","Scar assessment, pressure/silicone when appropriate, therapy, splinting, function and psychosocial support","Only cosmetic review","Avoid movement permanently"],correct:1,feedback:"Scar management is individualised and includes rehabilitation, contracture prevention, symptom control and psychosocial care.",source:"PLASTQUEST curriculum synthesis"}
-]},
-{name:'Hand Surgery',emoji:'✋',topics:['Systematic examination','Tendon testing','Imaging','Nerve injury','Fractures','Replantation'],questions:[
-{topic:'Hand examination',title:'Red flags',question:'A hand injury patient has severe pain, tense swelling and pain on passive finger extension. What must you urgently consider?',options:['Simple contusion only','Compartment syndrome; assess urgently and do not delay appropriate intervention','Routine outpatient review','Tendon adhesion'],correct:1,feedback:'Disproportionate pain and pain with passive stretch are warning signs. Assess perfusion, compartment concerns and associated injury urgently.',source:'Janis Essentials of Plastic Surgery, 3rd ed., Ch. 71; source-verified hand examination pilot'},
-{topic:'Hand examination',title:'FDP isolation',question:'How do you isolate FDP function in one finger?',options:['Ask for wrist extension','Stabilise the PIP joint and ask the patient to flex the DIP joint','Hold all fingers flexed and ask for thumb abduction','Ask for MCP extension only'],correct:1,feedback:'Stabilise the PIP joint and test isolated DIP flexion. Compare with the opposite side and document findings.',source:'Janis Essentials of Plastic Surgery, 3rd ed., Ch. 71; source-verified hand examination pilot'},
-{topic:'Hand examination',title:'FDS isolation',question:'Which manoeuvre best tests FDS of a selected finger?',options:['Hold the other fingers extended and ask the selected finger to flex at PIP','Ask for DIP flexion only','Ask for thumb opposition','Ask for wrist flexion'],correct:0,feedback:'Hold the other fingers in extension and test isolated PIP flexion of the selected digit.',source:'Janis Essentials of Plastic Surgery, 3rd ed., Ch. 71; source-verified hand examination pilot'},
-{topic:'Imaging',title:'Initial radiographs',question:'For a suspected hand fracture, which initial imaging is appropriate?',options:['One AP view only','AP, lateral and oblique views; obtain dedicated finger views when indicated','Ultrasound only for all fractures','CT first for every injury'],correct:1,feedback:'Plain radiographs should include AP, lateral and oblique views. Dedicated finger views are important for phalangeal injuries; CT is selective for complex patterns.',source:'Janis Essentials of Plastic Surgery, 3rd ed., Ch. 76; source-verified hand fractures pilot'},
-{topic:'Imaging',title:'Ultrasound role',question:'A patient has a suspected tendon or peripheral nerve injury, but clinical findings are uncertain. What can ultrasound contribute?',options:['It replaces the clinical examination in every case','It can provide targeted assessment of selected tendon/nerve or soft-tissue questions, depending on expertise and availability','It is contraindicated in hand injuries','It is used only to assess bone union'],correct:1,feedback:'Ultrasound is a useful targeted modality for selected tendon, nerve and soft-tissue questions. State the clinical question and operator limitations; it does not replace examination.',source:'UEMS European Training Requirements 2024 imaging curriculum; source-supported selected hand imaging'},
-{topic:'Vascular assessment',title:'Perfusion',question:'Which combination is appropriate for assessing digital perfusion?',options:['Pain score alone','Colour, temperature, capillary refill, pulses where accessible and Doppler when uncertainty remains','Radiographs only','Sensation alone'],correct:1,feedback:'Assess colour, temperature, capillary refill and available pulses; Doppler can help when vascular status is uncertain.',source:'Janis Essentials of Plastic Surgery, 3rd ed., Ch. 71; source-verified hand examination pilot'},
-{topic:'Nerve injury',title:'Sensory documentation',question:'Before anaesthesia in a suspected digital nerve injury, what is most important?',options:['Record sensory territory and comparative sensory testing, plus motor and vascular examination','Only note whether the patient feels pain','Perform anaesthesia first','Document only the wound size'],correct:0,feedback:'Document sensory distribution and comparative testing, motor function, perfusion and wound/mechanism before anaesthesia where possible.',source:'Janis Essentials of Plastic Surgery, 3rd ed., Ch. 71; source-verified hand examination pilot'},
-{topic:'Fractures',title:'Rotational deformity',question:'A metacarpal fracture has acceptable angulation on X-ray. The fingers overlap during composite flexion. What is the key issue?',options:['Expected normal finding','Clinically significant malrotation; assess reduction and stability because rotation is poorly judged on radiographs','Only cosmetic concern','Ignore if pain is mild'],correct:1,feedback:'Rotation is assessed clinically with finger cascade/composite flexion. Scissoring is unacceptable and may require reduction or fixation.',source:'Janis Essentials of Plastic Surgery, 3rd ed., Ch. 76; source-verified hand fractures pilot'},
-{topic:'Fractures',title:'Safe immobilisation position',question:'What is the intrinsic-plus position for hand immobilisation?',options:['Wrist flexion, MCP extension, IP flexion','Wrist 20–30° extension, MCP 70–90° flexion, IP joints extended','Wrist neutral, MCP and IP joints fully flexed','Wrist extension with MCP and IP joints extended'],correct:1,feedback:'Intrinsic-plus/safe position: wrist approximately 20–30° extension, MCP flexion 70–90°, and IP joints in extension.',source:'Janis Essentials of Plastic Surgery, 3rd ed., Ch. 76; source-verified hand fractures pilot'},
-{topic:'Replantation',title:'Decision-making',question:'A digit amputation is presented for possible replantation. Which framework is most appropriate?',options:['Replant every amputated digit','Consider mechanism, level, ischemia, tissue condition, patient factors, expected function, rehabilitation and resources','Amputation level alone decides','Age alone decides'],correct:1,feedback:'Replantation is an individualised decision balancing injury pattern, ischemia, expected function, patient priorities, rehabilitation and resources.',source:'PLASTQUEST curriculum synthesis'}
-]},
-{name:'Tumours',emoji:'🔬',topics:['Melanoma','Non-melanoma skin cancer','Soft-tissue sarcoma','DFSP','Benign lesions','Margins and reconstruction'],questions:[
-{topic:'Melanoma',title:'Diagnostic biopsy',question:'For a suspicious melanoma, what is generally preferred when feasible?',options:['Wide excision before diagnosis in every case','Excisional biopsy with narrow margins to establish Breslow thickness and histology','Laser ablation','Shave without depth consideration'],correct:1,feedback:'Obtain diagnostic histology that allows accurate depth assessment when feasible; subsequent margins and staging are based on pathology and guidelines.',source:'PLASTQUEST curriculum synthesis'},
-{topic:'Non-melanoma skin cancer',title:'Risk stratification',question:'Management of a skin cancer should be based on:',options:['Location alone','Histology, size, site, risk features, margins, patient factors and reconstruction','Cosmetic preference only','No histology'],correct:1,feedback:'Risk stratify the tumour and plan oncologic clearance with reconstruction appropriate to defect and patient factors.',source:'PLASTQUEST curriculum synthesis'},
-{topic:'Soft-tissue sarcoma',title:'Referral and biopsy',question:'A suspicious deep soft-tissue mass should be managed by:',options:['Unplanned excision','Imaging and planned biopsy through a tract that can be removed, with sarcoma MDT input','Incision wherever convenient','Observation without workup'],correct:1,feedback:'Avoid unplanned excision. Imaging and biopsy planning should be coordinated with the sarcoma team so the tract can be included in definitive surgery.',source:'PLASTQUEST curriculum synthesis'},
-{topic:'DFSP',title:'Local control',question:'DFSP treatment planning emphasises:',options:['Simple shell-out without margin assessment','Complete margin control, tumour extent and reconstruction after oncologic clearance','Radiotherapy for every case','No pathology'],correct:1,feedback:'DFSP is locally infiltrative; plan margin-controlled excision and reconstruction based on defect and oncologic certainty.',source:'PLASTQUEST curriculum synthesis'},
-{topic:'Benign lesions',title:'Defect planning',question:'After excision of a lesion, reconstruction should be selected according to:',options:['One preferred flap for every site','Defect size, depth, aesthetic subunit, function, oncologic status and reconstructive options','Only surgeon preference','Close under tension'],correct:1,feedback:'Reconstruct after considering defect and functional/aesthetic needs, margins, patient factors and the reconstructive ladder.',source:'PLASTQUEST curriculum synthesis'}
-,{topic:"Margins and reconstruction",title:"Oncologic margins",question:"When planning reconstruction after tumour excision, what principle is paramount?",options:["Reconstruct before confirming clearance in every case","Prioritise oncologic clearance and coordinate reconstruction with margin certainty, defect and function","Use the same flap for all defects","Ignore histology"],correct:1,feedback:"Oncologic clearance comes first. Reconstruction timing and method depend on margin status, defect and multidisciplinary plan.",source:"PLASTQUEST curriculum synthesis"}
-]},
-{name:'Reconstruction',emoji:'🧩',topics:['Reconstructive ladder','Skin grafts','Local flaps','Regional flaps','Free flaps','Flap monitoring'],questions:[
-{topic:'Reconstructive ladder',title:'Planning',question:'Choose reconstruction for a defect. What is the guiding principle?',options:['Always use the simplest closure regardless of function','Match reconstruction to defect, exposed structures, function, donor morbidity and patient factors; escalate as needed','Always use a free flap','Only close skin'],correct:1,feedback:'The ladder is a framework, not a rigid hierarchy. Choose the method that safely meets functional and aesthetic goals.',source:'PLASTQUEST curriculum synthesis'},
-{topic:'Skin grafts',title:'Graft bed',question:'Which is a poor recipient bed for a conventional skin graft?',options:['Healthy vascular granulation tissue','Exposed tendon without paratenon or bare bone without periosteum','Well-vascularised muscle','Dermis'],correct:1,feedback:'Skin grafts require a vascular bed; bare tendon or bone may require vascularised coverage or preparation of the bed.',source:'PLASTQUEST curriculum synthesis'},
-{topic:'Local flaps',title:'Flap design',question:'When planning a local flap, key considerations include:',options:['Ignore tension vectors','Vascularity, mobility, defect geometry, tension, distortion and donor-site closure','Only flap length','Only skin colour'],correct:1,feedback:'Plan based on vascularity, tissue laxity, movement, tension vectors, distortion and donor site.',source:'PLASTQUEST curriculum synthesis'},
-{topic:'Regional flaps',title:'Pedicle safety',question:'A regional flap plan requires:',options:['No vascular knowledge','Pedicle anatomy, arc of rotation, reach, tunnel compression and donor morbidity assessment','Only skin markings','No Doppler or clinical assessment'],correct:1,feedback:'Know the pedicle, reach and arc, avoid compression or kinking, and assess donor morbidity.',source:'PLASTQUEST curriculum synthesis'},
-{topic:'Free flaps',title:'Microsurgical planning',question:'Free flap selection and transfer planning require:',options:['Only defect dimensions','Recipient vessels, flap anatomy, donor morbidity, patient factors, geometry and functional goals','No vascular assessment','One flap for all sites'],correct:1,feedback:'Match flap to defect and evaluate recipient vessels, donor site, patient factors and goals.',source:'PLASTQUEST curriculum synthesis'}
-,{topic:"Flap monitoring and complications",title:"Postoperative flap monitoring",question:"A flap monitoring plan should include:",options:["No monitoring after closure","Baseline and serial clinical checks, Doppler when appropriate, clear escalation and urgent response to compromise","Only temperature once daily","Routine compression"],correct:1,feedback:"Use a structured monitoring protocol and recognise arterial or venous compromise early; escalate promptly.",source:"PLASTQUEST curriculum synthesis"}
-]},
-{name:'Aesthetic',emoji:'✨',topics:['Facial anatomy','Rhinoplasty','Blepharoplasty','Facelift/neck lift','Body contouring','Complications'],questions:[
-{topic:'Facial anatomy',title:'Facial nerve safety',question:'In facial surgery, nerve safety relies on:',options:['Surface landmarks alone','Layer-based anatomy, danger zones, nerve course/branches and appropriate dissection plane','Dissection without identifying planes','Assume nerve variation is absent'],correct:1,feedback:'Understand anatomy by layers and regions; recognise variability and maintain a safe plane with appropriate exposure.',source:'PLASTQUEST curriculum synthesis'},
-{topic:'Rhinoplasty',title:'Preoperative planning',question:'A rhinoplasty consultation should include:',options:['Only a desired photograph','Airway, nasal anatomy, skin, goals, proportion, prior surgery, risks and realistic expectations','No examination','Promise a fixed result'],correct:1,feedback:'Evaluate function and aesthetics, anatomy, patient goals, expectations and risks; planning must be individualised.',source:'PLASTQUEST curriculum synthesis'},
-{topic:'Blepharoplasty',title:'Safety assessment',question:'Before upper eyelid blepharoplasty, what should be assessed?',options:['Skin excess only','Brow position, eyelid function, ocular surface, ptosis, asymmetry and visual symptoms','Only photographs','No dry-eye history'],correct:1,feedback:'A complete assessment includes brow, eyelid function, ocular surface and ptosis; avoid treating brow ptosis as isolated skin excess.',source:'PLASTQUEST curriculum synthesis'},
-{topic:'Facelift and neck lift',title:'Plane and risk',question:'Facelift planning requires:',options:['One technique for all','Ageing pattern, skin, SMAS, retaining ligaments, facial nerve risk, vectors and patient goals','Only skin excision','Ignore neck anatomy'],correct:1,feedback:'Tailor the procedure to anatomy and goals; understand SMAS/ligaments and nerve risk, and address neck anatomy when indicated.',source:'PLASTQUEST curriculum synthesis'},
-{topic:'Body contouring',title:'Patient selection',question:'Before body contouring after massive weight loss, prioritise:',options:['Immediate surgery despite unstable weight','Weight stability, nutrition, comorbidities, thromboembolic risk, staged plan and informed consent','Only skin laxity','No risk discussion'],correct:1,feedback:'Optimise patient factors and plan staging; discuss wound, thromboembolic and other risks and realistic outcomes.',source:'PLASTQUEST curriculum synthesis'}
-,{topic:"Aesthetic complications",title:"Complication counselling",question:"Before an aesthetic operation, informed consent should include:",options:["Only the desired result","Specific risks, alternatives, limitations, recovery, revision possibility and patient-specific factors","Guarantee symmetry","No discussion of complications"],correct:1,feedback:"Consent includes material risks, alternatives, limitations, recovery and revision, tailored to the procedure and patient.",source:"PLASTQUEST curriculum synthesis"}
-]},
-breastBossExamPilot
+type RematchQuestion = Pick<BossQuestion, 'title' | 'question' | 'options' | 'correct' | 'feedback' | 'source'>;
+type ExamResult = { score: number; maxScore: number; missed: RematchQuestion[] };
+type Props = { onExamComplete?: (id: string, result: ExamResult) => void };
+type RunResult = { score: number; maxScore: number; missed: BossQuestion[]; bossDefeated: boolean; heartsRemaining: number; bestCombo: number; xpLabel: string };
+
+const levels: { value: BossLearnerLevel; label: string; hint: string }[] = [
+  { value: 'medical-student', label: 'Medical Student', hint: 'Foundations and core principles' },
+  { value: 'junior-resident', label: 'Junior Resident', hint: 'Clinical assessment and decisions' },
+  { value: 'board-candidate', label: 'Board Candidate', hint: 'Advanced and board-level reasoning' },
 ];
-export default function WorldBossExam({onExamComplete}:Props){
- const [moduleIndex,setModuleIndex]=useState<number|null>(null),[step,setStep]=useState(0),[choice,setChoice]=useState<number|null>(null),[answered,setAnswered]=useState(false),[score,setScore]=useState(0),[finished,setFinished]=useState(false),[missed,setMissed]=useState<Q[]>([]);
- const m=moduleIndex===null?null:modules[moduleIndex],q=m?.questions[step];
- const start=(i:number)=>{setModuleIndex(i);setStep(0);setChoice(null);setAnswered(false);setScore(0);setFinished(false);setMissed([])};
- const submit=()=>{if(choice===null||answered||!q)return;setAnswered(true);if(choice===q!.correct){void successHaptic();setScore(s=>s+1)}else{void errorHaptic();setMissed(v=>[...v,q])}};
- const next=()=>{if(!m)return;if(step===m.questions.length-1){setFinished(true);onExamComplete?.(m.id || 'boss-'+m.name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),{score,maxScore:m.questions.length,missed});return;}setStep(s=>s+1);setChoice(null);setAnswered(false)};
- if(moduleIndex===null)return <div className="page examiner-page"><section className="curriculum-intro"><div className="eyebrow"><Shield size={14}/> MULTI-DISCIPLINE BOSS EXAMS</div><h1>Boss Exam Arena</h1><p>Every competency world has its own exam. Each module tests clinical decisions across its listed topics and creates topic-tagged weak points for Rematch Quest.</p></section><div className="world-grid">{modules.map((w,i)=><button className="world-card" key={w.name} onClick={()=>start(i)}><div className="world-top"><div className="world-emoji">{w.emoji}</div><span className="world-percent">{w.questions.length} questions</span></div><b>{w.name} Boss Exam</b><p>{w.topics.join(' · ')}</p><div className="case-card-bottom">Start exam <ChevronRight size={15}/></div></button>)}</div></div>;
- if(finished&&m)return <div className="page examiner-page"><button className="back-link" onClick={()=>setModuleIndex(null)}>← All Boss Exams</button><article className="module-content"><div className="eyebrow">{m.name.toUpperCase()} BOSS EXAM COMPLETE</div><Trophy size={32}/><h2>Score: {score}/{m.questions.length}</h2><p>{score>=4?'Strong performance. Review any missed topics and challenge yourself again.':score>=3?'Developing performance. Review the weak points before your next attempt.':'Revisit the core framework and repeat this module.'}</p><div className="decision-note"><b>Weak topics generated</b><p>{missed.length?missed.map(x=>x.topic).join(' · '):'No missed topics on this attempt.'}</p></div><button className="complete-topic" onClick={()=>start(moduleIndex)}>Retake exam <RotateCcw size={16}/></button><button className="secondary-action" onClick={()=>setModuleIndex(null)}>Choose another module</button></article></div>;
- return <div className="page examiner-page"><button className="back-link" onClick={()=>setModuleIndex(null)}>← All Boss Exams</button><article className="module-content"><div className="eyebrow">BOSS EXAM · {m?.name.toUpperCase()} · {step+1}/{m?.questions.length}</div><div className="case-card-top"><span>{q?.topic}</span><span className="case-number">Score {score}</span></div><h2>{q?.question}</h2><div className="boss-options">{q?.options.map((opt,i)=><button key={i} className={`boss-option ${choice===i?'selected':''} ${answered&&i===q!.correct?'correct':''} ${answered&&choice===i&&i!==q!.correct?'incorrect':''}`} disabled={answered} onClick={()=>{void lightImpactHaptic();setChoice(i)}}>{opt}</button>)}</div>{answered&&q&&<div className={choice===q.correct?'decision-note':'exam-answer'}><b>{choice===q.correct?'Correct':'Review this decision'}</b><p>{q.feedback}</p><small>Source: {q.source}</small></div>}<div className="case-nav-actions">{!answered?<button className="complete-topic" disabled={choice===null} onClick={submit}>Lock answer <Shield size={16}/></button>:<button className="complete-topic" onClick={next}>{step===m!.questions.length-1?'Finish Boss Exam':'Next question'} <ChevronRight size={16}/></button>}</div><small>One decision at a time. Topic-level weak points feed your adaptive revision.</small></article></div>;
+const modes: { value: BossMode; label: string; hint: string }[] = [
+  { value: 'standard', label: 'Standard', hint: 'No timer' },
+  { value: 'survival', label: 'Survival', hint: '45 seconds per question' },
+  { value: 'blitz', label: 'Blitz', hint: '20 seconds per question' },
+];
+const phases = ['FOUNDATIONS', 'CLINICAL DECISION', 'COMPLICATION / BOARD TRAP'];
+const timeForMode = (mode: BossMode) => mode === 'survival' ? 45 : mode === 'blitz' ? 20 : 0;
+const bossMaxHp = (count: number) => Math.round(count * 8 * 0.85);
+const damageForCombo = (combo: number) => Math.round(8 * (1 + Math.min(combo, 5) * 0.15));
+const levelLabel = (level: BossLearnerLevel) => levels.find(item => item.value === level)?.label || 'Board Candidate';
+const titleForScore = (score: number, max: number) => {
+  const percent = max ? score / max * 100 : 0;
+  if (percent >= 90) return 'Board Crusher';
+  if (percent >= 80) return 'Senior Strategist';
+  if (percent >= 70) return 'Clinical Tactician';
+  if (percent >= 60) return 'Battle-Tested Resident';
+  return 'Rising Surgeon';
+};
+
+async function shareScoreCard(result: RunResult, world: BossWorld, level: BossLearnerLevel, mode: BossMode) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1080; canvas.height = 1350;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Score card rendering is not supported on this device.');
+  const gradient = ctx.createLinearGradient(0, 0, 1080, 1350);
+  gradient.addColorStop(0, '#090f1e'); gradient.addColorStop(1, '#172a43');
+  ctx.fillStyle = gradient; ctx.fillRect(0, 0, 1080, 1350);
+  ctx.strokeStyle = '#4fe0bb'; ctx.lineWidth = 8; ctx.strokeRect(38, 38, 1004, 1274);
+  ctx.fillStyle = '#8ca4bf'; ctx.font = '700 34px Arial'; ctx.fillText('PLASTQUEST  /  BOSS ARENA', 88, 142);
+  ctx.fillStyle = '#fff'; ctx.font = '800 82px Arial'; ctx.fillText(result.bossDefeated ? 'BOSS DEFEATED' : result.heartsRemaining <= 0 ? 'PLAYER DEFEATED' : 'BOSS SURVIVED', 88, 310);
+  ctx.fillStyle = '#4fe0bb'; ctx.font = '700 48px Arial'; ctx.fillText(world.name.toUpperCase(), 92, 400);
+  ctx.fillStyle = '#fff'; ctx.font = '800 190px Arial'; ctx.fillText(`${Math.round(result.score / Math.max(1, result.maxScore) * 100)}%`, 82, 690);
+  ctx.fillStyle = '#b8c7d9'; ctx.font = '600 46px Arial'; ctx.fillText(`${result.score} / ${result.maxScore} correct decisions`, 92, 785);
+  ctx.fillStyle = '#4fe0bb'; ctx.font = '700 54px Arial'; ctx.fillText(`BEST COMBO   x${result.bestCombo}`, 92, 930);
+  ctx.fillStyle = '#fff'; ctx.font = '700 58px Arial'; ctx.fillText(result.xpLabel, 92, 1080);
+  ctx.fillStyle = '#91a7bf'; ctx.font = '500 30px Arial'; ctx.fillText(`${levelLabel(level)}  ·  ${mode.toUpperCase()} MODE`, 92, 1190);
+  ctx.fillText('Train your judgement. Defend your decisions.', 92, 1248);
+  const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/png'));
+  if (!blob) throw new Error('Could not render the score card.');
+  const file = new File([blob], 'plastquest-boss-result.png', { type: 'image/png' });
+  if (navigator.share && navigator.canShare?.({ files: [file] })) {
+    await navigator.share({ files: [file], title: 'PLASTQUEST Boss Arena', text: `${world.name}: ${result.score}/${result.maxScore}` });
+  } else {
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a'); anchor.href = url; anchor.download = 'plastquest-boss-result.png'; anchor.click();
+    URL.revokeObjectURL(url);
+  }
+}
+
+export default function WorldBossExam({ onExamComplete }: Props) {
+  const worlds = useMemo(() => getBossWorlds(), []);
+  const [level, setLevel] = useState<BossLearnerLevel>('board-candidate');
+  const [mode, setMode] = useState<BossMode>('standard');
+  const [session, setSession] = useState<BossSession | null>(null);
+  const [loadingWorld, setLoadingWorld] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState('');
+  const [questionIndex, setQuestionIndex] = useState(0);
+  const [choice, setChoice] = useState<number | null>(null);
+  const [answered, setAnswered] = useState(false);
+  const [score, setScore] = useState(0);
+  const [missed, setMissed] = useState<BossQuestion[]>([]);
+  const [combo, setCombo] = useState(0);
+  const [bestCombo, setBestCombo] = useState(0);
+  const [hearts, setHearts] = useState(3);
+  const [bossHp, setBossHp] = useState(0);
+  const [secondsLeft, setSecondsLeft] = useState(0);
+  const [timedOut, setTimedOut] = useState(false);
+  const [result, setResult] = useState<RunResult | null>(null);
+  const [sharing, setSharing] = useState(false);
+
+  const question = session?.questions[questionIndex] || null;
+  const totalQuestions = session?.questions.length || 0;
+  const phaseIndex = totalQuestions ? Math.min(2, Math.floor(questionIndex / (totalQuestions / 3))) : 0;
+  const maxHp = totalQuestions ? bossMaxHp(totalQuestions) : 0;
+  const timerLimit = timeForMode(mode);
+
+  const finishRun = (nextScore: number, nextMissed: BossQuestion[], nextHp: number, nextHearts: number, nextBestCombo: number) => {
+    if (!session || result) return;
+    const run: RunResult = {
+      score: nextScore, maxScore: totalQuestions, missed: nextMissed,
+      bossDefeated: nextHp <= 0, heartsRemaining: nextHearts,
+      bestCombo: nextBestCombo, xpLabel: titleForScore(nextScore, totalQuestions),
+    };
+    setResult(run);
+    onExamComplete?.('boss-' + session.world.id, {
+      score: nextScore, maxScore: totalQuestions,
+      missed: nextMissed.map(item => ({ title: item.title, question: item.question, options: item.options, correct: item.correct, feedback: item.feedback, source: item.source })),
+    });
+    if (run.bossDefeated) void successHaptic(); else void errorHaptic();
+  };
+
+  const resolveAnswer = (selected: number | null, timeout = false) => {
+    if (!session || !question || answered || result) return;
+    setAnswered(true); setTimedOut(timeout);
+    if (selected !== null && selected === question.correct) {
+      void successHaptic();
+      const nextCombo = combo + 1;
+      setScore(value => value + 1); setCombo(nextCombo); setBestCombo(value => Math.max(value, nextCombo));
+      setBossHp(value => Math.max(0, value - damageForCombo(nextCombo)));
+    } else {
+      void errorHaptic();
+      const nextMissed = [...missed, question];
+      const nextHearts = hearts - (question.criticalSafety ? 1 : 0);
+      setMissed(nextMissed); setCombo(0);
+      if (question.criticalSafety) setHearts(nextHearts);
+      if (nextHearts <= 0) finishRun(score, nextMissed, bossHp, nextHearts, bestCombo);
+    }
+  };
+
+  useEffect(() => {
+    if (!session || result || answered || mode === 'standard') return;
+    if (secondsLeft <= 0) { resolveAnswer(null, true); return; }
+    const timer = window.setTimeout(() => setSecondsLeft(value => value - 1), 1000);
+    return () => window.clearTimeout(timer);
+  }, [session, result, answered, mode, secondsLeft, questionIndex]);
+
+  const start = async (world: BossWorld) => {
+    setLoadingWorld(world.id); setLoadError('');
+    try {
+      const nextSession = await buildBossSession(world.id, level);
+      setSession(nextSession); setQuestionIndex(0); setChoice(null); setAnswered(false);
+      setScore(0); setMissed([]); setCombo(0); setBestCombo(0); setHearts(3);
+      setBossHp(bossMaxHp(nextSession.questions.length)); setSecondsLeft(timeForMode(mode));
+      setTimedOut(false); setResult(null); void lightImpactHaptic();
+    } catch (error) {
+      setLoadError(error instanceof Error ? error.message : 'Could not build this Boss Exam.');
+    } finally { setLoadingWorld(null); }
+  };
+
+  const nextQuestion = () => {
+    if (!session || !question || !answered || result) return;
+    if (questionIndex + 1 >= totalQuestions) { finishRun(score, missed, bossHp, hearts, bestCombo); return; }
+    setQuestionIndex(value => value + 1); setChoice(null); setAnswered(false); setTimedOut(false); setSecondsLeft(timerLimit);
+  };
+
+  const backToArena = () => { setSession(null); setResult(null); setQuestionIndex(0); setLoadError(''); };
+  const share = async () => {
+    if (!result || !session) return;
+    setSharing(true);
+    try { await shareScoreCard(result, session.world, level, mode); }
+    catch (error) { setLoadError(error instanceof Error ? error.message : 'Sharing is unavailable.'); }
+    finally { setSharing(false); }
+  };
+
+  if (!session) return <div className="page examiner-page boss-arena-page">
+    <section className="boss-arena-hero">
+      <div className="boss-arena-kicker"><Swords size={15}/> PLASTQUEST · BOSS ARENA</div>
+      <h1>Choose your boss.</h1>
+      <p>Every run is built from reviewed Study Room questions and a clinical case from the existing case library. No question repeats inside a session.</p>
+      <div className="boss-arena-settings">
+        <label>Training level<select value={level} onChange={event => setLevel(event.target.value as BossLearnerLevel)}>{levels.map(item => <option key={item.value} value={item.value}>{item.label}</option>)}</select></label>
+        <label>Battle mode<select value={mode} onChange={event => setMode(event.target.value as BossMode)}>{modes.map(item => <option key={item.value} value={item.value}>{item.label}</option>)}</select></label>
+      </div>
+      <div className="boss-level-hint">{levels.find(item => item.value === level)?.hint} <span>·</span> {modes.find(item => item.value === mode)?.hint}</div>
+    </section>
+    {loadError && <div className="boss-error" role="alert">{loadError}</div>}
+    <div className="boss-world-grid">{worlds.map(world => <button className="boss-world-card" key={world.id} onClick={() => void start(world)} disabled={loadingWorld !== null}>
+      <div className="boss-world-card-top"><span className="boss-world-emoji">{world.emoji}</span><span className="boss-world-count">15–20 QUESTIONS</span></div>
+      <h2>{world.name}</h2><p>{world.description}</p>
+      <div className="boss-world-meta"><span>{world.sourceCount} Study Room sources</span><span>{world.caseCount} case files</span></div>
+      <div className="boss-world-cta">{loadingWorld === world.id ? 'Building your arena…' : 'Enter arena'} <span>→</span></div>
+    </button>)}</div>
+  </div>;
+
+  if (result) {
+    const percent = Math.round(result.score / Math.max(1, result.maxScore) * 100);
+    return <div className="page examiner-page boss-arena-page">
+      <button className="back-link" onClick={backToArena}><ArrowLeft size={15}/> All Bosses</button>
+      <section className={'boss-result-card ' + (result.bossDefeated ? 'boss-result-victory' : 'boss-result-survival')}>
+        <div className="boss-result-kicker">{session.world.emoji} {session.world.name.toUpperCase()} · RUN COMPLETE</div>
+        <div className="boss-result-icon">{result.bossDefeated ? <Trophy size={42}/> : <Skull size={42}/>}</div>
+        <div className="boss-result-status">{result.bossDefeated ? 'BOSS DEFEATED' : result.heartsRemaining <= 0 ? 'PLAYER DEFEATED' : 'BOSS SURVIVED'}</div>
+        <div className="boss-result-score">{percent}<small>%</small></div>
+        <div className="boss-result-fraction">{result.score} / {result.maxScore} correct decisions</div>
+        <div className="boss-result-stats"><div><b>x{result.bestCombo}</b><small>Best combo</small></div><div><b>{result.heartsRemaining}/3</b><small>Hearts left</small></div><div><b>{result.missed.length}</b><small>Weak points</small></div></div>
+        <div className="boss-result-title"><Crown size={17}/> {result.xpLabel}</div>
+        <div className="boss-result-footer">PLASTQUEST · Train your judgement. Defend your decisions.</div>
+      </section>
+      <div className="boss-result-actions">
+        <button className="complete-topic" onClick={share} disabled={sharing}><Share2 size={16}/> {sharing ? 'Preparing card…' : 'Share score card'}</button>
+        <button className="secondary-action" onClick={() => void start(session.world)}><RotateCcw size={15}/> Rematch</button>
+        <button className="secondary-action" onClick={backToArena}>Choose another boss</button>
+      </div>
+      {loadError && <div className="boss-error" role="alert">{loadError}</div>}
+      {result.missed.length > 0 && <section className="boss-weak-points"><h2>Weak points to rematch</h2>{result.missed.map(item => <article key={item.id}><span>{item.topic}</span><b>{item.title}</b><p>{item.question}</p><small>Source: {item.source}</small></article>)}</section>}
+    </div>;
+  }
+
+  const brief = session.caseBrief;
+  const hpPercent = maxHp ? Math.max(0, bossHp / maxHp * 100) : 0;
+  return <div className="page examiner-page boss-arena-page">
+    <button className="back-link" onClick={backToArena}><ArrowLeft size={15}/> Leave arena</button>
+    <header className="boss-battle-header">
+      <div className="boss-battle-heading"><span>{session.world.emoji} {session.world.name.toUpperCase()} BOSS</span><b>{levelLabel(level)} · {mode.toUpperCase()}</b></div>
+      <div className="boss-phase-label">PHASE {phaseIndex + 1} / 3 · {phases[phaseIndex]}</div>
+      <div className="boss-phase-track"><span style={{ width: ((questionIndex + 1) / totalQuestions * 100) + '%' }}/></div>
+    </header>
+    <section className="boss-health-panel">
+      <div className="boss-health-top"><div><Skull size={17}/> <b>THE BOSS</b></div><span>{Math.ceil(Math.max(0, bossHp))} / {maxHp} HP</span></div>
+      <div className="boss-health-track"><span style={{ width: hpPercent + '%' }}/></div>
+      <div className="boss-player-stats">
+        <div className="boss-hearts">{[0,1,2].map(item => <Heart key={item} size={22} fill={item < hearts ? 'currentColor' : 'transparent'} className={item < hearts ? 'heart-active' : 'heart-empty'}/>)}</div>
+        <div className="boss-combo"><Zap size={16}/> COMBO <b>x{combo}</b></div>
+        <div className="boss-question-count">QUESTION {questionIndex + 1} / {totalQuestions}</div>
+        {mode !== 'standard' && <div className={'boss-timer ' + (secondsLeft <= 8 ? 'boss-timer-danger' : '')}><Clock3 size={15}/> {secondsLeft}s</div>}
+      </div>
+    </section>
+    {brief && <section className="boss-case-brief">
+      <div className="boss-case-kicker"><Shield size={14}/> CLINICAL CASE FILE · {brief.world.toUpperCase()}</div>
+      <h2>{brief.title}</h2><p>{brief.prompt}</p><small>Board challenge: {brief.challenge}</small>
+      <div className="boss-case-tags">{brief.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+    </section>}
+    {question && <section className="boss-question-card">
+      <div className="boss-question-top"><span>{question.topic}</span><span>{question.difficulty.toUpperCase()}{question.criticalSafety ? ' · CRITICAL SAFETY' : ''}</span></div>
+      <h2>{question.question}</h2>
+      <div className="boss-answer-options">{question.options.map((option, index) => <button key={index} className={'boss-answer-option ' + (choice === index ? 'selected' : '') + (answered && index === question.correct ? ' correct' : '') + (answered && choice === index && index !== question.correct ? ' incorrect' : '')} disabled={answered} onClick={() => { void lightImpactHaptic(); setChoice(index); }}>{option}</button>)}</div>
+      {answered && <div className={'boss-answer-feedback ' + (choice === question.correct && !timedOut ? 'is-correct' : 'is-wrong')}>
+        <b>{timedOut ? 'TIME EXPIRED' : choice === question.correct ? 'DIRECT HIT' : question.criticalSafety ? 'CRITICAL SAFETY ERROR · HEART LOST' : 'BOSS BLOCKED THE ATTACK'}</b>
+        <p>{question.feedback}</p><small>Source: {question.source}</small>
+      </div>}
+      <div className="boss-question-actions">{!answered
+        ? <button className="complete-topic" disabled={choice === null} onClick={() => resolveAnswer(choice)}><Shield size={15}/> Lock decision</button>
+        : <button className="complete-topic" onClick={nextQuestion}>{questionIndex + 1 === totalQuestions || hearts <= 0 ? 'View battle result' : 'Next question'} <ArrowLeft size={15}/></button>}
+      </div>
+      <div className="boss-question-foot"><span>{phases[phaseIndex]}</span><span>{totalQuestions - questionIndex - 1} questions after this</span></div>
+    </section>}
+  </div>;
 }

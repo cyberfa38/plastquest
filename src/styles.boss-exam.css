@@ -1,0 +1,104 @@
+/* Boss Exam Arena — isolated visual system, theme-token aware. */
+.boss-arena-page { display:flex; flex-direction:column; gap:20px; padding-bottom:40px; }
+.boss-arena-hero { position:relative; overflow:hidden; padding:clamp(22px,4vw,38px); border:1px solid var(--border,rgba(148,163,184,.2)); border-radius:24px; background:radial-gradient(circle at 90% 5%,rgba(72,215,180,.18),transparent 32%),linear-gradient(135deg,#101b2d,#172b43); color:#f8fafc; }
+.boss-arena-kicker,.boss-result-kicker,.boss-case-kicker { display:flex; align-items:center; gap:9px; color:#73e4c4; font-size:11px; font-weight:850; letter-spacing:.14em; }
+.boss-arena-hero h1 { margin:14px 0 8px; color:#fff; font-size:clamp(30px,5vw,48px); line-height:1.05; letter-spacing:-.04em; }
+.boss-arena-hero>p { max-width:720px; margin:0; color:#c3d0df; line-height:1.65; }
+.boss-arena-settings { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; max-width:650px; margin-top:24px; }
+.boss-arena-settings label { display:flex; flex-direction:column; gap:7px; color:#d7e2ee; font-size:12px; font-weight:750; }
+.boss-arena-settings select { width:100%; min-height:44px; padding:0 12px; border:1px solid rgba(178,198,219,.28); border-radius:12px; background:#0b1727; color:#fff; font:inherit; }
+.boss-level-hint { margin-top:12px; color:#a9bdcf; font-size:12px; }
+.boss-level-hint span { padding:0 6px; color:#4fe0bb; }
+.boss-world-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.boss-world-card { display:flex; min-height:210px; flex-direction:column; align-items:stretch; padding:20px; border:1px solid var(--border,rgba(148,163,184,.2)); border-radius:18px; background:var(--surface,rgba(255,255,255,.035)); color:var(--text,#e7edf5); text-align:left; cursor:pointer; transition:transform .18s ease,border-color .18s ease,background .18s ease; }
+.boss-world-card:hover:not(:disabled) { transform:translateY(-3px); border-color:#4fd6b2; background:var(--surface-hover,rgba(79,214,178,.07)); }
+.boss-world-card:disabled { opacity:.65; cursor:wait; }
+.boss-world-card-top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.boss-world-emoji { display:grid; width:42px; height:42px; place-items:center; border-radius:13px; background:rgba(79,214,178,.12); font-size:23px; }
+.boss-world-count { color:#55d9b5; font-size:9px; font-weight:900; letter-spacing:.1em; }
+.boss-world-card h2 { margin:16px 0 6px; font-size:18px; }
+.boss-world-card p { margin:0 0 14px; color:var(--muted,#9aa9bb); font-size:12px; line-height:1.5; }
+.boss-world-meta { display:flex; flex-wrap:wrap; gap:8px 14px; color:var(--muted,#9aa9bb); font-size:10px; }
+.boss-world-cta { display:flex; justify-content:space-between; margin-top:auto; padding-top:15px; color:#55d9b5; font-size:12px; font-weight:850; }
+.boss-error { padding:12px 15px; border:1px solid rgba(248,113,113,.35); border-radius:12px; background:rgba(248,113,113,.08); color:var(--text,#fca5a5); font-size:13px; }
+.boss-battle-header { padding:18px 20px; border:1px solid var(--border,rgba(148,163,184,.2)); border-radius:18px; background:var(--surface,rgba(255,255,255,.035)); }
+.boss-battle-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; color:var(--text,#f8fafc); font-size:13px; font-weight:900; letter-spacing:.08em; }
+.boss-battle-heading b { color:var(--muted,#9aa9bb); font-size:10px; font-weight:750; letter-spacing:0; text-align:right; }
+.boss-phase-label { margin-top:15px; color:#4fd6b2; font-size:10px; font-weight:900; letter-spacing:.13em; }
+.boss-phase-track,.boss-health-track { overflow:hidden; height:8px; margin-top:9px; border-radius:20px; background:rgba(148,163,184,.2); }
+.boss-phase-track span { display:block; height:100%; border-radius:20px; background:linear-gradient(90deg,#42c9a5,#9bf0d6); transition:width .25s ease; }
+.boss-health-panel { padding:18px 20px; border:1px solid rgba(248,113,113,.25); border-radius:18px; background:linear-gradient(135deg,rgba(127,29,29,.14),rgba(15,23,42,.35)); }
+.boss-health-top { display:flex; align-items:center; justify-content:space-between; color:var(--text,#f8fafc); font-size:12px; }
+.boss-health-top>div { display:flex; align-items:center; gap:8px; color:#fda4af; letter-spacing:.1em; }
+.boss-health-top>span { color:var(--muted,#a8b5c5); font-variant-numeric:tabular-nums; font-size:11px; }
+.boss-health-track { height:13px; margin-top:12px; background:rgba(248,113,113,.15); }
+.boss-health-track span { display:block; height:100%; border-radius:20px; background:linear-gradient(90deg,#fb7185,#ef4444); transition:width .3s ease; }
+.boss-player-stats { display:flex; align-items:center; flex-wrap:wrap; gap:14px 22px; margin-top:16px; }
+.boss-hearts { display:flex; gap:5px; color:#fb7185; }
+.boss-hearts .heart-empty { color:var(--muted,#64748b); opacity:.55; }
+.boss-combo { display:flex; align-items:center; gap:6px; color:#fbbf24; font-size:10px; font-weight:850; letter-spacing:.08em; }
+.boss-combo b { color:var(--text,#fff); font-size:14px; }
+.boss-question-count { margin-left:auto; color:var(--muted,#9aa9bb); font-size:10px; font-weight:800; letter-spacing:.08em; }
+.boss-timer { display:flex; align-items:center; gap:5px; color:var(--text,#e2e8f0); font-size:12px; font-weight:900; font-variant-numeric:tabular-nums; }
+.boss-timer-danger { color:#fb7185; animation:boss-pulse .8s infinite alternate; }
+@keyframes boss-pulse { to { opacity:.45; } }
+.boss-case-brief { padding:18px 20px; border:1px solid rgba(79,214,178,.25); border-radius:18px; background:rgba(79,214,178,.055); }
+.boss-case-brief h2 { margin:10px 0 6px; color:var(--text,#f8fafc); font-size:17px; }
+.boss-case-brief p { margin:0 0 8px; color:var(--text,#dbe5ef); font-size:13px; line-height:1.55; }
+.boss-case-brief>small { color:var(--muted,#9aa9bb); font-size:11px; line-height:1.5; }
+.boss-case-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+.boss-case-tags span { padding:4px 8px; border-radius:20px; background:rgba(79,214,178,.1); color:#69dfbf; font-size:9px; font-weight:800; }
+.boss-question-card { padding:clamp(18px,3vw,28px); border:1px solid var(--border,rgba(148,163,184,.22)); border-radius:20px; background:var(--surface,rgba(255,255,255,.035)); }
+.boss-question-top { display:flex; justify-content:space-between; gap:10px; color:#55d9b5; font-size:10px; font-weight:900; letter-spacing:.09em; text-transform:uppercase; }
+.boss-question-top span:last-child { color:var(--muted,#9aa9bb); text-align:right; }
+.boss-question-card>h2 { margin:16px 0 20px; color:var(--text,#f8fafc); font-size:clamp(18px,3vw,24px); line-height:1.45; }
+.boss-answer-options { display:grid; gap:9px; }
+.boss-answer-option { width:100%; padding:14px 15px; border:1px solid var(--border,rgba(148,163,184,.22)); border-radius:13px; background:var(--surface-raised,rgba(255,255,255,.025)); color:var(--text,#e5edf6); text-align:left; font:inherit; font-size:13px; line-height:1.5; cursor:pointer; transition:border-color .15s ease,background .15s ease; }
+.boss-answer-option:hover:not(:disabled),.boss-answer-option.selected { border-color:#4fd6b2; background:rgba(79,214,178,.08); }
+.boss-answer-option.correct { border-color:#34d399; background:rgba(16,185,129,.12); }
+.boss-answer-option.incorrect { border-color:#fb7185; background:rgba(244,63,94,.1); }
+.boss-answer-option:disabled { cursor:default; }
+.boss-answer-feedback { margin-top:16px; padding:15px; border:1px solid rgba(248,113,113,.25); border-radius:13px; background:rgba(248,113,113,.06); color:var(--text,#e5edf6); }
+.boss-answer-feedback.is-correct { border-color:rgba(52,211,153,.35); background:rgba(16,185,129,.07); }
+.boss-answer-feedback b { color:#fda4af; font-size:10px; letter-spacing:.1em; }
+.boss-answer-feedback.is-correct b { color:#6ee7b7; }
+.boss-answer-feedback p { margin:8px 0; font-size:13px; line-height:1.6; white-space:pre-line; }
+.boss-answer-feedback small { color:var(--muted,#9aa9bb); font-size:10px; }
+.boss-question-actions { display:flex; justify-content:flex-end; margin-top:18px; }
+.boss-question-actions .complete-topic { display:inline-flex; align-items:center; gap:8px; }
+.boss-question-foot { display:flex; justify-content:space-between; gap:10px; margin-top:14px; color:var(--muted,#91a0b2); font-size:10px; }
+.boss-result-card { max-width:720px; width:100%; align-self:center; padding:clamp(24px,5vw,48px); border:1px solid rgba(79,214,178,.35); border-radius:26px; background:radial-gradient(circle at 50% 0%,rgba(79,214,178,.17),transparent 36%),linear-gradient(145deg,#0b1424,#172b43); color:#fff; text-align:center; box-shadow:0 24px 80px rgba(0,0,0,.22); }
+.boss-result-survival { border-color:rgba(251,113,133,.35); background:radial-gradient(circle at 50% 0%,rgba(251,113,133,.16),transparent 36%),linear-gradient(145deg,#0b1424,#2b1a2b); }
+.boss-result-kicker { justify-content:center; }
+.boss-result-icon { display:grid; width:76px; height:76px; place-items:center; margin:25px auto 12px; border-radius:24px; background:rgba(79,214,178,.13); color:#65e0bd; }
+.boss-result-survival .boss-result-icon { background:rgba(251,113,133,.13); color:#fda4af; }
+.boss-result-status { color:#65e0bd; font-size:12px; font-weight:950; letter-spacing:.16em; }
+.boss-result-survival .boss-result-status { color:#fda4af; }
+.boss-result-score { margin-top:8px; color:#fff; font-size:clamp(78px,16vw,132px); font-weight:950; line-height:1; letter-spacing:-.06em; }
+.boss-result-score small { color:#65e0bd; font-size:.38em; }
+.boss-result-fraction { margin-top:8px; color:#c2d0df; font-size:14px; }
+.boss-result-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:30px 0 22px; }
+.boss-result-stats>div { padding:14px 8px; border:1px solid rgba(180,200,220,.18); border-radius:13px; background:rgba(255,255,255,.035); }
+.boss-result-stats b,.boss-result-stats small { display:block; }
+.boss-result-stats b { color:#fff; font-size:22px; }
+.boss-result-stats small { margin-top:4px; color:#a9bdcf; font-size:10px; }
+.boss-result-title { display:flex; align-items:center; justify-content:center; gap:8px; color:#65e0bd; font-size:16px; font-weight:900; }
+.boss-result-footer { margin-top:30px; color:#91a7bf; font-size:10px; letter-spacing:.04em; }
+.boss-result-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:9px; }
+.boss-result-actions button { display:inline-flex; align-items:center; gap:7px; }
+.boss-weak-points { display:grid; gap:10px; }
+.boss-weak-points h2 { color:var(--text,#f8fafc); font-size:18px; }
+.boss-weak-points article { padding:14px; border:1px solid var(--border,rgba(148,163,184,.2)); border-radius:13px; background:var(--surface,rgba(255,255,255,.03)); }
+.boss-weak-points article span,.boss-weak-points article small { display:block; color:var(--muted,#9aa9bb); font-size:10px; }
+.boss-weak-points article b { display:block; margin:6px 0; color:var(--text,#f8fafc); font-size:13px; }
+.boss-weak-points article p { color:var(--text,#cbd5e1); font-size:12px; line-height:1.5; }
+@media(max-width:900px) { .boss-world-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:600px) {
+  .boss-world-grid { grid-template-columns:1fr; }
+  .boss-arena-settings { grid-template-columns:1fr; }
+  .boss-battle-heading { align-items:flex-start; flex-direction:column; }
+  .boss-battle-heading b { text-align:left; }
+  .boss-player-stats { gap:12px; }
+  .boss-question-count { margin-left:0; }
+  .boss-result-stats { gap:6px; }
+}

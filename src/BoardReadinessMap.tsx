@@ -35,7 +35,7 @@ export function calculateBoardReadiness(state:ReadinessState):ReadinessResult[]{
   const weighted=values.length?values.reduce((a,b)=>a+b,0)/values.length:null;
   const samples=values.length+caseIds.length;
   const score=samples<3?null:Math.round(weighted??0);
-  const confidence:samples extends never?never: 'Insufficient data'|'Low confidence'|'Moderate confidence'|'High confidence'=samples<3?'Insufficient data':samples<6?'Low confidence':samples<12?'Moderate confidence':'High confidence';
+  const confidence: 'Insufficient data'|'Low confidence'|'Moderate confidence'|'High confidence'=samples<3?'Insufficient data':samples<6?'Low confidence':samples<12?'Moderate confidence':'High confidence';
   const weakestSource=[{n:'Study Room',count:studyVals.length,avg:studyVals.length?studyVals.reduce((a,b)=>a+b,0)/studyVals.length:101},{n:'Flashcards',count:flashVals.length,avg:flashVals.length?flashVals.reduce((a,b)=>a+b.score,0)/flashVals.length:101},{n:'Boss Arena',count:bossVals.length,avg:bossVals.length?bossVals.reduce((a,b)=>a+b,0)/bossVals.length:101},{n:'AI Oral Exam',count:oralVals.length,avg:oralVals.length?oralVals.reduce((a,b)=>a+b,0)/oralVals.length:101}].filter(x=>x.count>0).sort((a,b)=>a.avg-b.avg)[0];
   const weakOral=oral.filter(r=>matches(cat,r.topic)).flatMap(r=>r.weakPoints||[])[0];
   const weakStudy=topicKeys.find(k=>{const v=study.find(([key])=>key===k)?.[1];return !completed.includes(k)||((v?.mastery??100)<100);});

@@ -1199,10 +1199,10 @@ Return ONLY valid JSON with keys: {"answer":"markdown explanation","keyPoints":[
           const saved = await env.DB!.prepare("SELECT topic,exam_profile,status,turns_json,pending_question,pending_answer FROM ai_oral_exam_sessions WHERE id=? AND user_id=?").bind(oralSessionId,sessionResult.user.id).first<{topic:string;exam_profile:string;status:string;turns_json:string;pending_question:string;pending_answer:string}>();
           if (!saved || saved.status !== "active") return json({error:"oral_exam_session_not_found"},404);
           let savedTurns:any[]=[]; try { savedTurns=JSON.parse(saved.turns_json||"[]"); } catch {}
-          const isPendingRetry=saved.pending_answer===history[history.length-1]?.answer&&saved.pending_question===history[history.length-1]?.question&&history.length===savedTurns.length;
-          const isNewTurn=history.length===savedTurns.length+1&&JSON.stringify(history.slice(0,-1))===JSON.stringify(savedTurns);
-          if (saved.topic !== topic || saved.exam_profile !== examProfile || (!isNewTurn&&!isPendingRetry)) return json({error:"oral_exam_session_conflict",message:"This exam session has changed. Reload the saved session and try again."},409);
-          if(isNewTurn)await env.DB!.prepare("UPDATE ai_oral_exam_sessions SET pending_question=?,pending_answer=?,updated_at=CURRENT_TIMESTAMP WHERE id=? AND user_id=? AND status='active' AND pending_answer=''").bind(history[history.length-1].question,history[history.length-1].answer,oralSessionId,sessionResult.user.id).run();
+          const validNextTurn=history.length===savedTurns.length+1&&JSON.stringify(history.slice(0,-1))===JSON.stringify(savedTurns);
+          const latestTurn=history[history.length-1];
+          if (saved.topic !== topic || saved.exam_profile !== examProfile || !validNextTurn || (saved.pending_answer&&saved.pending_question!==latestTurn.question)) return json({error:"oral_exam_session_conflict",message:"This exam session has changed. Reload the saved session and try again."},409);
+          if(saved.pending_answer!==latestTurn.answer)await env.DB!.prepare("UPDATE ai_oral_exam_sessions SET pending_question=?,pending_answer=?,updated_at=CURRENT_TIMESTAMP WHERE id=? AND user_id=? AND status='active'").bind(latestTurn.question,latestTurn.answer,oralSessionId,sessionResult.user.id).run();
         }
         const entitlement=await getEntitlement(env,sessionResult.user.id);
         const oralExamLimit=AI_DAILY_LIMITS[entitlement.plan].ai_oral_exam;

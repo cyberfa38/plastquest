@@ -73,7 +73,7 @@ export default function TranslateButton({ contentType, contentId, sourceText }: 
       let ordered = '';
       for (let index = 0; index < expectedTotal && completed.has(index); index += 1) ordered += completed.get(index)! + (separators.get(index) || '');
       if (requestGeneration === generation.current) {
-        setTranslated(ordered.join('\n\n'));
+        setTranslated(ordered);
         setProgress(`${completed.size}/${expectedTotal}`);
       }
     };

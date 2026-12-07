@@ -1083,13 +1083,13 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
         const requestId=crypto.randomUUID();
         let failureStage="provider";
         try {
-          const output=(await callGemini(env,prompt,2800,{models:["gemini-3.8-flash","gemini-3.6-flash","gemini-3.5-flash-lite"],maxAttempts:1,retryDelayMs:0,timeoutMs:12000})).text;
+          const output=(await callGemini(env,prompt,2800,{models:["gemini-3.8-flash","gemini-3.5-flash-lite"],maxAttempts:2,retryDelayMs:400,timeoutMs:10000})).text;
           failureStage="response_parse";
           const response=JSON.parse(output);
           if(!response||typeof response.answer!=="string"||!response.answer.trim())throw new Error("mentor_response_schema_invalid");
           failureStage="quota_settlement";
           await settleAiReservation(env,sessionResult.user.id,quota.reservationId,"committed");
-          return json({response,usage:{limit:quota.limit,plan:entitlement.plan}});
+          return json({response,usage:{limit:quota.limit,plan:entitlement.plan,model:output.model}});
         } catch(e) {
           await settleAiReservation(env,sessionResult.user.id,quota.reservationId,"released");
           const internalCode=e instanceof Error?e.message:"ai_tutor_failed";

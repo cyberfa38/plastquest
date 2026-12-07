@@ -94,7 +94,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     const { cookie, userId } = await createAuthenticatedUser();
     network.use(http.post(GEMINI_URL, () => HttpResponse.json({
       candidates: [{ content: { parts: [{ text: "{not-valid-json" }] } }],
-    }));
+    })));
 
     const response = await postAi("/api/ai/tutor", cookie, {
       topic: "Burns",

@@ -132,6 +132,34 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(body.message).not.toContain("gemini");
     expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 0, reserved: 0 });
   });
+  it("omits unsupported temperature generation config for Gemini 3.x", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    let config: Record<string, unknown> | undefined;
+    network.use(http.post(GEMINI_URL, async ({ request }) => {
+      const body = await request.json() as { generationConfig?: Record<string, unknown> };
+      config = body.generationConfig;
+      return geminiSuccess({ answer: "A flap is tissue transferred with its own blood supply.", keyPoints: ["Vascularity is preserved"], examPearls: [], memoryHook: "", miniRecall: [], clinicalApplication: "", sourceBasis: "General knowledge only", followUpQuestion: "" });
+    }));
+    const response = await postAi("/api/ai/tutor", cookie, { topic: "Flap physiology", mode: "teach", question: "Define a flap." });
+    expect(response.status).toBe(200);
+    expect(config).toEqual({ responseMimeType: "application/json", maxOutputTokens: 2800 });
+    expect(config).not.toHaveProperty("temperature");
+    expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 1, reserved: 0 });
+  });
+  it("fails over from Gemini 3.8 Flash to 3.6 Flash for Tutor responses", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    const seen: string[] = [];
+    network.use(http.post(GEMINI_URL, ({ request }) => {
+      const model = new URL(request.url).pathname.split("/models/")[1]?.split(":")[0] || "";
+      seen.push(model);
+      if (model === "gemini-3.8-flash") return HttpResponse.json({ error: { status: "UNAVAILABLE" } }, { status: 503 });
+      return geminiSuccess({ answer: "The descending branch of the lateral circumflex femoral artery runs between rectus femoris and vastus lateralis.", keyPoints: ["Identify the descending branch", "Map perforators", "Preserve venous drainage"], examPearls: [], memoryHook: "", miniRecall: [], clinicalApplication: "", sourceBasis: "General knowledge only", followUpQuestion: "What are the two main perforator patterns?" });
+    }));
+    const response = await postAi("/api/ai/tutor", cookie, { topic: "ALT flap anatomy", mode: "challenge", question: "Where do the perforators usually pass?" });
+    expect(response.status).toBe(200);
+    expect(seen).toEqual(["gemini-3.8-flash", "gemini-3.6-flash"]);
+    expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 1, reserved: 0 });
+  });
   it("releases the Tutor reservation when Gemini returns a non-retryable error", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
     mockGemini({}, 400);

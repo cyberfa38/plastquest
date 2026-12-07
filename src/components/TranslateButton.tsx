@@ -4,13 +4,10 @@ import { useI18n } from '../i18n';
 
 const translationRequests = new Map<string, Promise<string>>();
 
-function translationCacheKey(contentType: string, contentId: string, sourceText: string, language: string): string {
-  let hash = 2166136261;
-  for (let i = 0; i < sourceText.length; i++) {
-    hash ^= sourceText.charCodeAt(i);
-    hash = Math.imul(hash, 16777619);
-  }
-  return `plastquest:translation:${contentType}:${contentId}:${language}:${(hash >>> 0).toString(16)}`;
+async function translationCacheKey(contentType: string, contentId: string, sourceText: string, language: string): Promise<string> {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(sourceText));
+  const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+  return `plastquest:translation:${contentType}:${contentId}:${language}:${hash}`;
 }
 
 type Props = {
@@ -39,7 +36,7 @@ export default function TranslateButton({ contentType, contentId, sourceText }: 
       setShowTranslation(value => !value);
       return;
     }
-    const cacheKey = translationCacheKey(contentType, contentId, sourceText, language);
+    const cacheKey = await translationCacheKey(contentType, contentId, sourceText, language);
     try {
       const cached = sessionStorage.getItem(cacheKey);
       if (cached) {

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/check-case-routing.mjs && node scripts/check-case-review-index.mjs && node scripts/check-wound-healing-quality.mjs && node scripts/check-lesson-search-index.mjs && node scripts/check-study-room-coverage.mjs && node scripts/check-lesson-checkpoints.mjs && node scripts/check-flashcard-provenance.mjs && node scripts/check-flashcard-catalogue.mjs && tsc -b && tsc -p tsconfig.worker.json && vite build",
+    "build": "node scripts/check-case-routing.mjs && python3 scripts/test-ai-quota.py && node scripts/check-case-review-index.mjs && node scripts/check-wound-healing-quality.mjs && node scripts/check-lesson-search-index.mjs && node scripts/check-study-room-coverage.mjs && node scripts/check-lesson-checkpoints.mjs && node scripts/check-flashcard-provenance.mjs && node scripts/check-flashcard-catalogue.mjs && tsc -b && tsc -p tsconfig.worker.json && vite build",
     "preview": "vite preview",
     "deploy": "npm run build && wrangler deploy",
     "dev:worker": "npm run build && wrangler dev",
@@ -14,7 +14,8 @@
     "worker:check": "wrangler deploy --dry-run --outdir .wrangler-dry-run",
     "cap:sync": "cap sync",
     "cap:ios": "cap add ios --packagemanager SPM",
-    "cap:open:ios": "cap open ios"
+    "cap:open:ios": "cap open ios",
+    "test:ai-quota": "python3 scripts/test-ai-quota.py"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

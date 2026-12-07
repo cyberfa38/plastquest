@@ -396,6 +396,41 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
   });
 
 
+  it("falls back when the primary Gemini model returns valid JSON with an invalid Tutor response schema", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    const requestedModels: string[] = [];
+    network.use(http.post(GEMINI_URL, ({ request }) => {
+      const model = new URL(request.url).pathname.split("/models/")[1].split(":")[0];
+      requestedModels.push(model);
+      if (model === "gemini-3.8-flash") {
+        return geminiSuccess({ answer: "", keyPoints: [], examPearls: [] });
+      }
+      return geminiSuccess({
+        answer: "A flap transfers tissue with its own blood supply.",
+        keyPoints: ["Preserve the vascular pedicle"],
+        examPearls: [],
+        memoryHook: "",
+        miniRecall: [],
+        clinicalApplication: "",
+        sourceBasis: "General knowledge only",
+        followUpQuestion: "",
+      });
+    }));
+
+    const response = await postAi("/api/ai/tutor", cookie, {
+      topic: "Flap physiology",
+      mode: "teach",
+      question: "What defines a flap?",
+    });
+
+    expect(response.status).toBe(200);
+    const body = await response.json() as { response: { answer: string }; usage: Record<string, unknown> };
+    expect(body.response.answer).toContain("own blood supply");
+    expect(body.usage).not.toHaveProperty("model");
+    expect(requestedModels).toEqual(["gemini-3.8-flash", "gemini-3.5-flash-lite"]);
+    expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 1, reserved: 0 });
+  });
+
   it("falls back when the primary Gemini model returns malformed JSON with HTTP 200", async () => {
     const { cookie } = await createAuthenticatedUser();
     const requestedModels: string[] = [];

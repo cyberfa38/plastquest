@@ -9,6 +9,8 @@ export interface Env {
   GOOGLE_CLIENT_SECRET?: string;
   GEMINI_API_KEY?: string;
   GEMINI_MODEL?: string;
+  TRANSLATION_DAILY_CHAR_BUDGET?: string;
+  TRANSLATION_DAILY_CHUNK_BUDGET?: string;
   AI?: { run(model: string, input: Record<string, unknown>): Promise<any> };
   OPENAI_API_KEY?: string;
   AI_EVALUATIONS_PER_DAY?: string;
@@ -522,6 +524,20 @@ export default {
                       continue;
                     }
 
+                    const dailyCharBudget = Math.max(1, Number.parseInt(env.TRANSLATION_DAILY_CHAR_BUDGET || "1000000", 10) || 1000000);
+                    const dailyChunkBudget = Math.max(1, Number.parseInt(env.TRANSLATION_DAILY_CHUNK_BUDGET || "300", 10) || 300);
+                    const budgetDay = new Date().toISOString().slice(0, 10);
+                    const reservation = await env.DB!.prepare(
+                      `INSERT INTO translation_usage_daily (day, provider_chunks, source_chars)
+                       VALUES (?, 1, ?)
+                       ON CONFLICT(day) DO UPDATE SET
+                         provider_chunks = provider_chunks + 1,
+                         source_chars = source_chars + excluded.source_chars,
+                         updated_at = CURRENT_TIMESTAMP
+                       WHERE provider_chunks + 1 <= ? AND source_chars + excluded.source_chars <= ?`
+                    ).bind(budgetDay, chunk.length, dailyChunkBudget, dailyCharBudget).run();
+                    if ((reservation.meta?.changes ?? 0) === 0) throw new Error("translation_daily_limit_reached");
+
                     const prompt = `Translate this segment of a plastic surgery educational document from English into ${languageNames[targetLang]}.
 This is segment ${index + 1} of ${chunks.length}. Translate the complete segment; do not summarise.
 Preserve every clinical fact, qualification, negation, differential, instruction, heading, list item, table-like structure, number, unit, dose, measurement and relationship exactly.
@@ -549,7 +565,9 @@ ${chunk}`;
                   } catch (error) {
                     failedChunks++;
                     const code = error instanceof Error && error.message === "translation_response_invalid"
-                      ? "translation_response_invalid" : "translation_unavailable";
+                      ? "translation_response_invalid"
+                      : error instanceof Error && error.message === "translation_daily_limit_reached"
+                        ? "translation_daily_limit_reached" : "translation_unavailable";
                     emit({ type: "chunk_error", index, total: chunks.length, error: code });
                   }
                 }

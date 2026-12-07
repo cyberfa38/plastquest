@@ -43,6 +43,9 @@ The Worker applies a global UTC-day safety budget to **cache-miss chunks only**:
 
 Set these as Cloudflare Worker environment variables to tune the shared application budget. The two limits are independent; reaching either prevents further provider calls until the next UTC day. Failed provider attempts still count because they consume provider capacity. Cached translations remain available after the limit is reached.
 
+- Concurrent misses for the same exact chunk use a D1 lease. One request calls Gemini; other requests wait for the shared cache result. The lease is keyed by content ID, chunk hash, language and prompt version, and expires automatically if a Worker stops unexpectedly.
+- A request waiting on another in-flight translation does not reserve daily provider budget or call Gemini. If the owner fails or the lease expires without a cache result, the waiting request returns a retryable busy error rather than silently launching duplicate work.
+
 D1 migration `0015_translation_daily_budget.sql` creates the aggregate counter table. Production deployment applies pending D1 migrations before deploying the Worker. Daily counters contain only aggregate chunk and character totals, not user IDs or translation text.
 
 ## Validation

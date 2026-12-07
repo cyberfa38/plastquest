@@ -19,3 +19,12 @@ CREATE TABLE IF NOT EXISTS ai_oral_exam_sessions (
 );
 CREATE INDEX IF NOT EXISTS idx_ai_oral_exam_sessions_user_updated
   ON ai_oral_exam_sessions(user_id, updated_at DESC);
+
+-- Previous oral-exam usage counted individual Gemini turns. Reset today's legacy counters
+-- once so the new per-session quota starts cleanly for every account.
+UPDATE ai_usage_reservations
+SET status='expired'
+WHERE feature='ai_oral_exam' AND usage_date=date('now') AND status='reserved';
+UPDATE ai_feature_usage
+SET used=0,reserved=0,updated_at=CURRENT_TIMESTAMP
+WHERE feature='ai_oral_exam' AND usage_date=date('now');

@@ -29,7 +29,7 @@ async function createAuthenticatedUser() {
   expect(response.status).toBe(200);
   const rawCookie = response.headers.get("set-cookie") || "";
   const cookie = rawCookie
-    .split(/,\\s*(?=[^;,]+=)/)
+    .split(/,\s*(?=[^;,]+=)/)
     .map((part) => part.split(";")[0].trim())
     .filter(Boolean)
     .join("; ");

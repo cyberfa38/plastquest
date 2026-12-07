@@ -84,5 +84,15 @@
   "studyRoom.challengeTopic": "Challenge this topic with AI Examiner",
   "studyRoom.openOral": "Open AI Oral Exam",
   "studyRoom.chooseSession": "CHOOSE YOUR SESSION",
-  "studyRoom.selectTopic": "Select a topic"
+  "studyRoom.selectTopic": "Select a topic",
+  "boardReadiness.title": "Board Readiness Map",
+  "boardReadiness.subtitle": "Eight domains. Evidence from your performance.",
+  "boardReadiness.access": "Board Readiness Map",
+  "boardReadiness.lowConfidence": "Low confidence",
+  "boardReadiness.insufficient": "Insufficient data",
+  "boardReadiness.priority": "Priority to improve",
+  "boardReadiness.action.study": "Study weakest topic",
+  "boardReadiness.action.case": "Open clinical cases",
+  "boardReadiness.action.oral": "Practice with AI",
+  "boardReadiness.samples": "performance signals"
 }

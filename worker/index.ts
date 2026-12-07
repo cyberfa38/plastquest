@@ -11,6 +11,7 @@ export interface Env {
   GEMINI_MODEL?: string;
   TRANSLATION_DAILY_CHAR_BUDGET?: string;
   TRANSLATION_DAILY_CHUNK_BUDGET?: string;
+  TRANSLATION_PROVIDER_TIMEOUT_MS?: string;
   AI?: { run(model: string, input: Record<string, unknown>): Promise<any> };
   OPENAI_API_KEY?: string;
   AI_EVALUATIONS_PER_DAY?: string;
@@ -82,46 +83,76 @@ function periodBounds(period:RankingPeriod, now=new Date()){
 const XP_CAPS:Record<string,{amount:number;daily:number}>={learn:{amount:10,daily:100},recall:{amount:15,daily:150},case:{amount:30,daily:180},oral:{amount:25,daily:150},review:{amount:10,daily:100},boss:{amount:50,daily:250},quest:{amount:60,daily:300},achievement:{amount:100,daily:300}};
 
 
-async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600, options: { models?: string[]; maxAttempts?: number; retryDelayMs?: number } = {}): Promise<{text:string;status?:number}> {
+async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600, options: { models?: string[]; maxAttempts?: number; retryDelayMs?: number; timeoutMs?: number } = {}): Promise<{text:string;status?:number}> {
   if (!env.GEMINI_API_KEY) throw new Error("gemini_not_configured");
-  // Gemini 2.5 generation access is restricted for some newer projects.
   const models = options.models?.length ? options.models : ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
   const maxAttempts = Math.max(1, Math.min(3, options.maxAttempts ?? 3));
   const retryDelayMs = Math.max(0, options.retryDelayMs ?? 800);
+  const configuredTimeout = Number.parseInt(env.TRANSLATION_PROVIDER_TIMEOUT_MS || "", 10);
+  const timeoutMs = Math.max(5000, Math.min(45000,
+    options.timeoutMs ?? (Number.isFinite(configuredTimeout) && configuredTimeout > 0 ? configuredTimeout : 20000)));
   const transient = new Set([429, 500, 502, 503, 504]);
   let lastStatus = 0;
-  let lastReason = "";
+  let lastCategory = "provider_error";
+  let lastNetworkFailure = false;
+  let lastTimeout = false;
   for (const model of models) {
     for (let attempt = 0; attempt < maxAttempts; attempt++) {
-      let response: Response;
+      const controller = new AbortController();
+      let timedOut = false;
+      const timeoutId = setTimeout(() => {
+        timedOut = true;
+        controller.abort();
+      }, timeoutMs);
       try {
-        response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
           method: "POST",
           headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
           body: JSON.stringify({
             contents: [{ role: "user", parts: [{ text: prompt }] }],
             generationConfig: { responseMimeType: "application/json", temperature: 0.2, maxOutputTokens }
-          })
+          }),
+          signal: controller.signal
         });
-      } catch {
-        if (attempt + 1 < maxAttempts) { await new Promise(resolve => setTimeout(resolve, retryDelayMs * (attempt + 1))); continue; }
-        break;
+        if (response.ok) {
+          let payload: any;
+          try { payload = await response.json(); } catch { throw new Error("gemini_invalid_response"); }
+          const text = (payload?.candidates?.[0]?.content?.parts || []).map((part:any)=>part.text || "").join("").trim();
+          if (!text) throw new Error("gemini_empty_response");
+          return { text, status: response.status };
+        }
+        lastStatus = response.status;
+        let providerStatus = "";
+        try {
+          const err:any = await response.json();
+          providerStatus = String(err?.error?.status || "").toUpperCase();
+        } catch {}
+        lastCategory = response.status === 429 || providerStatus === "RESOURCE_EXHAUSTED" ? "rate_limited"
+          : response.status === 403 || providerStatus === "PERMISSION_DENIED" ? "access_denied"
+          : response.status === 404 || providerStatus === "NOT_FOUND" ? "model_not_found"
+          : transient.has(response.status) || providerStatus === "UNAVAILABLE" ? "provider_unavailable"
+          : "provider_error";
+        lastNetworkFailure = false;
+        lastTimeout = false;
+        if (!transient.has(response.status)) break;
+      } catch (error) {
+        if (error instanceof Error && ["gemini_invalid_response", "gemini_empty_response"].includes(error.message)) throw error;
+        lastTimeout = timedOut;
+        lastNetworkFailure = !timedOut;
+        lastStatus = 0;
+        lastCategory = timedOut ? "timeout" : "network_error";
+      } finally {
+        clearTimeout(timeoutId);
       }
-      if (response.ok) {
-        let payload: any;
-        try { payload = await response.json(); } catch { throw new Error("gemini_invalid_response"); }
-        const text = (payload?.candidates?.[0]?.content?.parts || []).map((part:any)=>part.text || "").join("").trim();
-        if (!text) throw new Error("gemini_empty_response");
-        return { text };
+      if (attempt + 1 < maxAttempts) {
+        const delay = lastCategory === "rate_limited" ? Math.max(retryDelayMs, 1200) : retryDelayMs;
+        await new Promise(resolve => setTimeout(resolve, delay * (attempt + 1)));
       }
-      lastStatus = response.status;
-      try { const err:any=await response.json(); lastReason=String(err?.error?.message||err?.error?.status||"").slice(0,240); } catch {}
-      if (!transient.has(response.status)) break;
-      if (attempt + 1 < maxAttempts) await new Promise(resolve => setTimeout(resolve, retryDelayMs * (attempt + 1)));
     }
-    // Move to the next model after transient failures or model-access errors.
   }
-  throw new Error(`gemini_provider_error:${lastStatus || 503}:${lastReason}`);
+  if (lastTimeout) throw new Error("gemini_timeout");
+  if (lastNetworkFailure) throw new Error("gemini_network_error");
+  throw new Error(`gemini_provider_error:${lastStatus || 503}:${lastCategory}`);
 }
 function constantTimeEqual(left: string, right: string): boolean {
   const a = new TextEncoder().encode(left), b = new TextEncoder().encode(right);
@@ -682,7 +713,7 @@ ${chunk}`;
                     const providerStarted = Date.now();
                     let generated: string;
                     try {
-                      generated = (await callGemini(env, prompt, 3000, { models: [modelName], maxAttempts: 2, retryDelayMs: 200 })).text;
+                      generated = (await callGemini(env, prompt, 3000, { models: [modelName], maxAttempts: 2, retryDelayMs: 300 })).text;
                     } finally {
                       providerMs += Date.now() - providerStarted;
                     }
@@ -702,10 +733,26 @@ ${chunk}`;
                     }
                   } catch (error) {
                     failedChunks++;
-                    const code = error instanceof Error && error.message === "translation_response_invalid"
+                    const rawCode = error instanceof Error ? error.message : "unknown_error";
+                    const providerMatch = rawCode.match(/^gemini_provider_error:(\\d+):([a-z_]+)$/);
+                    const providerCategory = providerMatch?.[2] || (rawCode === "gemini_timeout" ? "timeout" : rawCode === "gemini_network_error" ? "network_error" : "other");
+                    if (rawCode.startsWith("gemini_provider_error:") || rawCode === "gemini_timeout" || rawCode === "gemini_network_error") {
+                      console.warn("[PLASTQUEST translation provider failure]", {
+                        model: modelName,
+                        status: providerMatch ? Number(providerMatch[1]) : null,
+                        category: providerCategory,
+                        contentType,
+                        targetLang,
+                        chunkIndex: index,
+                        chunkCount: chunks.length,
+                        sourceChars: chunk.length,
+                        providerElapsedMs: Date.now() - providerStarted
+                      });
+                    }
+                    const code = rawCode === "translation_response_invalid"
                       ? "translation_response_invalid"
-                      : error instanceof Error && error.message === "translation_daily_limit_reached"
-                        ? "translation_daily_limit_reached" : error instanceof Error && error.message === "translation_inflight_timeout"
+                      : rawCode === "translation_daily_limit_reached"
+                        ? "translation_daily_limit_reached" : rawCode === "translation_inflight_timeout"
                           ? "translation_busy_retry" : "translation_unavailable";
                     emit({ type: "chunk_error", index, total: chunks.length, error: code });
                   }

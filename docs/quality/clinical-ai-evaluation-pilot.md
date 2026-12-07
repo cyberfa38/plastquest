@@ -8,8 +8,8 @@ Run a small, controlled human review of the same three clinical cases across Tut
 
 - Cases: ALT perforator anatomy, breast reconstruction planning where radiotherapy may be required, and acute hand trauma.
 - Surfaces: Tutor, Evaluator, Oral Exam.
-- Planned model generations: **9 total** (3 cases × 3 surfaces).
-- No background prefetching, automatic retries outside the application's configured bounded retry policy, or repeated sampling for this pilot.
+- Planned feature runs: **9 total** (3 cases × 3 surfaces), with a planned **24 model generations**: 3 Tutor calls + 3 Evaluator calls + 3 Oral Exam sessions × (1 start + 5 answer submissions).
+- No background prefetching or repeated sampling for this pilot. Each oral-exam session uses six generations (one start and five submitted answers); bounded provider retries may add HTTP attempts, so 24 is the planned generation count, not a strict upper bound on HTTP attempts.
 - Record the model identifier and latency from available response metadata. Do not log API keys, patient identifiers, or real patient data.
 - Use synthetic educational scenarios only. Never paste identifiable patient information.
 

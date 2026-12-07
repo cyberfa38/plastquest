@@ -2,6 +2,14 @@ import { useEffect, useState } from 'react';
 import { Languages, RotateCcw } from 'lucide-react';
 import { useI18n } from '../i18n';
 
+const translationRequests = new Map<string, Promise<string>>();
+
+async function translationCacheKey(contentType: string, contentId: string, sourceText: string, language: string): Promise<string> {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(sourceText));
+  const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+  return `plastquest:translation:${contentType}:${contentId}:${language}:${hash}`;
+}
+
 type Props = {
   contentType: 'lesson' | 'flashcard' | 'case';
   contentId: string;
@@ -28,24 +36,44 @@ export default function TranslateButton({ contentType, contentId, sourceText }: 
       setShowTranslation(value => !value);
       return;
     }
+    const cacheKey = await translationCacheKey(contentType, contentId, sourceText, language);
+    try {
+      const cached = sessionStorage.getItem(cacheKey);
+      if (cached) {
+        setTranslated(cached);
+        setShowTranslation(true);
+        return;
+      }
+    } catch { /* Browser storage is optional. */ }
+
     setLoading(true);
     setError('');
     try {
-      const response = await fetch('/api/translate', {
-        method: 'POST',
-        credentials: 'include',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ contentType, contentId, sourceText, targetLang: language }),
-      });
-      const payload = await response.json();
-      if (!response.ok || typeof payload.translation !== 'string') {
-        throw new Error(payload.error || 'translation_failed');
+      let request = translationRequests.get(cacheKey);
+      if (!request) {
+        request = (async () => {
+          const response = await fetch('/api/translate', {
+            method: 'POST',
+            credentials: 'include',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ contentType, contentId, sourceText, targetLang: language }),
+          });
+          const payload = await response.json();
+          if (!response.ok || typeof payload.translation !== 'string') {
+            throw new Error(payload.error || 'translation_failed');
+          }
+          try { sessionStorage.setItem(cacheKey, payload.translation); } catch { /* Cache is best-effort. */ }
+          return payload.translation as string;
+        })();
+        translationRequests.set(cacheKey, request);
       }
-      setTranslated(payload.translation);
+      const value = await request;
+      setTranslated(value);
       setShowTranslation(true);
     } catch {
       setError(t('translate.error'));
     } finally {
+      translationRequests.delete(cacheKey);
       setLoading(false);
     }
   };

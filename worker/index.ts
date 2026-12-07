@@ -44,15 +44,17 @@ function periodBounds(period:RankingPeriod, now=new Date()){
 const XP_CAPS:Record<string,{amount:number;daily:number}>={learn:{amount:10,daily:100},recall:{amount:15,daily:150},case:{amount:30,daily:180},oral:{amount:25,daily:150},review:{amount:10,daily:100},boss:{amount:50,daily:250},quest:{amount:60,daily:300},achievement:{amount:100,daily:300}};
 
 
-async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600): Promise<{text:string;status?:number}> {
+async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600, options: { models?: string[]; maxAttempts?: number; retryDelayMs?: number } = {}): Promise<{text:string;status?:number}> {
   if (!env.GEMINI_API_KEY) throw new Error("gemini_not_configured");
   // Gemini 2.5 generation access is restricted for some newer projects.
-  const models = ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
+  const models = options.models?.length ? options.models : ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
+  const maxAttempts = Math.max(1, Math.min(3, options.maxAttempts ?? 3));
+  const retryDelayMs = Math.max(0, options.retryDelayMs ?? 800);
   const transient = new Set([429, 500, 502, 503, 504]);
   let lastStatus = 0;
   let lastReason = "";
   for (const model of models) {
-    for (let attempt = 0; attempt < 3; attempt++) {
+    for (let attempt = 0; attempt < maxAttempts; attempt++) {
       let response: Response;
       try {
         response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
@@ -64,7 +66,7 @@ async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600): Pro
           })
         });
       } catch {
-        if (attempt < 2) { await new Promise(resolve => setTimeout(resolve, 800 * (attempt + 1))); continue; }
+        if (attempt + 1 < maxAttempts) { await new Promise(resolve => setTimeout(resolve, retryDelayMs * (attempt + 1))); continue; }
         break;
       }
       if (response.ok) {
@@ -77,7 +79,7 @@ async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600): Pro
       lastStatus = response.status;
       try { const err:any=await response.json(); lastReason=String(err?.error?.message||err?.error?.status||"").slice(0,240); } catch {}
       if (!transient.has(response.status)) break;
-      if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 800 * (attempt + 1)));
+      if (attempt + 1 < maxAttempts) await new Promise(resolve => setTimeout(resolve, retryDelayMs * (attempt + 1)));
     }
     // Move to the next model after transient failures or model-access errors.
   }
@@ -406,7 +408,7 @@ export default {
 Content type: ${contentType}
 Source text:
 ${sourceText}`;
-          const generated = (await callGemini(env, prompt, 5000)).text;
+          const generated = (await callGemini(env, prompt, 5000, { models: [env.GEMINI_MODEL || "gemini-3.8-flash"], maxAttempts: 2, retryDelayMs: 250 })).text;
           let parsed: any;
           try { parsed = JSON.parse(generated); } catch { return json({ error: "translation_response_invalid" }, 502); }
           const translation = typeof parsed?.translation === "string" ? parsed.translation.trim() : "";

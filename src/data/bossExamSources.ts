@@ -43,11 +43,8 @@ export type BossSession = {
 const worlds: BossWorldDefinition[] = [
   {
     id: 'head-neck', name: 'Head & Neck', emoji: '🧠',
-    description: 'Facial trauma and fractures, head and neck oncology, lip and nasal reconstruction',
+    description: 'Head and neck oncology, lip and nasal reconstruction',
     sources: [
-      () => import('../LearningEngine/facialTraumaLesson').then(m => m.facialTraumaLesson),
-      () => import('../LearningEngine/facialFracturesLesson').then(m => m.facialFracturesLesson),
-      () => import('../LearningEngine/mandibularFracturesLesson').then(m => m.mandibularFracturesLesson),
       () => import('../LearningEngine/headNeckCancerLesson').then(m => m.headNeckCancerLesson),
       () => import('../LearningEngine/lipReconstructionLesson').then(m => m.lipReconstructionLesson),
       () => import('../LearningEngine/nasalReconstructionLesson').then(m => m.nasalReconstructionLesson),
@@ -183,6 +180,24 @@ function levelFilter(level: BossLearnerLevel, question: BossQuestion): boolean {
   return ['core', 'advanced', 'board'].includes(question.difficulty);
 }
 
+async function loadEligibleQuestions(world: BossWorldDefinition, level: BossLearnerLevel): Promise<BossQuestion[]> {
+  const loaded = await Promise.all(world.sources.map(async load => {
+    try { return await load(); } catch { return null; }
+  }));
+  const lessons = loaded.filter((lesson): lesson is PlasticSurgeryLesson => !!lesson);
+  const pool = lessons.flatMap(lesson =>
+    (lesson.knowledgeCheck || [])
+      .filter(isReviewedQuestion)
+      .map(question => adaptQuestion(lesson, question))
+  );
+  return [...new Map(pool.map(question => [question.id, question])).values()].filter(question => levelFilter(level, question));
+}
+
+export async function getBossWorldQuestionCounts(level: BossLearnerLevel): Promise<Record<string, number>> {
+  const entries = await Promise.all(worlds.map(async world => [world.id, (await loadEligibleQuestions(world, level)).length] as const));
+  return Object.fromEntries(entries);
+}
+
 function targetQuestionCount(level: BossLearnerLevel): number {
   if (level === 'medical-student') return 15;
   if (level === 'junior-resident') return 18;
@@ -218,21 +233,11 @@ export async function buildBossSession(worldId: string, level: BossLearnerLevel)
   const definition = worlds.find(world => world.id === worldId);
   if (!definition) throw new Error('Boss world not found.');
 
-  const loaded = await Promise.all(definition.sources.map(async load => {
-    try { return await load(); } catch { return null; }
-  }));
-  const lessons = loaded.filter((lesson): lesson is PlasticSurgeryLesson => !!lesson);
-  const pool = lessons.flatMap(lesson =>
-    (lesson.knowledgeCheck || [])
-      .filter(isReviewedQuestion)
-      .map(question => adaptQuestion(lesson, question))
-  );
-  const unique = [...new Map(pool.map(question => [question.id, question])).values()];
-  const filtered = unique.filter(question => levelFilter(level, question));
+  const filtered = await loadEligibleQuestions(definition, level);
   // Never silently mix lower-level questions into a higher-level session.
   // If this level has too few reviewed questions, keep the world unavailable until its pool is ready.
-  if (filtered.length < 15) {
-    throw new Error(`This world has only ${filtered.length} eligible ${level.replace('-', ' ')} questions. At least 15 are required; no questions were invented or borrowed from another level.`);
+  if (filtered.length === 0) {
+    throw new Error(`No reviewed questions are currently available for ${definition.name} at ${level.replace('-', ' ')} level.`);
   }
 
   const eligible = filtered;

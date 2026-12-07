@@ -469,37 +469,49 @@ export default {
           return chunks.length ? chunks : [text];
         };
 
-        try {
-          if (!env.GEMINI_API_KEY) {
-            resultStatus = "not_configured";
-            recordMetric();
-            return json({ error: "ai_not_configured" }, 503);
-          }
-          const chunks = splitForTranslation(sourceText);
-          const translatedChunks = new Array<string>(chunks.length);
-          let nextIndex = 0;
-          let cacheHitCount = 0;
-          const workerCount = Math.min(3, chunks.length);
+        if (!env.GEMINI_API_KEY) {
+          resultStatus = "not_configured";
+          recordMetric();
+          return json({ error: "ai_not_configured" }, 503);
+        }
 
-          const translateWorker = async () => {
-            while (true) {
-              const index = nextIndex++;
-              if (index >= chunks.length) return;
-              const chunk = chunks[index];
-              const chunkDigest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(chunk));
-              const chunkHash = Array.from(new Uint8Array(chunkDigest)).map(byte => byte.toString(16).padStart(2, "0")).join("");
-              const lookupStarted = Date.now();
-              const cached = await env.DB!.prepare(
-                "SELECT translated_text FROM translation_cache WHERE content_type=? AND content_id=? AND source_hash=? AND target_lang=? AND prompt_version=?"
-              ).bind(contentType, contentId, chunkHash, targetLang, promptVersion).first<{ translated_text: string }>();
-              cacheLookupMs += Date.now() - lookupStarted;
-              if (cached?.translated_text) {
-                cacheHitCount++;
-                translatedChunks[index] = cached.translated_text;
-                continue;
-              }
+        const chunks = splitForTranslation(sourceText);
+        const workerCount = Math.min(3, chunks.length);
+        const encoder = new TextEncoder();
+        let streamController: ReadableStreamDefaultController<Uint8Array> | null = null;
+        let cacheHitCount = 0;
+        let nextIndex = 0;
+        let failedChunks = 0;
+        let firstChunkMs: number | null = null;
+        const emit = (event: Record<string, unknown>) => {
+          if (!streamController) return;
+          streamController.enqueue(encoder.encode(`data: ${JSON.stringify(event)}\\n\\n`));
+        };
+        const stream = new ReadableStream<Uint8Array>({
+          start(controller) {
+            streamController = controller;
+            const run = async () => {
+              const translateWorker = async () => {
+                while (true) {
+                  const index = nextIndex++;
+                  if (index >= chunks.length) return;
+                  const chunk = chunks[index];
+                  try {
+                    const chunkDigest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(chunk));
+                    const chunkHash = Array.from(new Uint8Array(chunkDigest)).map(byte => byte.toString(16).padStart(2, "0")).join("");
+                    const lookupStarted = Date.now();
+                    const cached = await env.DB!.prepare(
+                      "SELECT translated_text FROM translation_cache WHERE content_type=? AND content_id=? AND source_hash=? AND target_lang=? AND prompt_version=?"
+                    ).bind(contentType, contentId, chunkHash, targetLang, promptVersion).first<{ translated_text: string }>();
+                    cacheLookupMs += Date.now() - lookupStarted;
+                    if (cached?.translated_text) {
+                      cacheHitCount++;
+                      if (firstChunkMs === null) firstChunkMs = Date.now() - startedAt;
+                      emit({ type: "chunk", index, total: chunks.length, translation: cached.translated_text, cached: true });
+                      continue;
+                    }
 
-              const prompt = `Translate this segment of a plastic surgery educational document from English into ${languageNames[targetLang]}.
+                    const prompt = `Translate this segment of a plastic surgery educational document from English into ${languageNames[targetLang]}.
 This is segment ${index + 1} of ${chunks.length}. Translate the complete segment; do not summarise.
 Preserve every clinical fact, qualification, negation, differential, instruction, heading, list item, table-like structure, number, unit, dose, measurement and relationship exactly.
 Use precise standard medical language. Keep internationally recognised anatomical terms, eponyms, classifications, named procedures, drug names and standard abbreviations in English when translation could reduce precision; add a concise target-language explanation only when needed.
@@ -507,39 +519,64 @@ Do not add, omit, correct, infer, simplify or reinterpret medical information. P
 Return only valid JSON in this exact shape: {"translation":"..."}.
 CONTENT SEGMENT:
 ${chunk}`;
-              const providerStarted = Date.now();
-              let generated: string;
-              try {
-                generated = (await callGemini(env, prompt, 3000, { models: [modelName], maxAttempts: 2, retryDelayMs: 200 })).text;
-              } finally {
-                providerMs += Date.now() - providerStarted;
-              }
-              let parsed: any;
-              try { parsed = JSON.parse(generated); } catch { throw new Error("translation_response_invalid"); }
-              const translation = typeof parsed?.translation === "string" ? parsed.translation.trim() : "";
-              if (!translation || translation.length > 16000) throw new Error("translation_response_invalid");
-              await env.DB!.prepare(
-                "INSERT INTO translation_cache (content_type,content_id,source_hash,target_lang,prompt_version,translated_text) VALUES (?,?,?,?,?,?) ON CONFLICT(content_type,content_id,source_hash,target_lang,prompt_version) DO UPDATE SET translated_text=excluded.translated_text,updated_at=CURRENT_TIMESTAMP"
-              ).bind(contentType, contentId, chunkHash, targetLang, promptVersion, translation).run();
-              translatedChunks[index] = translation;
-            }
-          };
+                    const providerStarted = Date.now();
+                    let generated: string;
+                    try {
+                      generated = (await callGemini(env, prompt, 3000, { models: [modelName], maxAttempts: 2, retryDelayMs: 200 })).text;
+                    } finally {
+                      providerMs += Date.now() - providerStarted;
+                    }
+                    let parsed: any;
+                    try { parsed = JSON.parse(generated); } catch { throw new Error("translation_response_invalid"); }
+                    const translation = typeof parsed?.translation === "string" ? parsed.translation.trim() : "";
+                    if (!translation || translation.length > 16000) throw new Error("translation_response_invalid");
+                    await env.DB!.prepare(
+                      "INSERT INTO translation_cache (content_type,content_id,source_hash,target_lang,prompt_version,translated_text) VALUES (?,?,?,?,?,?) ON CONFLICT(content_type,content_id,source_hash,target_lang,prompt_version) DO UPDATE SET translated_text=excluded.translated_text,updated_at=CURRENT_TIMESTAMP"
+                    ).bind(contentType, contentId, chunkHash, targetLang, promptVersion, translation).run();
+                    if (firstChunkMs === null) firstChunkMs = Date.now() - startedAt;
+                    emit({ type: "chunk", index, total: chunks.length, translation, cached: false });
+                  } catch (error) {
+                    failedChunks++;
+                    const code = error instanceof Error && error.message === "translation_response_invalid"
+                      ? "translation_response_invalid" : "translation_unavailable";
+                    emit({ type: "chunk_error", index, total: chunks.length, error: code });
+                  }
+                }
+              };
 
-          await Promise.all(Array.from({ length: workerCount }, () => translateWorker()));
-          cacheStatus = cacheHitCount === chunks.length ? "hit" : "miss";
-          recordMetric();
-          return json({
-            translation: translatedChunks.join("\\n\\n"),
-            cached: cacheHitCount === chunks.length,
-            sourceHash,
-            chunks: chunks.length
-          });
-        } catch (error) {
-          resultStatus = error instanceof Error && error.message === "translation_response_invalid" ? "invalid_model_response" : "error";
-          recordMetric();
-          console.error("Translation request failed", error instanceof Error ? error.message : String(error));
-          return json({ error: error instanceof Error && error.message === "translation_response_invalid" ? "translation_response_invalid" : "translation_unavailable" }, 502);
-        }
+              await Promise.all(Array.from({ length: workerCount }, () => translateWorker()));
+              cacheStatus = cacheHitCount === chunks.length ? "hit" : "miss";
+              resultStatus = failedChunks ? "partial" : "success";
+              const metric = {
+                day: new Date().toISOString().slice(0, 10), contentType, targetLang,
+                cacheStatus, resultStatus, model: modelName,
+                totalMs: Math.max(0, Date.now() - startedAt), providerMs, cacheLookupMs,
+                sourceChars: sourceText.length, chunks: chunks.length, failedChunks,
+                firstChunkMs
+              };
+              ctx?.waitUntil(recordTranslationMetric(env.DB!, metric).catch(() => {}));
+              emit({ type: "done", total: chunks.length, failedChunks, complete: failedChunks === 0, sourceHash });
+              streamController?.close();
+              streamController = null;
+            };
+            void run().catch(error => {
+              console.error("Translation stream failed", error instanceof Error ? error.message : String(error));
+              try { emit({ type: "fatal", error: "translation_unavailable" }); streamController?.close(); } catch {}
+              streamController = null;
+            });
+          },
+          cancel() { streamController = null; }
+        });
+
+        return new Response(stream, {
+          status: 200,
+          headers: {
+            "content-type": "text/event-stream; charset=utf-8",
+            "cache-control": "no-cache, no-transform",
+            "x-accel-buffering": "no",
+            "x-content-type-options": "nosniff"
+          }
+        });
       }
       if(url.pathname==="/api/entitlements"&&request.method==="GET"){
         const sessionResult=await requireSession(request,env,url.origin);if(sessionResult.ok===false)return sessionResult.response;

@@ -1072,3 +1072,13 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
 .pq-mentor-composer>button:disabled{opacity:.4}
 .pq-mentor-footnote{display:flex;justify-content:center;align-items:center;gap:5px;padding:0 8px 9px;color:var(--text-muted);font-size:9px}
 @media(max-width:600px){.pq-mentor-launcher{right:15px;bottom:calc(76px + env(safe-area-inset-bottom))}.pq-mentor-fab{width:54px;height:54px}.pq-mentor-tooltip{display:none}.pq-mentor-window{inset:0;width:100%;height:100dvh;max-height:100dvh;border:0;border-radius:0;bottom:auto;right:auto;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}.pq-mentor-header{padding-top:12px}.pq-mentor-launcher:has(.pq-mentor-fab.is-open){display:none}}
+
+
+/* PLASTQUEST premium brand assets */
+.pq-mentor-fab{overflow:hidden;padding:0}
+.pq-mentor-fab-image{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.pq-mentor-avatar{overflow:hidden;padding:0}
+.pq-mentor-avatar>img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.pq-mentor-welcome-mascot{display:block;width:min(190px,62%);height:auto;max-height:190px;object-fit:contain;margin:0 auto 14px;filter:drop-shadow(0 8px 20px rgba(35,190,220,.16))}
+.ai-tutor-mark{overflow:hidden;border-radius:16px}
+.ai-tutor-mark img{display:block;width:100%;height:100%;object-fit:cover}

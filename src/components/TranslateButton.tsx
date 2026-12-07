@@ -11,7 +11,7 @@ async function translationCacheKey(contentType: string, contentId: string, sourc
 
 type Props = { contentType: 'lesson' | 'flashcard' | 'case'; contentId: string; sourceText: string };
 
-const prefetchingTranslations = new Set<string>();
+let translationPrefetchInProgress = false;
 
 /** Warm exactly one likely-next lesson translation; the server and browser caches remain authoritative. */
 export async function prefetchTranslation(contentType: Props['contentType'], contentId: string, sourceText: string, language: string): Promise<void> {
@@ -21,8 +21,8 @@ export async function prefetchTranslation(contentType: Props['contentType'], con
     cacheKey = await translationCacheKey(contentType, contentId, sourceText, language);
     if (await readTranslationCache(cacheKey)) return;
   } catch { return; }
-  if (prefetchingTranslations.has(cacheKey)) return;
-  prefetchingTranslations.add(cacheKey);
+  if (translationPrefetchInProgress) return;
+  translationPrefetchInProgress = true;
   try {
     const response = await fetch('/api/translate', {
       method: 'POST',
@@ -74,7 +74,7 @@ export async function prefetchTranslation(contentType: Props['contentType'], con
   } catch {
     // Prefetch is opportunistic: never interrupt reading or surface background errors.
   } finally {
-    prefetchingTranslations.delete(cacheKey);
+    translationPrefetchInProgress = false;
   }
 }
 type StreamEvent =

@@ -94,5 +94,16 @@
   "boardReadiness.action.study": "Estudiar tema más débil",
   "boardReadiness.action.case": "Abrir casos clínicos",
   "boardReadiness.action.oral": "Practicar con IA",
-  "boardReadiness.samples": "señales de rendimiento"
+  "boardReadiness.samples": "señales de rendimiento",
+  "boardReadiness.disclaimer": "La preparación es una estimación de la actividad registrada, no una predicción del resultado del examen. No se muestra porcentaje con menos de tres señales puntuadas.",
+  "boardReadiness.category.congenital": "Congénital",
+  "boardReadiness.category.trauma": "Trauma",
+  "boardReadiness.category.burns": "Quemaduras",
+  "boardReadiness.category.hand": "Cirugía de la mano",
+  "boardReadiness.category.tumours": "Tumores",
+  "boardReadiness.category.reconstruction": "Reconstrucción",
+  "boardReadiness.category.aesthetic": "Estética",
+  "boardReadiness.category.breast": "Mama",
+  "boardReadiness.moderate": "Confianza moderada",
+  "boardReadiness.high": "Confianza alta"
 }

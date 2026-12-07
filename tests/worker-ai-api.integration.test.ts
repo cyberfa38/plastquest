@@ -90,6 +90,23 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 1, reserved: 0 });
   });
 
+  it("releases the Tutor reservation when Gemini returns malformed JSON", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    network.use(http.post(GEMINI_URL, () => HttpResponse.json({
+      candidates: [{ content: { parts: [{ text: "{not-valid-json" }] } }],
+    }));
+
+    const response = await postAi("/api/ai/tutor", cookie, {
+      topic: "Burns",
+      mode: "teach",
+      question: "Explain burn depth assessment.",
+    });
+
+    expect(response.status).toBe(502);
+    expect((await response.json() as { error: string }).error).toBeTruthy();
+    expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 0, reserved: 0 });
+  });
+
   it("releases the Tutor reservation when Gemini returns a non-retryable error", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
     mockGemini({}, 400);

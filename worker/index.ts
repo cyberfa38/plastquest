@@ -746,7 +746,6 @@ ${chunk}`;
                         chunkIndex: index,
                         chunkCount: chunks.length,
                         sourceChars: chunk.length,
-                        providerElapsedMs: Date.now() - providerStarted
                       });
                     }
                     const code = rawCode === "translation_response_invalid"

@@ -274,4 +274,41 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 10, reserved: 0 });
   });
 
+
+  it("creates only one Oral Exam session for concurrent Free start requests", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    let providerCalls = 0;
+    network.use(http.post(GEMINI_URL, () => {
+      providerCalls += 1;
+      return geminiSuccess({
+        nextQuestion: "A patient has a complex lower-limb defect. How would you assess it?",
+        examinerFeedback: "Begin with a structured assessment.",
+      });
+    }));
+
+    const requests = await Promise.all([
+      postAi("/api/ai/oral-exam", cookie, {
+        stage: "start", topic: "Lower limb reconstruction", examProfile: "EBOPRAS",
+      }),
+      postAi("/api/ai/oral-exam", cookie, {
+        stage: "start", topic: "Breast reconstruction", examProfile: "EBOPRAS",
+      }),
+    ]);
+
+    const statuses = requests.map((response) => response.status).sort((a, b) => a - b);
+    expect(statuses).toEqual([200, 429]);
+    const successful = requests.find((response) => response.status === 200)!;
+    const rejected = requests.find((response) => response.status === 429)!;
+    const successBody = await successful.json() as { sessionId: string };
+    expect(successBody.sessionId).toBeTruthy();
+    expect((await rejected.json() as { error: string }).error).toBe("ai_quota_exceeded");
+    expect(providerCalls).toBe(1);
+
+    const sessions = await env.DB.prepare(
+      "SELECT COUNT(*) AS count FROM ai_oral_exam_sessions WHERE user_id=?"
+    ).bind(userId).first<{ count: number }>();
+    expect(sessions?.count).toBe(1);
+    expect(await usageFor(userId, "ai_oral_exam")).toEqual({ used: 1, reserved: 0 });
+  });
+
 });

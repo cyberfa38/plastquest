@@ -54,7 +54,7 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
   if (complete) return <>{children}</>;
   return <main className="onboarding-shell">
     <section className="onboarding-card" aria-labelledby="onboarding-title">
-      <div className="onboarding-brand"><span className="onboarding-mark"><img src="/icons/app-icon-1024.png" alt="" aria-hidden="true" width={42} height={42} decoding="async"/></span><span>PLASTQUEST<small>PLASTIC SURGERY MASTERY RPG</small></span></div>
+      <div className="onboarding-brand"><span className="onboarding-mark"><img src="/icons/icon-192.png" alt="" aria-hidden="true" width={42} height={42} loading="eager" fetchPriority="high" decoding="sync"/></span><span>PLASTQUEST<small>PLASTIC SURGERY MASTERY RPG</small></span></div>
       <div className="onboarding-progress" aria-label={`Step ${step + 1} of 3`}>{[0,1,2].map(i => <span key={i} className={i <= step ? 'active' : ''}/>)}</div>
       <div className="onboarding-step-label">STEP {step + 1} / 3</div>
       {step === 0 ? <>

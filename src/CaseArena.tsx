@@ -17,7 +17,7 @@ const FacialTraumaBossExam = lazy(() => import('./FacialTraumaBossExam'));
 const PanfacialBossExam = lazy(() => import('./PanfacialBossExam'));
 
 type RematchQuestion = { title: string; question: string; options: string[]; correct: number; feedback: string; source: string };
-type ExamResult = { score: number; maxScore: number; missed: RematchQuestion[] };
+type ExamResult = { score: number; maxScore: number; missed: RematchQuestion[]; answers?: number[] };
 type Props = {
   onExamComplete?: (caseId: string, result: ExamResult) => void;
   initialCaseId?: string;

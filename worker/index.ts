@@ -1,4 +1,5 @@
 import { betterAuth } from "better-auth";
+import { buildBossSession, getBossWorlds, getBossWorldQuestionCounts } from "../src/data/bossExamSources";
 
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -1505,14 +1506,20 @@ ${chunk}`;
           const rows=await env.DB!.prepare("SELECT p.user_id,p.display_name FROM member_friends f JOIN member_profiles p ON p.user_id=f.friend_user_id WHERE f.user_id=? AND f.status='accepted' ORDER BY p.display_name").bind(user.id).all<{user_id:string;display_name:string}>();
           return json({friends:rows.results||[]});
         }
+        if(url.pathname==="/api/challenges/worlds" && request.method==="GET"){
+          const counts=await getBossWorldQuestionCounts("board-candidate");
+          return json({worlds:getBossWorlds().map(world=>({...world,questionCount:counts[world.id]||0}))});
+        }
         if(url.pathname==="/api/challenges" && request.method==="GET"){
           const rows=await env.DB!.prepare("SELECT c.*,CASE WHEN c.challenged_id=? THEN 1 ELSE 0 END AS is_incoming,p1.display_name AS challenger_name,p2.display_name AS challenged_name FROM friend_challenges c JOIN member_profiles p1 ON p1.user_id=c.challenger_id JOIN member_profiles p2 ON p2.user_id=c.challenged_id WHERE (c.challenger_id=? OR c.challenged_id=?) AND NOT EXISTS (SELECT 1 FROM member_friends b WHERE b.status='blocked' AND ((b.user_id=c.challenger_id AND b.friend_user_id=c.challenged_id) OR (b.user_id=c.challenged_id AND b.friend_user_id=c.challenger_id))) ORDER BY c.created_at DESC LIMIT 50").bind(user.id,user.id,user.id).all<any>();
           return json({challenges:rows.results||[]});
         }
         if(url.pathname==="/api/challenges" && request.method==="POST"){
           let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
-          const target=String(body.friendUserId||"");const kind=String(body.challengeType||"boss");const title=String(body.title||"").trim();const caseId=String(body.caseId||"");
-          if(!target||target===user.id||kind!=="boss"||!["facial-trauma","panfacial-trauma"].includes(caseId)||title.length<3||title.length>100)return json({error:"unsupported_verified_challenge"},400);
+          const target=String(body.friendUserId||"");const kind=String(body.challengeType||"boss");const title=String(body.title||"").trim();const worldId=String(body.worldId||"");
+          const world=getBossWorlds().find(item=>item.id===worldId);const counts=world?await getBossWorldQuestionCounts("board-candidate"):{};
+          if(!target||target===user.id||kind!=="boss"||!world||!(counts[worldId]>0)||title.length<3||title.length>100)return json({error:"unsupported_or_unavailable_boss_world"},400);
+          const caseId="boss-world:"+worldId;
           const friend=await env.DB!.prepare("SELECT 1 FROM member_friends WHERE user_id=? AND friend_user_id=? AND status='accepted'").bind(user.id,target).first();
           if(!friend)return json({error:"friendship_required"},403);
           const id=crypto.randomUUID();const expires=new Date(Date.now()+7*86400000).toISOString();
@@ -1530,10 +1537,43 @@ ${chunk}`;
             if(Date.parse(challenge.expires_at)<=Date.now()){await env.DB!.prepare("UPDATE friend_challenges SET status='expired' WHERE id=?").bind(id).run();return json({error:"challenge_expired"},410);}
             await env.DB!.prepare("UPDATE friend_challenges SET status='active',accepted_at=CURRENT_TIMESTAMP WHERE id=?").bind(id).run();return json({status:"active"});
           }
+          if(action==="start"){
+            if(challenge.status!=="active"||Date.parse(challenge.expires_at)<=Date.now())return json({error:"challenge_not_active"},409);
+            if(challenge.challenge_type!=="boss"||!String(challenge.case_id||"").startsWith("boss-world:"))return json({error:"verified_boss_exam_required"},400);
+            const worldId=String(challenge.case_id).slice("boss-world:".length);
+            const existing=await env.DB!.prepare("SELECT * FROM friend_challenge_attempts WHERE challenge_id=? AND user_id=?").bind(id,user.id).first<any>();
+            if(existing?.status==="submitted")return json({error:"attempt_already_submitted"},409);
+            if(existing?.status==="started"&&Date.parse(existing.expires_at)>Date.now())return json({attemptId:existing.id,session:JSON.parse(existing.session_json)});
+            const session=await buildBossSession(worldId,"board-candidate");
+            const safeSession={world:session.world,level:session.level,caseBrief:null,questions:session.questions.map(({correct,...question})=>question)};
+            const answerKey=JSON.stringify(session.questions.map(question=>({correct:question.correct,optionCount:question.options.length})));
+            const attemptId=crypto.randomUUID();const attemptExpires=new Date(Math.min(Date.now()+90*60*1000,Date.parse(challenge.expires_at))).toISOString();
+            await env.DB!.prepare("INSERT INTO friend_challenge_attempts(id,challenge_id,user_id,world_id,session_json,answer_key_json,status,expires_at) VALUES(?,?,?,?,?,?,'started',?) ON CONFLICT(challenge_id,user_id) DO UPDATE SET id=excluded.id,world_id=excluded.world_id,session_json=excluded.session_json,answer_key_json=excluded.answer_key_json,status='started',expires_at=excluded.expires_at,answers_json=NULL,submitted_at=NULL").bind(attemptId,id,user.id,worldId,JSON.stringify(safeSession),answerKey,attemptExpires).run();
+            return json({attemptId,session:safeSession});
+          }
           if(action==="submit"){
             if(challenge.status!=="active"||Date.parse(challenge.expires_at)<=Date.now())return json({error:"challenge_not_active"},409);
             let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
-            if(challenge.challenge_type!=="boss"||!["facial-trauma","panfacial-trauma"].includes(challenge.case_id||""))return json({error:"verified_boss_exam_required"},400);
+            if(challenge.challenge_type!=="boss")return json({error:"verified_boss_exam_required"},400);
+            if(String(challenge.case_id||"").startsWith("boss-world:")){
+              const attempt=await env.DB!.prepare("SELECT * FROM friend_challenge_attempts WHERE id=? AND challenge_id=? AND user_id=? AND status='started'").bind(String(body?.attemptId||""),id,user.id).first<any>();
+              if(!attempt||Date.parse(attempt.expires_at)<=Date.now())return json({error:"challenge_attempt_not_found_or_expired"},409);
+              const key=JSON.parse(attempt.answer_key_json) as {correct:number;optionCount:number}[];
+              const answers=body?.answers;
+              if(!Array.isArray(answers)||answers.length<1||answers.length>key.length||answers.some((value:any,index:number)=>!Number.isInteger(value)||value < -1||value>=key[index].optionCount))return json({error:"invalid_exam_answers"},400);
+              const completedAnswers=[...answers,...Array(Math.max(0,key.length-answers.length)).fill(-1)];
+              const score=completedAnswers.reduce((total:number,value:number,index:number)=>total+(value===key[index].correct?1:0),0);
+              const maxScore=key.length;
+              const col=challenge.challenger_id===user.id?"challenger_score":"challenged_score";const maxCol=challenge.challenger_id===user.id?"challenger_max":"challenged_max";
+              const results=await env.DB!.batch([
+                env.DB!.prepare("UPDATE friend_challenge_attempts SET status='submitted',answers_json=?,submitted_at=CURRENT_TIMESTAMP WHERE id=? AND status='started'").bind(JSON.stringify(completedAnswers),attempt.id),
+                env.DB!.prepare("UPDATE friend_challenges SET "+col+"=?, "+maxCol+"=?,status=CASE WHEN (challenger_id=? AND challenged_score IS NOT NULL) OR (challenged_id=? AND challenger_score IS NOT NULL) THEN 'completed' ELSE status END WHERE id=? AND "+col+" IS NULL").bind(score,maxScore,user.id,user.id,id)
+              ]);
+              if(!results[0]?.meta?.changes||!results[1]?.meta?.changes)return json({error:"score_already_submitted"},409);
+              const updated=await env.DB!.prepare("SELECT * FROM friend_challenges WHERE id=?").bind(id).first<any>();
+              return json({status:updated.status,score,maxScore,challenge:updated});
+            }
+            if(!["facial-trauma","panfacial-trauma"].includes(challenge.case_id||""))return json({error:"verified_boss_exam_required"},400);
             const answers=body?.answers;
             const answerKeys:Record<string,number[]>={"facial-trauma":[1,1,1,1,1,1,1,1,1],"panfacial-trauma":[1,1,1,1,1,1,1,1]};
             const key=answerKeys[challenge.case_id];

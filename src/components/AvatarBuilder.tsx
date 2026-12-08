@@ -33,8 +33,8 @@ function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
    short:['goatee1','goatee2','full'],
    full:['full2','full3','full4']
   };
-  if(value.presentation==='masculine')tags.push('hairLength:short','facialHair');
-  if(value.presentation==='feminine')tags.push('hairLength:long','!facialHair');
+  if(value.presentation==='masculine')tags.push('facialHair');
+  if(value.presentation==='feminine')tags.push('!facialHair');
   if(value.presentation==='neutral')tags.push('!facialHair');
   if(value.accessory==='headband')tags.push('headwear:headband');
   const seed=[value.presentation,value.skinTone,value.hairStyle,value.hairColor,value.beard,value.accessory].join('-');
@@ -46,7 +46,7 @@ function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
    headContrastColor:[value.hairColor.replace('#','')],
    inkColor:['302820'],
    clothingColor:['e4eef6','d7e8f2','b9d7e5'],
-   headVariant:headVariants[value.hairStyle],
+   headVariant:value.accessory==='headband'?undefined:headVariants[value.hairStyle],
    facialHairVariant:value.beard==='none'?[]:facialHairVariants[value.beard],
    facialHairProbability:value.beard==='none'?0:value.beard==='stubble'?35:100,
    accessoriesVariant:value.accessory==='glasses'?['glasses','glasses2','glasses3','glasses4','glasses5']:[],

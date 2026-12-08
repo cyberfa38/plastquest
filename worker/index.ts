@@ -607,6 +607,45 @@ export default {
           providerFailureSummary: providerFailureSummary.results,
           providerFailures: providerFailures.results });
       }
+      if (url.pathname === "/api/admin/ai-metrics" && request.method === "GET") {
+        const sessionResult = await requireSession(request, env, url.origin);
+        if (sessionResult.ok === false) return sessionResult.response;
+        const allowedEmails = (env.TRANSLATION_METRICS_ADMIN_EMAILS || "").split(",").map(value => value.trim().toLowerCase()).filter(Boolean);
+        const userEmail = (sessionResult.user.email || "").trim().toLowerCase();
+        if (!userEmail || !allowedEmails.includes(userEmail)) return json({ error: "forbidden" }, 403);
+        if (!env.DB) return json({ error: "database_not_configured" }, 503);
+        const requestedDays = Number.parseInt(url.searchParams.get("days") || "14", 10);
+        const days = Number.isFinite(requestedDays) ? Math.min(90, Math.max(1, requestedDays)) : 14;
+        const since = new Date(Date.now() - (days - 1) * 86400000).toISOString().slice(0, 10);
+        const [summary, daily, recentFailures] = await Promise.all([
+          env.DB.prepare(
+            `SELECT feature, model, outcome, category, fallback_reason,
+                    COUNT(*) AS requests, ROUND(AVG(provider_ms)) AS avg_provider_ms,
+                    MAX(provider_ms) AS max_provider_ms, SUM(attempt_count) AS attempts,
+                    SUM(fallback_used) AS fallback_requests, MAX(created_at) AS last_seen
+             FROM ai_provider_metrics WHERE day >= ?
+             GROUP BY feature, model, outcome, category, fallback_reason
+             ORDER BY requests DESC, feature, model`
+          ).bind(since).all(),
+          env.DB.prepare(
+            `SELECT day, feature, COUNT(*) AS requests,
+                    SUM(CASE WHEN outcome = 'success' THEN 1 ELSE 0 END) AS successful_requests,
+                    SUM(fallback_used) AS fallback_requests,
+                    ROUND(AVG(provider_ms)) AS avg_provider_ms,
+                    MAX(provider_ms) AS max_provider_ms
+             FROM ai_provider_metrics WHERE day >= ?
+             GROUP BY day, feature ORDER BY day`
+          ).bind(since).all(),
+          env.DB.prepare(
+            `SELECT created_at, feature, model, category, fallback_reason, status_code,
+                    provider_ms, attempt_count, fallback_used
+             FROM ai_provider_metrics WHERE day >= ? AND outcome = 'failure'
+             ORDER BY id DESC LIMIT 50`
+          ).bind(since).all()
+        ]);
+        return json({ days, since, summary: summary.results, daily: daily.results,
+          recentFailures: recentFailures.results });
+      }
       if (url.pathname === "/api/translate/telemetry" && request.method === "POST") {
         const sessionResult = await requireSession(request, env, url.origin);
         if (sessionResult.ok === false) return sessionResult.response;

@@ -1551,6 +1551,20 @@ ${chunk}`;
             await env.DB!.prepare("INSERT INTO friend_challenge_attempts(id,challenge_id,user_id,world_id,session_json,answer_key_json,status,expires_at) VALUES(?,?,?,?,?,?,'started',?) ON CONFLICT(challenge_id,user_id) DO UPDATE SET id=excluded.id,world_id=excluded.world_id,session_json=excluded.session_json,answer_key_json=excluded.answer_key_json,status='started',expires_at=excluded.expires_at,answers_json=NULL,submitted_at=NULL").bind(attemptId,id,user.id,worldId,JSON.stringify(safeSession),answerKey,attemptExpires).run();
             return json({attemptId,session:safeSession});
           }
+          if(action==="answer"){
+            if(challenge.status!=="active"||Date.parse(challenge.expires_at)<=Date.now())return json({error:"challenge_not_active"},409);
+            let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+            const attempt=await env.DB!.prepare("SELECT * FROM friend_challenge_attempts WHERE id=? AND challenge_id=? AND user_id=? AND status='started'").bind(String(body?.attemptId||""),id,user.id).first<any>();
+            if(!attempt||Date.parse(attempt.expires_at)<=Date.now())return json({error:"challenge_attempt_not_found_or_expired"},409);
+            const key=JSON.parse(attempt.answer_key_json) as {correct:number;optionCount:number}[];
+            const index=Number(body?.index),selected=Number(body?.answer);
+            if(!Number.isInteger(index)||index!==Number(attempt.next_index)||index<0||index>=key.length||!Number.isInteger(selected)||selected < -1||selected>=key[index].optionCount)return json({error:"invalid_or_out_of_order_answer"},400);
+            const correct=selected>=0&&selected===key[index].correct;
+            const prior=JSON.parse(attempt.answers_json||"[]") as number[];const nextAnswers=[...prior,selected];
+            const saved=await env.DB!.prepare("UPDATE friend_challenge_attempts SET answers_json=?,next_index=next_index+1 WHERE id=? AND status='started' AND next_index=?").bind(JSON.stringify(nextAnswers),attempt.id,index).run();
+            if(!saved.meta?.changes)return json({error:"answer_already_recorded"},409);
+            return json({correct,nextIndex:index+1});
+          }
           if(action==="submit"){
             if(challenge.status!=="active"||Date.parse(challenge.expires_at)<=Date.now())return json({error:"challenge_not_active"},409);
             let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
@@ -1559,9 +1573,9 @@ ${chunk}`;
               const attempt=await env.DB!.prepare("SELECT * FROM friend_challenge_attempts WHERE id=? AND challenge_id=? AND user_id=? AND status='started'").bind(String(body?.attemptId||""),id,user.id).first<any>();
               if(!attempt||Date.parse(attempt.expires_at)<=Date.now())return json({error:"challenge_attempt_not_found_or_expired"},409);
               const key=JSON.parse(attempt.answer_key_json) as {correct:number;optionCount:number}[];
-              const answers=body?.answers;
-              if(!Array.isArray(answers)||answers.length<1||answers.length>key.length||answers.some((value:any,index:number)=>!Number.isInteger(value)||value < -1||value>=key[index].optionCount))return json({error:"invalid_exam_answers"},400);
-              const completedAnswers=[...answers,...Array(Math.max(0,key.length-answers.length)).fill(-1)];
+              const recordedAnswers=JSON.parse(attempt.answers_json||"[]") as number[];
+              if(!recordedAnswers.length||recordedAnswers.length!==Number(attempt.next_index))return json({error:"no_recorded_answers"},400);
+              const completedAnswers=[...recordedAnswers,...Array(Math.max(0,key.length-recordedAnswers.length)).fill(-1)];
               const score=completedAnswers.reduce((total:number,value:number,index:number)=>total+(value===key[index].correct?1:0),0);
               const maxScore=key.length;
               const col=challenge.challenger_id===user.id?"challenger_score":"challenged_score";const maxCol=challenge.challenger_id===user.id?"challenger_max":"challenged_max";

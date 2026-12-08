@@ -58,10 +58,10 @@ function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
    headContrastColor:[value.hairColor.replace('#','')],
    inkColor:['302820'],
    clothingColor:['e4eef6','d7e8f2','b9d7e5'],
-   headVariant:value.accessory==='headband'?undefined:headVariants[value.hairStyle],
-   facialHairVariant:value.beard==='none'?[]:facialHairVariants[value.beard],
+   ...(value.accessory!=='headband'?{headVariant:headVariants[value.hairStyle]}:{}),
+   ...(value.beard!=='none'?{facialHairVariant:facialHairVariants[value.beard]}:{}),
    facialHairProbability:value.beard==='none'?0:100,
-   accessoriesVariant:value.accessory==='glasses'?['glasses','glasses2','glasses3','glasses4','glasses5']:[],
+   ...(value.accessory==='glasses'?{accessoriesVariant:['glasses','glasses2','glasses3','glasses4','glasses5']}:{}),
    accessoriesProbability:value.accessory==='glasses'?100:0,
    maskProbability:0,
    tags

@@ -5,7 +5,8 @@ import { Trophy, Users, Globe, CalendarDays, RefreshCw, UserPlus, Eye, EyeOff, S
 type Entry = { rank: number; userId: string; displayName: string; avatar?: AvatarConfig|null; xp: number; isYou: boolean };
 type Board = { period: string; season: { startsAt: string | null; endsAt: string | null }; you: { userId: string; xp: number; rank: number | null }; leaderboard: Entry[] };
 type FriendRequest = { user_id: string; display_name: string; created_at: string };
-type MemberResult = { userId:string; displayName:string; friendStatus:string };\ntype PublicProfile = {displayName:string;avatar:AvatarConfig|null;lifetimeXP:number;weeklyXP:number;monthlyXP:number;league:string;friendCount:number;completedChallenges:number;isYou:boolean;friendStatus:string;requestSent:boolean};
+type MemberResult = { userId:string; displayName:string; friendStatus:string };
+type PublicProfile = {displayName:string;avatar:AvatarConfig|null;lifetimeXP:number;weeklyXP:number;monthlyXP:number;league:string;friendCount:number;completedChallenges:number;isYou:boolean;friendStatus:string;requestSent:boolean};
 type League={name:string;icon:string;minXP:number;next:string|null;nextXP:number|null};
 const LEAGUES:League[]=[{name:'Bronze',icon:'🥉',minXP:0,next:'Silver',nextXP:500},{name:'Silver',icon:'🥈',minXP:500,next:'Gold',nextXP:1500},{name:'Gold',icon:'🥇',minXP:1500,next:'Platinum',nextXP:3500},{name:'Platinum',icon:'💎',minXP:3500,next:'Diamond',nextXP:7500},{name:'Diamond',icon:'🏆',minXP:7500,next:'Master',nextXP:15000},{name:'Master',icon:'👑',minXP:15000,next:null,nextXP:null}];
 function getLeague(xp:number){return [...LEAGUES].reverse().find(l=>xp>=l.minXP)||LEAGUES[0];}

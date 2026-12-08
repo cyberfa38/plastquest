@@ -22,12 +22,12 @@ type Metrics = {
 };
 
 type AiMetricRow = {
-  feature: string; model: string; outcome: string; category: string; fallback_reason: string | null;
+  feature: string; model: string; outcome: string; category: string; fallback_reason: string | null; fallback_from_model: string | null;
   requests: number; avg_provider_ms: number; max_provider_ms: number; attempts: number;
   fallback_requests: number; last_seen: string;
 };
 type AiMetricFailure = {
-  created_at: string; feature: string; model: string; category: string; fallback_reason: string | null;
+  created_at: string; feature: string; model: string; category: string; fallback_reason: string | null; fallback_from_model: string | null;
   status_code: number | null; provider_ms: number; attempt_count: number; fallback_used: number;
 };
 type AiMetrics = { days: number; since: string; summary: AiMetricRow[]; daily: Array<Record<string, unknown>>; recentFailures: AiMetricFailure[] };
@@ -132,20 +132,20 @@ export default function TranslationMetrics() {
         <div className="stat-card"><div className="stat-label">AVG PROVIDER TIME</div><div className="stat-value">{ms(aiSummary.avgLatency)}</div><small>End-to-end model generation time</small></div>
       </section>
       {(aiMetrics?.summary || []).length === 0 ? <div className="exam-empty">No AI provider telemetry has been recorded for this period yet.</div> : <div className="translation-metrics-table-wrap"><table className="translation-metrics-table">
-        <thead><tr><th>Feature</th><th>Gemini model</th><th>Outcome</th><th>Category</th><th>Requests</th><th>Avg provider time</th><th>Fallback</th></tr></thead>
+        <thead><tr><th>Feature</th><th>Gemini model</th><th>Outcome</th><th>Category</th><th>Requests</th><th>Avg provider time</th><th>Fallback from</th><th>Fallback reason</th><th>Fallback</th></tr></thead>
         <tbody>{(aiMetrics?.summary || []).map((item, index) => <tr key={`${item.feature}-${item.model}-${item.outcome}-${item.category}-${index}`}>
           <td>{item.feature.replace('ai_', '').replace(/_/g, ' ')}</td><td>{item.model}</td><td>{item.outcome}</td>
           <td>{item.category.replace(/_/g, ' ')}</td><td>{item.requests.toLocaleString()}</td>
-          <td>{ms(item.avg_provider_ms)}</td><td>{item.fallback_requests.toLocaleString()}</td>
+          <td>{ms(item.avg_provider_ms)}</td><td>{item.fallback_from_model || '—'}</td><td>{item.fallback_reason?.replace(/_/g, ' ') || '—'}</td><td>{item.fallback_requests.toLocaleString()}</td>
         </tr>)}</tbody>
       </table></div>}
       <section className="section-heading"><div><div className="eyebrow">RECENT AI FAILURES</div><h2>Provider errors</h2></div></section>
       {(aiMetrics?.recentFailures || []).length === 0 ? <div className="exam-empty">No AI provider failures recorded in this period.</div> : <div className="translation-metrics-table-wrap"><table className="translation-metrics-table">
-        <thead><tr><th>Time (UTC)</th><th>Feature</th><th>Model</th><th>Error category</th><th>HTTP</th><th>Fallback reason</th><th>Provider time</th></tr></thead>
+        <thead><tr><th>Time (UTC)</th><th>Feature</th><th>Model</th><th>Error category</th><th>HTTP</th><th>Fallback from</th><th>Fallback reason</th><th>Provider time</th></tr></thead>
         <tbody>{(aiMetrics?.recentFailures || []).map((failure, index) => <tr key={`${failure.created_at}-${index}`}>
           <td>{failure.created_at}</td><td>{failure.feature.replace('ai_', '').replace(/_/g, ' ')}</td><td>{failure.model}</td>
           <td>{failure.category.replace(/_/g, ' ')}</td><td>{failure.status_code ?? '—'}</td>
-          <td>{failure.fallback_reason?.replace(/_/g, ' ') || '—'}</td><td>{ms(failure.provider_ms)}</td>
+          <td>{failure.fallback_from_model || '—'}</td><td>{failure.fallback_reason?.replace(/_/g, ' ') || '—'}</td><td>{ms(failure.provider_ms)}</td>
         </tr>)}</tbody>
       </table></div>}
       <p className="translation-metrics-note">AI diagnostics are restricted to authorised administrators. Model names, timing, attempt counts and error categories are stored; user IDs, prompts, answers, source excerpts and personal content are not stored.</p>

@@ -171,7 +171,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     }));
     const response = await postAi("/api/ai/tutor", cookie, { topic: "ALT flap anatomy", mode: "challenge", question: "Where do the perforators usually pass?" });
     expect(response.status).toBe(200);
-    expect(seen).toEqual(["gemini-3.8-flash", "gemini-3.8-flash", "gemini-3.5-flash-lite"]);
+    expect(seen).toEqual(["gemini-3.8-flash", "gemini-3.5-flash-lite"]);
     expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 1, reserved: 0 });
   });
   it("releases the Tutor reservation when Gemini returns a non-retryable error", async () => {

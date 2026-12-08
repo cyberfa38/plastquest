@@ -35,7 +35,7 @@ type AiMetricFailure = {
 type AiMetrics = { days: number; since: string; summary: AiMetricRow[]; daily: Array<Record<string, unknown>>; recentFailures: AiMetricFailure[] };
 
 const avg = (sum: number, count: number) => count ? Math.round(sum / count) : null;
-const ms = (value: number | null) => value == null ? '—' : value < 1000 ? `${value} ms` : `${(value / 1000).toFixed(1)} s`;
+const ms = (value: number | null) => value == null ? '—' : value < 1000 ? `${value} ms` : `${(value / 1000).toFixed(1)} s`;\nconst localTimestamp = (value: string) => new Date(value.endsWith('Z') ? value : value + 'Z').toLocaleString();\nconst localDay = (value: string) => new Date(value + 'T00:00:00Z').toLocaleDateString();
 
 export default function TranslationMetrics() {
   const [metrics, setMetrics] = useState<Metrics | null>(null);
@@ -126,9 +126,9 @@ export default function TranslationMetrics() {
         <div className="stat-card"><div className="stat-label"><Gauge size={13} /> CLIENT TOTAL</div><div className="stat-value">{ms(summary.clientTotal)}</div><small>Request start to translation completion</small></div>
         <div className="stat-card"><div className="stat-label">FULL REQUEST CACHE HIT RATE</div><div className="stat-value">{summary.cacheRate == null ? '—' : `${summary.cacheRate}%`}</div><small>{summary.requests.toLocaleString()} server requests</small></div>
       </section>
-      <section className="section-heading"><div><div className="eyebrow">PRIVATE ADMIN · AI OPERATIONS</div><h2>AI Mentor & Model Performance</h2></div></section>
+      <section className="section-heading"><div><div className="eyebrow">PRIVATE ADMIN · AI OPERATIONS</div><h2>AI Mentor, Oral Exam & Translation Performance</h2></div></section>
       <section className="stats-grid translation-metrics-stats">
-        <div className="stat-card"><div className="stat-label">AI REQUESTS</div><div className="stat-value">{aiSummary.requests.toLocaleString()}</div><small>Tutor, Evaluator and Oral Exam</small></div>
+        <div className="stat-card"><div className="stat-label">AI REQUESTS</div><div className="stat-value">{aiSummary.requests.toLocaleString()}</div><small>Tutor, Evaluator and Oral Exam provider calls</small></div>
         <div className="stat-card"><div className="stat-label">SUCCESS RATE</div><div className="stat-value">{aiSummary.successRate == null ? '—' : `${aiSummary.successRate}%`}</div><small>Includes successful fallback responses</small></div>
         <div className="stat-card"><div className="stat-label">FALLBACK RATE</div><div className="stat-value">{aiSummary.fallbackRate == null ? '—' : `${aiSummary.fallbackRate}%`}</div><small>Requests answered by the backup model</small></div>
         <div className="stat-card"><div className="stat-label">AVG PROVIDER TIME</div><div className="stat-value">{ms(aiSummary.avgLatency)}</div><small>End-to-end model generation time</small></div>
@@ -143,11 +143,18 @@ export default function TranslationMetrics() {
           <td>{item.primary_quota_metric || '—'}</td><td>{item.primary_quota_limit || '—'}</td><td>{item.primary_retry_after_seconds == null ? '—' : `${item.primary_retry_after_seconds}s`}</td>
         </tr>)}</tbody>
       </table></div>}
-      <section className="section-heading"><div><div className="eyebrow">RECENT AI FAILURES</div><h2>Provider errors</h2></div></section>
+      <section className="section-heading"><div><div className="eyebrow">TRANSLATION ACTIVITY</div><h2>Flashcards & Study Room translations</h2></div></section>
+      {(metrics?.translationBreakdown || []).length === 0 ? <div className="exam-empty">No translation requests recorded for this period.</div> : <div className="translation-metrics-table-wrap"><table className="translation-metrics-table">
+        <thead><tr><th>Content</th><th>Language</th><th>Model</th><th>Result</th><th>Requests</th><th>Avg provider time</th><th>Avg total time</th><th>Failed chunks</th></tr></thead>
+        <tbody>{(metrics?.translationBreakdown || []).map((item,index)=><tr key={item.content_type+'-'+item.target_lang+'-'+item.model+'-'+item.result_status+'-'+index}>
+          <td>{item.content_type.replace(/_/g,' ')}</td><td>{item.target_lang.toUpperCase()}</td><td>{item.model}</td><td>{item.result_status}</td><td>{item.requests.toLocaleString()}</td><td>{ms(item.avg_provider_ms)}</td><td>{ms(item.avg_total_ms)}</td><td>{item.failed_chunks}</td>
+        </tr>)}</tbody>
+      </table></div>}
+      <section className="section-heading"><div><div className="eyebrow">RECENT AI FAILURES</div><h2>Provider errors · local time</h2></div></section>
       {(aiMetrics?.recentFailures || []).length === 0 ? <div className="exam-empty">No AI provider failures recorded in this period.</div> : <div className="translation-metrics-table-wrap"><table className="translation-metrics-table">
-        <thead><tr><th>Time (UTC)</th><th>Feature</th><th>Model</th><th>Error category</th><th>HTTP</th><th>Fallback from</th><th>Fallback reason</th><th>Provider time</th></tr></thead>
+        <thead><tr><th>Time (local)</th><th>Feature</th><th>Model</th><th>Error category</th><th>HTTP</th><th>Fallback from</th><th>Fallback reason</th><th>Provider time</th></tr></thead>
         <tbody>{(aiMetrics?.recentFailures || []).map((failure, index) => <tr key={`${failure.created_at}-${index}`}>
-          <td>{failure.created_at}</td><td>{failure.feature.replace('ai_', '').replace(/_/g, ' ')}</td><td>{failure.model}</td>
+          <td>{localTimestamp(failure.created_at)}</td><td>{failure.feature.replace('ai_', '').replace(/_/g, ' ')}</td><td>{failure.model}</td>
           <td>{failure.category.replace(/_/g, ' ')}</td><td>{failure.status_code ?? '—'}</td>
           <td>{failure.fallback_from_model || '—'}</td><td>{failure.fallback_reason?.replace(/_/g, ' ') || '—'}</td><td>{ms(failure.provider_ms)}</td>
         </tr>)}</tbody>
@@ -159,7 +166,7 @@ export default function TranslationMetrics() {
         <tbody>{rows.map(([day, row]) => {
           const c = row.client, s = row.server;
           return <tr key={day}>
-            <td>{day}</td>
+            <td>{localDay(day)}</td>
             <td>{ms(c ? avg(c.first_visible_ms_sum, c.first_visible_samples) : null)}</td>
             <td>{ms(s ? avg(s.first_chunk_ms_sum, s.first_chunk_samples) : null)}</td>
             <td>{ms(c ? avg(c.total_ms_sum, c.total_ms_samples) : null)}</td>
@@ -169,7 +176,7 @@ export default function TranslationMetrics() {
           </tr>;
         })}</tbody>
       </table></div>}
-      <section className="section-heading"><div><div className="eyebrow">GEMINI PROVIDER DIAGNOSTICS</div><h2>Provider failures</h2></div></section>
+      <section className="section-heading"><div><div className="eyebrow">GEMINI PROVIDER DIAGNOSTICS</div><h2>Provider failures · local time</h2></div></section>
       {(metrics?.providerFailureSummary || []).length === 0 ? <div className="exam-empty">No provider failures have been recorded for this period.</div> : <>
         <div className="translation-metrics-toolbar">
           {(metrics?.providerFailureSummary || []).map(item => <span key={item.category} className="translation-metrics-note">{item.category.replace(/_/g, ' ')}: <strong>{item.count}</strong></span>)}

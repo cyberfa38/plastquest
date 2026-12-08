@@ -88,6 +88,10 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     const body = await response.json() as { response: { answer: string } };
     expect(body.response.answer).toContain("named vascular pedicle");
     expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 1, reserved: 0 });
+    const metric = await env.DB.prepare(
+      "SELECT feature, model, outcome, category, attempt_count, fallback_used FROM ai_provider_metrics ORDER BY id DESC LIMIT 1"
+    ).first<{ feature: string; model: string; outcome: string; category: string; attempt_count: number; fallback_used: number }>();
+    expect(metric).toEqual({ feature: "ai_tutor", model: "gemini-3.8-flash", outcome: "success", category: "success", attempt_count: 1, fallback_used: 0 });
   });
 
   it("releases the Tutor reservation when Gemini returns malformed JSON", async () => {
@@ -173,7 +177,20 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(response.status).toBe(200);
     expect(seen).toEqual(["gemini-3.8-flash", "gemini-3.5-flash-lite"]);
     expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 1, reserved: 0 });
+    const metric = await env.DB.prepare(
+      "SELECT model, outcome, category, fallback_reason, attempt_count, fallback_used FROM ai_provider_metrics ORDER BY id DESC LIMIT 1"
+    ).first<{ model: string; outcome: string; category: string; fallback_reason: string; attempt_count: number; fallback_used: number }>();
+    expect(metric).toEqual({ model: "gemini-3.5-flash-lite", outcome: "success", category: "fallback_success", fallback_reason: "provider_unavailable", attempt_count: 2, fallback_used: 1 });
   });
+  it("keeps AI model diagnostics private from non-admin accounts", async () => {
+    const { cookie } = await createAuthenticatedUser();
+    const response = await exports.default.fetch(new Request("https://example.com/api/admin/ai-metrics", {
+      headers: { cookie, origin: "https://example.com" },
+    }));
+    expect(response.status).toBe(403);
+    expect((await response.json() as { error: string }).error).toBe("forbidden");
+  });
+
   it("releases the Tutor reservation when Gemini returns a non-retryable error", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
     mockGemini({}, 400);

@@ -613,7 +613,8 @@ export default {
         if (!env.DB) return json({ error: "database_not_configured" }, 503);
         const requestedDays = Number.parseInt(url.searchParams.get("days") || "14", 10);
         const days = Number.isFinite(requestedDays) ? Math.min(90, Math.max(1, requestedDays)) : 14;
-        const since = new Date(Date.now() - (days - 1) * 86400000).toISOString().slice(0, 10);
+        const timezoneOffsetMinutes = Math.max(-840, Math.min(840, Number.parseInt(url.searchParams.get("tzOffsetMinutes") || "0", 10) || 0));
+        const since = new Date(Date.now() - timezoneOffsetMinutes * 60000 - (days - 1) * 86400000).toISOString().slice(0, 10);
         const [client, server, providerFailureSummary, providerFailures, translationBreakdown] = await Promise.all([
           env.DB.prepare(
             `SELECT day, SUM(request_count) AS requests,
@@ -675,7 +676,8 @@ export default {
         if (!env.DB) return json({ error: "database_not_configured" }, 503);
         const requestedDays = Number.parseInt(url.searchParams.get("days") || "14", 10);
         const days = Number.isFinite(requestedDays) ? Math.min(90, Math.max(1, requestedDays)) : 14;
-        const since = new Date(Date.now() - (days - 1) * 86400000).toISOString().slice(0, 10);
+        const timezoneOffsetMinutes = Math.max(-840, Math.min(840, Number.parseInt(url.searchParams.get("tzOffsetMinutes") || "0", 10) || 0));
+        const since = new Date(Date.now() - timezoneOffsetMinutes * 60000 - (days - 1) * 86400000).toISOString().slice(0, 10);
         const [summary, daily, recentFailures] = await Promise.all([
           env.DB.prepare(
             `SELECT feature, model, outcome, category, fallback_reason, fallback_from_model,

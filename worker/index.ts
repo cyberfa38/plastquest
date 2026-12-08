@@ -1506,7 +1506,7 @@ ${chunk}`;
           return json({friends:rows.results||[]});
         }
         if(url.pathname==="/api/challenges" && request.method==="GET"){
-          const rows=await env.DB!.prepare("SELECT c.*,CASE WHEN c.challenged_id=? THEN 1 ELSE 0 END AS is_incoming,p1.display_name AS challenger_name,p2.display_name AS challenged_name FROM friend_challenges c JOIN member_profiles p1 ON p1.user_id=c.challenger_id JOIN member_profiles p2 ON p2.user_id=c.challenged_id WHERE c.challenger_id=? OR c.challenged_id=? ORDER BY c.created_at DESC LIMIT 50").bind(user.id,user.id,user.id).all<any>();
+          const rows=await env.DB!.prepare("SELECT c.*,CASE WHEN c.challenged_id=? THEN 1 ELSE 0 END AS is_incoming,p1.display_name AS challenger_name,p2.display_name AS challenged_name FROM friend_challenges c JOIN member_profiles p1 ON p1.user_id=c.challenger_id JOIN member_profiles p2 ON p2.user_id=c.challenged_id WHERE (c.challenger_id=? OR c.challenged_id=?) AND NOT EXISTS (SELECT 1 FROM member_friends b WHERE b.status='blocked' AND ((b.user_id=c.challenger_id AND b.friend_user_id=c.challenged_id) OR (b.user_id=c.challenged_id AND b.friend_user_id=c.challenger_id))) ORDER BY c.created_at DESC LIMIT 50").bind(user.id,user.id,user.id).all<any>();
           return json({challenges:rows.results||[]});
         }
         if(url.pathname==="/api/challenges" && request.method==="POST"){
@@ -1523,6 +1523,8 @@ ${chunk}`;
           const parts=url.pathname.split("/");const id=parts[3];const action=parts[4];
           const challenge=await env.DB!.prepare("SELECT * FROM friend_challenges WHERE id=? AND (challenger_id=? OR challenged_id=?)").bind(id,user.id,user.id).first<any>();
           if(!challenge)return json({error:"challenge_not_found"},404);
+          const blockedPair=await env.DB!.prepare("SELECT 1 FROM member_friends WHERE status='blocked' AND ((user_id=? AND friend_user_id=?) OR (user_id=? AND friend_user_id=?)) LIMIT 1").bind(challenge.challenger_id,challenge.challenged_id,challenge.challenged_id,challenge.challenger_id).first();
+          if(blockedPair)return json({error:"member_blocked"},403);
           if(action==="accept"){
             if(challenge.challenged_id!==user.id||challenge.status!=="pending")return json({error:"cannot_accept"},403);
             if(Date.parse(challenge.expires_at)<=Date.now()){await env.DB!.prepare("UPDATE friend_challenges SET status='expired' WHERE id=?").bind(id).run();return json({error:"challenge_expired"},410);}
@@ -1585,6 +1587,8 @@ ${chunk}`;
           const name=String(body.displayName||"").trim();if(name.length<2||name.length>60)return json({error:"invalid_display_name"},400);
           const target=await env.DB!.prepare("SELECT user_id,display_name FROM member_profiles WHERE display_name=? AND user_id<>? LIMIT 1").bind(name,user.id).first<{user_id:string;display_name:string}>();
           if(!target)return json({error:"member_not_found"},404);
+          const blocked=await env.DB!.prepare("SELECT 1 FROM member_friends WHERE status='blocked' AND ((user_id=? AND friend_user_id=?) OR (user_id=? AND friend_user_id=?)) LIMIT 1").bind(user.id,target.user_id,target.user_id,user.id).first();
+          if(blocked)return json({error:"member_blocked"},403);
           const existing=await env.DB!.prepare("SELECT status,requested_by FROM member_friends WHERE user_id=? AND friend_user_id=?").bind(user.id,target.user_id).first<{status:string;requested_by:string}>();
           if(existing?.status==="accepted")return json({status:"already_friends"});
           if(existing?.status==="pending"&&existing.requested_by!==user.id){await env.DB!.prepare("UPDATE member_friends SET status='accepted',updated_at=CURRENT_TIMESTAMP WHERE (user_id=? AND friend_user_id=?) OR (user_id=? AND friend_user_id=?)").bind(user.id,target.user_id,target.user_id,user.id).run();return json({status:"accepted"});}

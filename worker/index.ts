@@ -101,7 +101,7 @@ const XP_CAPS:Record<string,{amount:number;daily:number}>={learn:{amount:10,dail
 // Give each model one realistic generation window, then fall back once. This avoids
 // repeated short attempts against the same model while keeping the worst-case
 // provider wait bounded to two model attempts.
-const AI_PROVIDER_OPTIONS = { models: ["gemini-3.8-flash", "gemini-3.5-flash-lite"], maxAttempts: 1, retryDelayMs: 400, timeoutMs: 20000 };
+const AI_PROVIDER_OPTIONS = { models: ["gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash"], maxAttempts: 1, retryDelayMs: 400, timeoutMs: 20000 };
 
 type AiMetricFeature = "ai_tutor" | "ai_evaluator" | "ai_oral_exam";
 async function recordAiProviderMetric(env: Env, metric: {
@@ -1007,7 +1007,7 @@ export default {
         let providerMs = 0;
         let cacheStatus = "miss";
         let resultStatus = "success";
-        const modelName = env.GEMINI_MODEL || "gemini-3.8-flash";
+        const modelName = env.GEMINI_MODEL || "gemini-3.6-flash";
         let actualModelName = modelName;
         const recordMetric = () => {
           const metric = {
@@ -1197,7 +1197,7 @@ ${chunk}`;
                       const generatedResult = await callGemini(env, prompt, 3000, {
                         // Respect the configured primary model, then use independent fallbacks.
                         // A quota or capacity failure on one model must not prevent trying the next.
-                        models: Array.from(new Set([modelName, "gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.8-flash"])),
+                        models: Array.from(new Set([modelName, "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash"])),
                         maxAttempts: 1,
                         retryDelayMs: 0,
                         timeoutMs: 12000

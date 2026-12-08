@@ -8,6 +8,7 @@ CREATE TABLE IF NOT EXISTS ai_provider_metrics (
   outcome TEXT NOT NULL CHECK(outcome IN ('success','failure')),
   category TEXT NOT NULL,
   fallback_reason TEXT,
+  fallback_from_model TEXT,
   status_code INTEGER,
   provider_ms INTEGER NOT NULL DEFAULT 0,
   attempt_count INTEGER NOT NULL DEFAULT 0,

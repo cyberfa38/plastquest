@@ -1564,3 +1564,140 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
   .oral-weak-mastery{grid-column:3;grid-row:2;justify-self:end}
   .oral-weak-review{grid-column:2 / 4;grid-row:3;justify-self:stretch;margin:0}
 }
+
+/* Final mobile polish: actual Player Profile markup and clinical skill states */
+.player-profile-page,
+.player-profile-page .curriculum-intro,
+.player-profile-page .profile-hero,
+.player-profile-page .profile-section,
+.player-profile-page .skill-tree-panel,
+.player-profile-page .skill-evidence-panel{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+}
+.player-profile-page .profile-hero{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-items:stretch;
+}
+.player-profile-page .profile-hero>.pq-avatar-builder{
+  grid-column:1;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+}
+.player-profile-page .profile-hero>.pq-avatar-builder>header{
+  grid-template-columns:minmax(0,1fr) clamp(96px,26vw,136px);
+  align-items:center;
+}
+.player-profile-page .profile-hero>.pq-avatar-builder>header>div{
+  min-width:0;
+  overflow-wrap:break-word;
+}
+.player-profile-page .profile-hero>.pq-avatar-builder>header h2{
+  font-size:clamp(20px,5vw,27px);
+  line-height:1.15;
+}
+.player-profile-page .profile-hero>.pq-avatar-builder>header p{
+  max-width:34ch;
+  line-height:1.55;
+}
+.player-profile-page .profile-hero>.profile-pro-trigger{
+  width:max-content;
+  max-width:100%;
+}
+.player-profile-page .profile-subtabs{
+  display:flex;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+  scrollbar-width:none;
+}
+.player-profile-page .profile-subtabs::-webkit-scrollbar{display:none}
+.player-profile-page .profile-subtabs button{
+  flex:1 0 max-content;
+  min-width:76px;
+  padding-inline:clamp(8px,2.5vw,16px);
+}
+.player-profile-page .stats-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+.player-profile-page .skill-tree-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+.player-profile-page .skill-node{
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.player-profile-page .skill-node.skill-unlocked{
+  background:linear-gradient(145deg,var(--surface-raised),var(--surface));
+  border-color:color-mix(in srgb,var(--success) 48%,var(--border));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--success) 10%,transparent);
+}
+.player-profile-page .skill-node.skill-unlocked .skill-state{
+  color:#064E3B;
+  background:#A7F3D0;
+}
+.player-profile-page .skill-node.skill-unlocked .skill-xp-label,
+.player-profile-page .skill-node.skill-unlocked .skill-prereqs small,
+.player-profile-page .skill-node.skill-unlocked .skill-prereqs span{
+  color:var(--text-secondary);
+}
+.player-profile-page .skill-node.skill-unlocked .skill-icon{filter:none}
+.player-profile-page .skill-node>p{color:var(--text-secondary)}
+.player-profile-page .skill-evidence-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+.quest-card.completed{
+  background:var(--success-soft);
+  border-color:color-mix(in srgb,var(--success) 48%,var(--border));
+}
+.quest-card.completed .quest-icon{
+  background:#A7F3D0;
+  color:#065F46;
+}
+.quest-card.completed .quest-content b,
+.quest-card.completed .quest-content span,
+.quest-card.completed .quest-xp{
+  color:var(--text);
+}
+.quest-card.completed .quest-action,
+.quest-card.completed .completed .quest-action{
+  background:#065F46;
+  border-color:#065F46;
+  color:#FFFFFF;
+}
+.stat-icon.green{
+  color:#064E3B;
+  background:#A7F3D0;
+}
+@media(max-width:420px){
+  .player-profile-page .profile-hero{padding:12px;gap:10px}
+  .player-profile-page .profile-hero>.pq-avatar-builder{padding:12px}
+  .player-profile-page .profile-hero>.pq-avatar-builder>header{
+    grid-template-columns:minmax(0,1fr) 88px;
+    gap:9px;
+  }
+  .player-profile-page .profile-hero>.pq-avatar-builder>header>.pq-avatar-art{
+    width:88px;height:88px;
+  }
+  .player-profile-page .skill-tree-grid,
+  .player-profile-page .skill-evidence-grid{
+    grid-template-columns:minmax(0,1fr);
+  }
+  .player-profile-page .stats-grid{gap:8px}
+  .player-profile-page .stat-card{padding:12px;min-height:108px}
+  .oral-weak-list article{
+    grid-template-columns:26px minmax(0,1fr);
+    grid-template-rows:auto auto auto;
+    gap:8px;
+  }
+  .oral-weak-rank{grid-column:1;grid-row:1 / span 2}
+  .oral-weak-info{grid-column:2;grid-row:1}
+  .oral-weak-count{grid-column:2;grid-row:2;justify-self:start}
+  .oral-weak-mastery{grid-column:2;grid-row:3;justify-self:start}
+  .oral-weak-review{grid-column:2;grid-row:4;justify-self:stretch}
+}

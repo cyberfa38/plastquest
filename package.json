@@ -32,7 +32,9 @@
     "@capacitor/haptics": "^8.0.2",
     "@revenuecat/purchases-capacitor": "^15.1.0",
     "@capacitor/splash-screen": "^8.0.0",
-    "@capacitor/status-bar": "^8.0.0"
+    "@capacitor/status-bar": "^8.0.0",
+    "@dicebear/core": "^11.2.0",
+    "@dicebear/open-peeps": "^11.2.0"
   },
   "devDependencies": {
     "@types/react": "^18.3.12",

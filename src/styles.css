@@ -1258,3 +1258,20 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
 .ranking-person .pq-avatar-art,.ranking-avatar-fallback{width:42px;height:42px;flex:none;border-radius:50%;overflow:hidden}
 .ranking-avatar-fallback{display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-text);font-weight:850}
 .ranking-person .pq-avatar-art svg{width:42px;height:42px}
+
+
+.admin-report-list{display:grid;gap:12px}
+.admin-report-card{display:grid;gap:10px;padding:16px;border:1px solid var(--border);border-radius:15px;background:var(--surface)}
+.admin-report-card>header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.admin-report-card>header>div{display:grid;gap:6px}
+.admin-report-card h3{margin:0;font-size:15px}
+.admin-report-card>header>small{font-size:10px;color:var(--text-muted);text-align:right}
+.admin-report-card>b{font-size:12px}
+.admin-report-card>p{margin:0;color:var(--text-muted);font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.admin-report-card>footer{display:flex;gap:7px;flex-wrap:wrap}
+.admin-report-status{width:max-content;padding:4px 8px;border-radius:20px;background:var(--surface-raised);font-size:9px;font-weight:850;text-transform:uppercase;letter-spacing:.5px}
+.admin-report-status.open{color:var(--gold-text)}
+.admin-report-status.reviewing{color:var(--accent-text)}
+.admin-report-status.resolved{color:var(--success)}
+.admin-report-status.dismissed{color:var(--text-muted)}
+@media(max-width:560px){.admin-report-card{padding:12px}.admin-report-card>header{flex-direction:column}.admin-report-card>header>small{text-align:left}}

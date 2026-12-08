@@ -662,4 +662,48 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(body.session.result.criticalOmissions).toEqual(["Mention targeted imaging"]);
   });
 
+
+  it("rebuilds a missing report for a completed Oral Exam without consuming another quota credit", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    const sessionId = crypto.randomUUID();
+    await env.DB.prepare(
+      "INSERT OR IGNORE INTO member_profiles (user_id, display_name) VALUES (?, 'Recovery Test')"
+    ).bind(userId).run();
+    const turns = [
+      { question: "How would you assess this patient?", answer: "I would assess the patient and the defect systematically." },
+      { question: "Which investigations would you request?", answer: "I would request appropriate imaging and blood tests." },
+      { question: "How would you plan reconstruction?", answer: "I would plan reconstruction based on the defect and patient factors." },
+      { question: "What complications would you monitor?", answer: "I would monitor flap perfusion and systemic complications." },
+      { question: "How would you manage flap compromise?", answer: "I would urgently assess the cause and restore perfusion." },
+    ];
+    await env.DB.prepare(
+      "INSERT INTO ai_oral_exam_sessions (id,user_id,topic,exam_profile,status,turns_json,result_json) VALUES (?,?,?,'EBOPRAS','completed',?,NULL)"
+    ).bind(sessionId, userId, "Free flap complications", JSON.stringify(turns)).run();
+    mockGemini({
+      score: 8, maxScore: 10, summary: "A safe and structured performance.",
+      idealOralAnswer: "I would first assess the patient and the flap systematically.",
+      strengths: ["Structured assessment"], criticalOmissions: [], weakPointTags: ["investigations"],
+      rubricScores: { safety_and_prioritisation: 8 }, questionReviews: [],
+    });
+    const before = await env.DB.prepare(
+      "SELECT COUNT(*) AS count FROM ai_usage_reservations WHERE user_id=? AND feature='ai_oral_exam'"
+    ).bind(userId).first<{count:number}>();
+    const response = await postAi("/api/ai/oral-exam", cookie, {
+      stage: "recover", sessionId, topic: "Free flap complications", examProfile: "EBOPRAS", history: turns,
+    });
+    expect(response.status).toBe(200);
+    const body = await response.json() as { finished: boolean; score: number; sessionId: string };
+    expect(body.finished).toBe(true);
+    expect(body.score).toBe(8);
+    const saved = await env.DB.prepare(
+      "SELECT status, result_json FROM ai_oral_exam_sessions WHERE id=? AND user_id=?"
+    ).bind(sessionId, userId).first<{status:string;result_json:string}>();
+    expect(saved?.status).toBe("completed");
+    expect(JSON.parse(saved!.result_json).score).toBe(8);
+    const after = await env.DB.prepare(
+      "SELECT COUNT(*) AS count FROM ai_usage_reservations WHERE user_id=? AND feature='ai_oral_exam'"
+    ).bind(userId).first<{count:number}>();
+    expect(after?.count).toBe(before?.count);
+  });
+
 });

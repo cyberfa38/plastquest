@@ -687,7 +687,7 @@ export default {
         const bindings = query ? [pattern, pattern, pattern] : [];
         const [total, members] = await Promise.all([
           env.DB.prepare("SELECT COUNT(*) AS count FROM user u LEFT JOIN member_profiles p ON p.user_id=u.id " + filterSql).bind(...bindings).first(),
-          env.DB.prepare("SELECT u.id,u.name,u.email,u.createdAt AS joinedAt,p.display_name AS displayName,p.role,COALESCE(e.plan,'free') AS plan,COALESCE(e.status,'active') AS membershipStatus,(SELECT MAX(s.createdAt) FROM session s WHERE s.userId=u.id) AS lastSignInAt FROM user u LEFT JOIN member_profiles p ON p.user_id=u.id LEFT JOIN user_entitlements e ON e.user_id=u.id " + filterSql + " ORDER BY julianday(u.createdAt) DESC LIMIT 50 OFFSET ?").bind(...bindings, offset).all()
+          env.DB.prepare("SELECT u.name,u.email,u.createdAt AS joinedAt,p.display_name AS displayName,p.role,COALESCE(e.plan,'free') AS plan,COALESCE(e.status,'active') AS membershipStatus,(SELECT MAX(s.createdAt) FROM session s WHERE s.userId=u.id) AS lastSignInAt FROM user u LEFT JOIN member_profiles p ON p.user_id=u.id LEFT JOIN user_entitlements e ON e.user_id=u.id " + filterSql + " ORDER BY julianday(u.createdAt) DESC LIMIT 50 OFFSET ?").bind(...bindings, offset).all()
         ]);
         return json({ total: total?.count ?? 0, offset, limit: 50, members: members.results });
       }

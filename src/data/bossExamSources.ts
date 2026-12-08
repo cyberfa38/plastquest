@@ -55,7 +55,7 @@ const worlds: BossWorldDefinition[] = [
     caseMatches: item => /face|head|neck|lip|nose|oral|cancer|mandible|maxilla|zygoma|le fort|orbital fracture|facial fracture|facial trauma/i.test(item.tags.join(' ') + ' ' + item.title) || item.world === 'Face Cancer' || item.world === 'Facial Trauma',
   },
   {
-    id: 'breast', name: 'Breast', emoji: '🫶',
+    id: 'breast', name: 'Breast', emoji: '🎗️',
     description: 'Assessment, aesthetic surgery and autologous reconstruction',
     sources: [
       () => import('../LearningEngine/breastAssessmentLesson').then(m => m.breastAssessmentLesson),

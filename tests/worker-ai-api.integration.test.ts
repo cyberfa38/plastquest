@@ -623,6 +623,9 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
   it("recovers a completed Oral Exam report from its matching saved evaluation", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
     const sessionId = crypto.randomUUID();
+    await env.DB.prepare(
+      "INSERT OR IGNORE INTO member_profiles (user_id, display_name) VALUES (?, 'Recovery Test')"
+    ).bind(userId).run();
     const turns = [
       { question: "How would you assess this patient?", answer: "I would assess the patient and the defect systematically." },
       { question: "Which investigations would you request?", answer: "I would request appropriate imaging and blood tests." },

@@ -56,7 +56,7 @@ export default function AdminMembershipOverview(){
   <p className="translation-metrics-note">Only accounts that actively enable “Help improve PLASTQUEST” in Account settings contribute to these aggregate figures. No individual learning history is shown here. Consent can be withdrawn at any time.</p>
   <section className="stats-grid translation-metrics-stats">
    <div className="stat-card"><div className="stat-label">OPTED-IN MEMBERS</div><div className="stat-value">{numberFormat.format(data.analytics.optedInMembers)}</div><small>Voluntary analytics participation</small></div>
-   <div className="stat-card"><div className="stat-label">ACTIVE · 7 DAYS</div><div className="stat-value">{numberFormat.format(data.analytics.activeMembersLast7Days)}</div><small>Signed in during the last 7 days</small></div>
+   <div className="stat-card"><div className="stat-label">NEW SIGN-INS · 7 DAYS</div><div className="stat-value">{numberFormat.format(data.analytics.activeMembersLast7Days)}</div><small>Session created during the last 7 days</small></div>
    <div className="stat-card"><div className="stat-label">COMPLETED TOPICS</div><div className="stat-value">{numberFormat.format(data.analytics.completedTopics)}</div><small>Aggregate completed topics</small></div>
    <div className="stat-card"><div className="stat-label">XP EARNED</div><div className="stat-value">{numberFormat.format(data.analytics.xpEarned)}</div><small>Aggregate XP ledger total</small></div>
    <div className="stat-card"><div className="stat-label">BOSS EXAM ATTEMPTS</div><div className="stat-value">{numberFormat.format(data.analytics.bossExamAttempts)}</div><small>Aggregate attempts</small></div>

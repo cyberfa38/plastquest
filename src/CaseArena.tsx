@@ -17,11 +17,11 @@ const FacialTraumaBossExam = lazy(() => import('./FacialTraumaBossExam'));
 const PanfacialBossExam = lazy(() => import('./PanfacialBossExam'));
 
 type RematchQuestion = { title: string; question: string; options: string[]; correct: number; feedback: string; source: string };
-type ExamResult = { score: number; maxScore: number; missed: RematchQuestion[] };
+type ExamResult = { score: number; maxScore: number; missed: RematchQuestion[]; answers?: number[] };
 type Props = {
   onExamComplete?: (caseId: string, result: ExamResult) => void;
   initialCaseId?: string;
-  onChallengeScore?: (score: number, maxScore: number) => void;
+  onChallengeScore?: (caseId: string, score: number, maxScore: number, answers: number[]) => void;
 };
 
 const CaseLoading = () => {
@@ -42,7 +42,7 @@ export default function CaseArena({ onExamComplete, initialCaseId, onChallengeSc
   if (selected) {
     const onCaseExamComplete = (caseId: string, result: ExamResult) => {
       onExamComplete?.(caseId, result);
-      onChallengeScore?.(result.score, result.maxScore);
+      if (result.answers) onChallengeScore?.(caseId, result.score, result.maxScore, result.answers);
     };
 
     switch (selected.experience) {
@@ -75,7 +75,6 @@ export default function CaseArena({ onExamComplete, initialCaseId, onChallengeSc
               key={selected.id}
               selected={selected}
               onBack={backToLibrary}
-              onChallengeScore={onChallengeScore}
             />
           </Suspense>
         );

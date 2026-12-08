@@ -5,15 +5,22 @@ import { readTranslationCache, writeTranslationCache } from '../utils/translatio
 
 async function translationCacheKey(contentType: string, contentId: string, sourceText: string, language: string): Promise<string | null> {
   const params = new URLSearchParams({ contentType, contentId, targetLang: language });
-  const versionResponse = await fetch('/api/translate/cache-version?' + params.toString(), {
-    credentials: 'include', cache: 'no-store'
-  });
-  if (!versionResponse.ok) return null;
-  const versionPayload = await versionResponse.json() as { generation?: string };
-  if (!versionPayload.generation) return null;
+  let generation: string;
+  try {
+    const versionResponse = await fetch('/api/translate/cache-version?' + params.toString(), {
+      credentials: 'include', cache: 'no-store'
+    });
+    if (!versionResponse.ok) return null;
+    const versionPayload = await versionResponse.json() as { generation?: string };
+    if (!versionPayload.generation) return null;
+    generation = versionPayload.generation;
+  } catch {
+    // A version-check outage must not block translation; it only disables the local cache.
+    return null;
+  }
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(sourceText));
   const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
-  return `plastquest:translation:v4:${versionPayload.generation}:${contentType}:${contentId}:${language}:${hash}`;
+  return `plastquest:translation:v4:${generation}:${contentType}:${contentId}:${language}:${hash}`;
 }
 
 type Props = { contentType: 'lesson' | 'flashcard' | 'case'; contentId: string; sourceText: string };

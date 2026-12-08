@@ -13,7 +13,8 @@ function getLeague(xp:number){return [...LEAGUES].reverse().find(l=>xp>=l.minXP)
 
 export default function Leaderboard() {
   const [mode, setMode] = useState<'global' | 'friends' | 'season'>('season');
-  const [period, setPeriod] = useState<'weekly' | 'monthly'>('weekly');\n  const [leagueScope,setLeagueScope]=useState<'free'|'pro'>('free');
+  const [period, setPeriod] = useState<'weekly' | 'monthly'>('weekly');
+  const [leagueScope,setLeagueScope]=useState<'free'|'pro'>('free');
   const [scopeInitialized,setScopeInitialized]=useState(false);
   const [board, setBoard] = useState<Board | null>(null);
   const [loading, setLoading] = useState(false);

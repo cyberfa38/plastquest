@@ -1573,6 +1573,36 @@ ${chunk}`;
           const list=rows.results||[];const rank=list.findIndex(r=>r.user_id===user.id)+1;
           return json({period,season:{startsAt:period==="lifetime"?null:bounds.start,endsAt:period==="lifetime"?null:bounds.end},you:{userId:user.id,xp:totalXp,rank:rank||null},leaderboard:list.map((r:any,i)=>({rank:i+1,userId:r.user_id,displayName:r.display_name,xp:r.xp,isYou:r.user_id===user.id}))});
         }
+        if(url.pathname==="/api/ranking/profile" && request.method==="GET"){
+          const targetId=String(url.searchParams.get("userId")||"");
+          if(!targetId||targetId.length>200)return json({error:"invalid_user"},400);
+          const profile=await env.DB!.prepare("SELECT user_id,display_name,avatar_json,ranking_public FROM member_profiles WHERE user_id=?").bind(targetId).first<any>();
+          if(!profile||(!profile.ranking_public&&targetId!==user.id))return json({error:"profile_not_found"},404);
+          if(targetId!==user.id){
+            const blocked=await env.DB!.prepare("SELECT 1 FROM member_friends WHERE status='blocked' AND ((user_id=? AND friend_user_id=?) OR (user_id=? AND friend_user_id=?)) LIMIT 1").bind(user.id,targetId,targetId,user.id).first();
+            if(blocked)return json({error:"profile_not_found"},404);
+          }
+          const week=periodBounds("weekly"),month=periodBounds("monthly");
+          const [totals,friendCount,challengeCount,friendLink]=await Promise.all([
+            env.DB!.prepare("SELECT COALESCE(SUM(amount),0) lifetime,COALESCE(SUM(CASE WHEN created_at>=? AND created_at<? THEN amount ELSE 0 END),0) weekly,COALESCE(SUM(CASE WHEN created_at>=? AND created_at<? THEN amount ELSE 0 END),0) monthly FROM xp_transactions WHERE user_id=?").bind(week.start,week.end,month.start,month.end,targetId).first<any>(),
+            env.DB!.prepare("SELECT COUNT(*) AS total FROM member_friends WHERE user_id=? AND status='accepted'").bind(targetId).first<{total:number}>(),
+            env.DB!.prepare("SELECT COUNT(*) AS total FROM friend_challenges WHERE (challenger_id=? OR challenged_id=?) AND status='completed'").bind(targetId,targetId).first<{total:number}>(),
+            env.DB!.prepare("SELECT status,requested_by FROM member_friends WHERE user_id=? AND friend_user_id=?").bind(user.id,targetId).first<{status:string;requested_by:string}>()
+          ]);
+          const lifetime=Number(totals?.lifetime||0);
+          const league=lifetime>=15000?"Master":lifetime>=7500?"Diamond":lifetime>=3500?"Platinum":lifetime>=1500?"Gold":lifetime>=500?"Silver":"Bronze";
+          return json({profile:{displayName:profile.display_name,avatar:readAvatarConfig(profile.avatar_json),lifetimeXP:lifetime,weeklyXP:Number(totals?.weekly||0),monthlyXP:Number(totals?.monthly||0),league,friendCount:Number(friendCount?.total||0),completedChallenges:Number(challengeCount?.total||0),isYou:targetId===user.id,friendStatus:friendLink?.status||"none",requestSent:friendLink?.status==="pending"&&friendLink.requested_by===user.id}});
+        }
+        if(url.pathname==="/api/ranking/friends/remove" && request.method==="POST"){
+          let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+          const target=String(body.userId||"");
+          if(!target||target===user.id)return json({error:"invalid_target"},400);
+          await env.DB!.batch([
+            env.DB!.prepare("DELETE FROM member_friends WHERE user_id=? AND friend_user_id=? AND status IN ('accepted','pending') AND (status='accepted' OR requested_by=?)").bind(user.id,target,user.id),
+            env.DB!.prepare("DELETE FROM member_friends WHERE user_id=? AND friend_user_id=? AND status='accepted'").bind(target,user.id)
+          ]);
+          return json({removed:true});
+        }
         if(url.pathname==="/api/ranking/members" && request.method==="GET"){
           const q=(url.searchParams.get("q")||"").trim().replace(/[%_\\]/g,"");
           if(q.length<2)return json({members:[]});

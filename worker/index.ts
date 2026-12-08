@@ -397,7 +397,11 @@ type CompiledMedicalGlossaryEntry = { entry: MedicalGlossaryEntry; pattern: RegE
 let medicalGlossaryPromise: Promise<CompiledMedicalGlossaryEntry[]> | null = null;
 
 function escapeGlossaryPattern(value: string): string {
-  return value.replace(/[.*+?^${}()|[\\]\\]/g, "\\$&").replace(/\\s+/g, "\\\\s+");
+  const slash = String.fromCharCode(92);
+  const special = ".*+?^${}()|[]" + slash;
+  let escaped = "";
+  for (const character of value) escaped += special.includes(character) ? slash + character : character;
+  return escaped.split(" ").join(slash + "s+");
 }
 
 async function loadMedicalGlossary(env: Env, origin: string): Promise<CompiledMedicalGlossaryEntry[]> {

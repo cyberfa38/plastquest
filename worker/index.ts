@@ -629,6 +629,23 @@ export default {
         if (!(results[0]?.meta?.changes || 0)) return json({ received: true, duplicate: true });
         return json({ received: true, duplicate: false, entitlementUpdated: !!(nextPlan && nextStatus) });
       }
+      if (url.pathname === "/api/account/analytics-consent" && (request.method === "GET" || request.method === "POST")) {
+        const sessionResult = await requireSession(request, env, url.origin);
+        if (sessionResult.ok === false) return sessionResult.response;
+        if (!env.DB) return json({ error: "database_not_configured" }, 503);
+        const user = sessionResult.user;
+        await ensureProfile(env, user);
+        if (request.method === "GET") {
+          const profile = await env.DB.prepare("SELECT analytics_consent AS consent, analytics_consent_updated_at AS updatedAt FROM member_profiles WHERE user_id=?").bind(user.id).first<{consent:number;updatedAt:string|null}>();
+          return json({ consent: !!profile?.consent, updatedAt: profile?.updatedAt ?? null });
+        }
+        let body: any;
+        try { body = await request.json(); } catch { return json({ error: "invalid_request" }, 400); }
+        if (typeof body?.consent !== "boolean") return json({ error: "invalid_consent_value" }, 400);
+        await env.DB.prepare("UPDATE member_profiles SET analytics_consent=?,analytics_consent_updated_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP WHERE user_id=?").bind(body.consent ? 1 : 0, user.id).run();
+        return json({ consent: body.consent, updated: true });
+      }
+
       if (url.pathname === "/api/account" && request.method === "DELETE") {
         const sessionResult = await requireSession(request, env, url.origin);
         if (sessionResult.ok === false) return sessionResult.response;
@@ -656,6 +673,25 @@ export default {
         const userEmail = (sessionResult.user.email || "").trim().toLowerCase();
         return allowedEmails.includes(userEmail) ? json({ allowed: true }) : json({ error: "forbidden" }, 403);
       }
+      if (url.pathname === "/api/admin/members" && request.method === "GET") {
+        const sessionResult = await requireSession(request, env, url.origin);
+        if (sessionResult.ok === false) return sessionResult.response;
+        const allowedEmails = (env.TRANSLATION_METRICS_ADMIN_EMAILS || "").split(",").map(value => value.trim().toLowerCase()).filter(Boolean);
+        const userEmail = (sessionResult.user.email || "").trim().toLowerCase();
+        if (!userEmail || !allowedEmails.includes(userEmail)) return json({ error: "forbidden" }, 403);
+        if (!env.DB) return json({ error: "database_not_configured" }, 503);
+        const query = (url.searchParams.get("q") || "").trim().slice(0, 100);
+        const offset = Math.max(0, Math.min(100000, Number.parseInt(url.searchParams.get("offset") || "0", 10) || 0));
+        const pattern = "%" + query.toLowerCase() + "%";
+        const filterSql = query ? "WHERE lower(u.name) LIKE ? OR lower(COALESCE(p.display_name,'')) LIKE ? OR lower(u.email) LIKE ?" : "";
+        const bindings = query ? [pattern, pattern, pattern] : [];
+        const [total, members] = await Promise.all([
+          env.DB.prepare("SELECT COUNT(*) AS count FROM user u LEFT JOIN member_profiles p ON p.user_id=u.id " + filterSql).bind(...bindings).first<{count:number}>(),
+          env.DB.prepare("SELECT u.name,u.email,u.createdAt AS joinedAt,p.display_name AS displayName,p.role,COALESCE(e.plan,'free') AS plan,COALESCE(e.status,'active') AS membershipStatus,(SELECT MAX(s.createdAt) FROM session s WHERE s.userId=u.id) AS lastSignInAt FROM user u LEFT JOIN member_profiles p ON p.user_id=u.id LEFT JOIN user_entitlements e ON e.user_id=u.id " + filterSql + " ORDER BY julianday(u.createdAt) DESC LIMIT 50 OFFSET ?").bind(...bindings, offset).all()
+        ]);
+        return json({ total: total?.count ?? 0, offset, limit: 50, members: members.results });
+      }
+
       if (url.pathname === "/api/admin/membership-overview" && request.method === "GET") {
         const sessionResult = await requireSession(request, env, url.origin);
         if (sessionResult.ok === false) return sessionResult.response;
@@ -672,7 +708,7 @@ export default {
         const [
           totalMembers, planDistribution, entitlementStatuses, entitlementSources,
           usageByFeature, recentEvents, unprocessedEvents, eventTypes,
-          proNotEntitled, expiredProPeriods
+          proNotEntitled, expiredProPeriods, optedInAnalytics, activeAnalyticsMembers, completedAnalyticsTopics, xpAnalyticsTotal, bossAnalyticsAttempts
         ] = await Promise.all([
           env.DB.prepare("SELECT COUNT(*) AS count FROM user").first<{count:number}>(),
           env.DB.prepare(`SELECT CASE
@@ -704,7 +740,12 @@ export default {
             JOIN user u ON u.id = e.user_id
             LEFT JOIN member_profiles p ON p.user_id = e.user_id
             WHERE e.plan='pro' AND p.role != 'admin' AND lower(u.email) NOT IN (${adminEmailPlaceholders})
-              AND e.current_period_end IS NOT NULL AND julianday(e.current_period_end) <= julianday(?)`).bind(...adminEmailBindings, now).first<{count:number}>()
+              AND e.current_period_end IS NOT NULL AND julianday(e.current_period_end) <= julianday(?)`).bind(...adminEmailBindings, now).first<{count:number}>(),
+          env.DB.prepare("SELECT COUNT(*) AS count FROM member_profiles WHERE analytics_consent=1").first<{count:number}>(),
+          env.DB.prepare("SELECT COUNT(DISTINCT s.userId) AS count FROM session s JOIN member_profiles p ON p.user_id=s.userId WHERE p.analytics_consent=1 AND s.createdAt>=?").bind(sevenDaysAgo).first<{count:number}>(),
+          env.DB.prepare("SELECT COUNT(*) AS count FROM topic_progress t JOIN member_profiles p ON p.user_id=t.user_id WHERE p.analytics_consent=1 AND t.status='completed'").first<{count:number}>(),
+          env.DB.prepare("SELECT COALESCE(SUM(x.amount),0) AS total FROM xp_transactions x JOIN member_profiles p ON p.user_id=x.user_id WHERE p.analytics_consent=1").first<{total:number}>(),
+          env.DB.prepare("SELECT COUNT(*) AS count FROM boss_exam_attempts b JOIN member_profiles p ON p.user_id=b.user_id WHERE p.analytics_consent=1").first<{count:number}>()
         ]);
         const distribution = planDistribution.results as Array<{plan:string;count:number}>;
         const usage = usageByFeature.results as Array<{feature:string;users:number;used:number;reserved:number}>;
@@ -731,6 +772,13 @@ export default {
           issues: {
             proNotEntitled: proNotEntitled?.count ?? 0,
             expiredProPeriods: expiredProPeriods?.count ?? 0
+          },
+          analytics: {
+            optedInMembers: optedInAnalytics?.count ?? 0,
+            activeMembersLast7Days: activeAnalyticsMembers?.count ?? 0,
+            completedTopics: completedAnalyticsTopics?.count ?? 0,
+            xpEarned: xpAnalyticsTotal?.total ?? 0,
+            bossExamAttempts: bossAnalyticsAttempts?.count ?? 0
           },
           billing: { providerConfigured: Boolean(env.REVENUECAT_WEBHOOK_SECRET && env.REVENUECAT_ENTITLEMENT_ID) }
         });

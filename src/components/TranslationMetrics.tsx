@@ -56,8 +56,8 @@ export default function TranslationMetrics() {
     setError('');
     try {
       const [response, aiResponse] = await Promise.all([
-        fetch(`/api/admin/translation-metrics?days=${range}`, { credentials: 'include', cache: 'no-store' }),
-        fetch(`/api/admin/ai-metrics?days=${range}`, { credentials: 'include', cache: 'no-store' })
+        fetch(`/api/admin/translation-metrics?days=${range}&tzOffsetMinutes=${new Date().getTimezoneOffset()}`, { credentials: 'include', cache: 'no-store' }),
+        fetch(`/api/admin/ai-metrics?days=${range}&tzOffsetMinutes=${new Date().getTimezoneOffset()}`, { credentials: 'include', cache: 'no-store' })
       ]);
       const [payload, aiPayload] = await Promise.all([response.json(), aiResponse.json()]);
       if (!response.ok) throw new Error(response.status === 403 ? 'This account is not authorised to view operations metrics.' : payload.error || 'Metrics could not be loaded.');
@@ -189,9 +189,9 @@ export default function TranslationMetrics() {
           {(metrics?.providerFailureSummary || []).map(item => <span key={item.category} className="translation-metrics-note">{item.category.replace(/_/g, ' ')}: <strong>{item.count}</strong></span>)}
         </div>
         <div className="translation-metrics-table-wrap"><table className="translation-metrics-table">
-          <thead><tr><th>Time (UTC)</th><th>Category</th><th>HTTP</th><th>Model</th><th>Type / language</th><th>Chunk</th><th>Provider time</th></tr></thead>
+          <thead><tr><th>Time (local)</th><th>Category</th><th>HTTP</th><th>Model</th><th>Type / language</th><th>Chunk</th><th>Provider time</th></tr></thead>
           <tbody>{(metrics?.providerFailures || []).map((failure, index) => <tr key={`${failure.created_at}-${index}`}>
-            <td>{failure.created_at}</td>
+            <td>{localTimestamp(failure.created_at)}</td>
             <td>{failure.category.replace(/_/g, ' ')}</td>
             <td>{failure.status_code ?? '—'}</td>
             <td>{failure.model}</td>

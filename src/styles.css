@@ -1276,3 +1276,20 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
 .ranking-safety-message{position:fixed;z-index:1100;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:min(92vw,520px);padding:11px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);box-shadow:0 8px 30px rgba(0,0,0,.2);font-size:12px}
 .ranking-safety-message button{border:0;background:transparent;color:var(--text-muted);display:grid;place-items:center}
 @media(max-width:560px){.ranking-row{gap:7px}.ranking-safety-actions{gap:3px}.ranking-safety-actions .secondary-action{min-width:29px;min-height:29px;padding:5px}.ranking-row>strong{font-size:11px}.pq-report-dialog{padding:16px}}
+
+
+.pq-member-profile-dialog{width:min(100%,500px);max-height:min(88dvh,720px);overflow:auto;padding:20px;border:1px solid var(--border);border-radius:20px;background:var(--surface);box-shadow:0 24px 80px rgba(0,0,0,.35);display:grid;gap:15px}
+.pq-member-profile-dialog>header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.pq-member-profile-dialog>header small{font-size:9px;font-weight:850;letter-spacing:1px;color:var(--accent-text)}
+.pq-member-profile-dialog h2{margin:5px 0;font-size:19px}
+.pq-member-profile-hero{display:flex;align-items:center;gap:14px;padding:15px;border:1px solid var(--border);border-radius:15px;background:var(--surface-raised)}
+.pq-member-profile-hero h3{margin:0 0 6px;font-size:17px;overflow-wrap:anywhere}
+.pq-member-profile-hero span{font-size:11px;color:var(--text-muted)}
+.pq-member-profile-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pq-member-profile-stats>div{display:grid;gap:4px;min-width:0;padding:12px 9px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.pq-member-profile-stats b{font:700 19px 'Space Grotesk';font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.pq-member-profile-stats small{font-size:9px;color:var(--text-muted)}
+.pq-member-profile-dialog>footer{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pq-member-friend-state{font-size:11px;color:var(--success);font-weight:800;margin-right:auto}
+.member-profile-link{padding:0;border:0;background:transparent;color:var(--text);font-size:12px;font-weight:750;text-align:left;text-decoration:underline;text-decoration-color:var(--border-strong);text-underline-offset:3px}
+@media(max-width:420px){.pq-member-profile-dialog{padding:15px}.pq-member-profile-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.pq-member-profile-stats>div{padding:10px 8px}}

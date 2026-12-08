@@ -639,7 +639,7 @@ export default {
           const profile = await env.DB.prepare("SELECT avatar_json FROM member_profiles WHERE user_id=?").bind(user.id).first<{avatar_json:string}>();
           let avatar: unknown = {};
           try { avatar = JSON.parse(profile?.avatar_json || "{}"); } catch {}
-          return json({ avatar });
+          return json({ avatar: avatar && typeof avatar === "object" && Object.keys(avatar as object).length ? avatar : null });
         }
         let body: any;
         try { body = await request.json(); } catch { return json({ error: "invalid_request" }, 400); }

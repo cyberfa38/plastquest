@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
+import { AvatarPreview, type AvatarConfig } from './AvatarBuilder';
 import { Trophy, Users, Globe, CalendarDays, RefreshCw, UserPlus, Eye, EyeOff } from 'lucide-react';
 
-type Entry = { rank: number; userId: string; displayName: string; xp: number; isYou: boolean };
+type Entry = { rank: number; userId: string; displayName: string; avatar?: AvatarConfig|null; xp: number; isYou: boolean };
 type Board = { period: string; season: { startsAt: string | null; endsAt: string | null }; you: { userId: string; xp: number; rank: number | null }; leaderboard: Entry[] };
 type FriendRequest = { user_id: string; display_name: string; created_at: string };
 type MemberResult = { userId:string; displayName:string; friendStatus:string };
@@ -39,8 +40,15 @@ export default function Leaderboard() {
   useEffect(() => {
     void fetch('/api/ranking/friends/requests', { credentials: 'include' })
       .then(r => r.json()).then(d => setRequests(d.requests || [])).catch(() => {});
-    void fetch('/api/ranking/visibility', { credentials: 'include' })
-      .then(r => r.json()).then(d => setVisible(!!d.public)).catch(() => {});
+    const pending = localStorage.getItem('plastquest-ranking-opt-in-pending');
+    if (pending) {
+      void fetch('/api/ranking/visibility', { method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ public: pending === 'join' }) })
+        .then(r => { if (r.ok) { localStorage.removeItem('plastquest-ranking-opt-in-pending'); setVisible(pending === 'join'); } })
+        .catch(() => {});
+    } else {
+      void fetch('/api/ranking/visibility', { credentials: 'include' })
+        .then(r => r.json()).then(d => setVisible(!!d.public)).catch(() => {});
+    }
   }, []);
 
   const toggleVisibility = async () => {
@@ -85,7 +93,7 @@ export default function Leaderboard() {
     {mode==='season'&&<section className="league-card"><div className="league-icon">{league.icon}</div><div className="league-content"><small>YOUR SEASON LEAGUE</small><h2>{league.name} League</h2><p>{league.next?Math.max(0,(league.nextXP||0)-(board?.you.xp||0)).toLocaleString()+' XP to '+league.next:'Top league achieved!'}</p>{league.nextXP!==null&&<div className="league-progress"><span style={{width:leagueProgress+'%'}}/></div>}</div></section>}
     {mode==='season'&&<section className="season-rewards"><header><div><small>SEASON MILESTONES</small><h3>Earn rewards through learning</h3></div><span>{board?.you.xp||0} XP</span></header><div className="reward-track">{LEAGUES.slice(1).map(r=><div className={'reward-node '+((board?.you.xp||0)>=r.minXP?'earned':'')} key={r.minXP}><span>{r.icon}</span><b>{r.name} Badge</b><small>{r.minXP.toLocaleString()} XP</small></div>)}</div></section>}
     <div className="ranking-controls"><button className={mode === 'season' ? 'active' : ''} onClick={() => setMode('season')}><CalendarDays size={15}/>Season</button><button className={mode === 'global' ? 'active' : ''} onClick={() => setMode('global')}><Globe size={15}/>Global</button><button className={mode === 'friends' ? 'active' : ''} onClick={() => setMode('friends')}><Users size={15}/>Friends</button>{mode === 'season' && <select value={period} onChange={e => setPeriod(e.target.value as 'weekly' | 'monthly')}><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select>}</div>
-    {error ? <div className="exam-empty">{error}</div> : loading ? <div className="exam-empty">Loading rankings…</div> : <section className="ranking-list">{(board?.leaderboard || []).map(entry => <article className={'ranking-row ' + (entry.isYou ? 'ranking-you' : '')} key={entry.userId}><span className="ranking-position">{entry.rank <= 3 ? ['🥇','🥈','🥉'][entry.rank - 1] : entry.rank}</span><div className="ranking-person"><b>{entry.displayName}{entry.isYou ? ' (You)' : ''}</b><small>{entry.rank <= 3 ? 'Top competitor' : 'Ranked player'}</small></div><strong>{entry.xp.toLocaleString()} XP</strong></article>)}</section>}
+    {error ? <div className="exam-empty">{error}</div> : loading ? <div className="exam-empty">Loading rankings…</div> : <section className="ranking-list">{(board?.leaderboard || []).map(entry => <article className={'ranking-row ' + (entry.isYou ? 'ranking-you' : '')} key={entry.userId}><span className="ranking-position">{entry.rank <= 3 ? ['🥇','🥈','🥉'][entry.rank - 1] : entry.rank}</span><div className="ranking-person">{entry.avatar?<AvatarPreview value={entry.avatar} size={42}/>:<span className="ranking-avatar-fallback">{entry.displayName.slice(0,1).toUpperCase()}</span>}<div><b>{entry.displayName}{entry.isYou ? ' (You)' : ''}</b><small>{entry.rank <= 3 ? 'Top competitor' : 'Ranked player'}</small></div></div><strong>{entry.xp.toLocaleString()} XP</strong></article>)}</section>}
     <section className="ranking-note"><b>Friends & privacy</b><p>Your profile is private by default. If you opt in, your display name and learning XP appear in member rankings. You can opt out at any time.</p><button className="secondary-action" onClick={() => void toggleVisibility()}>{visible ? <Eye size={16}/> : <EyeOff size={16}/>} {visible ? 'Visible to members · opt out' : 'Private · join rankings'}</button><div className="member-discovery"><b>Find members</b><input placeholder="Search member name…" value={memberQuery} onChange={e=>void searchMembers(e.target.value)}/>{memberLoading&&<small>Searching…</small>}{members.map(m=><div className="member-result" key={m.userId}><span>{m.displayName}</span>{m.friendStatus==='accepted'?<small>Friends</small>:m.friendStatus==='pending'?<small>Request pending</small>:<button className="secondary-action" onClick={()=>{void requestFriendName(m.displayName);}}>Add friend</button>}</div>)}{memberQuery.trim().length>=2&&!memberLoading&&!members.length&&<small>No members found.</small>}</div><div className="friend-add"><input placeholder="Exact display name" value={friendName} onChange={e => setFriendName(e.target.value)}/><button className="complete-topic" onClick={() => void addFriend()} disabled={!friendName.trim()}><UserPlus size={15}/> Add friend</button></div>{friendMsg && <small>{friendMsg}</small>}{requests.length > 0 && <div className="friend-requests"><b>Incoming requests ({requests.length})</b>{requests.map(req => <div key={req.user_id}><span>{req.display_name}</span><button className="secondary-action" onClick={() => void acceptFriend(req.user_id)}>Accept</button></div>)}</div>}</section>
   </div>;
 }

@@ -441,7 +441,7 @@ function buildMedicalGlossaryPrompt(glossary: CompiledMedicalGlossaryEntry[], ch
     const avoid = (translation.avoid || []).filter(Boolean);
     return "- " + entry.english + " [" + (entry.category || "plastic_surgery") + "]: " + instruction + (avoid.length ? "; avoid: " + avoid.map(value => "\"" + value + "\"").join(", ") : "");
   });
-  return "SPECIALIST MEDICAL GLOSSARY — " + targetLang.toUpperCase() + " (use only when the exact clinical context matches; do not force a term into a different context):\\n" + lines.join("\\n") + "\\n";
+  return "SPECIALIST MEDICAL GLOSSARY — " + targetLang.toUpperCase() + " (use only when the exact clinical context matches; do not force a term into a different context):\n" + lines.join("\n") + "\n";
 }
 export default {
   async fetch(request: Request, env: Env, ctx?: TranslationExecutionContext): Promise<Response> {

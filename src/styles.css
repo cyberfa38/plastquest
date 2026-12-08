@@ -1335,3 +1335,9 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
 .lesson-question .lesson-answer{font-size:14px;line-height:1.7}
 .lesson-question .lesson-answer p{font-size:14px;line-height:1.65}
 .lesson-question .lesson-answer small{font-size:13px;line-height:1.7}
+
+/* Weekly Free / Pro league selector */
+.ranking-scope-switch{display:flex;align-items:center;gap:6px;padding:3px;border:1px solid var(--accent-border);background:var(--surface);border-radius:10px}
+.ranking-scope-switch button{border:0;background:transparent;color:var(--text-muted);padding:7px 11px;border-radius:7px;font-size:11px;font-weight:750;cursor:pointer}
+.ranking-scope-switch button.active{background:var(--surface-raised);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+@media(max-width:550px){.ranking-scope-switch{width:100%;justify-content:stretch}.ranking-scope-switch button{flex:1}}

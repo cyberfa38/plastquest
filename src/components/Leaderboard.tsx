@@ -39,8 +39,15 @@ export default function Leaderboard() {
   useEffect(() => {
     void fetch('/api/ranking/friends/requests', { credentials: 'include' })
       .then(r => r.json()).then(d => setRequests(d.requests || [])).catch(() => {});
-    void fetch('/api/ranking/visibility', { credentials: 'include' })
-      .then(r => r.json()).then(d => setVisible(!!d.public)).catch(() => {});
+    const pending = localStorage.getItem('plastquest-ranking-opt-in-pending');
+    if (pending) {
+      void fetch('/api/ranking/visibility', { method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ public: pending === 'join' }) })
+        .then(r => { if (r.ok) { localStorage.removeItem('plastquest-ranking-opt-in-pending'); setVisible(pending === 'join'); } })
+        .catch(() => {});
+    } else {
+      void fetch('/api/ranking/visibility', { credentials: 'include' })
+        .then(r => r.json()).then(d => setVisible(!!d.public)).catch(() => {});
+    }
   }, []);
 
   const toggleVisibility = async () => {

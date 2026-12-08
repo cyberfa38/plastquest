@@ -1483,3 +1483,84 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
   .oral-weak-progress>header{align-items:flex-start}
   .oral-weak-progress h2{font-size:1.05rem}
 }
+
+
+/* Player Profile responsive layout: prevent the identity builder from shrinking into a text column */
+.player-profile-page .profile-hero{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:14px;
+  min-width:0;
+}
+.player-profile-page .profile-hero>.pq-avatar-builder{
+  width:100%;
+  min-width:0;
+}
+.player-profile-page .profile-hero>.pq-avatar-builder>header{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) clamp(92px,24vw,132px);
+  gap:14px;
+  align-items:center;
+  min-width:0;
+}
+.player-profile-page .profile-hero>.pq-avatar-builder>header>div{
+  min-width:0;
+  width:100%;
+}
+.player-profile-page .profile-hero>.pq-avatar-builder>header>.pq-avatar-art{
+  width:clamp(92px,24vw,132px);
+  height:clamp(92px,24vw,132px);
+  justify-self:end;
+}
+.player-profile-page .profile-hero>.pq-avatar-builder>header>.pq-avatar-art svg{
+  width:100%;
+  height:100%;
+}
+.player-profile-page .profile-hero>.pq-avatar-builder>header h2,
+.player-profile-page .profile-hero>.pq-avatar-builder>header p{
+  max-width:42ch;
+  overflow-wrap:break-word;
+  word-break:normal;
+}
+.player-profile-page .profile-hero>.profile-pro-trigger{
+  justify-self:start;
+}
+@media(max-width:380px){
+  .player-profile-page .profile-hero>.pq-avatar-builder>header{
+    grid-template-columns:minmax(0,1fr) 88px;
+    gap:9px;
+  }
+  .player-profile-page .profile-hero>.pq-avatar-builder>header>.pq-avatar-art{
+    width:88px;height:88px;
+  }
+}
+
+/* Weak-point rows use a stable two-row mobile composition, not a shrinking flex line */
+.oral-weak-list article{
+  display:grid;
+  grid-template-columns:28px minmax(0,1fr) auto;
+  align-items:center;
+  gap:10px;
+}
+.oral-weak-info{
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.oral-weak-info b,
+.oral-weak-info small{
+  white-space:normal;
+  word-break:normal;
+  overflow-wrap:anywhere;
+}
+@media(max-width:600px){
+  .oral-weak-list article{
+    grid-template-columns:28px minmax(0,1fr) auto;
+    grid-template-rows:auto auto;
+    align-items:center;
+  }
+  .oral-weak-rank{grid-column:1;grid-row:1 / span 2}
+  .oral-weak-info{grid-column:2 / 4;grid-row:1}
+  .oral-weak-count{grid-column:2;grid-row:2;justify-self:start;margin:0}
+  .oral-weak-mastery{grid-column:3;grid-row:2;justify-self:end}
+  .oral-weak-review{grid-column:2 / 4;grid-row:3;justify-self:stretch;margin:0}
+}

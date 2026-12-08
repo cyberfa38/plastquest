@@ -1400,8 +1400,9 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
         // primary session result was not persisted, using the exact saved transcript.
         if (row.status === "completed" && !result && turns.length >= 5) {
           const transcript=turns.map((t:any)=>"Examiner: "+String(t.question||"")+"\nCandidate: "+String(t.answer||"")).join("\n\n");
-          const legacy=await env.DB.prepare("SELECT evaluation_json FROM ai_evaluations WHERE user_id=? AND topic=? AND question=? AND answer=? ORDER BY created_at DESC LIMIT 1")
-            .bind(sessionResult.user.id,"Live Oral Exam: "+row.topic,"Interactive five-question oral exam",transcript).first<{evaluation_json:string}>();
+          const legacyTranscript=turns.map((t:any)=>"Examiner: "+String(t.question||"")+"Candidate: "+String(t.answer||"")).join("");
+          const legacy=await env.DB.prepare("SELECT evaluation_json FROM ai_evaluations WHERE user_id=? AND topic=? AND question=? AND (answer=? OR answer=?) ORDER BY created_at DESC LIMIT 1")
+            .bind(sessionResult.user.id,"Live Oral Exam: "+row.topic,"Interactive five-question oral exam",transcript,legacyTranscript).first<{evaluation_json:string}>();
           if (legacy?.evaluation_json) {
             try {
               const saved=JSON.parse(legacy.evaluation_json);

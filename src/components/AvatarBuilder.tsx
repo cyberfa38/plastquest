@@ -13,6 +13,19 @@ export type AvatarConfig = {
 };
 const KEY='plastquest-avatar-v1';
 export const DEFAULT_AVATAR:AvatarConfig={presentation:'masculine',skinTone:'#C98F68',hairStyle:'short',hairColor:'#30231F',beard:'short',accessory:'none'};
+const isChoice=<T extends string>(value:unknown,choices:readonly T[]):value is T=>typeof value==='string'&&choices.includes(value as T);
+function normalizeAvatarConfig(raw:unknown):AvatarConfig{
+ const value=raw&&typeof raw==='object'&&!Array.isArray(raw)?raw as Record<string,unknown>:{};
+ const color=(candidate:unknown,fallback:string)=>typeof candidate==='string'&&/^#?[0-9a-fA-F]{6}$/.test(candidate)?(candidate.startsWith('#')?candidate:'#'+candidate):fallback;
+ return {
+  presentation:isChoice(value.presentation,['masculine','feminine','neutral'] as const)?value.presentation:'masculine',
+  skinTone:color(value.skinTone,DEFAULT_AVATAR.skinTone),
+  hairStyle:isChoice(value.hairStyle,['short','curly','long','bob','buzz','none'] as const)?value.hairStyle:DEFAULT_AVATAR.hairStyle,
+  hairColor:color(value.hairColor,DEFAULT_AVATAR.hairColor),
+  beard:isChoice(value.beard,['none','stubble','short','full'] as const)?value.beard:DEFAULT_AVATAR.beard,
+  accessory:isChoice(value.accessory,['none','glasses','headband'] as const)?value.accessory:DEFAULT_AVATAR.accessory
+ };
+}
 const tones=[['Warm beige','#E8B995'],['Olive','#C98F68'],['Tan','#A96F4D'],['Deep brown','#70452F'],['Dark','#422B25']];
 const hairs=[['Dark','#30231F'],['Brown','#68432E'],['Blonde','#C6A15B'],['Copper','#A95736'],['Silver','#9A9DA5'],['Black','#17191E']];
 const styles:AvatarConfig['hairStyle'][]=['short','curly','long','bob','buzz','none'];
@@ -58,11 +71,11 @@ function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
 }
 export function AvatarPreview({value,size=160}:{value:AvatarConfig;size?:number}){return <div className="pq-avatar-art"><AvatarArt value={value} size={size}/></div>}
 export default function AvatarBuilder({value,onChange,title='Create your surgeon avatar',compact=false}:{value?:AvatarConfig;onChange?:(v:AvatarConfig)=>void;title?:string;compact?:boolean}){
- const [avatar,setAvatar]=useState<AvatarConfig>(value||DEFAULT_AVATAR);
+ const [avatar,setAvatar]=useState<AvatarConfig>(()=>normalizeAvatarConfig(value||DEFAULT_AVATAR));
  const [saved,setSaved]=useState(false);
- useEffect(()=>{if(value){setAvatar(value);return;}try{const raw=localStorage.getItem(KEY);if(raw)setAvatar({...DEFAULT_AVATAR,...JSON.parse(raw)});}catch{}},[value]);
+ useEffect(()=>{if(value){setAvatar(normalizeAvatarConfig(value));return;}try{const raw=localStorage.getItem(KEY);if(raw)setAvatar(normalizeAvatarConfig(JSON.parse(raw)));}catch{setAvatar(DEFAULT_AVATAR)}},[value]);
  const update=(patch:Partial<AvatarConfig>)=>{const next={...avatar,...patch};setAvatar(next);onChange?.(next);try{localStorage.setItem(KEY,JSON.stringify(next));}catch{}setSaved(false);};
- useEffect(()=>{let active=true;void fetch('/api/account/avatar',{credentials:'include',cache:'no-store'}).then(async r=>{if(!r.ok)return null;return await r.json()}).then(async data=>{if(!active)return;if(data?.avatar&&typeof data.avatar==='object'){const next={...DEFAULT_AVATAR,...data.avatar};setAvatar(next);try{localStorage.setItem(KEY,JSON.stringify(next));}catch{} }else{let local=avatar;try{const raw=localStorage.getItem(KEY);if(raw)local={...DEFAULT_AVATAR,...JSON.parse(raw)}}catch{}await fetch('/api/account/avatar',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({avatar:local})});}}).catch(()=>{});return()=>{active=false}},[]);
+ useEffect(()=>{let active=true;void fetch('/api/account/avatar',{credentials:'include',cache:'no-store'}).then(async r=>{if(!r.ok)return null;return await r.json()}).then(async data=>{if(!active)return;if(data?.avatar&&typeof data.avatar==='object'){const next=normalizeAvatarConfig(data.avatar);setAvatar(next);try{localStorage.setItem(KEY,JSON.stringify(next));}catch{} }else{let local=avatar;try{const raw=localStorage.getItem(KEY);if(raw)local=normalizeAvatarConfig(JSON.parse(raw))}catch{}await fetch('/api/account/avatar',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({avatar:local})});}}).catch(()=>{});return()=>{active=false}},[]);
  const save=async()=>{try{const r=await fetch('/api/account/avatar',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({avatar})});if(r.ok)setSaved(true);}catch{}};
  return <section className={'pq-avatar-builder '+(compact?'compact':'')}>
   <header><div><span className="eyebrow"><Sparkles size={13}/> YOUR SURGEON IDENTITY</span><h2>{title}</h2><p>Build a fun illustrated character. This is an avatar, not a photo or a statement about your identity.</p></div><AvatarPreview value={avatar} size={compact?112:142}/></header>

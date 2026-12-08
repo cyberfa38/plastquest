@@ -630,7 +630,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
       { question: "What complications would you monitor?", answer: "I would monitor flap perfusion and systemic complications." },
       { question: "How would you manage flap compromise?", answer: "I would urgently assess the cause and restore perfusion." },
     ];
-    const transcript = turns.map((turn) => "Examiner: " + turn.question + "\nCandidate: " + turn.answer).join("\n\n");
+    const transcript = turns.map((turn) => "Examiner: " + turn.question + "Candidate: " + turn.answer).join("");
     await env.DB.prepare(
       "INSERT INTO ai_oral_exam_sessions (id,user_id,topic,exam_profile,status,turns_json,result_json) VALUES (?,?,?,'EBOPRAS','completed',?,NULL)"
     ).bind(sessionId, userId, "Free flap complications", JSON.stringify(turns)).run();

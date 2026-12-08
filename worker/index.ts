@@ -804,7 +804,8 @@ export default {
           const results = await env.DB.batch([
             env.DB.prepare(`INSERT INTO translation_cache_archive (content_type, content_id, source_hash, target_lang, prompt_version, translated_text, created_at, updated_at)
               SELECT content_type, content_id, source_hash, target_lang, prompt_version, translated_text, created_at, updated_at FROM translation_cache`),
-            env.DB.prepare("DELETE FROM translation_cache")
+            env.DB.prepare("DELETE FROM translation_cache"),
+            env.DB.prepare("UPDATE translation_cache_generation SET generation=generation+1, updated_at=CURRENT_TIMESTAMP WHERE cache_scope='*'")
           ]);
           return json({ archived: true, cleared: results[0]?.meta?.changes ?? 0 });
         }
@@ -818,7 +819,8 @@ export default {
           env.DB.prepare(`INSERT INTO translation_cache_archive (content_type, content_id, source_hash, target_lang, prompt_version, translated_text, created_at, updated_at)
             SELECT content_type, content_id, source_hash, target_lang, prompt_version, translated_text, created_at, updated_at FROM translation_cache
             WHERE content_type=? AND content_id=? AND source_hash=? AND target_lang=? AND prompt_version=?`).bind(contentType, contentId, sourceHash, targetLang, promptVersion),
-          env.DB.prepare("DELETE FROM translation_cache WHERE content_type=? AND content_id=? AND source_hash=? AND target_lang=? AND prompt_version=?").bind(contentType, contentId, sourceHash, targetLang, promptVersion)
+          env.DB.prepare("DELETE FROM translation_cache WHERE content_type=? AND content_id=? AND source_hash=? AND target_lang=? AND prompt_version=?").bind(contentType, contentId, sourceHash, targetLang, promptVersion),
+          env.DB.prepare("INSERT INTO translation_cache_generation (cache_scope, generation) VALUES (?, 2) ON CONFLICT(cache_scope) DO UPDATE SET generation=generation+1, updated_at=CURRENT_TIMESTAMP").bind(contentType + ":" + contentId + ":" + targetLang)
         ]);
         return json({ archived: true });
       }
@@ -971,6 +973,20 @@ export default {
           firstVisibleMs ?? 0, firstVisibleMs === null ? 0 : 1, firstVisibleMs ?? 0, Math.round(totalMs), Math.round(totalMs)).run();
         return json({ recorded: true }, 202);
       }
+      if (url.pathname === "/api/translate/cache-version" && request.method === "GET") {
+        if (!env.DB) return json({ error: "database_not_configured" }, 503);
+        const contentType = String(url.searchParams.get("contentType") || "");
+        const contentId = String(url.searchParams.get("contentId") || "").trim();
+        const targetLang = String(url.searchParams.get("targetLang") || "").toLowerCase();
+        if (!["lesson", "flashcard", "case"].includes(contentType) || !contentId || contentId.length > 200 ||
+            !["tr", "es", "de", "fr"].includes(targetLang)) return json({ error: "invalid_translation_request" }, 400);
+        const scope = contentType + ":" + contentId + ":" + targetLang;
+        const [globalVersion, scopedVersion] = await Promise.all([
+          env.DB.prepare("SELECT generation FROM translation_cache_generation WHERE cache_scope='*'").first<{generation:number}>(),
+          env.DB.prepare("SELECT generation FROM translation_cache_generation WHERE cache_scope=?").bind(scope).first<{generation:number}>()
+        ]);
+        return json({ generation: String(globalVersion?.generation ?? 1) + "-" + String(scopedVersion?.generation ?? 1) }, 200, { "cache-control": "no-store" });
+      }
       if (url.pathname === "/api/translate" && request.method === "POST") {
         if (!env.DB) return json({ error: "database_not_configured" }, 503);
         let body: any;
@@ -1004,7 +1020,13 @@ export default {
             // Telemetry is best-effort and must never delay or fail translation.
           }));
         };
-        const promptVersion = "medical-translation-v5-multilingual-glossary";
+        const cacheScope = contentType + ":" + contentId + ":" + targetLang;
+        const [globalCacheVersion, scopedCacheVersion] = await Promise.all([
+          env.DB.prepare("SELECT generation FROM translation_cache_generation WHERE cache_scope='*'").first<{generation:number}>(),
+          env.DB.prepare("SELECT generation FROM translation_cache_generation WHERE cache_scope=?").bind(cacheScope).first<{generation:number}>()
+        ]);
+        const promptVersion = "medical-translation-v5-multilingual-glossary-g" +
+          String(globalCacheVersion?.generation ?? 1) + "-" + String(scopedCacheVersion?.generation ?? 1);
         const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(sourceText));
         const sourceHash = Array.from(new Uint8Array(digest)).map(byte => byte.toString(16).padStart(2, "0")).join("");
         const languageNames: Record<string, string> = { tr: "Turkish", es: "Spanish", de: "German", fr: "French" };

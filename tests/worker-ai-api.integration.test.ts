@@ -576,4 +576,47 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     });
   });
 
+
+  it("marks a final Oral Exam response as finished even when Gemini omits the finished flag", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    mockGemini({ nextQuestion: "Question one: how would you assess the patient?" });
+    const started = await postAi("/api/ai/oral-exam", cookie, {
+      stage: "start", topic: "Free flap complications", examProfile: "EBOPRAS",
+    });
+    expect(started.status).toBe(200);
+    const startBody = await started.json() as { sessionId: string; nextQuestion: string };
+    let history = [{ question: startBody.nextQuestion, answer: "I would assess the patient, flap perfusion, donor site and systemic condition." }];
+    for (let i = 1; i < 5; i += 1) {
+      mockGemini({ nextQuestion: `Follow-up question ${i + 1}: what would you do next?` });
+      const continued = await postAi("/api/ai/oral-exam", cookie, {
+        stage: "continue", sessionId: startBody.sessionId, topic: "Free flap complications",
+        examProfile: "EBOPRAS", history,
+      });
+      expect(continued.status).toBe(200);
+      const body = await continued.json() as { nextQuestion: string };
+      history = [...history, { question: body.nextQuestion, answer: "I would reassess the flap, identify the cause and intervene urgently when indicated." }];
+    }
+    mockGemini({
+      score: 8, maxScore: 10, summary: "A safe and structured performance.",
+      idealOralAnswer: "I would first assess the patient and the flap systematically.",
+      strengths: ["Structured assessment"], criticalOmissions: [], weakPointTags: [],
+      rubricScores: { safety_and_prioritisation: 8, clinical_knowledge: 8, investigations_and_diagnosis: 8, management_and_reconstruction: 8, communication_and_structure: 8 },
+      questionReviews: [],
+    });
+    const finalResponse = await postAi("/api/ai/oral-exam", cookie, {
+      stage: "continue", sessionId: startBody.sessionId, topic: "Free flap complications",
+      examProfile: "EBOPRAS", history,
+    });
+    expect(finalResponse.status).toBe(200);
+    const finalBody = await finalResponse.json() as { finished: boolean; score: number; sessionId: string };
+    expect(finalBody.finished).toBe(true);
+    expect(finalBody.score).toBe(8);
+    const saved = await env.DB.prepare(
+      "SELECT status, result_json FROM ai_oral_exam_sessions WHERE id=? AND user_id=?"
+    ).bind(startBody.sessionId, userId).first<{ status: string; result_json: string }>();
+    expect(saved?.status).toBe("completed");
+    expect(JSON.parse(saved!.result_json).finished).toBe(true);
+  });
+
+
 });

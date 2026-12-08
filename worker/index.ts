@@ -391,6 +391,54 @@ async function entitlementPayload(env:Env,userId:string){
  return{plan:ent.plan,status:ent.isAdmin?"active":ent.row?.status||"active",source:ent.isAdmin?"admin_override":ent.row?.source||"default",provider:ent.row?.provider||null,productId:ent.row?.product_id||null,currentPeriodStart:ent.row?.current_period_start||null,currentPeriodEnd:ent.row?.current_period_end||null,features,billing:{provider:env.REVENUECAT_WEBHOOK_SECRET && env.REVENUECAT_ENTITLEMENT_ID ? "revenuecat" : "not_configured",purchasesEnabled:Boolean(env.REVENUECAT_WEBHOOK_SECRET && env.REVENUECAT_ENTITLEMENT_ID),restorePurchasesEnabled:Boolean(env.REVENUECAT_WEBHOOK_SECRET && env.REVENUECAT_ENTITLEMENT_ID)},resetsAt:"00:00 UTC"}
 }
 
+type MedicalGlossaryTranslation = { preferred: string; alternatives?: string[]; avoid?: string[] };
+type MedicalGlossaryEntry = { id: string; english: string; category?: string; translations: Record<string, MedicalGlossaryTranslation | undefined>; preserveOriginal?: boolean; reviewStatus?: string };
+type CompiledMedicalGlossaryEntry = { entry: MedicalGlossaryEntry; pattern: RegExp };
+let medicalGlossaryPromise: Promise<CompiledMedicalGlossaryEntry[]> | null = null;
+
+function escapeGlossaryPattern(value: string): string {
+  return value.replace(/[.*+?^${}()|[\\]\\]/g, "\\$&").replace(/\\s+/g, "\\\\s+");
+}
+
+async function loadMedicalGlossary(env: Env, origin: string): Promise<CompiledMedicalGlossaryEntry[]> {
+  if (!medicalGlossaryPromise) {
+    medicalGlossaryPromise = (async () => {
+      try {
+        const response = await env.ASSETS.fetch(new Request(new URL("/plastquest-medical-glossary-v5.json", origin)));
+        if (!response.ok || !response.headers.get("content-type")?.includes("application/json")) return [];
+        const payload = await response.json() as { entries?: MedicalGlossaryEntry[] };
+        if (!Array.isArray(payload.entries)) return [];
+        const seen = new Set<string>();
+        return payload.entries.flatMap((entry) => {
+          if (!entry || typeof entry.id !== "string" || typeof entry.english !== "string" || entry.reviewStatus !== "verified" || seen.has(entry.id)) return [];
+          seen.add(entry.id);
+          const escaped = escapeGlossaryPattern(entry.english.trim());
+          if (!escaped) return [];
+          return [{ entry, pattern: new RegExp("(^|[^A-Za-z0-9])" + escaped + "($|[^A-Za-z0-9])", "i") }];
+        });
+      } catch (error) {
+        console.warn("[PLASTQUEST] Medical glossary unavailable; translation will continue without glossary.", error);
+        return [];
+      }
+    })();
+  }
+  return medicalGlossaryPromise;
+}
+
+function buildMedicalGlossaryPrompt(glossary: CompiledMedicalGlossaryEntry[], chunk: string, targetLang: string): string {
+  const matches = glossary.filter(({ entry, pattern }) => Boolean(entry.translations?.[targetLang]?.preferred) && pattern.test(chunk))
+    .sort((a, b) => b.entry.english.length - a.entry.english.length).slice(0, 60);
+  if (!matches.length) return "";
+  const lines = matches.map(({ entry }) => {
+    const translation = entry.translations[targetLang]!;
+    const instruction = entry.preserveOriginal
+      ? "retain the recognised original term; use \"" + translation.preferred + "\" only as an explanatory equivalent when needed"
+      : "preferred equivalent: \"" + translation.preferred + "\"";
+    const avoid = (translation.avoid || []).filter(Boolean);
+    return "- " + entry.english + " [" + (entry.category || "plastic_surgery") + "]: " + instruction + (avoid.length ? "; avoid: " + avoid.map(value => "\"" + value + "\"").join(", ") : "");
+  });
+  return "SPECIALIST MEDICAL GLOSSARY — " + targetLang.toUpperCase() + " (use only when the exact clinical context matches; do not force a term into a different context):\\n" + lines.join("\\n") + "\\n";
+}
 export default {
   async fetch(request: Request, env: Env, ctx?: TranslationExecutionContext): Promise<Response> {
     const url = new URL(request.url);
@@ -785,7 +833,7 @@ export default {
             // Telemetry is best-effort and must never delay or fail translation.
           }));
         };
-        const promptVersion = "medical-translation-v4-glossary-prefetch";
+        const promptVersion = "medical-translation-v5-multilingual-glossary";
         const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(sourceText));
         const sourceHash = Array.from(new Uint8Array(digest)).map(byte => byte.toString(16).padStart(2, "0")).join("");
         const languageNames: Record<string, string> = { tr: "Turkish", es: "Spanish", de: "German", fr: "French" };
@@ -934,17 +982,19 @@ export default {
                     ).bind(budgetDay, chunk.length, dailyChunkBudget, dailyCharBudget).run();
                     if ((reservation.meta?.changes ?? 0) === 0) throw new Error("translation_daily_limit_reached");
 
+                    const glossary = await loadMedicalGlossary(env, url.origin);
+                    const glossaryInstructions = buildMedicalGlossaryPrompt(glossary, chunk, targetLang);
                     const prompt = `You are a specialist medical translator for postgraduate plastic, reconstructive and aesthetic surgery education.
 Translate this segment from English into ${languageNames[targetLang]}. This is segment ${index + 1} of ${chunks.length}; translate every sentence in full and do not summarise.
 DOMAIN: plastic surgery, microsurgery, hand surgery, craniofacial surgery, burns, wound healing, breast reconstruction, aesthetic surgery, skin oncology and surgical anatomy.
 TRANSLATION QUALITY RULES:
-- Use the terminology used by specialist plastic surgeons and in postgraduate/board-examination teaching, not general-purpose or literal dictionary translations.
-- Preserve the exact clinical meaning, certainty, chronology, causal relationships, laterality, anatomy, surgical planes, tissue layers, vascular territories, nerve names, measurements, units, doses, percentages, classifications, grades, eponyms and named procedures.
-- Never convert a possibility into a certainty, a recommendation into a requirement, or a negative finding into a positive one. Preserve all qualifiers, contraindications, warnings and differential diagnoses.
+- Use terminology used by specialist plastic surgeons and in postgraduate/board-examination teaching, not general-purpose or literal dictionary translations.
+- Preserve exact clinical meaning, certainty, chronology, causal relationships, laterality, anatomy, surgical planes, tissue layers, vascular territories, nerve names, measurements, units, doses, percentages, classifications, grades, eponyms and named procedures.
+- Never convert a possibility into a certainty, a recommendation into a requirement, or a negative finding into a positive one. Preserve qualifiers, contraindications, warnings and differential diagnoses.
 - Keep internationally recognised anatomical Latin terms, eponyms, classification names, named procedures, drug names and standard abbreviations in English when translating them would be nonstandard or ambiguous. On first use, add a concise target-language explanation in parentheses only when it improves understanding. Do not alternate between synonyms for the same technical term.
 - Preserve headings, paragraph order, bullet/list structure, numbering, tables and cross-references. Do not merge separate points or omit repeated information.
-- Do not add clinical advice, corrections, explanations, examples or facts that are not in the source. If a phrase is ambiguous, translate conservatively without guessing.
-TURKISH SPECIALIST GLOSSARY (apply only when context supports the meaning): flap = flep; free flap = serbest flep; local flap = lokal flep; pedicle = pedikül; perforator = perforatör; perforator flap = perforatör flebi; skin graft = deri grefti; split-thickness skin graft = kısmi kalınlıkta deri grefti; full-thickness skin graft = tam kalınlıkta deri grefti; donor site = donör saha; recipient site = alıcı saha; wound bed = yara yatağı; dehiscence = yara ayrışması (dehiscence); sentinel lymph node = sentinel lenf nodu; tissue expander = doku genişletici; undermining = cilt altı serbestleştirme; inset = flebin yerleştirilmesi; flap congestion = flep konjesyonu; flap compromise = flep dolaşım bozukluğu; anastomosis = anastomoz; vascular pedicle = vasküler pedikül; nerve coaptation = sinir koaptasyonu; tendon repair = tendon onarımı; contracture = kontraktür; hypertrophic scar = hipertrofik skar; keloid = keloid; wound healing = yara iyileşmesi; debridement = debridman.
+- Do not add clinical advice, corrections, explanations, examples or facts not present in the source. If a phrase is ambiguous, translate conservatively without guessing.
+${glossaryInstructions}
 Return only valid JSON in this exact shape: {"translation":"..."}.
 CONTENT SEGMENT:
 ${chunk}`;

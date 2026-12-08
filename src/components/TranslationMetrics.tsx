@@ -16,9 +16,14 @@ type ProviderFailure = {
   content_type: string; target_lang: string; chunk_index: number; chunk_count: number;
   source_chars: number; provider_ms: number;
 };
+type TranslationBreakdown = {
+  content_type: string; target_lang: string; model: string; result_status: string;
+  requests: number; avg_provider_ms: number; avg_total_ms: number; chunks: number; failed_chunks: number;
+};
 type Metrics = {
   days: number; since: string; client: ClientDay[]; server: ServerDay[];
   providerFailureSummary: ProviderFailureSummary[]; providerFailures: ProviderFailure[];
+  translationBreakdown: TranslationBreakdown[];
 };
 
 type AiMetricRow = {

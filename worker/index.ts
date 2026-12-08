@@ -355,6 +355,13 @@ async function requireSession(request: Request, env: Env, origin: string): Promi
   if (!session?.user) return { ok: false, response: json({ error: "unauthorized" }, 401) };
   return { ok: true, user: { id: session.user.id, name: session.user.name ?? null, email: session.user.email ?? null } };
 }
+function readAvatarConfig(raw: string | null | undefined) {
+  try {
+    const value = JSON.parse(raw || "{}");
+    if (!value || typeof value !== "object" || !Object.keys(value).length) return null;
+    return value;
+  } catch { return null; }
+}
 async function ensureProfile(env: Env, user: { id: string; name?: string | null }) {
   await env.DB!.prepare(
     "INSERT INTO member_profiles (user_id, display_name) VALUES (?, ?) ON CONFLICT(user_id) DO NOTHING"
@@ -639,7 +646,7 @@ export default {
           const profile = await env.DB.prepare("SELECT avatar_json FROM member_profiles WHERE user_id=?").bind(user.id).first<{avatar_json:string}>();
           let avatar: unknown = {};
           try { avatar = JSON.parse(profile?.avatar_json || "{}"); } catch {}
-          return json({ avatar: avatar && typeof avatar === "object" && Object.keys(avatar as object).length ? avatar : null });
+          return json({ avatar: readAvatarConfig(profile?.avatar_json) });
         }
         let body: any;
         try { body = await request.json(); } catch { return json({ error: "invalid_request" }, 400); }
@@ -1500,7 +1507,7 @@ ${chunk}`;
           const totalXp=userRows?.total||0;
           let rows;
           if(url.pathname.endsWith("/friends")){
-            rows=await env.DB!.prepare(`SELECT p.user_id,p.display_name,COALESCE(SUM(x.amount),0) xp FROM member_profiles p LEFT JOIN xp_transactions x ON x.user_id=p.user_id AND (?='lifetime' OR x.created_at>=? AND x.created_at<?) WHERE p.ranking_public=1 AND (p.user_id=? OR p.user_id IN (SELECT friend_user_id FROM member_friends WHERE user_id=? AND status='accepted')) GROUP BY p.user_id ORDER BY xp DESC,p.display_name ASC LIMIT 100`).bind(period,bounds.start,bounds.end,user.id,user.id).all<any>();
+            rows=await env.DB!.prepare(`SELECT p.user_id,p.display_name,p.avatar_json,COALESCE(SUM(x.amount),0) xp FROM member_profiles p LEFT JOIN xp_transactions x ON x.user_id=p.user_id AND (?='lifetime' OR x.created_at>=? AND x.created_at<?) WHERE p.ranking_public=1 AND (p.user_id=? OR p.user_id IN (SELECT friend_user_id FROM member_friends WHERE user_id=? AND status='accepted')) GROUP BY p.user_id ORDER BY xp DESC,p.display_name ASC LIMIT 100`).bind(period,bounds.start,bounds.end,user.id,user.id).all<any>();
           }else{
             rows=await env.DB!.prepare(`SELECT p.user_id,p.display_name,COALESCE(SUM(x.amount),0) xp FROM member_profiles p LEFT JOIN xp_transactions x ON x.user_id=p.user_id AND (?='lifetime' OR x.created_at>=? AND x.created_at<?) WHERE p.ranking_public=1 GROUP BY p.user_id ORDER BY xp DESC,p.display_name ASC LIMIT 100`).bind(period,bounds.start,bounds.end).all<any>();
           }

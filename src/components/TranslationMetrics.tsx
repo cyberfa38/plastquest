@@ -25,6 +25,8 @@ type AiMetricRow = {
   feature: string; model: string; outcome: string; category: string; fallback_reason: string | null; fallback_from_model: string | null;
   requests: number; avg_provider_ms: number; max_provider_ms: number; attempts: number;
   fallback_requests: number; last_seen: string;
+  primary_status_code: number | null; primary_provider_status: string | null; primary_provider_reason: string | null;
+  primary_quota_metric: string | null; primary_quota_limit: string | null; primary_retry_after_seconds: number | null;
 };
 type AiMetricFailure = {
   created_at: string; feature: string; model: string; category: string; fallback_reason: string | null; fallback_from_model: string | null;
@@ -132,11 +134,13 @@ export default function TranslationMetrics() {
         <div className="stat-card"><div className="stat-label">AVG PROVIDER TIME</div><div className="stat-value">{ms(aiSummary.avgLatency)}</div><small>End-to-end model generation time</small></div>
       </section>
       {(aiMetrics?.summary || []).length === 0 ? <div className="exam-empty">No AI provider telemetry has been recorded for this period yet.</div> : <div className="translation-metrics-table-wrap"><table className="translation-metrics-table">
-        <thead><tr><th>Feature</th><th>Gemini model</th><th>Outcome</th><th>Category</th><th>Requests</th><th>Avg provider time</th><th>Fallback from</th><th>Fallback reason</th><th>Fallback</th></tr></thead>
+        <thead><tr><th>Feature</th><th>Gemini model</th><th>Outcome</th><th>Category</th><th>Requests</th><th>Avg provider time</th><th>Fallback from</th><th>Fallback reason</th><th>Fallback</th><th>Primary HTTP</th><th>Provider status</th><th>Provider reason</th><th>Quota metric</th><th>Quota limit</th><th>Retry after</th></tr></thead>
         <tbody>{(aiMetrics?.summary || []).map((item, index) => <tr key={`${item.feature}-${item.model}-${item.outcome}-${item.category}-${index}`}>
           <td>{item.feature.replace('ai_', '').replace(/_/g, ' ')}</td><td>{item.model}</td><td>{item.outcome}</td>
           <td>{item.category.replace(/_/g, ' ')}</td><td>{item.requests.toLocaleString()}</td>
           <td>{ms(item.avg_provider_ms)}</td><td>{item.fallback_from_model || '—'}</td><td>{item.fallback_reason?.replace(/_/g, ' ') || '—'}</td><td>{item.fallback_requests.toLocaleString()}</td>
+          <td>{item.primary_status_code ?? '—'}</td><td>{item.primary_provider_status || '—'}</td><td>{item.primary_provider_reason || '—'}</td>
+          <td>{item.primary_quota_metric || '—'}</td><td>{item.primary_quota_limit || '—'}</td><td>{item.primary_retry_after_seconds == null ? '—' : `${item.primary_retry_after_seconds}s`}</td>
         </tr>)}</tbody>
       </table></div>}
       <section className="section-heading"><div><div className="eyebrow">RECENT AI FAILURES</div><h2>Provider errors</h2></div></section>

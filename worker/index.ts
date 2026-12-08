@@ -985,7 +985,7 @@ export default {
           env.DB.prepare("SELECT generation FROM translation_cache_generation WHERE cache_scope='*'").first<{generation:number}>(),
           env.DB.prepare("SELECT generation FROM translation_cache_generation WHERE cache_scope=?").bind(scope).first<{generation:number}>()
         ]);
-        return json({ generation: String(globalVersion?.generation ?? 1) + "-" + String(scopedVersion?.generation ?? 1) }, 200, { "cache-control": "no-store" });
+        return json({ generation: String(globalVersion?.generation ?? 1) + "-" + String(scopedVersion?.generation ?? 1) });
       }
       if (url.pathname === "/api/translate" && request.method === "POST") {
         if (!env.DB) return json({ error: "database_not_configured" }, 503);

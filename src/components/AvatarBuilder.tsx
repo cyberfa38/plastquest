@@ -73,10 +73,16 @@ export function AvatarPreview({value,size=160}:{value:AvatarConfig;size?:number}
 export default function AvatarBuilder({value,onChange,title='Create your surgeon avatar',compact=false}:{value?:AvatarConfig;onChange?:(v:AvatarConfig)=>void;title?:string;compact?:boolean}){
  const [avatar,setAvatar]=useState<AvatarConfig>(()=>normalizeAvatarConfig(value||DEFAULT_AVATAR));
  const [saved,setSaved]=useState(false);
+ const [isEditing,setIsEditing]=useState(true);
  useEffect(()=>{if(value){setAvatar(normalizeAvatarConfig(value));return;}try{const raw=localStorage.getItem(KEY);if(raw)setAvatar(normalizeAvatarConfig(JSON.parse(raw)));}catch{setAvatar(DEFAULT_AVATAR)}},[value]);
  const update=(patch:Partial<AvatarConfig>)=>{const next={...avatar,...patch};setAvatar(next);onChange?.(next);try{localStorage.setItem(KEY,JSON.stringify(next));}catch{}setSaved(false);};
  useEffect(()=>{let active=true;void fetch('/api/account/avatar',{credentials:'include',cache:'no-store'}).then(async r=>{if(!r.ok)return null;return await r.json()}).then(async data=>{if(!active)return;if(data?.avatar&&typeof data.avatar==='object'){const next=normalizeAvatarConfig(data.avatar);setAvatar(next);try{localStorage.setItem(KEY,JSON.stringify(next));}catch{} }else{let local=avatar;try{const raw=localStorage.getItem(KEY);if(raw)local=normalizeAvatarConfig(JSON.parse(raw))}catch{}await fetch('/api/account/avatar',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({avatar:local})});}}).catch(()=>{});return()=>{active=false}},[]);
- const save=async()=>{try{const r=await fetch('/api/account/avatar',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({avatar})});if(r.ok)setSaved(true);}catch{}};
+ const save=async()=>{try{const r=await fetch('/api/account/avatar',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({avatar})});if(r.ok){setSaved(true);if(compact)setIsEditing(false);}}catch{}};
+ if(compact&&!isEditing)return <section className="pq-avatar-builder compact pq-avatar-collapsed">
+  <AvatarPreview value={avatar} size={72}/>
+  <div className="pq-avatar-collapsed-copy"><b>Your surgeon avatar</b><small>{saved?'Saved to your account':'Avatar ready'}</small></div>
+  <button type="button" className="complete-topic pq-avatar-edit-trigger" onClick={()=>{setIsEditing(true);setSaved(false)}}><Sparkles size={14}/> Edit avatar</button>
+ </section>;
  return <section className={'pq-avatar-builder '+(compact?'compact':'')}>
   <header><div><span className="eyebrow"><Sparkles size={13}/> YOUR SURGEON IDENTITY</span><h2>{title}</h2><p>Build a fun illustrated character. This is an avatar, not a photo or a statement about your identity.</p></div><AvatarPreview value={avatar} size={compact?112:142}/></header>
   <div className="pq-avatar-field"><b>Avatar style</b><div className="pq-avatar-choices">{(['masculine','feminine','neutral'] as const).map(x=><button key={x} className={avatar.presentation===x?'selected':''} onClick={()=>update({presentation:x,...(x==='masculine'?{}:{beard:'none'})})}>{x[0].toUpperCase()+x.slice(1)}{avatar.presentation===x&&<Check size={14}/>}</button>)}</div></div>

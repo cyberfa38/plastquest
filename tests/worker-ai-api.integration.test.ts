@@ -178,9 +178,9 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(seen).toEqual(["gemini-3.8-flash", "gemini-3.5-flash-lite"]);
     expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 1, reserved: 0 });
     const metric = await env.DB.prepare(
-      "SELECT model, outcome, category, fallback_reason, attempt_count, fallback_used FROM ai_provider_metrics ORDER BY id DESC LIMIT 1"
-    ).first<{ model: string; outcome: string; category: string; fallback_reason: string; attempt_count: number; fallback_used: number }>();
-    expect(metric).toEqual({ model: "gemini-3.5-flash-lite", outcome: "success", category: "fallback_success", fallback_reason: "provider_unavailable", attempt_count: 2, fallback_used: 1 });
+      "SELECT model, outcome, category, fallback_reason, fallback_from_model, attempt_count, fallback_used FROM ai_provider_metrics ORDER BY id DESC LIMIT 1"
+    ).first<{ model: string; outcome: string; category: string; fallback_reason: string; fallback_from_model: string; attempt_count: number; fallback_used: number }>();
+    expect(metric).toEqual({ model: "gemini-3.5-flash-lite", outcome: "success", category: "fallback_success", fallback_reason: "provider_unavailable", fallback_from_model: "gemini-3.8-flash", attempt_count: 2, fallback_used: 1 });
   });
   it("keeps AI model diagnostics private from non-admin accounts", async () => {
     const { cookie } = await createAuthenticatedUser();

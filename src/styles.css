@@ -1108,3 +1108,7 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
 .oral-saved-open span{font-size:17px;line-height:1}
 .oral-saved-open:active{transform:scale(.99)}
 @media(min-width:640px){.oral-saved-card{grid-template-columns:minmax(0,1fr) auto;align-items:center}.oral-saved-open{width:auto;min-width:140px}}
+
+.oral-saved-toggle{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:42px;margin-top:12px;padding:9px 14px;border:1px solid var(--accent-border);border-radius:12px;background:transparent;color:var(--accent-text);font-size:13px;font-weight:800}
+.oral-saved-toggle span{font-size:17px;line-height:1}
+.oral-saved-toggle:active{transform:scale(.99)}

@@ -34,3 +34,11 @@ Member ranking is private by default. Users must explicitly opt in before their 
 
 ## Current integration
 Curriculum topic completion, pilot Study Room sessions, Boss Exam attempts and successful weak-point reviews send validated server XP events through the shared client helper (`src/data/ranking.ts`). Other gameplay modules will be connected as they are centralized in the progression service. Client-local XP is still the local progression snapshot; ranking XP is server-ledger XP, intentionally separated pending migration of legacy progress.
+
+## Community safety
+- POST /api/ranking/members/block — {userId}; blocks both directions, removes the connection and hides both members from ranking and member discovery.
+- POST /api/ranking/members/unblock — {userId}; removes the block relationship.
+- POST /api/ranking/members/report — {userId, reason, details?}; privately submits a report. Reasons: harassment, impersonation, inappropriate_name, spam, other. Reports are limited to 10 per reporter per day.
+- GET /api/admin/member-reports?status=open|reviewing|resolved|dismissed — admin-only review queue; reporter identity and account contact data are not exposed.
+- POST /api/admin/member-reports — {id, status}; admin updates a report to reviewing, resolved or dismissed.
+- Blocking also prevents new friend requests and challenge access between the two accounts.

@@ -1160,3 +1160,38 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
  .membership-ai-stats>div small{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){.membership-overview-page *{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Study Room accessibility: keep success-state text readable in both themes. */
+:root { --success-contrast: #064E3B; }
+:root[data-theme="light"] { --success-contrast: #FFFFFF; }
+
+.coverage-tag.covered {
+  color: var(--success-contrast) !important;
+  font-weight: 700;
+}
+.quiz-question-nav button.correct {
+  color: var(--success-contrast) !important;
+  font-weight: 800;
+}
+.lesson-question .lesson-option.selected span {
+  background: var(--accent-soft) !important;
+  color: var(--accent-text) !important;
+  border: 1px solid var(--accent-border);
+}
+.lesson-question .lesson-option.correct {
+  color: var(--success-contrast) !important;
+}
+.lesson-question .lesson-option.correct span {
+  background: rgba(255,255,255,.18) !important;
+  color: var(--success-contrast) !important;
+}
+.lesson-question .lesson-answer {
+  color: var(--success-contrast) !important;
+}
+.lesson-question .lesson-answer b,
+.lesson-question .lesson-answer p,
+.lesson-question .lesson-answer strong,
+.lesson-question .lesson-answer small {
+  color: var(--success-contrast) !important;
+}

@@ -920,12 +920,17 @@ export default {
                     ).bind(budgetDay, chunk.length, dailyChunkBudget, dailyCharBudget).run();
                     if ((reservation.meta?.changes ?? 0) === 0) throw new Error("translation_daily_limit_reached");
 
-                    const prompt = `Translate this segment of a plastic surgery educational document from English into ${languageNames[targetLang]}.
-This is segment ${index + 1} of ${chunks.length}. Translate the complete segment; do not summarise.
-Preserve every clinical fact, qualification, negation, differential, instruction, heading, list item, table-like structure, number, unit, dose, measurement and relationship exactly.
-Use precise standard medical language. Keep internationally recognised anatomical terms, eponyms, classifications, named procedures, drug names and standard abbreviations in English when translation could reduce precision; add a concise target-language explanation only when needed.
-For Turkish, use these terms consistently when context supports them: flap = flep; pedicle = pedikül; perforator = perforatör; skin graft = deri grefti; donor site = donör saha; recipient site = alıcı saha; wound bed = yara yatağı; dehiscence = yara ayrışması (dehiscence); sentinel lymph node = sentinel lenf nodu; tissue expander = doku genişletici; free flap = serbest flep; local flap = lokal flep. Keep the English term in parentheses when it is a standard exam term or when a Turkish equivalent may be ambiguous. This glossary is a consistency guide, not permission to alter the source meaning.
-Do not add, omit, correct, infer, simplify or reinterpret medical information. Preserve paragraph and list order.
+                    const prompt = `You are a specialist medical translator for postgraduate plastic, reconstructive and aesthetic surgery education.
+Translate this segment from English into ${languageNames[targetLang]}. This is segment ${index + 1} of ${chunks.length}; translate every sentence in full and do not summarise.
+DOMAIN: plastic surgery, microsurgery, hand surgery, craniofacial surgery, burns, wound healing, breast reconstruction, aesthetic surgery, skin oncology and surgical anatomy.
+TRANSLATION QUALITY RULES:
+- Use the terminology used by specialist plastic surgeons and in postgraduate/board-examination teaching, not general-purpose or literal dictionary translations.
+- Preserve the exact clinical meaning, certainty, chronology, causal relationships, laterality, anatomy, surgical planes, tissue layers, vascular territories, nerve names, measurements, units, doses, percentages, classifications, grades, eponyms and named procedures.
+- Never convert a possibility into a certainty, a recommendation into a requirement, or a negative finding into a positive one. Preserve all qualifiers, contraindications, warnings and differential diagnoses.
+- Keep internationally recognised anatomical Latin terms, eponyms, classification names, named procedures, drug names and standard abbreviations in English when translating them would be nonstandard or ambiguous. On first use, add a concise target-language explanation in parentheses only when it improves understanding. Do not alternate between synonyms for the same technical term.
+- Preserve headings, paragraph order, bullet/list structure, numbering, tables and cross-references. Do not merge separate points or omit repeated information.
+- Do not add clinical advice, corrections, explanations, examples or facts that are not in the source. If a phrase is ambiguous, translate conservatively without guessing.
+TURKISH SPECIALIST GLOSSARY (apply only when context supports the meaning): flap = flep; free flap = serbest flep; local flap = lokal flep; pedicle = pedikül; perforator = perforatör; perforator flap = perforatör flebi; skin graft = deri grefti; split-thickness skin graft = kısmi kalınlıkta deri grefti; full-thickness skin graft = tam kalınlıkta deri grefti; donor site = donör saha; recipient site = alıcı saha; wound bed = yara yatağı; dehiscence = yara ayrışması (dehiscence); sentinel lymph node = sentinel lenf nodu; tissue expander = doku genişletici; undermining = cilt altı serbestleştirme; inset = flebin yerleştirilmesi; flap congestion = flep konjesyonu; flap compromise = flep dolaşım bozukluğu; anastomosis = anastomoz; vascular pedicle = vasküler pedikül; nerve coaptation = sinir koaptasyonu; tendon repair = tendon onarımı; contracture = kontraktür; hypertrophic scar = hipertrofik skar; keloid = keloid; wound healing = yara iyileşmesi; debridement = debridman.
 Return only valid JSON in this exact shape: {"translation":"..."}.
 CONTENT SEGMENT:
 ${chunk}`;
@@ -933,10 +938,10 @@ ${chunk}`;
                     let generated: string;
                     try {
                       const generatedResult = await callGemini(env, prompt, 3000, {
-                        models: modelName === "gemini-3.5-flash-lite" ? [modelName] : [modelName, "gemini-3.5-flash-lite"],
-                        maxAttempts: 1,
-                        retryDelayMs: 0,
-                        timeoutMs: 10000
+                        models: modelName === "gemini-3.5-flash-lite" ? [modelName, "gemini-3.8-flash"] : [modelName, "gemini-3.5-flash-lite"],
+                        maxAttempts: 2,
+                        retryDelayMs: 450,
+                        timeoutMs: 16000
                       });
                       actualModelName = generatedResult.model;
                       generated = generatedResult.text;

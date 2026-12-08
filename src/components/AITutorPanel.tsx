@@ -32,8 +32,15 @@ export default function AITutorPanel({ topic, context = '' }: Props) {
     method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ topic, mode, question: q, context }),
    });
-   const payload = await response.json();
-   if (!response.ok) { if(response.status===401||payload.error==='unauthorized')setAccountRequired(true); if(response.status===429&&payload.error==='ai_quota_exceeded')setPaywallOpen(true); throw new Error(payload.message || payload.error || 'AI request failed'); }
+   let payload: any = null;
+   try { payload = await response.json(); } catch { payload = null; }
+   if (!response.ok) {
+    if (response.status === 401) { setAccountRequired(true); throw new Error('unauthorized'); }
+    if (response.status === 429 && payload?.error === 'ai_quota_exceeded') { setPaywallOpen(true); throw new Error('ai_quota_exceeded'); }
+    if (response.status === 502 || response.status === 503) throw new Error('ai_temporarily_unavailable');
+    throw new Error('ai_request_failed');
+   }
+   if (typeof payload?.response?.answer !== 'string' || !payload.response.answer.trim()) throw new Error('ai_invalid_response');
    setResult(payload.response); setQuestion('');
   } catch (e) {
    const code = e instanceof Error ? e.message : '';

@@ -708,7 +708,7 @@ export default {
         const [
           totalMembers, planDistribution, entitlementStatuses, entitlementSources,
           usageByFeature, recentEvents, unprocessedEvents, eventTypes,
-          proNotEntitled, expiredProPeriods
+          proNotEntitled, expiredProPeriods, optedInAnalytics, activeAnalyticsMembers, completedAnalyticsTopics, xpAnalyticsTotal, bossAnalyticsAttempts
         ] = await Promise.all([
           env.DB.prepare("SELECT COUNT(*) AS count FROM user").first<{count:number}>(),
           env.DB.prepare(`SELECT CASE
@@ -740,7 +740,12 @@ export default {
             JOIN user u ON u.id = e.user_id
             LEFT JOIN member_profiles p ON p.user_id = e.user_id
             WHERE e.plan='pro' AND p.role != 'admin' AND lower(u.email) NOT IN (${adminEmailPlaceholders})
-              AND e.current_period_end IS NOT NULL AND julianday(e.current_period_end) <= julianday(?)`).bind(...adminEmailBindings, now).first<{count:number}>()
+              AND e.current_period_end IS NOT NULL AND julianday(e.current_period_end) <= julianday(?)`).bind(...adminEmailBindings, now).first<{count:number}>(),
+          env.DB.prepare("SELECT COUNT(*) AS count FROM member_profiles WHERE analytics_consent=1").first(),
+          env.DB.prepare("SELECT COUNT(DISTINCT s.userId) AS count FROM session s JOIN member_profiles p ON p.user_id=s.userId WHERE p.analytics_consent=1 AND s.createdAt>=?").bind(sevenDaysAgo).first(),
+          env.DB.prepare("SELECT COUNT(*) AS count FROM topic_progress t JOIN member_profiles p ON p.user_id=t.user_id WHERE p.analytics_consent=1 AND t.status='completed'").first(),
+          env.DB.prepare("SELECT COALESCE(SUM(x.amount),0) AS total FROM xp_transactions x JOIN member_profiles p ON p.user_id=x.user_id WHERE p.analytics_consent=1").first(),
+          env.DB.prepare("SELECT COUNT(*) AS count FROM boss_exam_attempts b JOIN member_profiles p ON p.user_id=b.user_id WHERE p.analytics_consent=1").first()
         ]);
         const distribution = planDistribution.results as Array<{plan:string;count:number}>;
         const usage = usageByFeature.results as Array<{feature:string;users:number;used:number;reserved:number}>;
@@ -767,6 +772,13 @@ export default {
           issues: {
             proNotEntitled: proNotEntitled?.count ?? 0,
             expiredProPeriods: expiredProPeriods?.count ?? 0
+          },
+          analytics: {
+            optedInMembers: optedInAnalytics?.count ?? 0,
+            activeMembersLast7Days: activeAnalyticsMembers?.count ?? 0,
+            completedTopics: completedAnalyticsTopics?.count ?? 0,
+            xpEarned: xpAnalyticsTotal?.total ?? 0,
+            bossExamAttempts: bossAnalyticsAttempts?.count ?? 0
           },
           billing: { providerConfigured: Boolean(env.REVENUECAT_WEBHOOK_SECRET && env.REVENUECAT_ENTITLEMENT_ID) }
         });

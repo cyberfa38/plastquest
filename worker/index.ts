@@ -636,7 +636,7 @@ export default {
         const user = sessionResult.user;
         await ensureProfile(env, user);
         if (request.method === "GET") {
-          const profile = await env.DB.prepare("SELECT analytics_consent AS consent, analytics_consent_updated_at AS updatedAt FROM member_profiles WHERE user_id=?").bind(user.id).first();
+          const profile = await env.DB.prepare("SELECT analytics_consent AS consent, analytics_consent_updated_at AS updatedAt FROM member_profiles WHERE user_id=?").bind(user.id).first<{consent:number;updatedAt:string|null}>();
           return json({ consent: !!profile?.consent, updatedAt: profile?.updatedAt ?? null });
         }
         let body: any;
@@ -686,7 +686,7 @@ export default {
         const filterSql = query ? "WHERE lower(u.name) LIKE ? OR lower(COALESCE(p.display_name,'')) LIKE ? OR lower(u.email) LIKE ?" : "";
         const bindings = query ? [pattern, pattern, pattern] : [];
         const [total, members] = await Promise.all([
-          env.DB.prepare("SELECT COUNT(*) AS count FROM user u LEFT JOIN member_profiles p ON p.user_id=u.id " + filterSql).bind(...bindings).first(),
+          env.DB.prepare("SELECT COUNT(*) AS count FROM user u LEFT JOIN member_profiles p ON p.user_id=u.id " + filterSql).bind(...bindings).first<{count:number}>(),
           env.DB.prepare("SELECT u.name,u.email,u.createdAt AS joinedAt,p.display_name AS displayName,p.role,COALESCE(e.plan,'free') AS plan,COALESCE(e.status,'active') AS membershipStatus,(SELECT MAX(s.createdAt) FROM session s WHERE s.userId=u.id) AS lastSignInAt FROM user u LEFT JOIN member_profiles p ON p.user_id=u.id LEFT JOIN user_entitlements e ON e.user_id=u.id " + filterSql + " ORDER BY julianday(u.createdAt) DESC LIMIT 50 OFFSET ?").bind(...bindings, offset).all()
         ]);
         return json({ total: total?.count ?? 0, offset, limit: 50, members: members.results });
@@ -741,11 +741,11 @@ export default {
             LEFT JOIN member_profiles p ON p.user_id = e.user_id
             WHERE e.plan='pro' AND p.role != 'admin' AND lower(u.email) NOT IN (${adminEmailPlaceholders})
               AND e.current_period_end IS NOT NULL AND julianday(e.current_period_end) <= julianday(?)`).bind(...adminEmailBindings, now).first<{count:number}>(),
-          env.DB.prepare("SELECT COUNT(*) AS count FROM member_profiles WHERE analytics_consent=1").first(),
-          env.DB.prepare("SELECT COUNT(DISTINCT s.userId) AS count FROM session s JOIN member_profiles p ON p.user_id=s.userId WHERE p.analytics_consent=1 AND s.createdAt>=?").bind(sevenDaysAgo).first(),
-          env.DB.prepare("SELECT COUNT(*) AS count FROM topic_progress t JOIN member_profiles p ON p.user_id=t.user_id WHERE p.analytics_consent=1 AND t.status='completed'").first(),
-          env.DB.prepare("SELECT COALESCE(SUM(x.amount),0) AS total FROM xp_transactions x JOIN member_profiles p ON p.user_id=x.user_id WHERE p.analytics_consent=1").first(),
-          env.DB.prepare("SELECT COUNT(*) AS count FROM boss_exam_attempts b JOIN member_profiles p ON p.user_id=b.user_id WHERE p.analytics_consent=1").first()
+          env.DB.prepare("SELECT COUNT(*) AS count FROM member_profiles WHERE analytics_consent=1").first<{count:number}>(),
+          env.DB.prepare("SELECT COUNT(DISTINCT s.userId) AS count FROM session s JOIN member_profiles p ON p.user_id=s.userId WHERE p.analytics_consent=1 AND s.createdAt>=?").bind(sevenDaysAgo).first<{count:number}>(),
+          env.DB.prepare("SELECT COUNT(*) AS count FROM topic_progress t JOIN member_profiles p ON p.user_id=t.user_id WHERE p.analytics_consent=1 AND t.status='completed'").first<{count:number}>(),
+          env.DB.prepare("SELECT COALESCE(SUM(x.amount),0) AS total FROM xp_transactions x JOIN member_profiles p ON p.user_id=x.user_id WHERE p.analytics_consent=1").first<{total:number}>(),
+          env.DB.prepare("SELECT COUNT(*) AS count FROM boss_exam_attempts b JOIN member_profiles p ON p.user_id=b.user_id WHERE p.analytics_consent=1").first<{count:number}>()
         ]);
         const distribution = planDistribution.results as Array<{plan:string;count:number}>;
         const usage = usageByFeature.results as Array<{feature:string;users:number;used:number;reserved:number}>;

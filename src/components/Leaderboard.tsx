@@ -22,7 +22,12 @@ export default function Leaderboard() {
   const [friendMsg, setFriendMsg] = useState('');
   const [memberQuery,setMemberQuery]=useState('');
   const [members,setMembers]=useState<MemberResult[]>([]);
-  const [memberLoading,setMemberLoading]=useState(false);\n  const [reportTarget,setReportTarget]=useState<Entry|null>(null);\n  const [reportReason,setReportReason]=useState('harassment');\n  const [reportDetails,setReportDetails]=useState('');\n  const [safetyMessage,setSafetyMessage]=useState('');\n  const [safetyBusy,setSafetyBusy]=useState(false);
+  const [memberLoading,setMemberLoading]=useState(false); 
+  const [reportTarget,setReportTarget]=useState<Entry|null>(null); 
+  const [reportReason,setReportReason]=useState('harassment'); 
+  const [reportDetails,setReportDetails]=useState(''); 
+  const [safetyMessage,setSafetyMessage]=useState(''); 
+  const [safetyBusy,setSafetyBusy]=useState(false);
 
   const load = async () => {
     setLoading(true); setError('');

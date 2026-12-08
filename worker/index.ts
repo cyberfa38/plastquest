@@ -629,6 +629,23 @@ export default {
         if (!(results[0]?.meta?.changes || 0)) return json({ received: true, duplicate: true });
         return json({ received: true, duplicate: false, entitlementUpdated: !!(nextPlan && nextStatus) });
       }
+      if (url.pathname === "/api/account/analytics-consent" && (request.method === "GET" || request.method === "POST")) {
+        const sessionResult = await requireSession(request, env, url.origin);
+        if (sessionResult.ok === false) return sessionResult.response;
+        if (!env.DB) return json({ error: "database_not_configured" }, 503);
+        const user = sessionResult.user;
+        await ensureProfile(env, user);
+        if (request.method === "GET") {
+          const profile = await env.DB.prepare("SELECT analytics_consent AS consent, analytics_consent_updated_at AS updatedAt FROM member_profiles WHERE user_id=?").bind(user.id).first();
+          return json({ consent: !!profile?.consent, updatedAt: profile?.updatedAt ?? null });
+        }
+        let body: any;
+        try { body = await request.json(); } catch { return json({ error: "invalid_request" }, 400); }
+        if (typeof body?.consent !== "boolean") return json({ error: "invalid_consent_value" }, 400);
+        await env.DB.prepare("UPDATE member_profiles SET analytics_consent=?,analytics_consent_updated_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP WHERE user_id=?").bind(body.consent ? 1 : 0, user.id).run();
+        return json({ consent: body.consent, updated: true });
+      }
+
       if (url.pathname === "/api/account" && request.method === "DELETE") {
         const sessionResult = await requireSession(request, env, url.origin);
         if (sessionResult.ok === false) return sessionResult.response;

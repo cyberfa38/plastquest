@@ -614,7 +614,7 @@ export default {
         const requestedDays = Number.parseInt(url.searchParams.get("days") || "14", 10);
         const days = Number.isFinite(requestedDays) ? Math.min(90, Math.max(1, requestedDays)) : 14;
         const since = new Date(Date.now() - (days - 1) * 86400000).toISOString().slice(0, 10);
-        const [client, server, providerFailureSummary, providerFailures] = await Promise.all([
+        const [client, server, providerFailureSummary, providerFailures, translationBreakdown] = await Promise.all([
           env.DB.prepare(
             `SELECT day, SUM(request_count) AS requests,
                     SUM(first_visible_ms_sum) AS first_visible_ms_sum,
@@ -648,11 +648,23 @@ export default {
                     chunk_index, chunk_count, source_chars, provider_ms
              FROM translation_provider_failures
              WHERE day >= ? ORDER BY id DESC LIMIT 50`
+          ).bind(since).all(),
+          env.DB.prepare(
+            `SELECT content_type, target_lang, model, result_status,
+                    SUM(request_count) AS requests,
+                    ROUND(SUM(provider_ms_sum) / MAX(1, SUM(request_count))) AS avg_provider_ms,
+                    ROUND(SUM(total_ms_sum) / MAX(1, SUM(request_count))) AS avg_total_ms,
+                    SUM(chunks_sum) AS chunks, SUM(failed_chunks_sum) AS failed_chunks
+             FROM translation_performance_daily
+             WHERE day >= ?
+             GROUP BY content_type, target_lang, model, result_status
+             ORDER BY requests DESC, content_type, target_lang`
           ).bind(since).all()
         ]);
         return json({ days, since, client: client.results, server: server.results,
           providerFailureSummary: providerFailureSummary.results,
-          providerFailures: providerFailures.results });
+          providerFailures: providerFailures.results,
+          translationBreakdown: translationBreakdown.results });
       }
       if (url.pathname === "/api/admin/ai-metrics" && request.method === "GET") {
         const sessionResult = await requireSession(request, env, url.origin);

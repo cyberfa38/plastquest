@@ -738,6 +738,27 @@ export default {
         return json({ total: total?.count ?? 0, offset, limit: 50, members: members.results });
       }
 
+      if (url.pathname === "/api/admin/member-reports" && (request.method === "GET" || request.method === "POST")) {
+        const sessionResult = await requireSession(request, env, url.origin);
+        if (sessionResult.ok === false) return sessionResult.response;
+        const allowedEmails = (env.TRANSLATION_METRICS_ADMIN_EMAILS || "").split(",").map(value => value.trim().toLowerCase()).filter(Boolean);
+        const userEmail = (sessionResult.user.email || "").trim().toLowerCase();
+        if (!userEmail || !allowedEmails.includes(userEmail)) return json({ error: "forbidden" }, 403);
+        if (!env.DB) return json({ error: "database_not_configured" }, 503);
+        if (request.method === "GET") {
+          const status = url.searchParams.get("status");
+          const where = ["open","reviewing","resolved","dismissed"].includes(status||"") ? "WHERE r.status=?" : "";
+          const rows = await env.DB.prepare("SELECT r.id,r.reason,r.details,r.status,r.created_at,r.reviewed_at,p.display_name AS reported_name FROM member_reports r JOIN member_profiles p ON p.user_id=r.reported_user_id "+where+" ORDER BY CASE r.status WHEN 'open' THEN 0 WHEN 'reviewing' THEN 1 ELSE 2 END,r.created_at DESC LIMIT 100")
+            .bind(...(where ? [status] : [])).all<any>();
+          return json({ reports: rows.results || [] });
+        }
+        let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+        const id=String(body.id||"");const status=String(body.status||"");
+        if(!id||!["reviewing","resolved","dismissed"].includes(status))return json({error:"invalid_report_update"},400);
+        const result=await env.DB.prepare("UPDATE member_reports SET status=?,reviewed_at=CURRENT_TIMESTAMP WHERE id=? AND status IN ('open','reviewing')").bind(status,id).run();
+        if(!result.meta?.changes)return json({error:"report_not_found_or_closed"},404);
+        return json({updated:true,status});
+      }
       if (url.pathname === "/api/admin/membership-overview" && request.method === "GET") {
         const sessionResult = await requireSession(request, env, url.origin);
         if (sessionResult.ok === false) return sessionResult.response;
@@ -1437,6 +1458,42 @@ ${chunk}`;
         const sessionResult = await requireSession(request, env, url.origin);
         if (sessionResult.ok === false) return sessionResult.response;
         const user=sessionResult.user; await ensureProfile(env,user);
+        if(url.pathname==="/api/ranking/members/block" && request.method==="POST"){
+          let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+          const target=String(body.userId||"");
+          if(!target||target===user.id||target.length>200)return json({error:"invalid_target"},400);
+          const exists=await env.DB!.prepare("SELECT 1 FROM member_profiles WHERE user_id=?").bind(target).first();
+          if(!exists)return json({error:"member_not_found"},404);
+          await env.DB!.batch([
+            env.DB!.prepare("INSERT INTO member_friends(user_id,friend_user_id,status,requested_by) VALUES(?,?,'blocked',?) ON CONFLICT(user_id,friend_user_id) DO UPDATE SET status='blocked',requested_by=excluded.requested_by,updated_at=CURRENT_TIMESTAMP").bind(user.id,target,user.id),
+            env.DB!.prepare("INSERT INTO member_friends(user_id,friend_user_id,status,requested_by) VALUES(?,?,'blocked',?) ON CONFLICT(user_id,friend_user_id) DO UPDATE SET status='blocked',requested_by=excluded.requested_by,updated_at=CURRENT_TIMESTAMP").bind(target,user.id,user.id)
+          ]);
+          return json({blocked:true});
+        }
+        if(url.pathname==="/api/ranking/members/unblock" && request.method==="POST"){
+          let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+          const target=String(body.userId||"");
+          if(!target||target===user.id)return json({error:"invalid_target"},400);
+          await env.DB!.batch([
+            env.DB!.prepare("DELETE FROM member_friends WHERE user_id=? AND friend_user_id=? AND status='blocked'").bind(user.id,target),
+            env.DB!.prepare("DELETE FROM member_friends WHERE user_id=? AND friend_user_id=? AND status='blocked'").bind(target,user.id)
+          ]);
+          return json({blocked:false});
+        }
+        if(url.pathname==="/api/ranking/members/report" && request.method==="POST"){
+          let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+          const target=String(body.userId||"");
+          const reason=String(body.reason||"");
+          const details=typeof body.details==="string"?body.details.trim().slice(0,500):"";
+          if(!target||target===user.id||!["harassment","impersonation","inappropriate_name","spam","other"].includes(reason))return json({error:"invalid_report"},400);
+          const exists=await env.DB!.prepare("SELECT 1 FROM member_profiles WHERE user_id=?").bind(target).first();
+          if(!exists)return json({error:"member_not_found"},404);
+          const count=await env.DB!.prepare("SELECT COUNT(*) AS total FROM member_reports WHERE reporter_user_id=? AND created_at>=datetime('now','-1 day')").bind(user.id).first<{total:number}>();
+          if((count?.total||0)>=10)return json({error:"report_limit_reached"},429);
+          const id=crypto.randomUUID();
+          await env.DB!.prepare("INSERT INTO member_reports(id,reporter_user_id,reported_user_id,reason,details) VALUES(?,?,?,?,?)").bind(id,user.id,target,reason,details).run();
+          return json({submitted:true,reportId:id},201);
+        }
         if(url.pathname==="/api/ranking/visibility" && request.method==="GET"){const p=await env.DB!.prepare("SELECT ranking_public FROM member_profiles WHERE user_id=?").bind(user.id).first<{ranking_public:number}>();return json({public:!!(p?.ranking_public??0)});}
         if(url.pathname==="/api/ranking/visibility" && request.method==="POST"){
           let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
@@ -1449,7 +1506,7 @@ ${chunk}`;
           return json({friends:rows.results||[]});
         }
         if(url.pathname==="/api/challenges" && request.method==="GET"){
-          const rows=await env.DB!.prepare("SELECT c.*,CASE WHEN c.challenged_id=? THEN 1 ELSE 0 END AS is_incoming,p1.display_name AS challenger_name,p2.display_name AS challenged_name FROM friend_challenges c JOIN member_profiles p1 ON p1.user_id=c.challenger_id JOIN member_profiles p2 ON p2.user_id=c.challenged_id WHERE c.challenger_id=? OR c.challenged_id=? ORDER BY c.created_at DESC LIMIT 50").bind(user.id,user.id,user.id).all<any>();
+          const rows=await env.DB!.prepare("SELECT c.*,CASE WHEN c.challenged_id=? THEN 1 ELSE 0 END AS is_incoming,p1.display_name AS challenger_name,p2.display_name AS challenged_name FROM friend_challenges c JOIN member_profiles p1 ON p1.user_id=c.challenger_id JOIN member_profiles p2 ON p2.user_id=c.challenged_id WHERE (c.challenger_id=? OR c.challenged_id=?) AND NOT EXISTS (SELECT 1 FROM member_friends b WHERE b.status='blocked' AND ((b.user_id=c.challenger_id AND b.friend_user_id=c.challenged_id) OR (b.user_id=c.challenged_id AND b.friend_user_id=c.challenger_id))) ORDER BY c.created_at DESC LIMIT 50").bind(user.id,user.id,user.id).all<any>();
           return json({challenges:rows.results||[]});
         }
         if(url.pathname==="/api/challenges" && request.method==="POST"){
@@ -1466,6 +1523,8 @@ ${chunk}`;
           const parts=url.pathname.split("/");const id=parts[3];const action=parts[4];
           const challenge=await env.DB!.prepare("SELECT * FROM friend_challenges WHERE id=? AND (challenger_id=? OR challenged_id=?)").bind(id,user.id,user.id).first<any>();
           if(!challenge)return json({error:"challenge_not_found"},404);
+          const blockedPair=await env.DB!.prepare("SELECT 1 FROM member_friends WHERE status='blocked' AND ((user_id=? AND friend_user_id=?) OR (user_id=? AND friend_user_id=?)) LIMIT 1").bind(challenge.challenger_id,challenge.challenged_id,challenge.challenged_id,challenge.challenger_id).first();
+          if(blockedPair)return json({error:"member_blocked"},403);
           if(action==="accept"){
             if(challenge.challenged_id!==user.id||challenge.status!=="pending")return json({error:"cannot_accept"},403);
             if(Date.parse(challenge.expires_at)<=Date.now()){await env.DB!.prepare("UPDATE friend_challenges SET status='expired' WHERE id=?").bind(id).run();return json({error:"challenge_expired"},410);}
@@ -1507,9 +1566,9 @@ ${chunk}`;
           const totalXp=userRows?.total||0;
           let rows;
           if(url.pathname.endsWith("/friends")){
-            rows=await env.DB!.prepare(`SELECT p.user_id,p.display_name,p.avatar_json,COALESCE(SUM(x.amount),0) xp FROM member_profiles p LEFT JOIN xp_transactions x ON x.user_id=p.user_id AND (?='lifetime' OR x.created_at>=? AND x.created_at<?) WHERE p.ranking_public=1 AND (p.user_id=? OR p.user_id IN (SELECT friend_user_id FROM member_friends WHERE user_id=? AND status='accepted')) GROUP BY p.user_id ORDER BY xp DESC,p.display_name ASC LIMIT 100`).bind(period,bounds.start,bounds.end,user.id,user.id).all<any>();
+            rows=await env.DB!.prepare(`SELECT p.user_id,p.display_name,p.avatar_json,COALESCE(SUM(x.amount),0) xp FROM member_profiles p LEFT JOIN xp_transactions x ON x.user_id=p.user_id AND (?='lifetime' OR x.created_at>=? AND x.created_at<?) WHERE p.ranking_public=1 AND (p.user_id=? OR p.user_id IN (SELECT friend_user_id FROM member_friends WHERE user_id=? AND status='accepted')) AND (p.user_id=? OR NOT EXISTS (SELECT 1 FROM member_friends b WHERE b.status='blocked' AND ((b.user_id=? AND b.friend_user_id=p.user_id) OR (b.friend_user_id=? AND b.user_id=p.user_id)))) GROUP BY p.user_id ORDER BY xp DESC,p.display_name ASC LIMIT 100`).bind(period,bounds.start,bounds.end,user.id,user.id,user.id,user.id,user.id).all<any>();
           }else{
-            rows=await env.DB!.prepare(`SELECT p.user_id,p.display_name,COALESCE(SUM(x.amount),0) xp FROM member_profiles p LEFT JOIN xp_transactions x ON x.user_id=p.user_id AND (?='lifetime' OR x.created_at>=? AND x.created_at<?) WHERE p.ranking_public=1 GROUP BY p.user_id ORDER BY xp DESC,p.display_name ASC LIMIT 100`).bind(period,bounds.start,bounds.end).all<any>();
+            rows=await env.DB!.prepare(`SELECT p.user_id,p.display_name,COALESCE(SUM(x.amount),0) xp FROM member_profiles p LEFT JOIN xp_transactions x ON x.user_id=p.user_id AND (?='lifetime' OR x.created_at>=? AND x.created_at<?) WHERE p.ranking_public=1 AND (p.user_id=? OR NOT EXISTS (SELECT 1 FROM member_friends b WHERE b.status='blocked' AND ((b.user_id=? AND b.friend_user_id=p.user_id) OR (b.friend_user_id=? AND b.user_id=p.user_id)))) GROUP BY p.user_id ORDER BY xp DESC,p.display_name ASC LIMIT 100`).bind(period,bounds.start,bounds.end,user.id,user.id,user.id).all<any>();
           }
           const list=rows.results||[];const rank=list.findIndex(r=>r.user_id===user.id)+1;
           return json({period,season:{startsAt:period==="lifetime"?null:bounds.start,endsAt:period==="lifetime"?null:bounds.end},you:{userId:user.id,xp:totalXp,rank:rank||null},leaderboard:list.map((r:any,i)=>({rank:i+1,userId:r.user_id,displayName:r.display_name,xp:r.xp,isYou:r.user_id===user.id}))});
@@ -1517,7 +1576,7 @@ ${chunk}`;
         if(url.pathname==="/api/ranking/members" && request.method==="GET"){
           const q=(url.searchParams.get("q")||"").trim().replace(/[%_\\]/g,"");
           if(q.length<2)return json({members:[]});
-          const found=await env.DB!.prepare("SELECT user_id,display_name FROM member_profiles WHERE ranking_public=1 AND user_id<>? AND display_name LIKE ? ORDER BY display_name ASC LIMIT 20").bind(user.id,"%"+q+"%").all<{user_id:string;display_name:string}>();
+          const found=await env.DB!.prepare("SELECT user_id,display_name FROM member_profiles WHERE ranking_public=1 AND user_id<>? AND display_name LIKE ? AND NOT EXISTS (SELECT 1 FROM member_friends b WHERE b.status='blocked' AND ((b.user_id=? AND b.friend_user_id=member_profiles.user_id) OR (b.friend_user_id=? AND b.user_id=member_profiles.user_id))) ORDER BY display_name ASC LIMIT 20").bind(user.id,"%"+q+"%",user.id,user.id).all<{user_id:string;display_name:string}>();
           const members=found.results||[];
           const friendIds=await env.DB!.prepare("SELECT friend_user_id,status FROM member_friends WHERE user_id=?").bind(user.id).all<{friend_user_id:string;status:string}>();
           const statuses=new Map((friendIds.results||[]).map(x=>[x.friend_user_id,x.status]));
@@ -1528,6 +1587,8 @@ ${chunk}`;
           const name=String(body.displayName||"").trim();if(name.length<2||name.length>60)return json({error:"invalid_display_name"},400);
           const target=await env.DB!.prepare("SELECT user_id,display_name FROM member_profiles WHERE display_name=? AND user_id<>? LIMIT 1").bind(name,user.id).first<{user_id:string;display_name:string}>();
           if(!target)return json({error:"member_not_found"},404);
+          const blocked=await env.DB!.prepare("SELECT 1 FROM member_friends WHERE status='blocked' AND ((user_id=? AND friend_user_id=?) OR (user_id=? AND friend_user_id=?)) LIMIT 1").bind(user.id,target.user_id,target.user_id,user.id).first();
+          if(blocked)return json({error:"member_blocked"},403);
           const existing=await env.DB!.prepare("SELECT status,requested_by FROM member_friends WHERE user_id=? AND friend_user_id=?").bind(user.id,target.user_id).first<{status:string;requested_by:string}>();
           if(existing?.status==="accepted")return json({status:"already_friends"});
           if(existing?.status==="pending"&&existing.requested_by!==user.id){await env.DB!.prepare("UPDATE member_friends SET status='accepted',updated_at=CURRENT_TIMESTAMP WHERE (user_id=? AND friend_user_id=?) OR (user_id=? AND friend_user_id=?)").bind(user.id,target.user_id,target.user_id,user.id).run();return json({status:"accepted"});}

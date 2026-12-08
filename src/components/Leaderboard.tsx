@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AvatarPreview, type AvatarConfig } from './AvatarBuilder';
-import { Trophy, Users, Globe, CalendarDays, RefreshCw, UserPlus, Eye, EyeOff } from 'lucide-react';
+import { Trophy, Users, Globe, CalendarDays, RefreshCw, UserPlus, Eye, EyeOff, ShieldAlert, Ban, X } from 'lucide-react';
 
 type Entry = { rank: number; userId: string; displayName: string; avatar?: AvatarConfig|null; xp: number; isYou: boolean };
 type Board = { period: string; season: { startsAt: string | null; endsAt: string | null }; you: { userId: string; xp: number; rank: number | null }; leaderboard: Entry[] };
@@ -22,7 +22,7 @@ export default function Leaderboard() {
   const [friendMsg, setFriendMsg] = useState('');
   const [memberQuery,setMemberQuery]=useState('');
   const [members,setMembers]=useState<MemberResult[]>([]);
-  const [memberLoading,setMemberLoading]=useState(false);
+  const [memberLoading,setMemberLoading]=useState(false);\n  const [reportTarget,setReportTarget]=useState<Entry|null>(null);\n  const [reportReason,setReportReason]=useState('harassment');\n  const [reportDetails,setReportDetails]=useState('');\n  const [safetyMessage,setSafetyMessage]=useState('');\n  const [safetyBusy,setSafetyBusy]=useState(false);
 
   const load = async () => {
     setLoading(true); setError('');
@@ -84,6 +84,24 @@ export default function Leaderboard() {
     } catch { setFriendMsg('Could not accept request.'); }
   };
 
+  const blockMember = async (entry:Entry) => {
+    if(!window.confirm('Block '+entry.displayName+'? You will no longer see each other in rankings or member search.')) return;
+    setSafetyBusy(true);setSafetyMessage('');
+    try{
+      const r=await fetch('/api/ranking/members/block',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({userId:entry.userId})});
+      const d=await r.json();if(!r.ok)throw new Error(d.error||'Could not block member');
+      setSafetyMessage(entry.displayName+' has been blocked.');setMembers(prev=>prev.filter(m=>m.userId!==entry.userId));await load();
+    }catch(e){setSafetyMessage(e instanceof Error?e.message:'Could not block member');}finally{setSafetyBusy(false);}
+  };
+  const submitReport = async () => {
+    if(!reportTarget)return;setSafetyBusy(true);setSafetyMessage('');
+    try{
+      const r=await fetch('/api/ranking/members/report',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({userId:reportTarget.userId,reason:reportReason,details:reportDetails})});
+      const d=await r.json();if(!r.ok)throw new Error(d.error==='report_limit_reached'?'Daily report limit reached.':d.error||'Could not submit report');
+      setSafetyMessage('Report submitted privately. Thank you.');setReportTarget(null);setReportDetails('');
+    }catch(e){setSafetyMessage(e instanceof Error?e.message:'Could not submit report');}finally{setSafetyBusy(false);}
+  };
+
   const league=getLeague(board?.you.xp||0);
   const leagueProgress=league.nextXP?Math.min(100,Math.max(0,((board?.you.xp||0)-league.minXP)/(league.nextXP-league.minXP)*100)):100;
   return <div className="page leaderboard-page">
@@ -93,7 +111,9 @@ export default function Leaderboard() {
     {mode==='season'&&<section className="league-card"><div className="league-icon">{league.icon}</div><div className="league-content"><small>YOUR SEASON LEAGUE</small><h2>{league.name} League</h2><p>{league.next?Math.max(0,(league.nextXP||0)-(board?.you.xp||0)).toLocaleString()+' XP to '+league.next:'Top league achieved!'}</p>{league.nextXP!==null&&<div className="league-progress"><span style={{width:leagueProgress+'%'}}/></div>}</div></section>}
     {mode==='season'&&<section className="season-rewards"><header><div><small>SEASON MILESTONES</small><h3>Earn rewards through learning</h3></div><span>{board?.you.xp||0} XP</span></header><div className="reward-track">{LEAGUES.slice(1).map(r=><div className={'reward-node '+((board?.you.xp||0)>=r.minXP?'earned':'')} key={r.minXP}><span>{r.icon}</span><b>{r.name} Badge</b><small>{r.minXP.toLocaleString()} XP</small></div>)}</div></section>}
     <div className="ranking-controls"><button className={mode === 'season' ? 'active' : ''} onClick={() => setMode('season')}><CalendarDays size={15}/>Season</button><button className={mode === 'global' ? 'active' : ''} onClick={() => setMode('global')}><Globe size={15}/>Global</button><button className={mode === 'friends' ? 'active' : ''} onClick={() => setMode('friends')}><Users size={15}/>Friends</button>{mode === 'season' && <select value={period} onChange={e => setPeriod(e.target.value as 'weekly' | 'monthly')}><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select>}</div>
-    {error ? <div className="exam-empty">{error}</div> : loading ? <div className="exam-empty">Loading rankings…</div> : <section className="ranking-list">{(board?.leaderboard || []).map(entry => <article className={'ranking-row ' + (entry.isYou ? 'ranking-you' : '')} key={entry.userId}><span className="ranking-position">{entry.rank <= 3 ? ['🥇','🥈','🥉'][entry.rank - 1] : entry.rank}</span><div className="ranking-person">{entry.avatar?<AvatarPreview value={entry.avatar} size={42}/>:<span className="ranking-avatar-fallback">{entry.displayName.slice(0,1).toUpperCase()}</span>}<div><b>{entry.displayName}{entry.isYou ? ' (You)' : ''}</b><small>{entry.rank <= 3 ? 'Top competitor' : 'Ranked player'}</small></div></div><strong>{entry.xp.toLocaleString()} XP</strong></article>)}</section>}
+    {error ? <div className="exam-empty">{error}</div> : loading ? <div className="exam-empty">Loading rankings…</div> : <section className="ranking-list">{(board?.leaderboard || []).map(entry => <article className={'ranking-row ' + (entry.isYou ? 'ranking-you' : '')} key={entry.userId}><span className="ranking-position">{entry.rank <= 3 ? ['🥇','🥈','🥉'][entry.rank - 1] : entry.rank}</span><div className="ranking-person">{entry.avatar?<AvatarPreview value={entry.avatar} size={42}/>:<span className="ranking-avatar-fallback">{entry.displayName.slice(0,1).toUpperCase()}</span>}<div><b>{entry.displayName}{entry.isYou ? ' (You)' : ''}</b><small>{entry.rank <= 3 ? 'Top competitor' : 'Ranked player'}</small></div></div><strong>{entry.xp.toLocaleString()} XP</strong>{!entry.isYou&&<div className="ranking-safety-actions"><button className="secondary-action" title="Report member" aria-label={'Report '+entry.displayName} onClick={()=>{setReportTarget(entry);setReportReason('harassment');setReportDetails('');}}><ShieldAlert size={14}/></button><button className="secondary-action" title="Block member" aria-label={'Block '+entry.displayName} disabled={safetyBusy} onClick={()=>void blockMember(entry)}><Ban size={14}/></button></div>}</article>)}</section>}
+    {reportTarget&&<div className="pq-report-backdrop" role="presentation" onClick={e=>{if(e.target===e.currentTarget)setReportTarget(null);}}><section className="pq-report-dialog" role="dialog" aria-modal="true" aria-labelledby="pq-report-title"><header><div><small>COMMUNITY SAFETY</small><h2 id="pq-report-title">Report {reportTarget.displayName}</h2></div><button className="secondary-action" onClick={()=>setReportTarget(null)} aria-label="Close"><X size={16}/></button></header><p>Your report is private. The reported member will not see who submitted it.</p><label>Reason<select value={reportReason} onChange={e=>setReportReason(e.target.value)}><option value="harassment">Harassment or bullying</option><option value="impersonation">Impersonation</option><option value="inappropriate_name">Inappropriate display name</option><option value="spam">Spam</option><option value="other">Other safety concern</option></select></label><label>Additional details (optional)<textarea value={reportDetails} onChange={e=>setReportDetails(e.target.value)} maxLength={500} rows={4} placeholder="Share relevant context…"/></label><footer><button className="secondary-action" onClick={()=>setReportTarget(null)}>Cancel</button><button className="complete-topic" disabled={safetyBusy} onClick={()=>void submitReport()}><ShieldAlert size={15}/> Submit report</button></footer></section></div>}
+    {safetyMessage&&<div className="ranking-safety-message" role="status">{safetyMessage}<button onClick={()=>setSafetyMessage('')} aria-label="Dismiss"><X size={13}/></button></div>}
     <section className="ranking-note"><b>Friends & privacy</b><p>Your profile is private by default. If you opt in, your display name and learning XP appear in member rankings. You can opt out at any time.</p><button className="secondary-action" onClick={() => void toggleVisibility()}>{visible ? <Eye size={16}/> : <EyeOff size={16}/>} {visible ? 'Visible to members · opt out' : 'Private · join rankings'}</button><div className="member-discovery"><b>Find members</b><input placeholder="Search member name…" value={memberQuery} onChange={e=>void searchMembers(e.target.value)}/>{memberLoading&&<small>Searching…</small>}{members.map(m=><div className="member-result" key={m.userId}><span>{m.displayName}</span>{m.friendStatus==='accepted'?<small>Friends</small>:m.friendStatus==='pending'?<small>Request pending</small>:<button className="secondary-action" onClick={()=>{void requestFriendName(m.displayName);}}>Add friend</button>}</div>)}{memberQuery.trim().length>=2&&!memberLoading&&!members.length&&<small>No members found.</small>}</div><div className="friend-add"><input placeholder="Exact display name" value={friendName} onChange={e => setFriendName(e.target.value)}/><button className="complete-topic" onClick={() => void addFriend()} disabled={!friendName.trim()}><UserPlus size={15}/> Add friend</button></div>{friendMsg && <small>{friendMsg}</small>}{requests.length > 0 && <div className="friend-requests"><b>Incoming requests ({requests.length})</b>{requests.map(req => <div key={req.user_id}><span>{req.display_name}</span><button className="secondary-action" onClick={() => void acceptFriend(req.user_id)}>Accept</button></div>)}</div>}</section>
   </div>;
 }

@@ -1225,8 +1225,10 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
 
 /* Custom surgeon avatar and social-first onboarding */
 .pq-avatar-builder{display:grid;gap:14px;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface);min-width:0}
-.pq-avatar-builder>header{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.pq-avatar-builder>header>div{min-width:0;flex:1}
+.pq-avatar-builder>header{display:grid;grid-template-columns:minmax(0,1fr) 142px;align-items:center;justify-content:space-between;gap:16px;min-width:0}
+.pq-avatar-builder>header>div{min-width:0;width:100%}
+.pq-avatar-builder>header>.pq-avatar-art{width:142px;height:142px;justify-self:end;box-shadow:0 12px 28px rgba(5,12,28,.22),0 0 0 1px rgba(255,255,255,.12)}
+.pq-avatar-builder>header>.pq-avatar-art svg{width:100%;height:100%}
 .pq-avatar-builder .eyebrow{display:flex;align-items:center;gap:5px;color:var(--accent-text);font-size:9px;font-weight:850;letter-spacing:1px}
 .pq-avatar-builder h2{margin:6px 0;font-size:17px;line-height:1.2}
 .pq-avatar-builder p{margin:0;color:var(--text-muted);font-size:11px;line-height:1.5}
@@ -1251,7 +1253,22 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
 .onboarding-social-preview>div:last-child{display:grid;gap:4px}
 .onboarding-social-preview b{font-size:13px;color:var(--text)}
 .onboarding-social-preview small{font-size:11px;line-height:1.4;color:var(--text-muted)}
-@media(max-width:600px){.pq-avatar-builder{padding:13px}.pq-avatar-builder>header{gap:8px}.pq-avatar-builder.compact{margin:8px 0}.pq-avatar-choices{gap:6px}.pq-avatar-choices button{padding:7px 9px}}
+@media(max-width:600px){
+ .pq-avatar-builder{padding:16px}
+ .pq-avatar-builder>header{grid-template-columns:minmax(0,1fr) 104px;gap:12px;align-items:center}
+ .pq-avatar-builder>header>.pq-avatar-art{width:104px;height:104px}
+ .pq-avatar-builder>header h2{font-size:clamp(19px,5vw,23px);line-height:1.2;overflow-wrap:normal}
+ .pq-avatar-builder>header p{font-size:12px;line-height:1.55;max-width:42ch}
+ .pq-avatar-builder.compact{margin:8px 0}
+ .pq-avatar-choices{gap:7px}
+ .pq-avatar-choices button{min-height:38px;padding:8px 11px;font-size:11px}
+}
+@media(max-width:380px){
+ .pq-avatar-builder>header{grid-template-columns:minmax(0,1fr);gap:12px}
+ .pq-avatar-builder>header>.pq-avatar-art{grid-row:1;justify-self:center;width:116px;height:116px}
+ .pq-avatar-builder>header>div{grid-row:2}
+ .pq-avatar-builder>header h2{max-width:none}
+}
 
 .ranking-person{display:flex;align-items:center;gap:10px;min-width:0}
 .ranking-person>div:not(.pq-avatar-art){display:grid;gap:3px;min-width:0}
@@ -1293,3 +1310,28 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
 .pq-member-friend-state{font-size:11px;color:var(--success);font-weight:800;margin-right:auto}
 .member-profile-link{padding:0;border:0;background:transparent;color:var(--text);font-size:12px;font-weight:750;text-align:left;text-decoration:underline;text-decoration-color:var(--border-strong);text-underline-offset:3px}
 @media(max-width:420px){.pq-member-profile-dialog{padding:15px}.pq-member-profile-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.pq-member-profile-stats>div{padding:10px 8px}}
+
+
+/* High-contrast knowledge-check feedback in both themes.
+   Do not use success-contrast for explanatory copy: it is intended for filled success controls. */
+.lesson-question .lesson-answer.answer-learning,
+.lesson-question .lesson-answer.answer-correct{
+ color:var(--text)!important;
+ background:var(--surface-raised)!important;
+ border:1px solid var(--gold-border);
+}
+.lesson-question .lesson-answer.answer-correct{border-color:var(--accent-border)}
+.lesson-question .lesson-answer.answer-learning b,
+.lesson-question .lesson-answer.answer-learning p,
+.lesson-question .lesson-answer.answer-learning strong,
+.lesson-question .lesson-answer.answer-learning small,
+.lesson-question .lesson-answer.answer-correct b,
+.lesson-question .lesson-answer.answer-correct p,
+.lesson-question .lesson-answer.answer-correct strong,
+.lesson-question .lesson-answer.answer-correct small{
+ color:var(--text)!important;
+ opacity:1!important;
+}
+.lesson-question .lesson-answer{font-size:14px;line-height:1.7}
+.lesson-question .lesson-answer p{font-size:14px;line-height:1.65}
+.lesson-question .lesson-answer small{font-size:13px;line-height:1.7}

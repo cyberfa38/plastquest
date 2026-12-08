@@ -752,6 +752,14 @@ export default {
         }
         let body: any;
         try { body = await request.json(); } catch { return json({ error: "invalid_request" }, 400); }
+        if (body?.action === "clear_all") {
+          const results = await env.DB.batch([
+            env.DB.prepare(`INSERT INTO translation_cache_archive (content_type, content_id, source_hash, target_lang, prompt_version, translated_text, created_at, updated_at)
+              SELECT content_type, content_id, source_hash, target_lang, prompt_version, translated_text, created_at, updated_at FROM translation_cache`),
+            env.DB.prepare("DELETE FROM translation_cache")
+          ]);
+          return json({ archived: true, cleared: results[0]?.meta?.changes ?? 0 });
+        }
         const contentType = String(body?.content_type || "");
         const contentId = String(body?.content_id || "").trim();
         const sourceHash = String(body?.source_hash || "").trim();

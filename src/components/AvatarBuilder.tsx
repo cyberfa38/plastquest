@@ -20,26 +20,39 @@ const beards:AvatarConfig['beard'][]=['none','stubble','short','full'];
 function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
  const avatar=useMemo(()=>{
   const tags:string[]=['mood:positive'];
+  const headVariants:Record<AvatarConfig['hairStyle'],string[]> = {
+   short:['short1','short2','short3','short4','short5'],
+   curly:['longCurly','longAfro','afro'],
+   long:['long','longBangs','longAfro'],
+   bob:['medium1','medium2','medium3','mediumBangs','mediumStraight'],
+   buzz:['shaved1','shaved2','shaved3','flatTop'],
+   none:['noHair1','noHair2','noHair3']
+  };
+  const facialHairVariants:Record<Exclude<AvatarConfig['beard'],'none'>,string[]> = {
+   stubble:['chin','moustache1','moustache2'],
+   short:['goatee1','goatee2','full'],
+   full:['full2','full3','full4']
+  };
   if(value.presentation==='masculine')tags.push('hairLength:short','facialHair');
   if(value.presentation==='feminine')tags.push('hairLength:long','!facialHair');
   if(value.presentation==='neutral')tags.push('!facialHair');
-  if(value.hairStyle==='short'||value.hairStyle==='buzz')tags.push('hairLength:short');
-  if(value.hairStyle==='long'||value.hairStyle==='curly')tags.push('hairLength:long');
-  if(value.hairStyle==='none')tags.push('hairLength:bald');
-  if(value.accessory==='glasses')tags.push('eyewear:glasses');
-  if(value.accessory==='headband')tags.push('headwear');
+  if(value.accessory==='headband')tags.push('headwear:headband');
   const seed=[value.presentation,value.skinTone,value.hairStyle,value.hairColor,value.beard,value.accessory].join('-');
   return new Avatar(new Style(openPeeps),{
    seed,
    size,
    backgroundColor:['102b45','244d70','35466b'],
    skinColor:[value.skinTone.replace('#','')],
-   hairColor:[value.hairColor.replace('#','')],
+   headContrastColor:[value.hairColor.replace('#','')],
+   inkColor:['302820'],
    clothingColor:['e4eef6','d7e8f2','b9d7e5'],
-   tags,
+   headVariant:headVariants[value.hairStyle],
+   facialHairVariant:value.beard==='none'?[]:facialHairVariants[value.beard],
    facialHairProbability:value.beard==='none'?0:value.beard==='stubble'?35:100,
+   accessoriesVariant:value.accessory==='glasses'?['glasses','glasses2','glasses3','glasses4','glasses5']:[],
    accessoriesProbability:value.accessory==='glasses'?100:0,
-   maskProbability:0
+   maskProbability:0,
+   tags
   }).toDataUri();
  },[value,size]);
  return <img src={avatar} width={size} height={size} alt="Custom illustrated surgeon avatar" loading="lazy" decoding="async"/>;

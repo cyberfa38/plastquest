@@ -1006,10 +1006,12 @@ ${chunk}`;
                     let generated: string;
                     try {
                       const generatedResult = await callGemini(env, prompt, 3000, {
-                        models: modelName === "gemini-3.5-flash-lite" ? [modelName, "gemini-3.8-flash"] : [modelName, "gemini-3.5-flash-lite"],
-                        maxAttempts: 2,
-                        retryDelayMs: 450,
-                        timeoutMs: 16000
+                        models: ["gemini-3.8-flash", modelName === "gemini-3.8-flash" ? "gemini-3.5-flash-lite" : modelName],
+                        // Do not retry the same model after a transient provider failure.
+                        // Move directly to the fallback to avoid 30+ second stalls.
+                        maxAttempts: 1,
+                        retryDelayMs: 0,
+                        timeoutMs: 12000
                       });
                       actualModelName = generatedResult.model;
                       generated = generatedResult.text;

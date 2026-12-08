@@ -49459,6 +49459,60 @@
       "preserveOriginal": true,
       "confidence": "high",
       "reviewStatus": "verified"
+    },
+    {
+      "id": "sensory_supply",
+      "english": "Sensory supply",
+      "category": "surgical_anatomy",
+      "translations": {
+        "tr": {
+          "preferred": "duyusal innervasyon",
+          "alternatives": [],
+          "avoid": [
+            "duyusal beslenme"
+          ]
+        }
+      },
+      "preserveOriginal": false,
+      "confidence": "high",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "motor_supply",
+      "english": "Motor supply",
+      "category": "surgical_anatomy",
+      "translations": {
+        "tr": {
+          "preferred": "motor innervasyon",
+          "alternatives": [],
+          "avoid": [
+            "motor beslenme",
+            "motorinnervasyonu"
+          ]
+        }
+      },
+      "preserveOriginal": false,
+      "confidence": "high",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "surgical_anatomy_aesthetic_landmarks",
+      "english": "Surgical anatomy and aesthetic landmarks",
+      "category": "surgical_anatomy",
+      "translations": {
+        "tr": {
+          "preferred": "Cerrahi anatomi ve estetik anatomik işaret noktaları",
+          "alternatives": [
+            "Cerrahi anatomi ve estetik landmark'lar"
+          ],
+          "avoid": [
+            "Cerrahi anatomi ve estetik belirteçler"
+          ]
+        }
+      },
+      "preserveOriginal": false,
+      "confidence": "high",
+      "reviewStatus": "verified"
     }
   ]
 }

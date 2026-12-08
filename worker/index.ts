@@ -1195,9 +1195,9 @@ ${chunk}`;
                     let generated: string;
                     try {
                       const generatedResult = await callGemini(env, prompt, 3000, {
-                        models: ["gemini-3.8-flash", modelName === "gemini-3.8-flash" ? "gemini-3.5-flash-lite" : modelName],
-                        // Do not retry the same model after a transient provider failure.
-                        // Move directly to the fallback to avoid 30+ second stalls.
+                        // Respect the configured primary model, then use independent fallbacks.
+                        // A quota or capacity failure on one model must not prevent trying the next.
+                        models: Array.from(new Set([modelName, "gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.8-flash"])),
                         maxAttempts: 1,
                         retryDelayMs: 0,
                         timeoutMs: 12000

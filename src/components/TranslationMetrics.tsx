@@ -21,11 +21,23 @@ type Metrics = {
   providerFailureSummary: ProviderFailureSummary[]; providerFailures: ProviderFailure[];
 };
 
+type AiMetricRow = {
+  feature: string; model: string; outcome: string; category: string; fallback_reason: string | null;
+  requests: number; avg_provider_ms: number; max_provider_ms: number; attempts: number;
+  fallback_requests: number; last_seen: string;
+};
+type AiMetricFailure = {
+  created_at: string; feature: string; model: string; category: string; fallback_reason: string | null;
+  status_code: number | null; provider_ms: number; attempt_count: number; fallback_used: number;
+};
+type AiMetrics = { days: number; since: string; summary: AiMetricRow[]; daily: Array<Record<string, unknown>>; recentFailures: AiMetricFailure[] };
+
 const avg = (sum: number, count: number) => count ? Math.round(sum / count) : null;
 const ms = (value: number | null) => value == null ? '—' : value < 1000 ? `${value} ms` : `${(value / 1000).toFixed(1)} s`;
 
 export default function TranslationMetrics() {
   const [metrics, setMetrics] = useState<Metrics | null>(null);
+  const [aiMetrics, setAiMetrics] = useState<AiMetrics | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [days, setDays] = useState(14);
@@ -34,13 +46,19 @@ export default function TranslationMetrics() {
     setLoading(true);
     setError('');
     try {
-      const response = await fetch(`/api/admin/translation-metrics?days=${range}`, { credentials: 'include', cache: 'no-store' });
-      const payload = await response.json();
-      if (!response.ok) throw new Error(response.status === 403 ? 'This account is not authorised to view translation metrics.' : payload.error || 'Metrics could not be loaded.');
+      const [response, aiResponse] = await Promise.all([
+        fetch(`/api/admin/translation-metrics?days=${range}`, { credentials: 'include', cache: 'no-store' }),
+        fetch(`/api/admin/ai-metrics?days=${range}`, { credentials: 'include', cache: 'no-store' })
+      ]);
+      const [payload, aiPayload] = await Promise.all([response.json(), aiResponse.json()]);
+      if (!response.ok) throw new Error(response.status === 403 ? 'This account is not authorised to view operations metrics.' : payload.error || 'Metrics could not be loaded.');
+      if (!aiResponse.ok) throw new Error(aiResponse.status === 403 ? 'This account is not authorised to view AI metrics.' : aiPayload.error || 'AI metrics could not be loaded.');
       setMetrics(payload as Metrics);
+      setAiMetrics(aiPayload as AiMetrics);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Metrics could not be loaded.');
       setMetrics(null);
+      setAiMetrics(null);
     } finally {
       setLoading(false);
     }
@@ -68,6 +86,20 @@ export default function TranslationMetrics() {
     };
   }, [metrics]);
 
+  const aiSummary = useMemo(() => {
+    const rows = aiMetrics?.summary || [];
+    const requests = rows.reduce((sum, row) => sum + row.requests, 0);
+    const successful = rows.filter(row => row.outcome === 'success').reduce((sum, row) => sum + row.requests, 0);
+    const fallbacks = rows.reduce((sum, row) => sum + row.fallback_requests, 0);
+    const latencySum = rows.reduce((sum, row) => sum + row.avg_provider_ms * row.requests, 0);
+    return {
+      requests,
+      successRate: requests ? Math.round(successful / requests * 100) : null,
+      fallbackRate: requests ? Math.round(fallbacks / requests * 100) : null,
+      avgLatency: requests ? Math.round(latencySum / requests) : null
+    };
+  }, [aiMetrics]);
+
   const rows = useMemo(() => {
     const map = new Map<string, { client?: ClientDay; server?: ServerDay }>();
     metrics?.client.forEach(row => map.set(row.day, { ...map.get(row.day), client: row }));
@@ -92,7 +124,32 @@ export default function TranslationMetrics() {
         <div className="stat-card"><div className="stat-label"><Gauge size={13} /> CLIENT TOTAL</div><div className="stat-value">{ms(summary.clientTotal)}</div><small>Request start to translation completion</small></div>
         <div className="stat-card"><div className="stat-label">FULL REQUEST CACHE HIT RATE</div><div className="stat-value">{summary.cacheRate == null ? '—' : `${summary.cacheRate}%`}</div><small>{summary.requests.toLocaleString()} server requests</small></div>
       </section>
-      <section className="section-heading"><div><div className="eyebrow">DAILY BREAKDOWN</div><h2>Latency and reliability</h2></div></section>
+      <section className="section-heading"><div><div className="eyebrow">PRIVATE ADMIN · AI OPERATIONS</div><h2>AI Mentor & Model Performance</h2></div></section>
+      <section className="stats-grid translation-metrics-stats">
+        <div className="stat-card"><div className="stat-label">AI REQUESTS</div><div className="stat-value">{aiSummary.requests.toLocaleString()}</div><small>Tutor, Evaluator and Oral Exam</small></div>
+        <div className="stat-card"><div className="stat-label">SUCCESS RATE</div><div className="stat-value">{aiSummary.successRate == null ? '—' : `${aiSummary.successRate}%`}</div><small>Includes successful fallback responses</small></div>
+        <div className="stat-card"><div className="stat-label">FALLBACK RATE</div><div className="stat-value">{aiSummary.fallbackRate == null ? '—' : `${aiSummary.fallbackRate}%`}</div><small>Requests answered by the backup model</small></div>
+        <div className="stat-card"><div className="stat-label">AVG PROVIDER TIME</div><div className="stat-value">{ms(aiSummary.avgLatency)}</div><small>End-to-end model generation time</small></div>
+      </section>
+      {(aiMetrics?.summary || []).length === 0 ? <div className="exam-empty">No AI provider telemetry has been recorded for this period yet.</div> : <div className="translation-metrics-table-wrap"><table className="translation-metrics-table">
+        <thead><tr><th>Feature</th><th>Gemini model</th><th>Outcome</th><th>Category</th><th>Requests</th><th>Avg provider time</th><th>Fallback</th></tr></thead>
+        <tbody>{(aiMetrics?.summary || []).map((item, index) => <tr key={`${item.feature}-${item.model}-${item.outcome}-${item.category}-${index}`}>
+          <td>{item.feature.replace('ai_', '').replace(/_/g, ' ')}</td><td>{item.model}</td><td>{item.outcome}</td>
+          <td>{item.category.replace(/_/g, ' ')}</td><td>{item.requests.toLocaleString()}</td>
+          <td>{ms(item.avg_provider_ms)}</td><td>{item.fallback_requests.toLocaleString()}</td>
+        </tr>)}</tbody>
+      </table></div>}
+      <section className="section-heading"><div><div className="eyebrow">RECENT AI FAILURES</div><h2>Provider errors</h2></div></section>
+      {(aiMetrics?.recentFailures || []).length === 0 ? <div className="exam-empty">No AI provider failures recorded in this period.</div> : <div className="translation-metrics-table-wrap"><table className="translation-metrics-table">
+        <thead><tr><th>Time (UTC)</th><th>Feature</th><th>Model</th><th>Error category</th><th>HTTP</th><th>Fallback reason</th><th>Provider time</th></tr></thead>
+        <tbody>{(aiMetrics?.recentFailures || []).map((failure, index) => <tr key={`${failure.created_at}-${index}`}>
+          <td>{failure.created_at}</td><td>{failure.feature.replace('ai_', '').replace(/_/g, ' ')}</td><td>{failure.model}</td>
+          <td>{failure.category.replace(/_/g, ' ')}</td><td>{failure.status_code ?? '—'}</td>
+          <td>{failure.fallback_reason?.replace(/_/g, ' ') || '—'}</td><td>{ms(failure.provider_ms)}</td>
+        </tr>)}</tbody>
+      </table></div>}
+      <p className="translation-metrics-note">AI diagnostics are restricted to authorised administrators. Model names, timing, attempt counts and error categories are stored; user IDs, prompts, answers, source excerpts and personal content are not stored.</p>
+      <section className="section-heading"><div><div className="eyebrow">DAILY BREAKDOWN</div><h2>Translation latency and reliability</h2></div></section>
       {rows.length === 0 ? <div className="exam-empty">No translation telemetry has been recorded for this period yet.</div> : <div className="translation-metrics-table-wrap"><table className="translation-metrics-table">
         <thead><tr><th>Date</th><th>Client first render</th><th>Server first chunk</th><th>Client total</th><th>Requests</th><th>Cache hit</th><th>Failed chunks</th></tr></thead>
         <tbody>{rows.map(([day, row]) => {

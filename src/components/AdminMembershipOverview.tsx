@@ -1,12 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
-import { CreditCard, Crown, RefreshCw, Users, Zap, AlertTriangle } from 'lucide-react';
+import { AlertTriangle, CreditCard, Crown, RefreshCw, Users, Zap } from 'lucide-react';
 
 type MembershipOverviewPayload = {
   generatedAt: string;
   today: string;
   members: { total: number; free: number; pro: number };
   entitlements: Array<{ status: string; count: number }>;
-  sources: Array<{ source: string; count: number }>;
   aiUsage: Array<{ feature: string; users: number; used: number; reserved: number }>;
   subscriptionEvents: { last7Days: number; unprocessed: number; latestReceivedAt: string | null; byType: Array<{ event_type: string; count: number }> };
   issues: { proNotEntitled: number; expiredProPeriods: number };
@@ -51,7 +50,7 @@ export default function AdminMembershipOverview() {
     <section className="curriculum-intro">
       <div className="eyebrow"><Users size={14}/> ADMIN CENTER · MEMBERSHIP</div>
       <h1>User & Membership Overview</h1>
-      <p>Aggregate account, entitlement, subscription and daily AI quota statistics. No learner names, email addresses, account IDs or personal activity records are displayed.</p>
+      <p>Live aggregate statistics from PLASTQUEST accounts, RevenueCat subscription events and server-side AI quota records. No learner names, emails, account IDs or personal activity records are displayed.</p>
     </section>
     {error && <div className="exam-empty" role="alert">{error}</div>}
     <div className="section-heading">
@@ -67,9 +66,10 @@ export default function AdminMembershipOverview() {
 
     <section className="section-heading"><div><div className="eyebrow">ENTITLEMENT HEALTH</div><h2>Membership status</h2></div></section>
     <div className="membership-data-grid">
-      {data.entitlements.map(item => <article className="membership-data-card" key={item.status}><span>{item.status.replace(/_/g, " ")}</span><strong>{numberFormat.format(item.count)}</strong></article>)}
+      {data.entitlements.map(item => <article className="membership-data-card" key={item.status}><span>{item.status.replace(/_/g, ' ')}</span><strong>{numberFormat.format(item.count)}</strong></article>)}
       {data.entitlements.length === 0 && <p className="exam-empty">No entitlement records yet.</p>}
     </div>
+
     <section className="section-heading"><div><div className="eyebrow">AI QUOTA CONSUMPTION · {data.today} UTC</div><h2>Daily AI usage</h2></div></section>
     <div className="membership-ai-grid">
       {data.aiUsage.map(item => <article className="membership-ai-card" key={item.feature}>
@@ -81,13 +81,18 @@ export default function AdminMembershipOverview() {
         </div>
       </article>)}
     </div>
+
+    <section className="section-heading"><div><div className="eyebrow">SUBSCRIPTION EVENT PIPELINE</div><h2>RevenueCat events</h2></div></section>
     <section className="stats-grid translation-metrics-stats">
       <div className="stat-card"><div className="stat-label"><CreditCard size={13}/> EVENTS · 7 DAYS</div><div className="stat-value">{numberFormat.format(data.subscriptionEvents.last7Days)}</div><small>Webhook events received</small></div>
       <div className="stat-card"><div className="stat-label"><AlertTriangle size={13}/> UNPROCESSED</div><div className="stat-value">{numberFormat.format(data.subscriptionEvents.unprocessed)}</div><small>Events awaiting processing</small></div>
     </section>
-      {data.subscriptionEvents.byType.map(item => <article className="membership-data-card" key={item.event_type}><span>{item.event_type.replace(/_/g, " ")}</span><strong>{numberFormat.format(item.count)}</strong></article>)}
+    <div className="membership-data-grid">
+      {data.subscriptionEvents.byType.map(item => <article className="membership-data-card" key={item.event_type}><span>{item.event_type.replace(/_/g, ' ')}</span><strong>{numberFormat.format(item.count)}</strong></article>)}
       {data.subscriptionEvents.byType.length === 0 && <p className="exam-empty">No recent subscription events.</p>}
+    </div>
     <p className="translation-metrics-note">Latest webhook received: {dateFormat(data.subscriptionEvents.latestReceivedAt)}. Event payloads and app-user identifiers are intentionally excluded.</p>
+
     <section className="section-heading"><div><div className="eyebrow">DATA QUALITY</div><h2>Potential entitlement issues</h2></div></section>
     <section className="stats-grid translation-metrics-stats">
       <div className="stat-card"><div className="stat-label"><AlertTriangle size={13}/> PRO WITHOUT EFFECTIVE ACCESS</div><div className="stat-value">{numberFormat.format(data.issues.proNotEntitled)}</div><small>Pro records with inactive or invalid status</small></div>

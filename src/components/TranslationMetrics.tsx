@@ -35,7 +35,9 @@ type AiMetricFailure = {
 type AiMetrics = { days: number; since: string; summary: AiMetricRow[]; daily: Array<Record<string, unknown>>; recentFailures: AiMetricFailure[] };
 
 const avg = (sum: number, count: number) => count ? Math.round(sum / count) : null;
-const ms = (value: number | null) => value == null ? '—' : value < 1000 ? `${value} ms` : `${(value / 1000).toFixed(1)} s`;\nconst localTimestamp = (value: string) => new Date(value.endsWith('Z') ? value : value + 'Z').toLocaleString();\nconst localDay = (value: string) => new Date(value + 'T00:00:00Z').toLocaleDateString();
+const ms = (value: number | null) => value == null ? '—' : value < 1000 ? `${value} ms` : `${(value / 1000).toFixed(1)} s`;
+const localTimestamp = (value: string) => new Date(value.endsWith('Z') ? value : value + 'Z').toLocaleString();
+const localDay = (value: string) => new Date(value + 'T00:00:00Z').toLocaleDateString();
 
 export default function TranslationMetrics() {
   const [metrics, setMetrics] = useState<Metrics | null>(null);

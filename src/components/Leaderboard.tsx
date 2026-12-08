@@ -14,6 +14,7 @@ function getLeague(xp:number){return [...LEAGUES].reverse().find(l=>xp>=l.minXP)
 export default function Leaderboard() {
   const [mode, setMode] = useState<'global' | 'friends' | 'season'>('season');
   const [period, setPeriod] = useState<'weekly' | 'monthly'>('weekly');\n  const [leagueScope,setLeagueScope]=useState<'free'|'pro'>('free');
+  const [scopeInitialized,setScopeInitialized]=useState(false);
   const [board, setBoard] = useState<Board | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -40,12 +41,12 @@ export default function Leaderboard() {
       const response = await fetch(endpoint, { credentials: 'include' });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error === 'unauthorized' ? 'Sign in to view your ranking.' : data.error || 'Ranking request failed');
-      setBoard(data);
+      setBoard(data);\n      if(!scopeInitialized){setScopeInitialized(true);if(data.plan==='pro')setLeagueScope('pro');}
     } catch (e) { setError(e instanceof Error ? e.message : 'Could not load leaderboard'); }
     finally { setLoading(false); }
   };
 
-  useEffect(() => { void load(); }, [mode, period, leagueScope]);
+  useEffect(() => { void load(); }, [mode, period, leagueScope, scopeInitialized]);
   useEffect(() => {
     void fetch('/api/ranking/friends/requests', { credentials: 'include' })
       .then(r => r.json()).then(d => setRequests(d.requests || [])).catch(() => {});

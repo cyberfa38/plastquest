@@ -66,7 +66,7 @@ export default function Leaderboard() {
       setVisible(!visible);
     } catch { setFriendMsg('Could not update ranking visibility.'); }
   };
-  const requestFriendName = async (name:string) => {
+  const requestFriendName = async (name:string):Promise<string> => {
     setFriendMsg('');
     try {
       const response = await fetch('/api/ranking/friends/request', { method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ displayName: name }) });
@@ -76,7 +76,8 @@ export default function Leaderboard() {
       setFriendName('');
       setMembers(prev=>prev.map(m=>m.displayName===name?{...m,friendStatus:data.status==='accepted'?'accepted':'pending'}:m));
       if (mode === 'friends') void load();
-    } catch (e) { setFriendMsg(e instanceof Error ? e.message : 'Request failed'); }
+      return data.status||'pending';
+    } catch (e) { setFriendMsg(e instanceof Error ? e.message : 'Request failed'); return 'none'; }
   };
   const addFriend = async () => requestFriendName(friendName);
   const searchMembers=async (q:string)=>{
@@ -106,8 +107,8 @@ export default function Leaderboard() {
   };
   const addProfileFriend = async () => {
     if(!profileTarget)return;
-    await requestFriendName(profileTarget.displayName);
-    setProfile((p)=>p?{...p,friendStatus:'pending',requestSent:true}:p);
+    const status=await requestFriendName(profileTarget.displayName);
+    setProfile((p)=>p?{...p,friendStatus:status,requestSent:status==='pending'}:p);
   };
 
   const blockMember = async (entry:Entry) => {

@@ -619,4 +619,47 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
   });
 
 
+
+  it("recovers a completed Oral Exam report from its matching saved evaluation", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    const sessionId = crypto.randomUUID();
+    await env.DB.prepare(
+      "INSERT OR IGNORE INTO member_profiles (user_id, display_name) VALUES (?, 'Recovery Test')"
+    ).bind(userId).run();
+    const turns = [
+      { question: "How would you assess this patient?", answer: "I would assess the patient and the defect systematically." },
+      { question: "Which investigations would you request?", answer: "I would request appropriate imaging and blood tests." },
+      { question: "How would you plan reconstruction?", answer: "I would plan reconstruction based on the defect and patient factors." },
+      { question: "What complications would you monitor?", answer: "I would monitor flap perfusion and systemic complications." },
+      { question: "How would you manage flap compromise?", answer: "I would urgently assess the cause and restore perfusion." },
+    ];
+    const transcript = turns.map((turn) => "Examiner: " + turn.question + "Candidate: " + turn.answer).join("");
+    await env.DB.prepare(
+      "INSERT INTO ai_oral_exam_sessions (id,user_id,topic,exam_profile,status,turns_json,result_json) VALUES (?,?,?,'EBOPRAS','completed',?,NULL)"
+    ).bind(sessionId, userId, "Free flap complications", JSON.stringify(turns)).run();
+    const legacyEvaluation = {
+      score: 8, maxScore: 10, overall: "A safe and structured performance.",
+      strengths: ["Structured assessment"], missingPoints: ["Mention targeted imaging"],
+      criticalOmissions: ["Mention targeted imaging"], weakPointTags: ["investigations"],
+      rubricScores: { safety_and_prioritisation: 8 }, improvedAnswer: "A complete model answer.",
+      questionReviews: [], caseSummary: "A flap complication case.",
+    };
+    await env.DB.prepare(
+      "INSERT INTO ai_evaluations (id,user_id,topic,question,answer,score,evaluation_json,weak_point_tags_json) VALUES (?,?,?,?,?,?,?,?)"
+    ).bind(crypto.randomUUID(), userId, "Live Oral Exam: Free flap complications",
+      "Interactive five-question oral exam", transcript, 8, JSON.stringify(legacyEvaluation), JSON.stringify(["investigations"])).run();
+
+    const response = await exports.default.fetch(new Request(
+      `https://example.com/api/ai/oral-exam/session?id=${encodeURIComponent(sessionId)}`,
+      { headers: { cookie, origin: "https://example.com" } },
+    ));
+    expect(response.status).toBe(200);
+    const body = await response.json() as { session: { result: { finished: boolean; score: number; summary: string; idealOralAnswer: string; criticalOmissions: string[] } } };
+    expect(body.session.result.finished).toBe(true);
+    expect(body.session.result.score).toBe(8);
+    expect(body.session.result.summary).toBe("A safe and structured performance.");
+    expect(body.session.result.idealOralAnswer).toBe("A complete model answer.");
+    expect(body.session.result.criticalOmissions).toEqual(["Mention targeted imaging"]);
+  });
+
 });

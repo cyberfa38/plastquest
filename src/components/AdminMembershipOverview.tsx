@@ -47,7 +47,7 @@ export default function AdminMembershipOverview() {
   if (error && !data) return <div className="exam-empty" role="alert">{error}<button type="button" onClick={() => void load()}>Retry</button></div>;
   if (!data) return null;
 
-  return <div className="page translation-metrics-page">
+  return <div className="page translation-metrics-page membership-overview-page">
     <section className="curriculum-intro">
       <div className="eyebrow"><Users size={14}/> ADMIN CENTER · MEMBERSHIP</div>
       <h1>User & Membership Overview</h1>
@@ -66,29 +66,27 @@ export default function AdminMembershipOverview() {
     </section>
 
     <section className="section-heading"><div><div className="eyebrow">ENTITLEMENT HEALTH</div><h2>Membership status</h2></div></section>
-    <div className="translation-metrics-table-wrap">
-      <table className="translation-metrics-table"><thead><tr><th>Status</th><th>Accounts</th></tr></thead><tbody>
-        {data.entitlements.map(item => <tr key={item.status}><td>{item.status.replace(/_/g, ' ')}</td><td>{numberFormat.format(item.count)}</td></tr>)}
-        {data.entitlements.length === 0 && <tr><td colSpan={2}>No entitlement records yet.</td></tr>}
-      </tbody></table>
+    <div className="membership-data-grid">
+      {data.entitlements.map(item => <article className="membership-data-card" key={item.status}><span>{item.status.replace(/_/g, " ")}</span><strong>{numberFormat.format(item.count)}</strong></article>)}
+      {data.entitlements.length === 0 && <p className="exam-empty">No entitlement records yet.</p>}
     </div>
     <section className="section-heading"><div><div className="eyebrow">AI QUOTA CONSUMPTION · {data.today} UTC</div><h2>Daily AI usage</h2></div></section>
-    <div className="translation-metrics-table-wrap">
-      <table className="translation-metrics-table"><thead><tr><th>Feature</th><th>Active users</th><th>Credits used</th><th>Reserved</th></tr></thead><tbody>
-        {data.aiUsage.map(item => <tr key={item.feature}><td><Zap size={14}/> {featureNames[item.feature] || item.feature}</td><td>{numberFormat.format(item.users)}</td><td>{numberFormat.format(item.used)}</td><td>{numberFormat.format(item.reserved)}</td></tr>)}
-      </tbody></table>
+    <div className="membership-ai-grid">
+      {data.aiUsage.map(item => <article className="membership-ai-card" key={item.feature}>
+        <header><Zap size={15}/><strong>{featureNames[item.feature] || item.feature}</strong></header>
+        <div className="membership-ai-stats">
+          <div><strong>{numberFormat.format(item.users)}</strong><small>Active users</small></div>
+          <div><strong>{numberFormat.format(item.used)}</strong><small>Used today</small></div>
+          <div><strong>{numberFormat.format(item.reserved)}</strong><small>Reserved</small></div>
+        </div>
+      </article>)}
     </div>
-    <section className="section-heading"><div><div className="eyebrow">SUBSCRIPTION EVENT PIPELINE</div><h2>RevenueCat events</h2></div></section>
     <section className="stats-grid translation-metrics-stats">
       <div className="stat-card"><div className="stat-label"><CreditCard size={13}/> EVENTS · 7 DAYS</div><div className="stat-value">{numberFormat.format(data.subscriptionEvents.last7Days)}</div><small>Webhook events received</small></div>
       <div className="stat-card"><div className="stat-label"><AlertTriangle size={13}/> UNPROCESSED</div><div className="stat-value">{numberFormat.format(data.subscriptionEvents.unprocessed)}</div><small>Events awaiting processing</small></div>
     </section>
-    <div className="translation-metrics-table-wrap">
-      <table className="translation-metrics-table"><thead><tr><th>Event type</th><th>Last 7 days</th></tr></thead><tbody>
-        {data.subscriptionEvents.byType.map(item => <tr key={item.event_type}><td>{item.event_type}</td><td>{numberFormat.format(item.count)}</td></tr>)}
-        {data.subscriptionEvents.byType.length === 0 && <tr><td colSpan={2}>No recent subscription events.</td></tr>}
-      </tbody></table>
-    </div>
+      {data.subscriptionEvents.byType.map(item => <article className="membership-data-card" key={item.event_type}><span>{item.event_type.replace(/_/g, " ")}</span><strong>{numberFormat.format(item.count)}</strong></article>)}
+      {data.subscriptionEvents.byType.length === 0 && <p className="exam-empty">No recent subscription events.</p>}
     <p className="translation-metrics-note">Latest webhook received: {dateFormat(data.subscriptionEvents.latestReceivedAt)}. Event payloads and app-user identifiers are intentionally excluded.</p>
     <section className="section-heading"><div><div className="eyebrow">DATA QUALITY</div><h2>Potential entitlement issues</h2></div></section>
     <section className="stats-grid translation-metrics-stats">

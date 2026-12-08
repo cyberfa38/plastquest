@@ -36,7 +36,6 @@ function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
    skinColor:[value.skinTone.replace('#','')],
    headContrastColor:[value.hairColor.replace('#','')],
    clothingColor:['e4eef6','d7e8f2','b9d7e5'],
-   inkColor:['243447'],
    tags,
    facialHairProbability:value.beard==='none'?0:value.beard==='stubble'?35:100,
    accessoriesProbability:value.accessory==='glasses'?100:0,

@@ -3,6 +3,38 @@ import {Send,RotateCcw,Sparkles,ShieldAlert} from 'lucide-react';
 type Turn={question:string;answer:string};
 type SavedExamSession={id:string;topic:string;examProfile:ExamProfile;status:'active'|'completed';turnCount:number;updatedAt:string};
 type OralRecord={date:string;topic:string;score:number;maxScore:number;xpAwarded:number;weakPoints:string[];rubricScores?:Record<string,number>};type ExamProfile='EBOPRAS'|'ABPS';type Entitlements={plan:'free'|'pro';features?:{ai_oral_exam?:{limit:number;used:number;remaining:number}};resetsAt?:string};type Props={onComplete?:(record:OralRecord)=>void;initialTopic?:string|null;onQuotaReached?:()=>void};type QuestionReview={question:string;candidateAnswer:string;missingPoints:string[];idealAnswer:string;expectedPoints:string[];whyItMatters:string};type OralExamResponse={sessionId?:string;caseSummary?:string;prioritizedAssessment?:string[];focusedHistoryAndExamination?:string[];investigations?:{test:string;purpose:string;expectedFinding:string}[];likelyDiagnosisAndClassification?:string;stepByStepManagement?:{step:string;action:string;rationale:string}[];biologicalOptimization?:string[];perioperativePlan?:string[];complicationsAndMonitoring?:{complication:string;monitoring:string;action:string}[];rehabilitationAndFollowUp?:string[];idealOralAnswer?:string;nextQuestion?:string;examinerFeedback?:string;finished?:boolean;summary?:string;score?:number;maxScore?:number;strengths?:string[];criticalOmissions?:string[];weakPointTags?:string[];rubricScores?:Record<string,number>;questionReviews?:QuestionReview[]};
+
+function normalizeOralExamResponse(value: unknown): OralExamResponse | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const raw = value as Record<string, any>;
+  const strings = (v: unknown): string[] => Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [];
+  const objects = (v: unknown): Record<string, any>[] => Array.isArray(v) ? v.filter(x => !!x && typeof x === 'object' && !Array.isArray(x)) : [];
+  const rubricRaw = raw.rubricScores && typeof raw.rubricScores === 'object' && !Array.isArray(raw.rubricScores) ? raw.rubricScores : {};
+  const rubricScores = Object.fromEntries(Object.entries(rubricRaw).filter(([, v]) => typeof v === 'number' && Number.isFinite(v))) as Record<string, number>;
+  return {
+    ...raw,
+    strengths: strings(raw.strengths),
+    criticalOmissions: strings(raw.criticalOmissions),
+    weakPointTags: strings(raw.weakPointTags),
+    prioritizedAssessment: strings(raw.prioritizedAssessment),
+    focusedHistoryAndExamination: strings(raw.focusedHistoryAndExamination),
+    biologicalOptimization: strings(raw.biologicalOptimization),
+    perioperativePlan: strings(raw.perioperativePlan),
+    rehabilitationAndFollowUp: strings(raw.rehabilitationAndFollowUp),
+    investigations: objects(raw.investigations).map(x => ({ test: String(x.test || ''), purpose: String(x.purpose || ''), expectedFinding: String(x.expectedFinding || '') })),
+    stepByStepManagement: objects(raw.stepByStepManagement).map(x => ({ step: String(x.step || ''), action: String(x.action || ''), rationale: String(x.rationale || '') })),
+    complicationsAndMonitoring: objects(raw.complicationsAndMonitoring).map(x => ({ complication: String(x.complication || ''), monitoring: String(x.monitoring || ''), action: String(x.action || '') })),
+    questionReviews: objects(raw.questionReviews).map(x => ({
+      question: String(x.question || ''),
+      candidateAnswer: String(x.candidateAnswer || ''),
+      missingPoints: strings(x.missingPoints),
+      idealAnswer: String(x.idealAnswer || ''),
+      expectedPoints: strings(x.expectedPoints),
+      whyItMatters: String(x.whyItMatters || ''),
+    })),
+    rubricScores,
+  } as OralExamResponse;
+}
 const topics=["Hand injury","Panfacial trauma","Breast reconstruction","Burns","Cleft lip and palate","Free flap complications","Peripheral nerve injury","Flexor tendon injury"];
 export default function AIOralExam({onComplete,initialTopic,onQuotaReached}:Props){
  const [topic,setTopic]=useState(initialTopic==='Panfacial trauma'?topics[0]:(initialTopic||topics[0]));
@@ -62,9 +94,9 @@ export default function AIOralExam({onComplete,initialTopic,onQuotaReached}:Prop
   finally{setLoading(false);setLoadingMessage('')}
  }
  async function refreshSavedSessions(){try{const r=await fetch('/api/ai/oral-exam/sessions',{credentials:'include'});const d=await r.json();if(r.ok&&Array.isArray(d.sessions))setSavedSessions(d.sessions)}catch{}}
- async function openSavedSession(id:string){try{const r=await fetch('/api/ai/oral-exam/session?id='+encodeURIComponent(id),{credentials:'include'});let d:any=null;try{d=await r.json()}catch{d=null}if(!r.ok||!d?.session){if(r.status===401)throw new Error('Please sign in to open your saved exam.');if(r.status===404)throw new Error('This saved exam could not be found.');throw new Error('We could not open this saved exam. Please try again shortly.')}const s=d.session;setSessionId(s.id);setTopic(s.topic);setExamProfile(s.examProfile);setTurns(Array.isArray(s.turns)?s.turns:[]);setQuestion(s.currentQuestion||'');setFeedback(s.feedback||'');setDraft(s.pendingAnswer||'');setResult(s.result||null);setStarted(true);setExamStartedAt(Date.now());setQuestionStartedAt(Date.now());setElapsedSeconds(0);setQuestionSeconds(0);setEarnedXP(0);setError('')}catch(e){const message=e instanceof Error?e.message:'';setError(message.startsWith('Please sign in')||message.startsWith('This saved exam')||message.startsWith('We could not open')?message:'We could not open this saved exam. Please try again shortly.')}}
+ async function openSavedSession(id:string){try{const r=await fetch('/api/ai/oral-exam/session?id='+encodeURIComponent(id),{credentials:'include'});let d:any=null;try{d=await r.json()}catch{d=null}if(!r.ok||!d?.session){if(r.status===401)throw new Error('Please sign in to open your saved exam.');if(r.status===404)throw new Error('This saved exam could not be found.');throw new Error('We could not open this saved exam. Please try again shortly.')}const s=d.session;setSessionId(s.id);setTopic(s.topic);setExamProfile(s.examProfile);setTurns(Array.isArray(s.turns)?s.turns:[]);setQuestion(s.currentQuestion||'');setFeedback(s.feedback||'');setDraft(s.pendingAnswer||'');setResult(normalizeOralExamResponse(s.result));setStarted(true);setExamStartedAt(Date.now());setQuestionStartedAt(Date.now());setElapsedSeconds(0);setQuestionSeconds(0);setEarnedXP(0);setError('')}catch(e){const message=e instanceof Error?e.message:'';setError(message.startsWith('Please sign in')||message.startsWith('This saved exam')||message.startsWith('We could not open')?message:'We could not open this saved exam. Please try again shortly.')}}
  async function begin(){const d=await call('start',[]);if(d?.nextQuestion){setEntitlements(prev=>{const q=prev?.features?.ai_oral_exam;if(!prev||!q)return prev;return{...prev,features:{...prev.features,ai_oral_exam:{...q,used:q.used+1,remaining:Math.max(0,q.remaining-1)}}}});const now=Date.now();setSessionId(d.sessionId||null);setExamStartedAt(now);setQuestionStartedAt(now);setElapsedSeconds(0);setQuestionSeconds(0);setQuestion(d.nextQuestion);setStarted(true);setTurns([]);setResult(null);setFeedback('');void refreshSavedSessions()}}
- async function submit(){if(draft.trim().length<15)return;const h=[...turns,{question,answer:draft.trim()}];const d=await call('continue',h);if(d){setTurns(h);setDraft('');if(d.sessionId)setSessionId(d.sessionId);setFeedback(d.examinerFeedback||'');if(d.finished || (h.length>=5 && typeof d.score==="number")){setResult({...d,finished:true});const score=Number(d.score||0),maxScore=Number(d.maxScore||10);const xpAwarded=Math.max(25,Math.min(75,Math.round(25+score/Math.max(1,maxScore)*50)));setEarnedXP(xpAwarded);onComplete?.({date:new Date().toISOString(),topic,score,maxScore,xpAwarded,weakPoints:d.weakPointTags||[],rubricScores:d.rubricScores||{}});}else if(d.nextQuestion){setQuestion(d.nextQuestion);setQuestionStartedAt(Date.now());setQuestionSeconds(0)}void refreshSavedSessions()}}
+ async function submit(){if(draft.trim().length<15)return;const h=[...turns,{question,answer:draft.trim()}];const d=await call('continue',h);if(d){setTurns(h);setDraft('');if(d.sessionId)setSessionId(d.sessionId);setFeedback(d.examinerFeedback||'');if(d.finished || (h.length>=5 && typeof d.score==="number")){const safeResult=normalizeOralExamResponse(d);if(!safeResult){setError('The examiner report could not be displayed. Your completed exam is saved; please reopen it from Saved Oral Exams.');void refreshSavedSessions();return;}setResult({...safeResult,finished:true});const score=Number(safeResult.score||0),maxScore=Number(safeResult.maxScore||10);const xpAwarded=Math.max(25,Math.min(75,Math.round(25+score/Math.max(1,maxScore)*50)));setEarnedXP(xpAwarded);onComplete?.({date:new Date().toISOString(),topic,score,maxScore,xpAwarded,weakPoints:safeResult.weakPointTags||[],rubricScores:safeResult.rubricScores||{}});}else if(d.nextQuestion){setQuestion(d.nextQuestion);setQuestionStartedAt(Date.now());setQuestionSeconds(0)}void refreshSavedSessions()}}
  function reset(){setStarted(false);setSessionId(null);setTurns([]);setQuestion('');setDraft('');setFeedback('');setResult(null);setEarnedXP(0);setExamStartedAt(null);setQuestionStartedAt(null);setElapsedSeconds(0);setQuestionSeconds(0)}
  const formatTime=(seconds:number)=>{const m=Math.floor(seconds/60),sec=seconds%60;return String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')};
  const oralQuota=entitlements?.features?.ai_oral_exam;

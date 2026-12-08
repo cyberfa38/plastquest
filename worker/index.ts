@@ -1545,8 +1545,8 @@ ${chunk}`;
             if(existing?.status==="submitted")return json({error:"attempt_already_submitted"},409);
             if(existing?.status==="started"&&Date.parse(existing.expires_at)>Date.now())return json({attemptId:existing.id,session:JSON.parse(existing.session_json)});
             const session=await buildBossSession(worldId,"board-candidate");
-            const safeSession={world:session.world,level:session.level,caseBrief:null,questions:session.questions.map(({correct,...question})=>question)};
-            const answerKey=JSON.stringify(session.questions.map(question=>({correct:question.correct,optionCount:question.options.length})));
+            const safeSession={world:session.world,level:session.level,caseBrief:null,questions:session.questions.map(({correct,feedback,...question})=>({...question,correct:-1,feedback:""}))};
+            const answerKey=JSON.stringify(session.questions.map(question=>({correct:question.correct,optionCount:question.options.length,feedback:question.feedback})));
             const attemptId=crypto.randomUUID();const attemptExpires=new Date(Math.min(Date.now()+90*60*1000,Date.parse(challenge.expires_at))).toISOString();
             await env.DB!.prepare("INSERT INTO friend_challenge_attempts(id,challenge_id,user_id,world_id,session_json,answer_key_json,status,expires_at) VALUES(?,?,?,?,?,?,'started',?) ON CONFLICT(challenge_id,user_id) DO UPDATE SET id=excluded.id,world_id=excluded.world_id,session_json=excluded.session_json,answer_key_json=excluded.answer_key_json,status='started',expires_at=excluded.expires_at,answers_json=NULL,submitted_at=NULL").bind(attemptId,id,user.id,worldId,JSON.stringify(safeSession),answerKey,attemptExpires).run();
             return json({attemptId,session:safeSession});
@@ -1563,7 +1563,7 @@ ${chunk}`;
             const prior=JSON.parse(attempt.answers_json||"[]") as number[];const nextAnswers=[...prior,selected];
             const saved=await env.DB!.prepare("UPDATE friend_challenge_attempts SET answers_json=?,next_index=next_index+1 WHERE id=? AND status='started' AND next_index=?").bind(JSON.stringify(nextAnswers),attempt.id,index).run();
             if(!saved.meta?.changes)return json({error:"answer_already_recorded"},409);
-            return json({correct,nextIndex:index+1});
+            return json({correct,nextIndex:index+1,feedback:key[index].feedback||""});
           }
           if(action==="submit"){
             if(challenge.status!=="active"||Date.parse(challenge.expires_at)<=Date.now())return json({error:"challenge_not_active"},409);

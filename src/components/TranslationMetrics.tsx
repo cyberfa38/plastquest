@@ -34,8 +34,10 @@ type AiMetricRow = {
   primary_quota_metric: string | null; primary_quota_limit: string | null; primary_retry_after_seconds: number | null;
 };
 type AiMetricFailure = {
-  created_at: string; feature: string; model: string; category: string; fallback_reason: string | null; fallback_from_model: string | null;
+  created_at: string; feature: string; model: string; outcome: string; category: string; fallback_reason: string | null; fallback_from_model: string | null;
   status_code: number | null; provider_ms: number; attempt_count: number; fallback_used: number;
+  primary_status_code: number | null; primary_provider_status: string | null; primary_provider_reason: string | null;
+  primary_quota_metric: string | null; primary_quota_limit: string | null; primary_retry_after_seconds: number | null;
 };
 type AiMetrics = { days: number; since: string; summary: AiMetricRow[]; daily: Array<Record<string, unknown>>; recentFailures: AiMetricFailure[] };
 
@@ -157,16 +159,19 @@ export default function TranslationMetrics() {
           <td>{item.content_type.replace(/_/g,' ')}</td><td>{item.target_lang.toUpperCase()}</td><td>{item.model}</td><td>{item.result_status}</td><td>{item.requests.toLocaleString()}</td><td>{ms(item.avg_provider_ms)}</td><td>{ms(item.avg_total_ms)}</td><td>{item.failed_chunks}</td>
         </tr>)}</tbody>
       </table></div>}
-      <section className="section-heading"><div><div className="eyebrow">RECENT AI FAILURES</div><h2>Provider errors · local time</h2></div></section>
-      {(aiMetrics?.recentFailures || []).length === 0 ? <div className="exam-empty">No AI provider failures recorded in this period.</div> : <div className="translation-metrics-table-wrap"><table className="translation-metrics-table">
-        <thead><tr><th>Time (local)</th><th>Feature</th><th>Model</th><th>Error category</th><th>HTTP</th><th>Fallback from</th><th>Fallback reason</th><th>Provider time</th></tr></thead>
+      <section className="section-heading"><div><div className="eyebrow">RECENT AI INCIDENTS</div><h2>Provider failures & successful fallbacks · local time</h2></div></section>
+      {(aiMetrics?.recentFailures || []).length === 0 ? <div className="exam-empty">No AI provider failures or fallback incidents recorded in this period.</div> : <div className="translation-metrics-table-wrap"><table className="translation-metrics-table">
+        <thead><tr><th>Time (local)</th><th>Feature</th><th>Outcome</th><th>Final model</th><th>Category</th><th>Primary HTTP</th><th>Primary status</th><th>Fallback from</th><th>Fallback reason</th><th>Retry after</th><th>Provider time</th></tr></thead>
         <tbody>{(aiMetrics?.recentFailures || []).map((failure, index) => <tr key={`${failure.created_at}-${index}`}>
-          <td>{localTimestamp(failure.created_at)}</td><td>{failure.feature.replace('ai_', '').replace(/_/g, ' ')}</td><td>{failure.model}</td>
-          <td>{failure.category.replace(/_/g, ' ')}</td><td>{failure.status_code ?? '—'}</td>
-          <td>{failure.fallback_from_model || '—'}</td><td>{failure.fallback_reason?.replace(/_/g, ' ') || '—'}</td><td>{ms(failure.provider_ms)}</td>
+          <td>{localTimestamp(failure.created_at)}</td><td>{failure.feature.replace('ai_', '').replace(/_/g, ' ')}</td>
+          <td>{failure.outcome === 'success' ? 'Recovered' : 'Failed'}</td><td>{failure.model}</td>
+          <td>{failure.category.replace(/_/g, ' ')}</td><td>{failure.primary_status_code ?? failure.status_code ?? '—'}</td>
+          <td>{failure.primary_provider_status || '—'}</td><td>{failure.fallback_from_model || '—'}</td>
+          <td>{failure.fallback_reason?.replace(/_/g, ' ') || '—'}</td><td>{failure.primary_retry_after_seconds == null ? '—' : `${failure.primary_retry_after_seconds}s`}</td>
+          <td>{ms(failure.provider_ms)}</td>
         </tr>)}</tbody>
       </table></div>}
-      <p className="translation-metrics-note">AI diagnostics are restricted to authorised administrators. Model names, timing, attempt counts and error categories are stored; user IDs, prompts, answers, source excerpts and personal content are not stored.</p>
+      <p className="translation-metrics-note">This incident feed includes both failed generations and requests recovered by the backup model, so primary-provider 429/503 events are visible even when the learner received a successful answer. Only technical metadata is stored; user IDs, prompts, answers, source excerpts and personal content are excluded.</p>
       <section className="section-heading"><div><div className="eyebrow">DAILY BREAKDOWN</div><h2>Translation latency and reliability</h2></div></section>
       {rows.length === 0 ? <div className="exam-empty">No translation telemetry has been recorded for this period yet.</div> : <div className="translation-metrics-table-wrap"><table className="translation-metrics-table">
         <thead><tr><th>Date</th><th>Client first render</th><th>Server first chunk</th><th>Client total</th><th>Requests</th><th>Cache hit</th><th>Failed chunks</th></tr></thead>

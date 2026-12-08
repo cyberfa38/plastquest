@@ -41,7 +41,8 @@ export default function Leaderboard() {
       const response = await fetch(endpoint, { credentials: 'include' });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error === 'unauthorized' ? 'Sign in to view your ranking.' : data.error || 'Ranking request failed');
-      setBoard(data);\n      if(!scopeInitialized){setScopeInitialized(true);if(data.plan==='pro')setLeagueScope('pro');}
+      setBoard(data);
+      if(!scopeInitialized){setScopeInitialized(true);if(data.plan==='pro')setLeagueScope('pro');}
     } catch (e) { setError(e instanceof Error ? e.message : 'Could not load leaderboard'); }
     finally { setLoading(false); }
   };

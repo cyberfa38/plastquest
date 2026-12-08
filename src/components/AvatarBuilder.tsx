@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { createAvatar } from '@dicebear/core';
-import { openPeeps } from '@dicebear/open-peeps';
+import { openPeeps } from '@dicebear/collection';
 import { Check, ChevronDown, Sparkles } from 'lucide-react';
 
 export type AvatarConfig = {

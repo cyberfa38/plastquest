@@ -3,10 +3,24 @@ import { Languages, RotateCcw } from 'lucide-react';
 import { useI18n } from '../i18n';
 import { readTranslationCache, writeTranslationCache } from '../utils/translationCache';
 
-async function translationCacheKey(contentType: string, contentId: string, sourceText: string, language: string): Promise<string> {
+async function translationCacheKey(contentType: string, contentId: string, sourceText: string, language: string): Promise<string | null> {
+  const params = new URLSearchParams({ contentType, contentId, targetLang: language });
+  let generation: string;
+  try {
+    const versionResponse = await fetch('/api/translate/cache-version?' + params.toString(), {
+      credentials: 'include', cache: 'no-store'
+    });
+    if (!versionResponse.ok) return null;
+    const versionPayload = await versionResponse.json() as { generation?: string };
+    if (!versionPayload.generation) return null;
+    generation = versionPayload.generation;
+  } catch {
+    // A version-check outage must not block translation; it only disables the local cache.
+    return null;
+  }
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(sourceText));
   const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
-  return `plastquest:translation:v3:${contentType}:${contentId}:${language}:${hash}`;
+  return `plastquest:translation:v4:${generation}:${contentType}:${contentId}:${language}:${hash}`;
 }
 
 type Props = { contentType: 'lesson' | 'flashcard' | 'case'; contentId: string; sourceText: string };
@@ -18,8 +32,8 @@ export async function prefetchTranslation(contentType: Props['contentType'], con
   if (language === 'en' || !sourceText.trim()) return;
   let cacheKey: string;
   try {
-    cacheKey = await translationCacheKey(contentType, contentId, sourceText, language);
-    if (await readTranslationCache(cacheKey)) return;
+    cacheKey = await translationCacheKey(contentType, contentId, sourceText, language) || '';
+    if (cacheKey && await readTranslationCache(cacheKey)) return;
   } catch { return; }
   if (translationPrefetchInProgress) return;
   translationPrefetchInProgress = true;
@@ -66,10 +80,10 @@ export async function prefetchTranslation(contentType: Props['contentType'], con
       if (buffer.trim()) await consume(buffer);
       if (!complete || !total || chunks.size !== total) return;
       const full = Array.from({ length: total }, (_, index) => (chunks.get(index) || '') + (separators.get(index) || '')).join('');
-      await writeTranslationCache(cacheKey, full);
+      if (cacheKey) await writeTranslationCache(cacheKey, full);
     } else {
       const payload = await response.json();
-      if (typeof payload.translation === 'string') await writeTranslationCache(cacheKey, payload.translation);
+      if (cacheKey && typeof payload.translation === 'string') await writeTranslationCache(cacheKey, payload.translation);
     }
   } catch {
     // Prefetch is opportunistic: never interrupt reading or surface background errors.
@@ -158,9 +172,9 @@ export default function TranslateButton({ contentType, contentId, sourceText }: 
     setError('');
     let cacheKey: string;
     try {
-      cacheKey = await translationCacheKey(contentType, contentId, sourceText, language);
+      cacheKey = await translationCacheKey(contentType, contentId, sourceText, language) || '';
       if (requestGeneration !== generation.current) return;
-      const cached = await readTranslationCache(cacheKey);
+      const cached = cacheKey ? await readTranslationCache(cacheKey) : null;
       if (requestGeneration !== generation.current) return;
       if (cached) {
         setTranslated(cached);
@@ -245,7 +259,7 @@ export default function TranslateButton({ contentType, contentId, sourceText }: 
             expectedTotal = event.total;
             if (event.complete && completed.size === event.total) {
               const full = Array.from({ length: event.total }, (_, index) => (completed.get(index) || '') + (separators.get(index) || '')).join('');
-              await writeTranslationCache(cacheKey, full);
+              if (cacheKey) await writeTranslationCache(cacheKey, full);
               if (requestGeneration === generation.current) { setTranslated(full); setProgress(''); }
             } else if (requestGeneration === generation.current) {
               telemetryResultStatus = 'partial';
@@ -268,7 +282,7 @@ export default function TranslateButton({ contentType, contentId, sourceText }: 
       } else {
         const payload = await response.json();
         if (typeof payload.translation !== 'string') throw new Error(payload.error || 'translation_failed');
-        await writeTranslationCache(cacheKey, payload.translation);
+        if (cacheKey) await writeTranslationCache(cacheKey, payload.translation);
         if (requestGeneration === generation.current) setTranslated(payload.translation);
       }
     } catch (err) {

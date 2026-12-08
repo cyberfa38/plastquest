@@ -30,7 +30,7 @@ Ranking is account-backed and uses the XP transaction ledger. Client activity se
 | quest | 60 | 300 |
 | achievement | 100 | 300 |
 
-Member ranking is visible by default. Users may opt out at any time; opted-out profiles are excluded from global, seasonal and friend leaderboards. Friend ranking includes accepted connections and the current user, provided each profile is visible.
+Member ranking is private by default. Users must explicitly opt in before their display name and XP appear in global, seasonal and friend leaderboards. Users may opt out at any time; opted-out profiles are excluded from public ranking and member discovery. Friend ranking includes accepted connections and the current user, provided each profile is visible.
 
 ## Current integration
 Curriculum topic completion, pilot Study Room sessions, Boss Exam attempts and successful weak-point reviews send validated server XP events through the shared client helper (`src/data/ranking.ts`). Other gameplay modules will be connected as they are centralized in the progression service. Client-local XP is still the local progression snapshot; ranking XP is server-ledger XP, intentionally separated pending migration of legacy progress.

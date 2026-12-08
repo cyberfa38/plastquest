@@ -34,7 +34,7 @@
     "@capacitor/splash-screen": "^8.0.0",
     "@capacitor/status-bar": "^8.0.0",
     "@dicebear/core": "^11.1.0",
-    "@dicebear/open-peeps": "^11.1.0"
+    "@dicebear/collection": "^9.2.4"
   },
   "devDependencies": {
     "@types/react": "^18.3.12",

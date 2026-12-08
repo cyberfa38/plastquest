@@ -20,19 +20,19 @@ const beards:AvatarConfig['beard'][]=['none','stubble','short','full'];
 function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
  const avatar=useMemo(()=>{
   const tags:string[]=['mood:positive'];
-  const headVariants:Record<AvatarConfig['hairStyle'],string[]> = {
+  const headVariants = {
    short:['short1','short2','short3','short4','short5'],
    curly:['longCurly','longAfro','afro'],
    long:['long','longBangs','longAfro'],
    bob:['medium1','medium2','medium3','mediumBangs','mediumStraight'],
    buzz:['shaved1','shaved2','shaved3','flatTop'],
    none:['noHair1','noHair2','noHair3']
-  };
-  const facialHairVariants:Record<Exclude<AvatarConfig['beard'],'none'>,string[]> = {
+  } as const;
+  const facialHairVariants = {
    stubble:['chin','moustache1','moustache2'],
    short:['goatee1','goatee2','full'],
    full:['full2','full3','full4']
-  };
+  } as const;
   if(value.presentation==='masculine')tags.push('facialHair');
   if(value.presentation==='feminine')tags.push('!facialHair');
   if(value.presentation==='neutral')tags.push('!facialHair');

@@ -1556,7 +1556,7 @@ ${chunk}`;
             let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
             const attempt=await env.DB!.prepare("SELECT * FROM friend_challenge_attempts WHERE id=? AND challenge_id=? AND user_id=? AND status='started'").bind(String(body?.attemptId||""),id,user.id).first<any>();
             if(!attempt||Date.parse(attempt.expires_at)<=Date.now())return json({error:"challenge_attempt_not_found_or_expired"},409);
-            const key=JSON.parse(attempt.answer_key_json) as {correct:number;optionCount:number}[];
+            const key=JSON.parse(attempt.answer_key_json) as {correct:number;optionCount:number;feedback:string}[];
             const index=Number(body?.index),selected=Number(body?.answer);
             if(!Number.isInteger(index)||index!==Number(attempt.next_index)||index<0||index>=key.length||!Number.isInteger(selected)||selected < -1||selected>=key[index].optionCount)return json({error:"invalid_or_out_of_order_answer"},400);
             const correct=selected>=0&&selected===key[index].correct;

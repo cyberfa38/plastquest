@@ -182,11 +182,10 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     ).first<{ model: string; outcome: string; category: string; fallback_reason: string; fallback_from_model: string; attempt_count: number; fallback_used: number; primary_status_code: number; primary_provider_status: string; primary_provider_reason: string; primary_quota_metric: string; primary_quota_limit: string; primary_retry_after_seconds: number }>();
     expect(metric).toEqual({
       model: "gemini-3.5-flash-lite", outcome: "success", category: "fallback_success",
-      fallback_reason: "rate_limited", fallback_from_model: "gemini-3.8-flash",
-      attempt_count: 2, fallback_used: 1, primary_status_code: 429,
-      primary_provider_status: "RESOURCE_EXHAUSTED", primary_provider_reason: "RATE_LIMIT_EXCEEDED",
-      primary_quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests",
-      primary_quota_limit: "GenerateContentRequestsPerMinutePerModel", primary_retry_after_seconds: 30
+      fallback_reason: "provider_unavailable", fallback_from_model: "gemini-3.8-flash",
+      attempt_count: 2, fallback_used: 1, primary_status_code: 503,
+      primary_provider_status: "UNAVAILABLE", primary_provider_reason: null,
+      primary_quota_metric: null, primary_quota_limit: null, primary_retry_after_seconds: null
     });
   });
   it("keeps AI model diagnostics private from non-admin accounts", async () => {
@@ -564,6 +563,17 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(body.usage).not.toHaveProperty("model");
     expect(body.response.answer).toContain("descending branch");
     expect(requestedModels).toEqual(["gemini-3.8-flash", "gemini-3.5-flash-lite"]);
+    const metric = await env.DB.prepare(
+      "SELECT primary_status_code, primary_provider_status, primary_provider_reason, primary_quota_metric, primary_quota_limit, primary_retry_after_seconds FROM ai_provider_metrics ORDER BY id DESC LIMIT 1"
+    ).first<{ primary_status_code: number; primary_provider_status: string; primary_provider_reason: string; primary_quota_metric: string; primary_quota_limit: string; primary_retry_after_seconds: number }>();
+    expect(metric).toEqual({
+      primary_status_code: 429,
+      primary_provider_status: "RESOURCE_EXHAUSTED",
+      primary_provider_reason: "RATE_LIMIT_EXCEEDED",
+      primary_quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests",
+      primary_quota_limit: "GenerateContentRequestsPerMinutePerProjectPerModel",
+      primary_retry_after_seconds: 30
+    });
   });
 
 });

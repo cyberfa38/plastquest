@@ -667,11 +667,15 @@ export default {
         const [summary, daily, recentFailures] = await Promise.all([
           env.DB.prepare(
             `SELECT feature, model, outcome, category, fallback_reason, fallback_from_model,
+                    primary_status_code, primary_provider_status, primary_provider_reason,
+                    primary_quota_metric, primary_quota_limit, primary_retry_after_seconds,
                     COUNT(*) AS requests, ROUND(AVG(provider_ms)) AS avg_provider_ms,
                     MAX(provider_ms) AS max_provider_ms, SUM(attempt_count) AS attempts,
                     SUM(fallback_used) AS fallback_requests, MAX(created_at) AS last_seen
              FROM ai_provider_metrics WHERE day >= ?
-             GROUP BY feature, model, outcome, category, fallback_reason, fallback_from_model
+             GROUP BY feature, model, outcome, category, fallback_reason, fallback_from_model,
+                      primary_status_code, primary_provider_status, primary_provider_reason,
+                      primary_quota_metric, primary_quota_limit, primary_retry_after_seconds
              ORDER BY requests DESC, feature, model`
           ).bind(since).all(),
           env.DB.prepare(
@@ -685,7 +689,8 @@ export default {
           ).bind(since).all(),
           env.DB.prepare(
             `SELECT created_at, feature, model, category, fallback_reason, fallback_from_model, status_code,
-                    provider_ms, attempt_count, fallback_used
+                    provider_ms, attempt_count, fallback_used, primary_status_code, primary_provider_status,
+                    primary_provider_reason, primary_quota_metric, primary_quota_limit, primary_retry_after_seconds
              FROM ai_provider_metrics WHERE day >= ? AND outcome = 'failure'
              ORDER BY id DESC LIMIT 50`
           ).bind(since).all()

@@ -1396,6 +1396,19 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
         let turns:any[]=[]; let result:any=null;
         try { turns=JSON.parse(row.turns_json||"[]"); } catch {}
         try { result=row.result_json?JSON.parse(row.result_json):null; } catch {}
+        // Recover legacy reports from the matching AI evaluation row when the
+        // primary session result was not persisted, using the exact saved transcript.
+        if (row.status === "completed" && !result && turns.length >= 5) {
+          const transcript=turns.map((t:any)=>"Examiner: "+String(t.question||"")+"\nCandidate: "+String(t.answer||"")).join("\n\n");
+          const legacy=await env.DB.prepare("SELECT evaluation_json FROM ai_evaluations WHERE user_id=? AND topic=? AND question=? AND answer=? ORDER BY created_at DESC LIMIT 1")
+            .bind(sessionResult.user.id,"Live Oral Exam: "+row.topic,"Interactive five-question oral exam",transcript).first<{evaluation_json:string}>();
+          if (legacy?.evaluation_json) {
+            try {
+              const saved=JSON.parse(legacy.evaluation_json);
+              result={...saved,finished:true,summary:saved.summary||saved.overall||"",criticalOmissions:saved.criticalOmissions||saved.missingPoints||[],idealOralAnswer:saved.idealOralAnswer||saved.improvedAnswer||""};
+            } catch {}
+          }
+        }
         return json({session:{id:row.id,topic:row.topic,examProfile:row.exam_profile,status:row.status,turns,currentQuestion:row.current_question||"",feedback:row.feedback||"",pendingQuestion:row.pending_question||"",pendingAnswer:row.pending_answer||"",result,startedAt:row.started_at,updatedAt:row.updated_at,completedAt:row.completed_at}});
       }
       if (url.pathname === "/api/ai/oral-exam" && request.method === "POST") {

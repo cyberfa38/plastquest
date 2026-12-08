@@ -106,18 +106,18 @@ const AI_PROVIDER_OPTIONS = { models: ["gemini-3.8-flash", "gemini-3.5-flash-lit
 type AiMetricFeature = "ai_tutor" | "ai_evaluator" | "ai_oral_exam";
 async function recordAiProviderMetric(env: Env, metric: {
   feature: AiMetricFeature; model: string; outcome: "success" | "failure";
-  category: string; fallbackReason: string; statusCode: number | null;
+  category: string; fallbackReason: string; fallbackFromModel: string; statusCode: number | null;
   providerMs: number; attemptCount: number; fallbackUsed: boolean;
 }): Promise<void> {
   if (!env.DB) return;
   try {
     await env.DB.prepare(
       `INSERT INTO ai_provider_metrics
-        (day, feature, model, outcome, category, fallback_reason, status_code,
+        (day, feature, model, outcome, category, fallback_reason, fallback_from_model, status_code,
          provider_ms, attempt_count, fallback_used)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     ).bind(new Date().toISOString().slice(0, 10), metric.feature, metric.model,
-      metric.outcome, metric.category, metric.fallbackReason || null, metric.statusCode,
+      metric.outcome, metric.category, metric.fallbackReason || null, metric.fallbackFromModel || null, metric.statusCode,
       metric.providerMs, metric.attemptCount, metric.fallbackUsed ? 1 : 0).run();
   } catch (error) {
     // Telemetry must never interrupt a learner's AI request.
@@ -146,6 +146,7 @@ async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600, opti
   let attemptCount = 0;
   let fallbackUsed = false;
   let fallbackReason = "";
+  let fallbackFromModel = "";
   const providerStartedAt = Date.now();
   for (let modelIndex = 0; modelIndex < models.length; modelIndex++) {
     const model = models[modelIndex];
@@ -222,7 +223,7 @@ async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600, opti
           if (options.feature) await recordAiProviderMetric(env, {
             feature: options.feature, model, outcome: "success",
             category: fallbackUsed ? "fallback_success" : "success",
-            fallbackReason, statusCode: response.status, providerMs, attemptCount, fallbackUsed
+            fallbackReason, fallbackFromModel, statusCode: response.status, providerMs, attemptCount, fallbackUsed
           });
           return { text, status: response.status, model, providerMs, attemptCount, fallbackUsed };
         }
@@ -255,11 +256,11 @@ async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600, opti
         await new Promise(resolve => setTimeout(resolve, delay * (attempt + 1)));
       }
     }
-    if (modelIndex < models.length - 1) fallbackReason = lastCategory;
+    if (modelIndex < models.length - 1) { fallbackReason = lastCategory; fallbackFromModel = model; }
   }
   if (options.feature) await recordAiProviderMetric(env, {
     feature: options.feature, model: lastModel, outcome: "failure", category: lastCategory,
-    fallbackReason, statusCode: lastStatus || null,
+    fallbackReason, fallbackFromModel, statusCode: lastStatus || null,
     providerMs: Math.max(0, Date.now() - providerStartedAt), attemptCount, fallbackUsed
   });
   if (lastTimeout) throw new Error("gemini_timeout");
@@ -619,12 +620,12 @@ export default {
         const since = new Date(Date.now() - (days - 1) * 86400000).toISOString().slice(0, 10);
         const [summary, daily, recentFailures] = await Promise.all([
           env.DB.prepare(
-            `SELECT feature, model, outcome, category, fallback_reason,
+            `SELECT feature, model, outcome, category, fallback_reason, fallback_from_model,
                     COUNT(*) AS requests, ROUND(AVG(provider_ms)) AS avg_provider_ms,
                     MAX(provider_ms) AS max_provider_ms, SUM(attempt_count) AS attempts,
                     SUM(fallback_used) AS fallback_requests, MAX(created_at) AS last_seen
              FROM ai_provider_metrics WHERE day >= ?
-             GROUP BY feature, model, outcome, category, fallback_reason
+             GROUP BY feature, model, outcome, category, fallback_reason, fallback_from_model
              ORDER BY requests DESC, feature, model`
           ).bind(since).all(),
           env.DB.prepare(
@@ -637,7 +638,7 @@ export default {
              GROUP BY day, feature ORDER BY day`
           ).bind(since).all(),
           env.DB.prepare(
-            `SELECT created_at, feature, model, category, fallback_reason, status_code,
+            `SELECT created_at, feature, model, category, fallback_reason, fallback_from_model, status_code,
                     provider_ms, attempt_count, fallback_used
              FROM ai_provider_metrics WHERE day >= ? AND outcome = 'failure'
              ORDER BY id DESC LIMIT 50`

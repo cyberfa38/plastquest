@@ -6,7 +6,8 @@ import './styles.boss-exam.css';
 
 type RematchQuestion = Pick<BossQuestion, 'title' | 'question' | 'options' | 'correct' | 'feedback' | 'source'>;
 type ExamResult = { score: number; maxScore: number; missed: RematchQuestion[] };
-type Props = { onExamComplete?: (id: string, result: ExamResult) => void };
+type ChallengeSessionResponse={attemptId:string;session:BossSession};
+type Props = { onExamComplete?: (id: string, result: ExamResult) => void; initialWorldId?:string; challengeId?:string; onChallengeComplete?:(score:number,maxScore:number)=>void };
 type RunResult = { score: number; maxScore: number; missed: BossQuestion[]; bossDefeated: boolean; heartsRemaining: number; bestCombo: number; xpLabel: string };
 
 const levels: { value: BossLearnerLevel; label: string; hint: string }[] = [
@@ -63,7 +64,7 @@ async function shareScoreCard(result: RunResult, world: BossWorld, level: BossLe
   }
 }
 
-export default function WorldBossExam({ onExamComplete }: Props) {
+export default function WorldBossExam({ onExamComplete,initialWorldId,challengeId,onChallengeComplete }: Props) {
   const worlds = useMemo(() => getBossWorlds(), []);
   const [level, setLevel] = useState<BossLearnerLevel>('board-candidate');
   const [mode, setMode] = useState<BossMode>('standard');
@@ -84,6 +85,9 @@ export default function WorldBossExam({ onExamComplete }: Props) {
   const [timedOut, setTimedOut] = useState(false);
   const [result, setResult] = useState<RunResult | null>(null);
   const [sharing, setSharing] = useState(false);
+  const [challengeAttemptId,setChallengeAttemptId]=useState<string|null>(null);
+  const [answerSelections,setAnswerSelections]=useState<number[]>([]);
+  const [challengeSubmitting,setChallengeSubmitting]=useState(false);
 
   useEffect(() => {
     let active = true;
@@ -102,7 +106,7 @@ export default function WorldBossExam({ onExamComplete }: Props) {
   const maxHp = totalQuestions ? bossMaxHp(totalQuestions) : 0;
   const timerLimit = timeForMode(mode);
 
-  const finishRun = (nextScore: number, nextMissed: BossQuestion[], nextHp: number, nextHearts: number, nextBestCombo: number) => {
+  const finishRun = (nextScore: number, nextMissed: BossQuestion[], nextHp: number, nextHearts: number, nextBestCombo: number, finalAnswers=answerSelections) => {
     if (!session || result) return;
     const run: RunResult = {
       score: nextScore, maxScore: totalQuestions, missed: nextMissed,
@@ -114,12 +118,20 @@ export default function WorldBossExam({ onExamComplete }: Props) {
       score: nextScore, maxScore: totalQuestions,
       missed: nextMissed.map(item => ({ title: item.title, question: item.question, options: item.options, correct: item.correct, feedback: item.feedback, source: item.source })),
     });
+    if(challengeId&&challengeAttemptId){
+      setChallengeSubmitting(true);
+      void fetch('/api/challenges/'+challengeId+'/submit',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({attemptId:challengeAttemptId,answers:finalAnswers})})
+       .then(async response=>{const data=await response.json();if(!response.ok)throw new Error(data.error||'Could not submit verified challenge');onChallengeComplete?.(Number(data.score),Number(data.maxScore));})
+       .catch(error=>setLoadError(error instanceof Error?error.message:'Could not submit verified challenge'))
+       .finally(()=>setChallengeSubmitting(false));
+    }
     if (run.bossDefeated) void successHaptic(); else void errorHaptic();
   };
 
   const resolveAnswer = (selected: number | null, timeout = false) => {
     if (!session || !question || answered || result) return;
     setAnswered(true); setTimedOut(timeout);
+    const nextAnswers=[...answerSelections,selected===null?-1:selected];setAnswerSelections(nextAnswers);
     if (selected !== null && selected === question.correct) {
       void successHaptic();
       const nextCombo = combo + 1;
@@ -131,7 +143,7 @@ export default function WorldBossExam({ onExamComplete }: Props) {
       const nextHearts = hearts - (question.criticalSafety ? 1 : 0);
       setMissed(nextMissed); setCombo(0);
       if (question.criticalSafety) setHearts(nextHearts);
-      if (nextHearts <= 0) finishRun(score, nextMissed, bossHp, nextHearts, bestCombo);
+      if (nextHearts <= 0) finishRun(score, nextMissed, bossHp, nextHearts, bestCombo,nextAnswers);
     }
   };
 
@@ -145,9 +157,14 @@ export default function WorldBossExam({ onExamComplete }: Props) {
   const start = async (world: BossWorld) => {
     setLoadingWorld(world.id); setLoadError('');
     try {
-      const nextSession = await buildBossSession(world.id, level);
+      let nextSession:BossSession;
+      if(challengeId){
+        const response=await fetch('/api/challenges/'+challengeId+'/start',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({})});
+        const data=await response.json() as ChallengeSessionResponse;if(!response.ok)throw new Error((data as any).error||'Could not start verified challenge');
+        setChallengeAttemptId(data.attemptId);nextSession=data.session;
+      }else{nextSession = await buildBossSession(world.id, level);setChallengeAttemptId(null);}
       setSession(nextSession); setQuestionIndex(0); setChoice(null); setAnswered(false);
-      setScore(0); setMissed([]); setCombo(0); setBestCombo(0); setHearts(3);
+      setScore(0); setMissed([]); setCombo(0); setBestCombo(0); setHearts(3);setAnswerSelections([]);
       setBossHp(bossMaxHp(nextSession.questions.length)); setSecondsLeft(timeForMode(mode));
       setTimedOut(false); setResult(null); void lightImpactHaptic();
     } catch (error) {
@@ -161,7 +178,8 @@ export default function WorldBossExam({ onExamComplete }: Props) {
     setQuestionIndex(value => value + 1); setChoice(null); setAnswered(false); setTimedOut(false); setSecondsLeft(timerLimit);
   };
 
-  const backToArena = () => { setSession(null); setResult(null); setQuestionIndex(0); setLoadError(''); };
+  useEffect(()=>{if(!initialWorldId||!challengeId)return;const world=worlds.find(item=>item.id===initialWorldId);if(world&&!session)void start(world);},[initialWorldId,challengeId]);
+  const backToArena = () => { setSession(null); setResult(null); setQuestionIndex(0); setLoadError('');setChallengeAttemptId(null); };
   const share = async () => {
     if (!result || !session) return;
     setSharing(true);
@@ -182,7 +200,7 @@ export default function WorldBossExam({ onExamComplete }: Props) {
       <div className="boss-level-hint">{levels.find(item => item.value === level)?.hint} <span>·</span> {modes.find(item => item.value === mode)?.hint}</div>
     </section>
     {loadError && <div className="boss-error" role="alert">{loadError}</div>}
-    <div className="boss-world-grid">{worlds.map(world => <button className="boss-world-card" key={world.id} onClick={() => void start(world)} disabled={loadingWorld !== null || questionCounts[world.id] === 0}>
+    <div className="boss-world-grid">{(initialWorldId?worlds.filter(world=>world.id===initialWorldId):worlds).map(world => <button className="boss-world-card" key={world.id} onClick={() => void start(world)} disabled={loadingWorld !== null || questionCounts[world.id] === 0}>
       <div className="boss-world-card-top"><span className="boss-world-emoji">{world.emoji}</span><span className="boss-world-count">{questionCounts[world.id] === undefined ? "CHECKING…" : `${questionCounts[world.id]} QUESTIONS`}</span></div>
       <h2>{world.name}</h2><p>{world.description}</p>
       <div className="boss-world-meta"><span>{world.sourceCount} Study Room sources</span><span>{world.caseCount} case files</span></div>

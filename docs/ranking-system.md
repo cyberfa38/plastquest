@@ -42,3 +42,8 @@ Curriculum topic completion, pilot Study Room sessions, Boss Exam attempts and s
 - GET /api/admin/member-reports?status=open|reviewing|resolved|dismissed — admin-only review queue; reporter identity and account contact data are not exposed.
 - POST /api/admin/member-reports — {id, status}; admin updates a report to reviewing, resolved or dismissed.
 - Blocking also prevents new friend requests and challenge access between the two accounts.
+
+## Member profile cards
+- GET /api/ranking/profile?userId=... — returns a member's public profile only when ranking visibility is enabled (or the requester is viewing their own profile). Includes illustrated avatar, lifetime/weekly/monthly XP, league, accepted friend count, completed challenge count and relationship status.
+- POST /api/ranking/friends/remove — {userId}; removes an accepted friendship or cancels the request sent by the current user.
+- Profile data is aggregate progression only; private study history, case answers, oral-exam content and personal contact information are not exposed.

@@ -785,10 +785,11 @@ export default {
              GROUP BY day, feature ORDER BY day`
           ).bind(since).all(),
           env.DB.prepare(
-            `SELECT created_at, feature, model, category, fallback_reason, fallback_from_model, status_code,
+            `SELECT created_at, feature, model, outcome, category, fallback_reason, fallback_from_model, status_code,
                     provider_ms, attempt_count, fallback_used, primary_status_code, primary_provider_status,
                     primary_provider_reason, primary_quota_metric, primary_quota_limit, primary_retry_after_seconds
-             FROM ai_provider_metrics WHERE day >= ? AND outcome = 'failure'
+             FROM ai_provider_metrics
+             WHERE day >= ? AND (outcome = 'failure' OR fallback_used = 1)
              ORDER BY id DESC LIMIT 50`
           ).bind(since).all()
         ]);

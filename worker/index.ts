@@ -1511,12 +1511,12 @@ ${chunk}`;
         }
         if(url.pathname==="/api/challenges" && request.method==="POST"){
           let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
-          const target=String(body.friendUserId||"");const kind=String(body.challengeType||"case");const title=String(body.title||"").trim();
-          if(!target||target===user.id||!["case","boss"].includes(kind)||title.length<3||title.length>100)return json({error:"invalid_challenge"},400);
+          const target=String(body.friendUserId||"");const kind=String(body.challengeType||"boss");const title=String(body.title||"").trim();const caseId=String(body.caseId||"");
+          if(!target||target===user.id||kind!=="boss"||!["facial-trauma","panfacial-trauma"].includes(caseId)||title.length<3||title.length>100)return json({error:"unsupported_verified_challenge"},400);
           const friend=await env.DB!.prepare("SELECT 1 FROM member_friends WHERE user_id=? AND friend_user_id=? AND status='accepted'").bind(user.id,target).first();
           if(!friend)return json({error:"friendship_required"},403);
           const id=crypto.randomUUID();const expires=new Date(Date.now()+7*86400000).toISOString();
-          await env.DB!.prepare("INSERT INTO friend_challenges(id,challenger_id,challenged_id,challenge_type,title,case_id,expires_at,status) VALUES(?,?,?,?,?,?,?,'pending')").bind(id,user.id,target,kind,title,String(body.caseId||"").slice(0,100),expires).run();
+          await env.DB!.prepare("INSERT INTO friend_challenges(id,challenger_id,challenged_id,challenge_type,title,case_id,expires_at,status) VALUES(?,?,?,?,?,?,?,'pending')").bind(id,user.id,target,kind,title,caseId,expires).run();
           return json({id,status:"pending",expiresAt:expires},201);
         }
         if(url.pathname.startsWith("/api/challenges/") && request.method==="POST"){
@@ -1533,14 +1533,19 @@ ${chunk}`;
           if(action==="submit"){
             if(challenge.status!=="active"||Date.parse(challenge.expires_at)<=Date.now())return json({error:"challenge_not_active"},409);
             let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
-            const score=Number(body.score),maxScore=Number(body.maxScore);
-            if(!Number.isInteger(score)||!Number.isInteger(maxScore)||maxScore<1||maxScore>100||score<0||score>maxScore)return json({error:"invalid_score"},400);
+            if(challenge.challenge_type!=="boss"||!["facial-trauma","panfacial-trauma"].includes(challenge.case_id||""))return json({error:"verified_boss_exam_required"},400);
+            const answers=body?.answers;
+            const answerKeys:Record<string,number[]>={"facial-trauma":[1,1,1,1,1,1,1,1,1],"panfacial-trauma":[1,1,1,1,1,1,1,1]};
+            const key=answerKeys[challenge.case_id];
+            if(!Array.isArray(answers)||!key||answers.length!==key.length||answers.some((value:any)=>!Number.isInteger(value)||value<0||value>3))return json({error:"invalid_exam_answers"},400);
+            const score=answers.reduce((total:number,value:number,index:number)=>total+(value===key[index]?1:0),0);
+            const maxScore=key.length;
             const col=challenge.challenger_id===user.id?"challenger_score":"challenged_score";const maxCol=challenge.challenger_id===user.id?"challenger_max":"challenged_max";
             if(challenge[col]!==null)return json({error:"score_already_submitted"},409);
             const submitResult=await env.DB!.prepare("UPDATE friend_challenges SET "+col+"=?, "+maxCol+"=?,status=CASE WHEN (challenger_id=? AND challenged_score IS NOT NULL) OR (challenged_id=? AND challenger_score IS NOT NULL) THEN 'completed' ELSE status END WHERE id=? AND "+col+" IS NULL").bind(score,maxScore,user.id,user.id,id).run();
             if(!submitResult.meta?.changes)return json({error:"score_already_submitted"},409);
             const updated=await env.DB!.prepare("SELECT * FROM friend_challenges WHERE id=?").bind(id).first<any>();
-            return json({status:updated.status,challenge:updated});
+            return json({status:updated.status,score,maxScore,challenge:updated});
           }
           return json({error:"unknown_action"},404);
         }

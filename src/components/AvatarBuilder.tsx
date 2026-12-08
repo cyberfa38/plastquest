@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { Check, ChevronDown, Sparkles } from 'lucide-react';
 
 export type AvatarConfig = {
@@ -16,19 +16,44 @@ const hairs=[['Dark','#30231F'],['Brown','#68432E'],['Blonde','#C6A15B'],['Coppe
 const styles:AvatarConfig['hairStyle'][]=['short','curly','long','bob','buzz','none'];
 const beards:AvatarConfig['beard'][]=['none','stubble','short','full'];
 function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
+ const uid=useId().replace(/:/g,'');const bgId=uid+'bg',skinId=uid+'skin',coatId=uid+'coat',clipId=uid+'face';
  const long=value.hairStyle==='long',bob=value.hairStyle==='bob',curly=value.hairStyle==='curly',buzz=value.hairStyle==='buzz';
  const facePath=value.presentation==="masculine"?"M80 29Q119 29 116 74L108 103Q99 120 80 121Q61 120 52 103L44 74Q41 29 80 29Z":"M80 30Q117 30 116 75Q115 111 80 121Q45 111 44 75Q43 30 80 30Z";
  return <svg width={size} height={size} viewBox="0 0 160 160" role="img" aria-label="Your custom PLASTQUEST avatar">
-  <defs><linearGradient id="avatar-bg" x1="0" x2="1" y1="0" y2="1"><stop stopColor="#243C4B"/><stop offset="1" stopColor="#4B3A70"/></linearGradient><clipPath id="avatar-face"><ellipse cx="80" cy="75" rx="37" ry="45"/></clipPath></defs>
-  <circle cx="80" cy="80" r="77" fill="url(#avatar-bg)"/><path d="M25 160c4-34 24-48 55-48s51 14 55 48" fill="#DDE7F0"/><path d="M58 117l22 19 22-19 12 43H46z" fill="#fff"/><path d="M74 123h12l-6 17z" fill="#5C7E91"/>
-  {(long||bob)&&<path d={long?'M42 52Q42 15 80 17Q121 18 119 58L116 128Q105 143 96 129L100 59H58L62 130Q43 139 39 121Z':'M43 51Q43 18 80 18Q119 18 117 57L111 103H49Z'} fill={value.hairColor}/>}
+  <defs>
+   <linearGradient id={bgId} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#183C55"/><stop offset=".55" stopColor="#354B78"/><stop offset="1" stopColor="#76518A"/></linearGradient>
+   <linearGradient id={skinId} x1=".1" y1="0" x2=".9" y2="1"><stop stopColor="#fff" stopOpacity=".2"/><stop offset=".55" stopColor="#fff" stopOpacity="0"/><stop offset="1" stopColor="#2A1720" stopOpacity=".2"/></linearGradient>
+   <linearGradient id={coatId} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#FFFFFF"/><stop offset="1" stopColor="#B9D0E2"/></linearGradient>
+   <clipPath id={clipId}><path d={facePath}/></clipPath>
+  </defs>
+  <circle cx="80" cy="80" r="78" fill={`url(#${bgId})`}/>
+  <circle cx="80" cy="80" r="69" fill="none" stroke="#FFFFFF" strokeOpacity=".13" strokeWidth="1.5"/>
+  <path d="M22 160Q26 119 55 113L80 133L105 113Q134 119 138 160Z" fill={`url(#${coatId})`}/>
+  <path d="M58 116L80 137L102 116L111 160H49Z" fill="#F8FBFF"/>
+  <path d="M69 117L80 137L91 117L85 160H75Z" fill="#D9E7F2"/>
+  <path d="M74 124L80 139L86 124" fill="none" stroke="#7895AC" strokeWidth="2"/>
+  <path d="M48 127L60 120L70 160H50Z" fill="#DCE8F2" opacity=".8"/>
+  <path d="M112 127L100 120L90 160H110Z" fill="#DCE8F2" opacity=".8"/>
+  <path d="M67 114L80 126L93 114L88 108H72Z" fill={value.skinTone}/>
+  {(long||bob)&&<path d={long?'M40 59Q36 14 80 14Q125 14 120 61L119 134Q109 146 98 130L101 59H58L62 133Q42 142 39 123Z':'M42 57Q39 15 80 15Q122 16 119 60L112 106H48Z'} fill={value.hairColor}/>}
   <path d={facePath} fill={value.skinTone}/>
-  <g clipPath="url(#avatar-face)"><path d="M45 84q12 11 23 0m24 0q12 11 23 0" stroke="#57392F" strokeWidth="2" fill="none" strokeLinecap="round"/><ellipse cx="66" cy="72" rx="3" ry="4" fill="#30231F"/><ellipse cx="94" cy="72" rx="3" ry="4" fill="#30231F"/>{value.presentation==="feminine"&&<path d="M60 66l-4-3m10 2l-1-4m34 4l1-4m4 5l4-3" stroke="#30231F" strokeWidth="1.5" strokeLinecap="round"/>}<path d="M80 76l-4 13h8" stroke="#9A6046" strokeWidth="2" fill="none" strokeLinecap="round"/><path d="M70 99q10 7 20 0" stroke="#8E4F49" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
-  {value.beard!=='none'&&<path d={value.beard==='full'?'M48 91Q51 119 80 124Q109 119 112 91L105 111Q80 137 55 111Z':value.beard==='short'?'M51 94Q56 119 80 120Q104 119 109 94L100 109Q80 124 60 109Z':'M55 97Q80 111 105 97L100 109Q80 118 60 109Z'} fill={value.hairColor} opacity={value.beard==='stubble'?.45:1}/>}</g>
-  {!long&&!bob&&value.hairStyle!=='none'&&<path d={curly?'M44 65Q30 28 54 30Q60 9 78 23Q95 8 107 29Q133 31 116 68L109 54Q97 42 80 48Q62 42 51 58Z':buzz?'M45 61Q42 25 80 24Q118 25 115 61L104 49H56Z':'M44 62Q37 25 79 21Q120 23 116 61L107 47Q90 38 80 43Q63 38 53 49Z'} fill={value.hairColor}/>}
-  {value.accessory==='glasses'&&<g fill="none" stroke="#25313A" strokeWidth="3"><rect x="49" y="66" width="27" height="19" rx="7"/><rect x="84" y="66" width="27" height="19" rx="7"/><path d="M76 74h8"/></g>}
-  {value.accessory==='headband'&&<path d="M44 57Q80 35 116 57" fill="none" stroke="#E5B84B" strokeWidth="7"/>}
-  <path d="M55 118l25 21 25-21" fill="none" stroke="#A8BAC7" strokeWidth="3"/>
+  <path d={facePath} fill={`url(#${skinId})`}/>
+  <g clipPath={`url(#${clipId})`}>
+   <ellipse cx="54" cy="86" rx="9" ry="15" fill="#E58B78" opacity=".13"/><ellipse cx="106" cy="86" rx="9" ry="15" fill="#E58B78" opacity=".13"/>
+   <path d="M55 65Q65 59 74 64M86 64Q96 59 105 65" stroke={value.hairColor} strokeWidth="4" strokeLinecap="round" fill="none"/>
+   <ellipse cx="66" cy="75" rx="4.1" ry="5.2" fill="#241C25"/><ellipse cx="94" cy="75" rx="4.1" ry="5.2" fill="#241C25"/>
+   <circle cx="67.2" cy="73.2" r="1.35" fill="#FFFFFF"/><circle cx="95.2" cy="73.2" r="1.35" fill="#FFFFFF"/>
+   {value.presentation==="feminine"&&<path d="M59 68L55 64M66 66L65 62M101 66L102 62M108 68L112 64" stroke={value.hairColor} strokeWidth="1.8" strokeLinecap="round"/>}
+   <path d="M80 78L76 91Q80 94 84 91" fill="none" stroke="#8B5745" strokeWidth="2" strokeLinecap="round"/>
+   <path d="M70 100Q80 107 90 100" fill="none" stroke="#8B454B" strokeWidth="2.7" strokeLinecap="round"/>
+   <path d="M73 104Q80 108 87 104" fill="none" stroke="#FFFFFF" strokeOpacity=".55" strokeWidth="1"/>
+   {value.beard!=='none'&&<path d={value.beard==='full'?'M48 91Q51 119 80 125Q109 119 112 91L105 112Q80 139 55 112Z':value.beard==='short'?'M51 94Q56 119 80 121Q104 119 109 94L100 110Q80 126 60 110Z':'M55 97Q80 111 105 97L100 109Q80 119 60 109Z'} fill={value.hairColor} opacity={value.beard==='stubble'?.48:.94}/>}
+  </g>
+  {!long&&!bob&&value.hairStyle!=='none'&&<path d={curly?'M43 66Q28 31 50 29Q55 8 76 23Q96 7 108 28Q133 29 117 68L108 53Q96 42 80 47Q62 41 51 57Z':buzz?'M45 61Q42 25 80 24Q118 25 115 61L104 49H56Z':'M43 64Q35 25 78 20Q121 21 117 63L107 47Q94 37 80 43Q63 38 52 51Z'} fill={value.hairColor}/>}
+  {value.accessory==='glasses'&&<g fill="none" stroke="#263746" strokeWidth="3"><rect x="49" y="68" width="27" height="19" rx="7"/><rect x="84" y="68" width="27" height="19" rx="7"/><path d="M76 76h8"/></g>}
+  {value.accessory==='headband'&&<path d="M44 56Q80 34 116 56" fill="none" stroke="#E9BD62" strokeWidth="8"/ >}
+  <path d="M57 119L80 139L103 119" fill="none" stroke="#A9BDCC" strokeWidth="2"/>
+  <path d="M30 151Q46 143 58 151M102 151Q114 143 130 151" stroke="#FFFFFF" strokeOpacity=".28" strokeWidth="2" fill="none"/>
  </svg>;
 }
 export function AvatarPreview({value,size=160}:{value:AvatarConfig;size?:number}){return <div className="pq-avatar-art"><AvatarArt value={value} size={size}/></div>}

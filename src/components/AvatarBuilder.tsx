@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { createAvatar } from '@dicebear/core';
-import { openPeeps } from '@dicebear/collection';
+import { Avatar, Style } from '@dicebear/core';
+import openPeeps from '@dicebear/styles/open-peeps.json' with { type: 'json' };
 import { Check, ChevronDown, Sparkles } from 'lucide-react';
 
 export type AvatarConfig = {
@@ -29,12 +29,12 @@ function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
   if(value.accessory==='glasses')tags.push('eyewear:glasses');
   if(value.accessory==='headband')tags.push('headwear');
   const seed=[value.presentation,value.skinTone,value.hairStyle,value.hairColor,value.beard,value.accessory].join('-');
-  return createAvatar(openPeeps,{
+  return new Avatar(new Style(openPeeps),{
    seed,
    size,
    backgroundColor:['102b45','244d70','35466b'],
    skinColor:[value.skinTone.replace('#','')],
-   headContrastColor:[value.hairColor.replace('#','')],
+   hairColor:[value.hairColor.replace('#','')],
    clothingColor:['e4eef6','d7e8f2','b9d7e5'],
    tags,
    facialHairProbability:value.beard==='none'?0:value.beard==='stubble'?35:100,

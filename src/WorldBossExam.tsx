@@ -86,7 +86,8 @@ export default function WorldBossExam({ onExamComplete,initialWorldId,challengeI
   const [result, setResult] = useState<RunResult | null>(null);
   const [sharing, setSharing] = useState(false);
   const [challengeAttemptId,setChallengeAttemptId]=useState<string|null>(null);
-  const [answerSelections,setAnswerSelections]=useState<number[]>([]);
+  const [lastAnswerCorrect,setLastAnswerCorrect]=useState<boolean|null>(null);
+  const [answerSubmitting,setAnswerSubmitting]=useState(false);
   const [challengeSubmitting,setChallengeSubmitting]=useState(false);
 
   useEffect(() => {
@@ -106,7 +107,7 @@ export default function WorldBossExam({ onExamComplete,initialWorldId,challengeI
   const maxHp = totalQuestions ? bossMaxHp(totalQuestions) : 0;
   const timerLimit = timeForMode(mode);
 
-  const finishRun = (nextScore: number, nextMissed: BossQuestion[], nextHp: number, nextHearts: number, nextBestCombo: number, finalAnswers=answerSelections) => {
+  const finishRun = (nextScore: number, nextMissed: BossQuestion[], nextHp: number, nextHearts: number, nextBestCombo: number) => {
     if (!session || result) return;
     const run: RunResult = {
       score: nextScore, maxScore: totalQuestions, missed: nextMissed,
@@ -114,13 +115,13 @@ export default function WorldBossExam({ onExamComplete,initialWorldId,challengeI
       bestCombo: nextBestCombo, xpLabel: titleForScore(nextScore, totalQuestions),
     };
     setResult(run);
-    onExamComplete?.('boss-' + session.world.id, {
+    if(!challengeId)onExamComplete?.('boss-' + session.world.id, {
       score: nextScore, maxScore: totalQuestions,
       missed: nextMissed.map(item => ({ title: item.title, question: item.question, options: item.options, correct: item.correct, feedback: item.feedback, source: item.source })),
     });
     if(challengeId&&challengeAttemptId){
       setChallengeSubmitting(true);
-      void fetch('/api/challenges/'+challengeId+'/submit',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({attemptId:challengeAttemptId,answers:finalAnswers})})
+      void fetch('/api/challenges/'+challengeId+'/submit',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({attemptId:challengeAttemptId})})
        .then(async response=>{const data=await response.json();if(!response.ok)throw new Error(data.error||'Could not submit verified challenge');onChallengeComplete?.(Number(data.score),Number(data.maxScore));})
        .catch(error=>setLoadError(error instanceof Error?error.message:'Could not submit verified challenge'))
        .finally(()=>setChallengeSubmitting(false));
@@ -128,11 +129,19 @@ export default function WorldBossExam({ onExamComplete,initialWorldId,challengeI
     if (run.bossDefeated) void successHaptic(); else void errorHaptic();
   };
 
-  const resolveAnswer = (selected: number | null, timeout = false) => {
-    if (!session || !question || answered || result) return;
-    setAnswered(true); setTimedOut(timeout);
-    const nextAnswers=[...answerSelections,selected===null?-1:selected];setAnswerSelections(nextAnswers);
-    if (selected !== null && selected === question.correct) {
+  const resolveAnswer = async (selected: number | null, timeout = false) => {
+    if (!session || !question || answered || answerSubmitting || result) return;
+    setAnswerSubmitting(true);
+    let isCorrect=selected!==null&&selected===question.correct;
+    if(challengeId&&challengeAttemptId){
+      try{
+        const response=await fetch('/api/challenges/'+challengeId+'/answer',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({attemptId:challengeAttemptId,index:questionIndex,answer:selected===null?-1:selected})});
+        const data=await response.json();if(!response.ok)throw new Error(data.error||'Could not record challenge answer');
+        isCorrect=!!data.correct;
+      }catch(error){setLoadError(error instanceof Error?error.message:'Could not record challenge answer');setAnswerSubmitting(false);return;}
+    }
+    setAnswerSubmitting(false);setLastAnswerCorrect(isCorrect);setAnswered(true);setTimedOut(timeout);
+    if (isCorrect) {
       void successHaptic();
       const nextCombo = combo + 1;
       setScore(value => value + 1); setCombo(nextCombo); setBestCombo(value => Math.max(value, nextCombo));
@@ -143,7 +152,7 @@ export default function WorldBossExam({ onExamComplete,initialWorldId,challengeI
       const nextHearts = hearts - (question.criticalSafety ? 1 : 0);
       setMissed(nextMissed); setCombo(0);
       if (question.criticalSafety) setHearts(nextHearts);
-      if (nextHearts <= 0) finishRun(score, nextMissed, bossHp, nextHearts, bestCombo,nextAnswers);
+      if (nextHearts <= 0) finishRun(score, nextMissed, bossHp, nextHearts, bestCombo);
     }
   };
 
@@ -163,8 +172,8 @@ export default function WorldBossExam({ onExamComplete,initialWorldId,challengeI
         const data=await response.json() as ChallengeSessionResponse;if(!response.ok)throw new Error((data as any).error||'Could not start verified challenge');
         setChallengeAttemptId(data.attemptId);nextSession=data.session;
       }else{nextSession = await buildBossSession(world.id, level);setChallengeAttemptId(null);}
-      setSession(nextSession); setQuestionIndex(0); setChoice(null); setAnswered(false);
-      setScore(0); setMissed([]); setCombo(0); setBestCombo(0); setHearts(3);setAnswerSelections([]);
+      setSession(nextSession); setQuestionIndex(0); setChoice(null); setAnswered(false);setLastAnswerCorrect(null);
+      setScore(0); setMissed([]); setCombo(0); setBestCombo(0); setHearts(3);
       setBossHp(bossMaxHp(nextSession.questions.length)); setSecondsLeft(timeForMode(mode));
       setTimedOut(false); setResult(null); void lightImpactHaptic();
     } catch (error) {
@@ -175,7 +184,7 @@ export default function WorldBossExam({ onExamComplete,initialWorldId,challengeI
   const nextQuestion = () => {
     if (!session || !question || !answered || result) return;
     if (questionIndex + 1 >= totalQuestions) { finishRun(score, missed, bossHp, hearts, bestCombo); return; }
-    setQuestionIndex(value => value + 1); setChoice(null); setAnswered(false); setTimedOut(false); setSecondsLeft(timerLimit);
+    setQuestionIndex(value => value + 1); setChoice(null); setAnswered(false);setLastAnswerCorrect(null); setTimedOut(false); setSecondsLeft(timerLimit);
   };
 
   useEffect(()=>{if(!initialWorldId||!challengeId)return;const world=worlds.find(item=>item.id===initialWorldId);if(world&&!session)void start(world);},[initialWorldId,challengeId]);
@@ -259,13 +268,13 @@ export default function WorldBossExam({ onExamComplete,initialWorldId,challengeI
     {question && <section className="boss-question-card">
       <div className="boss-question-top"><span>{question.topic}</span><span>{question.difficulty.toUpperCase()}{question.criticalSafety ? ' · CRITICAL SAFETY' : ''}</span></div>
       <h2>{question.question}</h2>
-      <div className="boss-answer-options">{question.options.map((option, index) => <button key={index} className={'boss-answer-option ' + (choice === index ? 'selected' : '') + (answered && index === question.correct ? ' correct' : '') + (answered && choice === index && index !== question.correct ? ' incorrect' : '')} disabled={answered} onClick={() => { void lightImpactHaptic(); setChoice(index); }}>{option}</button>)}</div>
-      {answered && <div className={'boss-answer-feedback ' + (choice === question.correct && !timedOut ? 'is-correct' : 'is-wrong')}>
-        <b>{timedOut ? 'TIME EXPIRED' : choice === question.correct ? 'DIRECT HIT' : question.criticalSafety ? 'CRITICAL SAFETY ERROR · HEART LOST' : 'BOSS BLOCKED THE ATTACK'}</b>
+      <div className="boss-answer-options">{question.options.map((option, index) => <button key={index} className={'boss-answer-option ' + (choice === index ? 'selected' : '') + (answered && (challengeId ? lastAnswerCorrect && choice === index : index === question.correct) ? ' correct' : '') + (answered && choice === index && (challengeId ? !lastAnswerCorrect : index !== question.correct) ? ' incorrect' : '')} disabled={answered} onClick={() => { void lightImpactHaptic(); setChoice(index); }}>{option}</button>)}</div>
+      {answered && <div className={'boss-answer-feedback ' + ((challengeId?lastAnswerCorrect:choice === question.correct) && !timedOut ? 'is-correct' : 'is-wrong')}>
+        <b>{timedOut ? 'TIME EXPIRED' : (challengeId?lastAnswerCorrect:choice === question.correct) ? 'DIRECT HIT' : question.criticalSafety ? 'CRITICAL SAFETY ERROR · HEART LOST' : 'BOSS BLOCKED THE ATTACK'}</b>
         <p>{question.feedback}</p>
       </div>}
       <div className="boss-question-actions">{!answered
-        ? <button className="complete-topic" disabled={choice === null} onClick={() => resolveAnswer(choice)}><Shield size={15}/> Lock decision</button>
+        ? <button className="complete-topic" disabled={choice === null||answerSubmitting} onClick={() => void resolveAnswer(choice)}><Shield size={15}/> Lock decision</button>
         : <button className="complete-topic" onClick={nextQuestion}>{questionIndex + 1 === totalQuestions || hearts <= 0 ? 'View battle result' : 'Next question'} <ArrowLeft size={15}/></button>}
       </div>
       <div className="boss-question-foot"><span>{phases[phaseIndex]}</span><span>{totalQuestions - questionIndex - 1} questions after this</span></div>

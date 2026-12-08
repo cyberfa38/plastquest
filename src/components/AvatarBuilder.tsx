@@ -16,35 +16,48 @@ const hairs=[['Dark','#30231F'],['Brown','#68432E'],['Blonde','#C6A15B'],['Coppe
 const styles:AvatarConfig['hairStyle'][]=['short','curly','long','bob','buzz','none'];
 const beards:AvatarConfig['beard'][]=['none','stubble','short','full'];
 function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
- const uid=useId().replace(/:/g,'');const bgId=uid+'bg',skinId=uid+'skin',coatId=uid+'coat',clipId=uid+'face';
+ const uid=useId().replace(/:/g,'');const bgId=uid+'bg',skinId=uid+'skin',coatId=uid+'coat',hairId=uid+'hair',clipId=uid+'face';
  const long=value.hairStyle==='long',bob=value.hairStyle==='bob',curly=value.hairStyle==='curly',buzz=value.hairStyle==='buzz';
  const facePath=value.presentation==="masculine"?"M80 29Q119 29 116 74L108 103Q99 120 80 121Q61 120 52 103L44 74Q41 29 80 29Z":"M80 30Q117 30 116 75Q115 111 80 121Q45 111 44 75Q43 30 80 30Z";
  return <svg width={size} height={size} viewBox="0 0 160 160" role="img" aria-label="Your custom PLASTQUEST avatar">
   <defs>
    <linearGradient id={bgId} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#183C55"/><stop offset=".55" stopColor="#354B78"/><stop offset="1" stopColor="#76518A"/></linearGradient>
    <linearGradient id={skinId} x1=".1" y1="0" x2=".9" y2="1"><stop stopColor="#fff" stopOpacity=".2"/><stop offset=".55" stopColor="#fff" stopOpacity="0"/><stop offset="1" stopColor="#2A1720" stopOpacity=".2"/></linearGradient>
-   <linearGradient id={coatId} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#FFFFFF"/><stop offset="1" stopColor="#B9D0E2"/></linearGradient>
+   <linearGradient id={coatId} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#FFFFFF"/><stop offset=".58" stopColor="#E5EFF7"/><stop offset="1" stopColor="#AFC5D8"/></linearGradient>
+   <linearGradient id={hairId} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#FFFFFF" stopOpacity=".22"/><stop offset=".28" stopColor={value.hairColor}/><stop offset="1" stopColor="#17141B"/></linearGradient>
    <clipPath id={clipId}><path d={facePath}/></clipPath>
   </defs>
   <circle cx="80" cy="80" r="78" fill={`url(#${bgId})`}/>
-  <circle cx="80" cy="80" r="69" fill="none" stroke="#FFFFFF" strokeOpacity=".13" strokeWidth="1.5"/>
-  <path d="M22 160Q26 119 55 113L80 133L105 113Q134 119 138 160Z" fill={`url(#${coatId})`}/>
+  <circle cx="80" cy="80" r="72" fill="none" stroke="#BDEBFF" strokeOpacity=".22" strokeWidth="1"/>
+  <circle cx="80" cy="80" r="65" fill="none" stroke="#FFFFFF" strokeOpacity=".12" strokeWidth="1.5"/>
+  <path d="M28 47Q80 12 132 47" fill="none" stroke="#FFFFFF" strokeOpacity=".12" strokeWidth="2"/>
+  <circle cx="30" cy="88" r="2" fill="#D9F5FF" opacity=".75"/><circle cx="129" cy="72" r="2.5" fill="#F6DDAA" opacity=".85"/>
+  <path d="M18 160Q22 119 54 112L80 132L106 112Q138 119 142 160Z" fill={`url(#${coatId})`}/>
   <path d="M58 116L80 137L102 116L111 160H49Z" fill="#F8FBFF"/>
   <path d="M69 117L80 137L91 117L85 160H75Z" fill="#D9E7F2"/>
   <path d="M74 124L80 139L86 124" fill="none" stroke="#7895AC" strokeWidth="2"/>
   <path d="M48 127L60 120L70 160H50Z" fill="#DCE8F2" opacity=".8"/>
   <path d="M112 127L100 120L90 160H110Z" fill="#DCE8F2" opacity=".8"/>
+  <path d="M56 119L68 126L61 143L48 128Z" fill="#FFFFFF" stroke="#B8CAD9" strokeWidth="1"/>
+  <path d="M104 119L92 126L99 143L112 128Z" fill="#FFFFFF" stroke="#B8CAD9" strokeWidth="1"/>
+  <path d="M80 137L80 159" stroke="#AFC3D4" strokeWidth="1.5" opacity=".8"/>
+  <path d="M109 137Q119 139 119 153" fill="none" stroke="#3D7189" strokeWidth="3" strokeLinecap="round"/>
+  <circle cx="119" cy="154" r="4" fill="#D8EDF5" stroke="#3D7189" strokeWidth="2"/>
   <path d="M67 114L80 126L93 114L88 108H72Z" fill={value.skinTone}/>
-  {(long||bob)&&<path d={long?'M40 59Q36 14 80 14Q125 14 120 61L119 134Q109 146 98 130L101 59H58L62 133Q42 142 39 123Z':'M42 57Q39 15 80 15Q122 16 119 60L112 106H48Z'} fill={value.hairColor}/>}
+  {(long||bob)&&<path d={long?'M40 59Q36 14 80 14Q125 14 120 61L119 134Q109 146 98 130L101 59H58L62 133Q42 142 39 123Z':'M42 57Q39 15 80 15Q122 16 119 60L112 106H48Z'} fill={`url(#${hairId})`}/>}
+  <ellipse cx="44" cy="79" rx="6" ry="11" fill={value.skinTone} stroke="#8B5745" strokeOpacity=".22" strokeWidth="1.2"/><ellipse cx="116" cy="79" rx="6" ry="11" fill={value.skinTone} stroke="#8B5745" strokeOpacity=".22" strokeWidth="1.2"/>
   <path d={facePath} fill={value.skinTone}/>
   <path d={facePath} fill={`url(#${skinId})`}/>
   <g clipPath={`url(#${clipId})`}>
-   <ellipse cx="54" cy="86" rx="9" ry="15" fill="#E58B78" opacity=".13"/><ellipse cx="106" cy="86" rx="9" ry="15" fill="#E58B78" opacity=".13"/>
+   <ellipse cx="54" cy="86" rx="9" ry="15" fill="#E58B78" opacity=".17"/><ellipse cx="106" cy="86" rx="9" ry="15" fill="#E58B78" opacity=".17"/>
+   <path d="M55 69Q65 62 75 67M85 67Q95 62 105 69" stroke="#FFFFFF" strokeOpacity=".16" strokeWidth="1.5" fill="none"/>
    <path d="M55 65Q65 59 74 64M86 64Q96 59 105 65" stroke={value.hairColor} strokeWidth="4" strokeLinecap="round" fill="none"/>
-   <ellipse cx="66" cy="75" rx="4.1" ry="5.2" fill="#241C25"/><ellipse cx="94" cy="75" rx="4.1" ry="5.2" fill="#241C25"/>
-   <circle cx="67.2" cy="73.2" r="1.35" fill="#FFFFFF"/><circle cx="95.2" cy="73.2" r="1.35" fill="#FFFFFF"/>
+   <ellipse cx="66" cy="76" rx="5.1" ry="6.2" fill="#FFFFFF" opacity=".94"/><ellipse cx="94" cy="76" rx="5.1" ry="6.2" fill="#FFFFFF" opacity=".94"/>
+   <ellipse cx="66.5" cy="76" rx="3.1" ry="4.4" fill="#302B35"/><ellipse cx="93.5" cy="76" rx="3.1" ry="4.4" fill="#302B35"/>
+   <circle cx="67.4" cy="74.2" r="1.4" fill="#FFFFFF"/><circle cx="94.4" cy="74.2" r="1.4" fill="#FFFFFF"/>
    {value.presentation==="feminine"&&<path d="M59 68L55 64M66 66L65 62M101 66L102 62M108 68L112 64" stroke={value.hairColor} strokeWidth="1.8" strokeLinecap="round"/>}
    <path d="M80 78L76 91Q80 94 84 91" fill="none" stroke="#8B5745" strokeWidth="2" strokeLinecap="round"/>
+   <path d="M77 92Q80 94 83 92" fill="none" stroke="#FFFFFF" strokeOpacity=".32" strokeWidth="1.2" strokeLinecap="round"/>
    <path d="M70 100Q80 107 90 100" fill="none" stroke="#8B454B" strokeWidth="2.7" strokeLinecap="round"/>
    <path d="M73 104Q80 108 87 104" fill="none" stroke="#FFFFFF" strokeOpacity=".55" strokeWidth="1"/>
    {value.beard!=='none'&&<path d={value.beard==='full'?'M48 91Q51 119 80 125Q109 119 112 91L105 112Q80 139 55 112Z':value.beard==='short'?'M51 94Q56 119 80 121Q104 119 109 94L100 110Q80 126 60 110Z':'M55 97Q80 111 105 97L100 109Q80 119 60 109Z'} fill={value.hairColor} opacity={value.beard==='stubble'?.48:.94}/>}
@@ -53,6 +66,7 @@ function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
   {value.accessory==='glasses'&&<g fill="none" stroke="#263746" strokeWidth="3"><rect x="49" y="68" width="27" height="19" rx="7"/><rect x="84" y="68" width="27" height="19" rx="7"/><path d="M76 76h8"/></g>}
   {value.accessory==='headband'&&<path d="M44 56Q80 34 116 56" fill="none" stroke="#E9BD62" strokeWidth="8"/ >}
   <path d="M57 119L80 139L103 119" fill="none" stroke="#A9BDCC" strokeWidth="2"/>
+  <path d="M43 145Q51 140 59 146M101 146Q109 140 117 145" fill="none" stroke="#FFFFFF" strokeOpacity=".72" strokeWidth="2" strokeLinecap="round"/>
   <path d="M30 151Q46 143 58 151M102 151Q114 143 130 151" stroke="#FFFFFF" strokeOpacity=".28" strokeWidth="2" fill="none"/>
  </svg>;
 }

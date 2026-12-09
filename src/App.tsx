@@ -127,7 +127,7 @@ export default function App(){
  const syncRankingXP=(source:string,amount:number,idempotencyKey:string,metadata?:Record<string,unknown>)=>{void awardRankingXP({source:source as any,amount,idempotencyKey,metadata});};
  const recordAIOralExam=(record:{sessionId:string;date:string;topic:string;score:number;maxScore:number;xpAwarded:number;weakPoints:string[];rubricScores?:Record<string,number>})=>{
   const rewardKey='oral-exam:'+record.sessionId;
-  syncRankingXP('oral',record.xpAwarded,rewardKey,{sessionId:record.sessionId,topic:record.topic,score:record.score,maxScore:record.maxScore});
+  syncRankingXP('oral',Math.min(record.xpAwarded,activityXP.oral),rewardKey,{sessionId:record.sessionId,topic:record.topic,score:record.score,maxScore:record.maxScore});
   setState(prev=>{
    if((prev.rewardLedger||[]).includes(rewardKey))return prev;
    const key='oral::'+record.topic;

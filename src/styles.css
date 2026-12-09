@@ -1809,3 +1809,17 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
  .pq-avatar-builder>header>.pq-avatar-art{grid-row:auto;justify-self:end;width:88px;height:88px}
  .pq-avatar-builder>header>div{grid-row:auto}
 }
+
+/* Membership account identity */
+.account-user .pq-avatar-art{width:64px;height:64px;flex:0 0 64px;border-radius:50%;overflow:hidden;border:1px solid var(--accent-border);background:var(--surface)}
+.account-user .pq-avatar-art svg{display:block;width:100%;height:100%}
+.account-name-change{margin:12px 0 16px;padding:12px;border:1px solid var(--accent-border);border-radius:10px;background:var(--surface)}
+.account-name-change label{display:block;font-size:11px;font-weight:700;margin-bottom:8px}
+.account-name-change>div{display:flex;gap:8px;align-items:center}
+.account-name-change input{min-width:0;flex:1;background:var(--surface);border:1px solid var(--accent-border);color:var(--text);border-radius:8px;padding:10px;font-size:12px}
+.account-name-change button{white-space:nowrap;border:1px solid var(--accent-border);background:var(--surface);color:var(--text);border-radius:8px;padding:9px 11px;font-size:11px}
+.account-name-change button:disabled{opacity:.45;cursor:not-allowed}
+.account-name-change>small{display:block;margin-top:7px;color:var(--text-muted);font-size:10px;line-height:1.45}
+.account-name-locked{display:grid;gap:5px}
+.account-name-locked b{font-size:11px}
+@media(max-width:420px){.account-name-change>div{align-items:stretch;flex-direction:column}.account-name-change button{width:100%}}

@@ -38,7 +38,20 @@ export default function Leaderboard() {
     try {
       const endpoint = mode === 'global' ? '/api/ranking/global' : mode === 'friends' ? '/api/ranking/friends' : `/api/ranking/season?period=${period}`;
       const response = await fetch(endpoint, { credentials: 'include' });
-      const data = await response.json();
+      const contentType = response.headers.get('content-type') || '';
+      const responseText = await response.text();
+      let data: any;
+      try {
+        if (!contentType.toLowerCase().includes('application/json')) throw new Error('non_json_response');
+        data = JSON.parse(responseText);
+      } catch {
+        const detail = response.status === 404
+          ? 'Ranking service endpoint was not found (404).'
+          : response.status >= 500
+            ? 'Ranking service is temporarily unavailable. Please try again.'
+            : 'Ranking service returned an invalid response.';
+        throw new Error(detail);
+      }
       if (!response.ok) throw new Error(data.error === 'unauthorized' ? 'Sign in to view your ranking.' : data.error || 'Ranking request failed');
       setBoard(data);
     } catch (e) { setError(e instanceof Error ? e.message : 'Could not load leaderboard'); }

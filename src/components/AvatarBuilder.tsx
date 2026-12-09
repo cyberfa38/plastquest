@@ -45,13 +45,31 @@ const beards:AvatarConfig['beard'][]=['none','stubble','short','full'];
 function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
  const avatar=useMemo(()=>{
   const tags:string[]=['mood:positive'];
-  const headVariants = {
-   short:['short1','short2','short3','short4','short5','pomp','mohawk','mohawk2','grayShort','flatTopLong'],
-   curly:['longCurly','longAfro','afro','twists','twists2','dreads1','dreads2','cornrows','cornrows2','bantuKnots'],
-   long:['long','longBangs','longAfro','longCurly','bun','bun2','buns','grayBun','twists'],
-   bob:['medium1','medium2','medium3','mediumBangs','mediumBangs2','mediumBangs3','mediumStraight','bangs','bangs2','grayMedium'],
-   buzz:['shaved1','shaved2','shaved3','flatTop','flatTopLong','mohawk','mohawk2'],
-   none:['noHair1','noHair2','noHair3']
+  const headVariantsByPresentation = {
+   masculine: {
+    short:['short1','short2','short3','short4','short5','pomp','mohawk','mohawk2','grayShort','flatTopLong'],
+    curly:['afro','twists','twists2','dreads1','dreads2','cornrows','cornrows2','longCurly'],
+    long:['long','longCurly','longAfro','twists','dreads1','dreads2'],
+    bob:['medium1','medium2','medium3','mediumStraight','grayMedium'],
+    buzz:['shaved1','shaved2','shaved3','flatTop','flatTopLong','mohawk','mohawk2'],
+    none:['noHair1','noHair2','noHair3']
+   },
+   feminine: {
+    short:['short1','short2','short3','mediumStraight','medium1','medium2'],
+    curly:['longCurly','longAfro','afro','bantuKnots','twists','twists2','cornrows'],
+    long:['long','longBangs','longAfro','longCurly','bun','bun2','buns','grayBun'],
+    bob:['mediumBangs','mediumBangs2','mediumBangs3','mediumStraight','bangs','bangs2','medium1','medium2'],
+    buzz:['shaved1','shaved2','shaved3'],
+    none:['noHair1','noHair2','noHair3']
+   },
+   neutral: {
+    short:['short1','short2','short3','short4','short5','pomp','mohawk','mohawk2','grayShort','flatTopLong'],
+    curly:['longCurly','longAfro','afro','twists','twists2','dreads1','dreads2','cornrows','cornrows2','bantuKnots'],
+    long:['long','longBangs','longAfro','longCurly','bun','bun2','buns','grayBun','twists'],
+    bob:['medium1','medium2','medium3','mediumBangs','mediumBangs2','mediumBangs3','mediumStraight','bangs','bangs2','grayMedium'],
+    buzz:['shaved1','shaved2','shaved3','flatTop','flatTopLong','mohawk','mohawk2'],
+    none:['noHair1','noHair2','noHair3']
+   }
   } as const;
   const facialHairVariants = {
    stubble:['chin','moustache1','moustache2','moustache3','moustache4'],
@@ -78,7 +96,7 @@ function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
    clothingColor:[value.clothingColor.replace('#','')],
    clothingColorFill:'solid',
    clothingColorOrder:'fixed',
-   ...(value.accessory!=='headband'?{headVariant:headVariants[value.hairStyle]}:{}),
+   ...(value.accessory!=='headband'?{headVariant:headVariantsByPresentation[value.presentation][value.hairStyle]}:{}),
    expressionVariant:expressionVariants,
    ...(value.beard!=='none'?{facialHairVariant:facialHairVariants[value.beard]}:{}),
    facialHairProbability:value.beard==='none'?0:100,

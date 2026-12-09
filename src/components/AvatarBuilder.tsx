@@ -49,7 +49,7 @@ function normalizeAvatarConfig(raw:unknown):AvatarConfig{
   hairColor:color(value.hairColor,DEFAULT_AVATAR.hairColor),
   expression:isChoice(value.expression,['calm','smile','smileBig','cheeky','serious','awe'] as const)?value.expression:DEFAULT_AVATAR.expression,
   beard:isChoice(value.beard,['none','stubble','short','full'] as const)?value.beard:DEFAULT_AVATAR.beard,
-  accessory:isChoice(value.accessory,['none','glasses','headband'] as const)?value.accessory:DEFAULT_AVATAR.accessory,
+  accessory:isChoice(value.accessory,['none','glasses','headband','mask'] as const)?value.accessory:DEFAULT_AVATAR.accessory,
   outfit:'scrubs',
   clothingColor:color(value.clothingColor,DEFAULT_AVATAR.clothingColor)
  };

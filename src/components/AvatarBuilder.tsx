@@ -19,7 +19,7 @@ const openPeepsHairColorStyle = (() => {
   };
   Object.values(headVariants).forEach(remapHairFills);
  }
- return definition;
+ const maskComponent=(definition as any).components?.mask;\n if(maskComponent?.attributes){\n  // Move the medical mask down slightly so it clears the eyes.\n  maskComponent.attributes.transform='translate(207.5 336.9)';\n }\n return definition;
 })();
 import { Check, RefreshCw, Sparkles } from 'lucide-react';
 
@@ -29,14 +29,14 @@ export type AvatarConfig = {
   skinTone: string;
   hairStyle: 'short' | 'curly' | 'long' | 'bob' | 'buzz' | 'none';
   hairColor: string;
-  expression: 'calm' | 'smile' | 'smileBig' | 'smileTeethGap' | 'cheeky' | 'explaining' | 'serious' | 'concerned' | 'awe' | 'tired';
+  expression: 'smile' | 'smileBig' | 'cheeky' | 'serious' | 'awe';
   beard: 'none' | 'stubble' | 'short' | 'full';
   accessory: 'none' | 'glasses' | 'headband' | 'mask';
   outfit: 'scrubs';
   clothingColor: string;
 };
 const KEY='plastquest-avatar-v1';
-export const DEFAULT_AVATAR:AvatarConfig={presentation:'masculine',characterId:1,skinTone:'#C98F68',hairStyle:'short',hairColor:'#30231F',expression:'smile',beard:'short',accessory:'none',outfit:'scrubs',clothingColor:'#2878B8'};
+export const DEFAULT_AVATAR:AvatarConfig={presentation:'masculine',characterId:1,skinTone:'#E8B995',hairStyle:'none',hairColor:'#30231F',expression:'smile',beard:'none',accessory:'none',outfit:'scrubs',clothingColor:'#2878B8'};
 const isChoice=<T extends string>(value:unknown,choices:readonly T[]):value is T=>typeof value==='string'&&choices.includes(value as T);
 function normalizeAvatarConfig(raw:unknown):AvatarConfig{
  const value=raw&&typeof raw==='object'&&!Array.isArray(raw)?raw as Record<string,unknown>:{};
@@ -47,7 +47,7 @@ function normalizeAvatarConfig(raw:unknown):AvatarConfig{
   skinTone:color(value.skinTone,DEFAULT_AVATAR.skinTone),
   hairStyle:isChoice(value.hairStyle,['short','curly','long','bob','buzz','none'] as const)?value.hairStyle:DEFAULT_AVATAR.hairStyle,
   hairColor:color(value.hairColor,DEFAULT_AVATAR.hairColor),
-  expression:isChoice(value.expression,['calm','smile','smileBig','cheeky','serious','awe'] as const)?value.expression:DEFAULT_AVATAR.expression,
+  expression:isChoice(value.expression,['smile','smileBig','cheeky','serious','awe'] as const)?value.expression:DEFAULT_AVATAR.expression,
   beard:isChoice(value.beard,['none','stubble','short','full'] as const)?value.beard:DEFAULT_AVATAR.beard,
   accessory:isChoice(value.accessory,['none','glasses','headband','mask'] as const)?value.accessory:DEFAULT_AVATAR.accessory,
   outfit:'scrubs',
@@ -55,8 +55,8 @@ function normalizeAvatarConfig(raw:unknown):AvatarConfig{
  };
 }
 const tones=[['Warm beige','#E8B995'],['Olive','#C98F68'],['Tan','#A96F4D'],['Deep brown','#70452F'],['Dark','#422B25']];
-const hairs=[['Dark','#30231F'],['Brown','#68432E'],['Blonde','#C6A15B'],['Copper','#A95736'],['Silver','#9A9DA5'],['Black','#17191E']];
-const hairstylesByPresentation = { masculine:['short','curly','long','buzz','none'], feminine:['short','curly','long','bob','buzz','none'] } as const;
+const hairs=[['Black','#30231F'],['Brown','#68432E'],['Blonde','#C6A15B'],['Copper','#A95736'],['Silver','#9A9DA5']];
+const hairstylesByPresentation = { masculine:['none','short','curly','buzz','long'], feminine:['long','bob','curly','short','buzz','none'] } as const;
 const scrubColors=[
  ['Royal blue','#2878B8'],['Yellow','#E3B52B'],['Navy','#243B64'],
  ['Teal','#168F8A'],['Deep teal','#126B68'],['Emerald','#23865A'],
@@ -64,23 +64,23 @@ const scrubColors=[
  ['Charcoal','#46515F'],['Black','#17191E'],['White','#F5F7FA']
 ] as const;
 const beards:AvatarConfig['beard'][]=['none','stubble','short','full'];
-const expressionVariants=['calm','smile','smileBig','cheeky','serious','awe'] as const;
+const expressionVariants=['smile','smileBig','cheeky','serious','awe'] as const;
 function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
  const avatar=useMemo(()=>{
   const tags:string[]=['mood:positive'];
   const headVariantsByPresentation = {
    masculine: {
-    short:['short1','short2','short3','short4','short5','pomp','mohawk','mohawk2','grayShort','flatTopLong','flatTop','medium1','medium2','medium3'],
-    curly:['afro','twists','twists2','dreads1','dreads2','cornrows','cornrows2','longCurly','bantuKnots','longAfro'],
-    long:['long','longCurly','longAfro','longBangs','twists','twists2','dreads1','dreads2','bun','bun2','buns'],
+    short:['short1','short2','short3','short4','short5','pomp','mohawk','mohawk2','grayShort','flatTopLong','flatTop'],
+    curly:['afro','twists','twists2','dreads1','dreads2','cornrows','cornrows2','bantuKnots'],
+    long:['medium1','medium2','medium3','long','longCurly','longAfro'],
     bob:['medium1','medium2','medium3','mediumStraight','grayMedium'],
     buzz:['shaved1','shaved2','shaved3','flatTop','flatTopLong','mohawk','mohawk2'],
     none:['noHair1','noHair2','noHair3']
    },
    feminine: {
-    short:['short1','short2','short3','mediumStraight','medium1','medium2','medium3','pomp','grayShort','bangs','bangs2'],
-    curly:['longCurly','longAfro','afro','bantuKnots','twists','twists2','cornrows','cornrows2','dreads1','dreads2'],
-    long:['long','longBangs','longAfro','longCurly','bun','bun2','buns','grayBun','twists','twists2','dreads1','dreads2'],
+    short:['short1','short2','short3','mediumStraight','medium1','medium2','medium3','bangs','bangs2'],
+    curly:['longCurly','longAfro','bantuKnots','twists','twists2','cornrows','cornrows2'],
+    long:['long','longBangs','longAfro','longCurly','bun','bun2','buns','grayBun'],
     bob:['mediumBangs','mediumBangs2','mediumBangs3','mediumStraight','bangs','bangs2','medium1','medium2'],
     buzz:['shaved1','shaved2','shaved3'],
     none:['noHair1','noHair2','noHair3']
@@ -147,10 +147,10 @@ export default function AvatarBuilder({value,onChange,title='Create your surgeon
  </section>;
  return <section className={'pq-avatar-builder '+(compact?'compact':'')}>
   <header><div><span className="eyebrow"><Sparkles size={13}/> YOUR SURGEON IDENTITY</span><h2>{title}</h2><p>Choose a base character, then customize the details without changing that character.</p><button type="button" className="complete-topic pq-avatar-refresh" onClick={()=>{let next=avatarRef.current.characterId;while(next===avatarRef.current.characterId)next=Math.floor(Math.random()*100000)+1;update({characterId:next});}}><RefreshCw size={14}/> New character</button></div><AvatarPreview value={avatar} size={compact?112:142}/></header>
-  <div className="pq-avatar-field"><b>Character appearance</b><div className="pq-avatar-choices">{(['masculine','feminine'] as const).map(x=><button type="button" key={x} className={avatar.presentation===x?'selected':''} aria-pressed={avatar.presentation===x} onClick={()=>update({presentation:x,...(x==='feminine'?{beard:'none'}:{})})}>{x==='masculine'?'Masculine':'Feminine'}{avatar.presentation===x&&<Check size={14}/>}</button>)}</div></div>
+  <div className="pq-avatar-field"><b>Character appearance</b><div className="pq-avatar-choices">{(['masculine','feminine'] as const).map(x=><button type="button" key={x} className={avatar.presentation===x?'selected':''} aria-pressed={avatar.presentation===x} onClick={()=>update({presentation:x,hairStyle:x==='feminine'?'long':'none',beard:'none',expression:'smile',skinTone:tones[0][1],hairColor:hairs[0][1],accessory:'none'})}>{x==='masculine'?'Masculine':'Feminine'}{avatar.presentation===x&&<Check size={14}/>}</button>)}</div></div>
   <div className="pq-avatar-field"><b>Skin tone</b><div className="pq-avatar-swatches">{tones.map(([name,color])=><button key={color} title={name} aria-label={name} className={avatar.skinTone===color?'selected':''} style={{'--swatch':color} as React.CSSProperties} onClick={()=>update({skinTone:color})}/>)}</div></div>
   <div className="pq-avatar-field"><b>Hair colour</b><div className="pq-avatar-swatches">{hairs.map(([name,color])=><button type="button" key={color} title={name} aria-label={name} aria-pressed={avatar.hairColor===color} className={avatar.hairColor===color?'selected':''} style={{'--swatch':color} as React.CSSProperties} onClick={()=>update({hairColor:color})}/>)}</div></div>
-  <div className="pq-avatar-field"><b>Expression</b><div className="pq-avatar-choices">{expressionVariants.map(x=><button type="button" key={x} className={avatar.expression===x?'selected':''} aria-pressed={avatar.expression===x} onClick={()=>update({expression:x})}>{({calm:'Neutral',smile:'Smile',smileBig:'Big smile',cheeky:'Cheeky',serious:'Serious',awe:'Surprised'} as const)[x]}</button>)}</div></div>
+  <div className="pq-avatar-field"><b>Expression</b><div className="pq-avatar-choices">{expressionVariants.map(x=><button type="button" key={x} className={avatar.expression===x?'selected':''} aria-pressed={avatar.expression===x} onClick={()=>update({expression:x})}>{({smile:'Smile',smileBig:'Big smile',cheeky:'Cheeky',serious:'Serious',awe:'Surprised'} as const)[x]}</button>)}</div></div>
   <div className="pq-avatar-field"><b>{avatar.presentation==='masculine'?'Masculine hairstyles':'Feminine hairstyles'}</b><div className="pq-avatar-choices">{hairstylesByPresentation[avatar.presentation].map(x=><button type="button" key={x} className={avatar.hairStyle===x?'selected':''} aria-pressed={avatar.hairStyle===x} onClick={()=>update({hairStyle:x as AvatarConfig['hairStyle']})}>{x==='none'?'No hair':x[0].toUpperCase()+x.slice(1)}</button>)}</div></div>
   {avatar.presentation==='masculine'&&<div className="pq-avatar-field"><b>Facial hair</b><div className="pq-avatar-choices">{beards.map(x=><button key={x} className={avatar.beard===x?'selected':''} onClick={()=>update({beard:x})}>{x[0].toUpperCase()+x.slice(1)}</button>)}</div></div>}
   <div className="pq-avatar-field"><b>Outfit</b><div className="pq-avatar-choices"><button type="button" className="selected" aria-pressed="true">Scrubs</button></div></div>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AvatarPreview, type AvatarConfig } from './AvatarBuilder';
-import { Trophy, Users, Globe, CalendarDays, RefreshCw, UserPlus, Eye, EyeOff, ShieldAlert, Ban, X, Crown } from 'lucide-react';
+import { Trophy, Users, Globe, CalendarDays, RefreshCw, UserPlus, Eye, EyeOff, ShieldAlert, Ban, X } from 'lucide-react';
 
 type Entry = { rank: number; userId: string; displayName: string; avatar?: AvatarConfig|null; xp: number; isYou: boolean; isPro?: boolean };
 type Board = { period: string; league?:League; season: { startsAt: string | null; endsAt: string | null }; you: { userId: string; xp: number; rank: number | null }; leaderboard: Entry[] };

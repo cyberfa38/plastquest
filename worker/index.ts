@@ -645,32 +645,34 @@ export default {
         await ensureProfile(env, user);
         if (request.method === "GET") {
           const profile = await env.DB.prepare("SELECT avatar_json FROM member_profiles WHERE user_id=?").bind(user.id).first<{avatar_json:string}>();
-          let avatar: unknown = {};
-          try { avatar = JSON.parse(profile?.avatar_json || "{}"); } catch {}
           return json({ avatar: readAvatarConfig(profile?.avatar_json) });
         }
         let body: any;
         try { body = await request.json(); } catch { return json({ error: "invalid_request" }, 400); }
         const avatar = body?.avatar;
         const allowed = {
-          presentation: ["masculine", "feminine", "neutral"],
+          presentation: ["masculine", "feminine"],
           hairStyle: ["short", "curly", "long", "bob", "buzz", "none"],
           beard: ["none", "stubble", "short", "full"],
-          accessory: ["none", "glasses", "headband"]
+          accessory: ["none", "glasses", "headband", "mask"]
         } as const;
         if (!avatar || typeof avatar !== "object" ||
             !allowed.presentation.includes(avatar.presentation) ||
             !allowed.hairStyle.includes(avatar.hairStyle) ||
             !allowed.beard.includes(avatar.beard) ||
             !allowed.accessory.includes(avatar.accessory) ||
+            !["smile", "smileBig", "cheeky", "serious", "awe"].includes(avatar.expression) ||
+            !Number.isInteger(avatar.characterId) || Number(avatar.characterId) < 1 || Number(avatar.characterId) > 100000 ||
+            !/^#[0-9A-Fa-f]{6}$/.test(String(avatar.clothingColor || "")) ||
             !/^#[0-9A-Fa-f]{6}$/.test(String(avatar.skinTone || "")) ||
             !/^#[0-9A-Fa-f]{6}$/.test(String(avatar.hairColor || ""))) {
           return json({ error: "invalid_avatar" }, 400);
         }
         const clean = {
-          presentation: avatar.presentation, hairStyle: avatar.hairStyle,
-          beard: avatar.beard, accessory: avatar.accessory,
-          skinTone: avatar.skinTone, hairColor: avatar.hairColor
+          presentation: avatar.presentation, characterId: Number(avatar.characterId),
+          hairStyle: avatar.hairStyle, hairColor: avatar.hairColor,
+          expression: avatar.expression, beard: avatar.beard, accessory: avatar.accessory,
+          outfit: "scrubs", skinTone: avatar.skinTone, clothingColor: avatar.clothingColor
         };
         await env.DB.prepare("UPDATE member_profiles SET avatar_json=?,updated_at=CURRENT_TIMESTAMP WHERE user_id=?")
           .bind(JSON.stringify(clean), user.id).run();

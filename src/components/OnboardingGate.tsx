@@ -13,6 +13,14 @@ const languageLocale: Record<Language, AppLanguage> = { English: 'en', 'Türkçe
 function getSavedLanguage(): Language {
   try { const saved = JSON.parse(localStorage.getItem('plastquest-preferences') || '{}').language; return ['English', 'Türkçe', 'Español', 'Deutsch', 'Français'].includes(saved) ? saved as Language : 'English'; } catch { return 'English'; }
 }
+function LanguageFlag({language}:{language:Language}) {
+  const common={viewBox:'0 0 24 16',width:24,height:16,role:'img' as const,'aria-hidden':true as const};
+  if(language==='English')return <svg {...common}><rect width="24" height="16" fill="#17356b"/><path d="M0 0 24 16M24 0 0 16" stroke="#fff" strokeWidth="4"/><path d="M0 0 24 16M24 0 0 16" stroke="#c8102e" strokeWidth="1.5"/><path d="M12 0v16M0 8h24" stroke="#fff" strokeWidth="6"/><path d="M12 0v16M0 8h24" stroke="#c8102e" strokeWidth="3"/></svg>;
+  if(language==='Türkçe')return <svg {...common}><rect width="24" height="16" fill="#e30a17"/><circle cx="10" cy="8" r="4.2" fill="#fff"/><circle cx="11.2" cy="8" r="3.3" fill="#e30a17"/><path d="m16.2 4.9 1 2.1 2.3.2-1.8 1.5.6 2.2-2.1-1.2-2 1.2.5-2.2-1.7-1.5 2.2-.2z" fill="#fff"/></svg>;
+  if(language==='Español')return <svg {...common}><rect width="24" height="16" fill="#aa151b"/><rect y="4" width="24" height="8" fill="#f1bf00"/></svg>;
+  if(language==='Deutsch')return <svg {...common}><rect width="24" height="5.34" fill="#111"/><rect y="5.33" width="24" height="5.34" fill="#d00"/><rect y="10.66" width="24" height="5.34" fill="#ffce00"/></svg>;
+  return <svg {...common}><rect width="8" height="16" fill="#0055a4"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" fill="#ef4135"/></svg>;
+}
 function hasExistingJourney() {
   try { const raw = localStorage.getItem('plastquest-state:guest'); if (raw) { const state = JSON.parse(raw); if (state && typeof state === 'object' && (Number(state.xp || 0) > 0 || (state.done || []).length || (state.completedTopics || []).length || state.memberName)) return true; } return Object.keys(localStorage).some(key => key.startsWith('plastquest-state:') && key !== 'plastquest-state:guest'); } catch { return false; }
 }
@@ -45,7 +53,7 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
     <div className="onboarding-step-label">STEP {step + 1} / 5</div>
     {step === 0 ? <>
       <div className="onboarding-icon"><Languages size={22}/></div><h1 id="onboarding-title">{t('onboarding.chooseLanguage')}</h1><p>{t('onboarding.languageDescription')}</p>
-      <div className="onboarding-options">{(['English','Türkçe','Español','Deutsch','Français'] as Language[]).map(item => <button key={item} className={language === item ? 'selected' : ''} onClick={() => { setLanguage(item); setAppLanguage(languageLocale[item]); }}><span>{({English:'🇬🇧', 'Türkçe':'🇹🇷', Español:'🇪🇸', Deutsch:'🇩🇪', Français:'🇫🇷'} as Record<Language,string>)[item]} {item}</span>{language === item && <Check size={18}/>}</button>)}</div>
+      <div className="onboarding-options">{(['English','Türkçe','Español','Deutsch','Français'] as Language[]).map(item => <button key={item} className={language === item ? 'selected' : ''} onClick={() => { setLanguage(item); setAppLanguage(languageLocale[item]); }}><span className="onboarding-language-label" style={{display:"inline-flex",alignItems:"center",gap:10}}><LanguageFlag language={item}/>{item}</span>{language === item && <Check size={18}/>}</button>)}</div>
     </> : step === 1 ? <>
       <div className="onboarding-icon"><Target size={22}/></div><h1 id="onboarding-title">{tr ? 'Seviyeni ve hedefini seç' : 'Set your level and goal'}</h1><p>{tr ? 'İçeriğini ve günlük rotanı buna göre şekillendirelim.' : 'We will use this to shape your learning journey.'}</p>
       <label className="onboarding-field"><span>{tr ? 'Mevcut seviye' : 'Your level'}</span><select value={level} onChange={e => setLevel(e.target.value as Level)}><option>Medical student</option><option>Resident</option><option>Specialist</option></select></label>

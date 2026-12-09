@@ -41,6 +41,10 @@ export type AvatarConfig = {
   clothingColor: string;
 };
 const KEY='plastquest-avatar-v1';
+const SAVED_KEY='plastquest-avatar-saved-v1';
+const SYNC_PENDING_KEY='plastquest-avatar-sync-pending-v1';
+function readSavedAvatar():AvatarConfig{try{const raw=localStorage.getItem(KEY);return raw?normalizeAvatarConfig(JSON.parse(raw)):DEFAULT_AVATAR;}catch{return DEFAULT_AVATAR;}}
+function hasSavedAvatar():boolean{try{return localStorage.getItem(SAVED_KEY)==='true';}catch{return false;}}
 export const DEFAULT_AVATAR:AvatarConfig={presentation:'masculine',characterId:1,skinTone:'#E8B995',hairStyle:'none',hairColor:'#30231F',expression:'smile',beard:'none',accessory:'none',outfit:'scrubs',clothingColor:'#2878B8'};
 const isChoice=<T extends string>(value:unknown,choices:readonly T[]):value is T=>typeof value==='string'&&choices.includes(value as T);
 function normalizeAvatarConfig(raw:unknown):AvatarConfig{
@@ -135,19 +139,19 @@ function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
 }
 export function AvatarPreview({value,size=160}:{value:AvatarConfig;size?:number}){return <div className="pq-avatar-art"><AvatarArt value={value} size={size}/></div>}
 export default function AvatarBuilder({value,onChange,title='Create your surgeon avatar',compact=false}:{value?:AvatarConfig;onChange?:(v:AvatarConfig)=>void;title?:string;compact?:boolean}){
- const [avatar,setAvatar]=useState<AvatarConfig>(()=>normalizeAvatarConfig(value||DEFAULT_AVATAR));
+ const [avatar,setAvatar]=useState<AvatarConfig>(()=>normalizeAvatarConfig(value||readSavedAvatar()));
  const avatarRef=useRef(avatar);
  const hasUserEdited=useRef(false);
  const [saved,setSaved]=useState(false);
- const [isEditing,setIsEditing]=useState(true);
+ const [isEditing,setIsEditing]=useState(()=>!hasSavedAvatar());
  useEffect(()=>{avatarRef.current=avatar},[avatar]);
  useEffect(()=>{if(value){hasUserEdited.current=true;const next=normalizeAvatarConfig(value);setAvatar(next);avatarRef.current=next;return;}try{const raw=localStorage.getItem(KEY);if(raw&&!hasUserEdited.current){const next=normalizeAvatarConfig(JSON.parse(raw));setAvatar(next);avatarRef.current=next;}}catch{}},[value]);
  const update=(patch:Partial<AvatarConfig>)=>{hasUserEdited.current=true;const next={...avatarRef.current,...patch};avatarRef.current=next;setAvatar(next);onChange?.(next);try{localStorage.setItem(KEY,JSON.stringify(next));}catch{}setSaved(false);};
- useEffect(()=>{let active=true;void fetch('/api/account/avatar',{credentials:'include',cache:'no-store'}).then(async r=>{if(!r.ok)return null;return await r.json()}).then(async data=>{if(!active||hasUserEdited.current)return;if(data?.avatar&&typeof data.avatar==='object'){const next=normalizeAvatarConfig(data.avatar);setAvatar(next);avatarRef.current=next;try{localStorage.setItem(KEY,JSON.stringify(next));}catch{} }else{let local=avatarRef.current;try{const raw=localStorage.getItem(KEY);if(raw)local=normalizeAvatarConfig(JSON.parse(raw))}catch{}await fetch('/api/account/avatar',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({avatar:local})});}}).catch(()=>{});return()=>{active=false}},[]);
- const save=async()=>{try{const r=await fetch('/api/account/avatar',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({avatar})});if(r.ok){setSaved(true);if(compact)setIsEditing(false);}}catch{}};
+ useEffect(()=>{let active=true;void fetch('/api/account/avatar',{credentials:'include',cache:'no-store'}).then(async r=>{if(!r.ok)return null;return await r.json()}).then(async data=>{if(!active||hasUserEdited.current)return;let local=avatarRef.current;try{const raw=localStorage.getItem(KEY);if(raw)local=normalizeAvatarConfig(JSON.parse(raw))}catch{}if(hasSavedAvatar()&&localStorage.getItem(SYNC_PENDING_KEY)==='true'){const sync=await fetch('/api/account/avatar',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({avatar:local})});if(sync.ok){localStorage.removeItem(SYNC_PENDING_KEY);}return;}if(data?.avatar&&typeof data.avatar==='object'){const serverAvatar=normalizeAvatarConfig(data.avatar);setAvatar(serverAvatar);avatarRef.current=serverAvatar;try{localStorage.setItem(KEY,JSON.stringify(serverAvatar));localStorage.setItem(SAVED_KEY,'true');}catch{}setSaved(true);setIsEditing(false);}else if(hasSavedAvatar()){const sync=await fetch('/api/account/avatar',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({avatar:local})});if(sync.ok){try{localStorage.removeItem(SYNC_PENDING_KEY);}catch{}}}}).catch(()=>{});return()=>{active=false}},[]);
+ const save=async()=>{const current=normalizeAvatarConfig(avatarRef.current);try{localStorage.setItem(KEY,JSON.stringify(current));localStorage.setItem(SAVED_KEY,'true');localStorage.setItem(SYNC_PENDING_KEY,'true');}catch{}setAvatar(current);setSaved(true);if(compact)setIsEditing(false);try{const response=await fetch('/api/account/avatar',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({avatar:current})});if(response.ok){try{localStorage.removeItem(SYNC_PENDING_KEY);}catch{}}}catch{/* Keep the pending marker so the latest local avatar is synced on the next visit. */}};
  if(compact&&!isEditing)return <section className="pq-avatar-builder compact pq-avatar-collapsed">
   <AvatarPreview value={avatar} size={72}/>
-  <div className="pq-avatar-collapsed-copy"><b>Your surgeon avatar</b><small>{saved?'Saved to your account':'Avatar ready'}</small></div>
+  <div className="pq-avatar-collapsed-copy"><b>Your surgeon avatar</b><small>{saved?'Saved':'Avatar ready'}</small></div>
   <button type="button" className="complete-topic pq-avatar-edit-trigger" onClick={()=>{setIsEditing(true);setSaved(false)}}><Sparkles size={14}/> Edit avatar</button>
  </section>;
  return <section className={'pq-avatar-builder '+(compact?'compact':'')}>
@@ -161,6 +165,6 @@ export default function AvatarBuilder({value,onChange,title='Create your surgeon
   <div className="pq-avatar-field"><b>Outfit</b><div className="pq-avatar-choices"><button type="button" className="selected" aria-pressed="true">Scrubs</button></div></div>
   <div className="pq-avatar-field"><b>Scrubs colour</b><div className="pq-avatar-swatches pq-scrub-swatches">{scrubColors.map(([name,color])=><button type="button" key={color} title={name} aria-label={name} aria-pressed={avatar.clothingColor===color} className={avatar.clothingColor===color?'selected':''} style={{'--swatch':color} as React.CSSProperties} onClick={()=>update({clothingColor:color})}/>)}</div></div>
   <div className="pq-avatar-field"><b>Accessory</b><div className="pq-avatar-choices">{(['none','glasses','headband','mask'] as const).map(x=><button type="button" key={x} className={avatar.accessory===x?'selected':''} aria-pressed={avatar.accessory===x} onClick={()=>update({accessory:x})}>{x==='none'?'None':x==='mask'?'Medical mask':x[0].toUpperCase()+x.slice(1)}</button>)}</div></div>
-  <footer><button className="complete-topic" onClick={()=>void save()}>Save avatar</button>{saved&&<small>Avatar saved to your account.</small>}</footer>
+  <footer><button className="complete-topic" onClick={()=>void save()}>Save avatar</button>{saved&&<small>Avatar saved.</small>}</footer>
  </section>;
 }

@@ -39,7 +39,7 @@ export default function NotificationCenter(){
  const go=(item:Notice)=>{markAll();setOpen(false);window.dispatchEvent(new CustomEvent('plastquest:navigate',{detail:{page:item.kind==='friend'?'Leaderboard':'Friend Challenges'}}));};
  if(!signedIn)return null;
  return <div className="pq-notification-center">
-  <button className="pq-notification-trigger" type="button" aria-label={unread.length?'Notifications, '+unread.length+' unread':'Notifications'} aria-expanded={open} onClick={()=>{setOpen(v=>!v);if(!open)markAll();}}>
+  <button className="pq-notification-trigger" type="button" aria-label={unread.length?'Notifications, '+unread.length+' unread':'Notifications'} aria-expanded={open} onClick={()=>setOpen(v=>!v)}>
    <Bell size={19}/>{unread.length>0&&<span className="pq-notification-count">{unread.length>99?'99+':unread.length}</span>}
   </button>
   {open&&<section className="pq-notification-panel" role="dialog" aria-label="Notifications">

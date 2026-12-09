@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type PointerEvent } from 'react';
 import { ChevronDown, MessageCircle, Minimize2, Send, X } from 'lucide-react';
 import PaywallModal from './PaywallModal';
 
@@ -16,6 +16,9 @@ export default function GlobalAITutor({ page, studyTopic, sectionId, onOpenMembe
   const [failedQuestion, setFailedQuestion] = useState('');
   const [paywallOpen, setPaywallOpen] = useState(false);
   const [accountRequired, setAccountRequired] = useState(false);
+  const [launcherPosition, setLauncherPosition] = useState<{x:number;y:number}|null>(null);
+  const dragOffset = useRef<{x:number;y:number}|null>(null);
+  const didDrag = useRef(false);
   const endRef = useRef<HTMLDivElement>(null);
   const topic = studyTopic ? studyTopic.split('::').slice(1).join(' · ') : 'Plastic Surgery';
   const learningContext = studyTopic
@@ -23,6 +26,10 @@ export default function GlobalAITutor({ page, studyTopic, sectionId, onOpenMembe
     : 'Current app area: ' + page + '. The learner is using the global PLASTQUEST Mentor.';
 
   useEffect(() => { if (open) endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }); }, [messages, busy, open]);
+  useEffect(() => { try { const saved=localStorage.getItem('plastquest-mentor-position'); if(saved){const p=JSON.parse(saved);if(Number.isFinite(p.x)&&Number.isFinite(p.y))setLauncherPosition({x:p.x,y:p.y});} } catch {} }, []);
+  const startDrag=(event:PointerEvent<HTMLButtonElement>)=>{if(event.button!==0)return;const rect=event.currentTarget.getBoundingClientRect();didDrag.current=false;dragOffset.current={x:event.clientX-rect.left,y:event.clientY-rect.top};event.currentTarget.setPointerCapture(event.pointerId);};
+  const moveDrag=(event:PointerEvent<HTMLButtonElement>)=>{if(!dragOffset.current)return;didDrag.current=true;const x=Math.max(8,Math.min(window.innerWidth-66,event.clientX-dragOffset.current.x));const y=Math.max(8,Math.min(window.innerHeight-66,event.clientY-dragOffset.current.y));setLauncherPosition({x,y});};
+  const stopDrag=()=>{const current=launcherPosition;dragOffset.current=null;if(current){try{localStorage.setItem('plastquest-mentor-position',JSON.stringify(current));}catch{}}};
 
   async function sendMessage(event?: FormEvent, retryQuestion?: string) {
     event?.preventDefault();
@@ -65,8 +72,8 @@ export default function GlobalAITutor({ page, studyTopic, sectionId, onOpenMembe
   }
 
   return <>
-    <div className="pq-mentor-launcher">
-      <button className={'pq-mentor-fab' + (open ? ' is-open' : '')} onClick={() => setOpen(value => !value)} aria-label={open ? 'Close PLASTQUEST Mentor' : 'Open PLASTQUEST Mentor'} aria-expanded={open}>
+    <div className="pq-mentor-launcher" style={launcherPosition?{left:launcherPosition.x,top:launcherPosition.y,right:"auto",bottom:"auto"}:undefined}>
+      <button className={'pq-mentor-fab' + (open ? ' is-open' : '')} onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={stopDrag} onPointerCancel={stopDrag} onClick={() => {if(!didDrag.current)setOpen(value => !value);didDrag.current=false;}} aria-label={open ? 'Close PLASTQUEST Mentor' : 'Open PLASTQUEST Mentor'} aria-expanded={open} title="Drag to move · Tap to open">
         {open ? <X size={23}/> : <img className="pq-mentor-fab-image" src="/images/ai-tutor-avatar.webp" alt="" loading="lazy" decoding="async"/>}
       </button>
       {!open && <span className="pq-mentor-tooltip">Ask Mentor</span>}

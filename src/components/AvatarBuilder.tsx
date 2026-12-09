@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Avatar, Style } from '@dicebear/core';
 import openPeeps from '@dicebear/styles/open-peeps.json' with { type: 'json' };
-import { Check, ChevronDown, Sparkles } from 'lucide-react';
+import { Check, RefreshCw, Sparkles } from 'lucide-react';
 
 export type AvatarConfig = {
   presentation: 'masculine' | 'feminine' | 'neutral';
+  characterId: number;
   skinTone: string;
   hairStyle: 'short' | 'curly' | 'long' | 'bob' | 'buzz' | 'none';
   hairColor: string;
@@ -14,13 +15,14 @@ export type AvatarConfig = {
   clothingColor: string;
 };
 const KEY='plastquest-avatar-v1';
-export const DEFAULT_AVATAR:AvatarConfig={presentation:'masculine',skinTone:'#C98F68',hairStyle:'short',hairColor:'#30231F',beard:'short',accessory:'none',outfit:'scrubs',clothingColor:'#2878B8'};
+export const DEFAULT_AVATAR:AvatarConfig={presentation:'masculine',characterId:1,skinTone:'#C98F68',hairStyle:'short',hairColor:'#30231F',beard:'short',accessory:'none',outfit:'scrubs',clothingColor:'#2878B8'};
 const isChoice=<T extends string>(value:unknown,choices:readonly T[]):value is T=>typeof value==='string'&&choices.includes(value as T);
 function normalizeAvatarConfig(raw:unknown):AvatarConfig{
  const value=raw&&typeof raw==='object'&&!Array.isArray(raw)?raw as Record<string,unknown>:{};
  const color=(candidate:unknown,fallback:string)=>typeof candidate==='string'&&/^#?[0-9a-fA-F]{6}$/.test(candidate)?(candidate.startsWith('#')?candidate:'#'+candidate):fallback;
  return {
   presentation:isChoice(value.presentation,['masculine','feminine','neutral'] as const)?value.presentation:'masculine',
+  characterId:Number.isInteger(value.characterId)&&Number(value.characterId)>=1&&Number(value.characterId)<=100000?Number(value.characterId):DEFAULT_AVATAR.characterId,
   skinTone:color(value.skinTone,DEFAULT_AVATAR.skinTone),
   hairStyle:isChoice(value.hairStyle,['short','curly','long','bob','buzz','none'] as const)?value.hairStyle:DEFAULT_AVATAR.hairStyle,
   hairColor:color(value.hairColor,DEFAULT_AVATAR.hairColor),
@@ -57,12 +59,13 @@ function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
    full:['full2','full3','full4','full','goatee1','goatee2','moustache8','moustache9']
   } as const;
   const expressionVariants=['calm','cheeky','cute','driven','explaining','lovingGrin1','lovingGrin2','smile','smileBig','smileTeethGap'] as const;
-  if(value.presentation==='masculine')tags.push('facialHair');
-  if(value.presentation==='feminine'||value.presentation==='neutral')tags.push('!facialHair');
+  if(value.presentation==='masculine'&&value.beard!=='none')tags.push('facialHair');
+  if(value.presentation!=='masculine')tags.push('!facialHair');
   if(value.accessory==='headband')tags.push('headwear:headband');
   // Keep independent controls independent: beard and accessory changes must not
   // reroll the head artwork. Colour swatches are applied to this same stable drawing.
-  const seed=[value.presentation,value.hairStyle].join('-');
+  // The character identity is independent from hair, beard, skin and outfit controls.
+  const seed=`plastquest-${value.presentation}-${value.characterId}`;
   return new Avatar(new Style(openPeeps),{
    seed,
    size,
@@ -122,7 +125,7 @@ export default function AvatarBuilder({value,onChange,title='Create your surgeon
   <button type="button" className="complete-topic pq-avatar-edit-trigger" onClick={()=>{setIsEditing(true);setSaved(false)}}><Sparkles size={14}/> Edit avatar</button>
  </section>;
  return <section className={'pq-avatar-builder '+(compact?'compact':'')}>
-  <header><div><span className="eyebrow"><Sparkles size={13}/> YOUR SURGEON IDENTITY</span><h2>{title}</h2><p>Build a fun illustrated character. This is an avatar, not a photo or a statement about your identity.</p></div><AvatarPreview value={avatar} size={compact?112:142}/></header>
+  <header><div><span className="eyebrow"><Sparkles size={13}/> YOUR SURGEON IDENTITY</span><h2>{title}</h2><p>Choose a base character, then customize the details without changing that character.</p><button type="button" className="complete-topic pq-avatar-refresh" onClick={()=>{let next=avatarRef.current.characterId;while(next===avatarRef.current.characterId)next=Math.floor(Math.random()*100000)+1;update({characterId:next});}}><RefreshCw size={14}/> New character</button></div><AvatarPreview value={avatar} size={compact?112:142}/></header>
   <div className="pq-avatar-field"><b>Avatar style</b><div className="pq-avatar-choices">{(['masculine','feminine','neutral'] as const).map(x=><button key={x} className={avatar.presentation===x?'selected':''} onClick={()=>update({presentation:x,...(x==='masculine'?{}:{beard:'none'})})}>{x[0].toUpperCase()+x.slice(1)}{avatar.presentation===x&&<Check size={14}/>}</button>)}</div></div>
   <div className="pq-avatar-field"><b>Skin tone</b><div className="pq-avatar-swatches">{tones.map(([name,color])=><button key={color} title={name} aria-label={name} className={avatar.skinTone===color?'selected':''} style={{'--swatch':color} as React.CSSProperties} onClick={()=>update({skinTone:color})}/>)}</div></div>
   <div className="pq-avatar-field"><b>Hair colour</b><div className="pq-avatar-swatches">{hairs.map(([name,color])=><button type="button" key={color} title={name} aria-label={name} aria-pressed={avatar.hairColor===color} className={avatar.hairColor===color?'selected':''} style={{'--swatch':color} as React.CSSProperties} onClick={()=>update({hairColor:color})}/>)}</div></div>

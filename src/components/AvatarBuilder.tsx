@@ -64,6 +64,7 @@ const scrubColors=[
  ['Charcoal','#46515F'],['Black','#17191E'],['White','#F5F7FA']
 ] as const;
 const beards:AvatarConfig['beard'][]=['none','stubble','short','full'];
+const expressionVariants=['calm','smile','smileBig','smileTeethGap','cheeky','explaining','serious','concerned','awe','tired'] as const;
 function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
  const avatar=useMemo(()=>{
   const tags:string[]=['mood:positive'];
@@ -90,7 +91,6 @@ function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
    short:['goatee1','goatee2','full','moustache5','moustache6','moustache7'],
    full:['full2','full3','full4','full','goatee1','goatee2','moustache8','moustache9']
   } as const;
-  const expressionVariants=['calm','smile','smileBig','smileTeethGap','cheeky','explaining','serious','concerned','awe','tired'] as const;
   if(value.presentation==='masculine'&&value.beard!=='none')tags.push('facialHair');
   if(value.presentation==='feminine')tags.push('!facialHair');
   if(value.accessory==='headband')tags.push('headwear:headband');

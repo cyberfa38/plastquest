@@ -645,8 +645,6 @@ export default {
         await ensureProfile(env, user);
         if (request.method === "GET") {
           const profile = await env.DB.prepare("SELECT avatar_json FROM member_profiles WHERE user_id=?").bind(user.id).first<{avatar_json:string}>();
-          let avatar: unknown = {};
-          try { avatar = JSON.parse(profile?.avatar_json || "{}"); } catch {}
           return json({ avatar: readAvatarConfig(profile?.avatar_json) });
         }
         let body: any;

@@ -44,22 +44,25 @@ function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
  const avatar=useMemo(()=>{
   const tags:string[]=['mood:positive'];
   const headVariants = {
-   short:['short1','short2','short3','short4','short5'],
-   curly:['longCurly','longAfro','afro'],
-   long:['long','longBangs','longAfro'],
-   bob:['medium1','medium2','medium3','mediumBangs','mediumStraight'],
-   buzz:['shaved1','shaved2','shaved3','flatTop'],
+   short:['short1','short2','short3','short4','short5','pomp','mohawk','mohawk2','grayShort','flatTopLong'],
+   curly:['longCurly','longAfro','afro','twists','twists2','dreads1','dreads2','cornrows','cornrows2','bantuKnots'],
+   long:['long','longBangs','longAfro','longCurly','bun','bun2','buns','grayBun','twists'],
+   bob:['medium1','medium2','medium3','mediumBangs','mediumBangs2','mediumBangs3','mediumStraight','bangs','bangs2','grayMedium'],
+   buzz:['shaved1','shaved2','shaved3','flatTop','flatTopLong','mohawk','mohawk2'],
    none:['noHair1','noHair2','noHair3']
   } as const;
   const facialHairVariants = {
-   stubble:['chin','moustache1','moustache2'],
-   short:['goatee1','goatee2','full'],
-   full:['full2','full3','full4']
+   stubble:['chin','moustache1','moustache2','moustache3','moustache4'],
+   short:['goatee1','goatee2','full','moustache5','moustache6','moustache7'],
+   full:['full2','full3','full4','full','goatee1','goatee2','moustache8','moustache9']
   } as const;
+  const expressionVariants=['calm','cheeky','cute','driven','explaining','lovingGrin1','lovingGrin2','smile','smileBig','smileTeethGap'];
   if(value.presentation==='masculine')tags.push('facialHair');
   if(value.presentation==='feminine'||value.presentation==='neutral')tags.push('!facialHair');
   if(value.accessory==='headband')tags.push('headwear:headband');
-  const seed=[value.presentation,value.skinTone,value.hairStyle,value.hairColor,value.beard,value.accessory].join('-');
+  // Appearance colours must never participate in the seed: changing a swatch
+  // should recolour the same character, not roll a different face or hairstyle.
+  const seed=[value.presentation,value.hairStyle,value.beard,value.accessory].join('-');
   return new Avatar(new Style(openPeeps),{
    seed,
    size,
@@ -73,6 +76,7 @@ function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
    clothingColorFill:'solid',
    clothingColorOrder:'fixed',
    ...(value.accessory!=='headband'?{headVariant:headVariants[value.hairStyle]}:{}),
+   expressionVariant:expressionVariants,
    ...(value.beard!=='none'?{facialHairVariant:facialHairVariants[value.beard]}:{}),
    facialHairProbability:value.beard==='none'?0:100,
    ...(value.accessory==='glasses'?{accessoriesVariant:['glasses','glasses2','glasses3','glasses4','glasses5']}:{}),

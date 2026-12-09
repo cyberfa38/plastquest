@@ -84,14 +84,31 @@ function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
   // reroll the head artwork. Colour swatches are applied to this same stable drawing.
   // The character identity is independent from hair, beard, skin and outfit controls.
   const seed=`plastquest-${value.presentation}-${value.characterId}`;
-  return new Avatar(new Style(openPeeps),{
+  // Open Peeps uses both "ink" and "headContrast" as hair fills, depending
+  // on the selected head variant. Give the head component its own colour group
+  // so every hairstyle uses the same independent hair-colour control without
+  // recolouring facial features, outlines, or other components.
+  type HeadFill = { type?: string; name?: string };
+  type PeepsDefinition = {
+   colors: Record<string, { values: string[] }>;
+   components: { head: { variants: Record<string, { elements: Array<{ attributes: { fill?: HeadFill } }> }> } };
+  };
+  const definition = JSON.parse(JSON.stringify(openPeeps)) as PeepsDefinition;
+  definition.colors.hair = { values: [value.hairColor.replace('#','')] };
+  Object.values(definition.components.head.variants).forEach(variant=>{
+   variant.elements.forEach(element=>{
+    const fill=element.attributes.fill;
+    if(fill?.type==='color'&&(fill.name==='ink'||fill.name==='headContrast'))fill.name='hair';
+   });
+  });
+  return new Avatar(new Style(definition as typeof openPeeps),{
    seed,
    size,
    backgroundColor:['102b45','244d70','35466b'],
    skinColor:[value.skinTone.replace('#','')],
-   headContrastColor:[value.hairColor.replace('#','')],
-   headContrastColorFill:'solid',
-   headContrastColorOrder:'fixed',
+   hairColor:[value.hairColor.replace('#','')],
+   hairColorFill:'solid',
+   hairColorOrder:'fixed',
    inkColor:['302820'],
    clothingColor:[value.clothingColor.replace('#','')],
    clothingColorFill:'solid',

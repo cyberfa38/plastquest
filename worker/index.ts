@@ -2003,9 +2003,12 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
             "UPDATE ai_oral_exam_sessions SET in_flight_token=?,in_flight_expires_at=datetime('now','+90 seconds') WHERE id=? AND user_id=? AND status=? AND (in_flight_token IS NULL OR in_flight_expires_at IS NULL OR in_flight_expires_at<=CURRENT_TIMESTAMP)"
           ).bind(oralLockToken,oralSessionId,sessionResult.user.id,expectedStatus).run();
           if ((claimed.meta?.changes ?? 0) !== 1) {
-            const exists = await env.DB.prepare("SELECT id FROM ai_oral_exam_sessions WHERE id=? AND user_id=?")
-              .bind(oralSessionId,sessionResult.user.id).first<{id:string}>();
+            const exists = await env.DB.prepare("SELECT status,result_json FROM ai_oral_exam_sessions WHERE id=? AND user_id=?")
+              .bind(oralSessionId,sessionResult.user.id).first<{status:string;result_json:string|null}>();
             if (!exists) return json({error:"oral_exam_session_not_found"},404);
+            if (exists.status !== expectedStatus || (stage === "recover" && exists.result_json)) {
+              return json({error:"oral_exam_session_conflict",message:"This exam session has changed. Reload the saved session and try again."},409);
+            }
             return json({error:"oral_exam_session_busy",message:"This exam session is already being processed. Please wait a moment and reload it."},409);
           }
           const saved = await env.DB.prepare("SELECT topic,exam_profile,status,turns_json,pending_question,pending_answer,result_json,version FROM ai_oral_exam_sessions WHERE id=? AND user_id=? AND in_flight_token=?")

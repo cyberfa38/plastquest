@@ -17,7 +17,8 @@ export default function GlobalAITutor({ page, studyTopic, sectionId, onOpenMembe
   const [paywallOpen, setPaywallOpen] = useState(false);
   const [accountRequired, setAccountRequired] = useState(false);
   const [launcherPosition, setLauncherPosition] = useState<{x:number;y:number}|null>(null);
-  const dragOffset = useRef<{x:number;y:number}|null>(null);\n  const didDrag = useRef(false);
+  const dragOffset = useRef<{x:number;y:number}|null>(null);
+  const didDrag = useRef(false);
   const endRef = useRef<HTMLDivElement>(null);
   const topic = studyTopic ? studyTopic.split('::').slice(1).join(' · ') : 'Plastic Surgery';
   const learningContext = studyTopic

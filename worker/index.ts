@@ -149,8 +149,9 @@ function isValidOralExamFinalReport(value: any, history: Array<{question:string;
   const text = (item: unknown): item is string => typeof item === "string" && item.trim().length > 0;
   const stringArray = (item: unknown): item is string[] =>
     Array.isArray(item) && item.every(entry => typeof entry === "string");
-  if (typeof value.score !== "number" || !Number.isFinite(value.score) || value.score < 0 || value.score > 10) return false;
-  if (value.maxScore !== 10 || !text(value.summary) || !text(value.idealOralAnswer)) return false;
+  // The aggregate score is server-derived from the five validated rubric values.
+  // Gemini's optional aggregate field must never block or override that calculation.
+  if (!text(value.summary) || !text(value.idealOralAnswer)) return false;
   if (!Array.isArray(value.strengths) || !stringArray(value.strengths)) return false;
   if (!Array.isArray(value.criticalOmissions) || !stringArray(value.criticalOmissions)) return false;
   if (!Array.isArray(value.weakPointTags) || !stringArray(value.weakPointTags)) return false;

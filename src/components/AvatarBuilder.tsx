@@ -49,7 +49,7 @@ function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
   if(value.presentation==='masculine')tags.push('facialHair');
   if(value.presentation==='feminine'||value.presentation==='neutral')tags.push('!facialHair');
   if(value.accessory==='headband')tags.push('headwear:headband');
-  const seed=[value.presentation,value.skinTone,value.hairStyle,value.hairColor,value.beard,value.accessory].join('-');
+  const seed=[value.presentation,value.skinTone,value.hairStyle,value.beard,value.accessory].join('-');
   return new Avatar(new Style(openPeeps),{
    seed,
    size,

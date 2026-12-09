@@ -37,9 +37,9 @@ function normalizeOralExamResponse(value: unknown): OralExamResponse | null {
 }
 const topics=["Hand injury","Panfacial trauma","Breast reconstruction","Burns","Cleft lip and palate","Free flap complications","Peripheral nerve injury","Flexor tendon injury"];
 export default function AIOralExam({onComplete,initialTopic,onQuotaReached}:Props){
- const [topic,setTopic]=useState(initialTopic==='Panfacial trauma'?topics[0]:(initialTopic||topics[0]));
+ const [topic,setTopic]=useState(initialTopic||topics[0]);
  const [examProfile,setExamProfile]=useState<ExamProfile>('EBOPRAS');
- const availableTopics=(examProfile==='EBOPRAS'?topics.filter(item=>item!=='Panfacial trauma'):topics);
+ const availableTopics=topics;
 
  const [entitlements,setEntitlements]=useState<Entitlements|null>(null);
  const [sessionId,setSessionId]=useState<string|null>(null);

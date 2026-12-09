@@ -59,6 +59,44 @@ async function usageFor(userId: string, feature: string) {
   return row || { used: 0, reserved: 0 };
 }
 
+function oralFinalReport(history: Array<{question:string;answer:string}>, score = 8) {
+  return {
+    summary: "A safe and structured performance.",
+    score,
+    maxScore: 10,
+    strengths: ["Structured assessment"],
+    criticalOmissions: [],
+    weakPointTags: ["investigations"],
+    rubricScores: {
+      safety_and_prioritisation: score,
+      clinical_knowledge: score,
+      investigations_and_diagnosis: score,
+      management_and_reconstruction: score,
+      communication_and_structure: score,
+    },
+    caseSummary: "A plastic surgery clinical case.",
+    prioritizedAssessment: ["Assess immediate safety and define the problem."],
+    focusedHistoryAndExamination: ["Take a focused history and perform a targeted examination."],
+    investigations: [],
+    likelyDiagnosisAndClassification: "Clinical diagnosis based on the presented findings.",
+    stepByStepManagement: [],
+    biologicalOptimization: [],
+    perioperativePlan: [],
+    complicationsAndMonitoring: [],
+    rehabilitationAndFollowUp: [],
+    idealOralAnswer: "I would assess the patient systematically, identify immediate risks, and plan treatment according to the clinical findings.",
+    questionReviews: history.map((turn) => ({
+      question: turn.question,
+      candidateAnswer: turn.answer,
+      missingPoints: [],
+      idealAnswer: "I would give a structured answer based on the clinical findings and patient safety.",
+      expectedPoints: [],
+      whyItMatters: "This supports safe and defensible clinical decision-making.",
+    })),
+  };
+}
+
+
 afterEach(() => {
   // MSW handlers are reset by the shared setup file. Each test creates a fresh user.
 });
@@ -596,13 +634,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
       const body = await continued.json() as { nextQuestion: string };
       history = [...history, { question: body.nextQuestion, answer: "I would reassess the flap, identify the cause and intervene urgently when indicated." }];
     }
-    mockGemini({
-      score: 8, maxScore: 10, summary: "A safe and structured performance.",
-      idealOralAnswer: "I would first assess the patient and the flap systematically.",
-      strengths: ["Structured assessment"], criticalOmissions: [], weakPointTags: [],
-      rubricScores: { safety_and_prioritisation: 8, clinical_knowledge: 8, investigations_and_diagnosis: 8, management_and_reconstruction: 8, communication_and_structure: 8 },
-      questionReviews: [],
-    });
+    mockGemini(oralFinalReport(history));
     const finalResponse = await postAi("/api/ai/oral-exam", cookie, {
       stage: "continue", sessionId: startBody.sessionId, topic: "Free flap complications",
       examProfile: "EBOPRAS", history,
@@ -679,12 +711,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     await env.DB.prepare(
       "INSERT INTO ai_oral_exam_sessions (id,user_id,topic,exam_profile,status,turns_json,result_json) VALUES (?,?,?,'EBOPRAS','completed',?,NULL)"
     ).bind(sessionId, userId, "Free flap complications", JSON.stringify(turns)).run();
-    mockGemini({
-      score: 8, maxScore: 10, summary: "A safe and structured performance.",
-      idealOralAnswer: "I would first assess the patient and the flap systematically.",
-      strengths: ["Structured assessment"], criticalOmissions: [], weakPointTags: ["investigations"],
-      rubricScores: { safety_and_prioritisation: 8 }, questionReviews: [],
-    });
+    mockGemini(oralFinalReport(turns));
     const before = await env.DB.prepare(
       "SELECT COUNT(*) AS count FROM ai_usage_reservations WHERE user_id=? AND feature='ai_oral_exam'"
     ).bind(userId).first<{count:number}>();
@@ -704,6 +731,79 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
       "SELECT COUNT(*) AS count FROM ai_usage_reservations WHERE user_id=? AND feature='ai_oral_exam'"
     ).bind(userId).first<{count:number}>();
     expect(after?.count).toBe(before?.count);
+  });
+
+
+  it("serializes concurrent Continue requests for the same Oral Exam session", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    mockGemini({ nextQuestion: "How would you assess the injury?" });
+    const started = await postAi("/api/ai/oral-exam", cookie, {
+      stage: "start", topic: "Hand trauma", examProfile: "EBOPRAS",
+    });
+    expect(started.status).toBe(200);
+    const startBody = await started.json() as { sessionId: string; nextQuestion: string };
+
+    let providerCalls = 0;
+    network.use(http.post(GEMINI_URL, async () => {
+      providerCalls += 1;
+      await new Promise((resolve) => setTimeout(resolve, 80));
+      return geminiSuccess({ nextQuestion: "What investigations would you request?" });
+    }));
+    const history = [{
+      question: startBody.nextQuestion,
+      answer: "I would assess circulation, sensation, tendon function and the wound carefully.",
+    }];
+    const requests = await Promise.all([
+      postAi("/api/ai/oral-exam", cookie, { stage: "continue", sessionId: startBody.sessionId, topic: "Hand trauma", examProfile: "EBOPRAS", history }),
+      postAi("/api/ai/oral-exam", cookie, { stage: "continue", sessionId: startBody.sessionId, topic: "Hand trauma", examProfile: "EBOPRAS", history }),
+    ]);
+    expect(requests.map((response) => response.status).sort((a,b) => a-b)).toEqual([200,409]);
+    expect(providerCalls).toBe(1);
+    const saved = await env.DB.prepare(
+      "SELECT turns_json,in_flight_token,version FROM ai_oral_exam_sessions WHERE id=? AND user_id=?"
+    ).bind(startBody.sessionId,userId).first<{turns_json:string;in_flight_token:string|null;version:number}>();
+    expect(JSON.parse(saved!.turns_json)).toHaveLength(1);
+    expect(saved!.in_flight_token).toBeNull();
+    expect(saved!.version).toBe(1);
+  });
+
+  it("finalizes a five-answer Oral Exam only once when duplicate submissions race", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    const sessionId = crypto.randomUUID();
+    const history = [
+      { question: "How would you assess this patient?", answer: "I would assess the patient and identify immediate risks." },
+      { question: "Which investigations would you request?", answer: "I would request targeted imaging and relevant blood tests." },
+      { question: "How would you plan reconstruction?", answer: "I would select reconstruction based on the defect and patient factors." },
+      { question: "Which complications would you monitor?", answer: "I would monitor perfusion, infection and systemic complications." },
+      { question: "How would you manage deterioration?", answer: "I would reassess urgently and treat the cause without delay." },
+    ];
+    await env.DB.prepare(
+      "INSERT INTO ai_oral_exam_sessions (id,user_id,topic,exam_profile,status,turns_json,current_question) VALUES (?,?,?,'EBOPRAS','active',?,?)"
+    ).bind(sessionId,userId,"Free flap complications",JSON.stringify(history.slice(0,4)),history[4].question).run();
+    let providerCalls = 0;
+    network.use(http.post(GEMINI_URL, async () => {
+      providerCalls += 1;
+      await new Promise((resolve) => setTimeout(resolve, 80));
+      return geminiSuccess(oralFinalReport(history));
+    }));
+    const payload = { stage: "continue", sessionId, topic: "Free flap complications", examProfile: "EBOPRAS", history };
+    const requests = await Promise.all([
+      postAi("/api/ai/oral-exam",cookie,payload),
+      postAi("/api/ai/oral-exam",cookie,payload),
+    ]);
+    expect(requests.map((response) => response.status).sort((a,b) => a-b)).toEqual([200,409]);
+    expect(providerCalls).toBe(1);
+    const evaluations = await env.DB.prepare(
+      "SELECT COUNT(*) AS count FROM ai_evaluations WHERE user_id=? AND oral_session_id=?"
+    ).bind(userId,sessionId).first<{count:number}>();
+    expect(evaluations?.count).toBe(1);
+    const saved = await env.DB.prepare(
+      "SELECT status,result_json,in_flight_token,version FROM ai_oral_exam_sessions WHERE id=? AND user_id=?"
+    ).bind(sessionId,userId).first<{status:string;result_json:string;in_flight_token:string|null;version:number}>();
+    expect(saved?.status).toBe("completed");
+    expect(JSON.parse(saved!.result_json).questionReviews).toHaveLength(5);
+    expect(saved!.in_flight_token).toBeNull();
+    expect(saved!.version).toBe(1);
   });
 
 });

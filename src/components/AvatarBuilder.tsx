@@ -25,7 +25,9 @@ function normalizeAvatarConfig(raw:unknown):AvatarConfig{
   hairStyle:isChoice(value.hairStyle,['short','curly','long','bob','buzz','none'] as const)?value.hairStyle:DEFAULT_AVATAR.hairStyle,
   hairColor:color(value.hairColor,DEFAULT_AVATAR.hairColor),
   beard:isChoice(value.beard,['none','stubble','short','full'] as const)?value.beard:DEFAULT_AVATAR.beard,
-  accessory:isChoice(value.accessory,['none','glasses','headband'] as const)?value.accessory:DEFAULT_AVATAR.accessory
+  accessory:isChoice(value.accessory,['none','glasses','headband'] as const)?value.accessory:DEFAULT_AVATAR.accessory,
+  outfit:isChoice(value.outfit,['white-coat','scrubs','surgical-gown','casual'] as const)?value.outfit:DEFAULT_AVATAR.outfit,
+  clothingColor:color(value.clothingColor,DEFAULT_AVATAR.clothingColor)
  };
 }
 const tones=[['Warm beige','#E8B995'],['Olive','#C98F68'],['Tan','#A96F4D'],['Deep brown','#70452F'],['Dark','#422B25']];

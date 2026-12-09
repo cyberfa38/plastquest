@@ -637,13 +637,15 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     }
     // Gemini's supplied overall score is deliberately inconsistent. The Worker
     // must use the arithmetic mean of the five rubric domains as the authority.
-    mockGemini(oralFinalReport(history, null, {
+    const finalReport = oralFinalReport(history, null, {
       safety_and_prioritisation: 8,
       clinical_knowledge: 6,
       investigations_and_diagnosis: 7,
       management_and_reconstruction: 5,
       communication_and_structure: 9,
-    }));
+    });
+    finalReport.weakPointTags = ["investigation selection", "operative planning", "free-form unsupported phrase"];
+    mockGemini(finalReport);
     const finalResponse = await postAi("/api/ai/oral-exam", cookie, {
       stage: "continue", sessionId: startBody.sessionId, topic: "Free flap complications",
       examProfile: "EBOPRAS", history,
@@ -653,7 +655,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(finalBody.finished).toBe(true);
     expect(finalBody.score).toBe(7);
     expect(finalBody.maxScore).toBe(10);
-    expect((finalBody as any).weakPointTags).toEqual(["investigations"]);
+    expect((finalBody as any).weakPointTags).toEqual(["investigations", "operative-planning"]);
     const saved = await env.DB.prepare(
       "SELECT status, result_json FROM ai_oral_exam_sessions WHERE id=? AND user_id=?"
     ).bind(startBody.sessionId, userId).first<{ status: string; result_json: string }>();

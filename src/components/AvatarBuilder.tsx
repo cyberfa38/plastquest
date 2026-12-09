@@ -1,6 +1,26 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Avatar, Style } from '@dicebear/core';
 import openPeeps from '@dicebear/styles/open-peeps.json' with { type: 'json' };
+
+// Open Peeps stores most hair silhouettes in the "ink" color group, while only
+// a subset uses "headContrast". Route hair fills to the dedicated hair palette
+// across every head variant, without recoloring outlines or facial details.
+const openPeepsHairColorStyle = (() => {
+ const definition = JSON.parse(JSON.stringify(openPeeps)) as typeof openPeeps;
+ const headVariants = (definition as any).components?.head?.variants;
+ if (headVariants && typeof headVariants === 'object') {
+  const remapHairFills = (node: unknown): void => {
+   if (!node || typeof node !== 'object') return;
+   const record = node as Record<string, unknown>;
+   const attributes = record.attributes as Record<string, unknown> | undefined;
+   const fill = attributes?.fill as Record<string, unknown> | undefined;
+   if (fill?.type === 'color' && fill.name === 'ink') fill.name = 'headContrast';
+   Object.values(record).forEach(remapHairFills);
+  };
+  Object.values(headVariants).forEach(remapHairFills);
+ }
+ return definition;
+})();
 import { Check, RefreshCw, Sparkles } from 'lucide-react';
 
 export type AvatarConfig = {
@@ -97,24 +117,24 @@ function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
     maskProbability:0,
     tags
   };
-  return new Avatar(new Style(openPeeps),avatarOptions as never).toDataUri();
+  return new Avatar(new Style(openPeepsHairColorStyle),avatarOptions as never).toDataUri();
  },[value,size]);
  const garment=value.clothingColor;
  const ink='#302820';
  return <svg viewBox="0 0 120 120" width={size} height={size} role="img" aria-label="Illustrated surgeon avatar wearing V-neck scrubs" xmlns="http://www.w3.org/2000/svg">
   <image href={avatar} x="0" y="0" width="120" height="120" preserveAspectRatio="xMidYMid meet"/>
-  <g stroke={ink} strokeWidth="1.45" strokeLinejoin="round" strokeLinecap="round">
-   {/* Short-sleeved scrub top with an open V-neck; even-odd cutout reveals the neck underneath. */}
-   <path d="M12 120 L21 108 Q26 104 34 101 L48 97 L60 106 L72 97 L86 101 Q94 104 99 108 L108 120 Z M48 97 L60 106 L72 97 L67 95 L60 102 L53 95 Z" fill={garment} fillRule="evenodd"/>
-   {/* V-neck binding */}
-   <path d="M48 97 L60 106 L72 97" fill="none" stroke="#DCE7E9" strokeWidth="2.2"/>
+  <g transform="translate(3 2)" stroke={ink} strokeWidth="1.45" strokeLinejoin="round" strokeLinecap="round">
+   {/* Slightly wider, lower V-neck; even-odd cutout reveals the neck underneath. */}
+   <path d="M12 120 L21 108 Q26 104 34 101 L45 97 L60 109 L75 97 L86 101 Q94 104 99 108 L108 120 Z M45 97 L60 109 L75 97 L69 94 L60 103 L51 94 Z" fill={garment} fillRule="evenodd"/>
+   {/* Wider V-neck binding */}
+   <path d="M45 97 L60 109 L75 97" fill="none" stroke="#DCE7E9" strokeWidth="2.2"/>
    {/* Sleeve hems and shoulder seams */}
    <path d="M21 108 L34 112 M99 108 L86 112 M34 101 L34 112 M86 101 L86 112" fill="none" opacity=".8"/>
    {/* Chest pocket and pen slot */}
    <path d="M75 108 L90 108 L89 118 Q82 120 76 118 Z" fill="none"/>
    <path d="M83 108 L83 114" fill="none" strokeWidth="1.1"/>
    {/* Centre seam */}
-   <path d="M60 106 L60 120" fill="none" opacity=".55" strokeWidth="1"/>
+   <path d="M60 109 L60 120" fill="none" opacity=".55" strokeWidth="1"/>
   </g>
  </svg>;
 }

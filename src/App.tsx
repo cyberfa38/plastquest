@@ -134,9 +134,12 @@ export default function App(){
    const percent=Math.round(record.score/Math.max(1,record.maxScore)*100);
    const mastery=updateMastery(prev.masteryRecords?.[key],key,'oral',percent);
    const activeMission=prev.activeAdaptiveMission;
+   const weakTags=[...new Set((record.weakPoints||[]).map(w=>w.trim()).filter(Boolean))];
+   const missionMatches=!!activeMission&&(activeMission.topic.trim().toLowerCase()===record.topic.trim().toLowerCase()||weakTags.some(tag=>tag.toLowerCase()===activeMission.tag.trim().toLowerCase()));
    const missionPrior=activeMission?prev.adaptiveMissions?.[activeMission.id]:undefined;
    const missionScore=percent;
-   const missionNext=activeMission?{...(prev.adaptiveMissions||{}),[activeMission.id]:{tag:activeMission.tag,topic:activeMission.topic,attempts:(missionPrior?.attempts||0)+1,successStreak:missionScore>=80?(missionPrior?.successStreak||0)+1:0,mastered:missionScore>=80?((missionPrior?.successStreak||0)+1>=3):false,bestScore:Math.max(missionPrior?.bestScore||0,missionScore),lastScore:missionScore,lastAttempt:record.date}}:prev.adaptiveMissions;
+   const missionNext=missionMatches&&activeMission?{...(prev.adaptiveMissions||{}),[activeMission.id]:{tag:activeMission.tag,topic:activeMission.topic,attempts:(missionPrior?.attempts||0)+1,successStreak:missionScore>=80?(missionPrior?.successStreak||0)+1:0,mastered:missionScore>=80?((missionPrior?.successStreak||0)+1>=3):false,bestScore:Math.max(missionPrior?.bestScore||0,missionScore),lastScore:missionScore,lastAttempt:record.date}}:prev.adaptiveMissions;
+   const missionAfter=missionMatches&&activeMission?missionNext?.[activeMission.id]:undefined;
    const previousWeakTags=new Set((prev.aiOralHistory||[]).flatMap(r=>(r.weakPoints||[]).map(w=>w.trim().toLowerCase())));
    const nextWeakPointMastery={...(prev.oralWeakPointMastery||{})};
    const today=utcDay();
@@ -145,7 +148,6 @@ export default function App(){
    let trackedWeakPoint=false;
    let masteryReward=0;
    let dueReview=false;
-   const weakTags=[...new Set((record.weakPoints||[]).map(w=>w.trim()).filter(Boolean))];
    for(const tag of weakTags){
     const weakKey=tag.toLowerCase();
     if(!previousWeakTags.has(weakKey))continue;
@@ -158,9 +160,10 @@ export default function App(){
     const dueNow=weakMissionCandidates.some(w=>w.tag.toLowerCase()===weakKey&&w.dueDays>=0);
     if(dueNow&&!reviewedToday.has(weakKey)){dueReview=true;reviewedToday.add(weakKey);}
    }
-   const dailyNext=dueReview?dailyState({...prev,dailyQuest:{...q,reviewTags:[...reviewedToday]}},'review').dailyQuest:q;
+   const dailyReviewState=dueReview?dailyState({...prev,dailyQuest:{...q,reviewTags:[...reviewedToday]}},'review'):prev;
+   const dailyNext=dailyReviewState.dailyQuest||q;
    const dailyReviewReward=dueReview?25:0;
-   return {...prev,rewardLedger:[...(prev.rewardLedger||[]),rewardKey],streak:dueReview?dailyState(prev,'review').streak:prev.streak,xp:(prev.xp||0)+record.xpAwarded+masteryReward+dailyReviewReward,reviewCount:(prev.reviewCount||0)+(trackedWeakPoint?1:0),dailyQuest:dailyNext,aiOralHistory:[record,...(prev.aiOralHistory||[])].slice(0,50),masteryRecords:{...(prev.masteryRecords||{}),[key]:mastery},oralWeakPointMastery:nextWeakPointMastery,adaptiveMissions:missionNext,activeAdaptiveMission:null};
+   return {...prev,rewardLedger:[...(prev.rewardLedger||[]),rewardKey],streak:dailyReviewState.streak,xp:(prev.xp||0)+record.xpAwarded+masteryReward+dailyReviewReward,reviewCount:(prev.reviewCount||0)+(trackedWeakPoint?1:0),dailyQuest:dailyNext,aiOralHistory:[record,...(prev.aiOralHistory||[])].slice(0,50),masteryRecords:{...(prev.masteryRecords||{}),[key]:mastery},oralWeakPointMastery:nextWeakPointMastery,adaptiveMissions:missionNext,activeAdaptiveMission:missionMatches&&missionAfter?.mastered?null:activeMission};
   });
  };
  const complete=(id:string,points:number)=>{if(done.includes(id))return;setState(prev=>reconcileRewards({...dailyState(prev,'case'),done:[...(prev.done||[]),id],xp:(prev.xp||0)+points}))};

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Avatar, Style } from '@dicebear/core';
 import openPeeps from '@dicebear/styles/open-peeps.json' with { type: 'json' };
 import { Check, ChevronDown, Sparkles } from 'lucide-react';
@@ -56,6 +56,7 @@ function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
    backgroundColor:['102b45','244d70','35466b'],
    skinColor:[value.skinTone.replace('#','')],
    headContrastColor:[value.hairColor.replace('#','')],
+   headContrastColorFill:'solid',
    headContrastColorOrder:'fixed',
    inkColor:['302820'],
    clothingColor:['e4eef6','d7e8f2','b9d7e5'],
@@ -68,16 +69,19 @@ function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
    tags
   }).toDataUri();
  },[value,size]);
- return <img src={avatar} width={size} height={size} alt="Custom illustrated surgeon avatar" loading="lazy" decoding="async"/>;
+ return <img key={`${value.hairColor}-${value.hairStyle}-${value.skinTone}-${value.beard}-${value.accessory}`} src={avatar} width={size} height={size} alt="Custom illustrated surgeon avatar" loading="eager" decoding="async"/>;
 }
 export function AvatarPreview({value,size=160}:{value:AvatarConfig;size?:number}){return <div className="pq-avatar-art"><AvatarArt value={value} size={size}/></div>}
 export default function AvatarBuilder({value,onChange,title='Create your surgeon avatar',compact=false}:{value?:AvatarConfig;onChange?:(v:AvatarConfig)=>void;title?:string;compact?:boolean}){
  const [avatar,setAvatar]=useState<AvatarConfig>(()=>normalizeAvatarConfig(value||DEFAULT_AVATAR));
+ const avatarRef=useRef(avatar);
+ const hasUserEdited=useRef(false);
  const [saved,setSaved]=useState(false);
  const [isEditing,setIsEditing]=useState(true);
- useEffect(()=>{if(value){setAvatar(normalizeAvatarConfig(value));return;}try{const raw=localStorage.getItem(KEY);if(raw)setAvatar(normalizeAvatarConfig(JSON.parse(raw)));}catch{setAvatar(DEFAULT_AVATAR)}},[value]);
- const update=(patch:Partial<AvatarConfig>)=>{const next={...avatar,...patch};setAvatar(next);onChange?.(next);try{localStorage.setItem(KEY,JSON.stringify(next));}catch{}setSaved(false);};
- useEffect(()=>{let active=true;void fetch('/api/account/avatar',{credentials:'include',cache:'no-store'}).then(async r=>{if(!r.ok)return null;return await r.json()}).then(async data=>{if(!active)return;if(data?.avatar&&typeof data.avatar==='object'){const next=normalizeAvatarConfig(data.avatar);setAvatar(next);try{localStorage.setItem(KEY,JSON.stringify(next));}catch{} }else{let local=avatar;try{const raw=localStorage.getItem(KEY);if(raw)local=normalizeAvatarConfig(JSON.parse(raw))}catch{}await fetch('/api/account/avatar',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({avatar:local})});}}).catch(()=>{});return()=>{active=false}},[]);
+ useEffect(()=>{avatarRef.current=avatar},[avatar]);
+ useEffect(()=>{if(value){hasUserEdited.current=true;const next=normalizeAvatarConfig(value);setAvatar(next);avatarRef.current=next;return;}try{const raw=localStorage.getItem(KEY);if(raw&&!hasUserEdited.current){const next=normalizeAvatarConfig(JSON.parse(raw));setAvatar(next);avatarRef.current=next;}}catch{}},[value]);
+ const update=(patch:Partial<AvatarConfig>)=>{hasUserEdited.current=true;const next={...avatarRef.current,...patch};avatarRef.current=next;setAvatar(next);onChange?.(next);try{localStorage.setItem(KEY,JSON.stringify(next));}catch{}setSaved(false);};
+ useEffect(()=>{let active=true;void fetch('/api/account/avatar',{credentials:'include',cache:'no-store'}).then(async r=>{if(!r.ok)return null;return await r.json()}).then(async data=>{if(!active||hasUserEdited.current)return;if(data?.avatar&&typeof data.avatar==='object'){const next=normalizeAvatarConfig(data.avatar);setAvatar(next);avatarRef.current=next;try{localStorage.setItem(KEY,JSON.stringify(next));}catch{} }else{let local=avatarRef.current;try{const raw=localStorage.getItem(KEY);if(raw)local=normalizeAvatarConfig(JSON.parse(raw))}catch{}await fetch('/api/account/avatar',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({avatar:local})});}}).catch(()=>{});return()=>{active=false}},[]);
  const save=async()=>{try{const r=await fetch('/api/account/avatar',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({avatar})});if(r.ok){setSaved(true);if(compact)setIsEditing(false);}}catch{}};
  if(compact&&!isEditing)return <section className="pq-avatar-builder compact pq-avatar-collapsed">
   <AvatarPreview value={avatar} size={72}/>

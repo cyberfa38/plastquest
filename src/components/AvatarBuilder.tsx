@@ -113,7 +113,7 @@ function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
    clothingColor:[value.clothingColor.replace('#','')],
    clothingColorFill:'solid',
    clothingColorOrder:'fixed',
-   headVariant:headVariantsByPresentation[value.presentation][value.hairStyle],
+   ...(value.accessory!=='headband'?{headVariant:headVariantsByPresentation[value.presentation][value.hairStyle]}:{}),
    expressionVariant:expressionVariants,
    ...(value.beard!=='none'?{facialHairVariant:facialHairVariants[value.beard]}:{}),
    facialHairProbability:value.beard==='none'?0:100,

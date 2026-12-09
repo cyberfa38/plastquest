@@ -84,47 +84,28 @@ function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
   // reroll the head artwork. Colour swatches are applied to this same stable drawing.
   // The character identity is independent from hair, beard, skin and outfit controls.
   const seed=`plastquest-${value.presentation}-${value.characterId}`;
-  // Open Peeps uses both "ink" and "headContrast" as hair fills, depending
-  // on the selected head variant. Give the head component its own colour group
-  // so every hairstyle uses the same independent hair-colour control without
-  // recolouring facial features, outlines, or other components.
-  type HeadFill = { type?: string; name?: string };
-  type PeepsDefinition = {
-   colors: Record<string, { values: string[] }>;
-   components: { head: { variants: Record<string, { elements: Array<{ attributes: { fill?: HeadFill } }> }> } };
-  };
-  const definition = JSON.parse(JSON.stringify(openPeeps)) as PeepsDefinition;
-  definition.colors.hair = { values: [value.hairColor.replace('#','')] };
-  Object.values(definition.components.head.variants).forEach(variant=>{
-   variant.elements.forEach(element=>{
-    const fill=element.attributes.fill;
-    if(fill?.type==='color'&&(fill.name==='ink'||fill.name==='headContrast'))fill.name='hair';
-   });
-  });
   const avatarOptions = {
-   seed,
-   size,
-   backgroundColor:['102b45','244d70','35466b'],
-   skinColor:[value.skinTone.replace('#','')],
-   hairColor:[value.hairColor.replace('#','')],
-   hairColorFill:'solid',
-   hairColorOrder:'fixed',
-   inkColor:['302820'],
-   clothingColor:[value.clothingColor.replace('#','')],
-   clothingColorFill:'solid',
-   clothingColorOrder:'fixed',
-   ...(value.accessory!=='headband'?{headVariant:headVariantsByPresentation[value.presentation][value.hairStyle]}:{}),
-   expressionVariant:expressionVariants,
-   ...(value.beard!=='none'?{facialHairVariant:facialHairVariants[value.beard]}:{}),
-   facialHairProbability:value.beard==='none'?0:100,
-   ...(value.accessory==='glasses'?{accessoriesVariant:['glasses','glasses2','glasses3','glasses4','glasses5']}:{}),
-   accessoriesProbability:value.accessory==='glasses'?100:0,
-   maskProbability:0,
-   tags
+    seed,
+    size,
+    backgroundColor:['102b45','244d70','35466b'],
+    skinColor:[value.skinTone.replace('#','')],
+    headContrastColor:[value.hairColor.replace('#','')],
+    headContrastColorFill:'solid',
+    headContrastColorOrder:'fixed',
+    inkColor:['302820'],
+    clothingColor:[value.clothingColor.replace('#','')],
+    clothingColorFill:'solid',
+    clothingColorOrder:'fixed',
+    ...(value.accessory!=='headband'?{headVariant:headVariantsByPresentation[value.presentation][value.hairStyle]}:{}),
+    expressionVariant:expressionVariants,
+    ...(value.beard!=='none'?{facialHairVariant:facialHairVariants[value.beard]}:{}),
+    facialHairProbability:value.beard==='none'?0:100,
+    ...(value.accessory==='glasses'?{accessoriesVariant:['glasses','glasses2','glasses3','glasses4','glasses5']}:{}),
+    accessoriesProbability:value.accessory==='glasses'?100:0,
+    maskProbability:0,
+    tags
   };
-  // The custom "hair" colour group is added dynamically above, so its generated
-  // hairColor option is not present in the imported JSON's static TypeScript type.
-  return new Avatar(new Style(definition as typeof openPeeps),avatarOptions as never).toDataUri();
+  return new Avatar(new Style(openPeeps),avatarOptions as never).toDataUri();
  },[value,size]);
  const garment=value.clothingColor;
  const ink='#302820';

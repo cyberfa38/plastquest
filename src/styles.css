@@ -1714,3 +1714,15 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
 .pq-avatar-builder>header>.pq-avatar-art{justify-self:center;margin-inline:auto}
 .pq-avatar-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 .pq-avatar-collapsed>.pq-avatar-art{justify-self:start}
+
+/* Global notification center */
+.pq-notification-center{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;z-index:10020;font-family:inherit}
+.pq-notification-trigger{position:relative;width:42px;height:42px;border:1px solid var(--border,rgba(148,163,184,.25));border-radius:14px;background:var(--surface,#151923);color:var(--text,#f8fafc);display:grid;place-items:center;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.pq-notification-count{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:#ef4444;color:white;font-size:11px;font-weight:800;display:grid;place-items:center;border:2px solid var(--bg,#0b0e14)}
+.pq-notification-panel{position:absolute;top:50px;right:0;width:min(360px,calc(100vw - 28px));max-height:min(480px,calc(100dvh - 90px));overflow:auto;border:1px solid var(--border,rgba(148,163,184,.22));border-radius:18px;background:var(--surface,#151923);color:var(--text,#f8fafc);box-shadow:0 18px 55px rgba(0,0,0,.32)}
+.pq-notification-panel>header{display:flex;align-items:center;justify-content:space-between;padding:15px;border-bottom:1px solid var(--border,rgba(148,163,184,.16))}
+.pq-notification-panel>header>div{display:grid;gap:3px}.pq-notification-panel>header small,.pq-notification-copy small{color:var(--muted,#9ca3af);font-size:12px}
+.pq-notification-panel>header button{display:flex;align-items:center;gap:5px;background:transparent;border:0;color:var(--accent,#9ca3af);font-size:12px}
+.pq-notification-list{display:grid}.pq-notification-item{display:flex;align-items:center;gap:11px;padding:13px 14px;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--border,rgba(148,163,184,.12));color:inherit;width:100%}
+.pq-notification-item.unread{background:rgba(99,102,241,.09)}.pq-notification-icon{width:34px;height:34px;flex:0 0 34px;border-radius:11px;display:grid;place-items:center;background:rgba(99,102,241,.14);color:var(--accent,#a5b4fc)}
+.pq-notification-copy{min-width:0;flex:1;display:grid;gap:4px}.pq-notification-copy small{line-height:1.35}.pq-notification-empty{padding:20px;color:var(--muted,#9ca3af);font-size:13px;line-height:1.5}

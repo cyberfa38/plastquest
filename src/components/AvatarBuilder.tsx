@@ -60,9 +60,9 @@ function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
   if(value.presentation==='masculine')tags.push('facialHair');
   if(value.presentation==='feminine'||value.presentation==='neutral')tags.push('!facialHair');
   if(value.accessory==='headband')tags.push('headwear:headband');
-  // Appearance colours must never participate in the seed: changing a swatch
-  // should recolour the same character, not roll a different face or hairstyle.
-  const seed=[value.presentation,value.hairStyle,value.beard,value.accessory].join('-');
+  // Keep independent controls independent: beard and accessory changes must not
+  // reroll the head artwork. Colour swatches are applied to this same stable drawing.
+  const seed=[value.presentation,value.hairStyle].join('-');
   return new Avatar(new Style(openPeeps),{
    seed,
    size,

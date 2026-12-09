@@ -1990,10 +1990,10 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
         const stage = body.stage === "start" ? "start" : body.stage === "recover" ? "recover" : "continue";
         let oralLockToken: string | null = null;
         let oralSessionVersion: number | null = null;
+        const oralSessionId = typeof body.sessionId === "string" ? body.sessionId : "";
         try {
         const history: Array<{question:string;answer:string}> = Array.isArray(body.history) ? body.history.slice(-5).map((t:any)=>({question:String(t.question||"").slice(0,1200),answer:String(t.answer||"").slice(0,3000)})) : [];
         if (stage === "continue" && (!history.length || history.some(t=>!t.question||t.answer.length<15))) return json({error:"valid_history_required"},400);
-        const oralSessionId = typeof body.sessionId === "string" ? body.sessionId : "";
         if (stage === "continue" || stage === "recover") {
           if (!oralSessionId || oralSessionId.length > 80) return json({error:"oral_exam_session_required"},400);
           if (!env.DB) return json({error:"database_not_configured"},503);

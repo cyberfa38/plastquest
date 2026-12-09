@@ -62,15 +62,7 @@ function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
     buzz:['shaved1','shaved2','shaved3'],
     none:['noHair1','noHair2','noHair3']
    },
-   neutral: {
-    short:['short1','short2','short3','short4','short5','pomp','mohawk','mohawk2','grayShort','flatTopLong'],
-    curly:['longCurly','longAfro','afro','twists','twists2','dreads1','dreads2','cornrows','cornrows2','bantuKnots'],
-    long:['long','longBangs','longAfro','longCurly','bun','bun2','buns','grayBun','twists'],
-    bob:['medium1','medium2','medium3','mediumBangs','mediumBangs2','mediumBangs3','mediumStraight','bangs','bangs2','grayMedium'],
-    buzz:['shaved1','shaved2','shaved3','flatTop','flatTopLong','mohawk','mohawk2'],
-    none:['noHair1','noHair2','noHair3']
-   }
-  } as const;
+ } as const;
   const facialHairVariants = {
    stubble:['chin','moustache1','moustache2','moustache3','moustache4'],
    short:['goatee1','goatee2','full','moustache5','moustache6','moustache7'],
@@ -84,14 +76,23 @@ function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
   // reroll the head artwork. Colour swatches are applied to this same stable drawing.
   // The character identity is independent from hair, beard, skin and outfit controls.
   const seed=`plastquest-${value.presentation}-${value.characterId}`;
+  type MutablePeepsDefinition = {
+   colors: Record<string,{values:string[];[key:string]:unknown}>;
+   components: { head: { variants: Record<string,{elements:Array<{attributes:Record<string,unknown>}>}> } };
+  };
+  const definition=JSON.parse(JSON.stringify(openPeeps)) as MutablePeepsDefinition;
+  definition.colors.hair={values:[value.hairColor.replace('#','')]};
+  Object.values(definition.components.head.variants).forEach(variant=>{
+   variant.elements.forEach(element=>{
+    const fill=element.attributes.fill as {type?:string;name?:string}|undefined;
+    if(fill?.type==='color'&&(fill.name==='ink'||fill.name==='headContrast'))fill.name='hair';
+   });
+  });
   const avatarOptions = {
     seed,
     size,
     backgroundColor:['102b45','244d70','35466b'],
     skinColor:[value.skinTone.replace('#','')],
-    headContrastColor:[value.hairColor.replace('#','')],
-    headContrastColorFill:'solid',
-    headContrastColorOrder:'fixed',
     inkColor:['302820'],
     clothingColor:[value.clothingColor.replace('#','')],
     clothingColorFill:'solid',
@@ -105,7 +106,7 @@ function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
     maskProbability:0,
     tags
   };
-  return new Avatar(new Style(openPeeps),avatarOptions as never).toDataUri();
+  return new Avatar(new Style(definition as typeof openPeeps),avatarOptions as never).toDataUri();
  },[value,size]);
  const garment=value.clothingColor;
  const ink='#302820';

@@ -1743,3 +1743,41 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
 .friend-request-list article>div{display:grid;gap:3px;min-width:0}.friend-request-list strong{font-size:12px}.friend-request-list small{font-size:10px;color:var(--text-muted)}.friend-request-list .complete-topic{display:flex;align-items:center;gap:6px;white-space:nowrap;padding:8px 11px;font-size:11px}
 @media(max-width:700px){.top-actions{gap:6px}.top-actions .pq-notification-trigger,.top-actions .profile-button{width:32px;height:32px;border-radius:9px}.language-picker.compact{height:30px;padding:0 4px;gap:2px}.language-picker.compact select{width:34px;min-width:34px;font-size:9px}.top-actions .pq-notification-panel{right:-82px;width:min(340px,calc(100vw - 20px))}.friend-requests-highlight{padding:12px;margin:12px 0 16px}}
 @media(max-width:380px){.top-actions{gap:4px}.top-actions .profile-button,.top-actions .pq-notification-trigger{width:29px;height:29px}.language-picker.compact select{width:31px;min-width:31px}}
+
+
+/* Mobile header: reserve a stable slot for the notification bell beside Search. */
+@media(max-width:700px){
+ .topbar{gap:7px;padding-inline:10px}
+ .topbar>.mobile-menu{width:32px;height:32px;flex:0 0 32px}
+ .topbar>.breadcrumb{flex:1 1 auto;min-width:0;margin:0 2px;font-size:8px;letter-spacing:.65px;line-height:1.35;overflow-wrap:anywhere}
+ .topbar>.breadcrumb span{padding-inline:4px}
+ .top-actions{flex:0 0 auto;gap:4px}
+ .top-actions>.theme-switcher{margin:0}
+ .top-actions>.theme-switcher button,
+ .top-actions>.profile-button,
+ .top-actions .pq-notification-trigger{width:30px;height:30px;min-width:30px;border-radius:9px}
+ .top-actions .pq-notification-trigger svg{width:16px;height:16px}
+ .top-actions .language-picker.compact{height:29px;padding-inline:3px;gap:1px}
+ .top-actions .language-picker.compact svg{width:12px;height:12px}
+ .top-actions .language-picker.compact select{width:29px;min-width:29px;font-size:9px}
+ .top-actions .pq-notification-panel{right:-68px;width:min(330px,calc(100vw - 18px))}
+}
+@media(max-width:380px){
+ .topbar{padding-inline:8px;gap:5px}
+ .topbar>.breadcrumb{font-size:7px;letter-spacing:.45px}
+ .top-actions{gap:3px}
+ .top-actions>.theme-switcher button,
+ .top-actions>.profile-button,
+ .top-actions .pq-notification-trigger{width:28px;height:28px;min-width:28px}
+ .top-actions .language-picker.compact select{width:26px;min-width:26px}
+}
+
+/* Keep hair-colour controls immediately visible and easy to tap on phones. */
+.player-profile-page .pq-avatar-field{scroll-margin-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.player-profile-page .pq-avatar-swatches button{width:32px;height:32px;flex:0 0 32px;touch-action:manipulation}
+.player-profile-page .pq-avatar-builder{padding-bottom:20px}
+@media(max-width:700px){
+ .player-profile-page{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+ .player-profile-page .pq-avatar-builder{gap:16px}
+ .player-profile-page .pq-avatar-swatches{gap:10px}
+}

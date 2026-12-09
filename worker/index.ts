@@ -637,6 +637,30 @@ export default {
         if (!(results[0]?.meta?.changes || 0)) return json({ received: true, duplicate: true });
         return json({ received: true, duplicate: false, entitlementUpdated: !!(nextPlan && nextStatus) });
       }
+      if (url.pathname === "/api/account/display-name" && (request.method === "GET" || request.method === "PATCH")) {
+        const sessionResult = await requireSession(request, env, url.origin);
+        if (sessionResult.ok === false) return sessionResult.response;
+        if (!env.DB) return json({ error: "database_not_configured" }, 503);
+        const user = sessionResult.user;
+        await ensureProfile(env, user);
+        if (request.method === "GET") {
+          const profile = await env.DB.prepare("SELECT display_name, name_change_used FROM member_profiles WHERE user_id=?")
+            .bind(user.id).first<{display_name:string;name_change_used:number}>();
+          return json({ displayName: profile?.display_name || user.name || "Resident", canChangeName: !profile?.name_change_used });
+        }
+        let body: any;
+        try { body = await request.json(); } catch { return json({ error: "invalid_request" }, 400); }
+        const displayName = typeof body?.displayName === "string" ? body.displayName.trim().split(/\\s+/).filter(Boolean).join(" ") : "";
+        if (displayName.length < 2 || displayName.length > 40) return json({ error: "invalid_display_name", message: "Name must be 2–40 characters." }, 400);
+        const results = await env.DB.batch([
+          env.DB.prepare("UPDATE member_profiles SET display_name=?,name_change_used=1,updated_at=CURRENT_TIMESTAMP WHERE user_id=? AND name_change_used=0")
+            .bind(displayName, user.id),
+          env.DB.prepare("UPDATE user SET name=?,updatedAt=CURRENT_TIMESTAMP WHERE id=? AND EXISTS(SELECT 1 FROM member_profiles WHERE user_id=? AND name_change_used=1 AND display_name=?)")
+            .bind(displayName, user.id, user.id, displayName)
+        ]);
+        if (!(results[0]?.meta?.changes || 0)) return json({ error: "name_change_already_used", message: "Your one-time display-name change has already been used." }, 409);
+        return json({ displayName, canChangeName: false, updated: true });
+      }
       if (url.pathname === "/api/account/avatar" && (request.method === "GET" || request.method === "POST")) {
         const sessionResult = await requireSession(request, env, url.origin);
         if (sessionResult.ok === false) return sessionResult.response;

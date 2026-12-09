@@ -51,6 +51,7 @@ export default function AIOralExam({onComplete,initialTopic,onQuotaReached}:Prop
  const [questionSeconds,setQuestionSeconds]=useState(0);
  const [started,setStarted]=useState(false);
  const [loading,setLoading]=useState(false);
+ const actionInFlightRef=useRef(false);
  const [loadingMessage,setLoadingMessage]=useState('');
  const [turns,setTurns]=useState<Turn[]>([]);
  const [draft,setDraft]=useState('');
@@ -79,6 +80,8 @@ export default function AIOralExam({onComplete,initialTopic,onQuotaReached}:Prop
   }catch{setListening(false);setError('Microphone permission denied or unavailable. Please allow microphone access.')}
  }
  async function call(stage:string,history:Turn[]){
+  if(actionInFlightRef.current)return null;
+  actionInFlightRef.current=true;
   setLoading(true);setError('');setLoadingMessage(stage==='start'?'Preparing your first clinical question…':history.length>=5?'Scoring your exam and preparing the final report…':'Reviewing your answer and preparing the next question…');
   try{
    const r=await fetch('/api/ai/oral-exam',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({topic,stage,history,examProfile,sessionId:stage==='start'?null:sessionId})});
@@ -87,20 +90,22 @@ export default function AIOralExam({onComplete,initialTopic,onQuotaReached}:Prop
     if(r.status===429&&(d?.error==='ai_quota_exceeded'||d?.error==='quota_exceeded')){onQuotaReached?.();throw new Error('Your daily AI Oral Exam quota is used up. Upgrade options are available in PLASTQUEST Pro.')}
     if(r.status===401)throw new Error('Please sign in or create a PLASTQUEST account first. Your exam session requires an authenticated account.');
     if(r.status===409&&d?.error==='oral_exam_session_conflict')throw new Error('This exam session has changed. Reload the saved session and try again.');
+    if(r.status===409&&d?.error==='oral_exam_session_busy')throw new Error('This exam step is already processing. Please wait a moment, then reload your saved exam.');
     if(r.status===502||r.status===503)throw new Error('The oral examination is temporarily unavailable. Your saved session is safe—please try again shortly.');
     throw new Error('We could not continue this exam step. Your answer is safe—please try again.');
    }
    fetch('/api/entitlements',{credentials:'include'}).then(x=>x.ok?x.json():null).then(x=>{if(x)setEntitlements(x)}).catch(()=>{});
    return d as OralExamResponse;
-  }catch(e){const message=e instanceof Error?e.message:'';const safeMessages=['Your daily AI Oral Exam','Please sign in','This exam session has changed','The oral examination is temporarily','We could not continue'];setError(safeMessages.some(prefix=>message.startsWith(prefix))?message:'The oral examination is temporarily unavailable. Your saved session is safe—please try again shortly.');return null}
-  finally{setLoading(false);setLoadingMessage('')}
+  }catch(e){const message=e instanceof Error?e.message:'';const safeMessages=['Your daily AI Oral Exam','Please sign in','This exam session has changed','This exam step is already processing','The oral examination is temporarily','We could not continue'];setError(safeMessages.some(prefix=>message.startsWith(prefix))?message:'The oral examination is temporarily unavailable. Your saved session is safe—please try again shortly.');return null}
+  finally{actionInFlightRef.current=false;setLoading(false);setLoadingMessage('')}
  }
  async function refreshSavedSessions(){try{const r=await fetch('/api/ai/oral-exam/sessions',{credentials:'include'});const d=await r.json();if(r.ok&&Array.isArray(d.sessions))setSavedSessions(d.sessions)}catch{}}
  async function openSavedSession(id:string){try{const r=await fetch('/api/ai/oral-exam/session?id='+encodeURIComponent(id),{credentials:'include'});let d:any=null;try{d=await r.json()}catch{d=null}if(!r.ok||!d?.session){if(r.status===401)throw new Error('Please sign in to open your saved exam.');if(r.status===404)throw new Error('This saved exam could not be found.');throw new Error('We could not open this saved exam. Please try again shortly.')}const s=d.session;setSessionId(s.id);setTopic(s.topic);setExamProfile(s.examProfile);setTurns(Array.isArray(s.turns)?s.turns:[]);setQuestion(s.currentQuestion||'');setFeedback(s.feedback||'');setDraft(s.pendingAnswer||'');setResult(normalizeOralExamResponse(s.result));setRecoverableReport(s.status==='completed'&&!s.result&&Array.isArray(s.turns)&&s.turns.length===5);setStarted(true);setExamStartedAt(Date.now());setQuestionStartedAt(Date.now());setElapsedSeconds(0);setQuestionSeconds(0);setEarnedXP(0);setError('')}catch(e){const message=e instanceof Error?e.message:'';setError(message.startsWith('Please sign in')||message.startsWith('This saved exam')||message.startsWith('We could not open')?message:'We could not open this saved exam. Please try again shortly.')}}
  async function begin(){const d=await call('start',[]);if(d?.nextQuestion){setEntitlements(prev=>{const q=prev?.features?.ai_oral_exam;if(!prev||!q)return prev;return{...prev,features:{...prev.features,ai_oral_exam:{...q,used:q.used+1,remaining:Math.max(0,q.remaining-1)}}}});const now=Date.now();setSessionId(d.sessionId||null);setExamStartedAt(now);setQuestionStartedAt(now);setElapsedSeconds(0);setQuestionSeconds(0);setQuestion(d.nextQuestion);setStarted(true);setTurns([]);setResult(null);setFeedback('');void refreshSavedSessions()}}
  async function submit(){if(draft.trim().length<15)return;const h=[...turns,{question,answer:draft.trim()}];const d=await call('continue',h);if(d){setTurns(h);setDraft('');if(d.sessionId)setSessionId(d.sessionId);setFeedback(d.examinerFeedback||'');if(d.finished || (h.length>=5 && typeof d.score==="number")){const safeResult=normalizeOralExamResponse(d);if(!safeResult){setError('The examiner report could not be displayed. Your completed exam is saved; please reopen it from Saved Oral Exams.');void refreshSavedSessions();return;}setResult({...safeResult,finished:true});const score=Number(safeResult.score||0),maxScore=Number(safeResult.maxScore||10);const xpAwarded=Math.max(25,Math.min(75,Math.round(25+score/Math.max(1,maxScore)*50)));setEarnedXP(xpAwarded);onComplete?.({date:new Date().toISOString(),topic,score,maxScore,xpAwarded,weakPoints:safeResult.weakPointTags||[],rubricScores:safeResult.rubricScores||{}});}else if(d.nextQuestion){setQuestion(d.nextQuestion);setQuestionStartedAt(Date.now());setQuestionSeconds(0)}void refreshSavedSessions()}}
  async function recoverSavedReport(){
-  if(!sessionId||turns.length!==5)return;
+  if(!sessionId||turns.length!==5||actionInFlightRef.current)return;
+  actionInFlightRef.current=true;
   setLoading(true);setError('');setLoadingMessage('Recovering your saved examiner report…');
   try{
    const response=await fetch('/api/ai/oral-exam',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({topic,stage:'recover',history:turns,examProfile,sessionId})});
@@ -115,7 +120,7 @@ export default function AIOralExam({onComplete,initialTopic,onQuotaReached}:Prop
    onComplete?.({date:new Date().toISOString(),topic,score,maxScore,xpAwarded,weakPoints:safe.weakPointTags||[],rubricScores:safe.rubricScores||{}});
    void refreshSavedSessions();
   }catch(e){setError(e instanceof Error?e.message:'We could not recover this report yet. Your five answers remain saved.')}
-  finally{setLoading(false);setLoadingMessage('')}
+  finally{actionInFlightRef.current=false;setLoading(false);setLoadingMessage('')}
  }
  function reset(){setStarted(false);setSessionId(null);setTurns([]);setQuestion('');setDraft('');setFeedback('');setResult(null);setRecoverableReport(false);setEarnedXP(0);setExamStartedAt(null);setQuestionStartedAt(null);setElapsedSeconds(0);setQuestionSeconds(0)}
  const formatTime=(seconds:number)=>{const m=Math.floor(seconds/60),sec=seconds%60;return String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')};

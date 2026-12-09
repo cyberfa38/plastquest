@@ -85,7 +85,37 @@ function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
    tags
   }).toDataUri();
  },[value,size]);
- return <img key={`${value.hairColor}-${value.hairStyle}-${value.skinTone}-${value.beard}-${value.accessory}-${value.clothingColor}`} src={avatar} width={size} height={size} alt="Custom illustrated surgeon avatar" loading="eager" decoding="async"/>;
+ const garment=value.clothingColor;
+ const ink='#302820';
+ return <svg viewBox="0 0 120 120" width={size} height={size} role="img" aria-label={`Illustrated surgeon avatar wearing ${value.outfit}`} xmlns="http://www.w3.org/2000/svg">
+  <image href={avatar} x="0" y="0" width="120" height="120" preserveAspectRatio="xMidYMid meet"/>
+  {value.outfit==='white-coat'&&<g stroke={ink} strokeWidth="1.35" strokeLinejoin="round" strokeLinecap="round">
+   <path d="M18 120 Q19 91 38 82 L51 77 L60 84 L69 77 L82 82 Q101 91 102 120Z" fill={garment}/>
+   <path d="M48 79 L60 91 L53 120 L37 120 L45 94 L36 86Z" fill="#F8FAFC"/>
+   <path d="M72 79 L60 91 L67 120 L83 120 L75 94 L84 86Z" fill="#F8FAFC"/>
+   <path d="M48 79 L60 91 L54 99 L43 86Z M72 79 L60 91 L66 99 L77 86Z" fill="#DCE6EF"/>
+   <path d="M60 91 L60 119 M77 101 L88 101 L87 111 L75 111Z" fill="none"/>
+   <path d="M58 101 L62 101 M58 108 L62 108" fill="none"/>
+  </g>}
+  {value.outfit==='scrubs'&&<g stroke={ink} strokeWidth="1.35" strokeLinejoin="round" strokeLinecap="round">
+   <path d="M18 120 Q19 91 38 82 L51 77 L60 89 L69 77 L82 82 Q101 91 102 120Z" fill={garment}/>
+   <path d="M48 79 L60 94 L72 79 L67 77 L60 85 L53 77Z" fill="#D9E7EA"/>
+   <path d="M60 94 L60 120 M27 101 L39 101 L39 111 L26 111Z M81 101 L94 101 L94 111 L81 111Z" fill="none"/>
+  </g>}
+  {value.outfit==='surgical-gown'&&<g stroke={ink} strokeWidth="1.35" strokeLinejoin="round" strokeLinecap="round">
+   <path d="M18 120 Q19 91 38 82 L51 77 L60 88 L69 77 L82 82 Q101 91 102 120Z" fill={garment}/>
+   <path d="M49 79 L60 91 L48 108 L42 91Z" fill="#D7E9EF"/>
+   <path d="M71 79 L60 91 L72 108 L78 91Z" fill="#D7E9EF"/>
+   <path d="M60 91 L60 120 M48 108 L72 108" fill="none"/>
+   <path d="M44 113 Q51 109 56 114 M64 114 Q69 109 76 113" fill="none"/>
+  </g>}
+  {value.outfit==='casual'&&<g stroke={ink} strokeWidth="1.35" strokeLinejoin="round" strokeLinecap="round">
+   <path d="M18 120 Q19 91 38 82 L51 77 L60 85 L69 77 L82 82 Q101 91 102 120Z" fill={garment}/>
+   <path d="M49 79 Q60 98 71 79" fill="none" strokeWidth="2.2"/>
+   <path d="M39 91 L45 97 M81 91 L75 97" fill="none"/>
+   <path d="M60 100 L60 120" fill="none" strokeDasharray="2 3"/>
+  </g>}
+ </svg>;
 }
 export function AvatarPreview({value,size=160}:{value:AvatarConfig;size?:number}){return <div className="pq-avatar-art"><AvatarArt value={value} size={size}/></div>}
 export default function AvatarBuilder({value,onChange,title='Create your surgeon avatar',compact=false}:{value?:AvatarConfig;onChange?:(v:AvatarConfig)=>void;title?:string;compact?:boolean}){

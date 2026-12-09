@@ -1823,3 +1823,12 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
 .account-name-locked{display:grid;gap:5px}
 .account-name-locked b{font-size:11px}
 @media(max-width:420px){.account-name-change>div{align-items:stretch;flex-direction:column}.account-name-change button{width:100%}}
+
+
+/* Membership: readable cloud-sync status in both themes. */
+.account-card .account-message.success{
+  color:var(--success)!important;
+  background:var(--success-soft);
+  border:1px solid color-mix(in srgb,var(--success) 34%,var(--accent-border));
+  font-weight:650;
+}

@@ -1784,3 +1784,28 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
  .player-profile-page .pq-avatar-builder{gap:16px}
  .player-profile-page .pq-avatar-swatches{gap:10px}
 }
+
+ 
+/* Avatar editor polish: denser controls, tighter spacing, and clearer tap targets. */
+.pq-avatar-builder{gap:10px;padding:13px}
+.pq-avatar-builder>header{gap:12px}
+.pq-avatar-builder>header>.pq-avatar-art{width:128px;height:128px}
+.pq-avatar-field{gap:5px}
+.pq-avatar-choices{gap:5px}
+.pq-avatar-choices button{min-height:30px;padding:5px 8px;font-size:9px;border-radius:8px}
+.pq-avatar-swatches{gap:7px}
+.pq-avatar-builder>footer{padding-top:2px}
+@media(max-width:600px){
+ .pq-avatar-builder{gap:9px;padding:12px}
+ .pq-avatar-builder>header{gap:9px}
+ .pq-avatar-builder>header>.pq-avatar-art{width:96px;height:96px}
+ .pq-avatar-choices{gap:5px}
+ .pq-avatar-choices button{min-height:29px;padding:5px 7px;font-size:9px}
+ .pq-avatar-field>b{font-size:10px}
+ .pq-avatar-swatches{gap:7px}
+}
+@media(max-width:380px){
+ .pq-avatar-builder>header{grid-template-columns:minmax(0,1fr) 88px}
+ .pq-avatar-builder>header>.pq-avatar-art{grid-row:auto;justify-self:end;width:88px;height:88px}
+ .pq-avatar-builder>header>div{grid-row:auto}
+}

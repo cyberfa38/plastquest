@@ -1705,7 +1705,7 @@ ${chunk}`;
           const totalXp=userRows?.total||0;
           let rows;
           let league:any=null;
-          const proStatusExpr=`CASE WHEN e.plan='pro' AND e.status IN ('active','trialing','cancelled') AND ((e.current_period_end IS NULL AND e.status!='cancelled') OR e.current_period_end>CURRENT_TIMESTAMP) THEN 1 ELSE 0 END`;
+          const proStatusExpr=`CASE WHEN e.plan='pro' AND e.status IN ('active','trialing','cancelled') AND ((e.current_period_end IS NULL AND e.status!='cancelled') OR julianday(e.current_period_end)>julianday('now')) THEN 1 ELSE 0 END`;
           if(url.pathname==="/api/ranking/season"&&period==="weekly"){
             const tiers=[{name:"Bronze",icon:"🥉",minXP:0,next:"Silver",nextXP:500},{name:"Silver",icon:"🥈",minXP:500,next:"Gold",nextXP:1500},{name:"Gold",icon:"🥇",minXP:1500,next:"Platinum",nextXP:3500},{name:"Platinum",icon:"💎",minXP:3500,next:"Diamond",nextXP:7500},{name:"Diamond",icon:"🏆",minXP:7500,next:"Master",nextXP:15000},{name:"Master",icon:"👑",minXP:15000,next:null,nextXP:null}];
             const result=await env.DB!.prepare(`SELECT p.user_id,p.display_name,p.avatar_json,COALESCE(SUM(x.amount),0) xp,${proStatusExpr} AS is_pro

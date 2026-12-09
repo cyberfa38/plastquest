@@ -31,7 +31,7 @@ export type AvatarConfig = {
   hairColor: string;
   expression: 'calm' | 'smile' | 'smileBig' | 'smileTeethGap' | 'cheeky' | 'explaining' | 'serious' | 'concerned' | 'awe' | 'tired';
   beard: 'none' | 'stubble' | 'short' | 'full';
-  accessory: 'none' | 'glasses' | 'headband';
+  accessory: 'none' | 'glasses' | 'headband' | 'mask';
   outfit: 'scrubs';
   clothingColor: string;
 };
@@ -47,7 +47,7 @@ function normalizeAvatarConfig(raw:unknown):AvatarConfig{
   skinTone:color(value.skinTone,DEFAULT_AVATAR.skinTone),
   hairStyle:isChoice(value.hairStyle,['short','curly','long','bob','buzz','none'] as const)?value.hairStyle:DEFAULT_AVATAR.hairStyle,
   hairColor:color(value.hairColor,DEFAULT_AVATAR.hairColor),
-  expression:isChoice(value.expression,['calm','smile','smileBig','smileTeethGap','cheeky','explaining','serious','concerned','awe','tired'] as const)?value.expression:DEFAULT_AVATAR.expression,
+  expression:isChoice(value.expression,['calm','smile','smileBig','cheeky','serious','awe'] as const)?value.expression:DEFAULT_AVATAR.expression,
   beard:isChoice(value.beard,['none','stubble','short','full'] as const)?value.beard:DEFAULT_AVATAR.beard,
   accessory:isChoice(value.accessory,['none','glasses','headband'] as const)?value.accessory:DEFAULT_AVATAR.accessory,
   outfit:'scrubs',
@@ -64,7 +64,7 @@ const scrubColors=[
  ['Charcoal','#46515F'],['Black','#17191E'],['White','#F5F7FA']
 ] as const;
 const beards:AvatarConfig['beard'][]=['none','stubble','short','full'];
-const expressionVariants=['calm','smile','smileBig','smileTeethGap','cheeky','explaining','serious','concerned','awe','tired'] as const;
+const expressionVariants=['calm','smile','smileBig','cheeky','serious','awe'] as const;
 function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
  const avatar=useMemo(()=>{
   const tags:string[]=['mood:positive'];
@@ -101,7 +101,7 @@ function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
   const avatarOptions = {
     seed,
     size,
-    backgroundColor:['102b45','244d70','35466b'],
+    backgroundColor:['355a78','456b89','557c99'],
     skinColor:[value.skinTone.replace('#','')],
     headContrastColor:[value.hairColor.replace('#','')],
     headContrastColorFill:'solid',
@@ -116,7 +116,8 @@ function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
     facialHairProbability:value.beard==='none'?0:100,
     ...(value.accessory==='glasses'?{accessoriesVariant:['glasses','glasses2','glasses3','glasses4','glasses5']}:{}),
     accessoriesProbability:value.accessory==='glasses'?100:0,
-    maskProbability:0,
+    maskVariant:['medicalMask','respirator'],
+    maskProbability:value.accessory==='mask'?100:0,
     tags
   };
   return new Avatar(new Style(openPeepsHairColorStyle),avatarOptions as never).toDataUri();
@@ -149,12 +150,12 @@ export default function AvatarBuilder({value,onChange,title='Create your surgeon
   <div className="pq-avatar-field"><b>Character appearance</b><div className="pq-avatar-choices">{(['masculine','feminine'] as const).map(x=><button type="button" key={x} className={avatar.presentation===x?'selected':''} aria-pressed={avatar.presentation===x} onClick={()=>update({presentation:x,...(x==='feminine'?{beard:'none'}:{})})}>{x==='masculine'?'Masculine':'Feminine'}{avatar.presentation===x&&<Check size={14}/>}</button>)}</div></div>
   <div className="pq-avatar-field"><b>Skin tone</b><div className="pq-avatar-swatches">{tones.map(([name,color])=><button key={color} title={name} aria-label={name} className={avatar.skinTone===color?'selected':''} style={{'--swatch':color} as React.CSSProperties} onClick={()=>update({skinTone:color})}/>)}</div></div>
   <div className="pq-avatar-field"><b>Hair colour</b><div className="pq-avatar-swatches">{hairs.map(([name,color])=><button type="button" key={color} title={name} aria-label={name} aria-pressed={avatar.hairColor===color} className={avatar.hairColor===color?'selected':''} style={{'--swatch':color} as React.CSSProperties} onClick={()=>update({hairColor:color})}/>)}</div></div>
-  <div className="pq-avatar-field"><b>Expression</b><div className="pq-avatar-choices">{expressionVariants.map(x=><button type="button" key={x} className={avatar.expression===x?'selected':''} aria-pressed={avatar.expression===x} onClick={()=>update({expression:x})}>{({calm:'Neutral',smile:'Smile',smileBig:'Big smile',smileTeethGap:'Open smile',cheeky:'Cheeky',explaining:'Explaining',serious:'Serious',concerned:'Concerned',awe:'Surprised',tired:'Tired'} as const)[x]}</button>)}</div></div>
+  <div className="pq-avatar-field"><b>Expression</b><div className="pq-avatar-choices">{expressionVariants.map(x=><button type="button" key={x} className={avatar.expression===x?'selected':''} aria-pressed={avatar.expression===x} onClick={()=>update({expression:x})}>{({calm:'Neutral',smile:'Smile',smileBig:'Big smile',cheeky:'Cheeky',serious:'Serious',awe:'Surprised'} as const)[x]}</button>)}</div></div>
   <div className="pq-avatar-field"><b>{avatar.presentation==='masculine'?'Masculine hairstyles':'Feminine hairstyles'}</b><div className="pq-avatar-choices">{hairstylesByPresentation[avatar.presentation].map(x=><button type="button" key={x} className={avatar.hairStyle===x?'selected':''} aria-pressed={avatar.hairStyle===x} onClick={()=>update({hairStyle:x as AvatarConfig['hairStyle']})}>{x==='none'?'No hair':x[0].toUpperCase()+x.slice(1)}</button>)}</div></div>
   {avatar.presentation==='masculine'&&<div className="pq-avatar-field"><b>Facial hair</b><div className="pq-avatar-choices">{beards.map(x=><button key={x} className={avatar.beard===x?'selected':''} onClick={()=>update({beard:x})}>{x[0].toUpperCase()+x.slice(1)}</button>)}</div></div>}
   <div className="pq-avatar-field"><b>Outfit</b><div className="pq-avatar-choices"><button type="button" className="selected" aria-pressed="true">Scrubs</button></div></div>
   <div className="pq-avatar-field"><b>Scrubs colour</b><div className="pq-avatar-swatches pq-scrub-swatches">{scrubColors.map(([name,color])=><button type="button" key={color} title={name} aria-label={name} aria-pressed={avatar.clothingColor===color} className={avatar.clothingColor===color?'selected':''} style={{'--swatch':color} as React.CSSProperties} onClick={()=>update({clothingColor:color})}/>)}</div></div>
-  <div className="pq-avatar-field"><b>Accessory</b><div className="pq-avatar-choices">{(['none','glasses','headband'] as const).map(x=><button key={x} className={avatar.accessory===x?'selected':''} onClick={()=>update({accessory:x})}>{x==='none'?'None':x[0].toUpperCase()+x.slice(1)}</button>)}</div></div>
+  <div className="pq-avatar-field"><b>Accessory</b><div className="pq-avatar-choices">{(['none','glasses','headband','mask'] as const).map(x=><button type="button" key={x} className={avatar.accessory===x?'selected':''} aria-pressed={avatar.accessory===x} onClick={()=>update({accessory:x})}>{x==='none'?'None':x==='mask'?'Medical mask':x[0].toUpperCase()+x.slice(1)}</button>)}</div></div>
   <footer><button className="complete-topic" onClick={()=>void save()}>Save avatar</button>{saved&&<small>Avatar saved to your account.</small>}</footer>
  </section>;
 }

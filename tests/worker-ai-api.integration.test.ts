@@ -653,6 +653,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(finalBody.finished).toBe(true);
     expect(finalBody.score).toBe(7);
     expect(finalBody.maxScore).toBe(10);
+    expect((finalBody as any).weakPointTags).toEqual(["investigations"]);
     const saved = await env.DB.prepare(
       "SELECT status, result_json FROM ai_oral_exam_sessions WHERE id=? AND user_id=?"
     ).bind(startBody.sessionId, userId).first<{ status: string; result_json: string }>();

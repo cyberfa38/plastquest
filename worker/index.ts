@@ -1705,25 +1705,28 @@ ${chunk}`;
           const totalXp=userRows?.total||0;
           let rows;
           let league:any=null;
-          const proStatusExpr=`CASE WHEN p.role='admin' OR (e.plan='pro' AND e.status IN ('active','trialing','cancelled') AND ((e.current_period_end IS NULL AND e.status!='cancelled') OR julianday(e.current_period_end)>julianday('now'))) THEN 1 ELSE 0 END`;
+          const proStatusExpr=`CASE WHEN p.role='admin' OR lower(u.email) IN (SELECT lower(value) FROM json_each(?)) OR (e.plan='pro' AND e.status IN ('active','trialing','cancelled') AND ((e.current_period_end IS NULL AND e.status!='cancelled') OR julianday(e.current_period_end)>julianday('now'))) THEN 1 ELSE 0 END`;
+          const adminEmails=(env.TRANSLATION_METRICS_ADMIN_EMAILS||'').split(',').map(value=>value.trim().toLowerCase()).filter(Boolean);
+          const adminEmailsJson=JSON.stringify(adminEmails);
           if(url.pathname==="/api/ranking/season"&&period==="weekly"){
             const tiers=[{name:"Bronze",icon:"🥉",minXP:0,next:"Silver",nextXP:500},{name:"Silver",icon:"🥈",minXP:500,next:"Gold",nextXP:1500},{name:"Gold",icon:"🥇",minXP:1500,next:"Platinum",nextXP:3500},{name:"Platinum",icon:"💎",minXP:3500,next:"Diamond",nextXP:7500},{name:"Diamond",icon:"🏆",minXP:7500,next:"Master",nextXP:15000},{name:"Master",icon:"👑",minXP:15000,next:null,nextXP:null}];
             const result=await env.DB!.prepare(`SELECT p.user_id,p.display_name,p.avatar_json,COALESCE(SUM(x.amount),0) xp,${proStatusExpr} AS is_pro
               FROM member_profiles p
               LEFT JOIN user_entitlements e ON e.user_id=p.user_id
+              LEFT JOIN user u ON u.id=p.user_id
               LEFT JOIN xp_transactions x ON x.user_id=p.user_id AND x.created_at>=? AND x.created_at<?
               WHERE p.ranking_public=1
                 AND NOT EXISTS (SELECT 1 FROM member_friends b WHERE b.status='blocked' AND ((b.user_id=? AND b.friend_user_id=p.user_id) OR (b.friend_user_id=? AND b.user_id=p.user_id)))
               GROUP BY p.user_id
-              ORDER BY xp DESC,p.display_name ASC LIMIT 1000`).bind(bounds.start,bounds.end,user.id,user.id).all<any>();
+              ORDER BY xp DESC,p.display_name ASC LIMIT 1000`).bind(bounds.start,bounds.end,user.id,user.id,adminEmailsJson).all<any>();
             const allRows=result.results||[];
             const ownTier=[...tiers].reverse().find(t=>totalXp>=t.minXP)||tiers[0];
             league=ownTier;
             rows={results:allRows.filter((row:any)=>{const tier=[...tiers].reverse().find(t=>Number(row.xp)>=t.minXP)||tiers[0];return tier.name===ownTier.name;}).slice(0,100)};
           }else if(url.pathname.endsWith("/friends")){
-            rows=await env.DB!.prepare(`SELECT p.user_id,p.display_name,p.avatar_json,COALESCE(SUM(x.amount),0) xp,${proStatusExpr} AS is_pro FROM member_profiles p LEFT JOIN user_entitlements e ON e.user_id=p.user_id LEFT JOIN xp_transactions x ON x.user_id=p.user_id AND (?='lifetime' OR x.created_at>=? AND x.created_at<?) WHERE p.ranking_public=1 AND (p.user_id=? OR p.user_id IN (SELECT friend_user_id FROM member_friends WHERE user_id=? AND status='accepted')) AND (p.user_id=? OR NOT EXISTS (SELECT 1 FROM member_friends b WHERE b.status='blocked' AND ((b.user_id=? AND b.friend_user_id=p.user_id) OR (b.friend_user_id=? AND b.user_id=p.user_id)))) GROUP BY p.user_id ORDER BY xp DESC,p.display_name ASC LIMIT 100`).bind(period,bounds.start,bounds.end,user.id,user.id,user.id,user.id,user.id).all<any>();
+            rows=await env.DB!.prepare(`SELECT p.user_id,p.display_name,p.avatar_json,COALESCE(SUM(x.amount),0) xp,${proStatusExpr} AS is_pro FROM member_profiles p LEFT JOIN user_entitlements e ON e.user_id=p.user_id LEFT JOIN user u ON u.id=p.user_id LEFT JOIN xp_transactions x ON x.user_id=p.user_id AND (?='lifetime' OR x.created_at>=? AND x.created_at<?) WHERE p.ranking_public=1 AND (p.user_id=? OR p.user_id IN (SELECT friend_user_id FROM member_friends WHERE user_id=? AND status='accepted')) AND (p.user_id=? OR NOT EXISTS (SELECT 1 FROM member_friends b WHERE b.status='blocked' AND ((b.user_id=? AND b.friend_user_id=p.user_id) OR (b.friend_user_id=? AND b.user_id=p.user_id)))) GROUP BY p.user_id ORDER BY xp DESC,p.display_name ASC LIMIT 100`).bind(period,bounds.start,bounds.end,user.id,user.id,user.id,user.id,user.id,adminEmailsJson).all<any>();
           }else{
-            rows=await env.DB!.prepare(`SELECT p.user_id,p.display_name,p.avatar_json,COALESCE(SUM(x.amount),0) xp,${proStatusExpr} AS is_pro FROM member_profiles p LEFT JOIN user_entitlements e ON e.user_id=p.user_id LEFT JOIN xp_transactions x ON x.user_id=p.user_id AND (?='lifetime' OR x.created_at>=? AND x.created_at<?) WHERE p.ranking_public=1 AND (p.user_id=? OR NOT EXISTS (SELECT 1 FROM member_friends b WHERE b.status='blocked' AND ((b.user_id=? AND b.friend_user_id=p.user_id) OR (b.friend_user_id=? AND b.user_id=p.user_id)))) GROUP BY p.user_id ORDER BY xp DESC,p.display_name ASC LIMIT 100`).bind(period,bounds.start,bounds.end,user.id,user.id,user.id).all<any>();
+            rows=await env.DB!.prepare(`SELECT p.user_id,p.display_name,p.avatar_json,COALESCE(SUM(x.amount),0) xp,${proStatusExpr} AS is_pro FROM member_profiles p LEFT JOIN user_entitlements e ON e.user_id=p.user_id LEFT JOIN xp_transactions x ON x.user_id=p.user_id AND (?='lifetime' OR x.created_at>=? AND x.created_at<?) WHERE p.ranking_public=1 AND (p.user_id=? OR NOT EXISTS (SELECT 1 FROM member_friends b WHERE b.status='blocked' AND ((b.user_id=? AND b.friend_user_id=p.user_id) OR (b.friend_user_id=? AND b.user_id=p.user_id)))) GROUP BY p.user_id ORDER BY xp DESC,p.display_name ASC LIMIT 100`).bind(period,bounds.start,bounds.end,user.id,user.id,user.id,adminEmailsJson).all<any>();
           }
           const list=rows.results||[];const rank=list.findIndex((r:any)=>r.user_id===user.id)+1;
           return json({period,league,season:{startsAt:period==="lifetime"?null:bounds.start,endsAt:period==="lifetime"?null:bounds.end},you:{userId:user.id,xp:totalXp,rank:rank||null},leaderboard:list.map((r:any,i:number)=>({rank:i+1,userId:r.user_id,displayName:r.display_name,avatar:r.avatar_json?JSON.parse(r.avatar_json):null,xp:r.xp,isYou:r.user_id===user.id,isPro:!!r.is_pro}))});

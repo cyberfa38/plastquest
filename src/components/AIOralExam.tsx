@@ -4,15 +4,39 @@ type Turn={question:string;answer:string};
 type SavedExamSession={id:string;topic:string;examProfile:ExamProfile;status:'active'|'completed';turnCount:number;updatedAt:string};
 type OralRecord={date:string;topic:string;score:number;maxScore:number;xpAwarded:number;weakPoints:string[];rubricScores?:Record<string,number>};type ExamProfile='EBOPRAS'|'ABPS';type Entitlements={plan:'free'|'pro';features?:{ai_oral_exam?:{limit:number;used:number;remaining:number}};resetsAt?:string};type Props={onComplete?:(record:OralRecord)=>void;initialTopic?:string|null;onQuotaReached?:()=>void};type QuestionReview={question:string;candidateAnswer:string;missingPoints:string[];idealAnswer:string;expectedPoints:string[];whyItMatters:string};type OralExamResponse={sessionId?:string;caseSummary?:string;prioritizedAssessment?:string[];focusedHistoryAndExamination?:string[];investigations?:{test:string;purpose:string;expectedFinding:string}[];likelyDiagnosisAndClassification?:string;stepByStepManagement?:{step:string;action:string;rationale:string}[];biologicalOptimization?:string[];perioperativePlan?:string[];complicationsAndMonitoring?:{complication:string;monitoring:string;action:string}[];rehabilitationAndFollowUp?:string[];idealOralAnswer?:string;nextQuestion?:string;examinerFeedback?:string;finished?:boolean;summary?:string;score?:number;maxScore?:number;strengths?:string[];criticalOmissions?:string[];weakPointTags?:string[];rubricScores?:Record<string,number>;questionReviews?:QuestionReview[]};
 
+const ORAL_EXAM_RUBRIC_KEYS = [
+  'safety_and_prioritisation',
+  'clinical_knowledge',
+  'investigations_and_diagnosis',
+  'management_and_reconstruction',
+  'communication_and_structure',
+] as const;
+
+function calculateOralExamXP(score: number | undefined, maxScore: number): number {
+  if (typeof score !== 'number' || !Number.isFinite(score) || score < 0 || score > 10 || maxScore !== 10) return 0;
+  return Math.max(25, Math.min(75, Math.round(25 + score / 10 * 50)));
+}
+
 function normalizeOralExamResponse(value: unknown): OralExamResponse | null {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
   const raw = value as Record<string, any>;
   const strings = (v: unknown): string[] => Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [];
   const objects = (v: unknown): Record<string, any>[] => Array.isArray(v) ? v.filter(x => !!x && typeof x === 'object' && !Array.isArray(x)) : [];
   const rubricRaw = raw.rubricScores && typeof raw.rubricScores === 'object' && !Array.isArray(raw.rubricScores) ? raw.rubricScores : {};
-  const rubricScores = Object.fromEntries(Object.entries(rubricRaw).filter(([, v]) => typeof v === 'number' && Number.isFinite(v))) as Record<string, number>;
+  const rubricScores = Object.fromEntries(ORAL_EXAM_RUBRIC_KEYS
+    .filter(key => typeof rubricRaw[key] === 'number' && Number.isFinite(rubricRaw[key]) && rubricRaw[key] >= 0 && rubricRaw[key] <= 10)
+    .map(key => [key, rubricRaw[key]])) as Record<string, number>;
+  const hasCompleteRubric = ORAL_EXAM_RUBRIC_KEYS.every(key => typeof rubricScores[key] === 'number');
+  const rubricDerivedScore = hasCompleteRubric
+    ? Math.round(ORAL_EXAM_RUBRIC_KEYS.reduce((sum, key) => sum + rubricScores[key], 0) / ORAL_EXAM_RUBRIC_KEYS.length * 10) / 10
+    : undefined;
+  const legacyScore = raw.maxScore === 10 && typeof raw.score === 'number' && Number.isFinite(raw.score) && raw.score >= 0 && raw.score <= 10
+    ? Math.round(raw.score * 10) / 10
+    : undefined;
   return {
     ...raw,
+    score: rubricDerivedScore ?? legacyScore,
+    maxScore: 10,
     strengths: strings(raw.strengths),
     criticalOmissions: strings(raw.criticalOmissions),
     weakPointTags: strings(raw.weakPointTags),
@@ -102,7 +126,7 @@ export default function AIOralExam({onComplete,initialTopic,onQuotaReached}:Prop
  async function refreshSavedSessions(){try{const r=await fetch('/api/ai/oral-exam/sessions',{credentials:'include'});const d=await r.json();if(r.ok&&Array.isArray(d.sessions))setSavedSessions(d.sessions)}catch{}}
  async function openSavedSession(id:string){try{const r=await fetch('/api/ai/oral-exam/session?id='+encodeURIComponent(id),{credentials:'include'});let d:any=null;try{d=await r.json()}catch{d=null}if(!r.ok||!d?.session){if(r.status===401)throw new Error('Please sign in to open your saved exam.');if(r.status===404)throw new Error('This saved exam could not be found.');throw new Error('We could not open this saved exam. Please try again shortly.')}const s=d.session;setSessionId(s.id);setTopic(s.topic);setExamProfile(s.examProfile);setTurns(Array.isArray(s.turns)?s.turns:[]);setQuestion(s.currentQuestion||'');setFeedback(s.feedback||'');setDraft(s.pendingAnswer||'');setResult(normalizeOralExamResponse(s.result));setRecoverableReport(s.status==='completed'&&!s.result&&Array.isArray(s.turns)&&s.turns.length===5);setStarted(true);setExamStartedAt(Date.now());setQuestionStartedAt(Date.now());setElapsedSeconds(0);setQuestionSeconds(0);setEarnedXP(0);setError('')}catch(e){const message=e instanceof Error?e.message:'';setError(message.startsWith('Please sign in')||message.startsWith('This saved exam')||message.startsWith('We could not open')?message:'We could not open this saved exam. Please try again shortly.')}}
  async function begin(){const d=await call('start',[]);if(d?.nextQuestion){setEntitlements(prev=>{const q=prev?.features?.ai_oral_exam;if(!prev||!q)return prev;return{...prev,features:{...prev.features,ai_oral_exam:{...q,used:q.used+1,remaining:Math.max(0,q.remaining-1)}}}});const now=Date.now();setSessionId(d.sessionId||null);setExamStartedAt(now);setQuestionStartedAt(now);setElapsedSeconds(0);setQuestionSeconds(0);setQuestion(d.nextQuestion);setStarted(true);setTurns([]);setResult(null);setFeedback('');void refreshSavedSessions()}}
- async function submit(){if(draft.trim().length<15)return;const h=[...turns,{question,answer:draft.trim()}];const d=await call('continue',h);if(d){setTurns(h);setDraft('');if(d.sessionId)setSessionId(d.sessionId);setFeedback(d.examinerFeedback||'');if(d.finished || (h.length>=5 && typeof d.score==="number")){const safeResult=normalizeOralExamResponse(d);if(!safeResult){setError('The examiner report could not be displayed. Your completed exam is saved; please reopen it from Saved Oral Exams.');void refreshSavedSessions();return;}setResult({...safeResult,finished:true});const score=Number(safeResult.score||0),maxScore=Number(safeResult.maxScore||10);const xpAwarded=Math.max(25,Math.min(75,Math.round(25+score/Math.max(1,maxScore)*50)));setEarnedXP(xpAwarded);onComplete?.({date:new Date().toISOString(),topic,score,maxScore,xpAwarded,weakPoints:safeResult.weakPointTags||[],rubricScores:safeResult.rubricScores||{}});}else if(d.nextQuestion){setQuestion(d.nextQuestion);setQuestionStartedAt(Date.now());setQuestionSeconds(0)}void refreshSavedSessions()}}
+ async function submit(){if(draft.trim().length<15)return;const h=[...turns,{question,answer:draft.trim()}];const d=await call('continue',h);if(d){setTurns(h);setDraft('');if(d.sessionId)setSessionId(d.sessionId);setFeedback(d.examinerFeedback||'');if(d.finished || (h.length>=5 && typeof d.score==="number")){const safeResult=normalizeOralExamResponse(d);if(!safeResult){setError('The examiner report could not be displayed. Your completed exam is saved; please reopen it from Saved Oral Exams.');void refreshSavedSessions();return;}setResult({...safeResult,finished:true});const score=safeResult.score,maxScore=10;const xpAwarded=calculateOralExamXP(score,maxScore);setEarnedXP(xpAwarded);if(xpAwarded>0&&typeof score==='number')onComplete?.({date:new Date().toISOString(),topic,score,maxScore,xpAwarded,weakPoints:safeResult.weakPointTags||[],rubricScores:safeResult.rubricScores||{}});}else if(d.nextQuestion){setQuestion(d.nextQuestion);setQuestionStartedAt(Date.now());setQuestionSeconds(0)}void refreshSavedSessions()}}
  async function recoverSavedReport(){
   if(!sessionId||turns.length!==5||actionInFlightRef.current)return;
   actionInFlightRef.current=true;
@@ -114,10 +138,8 @@ export default function AIOralExam({onComplete,initialTopic,onQuotaReached}:Prop
    const safe=normalizeOralExamResponse(payload);
    if(!safe)throw new Error('The examiner report is still unavailable. Your saved answers are safe.');
    setResult({...safe,finished:true});setRecoverableReport(false);
-   const score=Number(safe.score||0),maxScore=Number(safe.maxScore||10);
-   const xpAwarded=Math.max(25,Math.min(75,Math.round(25+score/Math.max(1,maxScore)*50)));
-   setEarnedXP(xpAwarded);
-   onComplete?.({date:new Date().toISOString(),topic,score,maxScore,xpAwarded,weakPoints:safe.weakPointTags||[],rubricScores:safe.rubricScores||{}});
+   // Report recovery is a read/repair operation, not a new exam attempt.
+   // It must never award XP or update adaptive progression a second time.
    void refreshSavedSessions();
   }catch(e){setError(e instanceof Error?e.message:'We could not recover this report yet. Your five answers remain saved.')}
   finally{void refreshSavedSessions();actionInFlightRef.current=false;setLoading(false);setLoadingMessage('')}

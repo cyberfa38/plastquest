@@ -59,7 +59,7 @@ async function usageFor(userId: string, feature: string) {
   return row || { used: 0, reserved: 0 };
 }
 
-function oralFinalReport(history: Array<{question:string;answer:string}>, score = 8, rubricOverrides: Record<string, number> = {}) {
+function oralFinalReport(history: Array<{question:string;answer:string}>, score: number | null = 8, rubricOverrides: Record<string, number> = {}) {
   return {
     summary: "A safe and structured performance.",
     score,
@@ -637,7 +637,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     }
     // Gemini's supplied overall score is deliberately inconsistent. The Worker
     // must use the arithmetic mean of the five rubric domains as the authority.
-    mockGemini(oralFinalReport(history, 8, {
+    mockGemini(oralFinalReport(history, null, {
       safety_and_prioritisation: 8,
       clinical_knowledge: 6,
       investigations_and_diagnosis: 7,

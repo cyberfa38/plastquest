@@ -87,12 +87,20 @@ function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
  },[value,size]);
  const garment=value.clothingColor;
  const ink='#302820';
- return <svg viewBox="0 0 120 120" width={size} height={size} role="img" aria-label="Illustrated surgeon avatar wearing scrubs" xmlns="http://www.w3.org/2000/svg">
+ return <svg viewBox="0 0 120 120" width={size} height={size} role="img" aria-label="Illustrated surgeon avatar wearing V-neck scrubs" xmlns="http://www.w3.org/2000/svg">
   <image href={avatar} x="0" y="0" width="120" height="120" preserveAspectRatio="xMidYMid meet"/>
-  <g stroke={ink} strokeWidth="1.35" strokeLinejoin="round" strokeLinecap="round">
-   <path d="M18 120 Q19 91 38 82 L51 77 L60 89 L69 77 L82 82 Q101 91 102 120Z" fill={garment}/>
-   <path d="M48 79 L60 94 L72 79 L67 77 L60 85 L53 77Z" fill="#D9E7EA"/>
-   <path d="M60 94 L60 120 M27 101 L39 101 L39 111 L26 111Z M81 101 L94 101 L94 111 L81 111Z" fill="none"/>
+  <g stroke={ink} strokeWidth="1.45" strokeLinejoin="round" strokeLinecap="round">
+   {/* Short-sleeved scrub top with an open V-neck; even-odd cutout reveals the neck underneath. */}
+   <path d="M12 120 L16 97 Q18 88 35 82 L49 76 L60 91 L71 76 L85 82 Q102 88 104 97 L108 120 Z M49 76 L60 91 L71 76 L66 74 L60 83 L54 74 Z" fill={garment} fillRule="evenodd"/>
+   {/* V-neck binding */}
+   <path d="M49 76 L60 91 L71 76" fill="none" stroke="#DCE7E9" strokeWidth="2.2"/>
+   {/* Sleeve hems and shoulder seams */}
+   <path d="M18 94 L31 99 M102 94 L89 99 M35 82 L31 99 M85 82 L89 99" fill="none" opacity=".8"/>
+   {/* Chest pocket and pen slot */}
+   <path d="M75 96 L91 96 L90 109 Q83 112 76 109 Z" fill="none"/>
+   <path d="M84 96 L84 103" fill="none" strokeWidth="1.1"/>
+   {/* Centre seam */}
+   <path d="M60 92 L60 120" fill="none" opacity=".55" strokeWidth="1"/>
   </g>
  </svg>;
 }

@@ -76,37 +76,53 @@ function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
   // reroll the head artwork. Colour swatches are applied to this same stable drawing.
   // The character identity is independent from hair, beard, skin and outfit controls.
   const seed=`plastquest-${value.presentation}-${value.characterId}`;
-  type MutablePeepsDefinition = {
-   colors: Record<string,{values:string[];[key:string]:unknown}>;
-   components: { head: { variants: Record<string,{elements:Array<{attributes:Record<string,unknown>}>}> } };
-  };
-  const definition=JSON.parse(JSON.stringify(openPeeps)) as MutablePeepsDefinition;
-  definition.colors.hair={values:[value.hairColor.replace('#','')]};
-  Object.values(definition.components.head.variants).forEach(variant=>{
-   variant.elements.forEach(element=>{
-    const fill=element.attributes.fill as {type?:string;name?:string}|undefined;
-    if(fill?.type==='color'&&(fill.name==='ink'||fill.name==='headContrast'))fill.name='hair';
+  try {
+   type MutablePeepsDefinition = {
+    colors: Record<string,{values:string[];[key:string]:unknown}>;
+    components: { head: { variants: Record<string,{elements:Array<{attributes:Record<string,unknown>}>}> } };
+   };
+   const definition=JSON.parse(JSON.stringify(openPeeps)) as MutablePeepsDefinition;
+   definition.colors.hair={values:[value.hairColor.replace('#','')]};
+   Object.values(definition.components.head.variants).forEach(variant=>{
+    variant.elements.forEach(element=>{
+     const fill=element.attributes.fill as {type?:string;name?:string}|undefined;
+     if(fill?.type==='color'&&(fill.name==='ink'||fill.name==='headContrast'))fill.name='hair';
+    });
    });
-  });
-  const avatarOptions = {
+   const avatarOptions = {
+     seed,
+     size,
+     backgroundColor:['102b45','244d70','35466b'],
+     skinColor:[value.skinTone.replace('#','')],
+     inkColor:['302820'],
+     clothingColor:[value.clothingColor.replace('#','')],
+     clothingColorFill:'solid',
+     clothingColorOrder:'fixed',
+     ...(value.accessory!=='headband'?{headVariant:headVariantsByPresentation[value.presentation][value.hairStyle]}:{}),
+     expressionVariant:expressionVariants,
+     ...(value.beard!=='none'?{facialHairVariant:facialHairVariants[value.beard]}:{}),
+     facialHairProbability:value.beard==='none'?0:100,
+     ...(value.accessory==='glasses'?{accessoriesVariant:['glasses','glasses2','glasses3','glasses4','glasses5']}:{}),
+     accessoriesProbability:value.accessory==='glasses'?100:0,
+     maskProbability:0,
+     tags
+   };
+   return new Avatar(new Style(definition as typeof openPeeps),avatarOptions as never).toDataUri();
+  } catch(error) {
+   // Never let optional avatar customization blank the Player Profile.
+   // Fall back to the unmodified, bundled DiceBear style if a custom style
+   // definition or a selected variant is rejected at runtime.
+   console.error('PLASTQUEST custom avatar rendering failed; using safe Open Peeps fallback.',error);
+   return new Avatar(new Style(openPeeps),{
     seed,
     size,
     backgroundColor:['102b45','244d70','35466b'],
     skinColor:[value.skinTone.replace('#','')],
-    inkColor:['302820'],
     clothingColor:[value.clothingColor.replace('#','')],
     clothingColorFill:'solid',
-    clothingColorOrder:'fixed',
-    ...(value.accessory!=='headband'?{headVariant:headVariantsByPresentation[value.presentation][value.hairStyle]}:{}),
-    expressionVariant:expressionVariants,
-    ...(value.beard!=='none'?{facialHairVariant:facialHairVariants[value.beard]}:{}),
-    facialHairProbability:value.beard==='none'?0:100,
-    ...(value.accessory==='glasses'?{accessoriesVariant:['glasses','glasses2','glasses3','glasses4','glasses5']}:{}),
-    accessoriesProbability:value.accessory==='glasses'?100:0,
-    maskProbability:0,
-    tags
-  };
-  return new Avatar(new Style(definition as typeof openPeeps),avatarOptions as never).toDataUri();
+    clothingColorOrder:'fixed'
+   }).toDataUri();
+  }
  },[value,size]);
  const garment=value.clothingColor;
  const ink='#302820';

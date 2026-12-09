@@ -49,8 +49,9 @@ export default function NotificationCenter(){
   return()=>{active=false;window.clearInterval(timer);window.removeEventListener('focus',refresh)};
  },[]);
  const unread=useMemo(()=>items.filter(x=>!read.includes(x.signature)),[items,read]);
- const markAll=()=>{const merged=Array.from(new Set([...read,...items.map(x=>x.signature)]));setRead(merged);try{localStorage.setItem(STORAGE_KEY,JSON.stringify(merged));}catch{}};
- const go=(item:Notice)=>{markAll();setOpen(false);window.dispatchEvent(new CustomEvent('plastquest:navigate',{detail:{page:item.kind==='friend'?'Leaderboard':'Friend Challenges'}}));};
+ const persistRead=(signatures:string[])=>{const bounded=signatures.slice(-500);setRead(bounded);try{localStorage.setItem(STORAGE_KEY,JSON.stringify(bounded));}catch{}};
+ const markAll=()=>persistRead(Array.from(new Set([...read,...items.map(x=>x.signature)])));
+ const go=(item:Notice)=>{if(!read.includes(item.signature))persistRead([...read,item.signature]);setOpen(false);window.dispatchEvent(new CustomEvent('plastquest:navigate',{detail:{page:item.kind==='friend'?'Leaderboard':'Friend Challenges'}}));};
  return <div className="pq-notification-center">
   <button className="pq-notification-trigger" type="button" aria-label={unread.length?'Notifications, '+unread.length+' unread':'Notifications'} aria-expanded={open} onClick={()=>setOpen(v=>!v)}>
    <Bell size={19}/>{unread.length>0&&<span className="pq-notification-count">{unread.length>99?'99+':unread.length}</span>}

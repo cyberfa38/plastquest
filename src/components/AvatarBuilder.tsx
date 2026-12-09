@@ -114,14 +114,14 @@ function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
   <image href={avatar} x="0" y="0" width="120" height="120" preserveAspectRatio="xMidYMid meet"/>
   <g stroke={ink} strokeWidth="1.45" strokeLinejoin="round" strokeLinecap="round">
    {/* Short-sleeved scrub top with an open V-neck; even-odd cutout reveals the neck underneath. */}
-   <path d="M12 120 L16 97 Q18 88 35 82 L49 76 L60 91 L71 76 L85 82 Q102 88 104 97 L108 120 Z M49 76 L60 91 L71 76 L66 74 L60 83 L54 74 Z" fill={garment} fillRule="evenodd"/>
+   <path d="M12 120 L21 108 Q26 104 34 101 L48 97 L60 106 L72 97 L86 101 Q94 104 99 108 L108 120 Z M48 97 L60 106 L72 97 L67 95 L60 102 L53 95 Z" fill={garment} fillRule="evenodd"/>
    {/* V-neck binding */}
-   <path d="M49 76 L60 91 L71 76" fill="none" stroke="#DCE7E9" strokeWidth="2.2"/>
+   <path d="M48 97 L60 106 L72 97" fill="none" stroke="#DCE7E9" strokeWidth="2.2"/>
    {/* Sleeve hems and shoulder seams */}
-   <path d="M18 94 L31 99 M102 94 L89 99 M35 82 L31 99 M85 82 L89 99" fill="none" opacity=".8"/>
+   <path d="M21 108 L34 112 M99 108 L86 112 M34 101 L34 112 M86 101 L86 112" fill="none" opacity=".8"/>
    {/* Chest pocket and pen slot */}
-   <path d="M75 96 L91 96 L90 109 Q83 112 76 109 Z" fill="none"/>
-   <path d="M84 96 L84 103" fill="none" strokeWidth="1.1"/>
+   <path d="M75 108 L90 108 L89 118 Q82 120 76 118 Z" fill="none"/>
+   <path d="M83 108 L83 114" fill="none" strokeWidth="1.1"/>
    {/* Centre seam */}
    <path d="M60 92 L60 120" fill="none" opacity=".55" strokeWidth="1"/>
   </g>

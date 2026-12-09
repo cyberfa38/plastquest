@@ -47,7 +47,6 @@ export default function FriendChallenges({onStartCase}:Props){
    const nextFriends=Array.isArray(fj.friends)?fj.friends:[];const nextChallenges=Array.isArray(cj.challenges)?cj.challenges:[];const available=(Array.isArray(wj.worlds)?wj.worlds:[]) as BossWorld[];
    setFriends(nextFriends);setItems(nextChallenges);setWorlds(available);
    if(!worldId&&available.some(x=>x.questionCount>0))setWorldId(available.find(x=>x.questionCount>0)!.id);
-   setMessage('');
   }catch{setMessage('Challenges could not be loaded. Check your connection and try again.')}
   finally{setBusy(false)}
  };

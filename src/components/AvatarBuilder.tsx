@@ -19,7 +19,12 @@ const openPeepsHairColorStyle = (() => {
   };
   Object.values(headVariants).forEach(remapHairFills);
  }
- const maskComponent=(definition as any).components?.mask;\n if(maskComponent?.attributes){\n  // Move the medical mask down slightly so it clears the eyes.\n  maskComponent.attributes.transform='translate(207.5 336.9)';\n }\n return definition;
+ const maskComponent=(definition as any).components?.mask;
+ if(maskComponent?.attributes){
+  // Move the medical mask down slightly so it clears the eyes.
+  maskComponent.attributes.transform='translate(207.5 336.9)';
+ }
+ return definition;
 })();
 import { Check, RefreshCw, Sparkles } from 'lucide-react';
 

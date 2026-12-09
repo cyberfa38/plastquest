@@ -1726,3 +1726,20 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
 .pq-notification-list{display:grid}.pq-notification-item{display:flex;align-items:center;gap:11px;padding:13px 14px;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--border,rgba(148,163,184,.12));color:inherit;width:100%}
 .pq-notification-item.unread{background:rgba(99,102,241,.09)}.pq-notification-icon{width:34px;height:34px;flex:0 0 34px;border-radius:11px;display:grid;place-items:center;background:rgba(99,102,241,.14);color:var(--accent,#a5b4fc)}
 .pq-notification-copy{min-width:0;flex:1;display:grid;gap:4px}.pq-notification-copy small{line-height:1.35}.pq-notification-empty{padding:20px;color:var(--muted,#9ca3af);font-size:13px;line-height:1.5}
+
+
+/* Social header alignment: keep notifications in the action row beside search. */
+.top-actions{gap:9px;flex-shrink:0}
+.top-actions .pq-notification-center{position:relative;top:auto;right:auto;z-index:30;display:flex;align-items:center}
+.top-actions .pq-notification-trigger{width:36px;height:36px;border-radius:10px;box-shadow:none}
+.top-actions .pq-notification-panel{top:44px;right:0}
+.language-picker.compact{height:32px;gap:3px;padding:0 5px;border:1px solid var(--accent-border);border-radius:9px;background:var(--surface);display:flex;align-items:center;color:var(--text-muted)}
+.language-picker.compact select{width:38px;min-width:38px;padding:0 1px;border:0;background:transparent;color:var(--text);font-size:10px;font-weight:750;outline:none}
+.friend-requests-highlight{margin:16px 0 20px;padding:15px 17px;border:1px solid color-mix(in srgb,var(--accent-text) 42%,var(--accent-border));border-radius:14px;background:linear-gradient(110deg,var(--surface-raised),var(--surface));box-shadow:0 8px 24px var(--shadow-color)}
+.friend-requests-highlight>header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.friend-requests-highlight>header>div{display:grid;gap:3px}.friend-requests-highlight>header b{font-size:14px}.friend-requests-highlight>header span{font-size:11px;color:var(--text-muted)}
+.friend-request-count{display:grid;place-items:center;min-width:28px;height:28px;padding:0 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text)!important;font-weight:850}
+.friend-request-list{display:grid;gap:8px}.friend-request-list article{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--accent-border);border-radius:10px;background:var(--surface)}
+.friend-request-list article>div{display:grid;gap:3px;min-width:0}.friend-request-list strong{font-size:12px}.friend-request-list small{font-size:10px;color:var(--text-muted)}.friend-request-list .complete-topic{display:flex;align-items:center;gap:6px;white-space:nowrap;padding:8px 11px;font-size:11px}
+@media(max-width:700px){.top-actions{gap:6px}.top-actions .pq-notification-trigger,.top-actions .profile-button{width:32px;height:32px;border-radius:9px}.language-picker.compact{height:30px;padding:0 4px;gap:2px}.language-picker.compact select{width:34px;min-width:34px;font-size:9px}.top-actions .pq-notification-panel{right:-82px;width:min(340px,calc(100vw - 20px))}.friend-requests-highlight{padding:12px;margin:12px 0 16px}}
+@media(max-width:380px){.top-actions{gap:4px}.top-actions .profile-button,.top-actions .pq-notification-trigger{width:29px;height:29px}.language-picker.compact select{width:31px;min-width:31px}}

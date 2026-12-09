@@ -1240,6 +1240,9 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
 .pq-avatar-choices button{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:7px 10px;border:1px solid var(--border);border-radius:10px;background:var(--surface-raised);color:var(--text-muted);font-size:10px;font-weight:700;text-transform:capitalize}
 .pq-avatar-choices button.selected{border-color:var(--accent-border);background:var(--accent-soft);color:var(--accent-text)}
 .pq-avatar-swatches{display:flex;flex-wrap:wrap;gap:9px}
+.pq-avatar-swatches.pq-scrub-swatches{display:grid;grid-template-columns:repeat(6,28px);gap:6px;max-width:198px}
+.pq-avatar-swatches.pq-scrub-swatches button{width:28px;height:28px;min-width:28px}
+.pq-avatar-swatches.pq-scrub-swatches button.selected{outline-offset:2px}
 .pq-avatar-swatches button{width:28px;height:28px;border:3px solid var(--surface);outline:1px solid var(--border);border-radius:50%;background:var(--swatch)}
 .pq-avatar-swatches button.selected{outline:2px solid var(--accent)}
 .pq-avatar-builder>footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}

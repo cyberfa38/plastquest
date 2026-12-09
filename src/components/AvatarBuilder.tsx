@@ -56,7 +56,7 @@ function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
    short:['goatee1','goatee2','full','moustache5','moustache6','moustache7'],
    full:['full2','full3','full4','full','goatee1','goatee2','moustache8','moustache9']
   } as const;
-  const expressionVariants=['calm','cheeky','cute','driven','explaining','lovingGrin1','lovingGrin2','smile','smileBig','smileTeethGap'];
+  const expressionVariants=['calm','cheeky','cute','driven','explaining','lovingGrin1','lovingGrin2','smile','smileBig','smileTeethGap'] as const;
   if(value.presentation==='masculine')tags.push('facialHair');
   if(value.presentation==='feminine'||value.presentation==='neutral')tags.push('!facialHair');
   if(value.accessory==='headband')tags.push('headwear:headband');

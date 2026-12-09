@@ -123,7 +123,7 @@ function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
    <path d="M75 108 L90 108 L89 118 Q82 120 76 118 Z" fill="none"/>
    <path d="M83 108 L83 114" fill="none" strokeWidth="1.1"/>
    {/* Centre seam */}
-   <path d="M60 92 L60 120" fill="none" opacity=".55" strokeWidth="1"/>
+   <path d="M60 106 L60 120" fill="none" opacity=".55" strokeWidth="1"/>
   </g>
  </svg>;
 }

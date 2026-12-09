@@ -59,7 +59,7 @@ async function usageFor(userId: string, feature: string) {
   return row || { used: 0, reserved: 0 };
 }
 
-function oralFinalReport(history: Array<{question:string;answer:string}>, score = 8) {
+function oralFinalReport(history: Array<{question:string;answer:string}>, score = 8, rubricOverrides: Record<string, number> = {}) {
   return {
     summary: "A safe and structured performance.",
     score,
@@ -73,6 +73,7 @@ function oralFinalReport(history: Array<{question:string;answer:string}>, score 
       investigations_and_diagnosis: score,
       management_and_reconstruction: score,
       communication_and_structure: score,
+      ...rubricOverrides,
     },
     caseSummary: "A plastic surgery clinical case.",
     prioritizedAssessment: ["Assess immediate safety and define the problem."],
@@ -634,20 +635,35 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
       const body = await continued.json() as { nextQuestion: string };
       history = [...history, { question: body.nextQuestion, answer: "I would reassess the flap, identify the cause and intervene urgently when indicated." }];
     }
-    mockGemini(oralFinalReport(history));
+    // Gemini's supplied overall score is deliberately inconsistent. The Worker
+    // must use the arithmetic mean of the five rubric domains as the authority.
+    mockGemini(oralFinalReport(history, 8, {
+      safety_and_prioritisation: 8,
+      clinical_knowledge: 6,
+      investigations_and_diagnosis: 7,
+      management_and_reconstruction: 5,
+      communication_and_structure: 9,
+    }));
     const finalResponse = await postAi("/api/ai/oral-exam", cookie, {
       stage: "continue", sessionId: startBody.sessionId, topic: "Free flap complications",
       examProfile: "EBOPRAS", history,
     });
     expect(finalResponse.status).toBe(200);
-    const finalBody = await finalResponse.json() as { finished: boolean; score: number; sessionId: string };
+    const finalBody = await finalResponse.json() as { finished: boolean; score: number; maxScore: number; sessionId: string };
     expect(finalBody.finished).toBe(true);
-    expect(finalBody.score).toBe(8);
+    expect(finalBody.score).toBe(7);
+    expect(finalBody.maxScore).toBe(10);
     const saved = await env.DB.prepare(
       "SELECT status, result_json FROM ai_oral_exam_sessions WHERE id=? AND user_id=?"
     ).bind(startBody.sessionId, userId).first<{ status: string; result_json: string }>();
     expect(saved?.status).toBe("completed");
     expect(JSON.parse(saved!.result_json).finished).toBe(true);
+    expect(JSON.parse(saved!.result_json).score).toBe(7);
+    const evaluation = await env.DB.prepare(
+      "SELECT score,evaluation_json FROM ai_evaluations WHERE user_id=? AND oral_session_id=?"
+    ).bind(userId, startBody.sessionId).first<{score:number;evaluation_json:string}>();
+    expect(evaluation?.score).toBe(7);
+    expect(JSON.parse(evaluation!.evaluation_json).score).toBe(7);
   });
 
 

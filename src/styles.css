@@ -1716,7 +1716,7 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
 .pq-avatar-collapsed>.pq-avatar-art{justify-self:start}
 
 /* Global notification center */
-.pq-notification-center{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;z-index:10020;font-family:inherit}
+.pq-notification-center{position:fixed;top:calc(env(safe-area-inset-top,0px) + 62px);right:16px;z-index:10020;font-family:inherit}
 .pq-notification-trigger{position:relative;width:42px;height:42px;border:1px solid var(--border,rgba(148,163,184,.25));border-radius:14px;background:var(--surface,#151923);color:var(--text,#f8fafc);display:grid;place-items:center;box-shadow:0 6px 24px rgba(0,0,0,.18)}
 .pq-notification-count{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:#ef4444;color:white;font-size:11px;font-weight:800;display:grid;place-items:center;border:2px solid var(--bg,#0b0e14)}
 .pq-notification-panel{position:absolute;top:50px;right:0;width:min(360px,calc(100vw - 28px));max-height:min(480px,calc(100dvh - 90px));overflow:auto;border:1px solid var(--border,rgba(148,163,184,.22));border-radius:18px;background:var(--surface,#151923);color:var(--text,#f8fafc);box-shadow:0 18px 55px rgba(0,0,0,.32)}

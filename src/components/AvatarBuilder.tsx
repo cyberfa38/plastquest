@@ -10,11 +10,11 @@ export type AvatarConfig = {
   hairColor: string;
   beard: 'none' | 'stubble' | 'short' | 'full';
   accessory: 'none' | 'glasses' | 'headband';
-  outfit: 'white-coat' | 'scrubs' | 'surgical-gown' | 'casual';
+  outfit: 'scrubs';
   clothingColor: string;
 };
 const KEY='plastquest-avatar-v1';
-export const DEFAULT_AVATAR:AvatarConfig={presentation:'masculine',skinTone:'#C98F68',hairStyle:'short',hairColor:'#30231F',beard:'short',accessory:'none',outfit:'white-coat',clothingColor:'#E4EEF6'};
+export const DEFAULT_AVATAR:AvatarConfig={presentation:'masculine',skinTone:'#C98F68',hairStyle:'short',hairColor:'#30231F',beard:'short',accessory:'none',outfit:'scrubs',clothingColor:'#2878B8'};
 const isChoice=<T extends string>(value:unknown,choices:readonly T[]):value is T=>typeof value==='string'&&choices.includes(value as T);
 function normalizeAvatarConfig(raw:unknown):AvatarConfig{
  const value=raw&&typeof raw==='object'&&!Array.isArray(raw)?raw as Record<string,unknown>:{};
@@ -26,18 +26,18 @@ function normalizeAvatarConfig(raw:unknown):AvatarConfig{
   hairColor:color(value.hairColor,DEFAULT_AVATAR.hairColor),
   beard:isChoice(value.beard,['none','stubble','short','full'] as const)?value.beard:DEFAULT_AVATAR.beard,
   accessory:isChoice(value.accessory,['none','glasses','headband'] as const)?value.accessory:DEFAULT_AVATAR.accessory,
-  outfit:isChoice(value.outfit,['white-coat','scrubs','surgical-gown','casual'] as const)?value.outfit:DEFAULT_AVATAR.outfit,
+  outfit:'scrubs',
   clothingColor:color(value.clothingColor,DEFAULT_AVATAR.clothingColor)
  };
 }
 const tones=[['Warm beige','#E8B995'],['Olive','#C98F68'],['Tan','#A96F4D'],['Deep brown','#70452F'],['Dark','#422B25']];
 const hairs=[['Dark','#30231F'],['Brown','#68432E'],['Blonde','#C6A15B'],['Copper','#A95736'],['Silver','#9A9DA5'],['Black','#17191E']];
 const styles:AvatarConfig['hairStyle'][]=['short','curly','long','bob','buzz','none'];
-const outfitOptions=[
- {id:'white-coat',label:'White coat',colors:[['Classic white','#E4EEF6'],['Warm white','#F5F1E8']]},
- {id:'scrubs',label:'Scrubs',colors:[['Surgical blue','#397CA8'],['Teal','#168F8A'],['Navy','#243B64'],['Green','#39765A'],['Burgundy','#873F58']]},
- {id:'surgical-gown',label:'Surgical gown',colors:[['Sterile blue','#78AFC8'],['Surgical green','#5B947A'],['Deep teal','#287D79']]},
- {id:'casual',label:'Casual',colors:[['Charcoal','#46515F'],['Black','#242B36'],['Olive','#68765A'],['Sand','#C7AD8A']]}
+const scrubColors=[
+ ['Royal blue','#2878B8'],['Sky blue','#55A6D9'],['Navy','#243B64'],
+ ['Teal','#168F8A'],['Deep teal','#126B68'],['Emerald','#23865A'],
+ ['Forest green','#356B4A'],['Purple','#7156A5'],['Burgundy','#873F58'],
+ ['Charcoal','#46515F']
 ] as const;
 const beards:AvatarConfig['beard'][]=['none','stubble','short','full'];
 function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
@@ -111,8 +111,8 @@ export default function AvatarBuilder({value,onChange,title='Create your surgeon
   <div className="pq-avatar-field"><b>Hair colour</b><div className="pq-avatar-swatches">{hairs.map(([name,color])=><button type="button" key={color} title={name} aria-label={name} aria-pressed={avatar.hairColor===color} className={avatar.hairColor===color?'selected':''} style={{'--swatch':color} as React.CSSProperties} onClick={()=>update({hairColor:color})}/>)}</div></div>
   <div className="pq-avatar-field"><b>Hair style</b><div className="pq-avatar-choices">{styles.map(x=><button type="button" key={x} className={avatar.hairStyle===x?'selected':''} onClick={()=>update({hairStyle:x})}>{x[0].toUpperCase()+x.slice(1)}</button>)}</div></div>
   {avatar.presentation==='masculine'&&<div className="pq-avatar-field"><b>Facial hair</b><div className="pq-avatar-choices">{beards.map(x=><button key={x} className={avatar.beard===x?'selected':''} onClick={()=>update({beard:x})}>{x[0].toUpperCase()+x.slice(1)}</button>)}</div></div>}
-  <div className="pq-avatar-field"><b>Outfit</b><div className="pq-avatar-choices">{outfitOptions.map(x=><button type="button" key={x.id} className={avatar.outfit===x.id?'selected':''} onClick={()=>update({outfit:x.id,clothingColor:x.colors[0][1]})}>{x.label}</button>)}</div></div>
-  <div className="pq-avatar-field"><b>Outfit colour</b><div className="pq-avatar-swatches">{(outfitOptions.find(x=>x.id===avatar.outfit)?.colors||outfitOptions[0].colors).map(([name,color])=><button type="button" key={color} title={name} aria-label={name} aria-pressed={avatar.clothingColor===color} className={avatar.clothingColor===color?'selected':''} style={{'--swatch':color} as React.CSSProperties} onClick={()=>update({clothingColor:color})}/>)}</div></div>
+  <div className="pq-avatar-field"><b>Outfit</b><div className="pq-avatar-choices"><button type="button" className="selected" aria-pressed="true">Scrubs</button></div></div>
+  <div className="pq-avatar-field"><b>Scrubs colour</b><div className="pq-avatar-swatches">{scrubColors.map(([name,color])=><button type="button" key={color} title={name} aria-label={name} aria-pressed={avatar.clothingColor===color} className={avatar.clothingColor===color?'selected':''} style={{'--swatch':color} as React.CSSProperties} onClick={()=>update({clothingColor:color})}/>)}</div></div>
   <div className="pq-avatar-field"><b>Accessory</b><div className="pq-avatar-choices">{(['none','glasses','headband'] as const).map(x=><button key={x} className={avatar.accessory===x?'selected':''} onClick={()=>update({accessory:x})}>{x==='none'?'None':x[0].toUpperCase()+x.slice(1)}</button>)}</div></div>
   <footer><button className="complete-topic" onClick={()=>void save()}>Save avatar</button>{saved&&<small>Avatar saved to your account.</small>}</footer>
  </section>;

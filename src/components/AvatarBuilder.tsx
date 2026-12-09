@@ -37,7 +37,7 @@ const scrubColors=[
  ['Royal blue','#2878B8'],['Sky blue','#55A6D9'],['Navy','#243B64'],
  ['Teal','#168F8A'],['Deep teal','#126B68'],['Emerald','#23865A'],
  ['Forest green','#356B4A'],['Purple','#7156A5'],['Burgundy','#873F58'],
- ['Charcoal','#46515F']
+ ['Charcoal','#46515F'],['Black','#17191E'],['White','#F5F7FA']
 ] as const;
 const beards:AvatarConfig['beard'][]=['none','stubble','short','full'];
 function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){

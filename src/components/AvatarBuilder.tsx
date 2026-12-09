@@ -101,7 +101,7 @@ function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
     if(fill?.type==='color'&&(fill.name==='ink'||fill.name==='headContrast'))fill.name='hair';
    });
   });
-  return new Avatar(new Style(definition as typeof openPeeps),{
+  const avatarOptions = {
    seed,
    size,
    backgroundColor:['102b45','244d70','35466b'],
@@ -121,7 +121,10 @@ function AvatarArt({value,size=160}:{value:AvatarConfig;size?:number}){
    accessoriesProbability:value.accessory==='glasses'?100:0,
    maskProbability:0,
    tags
-  }).toDataUri();
+  };
+  // The custom "hair" colour group is added dynamically above, so its generated
+  // hairColor option is not present in the imported JSON's static TypeScript type.
+  return new Avatar(new Style(definition as typeof openPeeps),avatarOptions as never).toDataUri();
  },[value,size]);
  const garment=value.clothingColor;
  const ink='#302820';

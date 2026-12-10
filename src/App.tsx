@@ -57,6 +57,7 @@ import { getDomains, getTopicsByDomain, resolveLegacyTopicId } from './data/curr
 import { resolveLegacyProgressTopicIds } from './data/legacyCurriculumProgress';
 import { recordStudyStage, getStudyDue, type StudySessionRecord } from './data/learningProgress';
 import { queueRankingXP, flushRankingXP } from './data/ranking';
+import { mergeProgressStates } from './data/progressSync';
 
 type World = {name:string;emoji:string;color:string;description:string;topics:string[]};
 
@@ -147,12 +148,74 @@ export default function App(){
  useEffect(()=>{const navigate=(event:Event)=>{const page=(event as CustomEvent<{page?:string}>).detail?.page;if(page)setPage(page)};window.addEventListener('plastquest:navigate',navigate);return()=>window.removeEventListener('plastquest:navigate',navigate)},[]);
  const {language,t,setLanguage}=useI18n();
  const sessionQuery=appAuth.useSession();const accountKey=sessionQuery.data?.user?.id?`plastquest-state:${sessionQuery.data.user.id}`:'plastquest-state:guest';const [state,setState]=useState<AppState>(()=>loadState(accountKey));
+ const latestStateRef=useRef(state);latestStateRef.current=state;
+ const progressSyncRef=useRef<{userId:string|null;ready:boolean;snapshotId:string|null;timer:number|null;syncing:boolean}>({userId:null,ready:false,snapshotId:null,timer:null,syncing:false});
  useEffect(()=>{const userId=sessionQuery.data?.user?.id;if(!userId)return;const flush=()=>{void flushRankingXP(userId)};flush();window.addEventListener('online',flush);window.addEventListener('focus',flush);return()=>{window.removeEventListener('online',flush);window.removeEventListener('focus',flush)}},[sessionQuery.data?.user?.id]);
  const [rewardToast,setRewardToast]=useState<{xp:number;achievements:string[];levelUp?:number}|null>(null);
  const rewardPrevRef=useRef<{xp:number;earned:string[];level:number;accountKey:string}|null>(null);const suppressNextRewardRef=useRef(true);
  useEffect(()=>{const current={xp:state.xp||0,earned:state.earnedAchievementIds||[],level:getLevel(state.xp||0).level,accountKey};const prev=rewardPrevRef.current;if(suppressNextRewardRef.current||!prev||prev.accountKey!==current.accountKey){rewardPrevRef.current=current;suppressNextRewardRef.current=false;return;}const newBadges=current.earned.filter(id=>!prev.earned.includes(id));const gained=current.xp-prev.xp;const levelUp=current.level>prev.level?current.level:undefined;if(newBadges.length||gained>0){setRewardToast({xp:Math.max(0,gained),achievements:newBadges,levelUp});}rewardPrevRef.current=current;},[state.xp,state.earnedAchievementIds,accountKey]);
  useEffect(()=>{if(!rewardToast)return;const timer=window.setTimeout(()=>setRewardToast(null),5200);return()=>window.clearTimeout(timer)},[rewardToast]);const skipSaveRef=useRef(false);const [profileTab,setProfileTab]=useState<'overview'|'skills'|'achievements'|'titles'>('overview');const [paywallOpen,setPaywallOpen]=useState(false);const [page,setPage]=useState<string>(()=>{try{const initial=localStorage.getItem('plastquest-onboarding-next')||'Dashboard';localStorage.removeItem('plastquest-onboarding-next');return initial}catch{return 'Dashboard'}});const [selectedFlashcardId,setSelectedFlashcardId]=useState<string|undefined>();const [challengeCaseId,setChallengeCaseId]=useState<string|undefined>();const [activeChallengeId,setActiveChallengeId]=useState<string|undefined>();const [menu,setMenu]=useState(false);const [canViewTranslationMetrics,setCanViewTranslationMetrics]=useState(false);const [selectedWorld,setSelectedWorld]=useState<World|null>(null);const [curriculumSearch,setCurriculumSearch]=useState('');const [selectedTopic,setSelectedTopic]=useState<string|null>(null);const [curriculumNode,setCurriculumNode]=useState<{objectives?:string[]}|null>(null);const [studyTopic,setStudyTopic]=useState<string|null>(null);const [studySectionId,setStudySectionId]=useState<string|null>(null);const [studyStage,setStudyStage]=useState<number>(0);const [studyRating,setStudyRating]=useState<number>(3);const [rematchIndex,setRematchIndex]=useState(0);const [rematchChoice,setRematchChoice]=useState<number|null>(null);const [rematchFeedback,setRematchFeedback]=useState(false);
  useEffect(()=>{suppressNextRewardRef.current=true;rewardPrevRef.current=null;setRewardToast(null);skipSaveRef.current=true;setState(loadState(accountKey))},[accountKey]);
+ useEffect(()=>{
+  const userId=sessionQuery.data?.user?.id;
+  if(!userId){progressSyncRef.current={userId:null,ready:false,snapshotId:null,timer:null,syncing:false};return;}
+  const syncRef=progressSyncRef.current;syncRef.userId=userId;syncRef.ready=false;syncRef.snapshotId=null;syncRef.timer=null;syncRef.syncing=false;
+  let active=true;
+  const hydrate=async()=>{
+   try{
+    const response=await fetch('/api/progress',{credentials:'include',cache:'no-store'});
+    if(!response.ok)throw new Error('progress_fetch_failed');
+    const envelope=await response.json() as {synced?:boolean;snapshot?:{id?:string}|null;progress?:{progress?:unknown}|null};
+    if(!active)return;
+    const local=loadState(accountKey);
+    const remoteState=envelope.progress&&isRecord(envelope.progress)?envelope.progress.progress:undefined;
+    const merged=mergeProgressStates(local,remoteState) as AppState;
+    syncRef.snapshotId=envelope.snapshot?.id||null;
+    latestStateRef.current=merged;
+    localStorage.setItem(accountKey,JSON.stringify(merged));
+    setState(merged);
+   }catch(error){
+    console.warn('[PLASTQUEST progress sync] Initial cloud restore unavailable; local progress remains available.',error);
+   }finally{if(active){syncRef.ready=true;setState(current=>({...current}));}}
+  };
+  void hydrate();
+  return()=>{active=false;if(syncRef.timer!==null)window.clearTimeout(syncRef.timer);};
+ },[sessionQuery.data?.user?.id,accountKey]);
+ useEffect(()=>{
+  const userId=sessionQuery.data?.user?.id;
+  const syncRef=progressSyncRef.current;
+  if(!userId||syncRef.userId!==userId||!syncRef.ready)return;
+  try{localStorage.setItem(accountKey,JSON.stringify(state));}catch(error){console.warn('[PLASTQUEST] Local progress storage unavailable.',error);}
+  if(syncRef.timer!==null)window.clearTimeout(syncRef.timer);
+  const push=async()=>{
+   if(!syncRef.ready||syncRef.userId!==userId)return;
+   if(syncRef.syncing){syncRef.timer=window.setTimeout(()=>void push(),1000);return;}
+   syncRef.syncing=true;
+   try{
+    let candidate=latestStateRef.current;
+    for(let attempt=0;attempt<3;attempt++){
+     const payload={schemaVersion:1,snapshotId:crypto.randomUUID(),updatedAt:new Date().toISOString(),baseSnapshotId:syncRef.snapshotId,progress:candidate};
+     const response=await fetch('/api/progress/sync',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
+     if(response.ok){const result=await response.json() as {snapshotId?:string};syncRef.snapshotId=result.snapshotId||payload.snapshotId;return;}
+     if(response.status!==409)throw new Error('progress_sync_failed_'+response.status);
+     const latestResponse=await fetch('/api/progress',{credentials:'include',cache:'no-store'});
+     if(!latestResponse.ok)throw new Error('progress_conflict_refresh_failed');
+     const latest=await latestResponse.json() as {snapshot?:{id?:string}|null;progress?:{progress?:unknown}|null};
+     const remote=latest.progress&&isRecord(latest.progress)?latest.progress.progress:undefined;
+     candidate=mergeProgressStates(latestStateRef.current,remote) as AppState;
+     latestStateRef.current=candidate;
+     setState(candidate);
+     try{localStorage.setItem(accountKey,JSON.stringify(candidate));}catch{}
+     syncRef.snapshotId=latest.snapshot?.id||null;
+    }
+    throw new Error('progress_sync_conflict_limit');
+   }catch(error){console.warn('[PLASTQUEST progress sync] Cloud save deferred; local progress is preserved.',error);}
+   finally{syncRef.syncing=false;}
+  };
+  const schedulePush=()=>{if(syncRef.timer!==null)window.clearTimeout(syncRef.timer);syncRef.timer=window.setTimeout(()=>void push(),900);};
+  window.addEventListener('online',schedulePush);window.addEventListener('focus',schedulePush);schedulePush();
+  return()=>{if(syncRef.timer!==null)window.clearTimeout(syncRef.timer);window.removeEventListener('online',schedulePush);window.removeEventListener('focus',schedulePush);};
+ },[state,accountKey,sessionQuery.data?.user?.id]);
  useEffect(()=>{if(!sessionQuery.data?.user){setCanViewTranslationMetrics(false);return;}let active=true;void fetch('/api/admin/translation-metrics/access',{credentials:'include',cache:'no-store'}).then(response=>{if(active)setCanViewTranslationMetrics(response.ok)}).catch(()=>{if(active)setCanViewTranslationMetrics(false)});return()=>{active=false}},[sessionQuery.data?.user?.id]);
  useEffect(()=>{if(skipSaveRef.current){skipSaveRef.current=false;return;}localStorage.setItem(accountKey,JSON.stringify(state))},[state,accountKey]);
  const done=state.done||[];const completedTopics=state.completedTopics||[];const completedTopicIds=resolveLegacyProgressTopicIds({completedTopics,studyProgress:state.studyProgress});const completedTopicIdSet=new Set(completedTopicIds);const xp=state.xp||0;const levelInfo=getLevel(xp);const level=levelInfo.level;const levelXp=levelInfo.levelXp;const exams=state.exams||{};const examEntries=Object.entries(exams);const totalExamAttempts=examEntries.reduce((n,[,e])=>n+finiteNumber(e?.attempts),0);const examWeakPoints=examEntries.flatMap(([caseId,e])=>(Array.isArray(e?.weakPoints)?e.weakPoints:[]).filter(Boolean).map(w=>({...w,caseId}))).sort((a,b)=>b.misses-a.misses);const oralWeakPointStats=(()=>{const map=new Map<string,{tag:string;count:number;topics:Set<string>;lastDate:string}>();(state.aiOralHistory||[]).forEach(record=>(record.weakPoints||[]).forEach(raw=>{const tag=String(raw||'').trim();if(!tag)return;const key=tag.toLowerCase();const item=map.get(key)||{tag,count:0,topics:new Set<string>(),lastDate:record.date};item.count++;item.topics.add(record.topic);if(record.date>item.lastDate)item.lastDate=record.date;map.set(key,item)}));return [...map.values()].sort((a,b)=>b.count-a.count||b.lastDate.localeCompare(a.lastDate))})();const weakMissionCandidates=oralWeakPointStats.map(w=>{const key=w.tag.toLowerCase();const m=state.oralWeakPointMastery?.[key];const days=Math.max(0,Math.floor((Date.now()-new Date(w.lastDate).getTime())/86400000));const recency=Math.max(0,12-days);const masteryPenalty=(m?.successStreak||0)*4+(m?.mastered?30:0);const priority=Math.max(0,w.count*5+recency-masteryPenalty);const interval=m?.mastered?14:(m?.successStreak||0)>=2?3:(m?.successStreak||0)>=1?1:0;const dueDate=m?.lastReviewed?new Date(new Date(m.lastReviewed).getTime()+interval*86400000):new Date();const dueDays=Math.floor((Date.now()-dueDate.getTime())/86400000);const dueStatus=dueDays>0?'OVERDUE':dueDays===0?'DUE TODAY':'UPCOMING';return {...w,mastery:m,daysSince:days,priority,interval,dueDate,dueDays,dueStatus}}).sort((a,b)=>(a.dueDays>=0?0:1)-(b.dueDays>=0?0:1)||b.dueDays-a.dueDays||b.priority-a.priority);const bestExamPercent=examEntries.reduce((best,[,e])=>Math.max(best,e.maxScore?Math.round(e.bestScore/e.maxScore*100):0),0);const progression=buildProgression({xp,completedTopics:completedTopics.length,examAttempts:totalExamAttempts,bestExamPercent,casesCompleted:done.length,streak:state.streak??0,masteryScore:Object.values(state.masteryRecords||{}).length?Math.round(Object.values(state.masteryRecords||{}).reduce((sum,m)=>sum+finiteNumber(m?.score),0)/Object.values(state.masteryRecords||{}).length):0,dailyReviews:state.reviewCount||0,masteredWeakPoints:Object.values(state.oralWeakPointMastery||{}).filter(m=>m.mastered).length,dailyQuestComplete:(state.dailyQuest?.date===utcDay()&&state.dailyQuest.counts.learn>0&&state.dailyQuest.counts.case>0&&state.dailyQuest.counts.review>0)?1:0});const milestoneQuests=buildQuests({topics:completedTopics.length,cases:done.length,exams:totalExamAttempts,reviews:state.reviewCount||0});

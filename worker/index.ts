@@ -101,7 +101,7 @@ const XP_CAPS:Record<string,{amount:number;daily:number}>={learn:{amount:10,dail
 // Feature-specific prompts remain responsible for their own task and output schema.
 // Keep the stable primary model, with two independent fallbacks for quota,
 // capacity, and transient provider failures. Each model gets one bounded attempt.
-const AI_FALLBACK_MODELS = ["gemini-3.6-flash", "gemini-3.5-flash-lite"] as const;
+const AI_FALLBACK_MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"] as const;
 const AI_PROVIDER_OPTIONS = { maxAttempts: 1, retryDelayMs: 400, timeoutMs: 20000 };
 
 type AiMetricFeature = "ai_tutor" | "ai_evaluator" | "ai_oral_exam";
@@ -1371,7 +1371,7 @@ ${chunk}`;
                       const generatedResult = await callGemini(env, prompt, 3000, {
                         // Respect the configured primary model, then use independent fallbacks.
                         // A quota or capacity failure on one model must not prevent trying the next.
-                        models: Array.from(new Set([modelName, "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash"])),
+                        models: Array.from(new Set([modelName, ...AI_FALLBACK_MODELS])),
                         ...AI_PROVIDER_OPTIONS,
                         maxAttempts: 1,
                         retryDelayMs: 0,

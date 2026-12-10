@@ -1158,4 +1158,24 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(await usageFor(userId,"ai_tutor")).toEqual({used:1,reserved:0});
   });
 
+
+  it("replays an Oral Exam start request with the same idempotency key", async () => {
+    const {cookie,userId}=await createAuthenticatedUser();
+    let providerCalls=0;
+    network.use(http.post(GEMINI_URL,()=>{
+      providerCalls++;
+      return geminiSuccess({nextQuestion:"How would you assess this injury?"});
+    }));
+    const payload={stage:"start",topic:"Hand trauma",examProfile:"EBOPRAS",idempotency_key:"oral-start-idem-001"};
+    const first=await postAi("/api/ai/oral-exam",cookie,payload);
+    const firstBody=await first.json() as {sessionId:string};
+    const second=await postAi("/api/ai/oral-exam",cookie,payload);
+    const secondBody=await second.json() as {sessionId:string};
+    expect(first.status).toBe(200);
+    expect(second.status).toBe(200);
+    expect(secondBody.sessionId).toBe(firstBody.sessionId);
+    expect(providerCalls).toBe(1);
+    expect(await usageFor(userId,"ai_oral_exam")).toEqual({used:1,reserved:0});
+  });
+
 });

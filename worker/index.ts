@@ -320,7 +320,7 @@ function readGeminiProviderDiagnostics(payload: any): GeminiProviderDiagnostics 
   };
 }
 
-async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600, options: { models?: string[]; maxAttempts?: number; retryDelayMs?: number; timeoutMs?: number; expectJson?: boolean; validateJson?: (value: any) => boolean; feature?: AiMetricFeature } = {}): Promise<{text:string;status?:number;model:string;providerMs:number;attemptCount:number;fallbackUsed:boolean}> {
+async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600, options: { models?: string[]; maxAttempts?: number; retryDelayMs?: number; timeoutMs?: number; expectJson?: boolean; validateJson?: (value: any) => boolean; schemaRetryAttempts?: number; validationHint?: (value: any) => string; feature?: AiMetricFeature } = {}): Promise<{text:string;status?:number;model:string;providerMs:number;attemptCount:number;fallbackUsed:boolean}> {
   if (!env.GEMINI_API_KEY) throw new Error("gemini_not_configured");
   const configuredPrimary = env.GEMINI_MODEL?.trim() || "gemini-3.8-flash";
   const models = Array.from(new Set([
@@ -329,6 +329,7 @@ async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600, opti
   ].filter(Boolean)));
   const maxAttempts = Math.max(1, Math.min(3, options.maxAttempts ?? AI_PROVIDER_OPTIONS.maxAttempts));
   const retryDelayMs = Math.max(0, options.retryDelayMs ?? AI_PROVIDER_OPTIONS.retryDelayMs);
+  const schemaRetryAttempts = Math.max(0, Math.min(1, options.schemaRetryAttempts ?? 0));
   const configuredTimeout = Number.parseInt(env.TRANSLATION_PROVIDER_TIMEOUT_MS || "", 10);
   const timeoutMs = Math.max(5000, Math.min(45000,
     options.timeoutMs ?? (Number.isFinite(configuredTimeout) && configuredTimeout > 0 ? configuredTimeout : AI_PROVIDER_OPTIONS.timeoutMs)));
@@ -349,6 +350,8 @@ async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600, opti
     const model = models[modelIndex];
     if (modelIndex > 0) fallbackUsed = true;
     lastModel = model;
+    let schemaRetryCount = 0;
+    let requestPrompt = prompt;
     for (let attempt = 0; attempt < maxAttempts; attempt++) {
       attemptCount += 1;
       const controller = new AbortController();
@@ -362,7 +365,7 @@ async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600, opti
           method: "POST",
           headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
           body: JSON.stringify({
-            contents: [{ role: "user", parts: [{ text: prompt }] }],
+            contents: [{ role: "user", parts: [{ text: requestPrompt }] }],
             generationConfig: { responseMimeType: "application/json", maxOutputTokens }
           }),
           signal: controller.signal
@@ -397,22 +400,36 @@ async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600, opti
             try {
               parsed = JSON.parse(text);
             } catch {
-              // The AI routes require machine-readable JSON. A 200 response
-              // containing truncated or malformed JSON must not terminate the
-              // request while a configured fallback model is still available.
+              // Retry one malformed final report on the same model before
+              // spending another model fallback. Keep the original task and
+              // schema authoritative; the repair instruction adds no new facts.
               lastStatus = response.status;
               lastCategory = "invalid_json";
               lastNetworkFailure = false;
               lastTimeout = false;
+              if (schemaRetryCount < schemaRetryAttempts) {
+                schemaRetryCount += 1;
+                requestPrompt = `${prompt}\n\nRESPONSE REPAIR REQUIRED: Your previous response was not valid JSON. Return a complete, syntactically valid JSON object that follows the exact schema in the original prompt. Do not omit required fields and do not add commentary.`;
+                attempt -= 1;
+                continue;
+              }
               break;
             }
             if (options.validateJson && !options.validateJson(parsed)) {
-              // Valid JSON can still violate the feature's response contract.
-              // Treat it as an unusable generation and try the fallback model.
+              // A syntactically valid response can still miss required fields.
+              // Give the same model one schema-focused repair attempt before
+              // moving to another provider model.
               lastStatus = response.status;
               lastCategory = "invalid_json_schema";
               lastNetworkFailure = false;
               lastTimeout = false;
+              if (schemaRetryCount < schemaRetryAttempts) {
+                schemaRetryCount += 1;
+                const hint = options.validationHint?.(parsed)?.trim().slice(0, 1200) || "One or more required fields or value types do not match the original response schema.";
+                requestPrompt = `${prompt}\n\nRESPONSE SCHEMA REPAIR REQUIRED: The previous JSON did not satisfy the required schema. Correct these issues: ${hint}. Return a complete corrected JSON object. Preserve clinically appropriate content, do not invent clinical facts, do not omit required fields, and return JSON only.`;
+                attempt -= 1;
+                continue;
+              }
               break;
             }
           }
@@ -2191,7 +2208,7 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
               "Do not invent citations or unsupported facts. Do not omit important safety issues. Return valid JSON only using this schema:",
               "{\"finished\":true,\"summary\":\"...\",\"score\":number,\"maxScore\":10,\"strengths\":[\"...\"],\"criticalOmissions\":[\"...\"],\"weakPointTags\":[\"...\"],\"rubricScores\":{\"safety_and_prioritisation\":0,\"clinical_knowledge\":0,\"investigations_and_diagnosis\":0,\"management_and_reconstruction\":0,\"communication_and_structure\":0},\"caseSummary\":\"...\",\"prioritizedAssessment\":[\"...\"],\"focusedHistoryAndExamination\":[\"...\"],\"investigations\":[{\"test\":\"...\",\"purpose\":\"...\",\"expectedFinding\":\"...\"}],\"likelyDiagnosisAndClassification\":\"...\",\"stepByStepManagement\":[{\"step\":\"...\",\"action\":\"...\",\"rationale\":\"...\"}],\"biologicalOptimization\":[\"...\"],\"perioperativePlan\":[\"...\"],\"complicationsAndMonitoring\":[{\"complication\":\"...\",\"monitoring\":\"...\",\"action\":\"...\"}],\"rehabilitationAndFollowUp\":[\"...\"],\"idealOralAnswer\":\"...\",\"questionReviews\":[{\"question\":\"...\",\"candidateAnswer\":\"...\",\"missingPoints\":[\"...\"],\"idealAnswer\":\"...\",\"expectedPoints\":[\"...\"],\"whyItMatters\":\"...\"}]}.",
             ].join("\\n");
-        const providerStartedAt=Date.now();let textOutput:string;try{const generated=await callGemini(env,prompt,stage==="start"?450:isFinal?4200:650,{...AI_PROVIDER_OPTIONS,feature:"ai_oral_exam",expectJson:true,validateJson:(value:any)=>isFinal?isValidOralExamFinalReport(value,history):!!value&&typeof value.nextQuestion==="string"&&!!value.nextQuestion.trim()});textOutput=generated.text;console.log("oral_exam_timing",JSON.stringify({stage,final:isFinal,model:generated.model,providerMs:Date.now()-providerStartedAt,historyTurns:history.length,promptChars:prompt.length,outputChars:textOutput.length}));}catch(e){console.warn("oral_exam_provider_failure",JSON.stringify({stage,final:isFinal,providerMs:Date.now()-providerStartedAt,error:e instanceof Error?e.message:"unknown"}));if(quota.reservationId)await settleAiReservation(env,sessionResult.user.id,quota.reservationId,"released");const requestId=crypto.randomUUID();console.error("oral_exam_provider_failure_detail",JSON.stringify({requestId,stage,final:isFinal,error:e instanceof Error?e.message:"unknown"}));return json({error:"ai_temporarily_unavailable",message:"The oral examination could not continue right now. Your saved session is safe; please try again shortly.",requestId},502)}
+        const providerStartedAt=Date.now();let textOutput:string;try{const generated=await callGemini(env,prompt,stage==="start"?450:isFinal?4200:650,{...AI_PROVIDER_OPTIONS,models:["gemini-3.5-flash-lite","gemini-3.6-flash"],schemaRetryAttempts:isFinal?1:0,feature:"ai_oral_exam",expectJson:true,validateJson:(value:any)=>isFinal?isValidOralExamFinalReport(value,history):!!value&&typeof value.nextQuestion==="string"&&!!value.nextQuestion.trim(),validationHint:isFinal?(value:any)=>{const issues:string[]=[];const textFields=["summary","idealOralAnswer","caseSummary","likelyDiagnosisAndClassification"];for(const key of textFields)if(typeof value?.[key]!=="string"||!value[key].trim())issues.push(key+" must be a non-empty string");const domains=[...ORAL_EXAM_RUBRIC_KEYS];for(const key of domains)if(typeof value?.rubricScores?.[key]!=="number"||!Number.isFinite(value.rubricScores[key])||value.rubricScores[key]<0||value.rubricScores[key]>10)issues.push("rubricScores."+key+" must be a number from 0 to 10");const arrayFields=["strengths","criticalOmissions","weakPointTags","prioritizedAssessment","focusedHistoryAndExamination","biologicalOptimization","perioperativePlan","rehabilitationAndFollowUp"];for(const key of arrayFields)if(!Array.isArray(value?.[key]))issues.push(key+" must be an array");if(!Array.isArray(value?.investigations)||value.investigations.some((item:any)=>!item||!item.test||!item.purpose||!item.expectedFinding))issues.push("investigations must contain test, purpose and expectedFinding");if(!Array.isArray(value?.stepByStepManagement)||value.stepByStepManagement.some((item:any)=>!item||!item.step||!item.action||!item.rationale))issues.push("stepByStepManagement must contain step, action and rationale");if(!Array.isArray(value?.complicationsAndMonitoring)||value.complicationsAndMonitoring.some((item:any)=>!item||!item.complication||!item.monitoring||!item.action))issues.push("complicationsAndMonitoring must contain complication, monitoring and action");if(!Array.isArray(value?.questionReviews)||value.questionReviews.length!==5)issues.push("questionReviews must contain exactly five reviews");else value.questionReviews.forEach((item:any,index:number)=>{if(!item||!item.idealAnswer||!Array.isArray(item.missingPoints)||!Array.isArray(item.expectedPoints)||!item.whyItMatters)issues.push("questionReviews["+index+"] has missing required fields")});return issues.slice(0,12).join("; ");}:undefined});textOutput=generated.text;console.log("oral_exam_timing",JSON.stringify({stage,final:isFinal,model:generated.model,providerMs:Date.now()-providerStartedAt,historyTurns:history.length,promptChars:prompt.length,outputChars:textOutput.length}));}catch(e){console.warn("oral_exam_provider_failure",JSON.stringify({stage,final:isFinal,providerMs:Date.now()-providerStartedAt,error:e instanceof Error?e.message:"unknown"}));if(quota.reservationId)await settleAiReservation(env,sessionResult.user.id,quota.reservationId,"released");const requestId=crypto.randomUUID();console.error("oral_exam_provider_failure_detail",JSON.stringify({requestId,stage,final:isFinal,error:e instanceof Error?e.message:"unknown"}));return json({error:"ai_temporarily_unavailable",message:"The oral examination could not continue right now. Your saved session is safe; please try again shortly.",requestId},502)}
         let result:any;try{result=JSON.parse(textOutput)}catch{if(quota.reservationId)await settleAiReservation(env,sessionResult.user.id,quota.reservationId,"released");return json({error:"ai_response_not_json"},502)}
         if(isFinal) result.weakPointTags = normalizeOralWeakPointTags(result.weakPointTags);
         if (isFinal && Array.isArray(result.questionReviews)) {

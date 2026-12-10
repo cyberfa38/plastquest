@@ -3,6 +3,112 @@ import { http, HttpResponse } from "msw";
 import { afterEach, describe, expect, it } from "vitest";
 import { network } from "./network";
 
+const GEMINI_URL = /^https:\/\/generativelanguage\.googleapis\.com\/v1beta\/models\/[^/]+:generateContent$/;
+const PRIMARY_MODEL = env.GEMINI_MODEL?.trim() || "gemini-3.8-flash";
+const MODEL_CHAIN = Array.from(new Set([
+  PRIMARY_MODEL,
+  "gemini-3.8-flash",
+  "gemini-3.6-flash",
+  "gemini-3.5-flash-lite",
+]));
+let userCounter = 0;
+
+function geminiSuccess(payload: unknown) {
+  return HttpResponse.json({
+    candidates: [{ content: { parts: [{ text: JSON.stringify(payload) }] } }],
+  });
+}
+
+function mockGemini(payload: unknown, status = 200) {
+  network.use(http.post(GEMINI_URL, () => {
+    if (status !== 200) return HttpResponse.json({ error: { status: "INVALID_ARGUMENT" } }, { status });
+    return geminiSuccess(payload);
+  }));
+}
+
+async function createAuthenticatedUser() {
+  const email = `worker-test-${Date.now()}-${++userCounter}@example.test`;
+  const response = await exports.default.fetch(new Request("https://example.com/api/auth/sign-up/email", {
+    method: "POST",
+    headers: { "content-type": "application/json", origin: "https://example.com" },
+    body: JSON.stringify({ name: "Integration Test", email, password: "Test-password-2026!" }),
+  }));
+  expect(response.status).toBe(200);
+  const rawCookie = response.headers.get("set-cookie") || "";
+  const cookie = rawCookie
+    .split(/,\s*(?=[^;,]+=)/)
+    .map((part) => part.split(";")[0].trim())
+    .filter(Boolean)
+    .join("; ");
+  expect(cookie).toContain("session_token=");
+  const user = await env.DB.prepare("SELECT id FROM user WHERE email=?")
+    .bind(email).first<{ id: string }>();
+  expect(user?.id).toBeTruthy();
+  return { cookie, userId: user!.id };
+}
+
+async function postAi(path: string, cookie: string, body: unknown) {
+  return exports.default.fetch(new Request(`https://example.com${path}`, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      cookie,
+      origin: "https://example.com",
+    },
+    body: JSON.stringify(body),
+  }));
+}
+
+async function usageFor(userId: string, feature: string) {
+  const row = await env.DB.prepare(
+    "SELECT used, reserved FROM ai_feature_usage WHERE user_id=? AND feature=? AND usage_date=?"
+  ).bind(userId, feature, new Date().toISOString().slice(0, 10)).first<{ used: number; reserved: number }>();
+  return row || { used: 0, reserved: 0 };
+}
+
+function oralFinalReport(history: Array<{question:string;answer:string}>, score: number | null = 8, rubricOverrides: Record<string, number> = {}) {
+  return {
+    summary: "A safe and structured performance.",
+    score,
+    maxScore: 10,
+    strengths: ["Structured assessment"],
+    criticalOmissions: [],
+    weakPointTags: ["investigations"],
+    rubricScores: {
+      safety_and_prioritisation: score,
+      clinical_knowledge: score,
+      investigations_and_diagnosis: score,
+      management_and_reconstruction: score,
+      communication_and_structure: score,
+      ...rubricOverrides,
+    },
+    caseSummary: "A plastic surgery clinical case.",
+    prioritizedAssessment: ["Assess immediate safety and define the problem."],
+    focusedHistoryAndExamination: ["Take a focused history and perform a targeted examination."],
+    investigations: [],
+    likelyDiagnosisAndClassification: "Clinical diagnosis based on the presented findings.",
+    stepByStepManagement: [],
+    biologicalOptimization: [],
+    perioperativePlan: [],
+    complicationsAndMonitoring: [],
+    rehabilitationAndFollowUp: [],
+    idealOralAnswer: "I would assess the patient systematically, identify immediate risks, and plan treatment according to the clinical findings.",
+    questionReviews: history.map((turn) => ({
+      question: turn.question,
+      candidateAnswer: turn.answer,
+      missingPoints: [],
+      idealAnswer: "I would give a structured answer based on the clinical findings and patient safety.",
+      expectedPoints: [],
+      whyItMatters: "This supports safe and defensible clinical decision-making.",
+    })),
+  };
+}
+
+
+afterEach(() => {
+  // MSW handlers are reset by the shared setup file. Each test creates a fresh user.
+});
+
 describe("AI routes through the real Worker runtime and isolated D1", () => {
   it("uses the validated rubric mean and persists critical omission feedback", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
@@ -833,3 +939,4 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(saved!.version).toBe(1);
   });
 
+});

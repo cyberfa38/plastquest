@@ -67,7 +67,7 @@ function mergeExamProgress(local: unknown, remote: unknown): AnyRecord {
         misses: Math.max(Number(prior.misses) || 0, Number(item.misses) || 0),
         rematchAttempts: Math.max(Number(prior.rematchAttempts) || 0, Number(item.rematchAttempts) || 0),
         correctStreak: timestamp(item) >= timestamp(prior) ? Number(item.correctStreak) || 0 : Number(prior.correctStreak) || 0,
-        mastered: (timestamp(item) >= timestamp(prior) ? item.mastered : prior.mastered) === true,
+        mastered: timestamp(item) === timestamp(prior) ? item.mastered === true || prior.mastered === true : (timestamp(item) > timestamp(prior) ? item.mastered : prior.mastered) === true,
       } : item);
     }
     merged[id] = {

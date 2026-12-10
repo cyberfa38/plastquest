@@ -133,6 +133,13 @@ def test_worker_route_contracts():
           "Every Gemini feature must respect GEMINI_MODEL and then use the shared fallback chain")
     check("const MAX_RECORDING_DURATION_MS = 6 * 60 * 1000;" in ORAL_EXAM and "MAX_RECORDING_DURATION_MS);" in ORAL_EXAM and "under 6 minutes" in ORAL_EXAM and "under 6 minutes" in WORKER,
           "Whisper dictation must enforce and communicate the six-minute recording limit in both client and Worker")
+    check("const VOICE_CAPTURE_BITRATE = 64_000;" in ORAL_EXAM and
+          "audioBitsPerSecond: VOICE_CAPTURE_BITRATE" in ORAL_EXAM and
+          "return new MediaRecorder(stream, mimeType ? { mimeType } : undefined);" in ORAL_EXAM,
+          "Whisper voice capture must prefer a speech-appropriate 64 kbps payload and retain a compatibility fallback")
+    check("acquiredStream?.getTracks().forEach(track=>track.stop())" in ORAL_EXAM and
+          "audioChunksRef.current=[];return;" in ORAL_EXAM,
+          "Whisper capture must release microphone tracks on setup failure and clear oversized recordings")
     check('const TRANSCRIPTION_PRIMARY_MODEL = "@cf/openai/whisper-large-v3-turbo";' in WORKER and
           'const TRANSCRIPTION_FALLBACK_MODEL = "@cf/openai/whisper";' in WORKER,
           "Voice dictation must have a primary and compatible Whisper fallback model")

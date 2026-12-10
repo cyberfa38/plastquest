@@ -12,6 +12,19 @@ const ORAL_EXAM_RUBRIC_KEYS = [
   'communication_and_structure',
 ] as const;
 
+const VOICE_CAPTURE_BITRATE = 64_000;
+
+function createVoiceRecorder(stream: MediaStream, mimeType: string): MediaRecorder {
+  const preferredOptions: MediaRecorderOptions = { audioBitsPerSecond: VOICE_CAPTURE_BITRATE };
+  if (mimeType) preferredOptions.mimeType = mimeType;
+  try {
+    return new MediaRecorder(stream, preferredOptions);
+  } catch {
+    // Older Safari/WebViews may reject bitrate options; preserve recording compatibility.
+    return new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+  }
+}
+
 function calculateOralExamXP(score: number | undefined, maxScore: number): number {
   if (typeof score !== 'number' || !Number.isFinite(score) || score < 0 || score > 10 || maxScore !== 10) return 0;
   return Math.max(25, Math.min(75, Math.round(25 + score / 10 * 50)));
@@ -96,13 +109,14 @@ export default function AIOralExam({onComplete,initialTopic,onQuotaReached}:Prop
  async function voiceInput(){
   if(listening){if(speechRecognitionRef.current){speechRecognitionRef.current.stop();speechRecognitionRef.current=null;setListening(false);return;}mediaRecorderRef.current?.stop();return;}
   if(!navigator.mediaDevices?.getUserMedia||typeof MediaRecorder==='undefined'){setError('Speech recognition and audio recording are not supported in this browser.');return;}
-  try{setError('');const stream=await navigator.mediaDevices.getUserMedia({audio:true});const mimeType=MediaRecorder.isTypeSupported('audio/webm;codecs=opus')?'audio/webm;codecs=opus':MediaRecorder.isTypeSupported('audio/mp4')?'audio/mp4':'';const recorder=new MediaRecorder(stream,mimeType?{mimeType}:undefined);mediaRecorderRef.current=recorder;audioChunksRef.current=[];const initialDraft=draft;
+  let acquiredStream:MediaStream|null=null;
+  try{setError('');acquiredStream=await navigator.mediaDevices.getUserMedia({audio:true});const mimeType=MediaRecorder.isTypeSupported('audio/webm;codecs=opus')?'audio/webm;codecs=opus':MediaRecorder.isTypeSupported('audio/mp4')?'audio/mp4':'';const recorder=createVoiceRecorder(acquiredStream,mimeType);mediaRecorderRef.current=recorder;audioChunksRef.current=[];const initialDraft=draft;
    recorder.ondataavailable=(event)=>{if(event.data.size>0)audioChunksRef.current.push(event.data)};
-   recorder.onstop=async()=>{stream.getTracks().forEach(track=>track.stop());setListening(false);setTranscribing(true);const blob=new Blob(audioChunksRef.current,{type:recorder.mimeType||'audio/webm'});if(blob.size>12*1024*1024){setError('Recording too large. Keep recordings under 6 minutes.');setTranscribing(false);return;}
+   recorder.onstop=async()=>{acquiredStream?.getTracks().forEach(track=>track.stop());mediaRecorderRef.current=null;setListening(false);setTranscribing(true);const blob=new Blob(audioChunksRef.current,{type:recorder.mimeType||'audio/webm'});if(blob.size>12*1024*1024){setError('Recording too large. Keep recordings under 6 minutes.');setTranscribing(false);audioChunksRef.current=[];return;}
     try{const form=new FormData();form.append('audio',blob,recorder.mimeType.includes('mp4')?'answer.mp4':'answer.webm');form.append('language','en');const response=await fetch('/api/audio/transcribe',{method:'POST',credentials:'include',body:form});let payload:any=null;try{payload=await response.json()}catch{payload=null}if(!response.ok){if(response.status===401)throw new Error('Please sign in to use AI dictation.');if(response.status===429&&payload?.error==='daily_transcription_limit')throw new Error('You have reached today’s dictation limit. Please try again tomorrow.');if(response.status===413)throw new Error('Recording too large. Keep recordings under 6 minutes.');if(response.status===422)throw new Error('No speech was detected. Please try again.');throw new Error('AI dictation is temporarily unavailable. Your recording is safe—please try again shortly.')}const transcript=String(payload?.text||'').trim();if(transcript){setDraft(initialDraft+(initialDraft&&transcript?'\n':'')+transcript);setTranscriptionUsage(prev=>prev?{...prev,used:Math.min(prev.limit,prev.used+1),remaining:Math.max(0,prev.remaining-1)}:prev);}else setError('No speech was detected. Please try again.');}
     catch(error){const message=error instanceof Error?error.message:'';setError(message.startsWith('Please sign in')||message.startsWith('You have reached today')||message.startsWith('Recording too large')||message.startsWith('No speech')||message.startsWith('AI dictation is temporarily')?message:'AI dictation is temporarily unavailable. Your recording is safe—please try again shortly.');}finally{setTranscribing(false);audioChunksRef.current=[];}};
    recorder.start();setListening(true);window.setTimeout(()=>{if(recorder.state==='recording')recorder.stop();},MAX_RECORDING_DURATION_MS);
-  }catch{setListening(false);setError('Microphone permission denied or unavailable. Please allow microphone access.')}
+  }catch{acquiredStream?.getTracks().forEach(track=>track.stop());mediaRecorderRef.current=null;setListening(false);setError('Microphone permission denied or unavailable. Please allow microphone access.')}
  }
  async function call(stage:string,history:Turn[]){
   if(actionInFlightRef.current)return null;

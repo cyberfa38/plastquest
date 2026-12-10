@@ -561,6 +561,40 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(requestedModels).toEqual(["gemini-3.8-flash", "gemini-3.6-flash"]);
   });
 
+  it("falls back to Flash-Lite when both primary and Gemini 3.6 are unavailable", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    const requestedModels: string[] = [];
+    network.use(http.post(GEMINI_URL, ({ request }) => {
+      const model = new URL(request.url).pathname.split("/models/")[1].split(":")[0];
+      requestedModels.push(model);
+      if (model === "gemini-3.8-flash" || model === "gemini-3.6-flash") {
+        return HttpResponse.json({ error: { status: "UNAVAILABLE" } }, { status: 503 });
+      }
+      return geminiSuccess({
+        answer: "A flap transfers tissue with its own blood supply.",
+        keyPoints: ["Preserve the vascular pedicle"],
+        examPearls: [],
+        memoryHook: "",
+        miniRecall: [],
+        clinicalApplication: "",
+        sourceBasis: "General knowledge only",
+        followUpQuestion: "",
+      });
+    }));
+
+    const response = await postAi("/api/ai/tutor", cookie, {
+      topic: "Flap physiology",
+      mode: "teach",
+      question: "What defines a flap?",
+    });
+
+    expect(response.status).toBe(200);
+    const body = await response.json() as { response: { answer: string } };
+    expect(body.response.answer).toContain("own blood supply");
+    expect(requestedModels).toEqual(["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"]);
+    expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 1, reserved: 0 });
+  });
+
   it("uses Gemini 3.6 fallback when the primary Gemini model is rate limited", async () => {
     const { cookie } = await createAuthenticatedUser();
     const requestedModels: string[] = [];

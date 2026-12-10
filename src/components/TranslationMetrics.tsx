@@ -39,12 +39,24 @@ type AiMetricFailure = {
   primary_status_code: number | null; primary_provider_status: string | null; primary_provider_reason: string | null;
   primary_quota_metric: string | null; primary_quota_limit: string | null; primary_retry_after_seconds: number | null;
 };
-type AiMetrics = { days: number; since: string; summary: AiMetricRow[]; daily: Array<Record<string, unknown>>; recentFailures: AiMetricFailure[] };
+type AudioMetricRow = {
+  model: string; outcome: string; category: string; requests: number; avg_provider_ms: number;
+  max_provider_ms: number; avg_upload_bytes: number; fallback_requests: number;
+};
+type AudioMetricIncident = {
+  created_at: string; model: string; outcome: string; category: string; provider_ms: number;
+  upload_bytes: number; fallback_used: number;
+};
+type AiMetrics = {
+  days: number; since: string; summary: AiMetricRow[]; daily: Array<Record<string, unknown>>;
+  recentFailures: AiMetricFailure[]; audioSummary: AudioMetricRow[]; audioRecent: AudioMetricIncident[];
+};
 
 const avg = (sum: number, count: number) => count ? Math.round(sum / count) : null;
 const ms = (value: number | null) => value == null ? '—' : value < 1000 ? `${value} ms` : `${(value / 1000).toFixed(1)} s`;
 const localTimestamp = (value: string) => new Date(value.endsWith('Z') ? value : value + 'Z').toLocaleString();
 const localDay = (value: string) => new Date(value + 'T00:00:00Z').toLocaleDateString();
+const bytesLabel = (value: number | null) => value == null ? '—' : value < 1024 * 1024 ? `${Math.round(value / 1024)} KB` : `${(value / (1024 * 1024)).toFixed(1)} MB`;
 
 export default function TranslationMetrics() {
   const [metrics, setMetrics] = useState<Metrics | null>(null);
@@ -111,6 +123,20 @@ export default function TranslationMetrics() {
     };
   }, [aiMetrics]);
 
+  const audioSummary = useMemo(() => {
+    const rows = aiMetrics?.audioSummary || [];
+    const requests = rows.reduce((sum, row) => sum + row.requests, 0);
+    const successful = rows.filter(row => row.outcome === 'success').reduce((sum, row) => sum + row.requests, 0);
+    const fallbackRequests = rows.reduce((sum, row) => sum + row.fallback_requests, 0);
+    const latencySum = rows.reduce((sum, row) => sum + row.avg_provider_ms * row.requests, 0);
+    return {
+      requests,
+      successRate: requests ? Math.round(successful / requests * 100) : null,
+      fallbackRate: requests ? Math.round(fallbackRequests / requests * 100) : null,
+      avgLatency: requests ? Math.round(latencySum / requests) : null
+    };
+  }, [aiMetrics]);
+
   const rows = useMemo(() => {
     const map = new Map<string, { client?: ClientDay; server?: ServerDay }>();
     metrics?.client.forEach(row => map.set(row.day, { ...map.get(row.day), client: row }));
@@ -152,6 +178,31 @@ export default function TranslationMetrics() {
           <td>{item.primary_quota_metric || '—'}</td><td>{item.primary_quota_limit || '—'}</td><td>{item.primary_retry_after_seconds == null ? '—' : `${item.primary_retry_after_seconds}s`}</td>
         </tr>)}</tbody>
       </table></div>}
+      <section className="section-heading"><div><div className="eyebrow">WHISPER · VOICE DICTATION</div><h2>Audio transcription reliability</h2></div></section>
+      <section className="stats-grid translation-metrics-stats">
+        <div className="stat-card"><div className="stat-label">TRANSCRIPTION REQUESTS</div><div className="stat-value">{audioSummary.requests.toLocaleString()}</div><small>Voice dictation requests in this period</small></div>
+        <div className="stat-card"><div className="stat-label">SUCCESS RATE</div><div className="stat-value">{audioSummary.successRate == null ? '—' : `${audioSummary.successRate}%`}</div><small>Successful transcripts, including fallback</small></div>
+        <div className="stat-card"><div className="stat-label">FALLBACK RATE</div><div className="stat-value">{audioSummary.fallbackRate == null ? '—' : `${audioSummary.fallbackRate}%`}</div><small>Requests completed by standard Whisper</small></div>
+        <div className="stat-card"><div className="stat-label">AVG TRANSCRIPTION TIME</div><div className="stat-value">{ms(audioSummary.avgLatency)}</div><small>Primary and fallback attempts combined</small></div>
+      </section>
+      {(aiMetrics?.audioSummary || []).length === 0 ? <div className="exam-empty">No Whisper telemetry has been recorded for this period yet.</div> : <div className="translation-metrics-table-wrap"><table className="translation-metrics-table">
+        <thead><tr><th>Whisper model</th><th>Outcome</th><th>Category</th><th>Requests</th><th>Avg provider time</th><th>Avg upload size</th><th>Fallback requests</th></tr></thead>
+        <tbody>{(aiMetrics?.audioSummary || []).map((item, index) => <tr key={`${item.model}-${item.outcome}-${item.category}-${index}`}>
+          <td>{item.model}</td><td>{item.outcome}</td><td>{item.category.replace(/_/g, ' ')}</td><td>{item.requests.toLocaleString()}</td>
+          <td>{ms(item.avg_provider_ms)}</td><td>{bytesLabel(item.avg_upload_bytes)}</td><td>{item.fallback_requests.toLocaleString()}</td>
+        </tr>)}</tbody>
+      </table></div>}
+      {(aiMetrics?.audioRecent || []).length > 0 && <>
+        <div className="section-heading"><div><div className="eyebrow">RECENT WHISPER INCIDENTS</div><h2>Fallbacks & failures · local time</h2></div></div>
+        <div className="translation-metrics-table-wrap"><table className="translation-metrics-table">
+          <thead><tr><th>Time (local)</th><th>Model</th><th>Outcome</th><th>Category</th><th>Provider time</th><th>Upload size</th></tr></thead>
+          <tbody>{(aiMetrics?.audioRecent || []).map((item, index) => <tr key={`${item.created_at}-${index}`}>
+            <td>{localTimestamp(item.created_at)}</td><td>{item.model}</td><td>{item.outcome === 'success' ? 'Recovered' : 'Failed'}</td>
+            <td>{item.category.replace(/_/g, ' ')}</td><td>{ms(item.provider_ms)}</td><td>{bytesLabel(item.upload_bytes)}</td>
+          </tr>)}</tbody>
+        </table></div>
+      </>}
+      <p className="translation-metrics-note">Whisper telemetry stores only model, outcome, latency, upload size and fallback category. Audio, transcripts, user IDs and clinical content are never stored.</p>
       <section className="section-heading"><div><div className="eyebrow">TRANSLATION ACTIVITY</div><h2>Flashcards & Study Room translations</h2></div></section>
       {(metrics?.translationBreakdown || []).length === 0 ? <div className="exam-empty">No translation requests recorded for this period.</div> : <div className="translation-metrics-table-wrap"><table className="translation-metrics-table">
         <thead><tr><th>Content</th><th>Language</th><th>Model</th><th>Result</th><th>Requests</th><th>Avg provider time</th><th>Avg total time</th><th>Failed chunks</th></tr></thead>

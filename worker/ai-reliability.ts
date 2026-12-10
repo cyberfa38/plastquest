@@ -10,8 +10,10 @@ const isoAfter = (seconds: number) => new Date(Date.now() + Math.max(1, seconds)
 const toHex = (bytes: ArrayBuffer) => Array.from(new Uint8Array(bytes), value => value.toString(16).padStart(2, "0")).join("");
 
 export async function sha256Key(parts: Array<string | number | null | undefined>): Promise<string> {
-  const normalized = parts.map(value => String(value ?? "").normalize("NFKC").trim()).join("\u001f");
-  return toHex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(normalized)));
+  // JSON array framing prevents delimiter collisions when user-supplied text
+  // contains the separator character. Preserve the existing normalization rules.
+  const normalized = parts.map(value => String(value ?? "").normalize("NFKC").trim());
+  return toHex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(normalized))));
 }
 
 export async function readAiCache(db: AiReliabilityDb, cacheKey: string): Promise<{ response: any; model: string } | null> {

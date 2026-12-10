@@ -210,7 +210,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 1, reserved: 0 });
   });
 
-  it("fails over from Gemini 3.8 Flash to Gemini 3.5 Flash-Lite for Tutor responses", async () => {
+  it("fails over from the configured primary model to the first shared fallback for Tutor responses", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
     const seen: string[] = [];
     network.use(http.post(GEMINI_URL, ({ request }) => {
@@ -227,7 +227,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
       "SELECT model, outcome, category, fallback_reason, fallback_from_model, attempt_count, fallback_used, primary_status_code, primary_provider_status, primary_provider_reason, primary_quota_metric, primary_quota_limit, primary_retry_after_seconds FROM ai_provider_metrics ORDER BY id DESC LIMIT 1"
     ).first<{ model: string; outcome: string; category: string; fallback_reason: string; fallback_from_model: string; attempt_count: number; fallback_used: number; primary_status_code: number; primary_provider_status: string; primary_provider_reason: string; primary_quota_metric: string; primary_quota_limit: string; primary_retry_after_seconds: number }>();
     expect(metric).toEqual({
-      model: "gemini-3.6-flash", outcome: "success", category: "fallback_success",
+      model: MODEL_CHAIN[1], outcome: "success", category: "fallback_success",
       fallback_reason: "provider_unavailable", fallback_from_model: PRIMARY_MODEL,
       attempt_count: 2, fallback_used: 1, primary_status_code: 503,
       primary_provider_status: "UNAVAILABLE", primary_provider_reason: null,

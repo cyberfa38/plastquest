@@ -212,8 +212,9 @@ export default function App(){
    }catch(error){console.warn('[PLASTQUEST progress sync] Cloud save deferred; local progress is preserved.',error);}
    finally{syncRef.syncing=false;}
   };
-  syncRef.timer=window.setTimeout(()=>void push(),900);
-  return()=>{if(syncRef.timer!==null)window.clearTimeout(syncRef.timer);};
+  const schedulePush=()=>{if(syncRef.timer!==null)window.clearTimeout(syncRef.timer);syncRef.timer=window.setTimeout(()=>void push(),900);};
+  window.addEventListener('online',schedulePush);window.addEventListener('focus',schedulePush);schedulePush();
+  return()=>{if(syncRef.timer!==null)window.clearTimeout(syncRef.timer);window.removeEventListener('online',schedulePush);window.removeEventListener('focus',schedulePush);};
  },[state,accountKey,sessionQuery.data?.user?.id]);
  useEffect(()=>{if(!sessionQuery.data?.user){setCanViewTranslationMetrics(false);return;}let active=true;void fetch('/api/admin/translation-metrics/access',{credentials:'include',cache:'no-store'}).then(response=>{if(active)setCanViewTranslationMetrics(response.ok)}).catch(()=>{if(active)setCanViewTranslationMetrics(false)});return()=>{active=false}},[sessionQuery.data?.user?.id]);
  useEffect(()=>{if(skipSaveRef.current){skipSaveRef.current=false;return;}localStorage.setItem(accountKey,JSON.stringify(state))},[state,accountKey]);

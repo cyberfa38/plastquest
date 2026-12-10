@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { normalizeXPLedger, reconcileXPUpdate } from './xpLedger';
 
 describe('XP event ledger', () => {
-  it('captures a local XP increase as one unique event', () => {
+  it('captures a local XP increase as one unique fallback event', () => {
     const previous = normalizeXPLedger({ xp: 100 });
     const next = reconcileXPUpdate(
       previous,
@@ -13,22 +13,61 @@ describe('XP event ledger', () => {
     expect(next.xp).toBe(135);
     expect(next.xpBase).toBe(100);
     expect(next.xpEvents).toEqual([
-      { id: 'device-a:event-1', amount: 35, createdAt: '2026-12-10T08:00:00Z' },
+      { id: 'device-a:event-1', amount: 35, createdAt: '2026-12-10T08:00:00Z', source: 'quest' },
     ]);
+  });
+
+  it('uses the same stable event ID and source for local XP and leaderboard delivery', () => {
+    const previous = normalizeXPLedger({ xp: 100 });
+    const next = reconcileXPUpdate(
+      previous,
+      { ...previous, xp: 110 },
+      'topic:Breast::Melanoma',
+      '2026-12-10T08:00:00Z',
+      [{ id: 'topic:Breast::Melanoma', source: 'learn', amount: 10, metadata: { topic: 'Breast::Melanoma' } }],
+    );
+    expect(next.xp).toBe(110);
+    expect(next.xpEvents).toEqual([
+      {
+        id: 'topic:Breast::Melanoma',
+        amount: 10,
+        createdAt: '2026-12-10T08:00:00Z',
+        source: 'learn',
+        metadata: { topic: 'Breast::Melanoma' },
+      },
+    ]);
+  });
+
+  it('keeps one-time achievement rewards on deterministic ledger IDs', () => {
+    const previous = normalizeXPLedger({ xp: 100 });
+    const next = reconcileXPUpdate(
+      previous,
+      { ...previous, xp: 160 },
+      'unused-random-id',
+      '2026-12-10T08:00:00Z',
+      [{ id: 'achievement:first-topic', source: 'achievement', amount: 50 }],
+    );
+    expect(next.xp).toBe(160);
+    expect(next.xpEvents[0]).toMatchObject({
+      id: 'achievement:first-topic',
+      amount: 50,
+      source: 'achievement',
+    });
+    expect(next.xpEvents[1]).toMatchObject({ id: 'unused-random-id', amount: 10, source: 'quest' });
   });
 
   it('does not create a second event for an increase already represented by merged events', () => {
     const previous = normalizeXPLedger({
       xp: 110,
       xpBase: 100,
-      xpEvents: [{ id: 'device-a:event-1', amount: 10, createdAt: '2026-12-10T08:00:00Z' }],
+      xpEvents: [{ id: 'device-a:event-1', amount: 10, createdAt: '2026-12-10T08:00:00Z', source: 'learn' }],
     });
     const merged = {
       xp: 150,
       xpBase: 100,
       xpEvents: [
         ...previous.xpEvents,
-        { id: 'device-b:event-1', amount: 40, createdAt: '2026-12-10T08:05:00Z' },
+        { id: 'device-b:event-1', amount: 40, createdAt: '2026-12-10T08:05:00Z', source: 'case' as const },
       ],
     };
     const next = reconcileXPUpdate(previous, merged, 'unneeded-new-event', '2026-12-10T08:06:00Z');

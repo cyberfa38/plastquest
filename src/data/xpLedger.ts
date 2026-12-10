@@ -1,4 +1,13 @@
-export type XPEvent = { id: string; amount: number; createdAt: string };
+import type { RankingXPSource } from './ranking';
+
+export type XPEvent = {
+  id: string;
+  amount: number;
+  createdAt: string;
+  source?: RankingXPSource;
+  metadata?: Record<string, unknown>;
+};
+export type XPEventMeta = Pick<XPEvent, 'id' | 'amount' | 'source' | 'metadata'>;
 
 type XPState = {
   xp?: unknown;
@@ -9,6 +18,8 @@ type XPState = {
 const safeNumber = (value: unknown) =>
   typeof value === 'number' && Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 0;
 
+const validSources: RankingXPSource[] = ['learn', 'recall', 'case', 'oral', 'review', 'boss', 'quest', 'achievement'];
+
 export function cleanXPEvents(value: unknown): XPEvent[] {
   if (!Array.isArray(value)) return [];
   const events = new Map<string, XPEvent>();
@@ -18,10 +29,20 @@ export function cleanXPEvents(value: unknown): XPEvent[] {
     if (typeof candidate.id !== 'string' || !candidate.id.trim()) continue;
     const amount = safeNumber(candidate.amount);
     if (!amount) continue;
+    // Events created by the first ledger release predate source metadata.
+    // Route those safely through the general quest cap so they are not stranded.
+    const source = validSources.includes(candidate.source as RankingXPSource)
+      ? candidate.source as RankingXPSource
+      : 'quest';
+    const metadata = candidate.metadata && typeof candidate.metadata === 'object' && !Array.isArray(candidate.metadata)
+      ? candidate.metadata as Record<string, unknown>
+      : undefined;
     events.set(candidate.id, {
       id: candidate.id,
       amount,
       createdAt: typeof candidate.createdAt === 'string' ? candidate.createdAt : '',
+      source,
+      ...(metadata ? { metadata } : {}),
     });
   }
   return [...events.values()];
@@ -55,27 +76,48 @@ export function mergeXPLedgers(localValue: XPState, remoteValue: XPState) {
 }
 
 /**
- * Capture any XP increase made by an ordinary AppState update as one immutable event.
- * Increases already explained by merged events or a migrated baseline are not counted twice.
+ * Capture an XP increase as one or more immutable events. Explicit event metadata
+ * keeps local progression and the server leaderboard on the same idempotency keys.
  */
 export function reconcileXPUpdate<T extends XPState>(
   previousValue: T,
   nextValue: T,
   eventId: string,
   createdAt: string,
+  eventMetadata: XPEventMeta[] = [],
 ): T & ReturnType<typeof normalizeXPLedger> {
   if (nextValue === previousValue) return previousValue as T & ReturnType<typeof normalizeXPLedger>;
   const previous = normalizeXPLedger(previousValue);
   const next = normalizeXPLedger(nextValue);
-  const previousEventIds = new Set(previous.xpEvents.map(event => event.id));
   const baselineDelta = next.xpBase - previous.xpBase;
   const eventDelta = totalXPEvents(next.xpEvents) - totalXPEvents(previous.xpEvents);
   const xpDelta = safeNumber(nextValue.xp) - previous.xp;
-  const unexplainedDelta = Math.max(0, xpDelta - baselineDelta - eventDelta);
+  let unexplainedDelta = Math.max(0, xpDelta - baselineDelta - eventDelta);
   const xpEvents = [...next.xpEvents];
-  if (unexplainedDelta > 0 && !previousEventIds.has(eventId) && !xpEvents.some(event => event.id === eventId)) {
-    xpEvents.push({ id: eventId, amount: unexplainedDelta, createdAt });
+  const existingIds = new Set(xpEvents.map(event => event.id));
+
+  for (const metadata of eventMetadata) {
+    if (unexplainedDelta <= 0) break;
+    if (!metadata.id || existingIds.has(metadata.id)) continue;
+    const amount = Math.min(unexplainedDelta, safeNumber(metadata.amount));
+    if (!amount) continue;
+    xpEvents.push({
+      id: metadata.id,
+      amount,
+      createdAt,
+      ...(metadata.source ? { source: metadata.source } : {}),
+      ...(metadata.metadata ? { metadata: metadata.metadata } : {}),
+    });
+    existingIds.add(metadata.id);
+    unexplainedDelta -= amount;
   }
+
+  // Any reward not explicitly classified is still tracked and safely delivered
+  // through the general quest cap, rather than silently disappearing.
+  if (unexplainedDelta > 0 && !existingIds.has(eventId)) {
+    xpEvents.push({ id: eventId, amount: unexplainedDelta, createdAt, source: 'quest' });
+  }
+
   return {
     ...nextValue,
     xpBase: next.xpBase,

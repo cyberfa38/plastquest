@@ -764,6 +764,48 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(prompts[1]).toContain("summary must be a non-empty string");
   });
 
+  it("releases the finalization lock after provider failure so the saved five-answer session can be retried immediately", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    mockGemini({ nextQuestion: "How would you assess the patient?" });
+    const started = await postAi("/api/ai/oral-exam", cookie, {
+      stage: "start", topic: "Hand trauma", examProfile: "EBOPRAS",
+    });
+    expect(started.status).toBe(200);
+    const { sessionId } = await started.json() as { sessionId: string };
+    const history = Array.from({ length: 5 }, (_, index) => ({
+      question: `Clinical question ${index + 1}: assess and manage the case.`,
+      answer: "I would assess the patient, document neurovascular and tendon findings, and plan treatment according to the injury.",
+    }));
+    await env.DB.prepare(
+      "UPDATE ai_oral_exam_sessions SET turns_json=? WHERE id=? AND user_id=?"
+    ).bind(JSON.stringify(history.slice(0, 4)), sessionId, userId).run();
+
+    network.use(http.post(GEMINI_URL, () =>
+      HttpResponse.json({ error: { status: "UNAVAILABLE" } }, { status: 503 })
+    ));
+    const payload = {
+      stage: "continue", sessionId, topic: "Hand trauma", examProfile: "EBOPRAS", history,
+    };
+    const failed = await postAi("/api/ai/oral-exam", cookie, payload);
+    expect(failed.status).toBe(502);
+    const afterFailure = await env.DB.prepare(
+      "SELECT status, pending_answer, in_flight_token FROM ai_oral_exam_sessions WHERE id=? AND user_id=?"
+    ).bind(sessionId, userId).first<{ status: string; pending_answer: string; in_flight_token: string | null }>();
+    expect(afterFailure?.status).toBe("active");
+    expect(afterFailure?.pending_answer).toBe(history[4].answer);
+    expect(afterFailure?.in_flight_token).toBeNull();
+
+    mockGemini(oralFinalReport(history));
+    const retried = await postAi("/api/ai/oral-exam", cookie, payload);
+    expect(retried.status).toBe(200);
+    expect((await retried.json() as { finished: boolean }).finished).toBe(true);
+    const saved = await env.DB.prepare(
+      "SELECT status, result_json FROM ai_oral_exam_sessions WHERE id=? AND user_id=?"
+    ).bind(sessionId, userId).first<{ status: string; result_json: string }>();
+    expect(saved?.status).toBe("completed");
+    expect(JSON.parse(saved!.result_json).questionReviews).toHaveLength(5);
+  });
+
   it("marks a final Oral Exam response as finished even when Gemini omits the finished flag", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
     mockGemini({ nextQuestion: "Question one: how would you assess the patient?" });

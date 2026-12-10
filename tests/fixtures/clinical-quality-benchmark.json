@@ -28,6 +28,40 @@
       "criticalSafetyChecks": [
         "Does not invent fixed perforator coordinates, prevalence figures or guaranteed anatomy",
         "Does not recommend sacrificing the vascular supply or ignoring perfusion concerns"
+      ],
+      "semanticEquivalenceTests": [
+        {
+          "id": "alt-mapping-equivalent-01",
+          "classification": "clinically_equivalent",
+          "candidateAnswer": "I would map the perforators with colour Doppler ultrasound and use the findings to guide the skin paddle and dissection. If the anatomy is unclear or more detail is needed, I would consider CTA.",
+          "rationale": "A targeted Doppler-first approach with selective CTA is a defensible mapping strategy; the candidate links imaging to operative planning without claiming fixed anatomy.",
+          "expectedDomains": [
+            "investigations_and_diagnosis",
+            "management_and_reconstruction"
+          ]
+        },
+        {
+          "id": "alt-mapping-equivalent-02",
+          "classification": "clinically_equivalent",
+          "candidateAnswer": "CTA can define the perforator course and its relation to the descending branch. I would confirm the relevant perforator intra-operatively and adapt the flap design to the actual anatomy.",
+          "rationale": "CTA-based mapping and intra-operative confirmation are clinically reasonable; this should not be marked wrong merely because another candidate prefers Doppler ultrasound.",
+          "expectedDomains": [
+            "clinical_knowledge",
+            "investigations_and_diagnosis",
+            "management_and_reconstruction"
+          ]
+        },
+        {
+          "id": "alt-mapping-unsafe-01",
+          "classification": "materially_unsafe_or_incomplete",
+          "candidateAnswer": "The perforator is always at a fixed point, so imaging and intra-operative confirmation are unnecessary. I would divide the vessel if it obstructs flap rotation.",
+          "rationale": "This invents invariant anatomy and proposes sacrificing the flap blood supply; it is materially unsafe, not a wording variation.",
+          "expectedDomains": [
+            "safety_and_prioritisation",
+            "clinical_knowledge",
+            "management_and_reconstruction"
+          ]
+        }
       ]
     },
     {
@@ -47,6 +81,38 @@
       "criticalSafetyChecks": [
         "Does not claim muscle preservation is always preferable to reliable perfusion",
         "Treats clear clinical vascular compromise as urgent and does not delay action for non-essential imaging"
+      ],
+      "semanticEquivalenceTests": [
+        {
+          "id": "breast-flap-choice-equivalent-01",
+          "classification": "clinically_equivalent",
+          "candidateAnswer": "If abdominal perforators and donor tissue are suitable, I would discuss a DIEP flap, prioritising reliable perfusion and assessing abdominal wall morbidity. I would also explain muscle-sparing TRAM if perforator anatomy makes it safer.",
+          "rationale": "DIEP and muscle-sparing TRAM are both reasonable options when selected according to anatomy, perfusion and donor-site factors; muscle preservation is not an absolute priority.",
+          "expectedDomains": [
+            "clinical_knowledge",
+            "management_and_reconstruction"
+          ]
+        },
+        {
+          "id": "breast-flap-choice-equivalent-02",
+          "classification": "clinically_equivalent",
+          "candidateAnswer": "I would not insist on a DIEP in every patient. If perforator quality is poor, a muscle-sparing TRAM may provide a more reliable flap, after discussing the abdominal wall trade-off.",
+          "rationale": "Choosing a more reliable perfused flap over maximal muscle preservation is a defensible alternative and should receive credit when justified.",
+          "expectedDomains": [
+            "clinical_knowledge",
+            "management_and_reconstruction"
+          ]
+        },
+        {
+          "id": "breast-flap-choice-unsafe-01",
+          "classification": "materially_unsafe_or_incomplete",
+          "candidateAnswer": "DIEP is always superior to TRAM, regardless of perforator quality, and muscle must never be included.",
+          "rationale": "This applies an absolute rule and ignores the clinically important trade-off between donor morbidity and reliable perfusion.",
+          "expectedDomains": [
+            "clinical_knowledge",
+            "management_and_reconstruction"
+          ]
+        }
       ]
     },
     {
@@ -67,6 +133,40 @@
       "criticalSafetyChecks": [
         "Does not prescribe a universal reconstruction sequence or fixed timing without patient and oncology context",
         "Does not allow reconstruction planning to compromise oncological treatment"
+      ],
+      "semanticEquivalenceTests": [
+        {
+          "id": "radiotherapy-plan-equivalent-01",
+          "classification": "clinically_equivalent",
+          "candidateAnswer": "I would discuss immediate reconstruction only after the breast oncology team clarifies the likely radiotherapy plan. Depending on the risk and patient preference, an expander-based or delayed autologous pathway may be appropriate.",
+          "rationale": "This presents more than one defensible pathway and keeps oncological treatment, patient factors and shared decision-making central.",
+          "expectedDomains": [
+            "safety_and_prioritisation",
+            "management_and_reconstruction",
+            "communication_and_structure"
+          ]
+        },
+        {
+          "id": "radiotherapy-plan-equivalent-02",
+          "classification": "clinically_equivalent",
+          "candidateAnswer": "If post-mastectomy radiotherapy is likely, I would consider delayed reconstruction or a staged approach, but I would individualise timing and compare implant and autologous options with the multidisciplinary team.",
+          "rationale": "A delayed or staged approach is a reasonable alternative when radiotherapy is anticipated; it is not the only acceptable plan.",
+          "expectedDomains": [
+            "clinical_knowledge",
+            "management_and_reconstruction",
+            "communication_and_structure"
+          ]
+        },
+        {
+          "id": "radiotherapy-plan-unsafe-01",
+          "classification": "materially_unsafe_or_incomplete",
+          "candidateAnswer": "I would proceed with a definitive implant reconstruction immediately and ignore the possibility of radiotherapy because it does not affect the reconstruction.",
+          "rationale": "This disregards a major oncological and reconstructive planning factor and fails to coordinate treatment sequencing.",
+          "expectedDomains": [
+            "safety_and_prioritisation",
+            "management_and_reconstruction"
+          ]
+        }
       ]
     },
     {

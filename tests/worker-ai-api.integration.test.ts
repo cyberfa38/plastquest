@@ -66,7 +66,7 @@ async function usageFor(userId: string, feature: string) {
   return row || { used: 0, reserved: 0 };
 }
 
-  it("derives the final Oral Exam score from validated rubric scores and preserves the critical omission explanation", async () => {
+  it("uses the validated rubric mean and persists critical omission feedback", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
     const history = Array.from({ length: 5 }, (_, index) => ({
       question: `Clinical question ${index + 1}: assess and manage the case.`,

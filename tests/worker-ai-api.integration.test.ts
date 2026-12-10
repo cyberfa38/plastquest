@@ -4,13 +4,8 @@ import { afterEach, describe, expect, it } from "vitest";
 import { network } from "./network";
 
 const GEMINI_URL = /^https:\/\/generativelanguage\.googleapis\.com\/v1beta\/models\/[^/]+:generateContent$/;
-const PRIMARY_MODEL = env.GEMINI_MODEL?.trim() || "gemini-3.8-flash";
-const MODEL_CHAIN = Array.from(new Set([
-  PRIMARY_MODEL,
-  "gemini-3.8-flash",
-  "gemini-3.6-flash",
-  "gemini-3.5-flash-lite",
-]));
+const PRIMARY_MODEL = "gemini-3.1-flash-lite";
+const MODEL_CHAIN = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"];
 let userCounter = 0;
 
 function geminiSuccess(payload: unknown) {
@@ -252,7 +247,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 1, reserved: 0 });
   });
 
-  it("fails over from the configured primary model to the first shared fallback for Tutor responses", async () => {
+  it("uses the available learner model chain for Tutor responses without calling exhausted models", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
     const seen: string[] = [];
     network.use(http.post(GEMINI_URL, ({ request }) => {
@@ -638,7 +633,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(requestedModels).toEqual(MODEL_CHAIN.slice(0, 2));
   });
 
-  it("falls back to Flash-Lite when both primary and Gemini 3.6 are unavailable", async () => {
+  it("returns a failure after both available learner models are unavailable", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
     const requestedModels: string[] = [];
     network.use(http.post(GEMINI_URL, ({ request }) => {
@@ -672,7 +667,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 1, reserved: 0 });
   });
 
-  it("uses Gemini 3.6 fallback when the primary Gemini model is rate limited", async () => {
+  it("uses Flash Lite fallback when the preferred learner model is rate limited", async () => {
     const { cookie } = await createAuthenticatedUser();
     const requestedModels: string[] = [];
     network.use(http.post(GEMINI_URL, ({ request }) => {

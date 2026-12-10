@@ -110,7 +110,7 @@ const worlds: World[] = getDomains().map(domain => ({
   emoji: domain.emoji,
   color: domainPresentation[domain.id].color,
   description: domainPresentation[domain.id].description,
-  topics: getTopicsByDomain(domain.id).map(topic => topic.title)
+  topics: getTopicsByDomain(domain.id).map(topic => topic.legacyTitle)
 }));
 const quests: Quest[] = [{id:'learn',title:'Study a topic',desc:'Complete a focused learning session',xp:25,Icon:BookOpen},{id:'recall',title:'Active recall',desc:'Test your memory without notes',xp:25,Icon:Brain},{id:'case',title:'Clinical case',desc:'Build a diagnosis and treatment plan',xp:50,Icon:Stethoscope}];
 function examLabel(id:string){const labels:Record<string,string>={'facial-trauma':'Facial Trauma Boss Exam','panfacial-trauma':'Panfacial Trauma Boss Exam','boss-congenital':'Congenital Boss Exam','boss-trauma':'Trauma Boss Exam','boss-burns':'Burns Boss Exam','boss-hand-surgery':'Hand Surgery Boss Exam','boss-tumours':'Tumours Boss Exam','boss-reconstruction':'Reconstruction Boss Exam','boss-aesthetic':'Aesthetic Boss Exam','boss-breast':'Breast Boss Exam'};return labels[id]||id.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase())+' Boss Exam';}

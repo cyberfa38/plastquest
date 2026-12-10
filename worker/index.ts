@@ -1557,7 +1557,7 @@ ${chunk}`;
                     let generated: string;
                     try {
                       const generatedResult = await callGemini(env, prompt, 3000, {
-                         cache: { feature: "translation", normalizedInput: chunk, targetLang, promptVersion,, ttlSeconds: 45 * 24 * 60 * 60 },
+                         cache: { feature: "translation", normalizedInput: chunk, targetLang, promptVersion, ttlSeconds: 45 * 24 * 60 * 60 },
                         // Respect the configured primary model, then use independent fallbacks.
                         // A quota or capacity failure on one model must not prevent trying the next.
                         models: [...AI_LEARNER_MODELS],

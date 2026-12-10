@@ -241,7 +241,7 @@ function readGeminiProviderDiagnostics(payload: any): GeminiProviderDiagnostics 
 
 async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600, options: { models?: string[]; maxAttempts?: number; retryDelayMs?: number; timeoutMs?: number; expectJson?: boolean; validateJson?: (value: any) => boolean; feature?: AiMetricFeature } = {}): Promise<{text:string;status?:number;model:string;providerMs:number;attemptCount:number;fallbackUsed:boolean}> {
   if (!env.GEMINI_API_KEY) throw new Error("gemini_not_configured");
-  const configuredPrimary = (env.GEMINI_MODEL || "gemini-3.8-flash").trim();
+  const configuredPrimary = env.GEMINI_MODEL?.trim() || "gemini-3.8-flash";
   const models = Array.from(new Set([
     configuredPrimary,
     ...(options.models?.length ? options.models : AI_FALLBACK_MODELS)

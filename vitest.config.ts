@@ -28,7 +28,7 @@ export default defineConfig({
     }),
   ],
   test: {
-    include: ["tests/worker-ai-api.integration.test.ts"],
+    include: ["tests/worker-ai-api.integration.test.ts", "tests/ai-reliability.unit.test.ts"],
     setupFiles: ["./tests/setup.ts", "./tests/worker-test-setup.ts"],
     testTimeout: 30_000,
     hookTimeout: 30_000,

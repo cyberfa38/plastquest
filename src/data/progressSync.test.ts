@@ -32,4 +32,31 @@ describe('mergeProgressStates', () => {
     expect(merged.oralWeakPointMastery.anatomy.mastered).toBe(false);
     expect(merged.oralWeakPointMastery.anatomy.successStreak).toBe(1);
   });
+
+  it('adds independent XP events earned on separate devices', () => {
+    const merged = mergeProgressStates(
+      { xp: 125, xpBase: 100, xpEvents: [{ id: 'device-a:1', amount: 25, createdAt: '2026-12-10T08:00:00Z' }] },
+      { xp: 140, xpBase: 100, xpEvents: [{ id: 'device-b:1', amount: 40, createdAt: '2026-12-10T08:05:00Z' }] },
+    );
+    expect(merged.xp).toBe(165);
+    expect(merged.xpEvents).toHaveLength(2);
+    expect(merged.xpBase).toBe(100);
+  });
+
+  it('counts the same XP event only once when both devices sync it', () => {
+    const event = { id: 'shared-reward', amount: 30, createdAt: '2026-12-10T08:00:00Z' };
+    const merged = mergeProgressStates(
+      { xp: 130, xpBase: 100, xpEvents: [event] },
+      { xp: 130, xpBase: 100, xpEvents: [event] },
+    );
+    expect(merged.xp).toBe(130);
+    expect(merged.xpEvents).toHaveLength(1);
+  });
+
+  it('preserves legacy XP as a baseline when introducing the event ledger', () => {
+    const merged = mergeProgressStates({ xp: 120 }, { xp: 150 });
+    expect(merged.xp).toBe(150);
+    expect(merged.xpBase).toBe(150);
+    expect(merged.xpEvents).toEqual([]);
+  });
 });

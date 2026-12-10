@@ -36,14 +36,16 @@ export async function isAiModelCoolingDown(db: AiReliabilityDb, model: string, n
   return !!row && row.cooldown_until > now;
 }
 export function computeCooldownSeconds(retryAfterHeader: string | null, dailyQuotaSignal: boolean, nowMs = Date.now()): number {
-  if (dailyQuotaSignal) return 6 * 60 * 60;
+  let retrySeconds = 5 * 60;
   if (retryAfterHeader) {
     const numeric = Number(retryAfterHeader);
-    if (Number.isFinite(numeric) && numeric >= 0) return Math.max(1, Math.min(24 * 60 * 60, Math.ceil(numeric)));
-    const dateMs = Date.parse(retryAfterHeader);
-    if (Number.isFinite(dateMs)) return Math.max(1, Math.min(24 * 60 * 60, Math.ceil((dateMs - nowMs) / 1000)));
+    if (Number.isFinite(numeric) && numeric >= 0) retrySeconds = Math.max(1, Math.min(24 * 60 * 60, Math.ceil(numeric)));
+    else {
+      const dateMs = Date.parse(retryAfterHeader);
+      if (Number.isFinite(dateMs)) retrySeconds = Math.max(1, Math.min(24 * 60 * 60, Math.ceil((dateMs - nowMs) / 1000)));
+    }
   }
-  return 5 * 60;
+  return dailyQuotaSignal ? Math.max(retrySeconds, 6 * 60 * 60) : retrySeconds;
 }
 export async function writeAiModelCooldown(db: AiReliabilityDb, model: string, seconds: number, status: number, error: string): Promise<void> {
   await db.prepare(`INSERT INTO ai_model_cooldown(model,cooldown_until,last_status,last_error,updated_at)

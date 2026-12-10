@@ -57,7 +57,23 @@ export type IdempotencyClaim =
   | { kind: "disabled" }
   | { kind: "replay"; response: any }
   | { kind: "busy" }
+  | { kind: "mismatch" }
   | { kind: "claimed"; userId: string; feature: string; key: string };
+export async function recordAiReliabilityMetric(
+  db: AiReliabilityDb,
+  metric: { feature: string; event: string; model?: string | null }
+): Promise<void> {
+  try {
+    await db.prepare(`INSERT INTO ai_reliability_metrics_daily(day,feature,event,model,count)
+      VALUES(?,?,?,?,1)
+      ON CONFLICT(day,feature,event,model)
+      DO UPDATE SET count=count+1`)
+      .bind(new Date().toISOString().slice(0, 10), metric.feature.slice(0, 80),
+        metric.event.slice(0, 80), (metric.model || "").slice(0, 120)).run();
+  } catch {
+    // Reliability telemetry is best-effort and must never block an AI request.
+  }
+}
 export async function claimAiIdempotency(db: AiReliabilityDb, userId: string, feature: string, key: string | null, requestHash: string): Promise<IdempotencyClaim> {
   if (!key) return {kind:"disabled"};
   const safeKey = key.trim().slice(0,128);
@@ -77,10 +93,21 @@ export async function claimAiIdempotency(db: AiReliabilityDb, userId: string, fe
     row = await db.prepare("SELECT request_hash,status,response_json,expires_at FROM ai_request_idempotency WHERE user_id=? AND feature=? AND idempotency_key=?")
       .bind(userId,feature,safeKey).first<{request_hash:string;status:string;response_json:string|null;expires_at:string}>();
   }
-  if (!row || row.request_hash !== requestHash) return {kind:"busy"};
-  if (row.status === "completed" && row.response_json) {
-    try { return {kind:"replay",response:JSON.parse(row.response_json)}; } catch {}
+  if (row && row.request_hash !== requestHash) {
+    await recordAiReliabilityMetric(db, { feature, event: "idempotency_hash_mismatch" });
+    return {kind:"mismatch"};
   }
+  if (!row) {
+    await recordAiReliabilityMetric(db, { feature, event: "idempotency_busy" });
+    return {kind:"busy"};
+  }
+  if (row.status === "completed" && row.response_json) {
+    try {
+      await recordAiReliabilityMetric(db, { feature, event: "idempotency_replay" });
+      return {kind:"replay",response:JSON.parse(row.response_json)};
+    } catch {}
+  }
+  await recordAiReliabilityMetric(db, { feature, event: "idempotency_busy" });
   return {kind:"busy"};
 }
 export async function completeAiIdempotency(db: AiReliabilityDb, claim: IdempotencyClaim, response: unknown): Promise<void> {

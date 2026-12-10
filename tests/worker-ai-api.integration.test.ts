@@ -1117,37 +1117,27 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     },["safety_and_prioritisation","clinical_knowledge","investigations_and_diagnosis","management_and_reconstruction","communication_and_structure"])).toBe(8.2);
   });
 
-  it("merges a D1 pilot case reference with a dynamic-only Oral Exam assessment", async () => {
+  it("uses the full dynamic report schema when no reviewed static reference exists", async () => {
     const {cookie,userId}=await createAuthenticatedUser();
     const sessionId=crypto.randomUUID();
-    const history=Array.from({length:5},(_,i)=>({question:`Proximal tibia question ${i+1}?`,answer:"I would assess perfusion, debride the wound and plan orthoplastic reconstruction with an MDT."}));
-    await env.DB.prepare("INSERT OR IGNORE INTO member_profiles (user_id, display_name) VALUES (?, 'Static Reference Test')").bind(userId).run();
+    const history=Array.from({length:5},(_,i)=>({question:`Unseeded case question ${i+1}?`,answer:"I would assess the patient and plan safe treatment based on the findings."}));
+    await env.DB.prepare("INSERT OR IGNORE INTO member_profiles (user_id, display_name) VALUES (?, 'No Static Reference Test')").bind(userId).run();
     await env.DB.prepare("INSERT INTO ai_oral_exam_sessions (id,user_id,topic,exam_profile,status,turns_json) VALUES (?,?,?,'EBOPRAS','active',?)")
-      .bind(sessionId,userId,"Proximal tibia Gustilo IIIC",JSON.stringify(history.slice(0,4))).run();
+      .bind(sessionId,userId,"Unseeded test case",JSON.stringify(history.slice(0,4))).run();
     let schema:any;
     network.use(http.post(GEMINI_URL,async({request})=>{
       const body=await request.json() as {generationConfig?:{responseSchema?:unknown}};
       schema=body.generationConfig?.responseSchema;
-      return geminiSuccess({
-        summary:"The candidate gave a safe but incomplete limb assessment.",
-        strengths:["Early multidisciplinary planning"],
-        criticalOmissions:["Did not clearly describe serial distal neurovascular documentation."],
-        weakPointTags:["investigations"],
-        rubricScores:{safety_and_prioritisation:7,clinical_knowledge:8,investigations_and_diagnosis:6,management_and_reconstruction:8,communication_and_structure:7},
-        questionReviews:Array.from({length:5},()=>({idealAnswer:"I would document perfusion and nerve function, then plan debridement and coverage with the orthoplastic team.",missingPoints:["Serial neurovascular assessment"],expectedPoints:["Perfusion","MDT planning"],whyItMatters:"This identifies limb-threatening injury and guides safe reconstruction."}))
-      });
+      return geminiSuccess(oralFinalReport(history,8));
     }));
-    const response=await postAi("/api/ai/oral-exam",cookie,{stage:"continue",sessionId,topic:"Proximal tibia Gustilo IIIC",examProfile:"EBOPRAS",history});
+    const response=await postAi("/api/ai/oral-exam",cookie,{stage:"continue",sessionId,topic:"Unseeded test case",examProfile:"EBOPRAS",history});
     expect(response.status).toBe(200);
     const body=await response.json() as any;
-    expect(body.caseSummary).toContain("High-energy open proximal tibial fracture");
-    expect(body.prioritizedAssessment).toContain("Start with ATLS primary survey and haemorrhage control; treat life-threatening injuries before limb reconstruction.");
-    expect(body.idealOralAnswer).toContain("medial gastrocnemius");
-    expect(body.summary).toContain("candidate gave a safe");
-    expect(body.score).toBe(7.2);
+    expect(body.caseSummary).toBeTruthy();
+    expect(body.summary).toBeTruthy();
+    expect(body.score).toBe(8);
     expect(body.questionReviews).toHaveLength(5);
-    expect(body.questionReviews[0].question).toBe(history[0].question);
-    expect(schema?.properties).not.toHaveProperty("caseSummary");
+    expect(schema?.properties).toHaveProperty("caseSummary");
     expect(schema?.properties).toHaveProperty("rubricScores");
   });
 

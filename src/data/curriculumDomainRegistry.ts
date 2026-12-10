@@ -23,6 +23,7 @@ export type RegistryDomain = {
 export type RegistryTopic = {
   readonly topicId: string;
   readonly title: string;
+  readonly legacyTitle: string;
   readonly primaryDomainId: DomainId;
   readonly subZoneId: SubZoneId;
 };
@@ -40,12 +41,13 @@ type RegistryShape = {
   readonly version: number;
   readonly sourceOfTruthStatus: string;
   readonly domains: readonly RegistryDomain[];
-  readonly topics: readonly RegistryTopic[];
+  readonly topics: readonly Omit<RegistryTopic, 'legacyTitle'>[];
   readonly flaps: readonly RegistryFlap[];
 };
 const registry = rawRegistry as unknown as RegistryShape;
 
-const topicById = new Map(registry.topics.map(topic => [topic.topicId, topic]));
+const topics: readonly RegistryTopic[] = registry.topics.map(topic => ({ ...topic, legacyTitle: topic.title }));
+const topicById = new Map(topics.map(topic => [topic.topicId, topic]));
 const normalize = (value: string) => value.normalize('NFKC').trim().toLocaleLowerCase('en').replace(/[’']/g, "'").replace(/\s+/g, ' ');
 
 const legacyTitleAliases: Readonly<Record<string, string>> = {
@@ -54,7 +56,6 @@ const legacyTitleAliases: Readonly<Record<string, string>> = {
   'secondary breast reconstruction': 'secondary-reconstruction',
   'nasal and ear trauma': 'nasal-and-ear-trauma',
   'facial soft-tissue trauma': 'facial-soft-tissue-trauma',
-  'fractures and dislocations': 'carpal-fractures',
   'otoplasty': 'otoplasty'
 };
 const topicIdByLegacyTitle = new Map<string, string>();
@@ -72,7 +73,7 @@ export function getTopicById(topicId: string): RegistryTopic | undefined {
 }
 
 export function getTopicsByDomain(domainId: DomainId): readonly RegistryTopic[] {
-  return registry.topics.filter(topic => topic.primaryDomainId === domainId);
+  return topics.filter(topic => topic.primaryDomainId === domainId);
 }
 
 /** Resolves a legacy title or persisted world::title key without mutating storage. */
@@ -81,6 +82,6 @@ export function resolveLegacyTopicId(value: string): string | undefined {
   if (!input) return undefined;
   if (topicById.has(input)) return input;
   const segments = input.split('::').map(part => part.trim()).filter(Boolean);
-  const candidate = segments.at(-1) ?? input;
+  const candidate = segments.length ? segments[segments.length - 1] : input;
   return topicIdByLegacyTitle.get(normalize(candidate));
 }

@@ -1,0 +1,1923 @@
+{
+  "version": 1,
+  "sourceOfTruthStatus": "draft-not-yet-consumed-by-runtime",
+  "domains": [
+    {
+      "id": "foundations",
+      "name": "Foundations",
+      "emoji": "🧱",
+      "activeCaseCount": 0,
+      "subZones": [
+        {
+          "id": "core-principles",
+          "name": "Core Principles"
+        }
+      ],
+      "bossEligibility": {
+        "minCasesPassed": 0,
+        "caseDriven": {
+          "enabled": false,
+          "minScore": 80
+        }
+      }
+    },
+    {
+      "id": "skin-soft-tissue",
+      "name": "Skin & Soft Tissue",
+      "emoji": "🩹",
+      "activeCaseCount": 9,
+      "subZones": [
+        {
+          "id": "wounds-scars-burns",
+          "name": "Wounds, Scars & Burns"
+        },
+        {
+          "id": "skin-oncology-vascular",
+          "name": "Skin Oncology & Vascular Anomalies"
+        }
+      ],
+      "bossEligibility": {
+        "minCasesPassed": 1,
+        "caseDriven": {
+          "enabled": true,
+          "minScore": 80
+        }
+      }
+    },
+    {
+      "id": "head-neck",
+      "name": "Head & Neck",
+      "emoji": "🧠",
+      "activeCaseCount": 6,
+      "subZones": [
+        {
+          "id": "craniofacial-congenital",
+          "name": "Craniofacial & Congenital"
+        },
+        {
+          "id": "head-neck-oncology",
+          "name": "Head & Neck Oncology & Oral Surgery"
+        },
+        {
+          "id": "facial-reconstruction",
+          "name": "Facial Reconstruction & Reanimation"
+        }
+      ],
+      "bossEligibility": {
+        "minCasesPassed": 1,
+        "caseDriven": {
+          "enabled": true,
+          "minScore": 80
+        }
+      }
+    },
+    {
+      "id": "breast",
+      "name": "Breast",
+      "emoji": "🫶",
+      "activeCaseCount": 5,
+      "subZones": [
+        {
+          "id": "breast-surgery",
+          "name": "Breast Surgery"
+        }
+      ],
+      "bossEligibility": {
+        "minCasesPassed": 1,
+        "caseDriven": {
+          "enabled": true,
+          "minScore": 80
+        }
+      }
+    },
+    {
+      "id": "trunk-lower-extremity",
+      "name": "Trunk & Lower Extremity",
+      "emoji": "🦵",
+      "activeCaseCount": 4,
+      "subZones": [
+        {
+          "id": "trunk-perineum-lower-limb",
+          "name": "Trunk, Perineum & Lower Limb Reconstruction"
+        }
+      ],
+      "bossEligibility": {
+        "minCasesPassed": 1,
+        "caseDriven": {
+          "enabled": true,
+          "minScore": 80
+        }
+      }
+    },
+    {
+      "id": "hand-upper-extremity",
+      "name": "Hand & Upper Extremity",
+      "emoji": "✋",
+      "activeCaseCount": 16,
+      "subZones": [
+        {
+          "id": "hand-trauma-tendon-nerve",
+          "name": "Hand Trauma & Tendon/Nerve"
+        },
+        {
+          "id": "elective-reconstructive-hand",
+          "name": "Elective / Reconstructive Hand & Upper Extremity"
+        }
+      ],
+      "bossEligibility": {
+        "minCasesPassed": 1,
+        "caseDriven": {
+          "enabled": true,
+          "minScore": 80
+        }
+      }
+    },
+    {
+      "id": "aesthetic-surgery",
+      "name": "Aesthetic Surgery",
+      "emoji": "✨",
+      "activeCaseCount": 4,
+      "subZones": [
+        {
+          "id": "facial-aesthetics",
+          "name": "Facial Aesthetics"
+        },
+        {
+          "id": "body-contouring-nonsurgical",
+          "name": "Body Contouring & Non-Surgical"
+        }
+      ],
+      "bossEligibility": {
+        "minCasesPassed": 1,
+        "caseDriven": {
+          "enabled": true,
+          "minScore": 80
+        }
+      }
+    },
+    {
+      "id": "trauma-emergency",
+      "name": "Trauma & Emergency",
+      "emoji": "🚑",
+      "activeCaseCount": 6,
+      "subZones": [
+        {
+          "id": "initial-assessment-emergency",
+          "name": "Initial Assessment & Emergency Care"
+        },
+        {
+          "id": "orthoplastic-extremity-trauma",
+          "name": "Orthoplastic & Extremity Trauma"
+        },
+        {
+          "id": "facial-special-trauma",
+          "name": "Facial & Special Trauma"
+        }
+      ],
+      "bossEligibility": {
+        "minCasesPassed": 1,
+        "caseDriven": {
+          "enabled": true,
+          "minScore": 80
+        }
+      }
+    }
+  ],
+  "topics": [
+    {
+      "topicId": "wound-healing",
+      "title": "Wound healing",
+      "primaryDomainId": "foundations",
+      "subZoneId": "core-principles"
+    },
+    {
+      "topicId": "complex-wound-management",
+      "title": "Complex wound management",
+      "primaryDomainId": "foundations",
+      "subZoneId": "core-principles"
+    },
+    {
+      "topicId": "sutures-and-needles",
+      "title": "Sutures and needles",
+      "primaryDomainId": "foundations",
+      "subZoneId": "core-principles"
+    },
+    {
+      "topicId": "basics-of-flaps",
+      "title": "Basics of flaps",
+      "primaryDomainId": "foundations",
+      "subZoneId": "core-principles"
+    },
+    {
+      "topicId": "perforator-flaps",
+      "title": "Perforator flaps",
+      "primaryDomainId": "foundations",
+      "subZoneId": "core-principles"
+    },
+    {
+      "topicId": "tissue-expansion",
+      "title": "Tissue expansion",
+      "primaryDomainId": "foundations",
+      "subZoneId": "core-principles"
+    },
+    {
+      "topicId": "vascularized-composite-allografts-and-transplant-immunology",
+      "title": "Vascularized composite allografts and transplant immunology",
+      "primaryDomainId": "foundations",
+      "subZoneId": "core-principles"
+    },
+    {
+      "topicId": "microsurgery",
+      "title": "Microsurgery",
+      "primaryDomainId": "foundations",
+      "subZoneId": "core-principles"
+    },
+    {
+      "topicId": "biomaterials",
+      "title": "Biomaterials",
+      "primaryDomainId": "foundations",
+      "subZoneId": "core-principles"
+    },
+    {
+      "topicId": "negative-pressure-wound-therapy",
+      "title": "Negative Pressure Wound Therapy",
+      "primaryDomainId": "foundations",
+      "subZoneId": "core-principles"
+    },
+    {
+      "topicId": "lasers",
+      "title": "Lasers",
+      "primaryDomainId": "foundations",
+      "subZoneId": "core-principles"
+    },
+    {
+      "topicId": "anesthesia",
+      "title": "Anesthesia",
+      "primaryDomainId": "foundations",
+      "subZoneId": "core-principles"
+    },
+    {
+      "topicId": "pain-management-in-plastic-surgery",
+      "title": "Pain management in plastic surgery",
+      "primaryDomainId": "foundations",
+      "subZoneId": "core-principles"
+    },
+    {
+      "topicId": "photography",
+      "title": "Photography",
+      "primaryDomainId": "foundations",
+      "subZoneId": "core-principles"
+    },
+    {
+      "topicId": "complication-prevention",
+      "title": "Complication prevention",
+      "primaryDomainId": "foundations",
+      "subZoneId": "core-principles"
+    },
+    {
+      "topicId": "reconstructive-ladder",
+      "title": "Reconstructive ladder",
+      "primaryDomainId": "foundations",
+      "subZoneId": "core-principles"
+    },
+    {
+      "topicId": "skin-anatomy",
+      "title": "Skin anatomy",
+      "primaryDomainId": "skin-soft-tissue",
+      "subZoneId": "wounds-scars-burns"
+    },
+    {
+      "topicId": "wound-closure",
+      "title": "Wound closure",
+      "primaryDomainId": "skin-soft-tissue",
+      "subZoneId": "wounds-scars-burns"
+    },
+    {
+      "topicId": "scar-management",
+      "title": "Scar management",
+      "primaryDomainId": "skin-soft-tissue",
+      "subZoneId": "wounds-scars-burns"
+    },
+    {
+      "topicId": "skin-grafting",
+      "title": "Skin grafting",
+      "primaryDomainId": "skin-soft-tissue",
+      "subZoneId": "wounds-scars-burns"
+    },
+    {
+      "topicId": "benign-and-premalignant-skin-lesions",
+      "title": "Benign and Premalignant Skin Lesions",
+      "primaryDomainId": "skin-soft-tissue",
+      "subZoneId": "skin-oncology-vascular"
+    },
+    {
+      "topicId": "melanoma",
+      "title": "Melanoma",
+      "primaryDomainId": "skin-soft-tissue",
+      "subZoneId": "skin-oncology-vascular"
+    },
+    {
+      "topicId": "non-melanoma-skin-cancer",
+      "title": "Non-melanoma skin cancer",
+      "primaryDomainId": "skin-soft-tissue",
+      "subZoneId": "skin-oncology-vascular"
+    },
+    {
+      "topicId": "soft-tissue-sarcoma",
+      "title": "Soft-tissue sarcoma",
+      "primaryDomainId": "skin-soft-tissue",
+      "subZoneId": "skin-oncology-vascular"
+    },
+    {
+      "topicId": "burns",
+      "title": "Burns",
+      "primaryDomainId": "skin-soft-tissue",
+      "subZoneId": "wounds-scars-burns"
+    },
+    {
+      "topicId": "vascular-anomalies",
+      "title": "Vascular anomalies",
+      "primaryDomainId": "skin-soft-tissue",
+      "subZoneId": "skin-oncology-vascular"
+    },
+    {
+      "topicId": "congenital-melanocytic-nevi",
+      "title": "Congenital melanocytic nevi",
+      "primaryDomainId": "skin-soft-tissue",
+      "subZoneId": "skin-oncology-vascular"
+    },
+    {
+      "topicId": "head-and-neck-embryology",
+      "title": "Head and neck embryology",
+      "primaryDomainId": "head-neck",
+      "subZoneId": "craniofacial-congenital"
+    },
+    {
+      "topicId": "craniosynostosis",
+      "title": "Craniosynostosis",
+      "primaryDomainId": "head-neck",
+      "subZoneId": "craniofacial-congenital"
+    },
+    {
+      "topicId": "craniofacial-clefts",
+      "title": "Craniofacial clefts",
+      "primaryDomainId": "head-neck",
+      "subZoneId": "craniofacial-congenital"
+    },
+    {
+      "topicId": "distraction-osteogenesis",
+      "title": "Distraction osteogenesis",
+      "primaryDomainId": "head-neck",
+      "subZoneId": "craniofacial-congenital"
+    },
+    {
+      "topicId": "cleft-lip",
+      "title": "Cleft lip",
+      "primaryDomainId": "head-neck",
+      "subZoneId": "craniofacial-congenital"
+    },
+    {
+      "topicId": "cleft-palate",
+      "title": "Cleft palate",
+      "primaryDomainId": "head-neck",
+      "subZoneId": "craniofacial-congenital"
+    },
+    {
+      "topicId": "pierre-robin-sequence",
+      "title": "Pierre Robin sequence",
+      "primaryDomainId": "head-neck",
+      "subZoneId": "craniofacial-congenital"
+    },
+    {
+      "topicId": "facial-trauma",
+      "title": "Facial trauma",
+      "primaryDomainId": "head-neck",
+      "subZoneId": "facial-reconstruction"
+    },
+    {
+      "topicId": "facial-fractures",
+      "title": "Facial fractures",
+      "primaryDomainId": "head-neck",
+      "subZoneId": "facial-reconstruction"
+    },
+    {
+      "topicId": "mandibular-fractures",
+      "title": "Mandibular fractures",
+      "primaryDomainId": "head-neck",
+      "subZoneId": "facial-reconstruction"
+    },
+    {
+      "topicId": "nasal-reconstruction",
+      "title": "Nasal reconstruction",
+      "primaryDomainId": "head-neck",
+      "subZoneId": "facial-reconstruction"
+    },
+    {
+      "topicId": "eyelid-reconstruction",
+      "title": "Eyelid reconstruction",
+      "primaryDomainId": "head-neck",
+      "subZoneId": "facial-reconstruction"
+    },
+    {
+      "topicId": "ear-reconstruction",
+      "title": "Ear reconstruction",
+      "primaryDomainId": "head-neck",
+      "subZoneId": "facial-reconstruction"
+    },
+    {
+      "topicId": "lip-reconstruction",
+      "title": "Lip reconstruction",
+      "primaryDomainId": "head-neck",
+      "subZoneId": "facial-reconstruction"
+    },
+    {
+      "topicId": "mandibular-reconstruction",
+      "title": "Mandibular reconstruction",
+      "primaryDomainId": "head-neck",
+      "subZoneId": "head-neck-oncology"
+    },
+    {
+      "topicId": "pharyngeal-and-oesophageal-reconstruction",
+      "title": "Pharyngeal and oesophageal reconstruction",
+      "primaryDomainId": "head-neck",
+      "subZoneId": "head-neck-oncology"
+    },
+    {
+      "topicId": "facial-reanimation",
+      "title": "Facial reanimation",
+      "primaryDomainId": "head-neck",
+      "subZoneId": "facial-reconstruction"
+    },
+    {
+      "topicId": "nasal-trauma",
+      "title": "Nasal trauma",
+      "primaryDomainId": "head-neck",
+      "subZoneId": "facial-reconstruction"
+    },
+    {
+      "topicId": "surgical-treatment-of-migraine-headaches",
+      "title": "Surgical treatment of migraine headaches",
+      "primaryDomainId": "head-neck",
+      "subZoneId": "facial-reconstruction"
+    },
+    {
+      "topicId": "velopharyngeal-dysfunction",
+      "title": "Velopharyngeal dysfunction",
+      "primaryDomainId": "head-neck",
+      "subZoneId": "craniofacial-congenital"
+    },
+    {
+      "topicId": "microtia",
+      "title": "Microtia",
+      "primaryDomainId": "head-neck",
+      "subZoneId": "craniofacial-congenital"
+    },
+    {
+      "topicId": "prominent-ear",
+      "title": "Prominent ear",
+      "primaryDomainId": "head-neck",
+      "subZoneId": "craniofacial-congenital"
+    },
+    {
+      "topicId": "basic-oral-surgery",
+      "title": "Basic oral surgery",
+      "primaryDomainId": "head-neck",
+      "subZoneId": "head-neck-oncology"
+    },
+    {
+      "topicId": "principles-of-head-and-neck-cancer-staging-and-management",
+      "title": "Principles of head and neck cancer: staging and management",
+      "primaryDomainId": "head-neck",
+      "subZoneId": "head-neck-oncology"
+    },
+    {
+      "topicId": "scalp-and-calvarial-reconstruction",
+      "title": "Scalp and calvarial reconstruction",
+      "primaryDomainId": "head-neck",
+      "subZoneId": "head-neck-oncology"
+    },
+    {
+      "topicId": "cheek-reconstruction",
+      "title": "Cheek reconstruction",
+      "primaryDomainId": "head-neck",
+      "subZoneId": "head-neck-oncology"
+    },
+    {
+      "topicId": "face-transplantation",
+      "title": "Face transplantation",
+      "primaryDomainId": "head-neck",
+      "subZoneId": "facial-reconstruction"
+    },
+    {
+      "topicId": "breast-anatomy-and-embryology",
+      "title": "Breast anatomy and embryology",
+      "primaryDomainId": "breast",
+      "subZoneId": "breast-surgery"
+    },
+    {
+      "topicId": "congenital-breast-deformities",
+      "title": "Congenital breast deformities",
+      "primaryDomainId": "breast",
+      "subZoneId": "breast-surgery"
+    },
+    {
+      "topicId": "breast-assessment",
+      "title": "Breast assessment",
+      "primaryDomainId": "breast",
+      "subZoneId": "breast-surgery"
+    },
+    {
+      "topicId": "breast-augmentation",
+      "title": "Breast augmentation",
+      "primaryDomainId": "breast",
+      "subZoneId": "breast-surgery"
+    },
+    {
+      "topicId": "mastopexy",
+      "title": "Mastopexy",
+      "primaryDomainId": "breast",
+      "subZoneId": "breast-surgery"
+    },
+    {
+      "topicId": "augmentation-mastopexy",
+      "title": "Augmentation-mastopexy",
+      "primaryDomainId": "breast",
+      "subZoneId": "breast-surgery"
+    },
+    {
+      "topicId": "breast-reduction",
+      "title": "Breast reduction",
+      "primaryDomainId": "breast",
+      "subZoneId": "breast-surgery"
+    },
+    {
+      "topicId": "gynecomastia",
+      "title": "Gynecomastia",
+      "primaryDomainId": "breast",
+      "subZoneId": "breast-surgery"
+    },
+    {
+      "topicId": "breast-cancer",
+      "title": "Breast cancer",
+      "primaryDomainId": "breast",
+      "subZoneId": "breast-surgery"
+    },
+    {
+      "topicId": "oncoplastic-techniques",
+      "title": "Oncoplastic techniques",
+      "primaryDomainId": "breast",
+      "subZoneId": "breast-surgery"
+    },
+    {
+      "topicId": "autologous-reconstruction",
+      "title": "Autologous reconstruction",
+      "primaryDomainId": "breast",
+      "subZoneId": "breast-surgery"
+    },
+    {
+      "topicId": "implant-reconstruction",
+      "title": "Implant reconstruction",
+      "primaryDomainId": "breast",
+      "subZoneId": "breast-surgery"
+    },
+    {
+      "topicId": "secondary-reconstruction",
+      "title": "Secondary reconstruction",
+      "primaryDomainId": "breast",
+      "subZoneId": "breast-surgery"
+    },
+    {
+      "topicId": "nipple-areola-reconstruction",
+      "title": "Nipple-areola reconstruction",
+      "primaryDomainId": "breast",
+      "subZoneId": "breast-surgery"
+    },
+    {
+      "topicId": "chest-wall-reconstruction",
+      "title": "Chest wall reconstruction",
+      "primaryDomainId": "trunk-lower-extremity",
+      "subZoneId": "trunk-perineum-lower-limb"
+    },
+    {
+      "topicId": "abdominal-wall-reconstruction",
+      "title": "Abdominal wall reconstruction",
+      "primaryDomainId": "trunk-lower-extremity",
+      "subZoneId": "trunk-perineum-lower-limb"
+    },
+    {
+      "topicId": "posterior-trunk-reconstruction",
+      "title": "Posterior trunk reconstruction",
+      "primaryDomainId": "trunk-lower-extremity",
+      "subZoneId": "trunk-perineum-lower-limb"
+    },
+    {
+      "topicId": "perineal-reconstruction",
+      "title": "Perineal reconstruction",
+      "primaryDomainId": "trunk-lower-extremity",
+      "subZoneId": "trunk-perineum-lower-limb"
+    },
+    {
+      "topicId": "genitourinary-reconstruction",
+      "title": "Genitourinary reconstruction",
+      "primaryDomainId": "trunk-lower-extremity",
+      "subZoneId": "trunk-perineum-lower-limb"
+    },
+    {
+      "topicId": "pressure-sores",
+      "title": "Pressure sores",
+      "primaryDomainId": "trunk-lower-extremity",
+      "subZoneId": "trunk-perineum-lower-limb"
+    },
+    {
+      "topicId": "lower-extremity-reconstruction",
+      "title": "Lower extremity reconstruction",
+      "primaryDomainId": "trunk-lower-extremity",
+      "subZoneId": "trunk-perineum-lower-limb"
+    },
+    {
+      "topicId": "foot-ulcers",
+      "title": "Foot ulcers",
+      "primaryDomainId": "trunk-lower-extremity",
+      "subZoneId": "trunk-perineum-lower-limb"
+    },
+    {
+      "topicId": "lymphedema",
+      "title": "Lymphedema",
+      "primaryDomainId": "trunk-lower-extremity",
+      "subZoneId": "trunk-perineum-lower-limb"
+    },
+    {
+      "topicId": "hand-anatomy-and-biomechanics",
+      "title": "Hand anatomy and biomechanics",
+      "primaryDomainId": "hand-upper-extremity",
+      "subZoneId": "hand-trauma-tendon-nerve"
+    },
+    {
+      "topicId": "basic-hand-examination",
+      "title": "Basic hand examination",
+      "primaryDomainId": "hand-upper-extremity",
+      "subZoneId": "hand-trauma-tendon-nerve"
+    },
+    {
+      "topicId": "congenital-hand-anomalies",
+      "title": "Congenital hand anomalies",
+      "primaryDomainId": "hand-upper-extremity",
+      "subZoneId": "elective-reconstructive-hand"
+    },
+    {
+      "topicId": "carpal-fractures",
+      "title": "Carpal fractures",
+      "primaryDomainId": "hand-upper-extremity",
+      "subZoneId": "hand-trauma-tendon-nerve"
+    },
+    {
+      "topicId": "carpal-instability-and-dislocations",
+      "title": "Carpal instability and dislocations",
+      "primaryDomainId": "hand-upper-extremity",
+      "subZoneId": "hand-trauma-tendon-nerve"
+    },
+    {
+      "topicId": "distal-radius-fractures",
+      "title": "Distal radius fractures",
+      "primaryDomainId": "hand-upper-extremity",
+      "subZoneId": "hand-trauma-tendon-nerve"
+    },
+    {
+      "topicId": "metacarpal-and-phalangeal-fractures",
+      "title": "Metacarpal and phalangeal fractures",
+      "primaryDomainId": "hand-upper-extremity",
+      "subZoneId": "hand-trauma-tendon-nerve"
+    },
+    {
+      "topicId": "fingertip-and-nail-bed-injuries",
+      "title": "Fingertip and nail-bed injuries",
+      "primaryDomainId": "hand-upper-extremity",
+      "subZoneId": "hand-trauma-tendon-nerve"
+    },
+    {
+      "topicId": "flexor-tendon-injuries",
+      "title": "Flexor tendon injuries",
+      "primaryDomainId": "hand-upper-extremity",
+      "subZoneId": "hand-trauma-tendon-nerve"
+    },
+    {
+      "topicId": "extensor-tendon-injuries",
+      "title": "Extensor tendon injuries",
+      "primaryDomainId": "hand-upper-extremity",
+      "subZoneId": "hand-trauma-tendon-nerve"
+    },
+    {
+      "topicId": "peripheral-nerve-reconstruction",
+      "title": "Peripheral nerve reconstruction",
+      "primaryDomainId": "hand-upper-extremity",
+      "subZoneId": "hand-trauma-tendon-nerve"
+    },
+    {
+      "topicId": "nerve-transfers",
+      "title": "Nerve transfers",
+      "primaryDomainId": "hand-upper-extremity",
+      "subZoneId": "hand-trauma-tendon-nerve"
+    },
+    {
+      "topicId": "brachial-plexus",
+      "title": "Brachial plexus",
+      "primaryDomainId": "hand-upper-extremity",
+      "subZoneId": "hand-trauma-tendon-nerve"
+    },
+    {
+      "topicId": "hand-and-finger-amputations",
+      "title": "Hand and finger amputations",
+      "primaryDomainId": "hand-upper-extremity",
+      "subZoneId": "hand-trauma-tendon-nerve"
+    },
+    {
+      "topicId": "replantation",
+      "title": "Replantation",
+      "primaryDomainId": "hand-upper-extremity",
+      "subZoneId": "hand-trauma-tendon-nerve"
+    },
+    {
+      "topicId": "hand-transplantation",
+      "title": "Hand transplantation",
+      "primaryDomainId": "hand-upper-extremity",
+      "subZoneId": "elective-reconstructive-hand"
+    },
+    {
+      "topicId": "targeted-muscle-reinnervation",
+      "title": "Targeted muscle reinnervation",
+      "primaryDomainId": "hand-upper-extremity",
+      "subZoneId": "elective-reconstructive-hand"
+    },
+    {
+      "topicId": "hand-rehabilitation",
+      "title": "Hand rehabilitation",
+      "primaryDomainId": "hand-upper-extremity",
+      "subZoneId": "elective-reconstructive-hand"
+    },
+    {
+      "topicId": "thumb-reconstruction",
+      "title": "Thumb reconstruction",
+      "primaryDomainId": "hand-upper-extremity",
+      "subZoneId": "elective-reconstructive-hand"
+    },
+    {
+      "topicId": "soft-tissue-coverage-of-the-hand-and-upper-extremity",
+      "title": "Soft-tissue coverage of the hand and upper extremity",
+      "primaryDomainId": "hand-upper-extremity",
+      "subZoneId": "elective-reconstructive-hand"
+    },
+    {
+      "topicId": "dupuytren-disease",
+      "title": "Dupuytren disease",
+      "primaryDomainId": "hand-upper-extremity",
+      "subZoneId": "elective-reconstructive-hand"
+    },
+    {
+      "topicId": "compression-neuropathies",
+      "title": "Compression neuropathies",
+      "primaryDomainId": "hand-upper-extremity",
+      "subZoneId": "elective-reconstructive-hand"
+    },
+    {
+      "topicId": "tendon-transfers",
+      "title": "Tendon transfers",
+      "primaryDomainId": "hand-upper-extremity",
+      "subZoneId": "elective-reconstructive-hand"
+    },
+    {
+      "topicId": "hand-infections",
+      "title": "Hand infections",
+      "primaryDomainId": "hand-upper-extremity",
+      "subZoneId": "elective-reconstructive-hand"
+    },
+    {
+      "topicId": "benign-and-malignant-masses-of-the-hand",
+      "title": "Benign and malignant masses of the hand",
+      "primaryDomainId": "hand-upper-extremity",
+      "subZoneId": "elective-reconstructive-hand"
+    },
+    {
+      "topicId": "rheumatoid-arthritis-of-the-hand",
+      "title": "Rheumatoid arthritis of the hand",
+      "primaryDomainId": "hand-upper-extremity",
+      "subZoneId": "elective-reconstructive-hand"
+    },
+    {
+      "topicId": "osteoarthritis-of-the-hand",
+      "title": "Osteoarthritis of the hand",
+      "primaryDomainId": "hand-upper-extremity",
+      "subZoneId": "elective-reconstructive-hand"
+    },
+    {
+      "topicId": "upper-extremity-vascular-disorders",
+      "title": "Upper-extremity vascular disorders",
+      "primaryDomainId": "hand-upper-extremity",
+      "subZoneId": "elective-reconstructive-hand"
+    },
+    {
+      "topicId": "aesthetic-facial-anatomy",
+      "title": "Aesthetic facial anatomy",
+      "primaryDomainId": "aesthetic-surgery",
+      "subZoneId": "facial-aesthetics"
+    },
+    {
+      "topicId": "facial-analysis",
+      "title": "Facial analysis",
+      "primaryDomainId": "aesthetic-surgery",
+      "subZoneId": "facial-aesthetics"
+    },
+    {
+      "topicId": "skin-care",
+      "title": "Skin care",
+      "primaryDomainId": "aesthetic-surgery",
+      "subZoneId": "facial-aesthetics"
+    },
+    {
+      "topicId": "neurotoxins",
+      "title": "Neurotoxins",
+      "primaryDomainId": "aesthetic-surgery",
+      "subZoneId": "facial-aesthetics"
+    },
+    {
+      "topicId": "soft-tissue-fillers",
+      "title": "Soft-tissue fillers",
+      "primaryDomainId": "aesthetic-surgery",
+      "subZoneId": "facial-aesthetics"
+    },
+    {
+      "topicId": "chemical-peels",
+      "title": "Chemical peels",
+      "primaryDomainId": "aesthetic-surgery",
+      "subZoneId": "facial-aesthetics"
+    },
+    {
+      "topicId": "rhinoplasty",
+      "title": "Rhinoplasty",
+      "primaryDomainId": "aesthetic-surgery",
+      "subZoneId": "facial-aesthetics"
+    },
+    {
+      "topicId": "secondary-rhinoplasty",
+      "title": "Secondary rhinoplasty",
+      "primaryDomainId": "aesthetic-surgery",
+      "subZoneId": "facial-aesthetics"
+    },
+    {
+      "topicId": "brow-lift",
+      "title": "Brow Lift",
+      "primaryDomainId": "aesthetic-surgery",
+      "subZoneId": "facial-aesthetics"
+    },
+    {
+      "topicId": "blepharoplasty",
+      "title": "Blepharoplasty",
+      "primaryDomainId": "aesthetic-surgery",
+      "subZoneId": "facial-aesthetics"
+    },
+    {
+      "topicId": "blepharoptosis",
+      "title": "Blepharoptosis",
+      "primaryDomainId": "aesthetic-surgery",
+      "subZoneId": "facial-aesthetics"
+    },
+    {
+      "topicId": "face-lift",
+      "title": "Face Lift",
+      "primaryDomainId": "aesthetic-surgery",
+      "subZoneId": "facial-aesthetics"
+    },
+    {
+      "topicId": "neck-lift",
+      "title": "Neck Lift",
+      "primaryDomainId": "aesthetic-surgery",
+      "subZoneId": "facial-aesthetics"
+    },
+    {
+      "topicId": "perioral-rejuvenation",
+      "title": "Perioral rejuvenation",
+      "primaryDomainId": "aesthetic-surgery",
+      "subZoneId": "facial-aesthetics"
+    },
+    {
+      "topicId": "genioplasty",
+      "title": "Genioplasty",
+      "primaryDomainId": "aesthetic-surgery",
+      "subZoneId": "facial-aesthetics"
+    },
+    {
+      "topicId": "fat-grafting",
+      "title": "Fat grafting",
+      "primaryDomainId": "aesthetic-surgery",
+      "subZoneId": "facial-aesthetics"
+    },
+    {
+      "topicId": "hair-transplantation",
+      "title": "Hair transplantation",
+      "primaryDomainId": "aesthetic-surgery",
+      "subZoneId": "facial-aesthetics"
+    },
+    {
+      "topicId": "otoplasty",
+      "title": "Otoplasty",
+      "primaryDomainId": "aesthetic-surgery",
+      "subZoneId": "facial-aesthetics"
+    },
+    {
+      "topicId": "liposuction",
+      "title": "Liposuction",
+      "primaryDomainId": "aesthetic-surgery",
+      "subZoneId": "body-contouring-nonsurgical"
+    },
+    {
+      "topicId": "brachioplasty",
+      "title": "Brachioplasty",
+      "primaryDomainId": "aesthetic-surgery",
+      "subZoneId": "body-contouring-nonsurgical"
+    },
+    {
+      "topicId": "abdominoplasty",
+      "title": "Abdominoplasty",
+      "primaryDomainId": "aesthetic-surgery",
+      "subZoneId": "body-contouring-nonsurgical"
+    },
+    {
+      "topicId": "medial-thigh-lift",
+      "title": "Medial thigh lift",
+      "primaryDomainId": "aesthetic-surgery",
+      "subZoneId": "body-contouring-nonsurgical"
+    },
+    {
+      "topicId": "body-contouring-after-massive-weight-loss",
+      "title": "Body contouring after massive weight loss",
+      "primaryDomainId": "aesthetic-surgery",
+      "subZoneId": "body-contouring-nonsurgical"
+    },
+    {
+      "topicId": "buttock-augmentation",
+      "title": "Buttock augmentation",
+      "primaryDomainId": "aesthetic-surgery",
+      "subZoneId": "body-contouring-nonsurgical"
+    },
+    {
+      "topicId": "male-aesthetic-plastic-surgery",
+      "title": "Male aesthetic plastic surgery",
+      "primaryDomainId": "aesthetic-surgery",
+      "subZoneId": "body-contouring-nonsurgical"
+    },
+    {
+      "topicId": "female-aesthetic-genital-surgery",
+      "title": "Female aesthetic genital surgery",
+      "primaryDomainId": "aesthetic-surgery",
+      "subZoneId": "body-contouring-nonsurgical"
+    },
+    {
+      "topicId": "gender-affirmation-surgery",
+      "title": "Gender affirmation surgery",
+      "primaryDomainId": "aesthetic-surgery",
+      "subZoneId": "body-contouring-nonsurgical"
+    },
+    {
+      "topicId": "noninvasive-body-contouring",
+      "title": "Noninvasive body contouring",
+      "primaryDomainId": "aesthetic-surgery",
+      "subZoneId": "body-contouring-nonsurgical"
+    },
+    {
+      "topicId": "initial-assessment-and-resuscitation",
+      "title": "Initial assessment and resuscitation",
+      "primaryDomainId": "trauma-emergency",
+      "subZoneId": "initial-assessment-emergency"
+    },
+    {
+      "topicId": "soft-tissue-trauma",
+      "title": "Soft-tissue trauma",
+      "primaryDomainId": "trauma-emergency",
+      "subZoneId": "initial-assessment-emergency"
+    },
+    {
+      "topicId": "open-fractures-and-orthoplastic-care",
+      "title": "Open fractures and orthoplastic care",
+      "primaryDomainId": "trauma-emergency",
+      "subZoneId": "orthoplastic-extremity-trauma"
+    },
+    {
+      "topicId": "mangled-extremity-and-salvage-decisions",
+      "title": "Mangled extremity and salvage decisions",
+      "primaryDomainId": "trauma-emergency",
+      "subZoneId": "orthoplastic-extremity-trauma"
+    },
+    {
+      "topicId": "vascular-injury",
+      "title": "Vascular injury",
+      "primaryDomainId": "trauma-emergency",
+      "subZoneId": "initial-assessment-emergency"
+    },
+    {
+      "topicId": "facial-soft-tissue-trauma",
+      "title": "Facial soft-tissue trauma",
+      "primaryDomainId": "trauma-emergency",
+      "subZoneId": "facial-special-trauma"
+    },
+    {
+      "topicId": "nasal-and-ear-trauma",
+      "title": "Nasal and ear trauma",
+      "primaryDomainId": "trauma-emergency",
+      "subZoneId": "facial-special-trauma"
+    },
+    {
+      "topicId": "eyelid-and-ocular-emergencies",
+      "title": "Eyelid and ocular emergencies",
+      "primaryDomainId": "trauma-emergency",
+      "subZoneId": "facial-special-trauma"
+    },
+    {
+      "topicId": "hand-trauma",
+      "title": "Hand trauma",
+      "primaryDomainId": "trauma-emergency",
+      "subZoneId": "orthoplastic-extremity-trauma"
+    },
+    {
+      "topicId": "compartment-syndrome",
+      "title": "Compartment syndrome",
+      "primaryDomainId": "trauma-emergency",
+      "subZoneId": "initial-assessment-emergency"
+    },
+    {
+      "topicId": "crush-and-degloving",
+      "title": "Crush and degloving",
+      "primaryDomainId": "trauma-emergency",
+      "subZoneId": "orthoplastic-extremity-trauma"
+    },
+    {
+      "topicId": "tetanus-and-rabies-considerations",
+      "title": "Tetanus and rabies considerations",
+      "primaryDomainId": "trauma-emergency",
+      "subZoneId": "facial-special-trauma"
+    }
+  ],
+  "activeCases": [
+    {
+      "caseId": "trauma-humerus",
+      "primaryDomainId": "hand-upper-extremity",
+      "topicId": "peripheral-nerve-reconstruction"
+    },
+    {
+      "caseId": "trauma-ankle-3c",
+      "primaryDomainId": "trauma-emergency",
+      "topicId": "open-fractures-and-orthoplastic-care"
+    },
+    {
+      "caseId": "trauma-tibia-3c",
+      "primaryDomainId": "trauma-emergency",
+      "topicId": "open-fractures-and-orthoplastic-care"
+    },
+    {
+      "caseId": "trauma-leg-middle",
+      "primaryDomainId": "trunk-lower-extremity",
+      "topicId": "lower-extremity-reconstruction"
+    },
+    {
+      "caseId": "trauma-leg-distal",
+      "primaryDomainId": "trunk-lower-extremity",
+      "topicId": "lower-extremity-reconstruction"
+    },
+    {
+      "caseId": "hand-degloving",
+      "primaryDomainId": "hand-upper-extremity",
+      "topicId": "soft-tissue-coverage-of-the-hand-and-upper-extremity"
+    },
+    {
+      "caseId": "hand-metacarpal",
+      "primaryDomainId": "hand-upper-extremity",
+      "topicId": "metacarpal-and-phalangeal-fractures"
+    },
+    {
+      "caseId": "hand-jersey",
+      "primaryDomainId": "hand-upper-extremity",
+      "topicId": "flexor-tendon-injuries"
+    },
+    {
+      "caseId": "hand-degloving-2",
+      "primaryDomainId": "hand-upper-extremity",
+      "topicId": "soft-tissue-coverage-of-the-hand-and-upper-extremity"
+    },
+    {
+      "caseId": "panfacial-trauma",
+      "primaryDomainId": "trauma-emergency",
+      "topicId": "facial-soft-tissue-trauma"
+    },
+    {
+      "caseId": "facial-trauma",
+      "primaryDomainId": "trauma-emergency",
+      "topicId": "facial-soft-tissue-trauma"
+    },
+    {
+      "caseId": "facial-trauma-nerve",
+      "primaryDomainId": "trauma-emergency",
+      "topicId": "facial-soft-tissue-trauma"
+    },
+    {
+      "caseId": "trauma-plantar-crush",
+      "primaryDomainId": "trunk-lower-extremity",
+      "topicId": "lower-extremity-reconstruction"
+    },
+    {
+      "caseId": "nasal-amputation",
+      "primaryDomainId": "head-neck",
+      "topicId": "nasal-reconstruction"
+    },
+    {
+      "caseId": "burn-electrical",
+      "primaryDomainId": "skin-soft-tissue",
+      "topicId": "burns"
+    },
+    {
+      "caseId": "burn-hot-water",
+      "primaryDomainId": "skin-soft-tissue",
+      "topicId": "burns"
+    },
+    {
+      "caseId": "burn-hand-necrosis",
+      "primaryDomainId": "skin-soft-tissue",
+      "topicId": "burns"
+    },
+    {
+      "caseId": "burn-escharotomy",
+      "primaryDomainId": "skin-soft-tissue",
+      "topicId": "burns"
+    },
+    {
+      "caseId": "burn-scalp",
+      "primaryDomainId": "skin-soft-tissue",
+      "topicId": "burns"
+    },
+    {
+      "caseId": "breast-reduction",
+      "primaryDomainId": "breast",
+      "topicId": "breast-reduction"
+    },
+    {
+      "caseId": "breast-radiation",
+      "primaryDomainId": "breast",
+      "topicId": "autologous-reconstruction"
+    },
+    {
+      "caseId": "breast-tubular",
+      "primaryDomainId": "breast",
+      "topicId": "congenital-breast-deformities"
+    },
+    {
+      "caseId": "breast-gynecomastia",
+      "primaryDomainId": "breast",
+      "topicId": "gynecomastia"
+    },
+    {
+      "caseId": "poland",
+      "primaryDomainId": "breast",
+      "topicId": "congenital-breast-deformities"
+    },
+    {
+      "caseId": "massive-weight-loss",
+      "primaryDomainId": "aesthetic-surgery",
+      "topicId": "body-contouring-after-massive-weight-loss"
+    },
+    {
+      "caseId": "abdominoplasty-fdl",
+      "primaryDomainId": "aesthetic-surgery",
+      "topicId": "abdominoplasty"
+    },
+    {
+      "caseId": "oral-scc",
+      "primaryDomainId": "head-neck",
+      "topicId": "principles-of-head-and-neck-cancer-staging-and-management"
+    },
+    {
+      "caseId": "dfsp-back",
+      "primaryDomainId": "skin-soft-tissue",
+      "topicId": "soft-tissue-sarcoma"
+    },
+    {
+      "caseId": "melanoma",
+      "primaryDomainId": "skin-soft-tissue",
+      "topicId": "melanoma"
+    },
+    {
+      "caseId": "cleft-lip",
+      "primaryDomainId": "head-neck",
+      "topicId": "cleft-lip"
+    },
+    {
+      "caseId": "syndactyly",
+      "primaryDomainId": "hand-upper-extremity",
+      "topicId": "congenital-hand-anomalies"
+    },
+    {
+      "caseId": "giant-nevus",
+      "primaryDomainId": "skin-soft-tissue",
+      "topicId": "congenital-melanocytic-nevi"
+    },
+    {
+      "caseId": "haemangioma-eye",
+      "primaryDomainId": "skin-soft-tissue",
+      "topicId": "vascular-anomalies"
+    },
+    {
+      "caseId": "facial-palsy",
+      "primaryDomainId": "head-neck",
+      "topicId": "facial-reanimation"
+    },
+    {
+      "caseId": "scalp-radiation",
+      "primaryDomainId": "head-neck",
+      "topicId": "scalp-and-calvarial-reconstruction"
+    },
+    {
+      "caseId": "sternum-defect",
+      "primaryDomainId": "trunk-lower-extremity",
+      "topicId": "chest-wall-reconstruction"
+    },
+    {
+      "caseId": "blepharoplasty",
+      "primaryDomainId": "aesthetic-surgery",
+      "topicId": "blepharoplasty"
+    },
+    {
+      "caseId": "rhinoplasty",
+      "primaryDomainId": "aesthetic-surgery",
+      "topicId": "rhinoplasty"
+    },
+    {
+      "caseId": "hand-arterial-injury",
+      "primaryDomainId": "trauma-emergency",
+      "topicId": "hand-trauma"
+    },
+    {
+      "caseId": "obstetric-brachial-plexus-palsy",
+      "primaryDomainId": "hand-upper-extremity",
+      "topicId": "brachial-plexus"
+    },
+    {
+      "caseId": "brachial-plexus-trauma",
+      "primaryDomainId": "hand-upper-extremity",
+      "topicId": "brachial-plexus"
+    },
+    {
+      "caseId": "hand-peripheral-nerve-repair",
+      "primaryDomainId": "hand-upper-extremity",
+      "topicId": "peripheral-nerve-reconstruction"
+    },
+    {
+      "caseId": "hand-digital-nerve",
+      "primaryDomainId": "hand-upper-extremity",
+      "topicId": "peripheral-nerve-reconstruction"
+    },
+    {
+      "caseId": "hand-combined-median-ulnar",
+      "primaryDomainId": "hand-upper-extremity",
+      "topicId": "peripheral-nerve-reconstruction"
+    },
+    {
+      "caseId": "hand-opponensplasty",
+      "primaryDomainId": "hand-upper-extremity",
+      "topicId": "tendon-transfers"
+    },
+    {
+      "caseId": "hand-ulnar-claw",
+      "primaryDomainId": "hand-upper-extremity",
+      "topicId": "tendon-transfers"
+    },
+    {
+      "caseId": "hand-tendon-transfer",
+      "primaryDomainId": "hand-upper-extremity",
+      "topicId": "tendon-transfers"
+    },
+    {
+      "caseId": "hand-extensor-tendon",
+      "primaryDomainId": "hand-upper-extremity",
+      "topicId": "extensor-tendon-injuries"
+    },
+    {
+      "caseId": "hand-flexor-tendon",
+      "primaryDomainId": "hand-upper-extremity",
+      "topicId": "flexor-tendon-injuries"
+    },
+    {
+      "caseId": "case-review-lip-cancer",
+      "primaryDomainId": "head-neck",
+      "topicId": "lip-reconstruction"
+    }
+  ],
+  "caseReview2014": {
+    "excludedCases": [
+      {
+        "sourceCase": 1,
+        "title": "Zygoma Fractures"
+      },
+      {
+        "sourceCase": 2,
+        "title": "Mandible Fractures"
+      },
+      {
+        "sourceCase": 3,
+        "title": "Frontal Sinus Fractures"
+      },
+      {
+        "sourceCase": 4,
+        "title": "Le Fort Fractures"
+      },
+      {
+        "sourceCase": 5,
+        "title": "Pediatric Mandible Fractures"
+      }
+    ],
+    "sourceCases": [
+      {
+        "sourceCase": 6,
+        "title": "Lip Cancer and Reconstruction",
+        "section": "Face Cancer",
+        "disposition": "new",
+        "linkedCaseId": "case-review-lip-cancer",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 7,
+        "title": "Nose Cancer and Reconstruction",
+        "section": "Face Cancer",
+        "disposition": "new",
+        "linkedCaseId": "case-review-nose-cancer",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 8,
+        "title": "Eyelid Cancer and Reconstruction",
+        "section": "Face Cancer",
+        "disposition": "new",
+        "linkedCaseId": "case-review-eyelid-cancer",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 9,
+        "title": "Ear Cancer and Reconstruction",
+        "section": "Face Cancer",
+        "disposition": "new",
+        "linkedCaseId": "case-review-ear-cancer",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 10,
+        "title": "Cheek Cancer and Reconstruction",
+        "section": "Face Cancer",
+        "disposition": "new",
+        "linkedCaseId": "case-review-cheek-cancer",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 11,
+        "title": "Unilateral Cleft Lip",
+        "section": "Face Congenital",
+        "disposition": "extend",
+        "linkedCaseId": "cleft-lip",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 12,
+        "title": "Bilateral Cleft Lip",
+        "section": "Face Congenital",
+        "disposition": "new",
+        "linkedCaseId": "case-review-bilateral-cleft-lip",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 13,
+        "title": "Cleft Palate",
+        "section": "Face Congenital",
+        "disposition": "new",
+        "linkedCaseId": "case-review-cleft-palate",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 14,
+        "title": "Microtia",
+        "section": "Face Congenital",
+        "disposition": "new",
+        "linkedCaseId": "case-review-microtia",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 15,
+        "title": "Aging Face and Neck",
+        "section": "Face Cosmetic",
+        "disposition": "new",
+        "linkedCaseId": "case-review-aging-face-neck",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 16,
+        "title": "Aging Upper Face (Brow and Lids)",
+        "section": "Face Cosmetic",
+        "disposition": "extend",
+        "linkedCaseId": "blepharoplasty",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 17,
+        "title": "Lower Lid Ectropion (Cicatricial)",
+        "section": "Face Cosmetic",
+        "disposition": "new",
+        "linkedCaseId": "case-review-cicatricial-ectropion",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 18,
+        "title": "Lower Lid Ectropion (Senile or Paralytic)",
+        "section": "Face Cosmetic",
+        "disposition": "new",
+        "linkedCaseId": "case-review-senile-paralytic-ectropion",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 19,
+        "title": "Rhinoplasty",
+        "section": "Face Cosmetic",
+        "disposition": "extend",
+        "linkedCaseId": "rhinoplasty",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 20,
+        "title": "Facial Paralysis",
+        "section": "Face Cosmetic",
+        "disposition": "extend",
+        "linkedCaseId": "facial-palsy",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 21,
+        "title": "Open Wound: Upper Third of Leg",
+        "section": "Lower Extremity",
+        "disposition": "extend",
+        "linkedCaseId": "trauma-tibia-3c",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 22,
+        "title": "Open Wound: Middle Third of Leg",
+        "section": "Lower Extremity",
+        "disposition": "extend",
+        "linkedCaseId": "trauma-leg-middle",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 23,
+        "title": "Open Wound: Lower Third of Leg",
+        "section": "Lower Extremity",
+        "disposition": "extend",
+        "linkedCaseId": "trauma-leg-distal",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 24,
+        "title": "Foot and Ankle Reconstruction",
+        "section": "Lower Extremity",
+        "disposition": "extend",
+        "linkedCaseId": "trauma-plantar-crush",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 25,
+        "title": "Breast Cancer Reconstruction",
+        "section": "Breast",
+        "disposition": "extend",
+        "linkedCaseId": "breast-radiation",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 26,
+        "title": "Tuberous Breast Deformity",
+        "section": "Breast",
+        "disposition": "extend",
+        "linkedCaseId": "breast-tubular",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 27,
+        "title": "Breast Augmentation",
+        "section": "Breast",
+        "disposition": "new",
+        "linkedCaseId": "case-review-breast-augmentation",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 28,
+        "title": "Mastopexy/Augmentation",
+        "section": "Breast",
+        "disposition": "new",
+        "linkedCaseId": "case-review-mastopexy-augmentation",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 29,
+        "title": "Breast Reduction",
+        "section": "Breast",
+        "disposition": "extend",
+        "linkedCaseId": "breast-reduction",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 30,
+        "title": "Gynecomastia",
+        "section": "Breast",
+        "disposition": "extend",
+        "linkedCaseId": "breast-gynecomastia",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 31,
+        "title": "Ischial Pressure Sores",
+        "section": "Trunk",
+        "disposition": "new",
+        "linkedCaseId": "case-review-ischial-pressure-sores",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 32,
+        "title": "Body Contouring after Massive Weight Loss",
+        "section": "Trunk",
+        "disposition": "extend",
+        "linkedCaseId": "massive-weight-loss",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 33,
+        "title": "Major Liposuction",
+        "section": "Trunk",
+        "disposition": "new",
+        "linkedCaseId": "case-review-major-liposuction",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 34,
+        "title": "Abdominal Wall Defect",
+        "section": "Trunk",
+        "disposition": "new",
+        "linkedCaseId": "case-review-abdominal-wall-defect",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 35,
+        "title": "Sternal Wound Infection",
+        "section": "Trunk",
+        "disposition": "new",
+        "linkedCaseId": "case-review-sternal-wound-infection",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 36,
+        "title": "Chest Wall Defect",
+        "section": "Trunk",
+        "disposition": "extend",
+        "linkedCaseId": "sternum-defect",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 37,
+        "title": "Perineal Reconstruction",
+        "section": "Trunk",
+        "disposition": "new",
+        "linkedCaseId": "case-review-perineal-reconstruction",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 38,
+        "title": "Abdominoplasty",
+        "section": "Trunk",
+        "disposition": "extend",
+        "linkedCaseId": "abdominoplasty-fdl",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 39,
+        "title": "Acute Burn Injury",
+        "section": "Burn",
+        "disposition": "extend",
+        "linkedCaseId": "burn-escharotomy",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 40,
+        "title": "Hand Burn",
+        "section": "Burn",
+        "disposition": "extend",
+        "linkedCaseId": "burn-hand-necrosis",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 41,
+        "title": "Scalp Burn Reconstruction",
+        "section": "Burn",
+        "disposition": "extend",
+        "linkedCaseId": "burn-scalp",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 42,
+        "title": "Neck Burn Contracture",
+        "section": "Burn",
+        "disposition": "new",
+        "linkedCaseId": "case-review-neck-burn-contracture",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 43,
+        "title": "Flexor Tendon Laceration",
+        "section": "Hand",
+        "disposition": "new",
+        "linkedCaseId": "case-review-flexor-tendon-laceration",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 44,
+        "title": "Soft-Tissue Defect of the Hand",
+        "section": "Hand",
+        "disposition": "extend",
+        "linkedCaseId": "hand-degloving",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 45,
+        "title": "Radial Nerve Injury",
+        "section": "Hand",
+        "disposition": "extend",
+        "linkedCaseId": "trauma-humerus",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 46,
+        "title": "Dupuytren Contracture",
+        "section": "Hand",
+        "disposition": "new",
+        "linkedCaseId": "case-review-dupuytren",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 47,
+        "title": "Syndactyly",
+        "section": "Hand",
+        "disposition": "extend",
+        "linkedCaseId": "syndactyly",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 48,
+        "title": "Metacarpal and Phalangeal Fractures",
+        "section": "Hand",
+        "disposition": "extend",
+        "linkedCaseId": "hand-metacarpal",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 49,
+        "title": "Carpal Tunnel Syndrome",
+        "section": "Hand",
+        "disposition": "new",
+        "linkedCaseId": "case-review-carpal-tunnel",
+        "status": "indexed"
+      },
+      {
+        "sourceCase": 50,
+        "title": "Tendon Transfers",
+        "section": "Hand",
+        "disposition": "new",
+        "linkedCaseId": "case-review-tendon-transfers",
+        "status": "indexed"
+      }
+    ]
+  },
+  "flaps": [
+    {
+      "flapId": "alt",
+      "donorRegionId": "thigh_anterolateral",
+      "bodyView": "anterior",
+      "recipientRegions": [
+        "Head & Neck",
+        "Breast & Trunk",
+        "Upper Limb",
+        "Lower Limb"
+      ],
+      "linkedTopicIds": [
+        "pharyngeal-and-oesophageal-reconstruction",
+        "lower-extremity-reconstruction",
+        "soft-tissue-coverage-of-the-hand-and-upper-extremity"
+      ],
+      "linkedCaseIds": [
+        "oral-scc",
+        "trauma-leg-middle",
+        "trauma-leg-distal",
+        "hand-degloving-2"
+      ],
+      "visualKeys": []
+    },
+    {
+      "flapId": "diep",
+      "donorRegionId": "abdomen_anterior",
+      "bodyView": "anterior",
+      "recipientRegions": [
+        "Breast & Trunk"
+      ],
+      "linkedTopicIds": [
+        "autologous-reconstruction"
+      ],
+      "linkedCaseIds": [
+        "breast-radiation"
+      ],
+      "visualKeys": []
+    },
+    {
+      "flapId": "fibula",
+      "donorRegionId": "lower_leg_lateral",
+      "bodyView": "both",
+      "recipientRegions": [
+        "Head & Neck",
+        "Lower Limb"
+      ],
+      "linkedTopicIds": [
+        "mandibular-reconstruction",
+        "lower-extremity-reconstruction"
+      ],
+      "linkedCaseIds": [
+        "oral-scc",
+        "trauma-leg-distal"
+      ],
+      "visualKeys": []
+    },
+    {
+      "flapId": "rfff",
+      "donorRegionId": "forearm_volar",
+      "bodyView": "anterior",
+      "recipientRegions": [
+        "Head & Neck",
+        "Upper Limb"
+      ],
+      "linkedTopicIds": [
+        "lip-reconstruction",
+        "basic-oral-surgery"
+      ],
+      "linkedCaseIds": [
+        "case-review-lip-cancer",
+        "oral-scc"
+      ],
+      "visualKeys": []
+    },
+    {
+      "flapId": "ld",
+      "donorRegionId": "back_posterior",
+      "bodyView": "posterior",
+      "recipientRegions": [
+        "Breast & Trunk",
+        "Upper Limb",
+        "Lower Limb"
+      ],
+      "linkedTopicIds": [
+        "autologous-reconstruction",
+        "posterior-trunk-reconstruction",
+        "chest-wall-reconstruction"
+      ],
+      "linkedCaseIds": [
+        "breast-radiation",
+        "sternum-defect",
+        "scalp-radiation"
+      ],
+      "visualKeys": []
+    },
+    {
+      "flapId": "gracilis",
+      "donorRegionId": "thigh_medial",
+      "bodyView": "both",
+      "recipientRegions": [
+        "Head & Neck",
+        "Breast & Trunk",
+        "Lower Limb"
+      ],
+      "linkedTopicIds": [
+        "facial-reanimation",
+        "perineal-reconstruction"
+      ],
+      "linkedCaseIds": [
+        "facial-palsy"
+      ],
+      "visualKeys": []
+    },
+    {
+      "flapId": "scapular",
+      "donorRegionId": "scapular_posterior",
+      "bodyView": "posterior",
+      "recipientRegions": [
+        "Head & Neck",
+        "Breast & Trunk",
+        "Lower Limb"
+      ],
+      "linkedTopicIds": [
+        "mandibular-reconstruction",
+        "lower-extremity-reconstruction"
+      ],
+      "linkedCaseIds": [
+        "oral-scc",
+        "trauma-leg-distal"
+      ],
+      "visualKeys": []
+    },
+    {
+      "flapId": "msap",
+      "donorRegionId": "calf_posterior",
+      "bodyView": "posterior",
+      "recipientRegions": [
+        "Head & Neck",
+        "Upper Limb",
+        "Lower Limb"
+      ],
+      "linkedTopicIds": [
+        "lower-extremity-reconstruction",
+        "soft-tissue-coverage-of-the-hand-and-upper-extremity"
+      ],
+      "linkedCaseIds": [
+        "trauma-leg-middle",
+        "trauma-leg-distal",
+        "hand-degloving"
+      ],
+      "visualKeys": []
+    },
+    {
+      "flapId": "rectus",
+      "donorRegionId": "abdomen_anterior",
+      "bodyView": "anterior",
+      "recipientRegions": [
+        "Breast & Trunk",
+        "Lower Limb"
+      ],
+      "linkedTopicIds": [
+        "perineal-reconstruction",
+        "abdominal-wall-reconstruction",
+        "autologous-reconstruction"
+      ],
+      "linkedCaseIds": [
+        "sternum-defect",
+        "breast-radiation"
+      ],
+      "visualKeys": []
+    },
+    {
+      "flapId": "groin",
+      "donorRegionId": "groin_anterior",
+      "bodyView": "anterior",
+      "recipientRegions": [
+        "Head & Neck",
+        "Upper Limb",
+        "Lower Limb"
+      ],
+      "linkedTopicIds": [
+        "soft-tissue-coverage-of-the-hand-and-upper-extremity",
+        "thumb-reconstruction"
+      ],
+      "linkedCaseIds": [
+        "hand-degloving",
+        "hand-degloving-2"
+      ],
+      "visualKeys": []
+    },
+    {
+      "flapId": "serratus",
+      "donorRegionId": "thorax_lateral",
+      "bodyView": "both",
+      "recipientRegions": [
+        "Head & Neck",
+        "Breast & Trunk",
+        "Upper Limb"
+      ],
+      "linkedTopicIds": [
+        "chest-wall-reconstruction",
+        "facial-reanimation"
+      ],
+      "linkedCaseIds": [
+        "sternum-defect",
+        "facial-palsy"
+      ],
+      "visualKeys": []
+    },
+    {
+      "flapId": "dcia",
+      "donorRegionId": "iliac_crest",
+      "bodyView": "anterior",
+      "recipientRegions": [
+        "Head & Neck",
+        "Breast & Trunk"
+      ],
+      "linkedTopicIds": [
+        "mandibular-reconstruction"
+      ],
+      "linkedCaseIds": [
+        "oral-scc"
+      ],
+      "visualKeys": []
+    }
+  ]
+}

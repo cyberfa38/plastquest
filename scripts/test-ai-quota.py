@@ -120,8 +120,10 @@ def test_worker_route_contracts():
     check('await settleAiReservation(env,sessionResult.user.id,quota.reservationId,"released")' in tutor,
           "Tutor provider/parse failures must release the reservation")
 
-    check('const AI_PROVIDER_OPTIONS = { models: ["gemini-3.8-flash", "gemini-3.5-flash-lite"], maxAttempts: 1, retryDelayMs: 400, timeoutMs: 20000 };' in WORKER,
+    check('const AI_PROVIDER_OPTIONS = { models: ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"], maxAttempts: 1, retryDelayMs: 400, timeoutMs: 20000 };' in WORKER,
           "All AI features must share the bounded provider retry and timeout policy")
+    check('models: Array.from(new Set([modelName, "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash"]))' in WORKER,
+          "Translation fallback order must prefer Gemini 3.6 before Flash-Lite while retaining the configured primary")
     check('const AI_CLINICAL_RELIABILITY_POLICY = `CLINICAL RELIABILITY:' in WORKER,
           "Shared clinical reliability policy is missing")
     evaluator = section('if (url.pathname === "/api/ai/evaluate"', 'if (url.pathname === "/api/audio/transcription-usage"')

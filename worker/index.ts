@@ -99,10 +99,9 @@ const XP_CAPS:Record<string,{amount:number;daily:number}>={learn:{amount:10,dail
 
 // Shared clinical reliability baseline for every learner-facing AI feature.
 // Feature-specific prompts remain responsible for their own task and output schema.
-// Give each model one realistic generation window, then fall back once. This avoids
-// repeated short attempts against the same model while keeping the worst-case
-// provider wait bounded to two model attempts.
-const AI_PROVIDER_OPTIONS = { models: ["gemini-3.8-flash", "gemini-3.5-flash-lite"], maxAttempts: 1, retryDelayMs: 400, timeoutMs: 20000 };
+// Keep the stable primary model, with two independent fallbacks for quota,
+// capacity, and transient provider failures. Each model gets one bounded attempt.
+const AI_PROVIDER_OPTIONS = { models: ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"], maxAttempts: 1, retryDelayMs: 400, timeoutMs: 20000 };
 
 type AiMetricFeature = "ai_tutor" | "ai_evaluator" | "ai_oral_exam";
 async function recordAiProviderMetric(env: Env, metric: {
@@ -1367,7 +1366,7 @@ ${chunk}`;
                       const generatedResult = await callGemini(env, prompt, 3000, {
                         // Respect the configured primary model, then use independent fallbacks.
                         // A quota or capacity failure on one model must not prevent trying the next.
-                        models: Array.from(new Set([modelName, "gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.8-flash"])),
+                        models: Array.from(new Set([modelName, "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash"])),
                         maxAttempts: 1,
                         retryDelayMs: 0,
                         timeoutMs: 12000

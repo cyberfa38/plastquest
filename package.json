@@ -22,8 +22,7 @@
     "cap:ios:prepare": "npm run build && npx cap add ios && npm run cap:ios:assets && npx cap sync ios",
     "cap:ios:assets": "node scripts/prepare-ios-assets.mjs && npx capacitor-assets generate --ios",
     "test:flap-drill": "vitest run --config vitest.flap.config.ts",
-    "test:curriculum": "vitest run --config vitest.curriculum.config.ts",
-    "test:oral-scoring": "vitest run --config vitest.config.ts -t \"high-risk final Oral Exam omission\""
+    "test:curriculum": "vitest run --config vitest.curriculum.config.ts"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

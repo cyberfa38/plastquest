@@ -1187,4 +1187,33 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(await usageFor(userId,"ai_oral_exam")).toEqual({used:1,reserved:0});
   });
 
+
+  it("skips every cooled-down model without a provider call and releases the Oral Exam lock", async () => {
+    const {cookie,userId}=await createAuthenticatedUser();
+    await env.DB.prepare("INSERT OR IGNORE INTO member_profiles (user_id, display_name) VALUES (?, 'Cooldown Lock Test')").bind(userId).run();
+    const future=new Date(Date.now()+60*60*1000).toISOString();
+    for(const model of MODEL_CHAIN) {
+      await env.DB.prepare("INSERT INTO ai_model_cooldown(model,cooldown_until,last_status,last_error) VALUES(?,?,429,'RESOURCE_EXHAUSTED')")
+        .bind(model,future).run();
+    }
+    const sessionId=crypto.randomUUID();
+    const history=Array.from({length:5},(_,i)=>({question:`Cooldown case question ${i+1}?`,answer:"I would assess the patient and manage the injury safely with the relevant team."}));
+    await env.DB.prepare("INSERT INTO ai_oral_exam_sessions (id,user_id,topic,exam_profile,status,turns_json,current_question) VALUES (?,?,?,'EBOPRAS','active',?,?)")
+      .bind(sessionId,userId,"Cooldown lock test",JSON.stringify(history.slice(0,4)),history[4].question).run();
+    let providerCalls=0;
+    network.use(http.post(GEMINI_URL,()=>{
+      providerCalls++;
+      return geminiSuccess(oralFinalReport(history));
+    }));
+    const response=await postAi("/api/ai/oral-exam",cookie,{stage:"continue",sessionId,topic:"Cooldown lock test",examProfile:"EBOPRAS",history});
+    expect(response.status).toBe(502);
+    const body=await response.json() as {message:string};
+    expect(body.message).toContain("all available models are cooling down");
+    expect(providerCalls).toBe(0);
+    const saved=await env.DB.prepare("SELECT in_flight_token,pending_answer FROM ai_oral_exam_sessions WHERE id=? AND user_id=?")
+      .bind(sessionId,userId).first<{in_flight_token:string|null;pending_answer:string}>();
+    expect(saved?.in_flight_token).toBeNull();
+    expect(saved?.pending_answer).toBe(history[4].answer);
+  });
+
 });

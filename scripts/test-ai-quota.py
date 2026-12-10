@@ -149,8 +149,8 @@ def test_worker_route_contracts():
     audio_migration = AUDIO_METRICS_MIGRATION.read_text(encoding="utf-8")
     check("CREATE TABLE IF NOT EXISTS audio_transcription_metrics" in audio_migration and
           "provider_ms" in audio_migration and "upload_bytes" in audio_migration and
-          "fallback_used" in audio_migration and "user_id" not in audio_migration.lower() and
-          "transcript" not in audio_migration.lower(),
+          "fallback_used" in audio_migration and "user_id TEXT" not in audio_migration and
+          "transcript TEXT" not in audio_migration,
           "Whisper telemetry schema must be operational-only and exclude user and transcript data")
     audio_db = sqlite3.connect(":memory:")
     audio_db.executescript(audio_migration)

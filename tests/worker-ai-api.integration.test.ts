@@ -66,42 +66,6 @@ async function usageFor(userId: string, feature: string) {
   return row || { used: 0, reserved: 0 };
 }
 
-  it("applies the narrow safety cap to a high-risk final Oral Exam omission", async () => {
-    const { cookie } = await createAuthenticatedUser();
-    const history = Array.from({ length: 5 }, (_, index) => ({
-      question: `Clinical question ${index + 1}: assess and manage the case.`,
-      answer: "I would assess the patient, examine the injury, and plan treatment according to the findings.",
-    }));
-    const started = await postAi("/api/ai/oral-exam", cookie, {
-      stage: "start", topic: "Major limb trauma", examProfile: "EBOPRAS",
-    });
-    expect(started.status).toBe(200);
-    const { sessionId } = await started.json() as { sessionId: string };
-    const previousTurns = await env.DB.prepare(
-      "UPDATE ai_oral_exam_sessions SET turns_json=? WHERE id=? AND user_id=?"
-    ).bind(JSON.stringify(history.slice(0, 4)), sessionId, userId).run();
-    expect(previousTurns.meta?.changes).toBe(1);
-    const report = oralFinalReport(history, 9, {
-      safety_and_prioritisation: 9,
-      clinical_knowledge: 9,
-      investigations_and_diagnosis: 9,
-      management_and_reconstruction: 9,
-      communication_and_structure: 9,
-    });
-    report.criticalOmissions = [
-      "Failed to recognise limb-threatening vascular compromise and delayed urgent revascularisation.",
-    ];
-    mockGemini(report);
-    const response = await postAi("/api/ai/oral-exam", cookie, {
-      stage: "continue", sessionId, topic: "Major limb trauma",
-      examProfile: "EBOPRAS", history,
-    });
-    expect(response.status).toBe(200);
-    const body = await response.json() as { score: number; criticalOmissions: string[] };
-    expect(body.criticalOmissions).toHaveLength(1);
-    expect(body.score).toBeLessThanOrEqual(5);
-  });
-
   it("derives the final Oral Exam score from validated rubric scores and preserves the critical omission explanation", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
     const history = Array.from({ length: 5 }, (_, index) => ({

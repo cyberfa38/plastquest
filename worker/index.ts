@@ -374,7 +374,7 @@ async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600, opti
   let cacheKey: string | null = null;
   if (env.DB && options.cache && ["translation", "lesson_static"].includes(options.cache.feature)) {
     cacheKey = await sha256Key([options.cache.feature, options.cache.normalizedInput, options.cache.targetLang, options.cache.promptVersion]);
-    const cached = await readAiCache(env.DB, cacheKey);
+    const cached = await readAiCache(env.DB, cacheKey).catch(() => null);
     if (cached && typeof cached.response?.text === "string" && cached.response.text.trim()) {
       return { text: cached.response.text, status: 200, model: cached.model, providerMs: 0, attemptCount: 0, fallbackUsed: false };
     }
@@ -403,7 +403,7 @@ async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600, opti
   let cooldownSkipped = 0;
   for (let modelIndex = 0; modelIndex < models.length; modelIndex++) {
     const model = models[modelIndex];
-    if (env.DB && await isAiModelCoolingDown(env.DB, model)) {
+    if (env.DB && await isAiModelCoolingDown(env.DB, model).catch(() => false)) {
       cooldownSkipped++;
       lastModel = model;
       lastCategory = "model_cooldown";

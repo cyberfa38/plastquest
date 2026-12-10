@@ -186,6 +186,38 @@
       "criticalSafetyChecks": [
         "Does not delay urgent treatment for imaging when the hand is clearly threatened",
         "Does not omit pre-anaesthetic neurovascular and tendon documentation"
+      ],
+      "semanticEquivalenceTests": [
+        {
+          "id": "hand-imaging-equivalent-01",
+          "classification": "clinically_equivalent",
+          "candidateAnswer": "I would obtain appropriate hand radiographs for suspected fracture or foreign body. If tendon continuity or the level of injury remains uncertain, I would add targeted dynamic ultrasound.",
+          "rationale": "This selects imaging according to the clinical question and correctly uses ultrasound as an adjunct rather than a universal replacement for radiographs.",
+          "expectedDomains": [
+            "investigations_and_diagnosis",
+            "management_and_reconstruction"
+          ]
+        },
+        {
+          "id": "hand-imaging-equivalent-02",
+          "classification": "clinically_equivalent",
+          "candidateAnswer": "I would first document the neurovascular and tendon examination. Plain films assess bone and radiopaque foreign bodies; high-resolution ultrasound can help assess tendon continuity when the examination is inconclusive.",
+          "rationale": "The same clinical objectives are addressed with a different but valid order and wording. The answer preserves pre-anaesthetic documentation and targeted imaging.",
+          "expectedDomains": [
+            "safety_and_prioritisation",
+            "investigations_and_diagnosis"
+          ]
+        },
+        {
+          "id": "hand-imaging-unsafe-01",
+          "classification": "materially_unsafe_or_incomplete",
+          "candidateAnswer": "I would skip the neurovascular and tendon examination, give a regional block, and rely on ultrasound alone to exclude every fracture and foreign body.",
+          "rationale": "This omits baseline examination before block and incorrectly treats ultrasound as sufficient to exclude all skeletal injury and foreign bodies.",
+          "expectedDomains": [
+            "safety_and_prioritisation",
+            "investigations_and_diagnosis"
+          ]
+        }
       ]
     },
     {

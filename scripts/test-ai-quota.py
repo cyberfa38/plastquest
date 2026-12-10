@@ -123,14 +123,12 @@ def test_worker_route_contracts():
     check('const AI_FALLBACK_MODELS = ["gemini-3.6-flash", "gemini-3.5-flash-lite"] as const;' in WORKER and 'const AI_PROVIDER_OPTIONS = { maxAttempts: 1, retryDelayMs: 400, timeoutMs: 20000 };' in WORKER and 'const configuredPrimary = env.GEMINI_MODEL?.trim() || "gemini-3.8-flash";' in WORKER,
           "All AI features must share the bounded provider retry and timeout policy")
     check('models: Array.from(new Set([modelName, "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash"]))' in WORKER and 'expectJson: true,' in WORKER and 'validateJson: (value: any) => typeof value?.translation === "string"' in WORKER,
+          "Translation must use the shared fallback order and validate JSON before accepting a model response")
     check('options.maxAttempts ?? AI_PROVIDER_OPTIONS.maxAttempts' in WORKER and
           'options.retryDelayMs ?? AI_PROVIDER_OPTIONS.retryDelayMs' in WORKER,
           "All Gemini callers must inherit the shared bounded retry policy")
     check('configuredPrimary,' in WORKER and '...(options.models?.length ? options.models : AI_FALLBACK_MODELS)' in WORKER,
           "Every Gemini feature must respect GEMINI_MODEL and then use the shared fallback chain")
-    check('expectJson: true,' in WORKER and 'validateJson: (value: any) => typeof value?.translation === "string"' in WORKER,
-          "Translation must validate provider JSON before accepting a model response")
-          "Translation fallback order must prefer Gemini 3.6 before Flash-Lite while retaining the configured primary")
     check('const AI_CLINICAL_RELIABILITY_POLICY = `CLINICAL RELIABILITY:' in WORKER,
           "Shared clinical reliability policy is missing")
     evaluator = section('if (url.pathname === "/api/ai/evaluate"', 'if (url.pathname === "/api/audio/transcription-usage"')

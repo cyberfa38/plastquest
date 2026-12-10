@@ -164,7 +164,7 @@ def test_worker_route_contracts():
     check(audio_row == ("whisper", "success", 1),
           "Whisper telemetry migration must accept a fallback success event")
     audio_db.close()
-    check('audio, transcripts, user IDs and clinical content are never stored' in (ROOT / "src" / "components" / "TranslationMetrics.tsx").read_text(encoding="utf-8"),
+    check('Audio, transcripts, user IDs and clinical content are never stored' in (ROOT / "src" / "components" / "TranslationMetrics.tsx").read_text(encoding="utf-8"),
           "Admin Center must explicitly document the privacy boundary for Whisper telemetry")
 
     check('const AI_CLINICAL_RELIABILITY_POLICY = `CLINICAL RELIABILITY:' in WORKER,

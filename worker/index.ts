@@ -1444,6 +1444,7 @@ export default {
         const encoder = new TextEncoder();
         let streamController: ReadableStreamDefaultController<Uint8Array> | null = null;
         let cacheHitCount = 0;
+        let aiCacheHitCount = 0;
         let nextIndex = 0;
         let failedChunks = 0;
         let firstChunkMs: number | null = null;
@@ -1576,7 +1577,7 @@ ${chunk}`;
                       generated = generatedResult.text;
                       generatedProviderMs = generatedResult.providerMs;
                       generatedFromAiCache = generatedResult.attemptCount === 0;
-                      if (generatedFromAiCache) cacheStatus = "hit";
+                      if (generatedFromAiCache) aiCacheHitCount++;
                     } finally {
                       providerCallMs = generatedProviderMs ?? (Date.now() - providerStarted);
                       providerMs += providerCallMs;
@@ -1643,7 +1644,8 @@ ${chunk}`;
               };
 
               await Promise.all(Array.from({ length: workerCount }, () => translateWorker()));
-              cacheStatus = cacheHitCount === chunks.length ? "hit" : "miss";
+              const totalCacheHits = cacheHitCount + aiCacheHitCount;
+              cacheStatus = totalCacheHits === chunks.length ? "hit" : totalCacheHits > 0 ? "partial_hit" : "miss";
               resultStatus = failedChunks ? "partial" : "success";
               const metric = {
                 day: new Date().toISOString().slice(0, 10), contentType, targetLang,

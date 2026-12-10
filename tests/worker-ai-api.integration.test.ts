@@ -458,6 +458,34 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
   });
 
 
+  it("uses the shared model fallback when translation returns malformed JSON", async () => {
+    const requestedModels: string[] = [];
+    network.use(http.post(GEMINI_URL, ({ request }) => {
+      const model = new URL(request.url).pathname.split("/models/")[1].split(":")[0];
+      requestedModels.push(model);
+      if (model === "gemini-3.8-flash") {
+        return HttpResponse.json({ candidates: [{ content: { parts: [{ text: "{invalid-json" }] } }] });
+      }
+      return geminiSuccess({ translation: "Flep kendi kan dolaşımına sahiptir." });
+    }));
+
+    const response = await exports.default.fetch(new Request("https://example.com/api/translate", {
+      method: "POST",
+      headers: { "content-type": "application/json", origin: "https://example.com" },
+      body: JSON.stringify({
+        contentType: "lesson",
+        contentId: `fallback-test-${Date.now()}-${++userCounter}`,
+        sourceText: "A flap has its own blood supply.",
+        targetLang: "tr",
+      }),
+    }));
+
+    expect(response.status).toBe(200);
+    const stream = await response.text();
+    expect(stream).toContain("Flep kendi kan dolaşımına sahiptir.");
+    expect(requestedModels).toEqual(["gemini-3.8-flash", "gemini-3.6-flash"]);
+  });
+
   it("falls back when the primary Gemini model returns valid JSON with an invalid Tutor response schema", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
     const requestedModels: string[] = [];

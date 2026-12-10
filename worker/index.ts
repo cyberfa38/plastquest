@@ -1,7 +1,6 @@
 import { betterAuth } from "better-auth";
 import { buildBossSession, getBossWorlds, getBossWorldQuestionCounts } from "../src/data/bossExamSources";
 import { claimAiIdempotency, completeAiIdempotency, releaseAiIdempotency, calculateFiveDomainAverage, computeCooldownSeconds, isAiModelCoolingDown, readAiCache, sha256Key, writeAiCache, writeAiModelCooldown } from "./ai-reliability";
-import { calculateFiveDomainAverage, computeCooldownSeconds, isAiModelCoolingDown, readAiCache, sha256Key, writeAiCache, writeAiModelCooldown } from "./ai-reliability";
 
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };

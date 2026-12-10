@@ -57,41 +57,40 @@ export async function queueRankingXPBatch(userId:string|undefined,event:RankingX
 
 /** Retry transient failures; a source that reached its UTC daily cap waits until the next day. */
 export async function flushRankingXP(userId:string|undefined):Promise<{sent:number;pending:number}>{
-  if(!userId||typeof navigator!=='undefined'&&!navigator.onLine)return {sent:0,pending:0};
+  if(!userId||typeof navigator!=='undefined'&&!navigator.onLine)return {sent:0,pending:readQueue(userId||'').length};
   if(flushingUsers.has(userId))return {sent:0,pending:readQueue(userId).length};
   flushingUsers.add(userId);
   let sent=0;
+  const processed=new Set<string>();
   try{
-    const queue=readQueue(userId);
-    const attempts=queue.length;
-    for(let index=0;index<attempts&&queue.length;index++){
-      const event=queue.shift()!;
-      if((event.retryAfter||0)>Date.now()){
-        queue.push(event);
-        continue;
-      }
+    while(true){
+      const queue=readQueue(userId);
+      const event=queue.find(item=>!processed.has(item.idempotencyKey)&&(item.retryAfter||0)<=Date.now());
+      if(!event)break;
+      processed.add(event.idempotencyKey);
       try{
         const response=await fetch('/api/ranking/xp',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify(event)});
         const result=await response.json().catch(()=>({})) as {error?:string};
+        const current=readQueue(userId);
+        const index=current.findIndex(item=>item.idempotencyKey===event.idempotencyKey);
         if(response.ok){
+          if(index>=0)current.splice(index,1);
+          writeQueue(userId,current);
           markSent(userId,event.idempotencyKey);
           sent++;
         }else if(response.status===429&&result.error==='daily_xp_cap'){
           const tomorrow=new Date();
           tomorrow.setUTCHours(24,0,0,0);
-          queue.push({...event,retryAfter:tomorrow.getTime()});
+          if(index>=0)current[index]={...current[index],retryAfter:tomorrow.getTime()};
+          writeQueue(userId,current);
         }else{
-          queue.unshift(event);
           break;
         }
       }catch{
-        queue.unshift(event);
         break;
       }
-      writeQueue(userId,queue);
     }
-    writeQueue(userId,queue);
-    return {sent,pending:queue.length};
+    return {sent,pending:readQueue(userId).length};
   }finally{flushingUsers.delete(userId);}
 }
 

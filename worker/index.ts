@@ -1524,6 +1524,27 @@ export default {
                         emit({ type: "chunk", index, total: chunks.length, translation: secondCheck.translated_text, separatorAfter: chunks[index].separatorAfter, cached: true });
                         continue;
                       }
+                      // Cross-content shared cache is checked before reserving daily
+                      // provider budget, so a cache hit consumes no Gemini allowance.
+                      const sharedCacheKey = await sha256Key(["translation", chunk, targetLang, promptVersion]);
+                      const sharedCache = await readAiCache(env.DB!, sharedCacheKey).catch(() => null);
+                      const sharedText = typeof sharedCache?.response?.text === "string" ? sharedCache.response.text : "";
+                      if (sharedText) {
+                        try {
+                          const sharedPayload = JSON.parse(sharedText);
+                          const sharedTranslation = typeof sharedPayload?.translation === "string" ? sharedPayload.translation.trim() : "";
+                          if (sharedTranslation && sharedTranslation.length <= 16000) {
+                            await env.DB!.prepare(
+                              "INSERT INTO translation_cache (content_type,content_id,source_hash,target_lang,prompt_version,translated_text) VALUES (?,?,?,?,?,?) ON CONFLICT(content_type,content_id,source_hash,target_lang,prompt_version) DO UPDATE SET translated_text=excluded.translated_text,updated_at=CURRENT_TIMESTAMP"
+                            ).bind(contentType,contentId,chunkHash,targetLang,promptVersion,sharedTranslation).run();
+                            aiCacheHitCount++;
+                            actualModelName = sharedCache!.model;
+                            if (index === 0 && firstChunkMs === null) firstChunkMs = Date.now() - startedAt;
+                            emit({ type: "chunk", index, total: chunks.length, translation: sharedTranslation, separatorAfter: chunks[index].separatorAfter, cached: true });
+                            continue;
+                          }
+                        } catch {}
+                      }
 
                     const dailyCharBudget = Math.max(1, Number.parseInt(env.TRANSLATION_DAILY_CHAR_BUDGET || "1000000", 10) || 1000000);
                     const dailyChunkBudget = Math.max(1, Number.parseInt(env.TRANSLATION_DAILY_CHUNK_BUDGET || "300", 10) || 300);

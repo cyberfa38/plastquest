@@ -727,6 +727,48 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
   });
 
 
+  it("repairs one schema-invalid final Oral Exam response on the same model before falling back", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    mockGemini({ nextQuestion: "How would you assess the patient?" });
+    const started = await postAi("/api/ai/oral-exam", cookie, {
+      stage: "start", topic: "Hand trauma", examProfile: "EBOPRAS",
+    });
+    expect(started.status).toBe(200);
+    const { sessionId } = await started.json() as { sessionId: string };
+    const history = Array.from({ length: 5 }, (_, index) => ({
+      question: `Clinical question ${index + 1}: assess and manage the case.`,
+      answer: "I would assess the patient, document neurovascular and tendon findings, and plan treatment according to the injury.",
+    }));
+    const setup = await env.DB.prepare(
+      "UPDATE ai_oral_exam_sessions SET turns_json=? WHERE id=? AND user_id=?"
+    ).bind(JSON.stringify(history.slice(0, 4)), sessionId, userId).run();
+    expect(setup.meta?.changes).toBe(1);
+
+    const invalidReport = oralFinalReport(history);
+    invalidReport.summary = "";
+    const validReport = oralFinalReport(history);
+    const requestedModels: string[] = [];
+    const prompts: string[] = [];
+    network.use(http.post(GEMINI_URL, async ({ request }) => {
+      requestedModels.push(new URL(request.url).pathname);
+      const payload = await request.json() as { contents?: Array<{ parts?: Array<{ text?: string }> }> };
+      prompts.push(payload.contents?.[0]?.parts?.[0]?.text || "");
+      return geminiSuccess(requestedModels.length === 1 ? invalidReport : validReport);
+    }));
+
+    const response = await postAi("/api/ai/oral-exam", cookie, {
+      stage: "continue", sessionId, topic: "Hand trauma", examProfile: "EBOPRAS", history,
+    });
+    expect(response.status).toBe(200);
+    const result = await response.json() as { finished: boolean; score: number };
+    expect(result.finished).toBe(true);
+    expect(result.score).toBe(8);
+    expect(requestedModels).toHaveLength(2);
+    expect(requestedModels[1]).toBe(requestedModels[0]);
+    expect(prompts[1]).toContain("RESPONSE SCHEMA REPAIR REQUIRED");
+    expect(prompts[1]).toContain("summary must be a non-empty string");
+  });
+
   it("marks a final Oral Exam response as finished even when Gemini omits the finished flag", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
     mockGemini({ nextQuestion: "Question one: how would you assess the patient?" });

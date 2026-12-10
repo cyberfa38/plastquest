@@ -1545,6 +1545,7 @@ export default {
                             await env.DB!.prepare(
                               "INSERT INTO translation_cache (content_type,content_id,source_hash,target_lang,prompt_version,translated_text) VALUES (?,?,?,?,?,?) ON CONFLICT(content_type,content_id,source_hash,target_lang,prompt_version) DO UPDATE SET translated_text=excluded.translated_text,updated_at=CURRENT_TIMESTAMP"
                             ).bind(contentType,contentId,chunkHash,targetLang,promptVersion,sharedTranslation).run();
+                            await recordAiReliabilityMetric(env.DB!, { feature: "translation", event: "cache_hit", model: sharedCache!.model });
                             aiCacheHitCount++;
                             actualModelName = sharedCache!.model;
                             if (index === 0 && firstChunkMs === null) firstChunkMs = Date.now() - startedAt;

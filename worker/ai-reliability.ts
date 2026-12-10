@@ -23,6 +23,8 @@ export async function readAiCache(db: AiReliabilityDb, cacheKey: string): Promis
 export async function writeAiCache(db: AiReliabilityDb, input: {
   cacheKey: string; feature: string; model: string; response: unknown; ttlSeconds: number;
 }): Promise<void> {
+  const now = new Date().toISOString();
+  await db.prepare("DELETE FROM ai_cache WHERE expires_at<=?").bind(now).run().catch(() => {});
   await db.prepare(`INSERT INTO ai_cache(cache_key,feature,model,response_json,created_at,expires_at)
     VALUES(?,?,?,?,?,?) ON CONFLICT(cache_key) DO UPDATE SET feature=excluded.feature,model=excluded.model,
     response_json=excluded.response_json,created_at=excluded.created_at,expires_at=excluded.expires_at`)
@@ -59,6 +61,7 @@ export async function claimAiIdempotency(db: AiReliabilityDb, userId: string, fe
   const safeKey = key.trim().slice(0,128);
   if (!safeKey) return {kind:"disabled"};
   const now = new Date().toISOString();
+  await db.prepare("DELETE FROM ai_request_idempotency WHERE expires_at<=?").bind(now).run().catch(() => {});
   const inserted = await db.prepare(`INSERT OR IGNORE INTO ai_request_idempotency(user_id,feature,idempotency_key,request_hash,status,response_json,created_at,expires_at)
     VALUES(?,?,?,?,'in_progress',NULL,?,?)`).bind(userId,feature,safeKey,requestHash,now,isoAfter(5*60)).run();
   if ((inserted.meta?.changes ?? 0) === 1) return {kind:"claimed",userId,feature,key:safeKey};

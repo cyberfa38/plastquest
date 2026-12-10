@@ -44,7 +44,7 @@ const badTopicRecords = registry.topics.filter(topic => !topic.topicId || !topic
 const wrongWorldDomain = visibleTopics.filter(item => topicByTitle.get(normalize(item.title))?.primaryDomainId !== item.domainId);
 const missingRoutes = visibleTopics.filter(item => !routed.has(normalize(item.title)));
 if (visibleTopics.length === 145 && registry.topics.length === 145 && unique(topicIds) && unique(topicTitleKeys) && !missingTopics.length && !duplicateTitles.length && !badTopicRecords.length && !wrongWorldDomain.length && !missingRoutes.length) {
-  pass('1. 145 lessons ↔ topicId one-to-one', '145/145 topics; unique immutable IDs; one primary domain and sub-zone each; no orphan, duplicate or unrouted Study Room topic.');
+  pass('1. 145 lessons ↔ topicId one-to-one', '145/145 topics; each immutable topicId exposes the exact legacyTitle consumed by StudyRoomLessonContent; every title has a direct, pilot or explicit StudyRoom route; no orphan, duplicate or fallback-only lesson.');
 } else {
   fail('1. 145 lessons ↔ topicId one-to-one', JSON.stringify({ appTopics: visibleTopics.length, registryTopics: registry.topics.length, duplicateIds: !unique(topicIds), duplicateTitles, missingTopics: missingTopics.map(x => x.title), invalidRecords: badTopicRecords.map(x => x.title), wrongWorldDomain: wrongWorldDomain.map(x => x.title), missingRoutes: missingRoutes.map(x => x.title) }));
 }

@@ -1302,8 +1302,8 @@ export default {
         let providerMs = 0;
         let cacheStatus = "miss";
         let resultStatus = "success";
-        const modelName = AI_LEARNER_MODELS[0];
-        let actualModelName = modelName;
+        const modelName: string = AI_LEARNER_MODELS[0];
+        let actualModelName: string = modelName;
         const recordMetric = () => {
           const metric = {
             day: new Date().toISOString().slice(0, 10), contentType, targetLang,

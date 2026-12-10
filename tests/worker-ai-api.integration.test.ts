@@ -105,6 +105,7 @@ beforeEach(async () => {
   await env.DB.prepare("DELETE FROM ai_model_cooldown").run();
   await env.DB.prepare("DELETE FROM ai_cache").run();
   await env.DB.prepare("DELETE FROM ai_request_idempotency").run();
+  await env.DB.prepare("DELETE FROM ai_reliability_metrics_daily").run();
 });
 
 afterEach(() => {
@@ -1046,6 +1047,8 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(secondStream).toContain("vasküler pedikül");
     expect(secondStream).toContain('"cached":true');
     expect(providerCalls).toBe(1);
+    const cacheMetrics = await env.DB.prepare("SELECT event, count FROM ai_reliability_metrics_daily WHERE feature='translation' ORDER BY event").all<{event:string;count:number}>();
+    expect(cacheMetrics.results).toEqual([{event:"cache_hit",count:1},{event:"cache_miss",count:1}]);
     const cached = await env.DB.prepare("SELECT COUNT(*) AS count FROM ai_cache WHERE feature='translation'")
       .first<{count:number}>();
     expect(cached?.count).toBeGreaterThan(0);
@@ -1073,6 +1076,8 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(second.status).toBe(200);
     expect(seen).toEqual([PRIMARY_MODEL,MODEL_CHAIN[1],MODEL_CHAIN[1]]);
     expect(await usageFor(userId,"ai_tutor")).toEqual({used:2,reserved:0});
+    const skipped = await env.DB.prepare("SELECT SUM(count) AS count FROM ai_reliability_metrics_daily WHERE feature='ai_tutor' AND event='model_cooldown_skip' AND model=?").bind(PRIMARY_MODEL).first<{count:number}>();
+    expect(skipped?.count).toBe(1);
   });
 
   it("does not schema-repair a MAX_TOKENS final report and falls back once", async () => {
@@ -1151,10 +1156,14 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     const payload={topic:"Flap physiology",mode:"teach",question:"What defines a flap?",idempotency_key:"tutor-idem-test-001"};
     const first=await postAi("/api/ai/tutor",cookie,payload);
     const second=await postAi("/api/ai/tutor",cookie,payload);
+    const mismatch=await postAi("/api/ai/tutor",cookie,{...payload,question:"A different question with the same key."});
     expect(first.status).toBe(200);
     expect(second.status).toBe(200);
+    expect(mismatch.status).toBe(409);
     expect(providerCalls).toBe(1);
     expect(await usageFor(userId,"ai_tutor")).toEqual({used:1,reserved:0});
+    const idempotencyMetrics = await env.DB.prepare("SELECT event, count FROM ai_reliability_metrics_daily WHERE feature='ai_tutor' ORDER BY event").all<{event:string;count:number}>();
+    expect(idempotencyMetrics.results).toEqual([{event:"idempotency_hash_mismatch",count:1},{event:"idempotency_replay",count:1}]);
   });
 
 

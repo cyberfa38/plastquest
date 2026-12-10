@@ -24,10 +24,10 @@ const topicTitleKeys = registry.topics.map(topic => normalize(topic.title));
 const topicById = new Map(registry.topics.map(topic => [topic.topicId, topic]));
 const topicByTitle = new Map(registry.topics.map(topic => [normalize(topic.title), topic]));
 
-const directBlock = app.match(/const directLessonTopics = new Set\(\[([\\s\\S]*?)\]\);/)?.[1] || '';
+const directBlock = app.match(/const directLessonTopics = new Set\(\[([\s\S]*?)\]\);/)?.[1] || '';
 const directRoutes = new Set([...directBlock.matchAll(/'([^']+)'/g)].map(match => normalize(match[1])));
 const pilot = read('src/LearningEngine/pilotLessonCatalog.tsx');
-const pilotRoutes = new Set(pilot.split('\\n').map(line => line.trim()).filter(line => line.startsWith("'") && line.includes("':")).map(line => normalize(line.slice(1, line.indexOf("':")))));
+const pilotRoutes = new Set(pilot.split('\n').map(line => line.trim()).filter(line => line.startsWith("'") && line.includes("':")).map(line => normalize(line.slice(1, line.indexOf("':")))));
 const lessonContent = read('src/LearningEngine/StudyRoomLessonContent.tsx');
 const routed = new Set([...directRoutes, ...pilotRoutes]);
 for (const match of lessonContent.matchAll(/toLowerCase\(\)==='([^']+)'/g)) routed.add(normalize(match[1]));

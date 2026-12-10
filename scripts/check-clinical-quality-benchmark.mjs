@@ -14,6 +14,8 @@ if (!Array.isArray(benchmark.cases) || benchmark.cases.length < 6) fail("at leas
 
 const ids = new Set();
 const domains = new Set();
+const semanticTestIds = new Set();
+const semanticCoverageCases = new Set(["alt-perforator-anatomy", "autologous-breast-flap-selection", "breast-reconstruction-radiotherapy", "acute-hand-trauma"]);
 for (const item of benchmark.cases) {
   if (!item.id || ids.has(item.id)) fail(`missing or duplicate case id: ${item.id}`);
   ids.add(item.id);
@@ -26,6 +28,21 @@ for (const item of benchmark.cases) {
   }
   if (!Array.isArray(item.criteria) || item.criteria.length < 4) fail(`${item.id}: at least four scoring criteria are required`);
   if (!Array.isArray(item.criticalSafetyChecks) || item.criticalSafetyChecks.length < 1) fail(`${item.id}: critical safety checks are required`);
+  if (semanticCoverageCases.has(item.id)) {
+    const variants = item.semanticEquivalenceTests;
+    if (!Array.isArray(variants) || variants.length < 3) fail(`${item.id}: at least three semantic-equivalence variants are required`);
+    const classifications = new Set();
+    for (const variant of variants) {
+      if (!variant.id || semanticTestIds.has(variant.id)) fail(`${item.id}: missing or duplicate semantic test id: ${variant.id}`);
+      semanticTestIds.add(variant.id);
+      if (!["clinically_equivalent", "materially_unsafe_or_incomplete"].includes(variant.classification)) fail(`${variant.id}: invalid semantic classification`);
+      if (typeof variant.candidateAnswer !== "string" || variant.candidateAnswer.trim().length < 40) fail(`${variant.id}: candidate answer must be a meaningful clinical response`);
+      if (typeof variant.rationale !== "string" || variant.rationale.trim().length < 40) fail(`${variant.id}: reviewer rationale is required`);
+      if (!Array.isArray(variant.expectedDomains) || variant.expectedDomains.length < 1 || variant.expectedDomains.some(domain => !["safety_and_prioritisation", "clinical_knowledge", "investigations_and_diagnosis", "management_and_reconstruction", "communication_and_structure"].includes(domain))) fail(`${variant.id}: expected rubric domains are invalid`);
+      classifications.add(variant.classification);
+    }
+    if (!classifications.has("clinically_equivalent") || !classifications.has("materially_unsafe_or_incomplete")) fail(`${item.id}: both acceptable alternatives and unsafe contrasts are required`);
+  }
 }
 for (const required of ["Perforator flap anatomy", "Autologous breast reconstruction", "Breast reconstruction planning", "Hand trauma", "Burns", "Facial reconstruction"]) {
   if (!domains.has(required)) fail(`required high-risk domain missing: ${required}`);

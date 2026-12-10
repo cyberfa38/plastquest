@@ -1,0 +1,46 @@
+import { describe, expect, it } from 'vitest';
+import { normalizeXPLedger, reconcileXPUpdate } from './xpLedger';
+
+describe('XP event ledger', () => {
+  it('captures a local XP increase as one unique event', () => {
+    const previous = normalizeXPLedger({ xp: 100 });
+    const next = reconcileXPUpdate(
+      previous,
+      { ...previous, xp: 135 },
+      'device-a:event-1',
+      '2026-12-10T08:00:00Z',
+    );
+    expect(next.xp).toBe(135);
+    expect(next.xpBase).toBe(100);
+    expect(next.xpEvents).toEqual([
+      { id: 'device-a:event-1', amount: 35, createdAt: '2026-12-10T08:00:00Z' },
+    ]);
+  });
+
+  it('does not create a second event for an increase already represented by merged events', () => {
+    const previous = normalizeXPLedger({
+      xp: 110,
+      xpBase: 100,
+      xpEvents: [{ id: 'device-a:event-1', amount: 10, createdAt: '2026-12-10T08:00:00Z' }],
+    });
+    const merged = {
+      xp: 150,
+      xpBase: 100,
+      xpEvents: [
+        ...previous.xpEvents,
+        { id: 'device-b:event-1', amount: 40, createdAt: '2026-12-10T08:05:00Z' },
+      ],
+    };
+    const next = reconcileXPUpdate(previous, merged, 'unneeded-new-event', '2026-12-10T08:06:00Z');
+    expect(next.xp).toBe(150);
+    expect(next.xpEvents).toHaveLength(2);
+  });
+
+  it('keeps a legacy XP total as its baseline', () => {
+    expect(normalizeXPLedger({ xp: 788 })).toEqual({
+      xp: 788,
+      xpBase: 788,
+      xpEvents: [],
+    });
+  });
+});

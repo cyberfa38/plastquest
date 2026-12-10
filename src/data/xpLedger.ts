@@ -29,9 +29,11 @@ export function cleanXPEvents(value: unknown): XPEvent[] {
     if (typeof candidate.id !== 'string' || !candidate.id.trim()) continue;
     const amount = safeNumber(candidate.amount);
     if (!amount) continue;
+    // Events created by the first ledger release predate source metadata.
+    // Route those safely through the general quest cap so they are not stranded.
     const source = validSources.includes(candidate.source as RankingXPSource)
       ? candidate.source as RankingXPSource
-      : undefined;
+      : 'quest';
     const metadata = candidate.metadata && typeof candidate.metadata === 'object' && !Array.isArray(candidate.metadata)
       ? candidate.metadata as Record<string, unknown>
       : undefined;
@@ -39,7 +41,7 @@ export function cleanXPEvents(value: unknown): XPEvent[] {
       id: candidate.id,
       amount,
       createdAt: typeof candidate.createdAt === 'string' ? candidate.createdAt : '',
-      ...(source ? { source } : {}),
+      source,
       ...(metadata ? { metadata } : {}),
     });
   }

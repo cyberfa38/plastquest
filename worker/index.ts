@@ -97,15 +97,37 @@ function periodBounds(period:RankingPeriod, now=new Date()){
 }
 const XP_CAPS:Record<string,{amount:number;daily:number}>={learn:{amount:10,daily:100},recall:{amount:15,daily:150},case:{amount:30,daily:180},oral:{amount:25,daily:150},review:{amount:10,daily:100},boss:{amount:50,daily:250},quest:{amount:60,daily:300},achievement:{amount:100,daily:300}};
 
+async function recordAudioTranscriptionMetric(
+  env: Env,
+  metric: { model: string; outcome: "success" | "failure"; category: string; providerMs: number; uploadBytes: number; fallbackUsed: boolean }
+): Promise<void> {
+  if (!env.DB) return;
+  try {
+    await env.DB.prepare(
+      `INSERT INTO audio_transcription_metrics
+        (day, model, outcome, category, provider_ms, upload_bytes, fallback_used)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`
+    ).bind(new Date().toISOString().slice(0, 10), metric.model, metric.outcome,
+      metric.category, metric.providerMs, metric.uploadBytes, metric.fallbackUsed ? 1 : 0).run();
+  } catch (error) {
+    // Audio telemetry is best-effort and must never interrupt transcription.
+    console.warn("[PLASTQUEST audio metrics write failed]", error instanceof Error ? error.message : "unknown");
+  }
+}
+
 const TRANSCRIPTION_PRIMARY_MODEL = "@cf/openai/whisper-large-v3-turbo";
 const TRANSCRIPTION_FALLBACK_MODEL = "@cf/openai/whisper";
 // Whisper's legacy fallback accepts a byte-number array rather than the
 // primary model's Base64 payload. Bound that conversion to protect Worker memory.
 const TRANSCRIPTION_FALLBACK_MAX_BYTES = 4 * 1024 * 1024;
-async function runTranscriptionWithFallback(env: Env, bytes: Uint8Array, audioBase64: string): Promise<{text:string;model:string}> {
+async function runTranscriptionWithFallback(
+  env: Env, bytes: Uint8Array, audioBase64: string
+): Promise<{text:string;model:string;providerMs:number;fallbackUsed:boolean;category:string}> {
   if (!env.AI) throw new Error("transcription_not_configured");
+  const startedAt = Date.now();
   const initialPrompt = "Plastic surgery and EBOPRAS terminology: debridement, anastomosis, replantation, vascular compromise, avulsion injury, pedicled flap, perforator, recipient vessel, sensibility, tendon repair, nerve repair, graft, reconstruction, flap necrosis, ischemia, Doppler ultrasonography. Transcribe spoken English accurately.";
-  let primaryError: unknown = null;
+  let primaryFailed = false;
+  let primaryEmpty = false;
   try {
     const result: any = await env.AI.run(TRANSCRIPTION_PRIMARY_MODEL, {
       audio: audioBase64,
@@ -114,22 +136,36 @@ async function runTranscriptionWithFallback(env: Env, bytes: Uint8Array, audioBa
       initial_prompt: initialPrompt
     });
     const text = typeof result?.text === "string" ? result.text.trim() : "";
-    if (text) return { text, model: "whisper-large-v3-turbo" };
-  } catch (error) {
-    primaryError = error;
+    if (text) return {
+      text, model: "whisper-large-v3-turbo",
+      providerMs: Math.max(0, Date.now() - startedAt), fallbackUsed: false, category: "primary_success"
+    };
+    primaryEmpty = true;
+  } catch {
+    primaryFailed = true;
   }
 
   // The standard Whisper model accepts an array of unsigned audio bytes.
   // Avoid allocating this larger representation for uploads above 4 MB.
   if (bytes.byteLength > TRANSCRIPTION_FALLBACK_MAX_BYTES) {
-    if (primaryError) throw primaryError;
-    throw new Error("transcription_empty_primary_fallback_skipped_large_audio");
+    throw new Error(primaryFailed
+      ? "transcription_primary_failed_fallback_skipped_large_audio"
+      : "transcription_primary_empty_fallback_skipped_large_audio");
   }
-  const fallback: any = await env.AI.run(TRANSCRIPTION_FALLBACK_MODEL, {
-    audio: Array.from(bytes)
-  });
+  let fallback: any;
+  try {
+    fallback = await env.AI.run(TRANSCRIPTION_FALLBACK_MODEL, { audio: Array.from(bytes) });
+  } catch {
+    throw new Error("transcription_fallback_failed");
+  }
   const text = typeof fallback?.text === "string" ? fallback.text.trim() : "";
-  return { text, model: "whisper" };
+  return {
+    text, model: "whisper",
+    providerMs: Math.max(0, Date.now() - startedAt),
+    fallbackUsed: true,
+    category: text ? (primaryFailed ? "fallback_after_primary_error" : "fallback_after_empty_primary")
+      : (primaryEmpty ? "fallback_empty_transcript" : "fallback_empty_transcript")
+  };
 }
 
 
@@ -1982,6 +2018,7 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
             if (!reservation) return json({error:"daily_transcription_limit",message:"Daily free dictation limit reached (20 recordings). Try again tomorrow."},429);
           } catch { return json({error:"usage_limit_unavailable"},503); }
         }
+        const transcriptionStartedAt = Date.now();
         try {
           const bytes = new Uint8Array(await audio.arrayBuffer());
           // Workers AI Whisper expects audio as Base64, not a JSON array of byte values.
@@ -1992,15 +2029,31 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
           const transcription = await runTranscriptionWithFallback(env, bytes, audioBase64);
           const text = transcription.text;
           if (!text) {
+            await recordAudioTranscriptionMetric(env, {
+              model: transcription.model, outcome: "failure", category: "empty_transcript",
+              providerMs: transcription.providerMs, uploadBytes: bytes.byteLength, fallbackUsed: transcription.fallbackUsed
+            });
             if(env.DB) await env.DB.prepare("UPDATE audio_transcription_usage SET count=MAX(0,count-1),updated_at=CURRENT_TIMESTAMP WHERE user_id=? AND usage_date=?").bind(sessionResult.user.id,today).run();
             return json({error:"transcription_empty",message:"No speech was detected. Please try again."},422);
           }
+          await recordAudioTranscriptionMetric(env, {
+            model: transcription.model, outcome: "success", category: transcription.category,
+            providerMs: transcription.providerMs, uploadBytes: bytes.byteLength, fallbackUsed: transcription.fallbackUsed
+          });
           return json({text,model:transcription.model});
         } catch (error) {
-          const diagnostic=error instanceof Error?error.message:String(error);
-          console.error("Workers AI transcription error",diagnostic);
-          if(env.DB) { try { await env.DB.prepare("UPDATE audio_transcription_usage SET count=MAX(0,count-1),updated_at=CURRENT_TIMESTAMP WHERE user_id=? AND usage_date=?").bind(sessionResult.user.id,today).run(); } catch(e) { console.error("Whisper quota refund failed",e); } }
-          return json({error:"transcription_failed",message:"Free AI transcription is temporarily unavailable. Please try again.",diagnostic:diagnostic.slice(0,240)},502);
+          const internalCode=error instanceof Error?error.message:"unknown";
+          const category = internalCode.includes("fallback_skipped_large_audio") ? "fallback_skipped_large_audio"
+            : internalCode === "transcription_fallback_failed" ? "fallback_provider_failure"
+            : internalCode === "transcription_not_configured" ? "not_configured" : "primary_provider_failure";
+          await recordAudioTranscriptionMetric(env, {
+            model: category === "fallback_provider_failure" ? "whisper" : "whisper-large-v3-turbo",
+            outcome: "failure", category, providerMs: Math.max(0, Date.now() - transcriptionStartedAt),
+            uploadBytes: audio.size, fallbackUsed: category === "fallback_provider_failure"
+          });
+          console.warn("Workers AI transcription failed", category);
+          if(env.DB) { try { await env.DB.prepare("UPDATE audio_transcription_usage SET count=MAX(0,count-1),updated_at=CURRENT_TIMESTAMP WHERE user_id=? AND usage_date=?").bind(sessionResult.user.id,today).run(); } catch(e) { console.error("Whisper quota refund failed",e instanceof Error?e.message:"unknown"); } }
+          return json({error:"transcription_failed",message:"Free AI transcription is temporarily unavailable. Please try again."},502);
         }
       }
       if (url.pathname === "/api/ai/oral-exam/sessions" && request.method === "GET") {

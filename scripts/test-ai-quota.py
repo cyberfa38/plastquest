@@ -117,19 +117,19 @@ def test_worker_route_contracts():
     ordered(tutor,
         'if (!question) return json({ error: "question_required" }, 400);',
         'reserveAiUsage(env,sessionResult.user.id,"ai_tutor"',
-        'callGemini(env,prompt,2800,{...AI_PROVIDER_OPTIONS,feature:"ai_tutor",expectJson:true,validateJson:',
+        'callGemini(env,prompt,2800,{...AI_PROVIDER_OPTIONS,models:[...AI_LEARNER_MODELS],timeoutMs:15000,feature:"ai_tutor",expectJson:true,validateJson:',
         'settleAiReservation(env,sessionResult.user.id,quota.reservationId,"committed")')
     check('await settleAiReservation(env,sessionResult.user.id,quota.reservationId,"released")' in tutor,
           "Tutor provider/parse failures must release the reservation")
 
-    check('const AI_FALLBACK_MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"] as const;' in WORKER and 'const AI_PROVIDER_OPTIONS = { maxAttempts: 1, retryDelayMs: 400, timeoutMs: 20000 };' in WORKER and 'const configuredPrimary = env.GEMINI_MODEL?.trim() || "gemini-3.8-flash";' in WORKER,
+    check('const AI_LEARNER_MODELS = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"] as const;' in WORKER and 'const AI_PROVIDER_OPTIONS = { maxAttempts: 1, retryDelayMs: 400, timeoutMs: 20000 };' in WORKER and 'const configuredPrimary = env.GEMINI_MODEL?.trim() || "gemini-3.8-flash";' in WORKER,
           "All AI features must share the bounded provider retry and timeout policy")
-    check('models: Array.from(new Set([modelName, ...AI_FALLBACK_MODELS]))' in WORKER and 'expectJson: true,' in WORKER and 'validateJson: (value: any) => typeof value?.translation === "string"' in WORKER,
+    check('models: [...AI_LEARNER_MODELS]' in WORKER and 'expectJson: true,' in WORKER and 'validateJson: (value: any) => typeof value?.translation === "string"' in WORKER,
           "Translation must use the shared fallback order and validate JSON before accepting a model response")
     check('options.maxAttempts ?? AI_PROVIDER_OPTIONS.maxAttempts' in WORKER and
           'options.retryDelayMs ?? AI_PROVIDER_OPTIONS.retryDelayMs' in WORKER,
           "All Gemini callers must inherit the shared bounded retry policy")
-    check('configuredPrimary,' in WORKER and '...(options.models?.length ? options.models : AI_FALLBACK_MODELS)' in WORKER,
+    check('options.models?.length\n    ? options.models\n    : [configuredPrimary, ...AI_FALLBACK_MODELS]' in WORKER and 'Do not silently prepend GEMINI_MODEL' in WORKER,
           "Every Gemini feature must respect GEMINI_MODEL and then use the shared fallback chain")
     check("const MAX_RECORDING_DURATION_MS = 6 * 60 * 1000;" in ORAL_EXAM and "MAX_RECORDING_DURATION_MS);" in ORAL_EXAM and "under 6 minutes" in ORAL_EXAM and "under 6 minutes" in WORKER,
           "Whisper dictation must enforce and communicate the six-minute recording limit in both client and Worker")

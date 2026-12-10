@@ -176,10 +176,21 @@ def test_worker_route_contracts():
 
     check('const AI_CLINICAL_RELIABILITY_POLICY = `CLINICAL RELIABILITY:' in WORKER,
           "Shared clinical reliability policy is missing")
+    check('CREATE TABLE IF NOT EXISTS ai_cache' in (ROOT / "migrations" / "0032_ai_reliability_cache_cooldown_idempotency.sql").read_text(encoding="utf-8") and
+          'CREATE TABLE IF NOT EXISTS ai_model_cooldown' in (ROOT / "migrations" / "0032_ai_reliability_cache_cooldown_idempotency.sql").read_text(encoding="utf-8") and
+          'CREATE TABLE IF NOT EXISTS ai_request_idempotency' in (ROOT / "migrations" / "0032_ai_reliability_cache_cooldown_idempotency.sql").read_text(encoding="utf-8"),
+          "D1 cache, model cooldown and idempotency tables must be migrated")
+    check('finishReason === "STOP"' in WORKER and 'computeCooldownSeconds(response.headers.get("retry-after")' in WORKER,
+          "Gemini repair must be STOP-only and 429 cooldown must honor Retry-After")
+    check('calculateFiveDomainAverage(rubricScores, ORAL_EXAM_RUBRIC_KEYS)' in WORKER and
+          'responseSchema:isFinal?(staticReference?ORAL_EXAM_DYNAMIC_RESPONSE_SCHEMA:ORAL_EXAM_FULL_RESPONSE_SCHEMA)' in WORKER,
+          "Oral Exam must use native schemas and deterministic server-side scoring")
+    check('case_static_reference' in WORKER and 'STATIC CASE REFERENCE IS PROVIDED BY THE SERVER' in WORKER,
+          "Oral Exam must support static case references with a dynamic-only evaluation")
     evaluator = section('if (url.pathname === "/api/ai/evaluate"', 'if (url.pathname === "/api/audio/transcription-usage"')
     ordered(evaluator,
         'reserveAiUsage(env,user.id,"ai_evaluator"',
-        'callGemini(env,examinerInstructions,1800,{...AI_PROVIDER_OPTIONS,models:[...AI_LEARNER_MODELS],timeoutMs:16000,feature:"ai_evaluator",expectJson:true,validateJson:',
+        'callGemini(env,examinerInstructions,1800,{...AI_PROVIDER_OPTIONS,models:[...AI_LEARNER_MODELS],timeoutMs:16000,feature:"ai_evaluator",expectJson:true,responseSchema:',
         'INSERT INTO ai_evaluations',
         'settleAiReservation(env,user.id,quota.reservationId,"committed")')
     for fragment in (

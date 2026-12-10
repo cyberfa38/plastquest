@@ -1,7 +1,8 @@
 import { env, exports } from "cloudflare:workers";
 import { http, HttpResponse } from "msw";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { network } from "./network";
+import { calculateFiveDomainAverage, computeCooldownSeconds } from "../worker/ai-reliability";
 
 const GEMINI_URL = /^https:\/\/generativelanguage\.googleapis\.com\/v1beta\/models\/[^/]+:generateContent$/;
 const PRIMARY_MODEL = "gemini-3.1-flash-lite";
@@ -10,7 +11,7 @@ let userCounter = 0;
 
 function geminiSuccess(payload: unknown) {
   return HttpResponse.json({
-    candidates: [{ content: { parts: [{ text: JSON.stringify(payload) }] } }],
+    candidates: [{ finishReason: "STOP", content: { parts: [{ text: JSON.stringify(payload) }] } }],
   });
 }
 
@@ -99,6 +100,12 @@ function oralFinalReport(history: Array<{question:string;answer:string}>, score:
   };
 }
 
+
+beforeEach(async () => {
+  await env.DB.prepare("DELETE FROM ai_model_cooldown").run();
+  await env.DB.prepare("DELETE FROM ai_cache").run();
+  await env.DB.prepare("DELETE FROM ai_request_idempotency").run();
+});
 
 afterEach(() => {
   // MSW handlers are reset by the shared setup file. Each test creates a fresh user.
@@ -1016,6 +1023,187 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(JSON.parse(saved!.result_json).questionReviews).toHaveLength(5);
     expect(saved!.in_flight_token).toBeNull();
     expect(saved!.version).toBe(1);
+  });
+
+
+  it("serves a shared translation cache hit without calling Gemini", async () => {
+    let providerCalls = 0;
+    network.use(http.post(GEMINI_URL, () => {
+      providerCalls += 1;
+      return geminiSuccess({translation:"Flep güvenilir bir vasküler pedikül ile beslenir."});
+    }));
+    const send = (contentId:string) => exports.default.fetch(new Request("https://example.com/api/translate", {
+      method:"POST", headers:{"content-type":"application/json",origin:"https://example.com"},
+      body:JSON.stringify({contentType:"lesson",contentId,sourceText:"The flap is supplied by a reliable vascular pedicle.",targetLang:"tr"})
+    }));
+    const first = await send("ai-cache-pilot-a");
+    expect(first.status).toBe(200);
+    const firstStream = await first.text();
+    expect(firstStream).toContain("vasküler pedikül");
+    const second = await send("ai-cache-pilot-b");
+    expect(second.status).toBe(200);
+    const secondStream = await second.text();
+    expect(secondStream).toContain("vasküler pedikül");
+    expect(secondStream).toContain('"cached":true');
+    expect(providerCalls).toBe(1);
+    const cached = await env.DB.prepare("SELECT COUNT(*) AS count FROM ai_cache WHERE feature='translation'")
+      .first<{count:number}>();
+    expect(cached?.count).toBeGreaterThan(0);
+  });
+
+  it("writes a 429 cooldown and skips the primary model on the next request", async () => {
+    const {cookie,userId}=await createAuthenticatedUser();
+    const seen:string[]=[];
+    let primaryCalls=0;
+    network.use(http.post(GEMINI_URL,({request})=>{
+      const model=new URL(request.url).pathname.split("/models/")[1]?.split(":")[0]||"";
+      seen.push(model);
+      if(model===PRIMARY_MODEL && primaryCalls++===0) {
+        return HttpResponse.json({error:{status:"RESOURCE_EXHAUSTED"}},{status:429,headers:{"Retry-After":"120"}});
+      }
+      return geminiSuccess({answer:"A safe, structured response.",keyPoints:["Assess the patient"],examPearls:[],memoryHook:"",miniRecall:[],clinicalApplication:"",sourceBasis:"General knowledge",followUpQuestion:"What would you examine next?"});
+    }));
+    const first=await postAi("/api/ai/tutor",cookie,{topic:"Hand trauma",mode:"teach",question:"How do you assess perfusion in a degloved hand?"});
+    expect(first.status).toBe(200);
+    const cooldown=await env.DB.prepare("SELECT last_status,cooldown_until FROM ai_model_cooldown WHERE model=?")
+      .bind(PRIMARY_MODEL).first<{last_status:number;cooldown_until:string}>();
+    expect(cooldown?.last_status).toBe(429);
+    expect(cooldown?.cooldown_until).toBeTruthy();
+    const second=await postAi("/api/ai/tutor",cookie,{topic:"Hand trauma",mode:"teach",question:"How do you assess tendon function after degloving?"});
+    expect(second.status).toBe(200);
+    expect(seen).toEqual([PRIMARY_MODEL,MODEL_CHAIN[1],MODEL_CHAIN[1]]);
+    expect(await usageFor(userId,"ai_tutor")).toEqual({used:2,reserved:0});
+  });
+
+  it("does not schema-repair a MAX_TOKENS final report and falls back once", async () => {
+    const {cookie,userId}=await createAuthenticatedUser();
+    const sessionId=crypto.randomUUID();
+    const history=Array.from({length:5},(_,i)=>({question:`Question ${i+1}: assess and manage the case.`,answer:"I would assess the patient and plan treatment safely according to the findings."}));
+    await env.DB.prepare("INSERT OR IGNORE INTO member_profiles (user_id, display_name) VALUES (?, 'MAX TOKENS Test')").bind(userId).run();
+    await env.DB.prepare("INSERT INTO ai_oral_exam_sessions (id,user_id,topic,exam_profile,status,turns_json) VALUES (?,?,?,'EBOPRAS','active',?)")
+      .bind(sessionId,userId,"MAX TOKENS test",JSON.stringify(history.slice(0,4))).run();
+    let calls=0; const seen:string[]=[];
+    network.use(http.post(GEMINI_URL,({request})=>{
+      calls++;
+      const model=new URL(request.url).pathname.split("/models/")[1]?.split(":")[0]||"";
+      seen.push(model);
+      if(calls===1) return HttpResponse.json({candidates:[{finishReason:"MAX_TOKENS",content:{parts:[{text:"{truncated"}]}}]});
+      return geminiSuccess(oralFinalReport(history));
+    }));
+    const response=await postAi("/api/ai/oral-exam",cookie,{stage:"continue",sessionId,topic:"MAX TOKENS test",examProfile:"EBOPRAS",history});
+    expect(response.status).toBe(200);
+    expect(calls).toBe(2);
+    expect(seen).toEqual(MODEL_CHAIN);
+    expect((await response.json() as {score:number}).score).toBe(8);
+  });
+
+  it("uses only the five rubric scores for deterministic one-decimal averaging", () => {
+    expect(computeCooldownSeconds("120",false)).toBe(120);
+    expect(computeCooldownSeconds(null,true)).toBe(6*60*60);
+    expect(computeCooldownSeconds("28800",true)).toBe(8*60*60);
+    expect(calculateFiveDomainAverage({
+      safety_and_prioritisation:5,
+      clinical_knowledge:9,
+      investigations_and_diagnosis:9,
+      management_and_reconstruction:9,
+      communication_and_structure:9,
+    },["safety_and_prioritisation","clinical_knowledge","investigations_and_diagnosis","management_and_reconstruction","communication_and_structure"])).toBe(8.2);
+    expect(calculateFiveDomainAverage({
+      safety_and_prioritisation:8.2,
+      clinical_knowledge:8.2,
+      investigations_and_diagnosis:8.2,
+      management_and_reconstruction:8.2,
+      communication_and_structure:8.3,
+    },["safety_and_prioritisation","clinical_knowledge","investigations_and_diagnosis","management_and_reconstruction","communication_and_structure"])).toBe(8.2);
+  });
+
+  it("uses the full dynamic report schema when no reviewed static reference exists", async () => {
+    const {cookie,userId}=await createAuthenticatedUser();
+    const sessionId=crypto.randomUUID();
+    const history=Array.from({length:5},(_,i)=>({question:`Unseeded case question ${i+1}?`,answer:"I would assess the patient and plan safe treatment based on the findings."}));
+    await env.DB.prepare("INSERT OR IGNORE INTO member_profiles (user_id, display_name) VALUES (?, 'No Static Reference Test')").bind(userId).run();
+    await env.DB.prepare("INSERT INTO ai_oral_exam_sessions (id,user_id,topic,exam_profile,status,turns_json) VALUES (?,?,?,'EBOPRAS','active',?)")
+      .bind(sessionId,userId,"Unseeded test case",JSON.stringify(history.slice(0,4))).run();
+    let schema:any;
+    network.use(http.post(GEMINI_URL,async({request})=>{
+      const body=await request.json() as {generationConfig?:{responseSchema?:unknown}};
+      schema=body.generationConfig?.responseSchema;
+      return geminiSuccess(oralFinalReport(history,8));
+    }));
+    const response=await postAi("/api/ai/oral-exam",cookie,{stage:"continue",sessionId,topic:"Unseeded test case",examProfile:"EBOPRAS",history});
+    expect(response.status).toBe(200);
+    const body=await response.json() as any;
+    expect(body.caseSummary).toBeTruthy();
+    expect(body.summary).toBeTruthy();
+    expect(body.score).toBe(8);
+    expect(body.questionReviews).toHaveLength(5);
+    expect(schema?.properties).toHaveProperty("caseSummary");
+    expect(schema?.properties).toHaveProperty("rubricScores");
+  });
+
+  it("replays a completed Tutor request for the same idempotency key without another provider call", async () => {
+    const {cookie,userId}=await createAuthenticatedUser();
+    let providerCalls=0;
+    network.use(http.post(GEMINI_URL,()=>{
+      providerCalls++;
+      return geminiSuccess({answer:"A flap has its own blood supply.",keyPoints:["Vascular pedicle"],examPearls:[],memoryHook:"",miniRecall:[],clinicalApplication:"",sourceBasis:"General knowledge",followUpQuestion:"What is the pedicle?"});
+    }));
+    const payload={topic:"Flap physiology",mode:"teach",question:"What defines a flap?",idempotency_key:"tutor-idem-test-001"};
+    const first=await postAi("/api/ai/tutor",cookie,payload);
+    const second=await postAi("/api/ai/tutor",cookie,payload);
+    expect(first.status).toBe(200);
+    expect(second.status).toBe(200);
+    expect(providerCalls).toBe(1);
+    expect(await usageFor(userId,"ai_tutor")).toEqual({used:1,reserved:0});
+  });
+
+
+  it("replays an Oral Exam start request with the same idempotency key", async () => {
+    const {cookie,userId}=await createAuthenticatedUser();
+    let providerCalls=0;
+    network.use(http.post(GEMINI_URL,()=>{
+      providerCalls++;
+      return geminiSuccess({nextQuestion:"How would you assess this injury?"});
+    }));
+    const payload={stage:"start",topic:"Hand trauma",examProfile:"EBOPRAS",idempotency_key:"oral-start-idem-001"};
+    const first=await postAi("/api/ai/oral-exam",cookie,payload);
+    const firstBody=await first.json() as {sessionId:string};
+    const second=await postAi("/api/ai/oral-exam",cookie,payload);
+    const secondBody=await second.json() as {sessionId:string};
+    expect(first.status).toBe(200);
+    expect(second.status).toBe(200);
+    expect(secondBody.sessionId).toBe(firstBody.sessionId);
+    expect(providerCalls).toBe(1);
+    expect(await usageFor(userId,"ai_oral_exam")).toEqual({used:1,reserved:0});
+  });
+
+
+  it("skips every cooled-down model without a provider call and releases the Oral Exam lock", async () => {
+    const {cookie,userId}=await createAuthenticatedUser();
+    await env.DB.prepare("INSERT OR IGNORE INTO member_profiles (user_id, display_name) VALUES (?, 'Cooldown Lock Test')").bind(userId).run();
+    const future=new Date(Date.now()+60*60*1000).toISOString();
+    for(const model of MODEL_CHAIN) {
+      await env.DB.prepare("INSERT INTO ai_model_cooldown(model,cooldown_until,last_status,last_error) VALUES(?,?,429,'RESOURCE_EXHAUSTED')")
+        .bind(model,future).run();
+    }
+    const sessionId=crypto.randomUUID();
+    const history=Array.from({length:5},(_,i)=>({question:`Cooldown case question ${i+1}?`,answer:"I would assess the patient and manage the injury safely with the relevant team."}));
+    await env.DB.prepare("INSERT INTO ai_oral_exam_sessions (id,user_id,topic,exam_profile,status,turns_json,current_question) VALUES (?,?,?,'EBOPRAS','active',?,?)")
+      .bind(sessionId,userId,"Cooldown lock test",JSON.stringify(history.slice(0,4)),history[4].question).run();
+    let providerCalls=0;
+    network.use(http.post(GEMINI_URL,()=>{
+      providerCalls++;
+      return geminiSuccess(oralFinalReport(history));
+    }));
+    const response=await postAi("/api/ai/oral-exam",cookie,{stage:"continue",sessionId,topic:"Cooldown lock test",examProfile:"EBOPRAS",history});
+    expect(response.status).toBe(502);
+    const body=await response.json() as {message:string};
+    expect(body.message).toContain("all available models are cooling down");
+    expect(providerCalls).toBe(0);
+    const saved=await env.DB.prepare("SELECT in_flight_token,pending_answer FROM ai_oral_exam_sessions WHERE id=? AND user_id=?")
+      .bind(sessionId,userId).first<{in_flight_token:string|null;pending_answer:string}>();
+    expect(saved?.in_flight_token).toBeNull();
+    expect(saved?.pending_answer).toBe(history[4].answer);
   });
 
 });

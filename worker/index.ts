@@ -2222,7 +2222,7 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
           result.finished = true;
           // The server is the scoring authority: Gemini supplies the five clinical
           // domain scores, and the overall score is always their arithmetic mean.
-          result.score = calculateOralExamScore(result.rubricScores);
+          result.score = calculateOralExamScore(result.rubricScores, result.criticalOmissions);
           result.maxScore = 10;
         }
         try {

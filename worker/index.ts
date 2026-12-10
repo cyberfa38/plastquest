@@ -211,9 +211,37 @@ const ORAL_EXAM_RUBRIC_KEYS = [
   "communication_and_structure",
 ] as const;
 
-function calculateOralExamScore(rubricScores: Record<string, number>): number {
+/**
+ * Fair-score guardrails for the five-domain viva rubric.
+ *
+ * Domain scores remain model-assessed (0–10), but a single high-risk safety
+ * failure cannot be hidden by strong performance elsewhere. Minor omissions
+ * do not trigger a global penalty; they should be reflected only in the
+ * relevant domain. These caps are deliberately narrow and require the model
+ * to identify a concrete, case-specific safety failure in criticalOmissions.
+ */
+function calculateOralExamScore(
+  rubricScores: Record<string, number>,
+  criticalOmissions: string[] = [],
+): number {
   const average = ORAL_EXAM_RUBRIC_KEYS.reduce((sum, key) => sum + rubricScores[key], 0) / ORAL_EXAM_RUBRIC_KEYS.length;
-  return Math.round(average * 10) / 10;
+  let score = Math.round(average * 10) / 10;
+  const criticalText = criticalOmissions.join(" ").toLowerCase();
+
+  // Explicit examples are intentionally limited to immediate threats or
+  // actions that could cause major irreversible harm in the presented case.
+  const highRiskSafetyPatterns = [
+    /no\\s+(?:airway|breathing|circulation)\\s+(?:assessment|management)/,
+    /miss(?:ed|ing)?\\s+(?:acute\\s+)?compartment\\s+syndrome/,
+    /ignore(?:d)?\\s+(?:vascular\\s+)?compromise/,
+    /fail(?:ed|ure)?\\s+to\\s+(?:recognise|recognize|address)\\s+(?:limb[- ]?threatening|life[- ]?threatening|vascular\\s+compromise)/,
+    /delay(?:ed|ing)?\\s+(?:urgent\\s+)?revasculari[sz]ation/,
+    /unsafe\\s+(?:airway|resuscitation|hemorrhage)\\s+management/,
+  ];
+  if (highRiskSafetyPatterns.some(pattern => pattern.test(criticalText))) {
+    score = Math.min(score, 5.0);
+  }
+  return Math.max(0, Math.min(10, score));
 }
 
 const ORAL_WEAK_POINT_TAG_ALIASES: Record<string,string> = {

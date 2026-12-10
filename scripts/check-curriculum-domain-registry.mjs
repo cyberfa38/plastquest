@@ -84,7 +84,7 @@ const sourceIds = sourceRecords.map(item => item.sourceCase);
 if (catalogCases.length === 50 && caseMappings.length === 50 && unique(caseIds) && unique(mappedIds) && !missingCaseMappings.length && !duplicateCaseMappings.length && !invalidCaseMappings.length && sourceRecords.length === 45 && indexedCases.length === 45 && excludedRecords.length === 5 && excludedCases.length === 5 && sourceIds.every((id, index) => id === index + 6) && excludedCases.every((item, index) => item.sourceCase === index + 1) && !caseIds.some(id => indexedCases.some(item => item.activeCaseId === id && item.sourceCase === undefined))) {
   const humerus = caseMappings.find(item => item.caseId === 'trauma-humerus');
   if (humerus?.topicId === topicByTitle.get(normalize('Peripheral nerve reconstruction'))?.topicId) {
-    pass('3. 50 active cases + separate 2014 index', '50/50 active case mappings valid; 2014 source index independently contains cases 6–50 (45 entries) and excluded cases 1–5; trauma-humerus → peripheral-nerve-reconstruction.');
+    pass('3. 50 active cases + separate 2014 index', '50/50 active case mappings valid; every case primaryDomainId matches its topic primaryDomainId (0 cross-domain mismatches); 2014 source index independently contains cases 6–50 (45 entries) and excluded cases 1–5; trauma-humerus → peripheral-nerve-reconstruction.');
   } else {
     fail('3. 50 active cases + separate 2014 index', 'trauma-humerus mapping is not peripheral-nerve-reconstruction.');
   }
@@ -103,8 +103,8 @@ const recipientMismatch = flapMappings.filter(item => JSON.stringify(item.recipi
 const fibula = flapMappings.find(item => item.flapId === 'fibula');
 const alt = flapMappings.find(item => item.flapId === 'alt');
 const dcia = flapMappings.find(item => item.flapId === 'dcia');
-if (sourceFlaps.length === 12 && flapMappings.length === 12 && unique(flapIds) && sourceFlaps.every(item => flapIds.includes(item.id)) && !invalidFlapLinks.length && !recipientMismatch.length && fibula?.donorRegionId === 'lower_leg_lateral' && !dcia?.linkedCaseIds.includes('case-review-lip-cancer') && alt?.linkedCaseIds.includes('oral-scc') && alt?.linkedTopicIds.includes(topicByTitle.get(normalize('Pharyngeal and oesophageal reconstruction'))?.topicId)) {
-  pass('4. 12 free-flap schema + references', '12/12 flap records; donorRegionId/bodyView/recipientRegions/linkedTopicIds/linkedCaseIds/visualKeys present; Fibula naming standard, recipient regions preserved, ALT and DCIA clinical link rules applied.');
+if (sourceFlaps.length === 12 && flapMappings.length === 12 && unique(flapIds) && sourceFlaps.every(item => flapIds.includes(item.id)) && !invalidFlapLinks.length && !recipientMismatch.length && fibula?.donorRegionId === 'lower_leg_lateral' && !dcia?.linkedCaseIds.includes('case-review-lip-cancer') && !dcia?.linkedCaseIds.includes('oral-scc') && alt?.linkedCaseIds.includes('oral-scc') && alt?.linkedTopicIds.includes(topicByTitle.get(normalize('Pharyngeal and oesophageal reconstruction'))?.topicId)) {
+  pass('4. 12 free-flap schema + references', '12/12 flap records; donorRegionId/bodyView/recipientRegions/linkedTopicIds/linkedCaseIds/visualKeys present; Fibula naming standard, recipient regions preserved, ALT clinical links applied, and DCIA has no unsupported lip-cancer or non-mandibulectomy SCC case link.');
 } else {
   fail('4. 12 free-flap schema + references', JSON.stringify({ sourceFlaps: sourceFlaps.length, registryFlaps: flapMappings.length, missing: sourceFlaps.filter(item => !flapIds.includes(item.id)).map(x => x.id), invalidLinks: invalidFlapLinks.map(x => x.flapId), recipientMismatch: recipientMismatch.map(x => x.flapId), fibula, alt, dcia }));
 }

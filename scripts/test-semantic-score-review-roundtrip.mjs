@@ -35,7 +35,7 @@ try {
   ]);
 
   let packet = fs.readFileSync(packetPath, "utf8");
-  const scoreLinePattern = /^(\\s*-\\s*[a-z_]+\\s*:\\s*)_{4,}(\\s*\\/\\s*10\\s*)$/gm;
+  const scoreLinePattern = /^(\s*-\s*[a-z_]+\s*:\s*)_{4,}(\s*\/\s*10\s*)$/gm;
   const scoreLines = [...packet.matchAll(scoreLinePattern)];
   assert.ok(scoreLines.length > 0, "generated packet must contain blank rubric score fields");
   packet = packet.replace(scoreLinePattern, "$1 7.5$2");

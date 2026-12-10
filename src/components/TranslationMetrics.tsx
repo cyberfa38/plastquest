@@ -68,6 +68,7 @@ export default function TranslationMetrics() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [days, setDays] = useState(14);
+  const [granularity, setGranularity] = useState<'day' | 'week'>('day');
 
   const load = async (range = days) => {
     setLoading(true);
@@ -158,6 +159,43 @@ export default function TranslationMetrics() {
     return [...map.entries()].sort((a, b) => b[0].localeCompare(a[0]));
   }, [metrics]);
 
+  const displayRows = useMemo(() => {
+    if (granularity === 'day') return rows;
+    const weeks = new Map<string, { client?: ClientDay; server?: ServerDay }>();
+    rows.forEach(([day, row]) => {
+      const date = new Date(day + 'T00:00:00Z');
+      date.setUTCDate(date.getUTCDate() - ((date.getUTCDay() + 6) % 7));
+      const weekStart = date.toISOString().slice(0, 10);
+      const current = weeks.get(weekStart) || {};
+      const client = row.client;
+      const server = row.server;
+      weeks.set(weekStart, {
+        client: client ? current.client ? {
+          ...current.client,
+          requests: current.client.requests + client.requests,
+          first_visible_ms_sum: current.client.first_visible_ms_sum + client.first_visible_ms_sum,
+          first_visible_samples: current.client.first_visible_samples + client.first_visible_samples,
+          max_first_visible_ms: Math.max(current.client.max_first_visible_ms, client.max_first_visible_ms),
+          total_ms_sum: current.client.total_ms_sum + client.total_ms_sum,
+          total_ms_samples: current.client.total_ms_samples + client.total_ms_samples,
+          max_total_ms: Math.max(current.client.max_total_ms, client.max_total_ms)
+        } : { ...client, day: weekStart } : current.client,
+        server: server ? current.server ? {
+          ...current.server,
+          requests: current.server.requests + server.requests,
+          first_chunk_ms_sum: current.server.first_chunk_ms_sum + server.first_chunk_ms_sum,
+          first_chunk_samples: current.server.first_chunk_samples + server.first_chunk_samples,
+          max_first_chunk_ms: Math.max(current.server.max_first_chunk_ms, server.max_first_chunk_ms),
+          provider_ms_sum: current.server.provider_ms_sum + server.provider_ms_sum,
+          chunks_sum: current.server.chunks_sum + server.chunks_sum,
+          failed_chunks_sum: current.server.failed_chunks_sum + server.failed_chunks_sum,
+          cache_hit_requests: current.server.cache_hit_requests + server.cache_hit_requests
+        } : { ...server, day: weekStart } : current.server
+      });
+    });
+    return [...weeks.entries()].sort((a, b) => b[0].localeCompare(a[0]));
+  }, [rows, granularity]);
+
   return <div className="page translation-metrics-page">
     <section className="curriculum-intro">
       <div className="eyebrow"><Activity size={14} /> OPERATIONS · TRANSLATION</div>
@@ -166,6 +204,7 @@ export default function TranslationMetrics() {
     </section>
     <div className="translation-metrics-toolbar">
       <label>Period <select value={days} onChange={event => setDays(Number(event.target.value))}><option value={7}>Last 7 days</option><option value={14}>Last 14 days</option><option value={30}>Last 30 days</option><option value={90}>Last 90 days</option></select></label>
+      <label>Breakdown <select value={granularity} onChange={event => setGranularity(event.target.value as 'day' | 'week')}><option value="day">Daily</option><option value="week">Weekly</option></select></label>
       <button type="button" onClick={() => void load()} disabled={loading}><RefreshCw size={15} /> Refresh</button>
     </div>
     {loading ? <div className="exam-empty">Loading translation metrics…</div> : error ? <div className="exam-empty" role="alert">{error}</div> : <>
@@ -255,13 +294,13 @@ export default function TranslationMetrics() {
         </tr>)}</tbody>
       </table></div>}
       <p className="translation-metrics-note">This incident feed includes both failed generations and requests recovered by the backup model, so primary-provider 429/503 events are visible even when the learner received a successful answer. Only technical metadata is stored; user IDs, prompts, answers, source excerpts and personal content are excluded.</p>
-      <section className="section-heading"><div><div className="eyebrow">DAILY BREAKDOWN</div><h2>Translation latency and reliability</h2></div></section>
-      {rows.length === 0 ? <div className="exam-empty">No translation telemetry has been recorded for this period yet.</div> : <div className="translation-metrics-table-wrap"><table className="translation-metrics-table">
-        <thead><tr><th>Date</th><th>Client first render</th><th>Server first chunk</th><th>Client total</th><th>Requests</th><th>Cache hit</th><th>Failed chunks</th></tr></thead>
-        <tbody>{rows.map(([day, row]) => {
+      <section className="section-heading"><div><div className="eyebrow">{granularity === 'day' ? 'DAILY BREAKDOWN' : 'WEEKLY BREAKDOWN'}</div><h2>Translation latency and reliability</h2></div></section>
+      {displayRows.length === 0 ? <div className="exam-empty">No translation telemetry has been recorded for this period yet.</div> : <div className="translation-metrics-table-wrap"><table className="translation-metrics-table">
+        <thead><tr><th>{granularity === 'day' ? 'Date' : 'Week starting (Mon)'}</th><th>Client first render</th><th>Server first chunk</th><th>Client total</th><th>Requests</th><th>Cache hit</th><th>Failed chunks</th></tr></thead>
+        <tbody>{displayRows.map(([day, row]) => {
           const c = row.client, s = row.server;
           return <tr key={day}>
-            <td>{localDay(day)}</td>
+            <td>{granularity === 'day' ? localDay(day) : `Week of ${localDay(day)}`}</td>
             <td>{ms(c ? avg(c.first_visible_ms_sum, c.first_visible_samples) : null)}</td>
             <td>{ms(s ? avg(s.first_chunk_ms_sum, s.first_chunk_samples) : null)}</td>
             <td>{ms(c ? avg(c.total_ms_sum, c.total_ms_samples) : null)}</td>

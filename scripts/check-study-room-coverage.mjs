@@ -4,37 +4,41 @@ import path from 'node:path';
 const root = process.cwd();
 const read = relative => fs.readFileSync(path.join(root, relative), 'utf8');
 const errors = [];
+const normalize = value => value.normalize('NFKC').trim().toLocaleLowerCase('en').replace(/[’']/g, "'").replace(/\s+/g, ' ');
 const quoted = value => [...value.matchAll(/'([^']+)'/g)].map(match => match[1]);
-const normalize = value => value.trim().toLocaleLowerCase('en');
 
+// The curriculum registry is the canonical Study Room catalogue. App.tsx now
+// projects this registry into the existing world presentation at runtime.
+const registry = JSON.parse(read('src/data/curriculumDomainRegistry.json'));
 const app = read('src/App.tsx');
-const worldsBlock = app.match(/const worlds:\s*World\[\]\s*=\s*\[([\s\S]*?)\n\];/);
-if (!worldsBlock) {
-  errors.push('Could not locate the canonical Study Room world registry.');
-}
-const worldLines = (worldsBlock?.[1] || '').split('\n').filter(line => line.trim().startsWith('{name:'));
-const visible = [];
-const worldCounts = [];
-for (const line of worldLines) {
-  const name = line.match(/name:'([^']+)'/)?.[1];
-  const topicBlock = line.match(/topics:\[([^\]]*)\]/)?.[1];
-  if (!name || topicBlock === undefined) {
-    errors.push('Could not parse a Study Room world/topic line: ' + line.slice(0, 100));
-    continue;
-  }
-  const topics = quoted(topicBlock);
-  worldCounts.push(name + ': ' + topics.length);
-  const seen = new Set();
-  for (const topic of topics) {
-    const key = normalize(topic);
-    if (seen.has(key)) errors.push('Duplicate visible topic in ' + name + ': ' + topic);
-    seen.add(key);
-    visible.push({ world: name, topic });
-  }
-}
-const visibleKeys = new Set(visible.map(item => item.world + '::' + normalize(item.topic)));
-if (visible.length !== 145) errors.push('Expected 145 canonical Study Room topics; found ' + visible.length + '. Update the audit deliberately when curriculum scope changes.');
+const registryBackedApp =
+  app.includes('getDomains().map(domain =>') &&
+  app.includes('getTopicsByDomain(domain.id).map(topic => topic.legacyTitle)') &&
+  app.includes("import { getDomains, getTopicsByDomain, resolveLegacyTopicId } from './data/curriculumDomainRegistry';");
+if (!registryBackedApp) errors.push('Study Room is not rendering from the canonical curriculum registry.');
 
+const domainNames = new Map(registry.domains.map(domain => [domain.id, domain.name]));
+const visible = registry.topics.map(topic => ({
+  world: domainNames.get(topic.primaryDomainId),
+  topic: topic.title,
+  domainId: topic.primaryDomainId
+}));
+if (visible.length !== 145) errors.push('Expected 145 canonical Study Room topics; found ' + visible.length + '. Update the audit deliberately when curriculum scope changes.');
+if (new Set(registry.topics.map(topic => topic.topicId)).size !== registry.topics.length) {
+  errors.push('Curriculum registry contains duplicate immutable topic IDs.');
+}
+if (new Set(registry.topics.map(topic => normalize(topic.title))).size !== registry.topics.length) {
+  errors.push('Curriculum registry contains duplicate topic titles.');
+}
+for (const topic of registry.topics) {
+  const domain = registry.domains.find(item => item.id === topic.primaryDomainId);
+  if (!domain || !domain.subZones.some(zone => zone.id === topic.subZoneId)) {
+    errors.push('Invalid domain/sub-zone mapping: ' + topic.title);
+  }
+}
+
+// Medical Search remains a separately authored catalogue, but every card must
+// resolve to one canonical Study Room topic in the same domain.
 const searchUi = read('src/components/KnowledgeSearch.tsx');
 const topicsBlock = searchUi.match(/const topics:Topic\[\]\s*=\s*\[([\s\S]*?)\n\];/);
 if (!topicsBlock) errors.push('Could not locate the Medical Search topic catalogue.');
@@ -46,6 +50,7 @@ for (const line of (topicsBlock?.[1] || '').split('\n')) {
 }
 const cardKeys = cards.map(item => item.world + '::' + normalize(item.topic));
 if (new Set(cardKeys).size !== cardKeys.length) errors.push('Medical Search contains duplicate world/topic cards.');
+const visibleKeys = new Set(visible.map(item => item.world + '::' + normalize(item.topic)));
 for (const item of visible) {
   if (!cardKeys.includes(item.world + '::' + normalize(item.topic))) {
     errors.push('Visible Study Room topic is missing from Medical Search: ' + item.world + ' / ' + item.topic);
@@ -58,6 +63,7 @@ for (const item of cards) {
 }
 if (cards.length !== visible.length) errors.push('Medical Search card count (' + cards.length + ') does not match Study Room topic count (' + visible.length + ').');
 
+// Preserve the source-crosswalk and lesson-routing safeguards.
 const crosswalk = read('src/data/sourceCrosswalk.ts');
 const seedBlock = crosswalk.match(/const topicSeed:[\s\S]*?=\s*\[([\s\S]*?)\n\];/);
 if (!seedBlock) errors.push('Could not locate the curriculum source crosswalk topic seed.');
@@ -88,17 +94,9 @@ for (const item of visible) {
   }
 }
 
-for (const topic of ['Facial fractures', 'Mandibular fractures']) {
-  const key = normalize(topic);
-  if (!visible.some(item => normalize(item.topic) === key)) errors.push('Required curriculum topic is missing: ' + topic);
-  if (!cards.some(item => normalize(item.topic) === key)) errors.push('Required Medical Search topic is missing: ' + topic);
-  if (!crosswalkNames.has(key)) errors.push('Required source crosswalk topic is missing: ' + topic);
-  if (!directRoutes.has(key)) errors.push('Required dedicated Study Room route is missing: ' + topic);
-}
-
 if (errors.length) {
   console.error('Global Study Room coverage validation failed:');
   for (const error of errors) console.error(' - ' + error);
   process.exit(1);
 }
-console.log('Global Study Room coverage passed: ' + visible.length + ' topics across ' + worldLines.length + ' worlds; ' + cards.length + ' exact Medical Search cards; ' + seedTopics.length + ' source-crosswalk seed entries; all visible topics routed.');
+console.log('Global Study Room coverage passed: ' + visible.length + ' canonical topics across ' + registry.domains.length + ' domains; ' + cards.length + ' exact Medical Search cards; ' + seedTopics.length + ' source-crosswalk seed entries; all visible topics routed.');

@@ -137,7 +137,7 @@ def test_worker_route_contracts():
           "audioBitsPerSecond: VOICE_CAPTURE_BITRATE" in ORAL_EXAM and
           "return new MediaRecorder(stream, mimeType ? { mimeType } : undefined);" in ORAL_EXAM,
           "Whisper voice capture must prefer a speech-appropriate 64 kbps payload and retain a compatibility fallback")
-    check("acquiredStream?.getTracks().forEach(track => track.stop())" in ORAL_EXAM and
+    check("acquiredStream?.getTracks().forEach(track=>track.stop())" in ORAL_EXAM and
           "audioChunksRef.current=[];return;" in ORAL_EXAM,
           "Whisper capture must release microphone tracks on setup failure and clear oversized recordings")
     check('const TRANSCRIPTION_PRIMARY_MODEL = "@cf/openai/whisper-large-v3-turbo";' in WORKER and

@@ -431,7 +431,7 @@ async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600, opti
               lastCategory = "invalid_json_schema";
               lastNetworkFailure = false;
               lastTimeout = false;
-              if (schemaRetryCount < schemaRetryAttempts) {
+              if (schemaRetryCount < schemaRetryAttempts && !schemaRepairUsed) {
                 schemaRetryCount += 1;
                 schemaRepairUsed = true;
                 const hint = options.validationHint?.(parsed)?.trim().slice(0, 1200) || "One or more required fields or value types do not match the original response schema.";

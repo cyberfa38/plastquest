@@ -51,14 +51,14 @@ class ProfileAvatarBoundary extends Component<{children:ReactNode},{hasError:boo
 }
 
 import { buildProgression, getLevel } from './data/progression';
-import { activityXP, updateMastery, buildQuests, applyOneTimeRewards, type ActivityType, type MasteryRecord } from './data/gameplay';
+import { activityXP, achievementRewards, updateMastery, buildQuests, applyOneTimeRewards, type ActivityType, type MasteryRecord } from './data/gameplay';
 import { caseRegistry } from './data/caseRegistry';
 import { getDomains, getTopicsByDomain, resolveLegacyTopicId } from './data/curriculumDomainRegistry';
 import { resolveLegacyProgressTopicIds } from './data/legacyCurriculumProgress';
 import { recordStudyStage, getStudyDue, type StudySessionRecord } from './data/learningProgress';
-import { queueRankingXP, flushRankingXP } from './data/ranking';
+import { queueRankingXPBatch, flushRankingXP } from './data/ranking';
 import { mergeProgressStates } from './data/progressSync';
-import { normalizeXPLedger, reconcileXPUpdate } from './data/xpLedger';
+import { normalizeXPLedger, reconcileXPUpdate, type XPEventMeta } from './data/xpLedger';
 
 type World = {name:string;emoji:string;color:string;description:string;topics:string[]};
 
@@ -70,7 +70,7 @@ type WeakPoint=Partial<RematchQuestion> & {key:string;title:string;question:stri
 type ExamAttempt={date:string;score:number;maxScore:number;xpAwarded:number};
 type ExamProgress={attempts:number;bestScore:number;maxScore:number;lastScore:number;xpEarned:number;history:ExamAttempt[];weakPoints:WeakPoint[]};
 type ExamResult={score:number;maxScore:number;missed:RematchQuestion[]};
-type AppState = {done:string[];completedTopics:string[];xp:number;xpBase?:number;xpEvents?:{id:string;amount:number;createdAt:string}[];aiOralHistory?:{date:string;topic:string;score:number;maxScore:number;xpAwarded:number;weakPoints:string[];rubricScores?:Record<string,number>}[];streak?:number;memberName?:string;exams?:Record<string,ExamProgress>;masteryRecords?:Record<string,MasteryRecord>;rewardLedger?:string[];earnedAchievementIds?:string[];completedQuestIds?:string[];reviewCount?:number;oralWeakPointMastery?:Record<string,{tag:string;attempts:number;successStreak:number;mastered:boolean;lastScore:number;lastReviewed:string}>;studyProgress?:Record<string,StudySessionRecord>;flashcardProgress?:Record<string,FlashcardProgress>;dailyQuest?:{date:string;counts:{learn:number;case:number;review:number};claimed:boolean;lastActiveDate?:string;reviewTags?:string[]};adaptiveMissions?:Record<string,{tag:string;topic:string;attempts:number;successStreak:number;mastered:boolean;bestScore:number;lastScore:number;lastAttempt:string}>;activeAdaptiveMission?:{id:string;tag:string;topic:string}|null;}
+type AppState = {done:string[];completedTopics:string[];xp:number;xpBase?:number;xpEvents?:{id:string;amount:number;createdAt:string;source?:'learn'|'recall'|'case'|'oral'|'review'|'boss'|'quest'|'achievement';metadata?:Record<string,unknown>}[];aiOralHistory?:{date:string;topic:string;score:number;maxScore:number;xpAwarded:number;weakPoints:string[];rubricScores?:Record<string,number>}[];streak?:number;memberName?:string;exams?:Record<string,ExamProgress>;masteryRecords?:Record<string,MasteryRecord>;rewardLedger?:string[];earnedAchievementIds?:string[];completedQuestIds?:string[];reviewCount?:number;oralWeakPointMastery?:Record<string,{tag:string;attempts:number;successStreak:number;mastered:boolean;lastScore:number;lastReviewed:string}>;studyProgress?:Record<string,StudySessionRecord>;flashcardProgress?:Record<string,FlashcardProgress>;dailyQuest?:{date:string;counts:{learn:number;case:number;review:number};claimed:boolean;lastActiveDate?:string;reviewTags?:string[]};adaptiveMissions?:Record<string,{tag:string;topic:string;attempts:number;successStreak:number;mastered:boolean;bestScore:number;lastScore:number;lastAttempt:string}>;activeAdaptiveMission?:{id:string;tag:string;topic:string}|null;}
 import { Activity, BookOpen, Brain, Search, ChevronRight, Flame, Swords, House, Menu, Shield, Sparkles, Stethoscope, Target, Trophy, UserRound, Zap, ArrowLeft, CheckCircle2, Layers, BatteryFull, Crown, Languages, Ribbon } from 'lucide-react';
 
 const domainPresentation = {
@@ -145,19 +145,43 @@ const dailyState=(prev:AppState,kind:'learn'|'case'|'review')=>{
  const ledger=prev.rewardLedger||[];const milestones=[{days:3,xp:75},{days:7,xp:200},{days:14,xp:400},{days:30,xp:1000}];const earned=milestones.filter(m=>streak>=m.days&&!ledger.includes('streak:'+m.days));const bonus=earned.reduce((sum,m)=>sum+m.xp,0);
  return {...prev,streak,xp:(prev.xp||0)+bonus,rewardLedger:[...ledger,...earned.map(m=>'streak:'+m.days)],dailyQuest:{...prior,counts:{...prior.counts,[kind]:prior.counts[kind]+1},lastActiveDate:today}};
 };
+function deriveRewardXPEvents(previous:AppState,next:AppState):XPEventMeta[]{
+ const before=new Set(previous.rewardLedger||[]);
+ const questRewards=new Map(buildQuests({topics:0,cases:0,exams:0,reviews:0}).map(quest=>[quest.id,quest.rewardXP]));
+ const streakRewards:Record<string,number>={'streak:3':75,'streak:7':200,'streak:14':400,'streak:30':1000};
+ const events:XPEventMeta[]=[];
+ for(const key of next.rewardLedger||[]){
+  if(before.has(key))continue;
+  if(key.startsWith('achievement:')){
+   const id=key.slice('achievement:'.length);const amount=achievementRewards[id]||0;
+   if(amount)events.push({id:key,source:'achievement',amount,metadata:{rewardKey:key}});
+  }else if(key.startsWith('quest:')){
+   const id=key.slice('quest:'.length);const amount=questRewards.get(id)||0;
+   if(amount)events.push({id:key,source:'quest',amount,metadata:{rewardKey:key}});
+  }else if(streakRewards[key]){
+   events.push({id:key,source:'quest',amount:streakRewards[key],metadata:{rewardKey:key}});
+  }
+ }
+ return events;
+}
 export default function App(){
  useEffect(()=>{const openMembership=()=>setPage('Membership');window.addEventListener('plastquest:open-membership',openMembership);return()=>window.removeEventListener('plastquest:open-membership',openMembership)},[]);
  useEffect(()=>{const navigate=(event:Event)=>{const page=(event as CustomEvent<{page?:string}>).detail?.page;if(page)setPage(page)};window.addEventListener('plastquest:navigate',navigate);return()=>window.removeEventListener('plastquest:navigate',navigate)},[]);
  const {language,t,setLanguage}=useI18n();
  const sessionQuery=appAuth.useSession();const accountKey=sessionQuery.data?.user?.id?`plastquest-state:${sessionQuery.data.user.id}`:'plastquest-state:guest';const [state,setStateRaw]=useState<AppState>(()=>loadState(accountKey));
- const setState=(update:AppState|((previous:AppState)=>AppState))=>{
+ const setState=(update:AppState|((previous:AppState)=>AppState),eventMetadata:XPEventMeta|XPEventMeta[]=[] )=>{
   const eventId=typeof crypto!=='undefined'&&typeof crypto.randomUUID==='function'?crypto.randomUUID():'xp-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
   const createdAt=new Date().toISOString();
-  setStateRaw(previous=>reconcileXPUpdate(previous,typeof update==='function'?update(previous):update,eventId,createdAt));
+  setStateRaw(previous=>{
+   const next=typeof update==='function'?update(previous):update;
+   const explicit=Array.isArray(eventMetadata)?eventMetadata:eventMetadata?[eventMetadata]:[];
+   return reconcileXPUpdate(previous,next,eventId,createdAt,[...explicit,...deriveRewardXPEvents(previous,next)]);
+  });
  };
  const latestStateRef=useRef(state);latestStateRef.current=state;
  const progressSyncRef=useRef<{userId:string|null;ready:boolean;snapshotId:string|null;timer:number|null;syncing:boolean}>({userId:null,ready:false,snapshotId:null,timer:null,syncing:false});
  useEffect(()=>{const userId=sessionQuery.data?.user?.id;if(!userId)return;const flush=()=>{void flushRankingXP(userId)};flush();window.addEventListener('online',flush);window.addEventListener('focus',flush);return()=>{window.removeEventListener('online',flush);window.removeEventListener('focus',flush)}},[sessionQuery.data?.user?.id]);
+ useEffect(()=>{const userId=sessionQuery.data?.user?.id;if(!userId)return;for(const event of state.xpEvents||[]){if(!event.source)continue;void queueRankingXPBatch(userId,{source:event.source,amount:event.amount,idempotencyKey:event.id,metadata:event.metadata});}},[state.xpEvents,sessionQuery.data?.user?.id]);
  const [rewardToast,setRewardToast]=useState<{xp:number;achievements:string[];levelUp?:number}|null>(null);
  const rewardPrevRef=useRef<{xp:number;earned:string[];level:number;accountKey:string}|null>(null);const suppressNextRewardRef=useRef(true);
  useEffect(()=>{const current={xp:state.xp||0,earned:state.earnedAchievementIds||[],level:getLevel(state.xp||0).level,accountKey};const prev=rewardPrevRef.current;if(suppressNextRewardRef.current||!prev||prev.accountKey!==current.accountKey){rewardPrevRef.current=current;suppressNextRewardRef.current=false;return;}const newBadges=current.earned.filter(id=>!prev.earned.includes(id));const gained=current.xp-prev.xp;const levelUp=current.level>prev.level?current.level:undefined;if(newBadges.length||gained>0){setRewardToast({xp:Math.max(0,gained),achievements:newBadges,levelUp});}rewardPrevRef.current=current;},[state.xp,state.earnedAchievementIds,accountKey]);
@@ -228,7 +252,7 @@ export default function App(){
  const done=state.done||[];const completedTopics=state.completedTopics||[];const completedTopicIds=resolveLegacyProgressTopicIds({completedTopics,studyProgress:state.studyProgress});const completedTopicIdSet=new Set(completedTopicIds);const xp=state.xp||0;const levelInfo=getLevel(xp);const level=levelInfo.level;const levelXp=levelInfo.levelXp;const exams=state.exams||{};const examEntries=Object.entries(exams);const totalExamAttempts=examEntries.reduce((n,[,e])=>n+finiteNumber(e?.attempts),0);const examWeakPoints=examEntries.flatMap(([caseId,e])=>(Array.isArray(e?.weakPoints)?e.weakPoints:[]).filter(Boolean).map(w=>({...w,caseId}))).sort((a,b)=>b.misses-a.misses);const oralWeakPointStats=(()=>{const map=new Map<string,{tag:string;count:number;topics:Set<string>;lastDate:string}>();(state.aiOralHistory||[]).forEach(record=>(record.weakPoints||[]).forEach(raw=>{const tag=String(raw||'').trim();if(!tag)return;const key=tag.toLowerCase();const item=map.get(key)||{tag,count:0,topics:new Set<string>(),lastDate:record.date};item.count++;item.topics.add(record.topic);if(record.date>item.lastDate)item.lastDate=record.date;map.set(key,item)}));return [...map.values()].sort((a,b)=>b.count-a.count||b.lastDate.localeCompare(a.lastDate))})();const weakMissionCandidates=oralWeakPointStats.map(w=>{const key=w.tag.toLowerCase();const m=state.oralWeakPointMastery?.[key];const days=Math.max(0,Math.floor((Date.now()-new Date(w.lastDate).getTime())/86400000));const recency=Math.max(0,12-days);const masteryPenalty=(m?.successStreak||0)*4+(m?.mastered?30:0);const priority=Math.max(0,w.count*5+recency-masteryPenalty);const interval=m?.mastered?14:(m?.successStreak||0)>=2?3:(m?.successStreak||0)>=1?1:0;const dueDate=m?.lastReviewed?new Date(new Date(m.lastReviewed).getTime()+interval*86400000):new Date();const dueDays=Math.floor((Date.now()-dueDate.getTime())/86400000);const dueStatus=dueDays>0?'OVERDUE':dueDays===0?'DUE TODAY':'UPCOMING';return {...w,mastery:m,daysSince:days,priority,interval,dueDate,dueDays,dueStatus}}).sort((a,b)=>(a.dueDays>=0?0:1)-(b.dueDays>=0?0:1)||b.dueDays-a.dueDays||b.priority-a.priority);const bestExamPercent=examEntries.reduce((best,[,e])=>Math.max(best,e.maxScore?Math.round(e.bestScore/e.maxScore*100):0),0);const progression=buildProgression({xp,completedTopics:completedTopics.length,examAttempts:totalExamAttempts,bestExamPercent,casesCompleted:done.length,streak:state.streak??0,masteryScore:Object.values(state.masteryRecords||{}).length?Math.round(Object.values(state.masteryRecords||{}).reduce((sum,m)=>sum+finiteNumber(m?.score),0)/Object.values(state.masteryRecords||{}).length):0,dailyReviews:state.reviewCount||0,masteredWeakPoints:Object.values(state.oralWeakPointMastery||{}).filter(m=>m.mastered).length,dailyQuestComplete:(state.dailyQuest?.date===utcDay()&&state.dailyQuest.counts.learn>0&&state.dailyQuest.counts.case>0&&state.dailyQuest.counts.review>0)?1:0});const milestoneQuests=buildQuests({topics:completedTopics.length,cases:done.length,exams:totalExamAttempts,reviews:state.reviewCount||0});
  const adaptiveSkillSignals=(()=>{const rubricMap:Record<string,string[]>={'clinical-assessment':['safety_and_prioritisation'],'anatomy':['clinical_knowledge'],'investigations':['investigations_and_diagnosis'],'decision-making':['safety_and_prioritisation','investigations_and_diagnosis'],'operative-planning':['management_and_reconstruction'],'complications':['safety_and_prioritisation'],'reconstruction':['management_and_reconstruction'],'diagnosis':['investigations_and_diagnosis'],'perioperative-care':['management_and_reconstruction'],'communication':['communication_and_structure']};const records=(state.aiOralHistory||[]).filter(r=>r.rubricScores&&Object.values(r.rubricScores).some(v=>Number.isFinite(v)));return progression.skills.map(skill=>{const keys=rubricMap[skill.id]||[];const values=records.flatMap(r=>keys.map(k=>r.rubricScores?.[k]).filter(v=>typeof v==='number'&&Number.isFinite(v)) as number[]);return {id:skill.id,score:values.length?Math.round(values.reduce((a,b)=>a+b,0)/values.length*10):null,count:records.length};});})();
  const reconcileRewards=(next:AppState)=>{const nextExams=next.exams||{};const attempts=Object.values(nextExams).reduce((sum,e)=>sum+e.attempts,0);const best=Object.values(nextExams).reduce((b,e)=>Math.max(b,e.maxScore?Math.round(e.bestScore/e.maxScore*100):0),0);const snapshot=buildProgression({xp:next.xp||0,completedTopics:(next.completedTopics||[]).length,examAttempts:attempts,bestExamPercent:best,casesCompleted:(next.done||[]).length,streak:next.streak??0,masteryScore:Object.values(next.masteryRecords||{}).length?Math.round(Object.values(next.masteryRecords||{}).reduce((sum,m)=>sum+m.score,0)/Object.values(next.masteryRecords||{}).length):0,dailyReviews:next.reviewCount||0,masteredWeakPoints:Object.values(next.oralWeakPointMastery||{}).filter(m=>m.mastered).length,dailyQuestComplete:(next.dailyQuest?.date===utcDay()&&next.dailyQuest.counts.learn>0&&next.dailyQuest.counts.case>0&&next.dailyQuest.counts.review>0)?1:0});const newAchievements=snapshot.achievements.filter(a=>a.earned&&!(next.earnedAchievementIds||[]).includes(a.id)).map(a=>a.id);const qs=buildQuests({topics:(next.completedTopics||[]).length,cases:(next.done||[]).length,exams:attempts,reviews:next.reviewCount||0});const newQuests=qs.filter(q=>q.completed&&!(next.completedQuestIds||[]).includes(q.id)).map(q=>q.id);const reward=applyOneTimeRewards({xp:next.xp||0,ledger:next.rewardLedger||[],earnedAchievementIds:next.earnedAchievementIds||[],newAchievementIds:newAchievements,questLedger:next.completedQuestIds||[],newQuestIds:newQuests});return {...next,xp:reward.xp,rewardLedger:reward.ledger,earnedAchievementIds:reward.achievementIds,completedQuestIds:reward.questLedger};};
- const syncRankingXP=(source:string,amount:number,idempotencyKey:string,metadata?:Record<string,unknown>)=>{const userId=sessionQuery.data?.user?.id;if(!userId)return;const caps:Record<string,number>={learn:10,recall:15,case:30,oral:25,review:10,boss:50,quest:60,achievement:100};const cap=caps[source]||Math.max(1,Math.floor(amount));let remaining=Math.max(0,Math.floor(amount));const parts:number[]=[];while(remaining>0){const part=Math.min(cap,remaining);parts.push(part);remaining-=part;}parts.forEach((part,index)=>{void queueRankingXP(userId,{source:source as any,amount:part,idempotencyKey:parts.length===1?idempotencyKey:`${idempotencyKey}:part:${index+1}`,metadata:{...(metadata||{}),xpBatchPart:index+1,xpBatchParts:parts.length}});});};
+
  const recordAIOralExam=(record:{sessionId:string;date:string;topic:string;score:number;maxScore:number;xpAwarded:number;weakPoints:string[];rubricScores?:Record<string,number>})=>{
   const rewardKey='oral-exam:'+record.sessionId;
   syncRankingXP('oral',Math.min(record.xpAwarded,activityXP.oral),rewardKey,{sessionId:record.sessionId,topic:record.topic,score:record.score,maxScore:record.maxScore});

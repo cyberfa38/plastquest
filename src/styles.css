@@ -1828,3 +1828,14 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
   border:1px solid color-mix(in srgb,var(--success) 34%,var(--accent-border));
   font-weight:650;
 }
+
+
+/* Make the learner's selected Rematch answer unmistakable, including after submission. */
+.rematch-card .boss-option{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;border-width:1px;text-align:left;}
+.rematch-card .boss-option.selected{border:2px solid #38bdf8;background:rgba(56,189,248,.18);box-shadow:inset 4px 0 0 #38bdf8,0 0 0 2px rgba(56,189,248,.14);font-weight:700;}
+.rematch-card .boss-option.selected.incorrect{border:2px solid #fb7185;background:rgba(244,63,94,.2);box-shadow:inset 4px 0 0 #fb7185,0 0 0 2px rgba(244,63,94,.14);}
+.rematch-card .boss-option.correct{border:2px solid #34d399;background:rgba(16,185,129,.18);box-shadow:inset 4px 0 0 #34d399;}
+.rematch-card .boss-option-selection-label{flex:0 0 auto;padding:5px 8px;border-radius:999px;background:rgba(56,189,248,.2);color:#7dd3fc;font-size:9px;letter-spacing:.06em;font-weight:800;white-space:nowrap;}
+.rematch-card .boss-option-selection-label.correct-label{background:rgba(16,185,129,.18);color:#6ee7b7;}
+.rematch-card .boss-option.selected.incorrect .boss-option-selection-label{background:rgba(244,63,94,.2);color:#fda4af;}
+@media(max-width:520px){.rematch-card .boss-option{align-items:flex-start;flex-direction:column;gap:8px}.rematch-card .boss-option-selection-label{align-self:flex-start;}}

@@ -64,6 +64,7 @@ export function reconcileXPUpdate<T extends XPState>(
   eventId: string,
   createdAt: string,
 ): T & ReturnType<typeof normalizeXPLedger> {
+  if (nextValue === previousValue) return previousValue as T & ReturnType<typeof normalizeXPLedger>;
   const previous = normalizeXPLedger(previousValue);
   const next = normalizeXPLedger(nextValue);
   const previousEventIds = new Set(previous.xpEvents.map(event => event.id));

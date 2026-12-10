@@ -110,6 +110,48 @@ afterEach(() => {
 });
 
 describe("AI routes through the real Worker runtime and isolated D1", () => {
+  it("uses the validated rubric mean and persists critical omission feedback", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    const history = Array.from({ length: 5 }, (_, index) => ({
+      question: `Clinical question ${index + 1}: assess and manage the case.`,
+      answer: "I would assess the patient, examine the injury, and plan treatment according to the findings.",
+    }));
+    mockGemini({ nextQuestion: "How would you manage the injury?" });
+    const started = await postAi("/api/ai/oral-exam", cookie, {
+      stage: "start", topic: "Major limb trauma", examProfile: "EBOPRAS",
+    });
+    expect(started.status).toBe(200);
+    const { sessionId } = await started.json() as { sessionId: string };
+    const setup = await env.DB.prepare(
+      "UPDATE ai_oral_exam_sessions SET turns_json=? WHERE id=? AND user_id=?"
+    ).bind(JSON.stringify(history.slice(0, 4)), sessionId, userId).run();
+    expect(setup.meta?.changes).toBe(1);
+    const report = oralFinalReport(history, 9, {
+      safety_and_prioritisation: 5,
+      clinical_knowledge: 9,
+      investigations_and_diagnosis: 9,
+      management_and_reconstruction: 9,
+      communication_and_structure: 9,
+    });
+    report.criticalOmissions = [
+      "The candidate did not recognise limb-threatening vascular compromise and did not describe urgent vascular assessment.",
+    ];
+    mockGemini(report);
+    const response = await postAi("/api/ai/oral-exam", cookie, {
+      stage: "continue", sessionId, topic: "Major limb trauma",
+      examProfile: "EBOPRAS", history,
+    });
+    expect(response.status).toBe(200);
+    const body = await response.json() as { score: number; criticalOmissions: string[] };
+    expect(body.score).toBe(8.2);
+    expect(body.criticalOmissions).toEqual(report.criticalOmissions);
+    const persisted = await env.DB.prepare(
+      "SELECT score, evaluation_json FROM ai_evaluations WHERE user_id=? AND oral_session_id=?"
+    ).bind(userId, sessionId).first<{ score: number; evaluation_json: string }>();
+    expect(persisted?.score).toBe(8.2);
+    expect(JSON.parse(persisted!.evaluation_json).criticalOmissions).toEqual(report.criticalOmissions);
+  });
+
   it("commits one Tutor credit after a successful mocked Gemini response", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
     mockGemini({

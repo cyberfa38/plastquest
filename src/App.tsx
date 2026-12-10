@@ -159,7 +159,7 @@ export default function App(){
  useEffect(()=>{
   const userId=sessionQuery.data?.user?.id;
   if(!userId){progressSyncRef.current={userId:null,ready:false,snapshotId:null,timer:null,syncing:false};return;}
-  const syncRef=progressSyncRef.current={userId,ready:false,snapshotId:null,timer:null,syncing:false};
+  const syncRef=progressSyncRef.current;syncRef.userId=userId;syncRef.ready=false;syncRef.snapshotId=null;syncRef.timer=null;syncRef.syncing=false;
   let active=true;
   const hydrate=async()=>{
    try{

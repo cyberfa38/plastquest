@@ -129,6 +129,13 @@ def test_worker_route_contracts():
           "All Gemini callers must inherit the shared bounded retry policy")
     check('configuredPrimary,' in WORKER and '...(options.models?.length ? options.models : AI_FALLBACK_MODELS)' in WORKER,
           "Every Gemini feature must respect GEMINI_MODEL and then use the shared fallback chain")
+    check('const TRANSCRIPTION_PRIMARY_MODEL = "@cf/openai/whisper-large-v3-turbo";' in WORKER and
+          'const TRANSCRIPTION_FALLBACK_MODEL = "@cf/openai/whisper";' in WORKER,
+          "Voice dictation must have a primary and compatible Whisper fallback model")
+    check('audio: Array.from(bytes)' in WORKER and
+          'bytes.byteLength > TRANSCRIPTION_FALLBACK_MAX_BYTES' in WORKER and
+          'runTranscriptionWithFallback(env, bytes, audioBase64)' in WORKER,
+          "Whisper fallback must use the documented byte-array input and guard memory for large uploads")
     check('const AI_CLINICAL_RELIABILITY_POLICY = `CLINICAL RELIABILITY:' in WORKER,
           "Shared clinical reliability policy is missing")
     evaluator = section('if (url.pathname === "/api/ai/evaluate"', 'if (url.pathname === "/api/audio/transcription-usage"')

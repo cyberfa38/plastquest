@@ -57,7 +57,8 @@ export async function queueRankingXPBatch(userId:string|undefined,event:RankingX
 
 /** Retry transient failures; a source that reached its UTC daily cap waits until the next day. */
 export async function flushRankingXP(userId:string|undefined):Promise<{sent:number;pending:number}>{
-  if(!userId||typeof navigator!=='undefined'&&!navigator.onLine)return {sent:0,pending:readQueue(userId||'').length};
+  if(!userId)return {sent:0,pending:0};
+  if(typeof navigator!=='undefined'&&!navigator.onLine)return {sent:0,pending:readQueue(userId).length};
   if(flushingUsers.has(userId))return {sent:0,pending:readQueue(userId).length};
   flushingUsers.add(userId);
   let sent=0;

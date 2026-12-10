@@ -1711,13 +1711,18 @@ ${chunk}`;
           const rule=XP_CAPS[source];if(!rule||key.length<8||key.length>128)return json({error:"invalid_xp_event"},400);
           const requested=Number(body.amount);const amount=Math.floor(requested);
           if(!Number.isFinite(amount)||amount<1||amount>rule.amount)return json({error:"xp_amount_out_of_range",max:rule.amount},400);
-          const exists=await env.DB!.prepare("SELECT id FROM xp_transactions WHERE user_id=? AND idempotency_key=?").bind(user.id,key).first();
-          if(exists)return json({awarded:0,duplicate:true});
           const today=new Date().toISOString().slice(0,10);
-          const daily=await env.DB!.prepare("SELECT COALESCE(SUM(amount),0) AS total FROM xp_transactions WHERE user_id=? AND source=? AND created_at>=?").bind(user.id,source,today).first<{total:number}>();
-          if((daily?.total||0)+amount>rule.daily)return json({error:"daily_xp_cap",cap:rule.daily},429);
           const id=crypto.randomUUID();
-          await env.DB!.prepare("INSERT INTO xp_transactions(id,user_id,source,amount,idempotency_key,metadata_json) VALUES(?,?,?,?,?,?)").bind(id,user.id,source,amount,key,JSON.stringify(body.metadata||{})).run();
+          // Enforce idempotency and the per-source daily cap in the same write.
+          // A separate SELECT followed by INSERT can race across concurrent requests.
+          const inserted=await env.DB!.prepare(
+            "INSERT OR IGNORE INTO xp_transactions(id,user_id,source,amount,idempotency_key,metadata_json) SELECT ?,?,?,?,?,? WHERE (SELECT COALESCE(SUM(amount),0) FROM xp_transactions WHERE user_id=? AND source=? AND created_at>=?) + ? <= ?"
+          ).bind(id,user.id,source,amount,key,JSON.stringify(body.metadata||{}),user.id,source,today,amount,rule.daily).run();
+          if((inserted.meta?.changes??0)!==1){
+            const exists=await env.DB!.prepare("SELECT id FROM xp_transactions WHERE user_id=? AND idempotency_key=?").bind(user.id,key).first();
+            if(exists)return json({awarded:0,duplicate:true});
+            return json({error:"daily_xp_cap",cap:rule.daily},429);
+          }
           return json({awarded:amount,duplicate:false,totalXp:(await env.DB!.prepare("SELECT COALESCE(SUM(amount),0) AS total FROM xp_transactions WHERE user_id=?").bind(user.id).first<{total:number}>())?.total||0});
         }
         if(url.pathname==="/api/ranking/global"||url.pathname==="/api/ranking/season"||url.pathname==="/api/ranking/friends"){

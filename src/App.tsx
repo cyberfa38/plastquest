@@ -160,6 +160,10 @@ function deriveRewardXPEvents(previous:AppState,next:AppState):XPEventMeta[]{
    if(amount)events.push({id:key,source:'quest',amount,metadata:{rewardKey:key}});
   }else if(streakRewards[key]){
    events.push({id:key,source:'quest',amount:streakRewards[key],metadata:{rewardKey:key}});
+  }else if(key.startsWith('oral-mastery:')){
+   events.push({id:key,source:'achievement',amount:50,metadata:{rewardKey:key}});
+  }else if(key.startsWith('oral-review:')){
+   events.push({id:key,source:'review',amount:25,metadata:{rewardKey:key}});
   }
  }
  return events;
@@ -274,6 +278,7 @@ export default function App(){
    const reviewedToday=new Set(q.reviewTags||[]);
    let trackedWeakPoint=false;
    let masteryReward=0;
+   const masteryRewardKeys:string[]=[];
    let dueReview=false;
    for(const tag of weakTags){
     const weakKey=tag.toLowerCase();
@@ -283,14 +288,15 @@ export default function App(){
     const successStreak=percent>=80?(prior?.successStreak||0)+1:0;
     const mastered=percent>=80?(prior?.mastered||successStreak>=3):false;
     nextWeakPointMastery[weakKey]={tag,attempts:(prior?.attempts||0)+1,successStreak,mastered,lastScore:percent,lastReviewed:record.date};
-    if(mastered&&!prior?.mastered)masteryReward+=50;
+    if(mastered&&!prior?.mastered){masteryReward+=50;masteryRewardKeys.push('oral-mastery:'+record.sessionId+':'+weakKey);}
     const dueNow=weakMissionCandidates.some(w=>w.tag.toLowerCase()===weakKey&&w.dueDays>=0);
     if(dueNow&&!reviewedToday.has(weakKey)){dueReview=true;reviewedToday.add(weakKey);}
    }
    const dailyReviewState=dueReview?dailyState({...prev,dailyQuest:{...q,reviewTags:[...reviewedToday]}},'review'):prev;
    const dailyNext=dailyReviewState.dailyQuest||q;
    const dailyReviewReward=dueReview?25:0;
-   return {...prev,rewardLedger:[...(prev.rewardLedger||[]),rewardKey],streak:dailyReviewState.streak,xp:(prev.xp||0)+record.xpAwarded+masteryReward+dailyReviewReward,reviewCount:(prev.reviewCount||0)+(trackedWeakPoint?1:0),dailyQuest:dailyNext,aiOralHistory:[record,...(prev.aiOralHistory||[])].slice(0,50),masteryRecords:{...(prev.masteryRecords||{}),[key]:mastery},oralWeakPointMastery:nextWeakPointMastery,adaptiveMissions:missionNext,activeAdaptiveMission:missionMatches&&missionAfter?.mastered?null:activeMission};
+   const dailyReviewRewardKeys=dueReview?['oral-review:'+record.sessionId]:[];
+   return {...prev,rewardLedger:[...(dailyReviewState.rewardLedger||prev.rewardLedger||[]),rewardKey,...masteryRewardKeys,...dailyReviewRewardKeys],streak:dailyReviewState.streak,xp:(dailyReviewState.xp||prev.xp||0)+record.xpAwarded+masteryReward+dailyReviewReward,reviewCount:(prev.reviewCount||0)+(trackedWeakPoint?1:0),dailyQuest:dailyNext,aiOralHistory:[record,...(prev.aiOralHistory||[])].slice(0,50),masteryRecords:{...(prev.masteryRecords||{}),[key]:mastery},oralWeakPointMastery:nextWeakPointMastery,adaptiveMissions:missionNext,activeAdaptiveMission:missionMatches&&missionAfter?.mastered?null:activeMission};
   },{id:rewardKey,source:'oral',amount:record.xpAwarded,metadata:{sessionId:record.sessionId,topic:record.topic}});
  };
  const complete=(id:string,points:number)=>{if(done.includes(id))return;setState(prev=>reconcileRewards({...dailyState(prev,'case'),done:[...(prev.done||[]),id],xp:(prev.xp||0)+points}),{id:'case-complete:'+id,source:'case',amount:points,metadata:{caseId:id}})};

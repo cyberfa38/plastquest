@@ -1,6 +1,6 @@
 import { betterAuth } from "better-auth";
 import { buildBossSession, getBossWorlds, getBossWorldQuestionCounts } from "../src/data/bossExamSources";
-import { claimAiIdempotency, completeAiIdempotency, releaseAiIdempotency, calculateFiveDomainAverage, computeCooldownSeconds, isAiModelCoolingDown, readAiCache, sha256Key, writeAiCache, writeAiModelCooldown } from "./ai-reliability";
+import { claimAiIdempotency, completeAiIdempotency, releaseAiIdempotency, calculateFiveDomainAverage, computeCooldownSeconds, isAiModelCoolingDown, readAiCache, recordAiReliabilityMetric, sha256Key, writeAiCache, writeAiModelCooldown } from "./ai-reliability";
 
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -376,8 +376,10 @@ async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600, opti
     cacheKey = await sha256Key([options.cache.feature, options.cache.normalizedInput, options.cache.targetLang, options.cache.promptVersion]);
     const cached = await readAiCache(env.DB, cacheKey).catch(() => null);
     if (cached && typeof cached.response?.text === "string" && cached.response.text.trim()) {
+      await recordAiReliabilityMetric(env.DB, { feature: options.cache.feature, event: "cache_hit", model: cached.model });
       return { text: cached.response.text, status: 200, model: cached.model, providerMs: 0, attemptCount: 0, fallbackUsed: false };
     }
+    await recordAiReliabilityMetric(env.DB, { feature: options.cache.feature, event: "cache_miss" });
   }
   if (!env.GEMINI_API_KEY) throw new Error("gemini_not_configured");
   const maxAttempts = Math.max(1, Math.min(3, options.maxAttempts ?? AI_PROVIDER_OPTIONS.maxAttempts));
@@ -405,6 +407,7 @@ async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600, opti
     const model = models[modelIndex];
     if (env.DB && await isAiModelCoolingDown(env.DB, model).catch(() => false)) {
       cooldownSkipped++;
+      await recordAiReliabilityMetric(env.DB, { feature: options.cache?.feature || options.feature || "ai", event: "model_cooldown_skip", model });
       lastModel = model;
       lastCategory = "model_cooldown";
       if (modelIndex === 0) { fallbackReason = "model_cooldown"; fallbackFromModel = model; }
@@ -1247,7 +1250,7 @@ export default {
         const days = Number.isFinite(requestedDays) ? Math.min(90, Math.max(1, requestedDays)) : 14;
         const timezoneOffsetMinutes = Math.max(-840, Math.min(840, Number.parseInt(url.searchParams.get("tzOffsetMinutes") || "0", 10) || 0));
         const since = new Date(Date.now() - timezoneOffsetMinutes * 60000 - (days - 1) * 86400000).toISOString().slice(0, 10);
-        const [summary, daily, recentFailures, audioSummary, audioRecent] = await Promise.all([
+        const [summary, daily, recentFailures, audioSummary, audioRecent, reliability] = await Promise.all([
           env.DB.prepare(
             `SELECT feature, model, outcome, category, fallback_reason, fallback_from_model,
                     primary_status_code, primary_provider_status, primary_provider_reason,
@@ -1290,11 +1293,16 @@ export default {
              FROM audio_transcription_metrics
              WHERE day >= ? AND (outcome = 'failure' OR fallback_used = 1)
              ORDER BY id DESC LIMIT 30`
+          ).bind(since).all(),
+          env.DB.prepare(
+            `SELECT day, feature, event, model, count
+             FROM ai_reliability_metrics_daily
+             WHERE day >= ? ORDER BY day, feature, event, model LIMIT 1000`
           ).bind(since).all()
         ]);
         return json({ days, since, summary: summary.results, daily: daily.results,
           recentFailures: recentFailures.results, audioSummary: audioSummary.results,
-          audioRecent: audioRecent.results });
+          audioRecent: audioRecent.results, reliability: reliability.results });
       }
       if (url.pathname === "/api/translate/telemetry" && request.method === "POST") {
         const sessionResult = await requireSession(request, env, url.origin);
@@ -2065,7 +2073,7 @@ ${chunk}`;
         const tutorKey = typeof (input as any).idempotency_key === "string" ? (input as any).idempotency_key : request.headers.get("Idempotency-Key");
         const tutorIdempotency = env.DB ? await claimAiIdempotency(env.DB,sessionResult.user.id,"ai_tutor",tutorKey,await sha256Key([topic,mode,question,context])) : {kind:"disabled" as const};
         if (tutorIdempotency.kind === "replay") return json(tutorIdempotency.response);
-        if (tutorIdempotency.kind === "busy") return json({error:"request_in_progress",message:"This request is already being processed. Please wait a moment."},409);
+        if (tutorIdempotency.kind === "busy" || tutorIdempotency.kind === "mismatch") return json({error:"request_in_progress",message:"This request is already being processed. Please wait a moment."},409);
         const entitlement=await getEntitlement(env,sessionResult.user.id);
         const quota=await reserveAiUsage(env,sessionResult.user.id,"ai_tutor",AI_DAILY_LIMITS[entitlement.plan].ai_tutor);
         if(!quota.ok){if(env.DB)await releaseAiIdempotency(env.DB,tutorIdempotency);return json({error:"ai_quota_exceeded",feature:"ai_tutor",limit:quota.limit,used:quota.used,remaining:Math.max(0,quota.limit-quota.used-quota.reserved),plan:entitlement.plan},429);}
@@ -2261,7 +2269,7 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
         const oralIdempotencyKey = typeof body.idempotency_key === "string" ? body.idempotency_key : request.headers.get("Idempotency-Key");
         const oralIdempotency = env.DB ? await claimAiIdempotency(env.DB,sessionResult.user.id,"ai_oral_exam",oralIdempotencyKey,await sha256Key([stage,topic,examProfile,oralSessionId,JSON.stringify(body.history||[])])) : {kind:"disabled" as const};
         if (oralIdempotency.kind === "replay") return json(oralIdempotency.response);
-        if (oralIdempotency.kind === "busy") return json({error:"request_in_progress",message:"This exam request is already being processed. Please wait a moment."},409);
+        if (oralIdempotency.kind === "busy" || oralIdempotency.kind === "mismatch") return json({error:"request_in_progress",message:"This exam request is already being processed. Please wait a moment."},409);
         let oralIdempotencyCompleted = false;
         try {
         const history: Array<{question:string;answer:string}> = Array.isArray(body.history) ? body.history.slice(-5).map((t:any)=>({question:String(t.question||"").slice(0,1200),answer:String(t.answer||"").slice(0,3000)})) : [];

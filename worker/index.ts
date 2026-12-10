@@ -231,12 +231,12 @@ function calculateOralExamScore(
   // Explicit examples are intentionally limited to immediate threats or
   // actions that could cause major irreversible harm in the presented case.
   const highRiskSafetyPatterns = [
-    /no\\s+(?:airway|breathing|circulation)\\s+(?:assessment|management)/,
-    /miss(?:ed|ing)?\\s+(?:acute\\s+)?compartment\\s+syndrome/,
-    /ignore(?:d)?\\s+(?:vascular\\s+)?compromise/,
-    /fail(?:ed|ure)?\\s+to\\s+(?:recognise|recognize|address)\\s+(?:limb[- ]?threatening|life[- ]?threatening|vascular\\s+compromise)/,
-    /delay(?:ed|ing)?\\s+(?:urgent\\s+)?revasculari[sz]ation/,
-    /unsafe\\s+(?:airway|resuscitation|hemorrhage)\\s+management/,
+    /(?:airway|breathing|circulation) assessment (?:was )?not (?:performed|mentioned)/,
+    /(?:acute )?compartment syndrome (?:was )?missed/,
+    /vascular compromise (?:was )?ignored/,
+    /(?:limb-threatening|life-threatening) (?:injury|condition) (?:was )?not recognised/,
+    /urgent revasculari[sz]ation (?:was )?delayed/,
+    /unsafe (?:airway|resuscitation|hemorrhage) management/,
   ];
   if (highRiskSafetyPatterns.some(pattern => pattern.test(criticalText))) {
     score = Math.min(score, 5.0);

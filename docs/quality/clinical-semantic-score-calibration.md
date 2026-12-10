@@ -69,3 +69,21 @@ Review disagreements, unexpected score patterns, and any safety-critical failure
 - The benchmark contains only four cases and 12 variants. Results are diagnostic and cannot be generalised to all plastic-surgery topics or users.
 - Use synthetic educational answers only. Never enter real patient data, identifiable information, API keys, or confidential clinical records.
 - A passing calibration check is not clinical validation and must not be presented as certification of medical safety.
+
+
+## Generate a blinded reviewer packet
+
+Generate a standalone Markdown packet containing the four case prompts, assessment criteria, safety checks, and all 12 candidate answers:
+
+```bash
+npm run prepare:clinical-semantic-review -- --reviewer reviewer-a --seed reviewer-a
+```
+
+The command writes two files by default:
+
+- `/tmp/semantic-score-review.md`: share this with the reviewer. Answers are labelled A/B/C in a seed-specific order; intended classifications and benchmark rationales are hidden.
+- `/tmp/semantic-score-review.answer-key.json`: private coordinator file mapping blinded labels to benchmark variant IDs and classifications. Never share it with the reviewer.
+
+Generate a separate packet for each reviewer with a distinct alias and seed (for example, `reviewer-b`). Reviewers should score independently and must not see model scores or each other's scores. After review, use the private answer key to transfer reviewer scores into that reviewer's separate copy of the calibration results file. Keep the committed template unchanged.
+
+The packet generator reads only the synthetic educational benchmark and template. It does not call Gemini, use patient data, or change production scoring. Its input contract is checked during the build.

@@ -1,0 +1,31 @@
+import { describe, expect, it } from 'vitest';
+import { getDomains, getTopicById, getTopicsByDomain, resolveLegacyTopicId } from './curriculumDomainRegistry';
+import { resolveLegacyProgressTopicIds } from './legacyCurriculumProgress';
+
+describe('curriculum registry read-only wrapper', () => {
+  it('exposes all eight typed domains and 145 topics', () => {
+    expect(getDomains()).toHaveLength(8);
+    expect(getDomains().flatMap(domain => getTopicsByDomain(domain.id))).toHaveLength(145);
+    expect(getTopicById('facial-fractures')?.title).toBe('Facial fractures');
+  });
+  it('resolves canonical titles, legacy world keys and known historic lesson labels', () => {
+    expect(resolveLegacyTopicId('Wound healing')).toBe('wound-healing');
+    expect(resolveLegacyTopicId('Head & Neck::Facial fractures')).toBe('facial-fractures');
+    expect(resolveLegacyTopicId('study::Breast::Autologous breast reconstruction')).toBe('autologous-reconstruction');
+    expect(resolveLegacyTopicId('Implant-based breast reconstruction')).toBe('implant-reconstruction');
+    expect(resolveLegacyTopicId('unknown-world::unreleased topic')).toBeUndefined();
+  });
+  it('projects actual persisted progress shapes without mutating or deleting legacy keys', () => {
+    const completedTopics = ['Foundations::Wound healing', 'Breast::Autologous reconstruction', 'legacy-world::unknown topic'];
+    const studyProgress = {
+      'study::Head & Neck::Facial fractures': { mastery: 75 },
+      'study::Breast::Autologous breast reconstruction': { mastery: 50 }
+    };
+    const beforeCompleted = [...completedTopics];
+    const beforeStudy = Object.keys(studyProgress);
+    const result = resolveLegacyProgressTopicIds({ completedTopics, studyProgress });
+    expect(result).toEqual(['wound-healing', 'autologous-reconstruction', 'facial-fractures']);
+    expect(completedTopics).toEqual(beforeCompleted);
+    expect(Object.keys(studyProgress)).toEqual(beforeStudy);
+  });
+});

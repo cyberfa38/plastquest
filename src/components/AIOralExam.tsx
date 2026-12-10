@@ -90,6 +90,7 @@ export default function AIOralExam({onComplete,initialTopic,onQuotaReached}:Prop
  const [transcriptionUsage,setTranscriptionUsage]=useState<{used:number;limit:number;remaining:number;resetsAt?:string}|null>(null);
  useEffect(()=>{fetch('/api/entitlements',{credentials:'include'}).then(async r=>r.ok?await r.json():null).then(d=>{if(d)setEntitlements(d)}).catch(()=>{});fetch('/api/audio/transcription-usage',{credentials:'include'}).then(async r=>r.ok?await r.json():null).then(d=>{if(d&&typeof d.remaining==='number')setTranscriptionUsage(d)}).catch(()=>{});fetch('/api/ai/oral-exam/sessions',{credentials:'include'}).then(async r=>r.ok?await r.json():null).then(d=>{if(d&&Array.isArray(d.sessions))setSavedSessions(d.sessions)}).catch(()=>{});},[]);
  useEffect(()=>{if(!started||result||!examStartedAt)return;const timer=window.setInterval(()=>{const now=Date.now();setElapsedSeconds(Math.floor((now-examStartedAt)/1000));setQuestionSeconds(questionStartedAt?Math.floor((now-questionStartedAt)/1000):0)},1000);return()=>window.clearInterval(timer)},[started,result,examStartedAt,questionStartedAt]);
+ const MAX_RECORDING_DURATION_MS = 6 * 60 * 1000;
  const mediaRecorderRef=useRef<MediaRecorder|null>(null);
  const audioChunksRef=useRef<Blob[]>([]);const speechRecognitionRef=useRef<any>(null);
  async function voiceInput(){

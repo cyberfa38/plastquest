@@ -2,7 +2,7 @@ import { env, exports } from "cloudflare:workers";
 import { http, HttpResponse } from "msw";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { network } from "./network";
-import { calculateFiveDomainAverage } from "../worker/ai-reliability";
+import { calculateFiveDomainAverage, computeCooldownSeconds } from "../worker/ai-reliability";
 
 const GEMINI_URL = /^https:\/\/generativelanguage\.googleapis\.com\/v1beta\/models\/[^/]+:generateContent$/;
 const PRIMARY_MODEL = "gemini-3.1-flash-lite";
@@ -1097,6 +1097,9 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
   });
 
   it("uses only the five rubric scores for deterministic one-decimal averaging", () => {
+    expect(computeCooldownSeconds("120",false)).toBe(120);
+    expect(computeCooldownSeconds(null,true)).toBe(6*60*60);
+    expect(computeCooldownSeconds("28800",true)).toBe(8*60*60);
     expect(calculateFiveDomainAverage({
       safety_and_prioritisation:5,
       clinical_knowledge:9,

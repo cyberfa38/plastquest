@@ -120,9 +120,9 @@ def test_worker_route_contracts():
     check('await settleAiReservation(env,sessionResult.user.id,quota.reservationId,"released")' in tutor,
           "Tutor provider/parse failures must release the reservation")
 
-    check('const AI_FALLBACK_MODELS = ["gemini-3.6-flash", "gemini-3.5-flash-lite"] as const;' in WORKER and 'const AI_PROVIDER_OPTIONS = { maxAttempts: 1, retryDelayMs: 400, timeoutMs: 20000 };' in WORKER and 'const configuredPrimary = env.GEMINI_MODEL?.trim() || "gemini-3.8-flash";' in WORKER,
+    check('const AI_FALLBACK_MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"] as const;' in WORKER and 'const AI_PROVIDER_OPTIONS = { maxAttempts: 1, retryDelayMs: 400, timeoutMs: 20000 };' in WORKER and 'const configuredPrimary = env.GEMINI_MODEL?.trim() || "gemini-3.8-flash";' in WORKER,
           "All AI features must share the bounded provider retry and timeout policy")
-    check('models: Array.from(new Set([modelName, "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash"]))' in WORKER and 'expectJson: true,' in WORKER and 'validateJson: (value: any) => typeof value?.translation === "string"' in WORKER,
+    check('models: Array.from(new Set([modelName, ...AI_FALLBACK_MODELS]))' in WORKER and 'expectJson: true,' in WORKER and 'validateJson: (value: any) => typeof value?.translation === "string"' in WORKER,
           "Translation must use the shared fallback order and validate JSON before accepting a model response")
     check('options.maxAttempts ?? AI_PROVIDER_OPTIONS.maxAttempts' in WORKER and
           'options.retryDelayMs ?? AI_PROVIDER_OPTIONS.retryDelayMs' in WORKER,

@@ -292,6 +292,16 @@ export default function App(){
   <div className="dashboard-hud-item dashboard-health"><BatteryFull size={18}/><span><small>{t('dashboard.health')}</small><b>{progression.health}</b></span></div>
   <div className="dashboard-hud-item dashboard-xp"><Zap size={17}/><span><small>{t('dashboard.totalXp')}</small><b>{progression.xp.toLocaleString()}</b></span></div>
  </section>
+ <section className="dashboard-level-progress" aria-label="Level progress">
+  <div className="dashboard-level-progress-head">
+   <div className="dashboard-level-identity"><span className="dashboard-level-mark"><Trophy size={15}/></span><div><small>LEVEL {level}</small><b>{levelInfo.levelName}</b></div></div>
+   <div className="dashboard-level-next">{levelInfo.maxLevel?<><b>MAX LEVEL</b><small>Legendary Surgeon</small></>:<><b>LEVEL {level+1}</b><small>{Math.max(0,levelInfo.nextLevelXp-levelXp).toLocaleString()} XP to go</small></>}</div>
+  </div>
+  <div className="dashboard-level-track" role="progressbar" aria-label="Progress to next level" aria-valuemin={0} aria-valuemax={100} aria-valuenow={levelInfo.maxLevel?100:Math.min(100,Math.floor(levelXp/Math.max(1,levelInfo.nextLevelXp)*100))}>
+   <span style={{width:(levelInfo.maxLevel?100:Math.min(100,levelXp/Math.max(1,levelInfo.nextLevelXp)*100))+'%'}}/>
+  </div>
+  <div className="dashboard-level-progress-meta"><span>{levelInfo.maxLevel?'All levels unlocked':levelXp.toLocaleString()+' / '+levelInfo.nextLevelXp.toLocaleString()+' XP'}</span><b>{levelInfo.maxLevel?'100%':Math.floor(levelXp/Math.max(1,levelInfo.nextLevelXp)*100)+'%'}</b></div>
+ </section>
  <section className="daily-challenge-hero">
   {caseRegistry.length>0&&(()=>{const now=new Date();const dayOfYear=Math.floor((Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate())-Date.UTC(now.getUTCFullYear(),0,0))/86400000);const dailyCase=caseRegistry[dayOfYear%caseRegistry.length];return <button className="daily-challenge-button" onClick={()=>{setChallengeCaseId(dailyCase.id);setActiveChallengeId(undefined);setPage('Case Arena')}}><span className="daily-challenge-kicker"><Sparkles size={14}/> {t('dashboard.todayChallenge')} <span>+ XP</span></span><span className="daily-challenge-title">{t('dashboard.dailyClinical')}</span><span className="daily-challenge-description">{t('dashboard.challengeDescription')}</span><span className="daily-challenge-case"><Stethoscope size={16}/><b>{dailyCase.title}</b><span>{t('dashboard.startRound')} <ChevronRight size={16}/></span></span></button>})()}
  </section>

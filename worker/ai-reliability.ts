@@ -59,27 +59,23 @@ export async function claimAiIdempotency(db: AiReliabilityDb, userId: string, fe
   const safeKey = key.trim().slice(0,128);
   if (!safeKey) return {kind:"disabled"};
   const now = new Date().toISOString();
-  await db.prepare(`INSERT OR IGNORE INTO ai_request_idempotency(user_id,feature,idempotency_key,request_hash,status,response_json,created_at,expires_at)
+  const inserted = await db.prepare(`INSERT OR IGNORE INTO ai_request_idempotency(user_id,feature,idempotency_key,request_hash,status,response_json,created_at,expires_at)
     VALUES(?,?,?,?,'in_progress',NULL,?,?)`).bind(userId,feature,safeKey,requestHash,now,isoAfter(24*60*60)).run();
+  if ((inserted.meta?.changes ?? 0) === 1) return {kind:"claimed",userId,feature,key:safeKey};
   let row = await db.prepare("SELECT request_hash,status,response_json,expires_at FROM ai_request_idempotency WHERE user_id=? AND feature=? AND idempotency_key=?")
     .bind(userId,feature,safeKey).first<{request_hash:string;status:string;response_json:string|null;expires_at:string}>();
   if (row && row.expires_at <= now) {
-    await db.prepare(`UPDATE ai_request_idempotency SET request_hash=?,status='in_progress',response_json=NULL,created_at=?,expires_at=?
+    const reclaimed = await db.prepare(`UPDATE ai_request_idempotency SET request_hash=?,status='in_progress',response_json=NULL,created_at=?,expires_at=?
       WHERE user_id=? AND feature=? AND idempotency_key=? AND expires_at<=?`)
       .bind(requestHash,now,isoAfter(24*60*60),userId,feature,safeKey,now).run();
+    if ((reclaimed.meta?.changes ?? 0) === 1) return {kind:"claimed",userId,feature,key:safeKey};
     row = await db.prepare("SELECT request_hash,status,response_json,expires_at FROM ai_request_idempotency WHERE user_id=? AND feature=? AND idempotency_key=?")
       .bind(userId,feature,safeKey).first<{request_hash:string;status:string;response_json:string|null;expires_at:string}>();
   }
-  if (!row) return {kind:"busy"};
-  if (row.request_hash !== requestHash) return {kind:"busy"};
+  if (!row || row.request_hash !== requestHash) return {kind:"busy"};
   if (row.status === "completed" && row.response_json) {
     try { return {kind:"replay",response:JSON.parse(row.response_json)}; } catch {}
   }
-  // A newly inserted row is claimed by this request. D1 INSERT OR IGNORE makes
-  // concurrent duplicates observe the same in-progress row and avoid provider calls.
-  const created = await db.prepare("SELECT created_at FROM ai_request_idempotency WHERE user_id=? AND feature=? AND idempotency_key=?")
-    .bind(userId,feature,safeKey).first<{created_at:string}>();
-  if (created?.created_at === now) return {kind:"claimed",userId,feature,key:safeKey};
   return {kind:"busy"};
 }
 export async function completeAiIdempotency(db: AiReliabilityDb, claim: IdempotencyClaim, response: unknown): Promise<void> {

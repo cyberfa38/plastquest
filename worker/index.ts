@@ -220,13 +220,9 @@ const ORAL_EXAM_RUBRIC_KEYS = [
  * relevant domain. These caps are deliberately narrow and require the model
  * to identify a concrete, case-specific safety failure in criticalOmissions.
  */
-function calculateOralExamScore(
-  rubricScores: Record<string, number>,
-  criticalOmissions: string[] = [],
-): number {
+function calculateOralExamScore(rubricScores: Record<string, number>): number {
   const average = ORAL_EXAM_RUBRIC_KEYS.reduce((sum, key) => sum + rubricScores[key], 0) / ORAL_EXAM_RUBRIC_KEYS.length;
-  const score = Math.round(average * 10) / 10;
-  return Math.max(0, Math.min(10, score));
+  return Math.round(Math.max(0, Math.min(10, average)) * 10) / 10;
 }
 
 const ORAL_WEAK_POINT_TAG_ALIASES: Record<string,string> = {
@@ -2210,7 +2206,7 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
           result.finished = true;
           // The server is the scoring authority: Gemini supplies the five clinical
           // domain scores, and the overall score is always their arithmetic mean.
-          result.score = calculateOralExamScore(result.rubricScores, result.criticalOmissions);
+          result.score = calculateOralExamScore(result.rubricScores);
           result.maxScore = 10;
         }
         try {

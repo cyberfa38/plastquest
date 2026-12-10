@@ -4,13 +4,8 @@ import { afterEach, describe, expect, it } from "vitest";
 import { network } from "./network";
 
 const GEMINI_URL = /^https:\/\/generativelanguage\.googleapis\.com\/v1beta\/models\/[^/]+:generateContent$/;
-const PRIMARY_MODEL = env.GEMINI_MODEL?.trim() || "gemini-3.8-flash";
-const MODEL_CHAIN = Array.from(new Set([
-  PRIMARY_MODEL,
-  "gemini-3.8-flash",
-  "gemini-3.6-flash",
-  "gemini-3.5-flash-lite",
-]));
+const PRIMARY_MODEL = "gemini-3.1-flash-lite";
+const MODEL_CHAIN = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"];
 let userCounter = 0;
 
 function geminiSuccess(payload: unknown) {
@@ -252,7 +247,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 1, reserved: 0 });
   });
 
-  it("fails over from the configured primary model to the first shared fallback for Tutor responses", async () => {
+  it("uses the available learner model chain for Tutor responses without calling exhausted models", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
     const seen: string[] = [];
     network.use(http.post(GEMINI_URL, ({ request }) => {
@@ -638,7 +633,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(requestedModels).toEqual(MODEL_CHAIN.slice(0, 2));
   });
 
-  it("falls back to Flash-Lite when both primary and Gemini 3.6 are unavailable", async () => {
+  it("returns a failure after both available learner models are unavailable", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
     const requestedModels: string[] = [];
     network.use(http.post(GEMINI_URL, ({ request }) => {
@@ -672,7 +667,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 1, reserved: 0 });
   });
 
-  it("uses Gemini 3.6 fallback when the primary Gemini model is rate limited", async () => {
+  it("uses Flash Lite fallback when the preferred learner model is rate limited", async () => {
     const { cookie } = await createAuthenticatedUser();
     const requestedModels: string[] = [];
     network.use(http.post(GEMINI_URL, ({ request }) => {
@@ -767,6 +762,48 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(requestedModels[1]).toBe(requestedModels[0]);
     expect(prompts[1]).toContain("RESPONSE SCHEMA REPAIR REQUIRED");
     expect(prompts[1]).toContain("summary must be a non-empty string");
+  });
+
+  it("releases the finalization lock after provider failure so the saved five-answer session can be retried immediately", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    mockGemini({ nextQuestion: "How would you assess the patient?" });
+    const started = await postAi("/api/ai/oral-exam", cookie, {
+      stage: "start", topic: "Hand trauma", examProfile: "EBOPRAS",
+    });
+    expect(started.status).toBe(200);
+    const { sessionId } = await started.json() as { sessionId: string };
+    const history = Array.from({ length: 5 }, (_, index) => ({
+      question: `Clinical question ${index + 1}: assess and manage the case.`,
+      answer: "I would assess the patient, document neurovascular and tendon findings, and plan treatment according to the injury.",
+    }));
+    await env.DB.prepare(
+      "UPDATE ai_oral_exam_sessions SET turns_json=? WHERE id=? AND user_id=?"
+    ).bind(JSON.stringify(history.slice(0, 4)), sessionId, userId).run();
+
+    network.use(http.post(GEMINI_URL, () =>
+      HttpResponse.json({ error: { status: "UNAVAILABLE" } }, { status: 503 })
+    ));
+    const payload = {
+      stage: "continue", sessionId, topic: "Hand trauma", examProfile: "EBOPRAS", history,
+    };
+    const failed = await postAi("/api/ai/oral-exam", cookie, payload);
+    expect(failed.status).toBe(502);
+    const afterFailure = await env.DB.prepare(
+      "SELECT status, pending_answer, in_flight_token FROM ai_oral_exam_sessions WHERE id=? AND user_id=?"
+    ).bind(sessionId, userId).first<{ status: string; pending_answer: string; in_flight_token: string | null }>();
+    expect(afterFailure?.status).toBe("active");
+    expect(afterFailure?.pending_answer).toBe(history[4].answer);
+    expect(afterFailure?.in_flight_token).toBeNull();
+
+    mockGemini(oralFinalReport(history));
+    const retried = await postAi("/api/ai/oral-exam", cookie, payload);
+    expect(retried.status).toBe(200);
+    expect((await retried.json() as { finished: boolean }).finished).toBe(true);
+    const saved = await env.DB.prepare(
+      "SELECT status, result_json FROM ai_oral_exam_sessions WHERE id=? AND user_id=?"
+    ).bind(sessionId, userId).first<{ status: string; result_json: string }>();
+    expect(saved?.status).toBe("completed");
+    expect(JSON.parse(saved!.result_json).questionReviews).toHaveLength(5);
   });
 
   it("marks a final Oral Exam response as finished even when Gemini omits the finished flag", async () => {

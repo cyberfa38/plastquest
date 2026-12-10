@@ -97,6 +97,42 @@ function periodBounds(period:RankingPeriod, now=new Date()){
 }
 const XP_CAPS:Record<string,{amount:number;daily:number}>={learn:{amount:10,daily:100},recall:{amount:15,daily:150},case:{amount:30,daily:180},oral:{amount:25,daily:150},review:{amount:10,daily:100},boss:{amount:50,daily:250},quest:{amount:60,daily:300},achievement:{amount:100,daily:300}};
 
+const TRANSCRIPTION_PRIMARY_MODEL = "@cf/openai/whisper-large-v3-turbo";
+const TRANSCRIPTION_FALLBACK_MODEL = "@cf/openai/whisper";
+// Whisper's legacy fallback accepts a byte-number array rather than the
+// primary model's Base64 payload. Bound that conversion to protect Worker memory.
+const TRANSCRIPTION_FALLBACK_MAX_BYTES = 4 * 1024 * 1024;
+async function runTranscriptionWithFallback(env: Env, bytes: Uint8Array, audioBase64: string): Promise<{text:string;model:string}> {
+  if (!env.AI) throw new Error("transcription_not_configured");
+  const initialPrompt = "Plastic surgery and EBOPRAS terminology: debridement, anastomosis, replantation, vascular compromise, avulsion injury, pedicled flap, perforator, recipient vessel, sensibility, tendon repair, nerve repair, graft, reconstruction, flap necrosis, ischemia, Doppler ultrasonography. Transcribe spoken English accurately.";
+  let primaryError: unknown = null;
+  try {
+    const result: any = await env.AI.run(TRANSCRIPTION_PRIMARY_MODEL, {
+      audio: audioBase64,
+      language: "en",
+      task: "transcribe",
+      initial_prompt: initialPrompt
+    });
+    const text = typeof result?.text === "string" ? result.text.trim() : "";
+    if (text) return { text, model: "whisper-large-v3-turbo" };
+  } catch (error) {
+    primaryError = error;
+  }
+
+  // The standard Whisper model accepts an array of unsigned audio bytes.
+  // Avoid allocating this larger representation for uploads above 4 MB.
+  if (bytes.byteLength > TRANSCRIPTION_FALLBACK_MAX_BYTES) {
+    if (primaryError) throw primaryError;
+    throw new Error("transcription_empty_primary_fallback_skipped_large_audio");
+  }
+  const fallback: any = await env.AI.run(TRANSCRIPTION_FALLBACK_MODEL, {
+    audio: Array.from(bytes)
+  });
+  const text = typeof fallback?.text === "string" ? fallback.text.trim() : "";
+  return { text, model: "whisper" };
+}
+
+
 // Shared clinical reliability baseline for every learner-facing AI feature.
 // Feature-specific prompts remain responsible for their own task and output schema.
 // Keep the stable primary model, with two independent fallbacks for quota,
@@ -1953,18 +1989,13 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
           const chunkSize = 0x8000;
           for (let i = 0; i < bytes.length; i += chunkSize) binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
           const audioBase64 = btoa(binary);
-          const result:any = await env.AI.run("@cf/openai/whisper-large-v3-turbo", {
-            audio: audioBase64,
-            language: "en",
-            task: "transcribe",
-            initial_prompt: "Plastic surgery and EBOPRAS terminology: debridement, anastomosis, replantation, vascular compromise, avulsion injury, pedicled flap, perforator, recipient vessel, sensibility, tendon repair, nerve repair, graft, reconstruction, flap necrosis, ischemia, Doppler ultrasonography. Transcribe spoken English accurately."
-          });
-          const text = typeof result?.text === "string" ? result.text.trim() : "";
+          const transcription = await runTranscriptionWithFallback(env, bytes, audioBase64);
+          const text = transcription.text;
           if (!text) {
             if(env.DB) await env.DB.prepare("UPDATE audio_transcription_usage SET count=MAX(0,count-1),updated_at=CURRENT_TIMESTAMP WHERE user_id=? AND usage_date=?").bind(sessionResult.user.id,today).run();
             return json({error:"transcription_empty",message:"No speech was detected. Please try again."},422);
           }
-          return json({text,model:"whisper-large-v3-turbo"});
+          return json({text,model:transcription.model});
         } catch (error) {
           const diagnostic=error instanceof Error?error.message:String(error);
           console.error("Workers AI transcription error",diagnostic);

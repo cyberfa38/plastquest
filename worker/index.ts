@@ -318,7 +318,8 @@ const ORAL_EXAM_FULL_RESPONSE_SCHEMA = { type:"OBJECT", properties:{
   stepByStepManagement:{type:"ARRAY",items:{type:"OBJECT",properties:{step:{type:"STRING"},action:{type:"STRING"},rationale:{type:"STRING"}},required:["step","action","rationale"]}},
   biologicalOptimization:{type:"ARRAY",items:{type:"STRING"}},perioperativePlan:{type:"ARRAY",items:{type:"STRING"}},
   complicationsAndMonitoring:{type:"ARRAY",items:{type:"OBJECT",properties:{complication:{type:"STRING"},monitoring:{type:"STRING"},action:{type:"STRING"}},required:["complication","monitoring","action"]}},
-  rehabilitationAndFollowUp:{type:"ARRAY",items:{type:"STRING"}},idealOralAnswer:{type:"STRING"}
+  rehabilitationAndFollowUp:{type:"ARRAY",items:{type:"STRING"}},idealOralAnswer:{type:"STRING"},
+  questionReviews:{type:"ARRAY",items:{type:"OBJECT",properties:{question:{type:"STRING"},candidateAnswer:{type:"STRING"},idealAnswer:{type:"STRING"},missingPoints:{type:"ARRAY",items:{type:"STRING"}},expectedPoints:{type:"ARRAY",items:{type:"STRING"}},whyItMatters:{type:"STRING"}},required:["question","candidateAnswer","idealAnswer","missingPoints","expectedPoints","whyItMatters"]}}
 },required:["summary","strengths","criticalOmissions","weakPointTags","rubricScores","questionReviews","caseSummary","prioritizedAssessment","focusedHistoryAndExamination","investigations","likelyDiagnosisAndClassification","stepByStepManagement","biologicalOptimization","perioperativePlan","complicationsAndMonitoring","rehabilitationAndFollowUp","idealOralAnswer"]};
 function isValidOralExamDynamicReport(value:any, history:Array<{question:string;answer:string}>):boolean {
   const text=(item:unknown):item is string=>typeof item==="string"&&item.trim().length>0;

@@ -52,12 +52,17 @@ const templateById = new Map(template.entries.map(entry => [entry.variantId, ent
 const results = JSON.parse(JSON.stringify(template));
 const resultById = new Map(results.entries.map(entry => [entry.variantId, entry]));
 const seen = new Set();
-const answerBlocks = [...packet.matchAll(/^### Answer ([A-Z])\s*$([\s\S]*?)(?=^### Answer [A-Z]\s*$|^## Case:|^## Completion check|\s*$)/gm)];
-if (answerBlocks.length !== 12) fail(`expected 12 answer sections in the completed packet, found ${answerBlocks.length}`);
+const answerHeadings = [...packet.matchAll(/^### Answer ([A-Z])\\s*$/gm)];
+if (answerHeadings.length !== 12) fail(`expected 12 answer sections in the completed packet, found ${answerHeadings.length}`);
 
-for (const match of answerBlocks) {
+for (let index = 0; index < answerHeadings.length; index += 1) {
+  const match = answerHeadings[index];
   const label = match[1];
-  const block = match[2];
+  const blockStart = match.index + match[0].length;
+  const nextAnswerStart = answerHeadings[index + 1]?.index;
+  const completionStart = packet.indexOf("## Completion check", blockStart);
+  const nextStart = nextAnswerStart ?? (completionStart >= 0 ? completionStart : packet.length);
+  const block = packet.slice(blockStart, nextStart);
   const before = packet.slice(0, match.index);
   const caseMatches = [...before.matchAll(/^## Case: (.+)$/gm)];
   const caseTitle = caseMatches.at(-1)?.[1];

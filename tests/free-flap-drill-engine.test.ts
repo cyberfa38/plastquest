@@ -4,7 +4,7 @@ import {
   createFreeFlapDrills,
   hasAnatomicalRootCollision,
   normalizeDrillText,
-} from '../src/LearningEngine/freeFlapDrillEngine';
+} from '../src/engines/freeFlapDrillEngine';
 
 describe('Free Flap Drill Engine', () => {
   it('generates the expected 28 questions from the 12 flap records', () => {
@@ -70,6 +70,21 @@ describe('Free Flap Drill Engine', () => {
       distribution[correctIndex] += 1;
     }
     expect(distribution).toEqual([7, 7, 7, 7]);
+    const positions = drills.map((drill) => drill.options.findIndex((option) => option.id === drill.correctOptionId));
+    expect(positions).not.toEqual(positions.map((_, index) => index % 4));
+  });
+
+  it('keeps Mathes–Nahai questions on the same correctOptionId contract with unique Type I–V choices', () => {
+    const mathesDrills = createFreeFlapDrills(freeFlaps, 'mathes-contract').filter((drill) => drill.kind === 'mathes');
+    expect(mathesDrills).toHaveLength(4);
+    for (const drill of mathesDrills) {
+      const optionTexts = drill.options.map((option) => option.text);
+      expect(new Set(optionTexts).size).toBe(4);
+      expect(optionTexts.every((option) => /^Type [1-5]$/.test(option))).toBe(true);
+      const correct = drill.options.filter((option) => option.id === drill.correctOptionId);
+      expect(correct).toHaveLength(1);
+      expect(correct[0].text).toBe(drill.explanation.split(':')[0]);
+    }
   });
 
   it('produces identical questions, options and answer positions for the same seed', () => {

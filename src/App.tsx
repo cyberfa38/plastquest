@@ -176,7 +176,7 @@ export default function App(){
     setState(merged);
    }catch(error){
     console.warn('[PLASTQUEST progress sync] Initial cloud restore unavailable; local progress remains available.',error);
-   }finally{if(active)syncRef.ready=true;}
+   }finally{if(active){syncRef.ready=true;setState(current=>({...current}));}}
   };
   void hydrate();
   return()=>{active=false;if(syncRef.timer!==null)window.clearTimeout(syncRef.timer);};

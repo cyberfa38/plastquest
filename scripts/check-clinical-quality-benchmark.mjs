@@ -15,7 +15,7 @@ if (!Array.isArray(benchmark.cases) || benchmark.cases.length < 6) fail("at leas
 const ids = new Set();
 const domains = new Set();
 const semanticTestIds = new Set();
-const semanticCoverageCases = new Set(["alt-perforator-anatomy", "autologous-breast-flap-selection", "breast-reconstruction-radiotherapy"]);
+const semanticCoverageCases = new Set(["alt-perforator-anatomy", "autologous-breast-flap-selection", "breast-reconstruction-radiotherapy", "acute-hand-trauma"]);
 for (const item of benchmark.cases) {
   if (!item.id || ids.has(item.id)) fail(`missing or duplicate case id: ${item.id}`);
   ids.add(item.id);

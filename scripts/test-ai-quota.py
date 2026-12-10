@@ -12,6 +12,7 @@ import threading
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 WORKER = (ROOT / "worker" / "index.ts").read_text(encoding="utf-8")
+ORAL_EXAM = (ROOT / "src" / "components" / "AIOralExam.tsx").read_text(encoding="utf-8")
 MIGRATION = ROOT / "migrations" / "0010_ai_feature_usage.sql"
 
 def check(condition, message):
@@ -129,6 +130,8 @@ def test_worker_route_contracts():
           "All Gemini callers must inherit the shared bounded retry policy")
     check('configuredPrimary,' in WORKER and '...(options.models?.length ? options.models : AI_FALLBACK_MODELS)' in WORKER,
           "Every Gemini feature must respect GEMINI_MODEL and then use the shared fallback chain")
+    check("const MAX_RECORDING_DURATION_MS = 6 * 60 * 1000;" in ORAL_EXAM and "MAX_RECORDING_DURATION_MS);" in ORAL_EXAM and "under 6 minutes" in ORAL_EXAM and "under 6 minutes" in WORKER,
+          "Whisper dictation must enforce and communicate the six-minute recording limit in both client and Worker")
     check('const TRANSCRIPTION_PRIMARY_MODEL = "@cf/openai/whisper-large-v3-turbo";' in WORKER and
           'const TRANSCRIPTION_FALLBACK_MODEL = "@cf/openai/whisper";' in WORKER,
           "Voice dictation must have a primary and compatible Whisper fallback model")

@@ -60,14 +60,14 @@ export async function claimAiIdempotency(db: AiReliabilityDb, userId: string, fe
   if (!safeKey) return {kind:"disabled"};
   const now = new Date().toISOString();
   const inserted = await db.prepare(`INSERT OR IGNORE INTO ai_request_idempotency(user_id,feature,idempotency_key,request_hash,status,response_json,created_at,expires_at)
-    VALUES(?,?,?,?,'in_progress',NULL,?,?)`).bind(userId,feature,safeKey,requestHash,now,isoAfter(24*60*60)).run();
+    VALUES(?,?,?,?,'in_progress',NULL,?,?)`).bind(userId,feature,safeKey,requestHash,now,isoAfter(5*60)).run();
   if ((inserted.meta?.changes ?? 0) === 1) return {kind:"claimed",userId,feature,key:safeKey};
   let row = await db.prepare("SELECT request_hash,status,response_json,expires_at FROM ai_request_idempotency WHERE user_id=? AND feature=? AND idempotency_key=?")
     .bind(userId,feature,safeKey).first<{request_hash:string;status:string;response_json:string|null;expires_at:string}>();
   if (row && row.expires_at <= now) {
     const reclaimed = await db.prepare(`UPDATE ai_request_idempotency SET request_hash=?,status='in_progress',response_json=NULL,created_at=?,expires_at=?
       WHERE user_id=? AND feature=? AND idempotency_key=? AND expires_at<=?`)
-      .bind(requestHash,now,isoAfter(24*60*60),userId,feature,safeKey,now).run();
+      .bind(requestHash,now,isoAfter(5*60),userId,feature,safeKey,now).run();
     if ((reclaimed.meta?.changes ?? 0) === 1) return {kind:"claimed",userId,feature,key:safeKey};
     row = await db.prepare("SELECT request_hash,status,response_json,expires_at FROM ai_request_idempotency WHERE user_id=? AND feature=? AND idempotency_key=?")
       .bind(userId,feature,safeKey).first<{request_hash:string;status:string;response_json:string|null;expires_at:string}>();

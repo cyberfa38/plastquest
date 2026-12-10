@@ -983,6 +983,7 @@ export default {
           await env.DB.batch([
             env.DB.prepare("DELETE FROM ai_evaluations WHERE user_id=?").bind(userId),
             env.DB.prepare("DELETE FROM ai_evaluation_usage WHERE user_id=?").bind(userId),
+            env.DB.prepare("DELETE FROM ai_request_idempotency WHERE user_id=?").bind(userId),
             env.DB.prepare("DELETE FROM verification WHERE identifier=?").bind(sessionResult.user.email || ""),
             env.DB.prepare("DELETE FROM subscription_events WHERE app_user_id=?").bind(userId),
             env.DB.prepare("DELETE FROM member_profiles WHERE user_id=?").bind(userId),

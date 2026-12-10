@@ -1972,7 +1972,7 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
         try { form = await request.formData(); } catch { return json({ error: "invalid_audio_upload" }, 400); }
         const audio = form.get("audio");
         if (!(audio instanceof File) || audio.size < 1) return json({ error: "audio_required" }, 400);
-        if (audio.size > 12 * 1024 * 1024) return json({ error: "audio_too_large", message: "Audio must be under 12 MB. Keep recordings under 3 minutes." }, 413);
+        if (audio.size > 12 * 1024 * 1024) return json({ error: "audio_too_large", message: "Audio must be under 12 MB. Keep recordings under 6 minutes." }, 413);
         const today = new Date().toISOString().slice(0,10);
         if (env.DB) {
           try {

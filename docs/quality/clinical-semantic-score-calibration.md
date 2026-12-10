@@ -87,3 +87,16 @@ The command writes two files by default:
 Generate a separate packet for each reviewer with a distinct alias and seed (for example, `reviewer-b`). Reviewers should score independently and must not see model scores or each other's scores. After review, use the private answer key to transfer reviewer scores into that reviewer's separate copy of the calibration results file. Keep the committed template unchanged.
 
 The packet generator reads only the synthetic educational benchmark and template. It does not call Gemini, use patient data, or change production scoring. Its input contract is checked during the build.
+
+
+## Import a completed blinded review packet
+
+After a reviewer returns the completed Markdown packet, use the matching private answer key generated with that packet. Keep the answer key restricted to the calibration coordinator:
+
+```bash
+npm run import:clinical-semantic-review -- --packet /path/to/completed-review.md --key /path/to/semantic-score-review.answer-key.json --output /tmp/semantic-reviewer-a.json
+```
+
+The importer verifies the benchmark version, all 12 blinded answer labels, every expected rubric domain, and scores in the 0–10 range. It writes a separate calibration results file for that reviewer and leaves all model scores blank. Add the actual production model scores to that file before running the calibration analysis. The importer does not infer, average, or fabricate scores.
+
+Use the matching reviewer packet and answer key as a pair; do not mix files from different seeds or reviewers. Never commit completed reviewer packets, answer keys, or results containing confidential material.

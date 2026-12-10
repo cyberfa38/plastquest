@@ -13,6 +13,7 @@ import threading
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 WORKER = (ROOT / "worker" / "index.ts").read_text(encoding="utf-8")
 ORAL_EXAM = (ROOT / "src" / "components" / "AIOralExam.tsx").read_text(encoding="utf-8")
+AUDIO_METRICS_MIGRATION = ROOT / "migrations" / "0031_audio_transcription_metrics.sql"
 MIGRATION = ROOT / "migrations" / "0010_ai_feature_usage.sql"
 
 def check(condition, message):
@@ -139,6 +140,33 @@ def test_worker_route_contracts():
           'bytes.byteLength > TRANSCRIPTION_FALLBACK_MAX_BYTES' in WORKER and
           'runTranscriptionWithFallback(env, bytes, audioBase64)' in WORKER,
           "Whisper fallback must use the documented byte-array input and guard memory for large uploads")
+    check('async function recordAudioTranscriptionMetric(' in WORKER and
+          'INSERT INTO audio_transcription_metrics' in WORKER and
+          'fallback_skipped_large_audio' in WORKER and
+          'audioSummary: audioSummary.results' in WORKER and
+          'audioRecent: audioRecent.results' in WORKER,
+          "Whisper success, fallback and failure telemetry must be recorded and available to the admin endpoint")
+    audio_migration = AUDIO_METRICS_MIGRATION.read_text(encoding="utf-8")
+    check("CREATE TABLE IF NOT EXISTS audio_transcription_metrics" in audio_migration and
+          "provider_ms" in audio_migration and "upload_bytes" in audio_migration and
+          "fallback_used" in audio_migration and "user_id" not in audio_migration.lower() and
+          "transcript" not in audio_migration.lower(),
+          "Whisper telemetry schema must be operational-only and exclude user and transcript data")
+    audio_db = sqlite3.connect(":memory:")
+    audio_db.executescript(audio_migration)
+    audio_db.execute(
+        "INSERT INTO audio_transcription_metrics (day, model, outcome, category, provider_ms, upload_bytes, fallback_used) VALUES (?, ?, ?, ?, ?, ?, ?)",
+        ("2026-12-10", "whisper", "success", "fallback_after_primary_error", 1800, 1200000, 1)
+    )
+    audio_row = audio_db.execute(
+        "SELECT model, outcome, fallback_used FROM audio_transcription_metrics"
+    ).fetchone()
+    check(audio_row == ("whisper", "success", 1),
+          "Whisper telemetry migration must accept a fallback success event")
+    audio_db.close()
+    check('audio, transcripts, user IDs and clinical content are never stored' in (ROOT / "src" / "components" / "TranslationMetrics.tsx").read_text(encoding="utf-8"),
+          "Admin Center must explicitly document the privacy boundary for Whisper telemetry")
+
     check('const AI_CLINICAL_RELIABILITY_POLICY = `CLINICAL RELIABILITY:' in WORKER,
           "Shared clinical reliability policy is missing")
     evaluator = section('if (url.pathname === "/api/ai/evaluate"', 'if (url.pathname === "/api/audio/transcription-usage"')

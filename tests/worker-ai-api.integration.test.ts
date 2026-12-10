@@ -602,7 +602,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     network.use(http.post(GEMINI_URL, ({ request }) => {
       const model = new URL(request.url).pathname.split("/models/")[1].split(":")[0];
       requestedModels.push(model);
-      if (model === "gemini-3.8-flash" || model === "gemini-3.6-flash") {
+      if (MODEL_CHAIN.slice(0, -1).includes(model)) {
         return HttpResponse.json({ error: { status: "UNAVAILABLE" } }, { status: 503 });
       }
       return geminiSuccess({

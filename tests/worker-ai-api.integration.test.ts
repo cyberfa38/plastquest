@@ -1,3 +1,8 @@
+import { env, exports } from "cloudflare:workers";
+import { http, HttpResponse } from "msw";
+import { afterEach, describe, expect, it } from "vitest";
+import { network } from "./network";
+
 describe("AI routes through the real Worker runtime and isolated D1", () => {
   it("uses the validated rubric mean and persists critical omission feedback", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
@@ -40,11 +45,6 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(persisted?.score).toBe(8.2);
     expect(JSON.parse(persisted!.evaluation_json).criticalOmissions).toEqual(report.criticalOmissions);
   });
-
-import { env, exports } from "cloudflare:workers";
-import { http, HttpResponse } from "msw";
-import { afterEach, describe, expect, it } from "vitest";
-import { network } from "./network";
 
 const GEMINI_URL = /^https:\/\/generativelanguage\.googleapis\.com\/v1beta\/models\/[^/]+:generateContent$/;
 const PRIMARY_MODEL = env.GEMINI_MODEL?.trim() || "gemini-3.8-flash";

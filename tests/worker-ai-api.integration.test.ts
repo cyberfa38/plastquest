@@ -940,4 +940,3 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(saved!.version).toBe(1);
   });
 
-});

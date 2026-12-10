@@ -30,7 +30,7 @@ function mergeRecordMaps(local: unknown, remote: unknown): AnyRecord {
     if (!isRecord(right)) continue;
     const newer = timestamp(left) >= timestamp(right) ? left : right;
     result[key] = { ...right, ...left, ...newer };
-    for (const count of ['attempts', 'misses', 'rematchAttempts', 'repetitions', 'lapses', 'intervalDays', 'mastery', 'score', 'bestScore', 'successStreak']) {
+    for (const count of ['attempts', 'misses', 'rematchAttempts', 'mastery', 'score', 'bestScore']) {
       if (typeof left[count] === 'number' || typeof right[count] === 'number') {
         result[key][count] = Math.max(Number(left[count]) || 0, Number(right[count]) || 0);
       }

@@ -48,11 +48,10 @@ for (const item of key.cases) {
 }
 if (labelMap.size !== 12) fail("private answer key must map exactly 12 blinded answers");
 
-const templateById = new Map(template.entries.map(entry => [entry.variantId, entry]));
 const results = JSON.parse(JSON.stringify(template));
 const resultById = new Map(results.entries.map(entry => [entry.variantId, entry]));
 const seen = new Set();
-const answerHeadings = [...packet.matchAll(/^### Answer ([A-Z])\\s*$/gm)];
+const answerHeadings = [...packet.matchAll(/^### Answer ([A-Z])\s*$/gm)];
 if (answerHeadings.length !== 12) fail(`expected 12 answer sections in the completed packet, found ${answerHeadings.length}`);
 
 for (let index = 0; index < answerHeadings.length; index += 1) {
@@ -96,7 +95,7 @@ for (let index = 0; index < answerHeadings.length; index += 1) {
   const noteSection = block.split("**Reviewer note:**")[1];
   if (noteSection) {
     target.reviewerNotes = noteSection
-      .split(/\n(?=### Answer [A-Z]|## Case:|## Completion check)/)[0]
+      .split(/\n(?=## Case:|## Completion check)/)[0]
       .split("\n")
       .map(line => line.replace(/^\s*\|?\s*/, "").trim())
       .filter(line => line && !/^_{4,}$/.test(line))

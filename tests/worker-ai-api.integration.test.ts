@@ -1,6 +1,6 @@
 import { env, exports } from "cloudflare:workers";
 import { http, HttpResponse } from "msw";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { network } from "./network";
 import { calculateFiveDomainAverage } from "../worker/ai-reliability";
 
@@ -100,6 +100,12 @@ function oralFinalReport(history: Array<{question:string;answer:string}>, score:
   };
 }
 
+
+beforeEach(async () => {
+  await env.DB.prepare("DELETE FROM ai_model_cooldown").run();
+  await env.DB.prepare("DELETE FROM ai_cache").run();
+  await env.DB.prepare("DELETE FROM ai_request_idempotency").run();
+});
 
 afterEach(() => {
   // MSW handlers are reset by the shared setup file. Each test creates a fresh user.

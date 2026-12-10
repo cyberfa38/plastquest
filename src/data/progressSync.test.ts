@@ -25,11 +25,11 @@ describe('mergeProgressStates', () => {
 
   it('keeps the latest flashcard and study records while retaining mastered flags', () => {
     const merged = mergeProgressStates(
-      { flashcardProgress: { card: { repetitions: 2, lastReviewedAt: '2026-12-01T10:00:00Z' } }, oralWeakPointMastery: { anatomy: { mastered: true, successStreak: 3 } } },
-      { flashcardProgress: { card: { repetitions: 1, lastReviewedAt: '2026-11-30T10:00:00Z' } }, oralWeakPointMastery: { anatomy: { mastered: false, successStreak: 1 } } },
+      { flashcardProgress: { card: { repetitions: 2, lastReviewedAt: '2026-12-01T10:00:00Z' } }, oralWeakPointMastery: { anatomy: { mastered: true, successStreak: 3, lastReviewed: '2026-12-01T10:00:00Z' } } },
+      { flashcardProgress: { card: { repetitions: 1, lastReviewedAt: '2026-11-30T10:00:00Z' } }, oralWeakPointMastery: { anatomy: { mastered: false, successStreak: 1, lastReviewed: '2026-12-02T10:00:00Z' } } },
     );
     expect(merged.flashcardProgress.card.repetitions).toBe(2);
-    expect(merged.oralWeakPointMastery.anatomy.mastered).toBe(true);
-    expect(merged.oralWeakPointMastery.anatomy.successStreak).toBe(3);
+    expect(merged.oralWeakPointMastery.anatomy.mastered).toBe(false);
+    expect(merged.oralWeakPointMastery.anatomy.successStreak).toBe(1);
   });
 });

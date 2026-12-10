@@ -12,7 +12,7 @@ function uniqueStrings(...values: unknown[]): string[] {
 }
 
 function timestamp(value: AnyRecord): number {
-  for (const key of ['updatedAt', 'lastStudied', 'lastReviewedAt', 'lastReviewed', 'lastAttempt', 'lastMissed', 'date']) {
+  for (const key of ['updatedAt', 'lastStudied', 'lastReviewedAt', 'lastReviewed', 'lastAttempt', 'lastAnswered', 'lastMissed', 'lastActivity', 'date']) {
     const parsed = Date.parse(String(value[key] || ''));
     if (Number.isFinite(parsed)) return parsed;
   }
@@ -35,7 +35,7 @@ function mergeRecordMaps(local: unknown, remote: unknown): AnyRecord {
         result[key][count] = Math.max(Number(left[count]) || 0, Number(right[count]) || 0);
       }
     }
-    if (typeof left.mastered === 'boolean' || typeof right.mastered === 'boolean') result[key].mastered = left.mastered === true || right.mastered === true;
+    if (typeof left.mastered === 'boolean' || typeof right.mastered === 'boolean') result[key].mastered = timestamp(left) === timestamp(right) ? left.mastered === true || right.mastered === true : newer.mastered === true;
     if (Array.isArray(left.completedStages) || Array.isArray(right.completedStages)) {
       result[key].completedStages = [...new Set([...(right.completedStages || []), ...(left.completedStages || [])])].sort((x, y) => x - y);
     }
@@ -66,8 +66,8 @@ function mergeExamProgress(local: unknown, remote: unknown): AnyRecord {
         ...prior, ...item,
         misses: Math.max(Number(prior.misses) || 0, Number(item.misses) || 0),
         rematchAttempts: Math.max(Number(prior.rematchAttempts) || 0, Number(item.rematchAttempts) || 0),
-        correctStreak: Math.max(Number(prior.correctStreak) || 0, Number(item.correctStreak) || 0),
-        mastered: prior.mastered === true || item.mastered === true,
+        correctStreak: timestamp(item) >= timestamp(prior) ? Number(item.correctStreak) || 0 : Number(prior.correctStreak) || 0,
+        mastered: (timestamp(item) >= timestamp(prior) ? item.mastered : prior.mastered) === true,
       } : item);
     }
     merged[id] = {

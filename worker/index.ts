@@ -1144,7 +1144,7 @@ export default {
         const days = Number.isFinite(requestedDays) ? Math.min(90, Math.max(1, requestedDays)) : 14;
         const timezoneOffsetMinutes = Math.max(-840, Math.min(840, Number.parseInt(url.searchParams.get("tzOffsetMinutes") || "0", 10) || 0));
         const since = new Date(Date.now() - timezoneOffsetMinutes * 60000 - (days - 1) * 86400000).toISOString().slice(0, 10);
-        const [summary, daily, recentFailures] = await Promise.all([
+        const [summary, daily, recentFailures, audioSummary, audioRecent] = await Promise.all([
           env.DB.prepare(
             `SELECT feature, model, outcome, category, fallback_reason, fallback_from_model,
                     primary_status_code, primary_provider_status, primary_provider_reason,
@@ -1174,10 +1174,24 @@ export default {
              FROM ai_provider_metrics
              WHERE day >= ? AND (outcome = 'failure' OR fallback_used = 1)
              ORDER BY id DESC LIMIT 50`
+          ).bind(since).all(),
+          env.DB.prepare(
+            `SELECT model, outcome, category, COUNT(*) AS requests,
+                    ROUND(AVG(provider_ms)) AS avg_provider_ms, MAX(provider_ms) AS max_provider_ms,
+                    ROUND(AVG(upload_bytes)) AS avg_upload_bytes, SUM(fallback_used) AS fallback_requests
+             FROM audio_transcription_metrics WHERE day >= ?
+             GROUP BY model, outcome, category ORDER BY requests DESC, model`
+          ).bind(since).all(),
+          env.DB.prepare(
+            `SELECT created_at, model, outcome, category, provider_ms, upload_bytes, fallback_used
+             FROM audio_transcription_metrics
+             WHERE day >= ? AND (outcome = 'failure' OR fallback_used = 1)
+             ORDER BY id DESC LIMIT 30`
           ).bind(since).all()
         ]);
         return json({ days, since, summary: summary.results, daily: daily.results,
-          recentFailures: recentFailures.results });
+          recentFailures: recentFailures.results, audioSummary: audioSummary.results,
+          audioRecent: audioRecent.results });
       }
       if (url.pathname === "/api/translate/telemetry" && request.method === "POST") {
         const sessionResult = await requireSession(request, env, url.origin);

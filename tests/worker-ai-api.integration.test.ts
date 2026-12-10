@@ -1079,6 +1079,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     const {cookie,userId}=await createAuthenticatedUser();
     const sessionId=crypto.randomUUID();
     const history=Array.from({length:5},(_,i)=>({question:`Question ${i+1}: assess and manage the case.`,answer:"I would assess the patient and plan treatment safely according to the findings."}));
+    await env.DB.prepare("INSERT OR IGNORE INTO member_profiles (user_id, display_name) VALUES (?, 'MAX TOKENS Test')").bind(userId).run();
     await env.DB.prepare("INSERT INTO ai_oral_exam_sessions (id,user_id,topic,exam_profile,status,turns_json) VALUES (?,?,?,'EBOPRAS','active',?)")
       .bind(sessionId,userId,"MAX TOKENS test",JSON.stringify(history.slice(0,4))).run();
     let calls=0; const seen:string[]=[];
@@ -1120,6 +1121,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     const {cookie,userId}=await createAuthenticatedUser();
     const sessionId=crypto.randomUUID();
     const history=Array.from({length:5},(_,i)=>({question:`Proximal tibia question ${i+1}?`,answer:"I would assess perfusion, debride the wound and plan orthoplastic reconstruction with an MDT."}));
+    await env.DB.prepare("INSERT OR IGNORE INTO member_profiles (user_id, display_name) VALUES (?, 'Static Reference Test')").bind(userId).run();
     await env.DB.prepare("INSERT INTO ai_oral_exam_sessions (id,user_id,topic,exam_profile,status,turns_json) VALUES (?,?,?,'EBOPRAS','active',?)")
       .bind(sessionId,userId,"Proximal tibia Gustilo IIIC",JSON.stringify(history.slice(0,4))).run();
     let schema:any;

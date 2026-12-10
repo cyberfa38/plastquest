@@ -214,13 +214,13 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     }));
     const response = await postAi("/api/ai/tutor", cookie, { topic: "ALT flap anatomy", mode: "challenge", question: "Where do the perforators usually pass?" });
     expect(response.status).toBe(200);
-    expect(seen).toEqual(["gemini-3.8-flash", "gemini-3.5-flash-lite"]);
+    expect(seen).toEqual(["gemini-3.8-flash", "gemini-3.6-flash"]);
     expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 1, reserved: 0 });
     const metric = await env.DB.prepare(
       "SELECT model, outcome, category, fallback_reason, fallback_from_model, attempt_count, fallback_used, primary_status_code, primary_provider_status, primary_provider_reason, primary_quota_metric, primary_quota_limit, primary_retry_after_seconds FROM ai_provider_metrics ORDER BY id DESC LIMIT 1"
     ).first<{ model: string; outcome: string; category: string; fallback_reason: string; fallback_from_model: string; attempt_count: number; fallback_used: number; primary_status_code: number; primary_provider_status: string; primary_provider_reason: string; primary_quota_metric: string; primary_quota_limit: string; primary_retry_after_seconds: number }>();
     expect(metric).toEqual({
-      model: "gemini-3.5-flash-lite", outcome: "success", category: "fallback_success",
+      model: "gemini-3.6-flash", outcome: "success", category: "fallback_success",
       fallback_reason: "provider_unavailable", fallback_from_model: "gemini-3.8-flash",
       attempt_count: 2, fallback_used: 1, primary_status_code: 503,
       primary_provider_status: "UNAVAILABLE", primary_provider_reason: null,
@@ -489,7 +489,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     const body = await response.json() as { response: { answer: string }; usage: Record<string, unknown> };
     expect(body.response.answer).toContain("own blood supply");
     expect(body.usage).not.toHaveProperty("model");
-    expect(requestedModels).toEqual(["gemini-3.8-flash", "gemini-3.5-flash-lite"]);
+    expect(requestedModels).toEqual(["gemini-3.8-flash", "gemini-3.6-flash"]);
     expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 1, reserved: 0 });
   });
 
@@ -524,7 +524,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     const body = await response.json() as { response: { answer: string }; usage: Record<string, unknown> };
     expect(body.response.answer).toContain("own blood supply");
     expect(body.usage).not.toHaveProperty("model");
-    expect(requestedModels).toEqual(["gemini-3.8-flash", "gemini-3.5-flash-lite"]);
+    expect(requestedModels).toEqual(["gemini-3.8-flash", "gemini-3.6-flash"]);
   });
 
   it("falls back when the primary Gemini model returns HTTP 200 without usable candidate text", async () => {
@@ -558,10 +558,10 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     const body = await response.json() as { response: { answer: string }; usage: Record<string, unknown> };
     expect(body.response.answer).toContain("descending branch");
     expect(body.usage).not.toHaveProperty("model");
-    expect(requestedModels).toEqual(["gemini-3.8-flash", "gemini-3.5-flash-lite"]);
+    expect(requestedModels).toEqual(["gemini-3.8-flash", "gemini-3.6-flash"]);
   });
 
-  it("switches immediately to Flash-Lite when the primary Gemini model is rate limited", async () => {
+  it("uses Gemini 3.6 fallback when the primary Gemini model is rate limited", async () => {
     const { cookie } = await createAuthenticatedUser();
     const requestedModels: string[] = [];
     network.use(http.post(GEMINI_URL, ({ request }) => {
@@ -601,7 +601,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     const body = await response.json() as { usage: Record<string, unknown>; response: { answer: string } };
     expect(body.usage).not.toHaveProperty("model");
     expect(body.response.answer).toContain("descending branch");
-    expect(requestedModels).toEqual(["gemini-3.8-flash", "gemini-3.5-flash-lite"]);
+    expect(requestedModels).toEqual(["gemini-3.8-flash", "gemini-3.6-flash"]);
     const metric = await env.DB.prepare(
       "SELECT primary_status_code, primary_provider_status, primary_provider_reason, primary_quota_metric, primary_quota_limit, primary_retry_after_seconds FROM ai_provider_metrics ORDER BY id DESC LIMIT 1"
     ).first<{ primary_status_code: number; primary_provider_status: string; primary_provider_reason: string; primary_quota_metric: string; primary_quota_limit: string; primary_retry_after_seconds: number }>();

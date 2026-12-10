@@ -364,7 +364,6 @@ function readGeminiProviderDiagnostics(payload: any): GeminiProviderDiagnostics 
 }
 
 async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600, options: { models?: string[]; maxAttempts?: number; retryDelayMs?: number; timeoutMs?: number; expectJson?: boolean; validateJson?: (value: any) => boolean; schemaRetryAttempts?: number; validationHint?: (value: any) => string; feature?: AiMetricFeature; responseSchema?: Record<string, unknown>; cache?: { feature: string; normalizedInput: string; targetLang: string; promptVersion: string; ttlSeconds?: number } } = {}): Promise<{text:string;status?:number;model:string;providerMs:number;attemptCount:number;fallbackUsed:boolean}> {
-  if (!env.GEMINI_API_KEY) throw new Error("gemini_not_configured");
   const configuredPrimary = env.GEMINI_MODEL?.trim() || "gemini-3.8-flash";
   // An explicit model list is an authoritative feature-specific routing policy.
   // Do not silently prepend GEMINI_MODEL: doing so can route every request back
@@ -380,6 +379,7 @@ async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600, opti
       return { text: cached.response.text, status: 200, model: cached.model, providerMs: 0, attemptCount: 0, fallbackUsed: false };
     }
   }
+  if (!env.GEMINI_API_KEY) throw new Error("gemini_not_configured");
   const maxAttempts = Math.max(1, Math.min(3, options.maxAttempts ?? AI_PROVIDER_OPTIONS.maxAttempts));
   const retryDelayMs = Math.max(0, options.retryDelayMs ?? AI_PROVIDER_OPTIONS.retryDelayMs);
   const schemaRetryAttempts = Math.max(0, Math.min(1, options.schemaRetryAttempts ?? 0));
@@ -1556,6 +1556,8 @@ CONTENT SEGMENT:
 ${chunk}`;
                     const providerStarted = Date.now();
                     let generated: string;
+                    let generatedProviderMs: number | null = null;
+                    let generatedFromAiCache = false;
                     try {
                       const generatedResult = await callGemini(env, prompt, 3000, {
                          cache: { feature: "translation", normalizedInput: chunk, targetLang, promptVersion, ttlSeconds: 45 * 24 * 60 * 60 },
@@ -1572,8 +1574,11 @@ ${chunk}`;
                       });
                       actualModelName = generatedResult.model;
                       generated = generatedResult.text;
+                      generatedProviderMs = generatedResult.providerMs;
+                      generatedFromAiCache = generatedResult.attemptCount === 0;
+                      if (generatedFromAiCache) cacheStatus = "hit";
                     } finally {
-                      providerCallMs = Date.now() - providerStarted;
+                      providerCallMs = generatedProviderMs ?? (Date.now() - providerStarted);
                       providerMs += providerCallMs;
                     }
                     let parsed: any;
@@ -1584,7 +1589,7 @@ ${chunk}`;
                       "INSERT INTO translation_cache (content_type,content_id,source_hash,target_lang,prompt_version,translated_text) VALUES (?,?,?,?,?,?) ON CONFLICT(content_type,content_id,source_hash,target_lang,prompt_version) DO UPDATE SET translated_text=excluded.translated_text,updated_at=CURRENT_TIMESTAMP"
                     ).bind(contentType, contentId, chunkHash, targetLang, promptVersion, translation).run();
                     if (index === 0 && firstChunkMs === null) firstChunkMs = Date.now() - startedAt;
-                    emit({ type: "chunk", index, total: chunks.length, translation, separatorAfter: chunks[index].separatorAfter, cached: false });
+                    emit({ type: "chunk", index, total: chunks.length, translation, separatorAfter: chunks[index].separatorAfter, cached: generatedFromAiCache });
                     } finally {
                       await env.DB!.prepare(
                         "DELETE FROM translation_inflight WHERE content_type=? AND content_id=? AND source_hash=? AND target_lang=? AND prompt_version=? AND owner_token=?"

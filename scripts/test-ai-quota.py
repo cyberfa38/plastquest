@@ -179,7 +179,7 @@ def test_worker_route_contracts():
     evaluator = section('if (url.pathname === "/api/ai/evaluate"', 'if (url.pathname === "/api/audio/transcription-usage"')
     ordered(evaluator,
         'reserveAiUsage(env,user.id,"ai_evaluator"',
-        'callGemini(env,examinerInstructions,1800,{...AI_PROVIDER_OPTIONS,feature:"ai_evaluator",expectJson:true,validateJson:',
+        'callGemini(env,examinerInstructions,1800,{...AI_PROVIDER_OPTIONS,models:[...AI_LEARNER_MODELS],timeoutMs:16000,feature:"ai_evaluator",expectJson:true,validateJson:',
         'INSERT INTO ai_evaluations',
         'settleAiReservation(env,user.id,quota.reservationId,"committed")')
     for fragment in (
@@ -195,6 +195,8 @@ def test_worker_route_contracts():
           "Oral Exam must reserve quota only at start")
     check('reservationId:null as string|null' in oral,
           "Oral Exam continue requests must not create a quota reservation")
+    check('models:[...AI_LEARNER_MODELS],timeoutMs:isFinal?18000:12000' in oral and 'in_flight_token=NULL,in_flight_expires_at=NULL' in oral,
+          "Oral Exam must use the available model pool and release its session lock immediately after provider/schema failure")
     ordered(oral,
         'callGemini(env,prompt',
         'INSERT INTO ai_oral_exam_sessions',

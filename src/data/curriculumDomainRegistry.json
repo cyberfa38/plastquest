@@ -1914,9 +1914,7 @@
       "linkedTopicIds": [
         "mandibular-reconstruction"
       ],
-      "linkedCaseIds": [
-        "oral-scc"
-      ],
+      "linkedCaseIds": [],
       "visualKeys": []
     }
   ]

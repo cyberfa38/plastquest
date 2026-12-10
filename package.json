@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run test:flap-drill && npm run test:curriculum && node scripts/check-curriculum-domain-registry.mjs && node scripts/check-case-routing.mjs && python3 scripts/test-ai-quota.py && node scripts/check-case-review-index.mjs && node scripts/check-wound-healing-quality.mjs && node scripts/check-lesson-search-index.mjs && node scripts/check-study-room-coverage.mjs && node scripts/check-lesson-checkpoints.mjs && node scripts/check-flashcard-provenance.mjs && node scripts/check-flashcard-catalogue.mjs && node scripts/check-clinical-quality-benchmark.mjs && node scripts/prepare-semantic-score-review.mjs --check && npm run test:clinical-semantic-calibration && npm run test:clinical-semantic-calibration:strict && tsc -b && tsc -p tsconfig.worker.json && vite build && npm run test:ai-api",
+    "build": "npm run test:flap-drill && npm run test:curriculum && node scripts/check-curriculum-domain-registry.mjs && node scripts/check-case-routing.mjs && python3 scripts/test-ai-quota.py && node scripts/check-case-review-index.mjs && node scripts/check-wound-healing-quality.mjs && node scripts/check-lesson-search-index.mjs && node scripts/check-study-room-coverage.mjs && node scripts/check-lesson-checkpoints.mjs && node scripts/check-flashcard-provenance.mjs && node scripts/check-flashcard-catalogue.mjs && node scripts/check-clinical-quality-benchmark.mjs && node scripts/prepare-semantic-score-review.mjs --check && node scripts/import-semantic-score-review.mjs --check && npm run test:clinical-semantic-calibration && npm run test:clinical-semantic-calibration:strict && tsc -b && tsc -p tsconfig.worker.json && vite build && npm run test:ai-api",
     "preview": "vite preview",
     "deploy": "npm run build && wrangler deploy",
     "dev:worker": "npm run build && wrangler dev",
@@ -25,7 +25,8 @@
     "test:curriculum": "vitest run --config vitest.curriculum.config.ts",
     "test:clinical-semantic-calibration": "node scripts/check-semantic-score-calibration.mjs",
     "test:clinical-semantic-calibration:strict": "node scripts/check-semantic-score-calibration.mjs --results tests/fixtures/semantic-score-calibration.synthetic.json --strict",
-    "prepare:clinical-semantic-review": "node scripts/prepare-semantic-score-review.mjs"
+    "prepare:clinical-semantic-review": "node scripts/prepare-semantic-score-review.mjs",
+    "import:clinical-semantic-review": "node scripts/import-semantic-score-review.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

@@ -8,30 +8,32 @@ const quoted = value => [...value.matchAll(/'([^']+)'/g)].map(match => match[1])
 const normalize = value => value.trim().toLocaleLowerCase('en');
 
 const app = read('src/App.tsx');
-const worldsBlock = app.match(/const worlds:\s*World\[\]\s*=\s*\[([\s\S]*?)\n\];/);
-if (!worldsBlock) {
-  errors.push('Could not locate the canonical Study Room world registry.');
+const registry = JSON.parse(read('src/data/curriculumDomainRegistry.json'));
+const wrapper = read('src/data/curriculumDomainRegistry.ts');
+if (!app.includes("getDomains()") || !app.includes("getTopicsByDomain(domain.id)") || !app.includes("topic.legacyTitle")) {
+  errors.push('App.tsx must render domain and lesson lists through the typed registry wrapper.');
 }
-const worldLines = (worldsBlock?.[1] || '').split('\n').filter(line => line.trim().startsWith('{name:'));
+if (!wrapper.includes('legacyTitle: topic.title')) {
+  errors.push('Typed registry wrapper must expose an explicit legacyTitle for StudyRoomLessonContent routing.');
+}
+const worldLines = registry.domains;
 const visible = [];
 const worldCounts = [];
-for (const line of worldLines) {
-  const name = line.match(/name:'([^']+)'/)?.[1];
-  const topicBlock = line.match(/topics:\[([^\]]*)\]/)?.[1];
-  if (!name || topicBlock === undefined) {
-    errors.push('Could not parse a Study Room world/topic line: ' + line.slice(0, 100));
-    continue;
-  }
-  const topics = quoted(topicBlock);
+for (const domain of worldLines) {
+  const name = domain.name;
+  const topics = registry.topics.filter(topic => topic.primaryDomainId === domain.id);
   worldCounts.push(name + ': ' + topics.length);
   const seen = new Set();
   for (const topic of topics) {
-    const key = normalize(topic);
-    if (seen.has(key)) errors.push('Duplicate visible topic in ' + name + ': ' + topic);
+    const title = topic.title;
+    const key = normalize(title);
+    if (seen.has(key)) errors.push('Duplicate visible topic in ' + name + ': ' + title);
     seen.add(key);
-    visible.push({ world: name, topic });
+    visible.push({ world: name, topic: title, topicId: topic.topicId });
   }
 }
+if (visible.length !== 145) errors.push('Expected 145 canonical Study Room topics; found ' + visible.length + '. Update the audit deliberately when curriculum scope changes.');
+
 const visibleKeys = new Set(visible.map(item => item.world + '::' + normalize(item.topic)));
 if (visible.length !== 145) errors.push('Expected 145 canonical Study Room topics; found ' + visible.length + '. Update the audit deliberately when curriculum scope changes.');
 

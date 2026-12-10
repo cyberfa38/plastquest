@@ -1,3 +1,5 @@
+import { mergeXPLedgers } from './xpLedger';
+
 type AnyRecord = Record<string, any>;
 
 const isRecord = (value: unknown): value is AnyRecord =>
@@ -92,11 +94,13 @@ export function mergeProgressStates(localValue: unknown, remoteValue: unknown): 
     merged[key] = uniqueStrings(remote[key], local[key]);
   }
 
-  for (const key of ['xp', 'streak', 'reviewCount']) {
+  for (const key of ['streak', 'reviewCount']) {
     if (typeof local[key] === 'number' || typeof remote[key] === 'number') {
       merged[key] = Math.max(Number(local[key]) || 0, Number(remote[key]) || 0);
     }
   }
+
+  Object.assign(merged, mergeXPLedgers(local, remote));
 
   for (const key of ['masteryRecords', 'oralWeakPointMastery', 'studyProgress', 'flashcardProgress', 'adaptiveMissions']) {
     merged[key] = mergeRecordMaps(local[key], remote[key]);

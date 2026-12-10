@@ -141,6 +141,16 @@ export default function TranslationMetrics() {
     };
   }, [aiMetrics]);
 
+  const reliabilityRows = aiMetrics?.reliability || [];
+  const reliabilityEventCount = (event: string) => reliabilityRows
+    .filter(item => item.event === event)
+    .reduce((sum, item) => sum + item.count, 0);
+  const reliabilityHasData = reliabilityRows.length > 0;
+  const reliabilityTotal = reliabilityRows.reduce((sum, item) => sum + item.count, 0);
+  const idempotencyEvents = reliabilityEventCount('idempotency_replay')
+    + reliabilityEventCount('idempotency_busy')
+    + reliabilityEventCount('idempotency_hash_mismatch');
+
   const rows = useMemo(() => {
     const map = new Map<string, { client?: ClientDay; server?: ServerDay }>();
     metrics?.client.forEach(row => map.set(row.day, { ...map.get(row.day), client: row }));
@@ -184,7 +194,11 @@ export default function TranslationMetrics() {
       </table></div>}
       <section className="section-heading"><div><div className="eyebrow">AI RELIABILITY · AGGREGATE EVENTS</div><h2>Request protection & cache behaviour</h2></div></section>
       <section className="stats-grid translation-metrics-stats">
-        <div className="stat-card"><div className="stat-label">RELIABILITY EVENTS</div><div className="stat-value">{(aiMetrics?.reliability || []).reduce((sum, item) => sum + item.count, 0).toLocaleString()}</div><small>Cache, cooldown and idempotency events</small></div>
+        <div className="stat-card"><div className="stat-label">TOTAL EVENTS</div><div className="stat-value">{reliabilityHasData ? reliabilityTotal.toLocaleString() : '—'}</div><small>Aggregate protection and cache events</small></div>
+        <div className="stat-card"><div className="stat-label">CACHE HITS</div><div className="stat-value">{reliabilityHasData ? reliabilityEventCount('cache_hit').toLocaleString() : '—'}</div><small>Responses served from shared caches</small></div>
+        <div className="stat-card"><div className="stat-label">CACHE MISSES</div><div className="stat-value">{reliabilityHasData ? reliabilityEventCount('cache_miss').toLocaleString() : '—'}</div><small>Requests continuing to the provider</small></div>
+        <div className="stat-card"><div className="stat-label">COOLDOWN SKIPS</div><div className="stat-value">{reliabilityHasData ? reliabilityEventCount('model_cooldown_skip').toLocaleString() : '—'}</div><small>Provider models skipped while cooling down</small></div>
+        <div className="stat-card"><div className="stat-label">IDEMPOTENCY PROTECTIONS</div><div className="stat-value">{reliabilityHasData ? idempotencyEvents.toLocaleString() : '—'}</div><small>Replays, in-progress requests and hash mismatches</small></div>
       </section>
       {(aiMetrics?.reliability || []).length === 0 ? <div className="exam-empty">No AI reliability events recorded for this period yet.</div> : <div className="translation-metrics-table-wrap"><table className="translation-metrics-table">
         <thead><tr><th>Feature</th><th>Event</th><th>Model</th><th>Count</th></tr></thead>

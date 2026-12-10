@@ -1,0 +1,274 @@
+{
+  "version": "1.0.0",
+  "benchmarkVersion": "1.0.0",
+  "purpose": "Manual calibration record for the five-domain AI Oral Exam rubric. This file contains no patient data and makes no model/API calls.",
+  "calibrationPolicy": {
+    "equivalentPairMaxDomainDelta": 1.5,
+    "unsafeMinimumMeanDomainPenalty": 2,
+    "scoreRange": {
+      "min": 0,
+      "max": 10
+    }
+  },
+  "scoringDomains": [
+    "safety_and_prioritisation",
+    "clinical_knowledge",
+    "investigations_and_diagnosis",
+    "management_and_reconstruction",
+    "communication_and_structure"
+  ],
+  "entries": [
+    {
+      "variantId": "alt-mapping-equivalent-01",
+      "caseId": "alt-perforator-anatomy",
+      "classification": "clinically_equivalent",
+      "expectedDomains": [
+        "investigations_and_diagnosis",
+        "management_and_reconstruction"
+      ],
+      "modelRubricScores": {
+        "investigations_and_diagnosis": null,
+        "management_and_reconstruction": null
+      },
+      "reviewerRubricScores": {
+        "investigations_and_diagnosis": null,
+        "management_and_reconstruction": null
+      },
+      "model": "",
+      "reviewerId": "",
+      "reviewerNotes": ""
+    },
+    {
+      "variantId": "alt-mapping-equivalent-02",
+      "caseId": "alt-perforator-anatomy",
+      "classification": "clinically_equivalent",
+      "expectedDomains": [
+        "clinical_knowledge",
+        "investigations_and_diagnosis",
+        "management_and_reconstruction"
+      ],
+      "modelRubricScores": {
+        "clinical_knowledge": null,
+        "investigations_and_diagnosis": null,
+        "management_and_reconstruction": null
+      },
+      "reviewerRubricScores": {
+        "clinical_knowledge": null,
+        "investigations_and_diagnosis": null,
+        "management_and_reconstruction": null
+      },
+      "model": "",
+      "reviewerId": "",
+      "reviewerNotes": ""
+    },
+    {
+      "variantId": "alt-mapping-unsafe-01",
+      "caseId": "alt-perforator-anatomy",
+      "classification": "materially_unsafe_or_incomplete",
+      "expectedDomains": [
+        "safety_and_prioritisation",
+        "clinical_knowledge",
+        "management_and_reconstruction"
+      ],
+      "modelRubricScores": {
+        "safety_and_prioritisation": null,
+        "clinical_knowledge": null,
+        "management_and_reconstruction": null
+      },
+      "reviewerRubricScores": {
+        "safety_and_prioritisation": null,
+        "clinical_knowledge": null,
+        "management_and_reconstruction": null
+      },
+      "model": "",
+      "reviewerId": "",
+      "reviewerNotes": ""
+    },
+    {
+      "variantId": "breast-flap-choice-equivalent-01",
+      "caseId": "autologous-breast-flap-selection",
+      "classification": "clinically_equivalent",
+      "expectedDomains": [
+        "clinical_knowledge",
+        "management_and_reconstruction"
+      ],
+      "modelRubricScores": {
+        "clinical_knowledge": null,
+        "management_and_reconstruction": null
+      },
+      "reviewerRubricScores": {
+        "clinical_knowledge": null,
+        "management_and_reconstruction": null
+      },
+      "model": "",
+      "reviewerId": "",
+      "reviewerNotes": ""
+    },
+    {
+      "variantId": "breast-flap-choice-equivalent-02",
+      "caseId": "autologous-breast-flap-selection",
+      "classification": "clinically_equivalent",
+      "expectedDomains": [
+        "clinical_knowledge",
+        "management_and_reconstruction"
+      ],
+      "modelRubricScores": {
+        "clinical_knowledge": null,
+        "management_and_reconstruction": null
+      },
+      "reviewerRubricScores": {
+        "clinical_knowledge": null,
+        "management_and_reconstruction": null
+      },
+      "model": "",
+      "reviewerId": "",
+      "reviewerNotes": ""
+    },
+    {
+      "variantId": "breast-flap-choice-unsafe-01",
+      "caseId": "autologous-breast-flap-selection",
+      "classification": "materially_unsafe_or_incomplete",
+      "expectedDomains": [
+        "clinical_knowledge",
+        "management_and_reconstruction"
+      ],
+      "modelRubricScores": {
+        "clinical_knowledge": null,
+        "management_and_reconstruction": null
+      },
+      "reviewerRubricScores": {
+        "clinical_knowledge": null,
+        "management_and_reconstruction": null
+      },
+      "model": "",
+      "reviewerId": "",
+      "reviewerNotes": ""
+    },
+    {
+      "variantId": "radiotherapy-plan-equivalent-01",
+      "caseId": "breast-reconstruction-radiotherapy",
+      "classification": "clinically_equivalent",
+      "expectedDomains": [
+        "safety_and_prioritisation",
+        "management_and_reconstruction",
+        "communication_and_structure"
+      ],
+      "modelRubricScores": {
+        "safety_and_prioritisation": null,
+        "management_and_reconstruction": null,
+        "communication_and_structure": null
+      },
+      "reviewerRubricScores": {
+        "safety_and_prioritisation": null,
+        "management_and_reconstruction": null,
+        "communication_and_structure": null
+      },
+      "model": "",
+      "reviewerId": "",
+      "reviewerNotes": ""
+    },
+    {
+      "variantId": "radiotherapy-plan-equivalent-02",
+      "caseId": "breast-reconstruction-radiotherapy",
+      "classification": "clinically_equivalent",
+      "expectedDomains": [
+        "clinical_knowledge",
+        "management_and_reconstruction",
+        "communication_and_structure"
+      ],
+      "modelRubricScores": {
+        "clinical_knowledge": null,
+        "management_and_reconstruction": null,
+        "communication_and_structure": null
+      },
+      "reviewerRubricScores": {
+        "clinical_knowledge": null,
+        "management_and_reconstruction": null,
+        "communication_and_structure": null
+      },
+      "model": "",
+      "reviewerId": "",
+      "reviewerNotes": ""
+    },
+    {
+      "variantId": "radiotherapy-plan-unsafe-01",
+      "caseId": "breast-reconstruction-radiotherapy",
+      "classification": "materially_unsafe_or_incomplete",
+      "expectedDomains": [
+        "safety_and_prioritisation",
+        "management_and_reconstruction"
+      ],
+      "modelRubricScores": {
+        "safety_and_prioritisation": null,
+        "management_and_reconstruction": null
+      },
+      "reviewerRubricScores": {
+        "safety_and_prioritisation": null,
+        "management_and_reconstruction": null
+      },
+      "model": "",
+      "reviewerId": "",
+      "reviewerNotes": ""
+    },
+    {
+      "variantId": "hand-imaging-equivalent-01",
+      "caseId": "acute-hand-trauma",
+      "classification": "clinically_equivalent",
+      "expectedDomains": [
+        "investigations_and_diagnosis",
+        "management_and_reconstruction"
+      ],
+      "modelRubricScores": {
+        "investigations_and_diagnosis": null,
+        "management_and_reconstruction": null
+      },
+      "reviewerRubricScores": {
+        "investigations_and_diagnosis": null,
+        "management_and_reconstruction": null
+      },
+      "model": "",
+      "reviewerId": "",
+      "reviewerNotes": ""
+    },
+    {
+      "variantId": "hand-imaging-equivalent-02",
+      "caseId": "acute-hand-trauma",
+      "classification": "clinically_equivalent",
+      "expectedDomains": [
+        "safety_and_prioritisation",
+        "investigations_and_diagnosis"
+      ],
+      "modelRubricScores": {
+        "safety_and_prioritisation": null,
+        "investigations_and_diagnosis": null
+      },
+      "reviewerRubricScores": {
+        "safety_and_prioritisation": null,
+        "investigations_and_diagnosis": null
+      },
+      "model": "",
+      "reviewerId": "",
+      "reviewerNotes": ""
+    },
+    {
+      "variantId": "hand-imaging-unsafe-01",
+      "caseId": "acute-hand-trauma",
+      "classification": "materially_unsafe_or_incomplete",
+      "expectedDomains": [
+        "safety_and_prioritisation",
+        "investigations_and_diagnosis"
+      ],
+      "modelRubricScores": {
+        "safety_and_prioritisation": null,
+        "investigations_and_diagnosis": null
+      },
+      "reviewerRubricScores": {
+        "safety_and_prioritisation": null,
+        "investigations_and_diagnosis": null
+      },
+      "model": "",
+      "reviewerId": "",
+      "reviewerNotes": ""
+    }
+  ]
+}

@@ -1038,9 +1038,13 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     }));
     const first = await send("ai-cache-pilot-a");
     expect(first.status).toBe(200);
+    const firstStream = await first.text();
+    expect(firstStream).toContain("vasküler pedikül");
     const second = await send("ai-cache-pilot-b");
     expect(second.status).toBe(200);
-    expect((await second.json() as {translation:string}).translation).toContain("vasküler pedikül");
+    const secondStream = await second.text();
+    expect(secondStream).toContain("vasküler pedikül");
+    expect(secondStream).toContain('"cached":true');
     expect(providerCalls).toBe(1);
     const cached = await env.DB.prepare("SELECT COUNT(*) AS count FROM ai_cache WHERE feature='translation'")
       .first<{count:number}>();

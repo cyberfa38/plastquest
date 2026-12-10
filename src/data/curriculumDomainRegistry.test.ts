@@ -5,8 +5,10 @@ import { resolveLegacyProgressTopicIds } from './legacyCurriculumProgress';
 describe('curriculum registry read-only wrapper', () => {
   it('exposes all eight typed domains and 145 topics', () => {
     expect(getDomains()).toHaveLength(8);
-    expect(getDomains().flatMap(domain => getTopicsByDomain(domain.id))).toHaveLength(145);
-    expect(getTopicById('facial-fractures')?.title).toBe('Facial fractures');
+    const allTopics = getDomains().flatMap(domain => getTopicsByDomain(domain.id));
+    expect(allTopics).toHaveLength(145);
+    expect(allTopics.every(topic => topic.legacyTitle === topic.title)).toBe(true);
+    expect(getTopicById('facial-fractures')?.legacyTitle).toBe('Facial fractures');
   });
   it('resolves canonical titles, legacy world keys and known historic lesson labels', () => {
     expect(resolveLegacyTopicId('Wound healing')).toBe('wound-healing');

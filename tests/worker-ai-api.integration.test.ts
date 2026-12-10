@@ -4,6 +4,13 @@ import { afterEach, describe, expect, it } from "vitest";
 import { network } from "./network";
 
 const GEMINI_URL = /^https:\/\/generativelanguage\.googleapis\.com\/v1beta\/models\/[^/]+:generateContent$/;
+const PRIMARY_MODEL = env.GEMINI_MODEL?.trim() || "gemini-3.8-flash";
+const MODEL_CHAIN = Array.from(new Set([
+  PRIMARY_MODEL,
+  "gemini-3.8-flash",
+  "gemini-3.6-flash",
+  "gemini-3.5-flash-lite",
+]));
 let userCounter = 0;
 
 function geminiSuccess(payload: unknown) {
@@ -130,7 +137,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     const metric = await env.DB.prepare(
       "SELECT feature, model, outcome, category, attempt_count, fallback_used FROM ai_provider_metrics ORDER BY id DESC LIMIT 1"
     ).first<{ feature: string; model: string; outcome: string; category: string; attempt_count: number; fallback_used: number }>();
-    expect(metric).toEqual({ feature: "ai_tutor", model: "gemini-3.8-flash", outcome: "success", category: "success", attempt_count: 1, fallback_used: 0 });
+    expect(metric).toEqual({ feature: "ai_tutor", model: PRIMARY_MODEL, outcome: "success", category: "success", attempt_count: 1, fallback_used: 0 });
   });
 
   it("releases the Tutor reservation when Gemini returns malformed JSON", async () => {
@@ -203,25 +210,25 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 1, reserved: 0 });
   });
 
-  it("fails over from Gemini 3.8 Flash to Gemini 3.5 Flash-Lite for Tutor responses", async () => {
+  it("fails over from the configured primary model to the first shared fallback for Tutor responses", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
     const seen: string[] = [];
     network.use(http.post(GEMINI_URL, ({ request }) => {
       const model = new URL(request.url).pathname.split("/models/")[1]?.split(":")[0] || "";
       seen.push(model);
-      if (model === "gemini-3.8-flash") return HttpResponse.json({ error: { status: "UNAVAILABLE" } }, { status: 503 });
+      if (model === PRIMARY_MODEL) return HttpResponse.json({ error: { status: "UNAVAILABLE" } }, { status: 503 });
       return geminiSuccess({ answer: "The descending branch of the lateral circumflex femoral artery runs between rectus femoris and vastus lateralis.", keyPoints: ["Identify the descending branch", "Map perforators", "Preserve venous drainage"], examPearls: [], memoryHook: "", miniRecall: [], clinicalApplication: "", sourceBasis: "General knowledge only", followUpQuestion: "What are the two main perforator patterns?" });
     }));
     const response = await postAi("/api/ai/tutor", cookie, { topic: "ALT flap anatomy", mode: "challenge", question: "Where do the perforators usually pass?" });
     expect(response.status).toBe(200);
-    expect(seen).toEqual(["gemini-3.8-flash", "gemini-3.6-flash"]);
+    expect(seen).toEqual(MODEL_CHAIN.slice(0, 2));
     expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 1, reserved: 0 });
     const metric = await env.DB.prepare(
       "SELECT model, outcome, category, fallback_reason, fallback_from_model, attempt_count, fallback_used, primary_status_code, primary_provider_status, primary_provider_reason, primary_quota_metric, primary_quota_limit, primary_retry_after_seconds FROM ai_provider_metrics ORDER BY id DESC LIMIT 1"
     ).first<{ model: string; outcome: string; category: string; fallback_reason: string; fallback_from_model: string; attempt_count: number; fallback_used: number; primary_status_code: number; primary_provider_status: string; primary_provider_reason: string; primary_quota_metric: string; primary_quota_limit: string; primary_retry_after_seconds: number }>();
     expect(metric).toEqual({
-      model: "gemini-3.6-flash", outcome: "success", category: "fallback_success",
-      fallback_reason: "provider_unavailable", fallback_from_model: "gemini-3.8-flash",
+      model: MODEL_CHAIN[1], outcome: "success", category: "fallback_success",
+      fallback_reason: "provider_unavailable", fallback_from_model: PRIMARY_MODEL,
       attempt_count: 2, fallback_used: 1, primary_status_code: 503,
       primary_provider_status: "UNAVAILABLE", primary_provider_reason: null,
       primary_quota_metric: null, primary_quota_limit: null, primary_retry_after_seconds: null
@@ -458,13 +465,41 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
   });
 
 
+  it("uses the shared model fallback when translation returns malformed JSON", async () => {
+    const requestedModels: string[] = [];
+    network.use(http.post(GEMINI_URL, ({ request }) => {
+      const model = new URL(request.url).pathname.split("/models/")[1].split(":")[0];
+      requestedModels.push(model);
+      if (model === PRIMARY_MODEL) {
+        return HttpResponse.json({ candidates: [{ content: { parts: [{ text: "{invalid-json" }] } }] });
+      }
+      return geminiSuccess({ translation: "Flep kendi kan dolaşımına sahiptir." });
+    }));
+
+    const response = await exports.default.fetch(new Request("https://example.com/api/translate", {
+      method: "POST",
+      headers: { "content-type": "application/json", origin: "https://example.com" },
+      body: JSON.stringify({
+        contentType: "lesson",
+        contentId: `fallback-test-${Date.now()}-${++userCounter}`,
+        sourceText: "A flap has its own blood supply.",
+        targetLang: "tr",
+      }),
+    }));
+
+    expect(response.status).toBe(200);
+    const stream = await response.text();
+    expect(stream).toContain("Flep kendi kan dolaşımına sahiptir.");
+    expect(requestedModels).toEqual(MODEL_CHAIN.slice(0, 2));
+  });
+
   it("falls back when the primary Gemini model returns valid JSON with an invalid Tutor response schema", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
     const requestedModels: string[] = [];
     network.use(http.post(GEMINI_URL, ({ request }) => {
       const model = new URL(request.url).pathname.split("/models/")[1].split(":")[0];
       requestedModels.push(model);
-      if (model === "gemini-3.8-flash") {
+      if (model === PRIMARY_MODEL) {
         return geminiSuccess({ answer: "", keyPoints: [], examPearls: [] });
       }
       return geminiSuccess({
@@ -489,7 +524,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     const body = await response.json() as { response: { answer: string }; usage: Record<string, unknown> };
     expect(body.response.answer).toContain("own blood supply");
     expect(body.usage).not.toHaveProperty("model");
-    expect(requestedModels).toEqual(["gemini-3.8-flash", "gemini-3.6-flash"]);
+    expect(requestedModels).toEqual(MODEL_CHAIN.slice(0, 2));
     expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 1, reserved: 0 });
   });
 
@@ -499,7 +534,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     network.use(http.post(GEMINI_URL, ({ request }) => {
       const model = new URL(request.url).pathname.split("/models/")[1].split(":")[0];
       requestedModels.push(model);
-      if (model === "gemini-3.8-flash") {
+      if (model === PRIMARY_MODEL) {
         return HttpResponse.json({ candidates: [{ content: { parts: [{ text: "{truncated-json" }] } }] });
       }
       return geminiSuccess({
@@ -524,7 +559,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     const body = await response.json() as { response: { answer: string }; usage: Record<string, unknown> };
     expect(body.response.answer).toContain("own blood supply");
     expect(body.usage).not.toHaveProperty("model");
-    expect(requestedModels).toEqual(["gemini-3.8-flash", "gemini-3.6-flash"]);
+    expect(requestedModels).toEqual(MODEL_CHAIN.slice(0, 2));
   });
 
   it("falls back when the primary Gemini model returns HTTP 200 without usable candidate text", async () => {
@@ -533,7 +568,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     network.use(http.post(GEMINI_URL, ({ request }) => {
       const model = new URL(request.url).pathname.split("/models/")[1].split(":")[0];
       requestedModels.push(model);
-      if (model === "gemini-3.8-flash") {
+      if (model === PRIMARY_MODEL) {
         return HttpResponse.json({ candidates: [{ content: { parts: [] } }] });
       }
       return geminiSuccess({
@@ -558,7 +593,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     const body = await response.json() as { response: { answer: string }; usage: Record<string, unknown> };
     expect(body.response.answer).toContain("descending branch");
     expect(body.usage).not.toHaveProperty("model");
-    expect(requestedModels).toEqual(["gemini-3.8-flash", "gemini-3.6-flash"]);
+    expect(requestedModels).toEqual(MODEL_CHAIN.slice(0, 2));
   });
 
   it("falls back to Flash-Lite when both primary and Gemini 3.6 are unavailable", async () => {
@@ -567,7 +602,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     network.use(http.post(GEMINI_URL, ({ request }) => {
       const model = new URL(request.url).pathname.split("/models/")[1].split(":")[0];
       requestedModels.push(model);
-      if (model === "gemini-3.8-flash" || model === "gemini-3.6-flash") {
+      if (MODEL_CHAIN.slice(0, -1).includes(model)) {
         return HttpResponse.json({ error: { status: "UNAVAILABLE" } }, { status: 503 });
       }
       return geminiSuccess({
@@ -591,7 +626,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(response.status).toBe(200);
     const body = await response.json() as { response: { answer: string } };
     expect(body.response.answer).toContain("own blood supply");
-    expect(requestedModels).toEqual(["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"]);
+    expect(requestedModels).toEqual(MODEL_CHAIN);
     expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 1, reserved: 0 });
   });
 
@@ -601,7 +636,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     network.use(http.post(GEMINI_URL, ({ request }) => {
       const model = new URL(request.url).pathname.split("/models/")[1].split(":")[0];
       requestedModels.push(model);
-      if (model === "gemini-3.8-flash") {
+      if (model === PRIMARY_MODEL) {
         return HttpResponse.json({ error: {
           status: "RESOURCE_EXHAUSTED",
           details: [
@@ -635,7 +670,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     const body = await response.json() as { usage: Record<string, unknown>; response: { answer: string } };
     expect(body.usage).not.toHaveProperty("model");
     expect(body.response.answer).toContain("descending branch");
-    expect(requestedModels).toEqual(["gemini-3.8-flash", "gemini-3.6-flash"]);
+    expect(requestedModels).toEqual(MODEL_CHAIN.slice(0, 2));
     const metric = await env.DB.prepare(
       "SELECT primary_status_code, primary_provider_status, primary_provider_reason, primary_quota_metric, primary_quota_limit, primary_retry_after_seconds FROM ai_provider_metrics ORDER BY id DESC LIMIT 1"
     ).first<{ primary_status_code: number; primary_provider_status: string; primary_provider_reason: string; primary_quota_metric: string; primary_quota_limit: string; primary_retry_after_seconds: number }>();

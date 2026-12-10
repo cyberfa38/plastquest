@@ -101,7 +101,8 @@ const XP_CAPS:Record<string,{amount:number;daily:number}>={learn:{amount:10,dail
 // Feature-specific prompts remain responsible for their own task and output schema.
 // Keep the stable primary model, with two independent fallbacks for quota,
 // capacity, and transient provider failures. Each model gets one bounded attempt.
-const AI_PROVIDER_OPTIONS = { models: ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"], maxAttempts: 1, retryDelayMs: 400, timeoutMs: 20000 };
+const AI_FALLBACK_MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"] as const;
+const AI_PROVIDER_OPTIONS = { maxAttempts: 1, retryDelayMs: 400, timeoutMs: 20000 };
 
 type AiMetricFeature = "ai_tutor" | "ai_evaluator" | "ai_oral_exam";
 async function recordAiProviderMetric(env: Env, metric: {
@@ -240,12 +241,16 @@ function readGeminiProviderDiagnostics(payload: any): GeminiProviderDiagnostics 
 
 async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600, options: { models?: string[]; maxAttempts?: number; retryDelayMs?: number; timeoutMs?: number; expectJson?: boolean; validateJson?: (value: any) => boolean; feature?: AiMetricFeature } = {}): Promise<{text:string;status?:number;model:string;providerMs:number;attemptCount:number;fallbackUsed:boolean}> {
   if (!env.GEMINI_API_KEY) throw new Error("gemini_not_configured");
-  const models = options.models?.length ? options.models : ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
-  const maxAttempts = Math.max(1, Math.min(3, options.maxAttempts ?? 3));
-  const retryDelayMs = Math.max(0, options.retryDelayMs ?? 800);
+  const configuredPrimary = env.GEMINI_MODEL?.trim() || "gemini-3.8-flash";
+  const models = Array.from(new Set([
+    configuredPrimary,
+    ...(options.models?.length ? options.models : AI_FALLBACK_MODELS)
+  ].filter(Boolean)));
+  const maxAttempts = Math.max(1, Math.min(3, options.maxAttempts ?? AI_PROVIDER_OPTIONS.maxAttempts));
+  const retryDelayMs = Math.max(0, options.retryDelayMs ?? AI_PROVIDER_OPTIONS.retryDelayMs);
   const configuredTimeout = Number.parseInt(env.TRANSLATION_PROVIDER_TIMEOUT_MS || "", 10);
   const timeoutMs = Math.max(5000, Math.min(45000,
-    options.timeoutMs ?? (Number.isFinite(configuredTimeout) && configuredTimeout > 0 ? configuredTimeout : 20000)));
+    options.timeoutMs ?? (Number.isFinite(configuredTimeout) && configuredTimeout > 0 ? configuredTimeout : AI_PROVIDER_OPTIONS.timeoutMs)));
   const transient = new Set([429, 500, 502, 503, 504]);
   let lastStatus = 0;
   let lastCategory = "provider_error";
@@ -1366,10 +1371,14 @@ ${chunk}`;
                       const generatedResult = await callGemini(env, prompt, 3000, {
                         // Respect the configured primary model, then use independent fallbacks.
                         // A quota or capacity failure on one model must not prevent trying the next.
-                        models: Array.from(new Set([modelName, "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash"])),
+                        models: Array.from(new Set([modelName, ...AI_FALLBACK_MODELS])),
+                        ...AI_PROVIDER_OPTIONS,
                         maxAttempts: 1,
                         retryDelayMs: 0,
-                        timeoutMs: 12000
+                        timeoutMs: 12000,
+                        expectJson: true,
+                        validateJson: (value: any) => typeof value?.translation === "string" &&
+                          value.translation.trim().length > 0 && value.translation.length <= 16000
                       });
                       actualModelName = generatedResult.model;
                       generated = generatedResult.text;

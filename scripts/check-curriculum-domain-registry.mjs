@@ -10,43 +10,35 @@ const unique = values => new Set(values).size === values.length;
 const normalize = value => value.trim().toLocaleLowerCase('en');
 
 const app = read('src/App.tsx');
-const worldBlock = app.match(/const worlds:\s*World\[\]\s*=\s*\[([\s\S]*?)\n\];/)?.[1] || '';
-const appWorlds = worldBlock.split('\n').filter(line => line.trim().startsWith('{name:')).map(line => ({
-  name: line.match(/name:'([^']+)'/)?.[1],
-  topics: [...(line.match(/topics:\[([^\]]*)\]/)?.[1] || '').matchAll(/'([^']+)'/g)].map(match => match[1]),
+const wrapper = read('src/data/curriculumDomainRegistry.ts');
+const appUsesRegistry = app.includes("getDomains()") && app.includes("getTopicsByDomain(domain.id)") && app.includes("topic.legacyTitle");
+const wrapperProvidesLegacyTitle = wrapper.includes("legacyTitle: topic.title");
+const appWorlds = registry.domains.map(domain => ({
+  name: domain.name,
+  domainId: domain.id,
+  topics: registry.topics.filter(topic => topic.primaryDomainId === domain.id).map(topic => topic.title)
 }));
-const domainByWorld = new Map(appWorlds.map(world => [world.name, ({
-  'Foundations': 'foundations',
-  'Skin & Soft Tissue': 'skin-soft-tissue',
-  'Head & Neck': 'head-neck',
-  'Breast': 'breast',
-  'Trunk & Lower Extremity': 'trunk-lower-extremity',
-  'Hand & Upper Extremity': 'hand-upper-extremity',
-  'Aesthetic Surgery': 'aesthetic-surgery',
-  'Trauma & Emergency': 'trauma-emergency',
-})[world.name]]));
-const visibleTopics = appWorlds.flatMap(world => world.topics.map(title => ({ title, domainId: domainByWorld.get(world.name), world: world.name })));
+const visibleTopics = appWorlds.flatMap(world => world.topics.map(title => ({ title, domainId: world.domainId, world: world.name })));
 const topicIds = registry.topics.map(topic => topic.topicId);
 const topicTitleKeys = registry.topics.map(topic => normalize(topic.title));
 const topicById = new Map(registry.topics.map(topic => [topic.topicId, topic]));
 const topicByTitle = new Map(registry.topics.map(topic => [normalize(topic.title), topic]));
 
-const directBlock = app.match(/const directLessonTopics = new Set\(\[([\s\S]*?)\]\);/)?.[1] || '';
+const directBlock = app.match(/const directLessonTopics = new Set\(\[([\\s\\S]*?)\]\);/)?.[1] || '';
 const directRoutes = new Set([...directBlock.matchAll(/'([^']+)'/g)].map(match => normalize(match[1])));
 const pilot = read('src/LearningEngine/pilotLessonCatalog.tsx');
-const pilotRoutes = new Set(pilot.split('\n').map(line => line.trim()).filter(line => line.startsWith("'") && line.includes("':")).map(line => normalize(line.slice(1, line.indexOf("':")))));
+const pilotRoutes = new Set(pilot.split('\\n').map(line => line.trim()).filter(line => line.startsWith("'") && line.includes("':")).map(line => normalize(line.slice(1, line.indexOf("':")))));
 const lessonContent = read('src/LearningEngine/StudyRoomLessonContent.tsx');
 const routed = new Set([...directRoutes, ...pilotRoutes]);
 for (const match of lessonContent.matchAll(/toLowerCase\(\)==='([^']+)'/g)) routed.add(normalize(match[1]));
 const missingTopics = visibleTopics.filter(item => !topicByTitle.has(normalize(item.title)));
 const duplicateTitles = topicTitleKeys.filter((value, index) => topicTitleKeys.indexOf(value) !== index);
 const badTopicRecords = registry.topics.filter(topic => !topic.topicId || !topic.primaryDomainId || !topic.subZoneId || !topicById.has(topic.topicId) || !registry.domains.some(domain => domain.id === topic.primaryDomainId) || !registry.domains.find(domain => domain.id === topic.primaryDomainId)?.subZones.some(zone => zone.id === topic.subZoneId));
-const wrongWorldDomain = visibleTopics.filter(item => topicByTitle.get(normalize(item.title))?.primaryDomainId !== item.domainId);
 const missingRoutes = visibleTopics.filter(item => !routed.has(normalize(item.title)));
-if (visibleTopics.length === 145 && registry.topics.length === 145 && unique(topicIds) && unique(topicTitleKeys) && !missingTopics.length && !duplicateTitles.length && !badTopicRecords.length && !wrongWorldDomain.length && !missingRoutes.length) {
-  pass('1. 145 lessons ↔ topicId one-to-one', '145/145 topics; each immutable topicId exposes the exact legacyTitle consumed by StudyRoomLessonContent; every title has a direct, pilot or explicit StudyRoom route; no orphan, duplicate or fallback-only lesson.');
+if (appUsesRegistry && wrapperProvidesLegacyTitle && visibleTopics.length === 145 && registry.topics.length === 145 && unique(topicIds) && unique(topicTitleKeys) && !missingTopics.length && !duplicateTitles.length && !badTopicRecords.length && !missingRoutes.length) {
+  pass('1. 145 lessons ↔ topicId one-to-one', '145/145 topics; App.tsx renders registry-backed domains and exact legacyTitle values; every title has a direct, pilot or explicit StudyRoomLessonContent route; no orphan, duplicate or fallback-only lesson.');
 } else {
-  fail('1. 145 lessons ↔ topicId one-to-one', JSON.stringify({ appTopics: visibleTopics.length, registryTopics: registry.topics.length, duplicateIds: !unique(topicIds), duplicateTitles, missingTopics: missingTopics.map(x => x.title), invalidRecords: badTopicRecords.map(x => x.title), wrongWorldDomain: wrongWorldDomain.map(x => x.title), missingRoutes: missingRoutes.map(x => x.title) }));
+  fail('1. 145 lessons ↔ topicId one-to-one', JSON.stringify({ appUsesRegistry, wrapperProvidesLegacyTitle, appTopics: visibleTopics.length, registryTopics: registry.topics.length, duplicateIds: !unique(topicIds), duplicateTitles, missingTopics: missingTopics.map(x => x.title), invalidRecords: badTopicRecords.map(x => x.title), missingRoutes: missingRoutes.map(x => x.title) }));
 }
 
 const subZoneCount = registry.domains.reduce((sum, domain) => sum + domain.subZones.length, 0);

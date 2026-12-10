@@ -2368,8 +2368,8 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
           }
         }
         if(env.DB) {
-          await completeAiIdempotency(env.DB,oralIdempotency,result).catch(error=>console.error("oral_exam_idempotency_save_failed",error instanceof Error?error.message:"unknown"));
-          oralIdempotencyCompleted = true;
+          try { await completeAiIdempotency(env.DB,oralIdempotency,result); oralIdempotencyCompleted = true; }
+          catch(error) { console.error("oral_exam_idempotency_save_failed",error instanceof Error?error.message:"unknown"); }
         }
         return json(result);
         } finally {

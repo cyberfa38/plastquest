@@ -47,9 +47,13 @@ type AudioMetricIncident = {
   created_at: string; model: string; outcome: string; category: string; provider_ms: number;
   upload_bytes: number; fallback_used: number;
 };
+type AiReliabilityMetric = {
+  feature: string; event: string; model: string; count: number;
+};
 type AiMetrics = {
   days: number; since: string; summary: AiMetricRow[]; daily: Array<Record<string, unknown>>;
   recentFailures: AiMetricFailure[]; audioSummary: AudioMetricRow[]; audioRecent: AudioMetricIncident[];
+  reliability: AiReliabilityMetric[];
 };
 
 const avg = (sum: number, count: number) => count ? Math.round(sum / count) : null;
@@ -178,6 +182,20 @@ export default function TranslationMetrics() {
           <td>{item.primary_quota_metric || '—'}</td><td>{item.primary_quota_limit || '—'}</td><td>{item.primary_retry_after_seconds == null ? '—' : `${item.primary_retry_after_seconds}s`}</td>
         </tr>)}</tbody>
       </table></div>}
+      <section className="section-heading"><div><div className="eyebrow">AI RELIABILITY · AGGREGATE EVENTS</div><h2>Request protection & cache behaviour</h2></div></section>
+      <section className="stats-grid translation-metrics-stats">
+        <div className="stat-card"><div className="stat-label">RELIABILITY EVENTS</div><div className="stat-value">{(aiMetrics?.reliability || []).reduce((sum, item) => sum + item.count, 0).toLocaleString()}</div><small>Cache, cooldown and idempotency events</small></div>
+      </section>
+      {(aiMetrics?.reliability || []).length === 0 ? <div className="exam-empty">No AI reliability events recorded for this period yet.</div> : <div className="translation-metrics-table-wrap"><table className="translation-metrics-table">
+        <thead><tr><th>Feature</th><th>Event</th><th>Model</th><th>Count</th></tr></thead>
+        <tbody>{(aiMetrics?.reliability || []).map((item, index) => <tr key={`${item.feature}-${item.event}-${item.model}-${index}`}>
+          <td>{item.feature.replace(/^ai_/, '').replace(/_/g, ' ')}</td>
+          <td>{item.event.replace(/_/g, ' ')}</td>
+          <td>{item.model || 'Not model-specific'}</td>
+          <td>{item.count.toLocaleString()}</td>
+        </tr>)}</tbody>
+      </table></div>}
+      <p className="translation-metrics-note">Reliability telemetry is stored as daily aggregate counters only. It contains no user identifiers, prompts, answers, audio, transcripts or clinical content.</p>
       <section className="section-heading"><div><div className="eyebrow">WHISPER · VOICE DICTATION</div><h2>Audio transcription reliability</h2></div></section>
       <section className="stats-grid translation-metrics-stats">
         <div className="stat-card"><div className="stat-label">TRANSCRIPTION REQUESTS</div><div className="stat-value">{audioSummary.requests.toLocaleString()}</div><small>Voice dictation requests in this period</small></div>

@@ -1376,3 +1376,141 @@ describe("audio transcription reservation safety", () => {
     expect(reservations?.count).toBe(0);
   });
 });
+
+describe("RevenueCat webhook reconciliation", () => {
+  const withRevenueCatConfig = async (callback: () => Promise<void>, apiKey?: string) => {
+    const previousAuthorization = env.REVENUECAT_WEBHOOK_AUTHORIZATION;
+    const previousApiKey = env.REVENUECAT_API_KEY;
+    const previousEntitlement = env.REVENUECAT_ENTITLEMENT_ID;
+    env.REVENUECAT_WEBHOOK_AUTHORIZATION = "rc-test-secret";
+    env.REVENUECAT_API_KEY = apiKey;
+    env.REVENUECAT_ENTITLEMENT_ID = "pro";
+    try { await callback(); }
+    finally {
+      env.REVENUECAT_WEBHOOK_AUTHORIZATION = previousAuthorization;
+      env.REVENUECAT_API_KEY = previousApiKey;
+      env.REVENUECAT_ENTITLEMENT_ID = previousEntitlement;
+    }
+  };
+
+  const sendWebhook = (event: any) => exports.default.fetch(new Request("https://example.com/api/webhooks/revenuecat",{
+    method:"POST",headers:{authorization:"Bearer rc-test-secret",origin:"https://example.com"},
+    body:JSON.stringify({event}),
+  }));
+
+  it("accepts the documented authorization header without requiring HMAC signing", async () => {
+    await withRevenueCatConfig(async () => {
+      const { userId } = await createAuthenticatedUser();
+      await env.DB.prepare("INSERT OR IGNORE INTO member_profiles(user_id,display_name) VALUES(?,'Billing Test')").bind(userId).run();
+      await env.DB.prepare("INSERT OR REPLACE INTO user_entitlements(user_id,plan,status,source,provider,product_id) VALUES(?,'pro','active','app_store','revenuecat','monthly')")
+        .bind(userId).run();
+      const response = await sendWebhook({
+        id:"rc-pause-auth-only",type:"SUBSCRIPTION_PAUSED",app_user_id:userId,
+        entitlement_ids:["pro"],product_id:"monthly",expiration_at_ms:Date.now()+86400000,event_timestamp_ms:Date.now(),
+      });
+      expect(response.status).toBe(200);
+      const entitlement = await env.DB.prepare("SELECT plan,status FROM user_entitlements WHERE user_id=?").bind(userId).first<{plan:string;status:string}>();
+      expect(entitlement).toMatchObject({plan:"pro",status:"cancelled"});
+    });
+  });
+
+  it("does not revoke Pro on BILLING_ISSUE without an EXPIRATION event", async () => {
+    await withRevenueCatConfig(async () => {
+      const { userId } = await createAuthenticatedUser();
+      await env.DB.prepare("INSERT OR IGNORE INTO member_profiles(user_id,display_name) VALUES(?,'Billing Test')").bind(userId).run();
+      await env.DB.prepare("INSERT OR REPLACE INTO user_entitlements(user_id,plan,status,source,provider,product_id) VALUES(?,'pro','active','app_store','revenuecat','monthly')")
+        .bind(userId).run();
+      const response = await sendWebhook({
+        id:"rc-billing-issue",type:"BILLING_ISSUE",app_user_id:userId,
+        entitlement_ids:["pro"],product_id:"monthly",expiration_at_ms:Date.now()+86400000,event_timestamp_ms:Date.now(),
+      });
+      expect(response.status).toBe(200);
+      const entitlement = await env.DB.prepare("SELECT plan,status FROM user_entitlements WHERE user_id=?").bind(userId).first<{plan:string;status:string}>();
+      expect(entitlement).toMatchObject({plan:"pro",status:"active"});
+    });
+  });
+
+  it("reconciles a CUSTOMER_SUPPORT refund against the current subscriber entitlement", async () => {
+    await withRevenueCatConfig(async () => {
+      const { userId } = await createAuthenticatedUser();
+      await env.DB.prepare("INSERT OR IGNORE INTO member_profiles(user_id,display_name) VALUES(?,'Billing Test')").bind(userId).run();
+      await env.DB.prepare("INSERT OR REPLACE INTO user_entitlements(user_id,plan,status,source,provider,product_id) VALUES(?,'pro','active','app_store','revenuecat','monthly')")
+        .bind(userId).run();
+      const expires = new Date(Date.now()+30*86400000).toISOString();
+      network.use(http.get("https://api.revenuecat.com/v1/subscribers/:appUserId", () => HttpResponse.json({subscriber:{
+        entitlements:{pro:{expires_date:expires,grace_period_expires_date:null,product_identifier:"monthly",purchase_date:new Date().toISOString()}},
+        subscriptions:{monthly:{expires_date:expires,unsubscribe_detected_at:null,billing_issues_detected_at:null}},
+      }})));
+      const response = await sendWebhook({
+        id:"rc-customer-support-refund",type:"CANCELLATION",cancel_reason:"CUSTOMER_SUPPORT",
+        app_user_id:userId,entitlement_ids:["pro"],product_id:"monthly",expiration_at_ms:Date.now(),
+        event_timestamp_ms:Date.now(),
+      });
+      expect(response.status).toBe(200);
+      const entitlement = await env.DB.prepare("SELECT plan,status FROM user_entitlements WHERE user_id=?").bind(userId).first<{plan:string;status:string}>();
+      expect(entitlement).toMatchObject({plan:"pro",status:"active"});
+    },"rc-api-test");
+  });
+
+  it("handles TRANSFER payloads without app_user_id and reconciles both accounts", async () => {
+    await withRevenueCatConfig(async () => {
+      const source = await createAuthenticatedUser();
+      const destination = await createAuthenticatedUser();
+      const expires = new Date(Date.now()+30*86400000).toISOString();
+      network.use(http.get("https://api.revenuecat.com/v1/subscribers/:appUserId", ({params}) => {
+        const appUserId=String(params.appUserId);
+        if(appUserId===source.userId) return HttpResponse.json({subscriber:{entitlements:{},subscriptions:{}}});
+        return HttpResponse.json({subscriber:{
+          entitlements:{pro:{expires_date:expires,grace_period_expires_date:null,product_identifier:"monthly",purchase_date:new Date().toISOString()}},
+          subscriptions:{monthly:{expires_date:expires,unsubscribe_detected_at:null,billing_issues_detected_at:null}},
+        }});
+      }));
+      const response = await sendWebhook({
+        id:"rc-transfer-no-app-user-id",type:"TRANSFER",
+        transferred_from:[source.userId],transferred_to:[destination.userId],
+        event_timestamp_ms:Date.now(),entitlement_ids:["pro"],
+      });
+      expect(response.status).toBe(200);
+      const sourceEntitlement = await env.DB.prepare("SELECT plan,status FROM user_entitlements WHERE user_id=?").bind(source.userId).first<{plan:string;status:string}>();
+      const destinationEntitlement = await env.DB.prepare("SELECT plan,status FROM user_entitlements WHERE user_id=?").bind(destination.userId).first<{plan:string;status:string}>();
+      expect(sourceEntitlement).toMatchObject({plan:"free",status:"expired"});
+      expect(destinationEntitlement).toMatchObject({plan:"pro",status:"active"});
+    },"rc-api-test");
+  });
+
+  it("ignores stale expiration events after a newer renewal", async () => {
+    await withRevenueCatConfig(async () => {
+      const { userId } = await createAuthenticatedUser();
+      await env.DB.prepare("INSERT OR IGNORE INTO member_profiles(user_id,display_name) VALUES(?,'Billing Test')").bind(userId).run();
+      const now=Date.now();
+      const renewal=await sendWebhook({
+        id:"rc-newer-renewal",type:"RENEWAL",app_user_id:userId,
+        entitlement_ids:["pro"],product_id:"monthly",expiration_at_ms:now+30*86400000,event_timestamp_ms:now,
+      });
+      expect(renewal.status).toBe(200);
+      const expiration=await sendWebhook({
+        id:"rc-older-expiration",type:"EXPIRATION",app_user_id:userId,
+        entitlement_ids:["pro"],product_id:"monthly",expiration_at_ms:now-1000,event_timestamp_ms:now-60000,
+      });
+      expect(expiration.status).toBe(200);
+      const entitlement=await env.DB.prepare("SELECT plan,status FROM user_entitlements WHERE user_id=?").bind(userId).first<{plan:string;status:string}>();
+      expect(entitlement).toMatchObject({plan:"pro",status:"active"});
+    });
+  });
+
+  it("does not overwrite a promotional entitlement when a store expiration arrives", async () => {
+    await withRevenueCatConfig(async () => {
+      const { userId } = await createAuthenticatedUser();
+      await env.DB.prepare("INSERT OR IGNORE INTO member_profiles(user_id,display_name) VALUES(?,'Billing Test')").bind(userId).run();
+      await env.DB.prepare("INSERT OR REPLACE INTO user_entitlements(user_id,plan,status,source,provider,product_id) VALUES(?,'pro','active','promo',NULL,NULL)")
+        .bind(userId).run();
+      const response=await sendWebhook({
+        id:"rc-expiration-preserve-promo",type:"EXPIRATION",app_user_id:userId,
+        entitlement_ids:["pro"],product_id:"monthly",expiration_at_ms:Date.now()-1000,event_timestamp_ms:Date.now(),
+      });
+      expect(response.status).toBe(200);
+      const entitlement=await env.DB.prepare("SELECT plan,status,source FROM user_entitlements WHERE user_id=?").bind(userId).first<{plan:string;status:string;source:string}>();
+      expect(entitlement).toMatchObject({plan:"pro",status:"active",source:"promo"});
+    });
+  });
+});

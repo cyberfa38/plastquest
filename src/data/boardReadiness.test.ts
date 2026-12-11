@@ -12,18 +12,18 @@ describe('Board Readiness evidence model', () => {
   });
 
   it('does not count completed case IDs as scored clinical performance', () => {
-    const [result] = calculateBoardReadiness({ done: ['trauma-humerus', 'trauma-ankle-3c'] });
+    const result = calculateBoardReadiness({ done: ['trauma-humerus', 'trauma-ankle-3c'] }).find(item => item.id === 'trauma')!;
     expect(score(result, 'cases').samples).toBe(0);
     expect(score(result, 'cases').score).toBeNull();
   });
 
   it('uses actual case score history and keeps Boss Exam evidence separate', () => {
-    const [result] = calculateBoardReadiness({
+    const result = calculateBoardReadiness({
       exams: {
         'trauma-humerus': { attempts: 2, bestScore: 9, maxScore: 10, lastScore: 6, history: [{ date: '2026-12-01', score: 8, maxScore: 10 }, { date: '2026-12-02', score: 6, maxScore: 10 }], weakPoints: [] },
         'boss-trauma': { attempts: 3, bestScore: 9, maxScore: 10, lastScore: 9, history: [{ date: '2026-12-01', score: 7, maxScore: 10 }, { date: '2026-12-02', score: 8, maxScore: 10 }, { date: '2026-12-03', score: 9, maxScore: 10 }], weakPoints: [] },
       },
-    });
+    }).find(item => item.id === 'trauma')!;
     expect(score(result, 'cases').score).toBe(70);
     expect(score(result, 'cases').samples).toBe(2);
     expect(score(result, 'boss').score).toBe(80);
@@ -37,11 +37,11 @@ describe('Board Readiness evidence model', () => {
   });
 
   it('does not prioritize mastered weak points', () => {
-    const [result] = calculateBoardReadiness({
+    const result = calculateBoardReadiness({
       exams: {
         'trauma-humerus': { attempts: 1, bestScore: 5, maxScore: 10, lastScore: 5, history: [{ date: '2026-12-02', score: 5, maxScore: 10 }], weakPoints: [{ title: 'Mastered radial nerve assessment', misses: 8, mastered: true }] },
       },
-    });
+    }).find(item => item.id === 'trauma')!;
     expect(result.weakest).not.toContain('Mastered radial');
   });
 

@@ -1,6 +1,7 @@
 import { betterAuth } from "better-auth";
 import { buildBossSession, getBossWorlds, getBossWorldQuestionCounts } from "../src/data/bossExamSources";
 import { claimAiIdempotency, completeAiIdempotency, releaseAiIdempotency, calculateFiveDomainAverage, computeCooldownSeconds, isAiModelCoolingDown, readAiCache, recordAiReliabilityMetric, sha256Key, writeAiCache, writeAiModelCooldown } from "./ai-reliability";
+import { FLASHCARD_IDS } from "./flashcard-catalog";
 
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -1989,10 +1990,38 @@ ${chunk}`;
         const rows = await env.DB!.prepare("SELECT id, schema_version, created_at FROM progress_sync_snapshots WHERE user_id = ? ORDER BY created_at DESC LIMIT 20").bind(sessionResult.user.id).all<{id:string;schema_version:number;created_at:string}>();
         return json({ history: rows.results || [] });
       }
-      if (url.pathname.startsWith("/api/ranking") || url.pathname.startsWith("/api/challenges") || url.pathname.startsWith("/api/boss-exams") || url.pathname.startsWith("/api/study-sessions")) {
+      if (url.pathname.startsWith("/api/ranking") || url.pathname.startsWith("/api/challenges") || url.pathname.startsWith("/api/boss-exams") || url.pathname.startsWith("/api/study-sessions") || url.pathname.startsWith("/api/flashcards")) {
         const sessionResult = await requireSession(request, env, url.origin);
         if (sessionResult.ok === false) return sessionResult.response;
         const user=sessionResult.user; await ensureProfile(env,user);
+        if(url.pathname==="/api/flashcards/review" && request.method==="POST"){
+          if(!env.DB)return json({error:"database_not_configured"},503);
+          let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+          const cardId=typeof body?.cardId==="string"?body.cardId.trim():"";
+          const rating=String(body?.rating||"");
+          const chapterPattern=/^pearls:ch(?:23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71|72|73|74|75|76|77|78|79|80|81|82|83|84|85|86|87|88|89|90|91|92|93):[a-z0-9-]{3,100}$/;
+          if(!cardId||cardId.length>180||(!FLASHCARD_IDS.has(cardId)&&!chapterPattern.test(cardId))||!["again","hard","good","easy"].includes(rating))return json({error:"invalid_flashcard_review"},400);
+          const reviewDay=new Date().toISOString().slice(0,10);
+          const idempotencyKey="flashcard:"+cardId+":"+reviewDay;
+          const prior=await env.DB.prepare("SELECT amount FROM xp_transactions WHERE user_id=? AND idempotency_key=?").bind(user.id,idempotencyKey).first<{amount:number}>();
+          if(prior)return json({recorded:true,awardedXP:0,duplicate:true});
+          const last=await env.DB.prepare("SELECT reviewed_at FROM verified_flashcard_reviews WHERE user_id=? ORDER BY reviewed_at DESC LIMIT 1").bind(user.id).first<{reviewed_at:string}>();
+          if(last&&Date.now()-Date.parse(last.reviewed_at.replace(" ","T")+"Z")<3000)return json({error:"flashcard_review_too_fast",minimumIntervalSeconds:3},429);
+          await env.DB.prepare("INSERT INTO verified_flashcard_reviews(id,user_id,card_id,rating) VALUES(?,?,?,?)").bind(crypto.randomUUID(),user.id,cardId,rating).run();
+          if(rating==="again")return json({recorded:true,awardedXP:0,duplicate:false});
+          const inserted=await env.DB.prepare(
+            "INSERT OR IGNORE INTO xp_transactions(id,user_id,source,amount,idempotency_key,metadata_json) SELECT ?,?,'recall',1,?,? WHERE (SELECT COALESCE(SUM(amount),0) FROM xp_transactions WHERE user_id=? AND created_at>=date('now')) + 1 <= ? AND (SELECT COALESCE(SUM(amount),0) FROM xp_transactions WHERE user_id=? AND source='recall' AND created_at>=date('now')) + 1 <= ?"
+          ).bind(crypto.randomUUID(),user.id,idempotencyKey,JSON.stringify({cardId,rating,verification:"server-flashcard-review"}),user.id,XP_GLOBAL_DAILY_CAP,user.id,XP_CAPS.recall.daily).run();
+          if((inserted.meta?.changes||0)===1){
+            await env.DB.prepare("INSERT OR IGNORE INTO verified_flashcard_daily_rewards(user_id,card_id,review_day,xp_amount) VALUES(?,?,?,1)").bind(user.id,cardId,reviewDay).run();
+            return json({recorded:true,awardedXP:1,duplicate:false});
+          }
+          const cap=await env.DB.prepare("SELECT COALESCE(SUM(amount),0) AS total FROM xp_transactions WHERE user_id=? AND source='recall' AND created_at>=date('now')").bind(user.id).first<{total:number}>();
+          if((cap?.total||0)>=XP_CAPS.recall.daily)return json({error:"daily_xp_cap",cap:XP_CAPS.recall.daily},429);
+          const global=await env.DB.prepare("SELECT COALESCE(SUM(amount),0) AS total FROM xp_transactions WHERE user_id=? AND created_at>=date('now')").bind(user.id).first<{total:number}>();
+          if((global?.total||0)>=XP_GLOBAL_DAILY_CAP)return json({error:"daily_xp_global_cap",cap:XP_GLOBAL_DAILY_CAP},429);
+          return json({recorded:true,awardedXP:0,duplicate:true});
+        }
         if(url.pathname==="/api/study-sessions/start" && request.method==="POST"){
           if(!env.DB)return json({error:"database_not_configured"},503);
           let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
@@ -2283,6 +2312,11 @@ ${chunk}`;
             return json({error:"server_verified_xp_required"},403);
           }
           if(source==="boss"){
+            const alreadyAwarded=await env.DB!.prepare("SELECT id FROM xp_transactions WHERE user_id=? AND idempotency_key=?").bind(user.id,key).first();
+            if(alreadyAwarded)return json({awarded:0,duplicate:true});
+            return json({error:"server_verified_xp_required"},403);
+          }
+          if(source==="recall"){
             const alreadyAwarded=await env.DB!.prepare("SELECT id FROM xp_transactions WHERE user_id=? AND idempotency_key=?").bind(user.id,key).first();
             if(alreadyAwarded)return json({awarded:0,duplicate:true});
             return json({error:"server_verified_xp_required"},403);

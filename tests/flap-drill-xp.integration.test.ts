@@ -173,14 +173,14 @@ describe("server-verified Free Flap Drill XP", () => {
 
   it("respects the existing recall daily XP cap", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
-    const { response, body } = await start(cookie);
-    expect(response.status).toBe(201);
+    const { response: startResponse, body } = await start(cookie);
+    expect(startResponse.status).toBe(201);
     await env.DB.prepare("INSERT INTO xp_transactions(id,user_id,source,amount,idempotency_key) VALUES(?,?,?,?,?)")
       .bind(crypto.randomUUID(),userId,"recall",145,"test-recall-cap").run();
     const key=(JSON.parse((await answerKey(body.sessionId))!.answer_key_json) as Array<{correctOptionId:string}>)[0];
     await setAnswerWindow(body.sessionId);
-    const response=await answer(cookie,body.sessionId,0,key.correctOptionId);
-    expect(await response.json()).toMatchObject({correct:true,awardedXP:0,duplicate:false,dailyCapReached:true});
+    const answerResponse=await answer(cookie,body.sessionId,0,key.correctOptionId);
+    expect(await answerResponse.json()).toMatchObject({correct:true,awardedXP:0,duplicate:false,dailyCapReached:true});
     const count=await env.DB.prepare("SELECT COUNT(*) AS total FROM xp_transactions WHERE user_id=? AND idempotency_key LIKE 'flap-drill:%'")
       .bind(userId).first<{total:number}>();
     expect(count?.total).toBe(0);
@@ -188,8 +188,8 @@ describe("server-verified Free Flap Drill XP", () => {
 
   it("respects the existing global daily XP cap", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
-    const { response, body } = await start(cookie);
-    expect(response.status).toBe(201);
+    const { response: startResponse, body } = await start(cookie);
+    expect(startResponse.status).toBe(201);
     await env.DB.prepare("INSERT INTO xp_transactions(id,user_id,source,amount,idempotency_key) VALUES(?,?,?,?,?)")
       .bind(crypto.randomUUID(),userId,"case",495,"test-global-cap").run();
     const key=(JSON.parse((await answerKey(body.sessionId))!.answer_key_json) as Array<{correctOptionId:string}>)[0];

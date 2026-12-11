@@ -70,7 +70,11 @@ export function mergeXPLedgers(localValue: XPState, remoteValue: XPState) {
   const events = new Map<string, XPEvent>();
   for (const event of [...remote.xpEvents, ...local.xpEvents]) {
     const previous = events.get(event.id);
-    if (!previous || event.amount > previous.amount) events.set(event.id, event);
+    const preferred = !previous || event.amount > previous.amount ? event : previous;
+    events.set(event.id, {
+      ...preferred,
+      ...(previous?.localOnly || event.localOnly ? { localOnly: true } : {}),
+    });
   }
   const xpEvents = [...events.values()];
   const xpBase = Math.max(local.xpBase, remote.xpBase);

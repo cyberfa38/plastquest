@@ -2113,13 +2113,19 @@ ${chunk}`;
               const score=completedAnswers.reduce((total:number,value:number,index:number)=>total+(value===key[index].correct?1:0),0);
               const maxScore=key.length;
               const col=challenge.challenger_id===user.id?"challenger_score":"challenged_score";const maxCol=challenge.challenger_id===user.id?"challenger_max":"challenged_max";
-              const results=await env.DB!.batch([
+              const challengeXP=Math.max(0,Math.round(30*score/Math.max(1,maxScore)));
+              const statements=[
                 env.DB!.prepare("UPDATE friend_challenge_attempts SET status='submitted',answers_json=?,submitted_at=CURRENT_TIMESTAMP WHERE id=? AND status='started'").bind(JSON.stringify(completedAnswers),attempt.id),
                 env.DB!.prepare("UPDATE friend_challenges SET "+col+"=?, "+maxCol+"=?,status=CASE WHEN (challenger_id=? AND challenged_score IS NOT NULL) OR (challenged_id=? AND challenger_score IS NOT NULL) THEN 'completed' ELSE status END WHERE id=? AND "+col+" IS NULL").bind(score,maxScore,user.id,user.id,id)
-              ]);
+              ];
+              if(challengeXP>0)statements.push(env.DB!.prepare(
+                "INSERT OR IGNORE INTO xp_transactions(id,user_id,source,amount,idempotency_key,metadata_json) SELECT ?,?,'case',?,?,? WHERE (SELECT COALESCE(SUM(amount),0) FROM xp_transactions WHERE user_id=? AND created_at>=date('now')) + ? <= ? AND (SELECT COALESCE(SUM(amount),0) FROM xp_transactions WHERE user_id=? AND source='case' AND created_at>=date('now')) + ? <= ?"
+              ).bind(crypto.randomUUID(),user.id,challengeXP,"challenge-case:"+id,JSON.stringify({challengeId:id,score,maxScore}),user.id,challengeXP,XP_GLOBAL_DAILY_CAP,user.id,challengeXP,XP_CAPS.case.daily));
+              const results=await env.DB!.batch(statements);
               if(!results[0]?.meta?.changes||!results[1]?.meta?.changes)return json({error:"score_already_submitted"},409);
+              const awardedXP=challengeXP>0&&results[2]?.meta?.changes?challengeXP:0;
               const updated=await env.DB!.prepare("SELECT * FROM friend_challenges WHERE id=?").bind(id).first<any>();
-              return json({status:updated.status,score,maxScore,challenge:updated});
+              return json({status:updated.status,score,maxScore,awardedXP,challenge:updated});
             }
             if(!["facial-trauma","panfacial-trauma"].includes(challenge.case_id||""))return json({error:"verified_boss_exam_required"},400);
             const answers=body?.answers;
@@ -2130,10 +2136,16 @@ ${chunk}`;
             const maxScore=key.length;
             const col=challenge.challenger_id===user.id?"challenger_score":"challenged_score";const maxCol=challenge.challenger_id===user.id?"challenger_max":"challenged_max";
             if(challenge[col]!==null)return json({error:"score_already_submitted"},409);
-            const submitResult=await env.DB!.prepare("UPDATE friend_challenges SET "+col+"=?, "+maxCol+"=?,status=CASE WHEN (challenger_id=? AND challenged_score IS NOT NULL) OR (challenged_id=? AND challenger_score IS NOT NULL) THEN 'completed' ELSE status END WHERE id=? AND "+col+" IS NULL").bind(score,maxScore,user.id,user.id,id).run();
-            if(!submitResult.meta?.changes)return json({error:"score_already_submitted"},409);
+            const challengeXP=Math.max(0,Math.round(30*score/Math.max(1,maxScore)));
+            const statements=[env.DB!.prepare("UPDATE friend_challenges SET "+col+"=?, "+maxCol+"=?,status=CASE WHEN (challenger_id=? AND challenged_score IS NOT NULL) OR (challenged_id=? AND challenger_score IS NOT NULL) THEN 'completed' ELSE status END WHERE id=? AND "+col+" IS NULL").bind(score,maxScore,user.id,user.id,id)];
+            if(challengeXP>0)statements.push(env.DB!.prepare(
+              "INSERT OR IGNORE INTO xp_transactions(id,user_id,source,amount,idempotency_key,metadata_json) SELECT ?,?,'case',?,?,? WHERE (SELECT COALESCE(SUM(amount),0) FROM xp_transactions WHERE user_id=? AND created_at>=date('now')) + ? <= ? AND (SELECT COALESCE(SUM(amount),0) FROM xp_transactions WHERE user_id=? AND source='case' AND created_at>=date('now')) + ? <= ?"
+            ).bind(crypto.randomUUID(),user.id,challengeXP,"challenge-case:"+id,JSON.stringify({challengeId:id,score,maxScore}),user.id,challengeXP,XP_GLOBAL_DAILY_CAP,user.id,challengeXP,XP_CAPS.case.daily));
+            const submitResults=await env.DB!.batch(statements);
+            if(!submitResults[0]?.meta?.changes)return json({error:"score_already_submitted"},409);
+            const awardedXP=challengeXP>0&&submitResults[1]?.meta?.changes?challengeXP:0;
             const updated=await env.DB!.prepare("SELECT * FROM friend_challenges WHERE id=?").bind(id).first<any>();
-            return json({status:updated.status,score,maxScore,challenge:updated});
+            return json({status:updated.status,score,maxScore,awardedXP,challenge:updated});
           }
           return json({error:"unknown_action"},404);
         }
@@ -2143,6 +2155,11 @@ ${chunk}`;
           const rule=XP_CAPS[source];if(!rule||key.length<8||key.length>128)return json({error:"invalid_xp_event"},400);
           const requested=Number(body.amount);const amount=Math.floor(requested);
           if(!Number.isFinite(amount)||amount<1||amount>rule.amount)return json({error:"xp_amount_out_of_range",max:rule.amount},400);
+          if(source==="case"&&key.startsWith("challenge-case:")){
+            const alreadyAwarded=await env.DB!.prepare("SELECT id FROM xp_transactions WHERE user_id=? AND idempotency_key=?").bind(user.id,key).first();
+            if(alreadyAwarded)return json({awarded:0,duplicate:true});
+            return json({error:"server_verified_xp_required"},403);
+          }
           if(source==="oral"){
             const alreadyAwarded=await env.DB!.prepare("SELECT id FROM xp_transactions WHERE user_id=? AND idempotency_key=?").bind(user.id,key).first();
             if(alreadyAwarded)return json({awarded:0,duplicate:true});

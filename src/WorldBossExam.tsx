@@ -7,7 +7,7 @@ import './styles.boss-exam.css';
 type RematchQuestion = Pick<BossQuestion, 'title' | 'question' | 'options' | 'correct' | 'feedback' | 'source'>;
 type ExamResult = { score: number; maxScore: number; missed: RematchQuestion[] };
 type ChallengeSessionResponse={attemptId:string;session:BossSession};
-type Props = { onExamComplete?: (id: string, result: ExamResult) => void; initialWorldId?:string; challengeId?:string; onChallengeComplete?:(score:number,maxScore:number)=>void };
+type Props = { onExamComplete?: (id: string, result: ExamResult) => void; initialWorldId?:string; challengeId?:string; onChallengeComplete?:(score:number,maxScore:number,awardedXP:number)=>void };
 type RunResult = { score: number; maxScore: number; missed: BossQuestion[]; bossDefeated: boolean; heartsRemaining: number; bestCombo: number; xpLabel: string };
 
 const levels: { value: BossLearnerLevel; label: string; hint: string }[] = [
@@ -123,7 +123,7 @@ export default function WorldBossExam({ onExamComplete,initialWorldId,challengeI
     if(challengeId&&challengeAttemptId){
       setChallengeSubmitting(true);
       void fetch('/api/challenges/'+challengeId+'/submit',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({attemptId:challengeAttemptId})})
-       .then(async response=>{const data=await response.json();if(!response.ok)throw new Error(data.error||'Could not submit verified challenge');onChallengeComplete?.(Number(data.score),Number(data.maxScore));})
+       .then(async response=>{const data=await response.json();if(!response.ok)throw new Error(data.error||'Could not submit verified challenge');onChallengeComplete?.(Number(data.score),Number(data.maxScore),Number(data.awardedXP)||0);})
        .catch(error=>setLoadError(error instanceof Error?error.message:'Could not submit verified challenge'))
        .finally(()=>setChallengeSubmitting(false));
     }

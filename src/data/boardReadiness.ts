@@ -117,14 +117,14 @@ export function calculateBoardReadiness(state: ReadinessState): ReadinessResult[
     const matchingCases = caseRegistry.filter(item => topicMatches(domain.id, item.title, item.world, ...item.tags));
     const matchingCaseIds = new Set(matchingCases.map(item => item.id));
     const caseRecords = exams.filter(([id]) => matchingCaseIds.has(id));
-    const caseAttempts = caseRecords.flatMap(([id, record]) => {
-      const history = (record.history || []).filter(item => item.maxScore > 0).map(item => ({ score: item.score / item.maxScore * 100, date: item.date, id }));
-      if (history.length) return history;
-      return record.attempts > 0 && record.maxScore > 0 ? [{ score: record.lastScore / record.maxScore * 100, date: undefined, id }] : [];
+    const caseScores = caseRecords.flatMap(([id, record]) => {
+      const history = (record.history || []).filter(item => item.maxScore > 0).map(item => ({ score: item.score / item.maxScore * 100, date: item.date }));
+      const attempts = history.length ? history : record.attempts > 0 && record.maxScore > 0 ? [{ score: record.lastScore / record.maxScore * 100, date: undefined }] : [];
+      return attempts.length ? [{ id, score: attempts.reduce((sum, item) => sum + item.score, 0) / attempts.length, date: latestDate(attempts.map(item => item.date)) || undefined, attempts: attempts.length }] : [];
     });
     const caseTargetRecord = caseRecords.flatMap(([id, record]) => (record.weakPoints || []).filter(point => !point.mastered).map(point => ({ id, title: point.title, misses: point.misses }))).sort((a, b) => b.misses - a.misses)[0];
     const caseTarget = caseTargetRecord?.id || matchingCases[0]?.id || '';
-    const casesMetric = metric('cases', caseAttempts.map(item => item.score), caseAttempts.map(item => item.date), caseAttempts.length + ' scored case attempts', caseTargetRecord?.title || 'Complete a scored clinical case', 'Case Arena', caseTarget);
+    const casesMetric = metric('cases', caseScores.map(item => item.score), caseScores.map(item => item.date), caseScores.reduce((sum, item) => sum + item.attempts, 0) + ' scored attempts across ' + caseScores.length + ' unique cases', caseTargetRecord?.title || 'Complete a scored clinical case', 'Case Arena', caseTarget);
 
     const bossRecords = exams.filter(([id]) => !caseRegistry.some(item => item.id === id) && domainForBoss(id) === domain.id);
     const bossAttempts = bossRecords.flatMap(([id, record]) => {

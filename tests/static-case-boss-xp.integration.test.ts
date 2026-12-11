@@ -32,6 +32,8 @@ async function post(cookie: string, path: string, body: unknown = {}) {
 describe("server-verified static Case Arena Boss Exams", () => {
   it("hides both static answer keys and verifies answers, Rematch and XP on the Worker", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
+    const invalidLevel = await post(cookie, "/api/boss-exams/start", { worldId: "facial-trauma-boss", level: "medical-student" });
+    expect(invalidLevel.status).toBe(400);
     for (const [worldId, expectedCount] of [["facial-trauma-boss", 9], ["panfacial-boss", 8]] as const) {
       const started = await post(cookie, "/api/boss-exams/start", { worldId, level: "board-candidate" });
       expect(started.status).toBe(201);

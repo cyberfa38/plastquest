@@ -28,6 +28,7 @@ export default function AIEvaluator({topic,question,answer,rubric,referenceAnswe
     throw new Error('We could not complete this evaluation. Your answer is safe—please try again.');
    }
    if(!data?.evaluation||typeof data.evaluation.score!=='number')throw new Error('The evaluation could not be displayed. Your answer is safe—please try again.');
+   requestIdentity.current=null;
    setResult(data.evaluation);
   }catch(e){
    const message=e instanceof Error?e.message:'';

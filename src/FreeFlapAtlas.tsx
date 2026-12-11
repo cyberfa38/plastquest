@@ -26,7 +26,8 @@ export default function FreeFlapAtlas({signedIn=false,onAward}:Props){
     if(!response.ok){const messages:Record<string,string>={flap_drill_answer_too_fast:'Please wait two seconds before answering.',flap_drill_session_expired:'This drill session expired. Restart to continue.',flap_drill_answer_conflict:'This answer was already submitted. Restart the drill to continue.',flap_drill_session_not_active:'This drill is complete. Restart to practice again.'};setDrillError(messages[result.error]||result.error||'Could not submit your answer. Please try again.');return;}
     const feedback={correct:!!result.correct,correctOptionId:String(result.correctOptionId||''),explanation:String(result.explanation||''),awardedXP:Math.max(0,Number(result.awardedXP)||0),duplicate:!!result.duplicate,dailyCapReached:!!result.dailyCapReached,completed:!!result.completed};
     setServerFeedback(feedback);setChoice(optionId);setAnswered(n=>n+1);
-    if(feedback.correct){setStreak(n=>n+1);if(feedback.awardedXP>0){setEarned(n=>n+feedback.awardedXP);onAward?.(feedback.awardedXP,{verified:true,sessionId:serverSessionId});}void successHaptic()}else{setStreak(0);void errorHaptic()}
+    onAward?.(feedback.awardedXP,{verified:true,sessionId:serverSessionId});
+    if(feedback.correct){setStreak(n=>n+1);if(feedback.awardedXP>0)setEarned(n=>n+feedback.awardedXP);void successHaptic()}else{setStreak(0);void errorHaptic()}
    }catch{setDrillError('Network unavailable. Your signed-in drill could not be verified. Retry this answer or restart in offline practice.');}
    finally{setSubmitting(false);}
    return;

@@ -37,8 +37,8 @@ export type ReadinessState = {
 type Domain = { id: string; terms: string[] };
 const domains: Domain[] = [
   { id: 'congenital', terms: ['cleft', 'craniosynostosis', 'congenital', 'microtia', 'hypospadias', 'pierre robin', 'craniofacial', 'tuberous breast', 'poland syndrome', 'syndactyly', 'polydactyly'] },
-  { id: 'trauma', terms: ['trauma', 'fracture', 'injury', 'degloving', 'mangled', 'open fracture', 'resuscitation', 'vascular injury', 'amputation', 'laceration', 'crush'] },
   { id: 'burns', terms: ['burn', 'thermal injury', 'inhalation injury', 'burn scar', 'burn contracture'] },
+  { id: 'trauma', terms: ['trauma', 'fracture', 'injury', 'degloving', 'mangled', 'open fracture', 'resuscitation', 'vascular injury', 'amputation', 'laceration', 'crush'] },
   { id: 'hand', terms: ['hand', 'finger', 'tendon', 'carpal tunnel', 'brachial plexus', 'metacarp', 'phalan', 'dupuytren', 'nerve transfer', 'replantation', 'wrist'] },
   { id: 'tumours', terms: ['tumour', 'tumor', 'cancer', 'melanoma', 'sarcoma', 'oncology', 'neoplasm', 'basal cell', 'squamous cell', 'mass', 'dermatofibrosarcoma'] },
   { id: 'aesthetic', terms: ['aesthetic', 'rhinoplasty', 'blepharoplasty', 'facelift', 'face lift', 'neck lift', 'liposuction', 'abdominoplasty', 'augmentation', 'mastopexy', 'neurotoxin', 'filler', 'body contouring'] },
@@ -142,8 +142,7 @@ export function calculateBoardReadiness(state: ReadinessState): ReadinessResult[
     const oralMetric = metric('oral', oralValues, oralEntries.map(record => record.date), oralEntries.length + ' scored oral sessions', oralTarget?.tag || oralEntries.find(record => record.weakPoints.length)?.weakPoints[0] || 'Practise a structured oral case', 'AI Oral Exam', oralTarget?.tag || oralEntries[0]?.topic || '');
 
     const metrics = [coverage, retention, casesMetric, boss, oralMetric];
-    const available = metrics.filter(item => item.score !== null).sort((a, b) => (a.score ?? 101) - (b.score ?? 101));
-    const priorityMetric = metrics.filter(item => item.samples > 0).sort((a, b) => (a.priorityScore ?? 101) - (b.priorityScore ?? 101))[0] || coverage;
+      const priorityMetric = metrics.filter(item => item.samples > 0).sort((a, b) => (a.priorityScore ?? 101) - (b.priorityScore ?? 101))[0] || coverage;
     const weakest = priorityMetric.priority || 'Build evidence in this domain';
     return { id: domain.id, metrics, weakest, action: priorityMetric.action, target: priorityMetric.target, sufficientMetrics: metrics.filter(item => item.score !== null).length };
   });

@@ -30,7 +30,6 @@ export default function ServerCaseBossExam({ worldId, examTitle, successMessage,
   const [answered, setAnswered] = useState(false);
   const [score, setScore] = useState(0);
   const [missed, setMissed] = useState<Question[]>([]);
-  const [answers, setAnswers] = useState<number[]>([]);
   const [finished, setFinished] = useState(false);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -39,7 +38,7 @@ export default function ServerCaseBossExam({ worldId, examTitle, successMessage,
 
   const startExam = async () => {
     setLoading(true); setError(''); setFinished(false); setStep(0); setChoice(null);
-    setAnswered(false); setScore(0); setMissed([]); setAnswers([]); setQuestions([]); setAttemptId(null);
+    setAnswered(false); setScore(0); setMissed([]); setQuestions([]); setAttemptId(null);
     try {
       const response = await fetch('/api/boss-exams/start', {
         method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' },
@@ -68,7 +67,6 @@ export default function ServerCaseBossExam({ worldId, examTitle, successMessage,
       if (!response.ok || typeof data.correct !== 'boolean' || !Number.isInteger(data.correctIndex)) throw new Error(data.error || 'Could not record this answer.');
       const resolved = { ...current, correct: Number(data.correctIndex), feedback: String(data.feedback || '') };
       setQuestions(previous => previous.map((question, index) => index === step ? resolved : question));
-      setAnswers(previous => [...previous, choice]);
       setAnswered(true);
       if (data.correct) { setScore(previous => previous + 1); void successHaptic(); }
       else { setMissed(previous => [...previous, resolved]); void errorHaptic(); }

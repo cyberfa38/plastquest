@@ -7,7 +7,7 @@ import './styles.boss-exam.css';
 type RematchQuestion = Pick<BossQuestion, 'title' | 'question' | 'options' | 'correct' | 'feedback' | 'source'>;
 type ExamResult = { score: number; maxScore: number; missed: RematchQuestion[] };
 type ChallengeSessionResponse={attemptId:string;session:BossSession};
-type Props = { onExamComplete?: (id: string, result: ExamResult) => void; initialWorldId?:string; challengeId?:string; onChallengeComplete?:(score:number,maxScore:number,awardedXP:number)=>void };
+type Props = { onExamComplete?: (id: string, result: ExamResult, verifiedReward?:{attemptId:string;awardedXP:number}) => void; initialWorldId?:string; challengeId?:string; onChallengeComplete?:(score:number,maxScore:number,awardedXP:number)=>void };
 type RunResult = { score: number; maxScore: number; missed: BossQuestion[]; bossDefeated: boolean; heartsRemaining: number; bestCombo: number; xpLabel: string };
 
 const levels: { value: BossLearnerLevel; label: string; hint: string }[] = [
@@ -86,6 +86,7 @@ export default function WorldBossExam({ onExamComplete,initialWorldId,challengeI
   const [result, setResult] = useState<RunResult | null>(null);
   const [sharing, setSharing] = useState(false);
   const [challengeAttemptId,setChallengeAttemptId]=useState<string|null>(null);
+  const [bossAttemptId,setBossAttemptId]=useState<string|null>(null);
   const [lastAnswerCorrect,setLastAnswerCorrect]=useState<boolean|null>(null);
   const [lastAnswerFeedback,setLastAnswerFeedback]=useState('');
   const [answerSubmitting,setAnswerSubmitting]=useState(false);
@@ -116,10 +117,13 @@ export default function WorldBossExam({ onExamComplete,initialWorldId,challengeI
       bestCombo: nextBestCombo, xpLabel: titleForScore(nextScore, totalQuestions),
     };
     setResult(run);
-    if(!challengeId)onExamComplete?.('boss-' + session.world.id, {
-      score: nextScore, maxScore: totalQuestions,
-      missed: nextMissed.map(item => ({ title: item.title, question: item.question, options: item.options, correct: item.correct, feedback: item.feedback, source: item.source })),
-    });
+    if(!challengeId&&bossAttemptId){
+      setChallengeSubmitting(true);
+      void fetch('/api/boss-exams/'+bossAttemptId+'/submit',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({earlyTermination:nextHearts<=0})})
+        .then(async response=>{const data=await response.json();if(!response.ok)throw new Error(data.error||'Could not submit verified Boss Exam');onExamComplete?.('boss-'+session.world.id,{score:Number(data.score),maxScore:Number(data.maxScore),missed:nextMissed.map(item=>({title:item.title,question:item.question,options:item.options,correct:item.correct,feedback:item.feedback,source:item.source}))},{attemptId:bossAttemptId,awardedXP:Number(data.awardedXP)||0});})
+        .catch(error=>setLoadError(error instanceof Error?error.message:'Could not submit verified Boss Exam'))
+        .finally(()=>setChallengeSubmitting(false));
+    }
     if(challengeId&&challengeAttemptId){
       setChallengeSubmitting(true);
       void fetch('/api/challenges/'+challengeId+'/submit',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({attemptId:challengeAttemptId})})
@@ -140,6 +144,12 @@ export default function WorldBossExam({ onExamComplete,initialWorldId,challengeI
         const data=await response.json();if(!response.ok)throw new Error(data.error||'Could not record challenge answer');
         isCorrect=!!data.correct;setLastAnswerFeedback(String(data.feedback||''));
       }catch(error){setLoadError(error instanceof Error?error.message:'Could not record challenge answer');setAnswerSubmitting(false);return;}
+    }else if(bossAttemptId){
+      try{
+        const response=await fetch('/api/boss-exams/'+bossAttemptId+'/answer',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({index:questionIndex,answer:selected===null?-1:selected})});
+        const data=await response.json();if(!response.ok)throw new Error(data.error||'Could not record verified answer');
+        isCorrect=!!data.correct;setLastAnswerFeedback(String(data.feedback||''));
+      }catch(error){setLoadError(error instanceof Error?error.message:'Could not record verified answer');setAnswerSubmitting(false);return;}
     }
     setAnswerSubmitting(false);setLastAnswerCorrect(isCorrect);setAnswered(true);setTimedOut(timeout);
     if (isCorrect) {
@@ -171,8 +181,12 @@ export default function WorldBossExam({ onExamComplete,initialWorldId,challengeI
       if(challengeId){
         const response=await fetch('/api/challenges/'+challengeId+'/start',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({})});
         const data=await response.json() as ChallengeSessionResponse;if(!response.ok)throw new Error((data as any).error||'Could not start verified challenge');
-        setChallengeAttemptId(data.attemptId);nextSession=data.session;
-      }else{nextSession = await buildBossSession(world.id, level);setChallengeAttemptId(null);}
+        setChallengeAttemptId(data.attemptId);setBossAttemptId(null);nextSession=data.session;
+      }else{
+        const response=await fetch('/api/boss-exams/start',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({worldId:world.id,level})});
+        const data=await response.json() as {attemptId:string;session:BossSession};if(!response.ok)throw new Error((data as any).error||'Could not start verified Boss Exam');
+        setBossAttemptId(data.attemptId);setChallengeAttemptId(null);nextSession=data.session;
+      }
       setSession(nextSession); setQuestionIndex(0); setChoice(null); setAnswered(false);setLastAnswerCorrect(null);setLastAnswerFeedback('');
       setScore(0); setMissed([]); setCombo(0); setBestCombo(0); setHearts(3);
       setBossHp(bossMaxHp(nextSession.questions.length)); setSecondsLeft(timeForMode(mode));
@@ -189,7 +203,7 @@ export default function WorldBossExam({ onExamComplete,initialWorldId,challengeI
   };
 
   useEffect(()=>{if(!initialWorldId||!challengeId)return;const world=worlds.find(item=>item.id===initialWorldId);if(world&&!session)void start(world);},[initialWorldId,challengeId]);
-  const backToArena = () => { setSession(null); setResult(null); setQuestionIndex(0); setLoadError('');setChallengeAttemptId(null); };
+  const backToArena = () => { setSession(null); setResult(null); setQuestionIndex(0); setLoadError('');setChallengeAttemptId(null);setBossAttemptId(null); };
   const share = async () => {
     if (!result || !session) return;
     setSharing(true);

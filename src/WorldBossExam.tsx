@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, Clock3, Crown, Heart, RotateCcw, Share2, Shield, Skull, Swords, Trophy, Zap } from 'lucide-react';
 import { errorHaptic, lightImpactHaptic, successHaptic } from './utils/haptics';
-import { buildBossSession, getBossWorldQuestionCounts, getBossWorlds, type BossLearnerLevel, type BossMode, type BossQuestion, type BossSession, type BossWorld } from './data/bossExamSources';
+import { getBossWorldQuestionCounts, getBossWorlds, type BossLearnerLevel, type BossMode, type BossQuestion, type BossSession, type BossWorld } from './data/bossExamSources';
 import './styles.boss-exam.css';
 
 type RematchQuestion = Pick<BossQuestion, 'title' | 'question' | 'options' | 'correct' | 'feedback' | 'source'>;

@@ -383,7 +383,8 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     const { cookie } = await createAuthenticatedUser();
     const events=[
       ...Array.from({length:10},(_,i)=>({source:"quest",amount:10,key:"quest:cap-learn-"+i})),
-      ...Array.from({length:10},(_,i)=>({source:"recall",amount:15,key:"flashcard:cap-recall-"+i})),
+      ...Array.from({length:10},(_,i)=>({source:"quest",amount:10,key:"quest:cap-more-"+i})),
+      ...Array.from({length:5},(_,i)=>({source:"quest",amount:10,key:"quest:cap-extra-"+i})),
       ...Array.from({length:5},(_,i)=>({source:"case",amount:30,key:"case-complete:cap-case-"+i})),
       ...Array.from({length:10},(_,i)=>({source:"review",amount:10,key:"rematch:cap-review-"+i})),
     ];

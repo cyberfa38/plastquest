@@ -1628,6 +1628,7 @@ describe("server-authoritative friend challenge XP", () => {
 describe("server-authoritative standard Boss Exam XP", () => {
   it("records answers on the Worker, awards XP once, and rejects forged Boss claims", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
+    await env.DB.prepare("INSERT OR IGNORE INTO member_profiles(user_id,display_name) VALUES(?,'Boss Exam Test')").bind(userId).run();
     const started = await postAi("/api/boss-exams/start", cookie, { worldId: "breast", level: "board-candidate" });
     expect(started.status).toBe(201);
     const startBody = await started.json() as { attemptId: string; session: { questions: Array<{ options: string[]; correct: number }> } };

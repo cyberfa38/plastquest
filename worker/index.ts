@@ -2360,6 +2360,11 @@ ${chunk}`;
             if(alreadyAwarded)return json({awarded:0,duplicate:true});
             return json({error:"server_verified_xp_required"},403);
           }
+          if(source==="case"&&!key.startsWith("challenge-case:")){
+            const alreadyAwarded=await env.DB!.prepare("SELECT id FROM xp_transactions WHERE user_id=? AND idempotency_key=?").bind(user.id,key).first();
+            if(alreadyAwarded)return json({awarded:0,duplicate:true});
+            return json({error:"server_verified_xp_required"},403);
+          }
           if(source==="boss"){
             const alreadyAwarded=await env.DB!.prepare("SELECT id FROM xp_transactions WHERE user_id=? AND idempotency_key=?").bind(user.id,key).first();
             if(alreadyAwarded)return json({awarded:0,duplicate:true});
@@ -2376,6 +2381,68 @@ ${chunk}`;
             const score=Number(report?.score);
             if(!completed)return json({error:"oral_review_session_not_completed"},403);
             if(report?.maxScore!==10||!Number.isFinite(score)||score<0||score>10)return json({error:"oral_review_report_invalid"},403);
+          }
+          if(source==="quest"){
+            const match=key.match(/^quest:(quest-[a-z0-9-]+)(?::part:(\d+))?$/);
+            if(!match)return json({error:"server_verified_xp_required"},403);
+            const questId=match[1];
+            let eligible=false;
+            let expectedAmount=0;
+            if(questId==="quest-topics-3"){
+              const row=await env.DB!.prepare("SELECT COUNT(DISTINCT topic_key) AS total FROM verified_study_sessions WHERE user_id=? AND status='completed'").bind(user.id).first<{total:number}>();
+              eligible=Number(row?.total||0)>=3;expectedAmount=60;
+            }else if(questId==="quest-boss-1"){
+              const row=await env.DB!.prepare("SELECT COUNT(*) AS total FROM verified_boss_exam_attempts WHERE user_id=? AND status='submitted'").bind(user.id).first<{total:number}>();
+              eligible=Number(row?.total||0)>=1;expectedAmount=75;
+            }else if(questId==="quest-review-5"){
+              const [cards,rematches]=await Promise.all([
+                env.DB!.prepare("SELECT COUNT(*) AS total FROM verified_flashcard_reviews WHERE user_id=?").bind(user.id).first<{total:number}>(),
+                env.DB!.prepare("SELECT COALESCE(SUM(rematch_attempts),0) AS total FROM verified_rematch_questions WHERE user_id=?").bind(user.id).first<{total:number}>()
+              ]);
+              eligible=Number(cards?.total||0)+Number(rematches?.total||0)>=5;expectedAmount=50;
+            }
+            if(!eligible)return json({error:"server_verified_xp_required"},403);
+            const part=match[2]?Number(match[2]):1;const expectedParts=Math.ceil(expectedAmount/XP_CAPS.quest.amount);
+            const expectedChunk=expectedAmount>XP_CAPS.quest.amount?Math.min(XP_CAPS.quest.amount,expectedAmount-(part-1)*XP_CAPS.quest.amount):expectedAmount;
+            if(!Number.isInteger(part)||part<1||part>expectedParts||(!match[2]&&expectedParts>1)||(!!match[2]&&expectedParts===1)||amount!==expectedChunk)return json({error:"xp_amount_mismatch",expected:expectedChunk},400);
+          }
+          if(source==="achievement"){
+            const oralMastery=key.match(/^oral-mastery:([^:]{1,80}):(.{1,120})$/);
+            if(oralMastery){
+              const completed=await env.DB!.prepare("SELECT result_json FROM ai_oral_exam_sessions WHERE id=? AND user_id=? AND status='completed'").bind(oralMastery[1],user.id).first<{result_json:string|null}>();
+              let report:any=null;try{report=completed?.result_json?JSON.parse(completed.result_json):null;}catch{}
+              const tags=Array.isArray(report?.weakPointTags)?report.weakPointTags.map((tag:any)=>String(tag).trim().toLowerCase()):[];
+              if(!completed||!tags.includes(oralMastery[2].trim().toLowerCase())||amount!==50)return json({error:"server_verified_xp_required"},403);
+            }else{
+              const match=key.match(/^achievement:([a-z0-9-]{1,60})(?::part:(\d+))?$/);
+              if(!match)return json({error:"server_verified_xp_required"},403);
+              const achievement=match[1];
+              const rewards:Record<string,number>={"first-topic":50,"topic-explorer":100,"deep-learner":200,"first-boss":75,"exam-ace":150,"level-5":250,"level-10":500,"mastery-100":200,"review-first":50,"review-7":150,"review-30":400,"master-1":100,"master-5":300,"master-10":750,"elite-reviewer":1000};
+              const expectedAmount=rewards[achievement];
+              if(!expectedAmount)return json({error:"server_verified_xp_required"},403);
+              const part=match[2]?Number(match[2]):1;const expectedParts=Math.ceil(expectedAmount/XP_CAPS.achievement.amount);
+              const expectedChunk=expectedAmount>XP_CAPS.achievement.amount?Math.min(XP_CAPS.achievement.amount,expectedAmount-(part-1)*XP_CAPS.achievement.amount):expectedAmount;
+              if(!Number.isInteger(part)||part<1||part>expectedParts||(!match[2]&&expectedParts>1)||amount!==expectedChunk)return json({error:"xp_amount_mismatch",expected:expectedChunk},400);
+              const [topics,boss,reviewCards,reviewRematches,mastered,totalXp]=await Promise.all([
+                env.DB!.prepare("SELECT COUNT(DISTINCT topic_key) AS total FROM verified_study_sessions WHERE user_id=? AND status='completed'").bind(user.id).first<{total:number}>(),
+                env.DB!.prepare("SELECT COUNT(*) AS total,COALESCE(MAX(CASE WHEN max_score>0 THEN score*100.0/max_score ELSE 0 END),0) AS best FROM verified_boss_exam_attempts WHERE user_id=? AND status='submitted'").bind(user.id).first<{total:number;best:number}>(),
+                env.DB!.prepare("SELECT COUNT(*) AS total FROM verified_flashcard_reviews WHERE user_id=?").bind(user.id).first<{total:number}>(),
+                env.DB!.prepare("SELECT COALESCE(SUM(rematch_attempts),0) AS total FROM verified_rematch_questions WHERE user_id=?").bind(user.id).first<{total:number}>(),
+                env.DB!.prepare("SELECT COUNT(*) AS total FROM verified_rematch_questions WHERE user_id=? AND mastered=1").bind(user.id).first<{total:number}>(),
+                env.DB!.prepare("SELECT COALESCE(SUM(amount),0) AS total FROM xp_transactions WHERE user_id=?").bind(user.id).first<{total:number}>()
+              ]);
+              const topicCount=Number(topics?.total||0),bossCount=Number(boss?.total||0);
+              const reviewCount=Number(reviewCards?.total||0)+Number(reviewRematches?.total||0),masterCount=Number(mastered?.total||0),xpTotal=Number(totalXp?.total||0);
+              const requirements:Record<string,boolean>={
+                "first-topic":topicCount>=1,"topic-explorer":topicCount>=5,"deep-learner":topicCount>=20,
+                "first-boss":bossCount>=1,"exam-ace":Number(boss?.best||0)>=80,
+                "level-5":xpTotal+expectedAmount>=2810,"level-10":xpTotal+expectedAmount>=7110,"mastery-100":topicCount>=12,
+                "review-first":reviewCount>=1,"review-7":reviewCount>=7,"review-30":reviewCount>=30,
+                "master-1":masterCount>=1,"master-5":masterCount>=5,"master-10":masterCount>=10,
+                "elite-reviewer":reviewCount>=30&&masterCount>=10
+              };
+              if(!requirements[achievement])return json({error:"server_verified_xp_required"},403);
+            }
           }
           if(source==="recall"){
             const alreadyAwarded=await env.DB!.prepare("SELECT id FROM xp_transactions WHERE user_id=? AND idempotency_key=?").bind(user.id,key).first();

@@ -100,7 +100,7 @@ function periodBounds(period:RankingPeriod, now=new Date()){
  const sqliteUtc=(value:Date)=>value.toISOString().slice(0,19).replace("T"," ");
  return {start:sqliteUtc(start),end:sqliteUtc(end)};
 }
-const XP_CAPS:Record<string,{amount:number;daily:number}>={learn:{amount:10,daily:100},recall:{amount:15,daily:150},case:{amount:30,daily:180},oral:{amount:25,daily:150},review:{amount:10,daily:100},boss:{amount:50,daily:250},quest:{amount:60,daily:300},achievement:{amount:100,daily:300}};
+const XP_CAPS:Record<string,{amount:number;daily:number}>={learn:{amount:10,daily:100},recall:{amount:15,daily:150},case:{amount:30,daily:180},oral:{amount:75,daily:150},review:{amount:10,daily:100},boss:{amount:50,daily:250},quest:{amount:60,daily:300},achievement:{amount:100,daily:300}};
 const XP_GLOBAL_DAILY_CAP=500;
 
 async function recordAudioTranscriptionMetric(

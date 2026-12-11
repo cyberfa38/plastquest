@@ -2134,7 +2134,7 @@ ${chunk}`;
             env.DB.prepare("SELECT COALESCE(SUM(amount),0) AS total FROM xp_transactions WHERE user_id=? AND source='recall' AND created_at>=date('now')").bind(user.id).first<{total:number}>(),
             env.DB.prepare("SELECT COALESCE(SUM(amount),0) AS total FROM xp_transactions WHERE user_id=? AND created_at>=date('now')").bind(user.id).first<{total:number}>()
           ]):[null,null,null,null];
-          const dailyCapReached=correct&&!reward&&(Number(dailyTotal?.total||0)>=60||Number(recallTotal?.total||0)>=XP_CAPS.recall.daily||Number(globalTotal?.total||0)>=XP_GLOBAL_DAILY_CAP);
+          const dailyCapReached=correct&&!reward&&(Number(dailyTotal?.total||0)+10>60||Number(recallTotal?.total||0)+10>XP_CAPS.recall.daily||Number(globalTotal?.total||0)+10>XP_GLOBAL_DAILY_CAP);
           return json({correct,correctOptionId:key.correctOptionId,explanation:key.explanation,nextIndex,completed,awardedXP,duplicate:correct&&!!reward&&awardedXP===0,dailyCapReached});
         }
         if(url.pathname==="/api/study-sessions/start" && request.method==="POST"){

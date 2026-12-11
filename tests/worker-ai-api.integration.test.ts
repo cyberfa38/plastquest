@@ -1286,3 +1286,40 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
   });
 
 });
+
+describe("audio transcription reservation safety", () => {
+  it("counts active reservations but ignores expired reservations in the usage endpoint", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    const today = new Date().toISOString().slice(0,10);
+    await env.DB.prepare("INSERT INTO audio_transcription_usage(user_id,usage_date,count) VALUES(?,?,3)")
+      .bind(userId,today).run();
+    await env.DB.batch([
+      env.DB.prepare("INSERT INTO audio_transcription_reservations(id,user_id,usage_date,status,expires_at) VALUES(?,?,?,'reserved',?)")
+        .bind(crypto.randomUUID(),userId,today,new Date(Date.now()+60_000).toISOString()),
+      env.DB.prepare("INSERT INTO audio_transcription_reservations(id,user_id,usage_date,status,expires_at) VALUES(?,?,?,'reserved',?)")
+        .bind(crypto.randomUUID(),userId,today,new Date(Date.now()-60_000).toISOString()),
+    ]);
+    const response = await exports.default.fetch(new Request("https://example.com/api/audio/transcription-usage",{
+      headers:{cookie,origin:"https://example.com"}
+    }));
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({used:4,limit:20,remaining:16});
+  });
+
+  it("deletes legacy audio usage and cascades reservations when an account is deleted", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    const today = new Date().toISOString().slice(0,10);
+    await env.DB.prepare("INSERT INTO audio_transcription_usage(user_id,usage_date,count) VALUES(?,?,2)")
+      .bind(userId,today).run();
+    await env.DB.prepare("INSERT INTO audio_transcription_reservations(id,user_id,usage_date,status,expires_at) VALUES(?,?,?,'reserved',?)")
+      .bind(crypto.randomUUID(),userId,today,new Date(Date.now()+60_000).toISOString()).run();
+    const response = await exports.default.fetch(new Request("https://example.com/api/account",{
+      method:"DELETE",headers:{cookie,origin:"https://example.com"}
+    }));
+    expect(response.status).toBe(200);
+    const usage = await env.DB.prepare("SELECT COUNT(*) AS count FROM audio_transcription_usage WHERE user_id=?").bind(userId).first<{count:number}>();
+    const reservations = await env.DB.prepare("SELECT COUNT(*) AS count FROM audio_transcription_reservations WHERE user_id=?").bind(userId).first<{count:number}>();
+    expect(usage?.count).toBe(0);
+    expect(reservations?.count).toBe(0);
+  });
+});

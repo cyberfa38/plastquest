@@ -61,7 +61,7 @@ describe("server-verified quest and achievement XP", () => {
 
   it("verifies achievement thresholds against server records and rejects local-only achievements", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
-    const forged = await postXP(cookie, "achievement", 200, "achievement:deep-learner");
+    const forged = await postXP(cookie, "achievement", 100, "achievement:deep-learner:part:1");
     expect(forged.status).toBe(403);
 
     await addCompletedTopic(userId, "Breast::Anatomy");

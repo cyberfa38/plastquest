@@ -2016,6 +2016,8 @@ ${chunk}`;
             await env.DB.prepare("INSERT OR IGNORE INTO verified_flashcard_daily_rewards(user_id,card_id,review_day,xp_amount) VALUES(?,?,?,1)").bind(user.id,cardId,reviewDay).run();
             return json({recorded:true,awardedXP:1,duplicate:false});
           }
+          const priorAfterRace=await env.DB.prepare("SELECT amount FROM xp_transactions WHERE user_id=? AND idempotency_key=?").bind(user.id,idempotencyKey).first<{amount:number}>();
+          if(priorAfterRace)return json({recorded:true,awardedXP:0,duplicate:true});
           const cap=await env.DB.prepare("SELECT COALESCE(SUM(amount),0) AS total FROM xp_transactions WHERE user_id=? AND source='recall' AND created_at>=date('now')").bind(user.id).first<{total:number}>();
           if((cap?.total||0)>=XP_CAPS.recall.daily)return json({error:"daily_xp_cap",cap:XP_CAPS.recall.daily},429);
           const global=await env.DB.prepare("SELECT COALESCE(SUM(amount),0) AS total FROM xp_transactions WHERE user_id=? AND created_at>=date('now')").bind(user.id).first<{total:number}>();

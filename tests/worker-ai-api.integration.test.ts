@@ -1657,8 +1657,8 @@ describe("server-authoritative standard Boss Exam XP", () => {
     expect(result.awardedXP).toBeGreaterThan(0);
 
     const ledger = await env.DB.prepare(
-      "SELECT COALESCE(SUM(amount),0) AS total, MAX(amount) AS max_amount, COUNT(*) AS rows FROM xp_transactions WHERE user_id=? AND source='boss' AND idempotency_key LIKE ?"
-    ).bind(userId, "boss-exam:" + startBody.attemptId + ":part:%").first<{ total: number; max_amount: number; rows: number }>();
+      "SELECT COALESCE(SUM(amount),0) AS total, MAX(amount) AS max_amount, COUNT(*) AS rows FROM xp_transactions WHERE user_id=? AND source='boss' AND substr(idempotency_key,1,?)=?"
+    ).bind(userId, ("boss-exam:" + startBody.attemptId + ":part:").length, "boss-exam:" + startBody.attemptId + ":part:").first<{ total: number; max_amount: number; rows: number }>();
     expect(ledger?.total).toBe(result.awardedXP);
     expect(ledger?.max_amount).toBeLessThanOrEqual(50);
     expect(ledger?.rows).toBeGreaterThan(0);

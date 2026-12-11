@@ -141,7 +141,7 @@ export function calculateBoardReadiness(state: ReadinessState): ReadinessResult[
 
     const bossRecords = exams.filter(([id]) => !caseRegistry.some(item => item.id === id) && domainForBoss(id) === domain.id);
     const bossAttempts: { score: number; date?: string; id: string }[] = bossRecords.flatMap(([id, record]) => {
-      const history = (record.history || []).filter(item => item.maxScore > 0).map(item => ({ score: item.score / item.maxScore * 100, date: item.date, id }));
+      const history: { score: number; date?: string; id: string }[] = (record.history || []).filter(item => item.maxScore > 0).map(item => ({ score: item.score / item.maxScore * 100, date: item.date, id }));
       if (history.length) return history;
       return record.attempts > 0 && record.maxScore > 0 ? [{ score: record.lastScore / record.maxScore * 100, date: undefined, id }] : [];
     });

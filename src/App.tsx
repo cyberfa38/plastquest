@@ -187,6 +187,17 @@ export default function App(){
  };
  const markXPBaseline=(previous:AppState,next:AppState,amount:number):AppState=>{const earned=Math.max(0,Math.floor(Number(amount)||0));return earned?{...next,xpBase:normalizeXPLedger(previous).xpBase+earned}:next;};
  const latestStateRef=useRef(state);latestStateRef.current=state;
+ const syncServerStreak=async()=>{
+  const userId=sessionQuery.data?.user?.id;if(!userId)return;
+  try{const response=await fetch('/api/streaks/status',{credentials:'include'});if(!response.ok)return;
+   const status=await response.json() as {currentStreak?:number;claimedMilestones?:number[];newlyAwardedMilestones?:number[]};
+   setState(prev=>{const previousLedger=prev.rewardLedger||[];const claimed=(status.claimedMilestones||[]).map(days=>'streak:'+days);const ledger=[...new Set([...previousLedger,...claimed])];
+    const rewards:Record<number,number>={3:75,7:200,14:400,30:1000};const award=(status.newlyAwardedMilestones||[]).reduce((sum,days)=>sum+(previousLedger.includes('streak:'+days)?0:(rewards[days]||0)),0);
+    const next={...prev,streak:Math.max(0,Number(status.currentStreak)||0),xp:(prev.xp||0)+award,rewardLedger:ledger};return award?markXPBaseline(prev,next,award):next;
+   });
+  }catch{}
+ };
+ useEffect(()=>{if(sessionQuery.data?.user?.id)void syncServerStreak();},[sessionQuery.data?.user?.id]);
  const progressSyncRef=useRef<{userId:string|null;ready:boolean;snapshotId:string|null;timer:number|null;syncing:boolean}>({userId:null,ready:false,snapshotId:null,timer:null,syncing:false});
  useEffect(()=>{const userId=sessionQuery.data?.user?.id;if(!userId)return;const flush=()=>{void flushRankingXP(userId);void syncServerStreak()};flush();window.addEventListener('online',flush);window.addEventListener('focus',flush);return()=>{window.removeEventListener('online',flush);window.removeEventListener('focus',flush)}},[sessionQuery.data?.user?.id]);
  useEffect(()=>{const userId=sessionQuery.data?.user?.id;if(!userId)return;for(const event of state.xpEvents||[]){if(!event.source||event.localOnly)continue;void queueRankingXPBatch(userId,{source:event.source,amount:event.amount,idempotencyKey:event.id,metadata:event.metadata});}},[state.xpEvents,sessionQuery.data?.user?.id]);

@@ -170,13 +170,25 @@ describe("server-verified Free Flap Drill XP", () => {
     expect(xp?.total).toBe(60);
   });
 
-  it("respects the existing recall and global daily XP caps", async () => {
+  it("respects the existing recall daily XP cap", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
     const { body } = await start(cookie);
-    await env.DB.batch([
-      env.DB.prepare("INSERT INTO xp_transactions(id,user_id,source,amount,idempotency_key) VALUES(?,?,?,?,?)").bind(crypto.randomUUID(),userId,"recall",145,"test-recall-cap"),
-      env.DB.prepare("INSERT INTO xp_transactions(id,user_id,source,amount,idempotency_key) VALUES(?,?,?,?,?)").bind(crypto.randomUUID(),userId,"case",350,"test-global-cap"),
-    ]);
+    await env.DB.prepare("INSERT INTO xp_transactions(id,user_id,source,amount,idempotency_key) VALUES(?,?,?,?,?)")
+      .bind(crypto.randomUUID(),userId,"recall",145,"test-recall-cap").run();
+    const key=(JSON.parse((await answerKey(body.sessionId))!.answer_key_json) as Array<{correctOptionId:string}>)[0];
+    await setAnswerWindow(body.sessionId);
+    const response=await answer(cookie,body.sessionId,0,key.correctOptionId);
+    expect(await response.json()).toMatchObject({correct:true,awardedXP:0,duplicate:false,dailyCapReached:true});
+    const count=await env.DB.prepare("SELECT COUNT(*) AS total FROM xp_transactions WHERE user_id=? AND idempotency_key LIKE 'flap-drill:%'")
+      .bind(userId).first<{total:number}>();
+    expect(count?.total).toBe(0);
+  });
+
+  it("respects the existing global daily XP cap", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    const { body } = await start(cookie);
+    await env.DB.prepare("INSERT INTO xp_transactions(id,user_id,source,amount,idempotency_key) VALUES(?,?,?,?,?)")
+      .bind(crypto.randomUUID(),userId,"case",495,"test-global-cap").run();
     const key=(JSON.parse((await answerKey(body.sessionId))!.answer_key_json) as Array<{correctOptionId:string}>)[0];
     await setAnswerWindow(body.sessionId);
     const response=await answer(cookie,body.sessionId,0,key.correctOptionId);

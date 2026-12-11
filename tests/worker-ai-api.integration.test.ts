@@ -969,6 +969,20 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     ).bind(userId, startBody.sessionId).first<{score:number;evaluation_json:string}>();
     expect(evaluation?.score).toBe(7);
     expect(JSON.parse(evaluation!.evaluation_json).score).toBe(7);
+    const xpRow=await env.DB.prepare(
+      "SELECT source,amount,idempotency_key FROM xp_transactions WHERE user_id=? AND idempotency_key=?"
+    ).bind(userId,"oral-exam:"+startBody.sessionId).first<{source:string;amount:number;idempotency_key:string}>();
+    expect(xpRow).toMatchObject({source:"oral",amount:60,idempotency_key:"oral-exam:"+startBody.sessionId});
+    const forged=await postAi("/api/ranking/xp",cookie,{
+      source:"oral",amount:60,idempotencyKey:"oral-exam:forged-session-123",metadata:{sessionId:"forged-session-123"},
+    });
+    expect(forged.status).toBe(403);
+    expect((await forged.json() as {error:string}).error).toBe("server_verified_xp_required");
+    const duplicate=await postAi("/api/ranking/xp",cookie,{
+      source:"oral",amount:60,idempotencyKey:"oral-exam:"+startBody.sessionId,metadata:{sessionId:startBody.sessionId},
+    });
+    expect(duplicate.status).toBe(200);
+    expect((await duplicate.json() as {duplicate:boolean;awarded:number})).toMatchObject({duplicate:true,awarded:0});
   });
 
 

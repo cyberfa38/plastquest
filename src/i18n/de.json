@@ -96,7 +96,7 @@
   "boardReadiness.action.case": "Klinische Fälle öffnen",
   "boardReadiness.action.oral": "Mit KI üben",
   "boardReadiness.samples": "Leistungssignale",
-  "boardReadiness.disclaimer": "Die Bereitschaft ist eine Schätzung aus aufgezeichneten Aktivitäten, keine Prüfungsergebnisprognose. Bei weniger als drei bewerteten Signalen wird kein Prozentwert angezeigt.",
+  "boardReadiness.disclaimer": "Jede Dimension wird separat angezeigt; PLASTQUEST fasst sie nicht zu einem einzigen Bereitschaftswert zusammen. Bei weniger als drei Beobachtungen werden unzureichende Daten angezeigt. Das Abschließen eines Falls allein gilt nicht als bewertete Leistung.",
   "boardReadiness.category.congenital": "Angeboren",
   "boardReadiness.category.trauma": "Trauma",
   "boardReadiness.category.burns": "Verbrennungen",
@@ -106,5 +106,15 @@
   "boardReadiness.category.aesthetic": "Ästhetik",
   "boardReadiness.category.breast": "Brust",
   "boardReadiness.moderate": "Mittlere Sicherheit",
-  "boardReadiness.high": "Hohe Sicherheit"
+  "boardReadiness.high": "Hohe Sicherheit",
+  "boardReadiness.summary": "Indikatoren mit ausreichender Datenbasis in allen acht Bereichen",
+  "boardReadiness.indicators": "Indikatoren mit ausreichender Evidenz",
+  "boardReadiness.lastStudied": "Letzte Aktivität",
+  "boardReadiness.metric.coverage": "Curriculum-Abdeckung",
+  "boardReadiness.metric.retention": "Karteikarten-Wiederholung",
+  "boardReadiness.metric.cases": "Leistung in klinischen Fällen",
+  "boardReadiness.metric.boss": "Boss-Exam-Leistung",
+  "boardReadiness.metric.oral": "Mündliche Prüfungsfähigkeiten",
+  "boardReadiness.action.flashcards": "Karteikarten wiederholen",
+  "boardReadiness.action.boss": "Boss Exam des Bereichs öffnen"
 }

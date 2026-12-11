@@ -96,4 +96,19 @@ describe('mergeProgressStates', () => {
     expect(merged.lessonReviewQueue[0]).toMatchObject({ misses: 2, tags: ['vascular', 'anatomy'] });
   });
 
+  it('preserves per-activity mastery scores and study recall/apply ratings', () => {
+    const merged = mergeProgressStates(
+      {
+        masteryRecords: { breast: { score: 70, activityScores: { learn: 70, oral: 60 }, lastActivity: '2026-12-10T10:00:00Z' } },
+        studyProgress: { breast: { attempts: 2, mastery: 70, recallRating: 2, applyRating: 3, lastStudied: '2026-12-10T10:00:00Z' } },
+      },
+      {
+        masteryRecords: { breast: { score: 65, activityScores: { learn: 65, oral: 80, recall: 55 }, lastActivity: '2026-12-11T10:00:00Z' } },
+        studyProgress: { breast: { attempts: 1, mastery: 65, recallRating: 4, applyRating: 2, lastStudied: '2026-12-11T10:00:00Z' } },
+      },
+    );
+    expect(merged.masteryRecords.breast.activityScores).toEqual({ learn: 70, oral: 80, recall: 55 });
+    expect(merged.studyProgress.breast).toMatchObject({ attempts: 2, mastery: 70, recallRating: 4, applyRating: 3 });
+  });
+
 });

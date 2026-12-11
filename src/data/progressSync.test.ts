@@ -93,7 +93,7 @@ describe('mergeProgressStates', () => {
     expect(merged.lessonProgress['lesson-a'].answers).toEqual({ q1: 'A', q2: 'B' });
     expect(merged.lessonProgress['lesson-a'].finished).toBe(true);
     expect(merged.lessonReviewQueue).toHaveLength(1);
-    expect(merged.lessonReviewQueue[0]).toMatchObject({ misses: 2, tags: ['anatomy', 'vascular'] });
+    expect(merged.lessonReviewQueue[0]).toMatchObject({ misses: 2, tags: ['vascular', 'anatomy'] });
   });
 
 });

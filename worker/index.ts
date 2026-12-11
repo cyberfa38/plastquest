@@ -2005,6 +2005,8 @@ ${chunk}`;
           const idempotencyKey="flashcard:"+cardId+":"+reviewDay;
           const prior=await env.DB.prepare("SELECT amount FROM xp_transactions WHERE user_id=? AND idempotency_key=?").bind(user.id,idempotencyKey).first<{amount:number}>();
           if(prior)return json({recorded:true,awardedXP:0,duplicate:true});
+          const reviewCount=await env.DB.prepare("SELECT COUNT(*) AS count FROM verified_flashcard_reviews WHERE user_id=? AND reviewed_at>=datetime('now','-1 day')").bind(user.id).first<{count:number}>();
+          if((reviewCount?.count||0)>=300)return json({error:"flashcard_review_daily_limit",cap:300},429);
           const last=await env.DB.prepare("SELECT reviewed_at FROM verified_flashcard_reviews WHERE user_id=? ORDER BY reviewed_at DESC LIMIT 1").bind(user.id).first<{reviewed_at:string}>();
           if(last&&Date.now()-Date.parse(last.reviewed_at.replace(" ","T")+"Z")<3000)return json({error:"flashcard_review_too_fast",minimumIntervalSeconds:3},429);
           await env.DB.prepare("INSERT INTO verified_flashcard_reviews(id,user_id,card_id,rating) VALUES(?,?,?,?)").bind(crypto.randomUUID(),user.id,cardId,rating).run();

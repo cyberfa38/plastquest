@@ -2399,7 +2399,7 @@ ${chunk}`;
             if(!eligible)return json({error:"server_verified_xp_required"},403);
             const part=match[2]?Number(match[2]):1;const expectedParts=Math.ceil(expectedAmount/XP_CAPS.quest.amount);
             const expectedChunk=expectedAmount>XP_CAPS.quest.amount?Math.min(XP_CAPS.quest.amount,expectedAmount-(part-1)*XP_CAPS.quest.amount):expectedAmount;
-            if(!Number.isInteger(part)||part<1||part>expectedParts||(!match[2]&&expectedParts>1)||amount!==expectedChunk)return json({error:"xp_amount_mismatch",expected:expectedChunk},400);
+            if(!Number.isInteger(part)||part<1||part>expectedParts||(!match[2]&&expectedParts>1)||(!!match[2]&&expectedParts===1)||amount!==expectedChunk)return json({error:"xp_amount_mismatch",expected:expectedChunk},400);
           }
           if(source==="achievement"){
             const oralMastery=key.match(/^oral-mastery:([^:]{1,80}):(.{1,120})$/);
@@ -2431,7 +2431,7 @@ ${chunk}`;
               const requirements:Record<string,boolean>={
                 "first-topic":topicCount>=1,"topic-explorer":topicCount>=5,"deep-learner":topicCount>=20,
                 "first-boss":bossCount>=1,"exam-ace":Number(boss?.best||0)>=80,
-                "level-5":xpTotal+amount>=2810,"level-10":xpTotal+amount>=7110,"mastery-100":topicCount>=12,
+                "level-5":xpTotal+expectedAmount>=2810,"level-10":xpTotal+expectedAmount>=7110,"mastery-100":topicCount>=12,
                 "review-first":reviewCount>=1,"review-7":reviewCount>=7,"review-30":reviewCount>=30,
                 "master-1":masterCount>=1,"master-5":masterCount>=5,"master-10":masterCount>=10,
                 "elite-reviewer":reviewCount>=30&&masterCount>=10

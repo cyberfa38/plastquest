@@ -1375,6 +1375,7 @@ export default {
             optedInMembers: optedInAnalytics?.count ?? 0,
             activeMembersLast7Days: activeAnalyticsMembers?.count ?? 0,
             completedTopics: completedAnalyticsTopics?.count ?? 0,
+            completedStudySessions: completedAnalyticsTopics?.count ?? 0,
             xpEarned: xpAnalyticsTotal?.total ?? 0,
             bossExamAttempts: bossAnalyticsAttempts?.count ?? 0
           },

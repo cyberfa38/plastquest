@@ -189,16 +189,21 @@ def test_worker_route_contracts():
           "Oral Exam must support static case references with a dynamic-only evaluation")
     evaluator = section('if (url.pathname === "/api/ai/evaluate"', 'if (url.pathname === "/api/audio/transcription-usage"')
     ordered(evaluator,
-        'reserveAiUsage(env,user.id,"ai_evaluator"',
-        'callGemini(env,examinerInstructions,1800,{...AI_PROVIDER_OPTIONS,models:[...AI_LEARNER_MODELS],timeoutMs:16000,feature:"ai_evaluator",expectJson:true,responseSchema:',
+        'claimAiIdempotency(env.DB!, user.id, "ai_evaluator"',
+        'reserveAiUsage(env, user.id, "ai_evaluator"',
+        'schemaRetryAttempts: 1',
+        'validateJson: isValidEvaluationReport',
         'INSERT INTO ai_evaluations',
-        'settleAiReservation(env,user.id,quota.reservationId,"committed")')
+        'settleAiReservation(env, user.id, quota.reservationId, "committed")')
+    check('function isValidEvaluationReport' in WORKER and 'normalizeEvaluationWeakPointTags' in WORKER,
+          "Evaluator must validate the complete report and normalize weak-point tags")
     for fragment in (
-        'settleAiReservation(env,user.id,quota.reservationId,"released")',
-        'return json({error:"ai_evaluation_save_failed"',
+        'settleAiReservation(env, user.id, quota.reservationId, "released")',
+        'releaseAiIdempotency(env.DB!, idempotencyClaim)',
+        'return json({ error: "ai_evaluation_save_failed"',
         'Your daily evaluation credit has not been consumed.',
     ):
-        check(fragment in evaluator, f"Evaluator failure refund contract missing: {fragment}")
+        check(fragment in evaluator, f"Evaluator failure refund/idempotency contract missing: {fragment}")
 
     oral = section('if (url.pathname === "/api/ai/oral-exam" && request.method === "POST")',
                    'if (url.pathname === "/api/ai/summary"')

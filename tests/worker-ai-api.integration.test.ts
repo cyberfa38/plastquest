@@ -376,6 +376,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     });
     expect(response.status).toBe(429);
     expect((await response.json() as { error: string }).error).toBe("ai_quota_exceeded");
+    expect(providerCalls).toBe(0);
     expect(await usageFor(userId, "ai_evaluator")).toEqual({ used: 3, reserved: 0 });
   });
 

@@ -212,21 +212,23 @@ export default function App(){
   const syncRef=progressSyncRef.current;syncRef.userId=userId;syncRef.ready=false;syncRef.snapshotId=null;syncRef.timer=null;syncRef.syncing=false;
   let active=true;
   const hydrate=async()=>{
+   let needsInitialSync=false;
    try{
     const response=await fetch('/api/progress',{credentials:'include',cache:'no-store'});
     if(!response.ok)throw new Error('progress_fetch_failed');
     const envelope=await response.json() as {synced?:boolean;snapshot?:{id?:string}|null;progress?:{progress?:unknown}|null};
     if(!active)return;
+    needsInitialSync=!envelope.synced||!envelope.snapshot?.id;
     const local=loadState(accountKey);
     const remoteState=envelope.progress&&isRecord(envelope.progress)?envelope.progress.progress:undefined;
     const merged=mergeProgressStates(local,remoteState) as AppState;
     syncRef.snapshotId=envelope.snapshot?.id||null;
     latestStateRef.current=merged;
     const mergedSerialized=JSON.stringify(merged);
-    if(localStorage.getItem(accountKey)!==mergedSerialized){localStorage.setItem(accountKey,mergedSerialized);setState(merged);}
+    if(localStorage.getItem(accountKey)!==mergedSerialized){localStorage.setItem(accountKey,mergedSerialized);setState(merged);needsInitialSync=false;}
    }catch(error){
     console.warn('[PLASTQUEST progress sync] Initial cloud restore unavailable; local progress remains available.',error);
-   }finally{if(active)syncRef.ready=true;}
+   }finally{if(active){syncRef.ready=true;if(needsInitialSync)setState(current=>({...current}));}}
   };
   void hydrate();
   return()=>{active=false;if(syncRef.timer!==null)window.clearTimeout(syncRef.timer);};

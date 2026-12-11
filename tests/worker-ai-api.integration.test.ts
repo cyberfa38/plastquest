@@ -1574,3 +1574,52 @@ describe("OAuth diagnostics migration", () => {
     }
   });
 });
+
+
+describe("server-authoritative friend challenge XP", () => {
+  it("awards verified Boss Challenge XP once and rejects forged challenge reward claims", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    const friend = await createAuthenticatedUser();
+    await env.DB.prepare("INSERT OR IGNORE INTO member_profiles(user_id,display_name) VALUES(?,'Challenge Owner'),(?,'Challenge Friend')")
+      .bind(userId, friend.userId).run();
+
+    const challengeId = crypto.randomUUID();
+    const attemptId = crypto.randomUUID();
+    const expiresAt = new Date(Date.now() + 60 * 60 * 1000).toISOString();
+    const answerKey = [
+      { correct: 1, optionCount: 4, feedback: "Correct first decision." },
+      { correct: 2, optionCount: 4, feedback: "Correct second decision." },
+      { correct: 3, optionCount: 4, feedback: "Correct third decision." },
+    ];
+    await env.DB.prepare(
+      "INSERT INTO friend_challenges(id,challenger_id,challenged_id,challenge_type,title,case_id,status,expires_at) VALUES(?,?,?,'boss','Verified challenge','boss-world:head-neck','active',?)"
+    ).bind(challengeId, userId, friend.userId, expiresAt).run();
+    await env.DB.prepare(
+      "INSERT INTO friend_challenge_attempts(id,challenge_id,user_id,world_id,session_json,answer_key_json,answers_json,next_index,status,expires_at) VALUES(?,?,?,'head-neck','{}',?,?,3,'started',?)"
+    ).bind(attemptId, challengeId, userId, JSON.stringify(answerKey), JSON.stringify([1, 2, 0]), expiresAt).run();
+
+    const submitted = await postAi("/api/challenges/" + challengeId + "/submit", cookie, { attemptId });
+    expect(submitted.status).toBe(200);
+    const body = await submitted.json() as { score: number; maxScore: number; awardedXP: number };
+    expect(body).toMatchObject({ score: 2, maxScore: 3, awardedXP: 20 });
+
+    const ledger = await env.DB.prepare(
+      "SELECT source,amount,idempotency_key FROM xp_transactions WHERE user_id=? AND idempotency_key=?"
+    ).bind(userId, "challenge-case:" + challengeId).first<{source:string;amount:number;idempotency_key:string}>();
+    expect(ledger).toMatchObject({ source: "case", amount: 20, idempotency_key: "challenge-case:" + challengeId });
+
+    const retry = await postAi("/api/ranking/xp", cookie, {
+      source: "case", amount: 20, idempotencyKey: "challenge-case:" + challengeId,
+      metadata: { challengeId, score: 2, maxScore: 3 },
+    });
+    expect(retry.status).toBe(200);
+    expect(await retry.json()).toMatchObject({ awarded: 0, duplicate: true });
+
+    const forged = await postAi("/api/ranking/xp", cookie, {
+      source: "case", amount: 20, idempotencyKey: "challenge-case:forged-attempt",
+      metadata: { challengeId: "forged", score: 2, maxScore: 3 },
+    });
+    expect(forged.status).toBe(403);
+    expect(await forged.json()).toMatchObject({ error: "server_verified_xp_required" });
+  });
+});

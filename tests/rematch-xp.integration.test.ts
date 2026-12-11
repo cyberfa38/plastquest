@@ -85,6 +85,8 @@ describe("server-verified Rematch XP", () => {
     const sessionId = crypto.randomUUID();
     await env.DB.prepare("INSERT INTO ai_oral_exam_sessions(id,user_id,topic,exam_profile,status,result_json) VALUES(?,?,?,'EBOPRAS','completed',?)")
       .bind(sessionId, userId, "Breast Surgery", JSON.stringify({ score: 7, maxScore: 10 })).run();
+    const oralRow=await env.DB.prepare("SELECT id,user_id,status,result_json FROM ai_oral_exam_sessions WHERE id=?").bind(sessionId).first<any>();
+    expect(oralRow).toMatchObject({id:sessionId,user_id:userId,status:"completed"});
 
     for (const [part, amount] of [[1,10],[2,10],[3,5]] as const) {
       const response = await post("/api/ranking/xp", cookie, {

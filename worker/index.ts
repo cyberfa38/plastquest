@@ -2096,7 +2096,8 @@ ${chunk}`;
             ).bind(crypto.randomUUID(),user.id,amount,"boss-exam:"+attemptId+":part:"+(index+1),JSON.stringify({attemptId,worldId:attempt.world_id,score,maxScore}),user.id,amount,XP_GLOBAL_DAILY_CAP,user.id,amount,XP_CAPS.boss.daily));
           }
           if(statements.length)await env.DB!.batch(statements);
-          const ledger=await env.DB!.prepare("SELECT COALESCE(SUM(amount),0) AS total FROM xp_transactions WHERE user_id=? AND source='boss' AND idempotency_key LIKE ?").bind(user.id,"boss-exam:"+attemptId+":part:%").first<{total:number}>();
+          const ledgerPrefix="boss-exam:"+attemptId+":part:";
+          const ledger=await env.DB!.prepare("SELECT COALESCE(SUM(amount),0) AS total FROM xp_transactions WHERE user_id=? AND source='boss' AND substr(idempotency_key,1,?)=?").bind(user.id,ledgerPrefix.length,ledgerPrefix).first<{total:number}>();
           const awardedXP=Number(ledger?.total)||0;
           await env.DB!.prepare("UPDATE verified_boss_exam_attempts SET status='submitted',score=?,max_score=?,awarded_xp=?,submitted_at=CURRENT_TIMESTAMP WHERE id=? AND user_id=? AND status='started'")
             .bind(score,maxScore,awardedXP,attemptId,user.id).run();

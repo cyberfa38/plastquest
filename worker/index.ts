@@ -24,6 +24,7 @@ export interface Env {
   REVENUECAT_WEBHOOK_SECRET?: string;
   REVENUECAT_WEBHOOK_AUTHORIZATION?: string;
   REVENUECAT_PUBLIC_API_KEY?: string;
+  REVENUECAT_SECRET_API_KEY?: string;
   REVENUECAT_ENTITLEMENT_ID?: string;
   TRANSLATION_METRICS_ADMIN_EMAILS?: string;
 }
@@ -206,13 +207,13 @@ async function settleAudioTranscriptionReservation(
 async function fetchRevenueCatEntitlementSnapshot(
   env: Env, appUserId: string, entitlementId: string
 ): Promise<{plan:"free"|"pro";status:string;productId:string|null;periodStart:string|null;periodEnd:string|null}> {
-  if (!env.REVENUECAT_PUBLIC_API_KEY) throw new Error("revenuecat_api_not_configured");
+  if (!env.REVENUECAT_SECRET_API_KEY) throw new Error("revenuecat_secret_api_key_not_configured");
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 10_000);
   try {
     const response = await fetch("https://api.revenuecat.com/v1/subscribers/" + encodeURIComponent(appUserId), {
       method: "GET",
-      headers: { Authorization: "Bearer " + env.REVENUECAT_PUBLIC_API_KEY, Accept: "application/json" },
+      headers: { Authorization: "Bearer " + env.REVENUECAT_SECRET_API_KEY, Accept: "application/json" },
       signal: controller.signal,
     });
     if (!response.ok) throw new Error("revenuecat_subscriber_http_" + response.status);
@@ -968,7 +969,7 @@ export default {
         const timestamp = validEventTimestamp ? Math.trunc(eventTimestamp) : null;
         const hasProEntitlement = entitlementIds.includes(requiredEntitlement) || eventType === "TEMPORARY_ENTITLEMENT_GRANT";
 
-        if (isTransfer && !env.REVENUECAT_PUBLIC_API_KEY) return json({ error: "revenuecat_api_key_required_for_transfer_reconciliation" }, 503);
+        if (isTransfer && !env.REVENUECAT_SECRET_API_KEY) return json({ error: "revenuecat_secret_api_key_required_for_transfer_reconciliation" }, 503);
         const transferAccounts: Array<{id:string;name:string|null}> = [];
         let account: {id:string;name:string|null}|null = null;
         if (isTransfer) {
@@ -988,7 +989,7 @@ export default {
         const cancelReason = typeof event.cancel_reason === "string" ? event.cancel_reason.toUpperCase() : "";
         const reconcileRefund = eventType === "CANCELLATION" && cancelReason === "CUSTOMER_SUPPORT";
         const snapshots = new Map<string, Awaited<ReturnType<typeof fetchRevenueCatEntitlementSnapshot>>>();
-        if (isTransfer || (reconcileRefund && env.REVENUECAT_PUBLIC_API_KEY)) {
+        if (isTransfer || (reconcileRefund && env.REVENUECAT_SECRET_API_KEY)) {
           const accountsToReconcile = isTransfer ? transferAccounts : (account ? [account] : []);
           try {
             const reconciled = await Promise.all(accountsToReconcile.map(async item => (
@@ -1010,7 +1011,7 @@ export default {
           } else if (eventType === "CANCELLATION") {
             if (cancelReason === "BILLING_ERROR") {
               // Wait for EXPIRATION or RENEWAL; a failed charge alone does not revoke access.
-            } else if (cancelReason === "CUSTOMER_SUPPORT" && env.REVENUECAT_PUBLIC_API_KEY && account) {
+            } else if (cancelReason === "CUSTOMER_SUPPORT" && env.REVENUECAT_SECRET_API_KEY && account) {
               const snapshot = snapshots.get(account.id);
               if (snapshot) {
                 nextPlan = snapshot.plan; nextStatus = snapshot.status;
@@ -1055,7 +1056,7 @@ export default {
         if (isTransfer) {
           for (const target of transferAccounts) appendAccountUpdate(target,snapshots.get(target.id));
         } else if (account) {
-          appendAccountUpdate(account,reconcileRefund && env.REVENUECAT_PUBLIC_API_KEY ? snapshots.get(account.id) : undefined);
+          appendAccountUpdate(account,reconcileRefund && env.REVENUECAT_SECRET_API_KEY ? snapshots.get(account.id) : undefined);
         }
         statements.push(env.DB.prepare("UPDATE subscription_events SET processed_at=CURRENT_TIMESTAMP WHERE event_id=? AND processed_at IS NULL").bind(eventId));
         const results = await env.DB.batch(statements);

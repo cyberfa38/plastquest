@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { calculateBoardReadiness, domainFor } from './boardReadiness';
+import { calculateBoardReadiness, domainFor, topicMatches } from './boardReadiness';
 
 const score = (result: ReturnType<typeof calculateBoardReadiness>[number], id: string) => result.metrics.find(metric => metric.id === id)!;
 
@@ -46,6 +46,12 @@ describe('Board Readiness evidence model', () => {
     expect(domainFor('Melanoma · Skin & Soft Tissue')).toBe('tumours');
     expect(domainFor('Carpal Tunnel Syndrome · Hand & Upper Extremity')).toBe('hand');
     expect(domainFor('Burn contracture · Skin & Soft Tissue')).toBe('burns');
+  });
+
+  it('honours the explicit curriculum world for hand and burn content', () => {
+    expect(topicMatches('hand', 'Tendon injury', 'Hand & Upper Extremity')).toBe(true);
+    expect(topicMatches('trauma', 'Tendon injury', 'Hand & Upper Extremity')).toBe(false);
+    expect(topicMatches('burns', 'Burn injury', 'Trauma & Emergency')).toBe(true);
   });
 
   it('does not prioritize mastered weak points', () => {

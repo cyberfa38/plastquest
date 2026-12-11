@@ -2464,8 +2464,8 @@ ${chunk}`;
         if(url.pathname==="/api/ranking/xp" && request.method==="POST"){
           let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
           const source=String(body?.source||"");const key=String(body?.idempotencyKey||"");
-          const rule=XP_CAPS[source];if(!rule||key.length<8||key.length>128)return json({error:"invalid_xp_event"},400);
           if(key.startsWith("streak:"))return json({error:"server_verified_xp_required"},403);
+          const rule=XP_CAPS[source];if(!rule||key.length<8||key.length>128)return json({error:"invalid_xp_event"},400);
           const requested=Number(body.amount);const amount=Math.floor(requested);
           if(!Number.isFinite(amount)||amount<1||amount>rule.amount)return json({error:"xp_amount_out_of_range",max:rule.amount},400);
           if(source==="case"&&key.startsWith("challenge-case:")){

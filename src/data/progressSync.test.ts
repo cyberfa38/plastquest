@@ -71,10 +71,11 @@ describe('mergeProgressStates', () => {
 
   it('derives lastScore from the newest merged exam history item', () => {
     const merged = mergeProgressStates(
-      { exams: { 'boss-hand': { lastScore: 5, history: [{ date: '2026-12-01T10:00:00Z', score: 5, maxScore: 10 }] } } },
-      { exams: { 'boss-hand': { lastScore: 8, history: [{ date: '2026-12-10T10:00:00Z', score: 8, maxScore: 10 }] } } },
+      { exams: { 'boss-hand': { maxScore: 10, lastScore: 5, history: [{ date: '2026-12-01T10:00:00Z', score: 5, maxScore: 10 }] } } },
+      { exams: { 'boss-hand': { maxScore: 12, lastScore: 8, history: [{ date: '2026-12-10T10:00:00Z', score: 8, maxScore: 10 }] } } },
     );
     expect(merged.exams['boss-hand'].lastScore).toBe(8);
+    expect(merged.exams['boss-hand'].maxScore).toBe(12);
   });
 
   it('merges lesson snapshots and spaced-review records from both devices', () => {

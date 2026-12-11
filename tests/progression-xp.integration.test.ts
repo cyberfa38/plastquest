@@ -79,5 +79,7 @@ describe("server-verified quest and achievement XP", () => {
     expect(caseQuest.status).toBe(403);
     const streak = await postXP(cookie, "quest", 60, "streak:3");
     expect(streak.status).toBe(403);
+    const caseExam = await postXP(cookie, "case", 30, "case-exam:forged-client-score");
+    expect(caseExam.status).toBe(403);
   });
 });

@@ -1520,7 +1520,7 @@ describe("profile display-name lock", () => {
     const { cookie, userId } = await createAuthenticatedUser();
     const first = await exports.default.fetch(new Request("https://example.com/api/profile",{
       method:"POST",headers:{cookie,origin:"https://example.com","content-type":"application/json"},
-      body:JSON.stringify({displayName:"First New Name"}),
+      body:JSON.stringify({displayName:"  First   New Name  "}),
     }));
     expect(first.status).toBe(200);
     const second = await exports.default.fetch(new Request("https://example.com/api/profile",{

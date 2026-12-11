@@ -171,11 +171,11 @@ describe("server-verified Free Flap Drill XP", () => {
 
   it("respects the existing recall and global daily XP caps", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
+    const { body } = await start(cookie);
     await env.DB.batch([
       env.DB.prepare("INSERT INTO xp_transactions(id,user_id,source,amount,idempotency_key) VALUES(?,?,?,?,?)").bind(crypto.randomUUID(),userId,"recall",145,"test-recall-cap"),
       env.DB.prepare("INSERT INTO xp_transactions(id,user_id,source,amount,idempotency_key) VALUES(?,?,?,?,?)").bind(crypto.randomUUID(),userId,"case",350,"test-global-cap"),
     ]);
-    const { body } = await start(cookie);
     const key=(JSON.parse((await answerKey(body.sessionId))!.answer_key_json) as Array<{correctOptionId:string}>)[0];
     await setAnswerWindow(body.sessionId);
     const response=await answer(cookie,body.sessionId,0,key.correctOptionId);

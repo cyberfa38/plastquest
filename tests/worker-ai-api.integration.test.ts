@@ -386,7 +386,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
       ...Array.from({length:10},(_,i)=>({source:"quest",amount:10,key:"quest:cap-more-"+i})),
       ...Array.from({length:5},(_,i)=>({source:"quest",amount:10,key:"quest:cap-extra-"+i})),
       ...Array.from({length:5},(_,i)=>({source:"case",amount:30,key:"case-complete:cap-case-"+i})),
-      ...Array.from({length:10},(_,i)=>({source:"review",amount:10,key:"rematch:cap-review-"+i})),
+      ...Array.from({length:10},(_,i)=>({source:"achievement",amount:10,key:"achievement:cap-review-"+i})),
     ];
     let total=0;
     for(const event of events){

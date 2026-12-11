@@ -81,6 +81,7 @@ describe("server-verified Rematch XP", () => {
 
   it("allows only the exact review chunks tied to a completed Oral Exam", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
+    await env.DB.prepare("INSERT OR IGNORE INTO member_profiles(user_id,display_name) VALUES(?,'Oral Review Test')").bind(userId).run();
     const sessionId = crypto.randomUUID();
     await env.DB.prepare("INSERT INTO ai_oral_exam_sessions(id,user_id,topic,exam_profile,status,result_json) VALUES(?,?,?,'EBOPRAS','completed',?)")
       .bind(sessionId, userId, "Breast Surgery", JSON.stringify({ score: 7, maxScore: 10 })).run();

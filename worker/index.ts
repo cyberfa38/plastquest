@@ -2074,8 +2074,8 @@ ${chunk}`;
           const answerKey:any[]=[];
           const questions=generated.map(({id,flapId,kind,question,options,correctOptionId,explanation})=>{
             const optionIdMap=new Map(options.map(option=>[option.id,crypto.randomUUID()]));
-            answerKey.push({id,correctOptionId:optionIdMap.get(correctOptionId),explanation});
-            return {id,flapId,kind,question,options:options.map(option=>({id:optionIdMap.get(option.id),text:option.text}))};
+            answerKey.push({id,correctOptionId:optionIdMap.get(correctOptionId)!,explanation});
+            return {id,flapId,kind,question,options:options.map(option=>({id:optionIdMap.get(option.id)!,text:option.text}))};
           });
           const sessionId=crypto.randomUUID();
           const expiresAt=new Date(Date.now()+2*60*60*1000).toISOString();

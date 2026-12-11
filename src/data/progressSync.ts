@@ -32,12 +32,21 @@ function mergeRecordMaps(local: unknown, remote: unknown): AnyRecord {
     if (!isRecord(right)) continue;
     const newer = timestamp(left) >= timestamp(right) ? left : right;
     result[key] = { ...right, ...left, ...newer };
-    for (const count of ['attempts', 'misses', 'rematchAttempts', 'mastery', 'score', 'bestScore']) {
+    for (const count of ['attempts', 'misses', 'rematchAttempts', 'mastery', 'score', 'bestScore', 'recallRating', 'applyRating']) {
       if (typeof left[count] === 'number' || typeof right[count] === 'number') {
         result[key][count] = Math.max(Number(left[count]) || 0, Number(right[count]) || 0);
       }
     }
     if (typeof left.mastered === 'boolean' || typeof right.mastered === 'boolean') result[key].mastered = timestamp(left) === timestamp(right) ? left.mastered === true || right.mastered === true : newer.mastered === true;
+    if (isRecord(left.activityScores) || isRecord(right.activityScores)) {
+      const leftScores = isRecord(left.activityScores) ? left.activityScores : {};
+      const rightScores = isRecord(right.activityScores) ? right.activityScores : {};
+      const activityScores: AnyRecord = { ...rightScores, ...leftScores };
+      for (const activity of new Set([...Object.keys(leftScores), ...Object.keys(rightScores)])) {
+        if (typeof leftScores[activity] === 'number' || typeof rightScores[activity] === 'number') activityScores[activity] = Math.max(Number(leftScores[activity]) || 0, Number(rightScores[activity]) || 0);
+      }
+      result[key].activityScores = activityScores;
+    }
     if (Array.isArray(left.completedStages) || Array.isArray(right.completedStages)) {
       result[key].completedStages = [...new Set([...(right.completedStages || []), ...(left.completedStages || [])])].sort((x, y) => x - y);
     }

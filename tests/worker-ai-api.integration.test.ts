@@ -357,6 +357,56 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(await usageFor(userId, "ai_evaluator")).toEqual({ used: 1, reserved: 0 });
   });
 
+  it("uses SQLite-compatible UTC week bounds and the same weekly league in season and profile", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    await env.DB.prepare("INSERT OR IGNORE INTO member_profiles (user_id,display_name) VALUES (?,'Weekly Boundary Test')").bind(userId).run();
+    const monday = new Date(Date.UTC(new Date().getUTCFullYear(),new Date().getUTCMonth(),new Date().getUTCDate(),12,0,0));
+    monday.setUTCDate(monday.getUTCDate()-((monday.getUTCDay()+6)%7));
+    const mondaySql=monday.toISOString().slice(0,19).replace("T"," ");
+    const previousSundaySql=new Date(monday.getTime()-86400000).toISOString().slice(0,19).replace("T"," ");
+    await env.DB.batch([
+      env.DB.prepare("INSERT INTO xp_transactions(id,user_id,source,amount,idempotency_key,created_at) VALUES(?,?,'learn',600,?,?)").bind(crypto.randomUUID(),userId,"weekly-monday-"+userId,mondaySql),
+      env.DB.prepare("INSERT INTO xp_transactions(id,user_id,source,amount,idempotency_key,created_at) VALUES(?,?,'learn',6000,?,?)").bind(crypto.randomUUID(),userId,"weekly-sunday-"+userId,previousSundaySql),
+    ]);
+    const season=await exports.default.fetch(new Request("https://example.com/api/ranking/season",{headers:{cookie,origin:"https://example.com"}}));
+    expect(season.status).toBe(200);
+    const seasonBody=await season.json() as any;
+    expect(seasonBody.you.xp).toBe(600);
+    expect(seasonBody.league.name).toBe("Silver");
+    const profile=await exports.default.fetch(new Request("https://example.com/api/ranking/profile?userId="+encodeURIComponent(userId),{headers:{cookie,origin:"https://example.com"}}));
+    const profileBody=await profile.json() as any;
+    expect(profileBody.profile.weeklyXP).toBe(600);
+    expect(profileBody.profile.league).toBe("Silver");
+  });
+
+  it("enforces a combined 500 XP daily cap across all sources", async () => {
+    const { cookie } = await createAuthenticatedUser();
+    const events=[
+      ...Array.from({length:10},(_,i)=>({source:"learn",amount:10,key:"topic:cap-learn-"+i})),
+      ...Array.from({length:10},(_,i)=>({source:"recall",amount:15,key:"flashcard:cap-recall-"+i})),
+      ...Array.from({length:5},(_,i)=>({source:"case",amount:30,key:"case-complete:cap-case-"+i})),
+      ...Array.from({length:10},(_,i)=>({source:"review",amount:10,key:"rematch:cap-review-"+i})),
+    ];
+    let total=0;
+    for(const event of events){
+      const response=await postAi("/api/ranking/xp",cookie,{source:event.source,amount:event.amount,idempotencyKey:event.key,metadata:{test:true}});
+      expect(response.status).toBe(200);
+      const body=await response.json() as {awarded:number};
+      total+=body.awarded;
+    }
+    expect(total).toBe(500);
+    const rejected=await postAi("/api/ranking/xp",cookie,{source:"case",amount:30,idempotencyKey:"case-complete:cap-overflow",metadata:{test:true}});
+    expect(rejected.status).toBe(429);
+    expect((await rejected.json() as {error:string;cap:number})).toMatchObject({error:"daily_xp_global_cap",cap:500});
+  });
+
+  it("rejects oversized XP metadata before writing a ledger row", async () => {
+    const { cookie } = await createAuthenticatedUser();
+    const response=await postAi("/api/ranking/xp",cookie,{source:"learn",amount:10,idempotencyKey:"topic:large-meta",metadata:{payload:"x".repeat(1100)}});
+    expect(response.status).toBe(400);
+    expect((await response.json() as {error:string})).toMatchObject({error:"xp_metadata_too_large"});
+  });
+
   it("rejects out-of-range Evaluator scores and releases the reserved credit", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
     mockGemini({

@@ -59,6 +59,17 @@ describe("server-verified UTC streak milestones",()=>{
     expect(repeated.milestoneAwardedXP).toBe(0);
   });
 
+
+  it("resets the current streak after a missed UTC day but preserves the longest streak",async()=>{
+    const {cookie,userId}=await createAuthenticatedUser();
+    expect((await getStatus(cookie)).status).toBe(200);
+    const days=[3,4].map(offset=>new Date(Date.now()-offset*86400000).toISOString().slice(0,10));
+    for(const day of days)await env.DB.prepare("INSERT INTO verified_activity_days(user_id,activity_day,first_source) VALUES(?,?,'study')").bind(userId,day).run();
+    const response=await getStatus(cookie);
+    const status=await response.json() as {currentStreak:number;longestStreak:number;activeToday:boolean;lastActivityDay:string|null};
+    expect(status).toMatchObject({currentStreak:0,longestStreak:2,activeToday:false,lastActivityDay:days[0]});
+  });
+
   it("rejects client-forged competitive streak XP",async()=>{
     const {cookie}=await createAuthenticatedUser();
     const response=await post("/api/ranking/xp",cookie,{source:"quest",amount:75,idempotencyKey:"streak:3",metadata:{days:3}});

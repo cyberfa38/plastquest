@@ -194,7 +194,7 @@ export default function App(){
    const status=await response.json() as {currentStreak?:number;claimedMilestones?:number[]};
    setState(prev=>{const previousLedger=prev.rewardLedger||[];const claimed=(status.claimedMilestones||[]).map(days=>'streak:'+days);const ledger=[...new Set([...previousLedger,...claimed])];
     const rewards:Record<number,number>={3:75,7:200,14:400,30:1000};const award=(status.claimedMilestones||[]).reduce((sum,days)=>sum+(previousLedger.includes('streak:'+days)?0:(rewards[days]||0)),0);
-    const next={...prev,streak:Math.max(0,Number(status.currentStreak)||0),xp:(prev.xp||0)+award,rewardLedger:ledger};return award?markXPBaseline(prev,next,award):next;
+    const next=reconcileRewards({...prev,streak:Math.max(0,Number(status.currentStreak)||0),xp:(prev.xp||0)+award,rewardLedger:ledger});return award?markXPBaseline(prev,next,award):next;
    });
   }catch{}
  };

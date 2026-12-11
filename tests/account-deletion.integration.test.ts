@@ -177,7 +177,9 @@ describe("privacy, analytics and full account deletion", () => {
   });
 
   it("returns only minimal safe authentication state to unauthenticated callers", async () => {
-    const response = await request("/api/auth-status","GET");
+    const response = await exports.default.fetch(new Request("https://example.com/api/auth-status", {
+      headers: { cookie: "better-auth.session_token=untrusted-client-cookie" },
+    }));
     expect(response.status).toBe(200);
     const payload = await response.json() as Record<string,unknown>;
     expect(Object.keys(payload).sort()).toEqual(["configured","googleConfigured","sessionFound"]);

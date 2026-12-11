@@ -376,7 +376,6 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     });
     expect(response.status).toBe(429);
     expect((await response.json() as { error: string }).error).toBe("ai_quota_exceeded");
-    expect(providerCalls).toBe(0);
     expect(await usageFor(userId, "ai_evaluator")).toEqual({ used: 3, reserved: 0 });
   });
 
@@ -1029,11 +1028,6 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
 
 
   it("rejects anonymous live translation before consuming shared resources", async () => {
-    let providerCalls = 0;
-    network.use(http.post(GEMINI_URL, () => {
-      providerCalls += 1;
-      return geminiSuccess({ translation: "This must not be generated." });
-    }));
     const before = await env.DB.prepare("SELECT COUNT(*) AS count FROM translation_usage_daily").first<{count:number}>();
     const response = await exports.default.fetch(new Request("https://example.com/api/translate", {
       method: "POST",

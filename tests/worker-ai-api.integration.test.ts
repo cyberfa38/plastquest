@@ -1030,6 +1030,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
 
   it("rejects anonymous live translation before consuming shared resources", async () => {
     const before = await env.DB.prepare("SELECT COUNT(*) AS count FROM translation_usage_daily").first<{count:number}>();
+    const userUsageBefore = await env.DB.prepare("SELECT COUNT(*) AS count FROM translation_user_usage_daily").first<{count:number}>();
     const response = await exports.default.fetch(new Request("https://example.com/api/translate", {
       method: "POST",
       headers: { "content-type": "application/json", origin: "https://example.com" },
@@ -1040,9 +1041,9 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     }));
     expect(response.status).toBe(401);
     const after = await env.DB.prepare("SELECT COUNT(*) AS count FROM translation_usage_daily").first<{count:number}>();
-    const userUsage = await env.DB.prepare("SELECT COUNT(*) AS count FROM translation_user_usage_daily").first<{count:number}>();
+    const userUsageAfter = await env.DB.prepare("SELECT COUNT(*) AS count FROM translation_user_usage_daily").first<{count:number}>();
     expect(after?.count).toBe(before?.count);
-    expect(userUsage?.count).toBe(0);
+    expect(userUsageAfter?.count).toBe(userUsageBefore?.count);
   });
 
   it("serves a shared translation cache hit without calling Gemini", async () => {

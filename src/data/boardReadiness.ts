@@ -14,6 +14,7 @@ export type MetricResult = {
   priority: string;
   action: ReadinessAction;
   target: string;
+  priorityScore: number | null;
 };
 export type ReadinessResult = {
   id: string;
@@ -63,7 +64,8 @@ const clampScore = (score: number) => Math.round(Math.max(0, Math.min(100, score
 
 function metric(id: MetricId, values: number[], dates: (string | undefined)[], evidence: string, priority: string, action: ReadinessAction, target: string, scoreOverride?: number): MetricResult {
   const samples = values.length;
-  return { id, score: samples < 3 ? null : clampScore(scoreOverride ?? (values.reduce((sum, value) => sum + value, 0) / samples)), confidence: confidenceFor(samples), samples, lastStudied: latestDate(dates), evidence, priority, action, target };
+  const observedScore = samples ? clampScore(scoreOverride ?? (values.reduce((sum, value) => sum + value, 0) / samples)) : null;
+  return { id, score: samples < 3 ? null : observedScore, priorityScore: observedScore, confidence: confidenceFor(samples), samples, lastStudied: latestDate(dates), evidence, priority, action, target };
 }
 
 function topicMatches(id: string, ...parts: string[]) {
@@ -131,7 +133,8 @@ export function calculateBoardReadiness(state: ReadinessState): ReadinessResult[
       return record.attempts > 0 && record.maxScore > 0 ? [{ score: record.lastScore / record.maxScore * 100, date: undefined, id }] : [];
     });
     const bossWeak = bossRecords.flatMap(([id, record]) => (record.weakPoints || []).filter(point => !point.mastered).map(point => ({ id, title: point.title, misses: point.misses }))).sort((a, b) => b.misses - a.misses)[0];
-    const boss = metric('boss', bossAttempts.map(item => item.score), bossAttempts.map(item => item.date), bossAttempts.length + ' scored Boss Exam attempts', bossWeak?.title || 'Complete a domain Boss Exam', 'Examiner Mode', bossWeak?.id || ('boss-' + domain.id));
+    const bossId = domain.id === 'hand' ? 'boss-hand-surgery' : 'boss-' + domain.id;
+    const boss = metric('boss', bossAttempts.map(item => item.score), bossAttempts.map(item => item.date), bossAttempts.length + ' scored Boss Exam attempts', bossWeak?.title || 'Complete a domain Boss Exam', 'Examiner Mode', bossWeak?.id || bossId);
 
     const oralEntries = oral.filter(record => record.maxScore > 0 && topicMatches(domain.id, record.topic));
     const oralTarget = weakMastery.filter(point => !point.mastered && topicMatches(domain.id, point.tag)).sort((a, b) => a.lastScore - b.lastScore)[0];
@@ -140,7 +143,7 @@ export function calculateBoardReadiness(state: ReadinessState): ReadinessResult[
 
     const metrics = [coverage, retention, casesMetric, boss, oralMetric];
     const available = metrics.filter(item => item.score !== null).sort((a, b) => (a.score ?? 101) - (b.score ?? 101));
-    const priorityMetric = available[0] || metrics.filter(item => item.samples > 0).sort((a, b) => a.samples - b.samples)[0] || coverage;
+    const priorityMetric = metrics.filter(item => item.samples > 0).sort((a, b) => (a.priorityScore ?? 101) - (b.priorityScore ?? 101))[0] || coverage;
     const weakest = priorityMetric.priority || 'Build evidence in this domain';
     return { id: domain.id, metrics, weakest, action: priorityMetric.action, target: priorityMetric.target, sufficientMetrics: metrics.filter(item => item.score !== null).length };
   });

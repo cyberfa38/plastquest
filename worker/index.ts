@@ -2090,6 +2090,7 @@ ${chunk}`;
           const session=await env.DB.prepare("SELECT id,questions_json,answer_key_json,answers_json,next_index,status,expires_at,last_activity_at FROM verified_flap_drill_sessions WHERE id=? AND user_id=?")
             .bind(sessionId,user.id).first<{id:string;questions_json:string;answer_key_json:string;answers_json:string;next_index:number;status:string;expires_at:string;last_activity_at:string}>();
           if(!session)return json({error:"flap_drill_session_not_found"},404);
+          if(session.status==="expired")return json({error:"flap_drill_session_expired"},410);
           if(session.status!=="started")return json({error:"flap_drill_session_not_active"},409);
           const expiresAt=Date.parse(session.expires_at);
           if(!Number.isFinite(expiresAt)||expiresAt<=Date.now()){

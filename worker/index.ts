@@ -2378,7 +2378,7 @@ ${chunk}`;
             if(report?.maxScore!==10||!Number.isFinite(score)||score<0||score>10)return json({error:"oral_review_report_invalid"},403);
           }
           if(source==="quest"){
-            const match=key.match(/^quest:(quest-[a-z0-9-]+)(?::part:(\\d+))?$/);
+            const match=key.match(/^quest:(quest-[a-z0-9-]+)(?::part:(\d+))?$/);
             if(!match)return json({error:"server_verified_xp_required"},403);
             const questId=match[1];
             let eligible=false;
@@ -2409,7 +2409,7 @@ ${chunk}`;
               const tags=Array.isArray(report?.weakPointTags)?report.weakPointTags.map((tag:any)=>String(tag).trim().toLowerCase()):[];
               if(!completed||!tags.includes(oralMastery[2].trim().toLowerCase())||amount!==50)return json({error:"server_verified_xp_required"},403);
             }else{
-              const match=key.match(/^achievement:([a-z0-9-]{1,60})(?::part:(\\d+))?$/);
+              const match=key.match(/^achievement:([a-z0-9-]{1,60})(?::part:(\d+))?$/);
               if(!match)return json({error:"server_verified_xp_required"},403);
               const achievement=match[1];
               const rewards:Record<string,number>={"first-topic":50,"topic-explorer":100,"deep-learner":200,"first-boss":75,"exam-ace":150,"level-5":250,"level-10":500,"mastery-100":200,"review-first":50,"review-7":150,"review-30":400,"master-1":100,"master-5":300,"master-10":750,"elite-reviewer":1000};

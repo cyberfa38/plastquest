@@ -1514,3 +1514,49 @@ describe("RevenueCat webhook reconciliation", () => {
     });
   });
 });
+
+describe("profile display-name lock", () => {
+  it("enforces the same one-time name change across /api/profile and /api/account/display-name", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    const first = await exports.default.fetch(new Request("https://example.com/api/profile",{
+      method:"POST",headers:{cookie,origin:"https://example.com","content-type":"application/json"},
+      body:JSON.stringify({displayName:"First New Name"}),
+    }));
+    expect(first.status).toBe(200);
+    const second = await exports.default.fetch(new Request("https://example.com/api/profile",{
+      method:"POST",headers:{cookie,origin:"https://example.com","content-type":"application/json"},
+      body:JSON.stringify({displayName:"Second New Name"}),
+    }));
+    expect(second.status).toBe(409);
+    const third = await exports.default.fetch(new Request("https://example.com/api/account/display-name",{
+      method:"PATCH",headers:{cookie,origin:"https://example.com","content-type":"application/json"},
+      body:JSON.stringify({displayName:"Third New Name"}),
+    }));
+    expect(third.status).toBe(409);
+    const profile = await env.DB.prepare("SELECT display_name,name_change_used FROM member_profiles WHERE user_id=?")
+      .bind(userId).first<{display_name:string;name_change_used:number}>();
+    expect(profile).toMatchObject({display_name:"First New Name",name_change_used:1});
+  });
+
+  it("keeps the one-time display-name change available for an untouched account", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    const response = await exports.default.fetch(new Request("https://example.com/api/account/display-name",{
+      headers:{cookie,origin:"https://example.com"}
+    }));
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({canChangeName:true});
+    const profile = await env.DB.prepare("SELECT name_change_used FROM member_profiles WHERE user_id=?")
+      .bind(userId).first<{name_change_used:number}>();
+    expect(profile?.name_change_used).toBe(0);
+  });
+});
+
+describe("OAuth diagnostics migration", () => {
+  it("provisions all callback diagnostic columns through the migration", async () => {
+    const columns = await env.DB.prepare("PRAGMA table_info(oauth_debug_logs)").all<{name:string}>();
+    const names = new Set((columns.results || []).map(column => column.name));
+    for (const required of ["event","method","path","has_code","has_state","provider_error","status","redirect_path","has_set_cookie","cookie_names","created_at"]) {
+      expect(names.has(required)).toBe(true);
+    }
+  });
+});

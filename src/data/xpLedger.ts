@@ -6,8 +6,9 @@ export type XPEvent = {
   createdAt: string;
   source?: RankingXPSource;
   metadata?: Record<string, unknown>;
+  localOnly?: boolean;
 };
-export type XPEventMeta = Pick<XPEvent, 'id' | 'amount' | 'source' | 'metadata'>;
+export type XPEventMeta = Pick<XPEvent, 'id' | 'amount' | 'source' | 'metadata' | 'localOnly'>;
 
 type XPState = {
   xp?: unknown;
@@ -43,6 +44,7 @@ export function cleanXPEvents(value: unknown): XPEvent[] {
       createdAt: typeof candidate.createdAt === 'string' ? candidate.createdAt : '',
       source,
       ...(metadata ? { metadata } : {}),
+      ...(candidate.localOnly === true ? { localOnly: true } : {}),
     });
   }
   return [...events.values()];
@@ -107,6 +109,7 @@ export function reconcileXPUpdate<T extends XPState>(
       createdAt,
       ...(metadata.source ? { source: metadata.source } : {}),
       ...(metadata.metadata ? { metadata: metadata.metadata } : {}),
+      ...(metadata.localOnly ? { localOnly: true } : {}),
     });
     existingIds.add(metadata.id);
     unexplainedDelta -= amount;

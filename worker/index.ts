@@ -2053,9 +2053,9 @@ ${chunk}`;
           return json({attemptId,session:safeSession,expiresAt},201);
         }
         if(url.pathname.startsWith("/api/boss-exams/") && request.method==="POST"){
-          const parts=url.pathname.split("/");
-          const attemptId=parts[3];
-          const action=parts[4];
+          const routeParts=url.pathname.split("/");
+          const attemptId=routeParts[3];
+          const action=routeParts[4];
           if(!attemptId||!["answer","submit"].includes(action||""))return json({error:"unknown_boss_exam_action"},404);
           const attempt=await env.DB!.prepare("SELECT * FROM boss_exam_attempts WHERE id=? AND user_id=?").bind(attemptId,user.id).first<any>();
           if(!attempt)return json({error:"boss_exam_attempt_not_found"},404);

@@ -90,8 +90,9 @@ describe("server-verified Rematch XP", () => {
       const response = await post("/api/ranking/xp", cookie, {
         source: "review", amount, idempotencyKey: `oral-review:${sessionId}:part:${part}`,
       });
-      expect(response.status).toBe(200);
-      expect(await response.json()).toMatchObject({ awarded: amount });
+      const payload=await response.json();
+      expect(response.status,JSON.stringify(payload)).toBe(200);
+      expect(payload).toMatchObject({ awarded: amount });
     }
     const wrongAmount = await post("/api/ranking/xp", cookie, {
       source: "review", amount: 10, idempotencyKey: `oral-review:${sessionId}:part:4`,

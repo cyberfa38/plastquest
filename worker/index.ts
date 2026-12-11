@@ -1909,7 +1909,7 @@ ${chunk}`;
           if (!env.DB) return json({ error: "database_not_configured" }, 503);
           let body: unknown; try { body = await request.json(); } catch { return json({ error: "invalid_json" }, 400); }
           const displayName = (body as { displayName?: unknown })?.displayName;
-          const normalizedName = typeof displayName === "string" ? displayName.trim().split(/\\s+/).filter(Boolean).join(" ") : "";
+          const normalizedName = typeof displayName === "string" ? displayName.trim().replace(/ +/g, " ") : "";
           if (normalizedName.length < 2 || normalizedName.length > 40)
             return json({ error: "invalid_display_name", message: "Name must be 2–40 characters." }, 400);
           await ensureProfile(env, user);

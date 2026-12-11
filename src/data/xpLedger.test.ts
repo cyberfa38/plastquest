@@ -90,6 +90,8 @@ describe('XP event ledger', () => {
     expect(local.xpEvents[0].localOnly).toBe(true);
     const merged = mergeXPLedgers(local, { xp: 125, xpBase: 100, xpEvents: [] });
     expect(merged.xpEvents[0].localOnly).toBe(true);
+    const duplicateMerge = mergeXPLedgers(local, { xp: 125, xpBase: 100, xpEvents: [{ id: 'flap-drill:2026-12-11', amount: 25, createdAt: '2026-12-11T08:00:00Z', source: 'recall' }] });
+    expect(duplicateMerge.xpEvents[0].localOnly).toBe(true);
   });
 
   it('does not mint a duplicate event when a server baseline and achievement event arrive together', () => {

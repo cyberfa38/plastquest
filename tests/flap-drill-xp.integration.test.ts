@@ -78,7 +78,7 @@ describe("server-verified Free Flap Drill XP", () => {
     const outOfOrder = await answer(cookie, body.sessionId, 1, firstQuestion.options[0].id);
     expect(outOfOrder.status).toBe(409);
 
-    await env.DB.prepare("UPDATE verified_flap_drill_sessions SET last_activity_at=CURRENT_TIMESTAMP WHERE id=?").bind(body.sessionId).run();
+    await env.DB.prepare("UPDATE verified_flap_drill_sessions SET last_activity_at=datetime('now','+10 seconds') WHERE id=?").bind(body.sessionId).run();
     const tooFast = await answer(cookie, body.sessionId, 0, firstKey.correctOptionId);
     expect(tooFast.status).toBe(429);
     expect((await tooFast.json() as {error:string}).error).toBe("flap_drill_answer_too_fast");

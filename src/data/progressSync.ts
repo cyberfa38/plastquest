@@ -85,6 +85,7 @@ function mergeExamProgress(local: unknown, remote: unknown): AnyRecord {
       ...right, ...left,
       attempts: Math.max(Number(left.attempts) || 0, Number(right.attempts) || 0, history.length),
       bestScore: Math.max(Number(left.bestScore) || 0, Number(right.bestScore) || 0),
+      maxScore: Math.max(Number(left.maxScore) || 0, Number(right.maxScore) || 0),
       xpEarned: Math.max(Number(left.xpEarned) || 0, Number(right.xpEarned) || 0),
       history,
       lastScore: history[0] && typeof history[0].score === 'number' ? history[0].score : (timestamp(left) >= timestamp(right) ? left.lastScore : right.lastScore),

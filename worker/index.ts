@@ -2361,10 +2361,15 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
         const transcriptionStartedAt = Date.now();
         try {
           const bytes = new Uint8Array(await audio.arrayBuffer());
-          let binary = "";
-          const chunkSize = 0x8000;
-          for (let i = 0; i < bytes.length; i += chunkSize) binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
-          const audioBase64 = btoa(binary);
+          let audioBase64 = "";
+          // Encode 3-byte-aligned chunks so no full-size binary string is retained in memory.
+          const chunkSize = 0xC000;
+          for (let i = 0; i < bytes.length; i += chunkSize) {
+            const chunk = bytes.subarray(i, i + chunkSize);
+            let binary = "";
+            for (let offset = 0; offset < chunk.length; offset += 1) binary += String.fromCharCode(chunk[offset]);
+            audioBase64 += btoa(binary);
+          }
           const transcription = await runTranscriptionWithFallback(env, bytes, audioBase64);
           if (!transcription.text) {
             await recordAudioTranscriptionMetric(env, {

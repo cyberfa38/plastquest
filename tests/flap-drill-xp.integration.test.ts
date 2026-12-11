@@ -75,6 +75,9 @@ describe("server-verified Free Flap Drill XP", () => {
     const firstQuestion = body.questions[0];
     expect(firstKey.id).toBe(firstQuestion.id);
 
+    const invalidIndex = await answer(cookie, body.sessionId, "0" as unknown as number, firstQuestion.options[0].id);
+    expect(invalidIndex.status).toBe(400);
+
     const outOfOrder = await answer(cookie, body.sessionId, 1, firstQuestion.options[0].id);
     expect(outOfOrder.status).toBe(409);
 

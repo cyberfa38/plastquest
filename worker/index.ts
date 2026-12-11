@@ -2143,6 +2143,11 @@ ${chunk}`;
           const rule=XP_CAPS[source];if(!rule||key.length<8||key.length>128)return json({error:"invalid_xp_event"},400);
           const requested=Number(body.amount);const amount=Math.floor(requested);
           if(!Number.isFinite(amount)||amount<1||amount>rule.amount)return json({error:"xp_amount_out_of_range",max:rule.amount},400);
+          if(source==="oral"){
+            const alreadyAwarded=await env.DB!.prepare("SELECT id FROM xp_transactions WHERE user_id=? AND idempotency_key=?").bind(user.id,key).first();
+            if(alreadyAwarded)return json({awarded:0,duplicate:true});
+            return json({error:"server_verified_xp_required"},403);
+          }
           const metadata=body.metadata===undefined?{}:body.metadata;
           if(!metadata||typeof metadata!=="object"||Array.isArray(metadata))return json({error:"invalid_xp_metadata"},400);
           const metadataJson=JSON.stringify(metadata);
@@ -2687,6 +2692,14 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
             const savedFinal = await env.DB!.prepare("UPDATE ai_oral_exam_sessions SET status='completed',turns_json=?,current_question='',feedback=?,pending_question='',pending_answer='',result_json=?,version=version+1,in_flight_token=NULL,in_flight_expires_at=NULL,completed_at=COALESCE(completed_at,CURRENT_TIMESTAMP),updated_at=CURRENT_TIMESTAMP WHERE id=? AND user_id=? AND status=? AND result_json IS NULL AND version=? AND in_flight_token=?")
               .bind(JSON.stringify(history),result.examinerFeedback||"",JSON.stringify(result),oralSessionId,sessionResult.user.id,stage==="recover"?"completed":"active",oralSessionVersion,oralLockToken).run();
             if ((savedFinal.meta?.changes ?? 0) !== 1) return json({error:"oral_exam_session_conflict",message:"This exam session has changed. Reload the saved session and try again."},409);
+            // Competitive Oral Exam XP is awarded only after the server has
+            // validated and durably saved the completed five-domain report.
+            // The idempotency key matches the client ledger so retries cannot
+            // double-award the same exam.
+            const oralXp=Math.max(25,Math.min(75,Math.round(25+(result.score/10)*50)));
+            await env.DB!.prepare(
+              "INSERT OR IGNORE INTO xp_transactions(id,user_id,source,amount,idempotency_key,metadata_json) VALUES(?,?,'oral',?,?,?)"
+            ).bind(crypto.randomUUID(),sessionResult.user.id,oralXp,"oral-exam:"+oralSessionId,JSON.stringify({sessionId:oralSessionId,topic,score:result.score,maxScore:10})).run();
             result.sessionId = oralSessionId;
           } else {
             const savedTurn = await env.DB!.prepare("UPDATE ai_oral_exam_sessions SET turns_json=?,current_question=?,feedback=?,pending_question='',pending_answer='',version=version+1,in_flight_token=NULL,in_flight_expires_at=NULL,updated_at=CURRENT_TIMESTAMP WHERE id=? AND user_id=? AND status='active' AND version=? AND in_flight_token=?")

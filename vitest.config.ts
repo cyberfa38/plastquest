@@ -28,7 +28,7 @@ export default defineConfig({
     }),
   ],
   test: {
-    include: ["tests/worker-ai-api.integration.test.ts", "tests/ai-reliability.unit.test.ts", "tests/study-session-xp.integration.test.ts", "tests/flashcard-review-xp.integration.test.ts", "tests/rematch-xp.integration.test.ts", "tests/progression-xp.integration.test.ts", "tests/static-case-boss-xp.integration.test.ts"],
+    include: ["tests/worker-ai-api.integration.test.ts", "tests/ai-reliability.unit.test.ts", "tests/study-session-xp.integration.test.ts", "tests/flashcard-review-xp.integration.test.ts", "tests/rematch-xp.integration.test.ts", "tests/progression-xp.integration.test.ts", "tests/static-case-boss-xp.integration.test.ts", "src/data/xpLedger.test.ts", "src/data/progressSync.test.ts"],
     setupFiles: ["./tests/setup.ts", "./tests/worker-test-setup.ts"],
     testTimeout: 30_000,
     hookTimeout: 30_000,

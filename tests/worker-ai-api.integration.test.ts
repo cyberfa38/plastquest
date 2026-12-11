@@ -1380,15 +1380,15 @@ describe("audio transcription reservation safety", () => {
 describe("RevenueCat webhook reconciliation", () => {
   const withRevenueCatConfig = async (callback: () => Promise<void>, apiKey?: string) => {
     const previousAuthorization = env.REVENUECAT_WEBHOOK_AUTHORIZATION;
-    const previousApiKey = env.REVENUECAT_API_KEY;
+    const previousApiKey = env.REVENUECAT_PUBLIC_API_KEY;
     const previousEntitlement = env.REVENUECAT_ENTITLEMENT_ID;
     env.REVENUECAT_WEBHOOK_AUTHORIZATION = "rc-test-secret";
-    env.REVENUECAT_API_KEY = apiKey;
+    env.REVENUECAT_PUBLIC_API_KEY = apiKey;
     env.REVENUECAT_ENTITLEMENT_ID = "pro";
     try { await callback(); }
     finally {
       env.REVENUECAT_WEBHOOK_AUTHORIZATION = previousAuthorization;
-      env.REVENUECAT_API_KEY = previousApiKey;
+      env.REVENUECAT_PUBLIC_API_KEY = previousApiKey;
       env.REVENUECAT_ENTITLEMENT_ID = previousEntitlement;
     }
   };

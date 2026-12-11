@@ -15,7 +15,7 @@ async function createUser(label: string, fixedEmail?: string) {
   }));
   expect(response.status).toBe(200);
   const cookie = (response.headers.get("set-cookie") || "")
-    .split(/,\\s*(?=[^;,]+=)/)
+    .split(/,\s*(?=[^;,]+=)/)
     .map(part => part.split(";")[0].trim())
     .filter(Boolean).join("; ");
   const user = await env.DB.prepare("SELECT id FROM user WHERE email=?").bind(email).first<{id:string}>();

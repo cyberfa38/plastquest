@@ -2068,8 +2068,6 @@ ${chunk}`;
           if(!env.DB)return json({error:"database_not_configured"},503);
           const user=sessionResult.user;
           await ensureProfile(env,user);
-          const recent=await env.DB.prepare("SELECT COUNT(*) AS total FROM verified_flap_drill_sessions WHERE user_id=? AND created_at>=datetime('now','-1 day')").bind(user.id).first<{total:number}>();
-          if(Number(recent?.total||0)>=20)return json({error:"flap_drill_daily_limit",cap:20},429);
           const generated=createFreeFlapDrills(freeFlaps,crypto.randomUUID());
           const answerKey:any[]=[];
           const questions=generated.map(({id,flapId,kind,question,options,correctOptionId,explanation})=>{
@@ -2079,8 +2077,9 @@ ${chunk}`;
           });
           const sessionId=crypto.randomUUID();
           const expiresAt=new Date(Date.now()+2*60*60*1000).toISOString();
-          await env.DB.prepare("INSERT INTO verified_flap_drill_sessions(id,user_id,questions_json,answer_key_json,expires_at) VALUES(?,?,?,?,?)")
-            .bind(sessionId,user.id,JSON.stringify(questions),JSON.stringify(answerKey),expiresAt).run();
+          const created=await env.DB.prepare("INSERT INTO verified_flap_drill_sessions(id,user_id,questions_json,answer_key_json,expires_at) SELECT ?,?,?,?,? WHERE (SELECT COUNT(*) FROM verified_flap_drill_sessions WHERE user_id=? AND created_at>=datetime('now','-1 day')) < 20")
+            .bind(sessionId,user.id,JSON.stringify(questions),JSON.stringify(answerKey),expiresAt,user.id).run();
+          if(!(created.meta?.changes||0))return json({error:"flap_drill_daily_limit",cap:20},429);
           return json({sessionId,questions,expiresAt},201);
         }
         const flapAnswerMatch=url.pathname.match(/^\/api\/flap-drills\/([^/]+)\/answer$/);

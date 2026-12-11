@@ -379,31 +379,43 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(profileBody.profile.league).toBe("Silver");
   });
 
-  it("enforces a combined 500 XP daily cap across all sources", async () => {
-    const { cookie } = await createAuthenticatedUser();
-    const events=[
-      ...Array.from({length:10},(_,i)=>({source:"quest",amount:10,key:"quest:cap-learn-"+i})),
-      ...Array.from({length:10},(_,i)=>({source:"quest",amount:10,key:"quest:cap-more-"+i})),
-      ...Array.from({length:5},(_,i)=>({source:"quest",amount:10,key:"quest:cap-extra-"+i})),
-      ...Array.from({length:5},(_,i)=>({source:"case",amount:30,key:"case-complete:cap-case-"+i})),
-      ...Array.from({length:10},(_,i)=>({source:"achievement",amount:10,key:"achievement:cap-review-"+i})),
-    ];
-    let total=0;
-    for(const event of events){
-      const response=await postAi("/api/ranking/xp",cookie,{source:event.source,amount:event.amount,idempotencyKey:event.key,metadata:{test:true}});
-      expect(response.status).toBe(200);
-      const body=await response.json() as {awarded:number};
-      total+=body.awarded;
+  it("enforces a combined 500 XP daily cap across verified sources", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    for (const topic of ["Breast::Anatomy", "Hand::Tendon", "Trauma::Open fracture"]) {
+      await env.DB.prepare(
+        "INSERT INTO verified_study_sessions(id,user_id,topic_key,session_type,completed_stage_mask,status,awarded_xp,expires_at,completed_at) VALUES(?,?,?,'framework',15,'completed',40,datetime('now','+1 day'),CURRENT_TIMESTAMP)"
+      ).bind(crypto.randomUUID(), userId, topic).run();
     }
-    expect(total).toBe(500);
-    const rejected=await postAi("/api/ranking/xp",cookie,{source:"case",amount:30,idempotencyKey:"case-complete:cap-overflow",metadata:{test:true}});
-    expect(rejected.status).toBe(429);
-    expect((await rejected.json() as {error:string;cap:number})).toMatchObject({error:"daily_xp_global_cap",cap:500});
+    for (let index = 0; index < 5; index++) {
+      await env.DB.prepare("INSERT INTO verified_flashcard_reviews(id,user_id,card_id,rating) VALUES(?,?,?,'good')")
+        .bind(crypto.randomUUID(), userId, "cap-card-" + index).run();
+    }
+    await env.DB.prepare(
+      "INSERT INTO xp_transactions(id,user_id,source,amount,idempotency_key,metadata_json) VALUES(?,?,'oral',440,?,'{}')"
+    ).bind(crypto.randomUUID(), userId, "cap-test-seed-" + userId).run();
+
+    const first = await postAi("/api/ranking/xp", cookie, {
+      source: "quest", amount: 60, idempotencyKey: "quest:quest-topics-3",
+    });
+    expect(first.status).toBe(200);
+    expect(await first.json()).toMatchObject({ awarded: 60 });
+
+    const overflow = await postAi("/api/ranking/xp", cookie, {
+      source: "quest", amount: 50, idempotencyKey: "quest:quest-review-5",
+    });
+    expect(overflow.status).toBe(429);
+    expect((await overflow.json() as { error: string; cap: number }))
+      .toMatchObject({ error: "daily_xp_global_cap", cap: 500 });
   });
 
-  it("rejects oversized XP metadata before writing a ledger row", async () => {
-    const { cookie } = await createAuthenticatedUser();
-    const response=await postAi("/api/ranking/xp",cookie,{source:"quest",amount:10,idempotencyKey:"quest:large-meta",metadata:{payload:"x".repeat(1100)}});
+  it("rejects oversized XP metadata after verifying the reward source", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    await env.DB.prepare(
+      "INSERT INTO verified_study_sessions(id,user_id,topic_key,session_type,completed_stage_mask,status,awarded_xp,expires_at,completed_at) VALUES(?,?,?,'framework',15,'completed',40,datetime('now','+1 day'),CURRENT_TIMESTAMP)"
+    ).bind(crypto.randomUUID(), userId, "Breast::Anatomy").run();
+    const response=await postAi("/api/ranking/xp",cookie,{
+      source:"achievement",amount:50,idempotencyKey:"achievement:first-topic",metadata:{payload:"x".repeat(1100)}
+    });
     expect(response.status).toBe(400);
     expect((await response.json() as {error:string})).toMatchObject({error:"xp_metadata_too_large"});
   });

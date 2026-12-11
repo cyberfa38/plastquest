@@ -2093,9 +2093,9 @@ ${chunk}`;
           const sessionId=flapAnswerMatch[1];
           if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(sessionId))return json({error:"invalid_flap_drill_session_id"},400);
           let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
-          const index=Number(body?.index);
+          const index=body?.index;
           const optionId=typeof body?.optionId==="string"?body.optionId.trim():"";
-          if(!Number.isInteger(index)||index<0||!optionId||optionId.length>180)return json({error:"invalid_flap_drill_answer"},400);
+          if(typeof index!=="number"||!Number.isInteger(index)||index<0||!optionId||optionId.length>180)return json({error:"invalid_flap_drill_answer"},400);
           const session=await env.DB.prepare("SELECT id,questions_json,answer_key_json,answers_json,next_index,status,expires_at,last_activity_at FROM verified_flap_drill_sessions WHERE id=? AND user_id=?")
             .bind(sessionId,user.id).first<{id:string;questions_json:string;answer_key_json:string;answers_json:string;next_index:number;status:string;expires_at:string;last_activity_at:string}>();
           if(!session)return json({error:"flap_drill_session_not_found"},404);

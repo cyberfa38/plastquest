@@ -2071,7 +2071,7 @@ ${chunk}`;
             const saved=await env.DB!.prepare("UPDATE boss_exam_attempts SET answers_json=?,next_index=next_index+1 WHERE id=? AND user_id=? AND status='started' AND next_index=?")
               .bind(JSON.stringify(answers),attemptId,user.id,index).run();
             if(!saved.meta?.changes)return json({error:"answer_already_recorded"},409);
-            return json({recorded:true,correct:answer===key[index].correct,feedback:key[index].feedback,nextIndex:index+1});
+            return json({recorded:true,correct:answer===key[index].correct,correctIndex:key[index].correct,feedback:key[index].feedback,nextIndex:index+1});
           }
           if(attempt.status==="submitted")return json({score:Number(attempt.score)||0,maxScore:Number(attempt.max_score)||0,awardedXP:Number(attempt.awarded_xp)||0,duplicate:true});
           if(attempt.status!=="started"||Date.parse(attempt.expires_at)<=Date.now())return json({error:"boss_exam_attempt_expired"},410);

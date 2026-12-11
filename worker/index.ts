@@ -17,6 +17,8 @@ export interface Env {
   AI?: { run(model: string, input: Record<string, unknown>): Promise<any> };
   OPENAI_API_KEY?: string;
   AI_EVALUATIONS_PER_DAY?: string;
+  TRANSCRIPTION_PRIMARY_TIMEOUT_MS?: string;
+  TRANSCRIPTION_FALLBACK_TIMEOUT_MS?: string;
   REVENUECAT_WEBHOOK_SECRET?: string;
   REVENUECAT_WEBHOOK_AUTHORIZATION?: string;
   REVENUECAT_ENTITLEMENT_ID?: string;
@@ -123,33 +125,42 @@ const TRANSCRIPTION_FALLBACK_MODEL = "@cf/openai/whisper";
 // Whisper's legacy fallback accepts a byte-number array rather than the
 // primary model's Base64 payload. Bound that conversion to protect Worker memory.
 const TRANSCRIPTION_FALLBACK_MAX_BYTES = 4 * 1024 * 1024;
+async function withTranscriptionTimeout<T>(promise: Promise<T>, timeoutMs: number, code: string): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      promise,
+      new Promise<T>((_, reject) => { timer = setTimeout(() => reject(new Error(code)), timeoutMs); })
+    ]);
+  } finally {
+    if (timer !== undefined) clearTimeout(timer);
+  }
+}
+
 async function runTranscriptionWithFallback(
   env: Env, bytes: Uint8Array, audioBase64: string
 ): Promise<{text:string;model:string;providerMs:number;fallbackUsed:boolean;category:string}> {
   if (!env.AI) throw new Error("transcription_not_configured");
   const startedAt = Date.now();
+  const primaryTimeoutMs = Math.max(50, Math.min(55000, Number.parseInt(env.TRANSCRIPTION_PRIMARY_TIMEOUT_MS || "35000", 10) || 35000));
+  const fallbackTimeoutMs = Math.max(50, Math.min(30000, Number.parseInt(env.TRANSCRIPTION_FALLBACK_TIMEOUT_MS || "15000", 10) || 15000));
   const initialPrompt = "Plastic surgery and EBOPRAS terminology: debridement, anastomosis, replantation, vascular compromise, avulsion injury, pedicled flap, perforator, recipient vessel, sensibility, tendon repair, nerve repair, graft, reconstruction, flap necrosis, ischemia, Doppler ultrasonography. Transcribe spoken English accurately.";
   let primaryFailed = false;
   let primaryEmpty = false;
   try {
-    const result: any = await env.AI.run(TRANSCRIPTION_PRIMARY_MODEL, {
-      audio: audioBase64,
-      language: "en",
-      task: "transcribe",
-      initial_prompt: initialPrompt
-    });
+    const result: any = await withTranscriptionTimeout(env.AI.run(TRANSCRIPTION_PRIMARY_MODEL, {
+      audio: audioBase64, language: "en", task: "transcribe", initial_prompt: initialPrompt
+    }), primaryTimeoutMs, "transcription_primary_timeout");
     const text = typeof result?.text === "string" ? result.text.trim() : "";
     if (text) return {
       text, model: "whisper-large-v3-turbo",
       providerMs: Math.max(0, Date.now() - startedAt), fallbackUsed: false, category: "primary_success"
     };
     primaryEmpty = true;
-  } catch {
+  } catch (error) {
+    if (error instanceof Error && error.message === "transcription_primary_timeout") throw error;
     primaryFailed = true;
   }
-
-  // The standard Whisper model accepts an array of unsigned audio bytes.
-  // Avoid allocating this larger representation for uploads above 4 MB.
   if (bytes.byteLength > TRANSCRIPTION_FALLBACK_MAX_BYTES) {
     throw new Error(primaryFailed
       ? "transcription_primary_failed_fallback_skipped_large_audio"
@@ -157,20 +168,37 @@ async function runTranscriptionWithFallback(
   }
   let fallback: any;
   try {
-    fallback = await env.AI.run(TRANSCRIPTION_FALLBACK_MODEL, { audio: Array.from(bytes) });
-  } catch {
+    fallback = await withTranscriptionTimeout(env.AI.run(TRANSCRIPTION_FALLBACK_MODEL, { audio: Array.from(bytes) }), fallbackTimeoutMs, "transcription_fallback_timeout");
+  } catch (error) {
+    if (error instanceof Error && error.message === "transcription_fallback_timeout") throw error;
     throw new Error("transcription_fallback_failed");
   }
   const text = typeof fallback?.text === "string" ? fallback.text.trim() : "";
   return {
     text, model: "whisper",
-    providerMs: Math.max(0, Date.now() - startedAt),
-    fallbackUsed: true,
+    providerMs: Math.max(0, Date.now() - startedAt), fallbackUsed: true,
     category: text ? (primaryFailed ? "fallback_after_primary_error" : "fallback_after_empty_primary")
       : (primaryEmpty ? "fallback_empty_transcript" : "fallback_empty_transcript")
   };
 }
 
+
+async function settleAudioTranscriptionReservation(
+  env: Env, userId: string, reservationId: string, usageDate: string, outcome: "committed" | "released"
+): Promise<void> {
+  if (!env.DB) return;
+  if (outcome === "committed") {
+    await env.DB.batch([
+      env.DB.prepare("UPDATE audio_transcription_usage SET count=count+1,updated_at=CURRENT_TIMESTAMP WHERE user_id=? AND usage_date=? AND EXISTS(SELECT 1 FROM audio_transcription_reservations WHERE id=? AND user_id=? AND status='reserved')")
+        .bind(userId, usageDate, reservationId, userId),
+      env.DB.prepare("UPDATE audio_transcription_reservations SET status='committed' WHERE id=? AND user_id=? AND status='reserved'")
+        .bind(reservationId, userId),
+    ]);
+  } else {
+    await env.DB.prepare("UPDATE audio_transcription_reservations SET status='released' WHERE id=? AND user_id=? AND status='reserved'")
+      .bind(reservationId, userId).run();
+  }
+}
 
 // Shared clinical reliability baseline for every learner-facing AI feature.
 // Feature-specific prompts remain responsible for their own task and output schema.
@@ -1019,6 +1047,7 @@ export default {
             env.DB.prepare("DELETE FROM ai_evaluations WHERE user_id=?").bind(userId),
             env.DB.prepare("DELETE FROM ai_evaluation_usage WHERE user_id=?").bind(userId),
             env.DB.prepare("DELETE FROM ai_request_idempotency WHERE user_id=?").bind(userId),
+            env.DB.prepare("DELETE FROM audio_transcription_usage WHERE user_id=?").bind(userId),
             env.DB.prepare("DELETE FROM verification WHERE identifier=?").bind(sessionResult.user.email || ""),
             env.DB.prepare("DELETE FROM subscription_events WHERE app_user_id=?").bind(userId),
             env.DB.prepare("DELETE FROM member_profiles WHERE user_id=?").bind(userId),
@@ -2274,11 +2303,16 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
         if (sessionResult.ok === false) return sessionResult.response;
         if (!env.DB) return json({ error: "database_not_configured" }, 503);
         const today = new Date().toISOString().slice(0,10);
+        const now = new Date().toISOString();
         const limit = 20;
         try {
-          await env.DB.prepare("CREATE TABLE IF NOT EXISTS audio_transcription_usage (user_id TEXT NOT NULL, usage_date TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(user_id, usage_date))").run();
-          const usage = await env.DB.prepare("SELECT count FROM audio_transcription_usage WHERE user_id=? AND usage_date=?").bind(sessionResult.user.id,today).first<{count:number}>();
-          const used = usage?.count || 0;
+          const [usage, active] = await Promise.all([
+            env.DB.prepare("SELECT count FROM audio_transcription_usage WHERE user_id=? AND usage_date=?")
+              .bind(sessionResult.user.id,today).first<{count:number}>(),
+            env.DB.prepare("SELECT COUNT(*) AS count FROM audio_transcription_reservations WHERE user_id=? AND usage_date=? AND status='reserved' AND expires_at>?")
+              .bind(sessionResult.user.id,today,now).first<{count:number}>(),
+          ]);
+          const used = Number(usage?.count || 0) + Number(active?.count || 0);
           return json({used,limit,remaining:Math.max(0,limit-used),resetsAt:"00:00 UTC"});
         } catch { return json({error:"usage_limit_unavailable"},503); }
       }
@@ -2286,55 +2320,86 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
         const sessionResult = await requireSession(request, env, url.origin);
         if (sessionResult.ok === false) return sessionResult.response;
         if (!env.AI) return json({ error: "transcription_not_configured" }, 503);
+        if (!env.DB) return json({ error: "database_not_configured" }, 503);
         let form: FormData;
         try { form = await request.formData(); } catch { return json({ error: "invalid_audio_upload" }, 400); }
         const audio = form.get("audio");
         if (!(audio instanceof File) || audio.size < 1) return json({ error: "audio_required" }, 400);
         if (audio.size > 12 * 1024 * 1024) return json({ error: "audio_too_large", message: "Audio must be under 12 MB. Keep recordings under 6 minutes." }, 413);
+        const userId = sessionResult.user.id;
         const today = new Date().toISOString().slice(0,10);
-        if (env.DB) {
-          try {
-            await env.DB.prepare("CREATE TABLE IF NOT EXISTS audio_transcription_usage (user_id TEXT NOT NULL, usage_date TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(user_id, usage_date))").run();
-            await env.DB.prepare("INSERT OR IGNORE INTO audio_transcription_usage (user_id,usage_date,count) VALUES (?, ?, 0)").bind(sessionResult.user.id,today).run();
-            const reservation = await env.DB.prepare("UPDATE audio_transcription_usage SET count=count+1,updated_at=CURRENT_TIMESTAMP WHERE user_id=? AND usage_date=? AND count<20 RETURNING count").bind(sessionResult.user.id,today).first<{count:number}>();
-            if (!reservation) return json({error:"daily_transcription_limit",message:"Daily free dictation limit reached (20 recordings). Try again tomorrow."},429);
-          } catch { return json({error:"usage_limit_unavailable"},503); }
-        }
+        const now = new Date().toISOString();
+        const reservationId = crypto.randomUUID();
+        const expiresAt = new Date(Date.now() + 90_000).toISOString();
+        try {
+          const reserved = await env.DB.batch([
+            env.DB.prepare("UPDATE audio_transcription_reservations SET status='expired' WHERE user_id=? AND usage_date=? AND status='reserved' AND expires_at<=?")
+              .bind(userId,today,now),
+            env.DB.prepare("INSERT OR IGNORE INTO audio_transcription_usage(user_id,usage_date,count) SELECT ?,?,0 WHERE EXISTS(SELECT 1 FROM user WHERE id=?)")
+              .bind(userId,today,userId),
+            env.DB.prepare("INSERT INTO audio_transcription_reservations(id,user_id,usage_date,status,expires_at) SELECT ?,?,?,'reserved',? WHERE EXISTS(SELECT 1 FROM user WHERE id=?) AND (COALESCE((SELECT count FROM audio_transcription_usage WHERE user_id=? AND usage_date=?),0)+(SELECT COUNT(*) FROM audio_transcription_reservations WHERE user_id=? AND usage_date=? AND status='reserved' AND expires_at>?))<20 AND (SELECT COUNT(*) FROM audio_transcription_reservations WHERE user_id=? AND usage_date=? AND status='reserved' AND expires_at>?)<2")
+              .bind(reservationId,userId,today,expiresAt,userId,userId,today,userId,today,now,userId,today,now),
+          ]);
+          if ((reserved[2]?.meta?.changes ?? 0) !== 1) {
+            const [usage, active, account] = await Promise.all([
+              env.DB.prepare("SELECT count FROM audio_transcription_usage WHERE user_id=? AND usage_date=?").bind(userId,today).first<{count:number}>(),
+              env.DB.prepare("SELECT COUNT(*) AS count FROM audio_transcription_reservations WHERE user_id=? AND usage_date=? AND status='reserved' AND expires_at>?").bind(userId,today,now).first<{count:number}>(),
+              env.DB.prepare("SELECT id FROM user WHERE id=?").bind(userId).first<{id:string}>(),
+            ]);
+            if (!account) return json({error:"session_expired"},401);
+            const used = Number(usage?.count || 0) + Number(active?.count || 0);
+            if (used >= 20) return json({error:"daily_transcription_limit",message:"Daily free dictation limit reached (20 recordings). Try again tomorrow."},429);
+            return json({error:"transcription_busy",message:"Two recordings are already being processed. Please wait and try again."},429);
+          }
+        } catch { return json({error:"usage_limit_unavailable"},503); }
+        let settled = false;
+        const settle = async (outcome:"committed"|"released") => {
+          if (settled) return;
+          await settleAudioTranscriptionReservation(env,userId,reservationId,today,outcome);
+          settled = true;
+        };
         const transcriptionStartedAt = Date.now();
         try {
           const bytes = new Uint8Array(await audio.arrayBuffer());
-          // Workers AI Whisper expects audio as Base64, not a JSON array of byte values.
-          let binary = "";
-          const chunkSize = 0x8000;
-          for (let i = 0; i < bytes.length; i += chunkSize) binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
-          const audioBase64 = btoa(binary);
+          let audioBase64 = "";
+          // Encode 3-byte-aligned chunks so no full-size binary string is retained in memory.
+          const chunkSize = 0xC000;
+          for (let i = 0; i < bytes.length; i += chunkSize) {
+            const chunk = bytes.subarray(i, i + chunkSize);
+            let binary = "";
+            for (let offset = 0; offset < chunk.length; offset += 1) binary += String.fromCharCode(chunk[offset]);
+            audioBase64 += btoa(binary);
+          }
           const transcription = await runTranscriptionWithFallback(env, bytes, audioBase64);
-          const text = transcription.text;
-          if (!text) {
+          if (!transcription.text) {
             await recordAudioTranscriptionMetric(env, {
               model: transcription.model, outcome: "failure", category: "empty_transcript",
               providerMs: transcription.providerMs, uploadBytes: bytes.byteLength, fallbackUsed: transcription.fallbackUsed
             });
-            if(env.DB) await env.DB.prepare("UPDATE audio_transcription_usage SET count=MAX(0,count-1),updated_at=CURRENT_TIMESTAMP WHERE user_id=? AND usage_date=?").bind(sessionResult.user.id,today).run();
+            await settle("released");
             return json({error:"transcription_empty",message:"No speech was detected. Please try again."},422);
           }
           await recordAudioTranscriptionMetric(env, {
             model: transcription.model, outcome: "success", category: transcription.category,
             providerMs: transcription.providerMs, uploadBytes: bytes.byteLength, fallbackUsed: transcription.fallbackUsed
           });
-          return json({text,model:transcription.model});
+          await settle("committed");
+          return json({text:transcription.text,model:transcription.model});
         } catch (error) {
           const internalCode=error instanceof Error?error.message:"unknown";
           const category = internalCode.includes("fallback_skipped_large_audio") ? "fallback_skipped_large_audio"
+            : internalCode === "transcription_fallback_timeout" ? "fallback_timeout"
+            : internalCode === "transcription_primary_timeout" ? "primary_timeout"
             : internalCode === "transcription_fallback_failed" ? "fallback_provider_failure"
             : internalCode === "transcription_not_configured" ? "not_configured" : "primary_provider_failure";
           await recordAudioTranscriptionMetric(env, {
-            model: category === "fallback_provider_failure" ? "whisper" : "whisper-large-v3-turbo",
+            model: category === "fallback_provider_failure" || category === "fallback_timeout" ? "whisper" : "whisper-large-v3-turbo",
             outcome: "failure", category, providerMs: Math.max(0, Date.now() - transcriptionStartedAt),
-            uploadBytes: audio.size, fallbackUsed: category === "fallback_provider_failure"
+            uploadBytes: audio.size, fallbackUsed: category === "fallback_provider_failure" || category === "fallback_timeout"
           });
+          try { await settle("released"); }
+          catch (settleError) { console.error("Audio reservation release failed",settleError instanceof Error?settleError.message:"unknown"); }
           console.warn("Workers AI transcription failed", category);
-          if(env.DB) { try { await env.DB.prepare("UPDATE audio_transcription_usage SET count=MAX(0,count-1),updated_at=CURRENT_TIMESTAMP WHERE user_id=? AND usage_date=?").bind(sessionResult.user.id,today).run(); } catch(e) { console.error("Whisper quota refund failed",e instanceof Error?e.message:"unknown"); } }
           return json({error:"transcription_failed",message:"Free AI transcription is temporarily unavailable. Please try again."},502);
         }
       }

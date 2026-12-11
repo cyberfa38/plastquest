@@ -1,5 +1,6 @@
 import { betterAuth } from "better-auth";
-import { buildBossSession, getBossWorlds, getBossWorldQuestionCounts, isStaticCaseBossWorld } from "../src/data/bossExamSources";
+import { buildBossSession, getBossWorlds, getBossWorldQuestionCounts } from "../src/data/bossExamSources";
+import { buildStaticCaseBossSession, isStaticCaseBossWorld } from "./staticCaseBossSources";
 import { claimAiIdempotency, completeAiIdempotency, releaseAiIdempotency, calculateFiveDomainAverage, computeCooldownSeconds, isAiModelCoolingDown, readAiCache, recordAiReliabilityMetric, sha256Key, writeAiCache, writeAiModelCooldown } from "./ai-reliability";
 import { FLASHCARD_IDS } from "./flashcard-catalog";
 
@@ -2163,7 +2164,7 @@ ${chunk}`;
           if(!["medical-student","junior-resident","board-candidate"].includes(level))return json({error:"invalid_boss_level"},400);
           const world=getBossWorlds().find(item=>item.id===worldId);
           if(!world&&!isStaticCaseBossWorld(worldId))return json({error:"boss_world_not_found"},404);
-          const session=await buildBossSession(worldId,level as any);
+          const session=isStaticCaseBossWorld(worldId)?buildStaticCaseBossSession(worldId,level as any):await buildBossSession(worldId,level as any);
           const safeSession={world:session.world,level:session.level,caseBrief:session.caseBrief,questions:session.questions.map(({correct,feedback,...question})=>({...question,correct:-1,feedback:""}))};
           const answerKey=JSON.stringify(session.questions.map(question=>({correct:question.correct,optionCount:question.options.length,feedback:question.feedback,criticalSafety:question.criticalSafety===true})));
           const attemptId=crypto.randomUUID();

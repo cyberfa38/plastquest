@@ -32,6 +32,16 @@ describe('Board Readiness evidence model', () => {
     expect(score(result, 'boss').samples).toBe(3);
   });
 
+  it('does not let repeated attempts on one case create false confidence', () => {
+    const result = calculateBoardReadiness({
+      exams: {
+        'trauma-humerus': { attempts: 3, bestScore: 9, maxScore: 10, lastScore: 9, history: [{ date: '2026-12-01', score: 7, maxScore: 10 }, { date: '2026-12-02', score: 8, maxScore: 10 }, { date: '2026-12-03', score: 9, maxScore: 10 }], weakPoints: [] },
+      },
+    }).find(item => item.id === 'trauma')!;
+    expect(score(result, 'cases').samples).toBe(1);
+    expect(score(result, 'cases').score).toBeNull();
+  });
+
   it('does not classify melanoma as Burns or carpal tunnel as Congenital', () => {
     expect(domainFor('Melanoma · Skin & Soft Tissue')).toBe('tumours');
     expect(domainFor('Carpal Tunnel Syndrome · Hand & Upper Extremity')).toBe('hand');

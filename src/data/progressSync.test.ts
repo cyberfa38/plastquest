@@ -60,4 +60,40 @@ describe('mergeProgressStates', () => {
     expect(merged.xpBase).toBe(150);
     expect(merged.xpEvents).toEqual([]);
   });
+  it('does not let an empty or invalid remote daily quest erase valid local progress', () => {
+    const merged = mergeProgressStates(
+      { dailyQuest: { date: '2026-12-11', counts: { learn: 2, case: 1, review: 3 }, claimed: false } },
+      { dailyQuest: { date: '', counts: { learn: 0, case: 0, review: 0 }, claimed: false } },
+    );
+    expect(merged.dailyQuest.date).toBe('2026-12-11');
+    expect(merged.dailyQuest.counts).toEqual({ learn: 2, case: 1, review: 3 });
+  });
+
+  it('derives lastScore from the newest merged exam history item', () => {
+    const merged = mergeProgressStates(
+      { exams: { 'boss-hand': { lastScore: 5, history: [{ date: '2026-12-01T10:00:00Z', score: 5, maxScore: 10 }] } } },
+      { exams: { 'boss-hand': { lastScore: 8, history: [{ date: '2026-12-10T10:00:00Z', score: 8, maxScore: 10 }] } } },
+    );
+    expect(merged.exams['boss-hand'].lastScore).toBe(8);
+  });
+
+  it('merges lesson snapshots and spaced-review records from both devices', () => {
+    const merged = mergeProgressStates(
+      {
+        lessonProgress: { 'lesson-a': { completed: ['intro'], answers: { q1: 'A' }, checked: { q1: true }, finished: false, updatedAt: '2026-12-10T10:00:00Z' } },
+        lessonReviewQueue: [{ lessonId: 'lesson-a', questionId: 'q1', tags: ['anatomy'], misses: 1, lastAttemptAt: '2026-12-10T10:00:00Z' }],
+      },
+      {
+        lessonProgress: { 'lesson-a': { completed: ['review'], answers: { q2: 'B' }, checked: { q2: true }, finished: true, updatedAt: '2026-12-11T10:00:00Z' } },
+        lessonReviewQueue: [{ lessonId: 'lesson-a', questionId: 'q1', tags: ['vascular'], misses: 2, lastAttemptAt: '2026-12-11T10:00:00Z' }],
+      },
+    );
+    expect(merged.lessonProgress['lesson-a'].completed).toEqual(['review', 'intro']);
+    expect(merged.lessonProgress['lesson-a'].checked).toEqual({ q1: true, q2: true });
+    expect(merged.lessonProgress['lesson-a'].answers).toEqual({ q1: 'A', q2: 'B' });
+    expect(merged.lessonProgress['lesson-a'].finished).toBe(true);
+    expect(merged.lessonReviewQueue).toHaveLength(1);
+    expect(merged.lessonReviewQueue[0]).toMatchObject({ misses: 2, tags: ['anatomy', 'vascular'] });
+  });
+
 });

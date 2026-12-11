@@ -46,7 +46,7 @@ const domains: Domain[] = [
 ];
 
 const normalize = (value: string) => value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9]+/g, ' ').trim();
-function domainFor(value: string): string | null {
+export function domainFor(value: string): string | null {
   const text = normalize(value);
   if (!text) return null;
   // Specific curriculum signals take precedence over broad worlds or generic reconstruction terms.
@@ -61,9 +61,9 @@ const latestDate = (values: (string | undefined)[]) => values.filter(isDate).sor
 const confidenceFor = (samples: number): Confidence => samples < 3 ? 'Insufficient data' : samples < 6 ? 'Low confidence' : samples < 12 ? 'Moderate confidence' : 'High confidence';
 const clampScore = (score: number) => Math.round(Math.max(0, Math.min(100, score)));
 
-function metric(id: MetricId, values: number[], dates: (string | undefined)[], evidence: string, priority: string, action: ReadinessAction, target: string): MetricResult {
+function metric(id: MetricId, values: number[], dates: (string | undefined)[], evidence: string, priority: string, action: ReadinessAction, target: string, scoreOverride?: number): MetricResult {
   const samples = values.length;
-  return { id, score: samples < 3 ? null : clampScore(values.reduce((sum, value) => sum + value, 0) / samples), confidence: confidenceFor(samples), samples, lastStudied: latestDate(dates), evidence, priority, action, target };
+  return { id, score: samples < 3 ? null : clampScore(scoreOverride ?? (values.reduce((sum, value) => sum + value, 0) / samples)), confidence: confidenceFor(samples), samples, lastStudied: latestDate(dates), evidence, priority, action, target };
 }
 
 function topicMatches(id: string, ...parts: string[]) {
@@ -90,7 +90,6 @@ export function calculateBoardReadiness(state: ReadinessState): ReadinessResult[
   const exams = Object.entries(state.exams || {});
   const oral = state.aiOralHistory || [];
   const weakMastery = Object.values(state.oralWeakPointMastery || {});
-  const caseIds = new Set(caseRegistry.map(item => item.id));
 
   return domains.map(domain => {
     const domainCards = flashcards.filter(card => topicMatches(domain.id, card.topic, card.world, ...card.tags));
@@ -104,7 +103,7 @@ export function calculateBoardReadiness(state: ReadinessState): ReadinessResult[
     });
     const coverageEvidence = observedTopics.filter(item => item.observed);
     const coverageScore = curriculumTopics.length ? (observedTopics.reduce((sum, item) => sum + item.score, 0) / curriculumTopics.length) * 100 / 100 : 0;
-    const coverage = metric('coverage', coverageEvidence.length >= 3 ? [coverageScore, coverageScore, coverageScore] : [], coverageEvidence.map(item => item.date), coverageEvidence.length + ' / ' + curriculumTopics.length + ' curriculum topics evidenced', coverageEvidence.length ? coverageEvidence.sort((a, b) => a.score - b.score)[0].topic : 'Start a curriculum topic', 'Study Room', coverageEvidence.length ? coverageEvidence.sort((a, b) => a.score - b.score)[0].key : (curriculumTopics[0]?.key || ''));
+    const coverage = metric('coverage', coverageEvidence.map(item => item.score), coverageEvidence.map(item => item.date), coverageEvidence.length + ' / ' + curriculumTopics.length + ' curriculum topics evidenced', coverageEvidence.length ? coverageEvidence.sort((a, b) => a.score - b.score)[0].topic : 'Start a curriculum topic', 'Study Room', coverageEvidence.length ? coverageEvidence.sort((a, b) => a.score - b.score)[0].key : (curriculumTopics[0]?.key || ''), coverageScore);
 
     const cardIds = new Set(domainCards.map(card => card.id));
     const flashEntries = flash.filter(([id]) => cardIds.has(id));
@@ -125,7 +124,7 @@ export function calculateBoardReadiness(state: ReadinessState): ReadinessResult[
     const caseTarget = caseTargetRecord?.id || matchingCases[0]?.id || '';
     const casesMetric = metric('cases', caseAttempts.map(item => item.score), caseAttempts.map(item => item.date), caseAttempts.length + ' scored case attempts', caseTargetRecord?.title || 'Complete a scored clinical case', 'Case Arena', caseTarget);
 
-    const bossRecords = exams.filter(([id]) => !caseIds.has(id) && domainForBoss(id) === domain.id);
+    const bossRecords = exams.filter(([id]) => !caseRegistry.some(item => item.id === id) && domainForBoss(id) === domain.id);
     const bossAttempts = bossRecords.flatMap(([id, record]) => {
       const history = (record.history || []).filter(item => item.maxScore > 0).map(item => ({ score: item.score / item.maxScore * 100, date: item.date, id }));
       if (history.length) return history;

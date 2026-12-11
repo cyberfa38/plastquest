@@ -109,9 +109,9 @@ const XP_CAPS:Record<string,{amount:number;daily:number}>={learn:{amount:10,dail
 const XP_GLOBAL_DAILY_CAP=500;
 type VerifiedActivitySource = "study" | "flashcard" | "boss" | "rematch" | "oral" | "challenge" | "flap_drill";
 type VerifiedStreakStatus = {currentStreak:number;longestStreak:number;activeToday:boolean;lastActivityDay:string|null;claimedMilestones:number[];newlyAwardedMilestones:number[];milestoneAwardedXP:number};
-async function recordVerifiedActivityAndSyncStreak(env:Env,userId:string,source:VerifiedActivitySource):Promise<VerifiedStreakStatus>{
+async function recordVerifiedActivityAndSyncStreak(env:Env,userId:string,source:VerifiedActivitySource|null):Promise<VerifiedStreakStatus>{
   if(!env.DB)throw new Error("database_not_configured");
-  await env.DB.prepare("INSERT OR IGNORE INTO verified_activity_days(user_id,activity_day,first_source) VALUES(?,date('now'),?)").bind(userId,source).run();
+  if(source)await env.DB.prepare("INSERT OR IGNORE INTO verified_activity_days(user_id,activity_day,first_source) VALUES(?,date('now'),?)").bind(userId,source).run();
   const rows=await env.DB.prepare("SELECT activity_day FROM verified_activity_days WHERE user_id=? ORDER BY activity_day DESC").bind(userId).all<{activity_day:string}>();
   const days=(rows.results||[]).map(row=>row.activity_day).filter(Boolean);
   const today=new Date().toISOString().slice(0,10),yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);
@@ -2020,7 +2020,7 @@ ${chunk}`;
         const user=sessionResult.user; await ensureProfile(env,user);
         if(url.pathname==="/api/streaks/status" && request.method==="GET"){
           if(!env.DB)return json({error:"database_not_configured"},503);
-          const status=await recordVerifiedActivityAndSyncStreak(env,user.id,"study");
+          const status=await recordVerifiedActivityAndSyncStreak(env,user.id,null);
           return json({...status,nextMilestone:[3,7,14,30].find(days=>days>status.currentStreak)||null});
         }
         if(url.pathname==="/api/rematch/answer" && request.method==="POST"){
@@ -3131,6 +3131,7 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
             await env.DB!.prepare(
               "INSERT OR IGNORE INTO xp_transactions(id,user_id,source,amount,idempotency_key,metadata_json) SELECT ?,?,'oral',?,?,? WHERE (SELECT COALESCE(SUM(amount),0) FROM xp_transactions WHERE user_id=? AND created_at>=date('now')) + ? <= ? AND (SELECT COALESCE(SUM(amount),0) FROM xp_transactions WHERE user_id=? AND source='oral' AND created_at>=date('now')) + ? <= ?"
             ).bind(crypto.randomUUID(),sessionResult.user.id,oralXp,"oral-exam:"+oralSessionId,JSON.stringify({sessionId:oralSessionId,topic,score:result.score,maxScore:10}),sessionResult.user.id,oralXp,XP_GLOBAL_DAILY_CAP,sessionResult.user.id,oralXp,XP_CAPS.oral.daily).run();
+            result.streak = await recordVerifiedActivityAndSyncStreak(env,sessionResult.user.id,"oral");
             result.sessionId = oralSessionId;
           } else {
             const savedTurn = await env.DB!.prepare("UPDATE ai_oral_exam_sessions SET turns_json=?,current_question=?,feedback=?,pending_question='',pending_answer='',version=version+1,in_flight_token=NULL,in_flight_expires_at=NULL,updated_at=CURRENT_TIMESTAMP WHERE id=? AND user_id=? AND status='active' AND version=? AND in_flight_token=?")

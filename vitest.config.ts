@@ -19,6 +19,7 @@ export default defineConfig({
           bindings: {
             BETTER_AUTH_SECRET: "plastquest-integration-test-secret-not-for-production",
             BETTER_AUTH_URL: "https://example.com",
+            TRANSLATION_METRICS_ADMIN_EMAILS: "plastquest-admin@example.test",
             GEMINI_API_KEY: "synthetic-gemini-test-key",
             GEMINI_MODEL: "gemini-test-model",
             TEST_MIGRATIONS: migrations,
@@ -28,7 +29,7 @@ export default defineConfig({
     }),
   ],
   test: {
-    include: ["tests/worker-ai-api.integration.test.ts", "tests/ai-reliability.unit.test.ts", "tests/study-session-xp.integration.test.ts", "tests/flashcard-review-xp.integration.test.ts", "tests/rematch-xp.integration.test.ts", "tests/progression-xp.integration.test.ts", "tests/static-case-boss-xp.integration.test.ts", "tests/flap-drill-xp.integration.test.ts", "tests/streak-xp.integration.test.ts"],
+    include: ["tests/worker-ai-api.integration.test.ts", "tests/ai-reliability.unit.test.ts", "tests/study-session-xp.integration.test.ts", "tests/flashcard-review-xp.integration.test.ts", "tests/rematch-xp.integration.test.ts", "tests/progression-xp.integration.test.ts", "tests/static-case-boss-xp.integration.test.ts", "tests/flap-drill-xp.integration.test.ts", "tests/streak-xp.integration.test.ts", "tests/account-deletion.integration.test.ts"],
     setupFiles: ["./tests/setup.ts", "./tests/worker-test-setup.ts"],
     testTimeout: 30_000,
     hookTimeout: 30_000,

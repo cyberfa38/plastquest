@@ -717,12 +717,13 @@ const json = (data: unknown, status = 200) =>
   });
 function createAuth(env: Env, origin: string) {
   const productionOrigin = "https://plastquest.frknyldz38.workers.dev";
+  const authBaseURL = (env.BETTER_AUTH_URL || productionOrigin).replace(/\/$/, "");
   return betterAuth({
     database: env.DB!,
     secret: env.BETTER_AUTH_SECRET!,
     baseURL: env.BETTER_AUTH_URL || productionOrigin,
     emailAndPassword: { enabled: true },
-    socialProviders: env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET ? { google: { clientId: env.GOOGLE_CLIENT_ID, clientSecret: env.GOOGLE_CLIENT_SECRET, redirectURI: "https://plastquest.frknyldz38.workers.dev/api/auth/callback/google" } } : {},
+    socialProviders: env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET ? { google: { clientId: env.GOOGLE_CLIENT_ID, clientSecret: env.GOOGLE_CLIENT_SECRET, redirectURI: authBaseURL + "/api/auth/callback/google" } } : {},
     trustedOrigins: [...new Set([origin, productionOrigin, env.BETTER_AUTH_URL].filter(Boolean) as string[])],
   });
 }
@@ -843,11 +844,31 @@ export default {
   async fetch(request: Request, env: Env, ctx?: TranslationExecutionContext): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname === "/api/auth-status") {
-      const cookieHeader=request.headers.get("cookie")||"";
-      let sessionFound=false;let sessionError:string|undefined;
-      if(env.DB&&env.BETTER_AUTH_SECRET){try{const active=await createAuth(env,url.origin).api.getSession({headers:request.headers});sessionFound=!!active?.user;}catch(e){sessionError=e instanceof Error?e.message:"session_check_error";}}
-      const cookieNames=cookieHeader.split(";").map(x=>x.trim().split("=")[0]).filter(Boolean);
-      return json({ configured: !!env.DB && !!env.BETTER_AUTH_SECRET, googleConfigured: !!env.GOOGLE_CLIENT_ID && !!env.GOOGLE_CLIENT_SECRET, databaseConfigured: !!env.DB, secretConfigured: !!env.BETTER_AUTH_SECRET, requestOrigin: url.origin, canonicalAuthUrl: env.BETTER_AUTH_URL || "https://plastquest.frknyldz38.workers.dev", cookiePresent:cookieHeader.length>0,cookieNames,sessionFound,sessionError });
+      const cookieHeader = request.headers.get("cookie") || "";
+      const configured = !!env.DB && !!env.BETTER_AUTH_SECRET;
+      const googleConfigured = !!env.GOOGLE_CLIENT_ID && !!env.GOOGLE_CLIENT_SECRET;
+      let activeSession: any = null;
+      let sessionError: string | undefined;
+      if (configured) {
+        try { activeSession = await createAuth(env, url.origin).api.getSession({ headers: request.headers }); }
+        catch (error) { sessionError = error instanceof Error ? error.message : "session_check_error"; }
+      }
+      const sessionFound = !!activeSession?.user;
+      const safeState = { configured, googleConfigured, sessionFound };
+      const allowedEmails = (env.TRANSLATION_METRICS_ADMIN_EMAILS || "").split(",").map(value => value.trim().toLowerCase()).filter(Boolean);
+      const sessionEmail = String(activeSession?.user?.email || "").trim().toLowerCase();
+      if (!sessionFound || !sessionEmail || !allowedEmails.includes(sessionEmail)) return json(safeState);
+      const cookieNames = cookieHeader.split(";").map(value => value.trim().split("=")[0]).filter(Boolean);
+      return json({
+        ...safeState,
+        databaseConfigured: !!env.DB,
+        secretConfigured: !!env.BETTER_AUTH_SECRET,
+        requestOrigin: url.origin,
+        canonicalAuthUrl: env.BETTER_AUTH_URL || "https://plastquest.frknyldz38.workers.dev",
+        cookiePresent: cookieHeader.length > 0,
+        cookieNames,
+        sessionError
+      });
     }
     if (url.pathname === "/api/auth-debug") {
       return json({ error: "not_found" }, 404);
@@ -1172,18 +1193,51 @@ export default {
         if (sessionResult.ok === false) return sessionResult.response;
         if (!env.DB) return json({ error: "database_not_configured" }, 503);
         const userId = sessionResult.user.id;
+        const email = (sessionResult.user.email || "").trim();
         try {
           await env.DB.batch([
+            env.DB.prepare("DELETE FROM friend_challenge_attempts WHERE user_id=? OR challenge_id IN (SELECT id FROM friend_challenges WHERE challenger_id=? OR challenged_id=?)").bind(userId,userId,userId),
+            env.DB.prepare("DELETE FROM member_friends WHERE user_id=? OR friend_user_id=?").bind(userId,userId),
+            env.DB.prepare("DELETE FROM member_reports WHERE reporter_user_id=? OR reported_user_id=?").bind(userId,userId),
+            env.DB.prepare("DELETE FROM friend_challenges WHERE challenger_id=? OR challenged_id=?").bind(userId,userId),
+            env.DB.prepare("DELETE FROM verified_rematch_questions WHERE user_id=?").bind(userId),
+            env.DB.prepare("DELETE FROM verified_boss_exam_attempts WHERE user_id=?").bind(userId),
+            env.DB.prepare("DELETE FROM verified_study_sessions WHERE user_id=?").bind(userId),
+            env.DB.prepare("DELETE FROM verified_flashcard_reviews WHERE user_id=?").bind(userId),
+            env.DB.prepare("DELETE FROM verified_flashcard_daily_rewards WHERE user_id=?").bind(userId),
+            env.DB.prepare("DELETE FROM verified_flap_drill_sessions WHERE user_id=?").bind(userId),
+            env.DB.prepare("DELETE FROM verified_flap_drill_daily_rewards WHERE user_id=?").bind(userId),
+            env.DB.prepare("DELETE FROM verified_activity_days WHERE user_id=?").bind(userId),
+            env.DB.prepare("DELETE FROM ai_oral_exam_sessions WHERE user_id=?").bind(userId),
             env.DB.prepare("DELETE FROM ai_evaluations WHERE user_id=?").bind(userId),
             env.DB.prepare("DELETE FROM ai_evaluation_usage WHERE user_id=?").bind(userId),
             env.DB.prepare("DELETE FROM ai_request_idempotency WHERE user_id=?").bind(userId),
+            env.DB.prepare("DELETE FROM ai_usage_reservations WHERE user_id=?").bind(userId),
+            env.DB.prepare("DELETE FROM ai_feature_usage WHERE user_id=?").bind(userId),
+            env.DB.prepare("DELETE FROM audio_transcription_reservations WHERE user_id=?").bind(userId),
             env.DB.prepare("DELETE FROM audio_transcription_usage WHERE user_id=?").bind(userId),
-            env.DB.prepare("DELETE FROM verification WHERE identifier=?").bind(sessionResult.user.email || ""),
+            env.DB.prepare("DELETE FROM translation_user_usage_daily WHERE user_id=?").bind(userId),
             env.DB.prepare("DELETE FROM subscription_events WHERE app_user_id=?").bind(userId),
+            env.DB.prepare("DELETE FROM progress_sync_snapshots WHERE user_id=?").bind(userId),
+            env.DB.prepare("DELETE FROM progress_sync_state WHERE user_id=?").bind(userId),
+            env.DB.prepare("DELETE FROM user_entitlements WHERE user_id=?").bind(userId),
+            env.DB.prepare("DELETE FROM memberships WHERE user_id=?").bind(userId),
+            env.DB.prepare("DELETE FROM xp_transactions WHERE user_id=?").bind(userId),
+            env.DB.prepare("DELETE FROM topic_progress WHERE user_id=?").bind(userId),
+            env.DB.prepare("DELETE FROM case_progress WHERE user_id=?").bind(userId),
+            env.DB.prepare("DELETE FROM boss_exam_attempts WHERE user_id=?").bind(userId),
+            env.DB.prepare("DELETE FROM weak_points WHERE user_id=?").bind(userId),
+            env.DB.prepare("DELETE FROM session WHERE userId=?").bind(userId),
+            env.DB.prepare("DELETE FROM account WHERE userId=?").bind(userId),
+            env.DB.prepare("DELETE FROM verification WHERE identifier=? OR (length(identifier)>length(?) AND substr(identifier,-length(?))=? AND substr(identifier,-length(?)-1,1) IN (':','/'))").bind(email,email,email,email,email),
             env.DB.prepare("DELETE FROM member_profiles WHERE user_id=?").bind(userId),
             env.DB.prepare("DELETE FROM user WHERE id=?").bind(userId)
           ]);
-          return json({ deleted: true });
+          const response = json({ deleted: true });
+          const headers = new Headers(response.headers);
+          const cookieNames = (request.headers.get("cookie") || "").split(";").map(value => value.trim().split("=")[0]).filter(name => /session_token(?:\.sig)?$/i.test(name));
+          for (const name of cookieNames) headers.append("set-cookie", name + "=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT");
+          return new Response(response.body,{status:response.status,headers});
         } catch (error) {
           console.error("Account deletion failed", error instanceof Error ? error.message : String(error));
           return json({ error: "account_deletion_failed" }, 500);
@@ -1287,9 +1341,9 @@ export default {
               AND e.current_period_end IS NOT NULL AND julianday(e.current_period_end) <= julianday(?)`).bind(...adminEmailBindings, now).first<{count:number}>(),
           env.DB.prepare("SELECT COUNT(*) AS count FROM member_profiles WHERE analytics_consent=1").first<{count:number}>(),
           env.DB.prepare("SELECT COUNT(DISTINCT s.userId) AS count FROM session s JOIN member_profiles p ON p.user_id=s.userId WHERE p.analytics_consent=1 AND s.createdAt>=?").bind(sevenDaysAgo).first<{count:number}>(),
-          env.DB.prepare("SELECT COUNT(*) AS count FROM topic_progress t JOIN member_profiles p ON p.user_id=t.user_id WHERE p.analytics_consent=1 AND t.status='completed'").first<{count:number}>(),
+          env.DB.prepare("SELECT COUNT(*) AS count FROM verified_study_sessions s JOIN member_profiles p ON p.user_id=s.user_id WHERE p.analytics_consent=1 AND s.status='completed'").first<{count:number}>(),
           env.DB.prepare("SELECT COALESCE(SUM(x.amount),0) AS total FROM xp_transactions x JOIN member_profiles p ON p.user_id=x.user_id WHERE p.analytics_consent=1").first<{total:number}>(),
-          env.DB.prepare("SELECT COUNT(*) AS count FROM boss_exam_attempts b JOIN member_profiles p ON p.user_id=b.user_id WHERE p.analytics_consent=1").first<{count:number}>()
+          env.DB.prepare("SELECT COUNT(*) AS count FROM verified_boss_exam_attempts b JOIN member_profiles p ON p.user_id=b.user_id WHERE p.analytics_consent=1 AND b.status='submitted'").first<{count:number}>()
         ]);
         const distribution = planDistribution.results as Array<{plan:string;count:number}>;
         const usage = usageByFeature.results as Array<{feature:string;users:number;used:number;reserved:number}>;
@@ -1321,6 +1375,7 @@ export default {
             optedInMembers: optedInAnalytics?.count ?? 0,
             activeMembersLast7Days: activeAnalyticsMembers?.count ?? 0,
             completedTopics: completedAnalyticsTopics?.count ?? 0,
+            completedStudySessions: completedAnalyticsTopics?.count ?? 0,
             xpEarned: xpAnalyticsTotal?.total ?? 0,
             bossExamAttempts: bossAnalyticsAttempts?.count ?? 0
           },
@@ -1890,7 +1945,7 @@ ${chunk}`;
               resultStatus = failedChunks ? "partial" : "success";
               const metric = {
                 day: new Date().toISOString().slice(0, 10), contentType, targetLang,
-                cacheStatus, resultStatus, model: modelName,
+                cacheStatus, resultStatus, model: actualModelName,
                 totalMs: Math.max(0, Date.now() - startedAt), providerMs, cacheLookupMs,
                 sourceChars: sourceText.length, chunks: chunks.length, failedChunks,
                 firstChunkMs
@@ -2678,7 +2733,7 @@ ${chunk}`;
         if(url.pathname==="/api/ranking/friends/request" && request.method==="POST"){
           let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
           const name=String(body.displayName||"").trim();if(name.length<2||name.length>60)return json({error:"invalid_display_name"},400);
-          const target=await env.DB!.prepare("SELECT user_id,display_name FROM member_profiles WHERE display_name=? AND user_id<>? LIMIT 1").bind(name,user.id).first<{user_id:string;display_name:string}>();
+          const target=await env.DB!.prepare("SELECT user_id,display_name FROM member_profiles WHERE display_name=? AND ranking_public=1 AND user_id<>? LIMIT 1").bind(name,user.id).first<{user_id:string;display_name:string}>();
           if(!target)return json({error:"member_not_found"},404);
           const blocked=await env.DB!.prepare("SELECT 1 FROM member_friends WHERE status='blocked' AND ((user_id=? AND friend_user_id=?) OR (user_id=? AND friend_user_id=?)) LIMIT 1").bind(user.id,target.user_id,target.user_id,user.id).first();
           if(blocked)return json({error:"member_blocked"},403);
@@ -3082,7 +3137,7 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
               staticReference
                 ? "{\"summary\":\"...\",\"strengths\":[\"...\"],\"criticalOmissions\":[\"...\"],\"weakPointTags\":[\"...\"],\"rubricScores\":{\"safety_and_prioritisation\":0,\"clinical_knowledge\":0,\"investigations_and_diagnosis\":0,\"management_and_reconstruction\":0,\"communication_and_structure\":0},\"questionReviews\":[{\"idealAnswer\":\"...\",\"missingPoints\":[\"...\"],\"expectedPoints\":[\"...\"],\"whyItMatters\":\"...\"}]}"
                 : "{\"finished\":true,\"summary\":\"...\",\"strengths\":[\"...\"],\"criticalOmissions\":[\"...\"],\"weakPointTags\":[\"...\"],\"rubricScores\":{\"safety_and_prioritisation\":0,\"clinical_knowledge\":0,\"investigations_and_diagnosis\":0,\"management_and_reconstruction\":0,\"communication_and_structure\":0},\"caseSummary\":\"...\",\"prioritizedAssessment\":[\"...\"],\"focusedHistoryAndExamination\":[\"...\"],\"investigations\":[{\"test\":\"...\",\"purpose\":\"...\",\"expectedFinding\":\"...\"}],\"likelyDiagnosisAndClassification\":\"...\",\"stepByStepManagement\":[{\"step\":\"...\",\"action\":\"...\",\"rationale\":\"...\"}],\"biologicalOptimization\":[\"...\"],\"perioperativePlan\":[\"...\"],\"complicationsAndMonitoring\":[{\"complication\":\"...\",\"monitoring\":\"...\",\"action\":\"...\"}],\"rehabilitationAndFollowUp\":[\"...\"],\"idealOralAnswer\":\"...\",\"questionReviews\":[{\"question\":\"...\",\"candidateAnswer\":\"...\",\"missingPoints\":[\"...\"],\"idealAnswer\":\"...\",\"expectedPoints\":[\"...\"],\"whyItMatters\":\"...\"}]}.",
-            ].join("\\n");
+            ].join("\n");
         const providerStartedAt=Date.now();let textOutput:string;try{const generated=await callGemini(env,prompt,stage==="start"?450:isFinal?3600:650,{...AI_PROVIDER_OPTIONS,models:[...AI_LEARNER_MODELS],timeoutMs:isFinal?18000:12000,schemaRetryAttempts:isFinal?1:0,feature:"ai_oral_exam",expectJson:true,responseSchema:isFinal?(staticReference?ORAL_EXAM_DYNAMIC_RESPONSE_SCHEMA:ORAL_EXAM_FULL_RESPONSE_SCHEMA):undefined,validateJson:(value:any)=>isFinal?(staticReference?isValidOralExamDynamicReport(value,history):isValidOralExamFinalReport(value,history)):!!value&&typeof value.nextQuestion==="string"&&!!value.nextQuestion.trim(),validationHint:isFinal&&!staticReference?(value:any)=>{const issues:string[]=[];const textFields=["summary","idealOralAnswer","caseSummary","likelyDiagnosisAndClassification"];for(const key of textFields)if(typeof value?.[key]!=="string"||!value[key].trim())issues.push(key+" must be a non-empty string");const domains=[...ORAL_EXAM_RUBRIC_KEYS];for(const key of domains)if(typeof value?.rubricScores?.[key]!=="number"||!Number.isFinite(value.rubricScores[key])||value.rubricScores[key]<0||value.rubricScores[key]>10)issues.push("rubricScores."+key+" must be a number from 0 to 10");const arrayFields=["strengths","criticalOmissions","weakPointTags","prioritizedAssessment","focusedHistoryAndExamination","biologicalOptimization","perioperativePlan","rehabilitationAndFollowUp"];for(const key of arrayFields)if(!Array.isArray(value?.[key]))issues.push(key+" must be an array");if(!Array.isArray(value?.investigations)||value.investigations.some((item:any)=>!item||!item.test||!item.purpose||!item.expectedFinding))issues.push("investigations must contain test, purpose and expectedFinding");if(!Array.isArray(value?.stepByStepManagement)||value.stepByStepManagement.some((item:any)=>!item||!item.step||!item.action||!item.rationale))issues.push("stepByStepManagement must contain step, action and rationale");if(!Array.isArray(value?.complicationsAndMonitoring)||value.complicationsAndMonitoring.some((item:any)=>!item||!item.complication||!item.monitoring||!item.action))issues.push("complicationsAndMonitoring must contain complication, monitoring and action");if(!Array.isArray(value?.questionReviews)||value.questionReviews.length!==5)issues.push("questionReviews must contain exactly five reviews");else value.questionReviews.forEach((item:any,index:number)=>{if(!item||!item.idealAnswer||!Array.isArray(item.missingPoints)||!Array.isArray(item.expectedPoints)||!item.whyItMatters)issues.push("questionReviews["+index+"] has missing required fields")});return issues.slice(0,12).join("; ");}:undefined});textOutput=generated.text;console.log("oral_exam_timing",JSON.stringify({stage,final:isFinal,model:generated.model,providerMs:Date.now()-providerStartedAt,historyTurns:history.length,promptChars:prompt.length,outputChars:textOutput.length}));}catch(e){console.warn("oral_exam_provider_failure",JSON.stringify({stage,final:isFinal,providerMs:Date.now()-providerStartedAt,error:e instanceof Error?e.message:"unknown"}));if(oralLockToken&&oralSessionId&&env.DB)await env.DB.prepare("UPDATE ai_oral_exam_sessions SET in_flight_token=NULL,in_flight_expires_at=NULL,updated_at=CURRENT_TIMESTAMP WHERE id=? AND user_id=? AND in_flight_token=?").bind(oralSessionId,sessionResult.user.id,oralLockToken).run().catch(()=>{});if(quota.reservationId)await settleAiReservation(env,sessionResult.user.id,quota.reservationId,"released");const requestId=crypto.randomUUID();console.error("oral_exam_provider_failure_detail",JSON.stringify({requestId,stage,final:isFinal,error:e instanceof Error?e.message:"unknown"}));return json({error:"ai_temporarily_unavailable",message:e instanceof Error&&e.message==="gemini_models_cooling_down"?"AI capacity is temporarily paused because all available models are cooling down. Your saved session is safe; please try again shortly.":"The oral examination could not continue right now. Your saved session is safe; please try again shortly.",requestId},502)}
         let result:any;try{result=JSON.parse(textOutput)}catch{if(oralLockToken&&oralSessionId&&env.DB)await env.DB.prepare("UPDATE ai_oral_exam_sessions SET in_flight_token=NULL,in_flight_expires_at=NULL,updated_at=CURRENT_TIMESTAMP WHERE id=? AND user_id=? AND in_flight_token=?").bind(oralSessionId,sessionResult.user.id,oralLockToken).run().catch(()=>{});if(quota.reservationId)await settleAiReservation(env,sessionResult.user.id,quota.reservationId,"released");return json({error:"ai_response_not_json"},502)}
         if(isFinal && staticReference) {

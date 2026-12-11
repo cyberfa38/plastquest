@@ -32,6 +32,26 @@ describe('leaderboard XP event queue', () => {
     ]);
   });
 
+  it('keeps an event queued until tomorrow when the combined XP cap is reached', async () => {
+    const values = new Map<string, string>();
+    vi.stubGlobal('localStorage', {
+      getItem: (key: string) => values.get(key) ?? null,
+      setItem: (key: string, value: string) => values.set(key, value),
+    });
+    vi.stubGlobal('navigator', { onLine: true });
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(
+      JSON.stringify({ error: 'daily_xp_global_cap', cap: 500 }),
+      { status: 429, headers: { 'content-type': 'application/json' } },
+    )));
+    const result = await queueRankingXP('user-global-cap', {
+      source: 'case', amount: 30, idempotencyKey: 'case:global-cap-event',
+    });
+    const queue = JSON.parse(values.get('plastquest-ranking-xp-queue:user-global-cap') || '[]');
+    expect(result).toEqual({ sent: 0, pending: 1 });
+    expect(queue).toHaveLength(1);
+    expect(queue[0].retryAfter).toBeGreaterThan(Date.now());
+  });
+
   it('does not lose an event enqueued while another event is being sent', async () => {
     const values = new Map<string, string>();
     vi.stubGlobal('localStorage', {

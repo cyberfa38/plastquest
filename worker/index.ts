@@ -2048,7 +2048,7 @@ ${chunk}`;
           const answerKey=JSON.stringify(session.questions.map(question=>({correct:question.correct,optionCount:question.options.length,feedback:question.feedback,criticalSafety:question.criticalSafety===true})));
           const attemptId=crypto.randomUUID();
           const expiresAt=new Date(Date.now()+90*60*1000).toISOString();
-          await env.DB!.prepare("INSERT INTO boss_exam_attempts(id,user_id,world_id,level,session_json,answer_key_json,expires_at) VALUES(?,?,?,?,?,?,?)")
+          await env.DB!.prepare("INSERT INTO verified_boss_exam_attempts(id,user_id,world_id,level,session_json,answer_key_json,expires_at) VALUES(?,?,?,?,?,?,?)")
             .bind(attemptId,user.id,worldId,level,JSON.stringify(safeSession),answerKey,expiresAt).run();
           return json({attemptId,session:safeSession,expiresAt},201);
         }
@@ -2057,7 +2057,7 @@ ${chunk}`;
           const attemptId=routeParts[3];
           const action=routeParts[4];
           if(!attemptId||!["answer","submit"].includes(action||""))return json({error:"unknown_boss_exam_action"},404);
-          const attempt=await env.DB!.prepare("SELECT * FROM boss_exam_attempts WHERE id=? AND user_id=?").bind(attemptId,user.id).first<any>();
+          const attempt=await env.DB!.prepare("SELECT * FROM verified_boss_exam_attempts WHERE id=? AND user_id=?").bind(attemptId,user.id).first<any>();
           if(!attempt)return json({error:"boss_exam_attempt_not_found"},404);
           if(action==="answer"){
             if(attempt.status!=="started"||Date.parse(attempt.expires_at)<=Date.now())return json({error:"boss_exam_attempt_expired"},410);
@@ -2068,7 +2068,7 @@ ${chunk}`;
             if(!Number.isInteger(index)||index!==Number(attempt.next_index)||index<0||index>=key.length)return json({error:"answer_out_of_sequence"},409);
             if(!Number.isInteger(answer)||answer < -1 || answer>=key[index].optionCount)return json({error:"invalid_answer"},400);
             answers.push(answer);
-            const saved=await env.DB!.prepare("UPDATE boss_exam_attempts SET answers_json=?,next_index=next_index+1 WHERE id=? AND user_id=? AND status='started' AND next_index=?")
+            const saved=await env.DB!.prepare("UPDATE verified_boss_exam_attempts SET answers_json=?,next_index=next_index+1 WHERE id=? AND user_id=? AND status='started' AND next_index=?")
               .bind(JSON.stringify(answers),attemptId,user.id,index).run();
             if(!saved.meta?.changes)return json({error:"answer_already_recorded"},409);
             return json({recorded:true,correct:answer===key[index].correct,correctIndex:key[index].correct,feedback:key[index].feedback,nextIndex:index+1});
@@ -2084,7 +2084,7 @@ ${chunk}`;
           const completedAnswers=[...answers,...Array(Math.max(0,key.length-answers.length)).fill(-1)];
           const score=completedAnswers.reduce((total:number,value:number,index:number)=>total+(value===key[index].correct?1:0),0);
           const maxScore=key.length;
-          const previous=await env.DB!.prepare("SELECT COUNT(*) AS count FROM boss_exam_attempts WHERE user_id=? AND world_id=? AND status='submitted'").bind(user.id,attempt.world_id).first<{count:number}>();
+          const previous=await env.DB!.prepare("SELECT COUNT(*) AS count FROM verified_boss_exam_attempts WHERE user_id=? AND world_id=? AND status='submitted'").bind(user.id,attempt.world_id).first<{count:number}>();
           const baseAward=(Number(previous?.count)||0)===0?100:25;
           const requestedAward=baseAward+score*5;
           const parts=Math.ceil(requestedAward/XP_CAPS.boss.amount);
@@ -2098,7 +2098,7 @@ ${chunk}`;
           if(statements.length)await env.DB!.batch(statements);
           const ledger=await env.DB!.prepare("SELECT COALESCE(SUM(amount),0) AS total FROM xp_transactions WHERE user_id=? AND source='boss' AND idempotency_key LIKE ?").bind(user.id,"boss-exam:"+attemptId+":part:%").first<{total:number}>();
           const awardedXP=Number(ledger?.total)||0;
-          await env.DB!.prepare("UPDATE boss_exam_attempts SET status='submitted',score=?,max_score=?,awarded_xp=?,submitted_at=CURRENT_TIMESTAMP WHERE id=? AND user_id=? AND status='started'")
+          await env.DB!.prepare("UPDATE verified_boss_exam_attempts SET status='submitted',score=?,max_score=?,awarded_xp=?,submitted_at=CURRENT_TIMESTAMP WHERE id=? AND user_id=? AND status='started'")
             .bind(score,maxScore,awardedXP,attemptId,user.id).run();
           return json({score,maxScore,awardedXP,duplicate:false});
         }

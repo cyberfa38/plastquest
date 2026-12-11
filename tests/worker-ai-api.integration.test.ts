@@ -381,6 +381,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
 
   it("enforces a combined 500 XP daily cap across verified sources", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
+    await env.DB.prepare("INSERT OR IGNORE INTO member_profiles(user_id,display_name) VALUES(?,'XP Cap Test')").bind(userId).run();
     for (const topic of ["Breast::Anatomy", "Hand::Tendon", "Trauma::Open fracture"]) {
       await env.DB.prepare(
         "INSERT INTO verified_study_sessions(id,user_id,topic_key,session_type,completed_stage_mask,status,awarded_xp,expires_at,completed_at) VALUES(?,?,?,'framework',15,'completed',40,datetime('now','+1 day'),CURRENT_TIMESTAMP)"
@@ -410,6 +411,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
 
   it("rejects oversized XP metadata after verifying the reward source", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
+    await env.DB.prepare("INSERT OR IGNORE INTO member_profiles(user_id,display_name) VALUES(?,'Metadata XP Test')").bind(userId).run();
     await env.DB.prepare(
       "INSERT INTO verified_study_sessions(id,user_id,topic_key,session_type,completed_stage_mask,status,awarded_xp,expires_at,completed_at) VALUES(?,?,?,'framework',15,'completed',40,datetime('now','+1 day'),CURRENT_TIMESTAMP)"
     ).bind(crypto.randomUUID(), userId, "Breast::Anatomy").run();

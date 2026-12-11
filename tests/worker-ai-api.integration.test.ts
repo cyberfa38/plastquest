@@ -974,7 +974,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     ).bind(userId,"oral-exam:"+startBody.sessionId).first<{source:string;amount:number;idempotency_key:string}>();
     expect(xpRow).toMatchObject({source:"oral",amount:60,idempotency_key:"oral-exam:"+startBody.sessionId});
     const forged=await postAi("/api/ranking/xp",cookie,{
-      source:"oral",amount:75,idempotencyKey:"oral-exam:forged-session-123",metadata:{sessionId:"forged-session-123"},
+      source:"oral",amount:60,idempotencyKey:"oral-exam:forged-session-123",metadata:{sessionId:"forged-session-123"},
     });
     expect(forged.status).toBe(403);
     expect((await forged.json() as {error:string}).error).toBe("server_verified_xp_required");

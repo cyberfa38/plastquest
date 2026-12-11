@@ -37,24 +37,29 @@ export type ReadinessState = {
 type Domain = { id: string; terms: string[] };
 const domains: Domain[] = [
   { id: 'congenital', terms: ['cleft', 'craniosynostosis', 'congenital', 'microtia', 'hypospadias', 'pierre robin', 'craniofacial', 'tuberous breast', 'poland syndrome', 'syndactyly', 'polydactyly'] },
-  { id: 'burns', terms: ['burn', 'thermal injury', 'inhalation injury', 'burn scar', 'burn contracture'] },
   { id: 'trauma', terms: ['trauma', 'fracture', 'injury', 'degloving', 'mangled', 'open fracture', 'resuscitation', 'vascular injury', 'amputation', 'laceration', 'crush'] },
+  { id: 'burns', terms: ['burn', 'thermal injury', 'inhalation injury', 'burn scar', 'burn contracture'] },
   { id: 'hand', terms: ['hand', 'finger', 'tendon', 'carpal tunnel', 'brachial plexus', 'metacarp', 'phalan', 'dupuytren', 'nerve transfer', 'replantation', 'wrist'] },
   { id: 'tumours', terms: ['tumour', 'tumor', 'cancer', 'melanoma', 'sarcoma', 'oncology', 'neoplasm', 'basal cell', 'squamous cell', 'mass', 'dermatofibrosarcoma'] },
+  { id: 'reconstruction', terms: ['reconstruction', 'flap', 'graft', 'microsurgery', 'wound', 'pressure sore', 'pressure injury', 'perineal', 'abdominal wall', 'chest wall', 'lower extremity', 'free tissue', 'coverage'] },
   { id: 'aesthetic', terms: ['aesthetic', 'rhinoplasty', 'blepharoplasty', 'facelift', 'face lift', 'neck lift', 'liposuction', 'abdominoplasty', 'augmentation', 'mastopexy', 'neurotoxin', 'filler', 'body contouring'] },
   { id: 'breast', terms: ['breast', 'gynecomastia', 'mammary', 'nipple', 'oncoplastic'] },
-  { id: 'reconstruction', terms: ['reconstruction', 'flap', 'graft', 'microsurgery', 'wound', 'pressure sore', 'pressure injury', 'perineal', 'abdominal wall', 'chest wall', 'lower extremity', 'free tissue', 'coverage'] },
 ];
 
 const normalize = (value: string) => value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9]+/g, ' ').trim();
 export function domainFor(value: string): string | null {
   const text = normalize(value);
   if (!text) return null;
-  // Specific curriculum signals take precedence over broad worlds or generic reconstruction terms.
-  for (const domain of domains) if (domain.terms.some(term => text.includes(normalize(term)))) return domain.id;
-  if (text.includes('hand upper extremity') || text.includes('hand surgery')) return 'hand';
-  if (text.includes('aesthetic surgery')) return 'aesthetic';
-  if (text === 'breast') return 'breast';
+  // Explicit clinical signals win over broad curriculum labels and prevent cross-domain inflation.
+  const has = (id: string) => domains.find(domain => domain.id === id)!.terms.some(term => text.includes(normalize(term)));
+  if (has('burns')) return 'burns';
+  if (has('trauma')) return 'trauma';
+  if (has('congenital')) return 'congenital';
+  if (has('hand') || text.includes('hand upper extremity') || text.includes('hand surgery')) return 'hand';
+  if (has('tumours')) return 'tumours';
+  if (has('aesthetic') || text.includes('aesthetic surgery')) return 'aesthetic';
+  if (has('breast') || text === 'breast') return 'breast';
+  if (has('reconstruction')) return 'reconstruction';
   return null;
 }
 const isDate = (value?: string) => !!value && Number.isFinite(Date.parse(value));

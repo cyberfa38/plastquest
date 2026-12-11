@@ -2038,7 +2038,11 @@ ${chunk}`;
           const inserted=await env.DB.prepare(
             "INSERT OR IGNORE INTO xp_transactions(id,user_id,source,amount,idempotency_key,metadata_json) SELECT ?,?,'learn',?,?,? WHERE (SELECT COALESCE(SUM(amount),0) FROM xp_transactions WHERE user_id=? AND created_at>=date('now')) + ? <= ? AND (SELECT COALESCE(SUM(amount),0) FROM xp_transactions WHERE user_id=? AND source='learn' AND created_at>=date('now')) + ? <= ?"
           ).bind(crypto.randomUUID(),user.id,reward,key,JSON.stringify({topic:session.topic_key,sessionType:session.session_type,verification:"server-study-session"}),user.id,reward,XP_GLOBAL_DAILY_CAP,user.id,reward,XP_CAPS.learn.daily).run();
-          const awardedXP=(inserted.meta?.changes||0)===1?reward:0;
+          let awardedXP=(inserted.meta?.changes||0)===1?reward:0;
+          if(awardedXP===0){
+            const priorAward=await env.DB.prepare("SELECT amount FROM xp_transactions WHERE user_id=? AND idempotency_key=?").bind(user.id,key).first<{amount:number}>();
+            if(priorAward)awardedXP=priorAward.amount;
+          }
           await env.DB.prepare("UPDATE verified_study_sessions SET status='completed',awarded_xp=?,completed_at=CURRENT_TIMESTAMP,last_activity_at=CURRENT_TIMESTAMP WHERE id=? AND user_id=? AND status='started'").bind(awardedXP,id,user.id).run();
           return json({completed:true,awardedXP,duplicate:false});
         }

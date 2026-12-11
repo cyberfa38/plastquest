@@ -79,7 +79,7 @@ export async function flushRankingXP(userId:string|undefined):Promise<{sent:numb
           writeQueue(userId,current);
           markSent(userId,event.idempotencyKey);
           sent++;
-        }else if(response.status===429&&result.error==='daily_xp_cap'){
+        }else if(response.status===429&&(result.error==='daily_xp_cap'||result.error==='daily_xp_global_cap')){
           const tomorrow=new Date();
           tomorrow.setUTCHours(24,0,0,0);
           if(index>=0)current[index]={...current[index],retryAfter:tomorrow.getTime()};

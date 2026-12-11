@@ -191,9 +191,9 @@ export default function App(){
  const syncServerStreak=async()=>{
   const userId=sessionQuery.data?.user?.id;if(!userId)return;
   try{const response=await fetch('/api/streaks/status',{credentials:'include'});if(!response.ok)return;
-   const status=await response.json() as {currentStreak?:number;claimedMilestones?:number[];newlyAwardedMilestones?:number[]};
+   const status=await response.json() as {currentStreak?:number;claimedMilestones?:number[]};
    setState(prev=>{const previousLedger=prev.rewardLedger||[];const claimed=(status.claimedMilestones||[]).map(days=>'streak:'+days);const ledger=[...new Set([...previousLedger,...claimed])];
-    const rewards:Record<number,number>={3:75,7:200,14:400,30:1000};const award=(status.newlyAwardedMilestones||[]).reduce((sum,days)=>sum+(previousLedger.includes('streak:'+days)?0:(rewards[days]||0)),0);
+    const rewards:Record<number,number>={3:75,7:200,14:400,30:1000};const award=(status.claimedMilestones||[]).reduce((sum,days)=>sum+(previousLedger.includes('streak:'+days)?0:(rewards[days]||0)),0);
     const next={...prev,streak:Math.max(0,Number(status.currentStreak)||0),xp:(prev.xp||0)+award,rewardLedger:ledger};return award?markXPBaseline(prev,next,award):next;
    });
   }catch{}

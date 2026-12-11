@@ -1621,6 +1621,12 @@ describe("server-authoritative friend challenge XP", () => {
     });
     expect(forged.status).toBe(403);
     expect(await forged.json()).toMatchObject({ error: "server_verified_xp_required" });
+    const forgedLegacy = await postAi("/api/ranking/xp", cookie, {
+      source: "boss", amount: 50, idempotencyKey: "boss:breast:legacy-client-claim",
+      metadata: { caseId: "breast", score: 20, maxScore: 20 },
+    });
+    expect(forgedLegacy.status).toBe(403);
+    expect(await forgedLegacy.json()).toMatchObject({ error: "server_verified_xp_required" });
   });
 });
 

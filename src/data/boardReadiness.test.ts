@@ -65,7 +65,7 @@ describe('Board Readiness evidence model', () => {
 
   it('uses insufficient-data labels until at least three observations exist', () => {
     const results = calculateBoardReadiness({
-      aiOralHistory: [{ date: '2026-12-10', topic: 'Burns assessment', score: 9, maxScore: 10 }],
+      aiOralHistory: [{ date: '2026-12-10', topic: 'Burns assessment', score: 9, maxScore: 10, weakPoints: [] }],
     });
     const oral = score(results.find(item => item.id === 'burns')!, 'oral');
     expect(oral.score).toBeNull();

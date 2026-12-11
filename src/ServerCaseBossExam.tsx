@@ -56,7 +56,7 @@ export default function ServerCaseBossExam({ worldId, examTitle, successMessage,
   useEffect(() => { void startExam(); }, []);
 
   const submit = async () => {
-    if (choice === null || answered || !attemptId || submitting) return;
+    if (choice === null || answered || !attemptId || !current || submitting) return;
     setSubmitting(true); setError('');
     try {
       const response = await fetch('/api/boss-exams/' + attemptId + '/answer', {

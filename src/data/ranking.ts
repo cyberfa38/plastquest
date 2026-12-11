@@ -4,7 +4,7 @@ export type RankingXPEvent = { source: RankingXPSource; amount: number; idempote
 const queueKey=(userId:string)=>'plastquest-ranking-xp-queue:'+userId;
 const sentKey=(userId:string)=>'plastquest-ranking-xp-sent:'+userId;
 const flushingUsers=new Set<string>();
-const sourceCaps:Record<RankingXPSource,number>={learn:10,recall:15,case:30,oral:25,review:10,boss:50,quest:60,achievement:100};
+const sourceCaps:Record<RankingXPSource,number>={learn:10,recall:15,case:30,oral:75,review:10,boss:50,quest:60,achievement:100};
 
 function readQueue(userId:string):RankingXPEvent[]{
   try{
@@ -88,6 +88,7 @@ export async function flushRankingXP(userId:string|undefined):Promise<{sent:numb
           // Permanently reject legacy client-minted events instead of retrying them forever.
           if(index>=0)current.splice(index,1);
           writeQueue(userId,current);
+          markSent(userId,event.idempotencyKey);
         }else{
           break;
         }

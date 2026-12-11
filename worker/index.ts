@@ -94,9 +94,11 @@ function periodBounds(period:RankingPeriod, now=new Date()){
  if(period==="weekly")end.setUTCDate(end.getUTCDate()+7);
  else if(period==="monthly")end.setUTCMonth(end.getUTCMonth()+1);
  else end.setTime(0);
- return {start:start.toISOString(),end:end.toISOString()};
+ const sqliteUtc=(value:Date)=>value.toISOString().slice(0,19).replace("T"," ");
+ return {start:sqliteUtc(start),end:sqliteUtc(end)};
 }
 const XP_CAPS:Record<string,{amount:number;daily:number}>={learn:{amount:10,daily:100},recall:{amount:15,daily:150},case:{amount:30,daily:180},oral:{amount:25,daily:150},review:{amount:10,daily:100},boss:{amount:50,daily:250},quest:{amount:60,daily:300},achievement:{amount:100,daily:300}};
+const XP_GLOBAL_DAILY_CAP=500;
 
 async function recordAudioTranscriptionMetric(
   env: Env,
@@ -1965,16 +1967,21 @@ ${chunk}`;
           const rule=XP_CAPS[source];if(!rule||key.length<8||key.length>128)return json({error:"invalid_xp_event"},400);
           const requested=Number(body.amount);const amount=Math.floor(requested);
           if(!Number.isFinite(amount)||amount<1||amount>rule.amount)return json({error:"xp_amount_out_of_range",max:rule.amount},400);
-          const today=new Date().toISOString().slice(0,10);
+          const metadata=body.metadata===undefined?{}:body.metadata;
+          if(!metadata||typeof metadata!=="object"||Array.isArray(metadata))return json({error:"invalid_xp_metadata"},400);
+          const metadataJson=JSON.stringify(metadata);
+          if(new TextEncoder().encode(metadataJson).byteLength>1024)return json({error:"xp_metadata_too_large",maxBytes:1024},400);
           const id=crypto.randomUUID();
-          // Enforce idempotency and the per-source daily cap in the same write.
-          // A separate SELECT followed by INSERT can race across concurrent requests.
+          // Both the per-source and combined daily caps are enforced atomically.
+          // SQLite CURRENT_TIMESTAMP and date('now') are both UTC; avoid JS/SQL clock drift.
           const inserted=await env.DB!.prepare(
-            "INSERT OR IGNORE INTO xp_transactions(id,user_id,source,amount,idempotency_key,metadata_json) SELECT ?,?,?,?,?,? WHERE (SELECT COALESCE(SUM(amount),0) FROM xp_transactions WHERE user_id=? AND source=? AND created_at>=?) + ? <= ?"
-          ).bind(id,user.id,source,amount,key,JSON.stringify(body.metadata||{}),user.id,source,today,amount,rule.daily).run();
+            "INSERT OR IGNORE INTO xp_transactions(id,user_id,source,amount,idempotency_key,metadata_json) SELECT ?,?,?,?,?,? WHERE (SELECT COALESCE(SUM(amount),0) FROM xp_transactions WHERE user_id=? AND created_at>=date('now')) + ? <= ? AND (SELECT COALESCE(SUM(amount),0) FROM xp_transactions WHERE user_id=? AND source=? AND created_at>=date('now')) + ? <= ?"
+          ).bind(id,user.id,source,amount,key,metadataJson,user.id,amount,XP_GLOBAL_DAILY_CAP,user.id,source,amount,rule.daily).run();
           if((inserted.meta?.changes??0)!==1){
             const exists=await env.DB!.prepare("SELECT id FROM xp_transactions WHERE user_id=? AND idempotency_key=?").bind(user.id,key).first();
             if(exists)return json({awarded:0,duplicate:true});
+            const dailyTotal=await env.DB!.prepare("SELECT COALESCE(SUM(amount),0) AS total FROM xp_transactions WHERE user_id=? AND created_at>=date('now')").bind(user.id).first<{total:number}>();
+            if(Number(dailyTotal?.total||0)+amount>XP_GLOBAL_DAILY_CAP)return json({error:"daily_xp_global_cap",cap:XP_GLOBAL_DAILY_CAP},429);
             return json({error:"daily_xp_cap",cap:rule.daily},429);
           }
           return json({awarded:amount,duplicate:false,totalXp:(await env.DB!.prepare("SELECT COALESCE(SUM(amount),0) AS total FROM xp_transactions WHERE user_id=?").bind(user.id).first<{total:number}>())?.total||0});
@@ -1991,6 +1998,13 @@ ${chunk}`;
           const adminEmailsJson=JSON.stringify(adminEmails);
           if(url.pathname==="/api/ranking/season"&&period==="weekly"){
             const tiers=[{name:"Bronze",icon:"🥉",minXP:0,next:"Silver",nextXP:500},{name:"Silver",icon:"🥈",minXP:500,next:"Gold",nextXP:1500},{name:"Gold",icon:"🥇",minXP:1500,next:"Platinum",nextXP:3500},{name:"Platinum",icon:"💎",minXP:3500,next:"Diamond",nextXP:7500},{name:"Diamond",icon:"🏆",minXP:7500,next:"Master",nextXP:15000},{name:"Master",icon:"👑",minXP:15000,next:null,nextXP:null}];
+            const ownTier=[...tiers].reverse().find(t=>totalXp>=t.minXP)||tiers[0];
+            const tierHaving=ownTier.nextXP===null
+              ? " HAVING COALESCE(SUM(x.amount),0)>=? "
+              : " HAVING COALESCE(SUM(x.amount),0)>=? AND COALESCE(SUM(x.amount),0)<? ";
+            const tierBindings=ownTier.nextXP===null
+              ? [ownTier.minXP]
+              : [ownTier.minXP,ownTier.nextXP];
             const result=await env.DB!.prepare(`SELECT p.user_id,p.display_name,p.avatar_json,COALESCE(SUM(x.amount),0) xp,${proStatusExpr} AS is_pro
               FROM member_profiles p
               LEFT JOIN user_entitlements e ON e.user_id=p.user_id
@@ -1998,12 +2012,9 @@ ${chunk}`;
               LEFT JOIN xp_transactions x ON x.user_id=p.user_id AND x.created_at>=? AND x.created_at<?
               WHERE p.ranking_public=1
                 AND NOT EXISTS (SELECT 1 FROM member_friends b WHERE b.status='blocked' AND ((b.user_id=? AND b.friend_user_id=p.user_id) OR (b.friend_user_id=? AND b.user_id=p.user_id)))
-              GROUP BY p.user_id
-              ORDER BY xp DESC,p.display_name ASC LIMIT 1000`).bind(adminEmailsJson,bounds.start,bounds.end,user.id,user.id).all<any>();
-            const allRows=result.results||[];
-            const ownTier=[...tiers].reverse().find(t=>totalXp>=t.minXP)||tiers[0];
+              GROUP BY p.user_id`+tierHaving+` ORDER BY xp DESC,p.display_name ASC LIMIT 100`).bind(adminEmailsJson,bounds.start,bounds.end,user.id,user.id,...tierBindings).all<any>();
             league=ownTier;
-            rows={results:allRows.filter((row:any)=>{const tier=[...tiers].reverse().find(t=>Number(row.xp)>=t.minXP)||tiers[0];return tier.name===ownTier.name;}).slice(0,100)};
+            rows=result;
           }else if(url.pathname.endsWith("/friends")){
             rows=await env.DB!.prepare(`SELECT p.user_id,p.display_name,p.avatar_json,COALESCE(SUM(x.amount),0) xp,${proStatusExpr} AS is_pro FROM member_profiles p LEFT JOIN user_entitlements e ON e.user_id=p.user_id LEFT JOIN user u ON u.id=p.user_id LEFT JOIN xp_transactions x ON x.user_id=p.user_id AND (?='lifetime' OR x.created_at>=? AND x.created_at<?) WHERE p.ranking_public=1 AND (p.user_id=? OR p.user_id IN (SELECT friend_user_id FROM member_friends WHERE user_id=? AND status='accepted')) AND (p.user_id=? OR NOT EXISTS (SELECT 1 FROM member_friends b WHERE b.status='blocked' AND ((b.user_id=? AND b.friend_user_id=p.user_id) OR (b.friend_user_id=? AND b.user_id=p.user_id)))) GROUP BY p.user_id ORDER BY xp DESC,p.display_name ASC LIMIT 100`).bind(adminEmailsJson,period,bounds.start,bounds.end,user.id,user.id,user.id,user.id,user.id).all<any>();
           }else{
@@ -2029,8 +2040,9 @@ ${chunk}`;
             env.DB!.prepare("SELECT status,requested_by FROM member_friends WHERE user_id=? AND friend_user_id=?").bind(user.id,targetId).first<{status:string;requested_by:string}>()
           ]);
           const lifetime=Number(totals?.lifetime||0);
-          const league=lifetime>=15000?"Master":lifetime>=7500?"Diamond":lifetime>=3500?"Platinum":lifetime>=1500?"Gold":lifetime>=500?"Silver":"Bronze";
-          return json({profile:{displayName:profile.display_name,avatar:readAvatarConfig(profile.avatar_json),lifetimeXP:lifetime,weeklyXP:Number(totals?.weekly||0),monthlyXP:Number(totals?.monthly||0),league,friendCount:Number(friendCount?.total||0),completedChallenges:Number(challengeCount?.total||0),isYou:targetId===user.id,friendStatus:friendLink?.status||"none",requestSent:friendLink?.status==="pending"&&friendLink.requested_by===user.id}});
+          const weeklyXP=Number(totals?.weekly||0);
+          const league=weeklyXP>=15000?"Master":weeklyXP>=7500?"Diamond":weeklyXP>=3500?"Platinum":weeklyXP>=1500?"Gold":weeklyXP>=500?"Silver":"Bronze";
+          return json({profile:{displayName:profile.display_name,avatar:readAvatarConfig(profile.avatar_json),lifetimeXP:lifetime,weeklyXP,monthlyXP:Number(totals?.monthly||0),league,friendCount:Number(friendCount?.total||0),completedChallenges:Number(challengeCount?.total||0),isYou:targetId===user.id,friendStatus:friendLink?.status||"none",requestSent:friendLink?.status==="pending"&&friendLink.requested_by===user.id}});
         }
         if(url.pathname==="/api/ranking/friends/remove" && request.method==="POST"){
           let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}

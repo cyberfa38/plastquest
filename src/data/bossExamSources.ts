@@ -1,7 +1,5 @@
 import type { PlasticSurgeryLesson, LessonQuestion } from '../LearningEngine/lessonSchema';
 import { caseRegistry, type CaseRegistryEntry } from './caseRegistry';
-import { facialTraumaBossQuestions } from './facialTraumaBossQuestions';
-import { panfacialBossQuestions } from './panfacialBossQuestions';
 
 type LessonLoader = () => Promise<PlasticSurgeryLesson>;
 type BossWorldDefinition = {
@@ -138,23 +136,6 @@ const worlds: BossWorldDefinition[] = [
   },
 ];
 
-const staticCaseBosses: Record<string, { name: string; emoji: string; description: string; caseId: string; questions: Array<{title:string;question:string;options:string[];correct:number;feedback:string;source:string}> }> = {
-  'facial-trauma-boss': {
-    name: 'Facial Trauma', emoji: '🧠',
-    description: 'ATLS, vision threats, facial fracture assessment and functional reconstruction',
-    caseId: 'facial-trauma', questions: facialTraumaBossQuestions,
-  },
-  'panfacial-boss': {
-    name: 'Panfacial Trauma', emoji: '🧩',
-    description: 'Source-based panfacial reconstruction sequencing and safety decisions',
-    caseId: 'panfacial-trauma', questions: panfacialBossQuestions,
-  },
-};
-
-export function isStaticCaseBossWorld(worldId: string): boolean {
-  return Object.prototype.hasOwnProperty.call(staticCaseBosses, worldId);
-}
-
 function shuffle<T>(items: T[]): T[] {
   const result = [...items];
   for (let i = result.length - 1; i > 0; i--) {
@@ -262,32 +243,6 @@ export function getBossWorlds(): BossWorld[] {
 }
 
 export async function buildBossSession(worldId: string, level: BossLearnerLevel): Promise<BossSession> {
-  const staticCase = staticCaseBosses[worldId];
-  if (staticCase) {
-    const caseItem = caseRegistry.find(item => item.id === staticCase.caseId);
-    const world: BossWorld = {
-      id: worldId, name: staticCase.name, emoji: staticCase.emoji,
-      description: staticCase.description, sourceCount: 1, caseCount: caseItem ? 1 : 0,
-    };
-    const questions: BossQuestion[] = staticCase.questions.map((question, index) => ({
-      id: worldId + ':' + (index + 1),
-      topic: staticCase.name,
-      title: question.title,
-      question: question.question,
-      options: [...question.options],
-      correct: question.correct,
-      feedback: question.feedback,
-      source: question.source,
-      difficulty: 'board',
-      criticalSafety: false,
-    }));
-    const caseBrief: BossCaseBrief | null = caseItem ? {
-      id: caseItem.id, title: caseItem.title, world: caseItem.world,
-      prompt: caseItem.prompt, tags: caseItem.tags, challenge: caseItem.challenge,
-    } : null;
-    return { world, level, questions, caseBrief };
-  }
-
   const definition = worlds.find(world => world.id === worldId);
   if (!definition) throw new Error('Boss world not found.');
 

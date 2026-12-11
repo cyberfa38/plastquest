@@ -1235,7 +1235,7 @@ export default {
           ]);
           const response = json({ deleted: true });
           const headers = new Headers(response.headers);
-          const cookieNames = (request.headers.get("cookie") || "").split(";").map(value => value.trim().split("=")[0]).filter(name => /session_token$/i.test(name));
+          const cookieNames = (request.headers.get("cookie") || "").split(";").map(value => value.trim().split("=")[0]).filter(name => /session_token(?:\\.sig)?$/i.test(name));
           for (const name of cookieNames) headers.append("set-cookie", name + "=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT");
           return new Response(response.body,{status:response.status,headers});
         } catch (error) {

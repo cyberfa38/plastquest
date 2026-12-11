@@ -382,7 +382,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
   it("enforces a combined 500 XP daily cap across all sources", async () => {
     const { cookie } = await createAuthenticatedUser();
     const events=[
-      ...Array.from({length:10},(_,i)=>({source:"learn",amount:10,key:"topic:cap-learn-"+i})),
+      ...Array.from({length:10},(_,i)=>({source:"quest",amount:10,key:"quest:cap-learn-"+i})),
       ...Array.from({length:10},(_,i)=>({source:"recall",amount:15,key:"flashcard:cap-recall-"+i})),
       ...Array.from({length:5},(_,i)=>({source:"case",amount:30,key:"case-complete:cap-case-"+i})),
       ...Array.from({length:10},(_,i)=>({source:"review",amount:10,key:"rematch:cap-review-"+i})),
@@ -402,7 +402,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
 
   it("rejects oversized XP metadata before writing a ledger row", async () => {
     const { cookie } = await createAuthenticatedUser();
-    const response=await postAi("/api/ranking/xp",cookie,{source:"learn",amount:10,idempotencyKey:"topic:large-meta",metadata:{payload:"x".repeat(1100)}});
+    const response=await postAi("/api/ranking/xp",cookie,{source:"quest",amount:10,idempotencyKey:"quest:large-meta",metadata:{payload:"x".repeat(1100)}});
     expect(response.status).toBe(400);
     expect((await response.json() as {error:string})).toMatchObject({error:"xp_metadata_too_large"});
   });

@@ -84,6 +84,10 @@ export async function flushRankingXP(userId:string|undefined):Promise<{sent:numb
           tomorrow.setUTCHours(24,0,0,0);
           if(index>=0)current[index]={...current[index],retryAfter:tomorrow.getTime()};
           writeQueue(userId,current);
+        }else if(response.status===403&&result.error==='server_verified_xp_required'){
+          // Permanently reject legacy client-minted events instead of retrying them forever.
+          if(index>=0)current.splice(index,1);
+          writeQueue(userId,current);
         }else{
           break;
         }

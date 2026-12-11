@@ -2366,7 +2366,7 @@ ${chunk}`;
             return json({error:"server_verified_xp_required"},403);
           }
           if(source==="review"){
-            const match=key.match(/^oral-review:([0-9a-f-]{36}):part:([1-3])$/i);
+            const match=key.match(/^oral-review:([^:]{1,80}):part:([1-3])$/i);
             if(!match)return json({error:"server_verified_xp_required"},403);
             const part=Number(match[2]);
             const expectedAmount=part===3?5:10;

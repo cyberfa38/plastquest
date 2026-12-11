@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useRef,useState} from 'react';
 import {Sparkles,CheckCircle2,AlertTriangle,Target} from 'lucide-react';
 import PaywallModal from './PaywallModal';
 type Evaluation={score:number;maxScore:number;overall:string;strengths:string[];missingPoints:string[];criticalOmissions:string[];clinicalReasoning:string;communication:string;improvedAnswer:string;nextDrill:string;weakPointTags:string[]};
@@ -8,10 +8,16 @@ export default function AIEvaluator({topic,question,answer,rubric,referenceAnswe
  const [result,setResult]=useState<Evaluation|null>(null);
  const [error,setError]=useState('');
  const [paywallOpen,setPaywallOpen]=useState(false);
+ const requestIdentity=useRef<{fingerprint:string;key:string}|null>(null);
  async function evaluate(){
   setLoading(true);setError('');
   try{
-   const r=await fetch('/api/ai/evaluate',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({topic,question,answer,rubric,referenceAnswer,sourceContext})});
+   const payload={topic,question,answer,rubric,referenceAnswer,sourceContext};
+   const fingerprint=JSON.stringify(payload);
+   if(!requestIdentity.current||requestIdentity.current.fingerprint!==fingerprint){
+    requestIdentity.current={fingerprint,key:crypto.randomUUID()};
+   }
+   const r=await fetch('/api/ai/evaluate',{method:'POST',credentials:'include',headers:{'content-type':'application/json','Idempotency-Key':requestIdentity.current.key},body:JSON.stringify(payload)});
    let data:any=null;
    try{data=await r.json()}catch{data=null}
    if(!r.ok){
@@ -22,6 +28,7 @@ export default function AIEvaluator({topic,question,answer,rubric,referenceAnswe
     throw new Error('We could not complete this evaluation. Your answer is safe—please try again.');
    }
    if(!data?.evaluation||typeof data.evaluation.score!=='number')throw new Error('The evaluation could not be displayed. Your answer is safe—please try again.');
+   requestIdentity.current=null;
    setResult(data.evaluation);
   }catch(e){
    const message=e instanceof Error?e.message:'';

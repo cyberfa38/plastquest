@@ -2162,6 +2162,7 @@ ${chunk}`;
           const worldId=String(body?.worldId||"");
           const level=String(body?.level||"board-candidate");
           if(!["medical-student","junior-resident","board-candidate"].includes(level))return json({error:"invalid_boss_level"},400);
+          if(isStaticCaseBossWorld(worldId)&&level!=="board-candidate")return json({error:"case_boss_requires_board_candidate_level"},400);
           const world=getBossWorlds().find(item=>item.id===worldId);
           if(!world&&!isStaticCaseBossWorld(worldId))return json({error:"boss_world_not_found"},404);
           const session=isStaticCaseBossWorld(worldId)?buildStaticCaseBossSession(worldId,level as any):await buildBossSession(worldId,level as any);

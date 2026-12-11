@@ -832,9 +832,6 @@ export default {
       const isGoogleCallback = url.pathname === "/api/auth/callback/google";
       if (isGoogleCallback && env.DB) {
         try {
-          await env.DB.prepare("CREATE TABLE IF NOT EXISTS oauth_debug_logs (id INTEGER PRIMARY KEY AUTOINCREMENT, event TEXT NOT NULL, method TEXT NOT NULL, path TEXT NOT NULL, has_code INTEGER NOT NULL DEFAULT 0, has_state INTEGER NOT NULL DEFAULT 0, provider_error TEXT, status INTEGER, redirect_path TEXT, has_set_cookie INTEGER DEFAULT 0, cookie_names TEXT, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)").run();
-          try { await env.DB.prepare("ALTER TABLE oauth_debug_logs ADD COLUMN has_set_cookie INTEGER DEFAULT 0").run(); } catch {}
-          try { await env.DB.prepare("ALTER TABLE oauth_debug_logs ADD COLUMN cookie_names TEXT").run(); } catch {}
           await env.DB.prepare("INSERT INTO oauth_debug_logs (event,method,path,has_code,has_state,provider_error) VALUES (?,?,?,?,?,?)")
             .bind("callback_received",request.method,url.pathname,url.searchParams.has("code")?1:0,url.searchParams.has("state")?1:0,url.searchParams.get("error")).run();
         } catch (e) { console.error("[PLASTQUEST OAuth audit write failed]", e instanceof Error ? e.message : String(e)); }
@@ -1076,7 +1073,7 @@ export default {
         }
         let body: any;
         try { body = await request.json(); } catch { return json({ error: "invalid_request" }, 400); }
-        const displayName = typeof body?.displayName === "string" ? body.displayName.trim().split(/\\s+/).filter(Boolean).join(" ") : "";
+        const displayName = typeof body?.displayName === "string" ? body.displayName.trim().replace(/ +/g, " ") : "";
         if (displayName.length < 2 || displayName.length > 40) return json({ error: "invalid_display_name", message: "Name must be 2–40 characters." }, 400);
         const results = await env.DB.batch([
           env.DB.prepare("UPDATE member_profiles SET display_name=?,name_change_used=1,updated_at=CURRENT_TIMESTAMP WHERE user_id=? AND name_change_used=0")
@@ -1907,17 +1904,28 @@ ${chunk}`;
         const sessionResult = await requireSession(request, env, url.origin);
         if (sessionResult.ok === false) return sessionResult.response;
         const user = sessionResult.user;
+        let updatedName: string | undefined;
         if (url.pathname === "/api/profile" && request.method === "POST") {
+          if (!env.DB) return json({ error: "database_not_configured" }, 503);
           let body: unknown; try { body = await request.json(); } catch { return json({ error: "invalid_json" }, 400); }
           const displayName = (body as { displayName?: unknown })?.displayName;
-          if (typeof displayName !== "string" || displayName.trim().length < 1 || displayName.trim().length > 60)
-            return json({ error: "invalid_display_name" }, 400);
-          await env.DB!.prepare("INSERT INTO member_profiles (user_id, display_name) VALUES (?, ?) ON CONFLICT(user_id) DO UPDATE SET display_name = excluded.display_name, updated_at = CURRENT_TIMESTAMP")
-            .bind(user.id, displayName.trim()).run();
+          const normalizedName = typeof displayName === "string" ? displayName.trim().replace(/ +/g, " ") : "";
+          if (normalizedName.length < 2 || normalizedName.length > 40)
+            return json({ error: "invalid_display_name", message: "Name must be 2–40 characters." }, 400);
+          await ensureProfile(env, user);
+          const results = await env.DB.batch([
+            env.DB.prepare("UPDATE member_profiles SET display_name=?,name_change_used=1,updated_at=CURRENT_TIMESTAMP WHERE user_id=? AND name_change_used=0")
+              .bind(normalizedName, user.id),
+            env.DB.prepare("UPDATE user SET name=?,updatedAt=CURRENT_TIMESTAMP WHERE id=? AND EXISTS(SELECT 1 FROM member_profiles WHERE user_id=? AND name_change_used=1 AND display_name=?)")
+              .bind(normalizedName, user.id, user.id, normalizedName),
+          ]);
+          if (!(results[0]?.meta?.changes || 0))
+            return json({ error: "name_change_already_used", message: "Your one-time display-name change has already been used." }, 409);
+          updatedName = normalizedName;
         }
         await ensureProfile(env, user);
         const profile = await env.DB!.prepare("SELECT user_id, display_name, role, created_at, updated_at FROM member_profiles WHERE user_id = ?").bind(user.id).first();
-        return json({ user: { id: user.id, name: user.name, email: user.email }, profile });
+        return json({ user: { id: user.id, name: updatedName || user.name, email: user.email }, profile });
       }
 
       if (url.pathname === "/api/progress" && request.method === "GET") {

@@ -18,8 +18,9 @@ const PanfacialBossExam = lazy(() => import('./PanfacialBossExam'));
 
 type RematchQuestion = { title: string; question: string; options: string[]; correct: number; feedback: string; source: string };
 type ExamResult = { score: number; maxScore: number; missed: RematchQuestion[]; answers?: number[] };
+type VerifiedReward = { attemptId: string; awardedXP: number };
 type Props = {
-  onExamComplete?: (caseId: string, result: ExamResult) => void;
+  onExamComplete?: (caseId: string, result: ExamResult, verifiedReward?: VerifiedReward) => void;
   initialCaseId?: string;
   onChallengeScore?: (caseId: string, score: number, maxScore: number, answers: number[]) => void;
 };
@@ -40,8 +41,8 @@ export default function CaseArena({ onExamComplete, initialCaseId, onChallengeSc
   const backToLibrary = () => setSelected(null);
 
   if (selected) {
-    const onCaseExamComplete = (caseId: string, result: ExamResult) => {
-      onExamComplete?.(caseId, result);
+    const onCaseExamComplete = (caseId: string, result: ExamResult, verifiedReward?: VerifiedReward) => {
+      onExamComplete?.(caseId, result, verifiedReward);
       if (result.answers) onChallengeScore?.(caseId, result.score, result.maxScore, result.answers);
     };
 
@@ -55,7 +56,7 @@ export default function CaseArena({ onExamComplete, initialCaseId, onChallengeSc
           <Suspense fallback={<CaseLoading />}>
             <>
               <button className="back-link" onClick={backToLibrary}><ArrowLeft size={16} /> {t('nav.caseArena')}</button>
-              <FacialTraumaBossExam onComplete={(result) => onCaseExamComplete('facial-trauma', result)} />
+              <FacialTraumaBossExam onComplete={(result, verifiedReward) => onCaseExamComplete('boss-facial-trauma-boss', result, verifiedReward)} />
             </>
           </Suspense>
         );
@@ -64,7 +65,7 @@ export default function CaseArena({ onExamComplete, initialCaseId, onChallengeSc
           <Suspense fallback={<CaseLoading />}>
             <>
               <button className="back-link" onClick={backToLibrary}><ArrowLeft size={16} /> Case Arena</button>
-              <PanfacialBossExam onComplete={(result) => onCaseExamComplete('panfacial-trauma', result)} />
+              <PanfacialBossExam onComplete={(result, verifiedReward) => onCaseExamComplete('boss-panfacial-boss', result, verifiedReward)} />
             </>
           </Suspense>
         );

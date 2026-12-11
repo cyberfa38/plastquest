@@ -1990,10 +1990,42 @@ ${chunk}`;
         const rows = await env.DB!.prepare("SELECT id, schema_version, created_at FROM progress_sync_snapshots WHERE user_id = ? ORDER BY created_at DESC LIMIT 20").bind(sessionResult.user.id).all<{id:string;schema_version:number;created_at:string}>();
         return json({ history: rows.results || [] });
       }
-      if (url.pathname.startsWith("/api/ranking") || url.pathname.startsWith("/api/challenges") || url.pathname.startsWith("/api/boss-exams") || url.pathname.startsWith("/api/study-sessions") || url.pathname.startsWith("/api/flashcards")) {
+      if (url.pathname.startsWith("/api/ranking") || url.pathname.startsWith("/api/challenges") || url.pathname.startsWith("/api/boss-exams") || url.pathname.startsWith("/api/study-sessions") || url.pathname.startsWith("/api/flashcards") || url.pathname.startsWith("/api/rematch")) {
         const sessionResult = await requireSession(request, env, url.origin);
         if (sessionResult.ok === false) return sessionResult.response;
         const user=sessionResult.user; await ensureProfile(env,user);
+        if(url.pathname==="/api/rematch/answer" && request.method==="POST"){
+          if(!env.DB)return json({error:"database_not_configured"},503);
+          let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+          const weakPointKey=typeof body?.weakPointKey==="string"?body.weakPointKey.trim().slice(0,220):"";
+          const selectedIndex=Number(body?.selectedIndex);
+          if(!weakPointKey||!Number.isInteger(selectedIndex)||selectedIndex<0)return json({error:"invalid_rematch_answer"},400);
+          const row=await env.DB.prepare("SELECT question_json,correct_index,correct_streak,rematch_attempts,mastered FROM verified_rematch_questions WHERE user_id=? AND weak_point_key=?").bind(user.id,weakPointKey).first<{question_json:string;correct_index:number;correct_streak:number;rematch_attempts:number;mastered:number}>();
+          if(!row)return json({error:"verified_rematch_question_not_found"},404);
+          let question:any;try{question=JSON.parse(row.question_json)}catch{return json({error:"rematch_question_corrupt"},500)}
+          if(!Array.isArray(question.options)||selectedIndex>=question.options.length)return json({error:"invalid_rematch_answer"},400);
+          if(row.mastered===1)return json({error:"rematch_already_mastered",mastered:true,correctIndex:row.correct_index,feedback:question.feedback||""},409);
+          const correct=selectedIndex===row.correct_index;
+          const correctStreak=correct?Number(row.correct_streak)+1:0;
+          const attempts=Number(row.rematch_attempts)+1;
+          const mastered=correctStreak>=2;
+          const requestedXP=correct?(mastered?30:10):0;
+          const updated=await env.DB.prepare("UPDATE verified_rematch_questions SET correct_streak=?,rematch_attempts=?,mastered=?,last_answered_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP WHERE user_id=? AND weak_point_key=? AND rematch_attempts=? AND mastered=0")
+            .bind(correctStreak,attempts,mastered?1:0,user.id,weakPointKey,row.rematch_attempts).run();
+          if((updated.meta?.changes||0)!==1)return json({error:"rematch_answer_already_recorded",duplicate:true},409);
+          let awardedXP=0;
+          if(requestedXP>0){
+            const parts=requestedXP/10;
+            const statements=[];
+            for(let part=1;part<=parts;part++){
+              statements.push(env.DB.prepare("INSERT OR IGNORE INTO xp_transactions(id,user_id,source,amount,idempotency_key,metadata_json) SELECT ?,?,'review',10,?,? WHERE (SELECT COALESCE(SUM(amount),0) FROM xp_transactions WHERE user_id=? AND created_at>=date('now')) + 10 <= ? AND (SELECT COALESCE(SUM(amount),0) FROM xp_transactions WHERE user_id=? AND source='review' AND created_at>=date('now')) + 10 <= ?")
+                .bind(crypto.randomUUID(),user.id,"rematch:"+weakPointKey+":attempt:"+attempts+":part:"+part,JSON.stringify({weakPointKey,attempts,verification:"server-rematch"}),user.id,XP_GLOBAL_DAILY_CAP,user.id,XP_CAPS.review.daily));
+            }
+            const inserted=await env.DB.batch(statements);
+            for(const result of inserted)awardedXP+=(result.meta?.changes||0)>0?10:0;
+          }
+          return json({correct,correctIndex:row.correct_index,feedback:question.feedback||"",correctStreak,rematchAttempts:attempts,mastered,awardedXP});
+        }
         if(url.pathname==="/api/flashcards/review" && request.method==="POST"){
           if(!env.DB)return json({error:"database_not_configured"},503);
           let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
@@ -2170,6 +2202,19 @@ ${chunk}`;
           const criticalFailure=answers.some((value:number,index:number)=>value!==key[index]?.correct&&key[index]?.criticalSafety===true);
           if(!key.length||answers.length>key.length||Number(attempt.next_index)!==answers.length||(!earlyTermination&&answers.length!==key.length)||(earlyTermination&&(!answers.length||answers.length===key.length||!criticalFailure)))return json({error:"boss_exam_incomplete",answered:answers.length,total:key.length},409);
           const completedAnswers=[...answers,...Array(Math.max(0,key.length-answers.length)).fill(-1)];
+          let sessionData:any={};try{sessionData=JSON.parse(attempt.session_json||"{}")}catch{}
+          const bossQuestions=Array.isArray(sessionData.questions)?sessionData.questions:[];
+          const rematchStatements=[];
+          for(let index=0;index<answers.length;index++){
+            if(answers[index]===key[index]?.correct)continue;
+            const question=bossQuestions[index]||{};
+            const title=String(question.title||question.id||"Question "+(index+1)).slice(0,180);
+            const caseId="boss-"+String(attempt.world_id);
+            const weakPointKey=caseId+"::"+title;
+            const questionJson=JSON.stringify({title,question:String(question.question||""),options:Array.isArray(question.options)?question.options:[],correct:key[index].correct,feedback:String(key[index].feedback||""),source:String(question.source||"")});
+            rematchStatements.push(env.DB!.prepare("INSERT INTO verified_rematch_questions(user_id,weak_point_key,case_id,question_id,question_json,correct_index,source_attempt_id) VALUES(?,?,?,?,?,?,?) ON CONFLICT(user_id,weak_point_key) DO UPDATE SET case_id=excluded.case_id,question_id=excluded.question_id,question_json=excluded.question_json,correct_index=excluded.correct_index,source_attempt_id=excluded.source_attempt_id,misses=verified_rematch_questions.misses+1,correct_streak=0,mastered=0,last_missed_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP")
+              .bind(user.id,weakPointKey,caseId,String(question.id||title).slice(0,180),questionJson,key[index].correct,attemptId));
+          }
           const score=completedAnswers.reduce((total:number,value:number,index:number)=>total+(value===key[index].correct?1:0),0);
           const maxScore=key.length;
           const previous=await env.DB!.prepare("SELECT COUNT(*) AS count FROM verified_boss_exam_attempts WHERE user_id=? AND world_id=? AND status='submitted'").bind(user.id,attempt.world_id).first<{count:number}>();
@@ -2183,7 +2228,7 @@ ${chunk}`;
               "INSERT OR IGNORE INTO xp_transactions(id,user_id,source,amount,idempotency_key,metadata_json) SELECT ?,?,'boss',?,?,? WHERE (SELECT COALESCE(SUM(amount),0) FROM xp_transactions WHERE user_id=? AND created_at>=date('now')) + ? <= ? AND (SELECT COALESCE(SUM(amount),0) FROM xp_transactions WHERE user_id=? AND source='boss' AND created_at>=date('now')) + ? <= ?"
             ).bind(crypto.randomUUID(),user.id,amount,"boss-exam:"+attemptId+":part:"+(index+1),JSON.stringify({attemptId,worldId:attempt.world_id,score,maxScore}),user.id,amount,XP_GLOBAL_DAILY_CAP,user.id,amount,XP_CAPS.boss.daily));
           }
-          if(statements.length)await env.DB!.batch(statements);
+          if(statements.length||rematchStatements.length)await env.DB!.batch([...statements,...rematchStatements]);
           const ledgerPrefix="boss-exam:"+attemptId+":part:";
           const ledger=await env.DB!.prepare("SELECT COALESCE(SUM(amount),0) AS total FROM xp_transactions WHERE user_id=? AND source='boss' AND substr(idempotency_key,1,?)=?").bind(user.id,ledgerPrefix.length,ledgerPrefix).first<{total:number}>();
           const awardedXP=Number(ledger?.total)||0;

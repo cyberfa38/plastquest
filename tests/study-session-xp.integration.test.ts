@@ -48,6 +48,7 @@ describe("server-verified Study Room XP", () => {
 
     await env.DB.prepare("UPDATE verified_study_sessions SET created_at=datetime('now','-2 minutes') WHERE id=?").bind(sessionId).run();
     for (const stage of [0, 1, 2, 3]) {
+      await env.DB.prepare("UPDATE verified_study_sessions SET last_activity_at=datetime('now','-10 seconds') WHERE id=?").bind(sessionId).run();
       const response = await post(`/api/study-sessions/${sessionId}/stage`, cookie, { stage });
       expect(response.status).toBe(200);
     }

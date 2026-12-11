@@ -2045,7 +2045,7 @@ ${chunk}`;
           if(!world)return json({error:"boss_world_not_found"},404);
           const session=await buildBossSession(worldId,level as any);
           const safeSession={world:session.world,level:session.level,caseBrief:session.caseBrief,questions:session.questions.map(({correct,feedback,...question})=>({...question,correct:-1,feedback:""}))};
-          const answerKey=JSON.stringify(session.questions.map(question=>({correct:question.correct,optionCount:question.options.length,feedback:question.feedback})));
+          const answerKey=JSON.stringify(session.questions.map(question=>({correct:question.correct,optionCount:question.options.length,feedback:question.feedback,criticalSafety:question.criticalSafety===true})));
           const attemptId=crypto.randomUUID();
           const expiresAt=new Date(Date.now()+90*60*1000).toISOString();
           await env.DB!.prepare("INSERT INTO boss_exam_attempts(id,user_id,world_id,level,session_json,answer_key_json,expires_at) VALUES(?,?,?,?,?,?,?)")
@@ -2075,10 +2075,14 @@ ${chunk}`;
           }
           if(attempt.status==="submitted")return json({score:Number(attempt.score)||0,maxScore:Number(attempt.max_score)||0,awardedXP:Number(attempt.awarded_xp)||0,duplicate:true});
           if(attempt.status!=="started"||Date.parse(attempt.expires_at)<=Date.now())return json({error:"boss_exam_attempt_expired"},410);
-          const key=JSON.parse(attempt.answer_key_json||"[]") as Array<{correct:number;optionCount:number;feedback:string}>;
+          let body:any={};try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+          const key=JSON.parse(attempt.answer_key_json||"[]") as Array<{correct:number;optionCount:number;feedback:string;criticalSafety?:boolean}>;
           const answers=JSON.parse(attempt.answers_json||"[]") as number[];
-          if(!key.length||answers.length!==key.length||Number(attempt.next_index)!==key.length)return json({error:"boss_exam_incomplete",answered:answers.length,total:key.length},409);
-          const score=answers.reduce((total:number,value:number,index:number)=>total+(value===key[index].correct?1:0),0);
+          const earlyTermination=body?.earlyTermination===true;
+          const criticalFailure=answers.some((value:number,index:number)=>value!==key[index]?.correct&&key[index]?.criticalSafety===true);
+          if(!key.length||answers.length>key.length||Number(attempt.next_index)!==answers.length||(!earlyTermination&&answers.length!==key.length)||(earlyTermination&&(!answers.length||answers.length===key.length||!criticalFailure)))return json({error:"boss_exam_incomplete",answered:answers.length,total:key.length},409);
+          const completedAnswers=[...answers,...Array(Math.max(0,key.length-answers.length)).fill(-1)];
+          const score=completedAnswers.reduce((total:number,value:number,index:number)=>total+(value===key[index].correct?1:0),0);
           const maxScore=key.length;
           const previous=await env.DB!.prepare("SELECT COUNT(*) AS count FROM boss_exam_attempts WHERE user_id=? AND world_id=? AND status='submitted'").bind(user.id,attempt.world_id).first<{count:number}>();
           const baseAward=(Number(previous?.count)||0)===0?100:25;

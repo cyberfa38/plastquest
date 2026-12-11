@@ -2146,7 +2146,14 @@ ${chunk}`;
           if(source==="oral"){
             const alreadyAwarded=await env.DB!.prepare("SELECT id FROM xp_transactions WHERE user_id=? AND idempotency_key=?").bind(user.id,key).first();
             if(alreadyAwarded)return json({awarded:0,duplicate:true});
-            return json({error:"server_verified_xp_required"},403);
+            if(!key.startsWith("oral-exam:"))return json({error:"server_verified_xp_required"},403);
+            const sessionId=key.slice("oral-exam:".length);
+            const completed=await env.DB!.prepare("SELECT result_json FROM ai_oral_exam_sessions WHERE id=? AND user_id=? AND status='completed'").bind(sessionId,user.id).first<{result_json:string|null}>();
+            let report:any=null;try{report=completed?.result_json?JSON.parse(completed.result_json):null;}catch{}
+            const score=Number(report?.score);
+            if(!completed||report?.maxScore!==10||!Number.isFinite(score)||score<0||score>10)return json({error:"server_verified_xp_required"},403);
+            const verifiedAmount=Math.max(25,Math.min(75,Math.round(25+(score/10)*50)));
+            if(amount!==verifiedAmount)return json({error:"xp_amount_mismatch",expected:verifiedAmount},400);
           }
           const metadata=body.metadata===undefined?{}:body.metadata;
           if(!metadata||typeof metadata!=="object"||Array.isArray(metadata))return json({error:"invalid_xp_metadata"},400);
@@ -2698,8 +2705,8 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
             // double-award the same exam.
             const oralXp=Math.max(25,Math.min(75,Math.round(25+(result.score/10)*50)));
             await env.DB!.prepare(
-              "INSERT OR IGNORE INTO xp_transactions(id,user_id,source,amount,idempotency_key,metadata_json) VALUES(?,?,'oral',?,?,?)"
-            ).bind(crypto.randomUUID(),sessionResult.user.id,oralXp,"oral-exam:"+oralSessionId,JSON.stringify({sessionId:oralSessionId,topic,score:result.score,maxScore:10})).run();
+              "INSERT OR IGNORE INTO xp_transactions(id,user_id,source,amount,idempotency_key,metadata_json) SELECT ?,?,'oral',?,?,? WHERE (SELECT COALESCE(SUM(amount),0) FROM xp_transactions WHERE user_id=? AND created_at>=date('now')) + ? <= ? AND (SELECT COALESCE(SUM(amount),0) FROM xp_transactions WHERE user_id=? AND source='oral' AND created_at>=date('now')) + ? <= ?"
+            ).bind(crypto.randomUUID(),sessionResult.user.id,oralXp,"oral-exam:"+oralSessionId,JSON.stringify({sessionId:oralSessionId,topic,score:result.score,maxScore:10}),sessionResult.user.id,oralXp,XP_GLOBAL_DAILY_CAP,sessionResult.user.id,oralXp,XP_CAPS.oral.daily).run();
             result.sessionId = oralSessionId;
           } else {
             const savedTurn = await env.DB!.prepare("UPDATE ai_oral_exam_sessions SET turns_json=?,current_question=?,feedback=?,pending_question='',pending_answer='',version=version+1,in_flight_token=NULL,in_flight_expires_at=NULL,updated_at=CURRENT_TIMESTAMP WHERE id=? AND user_id=? AND status='active' AND version=? AND in_flight_token=?")

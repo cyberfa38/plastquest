@@ -1994,7 +1994,7 @@ ${chunk}`;
         const rows = await env.DB!.prepare("SELECT id, schema_version, created_at FROM progress_sync_snapshots WHERE user_id = ? ORDER BY created_at DESC LIMIT 20").bind(sessionResult.user.id).all<{id:string;schema_version:number;created_at:string}>();
         return json({ history: rows.results || [] });
       }
-      if (url.pathname.startsWith("/api/ranking") || url.pathname.startsWith("/api/challenges") || url.pathname.startsWith("/api/boss-exams") || url.pathname.startsWith("/api/study-sessions") || url.pathname.startsWith("/api/flashcards") || url.pathname.startsWith("/api/rematch")) {
+      if (url.pathname.startsWith("/api/ranking") || url.pathname.startsWith("/api/challenges") || url.pathname.startsWith("/api/boss-exams") || url.pathname.startsWith("/api/study-sessions") || url.pathname.startsWith("/api/flashcards") || url.pathname.startsWith("/api/rematch") || url.pathname.startsWith("/api/flap-drills")) {
         const sessionResult = await requireSession(request, env, url.origin);
         if (sessionResult.ok === false) return sessionResult.response;
         const user=sessionResult.user; await ensureProfile(env,user);
@@ -2063,11 +2063,7 @@ ${chunk}`;
           return json({recorded:true,awardedXP:0,duplicate:true});
         }
         if(url.pathname==="/api/flap-drills/start" && request.method==="POST"){
-          const sessionResult=await requireSession(request,env,url.origin);
-          if(sessionResult.ok===false)return sessionResult.response;
           if(!env.DB)return json({error:"database_not_configured"},503);
-          const user=sessionResult.user;
-          await ensureProfile(env,user);
           const generated=createFreeFlapDrills(freeFlaps,crypto.randomUUID());
           const answerKey:any[]=[];
           const questions=generated.map(({id,flapId,kind,question,options,correctOptionId,explanation})=>{
@@ -2084,11 +2080,7 @@ ${chunk}`;
         }
         const flapAnswerMatch=url.pathname.match(/^\/api\/flap-drills\/([^/]+)\/answer$/);
         if(flapAnswerMatch && request.method==="POST"){
-          const sessionResult=await requireSession(request,env,url.origin);
-          if(sessionResult.ok===false)return sessionResult.response;
           if(!env.DB)return json({error:"database_not_configured"},503);
-          const user=sessionResult.user;
-          await ensureProfile(env,user);
           const sessionId=flapAnswerMatch[1];
           if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(sessionId))return json({error:"invalid_flap_drill_session_id"},400);
           let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}

@@ -2374,7 +2374,8 @@ ${chunk}`;
             const completed=await env.DB!.prepare("SELECT result_json FROM ai_oral_exam_sessions WHERE id=? AND user_id=? AND status='completed'").bind(user.id,match[1]).first<{result_json:string|null}>();
             let report:any=null;try{report=completed?.result_json?JSON.parse(completed.result_json):null;}catch{}
             const score=Number(report?.score);
-            if(!completed||report?.maxScore!==10||!Number.isFinite(score)||score<0||score>10)return json({error:"server_verified_xp_required"},403);
+            if(!completed)return json({error:"oral_review_session_not_completed"},403);
+            if(report?.maxScore!==10||!Number.isFinite(score)||score<0||score>10)return json({error:"oral_review_report_invalid"},403);
           }
           if(source==="recall"){
             const alreadyAwarded=await env.DB!.prepare("SELECT id FROM xp_transactions WHERE user_id=? AND idempotency_key=?").bind(user.id,key).first();

@@ -1360,6 +1360,10 @@ export default {
       }
       if (url.pathname === "/api/translate" && request.method === "POST") {
         if (!env.DB) return json({ error: "database_not_configured" }, 503);
+        const translationSession = await requireSession(request, env, url.origin);
+        if (translationSession.ok === false) return translationSession.response;
+        const translationUserId = translationSession.user.id;
+        const translationEntitlement = await getEntitlement(env, translationUserId);
         let body: any;
         try { body = await request.json(); } catch { return json({ error: "invalid_json" }, 400); }
         const contentType = String(body?.contentType || "");
@@ -1558,6 +1562,16 @@ export default {
                     const dailyCharBudget = Math.max(1, Number.parseInt(env.TRANSLATION_DAILY_CHAR_BUDGET || "1000000", 10) || 1000000);
                     const dailyChunkBudget = Math.max(1, Number.parseInt(env.TRANSLATION_DAILY_CHUNK_BUDGET || "300", 10) || 300);
                     const budgetDay = new Date().toISOString().slice(0, 10);
+                    const userChunkBudget = translationEntitlement.plan === "pro" ? 100 : 20;
+                    const userReservation = await env.DB!.prepare(
+                      `INSERT INTO translation_user_usage_daily (user_id, day, provider_chunks)
+                       VALUES (?, ?, 1)
+                       ON CONFLICT(user_id, day) DO UPDATE SET
+                         provider_chunks = provider_chunks + 1,
+                         updated_at = CURRENT_TIMESTAMP
+                       WHERE provider_chunks + 1 <= ?`
+                    ).bind(translationUserId, budgetDay, userChunkBudget).run();
+                    if ((userReservation.meta?.changes ?? 0) === 0) throw new Error("translation_daily_limit_reached");
                     const reservation = await env.DB!.prepare(
                       `INSERT INTO translation_usage_daily (day, provider_chunks, source_chars)
                        VALUES (?, 1, ?)
@@ -1567,7 +1581,12 @@ export default {
                          updated_at = CURRENT_TIMESTAMP
                        WHERE provider_chunks + 1 <= ? AND source_chars + excluded.source_chars <= ?`
                     ).bind(budgetDay, chunk.length, dailyChunkBudget, dailyCharBudget).run();
-                    if ((reservation.meta?.changes ?? 0) === 0) throw new Error("translation_daily_limit_reached");
+                    if ((reservation.meta?.changes ?? 0) === 0) {
+                      await env.DB!.prepare(
+                        "UPDATE translation_user_usage_daily SET provider_chunks=MAX(0,provider_chunks-1),updated_at=CURRENT_TIMESTAMP WHERE user_id=? AND day=?"
+                      ).bind(translationUserId,budgetDay).run().catch(() => {});
+                      throw new Error("translation_daily_limit_reached");
+                    }
 
                     const glossary = await loadMedicalGlossary(env, url.origin);
                     const glossaryInstructions = buildMedicalGlossaryPrompt(glossary, chunk, targetLang);
@@ -1675,7 +1694,7 @@ ${chunk}`;
 
               await Promise.all(Array.from({ length: workerCount }, () => translateWorker()));
               const totalCacheHits = cacheHitCount + aiCacheHitCount;
-              cacheStatus = totalCacheHits === chunks.length ? "hit" : totalCacheHits > 0 ? "partial_hit" : "miss";
+              cacheStatus = totalCacheHits === chunks.length ? "hit" : "miss";
               resultStatus = failedChunks ? "partial" : "success";
               const metric = {
                 day: new Date().toISOString().slice(0, 10), contentType, targetLang,

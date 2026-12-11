@@ -1409,15 +1409,18 @@ describe("audio transcription reservation safety", () => {
 describe("RevenueCat webhook reconciliation", () => {
   const withRevenueCatConfig = async (callback: () => Promise<void>, apiKey?: string) => {
     const previousAuthorization = env.REVENUECAT_WEBHOOK_AUTHORIZATION;
-    const previousApiKey = env.REVENUECAT_PUBLIC_API_KEY;
+    const previousPublicApiKey = env.REVENUECAT_PUBLIC_API_KEY;
+    const previousSecretApiKey = env.REVENUECAT_SECRET_API_KEY;
     const previousEntitlement = env.REVENUECAT_ENTITLEMENT_ID;
     env.REVENUECAT_WEBHOOK_AUTHORIZATION = "rc-test-secret";
-    env.REVENUECAT_PUBLIC_API_KEY = apiKey;
+    env.REVENUECAT_PUBLIC_API_KEY = undefined;
+    env.REVENUECAT_SECRET_API_KEY = apiKey;
     env.REVENUECAT_ENTITLEMENT_ID = "pro";
     try { await callback(); }
     finally {
       env.REVENUECAT_WEBHOOK_AUTHORIZATION = previousAuthorization;
-      env.REVENUECAT_PUBLIC_API_KEY = previousApiKey;
+      env.REVENUECAT_PUBLIC_API_KEY = previousPublicApiKey;
+      env.REVENUECAT_SECRET_API_KEY = previousSecretApiKey;
       env.REVENUECAT_ENTITLEMENT_ID = previousEntitlement;
     }
   };
@@ -1479,6 +1482,29 @@ describe("RevenueCat webhook reconciliation", () => {
       const entitlement = await env.DB.prepare("SELECT plan,status FROM user_entitlements WHERE user_id=?").bind(userId).first<{plan:string;status:string}>();
       expect(entitlement).toMatchObject({plan:"pro",status:"active"});
     },"rc-api-test");
+  });
+
+  it("rejects TRANSFER reconciliation when only the public SDK key is configured", async () => {
+    await withRevenueCatConfig(async () => {
+      const { userId } = await createAuthenticatedUser();
+      env.REVENUECAT_PUBLIC_API_KEY = "public-sdk-key-only";
+      const response = await sendWebhook({
+        id: "rc-transfer-public-key-only",
+        type: "TRANSFER",
+        transferred_from: ["legacy-app-user"],
+        transferred_to: [userId],
+        event_timestamp_ms: Date.now(),
+        entitlement_ids: ["pro"],
+      });
+      expect(response.status).toBe(503);
+      expect(await response.json()).toEqual({
+        error: "revenuecat_secret_api_key_required_for_transfer_reconciliation",
+      });
+      const event = await env.DB.prepare(
+        "SELECT COUNT(*) AS count FROM subscription_events WHERE event_id='rc-transfer-public-key-only'"
+      ).first<{ count: number }>();
+      expect(event?.count).toBe(0);
+    });
   });
 
   it("handles TRANSFER payloads without app_user_id and reconciles both accounts", async () => {

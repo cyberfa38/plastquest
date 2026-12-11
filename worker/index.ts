@@ -2134,9 +2134,14 @@ ${chunk}`;
           if(!(results[0]?.meta?.changes||0))return json({error:"flap_drill_answer_conflict"},409);
           const awardedXP=correct&&(results[2]?.meta?.changes||0)>0?10:0;
           if(awardedXP)await env.DB.prepare("UPDATE verified_flap_drill_sessions SET awarded_xp=awarded_xp+? WHERE id=? AND user_id=?").bind(awardedXP,sessionId,user.id).run();
-          const reward=correct?await env.DB.prepare("SELECT xp_amount FROM verified_flap_drill_daily_rewards WHERE user_id=? AND drill_day=? AND question_key=?").bind(user.id,drillDay,questionKey).first<{xp_amount:number}>():null;
-          const dailyTotal=correct?await env.DB.prepare("SELECT COALESCE(SUM(xp_amount),0) AS total FROM verified_flap_drill_daily_rewards WHERE user_id=? AND drill_day=?").bind(user.id,drillDay).first<{total:number}>():null;
-          return json({correct,correctOptionId:key.correctOptionId,explanation:key.explanation,nextIndex,completed,awardedXP,duplicate:correct&&!!reward&&awardedXP===0,dailyCapReached:correct&&!reward&&Number(dailyTotal?.total||0)>=60});
+          const [reward,dailyTotal,recallTotal,globalTotal]=correct?await Promise.all([
+            env.DB.prepare("SELECT xp_amount FROM verified_flap_drill_daily_rewards WHERE user_id=? AND drill_day=? AND question_key=?").bind(user.id,drillDay,questionKey).first<{xp_amount:number}>(),
+            env.DB.prepare("SELECT COALESCE(SUM(xp_amount),0) AS total FROM verified_flap_drill_daily_rewards WHERE user_id=? AND drill_day=?").bind(user.id,drillDay).first<{total:number}>(),
+            env.DB.prepare("SELECT COALESCE(SUM(amount),0) AS total FROM xp_transactions WHERE user_id=? AND source='recall' AND created_at>=date('now')").bind(user.id).first<{total:number}>(),
+            env.DB.prepare("SELECT COALESCE(SUM(amount),0) AS total FROM xp_transactions WHERE user_id=? AND created_at>=date('now')").bind(user.id).first<{total:number}>()
+          ]):[null,null,null,null];
+          const dailyCapReached=correct&&!reward&&(Number(dailyTotal?.total||0)>=60||Number(recallTotal?.total||0)>=XP_CAPS.recall.daily||Number(globalTotal?.total||0)>=XP_GLOBAL_DAILY_CAP);
+          return json({correct,correctOptionId:key.correctOptionId,explanation:key.explanation,nextIndex,completed,awardedXP,duplicate:correct&&!!reward&&awardedXP===0,dailyCapReached});
         }
         if(url.pathname==="/api/study-sessions/start" && request.method==="POST"){
           if(!env.DB)return json({error:"database_not_configured"},503);

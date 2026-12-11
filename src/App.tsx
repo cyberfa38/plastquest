@@ -316,7 +316,26 @@ export default function App(){
  const answerRematch=(correct:boolean)=>{const q=examWeakPoints.filter(w=>!w.mastered)[rematchIndex];if(!q)return;const caseProgress=exams[q.caseId];const updated=(caseProgress.weakPoints||[]).map(w=>{if(w.key!==q.key)return w;const streak=correct?w.correctStreak+1:0;return {...w,rematchAttempts:w.rematchAttempts+1,correctStreak:streak,lastAnswered:new Date().toISOString(),mastered:streak>=2}});const masteredNow=updated.find(w=>w.key===q.key)?.mastered&&!q.mastered;const xpGain=correct?(masteredNow?30:10):0;setState(prev=>reconcileRewards({...dailyState(prev,'review'),xp:(prev.xp||0)+xpGain,reviewCount:(prev.reviewCount||0)+1,exams:{...(prev.exams||{}),[q.caseId]:{...caseProgress,weakPoints:updated}}}),xpGain>0?{id:'rematch:'+q.key+':'+Date.now(),source:'review',amount:xpGain,metadata:{weakPoint:q.key}}:undefined);setRematchFeedback(true)};
  const resetRematch=()=>{setRematchChoice(null);setRematchFeedback(false);};
  const flashcardRecords=Object.values(state.flashcardProgress||{});const flashcardDue=flashcardRecords.filter(record=>Date.parse(record.dueAt)<=Date.now()).length;const flashcardMastered=flashcardRecords.filter(record=>record.repetitions>=5&&record.intervalDays>=21).length;const flashcardReviewed=flashcardRecords.length;
- const handleFlashcardReview=(card:Flashcard,rating:FlashcardRating)=>{const rewardKey='flashcard:'+card.id+':'+utcDay();setState(prev=>{const nextProgress=scheduleFlashcardReview(prev.flashcardProgress?.[card.id],rating);const alreadyRewarded=(prev.rewardLedger||[]).includes(rewardKey);const reward=rating!=='again'&&!alreadyRewarded?1:0;const daily=dailyState(prev,'review');return reconcileRewards({...daily,flashcardProgress:{...(prev.flashcardProgress||{}),[card.id]:nextProgress},reviewCount:(prev.reviewCount||0)+1,xp:(prev.xp||0)+reward,rewardLedger:reward?[...(prev.rewardLedger||[]),rewardKey]:prev.rewardLedger||[]})},{id:rewardKey,source:'recall',amount:1,metadata:{topic:card.topic,rating}});};
+ const handleFlashcardReview=(card:Flashcard,rating:FlashcardRating)=>{
+  const rewardKey='flashcard:'+card.id+':'+utcDay();
+  const userId=sessionQuery.data?.user?.id;
+  setState(prev=>{
+    const nextProgress=scheduleFlashcardReview(prev.flashcardProgress?.[card.id],rating);
+    const daily=dailyState(prev,'review');
+    if(!userId){
+      const alreadyRewarded=(prev.rewardLedger||[]).includes(rewardKey);
+      const reward=rating!=='again'&&!alreadyRewarded?1:0;
+      return reconcileRewards({...daily,flashcardProgress:{...(prev.flashcardProgress||{}),[card.id]:nextProgress},reviewCount:(prev.reviewCount||0)+1,xp:(prev.xp||0)+reward,rewardLedger:reward?[...(prev.rewardLedger||[]),rewardKey]:prev.rewardLedger||[]});
+    }
+    return reconcileRewards({...daily,flashcardProgress:{...(prev.flashcardProgress||{}),[card.id]:nextProgress},reviewCount:(prev.reviewCount||0)+1});
+  });
+  if(userId)void fetch('/api/flashcards/review',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({cardId:card.id,rating})})
+    .then(response=>response.ok?response.json():null)
+    .then((result:{awardedXP?:number}|null)=>{
+      const earned=Math.max(0,Math.floor(result?.awardedXP||0));
+      if(earned>0)setState(prev=>({...prev,xp:(prev.xp||0)+earned,rewardLedger:(prev.rewardLedger||[]).includes(rewardKey)?prev.rewardLedger:[...(prev.rewardLedger||[]),rewardKey]}));
+    }).catch(()=>{});
+ };
  const nav: [string, ComponentType<LucideProps>][]=[['Dashboard',House],['Medical Search',Search],['Curriculum',BookOpen],['Free Flap Atlas',Layers],['Board Readiness Map',Target],['Study Room',Brain],['Flashcards',Layers],['Case Arena',Target],['Rematch Quest',Zap],['Examiner Mode',Shield],['AI Oral Exam',Sparkles],['My Progress',Trophy],['Player Profile',UserRound],['Leaderboard',Trophy],['Friend Challenges',Swords],['Admin Center',Activity],['Membership',UserRound]];
  const openWorld=(w:World)=>{setSelectedWorld(w);setSelectedTopic(null);setPage('Curriculum')};
  const startStudyTopic=(world:string,topic:string)=>{setStudyTopic(world+'::'+topic);setStudySectionId(null);setStudyStage(0);setStudyRating(3);setSelectedTopic(null);setSelectedWorld(null);setCurriculumSearch('');setPage('Study Room')};

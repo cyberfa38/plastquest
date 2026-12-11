@@ -19,6 +19,7 @@ export default defineConfig({
           bindings: {
             BETTER_AUTH_SECRET: "plastquest-integration-test-secret-not-for-production",
             BETTER_AUTH_URL: "https://example.com",
+            TRANSLATION_METRICS_ADMIN_EMAILS: "plastquest-admin@example.test",
             GEMINI_API_KEY: "synthetic-gemini-test-key",
             GEMINI_MODEL: "gemini-test-model",
             TEST_MIGRATIONS: migrations,

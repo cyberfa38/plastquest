@@ -2371,7 +2371,7 @@ ${chunk}`;
             const part=Number(match[2]);
             const expectedAmount=part===3?5:10;
             if(amount!==expectedAmount)return json({error:"xp_amount_mismatch",expected:expectedAmount},400);
-            const completed=await env.DB!.prepare("SELECT result_json FROM ai_oral_exam_sessions WHERE id=? AND user_id=? AND status='completed'").bind(user.id,match[1]).first<{result_json:string|null}>();
+            const completed=await env.DB!.prepare("SELECT result_json FROM ai_oral_exam_sessions WHERE id=? AND user_id=? AND status='completed'").bind(match[1],user.id).first<{result_json:string|null}>();
             let report:any=null;try{report=completed?.result_json?JSON.parse(completed.result_json):null;}catch{}
             const score=Number(report?.score);
             if(!completed)return json({error:"oral_review_session_not_completed"},403);

@@ -2064,6 +2064,8 @@ ${chunk}`;
         }
         if(url.pathname==="/api/flap-drills/start" && request.method==="POST"){
           if(!env.DB)return json({error:"database_not_configured"},503);
+          const recent=await env.DB.prepare("SELECT COUNT(*) AS total FROM verified_flap_drill_sessions WHERE user_id=? AND created_at>=datetime('now','-1 day')").bind(user.id).first<{total:number}>();
+          if(Number(recent?.total||0)>=20)return json({error:"flap_drill_daily_limit",cap:20},429);
           const generated=createFreeFlapDrills(freeFlaps,crypto.randomUUID());
           const answerKey:any[]=[];
           const questions=generated.map(({id,flapId,kind,question,options,correctOptionId,explanation})=>{

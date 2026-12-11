@@ -58,6 +58,7 @@ describe("server-verified Free Flap Drill XP", () => {
   it("strips answer keys from the client payload and awards verified recall XP", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
     const { response, body } = await start(cookie);
+    await env.DB.prepare("UPDATE member_profiles SET ranking_public=1 WHERE user_id=?").bind(userId).run();
     expect(response.status).toBe(201);
     expect(body.questions.length).toBeGreaterThan(0);
     expect(body.expiresAt).toBeTruthy();

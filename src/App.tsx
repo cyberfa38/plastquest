@@ -311,7 +311,7 @@ export default function App(){
    const dailyReviewRewardKeys=dueReview?['oral-review:'+record.sessionId]:[];
    const next={...prev,rewardLedger:[...(dailyReviewState.rewardLedger||prev.rewardLedger||[]),rewardKey,...masteryRewardKeys,...dailyReviewRewardKeys],streak:dailyReviewState.streak,xp:(dailyReviewState.xp||prev.xp||0)+record.xpAwarded+masteryReward+dailyReviewReward,reviewCount:(prev.reviewCount||0)+(trackedWeakPoint?1:0),dailyQuest:dailyNext,aiOralHistory:[record,...(prev.aiOralHistory||[])].slice(0,50),masteryRecords:{...(prev.masteryRecords||{}),[key]:mastery},oralWeakPointMastery:nextWeakPointMastery,adaptiveMissions:missionNext,activeAdaptiveMission:missionMatches&&missionAfter?.mastered?null:activeMission};
    return markXPBaseline(prev,next,record.xpAwarded);
-  },{id:rewardKey,source:'oral',amount:record.xpAwarded,metadata:{sessionId:record.sessionId,topic:record.topic}});
+  });
  };
  const complete=(id:string,points:number)=>{if(done.includes(id))return;setState(prev=>reconcileRewards({...dailyState(prev,'case'),done:[...(prev.done||[]),id],xp:(prev.xp||0)+points}),{id:'case-complete:'+id,source:'case',amount:points,metadata:{caseId:id}})};
  const finishTopic=(key:string)=>{if(completedTopics.includes(key))return;const mastery=updateMastery(state.masteryRecords?.[key],key,'learn',100);setState(prev=>reconcileRewards({...dailyState(prev,'learn'),completedTopics:[...(prev.completedTopics||[]),key],xp:(prev.xp||0)+activityXP.learn,masteryRecords:{...(prev.masteryRecords||{}),[key]:mastery}}));setSelectedTopic(null)};

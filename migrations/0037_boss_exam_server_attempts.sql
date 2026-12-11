@@ -1,6 +1,6 @@
-CREATE TABLE IF NOT EXISTS boss_exam_attempts (
+CREATE TABLE IF NOT EXISTS verified_boss_exam_attempts (
   id TEXT PRIMARY KEY,
-  user_id TEXT NOT NULL REFERENCES user(id) ON DELETE CASCADE,
+  user_id TEXT NOT NULL REFERENCES member_profiles(user_id) ON DELETE CASCADE,
   world_id TEXT NOT NULL,
   level TEXT NOT NULL CHECK (level IN ('medical-student', 'junior-resident', 'board-candidate')),
   session_json TEXT NOT NULL,
@@ -16,5 +16,5 @@ CREATE TABLE IF NOT EXISTS boss_exam_attempts (
   submitted_at TEXT
 );
 
-CREATE INDEX IF NOT EXISTS idx_boss_exam_attempts_user_world
-  ON boss_exam_attempts(user_id, world_id, status, created_at);
+CREATE INDEX IF NOT EXISTS idx_verified_boss_exam_attempts_user_world
+  ON verified_boss_exam_attempts(user_id, world_id, status, created_at);

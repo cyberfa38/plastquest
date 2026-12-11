@@ -210,7 +210,7 @@ describe("server-verified Free Flap Drill XP", () => {
     for(let index=1;index<20;index+=1)expect((await start(cookie)).response.status).toBe(201);
     const limited=await start(cookie);
     expect(limited.response.status).toBe(429);
-    expect(await limited.response.json()).toMatchObject({error:"flap_drill_daily_limit",cap:20});
+    expect(limited.body as unknown as {error:string;cap:number}).toMatchObject({error:"flap_drill_daily_limit",cap:20});
     const count=await env.DB.prepare("SELECT COUNT(*) AS total FROM verified_flap_drill_sessions WHERE user_id=?")
       .bind(userId).first<{total:number}>();
     expect(count?.total).toBe(20);

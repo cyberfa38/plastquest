@@ -138,8 +138,10 @@ export function calculateBoardReadiness(state: ReadinessState): ReadinessResult[
 
     const oralEntries = oral.filter(record => record.maxScore > 0 && topicMatches(domain.id, record.topic));
     const oralTarget = weakMastery.filter(point => !point.mastered && topicMatches(domain.id, point.tag)).sort((a, b) => a.lastScore - b.lastScore)[0];
+    const masteredOralTags = new Set(weakMastery.filter(point => point.mastered).map(point => normalize(point.tag)));
+    const historicalOralGap = oralEntries.flatMap(record => record.weakPoints || []).find(tag => !masteredOralTags.has(normalize(tag)));
     const oralValues = oralEntries.map(record => record.score / record.maxScore * 100);
-    const oralMetric = metric('oral', oralValues, oralEntries.map(record => record.date), oralEntries.length + ' scored oral sessions', oralTarget?.tag || oralEntries.find(record => record.weakPoints.length)?.weakPoints[0] || 'Practise a structured oral case', 'AI Oral Exam', oralTarget?.tag || oralEntries[0]?.topic || '');
+    const oralMetric = metric('oral', oralValues, oralEntries.map(record => record.date), oralEntries.length + ' scored oral sessions', oralTarget?.tag || historicalOralGap || 'Practise a structured oral case', 'AI Oral Exam', oralTarget?.tag || historicalOralGap || oralEntries[0]?.topic || '');
 
     const metrics = [coverage, retention, casesMetric, boss, oralMetric];
       const priorityMetric = metrics.filter(item => item.samples > 0).sort((a, b) => (a.priorityScore ?? 101) - (b.priorityScore ?? 101))[0] || coverage;

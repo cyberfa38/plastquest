@@ -1073,7 +1073,7 @@ export default {
         }
         let body: any;
         try { body = await request.json(); } catch { return json({ error: "invalid_request" }, 400); }
-        const displayName = typeof body?.displayName === "string" ? body.displayName.trim().split(/\\s+/).filter(Boolean).join(" ") : "";
+        const displayName = typeof body?.displayName === "string" ? body.displayName.trim().split(/\s+/).filter(Boolean).join(" ") : "";
         if (displayName.length < 2 || displayName.length > 40) return json({ error: "invalid_display_name", message: "Name must be 2–40 characters." }, 400);
         const results = await env.DB.batch([
           env.DB.prepare("UPDATE member_profiles SET display_name=?,name_change_used=1,updated_at=CURRENT_TIMESTAMP WHERE user_id=? AND name_change_used=0")

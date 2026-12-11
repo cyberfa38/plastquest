@@ -152,7 +152,8 @@ describe("server-verified Free Flap Drill XP", () => {
 
   it("caps Free Flap Drill rewards at 60 XP per UTC day", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
-    const { body } = await start(cookie);
+    const { response, body } = await start(cookie);
+    expect(response.status).toBe(201);
     const keys = JSON.parse((await answerKey(body.sessionId))!.answer_key_json) as Array<{id:string;correctOptionId:string}>;
     const responses=[];
     for(let index=0;index<7;index+=1){
@@ -172,7 +173,8 @@ describe("server-verified Free Flap Drill XP", () => {
 
   it("respects the existing recall daily XP cap", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
-    const { body } = await start(cookie);
+    const { response, body } = await start(cookie);
+    expect(response.status).toBe(201);
     await env.DB.prepare("INSERT INTO xp_transactions(id,user_id,source,amount,idempotency_key) VALUES(?,?,?,?,?)")
       .bind(crypto.randomUUID(),userId,"recall",145,"test-recall-cap").run();
     const key=(JSON.parse((await answerKey(body.sessionId))!.answer_key_json) as Array<{correctOptionId:string}>)[0];
@@ -186,7 +188,8 @@ describe("server-verified Free Flap Drill XP", () => {
 
   it("respects the existing global daily XP cap", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
-    const { body } = await start(cookie);
+    const { response, body } = await start(cookie);
+    expect(response.status).toBe(201);
     await env.DB.prepare("INSERT INTO xp_transactions(id,user_id,source,amount,idempotency_key) VALUES(?,?,?,?,?)")
       .bind(crypto.randomUUID(),userId,"case",495,"test-global-cap").run();
     const key=(JSON.parse((await answerKey(body.sessionId))!.answer_key_json) as Array<{correctOptionId:string}>)[0];
@@ -201,6 +204,7 @@ describe("server-verified Free Flap Drill XP", () => {
   it("rejects expired sessions and limits starts to 20 per rolling 24 hours", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
     const expired = await start(cookie);
+    expect(expired.response.status).toBe(201);
     await env.DB.prepare("UPDATE verified_flap_drill_sessions SET expires_at=datetime('now','-1 minute'),last_activity_at=datetime('now','-10 seconds') WHERE id=?")
       .bind(expired.body.sessionId).run();
     const expiredKey=(JSON.parse((await answerKey(expired.body.sessionId))!.answer_key_json) as Array<{correctOptionId:string}>)[0];
@@ -218,7 +222,8 @@ describe("server-verified Free Flap Drill XP", () => {
 
   it("cascades both drill tables when the account is deleted", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
-    const { body } = await start(cookie);
+    const { response, body } = await start(cookie);
+    expect(response.status).toBe(201);
     const key=(JSON.parse((await answerKey(body.sessionId))!.answer_key_json) as Array<{correctOptionId:string}>)[0];
     await setAnswerWindow(body.sessionId);
     expect((await answer(cookie,body.sessionId,0,key.correctOptionId)).status).toBe(200);

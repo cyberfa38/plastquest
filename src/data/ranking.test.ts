@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { queueRankingXP, queueRankingXPBatch } from './ranking';
+import { flushRankingXP, queueRankingXP, queueRankingXPBatch } from './ranking';
 
 describe('leaderboard XP event queue', () => {
   afterEach(() => vi.unstubAllGlobals());
@@ -43,9 +43,10 @@ describe('leaderboard XP event queue', () => {
       JSON.stringify({ error: 'daily_xp_global_cap', cap: 500 }),
       { status: 429, headers: { 'content-type': 'application/json' } },
     )));
-    const result = await queueRankingXP('user-global-cap', {
+    values.set('plastquest-ranking-xp-queue:user-global-cap', JSON.stringify([{
       source: 'case', amount: 30, idempotencyKey: 'case:global-cap-event',
-    });
+    }]));
+    const result = await flushRankingXP('user-global-cap');
     const queue = JSON.parse(values.get('plastquest-ranking-xp-queue:user-global-cap') || '[]');
     expect(result).toEqual({ sent: 0, pending: 1 });
     expect(queue).toHaveLength(1);

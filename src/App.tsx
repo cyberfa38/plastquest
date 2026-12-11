@@ -237,7 +237,7 @@ export default function App(){
   const userId=sessionQuery.data?.user?.id;
   const syncRef=progressSyncRef.current;
   if(!userId||syncRef.userId!==userId||!syncRef.ready)return;
-  try{localStorage.setItem(accountKey,JSON.stringify(state));}catch(error){console.warn('[PLASTQUEST] Local progress storage unavailable.',error);}
+  try{const serialized=JSON.stringify(state);if(localStorage.getItem(accountKey)!==serialized)localStorage.setItem(accountKey,serialized);}catch(error){console.warn('[PLASTQUEST] Local progress storage unavailable.',error);}
   if(syncRef.timer!==null)window.clearTimeout(syncRef.timer);
   const push=async()=>{
    if(!syncRef.ready||syncRef.userId!==userId)return;

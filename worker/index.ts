@@ -2013,28 +2013,26 @@ ${chunk}`;
           const id=url.pathname.split("/")[3]||"";
           const stage=Number(body?.stage);
           if(!/^[0-9a-f-]{36}$/i.test(id)||!Number.isInteger(stage)||stage<0||stage>3)return json({error:"invalid_study_stage"},400);
-          const session=await env.DB.prepare("SELECT completed_stages_json,status,expires_at FROM verified_study_sessions WHERE id=? AND user_id=?").bind(id,user.id).first<{completed_stages_json:string;status:string;expires_at:string}>();
+          const session=await env.DB.prepare("SELECT completed_stage_mask,status,expires_at FROM verified_study_sessions WHERE id=? AND user_id=?").bind(id,user.id).first<{completed_stage_mask:number;status:string;expires_at:string}>();
           if(!session)return json({error:"study_session_not_found"},404);
           if(session.status!=="started"||Date.parse(session.expires_at+"Z")<=Date.now())return json({error:"study_session_expired"},409);
-          let stages:number[]=[];try{stages=JSON.parse(session.completed_stages_json)||[]}catch{}
-          if(stages.includes(stage))return json({recorded:true,duplicate:true});
-          const updated=[...stages,stage].sort((a,b)=>a-b);
-          await env.DB.prepare("UPDATE verified_study_sessions SET completed_stages_json=?,last_activity_at=CURRENT_TIMESTAMP WHERE id=? AND user_id=? AND status='started'").bind(JSON.stringify(updated),id,user.id).run();
-          return json({recorded:true,completedStages:updated});
+          const bit=1<<stage;
+          if((session.completed_stage_mask&bit)!==0)return json({recorded:true,duplicate:true});
+          await env.DB.prepare("UPDATE verified_study_sessions SET completed_stage_mask=completed_stage_mask | ?,last_activity_at=CURRENT_TIMESTAMP WHERE id=? AND user_id=? AND status='started'").bind(bit,id,user.id).run();
+          return json({recorded:true,stage});
         }
         if(url.pathname.startsWith("/api/study-sessions/") && url.pathname.endsWith("/complete") && request.method==="POST"){
           if(!env.DB)return json({error:"database_not_configured"},503);
           const id=url.pathname.split("/")[3]||"";
           if(!/^[0-9a-f-]{36}$/i.test(id))return json({error:"invalid_study_session"},400);
-          const session=await env.DB.prepare("SELECT topic_key,session_type,completed_stages_json,status,awarded_xp,created_at,expires_at FROM verified_study_sessions WHERE id=? AND user_id=?").bind(id,user.id).first<{topic_key:string;session_type:string;completed_stages_json:string;status:string;awarded_xp:number;created_at:string;expires_at:string}>();
+          const session=await env.DB.prepare("SELECT topic_key,session_type,completed_stage_mask,status,awarded_xp,created_at,expires_at FROM verified_study_sessions WHERE id=? AND user_id=?").bind(id,user.id).first<{topic_key:string;session_type:string;completed_stage_mask:number;status:string;awarded_xp:number;created_at:string;expires_at:string}>();
           if(!session)return json({error:"study_session_not_found"},404);
           if(session.status==="completed")return json({completed:true,awardedXP:session.awarded_xp,duplicate:true});
           if(session.status!=="started"||Date.parse(session.expires_at+"Z")<=Date.now())return json({error:"study_session_expired"},409);
           const elapsedMs=Date.now()-Date.parse(session.created_at.replace(" ","T")+"Z");
-          let stages:number[]=[];try{stages=JSON.parse(session.completed_stages_json)||[]}catch{}
           const minimumMs=session.session_type==="pilot"?90000:45000;
           if(elapsedMs<minimumMs)return json({error:"study_session_too_short",minimumSeconds:Math.ceil(minimumMs/1000)},409);
-          if(session.session_type==="framework"&&![0,1,2,3].every(stage=>stages.includes(stage)))return json({error:"study_stages_incomplete",requiredStages:[0,1,2,3]},409);
+          if(session.session_type==="framework"&&(session.completed_stage_mask&15)!==15)return json({error:"study_stages_incomplete",requiredStages:[0,1,2,3]},409);
           const reward=session.session_type==="pilot"?80:40;
           const key="study-session:"+id;
           const inserted=await env.DB.prepare(

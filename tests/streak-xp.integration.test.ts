@@ -48,6 +48,12 @@ describe("server-verified UTC streak milestones",()=>{
     expect(rows.results.find(row=>row.idempotency_key==="streak:14")?.amount).toBe(400);
     expect(rows.results.find(row=>row.idempotency_key==="streak:30")?.amount).toBe(1000);
     expect(JSON.parse(rows.results[0].metadata_json)).toMatchObject({verification:"server-streak"});
+    await env.DB.prepare("UPDATE member_profiles SET ranking_public=1 WHERE user_id=?").bind(userId).run();
+    const global=await exports.default.fetch(new Request("https://example.com/api/ranking/global",{headers:{cookie,origin:"https://example.com"}}));
+    const season=await exports.default.fetch(new Request("https://example.com/api/ranking/season",{headers:{cookie,origin:"https://example.com"}}));
+    expect(global.ok).toBe(true);expect(season.ok).toBe(true);
+    expect(JSON.stringify(await global.json())).toContain('"xp":2165');
+    expect(JSON.stringify(await season.json())).toContain('"xp":2165');
     const repeated=await (await getStatus(cookie)).json() as {newlyAwardedMilestones:number[];milestoneAwardedXP:number};
     expect(repeated.newlyAwardedMilestones).toEqual([]);
     expect(repeated.milestoneAwardedXP).toBe(0);
@@ -71,5 +77,9 @@ describe("server-verified UTC streak milestones",()=>{
     ]);
     const count=await env.DB.prepare("SELECT COUNT(*) AS total FROM verified_activity_days WHERE user_id=? AND activity_day=?").bind(userId,today).first<{total:number}>();
     expect(count?.total).toBe(1);
+    const deleted=await exports.default.fetch(new Request("https://example.com/api/account",{method:"DELETE",headers:{cookie,origin:"https://example.com"}}));
+    expect(deleted.status).toBe(200);
+    const afterDelete=await env.DB.prepare("SELECT COUNT(*) AS total FROM verified_activity_days WHERE user_id=?").bind(userId).first<{total:number}>();
+    expect(afterDelete?.total).toBe(0);
   });
 });

@@ -158,7 +158,7 @@ function deriveRewardXPEvents(previous:AppState,next:AppState):XPEventMeta[]{
    if(amount)events.push({id:key,source:'achievement',amount,metadata:{rewardKey:key},...(localOnlyAchievements.has(id)?{localOnly:true}:{})});
   }else if(key.startsWith('quest:')){
    const id=key.slice('quest:'.length);const amount=questRewards.get(id)||0;
-   if(amount)events.push({id:key,source:'quest',amount,metadata:{rewardKey:key},...(id==='case-1'?{localOnly:true}:{})});
+   if(amount)events.push({id:key,source:'quest',amount,metadata:{rewardKey:key},...(id==='quest-case-1'?{localOnly:true}:{})});
   }else if(streakRewards[key]){
    events.push({id:key,source:'quest',amount:streakRewards[key],metadata:{rewardKey:key},localOnly:true});
   }else if(key.startsWith('oral-mastery:')){

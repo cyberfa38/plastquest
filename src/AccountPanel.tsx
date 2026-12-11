@@ -4,6 +4,7 @@ import { ShieldCheck, Cloud, UserRound, LogOut, RefreshCw, DownloadCloud, CheckC
 import { ThemeSwitcher } from './contexts/ThemeContext';
 import LegalDocuments, { type LegalDocument } from './components/LegalDocuments';
 import { AvatarPreview, DEFAULT_AVATAR, type AvatarConfig } from './components/AvatarBuilder';
+import { mergeProgressStates } from './data/progressSync';
 
 const authClient = createAuthClient({ baseURL: window.location.origin });
 type LocalProgress = Record<string, unknown> & { done?: string[]; completedTopics?: string[]; xp?: number; exams?: Record<string, any>; memberName?: string };
@@ -53,66 +54,12 @@ function restoreLessonProgress(progress:LocalProgress){
  try{for(const [id,snapshot] of Object.entries(snapshots as Record<string,LessonProgressSnapshot>)){if(!id||id.includes('\\\\'))continue;localStorage.setItem(LESSON_PROGRESS_PREFIX+id,JSON.stringify(snapshot));}}catch{}
 }
 function mergeProgress(local:LocalProgress,cloud:LocalProgress):LocalProgress {
-  const merged:LocalProgress={...cloud,...local};
-  merged.done=[...new Set([...(cloud.done||[]),...(local.done||[])])];
-  merged.completedTopics=[...new Set([...(cloud.completedTopics||[]),...(local.completedTopics||[])])];
-  merged.xp=Math.max(Number(cloud.xp||0),Number(local.xp||0));
-  const exams:Record<string,any>={};
-  for(const id of new Set([...Object.keys(cloud.exams||{}),...Object.keys(local.exams||{})])){
-    const a=cloud.exams?.[id]||{},b=local.exams?.[id]||{};
-    const history=[...(a.history||[]),...(b.history||[])];
-    const unique=new Map(history.map((h:any)=>[h.date+'|'+h.score+'|'+h.maxScore,h]));
-    const weakMap=new Map<string,any>();
-    for(const w of [...(a.weakPoints||[]),...(b.weakPoints||[])]) {
-      const old=weakMap.get(w.key);
-      weakMap.set(w.key,old?{...old,...w,misses:Math.max(old.misses||0,w.misses||0),correctStreak:Math.max(old.correctStreak||0,w.correctStreak||0),mastered:old.mastered||w.mastered}:w);
-    }
-    exams[id]={...a,...b,attempts:Math.max(a.attempts||0,b.attempts||0),bestScore:Math.max(a.bestScore||0,b.bestScore||0),maxScore:Math.max(a.maxScore||0,b.maxScore||0),lastScore:b.lastScore??a.lastScore,xpEarned:Math.max(a.xpEarned||0,b.xpEarned||0),history:[...unique.values()].sort((x:any,y:any)=>String(y.date).localeCompare(String(x.date))).slice(0,10),weakPoints:[...weakMap.values()].sort((x:any,y:any)=>(y.misses||0)-(x.misses||0))};
-  }
-  merged.exams=exams;
-  merged.lessonReviewQueue=mergeLessonReviews(
-    readLocalLessonReviews(),
-    Array.isArray(cloud.lessonReviewQueue)?cloud.lessonReviewQueue as LessonReviewRecord[]:[]
-  );
-  merged.lessonProgress=mergeLessonProgress(readLocalLessonProgress(),(cloud.lessonProgress&&typeof cloud.lessonProgress==='object'?cloud.lessonProgress:{}) as Record<string,LessonProgressSnapshot>);
-  const flashcards:Record<string,any>={...(cloud.flashcardProgress as Record<string,any>||{})};
-  for(const [id,value] of Object.entries(local.flashcardProgress as Record<string,any>||{})){
-    const prior=flashcards[id];
-    if(!prior||String(value?.lastReviewedAt||'')>=String(prior.lastReviewedAt||''))flashcards[id]=value;
-  }
-  merged.flashcardProgress=flashcards;
-  const mergeUniqueStrings=(key:'rewardLedger'|'earnedAchievementIds'|'completedQuestIds')=>{
-    merged[key]=[...new Set([...(Array.isArray(cloud[key])?cloud[key] as string[]:[]),...(Array.isArray(local[key])?local[key] as string[]:[])])];
-  };
-  mergeUniqueStrings('rewardLedger');mergeUniqueStrings('earnedAchievementIds');mergeUniqueStrings('completedQuestIds');
-  merged.streak=Math.max(Number(cloud.streak||0),Number(local.streak||0));
-  merged.reviewCount=Math.max(Number(cloud.reviewCount||0),Number(local.reviewCount||0));
-  const oral=[...(Array.isArray(cloud.aiOralHistory)?cloud.aiOralHistory as any[]:[]),...(Array.isArray(local.aiOralHistory)?local.aiOralHistory as any[]:[])];
-  const oralUnique=new Map<string,any>();
-  for(const item of oral){const key=String(item.date||'')+'|'+String(item.topic||'')+'|'+String(item.score||'')+'|'+String(item.maxScore||'');if(!oralUnique.has(key))oralUnique.set(key,item);}
-  merged.aiOralHistory=[...oralUnique.values()].sort((x,y)=>String(y.date||'').localeCompare(String(x.date||''))).slice(0,50);
-  const mastery:Record<string,any>={...(cloud.masteryRecords as Record<string,any>||{})};
-  for(const [key,value] of Object.entries(local.masteryRecords as Record<string,any>||{})){
-    const prior=mastery[key];
-    const activities:Record<string,number>={...(prior?.activityScores||{})};
-    for(const [activity,score] of Object.entries(value?.activityScores||{}))activities[activity]=Math.max(activities[activity]||0,Number(score)||0);
-    mastery[key]=!prior?value:{...prior,...value,score:Math.max(Number(prior.score||0),Number(value.score||0)),activityScores:activities,lastActivity:String(value.lastActivity||'')>=String(prior.lastActivity||'')?value.lastActivity:prior.lastActivity};
-  }
-  merged.masteryRecords=mastery;
-  const study:Record<string,any>={...(cloud.studyProgress as Record<string,any>||{})};
-  for(const [key,value] of Object.entries(local.studyProgress as Record<string,any>||{})){
-    const prior=study[key];
-    if(!prior){study[key]=value;continue;}
-    const latest=String(value.lastStudied||'')>=String(prior.lastStudied||'')?value:prior;
-    study[key]={...prior,...value,...latest,completedStages:[...new Set([...(prior.completedStages||[]),...(value.completedStages||[])])].sort((x:number,y:number)=>x-y),attempts:Math.max(Number(prior.attempts||0),Number(value.attempts||0)),mastery:Math.max(Number(prior.mastery||0),Number(value.mastery||0)),recallRating:Math.max(Number(prior.recallRating||0),Number(value.recallRating||0))||undefined,applyRating:Math.max(Number(prior.applyRating||0),Number(value.applyRating||0))||undefined};
-  }
-  merged.studyProgress=study;
-  if(cloud.dailyQuest||local.dailyQuest){
-    const a=cloud.dailyQuest as any||{},b=local.dailyQuest as any||{};
-    const latest=String(b.date||'')>=String(a.date||'')?b:a;
-    merged.dailyQuest={...a,...b,...latest,counts:{learn:Math.max(a.counts?.learn||0,b.counts?.learn||0),case:Math.max(a.counts?.case||0,b.counts?.case||0),review:Math.max(a.counts?.review||0,b.counts?.review||0)},claimed:!!(a.claimed||b.claimed),reviewTags:[...new Set([...(a.reviewTags||[]),...(b.reviewTags||[])])]};
-  }
-  return merged;
+ const localWithLessons:LocalProgress={
+  ...local,
+  lessonReviewQueue:mergeLessonReviews(readLocalLessonReviews(),Array.isArray(local.lessonReviewQueue)?local.lessonReviewQueue as LessonReviewRecord[]:[]),
+  lessonProgress:mergeLessonProgress(readLocalLessonProgress(),(local.lessonProgress&&typeof local.lessonProgress==='object'?local.lessonProgress:{}) as Record<string,LessonProgressSnapshot>),
+ };
+ return mergeProgressStates(localWithLessons,cloud) as LocalProgress;
 }
 export default function AccountPanel({localName,onNameChange,xp,level,attempts,localProgress,onRestore,initialMode='signin'}:Props){
  const [mode,setMode]=useState<'signin'|'signup'>(initialMode);
@@ -140,7 +87,7 @@ export default function AccountPanel({localName,onNameChange,xp,level,attempts,l
  const googleLogin=async()=>{setBusy(true);setMessage('Connecting to Google…');setIsError(false);try{const result=await authClient.signIn.social({provider:'google',callbackURL:window.location.origin});if(result?.error){setMessage('Google OAuth error: '+(result.error.message||'Sign-in failed'));setIsError(true)}else if(result?.data?.url){window.location.assign(result.data.url)}}catch(e){setMessage(e instanceof Error?e.message:'Google sign-in failed');setIsError(true)}finally{setBusy(false)}};
  const logout=async()=>{setBusy(true);try{await authClient.signOut();setMessage('Signed out.');setSyncStatus('idle')}catch{setMessage('Sign-out failed.');setIsError(true)}finally{setBusy(false)}};
  const cloudGet=async()=>{const res=await fetch('/api/progress',{credentials:'include'});if(!res.ok)throw new Error(res.status===401?'Please sign in again.':'Cloud progress request failed.');return await res.json()};
- useEffect(()=>{if(!user?.id)return;let cancelled=false;(async()=>{try{const data=await cloudGet();if(!cancelled&&data.synced&&data.progress?.progress){restoreLessonReviews(data.progress.progress);restoreLessonProgress(data.progress.progress);onRestore(data.progress.progress);setSyncStatus('synced');setMessage('Account progress loaded from cloud.');setIsError(false)}}catch(e){if(!cancelled){setSyncStatus('error');setMessage(e instanceof Error?e.message:'Cloud restore failed');setIsError(true)}}})();return()=>{cancelled=true}},[user?.id]);
+ useEffect(()=>{if(!user?.id)return;let cancelled=false;(async()=>{try{const data=await cloudGet();if(!cancelled&&data.synced&&data.progress?.progress){const combined=mergeProgress(localProgress,data.progress.progress);restoreLessonReviews(combined);restoreLessonProgress(combined);onRestore(combined);setSyncStatus('synced');setMessage('Account progress merged with this device and loaded from cloud.');setIsError(false)}}catch(e){if(!cancelled){setSyncStatus('error');setMessage(e instanceof Error?e.message:'Cloud restore failed');setIsError(true)}}})();return()=>{cancelled=true}},[user?.id]);
  const sync=async()=>{setBusy(true);setSyncStatus('pending');setMessage('');try{
   let combined:LocalProgress|undefined;
   let synced=false;
@@ -157,7 +104,7 @@ export default function AccountPanel({localName,onNameChange,xp,level,attempts,l
   if(!synced||!combined)throw new Error('Sync changed on another device repeatedly. Please retry.');
   restoreLessonReviews(combined);restoreLessonProgress(combined);onRestore(combined);setSyncStatus('synced');setMessage('Lesson progress and spaced reviews synced safely across devices.');setIsError(false);
  }catch(e){setSyncStatus('error');setMessage(e instanceof Error?e.message:'Sync failed.');setIsError(true)}finally{setBusy(false)}};
- const restore=async()=>{setBusy(true);setMessage('');try{const data=await cloudGet();if(!data.synced||!data.progress?.progress){setMessage('No cloud snapshot exists yet. Use Sync Progress to create one.');return;}const combined=data.progress.progress;restoreLessonReviews(combined);onRestore(combined);setMessage('Cloud lesson progress and spaced reviews restored to this account/device.');setSyncStatus('synced');setIsError(false);}catch(e){setMessage(e instanceof Error?e.message:'Restore failed.');setSyncStatus('error');setIsError(true)}finally{setBusy(false)}};
+ const restore=async()=>{setBusy(true);setMessage('');try{const data=await cloudGet();if(!data.synced||!data.progress?.progress){setMessage('No cloud snapshot exists yet. Use Sync Progress to create one.');return;}const combined=mergeProgress(localProgress,data.progress.progress);restoreLessonReviews(combined);restoreLessonProgress(combined);onRestore(combined);setMessage('Cloud progress merged with this device, including lesson progress and spaced reviews.');setSyncStatus('synced');setIsError(false);}catch(e){setMessage(e instanceof Error?e.message:'Restore failed.');setSyncStatus('error');setIsError(true)}finally{setBusy(false)}};
  const deleteAccount=async()=>{
   if(deletePhrase!=='DELETE')return;
   setBusy(true);setMessage('');setIsError(false);
@@ -166,7 +113,7 @@ export default function AccountPanel({localName,onNameChange,xp,level,attempts,l
    const result=await response.json().catch(()=>({}));
    if(!response.ok)throw new Error(result.error||'Account deletion failed.');
    try{
-    const keys:string[]=[];for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key&&(key.startsWith('plastquest-state:')||key.startsWith('plastquest-lesson-progress:')||key==='plastquest-spaced-review-v1'))keys.push(key);}
+    const keys:string[]=[];for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key&&(key.startsWith('plastquest-state:')||key.startsWith('plastquest-lesson-progress:')||key==='plastquest-spaced-review-v1'||key.startsWith('plastquest-ranking-xp-queue:')||key.startsWith('plastquest-ranking-xp-sent:')))keys.push(key);}
     keys.forEach(key=>localStorage.removeItem(key));
    }catch{}
    onRestore({done:[],completedTopics:[],xp:0,exams:{},aiOralHistory:[],flashcardProgress:{},studyProgress:{},masteryRecords:{},rewardLedger:[],earnedAchievementIds:[],completedQuestIds:[],lessonReviewQueue:[],lessonProgress:{}});onNameChange('');

@@ -2082,7 +2082,7 @@ ${chunk}`;
           if(!/^[0-9a-f-]{36}$/i.test(id)||!Number.isInteger(stage)||stage<0||stage>3)return json({error:"invalid_study_stage"},400);
           const session=await env.DB.prepare("SELECT completed_stage_mask,status,expires_at,last_activity_at FROM verified_study_sessions WHERE id=? AND user_id=?").bind(id,user.id).first<{completed_stage_mask:number;status:string;expires_at:string;last_activity_at:string}>();
           if(!session)return json({error:"study_session_not_found"},404);
-          if(session.status!=="started"||Date.parse(session.expires_at+"Z")<=Date.now())return json({error:"study_session_expired"},409);
+          if(session.status!=="started"||Date.parse(session.expires_at.replace(" ","T")+"Z")<=Date.now())return json({error:"study_session_expired"},409);
           const sinceLastActivity=Date.now()-Date.parse(session.last_activity_at.replace(" ","T")+"Z");
           if(sinceLastActivity<3000)return json({error:"study_stage_too_fast",minimumIntervalSeconds:3},409);
           const bit=1<<stage;
@@ -2097,7 +2097,7 @@ ${chunk}`;
           const session=await env.DB.prepare("SELECT topic_key,session_type,completed_stage_mask,status,awarded_xp,created_at,expires_at FROM verified_study_sessions WHERE id=? AND user_id=?").bind(id,user.id).first<{topic_key:string;session_type:string;completed_stage_mask:number;status:string;awarded_xp:number;created_at:string;expires_at:string}>();
           if(!session)return json({error:"study_session_not_found"},404);
           if(session.status==="completed")return json({completed:true,awardedXP:session.awarded_xp,duplicate:true});
-          if(session.status!=="started"||Date.parse(session.expires_at+"Z")<=Date.now())return json({error:"study_session_expired"},409);
+          if(session.status!=="started"||Date.parse(session.expires_at.replace(" ","T")+"Z")<=Date.now())return json({error:"study_session_expired"},409);
           const elapsedMs=Date.now()-Date.parse(session.created_at.replace(" ","T")+"Z");
           const minimumMs=session.session_type==="pilot"?90000:45000;
           if(elapsedMs<minimumMs)return json({error:"study_session_too_short",minimumSeconds:Math.ceil(minimumMs/1000)},409);
@@ -2523,7 +2523,7 @@ ${chunk}`;
             rows=await env.DB!.prepare(`SELECT p.user_id,p.display_name,p.avatar_json,COALESCE(SUM(x.amount),0) xp,${proStatusExpr} AS is_pro FROM member_profiles p LEFT JOIN user_entitlements e ON e.user_id=p.user_id LEFT JOIN user u ON u.id=p.user_id LEFT JOIN xp_transactions x ON x.user_id=p.user_id AND (?='lifetime' OR x.created_at>=? AND x.created_at<?) WHERE p.ranking_public=1 AND (p.user_id=? OR NOT EXISTS (SELECT 1 FROM member_friends b WHERE b.status='blocked' AND ((b.user_id=? AND b.friend_user_id=p.user_id) OR (b.friend_user_id=? AND b.user_id=p.user_id)))) GROUP BY p.user_id ORDER BY xp DESC,p.display_name ASC LIMIT 100`).bind(adminEmailsJson,period,bounds.start,bounds.end,user.id,user.id,user.id).all<any>();
           }
           const list=rows.results||[];const rank=list.findIndex((r:any)=>r.user_id===user.id)+1;
-          return json({period,league,season:{startsAt:period==="lifetime"?null:bounds.start,endsAt:period==="lifetime"?null:bounds.end},you:{userId:user.id,xp:totalXp,rank:rank||null},leaderboard:list.map((r:any,i:number)=>({rank:i+1,userId:r.user_id,displayName:r.display_name,avatar:r.avatar_json?JSON.parse(r.avatar_json):null,xp:r.xp,isYou:r.user_id===user.id,isPro:!!r.is_pro}))});
+          return json({period,league,season:{startsAt:period==="lifetime"?null:bounds.start,endsAt:period==="lifetime"?null:bounds.end},you:{userId:user.id,xp:totalXp,rank:rank||null},leaderboard:list.map((r:any,i:number)=>({rank:i+1,userId:r.user_id,displayName:r.display_name,avatar:readAvatarConfig(r.avatar_json),xp:r.xp,isYou:r.user_id===user.id,isPro:!!r.is_pro}))});
         }
         if(url.pathname==="/api/ranking/profile" && request.method==="GET"){
           const targetId=String(url.searchParams.get("userId")||"");

@@ -6,8 +6,9 @@ export type XPEvent = {
   createdAt: string;
   source?: RankingXPSource;
   metadata?: Record<string, unknown>;
+  localOnly?: boolean;
 };
-export type XPEventMeta = Pick<XPEvent, 'id' | 'amount' | 'source' | 'metadata'>;
+export type XPEventMeta = Pick<XPEvent, 'id' | 'amount' | 'source' | 'metadata' | 'localOnly'>;
 
 type XPState = {
   xp?: unknown;
@@ -43,6 +44,7 @@ export function cleanXPEvents(value: unknown): XPEvent[] {
       createdAt: typeof candidate.createdAt === 'string' ? candidate.createdAt : '',
       source,
       ...(metadata ? { metadata } : {}),
+      ...(candidate.localOnly === true ? { localOnly: true } : {}),
     });
   }
   return [...events.values()];
@@ -68,7 +70,11 @@ export function mergeXPLedgers(localValue: XPState, remoteValue: XPState) {
   const events = new Map<string, XPEvent>();
   for (const event of [...remote.xpEvents, ...local.xpEvents]) {
     const previous = events.get(event.id);
-    if (!previous || event.amount > previous.amount) events.set(event.id, event);
+    const preferred = !previous || event.amount > previous.amount ? event : previous;
+    events.set(event.id, {
+      ...preferred,
+      ...(previous?.localOnly || event.localOnly ? { localOnly: true } : {}),
+    });
   }
   const xpEvents = [...events.values()];
   const xpBase = Math.max(local.xpBase, remote.xpBase);
@@ -107,6 +113,7 @@ export function reconcileXPUpdate<T extends XPState>(
       createdAt,
       ...(metadata.source ? { source: metadata.source } : {}),
       ...(metadata.metadata ? { metadata: metadata.metadata } : {}),
+      ...(metadata.localOnly ? { localOnly: true } : {}),
     });
     existingIds.add(metadata.id);
     unexplainedDelta -= amount;

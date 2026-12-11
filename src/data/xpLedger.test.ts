@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { normalizeXPLedger, reconcileXPUpdate } from './xpLedger';
+import { mergeXPLedgers, normalizeXPLedger, reconcileXPUpdate } from './xpLedger';
 
 describe('XP event ledger', () => {
   it('captures a local XP increase as one unique fallback event', () => {
@@ -82,4 +82,31 @@ describe('XP event ledger', () => {
       xpEvents: [],
     });
   });
+  it('preserves local-only events through normalization and cross-device merges', () => {
+    const local = normalizeXPLedger({
+      xp: 125, xpBase: 100,
+      xpEvents: [{ id: 'flap-drill:2026-12-11', amount: 25, createdAt: '2026-12-11T08:00:00Z', source: 'recall', localOnly: true }],
+    });
+    expect(local.xpEvents[0].localOnly).toBe(true);
+    const merged = mergeXPLedgers(local, { xp: 125, xpBase: 100, xpEvents: [] });
+    expect(merged.xpEvents[0].localOnly).toBe(true);
+    const duplicateMerge = mergeXPLedgers(local, { xp: 125, xpBase: 100, xpEvents: [{ id: 'flap-drill:2026-12-11', amount: 25, createdAt: '2026-12-11T08:00:00Z', source: 'recall' }] });
+    expect(duplicateMerge.xpEvents[0].localOnly).toBe(true);
+  });
+
+  it('does not mint a duplicate event when a server baseline and achievement event arrive together', () => {
+    const previous = normalizeXPLedger({ xp: 100, xpBase: 100, xpEvents: [] });
+    const next = reconcileXPUpdate(
+      previous,
+      { ...previous, xp: 175, xpBase: 150 },
+      'unused-fallback',
+      '2026-12-11T08:00:00Z',
+      [{ id: 'achievement:first-topic', source: 'achievement', amount: 25 }],
+    );
+    expect(next.xp).toBe(175);
+    expect(next.xpBase).toBe(150);
+    expect(next.xpEvents).toHaveLength(1);
+    expect(next.xpEvents[0]).toMatchObject({ id: 'achievement:first-topic', amount: 25, source: 'achievement' });
+  });
+
 });

@@ -78,10 +78,61 @@ function mergeExamProgress(local: unknown, remote: unknown): AnyRecord {
       bestScore: Math.max(Number(left.bestScore) || 0, Number(right.bestScore) || 0),
       xpEarned: Math.max(Number(left.xpEarned) || 0, Number(right.xpEarned) || 0),
       history,
+      lastScore: history[0] && typeof history[0].score === 'number' ? history[0].score : (timestamp(left) >= timestamp(right) ? left.lastScore : right.lastScore),
       weakPoints: [...weakMap.values()].sort((x, y) => (Number(y.misses) || 0) - (Number(x.misses) || 0)),
     };
   }
   return merged;
+}
+
+/** Merge lesson review records by lesson/question identity, retaining the newest schedule and cumulative misses. */
+export function mergeLessonReviewLists(local: unknown, remote: unknown): AnyRecord[] {
+  const records = new Map<string, AnyRecord>();
+  for (const item of [...(Array.isArray(remote) ? remote : []), ...(Array.isArray(local) ? local : [])]) {
+    if (!isRecord(item)) continue;
+    const key = [item.lessonId, item.questionId].map(value => String(value || '')).join('|');
+    if (key === '|') continue;
+    const prior = records.get(key);
+    if (!prior) { records.set(key, item); continue; }
+    const newer = Date.parse(String(item.lastAttemptAt || '')) >= Date.parse(String(prior.lastAttemptAt || '')) ? item : prior;
+    records.set(key, {
+      ...prior, ...item, ...newer,
+      misses: Math.max(Number(prior.misses) || 0, Number(item.misses) || 0),
+      tags: uniqueStrings(prior.tags, item.tags),
+    });
+  }
+  return [...records.values()];
+}
+
+/** Merge lesson snapshots without losing completed items, checked answers, or the latest answer per question. */
+export function mergeLessonProgressMaps(local: unknown, remote: unknown): AnyRecord {
+  const a = isRecord(local) ? local : {};
+  const b = isRecord(remote) ? remote : {};
+  const result: AnyRecord = {};
+  for (const id of new Set([...Object.keys(a), ...Object.keys(b)])) {
+    const left = isRecord(a[id]) ? a[id] : {};
+    const right = isRecord(b[id]) ? b[id] : {};
+    const leftTime = Date.parse(String(left.updatedAt || '')) || 0;
+    const rightTime = Date.parse(String(right.updatedAt || '')) || 0;
+    const newer = leftTime >= rightTime ? left : right;
+    const answers: AnyRecord = {};
+    const checked: AnyRecord = {};
+    for (const questionId of new Set([...Object.keys(isRecord(left.answers) ? left.answers : {}), ...Object.keys(isRecord(right.answers) ? right.answers : {})])) {
+      const leftChecked = isRecord(left.checked) && left.checked[questionId] === true;
+      const rightChecked = isRecord(right.checked) && right.checked[questionId] === true;
+      const source = leftChecked && !rightChecked ? left : rightChecked && !leftChecked ? right : newer;
+      const sourceAnswers = isRecord(source.answers) ? source.answers : {};
+      if (sourceAnswers[questionId] !== undefined) answers[questionId] = sourceAnswers[questionId];
+      if (leftChecked || rightChecked) checked[questionId] = true;
+    }
+    result[id] = {
+      ...right, ...left, ...newer,
+      completed: uniqueStrings(right.completed, left.completed),
+      answers, checked,
+      finished: left.finished === true || right.finished === true,
+    };
+  }
+  return result;
 }
 
 /** Merge two account snapshots without replacing progress made on either device. */
@@ -107,6 +158,8 @@ export function mergeProgressStates(localValue: unknown, remoteValue: unknown): 
   }
 
   merged.exams = mergeExamProgress(local.exams, remote.exams);
+  merged.lessonReviewQueue = mergeLessonReviewLists(local.lessonReviewQueue, remote.lessonReviewQueue);
+  merged.lessonProgress = mergeLessonProgressMaps(local.lessonProgress, remote.lessonProgress);
 
   const oralHistory = new Map<string, AnyRecord>();
   for (const item of [...(Array.isArray(remote.aiOralHistory) ? remote.aiOralHistory : []), ...(Array.isArray(local.aiOralHistory) ? local.aiOralHistory : [])]) {
@@ -135,7 +188,9 @@ export function mergeProgressStates(localValue: unknown, remoteValue: unknown): 
   } else {
     const localDate = Date.parse(String(localDaily.date || ''));
     const remoteDate = Date.parse(String(remoteDaily.date || ''));
-    merged.dailyQuest = localDate >= remoteDate ? localDaily : remoteDaily;
+    const localValid = Number.isFinite(localDate);
+    const remoteValid = Number.isFinite(remoteDate);
+    merged.dailyQuest = localValid && !remoteValid ? localDaily : remoteValid && !localValid ? remoteDaily : localValid && remoteValid ? (localDate >= remoteDate ? localDaily : remoteDaily) : (Object.keys(localDaily).length ? localDaily : remoteDaily);
   }
 
   return merged;

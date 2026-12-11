@@ -138,11 +138,12 @@ export default function WorldBossExam({ onExamComplete,initialWorldId,challengeI
     if (!session || !question || answered || answerSubmitting || result) return;
     setAnswerSubmitting(true);
     let isCorrect=selected!==null&&selected===question.correct;
+    let resolvedQuestion=question;
     if(challengeId&&challengeAttemptId){
       try{
         const response=await fetch('/api/challenges/'+challengeId+'/answer',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({attemptId:challengeAttemptId,index:questionIndex,answer:selected===null?-1:selected})});
         const data=await response.json();if(!response.ok)throw new Error(data.error||'Could not record challenge answer');
-        isCorrect=!!data.correct;setLastAnswerFeedback(String(data.feedback||''));
+        isCorrect=!!data.correct;resolvedQuestion={...question,correct:Number(data.correctIndex),feedback:String(data.feedback||'')};setLastAnswerFeedback(String(data.feedback||''));
       }catch(error){setLoadError(error instanceof Error?error.message:'Could not record challenge answer');setAnswerSubmitting(false);return;}
     }else if(bossAttemptId){
       try{
@@ -159,7 +160,7 @@ export default function WorldBossExam({ onExamComplete,initialWorldId,challengeI
       setBossHp(value => Math.max(0, value - damageForCombo(nextCombo)));
     } else {
       void errorHaptic();
-      const nextMissed = [...missed, question];
+      const nextMissed = [...missed, resolvedQuestion];
       const nextHearts = hearts - (question.criticalSafety ? 1 : 0);
       setMissed(nextMissed); setCombo(0);
       if (question.criticalSafety) setHearts(nextHearts);

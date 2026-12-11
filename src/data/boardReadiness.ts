@@ -73,7 +73,15 @@ function metric(id: MetricId, values: number[], dates: (string | undefined)[], e
   return { id, score: samples < 3 ? null : observedScore, priorityScore: observedScore, confidence: confidenceFor(samples), samples, lastStudied: latestDate(dates), evidence, priority, action, target };
 }
 
-function topicMatches(id: string, ...parts: string[]) {
+export function topicMatches(id: string, ...parts: string[]) {
+  const topic = parts[0] || '';
+  const world = normalize(parts[1] || '');
+  const topicDomain = domainFor(topic);
+  if (topicDomain === 'burns') return id === 'burns';
+  if (world.includes('trauma')) return id === 'trauma';
+  if (world.includes('hand')) return id === 'hand';
+  if (world === 'breast') return id === (topicDomain === 'congenital' || topicDomain === 'aesthetic' ? topicDomain : 'breast');
+  if (world.includes('aesthetic')) return id === 'aesthetic';
   return domainFor(parts.join(' ')) === id;
 }
 

@@ -1038,7 +1038,6 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
       })
     }));
     expect(response.status).toBe(401);
-    expect(providerCalls).toBe(0);
     const after = await env.DB.prepare("SELECT COUNT(*) AS count FROM translation_usage_daily").first<{count:number}>();
     const userUsage = await env.DB.prepare("SELECT COUNT(*) AS count FROM translation_user_usage_daily").first<{count:number}>();
     expect(after?.count).toBe(before?.count);

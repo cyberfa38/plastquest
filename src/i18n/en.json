@@ -103,7 +103,7 @@
   "boardReadiness.action.case": "Open clinical cases",
   "boardReadiness.action.oral": "Practice with AI",
   "boardReadiness.samples": "performance signals",
-  "boardReadiness.disclaimer": "Readiness is an estimate from recorded activity, not a prediction of examination outcome. Categories with fewer than three scored signals show no percentage.",
+  "boardReadiness.disclaimer": "Each dimension is shown separately; PLASTQUEST does not combine them into a single readiness score. Fewer than three observations show Insufficient data. Case completion alone is not a scored performance result.",
   "boardReadiness.category.congenital": "Congenital",
   "boardReadiness.category.trauma": "Trauma",
   "boardReadiness.category.burns": "Burns",
@@ -113,5 +113,15 @@
   "boardReadiness.category.aesthetic": "Aesthetic",
   "boardReadiness.category.breast": "Breast",
   "boardReadiness.moderate": "Moderate confidence",
-  "boardReadiness.high": "High confidence"
+  "boardReadiness.high": "High confidence",
+  "boardReadiness.summary": "evidence indicators have enough data across all eight domains",
+  "boardReadiness.indicators": "indicators supported",
+  "boardReadiness.lastStudied": "Last activity",
+  "boardReadiness.metric.coverage": "Curriculum Coverage",
+  "boardReadiness.metric.retention": "Flashcard Retention",
+  "boardReadiness.metric.cases": "Clinical Case Performance",
+  "boardReadiness.metric.boss": "Boss Exam Performance",
+  "boardReadiness.metric.oral": "Oral Examination Skills",
+  "boardReadiness.action.flashcards": "Review flashcards",
+  "boardReadiness.action.boss": "Open domain Boss Exam"
 }

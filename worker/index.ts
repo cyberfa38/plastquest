@@ -2281,7 +2281,11 @@ ${chunk}`;
             if(alreadyAwarded)return json({awarded:0,duplicate:true});
             return json({error:"server_verified_xp_required"},403);
           }
-          if(source==="learn"){\n            const alreadyAwarded=await env.DB!.prepare("SELECT id FROM xp_transactions WHERE user_id=? AND idempotency_key=?").bind(user.id,key).first();\n            if(alreadyAwarded)return json({awarded:0,duplicate:true});\n            return json({error:"server_verified_xp_required"},403);\n          }\n          if(source==="oral"){
+          if(source==="learn"){
+            const alreadyAwarded=await env.DB!.prepare("SELECT id FROM xp_transactions WHERE user_id=? AND idempotency_key=?").bind(user.id,key).first();
+            if(alreadyAwarded)return json({awarded:0,duplicate:true});
+            return json({error:"server_verified_xp_required"},403);
+          }\n          if(source==="oral"){
             const alreadyAwarded=await env.DB!.prepare("SELECT id FROM xp_transactions WHERE user_id=? AND idempotency_key=?").bind(user.id,key).first();
             if(alreadyAwarded)return json({awarded:0,duplicate:true});
             if(!key.startsWith("oral-exam:"))return json({error:"server_verified_xp_required"},403);

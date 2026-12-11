@@ -107,6 +107,26 @@ function periodBounds(period:RankingPeriod, now=new Date()){
 }
 const XP_CAPS:Record<string,{amount:number;daily:number}>={learn:{amount:10,daily:100},recall:{amount:15,daily:150},case:{amount:30,daily:180},oral:{amount:75,daily:150},review:{amount:10,daily:100},boss:{amount:50,daily:250},quest:{amount:60,daily:300},achievement:{amount:100,daily:300}};
 const XP_GLOBAL_DAILY_CAP=500;
+type VerifiedActivitySource = "study" | "flashcard" | "boss" | "rematch" | "oral" | "challenge" | "flap_drill";
+type VerifiedStreakStatus = {currentStreak:number;longestStreak:number;activeToday:boolean;lastActivityDay:string|null;claimedMilestones:number[];newlyAwardedMilestones:number[];milestoneAwardedXP:number};
+async function recordVerifiedActivityAndSyncStreak(env:Env,userId:string,source:VerifiedActivitySource|null):Promise<VerifiedStreakStatus>{
+  if(!env.DB)throw new Error("database_not_configured");
+  if(source)await env.DB.prepare("INSERT OR IGNORE INTO verified_activity_days(user_id,activity_day,first_source) VALUES(?,date('now'),?)").bind(userId,source).run();
+  const rows=await env.DB.prepare("SELECT activity_day FROM verified_activity_days WHERE user_id=? ORDER BY activity_day DESC").bind(userId).all<{activity_day:string}>();
+  const days=(rows.results||[]).map(row=>row.activity_day).filter(Boolean);
+  const today=new Date().toISOString().slice(0,10),yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);
+  const activeToday=days.includes(today),lastActivityDay=days[0]||null,dayMs=(v:string)=>Date.parse(v+"T00:00:00.000Z");
+  let currentStreak=0,cursor=lastActivityDay===today?today:lastActivityDay===yesterday?yesterday:"";
+  if(cursor)for(const day of days){if(day===cursor){currentStreak++;cursor=new Date(dayMs(cursor)-86400000).toISOString().slice(0,10);}else if(day<cursor)break;}
+  let longestStreak=0,run=0,previous:number|null=null;
+  for(const day of [...days].sort()){const stamp=dayMs(day);run=previous!==null&&stamp-previous===86400000?run+1:1;longestStreak=Math.max(longestStreak,run);previous=stamp;}
+  const milestones=[{days:3,xp:75},{days:7,xp:200},{days:14,xp:400},{days:30,xp:1000}],newlyAwardedMilestones:number[]=[];
+  let milestoneAwardedXP=0;
+  for(const m of milestones){if(currentStreak<m.days)continue;const inserted=await env.DB.prepare("INSERT OR IGNORE INTO xp_transactions(id,user_id,source,amount,idempotency_key,metadata_json) VALUES(?,?,'quest',?,?,?)").bind(crypto.randomUUID(),userId,m.xp,"streak:"+m.days,JSON.stringify({verification:"server-streak",days:m.days})).run();if((inserted.meta?.changes||0)>0){newlyAwardedMilestones.push(m.days);milestoneAwardedXP+=m.xp;}}
+  const claimed=await env.DB.prepare("SELECT idempotency_key FROM xp_transactions WHERE user_id=? AND idempotency_key IN ('streak:3','streak:7','streak:14','streak:30')").bind(userId).all<{idempotency_key:string}>();
+  const claimedMilestones=(claimed.results||[]).map(r=>Number(r.idempotency_key.slice(7))).filter(Number.isFinite).sort((a,b)=>a-b);
+  return {currentStreak,longestStreak,activeToday,lastActivityDay,claimedMilestones,newlyAwardedMilestones,milestoneAwardedXP};
+}
 
 async function recordAudioTranscriptionMetric(
   env: Env,
@@ -1994,10 +2014,15 @@ ${chunk}`;
         const rows = await env.DB!.prepare("SELECT id, schema_version, created_at FROM progress_sync_snapshots WHERE user_id = ? ORDER BY created_at DESC LIMIT 20").bind(sessionResult.user.id).all<{id:string;schema_version:number;created_at:string}>();
         return json({ history: rows.results || [] });
       }
-      if (url.pathname.startsWith("/api/ranking") || url.pathname.startsWith("/api/challenges") || url.pathname.startsWith("/api/boss-exams") || url.pathname.startsWith("/api/study-sessions") || url.pathname.startsWith("/api/flashcards") || url.pathname.startsWith("/api/rematch") || url.pathname.startsWith("/api/flap-drills")) {
+      if (url.pathname.startsWith("/api/ranking") || url.pathname.startsWith("/api/challenges") || url.pathname.startsWith("/api/boss-exams") || url.pathname.startsWith("/api/study-sessions") || url.pathname.startsWith("/api/flashcards") || url.pathname.startsWith("/api/rematch") || url.pathname.startsWith("/api/flap-drills") || url.pathname.startsWith("/api/streaks")) {
         const sessionResult = await requireSession(request, env, url.origin);
         if (sessionResult.ok === false) return sessionResult.response;
         const user=sessionResult.user; await ensureProfile(env,user);
+        if(url.pathname==="/api/streaks/status" && request.method==="GET"){
+          if(!env.DB)return json({error:"database_not_configured"},503);
+          const status=await recordVerifiedActivityAndSyncStreak(env,user.id,null);
+          return json({...status,nextMilestone:[3,7,14,30].find(days=>days>status.currentStreak)||null});
+        }
         if(url.pathname==="/api/rematch/answer" && request.method==="POST"){
           if(!env.DB)return json({error:"database_not_configured"},503);
           let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
@@ -2028,7 +2053,8 @@ ${chunk}`;
             const inserted=await env.DB.batch(statements);
             for(const result of inserted)awardedXP+=(result.meta?.changes||0)>0?10:0;
           }
-          return json({correct,correctIndex:row.correct_index,feedback:question.feedback||"",correctStreak,rematchAttempts:attempts,mastered,awardedXP});
+          const streak=await recordVerifiedActivityAndSyncStreak(env,user.id,"rematch");
+          return json({correct,correctIndex:row.correct_index,feedback:question.feedback||"",correctStreak,rematchAttempts:attempts,mastered,awardedXP,streak});
         }
         if(url.pathname==="/api/flashcards/review" && request.method==="POST"){
           if(!env.DB)return json({error:"database_not_configured"},503);
@@ -2046,13 +2072,14 @@ ${chunk}`;
           const last=await env.DB.prepare("SELECT reviewed_at FROM verified_flashcard_reviews WHERE user_id=? ORDER BY reviewed_at DESC LIMIT 1").bind(user.id).first<{reviewed_at:string}>();
           if(last&&Date.now()-Date.parse(last.reviewed_at.replace(" ","T")+"Z")<3000)return json({error:"flashcard_review_too_fast",minimumIntervalSeconds:3},429);
           await env.DB.prepare("INSERT INTO verified_flashcard_reviews(id,user_id,card_id,rating) VALUES(?,?,?,?)").bind(crypto.randomUUID(),user.id,cardId,rating).run();
-          if(rating==="again")return json({recorded:true,awardedXP:0,duplicate:false});
+          const streak=await recordVerifiedActivityAndSyncStreak(env,user.id,"flashcard");
+          if(rating==="again")return json({recorded:true,awardedXP:0,duplicate:false,streak});
           const inserted=await env.DB.prepare(
             "INSERT OR IGNORE INTO xp_transactions(id,user_id,source,amount,idempotency_key,metadata_json) SELECT ?,?,'recall',1,?,? WHERE (SELECT COALESCE(SUM(amount),0) FROM xp_transactions WHERE user_id=? AND created_at>=date('now')) + 1 <= ? AND (SELECT COALESCE(SUM(amount),0) FROM xp_transactions WHERE user_id=? AND source='recall' AND created_at>=date('now')) + 1 <= ?"
           ).bind(crypto.randomUUID(),user.id,idempotencyKey,JSON.stringify({cardId,rating,verification:"server-flashcard-review"}),user.id,XP_GLOBAL_DAILY_CAP,user.id,XP_CAPS.recall.daily).run();
           if((inserted.meta?.changes||0)===1){
             await env.DB.prepare("INSERT OR IGNORE INTO verified_flashcard_daily_rewards(user_id,card_id,review_day,xp_amount) VALUES(?,?,?,1)").bind(user.id,cardId,reviewDay).run();
-            return json({recorded:true,awardedXP:1,duplicate:false});
+            return json({recorded:true,awardedXP:1,duplicate:false,streak});
           }
           const priorAfterRace=await env.DB.prepare("SELECT amount FROM xp_transactions WHERE user_id=? AND idempotency_key=?").bind(user.id,idempotencyKey).first<{amount:number}>();
           if(priorAfterRace)return json({recorded:true,awardedXP:0,duplicate:true});
@@ -2135,7 +2162,8 @@ ${chunk}`;
             env.DB.prepare("SELECT COALESCE(SUM(amount),0) AS total FROM xp_transactions WHERE user_id=? AND created_at>=date('now')").bind(user.id).first<{total:number}>()
           ]):[null,null,null,null];
           const dailyCapReached=correct&&!reward&&(Number(dailyTotal?.total||0)+10>60||Number(recallTotal?.total||0)+10>XP_CAPS.recall.daily||Number(globalTotal?.total||0)+10>XP_GLOBAL_DAILY_CAP);
-          return json({correct,correctOptionId:key.correctOptionId,explanation:key.explanation,nextIndex,completed,awardedXP,duplicate:correct&&!!reward&&awardedXP===0,dailyCapReached});
+          const streak=await recordVerifiedActivityAndSyncStreak(env,user.id,"flap_drill");
+          return json({correct,correctOptionId:key.correctOptionId,explanation:key.explanation,nextIndex,completed,awardedXP,duplicate:correct&&!!reward&&awardedXP===0,dailyCapReached,streak});
         }
         if(url.pathname==="/api/study-sessions/start" && request.method==="POST"){
           if(!env.DB)return json({error:"database_not_configured"},503);
@@ -2190,7 +2218,8 @@ ${chunk}`;
             if(priorAward)awardedXP=priorAward.amount;
           }
           await env.DB.prepare("UPDATE verified_study_sessions SET status='completed',awarded_xp=?,completed_at=CURRENT_TIMESTAMP,last_activity_at=CURRENT_TIMESTAMP WHERE id=? AND user_id=? AND status='started'").bind(awardedXP,id,user.id).run();
-          return json({completed:true,awardedXP,duplicate:false});
+          const streak=await recordVerifiedActivityAndSyncStreak(env,user.id,"study");
+          return json({completed:true,awardedXP,duplicate:false,streak});
         }
         if(url.pathname==="/api/ranking/members/block" && request.method==="POST"){
           let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
@@ -2314,7 +2343,8 @@ ${chunk}`;
           const awardedXP=Number(ledger?.total)||0;
           await env.DB!.prepare("UPDATE verified_boss_exam_attempts SET status='submitted',score=?,max_score=?,awarded_xp=?,submitted_at=CURRENT_TIMESTAMP WHERE id=? AND user_id=? AND status='started'")
             .bind(score,maxScore,awardedXP,attemptId,user.id).run();
-          return json({score,maxScore,awardedXP,duplicate:false});
+          const streak=await recordVerifiedActivityAndSyncStreak(env,user.id,"boss");
+          return json({score,maxScore,awardedXP,duplicate:false,streak});
         }
         if(url.pathname==="/api/challenges/friends" && request.method==="GET"){
           const rows=await env.DB!.prepare("SELECT p.user_id,p.display_name FROM member_friends f JOIN member_profiles p ON p.user_id=f.friend_user_id WHERE f.user_id=? AND f.status='accepted' ORDER BY p.display_name").bind(user.id).all<{user_id:string;display_name:string}>();
@@ -2405,7 +2435,8 @@ ${chunk}`;
               if(!results[0]?.meta?.changes||!results[1]?.meta?.changes)return json({error:"score_already_submitted"},409);
               const awardedXP=challengeXP>0&&results[2]?.meta?.changes?challengeXP:0;
               const updated=await env.DB!.prepare("SELECT * FROM friend_challenges WHERE id=?").bind(id).first<any>();
-              return json({status:updated.status,score,maxScore,awardedXP,challenge:updated});
+              const streak=await recordVerifiedActivityAndSyncStreak(env,user.id,"challenge");
+              return json({status:updated.status,score,maxScore,awardedXP,challenge:updated,streak});
             }
             if(!["facial-trauma","panfacial-trauma"].includes(challenge.case_id||""))return json({error:"verified_boss_exam_required"},400);
             const answers=body?.answers;
@@ -2425,13 +2456,15 @@ ${chunk}`;
             if(!submitResults[0]?.meta?.changes)return json({error:"score_already_submitted"},409);
             const awardedXP=challengeXP>0&&submitResults[1]?.meta?.changes?challengeXP:0;
             const updated=await env.DB!.prepare("SELECT * FROM friend_challenges WHERE id=?").bind(id).first<any>();
-            return json({status:updated.status,score,maxScore,awardedXP,challenge:updated});
+            const streak=await recordVerifiedActivityAndSyncStreak(env,user.id,"challenge");
+            return json({status:updated.status,score,maxScore,awardedXP,challenge:updated,streak});
           }
           return json({error:"unknown_action"},404);
         }
         if(url.pathname==="/api/ranking/xp" && request.method==="POST"){
           let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
           const source=String(body?.source||"");const key=String(body?.idempotencyKey||"");
+          if(key.startsWith("streak:"))return json({error:"server_verified_xp_required"},403);
           const rule=XP_CAPS[source];if(!rule||key.length<8||key.length>128)return json({error:"invalid_xp_event"},400);
           const requested=Number(body.amount);const amount=Math.floor(requested);
           if(!Number.isFinite(amount)||amount<1||amount>rule.amount)return json({error:"xp_amount_out_of_range",max:rule.amount},400);
@@ -3098,6 +3131,7 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
             await env.DB!.prepare(
               "INSERT OR IGNORE INTO xp_transactions(id,user_id,source,amount,idempotency_key,metadata_json) SELECT ?,?,'oral',?,?,? WHERE (SELECT COALESCE(SUM(amount),0) FROM xp_transactions WHERE user_id=? AND created_at>=date('now')) + ? <= ? AND (SELECT COALESCE(SUM(amount),0) FROM xp_transactions WHERE user_id=? AND source='oral' AND created_at>=date('now')) + ? <= ?"
             ).bind(crypto.randomUUID(),sessionResult.user.id,oralXp,"oral-exam:"+oralSessionId,JSON.stringify({sessionId:oralSessionId,topic,score:result.score,maxScore:10}),sessionResult.user.id,oralXp,XP_GLOBAL_DAILY_CAP,sessionResult.user.id,oralXp,XP_CAPS.oral.daily).run();
+            result.streak = await recordVerifiedActivityAndSyncStreak(env,sessionResult.user.id,"oral");
             result.sessionId = oralSessionId;
           } else {
             const savedTurn = await env.DB!.prepare("UPDATE ai_oral_exam_sessions SET turns_json=?,current_question=?,feedback=?,pending_question='',pending_answer='',version=version+1,in_flight_token=NULL,in_flight_expires_at=NULL,updated_at=CURRENT_TIMESTAMP WHERE id=? AND user_id=? AND status='active' AND version=? AND in_flight_token=?")

@@ -43,13 +43,14 @@ async function createAuthenticatedUser() {
   return { cookie, userId: user!.id };
 }
 
-async function postAi(path: string, cookie: string, body: unknown) {
+async function postAi(path: string, cookie: string, body: unknown, extraHeaders: Record<string,string> = {}) {
   return exports.default.fetch(new Request(`https://example.com${path}`, {
     method: "POST",
     headers: {
       "content-type": "application/json",
       cookie,
       origin: "https://example.com",
+      ...extraHeaders,
     },
     body: JSON.stringify(body),
   }));
@@ -404,6 +405,58 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     const response=await postAi("/api/ranking/xp",cookie,{source:"learn",amount:10,idempotencyKey:"topic:large-meta",metadata:{payload:"x".repeat(1100)}});
     expect(response.status).toBe(400);
     expect((await response.json() as {error:string})).toMatchObject({error:"xp_metadata_too_large"});
+  });
+
+  it("rejects out-of-range Evaluator scores and releases the reserved credit", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    mockGemini({
+      score: 85, maxScore: 100, overall: "Invalid score scale.",
+      strengths: ["Structured answer"], missingPoints: [], criticalOmissions: [],
+      clinicalReasoning: "Clinical reasoning was assessed.", communication: "Communication was assessed.",
+      improvedAnswer: "A structured answer.", nextDrill: "Repeat the case.", weakPointTags: ["clinical assessment"],
+    });
+    const response = await postAi("/api/ai/evaluate", cookie, {
+      topic: "Hand trauma", question: "How would you assess this injury?",
+      answer: "I would assess the wound, circulation, sensation and tendon function.",
+    });
+    expect(response.status).toBe(502);
+    const saved = await env.DB.prepare("SELECT COUNT(*) AS count FROM ai_evaluations WHERE user_id=?").bind(userId).first<{count:number}>();
+    expect(saved?.count).toBe(0);
+    expect(await usageFor(userId, "ai_evaluator")).toEqual({ used: 0, reserved: 0 });
+  });
+
+  it("replays an Evaluator request with the same idempotency key without another provider call", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    let providerCalls = 0;
+    network.use(http.post(GEMINI_URL, () => {
+      providerCalls += 1;
+      return geminiSuccess({
+        score: 7.56, maxScore: 10, overall: "A good structured answer.",
+        strengths: ["Good clinical assessment"], missingPoints: ["Add targeted investigations."],
+        criticalOmissions: [], clinicalReasoning: "The reasoning was appropriate.",
+        communication: "The answer was clear.", improvedAnswer: "I would assess the patient systematically and plan treatment.",
+        nextDrill: "Practise investigations.", weakPointTags: ["vascular-assessment"],
+      });
+    }));
+    const body = {
+      topic: "Hand trauma", question: "How would you assess this injury?",
+      answer: "I would assess the wound, circulation, sensation and tendon function.",
+    };
+    const headers = { "Idempotency-Key": "evaluator-idempotency-001" };
+    const first = await postAi("/api/ai/evaluate", cookie, body, headers);
+    const second = await postAi("/api/ai/evaluate", cookie, body, headers);
+    expect(first.status).toBe(200);
+    expect(second.status).toBe(200);
+    expect(providerCalls).toBe(1);
+    const firstBody = await first.json() as any;
+    const secondBody = await second.json() as any;
+    expect(firstBody.evaluation.score).toBe(7.6);
+    expect(firstBody.evaluation.maxScore).toBe(10);
+    expect(firstBody.evaluation.weakPointTags).toContain("vascular-assessment");
+    expect(secondBody.evaluationId).toBe(firstBody.evaluationId);
+    const saved = await env.DB.prepare("SELECT COUNT(*) AS count FROM ai_evaluations WHERE user_id=?").bind(userId).first<{count:number}>();
+    expect(saved?.count).toBe(1);
+    expect(await usageFor(userId, "ai_evaluator")).toEqual({ used: 1, reserved: 0 });
   });
 
   it("rejects an Evaluator request at the Free daily limit without calling Gemini", async () => {

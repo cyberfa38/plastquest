@@ -221,7 +221,7 @@ async function fetchRevenueCatEntitlementSnapshot(
     const expiryMs = entitlement?.expires_date ? Date.parse(entitlement.expires_date) : null;
     const graceMs = entitlement?.grace_period_expires_date ? Date.parse(entitlement.grace_period_expires_date) : null;
     const active = !!entitlement && (
-      entitlement.expires_date == null ||
+      entitlement.expires_date === null ||
       (Number.isFinite(expiryMs) && Number(expiryMs) > now) ||
       (Number.isFinite(graceMs) && Number(graceMs) > now)
     );
@@ -973,14 +973,14 @@ export default {
         const transferAccounts: Array<{id:string;name:string|null}> = [];
         let account: {id:string;name:string|null}|null = null;
         if (isTransfer) {
-          const transferIds = [...new Set([...transferFrom, ...transferTo])];
+          const transferIds = [...new Set([...transferFrom, ...transferTo])].slice(0, 20);
           const placeholders = transferIds.map(() => "?").join(",");
           const found = await env.DB.prepare("SELECT id,name FROM user WHERE id IN (" + placeholders + ")").bind(...transferIds).all<{id:string;name:string|null}>();
           transferAccounts.push(...(found.results || []));
         } else {
           const candidateIds = [...new Set([incomingAppUserId, originalAppUserId, ...aliases].filter(Boolean))];
           const directAccount = await env.DB.prepare("SELECT id,name FROM user WHERE id=?").bind(incomingAppUserId).first<{id:string;name:string|null}>();
-          const fallbackIds = candidateIds.filter(id => id !== incomingAppUserId);
+          const fallbackIds = candidateIds.filter((id: string) => id !== incomingAppUserId);
           const fallbackPlaceholders = fallbackIds.map(() => "?").join(",");
           account = directAccount || (fallbackIds.length ? await env.DB.prepare("SELECT id,name FROM user WHERE id IN (" + fallbackPlaceholders + ") LIMIT 1").bind(...fallbackIds).first<{id:string;name:string|null}>() : null);
           if (!account) return json({ error: "revenuecat_app_user_not_found" }, 404);
@@ -992,9 +992,10 @@ export default {
         if (isTransfer || (reconcileRefund && env.REVENUECAT_API_KEY)) {
           const accountsToReconcile = isTransfer ? transferAccounts : (account ? [account] : []);
           try {
-            for (const item of accountsToReconcile) {
-              snapshots.set(item.id, await fetchRevenueCatEntitlementSnapshot(env, item.id, requiredEntitlement));
-            }
+            const reconciled = await Promise.all(accountsToReconcile.map(async item => (
+              [item.id, await fetchRevenueCatEntitlementSnapshot(env, item.id, requiredEntitlement)] as const
+            )));
+            for (const [id, snapshot] of reconciled) snapshots.set(id, snapshot);
           } catch (error) {
             console.error("revenuecat_subscriber_reconciliation_failed", error instanceof Error ? error.message : "unknown");
             return json({ error: "revenuecat_subscriber_reconciliation_failed" }, 503);
@@ -1035,7 +1036,7 @@ export default {
         }
 
         const storedAppUserId = isTransfer
-          ? (transferTo.find(id => transferAccounts.some(item => item.id === id)) || transferTo[0] || ("transfer:" + eventId)).slice(0,200)
+          ? (transferTo.find((id: string) => transferAccounts.some(item => item.id === id)) || transferTo[0] || ("transfer:" + eventId)).slice(0,200)
           : account!.id;
         const statements = [
           env.DB.prepare("INSERT OR IGNORE INTO subscription_events(event_id,event_type,app_user_id,product_id,entitlement_ids_json,event_timestamp_ms,payload_json) VALUES(?,?,?,?,?,?,?)")

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { calculateBoardReadiness } from './boardReadiness';
+import { calculateBoardReadiness, domainFor } from './boardReadiness';
 
 const score = (result: ReturnType<typeof calculateBoardReadiness>[number], id: string) => result.metrics.find(metric => metric.id === id)!;
 
@@ -31,16 +31,9 @@ describe('Board Readiness evidence model', () => {
   });
 
   it('does not classify melanoma as Burns or carpal tunnel as Congenital', () => {
-    const results = calculateBoardReadiness({
-      flashcardProgress: {
-        'known-melanoma-card': { lastRating: 'easy', lastReviewedAt: '2026-12-10', repetitions: 4 },
-        'known-carpal-card': { lastRating: 'good', lastReviewedAt: '2026-12-10', repetitions: 3 },
-      },
-    });
-    expect(score(results.find(item => item.id === 'tumours')!, 'retention').samples).toBeGreaterThan(0);
-    expect(score(results.find(item => item.id === 'burns')!, 'retention').samples).toBe(0);
-    expect(score(results.find(item => item.id === 'hand')!, 'retention').samples).toBeGreaterThan(0);
-    expect(score(results.find(item => item.id === 'congenital')!, 'retention').samples).toBe(0);
+    expect(domainFor('Melanoma · Skin & Soft Tissue')).toBe('tumours');
+    expect(domainFor('Carpal Tunnel Syndrome · Hand & Upper Extremity')).toBe('hand');
+    expect(domainFor('Burn contracture · Skin & Soft Tissue')).toBe('burns');
   });
 
   it('does not prioritize mastered weak points', () => {

@@ -1,5 +1,6 @@
 import {useEffect,useRef,useState} from 'react';
 import {Send,RotateCcw,Sparkles,ShieldAlert} from 'lucide-react';
+import {useI18n} from '../i18n';
 type Turn={question:string;answer:string};
 type SavedExamSession={id:string;topic:string;examProfile:ExamProfile;status:'active'|'completed';turnCount:number;updatedAt:string};
 type OralRecord={sessionId:string;date:string;topic:string;score:number;maxScore:number;xpAwarded:number;weakPoints:string[];rubricScores?:Record<string,number>};type ExamProfile='EBOPRAS'|'ABPS';type Entitlements={plan:'free'|'pro';features?:{ai_oral_exam?:{limit:number;used:number;remaining:number}};resetsAt?:string};type Props={onComplete?:(record:OralRecord)=>void;initialTopic?:string|null;onQuotaReached?:()=>void};type QuestionReview={question:string;candidateAnswer:string;missingPoints:string[];idealAnswer:string;expectedPoints:string[];whyItMatters:string};type OralExamResponse={sessionId?:string;caseSummary?:string;prioritizedAssessment?:string[];focusedHistoryAndExamination?:string[];investigations?:{test:string;purpose:string;expectedFinding:string}[];likelyDiagnosisAndClassification?:string;stepByStepManagement?:{step:string;action:string;rationale:string}[];biologicalOptimization?:string[];perioperativePlan?:string[];complicationsAndMonitoring?:{complication:string;monitoring:string;action:string}[];rehabilitationAndFollowUp?:string[];idealOralAnswer?:string;nextQuestion?:string;examinerFeedback?:string;finished?:boolean;summary?:string;score?:number;maxScore?:number;strengths?:string[];criticalOmissions?:string[];weakPointTags?:string[];rubricScores?:Record<string,number>;questionReviews?:QuestionReview[]};
@@ -74,6 +75,7 @@ function normalizeOralExamResponse(value: unknown): OralExamResponse | null {
 }
 const topics=["Hand injury","Panfacial trauma","Breast reconstruction","Burns","Cleft lip and palate","Free flap complications","Peripheral nerve injury","Flexor tendon injury"];
 export default function AIOralExam({onComplete,initialTopic,onQuotaReached}:Props){
+ const {t}=useI18n();
  const [topic,setTopic]=useState(initialTopic||topics[0]);
  const [examProfile,setExamProfile]=useState<ExamProfile>('EBOPRAS');
  const availableTopics=topics;
@@ -127,6 +129,7 @@ export default function AIOralExam({onComplete,initialTopic,onQuotaReached}:Prop
    let d:any=null;try{d=await r.json()}catch{d=null}
    if(!r.ok){
     if(r.status===429&&(d?.error==='ai_quota_exceeded'||d?.error==='quota_exceeded')){onQuotaReached?.();throw new Error('Your daily AI Oral Exam quota is used up. Upgrade options are available in PLASTQUEST Pro.')}
+    if(r.status===503&&d?.error==='ai_capacity_temporarily_paused')throw new Error('ai_capacity_temporarily_paused');
     if(r.status===401)throw new Error('Please sign in or create a PLASTQUEST account first. Your exam session requires an authenticated account.');
     if(r.status===409&&d?.error==='oral_exam_session_conflict')throw new Error('This exam session has changed. Reload the saved session and try again.');
     if(r.status===409&&d?.error==='oral_exam_session_busy')throw new Error('This exam step is already processing. Please wait a moment, then reload your saved exam.');
@@ -135,7 +138,7 @@ export default function AIOralExam({onComplete,initialTopic,onQuotaReached}:Prop
    }
    fetch('/api/entitlements',{credentials:'include'}).then(x=>x.ok?x.json():null).then(x=>{if(x)setEntitlements(x)}).catch(()=>{});
    return d as OralExamResponse;
-  }catch(e){const message=e instanceof Error?e.message:'';const safeMessages=['Your daily AI Oral Exam','Please sign in','This exam session has changed','This exam step is already processing','The oral examination is temporarily','We could not continue'];setError(safeMessages.some(prefix=>message.startsWith(prefix))?message:'The oral examination is temporarily unavailable. Your saved session is safe—please try again shortly.');return null}
+  }catch(e){const message=e instanceof Error?e.message:'';const safeMessages=['Your daily AI Oral Exam','Please sign in','This exam session has changed','This exam step is already processing','The oral examination is temporarily','We could not continue'];setError(message==='ai_capacity_temporarily_paused'?t('ai.capacityPaused'):safeMessages.some(prefix=>message.startsWith(prefix))?message:'The oral examination is temporarily unavailable. Your saved session is safe—please try again shortly.');return null}
   finally{if(stage!=='start')void refreshSavedSessions();actionInFlightRef.current=false;setLoading(false);setLoadingMessage('')}
  }
  async function refreshSavedSessions(){try{const r=await fetch('/api/ai/oral-exam/sessions',{credentials:'include'});const d=await r.json();if(r.ok&&Array.isArray(d.sessions))setSavedSessions(d.sessions)}catch{}}

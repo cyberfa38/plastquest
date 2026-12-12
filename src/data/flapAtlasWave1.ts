@@ -31,15 +31,15 @@ export const flapAtlasWave1 = {
       "visuals": [
         {
           "id": "pmmc-anatomy",
-          "file": "pmmc-anatomy.webp",
+          "file": "pmmc-anatomy-approved.webp",
           "visualType": "ai_medical_illustration",
           "format": "webp",
-          "clinical_review_status": "pending_review",
+          "clinical_review_status": "approved",
           "landmarks": [
             {
               "id": "thoracoacromial-pectoral-branch",
-              "x": 0.19,
-              "y": 0.29,
+              "x": 27,
+              "y": 25,
               "label": {
                 "en": "Pectoral branch of thoracoacromial trunk",
                 "tr": "Torakoakromiyal trunkus pektoral dalı",
@@ -50,8 +50,8 @@ export const flapAtlasWave1 = {
             },
             {
               "id": "deep-muscle-surface",
-              "x": 0.45,
-              "y": 0.51,
+              "x": 48,
+              "y": 52,
               "label": {
                 "en": "Deep surface of pectoralis major",
                 "tr": "Pektoralis major derin yüzü",
@@ -62,8 +62,8 @@ export const flapAtlasWave1 = {
             },
             {
               "id": "internal-thoracic-perforators",
-              "x": 0.79,
-              "y": 0.48,
+              "x": 68,
+              "y": 55,
               "label": {
                 "en": "Internal thoracic perforators",
                 "tr": "Internal thoracic perforatörleri",
@@ -76,15 +76,15 @@ export const flapAtlasWave1 = {
         },
         {
           "id": "pmmc-design",
-          "file": "pmmc-design.webp",
+          "file": "pmmc-design-approved.webp",
           "visualType": "ai_medical_illustration",
           "format": "webp",
           "clinical_review_status": "pending_review",
           "landmarks": [
             {
               "id": "skin-paddle",
-              "x": 0.58,
-              "y": 0.53,
+              "x": 50,
+              "y": 56,
               "label": {
                 "en": "Inferomedial skin paddle concept",
                 "tr": "İnferomedial deri adası tasarımı",
@@ -95,8 +95,8 @@ export const flapAtlasWave1 = {
             },
             {
               "id": "rotation-arc",
-              "x": 0.65,
-              "y": 0.2,
+              "x": 70,
+              "y": 15,
               "label": {
                 "en": "Illustrative transfer direction",
                 "tr": "Örnek transfer yönü",
@@ -130,15 +130,15 @@ export const flapAtlasWave1 = {
       "visuals": [
         {
           "id": "ld-anatomy",
-          "file": "ld-anatomy.webp",
+          "file": "ld-anatomy-approved.webp",
           "visualType": "ai_medical_illustration",
           "format": "webp",
           "clinical_review_status": "pending_review",
           "landmarks": [
             {
               "id": "thoracodorsal-pedicle",
-              "x": 0.32,
-              "y": 0.45,
+              "x": 70,
+              "y": 28,
               "label": {
                 "en": "Thoracodorsal pedicle",
                 "tr": "Torakodorsal pedikül",
@@ -149,8 +149,8 @@ export const flapAtlasWave1 = {
             },
             {
               "id": "deep-muscle-entry",
-              "x": 0.52,
-              "y": 0.61,
+              "x": 60,
+              "y": 50,
               "label": {
                 "en": "Deep muscle entry",
                 "tr": "Kasın derin yüzüne giriş",
@@ -161,8 +161,8 @@ export const flapAtlasWave1 = {
             },
             {
               "id": "thoracodorsal-nerve",
-              "x": 0.27,
-              "y": 0.3,
+              "x": 71,
+              "y": 22,
               "label": {
                 "en": "Thoracodorsal nerve",
                 "tr": "Torakodorsal sinir",
@@ -175,15 +175,15 @@ export const flapAtlasWave1 = {
         },
         {
           "id": "ld-design",
-          "file": "ld-design.webp",
+          "file": "ld-design-approved.webp",
           "visualType": "ai_medical_illustration",
           "format": "webp",
           "clinical_review_status": "pending_review",
           "landmarks": [
             {
               "id": "skin-paddle",
-              "x": 0.42,
-              "y": 0.62,
+              "x": 45,
+              "y": 57,
               "label": {
                 "en": "Longitudinal skin paddle concept",
                 "tr": "Longitudinal deri adası tasarımı",
@@ -194,8 +194,8 @@ export const flapAtlasWave1 = {
             },
             {
               "id": "rotation-arc",
-              "x": 0.64,
-              "y": 0.26,
+              "x": 70,
+              "y": 10,
               "label": {
                 "en": "Illustrative axillary rotation direction",
                 "tr": "Aksiller rotasyon yönü",

@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { Check, Crown, RefreshCw, ShieldCheck, Sparkles, ExternalLink, LockKeyhole } from 'lucide-react';
-import { useI18n } from '../i18n';
 import { hasActiveProEntitlement, loadPurchaseOptions, purchasePlan, restorePurchases, type PurchaseOption, type PurchasePlan } from '../services/purchases';
 import LegalDocuments, { type LegalDocument } from './LegalDocuments';
 
@@ -10,7 +9,6 @@ type Entitlements = {
   productId?: string | null; currentPeriodStart?: string | null; currentPeriodEnd?: string | null;
   billing?: { provider?: string; purchasesEnabled?: boolean };
 };
-type Props = { onOpenPaywall: () => void };
 
 const benefits = [
   'Full AI Oral Exam practice allowance',
@@ -27,8 +25,7 @@ async function readEntitlements(): Promise<Entitlements | null> {
   return response.json();
 }
 
-export default function MembershipStore({ onOpenPaywall }: Props) {
-  const { t } = useI18n();
+export default function MembershipStore() {
   const [entitlement, setEntitlement] = useState<Entitlements | null>(null);
   const [options, setOptions] = useState<PurchaseOption[]>([]);
   const [available, setAvailable] = useState(false);

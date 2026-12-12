@@ -1,111 +1,12 @@
-import type { Dispatch, SetStateAction } from 'react';
+import { useEffect, useState, type Dispatch, type SetStateAction } from 'react';
 import LessonRenderer from './LessonRenderer';
-import { facialTraumaLesson } from './facialTraumaLesson';
-import { facialFracturesLesson } from './facialFracturesLesson';
-import { mandibularFracturesLesson } from './mandibularFracturesLesson';
-import { nasalReconstructionLesson } from './nasalReconstructionLesson';
-import { eyelidReconstructionLesson } from './eyelidReconstructionLesson';
-import { earReconstructionLesson } from './earReconstructionLesson';
-import { lipReconstructionLesson } from './lipReconstructionLesson';
-import { mandibularReconstructionLesson } from './mandibularReconstructionLesson';
-import { pharyngealOesophagealReconstructionLesson } from './pharyngealOesophagealReconstructionLesson';
-import { facialReanimationLesson } from './facialReanimationLesson';
-import { aestheticFacialAnatomyLesson } from './aestheticFacialAnatomyLesson';
-import { facialAnalysisLesson } from './facialAnalysisLesson';
-import { skinCareLesson } from './skinCareLesson';
-import { neurotoxinsLesson } from './neurotoxinsLesson';
-import { softTissueFillersLesson } from './softTissueFillersLesson';
-import { chemicalPeelsLesson } from './chemicalPeelsLesson';
-import { rhinoplastyLesson } from './rhinoplastyLesson';
-import { secondaryRhinoplastyLesson } from './secondaryRhinoplastyLesson';
-import { blepharoplastyLesson } from './blepharoplastyLesson';
-import { browLiftLesson } from './browLiftLesson';
-import { blepharoptosisLesson } from './blepharoptosisLesson';
-import { faceLiftLesson } from './faceLiftLesson';
-import { neckLiftLesson } from './neckLiftLesson';
-import { perioralRejuvenationLesson } from './perioralRejuvenationLesson';
-import { genioplastyLesson } from './genioplastyLesson';
-import { fatGraftingLesson } from './fatGraftingLesson';
-import { hairTransplantationLesson } from './hairTransplantationLesson';
-import { softTissueSarcomaLesson } from './softTissueSarcomaLesson';
-import { liposuctionLesson } from './liposuctionLesson';
-import { brachioplastyLesson } from './brachioplastyLesson';
-import { medialThighLiftLesson } from './medialThighLiftLesson';
-import { abdominoplastyLesson } from './abdominoplastyLesson';
-import { massiveWeightLossBodyContouringLesson } from './massiveWeightLossBodyContouringLesson';
-import { buttockAugmentationLesson } from './buttockAugmentationLesson';
-import { maleAestheticPlasticSurgeryLesson } from './maleAestheticPlasticSurgeryLesson';
-import { femaleAestheticGenitalPlasticSurgeryLesson } from './femaleAestheticGenitalPlasticSurgeryLesson';
-import { genderAffirmationSurgeryLesson } from './genderAffirmationSurgeryLesson';
-import { noninvasiveBodyContouringLesson } from './noninvasiveBodyContouringLesson';
-import { nasalTraumaLesson } from './nasalTraumaLesson';
-import { headNeckCancerLesson } from './headNeckCancerLesson';
-import { scalpCalvarialReconstructionLesson } from './scalpCalvarialReconstructionLesson';
-import { cheekReconstructionLesson } from './cheekReconstructionLesson';
-import { faceTransplantationLesson } from './faceTransplantationLesson';
-import { breastAnatomyEmbryologyLesson } from './breastAnatomyEmbryologyLesson';
-import { congenitalBreastDeformitiesLesson } from './congenitalBreastDeformitiesLesson';
-import { breastAugmentationLesson } from './breastAugmentationLesson';
-import { mastopexyLesson } from './mastopexyLesson';
-import { augmentationMastopexyLesson } from './augmentationMastopexyLesson';
-import { breastReductionLesson } from './breastReductionLesson';
-import { gynecomastiaLesson } from './gynecomastiaLesson';
-import { breastCancerLesson } from './breastCancerLesson';
-import { autologousBreastReconstructionLesson } from './autologousBreastReconstructionLesson';
-import { implantBasedBreastReconstructionLesson } from './implantBasedBreastReconstructionLesson';
-import { secondaryBreastReconstructionLesson } from './secondaryBreastReconstructionLesson';
-import { nippleAreolarReconstructionLesson } from './nippleAreolarReconstructionLesson';
-import { breastAssessmentLesson } from './breastAssessmentLesson';
-import { oncoplasticBreastSurgeryLesson } from './oncoplasticBreastSurgeryLesson';
-import { chestWallReconstructionLesson } from './chestWallReconstructionLesson';
-import { abdominalWallReconstructionLesson } from './abdominalWallReconstructionLesson';
-import { posteriorTrunkReconstructionLesson } from './posteriorTrunkReconstructionLesson';
-import { perinealReconstructionLesson } from './perinealReconstructionLesson';
-import { genitourinaryReconstructionLesson } from './genitourinaryReconstructionLesson';
-import { pressureSoresLesson } from './pressureSoresLesson';
-import { lowerExtremityReconstructionLesson } from './lowerExtremityReconstructionLesson';
-import { footUlcersLesson } from './footUlcersLesson';
-import { handAnatomyBiomechanicsLesson } from './handAnatomyBiomechanicsLesson';
-import { congenitalHandAnomaliesLesson } from './congenitalHandAnomaliesLesson';
-import { carpalBoneFracturesLesson } from './carpalBoneFracturesLesson';
-import { carpalInstabilityLesson } from './carpalInstabilityLesson';
-import { distalRadiusFracturesLesson } from './distalRadiusFracturesLesson';
-import { metacarpalPhalangealFracturesLesson } from './metacarpalPhalangealFracturesLesson';
-import { fingertipNailBedLesson } from './fingertipNailBedLesson';
-import { flexorTendonInjuriesLesson } from './flexorTendonInjuriesLesson';
-import { extensorTendonInjuriesLesson } from './extensorTendonInjuriesLesson';
-import { peripheralNerveReconstructionLesson } from './peripheralNerveReconstructionLesson';
-import { nerveTransfersLesson } from './nerveTransfersLesson';
-import { brachialPlexusLesson } from './brachialPlexusLesson';
-import { targetedMuscleReinnervationLesson } from './targetedMuscleReinnervationLesson';
-import { replantationLesson } from './replantationLesson';
-import { handFingerAmputationsLesson } from './handFingerAmputationsLesson';
-import { handTransplantationLesson } from './handTransplantationLesson';
-import { handRehabilitationLesson } from './handRehabilitationLesson';
-import { thumbReconstructionLesson } from './thumbReconstructionLesson';
-import { handSoftTissueCoverageLesson } from './handSoftTissueCoverageLesson';
-import { compartmentSyndromeLesson } from './compartmentSyndromeLesson';
-import { initialAssessmentResuscitationLesson } from './initialAssessmentResuscitationLesson';
-import { softTissueTraumaLesson } from './softTissueTraumaLesson';
-import { openFracturesOrthoplasticCareLesson } from './openFracturesOrthoplasticCareLesson';
-import { mangledExtremitySalvageLesson } from './mangledExtremitySalvageLesson';
-import { vascularInjuryLesson } from './vascularInjuryLesson';
-import { eyelidOcularEmergenciesLesson } from './eyelidOcularEmergenciesLesson';
-import { handTraumaLesson } from './handTraumaLesson';
-import { crushDeglovingLesson } from './crushDeglovingLesson';
-import { tetanusRabiesLesson } from './tetanusRabiesLesson';
-import { compressionNeuropathiesLesson } from './compressionNeuropathiesLesson';
-import { dupuytrenDiseaseLesson } from './dupuytrenDiseaseLesson';
-import { tendonTransfersLesson } from './tendonTransfersLesson';
-import { handInfectionsLesson } from './handInfectionsLesson';
-import { handMassesLesson } from './handMassesLesson';
-import { rheumatoidArthritisHandLesson } from './rheumatoidArthritisHandLesson';
-import { osteoarthritisHandLesson } from './osteoarthritisHandLesson';
-import { upperExtremityVascularLesson } from './upperExtremityVascularLesson';
-import { basicHandExaminationLesson } from './basicHandExaminationLesson';
-import { lymphedemaLesson } from './lymphedemaLesson';
-import { PilotLessonHost, getPilotLessonComponent } from './pilotLessonCatalog';
-import { woundHealingLessonScaffold, complexWoundManagementLessonScaffold, suturesAndNeedlesLessonScaffold, woundClosureLessonScaffold, scarManagementLessonScaffold, basicsOfFlapsLessonScaffold, perforatorFlapsLessonScaffold, tissueExpansionLessonScaffold, reconstructiveLadderLessonScaffold, microsurgeryLessonScaffold } from './lessonSchema';
+import { isPilotLessonTopic, PilotLessonHost } from './pilotLessonCatalog';
+import {
+  woundHealingLessonScaffold, complexWoundManagementLessonScaffold, suturesAndNeedlesLessonScaffold,
+  woundClosureLessonScaffold, scarManagementLessonScaffold, basicsOfFlapsLessonScaffold,
+  perforatorFlapsLessonScaffold, tissueExpansionLessonScaffold, reconstructiveLadderLessonScaffold,
+  microsurgeryLessonScaffold, type PlasticSurgeryLesson,
+} from './lessonSchema';
 import { CheckCircle2, ChevronRight } from 'lucide-react';
 
 type Props = {
@@ -121,8 +22,163 @@ type Props = {
   onCompleteSession: () => void;
 };
 
+type LessonLoader = () => Promise<PlasticSurgeryLesson>;
+
+// Explicit literal imports let Vite emit one independently cacheable chunk per lesson.
+export const studyRoomLessonLoaders: Record<string, LessonLoader> = {
+  "facial trauma": () => import('./facialTraumaLesson').then(module => module.facialTraumaLesson),
+  "facial fractures": () => import('./facialFracturesLesson').then(module => module.facialFracturesLesson),
+  "mandibular fractures": () => import('./mandibularFracturesLesson').then(module => module.mandibularFracturesLesson),
+  "nasal reconstruction": () => import('./nasalReconstructionLesson').then(module => module.nasalReconstructionLesson),
+  "eyelid reconstruction": () => import('./eyelidReconstructionLesson').then(module => module.eyelidReconstructionLesson),
+  "ear reconstruction": () => import('./earReconstructionLesson').then(module => module.earReconstructionLesson),
+  "lip reconstruction": () => import('./lipReconstructionLesson').then(module => module.lipReconstructionLesson),
+  "mandibular reconstruction": () => import('./mandibularReconstructionLesson').then(module => module.mandibularReconstructionLesson),
+  "pharyngeal and oesophageal reconstruction": () => import('./pharyngealOesophagealReconstructionLesson').then(module => module.pharyngealOesophagealReconstructionLesson),
+  "facial reanimation": () => import('./facialReanimationLesson').then(module => module.facialReanimationLesson),
+  "aesthetic facial anatomy": () => import('./aestheticFacialAnatomyLesson').then(module => module.aestheticFacialAnatomyLesson),
+  "facial analysis": () => import('./facialAnalysisLesson').then(module => module.facialAnalysisLesson),
+  "skin care": () => import('./skinCareLesson').then(module => module.skinCareLesson),
+  "neurotoxins": () => import('./neurotoxinsLesson').then(module => module.neurotoxinsLesson),
+  "soft-tissue fillers": () => import('./softTissueFillersLesson').then(module => module.softTissueFillersLesson),
+  "chemical peels": () => import('./chemicalPeelsLesson').then(module => module.chemicalPeelsLesson),
+  "rhinoplasty": () => import('./rhinoplastyLesson').then(module => module.rhinoplastyLesson),
+  "secondary rhinoplasty": () => import('./secondaryRhinoplastyLesson').then(module => module.secondaryRhinoplastyLesson),
+  "blepharoplasty": () => import('./blepharoplastyLesson').then(module => module.blepharoplastyLesson),
+  "brow lift": () => import('./browLiftLesson').then(module => module.browLiftLesson),
+  "blepharoptosis": () => import('./blepharoptosisLesson').then(module => module.blepharoptosisLesson),
+  "face lift": () => import('./faceLiftLesson').then(module => module.faceLiftLesson),
+  "neck lift": () => import('./neckLiftLesson').then(module => module.neckLiftLesson),
+  "perioral rejuvenation": () => import('./perioralRejuvenationLesson').then(module => module.perioralRejuvenationLesson),
+  "genioplasty": () => import('./genioplastyLesson').then(module => module.genioplastyLesson),
+  "fat grafting": () => import('./fatGraftingLesson').then(module => module.fatGraftingLesson),
+  "hair transplantation": () => import('./hairTransplantationLesson').then(module => module.hairTransplantationLesson),
+  "soft-tissue sarcoma": () => import('./softTissueSarcomaLesson').then(module => module.softTissueSarcomaLesson),
+  "liposuction": () => import('./liposuctionLesson').then(module => module.liposuctionLesson),
+  "brachioplasty": () => import('./brachioplastyLesson').then(module => module.brachioplastyLesson),
+  "medial thigh lift": () => import('./medialThighLiftLesson').then(module => module.medialThighLiftLesson),
+  "abdominoplasty": () => import('./abdominoplastyLesson').then(module => module.abdominoplastyLesson),
+  "body contouring after massive weight loss": () => import('./massiveWeightLossBodyContouringLesson').then(module => module.massiveWeightLossBodyContouringLesson),
+  "buttock augmentation": () => import('./buttockAugmentationLesson').then(module => module.buttockAugmentationLesson),
+  "male aesthetic plastic surgery": () => import('./maleAestheticPlasticSurgeryLesson').then(module => module.maleAestheticPlasticSurgeryLesson),
+  "female aesthetic genital surgery": () => import('./femaleAestheticGenitalPlasticSurgeryLesson').then(module => module.femaleAestheticGenitalPlasticSurgeryLesson),
+  "gender affirmation surgery": () => import('./genderAffirmationSurgeryLesson').then(module => module.genderAffirmationSurgeryLesson),
+  "noninvasive body contouring": () => import('./noninvasiveBodyContouringLesson').then(module => module.noninvasiveBodyContouringLesson),
+  "nasal trauma": () => import('./nasalTraumaLesson').then(module => module.nasalTraumaLesson),
+  "nasal and ear trauma": () => import('./nasalTraumaLesson').then(module => module.nasalTraumaLesson),
+  "principles of head and neck cancer: staging and management": () => import('./headNeckCancerLesson').then(module => module.headNeckCancerLesson),
+  "scalp and calvarial reconstruction": () => import('./scalpCalvarialReconstructionLesson').then(module => module.scalpCalvarialReconstructionLesson),
+  "cheek reconstruction": () => import('./cheekReconstructionLesson').then(module => module.cheekReconstructionLesson),
+  "face transplantation": () => import('./faceTransplantationLesson').then(module => module.faceTransplantationLesson),
+  "breast anatomy and embryology": () => import('./breastAnatomyEmbryologyLesson').then(module => module.breastAnatomyEmbryologyLesson),
+  "congenital breast deformities": () => import('./congenitalBreastDeformitiesLesson').then(module => module.congenitalBreastDeformitiesLesson),
+  "breast augmentation": () => import('./breastAugmentationLesson').then(module => module.breastAugmentationLesson),
+  "mastopexy": () => import('./mastopexyLesson').then(module => module.mastopexyLesson),
+  "augmentation-mastopexy": () => import('./augmentationMastopexyLesson').then(module => module.augmentationMastopexyLesson),
+  "breast reduction": () => import('./breastReductionLesson').then(module => module.breastReductionLesson),
+  "gynecomastia": () => import('./gynecomastiaLesson').then(module => module.gynecomastiaLesson),
+  "breast cancer": () => import('./breastCancerLesson').then(module => module.breastCancerLesson),
+  "autologous breast reconstruction": () => import('./autologousBreastReconstructionLesson').then(module => module.autologousBreastReconstructionLesson),
+  "autologous reconstruction": () => import('./autologousBreastReconstructionLesson').then(module => module.autologousBreastReconstructionLesson),
+  "implant-based breast reconstruction": () => import('./implantBasedBreastReconstructionLesson').then(module => module.implantBasedBreastReconstructionLesson),
+  "implant reconstruction": () => import('./implantBasedBreastReconstructionLesson').then(module => module.implantBasedBreastReconstructionLesson),
+  "secondary breast reconstruction": () => import('./secondaryBreastReconstructionLesson').then(module => module.secondaryBreastReconstructionLesson),
+  "secondary reconstruction": () => import('./secondaryBreastReconstructionLesson').then(module => module.secondaryBreastReconstructionLesson),
+  "nipple-areola reconstruction": () => import('./nippleAreolarReconstructionLesson').then(module => module.nippleAreolarReconstructionLesson),
+  "breast assessment": () => import('./breastAssessmentLesson').then(module => module.breastAssessmentLesson),
+  "oncoplastic techniques": () => import('./oncoplasticBreastSurgeryLesson').then(module => module.oncoplasticBreastSurgeryLesson),
+  "chest wall reconstruction": () => import('./chestWallReconstructionLesson').then(module => module.chestWallReconstructionLesson),
+  "abdominal wall reconstruction": () => import('./abdominalWallReconstructionLesson').then(module => module.abdominalWallReconstructionLesson),
+  "posterior trunk reconstruction": () => import('./posteriorTrunkReconstructionLesson').then(module => module.posteriorTrunkReconstructionLesson),
+  "perineal reconstruction": () => import('./perinealReconstructionLesson').then(module => module.perinealReconstructionLesson),
+  "genitourinary reconstruction": () => import('./genitourinaryReconstructionLesson').then(module => module.genitourinaryReconstructionLesson),
+  "pressure sores": () => import('./pressureSoresLesson').then(module => module.pressureSoresLesson),
+  "lower extremity reconstruction": () => import('./lowerExtremityReconstructionLesson').then(module => module.lowerExtremityReconstructionLesson),
+  "foot ulcers": () => import('./footUlcersLesson').then(module => module.footUlcersLesson),
+  "hand anatomy and biomechanics": () => import('./handAnatomyBiomechanicsLesson').then(module => module.handAnatomyBiomechanicsLesson),
+  "congenital hand anomalies": () => import('./congenitalHandAnomaliesLesson').then(module => module.congenitalHandAnomaliesLesson),
+  "carpal fractures": () => import('./carpalBoneFracturesLesson').then(module => module.carpalBoneFracturesLesson),
+  "carpal instability and dislocations": () => import('./carpalInstabilityLesson').then(module => module.carpalInstabilityLesson),
+  "distal radius fractures": () => import('./distalRadiusFracturesLesson').then(module => module.distalRadiusFracturesLesson),
+  "metacarpal and phalangeal fractures": () => import('./metacarpalPhalangealFracturesLesson').then(module => module.metacarpalPhalangealFracturesLesson),
+  "fractures and dislocations": () => import('./metacarpalPhalangealFracturesLesson').then(module => module.metacarpalPhalangealFracturesLesson),
+  "fingertip and nail-bed injuries": () => import('./fingertipNailBedLesson').then(module => module.fingertipNailBedLesson),
+  "flexor tendon injuries": () => import('./flexorTendonInjuriesLesson').then(module => module.flexorTendonInjuriesLesson),
+  "extensor tendon injuries": () => import('./extensorTendonInjuriesLesson').then(module => module.extensorTendonInjuriesLesson),
+  "peripheral nerve reconstruction": () => import('./peripheralNerveReconstructionLesson').then(module => module.peripheralNerveReconstructionLesson),
+  "nerve transfers": () => import('./nerveTransfersLesson').then(module => module.nerveTransfersLesson),
+  "brachial plexus": () => import('./brachialPlexusLesson').then(module => module.brachialPlexusLesson),
+  "targeted muscle reinnervation": () => import('./targetedMuscleReinnervationLesson').then(module => module.targetedMuscleReinnervationLesson),
+  "replantation": () => import('./replantationLesson').then(module => module.replantationLesson),
+  "hand and finger amputations": () => import('./handFingerAmputationsLesson').then(module => module.handFingerAmputationsLesson),
+  "hand transplantation": () => import('./handTransplantationLesson').then(module => module.handTransplantationLesson),
+  "hand rehabilitation": () => import('./handRehabilitationLesson').then(module => module.handRehabilitationLesson),
+  "thumb reconstruction": () => import('./thumbReconstructionLesson').then(module => module.thumbReconstructionLesson),
+  "soft-tissue coverage of the hand and upper extremity": () => import('./handSoftTissueCoverageLesson').then(module => module.handSoftTissueCoverageLesson),
+  "compartment syndrome": () => import('./compartmentSyndromeLesson').then(module => module.compartmentSyndromeLesson),
+  "initial assessment and resuscitation": () => import('./initialAssessmentResuscitationLesson').then(module => module.initialAssessmentResuscitationLesson),
+  "soft-tissue trauma": () => import('./softTissueTraumaLesson').then(module => module.softTissueTraumaLesson),
+  "open fractures and orthoplastic care": () => import('./openFracturesOrthoplasticCareLesson').then(module => module.openFracturesOrthoplasticCareLesson),
+  "mangled extremity and salvage decisions": () => import('./mangledExtremitySalvageLesson').then(module => module.mangledExtremitySalvageLesson),
+  "vascular injury": () => import('./vascularInjuryLesson').then(module => module.vascularInjuryLesson),
+  "eyelid and ocular emergencies": () => import('./eyelidOcularEmergenciesLesson').then(module => module.eyelidOcularEmergenciesLesson),
+  "hand trauma": () => import('./handTraumaLesson').then(module => module.handTraumaLesson),
+  "crush and degloving": () => import('./crushDeglovingLesson').then(module => module.crushDeglovingLesson),
+  "tetanus and rabies considerations": () => import('./tetanusRabiesLesson').then(module => module.tetanusRabiesLesson),
+  "compression neuropathies": () => import('./compressionNeuropathiesLesson').then(module => module.compressionNeuropathiesLesson),
+  "dupuytren disease": () => import('./dupuytrenDiseaseLesson').then(module => module.dupuytrenDiseaseLesson),
+  "tendon transfers": () => import('./tendonTransfersLesson').then(module => module.tendonTransfersLesson),
+  "hand infections": () => import('./handInfectionsLesson').then(module => module.handInfectionsLesson),
+  "benign and malignant masses of the hand": () => import('./handMassesLesson').then(module => module.handMassesLesson),
+  "rheumatoid arthritis of the hand": () => import('./rheumatoidArthritisHandLesson').then(module => module.rheumatoidArthritisHandLesson),
+  "osteoarthritis of the hand": () => import('./osteoarthritisHandLesson').then(module => module.osteoarthritisHandLesson),
+  "upper-extremity vascular disorders": () => import('./upperExtremityVascularLesson').then(module => module.upperExtremityVascularLesson),
+  "basic hand examination": () => import('./basicHandExaminationLesson').then(module => module.basicHandExaminationLesson),
+  "lymphedema": () => import('./lymphedemaLesson').then(module => module.lymphedemaLesson),
+};
+
+const scaffoldLessons: Record<string, PlasticSurgeryLesson> = {
+  'wound healing': woundHealingLessonScaffold,
+  'complex wound management': complexWoundManagementLessonScaffold,
+  'sutures and needles': suturesAndNeedlesLessonScaffold,
+  'wound closure': woundClosureLessonScaffold,
+  'scar management': scarManagementLessonScaffold,
+  'basics of flaps': basicsOfFlapsLessonScaffold,
+  'perforator flaps': perforatorFlapsLessonScaffold,
+  'tissue expansion': tissueExpansionLessonScaffold,
+  'reconstructive ladder': reconstructiveLadderLessonScaffold,
+  'microsurgery': microsurgeryLessonScaffold,
+};
+
 export default function StudyRoomLessonContent({ topic, sectionId, studyStage, setStudyStage, studyRating, setStudyRating, onExit, onPilotComplete, onCompleteStep, onCompleteSession }: Props) {
-  return (
-    topic.split('::')[1].trim().toLowerCase()==='facial trauma'?<LessonRenderer lesson={facialTraumaLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='facial fractures'?<LessonRenderer lesson={facialFracturesLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='mandibular fractures'?<LessonRenderer lesson={mandibularFracturesLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='nasal reconstruction'?<LessonRenderer lesson={nasalReconstructionLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='eyelid reconstruction'?<LessonRenderer lesson={eyelidReconstructionLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='ear reconstruction'?<LessonRenderer lesson={earReconstructionLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='lip reconstruction'?<LessonRenderer lesson={lipReconstructionLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='mandibular reconstruction'?<LessonRenderer lesson={mandibularReconstructionLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='pharyngeal and oesophageal reconstruction'?<LessonRenderer lesson={pharyngealOesophagealReconstructionLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='facial reanimation'?<LessonRenderer lesson={facialReanimationLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='aesthetic facial anatomy'?<LessonRenderer lesson={aestheticFacialAnatomyLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='facial analysis'?<LessonRenderer lesson={facialAnalysisLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='skin care'?<LessonRenderer lesson={skinCareLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='neurotoxins'?<LessonRenderer lesson={neurotoxinsLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='soft-tissue fillers'?<LessonRenderer lesson={softTissueFillersLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='chemical peels'?<LessonRenderer lesson={chemicalPeelsLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='rhinoplasty'?<LessonRenderer lesson={rhinoplastyLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='secondary rhinoplasty'?<LessonRenderer lesson={secondaryRhinoplastyLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='brow lift'?<LessonRenderer lesson={browLiftLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='blepharoplasty'?<LessonRenderer lesson={blepharoplastyLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='blepharoptosis'?<LessonRenderer lesson={blepharoptosisLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='face lift'?<LessonRenderer lesson={faceLiftLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='neck lift'?<LessonRenderer lesson={neckLiftLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='perioral rejuvenation'?<LessonRenderer lesson={perioralRejuvenationLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='genioplasty'?<LessonRenderer lesson={genioplastyLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='fat grafting'?<LessonRenderer lesson={fatGraftingLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='hair transplantation'?<LessonRenderer lesson={hairTransplantationLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='soft-tissue sarcoma'?<LessonRenderer lesson={softTissueSarcomaLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='liposuction'?<LessonRenderer lesson={liposuctionLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='brachioplasty'?<LessonRenderer lesson={brachioplastyLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='medial thigh lift'?<LessonRenderer lesson={medialThighLiftLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='abdominoplasty'?<LessonRenderer lesson={abdominoplastyLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='body contouring after massive weight loss'?<LessonRenderer lesson={massiveWeightLossBodyContouringLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='nasal trauma'?<LessonRenderer lesson={nasalTraumaLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='nasal and ear trauma'?<LessonRenderer lesson={nasalTraumaLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='principles of head and neck cancer: staging and management'?<LessonRenderer lesson={headNeckCancerLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='scalp and calvarial reconstruction'?<LessonRenderer lesson={scalpCalvarialReconstructionLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='face transplantation'?<LessonRenderer lesson={faceTransplantationLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='cheek reconstruction'?<LessonRenderer lesson={cheekReconstructionLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='breast anatomy and embryology'?<LessonRenderer lesson={breastAnatomyEmbryologyLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='congenital breast deformities'?<LessonRenderer lesson={congenitalBreastDeformitiesLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='breast augmentation'?<LessonRenderer lesson={breastAugmentationLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='mastopexy'?<LessonRenderer lesson={mastopexyLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='augmentation-mastopexy'?<LessonRenderer lesson={augmentationMastopexyLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='breast reduction'?<LessonRenderer lesson={breastReductionLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='gynecomastia'?<LessonRenderer lesson={gynecomastiaLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='breast cancer'?<LessonRenderer lesson={breastCancerLesson} initialSectionId={sectionId} onExit={onExit}/>:(topic.split('::')[1].trim().toLowerCase()==='autologous breast reconstruction'||topic.split('::')[1].trim().toLowerCase()==='autologous reconstruction')?<LessonRenderer lesson={autologousBreastReconstructionLesson} initialSectionId={sectionId} onExit={onExit}/>:(topic.split('::')[1].trim().toLowerCase()==='implant-based breast reconstruction'||topic.split('::')[1].trim().toLowerCase()==='implant reconstruction')?<LessonRenderer lesson={implantBasedBreastReconstructionLesson} initialSectionId={sectionId} onExit={onExit}/>:(topic.split('::')[1].trim().toLowerCase()==='secondary breast reconstruction'||topic.split('::')[1].trim().toLowerCase()==='secondary reconstruction')?<LessonRenderer lesson={secondaryBreastReconstructionLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='nipple-areola reconstruction'?<LessonRenderer lesson={nippleAreolarReconstructionLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='breast assessment'?<LessonRenderer lesson={breastAssessmentLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='oncoplastic techniques'?<LessonRenderer lesson={oncoplasticBreastSurgeryLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='chest wall reconstruction'?<LessonRenderer lesson={chestWallReconstructionLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='abdominal wall reconstruction'?<LessonRenderer lesson={abdominalWallReconstructionLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='posterior trunk reconstruction'?<LessonRenderer lesson={posteriorTrunkReconstructionLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='perineal reconstruction'?<LessonRenderer lesson={perinealReconstructionLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='genitourinary reconstruction'?<LessonRenderer lesson={genitourinaryReconstructionLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='pressure sores'?<LessonRenderer lesson={pressureSoresLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='lower extremity reconstruction'?<LessonRenderer lesson={lowerExtremityReconstructionLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='foot ulcers'?<LessonRenderer lesson={footUlcersLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='lymphedema'?<LessonRenderer lesson={lymphedemaLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='basic hand examination'?<LessonRenderer lesson={basicHandExaminationLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='hand anatomy and biomechanics'?<LessonRenderer lesson={handAnatomyBiomechanicsLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='congenital hand anomalies'?<LessonRenderer lesson={congenitalHandAnomaliesLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='carpal fractures'?<LessonRenderer lesson={carpalBoneFracturesLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='carpal instability and dislocations'?<LessonRenderer lesson={carpalInstabilityLesson} initialSectionId={sectionId} onExit={onExit}/>:(topic.split('::')[1].trim().toLowerCase()==='metacarpal and phalangeal fractures'||topic.split('::')[1].trim().toLowerCase()==='fractures and dislocations')?<LessonRenderer lesson={metacarpalPhalangealFracturesLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='fingertip and nail-bed injuries'?<LessonRenderer lesson={fingertipNailBedLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='flexor tendon injuries'?<LessonRenderer lesson={flexorTendonInjuriesLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='extensor tendon injuries'?<LessonRenderer lesson={extensorTendonInjuriesLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='peripheral nerve reconstruction'?<LessonRenderer lesson={peripheralNerveReconstructionLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='tendon transfers'?<LessonRenderer lesson={tendonTransfersLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='hand infections'?<LessonRenderer lesson={handInfectionsLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='benign and malignant masses of the hand'?<LessonRenderer lesson={handMassesLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='rheumatoid arthritis of the hand'?<LessonRenderer lesson={rheumatoidArthritisHandLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='osteoarthritis of the hand'?<LessonRenderer lesson={osteoarthritisHandLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='upper-extremity vascular disorders'?<LessonRenderer lesson={upperExtremityVascularLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='nerve transfers'?<LessonRenderer lesson={nerveTransfersLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='brachial plexus'?<LessonRenderer lesson={brachialPlexusLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='targeted muscle reinnervation'?<LessonRenderer lesson={targetedMuscleReinnervationLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='replantation'?<LessonRenderer lesson={replantationLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='hand and finger amputations'?<LessonRenderer lesson={handFingerAmputationsLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='hand transplantation'?<LessonRenderer lesson={handTransplantationLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='hand rehabilitation'?<LessonRenderer lesson={handRehabilitationLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='thumb reconstruction'?<LessonRenderer lesson={thumbReconstructionLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='soft-tissue coverage of the hand and upper extremity'?<LessonRenderer lesson={handSoftTissueCoverageLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='dupuytren disease'?<LessonRenderer lesson={dupuytrenDiseaseLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='compression neuropathies'?<LessonRenderer lesson={compressionNeuropathiesLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='compartment syndrome'?<LessonRenderer lesson={compartmentSyndromeLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='initial assessment and resuscitation'?<LessonRenderer lesson={initialAssessmentResuscitationLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='soft-tissue trauma'?<LessonRenderer lesson={softTissueTraumaLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='open fractures and orthoplastic care'?<LessonRenderer lesson={openFracturesOrthoplasticCareLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='mangled extremity and salvage decisions'?<LessonRenderer lesson={mangledExtremitySalvageLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='vascular injury'?<LessonRenderer lesson={vascularInjuryLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='eyelid and ocular emergencies'?<LessonRenderer lesson={eyelidOcularEmergenciesLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='hand trauma'?<LessonRenderer lesson={handTraumaLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='crush and degloving'?<LessonRenderer lesson={crushDeglovingLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='tetanus and rabies considerations'?<LessonRenderer lesson={tetanusRabiesLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='distal radius fractures'?<LessonRenderer lesson={distalRadiusFracturesLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='wound healing'?<LessonRenderer lesson={woundHealingLessonScaffold} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='sutures and needles'?<LessonRenderer lesson={suturesAndNeedlesLessonScaffold} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='basics of flaps'?<LessonRenderer lesson={basicsOfFlapsLessonScaffold} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='perforator flaps'?<LessonRenderer lesson={perforatorFlapsLessonScaffold} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='tissue expansion'?<LessonRenderer lesson={tissueExpansionLessonScaffold} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='microsurgery'?<LessonRenderer lesson={microsurgeryLessonScaffold} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='reconstructive ladder'?<LessonRenderer lesson={reconstructiveLadderLessonScaffold} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='complex wound management'?<LessonRenderer lesson={complexWoundManagementLessonScaffold} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='wound closure'?<LessonRenderer lesson={woundClosureLessonScaffold} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='scar management'?<LessonRenderer lesson={scarManagementLessonScaffold} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='buttock augmentation'?<LessonRenderer lesson={buttockAugmentationLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='male aesthetic plastic surgery'?<LessonRenderer lesson={maleAestheticPlasticSurgeryLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='female aesthetic genital surgery'?<LessonRenderer lesson={femaleAestheticGenitalPlasticSurgeryLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='gender affirmation surgery'?<LessonRenderer lesson={genderAffirmationSurgeryLesson} initialSectionId={sectionId} onExit={onExit}/>:topic.split('::')[1].trim().toLowerCase()==='noninvasive body contouring'?<LessonRenderer lesson={noninvasiveBodyContouringLesson} initialSectionId={sectionId} onExit={onExit}/>:getPilotLessonComponent(topic.split('::')[1])?<PilotLessonHost topic={topic.split('::')[1]} onComplete={onPilotComplete}/>:<section className="study-session-card"><div className="eyebrow">FRAMEWORK SESSION · CONTENT IN DEVELOPMENT</div><h1>{topic.split('::')[1]}</h1><p className="session-development-note">This is a guided study framework, not a complete lesson yet. Use it to structure your own notes; lesson content and question bank are still being developed.</p><p>{topic.split('::')[0]} · EBOPRAS preparation</p><div className="study-step-progress">{['LEARN','RECALL','APPLY','PRESENT'].map((s,i)=><button className={i<=studyStage?'active':''} key={s} onClick={()=>setStudyStage(i)}><span>{i+1}</span>{s}</button>)}</div><div className="study-stage-content"><div className="study-stage-kicker">STEP {studyStage+1} / 4</div><h2>{['Learn the framework','Recall without notes','Apply to a clinical case','Present like an examiner is listening'][studyStage]}</h2><p>{['Review anatomy, definitions, classification and key principles.','Close your notes. Recall the key points and identify gaps.','Build a clinical approach: history, examination, investigations, diagnosis and treatment.','Give a concise oral answer in English. Use clear headings and defend your decisions.'][studyStage]}</p><ul>{[['Anatomy and core concepts','Classification','Indications and principles'],['Key facts from memory','Important classifications','Common pitfalls'],['History and examination','Investigations','Treatment plan and alternatives'],['Structured opening','Rationale and complications','Follow-up and safety-net']][studyStage].map(x=><li key={x}><CheckCircle2 size={16}/>{x}</li>)}</ul></div><div className="study-stage-actions">{studyStage>0&&<button className="secondary-action" onClick={()=>setStudyStage(studyStage-1)}>Previous</button>}{(studyStage===1||studyStage===2)&&<div className="study-rating"><small>{studyStage===1?'Recall confidence':'Clinical application confidence'}</small>{[1,2,3,4,5].map(n=><button className={studyRating===n?'selected':''} key={n} onClick={()=>setStudyRating(n)}>{n}</button>)}</div>}{studyStage<3?<button className="complete-topic" onClick={onCompleteStep}>Complete step · save progress <ChevronRight size={16}/></button>:<button className="complete-topic" onClick={onCompleteSession}>Complete session · +40 XP</button>}</div></section>
-  );
+  const topicName = topic.split('::')[1].trim();
+  const normalizedTopic = topicName.toLowerCase();
+  const loader = studyRoomLessonLoaders[normalizedTopic];
+  const scaffold = scaffoldLessons[normalizedTopic];
+  const [loaded, setLoaded] = useState<{ topic: string; lesson: PlasticSurgeryLesson } | null>(null);
+  const [loadError, setLoadError] = useState(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
+
+  useEffect(() => {
+    if (!loader || scaffold) return;
+    let active = true;
+    setLoadError(false);
+    void loader().then(lesson => {
+      if (active) setLoaded({ topic: normalizedTopic, lesson });
+    }).catch(() => {
+      if (active) setLoadError(true);
+    });
+    return () => { active = false; };
+  }, [loader, normalizedTopic, scaffold, loadAttempt]);
+
+  const loadedLesson = loaded?.topic === normalizedTopic ? loaded.lesson : null;
+  const lesson = scaffold || loadedLesson;
+  if (lesson) return <LessonRenderer lesson={lesson} initialSectionId={sectionId} onExit={onExit}/>;
+
+  if (loader) {
+    if (loadError) return <section className="exam-empty" role="alert"><p>Lesson content could not be loaded.</p><button type="button" onClick={() => setLoadAttempt(value => value + 1)}>Try again</button></section>;
+    return <div className="module-loading" role="status" aria-live="polite">Loading lesson…</div>;
+  }
+  if (isPilotLessonTopic(topicName)) return <PilotLessonHost topic={topicName} onComplete={onPilotComplete}/>;
+  return <section className="study-session-card"><div className="eyebrow">FRAMEWORK SESSION · CONTENT IN DEVELOPMENT</div><h1>{topic.split('::')[1]}</h1><p className="session-development-note">This is a guided study framework, not a complete lesson yet. Use it to structure your own notes; lesson content and question bank are still being developed.</p><p>{topic.split('::')[0]} · EBOPRAS preparation</p><div className="study-step-progress">{['LEARN','RECALL','APPLY','PRESENT'].map((s,i)=><button className={i<=studyStage?'active':''} key={s} onClick={()=>setStudyStage(i)}><span>{i+1}</span>{s}</button>)}</div><div className="study-stage-content"><div className="study-stage-kicker">STEP {studyStage+1} / 4</div><h2>{['Learn the framework','Recall without notes','Apply to a clinical case','Present like an examiner is listening'][studyStage]}</h2><p>{['Review anatomy, definitions, classification and key principles.','Close your notes. Recall the key points and identify gaps.','Build a clinical approach: history, examination, investigations, diagnosis and treatment.','Give a concise oral answer in English. Use clear headings and defend your decisions.'][studyStage]}</p><ul>{[['Anatomy and core concepts','Classification','Indications and principles'],['Key facts from memory','Important classifications','Common pitfalls'],['History and examination','Investigations','Treatment plan and alternatives'],['Structured opening','Rationale and complications','Follow-up and safety-net']][studyStage].map(x=><li key={x}><CheckCircle2 size={16}/>{x}</li>)}</ul></div><div className="study-stage-actions">{studyStage>0&&<button className="secondary-action" onClick={()=>setStudyStage(studyStage-1)}>Previous</button>}{(studyStage===1||studyStage===2)&&<div className="study-rating"><small>{studyStage===1?'Recall confidence':'Clinical application confidence'}</small>{[1,2,3,4,5].map(n=><button className={studyRating===n?'selected':''} key={n} onClick={()=>setStudyRating(n)}>{n}</button>)}</div>}{studyStage<3?<button className="complete-topic" onClick={onCompleteStep}>Complete step · save progress <ChevronRight size={16}/></button>:<button className="complete-topic" onClick={onCompleteSession}>Complete session · +40 XP</button>}</div></section>;
 }

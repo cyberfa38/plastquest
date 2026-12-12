@@ -9,7 +9,6 @@
       "visible": true,
       "assetPresent": true,
       "clinical_review_status": "approved",
-      "anatomy": "/assets/flaps/local-wave1/rhomboid-anatomy.webp",
       "design": "/assets/flaps/local-wave1/rhomboid-design-approved.webp",
       "transferClosure": "/assets/flaps/local-wave1/rhomboid-closure-approved.webp",
       "notes": "Clinical approval received; both approved design and transfer/closure WebP binaries are committed in this wave."
@@ -20,7 +19,6 @@
       "visible": true,
       "assetPresent": true,
       "clinical_review_status": "approved",
-      "anatomy": "/assets/flaps/local-wave1/bilobed-anatomy.webp",
       "design": "/assets/flaps/local-wave1/bilobed-design-approved.webp",
       "transferClosure": "/assets/flaps/local-wave1/bilobed-closure-approved.webp",
       "notes": "Clinical approval received; both approved design and transfer/closure WebP binaries are committed in this wave.",

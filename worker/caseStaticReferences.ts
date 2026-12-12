@@ -59,6 +59,7 @@ export function buildStaticIdealOralAnswer(reference: StaticCaseEditorialEntry["
     const nextCount = (parts.join(" ") + " " + extra).split(/\s+/).filter(Boolean).length;
     if (nextCount <= 220) parts.push(extra);
   }
+  while (countWords() > 220 && parts.length > 10) parts.pop();
   return parts.join(" ");
 }
 export const caseStaticReferences = entries.map(entry => ({

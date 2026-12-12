@@ -204,6 +204,7 @@ for (const filename of files) {
       totals.sections += sections.length;
       const ids = new Set();
       const prompts = new Set();
+      const normalise = value => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
       for (const section of sections) {
         const id = section.match(/"id"\s*:\s*"([^"]+)"/)?.[1] || '(missing id)';
         if (ids.has(id)) errors.push('Congenital melanocytic nevi has duplicate section id ' + id + '.');
@@ -217,7 +218,6 @@ for (const filename of files) {
         const answer = checkpoint[1].match(/"expectedAnswer"\s*:\s*"([^"]+)"/)?.[1] || '';
         const explanation = checkpoint[1].match(/"explanation"\s*:\s*"([^"]+)"/)?.[1] || '';
         totals.checkpoints++;
-        const normalise = value => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
         if (!prompt || !answer || !explanation) errors.push('Congenital melanocytic nevi checkpoint ' + id + ' has incomplete content.');
         if (prompt && normalise(prompt) === normalise(answer)) errors.push('Congenital melanocytic nevi checkpoint ' + id + ' repeats its answer in the prompt.');
         if (prompt && isCurriculumMetaQuestion(prompt)) errors.push('Congenital melanocytic nevi checkpoint ' + id + ' uses curriculum-meta wording.');
@@ -237,7 +237,7 @@ for (const filename of files) {
         if (!prompt) errors.push('Congenital melanocytic nevi final question ' + id + ' has no prompt.');
         if (prompt && finalPrompts.has(prompt.toLowerCase())) errors.push('Congenital melanocytic nevi has duplicate final MCQ prompt: ' + prompt);
         finalPrompts.add(prompt.toLowerCase());
-        if (prompt && prompts.has(prompt.toLowerCase())) errors.push('Congenital melanocytic nevi checkpoint duplicates a final MCQ prompt: ' + prompt);
+        if (prompt && prompts.has(normalise(prompt))) errors.push('Congenital melanocytic nevi checkpoint duplicates a final MCQ prompt: ' + prompt);
         const options = findArray(question, 'options');
         if (options === null || splitTopLevel(options).length !== 5) errors.push('Congenital melanocytic nevi final question ' + id + ' must have five options.');
         const answer = Number(question.match(/"correctIndex"\s*:\s*(\d+)/)?.[1]);

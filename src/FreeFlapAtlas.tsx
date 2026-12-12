@@ -8,6 +8,7 @@ import MedicalFigure from './components/MedicalFigure';
 import FlapAtlasVisualViewer from './components/FlapAtlasVisualViewer';
 import Wave1PedicledFlaps from './components/Wave1PedicledFlaps';
 import Wave2PedicledFlaps from './components/Wave2PedicledFlaps';
+import Wave3PedicledFlaps from './components/Wave3PedicledFlaps';
 import TranslateButton from './components/TranslateButton';
 import {errorHaptic,selectionHaptic,successHaptic} from './utils/haptics';
 import './styles.free-flap-atlas.css';

@@ -11,13 +11,7 @@ type Entitlements = {
   billing?: { provider?: string; purchasesEnabled?: boolean };
 };
 
-const benefits = [
-  t('membershipStore.benefits.0'),
-  t('membershipStore.benefits.1'),
-  t('membershipStore.benefits.2'),
-  t('membershipStore.benefits.3'),
-  t('membershipStore.benefits.4'),
-];
+const benefits = [1,2,3,4,5].map(index => t('membershipStore.benefit' + index));
 
 async function readEntitlements(): Promise<Entitlements | null> {
   const response = await fetch('/api/entitlements', { credentials: 'include', cache: 'no-store' });

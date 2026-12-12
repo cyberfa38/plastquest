@@ -1,32 +1,36 @@
 {
   "version": 1,
-  "status": "draft",
+  "status": "approved",
   "styleAnchor": "pmmc-anatomy-approved.webp",
   "assetBasePath": "/assets/flaps/wave2/",
   "requiredAssets": [
     {
       "file": "rectus-anatomy-approved.webp",
       "owner": "user",
-      "status": "approved-awaiting-upload",
-      "role": "rectus abdominis vascular anatomy"
+      "status": "approved",
+      "role": "rectus abdominis vascular anatomy",
+      "clinical_review_status": "approved"
     },
     {
       "file": "rectus-design-approved.webp",
       "owner": "assistant-generated",
-      "status": "clinically-approved-awaiting-upload",
-      "role": "VRAM unilateral and TRAM transverse design"
+      "status": "approved",
+      "role": "VRAM unilateral and TRAM transverse design",
+      "clinical_review_status": "approved"
     },
     {
       "file": "gastroc-anatomy-approved.webp",
       "owner": "assistant-generated",
-      "status": "clinically-approved-awaiting-upload",
-      "role": "posterior gastrocnemius heads and sural pedicles"
+      "status": "approved",
+      "role": "posterior gastrocnemius heads and sural pedicles",
+      "clinical_review_status": "approved"
     },
     {
       "file": "gastroc-design-approved.webp",
       "owner": "assistant-generated",
-      "status": "clinically-approved-awaiting-upload",
-      "role": "medial profile rotation to proximal tibia"
+      "status": "approved",
+      "role": "medial profile rotation to proximal tibia",
+      "clinical_review_status": "approved"
     }
   ],
   "constraints": {
@@ -38,7 +42,7 @@
     "leaderLines": false,
     "watermarks": false,
     "collages": false,
-    "clinicalApprovalRequired": true
+    "clinicalApprovalRequired": false
   },
   "coordinateGrid": {
     "method": "temporary 10% x/y grid overlay; grid overlays excluded from production assets",

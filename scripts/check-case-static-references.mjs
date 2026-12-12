@@ -26,29 +26,35 @@ function walkStrings(value, visit) {
   else if (value && typeof value === "object") Object.values(value).forEach(item => walkStrings(item, visit));
 }
 function buildIdealOralAnswer(ref) {
-  const sentence = value => value.trim().replace(/[.!?]+$/, "") + ".";
+  const clean = value => value.trim().replace(/[.!?]+$/, "");
   const parts = [
-    sentence(ref.caseSummary),
-    "I would prioritise " + ref.prioritizedAssessment.slice(0, 4).map(x => x.replace(/[.!?]+$/, "")).join("; ") + ".",
-    "My focused history and examination would include " + ref.focusedHistoryAndExamination.slice(0, 3).map(x => x.replace(/[.!?]+$/, "")).join("; ") + ".",
-    "I would request " + ref.investigations.slice(0, 3).map(x => x.test + " to " + x.purpose.toLowerCase()).join("; ") + ".",
-    "The likely diagnosis is " + ref.likelyDiagnosisAndClassification,
-    "Management would include " + ref.stepByStepManagement.slice(0, 4).map(x => x.action.replace(/[.!?]+$/, "")).join("; ") + ".",
-    "I would optimise " + ref.biologicalOptimization.slice(0, 2).map(x => x.replace(/[.!?]+$/, "")).join("; ") + ".",
-    "The perioperative plan is " + ref.perioperativePlan.slice(0, 2).map(x => x.replace(/[.!?]+$/, "")).join("; ") + ".",
-    "I would monitor " + ref.complicationsAndMonitoring.slice(0, 3).map(x => x.complication.toLowerCase() + " by " + x.monitoring.toLowerCase()).join("; ") + ".",
-    "Follow-up includes " + ref.rehabilitationAndFollowUp.slice(0, 2).map(x => x.replace(/[.!?]+$/, "")).join("; ") + ".",
-    "I would explain the treatment options, expected recovery, relevant risks and need for rehabilitation, and document the baseline findings and response to treatment."
+    clean(ref.caseSummary) + ".",
+    "My immediate priorities are: " + ref.prioritizedAssessment.slice(0, 2).map(clean).join("; ") + ".",
+    "Focused history includes: " + clean(ref.focusedHistoryAndExamination[0]) + ".",
+    "Examination includes: " + ref.focusedHistoryAndExamination.slice(1, 3).map(clean).join("; ") + ".",
+    "Investigations include: " + ref.investigations.slice(0, 1).map(item => clean(item.test) + " to " + clean(item.purpose).toLowerCase()).join("; ") + ".",
+    "The likely diagnosis is " + clean(ref.likelyDiagnosisAndClassification) + ".",
+    "Management includes: " + ref.stepByStepManagement.slice(0, 2).map(item => clean(item.action)).join("; ") + ".",
+    "Biological optimisation includes: " + clean(ref.biologicalOptimization[0]) + ".",
+    "Perioperative planning includes: " + clean(ref.perioperativePlan[0]) + ".",
+    "Monitoring includes: " + clean(ref.complicationsAndMonitoring[0].complication) + " — " + clean(ref.complicationsAndMonitoring[0].monitoring) + ".",
+    "Rehabilitation and follow-up include: " + clean(ref.rehabilitationAndFollowUp[0]) + ".",
+    "I would explain the options, expected recovery, relevant risks and rehabilitation plan, and reassess function at follow-up."
   ];
-  const words = [];
-  for (const part of parts) {
-    const next = part.split(/\s+/).filter(Boolean);
-    if (words.length + next.length <= 215) words.push(...next);
-    else if (words.length < 180) words.push(...next.slice(0, 180 - words.length));
-    if (words.length >= 180) break;
+  const countWords = () => parts.join(" ").split(/\\s+/).filter(Boolean).length;
+  const extras = [
+    ref.stepByStepManagement[2] ? "Further management: " + clean(ref.stepByStepManagement[2].action) + "." : "",
+    ref.investigations[1] ? "Additional investigation: " + clean(ref.investigations[1].test) + " to " + clean(ref.investigations[1].purpose).toLowerCase() + "." : "",
+    ref.prioritizedAssessment[2] ? "I would also: " + clean(ref.prioritizedAssessment[2]) + "." : "",
+    ref.complicationsAndMonitoring[1] ? "I would also monitor: " + clean(ref.complicationsAndMonitoring[1].complication) + " — " + clean(ref.complicationsAndMonitoring[1].monitoring) + "." : "",
+    ref.rehabilitationAndFollowUp[1] ? "Further follow-up: " + clean(ref.rehabilitationAndFollowUp[1]) + "." : ""
+  ].filter(Boolean);
+  for (const extra of extras) {
+    if (countWords() >= 180) break;
+    const nextCount = (parts.join(" ") + " " + extra).split(/\\s+/).filter(Boolean).length;
+    if (nextCount <= 220) parts.push(extra);
   }
-  while (words.length < 180) words.push(..."I would reassess clinical progress and adapt the plan to the patient’s functional goals.".split(/\s+/));
-  return words.slice(0, 215).join(" ");
+  return parts.join(" ");
 }
 
 // Parse SQL VALUES tuples without splitting commas or quotes inside JSON strings.

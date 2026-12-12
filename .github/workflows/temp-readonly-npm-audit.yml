@@ -35,3 +35,5 @@ jobs:
           }
           NODE
           test -f /tmp/npm-audit.json
+      - name: Confirm dependency paths
+        run: npm ls --all @capacitor/assets css-select css-what node-html-parser || true

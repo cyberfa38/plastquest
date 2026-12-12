@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "status": "draft",
+  "styleAnchor": "/assets/flaps/wave1/pmmc-anatomy-approved.webp",
+  "assetBasePath": "/assets/flaps/wave4/",
+  "requiredAssets": [
+    {
+      "file": "temporalis-anatomy.webp",
+      "clinical_review_status": "pending",
+      "role": "single right lateral head profile; fan-shaped temporalis; anterior and posterior deep temporal arteries on deep surface; zygomatic arch; frontal facial nerve branch"
+    },
+    {
+      "file": "temporalis-design.webp",
+      "clinical_review_status": "pending",
+      "role": "same right lateral profile; temporalis rotation beneath zygomatic arch toward orbit/maxilla target"
+    },
+    {
+      "file": "tpf-anatomy.webp",
+      "clinical_review_status": "pending",
+      "role": "single right lateral head-ear profile; superficial TPF plane distinct from temporalis; superficial temporal artery frontal and parietal branches and accompanying vein"
+    },
+    {
+      "file": "tpf-design.webp",
+      "clinical_review_status": "pending",
+      "role": "same right lateral profile; TPF fan-shaped design and rotation toward auricle/periorbital target"
+    }
+  ],
+  "constraints": {
+    "aspectRatio": "4:3",
+    "dimensions": "800x600",
+    "format": "webp",
+    "embeddedText": false,
+    "labelsInArtwork": false,
+    "leaderLines": false,
+    "watermarks": false,
+    "collages": false,
+    "openWounds": false,
+    "clinicalApprovalRequired": true
+  },
+  "hotspots": {
+    "coordinateOrigin": "top-left",
+    "units": "percent",
+    "status": "Awaiting clinical artwork approval; coordinates to be calibrated on final approved assets."
+  },
+  "flaps": [
+    {
+      "id": "temporalis-muscle-flap",
+      "classification": "Mathes–Nahai III",
+      "pedicle": "Anterior and posterior deep temporal arteries (maxillary artery branches)",
+      "visuals": [
+        "temporalis-anatomy",
+        "temporalis-design"
+      ]
+    },
+    {
+      "id": "temporoparietal-fascia-flap",
+      "classification": "Axial fascial flap",
+      "pedicle": "Superficial temporal artery frontal and parietal branches with accompanying vein",
+      "visuals": [
+        "tpf-anatomy",
+        "tpf-design"
+      ]
+    }
+  ]
+}

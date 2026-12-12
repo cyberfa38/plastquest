@@ -32,7 +32,9 @@ export const breastAugmentationLesson: PlasticSurgeryLesson = {
   sources: [
     { sourceId: 'essentials-2022-ch51', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 51: Breast Augmentation', pageRange: 'pp. 686–709', mappingVerified: true, contentInspected: true },
     { sourceId: 'essentials-qa-2023-ch51', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 51: Breast Augmentation', pageRange: 'pp. 462–465', mappingVerified: true, contentInspected: true },
-    { sourceId: 'uems-2024-breast-surgery', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Breast Surgery — Basic Sciences and Breast Assessment; Surgery of the Breast', pageRange: 'pp. 30–31', mappingVerified: true, contentInspected: true },
+    { sourceId: 'pearls-2016', title: 'Plastic & Reconstructive Surgery Board Review: Pearls of Wisdom', chapter: 'Chapter 18: Breast Augmentation', pageRange: 'pp. 143–156', mappingVerified: true, contentInspected: true },
+    { sourceId: 'case-review-2014', title: 'Plastic Surgery Case Review: Oral Board Study Guide (2014)', chapter: 'Chapter 27: Breast Augmentation', pageRange: 'pp. 115–118', mappingVerified: true, contentInspected: true },
+    { sourceId: 'uems-2024-breast-surgery', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Breast Surgery — Basic Sciences and Breast Assessment; Surgery of the Breast', pageRange: 'pp. 36–37', mappingVerified: true, contentInspected: true },
  ],
  sections: [
  {
@@ -181,12 +183,13 @@ export const breastAugmentationLesson: PlasticSurgeryLesson = {
  },
  {
  id: 'ba-postoperative', title: 'Postoperative care and long-term follow-up', kind: 'clinical-application', estimatedMinutes: 6,
- content: 'Postoperative instructions should be individualised to the pocket, incision, implant and patient. Review wound healing, pain, swelling, breast position, symmetry and early complications. Activity restrictions should be explained clearly, including gradual return to exercise and avoidance of heavy lifting until healing permits. Patients with silicone gel implants require ongoing device-specific surveillance for silent rupture according to current regulatory guidance and manufacturer recommendations. Long-term review should also address breast screening, implant-related symptoms and the possibility of future revision.',
+ content: 'Postoperative instructions should be individualised to the pocket, incision, implant and patient. Review wound healing, pain, swelling, breast position, symmetry and early complications. Activity restrictions should be explained clearly, including gradual return to exercise and avoidance of heavy lifting until healing permits. For asymptomatic silicone gel implants, FDA guidance recommends the first ultrasound or MRI at 5–6 years after implantation and repeat imaging every 2–3 years. MRI is recommended for symptoms or an equivocal ultrasound. This is FDA-jurisdictional guidance, not a universal European legal requirement; also follow the specific device instructions and applicable local guidance. Long-term review should also address breast screening, implant-related symptoms and the possibility of future revision.',
  bullets: [
  'Provide clear written wound-care and activity instructions.',
  'Review early for haematoma, infection, wound problems and implant malposition.',
  'Explain that breast cancer screening continues and imaging technique may need adjustment.',
  'Give the patient implant identification and follow-up information.',
+ 'Explain the FDA (US) 5–6-year then 2–3-year ultrasound/MRI surveillance schedule as jurisdiction-specific guidance, not universal European law.',
  ],
  checkpoint: { question: 'Does breast augmentation remove the need for routine breast cancer screening?', expectedAnswer: 'No. The patient should continue age- and risk-appropriate screening; implant-displacement views may improve mammographic assessment.', explanation: 'Implants can obscure some tissue, but appropriate imaging remains possible.' },
  },
@@ -243,12 +246,13 @@ export const breastAugmentationLesson: PlasticSurgeryLesson = {
  },
  {
  id: 'ba-cancer-screening-bia-alcl', title: 'Cancer screening, BIA-ALCL and implant-associated symptoms', kind: 'clinical-application', estimatedMinutes: 8,
- content: 'Breast implants do not eliminate the need for routine breast cancer screening. Mammographic implant-displacement views can improve visualisation of breast tissue. A late peri-implant seroma, new swelling, pain, erythema, a mass or new asymmetry requires assessment. BIA-ALCL is a lymphoma associated predominantly with textured breast implants. A late seroma should prompt ultrasound assessment and aspiration of fluid for cytology and appropriate immunohistochemistry, including CD30 testing; the diagnostic pathway should involve an experienced breast/plastic surgery team and haematopathology. Do not present historical case counts or risk estimates from older editions as current figures.',
+ content: 'Breast implants do not eliminate the need for routine breast cancer screening. Mammographic implant-displacement views can improve visualisation of breast tissue. A late peri-implant seroma, new swelling, pain, erythema, a mass or new asymmetry requires assessment. BIA-ALCL is a lymphoma associated predominantly with textured breast implants. A late seroma should prompt ultrasound assessment and aspiration of fluid for cytology and appropriate immunohistochemistry, including CD30 testing; the diagnostic pathway should involve an experienced breast/plastic surgery team and haematopathology. The FDA has also highlighted rare reports of squamous cell carcinoma (including BIA-SCC) and other lymphomas arising in the capsule around breast implants. Discuss these reports in balanced consent alongside BIA-ALCL: evidence is limited, and do not imply a quantified incidence or established individual risk. Persistent late swelling, pain, a mass, skin change or seroma requires specialist assessment. Do not present historical case counts or risk estimates from older editions as current figures.',
  bullets: [
  'Ask about implant type, surface, date of implantation and previous implant-related complications.',
  'Late-onset peri-implant fluid collection is a red flag and must not be dismissed as a routine seroma.',
  'Investigate fluid or a mass before elective implant exchange or routine revision.',
  'BIA-ALCL management requires specialist multidisciplinary care and complete excision when confirmed.',
+ 'Discuss BIA-ALCL and the rare reports of BIA-SCC and other capsular lymphomas in balanced consent; do not imply established incidence.',
  'Discuss implant-associated risks and device-specific patient information before primary surgery.',
  ],
  checkpoint: { question: 'A patient presents years after augmentation with unilateral breast swelling and a late peri-implant seroma. What diagnosis must be considered?', expectedAnswer: 'Breast implant-associated anaplastic large cell lymphoma (BIA-ALCL), particularly if the implant has a textured surface.', explanation: 'Late seroma is a recognised presentation and requires aspiration with cytological and immunohistochemical assessment.' },

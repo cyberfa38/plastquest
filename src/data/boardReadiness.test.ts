@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { calculateBoardReadiness, domainFor, topicMatches } from './boardReadiness';
+import { flashcards } from './flashcards';
 
 const score = (result: ReturnType<typeof calculateBoardReadiness>[number], id: string) => result.metrics.find(metric => metric.id === id)!;
 
@@ -9,6 +10,22 @@ describe('Board Readiness evidence model', () => {
     expect(result.metrics.map(metric => metric.id)).toEqual(['coverage', 'retention', 'cases', 'boss', 'oral']);
     expect(result).not.toHaveProperty('score');
     expect(result.metrics.every(metric => metric.score === null && metric.confidence === 'Insufficient data')).toBe(true);
+  });
+
+  it('caps confidence when a domain has evidence from only one modality', () => {
+    const burnCards = flashcards.filter(card => topicMatches('burns', card.topic, card.world, ...card.tags)).slice(0, 12);
+    expect(burnCards.length).toBeGreaterThanOrEqual(3);
+    const flashcardProgress = Object.fromEntries(burnCards.map((card, index) => [card.id, {
+      lastRating: 'easy' as const,
+      lastReviewedAt: '2026-12-' + String(index + 1).padStart(2, '0'),
+      repetitions: 4,
+    }]));
+    const result = calculateBoardReadiness({ flashcardProgress }).find(item => item.id === 'burns')!;
+    const retention = score(result, 'retention');
+    expect(retention.score).toBe(100);
+    expect(retention.samples).toBe(burnCards.length);
+    expect(retention.confidence).toBe('Low confidence');
+    expect(result.metrics.filter(item => item.samples > 0)).toHaveLength(1);
   });
 
   it('does not count completed case IDs as scored clinical performance', () => {

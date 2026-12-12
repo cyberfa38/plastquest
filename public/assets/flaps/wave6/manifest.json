@@ -1,7 +1,7 @@
 {
   "version": 1,
   "wave": "Wave 6 — TFL + Gluteus Maximus",
-  "status": "approved_artwork_pending_asset_upload",
+  "status": "approved",
   "assetBasePath": "/assets/flaps/wave6/",
   "styleAnchor": [
     "/assets/flaps/wave1/pmmc-anatomy-approved.webp",
@@ -107,7 +107,7 @@
     {
       "file": "gluteus-design-approved.webp",
       "flap": "gluteus-maximus-flap",
-      "clinical_review_status": "pending_clinical_approval",
+      "clinical_review_status": "approved",
       "dimensions": "800x600",
       "format": "webp",
       "role": "Posterior pelvis; central sacral target oval with bilateral horizontally oriented lateral-apex V-Y advancement triangles and inward advancement arrows",

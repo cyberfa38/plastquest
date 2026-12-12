@@ -261,5 +261,6 @@
   "dashboard.dailyObjectives": "Daily & milestone objectives",
   "dashboard.complete": "complete",
   "dashboard.inProgress": "In progress",
-  "dashboard.footerTagline": "Learn. Recall. Apply. Present. Defend."
+  "dashboard.footerTagline": "Learn. Recall. Apply. Present. Defend.",
+  "dashboard.levelShort": "LVL"
 }

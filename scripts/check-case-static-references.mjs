@@ -12,9 +12,9 @@ const required = [
   "biologicalOptimization", "perioperativePlan", "complicationsAndMonitoring",
   "rehabilitationAndFollowUp", "idealOralAnswer",
 ];
-const forbidden = /janis|essentials of plastic|q&a companion|pearls of wisdom|case review|uems|according to the|the source\\b|the chapter\\b|inspected source/i;
-const normalise = value => value.normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "")
-  .toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim().replace(/\\s+/g, " ");
+const forbidden = /janis|essentials of plastic|q&a companion|pearls of wisdom|case review|uems|according to the|the source\b|the chapter\b|inspected source/i;
+const normalise = value => value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+  .toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
 const fail = message => { console.error("case-static-reference check failed:", message); process.exitCode = 1; };
 
 function strings(value) {
@@ -42,12 +42,12 @@ function buildIdealOralAnswer(ref) {
   ];
   const words = [];
   for (const part of parts) {
-    const next = part.split(/\\s+/).filter(Boolean);
+    const next = part.split(/\s+/).filter(Boolean);
     if (words.length + next.length <= 215) words.push(...next);
     else if (words.length < 180) words.push(...next.slice(0, 180 - words.length));
     if (words.length >= 180) break;
   }
-  while (words.length < 180) words.push(..."I would reassess clinical progress and adapt the plan to the patient’s functional goals.".split(/\\s+/));
+  while (words.length < 180) words.push(..."I would reassess clinical progress and adapt the plan to the patient’s functional goals.".split(/\s+/));
   return words.slice(0, 215).join(" ");
 }
 
@@ -58,13 +58,13 @@ function parseSqlRows(sql) {
   let i = start + 6;
   const rows = [];
   while (i < sql.length) {
-    while (/\\s|,/.test(sql[i] || "")) i++;
+    while (/\s|,/.test(sql[i] || "")) i++;
     if (sql.slice(i, i + 8).toUpperCase() === "ON CONFL") break;
     if (sql[i] !== "(") break;
     i++;
     const fields = [];
     while (i < sql.length) {
-      while (/\\s/.test(sql[i] || "")) i++;
+      while (/\s/.test(sql[i] || "")) i++;
       if (sql[i] === "'") {
         i++;
         let value = "";
@@ -81,13 +81,13 @@ function parseSqlRows(sql) {
         fields.push(sql.slice(i, stop).trim());
         i = stop;
       }
-      while (/\\s/.test(sql[i] || "")) i++;
+      while (/\s/.test(sql[i] || "")) i++;
       if (sql[i] === ",") { i++; continue; }
       if (sql[i] === ")") { i++; break; }
       throw new Error("unexpected SQL tuple syntax near " + sql.slice(i, i + 30));
     }
     rows.push(fields);
-    while (/\\s|,/.test(sql[i] || "")) i++;
+    while (/\s|,/.test(sql[i] || "")) i++;
     if (sql.slice(i, i + 8).toUpperCase() === "ON CONFL") break;
   }
   return rows;
@@ -97,7 +97,7 @@ if (!Array.isArray(catalog) || catalog.length < 15 || catalog.length > 18) fail(
 const ids = new Set();
 const aliases = new Map();
 for (const entry of catalog) {
-  if (!entry || !entry.caseId || !entry.title || !/^\\d+\\.\\d+\\.\\d+$/.test(entry.referenceVersion || "")) fail("invalid identity/version: " + (entry?.caseId || "unknown"));
+  if (!entry || !entry.caseId || !entry.title || !/^\d+\.\d+\.\d+$/.test(entry.referenceVersion || "")) fail("invalid identity/version: " + (entry?.caseId || "unknown"));
   if (ids.has(entry.caseId)) fail("duplicate caseId: " + entry.caseId);
   ids.add(entry.caseId);
   if (!Array.isArray(entry.aliases) || !entry.aliases.length) fail("aliases missing: " + entry.caseId);
@@ -118,7 +118,7 @@ for (const entry of catalog) {
   if (!Array.isArray(ref.stepByStepManagement) || ref.stepByStepManagement.length > 6 || !ref.stepByStepManagement.every(x => x?.step?.trim() && x?.action?.trim() && x?.rationale?.trim())) fail("stepByStepManagement invalid: " + entry.caseId);
   if (!strings(ref.biologicalOptimization) || !strings(ref.perioperativePlan) || !strings(ref.rehabilitationAndFollowUp)) fail("list fields invalid: " + entry.caseId);
   if (!Array.isArray(ref.complicationsAndMonitoring) || ref.complicationsAndMonitoring.length > 5 || !ref.complicationsAndMonitoring.every(x => x?.complication?.trim() && x?.monitoring?.trim() && x?.action?.trim())) fail("complicationsAndMonitoring invalid: " + entry.caseId);
-  const wordCount = ref.idealOralAnswer.trim().split(/\\s+/).length;
+  const wordCount = ref.idealOralAnswer.trim().split(/\s+/).length;
   if (wordCount < 180 || wordCount > 220) fail(entry.caseId + " idealOralAnswer must be 180–220 words (got " + wordCount + ")");
   walkStrings(ref, value => { if (forbidden.test(value)) fail(entry.caseId + " contains learner-facing source narration: " + value); });
 }

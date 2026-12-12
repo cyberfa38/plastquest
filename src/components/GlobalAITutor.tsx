@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type FormEvent, type PointerEvent } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type FormEvent, type PointerEvent } from 'react';
 import { ChevronDown, MessageCircle, Minimize2, Send, X } from 'lucide-react';
-import PaywallModal from './PaywallModal';
+const PaywallModal = lazy(() => import('./PaywallModal'));
 import {useI18n} from '../i18n';
 
 type Props = { page: string; studyTopic: string | null; sectionId: string | null; onOpenMembership: () => void };
@@ -117,6 +117,6 @@ export default function GlobalAITutor({ page, studyTopic, sectionId, onOpenMembe
       </form>
       <footer className="pq-mentor-footnote"><MessageCircle size={12}/> Educational support · Verify clinical decisions with trusted sources</footer>
     </section>}
-    <PaywallModal open={paywallOpen} onClose={() => setPaywallOpen(false)}/>
+    {paywallOpen && <Suspense fallback={null}><PaywallModal open={paywallOpen} onClose={() => setPaywallOpen(false)}/></Suspense>}
   </>;
 }

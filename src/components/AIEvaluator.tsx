@@ -1,9 +1,11 @@
 import {useRef,useState} from 'react';
 import {Sparkles,CheckCircle2,AlertTriangle,Target} from 'lucide-react';
 import PaywallModal from './PaywallModal';
+import {useI18n} from '../i18n';
 type Evaluation={score:number;maxScore:number;overall:string;strengths:string[];missingPoints:string[];criticalOmissions:string[];clinicalReasoning:string;communication:string;improvedAnswer:string;nextDrill:string;weakPointTags:string[]};
 type Props={topic:string;question:string;answer:string;rubric?:string;referenceAnswer?:string;sourceContext?:string};
 export default function AIEvaluator({topic,question,answer,rubric,referenceAnswer,sourceContext}:Props){
+ const {t}=useI18n();
  const [loading,setLoading]=useState(false);
  const [result,setResult]=useState<Evaluation|null>(null);
  const [error,setError]=useState('');
@@ -22,6 +24,7 @@ export default function AIEvaluator({topic,question,answer,rubric,referenceAnswe
    try{data=await r.json()}catch{data=null}
    if(!r.ok){
     if(r.status===429&&data?.error==='ai_quota_exceeded'){setPaywallOpen(true);throw new Error('You have reached today’s AI evaluation limit. Your quota will reset tomorrow.')}
+    if(r.status===503&&data?.error==='ai_capacity_temporarily_paused')throw new Error('ai_capacity_temporarily_paused');
     if(r.status===401)throw new Error('Please sign in to use AI Examiner.');
     if(r.status===502||r.status===503)throw new Error('AI Examiner is temporarily unavailable. Your answer is safe—please try again shortly.');
     if(typeof data?.message==='string'&&data.message.trim()&&r.status<500)throw new Error(data.message);
@@ -32,7 +35,7 @@ export default function AIEvaluator({topic,question,answer,rubric,referenceAnswe
    setResult(data.evaluation);
   }catch(e){
    const message=e instanceof Error?e.message:'';
-   setError(message.startsWith('You have reached today')||message.startsWith('Please sign in')||message.startsWith('AI Examiner is temporarily')||message.startsWith('We could not complete')||message.startsWith('The evaluation could not be displayed')?message:'AI Examiner is temporarily unavailable. Your answer is safe—please try again shortly.');
+   setError(message==='ai_capacity_temporarily_paused'?t('ai.capacityPaused'):message.startsWith('You have reached today')||message.startsWith('Please sign in')||message.startsWith('AI Examiner is temporarily')||message.startsWith('We could not complete')||message.startsWith('The evaluation could not be displayed')?message:'AI Examiner is temporarily unavailable. Your answer is safe—please try again shortly.');
   }
   finally{setLoading(false);}
  }

@@ -769,7 +769,7 @@ type AiFeature = "ai_oral_exam" | "ai_evaluator" | "ai_tutor";
 type EntitlementRow = { plan:"free"|"pro"; status:string; source:string; provider:string|null; product_id:string|null; current_period_start:string|null; current_period_end:string|null };
 const AI_DAILY_LIMITS:Record<"free"|"pro",Record<AiFeature,number>>={free:{ai_oral_exam:1,ai_evaluator:2,ai_tutor:6},pro:{ai_oral_exam:5,ai_evaluator:15,ai_tutor:40}};
 function boundedPositiveInt(raw:string|undefined,fallback:number,max=100000):number{
- if(typeof raw!=="string"||!/^[1-9]\\d*$/.test(raw.trim()))return fallback;
+ if(typeof raw!=="string"||!/^[1-9]\d*$/.test(raw.trim()))return fallback;
  const value=Number(raw);
  return Number.isSafeInteger(value)&&value>0&&value<=max?value:fallback;
 }

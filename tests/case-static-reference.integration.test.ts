@@ -82,7 +82,7 @@ describe("curated static oral-exam reference pipeline", () => {
 
   it("resolves exact case IDs, titles and normalized aliases without matching unrelated topics", () => {
     expect(resolveStaticCaseReferenceId("trauma-ankle-3c", "other topic")).toBe("trauma-ankle-3c");
-    expect(resolveStaticCaseReferenceId("Gustilo IIIC ankle injury", "other topic")).toBe("trauma-ankle-3c");
+    expect(resolveStaticCaseReferenceId("Gustilo–Anderson IIIC ankle injury", "other topic")).toBe("trauma-ankle-3c");
     expect(resolveStaticCaseReferenceId("gustilo iiic ankle", "other topic")).toBe("trauma-ankle-3c");
     expect(resolveStaticCaseReferenceId(undefined, "Rare Unseeded Topic")).toBeNull();
   });
@@ -140,6 +140,12 @@ describe("curated static oral-exam reference pipeline", () => {
   it("keeps full Gemini report generation for topics without a curated reference", async () => {
     const { cookie } = await createAuthenticatedUser();
     const history = Array.from({length:5},(_,i)=>({question:`Question ${i+1}`,answer:"I assess and manage the case safely."}));
+    network.use(http.post(GEMINI_URL, () => geminiSuccess({ nextQuestion: "Please describe your initial assessment." })));
+    const started=await postAi(cookie,{stage:"start",topic:"Rare Unseeded Topic",examProfile:"EBOPRAS"});
+    expect(started.status).toBe(200);
+    const {sessionId}=await started.json() as {sessionId:string};
+    await env.DB.prepare("UPDATE ai_oral_exam_sessions SET turns_json=? WHERE id=?")
+      .bind(JSON.stringify(history.slice(0,4)),sessionId).run();
     network.use(http.post(GEMINI_URL, () => geminiSuccess({
       summary:"A safe assessment.",strengths:[],criticalOmissions:[],weakPointTags:[],
       rubricScores:{safety_and_prioritisation:7,clinical_knowledge:7,investigations_and_diagnosis:7,management_and_reconstruction:7,communication_and_structure:7},
@@ -149,11 +155,6 @@ describe("curated static oral-exam reference pipeline", () => {
       rehabilitationAndFollowUp:[],idealOralAnswer:"A full Gemini-generated answer for an unseeded topic.",
       questionReviews:history.map(turn=>({question:turn.question,candidateAnswer:turn.answer,missingPoints:[],idealAnswer:"An answer.",expectedPoints:[],whyItMatters:"Safety."})),
     })));
-    const started=await postAi(cookie,{stage:"start",topic:"Rare Unseeded Topic",examProfile:"EBOPRAS"});
-    expect(started.status).toBe(200);
-    const {sessionId}=await started.json() as {sessionId:string};
-    await env.DB.prepare("UPDATE ai_oral_exam_sessions SET turns_json=? WHERE id=?")
-      .bind(JSON.stringify(history.slice(0,4)),sessionId).run();
     const response=await postAi(cookie,{stage:"continue",topic:"Rare Unseeded Topic",examProfile:"EBOPRAS",sessionId,history});
     expect(response.status).toBe(200);
     const report=await response.json() as {caseSummary:string;idealOralAnswer:string};

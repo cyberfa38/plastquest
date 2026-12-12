@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "status": "draft",
+  "styleAnchor": "pmmc-anatomy-approved.webp",
+  "assetBasePath": "/assets/flaps/wave3/",
+  "requiredAssets": [
+    {
+      "file": "soleus-anatomy-approved.webp",
+      "clinical_review_status": "approved",
+      "role": "soleus deep anatomy with reflected gastrocnemius and segmental pedicles"
+    },
+    {
+      "file": "soleus-design-approved.webp",
+      "clinical_review_status": "approved",
+      "role": "single right medial profile; full tibial shaft; middle-third tibial target"
+    },
+    {
+      "file": "reverse-sural-anatomy-approved.webp",
+      "clinical_review_status": "approved",
+      "role": "posterolateral leg with sural nerve, lesser saphenous vein and distal peroneal perforator"
+    },
+    {
+      "file": "reverse-sural-design-approved.webp",
+      "clinical_review_status": "approved",
+      "role": "single right lateral profile with reverse sural distal rotation and coverage targets"
+    }
+  ],
+  "constraints": {
+    "aspectRatio": "4:3",
+    "dimensions": "800x600",
+    "format": "webp",
+    "embeddedText": false,
+    "labelsInArtwork": false,
+    "leaderLines": false,
+    "watermarks": false,
+    "collages": false,
+    "openWounds": false,
+    "clinicalApprovalRequired": true
+  },
+  "hotspots": {
+    "coordinateOrigin": "top-left",
+    "units": "percent",
+    "status": "Clinical artwork approved; hotspot positions remain tied to the approved 800x600 assets and should be visually rechecked after upload."
+  },
+  "flaps": [
+    {
+      "id": "soleus-hemisoleus",
+      "mathesNahai": "II",
+      "visuals": [
+        "soleus-anatomy",
+        "soleus-design"
+      ]
+    },
+    {
+      "id": "reverse-sural-flap",
+      "classification": "reverse-flow neurocutaneous/fasciocutaneous",
+      "visuals": [
+        "reverse-sural-anatomy",
+        "reverse-sural-design"
+      ]
+    }
+  ]
+}

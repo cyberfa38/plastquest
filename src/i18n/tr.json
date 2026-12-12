@@ -103,7 +103,7 @@
   "boardReadiness.action.case": "Klinik vakaları aç",
   "boardReadiness.action.oral": "AI ile pratik yap",
   "boardReadiness.samples": "performans verisi",
-  "boardReadiness.disclaimer": "Hazırlık puanı kayıtlı performansın tahminidir; sınav sonucunu öngörmez. Üçten az puanlanmış sinyal bulunan kategorilerde yüzde gösterilmez.",
+  "boardReadiness.disclaimer": "Her boyut ayrı gösterilir; PLASTQUEST bunları tek bir hazırlık puanında birleştirmez. Üçten az gözlem varsa Yetersiz veri gösterilir. Yalnızca vaka tamamlamak puanlanmış performans sayılmaz.",
   "boardReadiness.category.congenital": "Konjenital",
   "boardReadiness.category.trauma": "Travma",
   "boardReadiness.category.burns": "Yanıklar",
@@ -113,5 +113,15 @@
   "boardReadiness.category.aesthetic": "Estetik",
   "boardReadiness.category.breast": "Meme",
   "boardReadiness.moderate": "Orta güven",
-  "boardReadiness.high": "Yüksek güven"
+  "boardReadiness.high": "Yüksek güven",
+  "boardReadiness.summary": "sekiz alan genelinde yeterli veriye sahip gösterge",
+  "boardReadiness.indicators": "gösterge için yeterli veri",
+  "boardReadiness.lastStudied": "Son aktivite",
+  "boardReadiness.metric.coverage": "Müfredat Kapsamı",
+  "boardReadiness.metric.retention": "Flashcard Hatırlama",
+  "boardReadiness.metric.cases": "Klinik Vaka Performansı",
+  "boardReadiness.metric.boss": "Boss Sınavı Performansı",
+  "boardReadiness.metric.oral": "Sözlü Sınav Becerileri",
+  "boardReadiness.action.flashcards": "Flashcard tekrarına başla",
+  "boardReadiness.action.boss": "Alan Boss Sınavını aç"
 }

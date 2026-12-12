@@ -96,7 +96,7 @@
   "boardReadiness.action.case": "Abrir casos clínicos",
   "boardReadiness.action.oral": "Practicar con IA",
   "boardReadiness.samples": "señales de rendimiento",
-  "boardReadiness.disclaimer": "La preparación es una estimación de la actividad registrada, no una predicción del resultado del examen. No se muestra porcentaje con menos de tres señales puntuadas.",
+  "boardReadiness.disclaimer": "Cada dimensión se muestra por separado; PLASTQUEST no las combina en una única puntuación. Menos de tres observaciones se muestran como datos insuficientes. Completar un caso no cuenta por sí solo como rendimiento puntuado.",
   "boardReadiness.category.congenital": "Congénital",
   "boardReadiness.category.trauma": "Trauma",
   "boardReadiness.category.burns": "Quemaduras",
@@ -106,5 +106,15 @@
   "boardReadiness.category.aesthetic": "Estética",
   "boardReadiness.category.breast": "Mama",
   "boardReadiness.moderate": "Confianza moderada",
-  "boardReadiness.high": "Confianza alta"
+  "boardReadiness.high": "Confianza alta",
+  "boardReadiness.summary": "indicadores con datos suficientes en los ocho dominios",
+  "boardReadiness.indicators": "indicadores con evidencia",
+  "boardReadiness.lastStudied": "Última actividad",
+  "boardReadiness.metric.coverage": "Cobertura del currículo",
+  "boardReadiness.metric.retention": "Retención de tarjetas",
+  "boardReadiness.metric.cases": "Rendimiento en casos clínicos",
+  "boardReadiness.metric.boss": "Rendimiento en Boss Exam",
+  "boardReadiness.metric.oral": "Habilidades de examen oral",
+  "boardReadiness.action.flashcards": "Repasar tarjetas",
+  "boardReadiness.action.boss": "Abrir Boss Exam del área"
 }

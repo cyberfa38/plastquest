@@ -119,6 +119,47 @@ afterEach(() => {
   // MSW handlers are reset by the shared setup file. Each test creates a fresh user.
 });
 
+describe("authenticated flap atlas notes", () => {
+  it("stores notes per account and flap, validates input, and supports deletion", async () => {
+    const first = await createAuthenticatedUser();
+    const second = await createAuthenticatedUser();
+    const get = (cookie: string, flapId: string) => exports.default.fetch(new Request("https://example.com/api/flap-notes?flapId=" + encodeURIComponent(flapId), {
+      method: "GET", headers: { cookie, origin: "https://example.com" },
+    }));
+    const put = (cookie: string, body: unknown) => exports.default.fetch(new Request("https://example.com/api/flap-notes", {
+      method: "PUT", headers: { cookie, origin: "https://example.com", "content-type": "application/json" }, body: JSON.stringify(body),
+    }));
+    const remove = (cookie: string, body: unknown) => exports.default.fetch(new Request("https://example.com/api/flap-notes", {
+      method: "DELETE", headers: { cookie, origin: "https://example.com", "content-type": "application/json" }, body: JSON.stringify(body),
+    }));
+
+    const invalid = await put(first.cookie, { flapId: "../alt", note: "unsafe path" });
+    expect(invalid.status).toBe(400);
+    const tooLong = await put(first.cookie, { flapId: "alt", note: "x".repeat(10001) });
+    expect(tooLong.status).toBe(413);
+
+    const saved = await put(first.cookie, { flapId: "alt", note: "Check perforator course before dissection." });
+    expect(saved.status).toBe(200);
+    expect((await saved.json() as any).saved).toBe(true);
+
+    const own = await get(first.cookie, "alt");
+    expect((await own.json() as any).note.note).toBe("Check perforator course before dissection.");
+    const isolated = await get(second.cookie, "alt");
+    expect((await isolated.json() as any).note).toBeNull();
+
+    const deleted = await remove(first.cookie, { flapId: "alt" });
+    expect(deleted.status).toBe(200);
+    expect((await get(first.cookie, "alt").then(r => r.json()) as any).note).toBeNull();
+  });
+
+  it("requires an authenticated account for note access", async () => {
+    const response = await exports.default.fetch(new Request("https://example.com/api/flap-notes?flapId=alt", {
+      method: "GET", headers: { origin: "https://example.com" },
+    }));
+    expect(response.status).toBe(401);
+  });
+});
+
 describe("AI routes through the real Worker runtime and isolated D1", () => {
   it("uses the validated rubric mean and persists critical omission feedback", async () => {
     const { cookie, userId } = await createAuthenticatedUser();

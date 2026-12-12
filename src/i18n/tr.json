@@ -325,11 +325,9 @@
   "membershipStore.terms": "Kullanım Koşulları",
   "membershipStore.privacy": "Gizlilik Politikası",
   "membershipStore.medical": "Tıbbi Sorumluluk Reddi",
-  "membershipStore.benefits": [
-    "AI Sözlü Sınav için genişletilmiş kullanım",
-    "Genişletilmiş AI Klinik Eğitmen erişimi",
-    "Gelişmiş klinik değerlendirme ve geri bildirim",
-    "Performans analizleri ve hedefli tekrar",
-    "Yeni öğrenme deneyimlerine öncelikli erişim"
-  ]
+  "membershipStore.benefit1": "AI Sözlü Sınav için genişletilmiş kullanım",
+  "membershipStore.benefit2": "Genişletilmiş AI Klinik Eğitmen erişimi",
+  "membershipStore.benefit3": "Gelişmiş klinik değerlendirme ve geri bildirim",
+  "membershipStore.benefit4": "Performans analizleri ve hedefli tekrar",
+  "membershipStore.benefit5": "Yeni öğrenme deneyimlerine öncelikli erişim"
 }

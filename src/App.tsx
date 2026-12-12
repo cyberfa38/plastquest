@@ -184,6 +184,7 @@ function deriveRewardXPEvents(previous:AppState,next:AppState):XPEventMeta[]{
 }
 export default function App(){
  useEffect(()=>{const openMembership=()=>setPage('Membership');window.addEventListener('plastquest:open-membership',openMembership);return()=>window.removeEventListener('plastquest:open-membership',openMembership)},[]);
+ useEffect(()=>{const practice=(event:Event)=>{const detail=(event as CustomEvent<{topic?:string}>).detail;const topic=detail?.topic?.trim();if(topic){setStudyTopic('free-flap::'+topic);setPage('AI Oral Exam');setMenu(false)}};window.addEventListener('plastquest:practice-flap',practice);return()=>window.removeEventListener('plastquest:practice-flap',practice)},[]);
  useEffect(()=>{const navigate=(event:Event)=>{const page=(event as CustomEvent<{page?:string}>).detail?.page;if(page)setPage(page)};window.addEventListener('plastquest:navigate',navigate);return()=>window.removeEventListener('plastquest:navigate',navigate)},[]);
  const {language,t,setLanguage}=useI18n();
 

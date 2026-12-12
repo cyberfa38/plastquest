@@ -17,7 +17,7 @@ export const congenitalBreastDeformitiesLesson: PlasticSurgeryLesson = {
     'Counsel patients about psychosocial impact, reproductive life, staged surgery, scars, symmetry and long-term change.',
   ],
   prerequisites: ['Breast anatomy and embryology', 'Thoracic wall anatomy', 'Breast assessment', 'Basic breast reconstruction principles'],
-  tags: ['congenital breast deformities', 'Poland syndrome', 'polythelia', 'polymastia', 'Kajava classification', 'athelia', 'amastia', 'amazia', 'hypomastia', 'micromastia', 'tuberous breast', 'Meara classification', 'nipple inversion', 'synmastia'],
+  tags: ['congenital breast deformities', 'Poland syndrome', 'polythelia', 'polymastia', 'Kajava classification', 'athelia', 'amastia', 'amazia', 'hypomastia', 'micromastia', 'tuberous breast', 'Meara classification', 'Grolleau classification', 'von Heimburg classification', 'nipple inversion', 'synmastia'],
   levels: ['beginner', 'core-resident', 'advanced', 'specialist-board'],
   estimatedMinutes: 105,
   uemsCompetencies: [
@@ -217,8 +217,8 @@ export const congenitalBreastDeformitiesLesson: PlasticSurgeryLesson = {
       checkpoint: { question: "What anatomical mechanism produces areolar herniation in tuberous breast deformity?", expectedAnswer: "A constriction ring and deficient fascial/skin support restrict radial expansion, allowing breast parenchyma to protrude anteriorly through the areola.", explanation: "The herniation is a consequence of the constricted base and abnormal tissue support." },
     },
     {
-      id: 'cbd-tuberous-classification', title: 'Tuberous breast: Meara classification', kind: 'comparison', estimatedMinutes: 7,
-      content: 'The Meara system grades tuberous breast deformity using five components: breast-base constriction, inframammary fold position, adequacy of the skin envelope, breast volume and ptosis. The degree of nipple-areola herniation is important during clinical assessment but is not one of the Meara grading components. A separate four-grade system by von Heimburg is also described in the assessment literature. Classification helps describe severity; it does not replace analysis of the individual breast.',
+      id: 'cbd-tuberous-classification', title: 'Tuberous breast: Meara, Grolleau and von Heimburg classifications', kind: 'comparison', estimatedMinutes: 7,
+      content: 'The Meara system grades tuberous breast deformity using five components: breast-base constriction, inframammary fold position, adequacy of the skin envelope, breast volume and ptosis. The degree of nipple-areola herniation is important during clinical assessment but is not one of the Meara grading components. The separate Grolleau system describes the distribution of lower-pole deficiency: Type I affects the lower medial quadrant; Type II affects the entire lower pole, including the lower medial and lateral quadrants; and Type III affects all quadrants. Von Heimburg is another distinct four-grade system. Do not merge these classifications: state which system you are using and describe the actual deformity. Classification helps describe severity; it does not replace analysis of the individual breast.',
       table: {
         headers: ['Meara type', 'Breast base', 'IMF', 'Skin envelope', 'Volume deficiency', 'Ptosis'],
         rows: [

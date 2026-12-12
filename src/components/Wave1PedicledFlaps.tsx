@@ -5,7 +5,7 @@ import { flapAtlasWave1 } from '../data/flapAtlasWave1';
 
 type Lang = 'en'|'tr'|'de'|'es'|'fr';
 type Point = { id:string; x:number; y:number; label:Record<Lang,string>; note:Record<Lang,string> };
-type Plate = { id:string; file:string; landmarks:Point[] };
+type Plate = { readonly id:string; readonly file:string; readonly landmarks:readonly Point[] };
 const L = (lang:string):Lang => (['en','tr','de','es','fr'].includes(lang)?lang:'en') as Lang;
 const names = {
  'pectoralis-major-pmmc': {en:'Pectoralis major myocutaneous flap',tr:'Pektoralis major miyokütan flep',de:'Pectoralis-major-myokutaner Lappen',es:'Colgajo miocutáneo de pectoral mayor',fr:'Lambeau myocutané du grand pectoral'},

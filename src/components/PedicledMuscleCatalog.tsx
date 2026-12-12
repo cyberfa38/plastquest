@@ -1,9 +1,9 @@
-import {useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import {useI18n} from '../i18n';
 import PedicledFlapActions from './PedicledFlapActions';
-import Wave1PedicledFlaps from './Wave1PedicledFlaps';
-import Wave2PedicledFlaps from './Wave2PedicledFlaps';
-import Wave3PedicledFlaps from './Wave3PedicledFlaps';
+import {flapAtlasWave1} from '../data/flapAtlasWave1';
+import {flapAtlasWave2} from '../data/flapAtlasWave2';
+import {flapAtlasWave3} from '../data/flapAtlasWave3';
 
 type Lang='en'|'tr'|'de'|'es'|'fr';
 type Copy=Record<Lang,string>;
@@ -63,23 +63,40 @@ const entries:CatalogEntry[]=[
 ];
 const labels={en:{type:'Classification',pedicle:'Dominant pedicle',region:'Coverage region',heading:'Pedicled & Muscle',sub:'Eleven core flaps · Select a card to jump to its full atlas entry'},tr:{type:'Sınıflandırma',pedicle:'Dominant pedikül',region:'Örtüm bölgesi',heading:'Pediküllü ve Kas Flepleri',sub:'On bir temel flep · Tam atlas kaydına gitmek için kartı seçin'},de:{type:'Klassifikation',pedicle:'Dominanter Gefäßstiel',region:'Deckungsregion',heading:'Gestielte Muskel- und Faszienlappen',sub:'Elf Kernlappen · Karte auswählen, um zum vollständigen Atlas-Eintrag zu springen'},es:{type:'Clasificación',pedicle:'Pedículo dominante',region:'Región de cobertura',heading:'Colgajos pediculados y musculares',sub:'Once colgajos principales · Seleccione una tarjeta para abrir su ficha completa'},fr:{type:'Classification',pedicle:'Pédicule dominant',region:'Zone de couverture',heading:'Lambeaux pédiculés et musculaires',sub:'Onze lambeaux essentiels · Sélectionnez une carte pour accéder à sa fiche complète'}} as const;
 export default function PedicledMuscleCatalog(){
- const {language,t}=useI18n();const [selectedFlap,setSelectedFlap]=useState<string|null>(null);const [view,setView]=useState<'anatomy'|'design'>('anatomy');const [clean,setClean]=useState(false);const [selectedPin,setSelectedPin]=useState<number|null>(null);const lang=(['en','tr','de','es','fr'].includes(language)?language:'en') as Lang;const copy=labels[lang];
- const jump=(id:string)=>document.getElementById('pedicled-flap-'+id)?.scrollIntoView({behavior:'smooth',block:'start'});
+ const {language,t}=useI18n();const [selectedFlap,setSelectedFlap]=useState<string|null>(null);const [view,setView]=useState<'anatomy'|'design'>('anatomy');const [clean,setClean]=useState(false);const [selectedPin,setSelectedPin]=useState<number|null>(1);const detailRef=useRef<HTMLElement|null>(null);const lang=(['en','tr','de','es','fr'].includes(language)?language:'en') as Lang;const copy=labels[lang];
+ const editor=typeof window!=='undefined'&&new URLSearchParams(window.location.search).get('pinEditor')==='1';
+ const legacyFlaps:any[]=[...(flapAtlasWave1 as any).flaps,...(flapAtlasWave2 as any).flaps,...(flapAtlasWave3 as any).flaps];
+ const legacyPins=(f:CatalogEntry,role:'anatomy'|'design'):Pin[]=>{
+  const source=legacyFlaps.find(x=>x.id===f.id);const visual=source?.visuals?.find((v:any)=>v.role===role||String(v.id).includes(role));
+  return (visual?.landmarks||[]).map((p:any)=>({x:p.x,y:p.y,label:p.label}));
+ };
+ const pinsFor=(f:CatalogEntry,role:'anatomy'|'design'):Pin[]=>{
+  const own=role==='anatomy'?f.anatomyPins:f.designPins;
+  return own?.length?own:legacyPins(f,role);
+ };
+ useEffect(()=>{if(selectedFlap)detailRef.current?.scrollIntoView({behavior:'smooth',block:'start'});},[selectedFlap]);
+ const back=lang==='tr'?'← Tüm Fleplere Dön':lang==='de'?'← Zurück zu allen Lappen':lang==='es'?'← Volver a todos los colgajos':lang==='fr'?'← Retour à tous les lambeaux':'← Back to all flaps';
+ const cleanLabel=lang==='tr'?'Temiz Görünüm':lang==='de'?'Klare Ansicht':lang==='es'?'Vista limpia':lang==='fr'?'Vue épurée':'Clean View';
+ const showPinsLabel=lang==='tr'?'Pinleri Göster':lang==='de'?'Pins anzeigen':lang==='es'?'Mostrar marcadores':lang==='fr'?'Afficher les repères':'Show pins';
+ const editorLabel=lang==='tr'?'Koordinat JSON kopyala':lang==='de'?'Koordinaten-JSON kopieren':lang==='es'?'Copiar JSON de coordenadas':lang==='fr'?'Copier le JSON des coordonnées':'Copy coordinate JSON';
  return <section className="pedicled-muscle-catalog">
   <header className="pedicled-catalog-intro"><div className="eyebrow">{t('flapAtlas.category.pedicled')}</div><h2>{copy.heading}</h2><p>{copy.sub}</p></header>
-  <div className="pedicled-catalog-grid">{entries.filter(f=>f.visible!==false).map(f=><button type="button" className="pedicled-catalog-card" key={f.id} id={f.clinical ? 'pedicled-flap-'+f.id : undefined} onClick={()=>{f.clinical ? setSelectedFlap(selectedFlap===f.id?null:f.id) : jump(f.id)}}>
+  <div className="pedicled-catalog-grid" id="pedicled-all-flaps">{entries.filter(f=>f.visible!==false).map((f,i)=><button type="button" className="pedicled-catalog-card" key={f.id} onClick={()=>{setSelectedFlap(f.id);setView('anatomy');setClean(false);setSelectedPin(1)}} aria-expanded={selectedFlap===f.id}>
    <img src={f.image} alt="" loading="lazy" decoding="async"/>
    <span className="pedicled-catalog-card-copy"><b>{f.name[lang]}</b><small>{copy.type} {f.type}</small><small><strong>{copy.pedicle}:</strong> {f.pedicle[lang]}</small><small><strong>{copy.region}:</strong> {f.region[lang]}</small></span>
   </button>)}</div>
-  {selectedFlap && entries.filter(f=>Boolean(f.clinical) && f.id===selectedFlap).map(f=><section className="wave4-catalog-detail" key={f.id}>
-   <header><h3>{f.name[lang]}</h3><button type="button" aria-pressed={clean} onClick={()=>setClean(v=>!v)}>{clean?'Show pins':'Clean View'}</button></header>
-   <div className="pedicled-view-tabs" role="tablist"><button type="button" role="tab" aria-selected={view==='anatomy'} onClick={()=>{setView('anatomy');setSelectedPin(1)}}>Anatomy & Pedicle</button><button type="button" role="tab" aria-selected={view==='design'} onClick={()=>{setView('design');setSelectedPin(1)}}>Design & Rotation</button></div>
-   <div className="wave4-detail-layout">
-    <div className="wave4-image-stage"><img className="wave4-catalog-visual" src={view==='anatomy'?f.image:(f.designImage||f.image)} alt={f.name[lang]+' '+view}/>{!clean&&(view==='anatomy'?f.anatomyPins:f.designPins)?.map((p,i)=><button type="button" aria-label={p.label[lang]} aria-pressed={selectedPin===i+1} className={'wave4-number-pin'+(selectedPin===i+1?' is-selected':'')} key={i} onClick={()=>setSelectedPin(i+1)} style={{left:p.x+'%',top:p.y+'%'}}>{i+1}</button>)}</div>
-    <aside className="wave4-detail-legend"><ol>{(view==='anatomy'?f.anatomyPins:f.designPins)?.map((pin,i)=><li key={i}><button type="button" aria-pressed={selectedPin===i+1} onClick={()=>setSelectedPin(i+1)}><b>{i+1}.</b> {pin.label[lang]}</button></li>)}</ol><div className="wave4-selected-pin">{(view==='anatomy'?f.anatomyPins:f.designPins)?.[(selectedPin||1)-1]?.label[lang]||''}</div></aside>
-   </div>
-   <div className="wave4-clinical-copy">{(f.clinical||[]).map((d,i)=><p key={i}>{d[lang]}</p>)}</div><PedicledFlapActions flapId={f.id} flapName={f.name[lang]}/>
-  </section>)}
-  <Wave1PedicledFlaps/><Wave2PedicledFlaps/><Wave3PedicledFlaps/>
+  {selectedFlap && entries.filter(f=>f.id===selectedFlap).map(f=>{
+   const activePins=pinsFor(f,view);const selected=activePins[(selectedPin||1)-1];
+   return <section className="wave4-catalog-detail unified-pedicled-detail" id="pedicled-unified-detail" ref={detailRef as any} key={f.id} tabIndex={-1}>
+    <header className="unified-pedicled-heading"><div><button type="button" className="pedicled-back-button" onClick={()=>{setSelectedFlap(null);setSelectedPin(1)}}>{back}</button><h3>{f.name[lang]}</h3><small>{copy.type} {f.type}</small></div><button type="button" onClick={()=>setClean(v=>!v)}>{clean?showPinsLabel:cleanLabel}</button></header>
+    <div className="pedicled-view-tabs" role="tablist"><button type="button" role="tab" aria-selected={view==='anatomy'} onClick={()=>{setView('anatomy');setSelectedPin(1)}}>Anatomy & Pedicle</button><button type="button" role="tab" aria-selected={view==='design'} onClick={()=>{setView('design');setSelectedPin(1)}}>Design & Rotation</button></div>
+    {editor&&<div className="unified-pin-editor"><small>Pin editor enabled · coordinates use image percentages</small><button type="button" onClick={()=>void navigator.clipboard.writeText(JSON.stringify({flapId:f.id,view, image:view==='anatomy'?f.image:(f.designImage||f.image),pins:activePins.map((p,i)=>({index:i+1,x:p.x,y:p.y}))},null,2))}>{editorLabel}</button></div>}
+    <div className="wave4-detail-layout">
+     <div className="wave4-image-stage"><img className="wave4-catalog-visual" src={view==='anatomy'?f.image:(f.designImage||f.image)} alt={f.name[lang]+' '+view}/>{!clean&&activePins.map((p,i)=><button type="button" aria-label={p.label[lang]} aria-pressed={selectedPin===i+1} className={'wave4-number-pin'+(selectedPin===i+1?' is-selected':'')} key={i} onClick={()=>setSelectedPin(i+1)} style={{left:p.x+'%',top:p.y+'%'}}>{i+1}</button>)}</div>
+     <aside className="wave4-detail-legend"><ol>{activePins.map((pin,i)=><li key={i}><button type="button" aria-pressed={selectedPin===i+1} onClick={()=>setSelectedPin(i+1)}><b>{i+1}.</b> {pin.label[lang]}</button></li>)}</ol><div className="wave4-selected-pin">{selected?.label[lang]||''}</div></aside>
+    </div>
+    <div className="wave4-clinical-copy"><p><b>{copy.pedicle}:</b> {f.pedicle[lang]}</p><p><b>{copy.region}:</b> {f.region[lang]}</p>{(f.clinical||[]).map((d,i)=><p key={i}>{d[lang]}</p>)}</div><PedicledFlapActions flapId={f.id} flapName={f.name[lang]}/>
+   </section>;
+  })}
  </section>;
 }

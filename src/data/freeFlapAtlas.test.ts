@@ -3,7 +3,7 @@ import { filterFreeFlaps, freeFlaps } from './freeFlapAtlas';
 
 describe('Free Flap Atlas editorial and search integrity', () => {
   it('contains no learner-facing source narration or provenance leakage', () => {
-    expect(JSON.stringify(freeFlaps)).not.toMatch(/inspected source|the source\\b|according to|chapter\\s+\\d+|janis|uems/i);
+    expect(JSON.stringify(freeFlaps)).not.toMatch(/inspected source|the source\b|according to|chapter\s+\d+|janis|uems/i);
   });
 
   it('searches dominant and secondary pedicles, nerves and clinical indications', () => {

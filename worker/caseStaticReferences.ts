@@ -27,35 +27,40 @@ export type StaticCaseEditorialEntry = {
 
 const entries = catalog as StaticCaseEditorialEntry[];
 
-function sentence(value: string): string {
-  return value.trim().replace(/[.!?]+$/, "") + ".";
+function cleanPoint(value: string): string {
+  return value.trim().replace(/[.!?]+$/, "");
 }
 
 export function buildStaticIdealOralAnswer(reference: StaticCaseEditorialEntry["reference"]): string {
   const parts = [
-    sentence(reference.caseSummary),
-    "I would prioritise " + reference.prioritizedAssessment.slice(0, 4).map(x => x.replace(/[.!?]+$/, "")).join("; ") + ".",
-    "My focused history and examination would include " + reference.focusedHistoryAndExamination.slice(0, 3).map(x => x.replace(/[.!?]+$/, "")).join("; ") + ".",
-    "I would request " + reference.investigations.slice(0, 3).map(x => x.test + " to " + x.purpose.toLowerCase()).join("; ") + ".",
-    "The likely diagnosis is " + reference.likelyDiagnosisAndClassification,
-    "Management would include " + reference.stepByStepManagement.slice(0, 4).map(x => x.action.replace(/[.!?]+$/, "")).join("; ") + ".",
-    "I would optimise " + reference.biologicalOptimization.slice(0, 2).map(x => x.replace(/[.!?]+$/, "")).join("; ") + ".",
-    "The perioperative plan is " + reference.perioperativePlan.slice(0, 2).map(x => x.replace(/[.!?]+$/, "")).join("; ") + ".",
-    "I would monitor " + reference.complicationsAndMonitoring.slice(0, 3).map(x => x.complication.toLowerCase() + " by " + x.monitoring.toLowerCase()).join("; ") + ".",
-    "Follow-up includes " + reference.rehabilitationAndFollowUp.slice(0, 2).map(x => x.replace(/[.!?]+$/, "")).join("; ") + ".",
-    "I would explain the treatment options, expected recovery, relevant risks and need for rehabilitation, and document the baseline findings and response to treatment."
+    cleanPoint(reference.caseSummary) + ".",
+    "My immediate priorities are: " + reference.prioritizedAssessment.slice(0, 2).map(cleanPoint).join("; ") + ".",
+    "Focused history includes: " + cleanPoint(reference.focusedHistoryAndExamination[0]) + ".",
+    "Examination includes: " + reference.focusedHistoryAndExamination.slice(1, 3).map(cleanPoint).join("; ") + ".",
+    "Investigations include: " + reference.investigations.slice(0, 1).map(item => cleanPoint(item.test) + " to " + cleanPoint(item.purpose).toLowerCase()).join("; ") + ".",
+    "The likely diagnosis is " + cleanPoint(reference.likelyDiagnosisAndClassification) + ".",
+    "Management includes: " + reference.stepByStepManagement.slice(0, 2).map(item => cleanPoint(item.action)).join("; ") + ".",
+    "Biological optimisation includes: " + cleanPoint(reference.biologicalOptimization[0]) + ".",
+    "Perioperative planning includes: " + cleanPoint(reference.perioperativePlan[0]) + ".",
+    "Monitoring includes: " + cleanPoint(reference.complicationsAndMonitoring[0].complication) + " — " + cleanPoint(reference.complicationsAndMonitoring[0].monitoring) + ".",
+    "Rehabilitation and follow-up include: " + cleanPoint(reference.rehabilitationAndFollowUp[0]) + ".",
+    "I would explain the options, expected recovery, relevant risks and rehabilitation plan, and reassess function at follow-up."
   ];
-  const words: string[] = [];
-  for (const part of parts) {
-    const next = part.split(/\s+/).filter(Boolean);
-    if (words.length + next.length <= 215) words.push(...next);
-    else if (words.length < 180) words.push(...next.slice(0, 180 - words.length));
-    if (words.length >= 180) break;
+  const countWords = () => parts.join(" ").split(/\\s+/).filter(Boolean).length;
+  const extras = [
+    reference.stepByStepManagement[2] ? "Further management: " + cleanPoint(reference.stepByStepManagement[2].action) + "." : "",
+    reference.investigations[1] ? "Additional investigation: " + cleanPoint(reference.investigations[1].test) + " to " + cleanPoint(reference.investigations[1].purpose).toLowerCase() + "." : "",
+    reference.prioritizedAssessment[2] ? "I would also: " + cleanPoint(reference.prioritizedAssessment[2]) + "." : "",
+    reference.complicationsAndMonitoring[1] ? "I would also monitor: " + cleanPoint(reference.complicationsAndMonitoring[1].complication) + " — " + cleanPoint(reference.complicationsAndMonitoring[1].monitoring) + "." : "",
+    reference.rehabilitationAndFollowUp[1] ? "Further follow-up: " + cleanPoint(reference.rehabilitationAndFollowUp[1]) + "." : ""
+  ].filter(Boolean);
+  for (const extra of extras) {
+    if (countWords() >= 180) break;
+    const nextCount = (parts.join(" ") + " " + extra).split(/\\s+/).filter(Boolean).length;
+    if (nextCount <= 220) parts.push(extra);
   }
-  while (words.length < 180) words.push(...("I would reassess clinical progress and adapt the plan to the patient’s functional goals.".split(/\s+/)));
-  return words.slice(0, 215).join(" ");
+  return parts.join(" ");
 }
-
 export const caseStaticReferences = entries.map(entry => ({
   ...entry,
   reference: {

@@ -4,7 +4,7 @@ import { useI18n } from '../i18n';
 import { flapAtlasWave1 } from '../data/flapAtlasWave1';
 
 type Lang = 'en'|'tr'|'de'|'es'|'fr';
-type Point = { id:string; x:number; y:number; label:Record<Lang,string>; note:Record<Lang,string> };
+type Point = { readonly id:string; readonly x:number; readonly y:number; readonly label:Record<Lang,string>; readonly note?:Record<Lang,string> };
 type Plate = { readonly id:string; readonly file:string; readonly landmarks:readonly Point[] };
 const L = (lang:string):Lang => (['en','tr','de','es','fr'].includes(lang)?lang:'en') as Lang;
 const names = {

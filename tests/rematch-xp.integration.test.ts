@@ -72,7 +72,7 @@ describe("server-verified Rematch XP", () => {
     expect(await mastered.json()).toMatchObject({ error: "rematch_already_mastered", mastered: true });
 
     const ledger = await env.DB.prepare("SELECT COALESCE(SUM(amount),0) AS total,MAX(amount) AS max_amount,COUNT(*) AS rows FROM xp_transactions WHERE user_id=? AND source='review' AND instr(idempotency_key,?)=1")
-      .bind(userId, `rematch:${weakPointKey}:attempt:%`).first<{ total: number; max_amount: number; rows: number }>();
+      .bind(userId, `rematch:${weakPointKey}:attempt:`).first<{ total: number; max_amount: number; rows: number }>();
     expect(ledger?.total).toBe(40);
     expect(ledger?.max_amount).toBe(10);
     expect(ledger?.rows).toBe(4);

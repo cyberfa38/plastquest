@@ -22,7 +22,7 @@ Learn → Recall → Apply → Present → Defend → Improve
 
 ## Curriculum worlds
 
-Congenital · Trauma · Burns · Hand Surgery · Tumours · Reconstruction · Aesthetic · Breast
+Foundations · Skin & Soft Tissue · Head & Neck · Breast · Trunk & Lower Extremity · Hand & Upper Extremity · Aesthetic Surgery · Trauma & Emergency
 
 ## Local development
 
@@ -84,7 +84,7 @@ Never place the RevenueCat webhook signing secret in a `VITE_*` variable. Vite v
 
 ## D1 migrations
 
-The repository migration history currently includes `0001` through `0017`. Apply migrations through Wrangler; do not edit or renumber already-applied migration files.
+The repository migration history currently includes `0001` through `0044`. Apply migrations through Wrangler; do not edit or renumber already-applied migration files.
 
 Local:
 ```bash

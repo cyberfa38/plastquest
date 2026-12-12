@@ -1,7 +1,7 @@
 export const flapAtlasWave1 = {
   "version": 1,
   "styleAnchor": "pmmc-anatomy-anchor.webp",
-  "status": "draft_for_clinical_review",
+  "status": "approved",
   "flaps": [
     {
       "id": "pectoralis-major-pmmc",

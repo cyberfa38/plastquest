@@ -25,7 +25,7 @@ type Props = {
 type LessonLoader = () => Promise<PlasticSurgeryLesson>;
 
 // Explicit literal imports let Vite emit one independently cacheable chunk per lesson.
-export const studyRoomLessonLoaders: Record<string, LessonLoader> = {
+export const studyRoomLessonLoaders: Partial<Record<string, LessonLoader>> = {
   "facial trauma": () => import('./facialTraumaLesson').then(module => module.facialTraumaLesson),
   "facial fractures": () => import('./facialFracturesLesson').then(module => module.facialFracturesLesson),
   "mandibular fractures": () => import('./mandibularFracturesLesson').then(module => module.mandibularFracturesLesson),
@@ -137,7 +137,7 @@ export const studyRoomLessonLoaders: Record<string, LessonLoader> = {
   "lymphedema": () => import('./lymphedemaLesson').then(module => module.lymphedemaLesson),
 };
 
-const scaffoldLessons: Record<string, PlasticSurgeryLesson> = {
+const scaffoldLessons: Partial<Record<string, PlasticSurgeryLesson>> = {
   'wound healing': woundHealingLessonScaffold,
   'complex wound management': complexWoundManagementLessonScaffold,
   'sutures and needles': suturesAndNeedlesLessonScaffold,

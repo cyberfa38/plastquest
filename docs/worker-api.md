@@ -26,15 +26,27 @@ The public `/api/auth-debug` route is disabled and returns 404. Do not re-enable
 - Billing readiness is reported as RevenueCat only when the Worker has both `REVENUECAT_WEBHOOK_SECRET` and `REVENUECAT_ENTITLEMENT_ID` configured. This indicates webhook-side configuration, not proof that App Store purchase, renewal, refund or restore flows have passed end-to-end testing.
 - The iOS client also requires its RevenueCat public SDK key and matching product identifiers at build time.
 
-Daily UTC generation-call limits:
+Daily UTC per-account limits (defaults; the Worker may override these with validated environment values):
 
 | Feature | Free | Pro |
 |---|---:|---:|
-| AI Oral Exam examiner responses | 8 | 80 |
-| AI Evaluator | 3 | 30 |
-| AI Tutor | 10 | 100 |
+| AI Oral Exam starts | 1 | 5 |
+| AI Evaluator generations | 2 | 15 |
+| AI Tutor generations | 6 | 40 |
 
-Each generated examiner response consumes one unit. Quota is reserved atomically before provider invocation; successful generations commit the reservation, provider/invalid-response failures release it. Reservations expire after 10 minutes and are reclaimed during the next reservation attempt. Enforcement is server-side.
+Oral Exam allowance is consumed once when a session starts, not once per follow-up turn. Tutor and Evaluator each consume one personal credit per successful generation. `GET /api/entitlements` reports the effective limits and remaining credits.
+
+The platform also enforces a shared global capacity budget of **400 generation requests per UTC day** by default across Tutor, Evaluator and every Oral Exam start/continue/recover turn. An already-started Oral Exam turn may use a bounded 15% grace buffer (up to 460 total) so a viva is not stranded by unrelated traffic. The global counter is aggregate-only: it stores no user IDs, prompts, answers or clinical text.
+
+Both personal and global capacity use atomic D1 reservations with a 10-minute expiry. Expired reservations are reclaimed on the next reservation attempt. Idempotent replays are returned before either reservation is made. A global-capacity rejection returns `503 ai_capacity_temporarily_paused`, releases any personal reservation, and does not consume the learner's daily credit. If Gemini returns an error, times out, produces invalid JSON/schema, or all models are cooling down, the personal credit is released. The global reservation is committed only after `callGemini` returns a valid generated response; if no valid provider generation succeeds, it is released. This deliberately counts one accepted provider generation per learner request rather than counting each model fallback attempt.
+
+Optional Worker overrides (positive integers only; invalid, zero, negative, fractional or out-of-range values fall back to defaults):
+- `AI_FREE_ORAL_LIMIT` (default 1), `AI_PRO_ORAL_LIMIT` (default 5)
+- `AI_FREE_EVAL_LIMIT` (default 2), `AI_PRO_EVAL_LIMIT` (default 15)
+- `AI_FREE_TUTOR_LIMIT` (default 6), `AI_PRO_TUTOR_LIMIT` (default 40)
+- `AI_GLOBAL_DAILY_BUDGET` (default 400; active Oral Exam continuation/recovery may use the 15% grace buffer)
+
+Personal feature overrides are bounded to 10,000; the global budget is bounded to 1,000,000. Configure them as Worker variables to adjust limits later without changing code.
 
 ## RevenueCat configuration
 
@@ -51,9 +63,9 @@ Never expose webhook secrets through Vite or client-side configuration. Configur
 
 ## D1 migrations
 
-Migrations are maintained in `migrations/` and currently run from `0001` through `0013`. Apply them in numeric order. Never edit or renumber migrations already applied to a shared database.
+Migrations are maintained in `migrations/` and currently run from `0001` through `0043`. Apply them in numeric order. Never edit or renumber migrations already applied to a shared database.
 
-The production GitHub Actions workflow runs on pushes to `main` and performs:
+Migration `0043_ai_global_daily_budget.sql` adds only aggregate global usage and expiring reservation tables. It contains no account identifiers or learning content.\n\nThe production GitHub Actions workflow runs on pushes to `main` and performs:
 1. Dependency installation.
 2. Application build.
 3. Pending remote D1 migrations.

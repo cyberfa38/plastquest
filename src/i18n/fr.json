@@ -255,5 +255,6 @@
   "dashboard.dailyObjectives": "Objectifs quotidiens et étapes clés",
   "dashboard.complete": "terminé",
   "dashboard.inProgress": "En cours",
-  "dashboard.footerTagline": "Apprendre. Mémoriser. Appliquer. Présenter. Défendre."
+  "dashboard.footerTagline": "Apprendre. Mémoriser. Appliquer. Présenter. Défendre.",
+  "dashboard.levelShort": "Niv."
 }

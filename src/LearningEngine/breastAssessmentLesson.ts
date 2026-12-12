@@ -32,8 +32,8 @@ export const breastAssessmentLesson: PlasticSurgeryLesson = {
  ],
  sourceReviewStatus: 'inspected',
   sources: [
-    { sourceId: 'essentials-2022-ch56', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 56: Breast Cancer — Detection and Patient Evaluation', pageRange: 'pp. 763–765', mappingVerified: true, contentInspected: true },
-    { sourceId: 'essentials-qa-2023-ch56', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 56: Breast Cancer — Triple Assessment', pageRange: 'pp. 508–511', mappingVerified: true, contentInspected: true },
+    { sourceId: 'essentials-2022-ch56', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 56: Breast Cancer', pageRange: 'pp. 763–765', mappingVerified: true, contentInspected: true },
+    { sourceId: 'essentials-qa-2023-ch56', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 56: Breast Cancer', pageRange: 'pp. 508–511', mappingVerified: true, contentInspected: true },
     { sourceId: 'uems-2024-breast-assessment', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Breast Surgery — Basic Sciences and Breast Assessment', pageRange: 'pp. 30–31', mappingVerified: true, contentInspected: true },
     { sourceId: 'essentials-2022-ch49', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 49: Breast Anatomy and Embryology — anatomical prerequisite/context only', pageRange: 'pp. 667–677', mappingVerified: true, contentInspected: true },
     { sourceId: 'essentials-qa-2023-ch49', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 49: Breast Anatomy and Embryology — anatomical prerequisite/context only', pageRange: 'pp. 447–455', mappingVerified: true, contentInspected: true },

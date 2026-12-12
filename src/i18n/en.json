@@ -191,5 +191,13 @@
   "flapAtlas.error.networkVerified": "Network unavailable. Your signed-in drill could not be verified. Retry this answer or restart in offline practice.",
   "flapAtlas.error.dailyLimit": "Daily verified drill-session limit reached. You can continue with offline practice.",
   "flapAtlas.error.verifiedUnavailable": "Verified drill unavailable. Continuing with offline practice; XP will not enter the leaderboard.",
-  "flapAtlas.error.networkOffline": "Network unavailable. Continuing with offline practice; XP will not enter the leaderboard."
+  "flapAtlas.error.networkOffline": "Network unavailable. Continuing with offline practice; XP will not enter the leaderboard.",
+  "ai.capacityPaused": "PLASTQUEST’s shared AI capacity is temporarily full for today. Your personal daily credit was not used. Please try again after 00:00 UTC.",
+  "ai.tutorQuotaPitch": "Free: 6 AI Tutor questions per day. Pro: 40 per day.",
+  "account.aiQuotaPitch": "Free includes 6 AI Tutor questions, 2 AI Evaluator reviews and 1 Oral Exam start per day. Pro increases these to 40, 15 and 5.",
+  "paywall.benefit.oral": "AI Oral Exam: 5 daily sessions (Free: 1)",
+  "paywall.benefit.evaluator": "AI Evaluator: 15 daily evaluations (Free: 2)",
+  "paywall.benefit.tutor": "AI Tutor: 40 daily questions (Free: 6)",
+  "paywall.benefit.scorecard": "Detailed five-domain examiner scorecard",
+  "paywall.benefit.review": "Critical omissions and question-by-question review"
 }

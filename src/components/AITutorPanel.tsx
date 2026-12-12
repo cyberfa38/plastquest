@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Sparkles, Brain, GraduationCap, Swords, MessageCircle, Zap, BookOpen, RotateCcw } from 'lucide-react';
 import PaywallModal from './PaywallModal';
+import {useI18n} from '../i18n';
 
 type Props = { topic: string; context?: string };
 type TutorResponse = {
@@ -17,6 +18,7 @@ const modes = [
 const quickPrompts = ['Give me a 60-second overview', 'Create a step-by-step algorithm', 'Compare the main techniques', 'What are the common mistakes?'];
 
 export default function AITutorPanel({ topic, context = '' }: Props) {
+ const {t}=useI18n();
  const [mode, setMode] = useState('teach');
  const [question, setQuestion] = useState('');
  const [busy, setBusy] = useState(false);
@@ -37,6 +39,7 @@ export default function AITutorPanel({ topic, context = '' }: Props) {
    if (!response.ok) {
     if (response.status === 401) { setAccountRequired(true); throw new Error('unauthorized'); }
     if (response.status === 429 && payload?.error === 'ai_quota_exceeded') { setPaywallOpen(true); throw new Error('ai_quota_exceeded'); }
+    if (response.status === 503 && payload?.error === 'ai_capacity_temporarily_paused') throw new Error('ai_capacity_temporarily_paused');
     if (response.status === 502 || response.status === 503) throw new Error('ai_temporarily_unavailable');
     throw new Error('ai_request_failed');
    }
@@ -46,7 +49,7 @@ export default function AITutorPanel({ topic, context = '' }: Props) {
    const code = e instanceof Error ? e.message : '';
    const needsAccount = code === 'unauthorized';
    if (needsAccount) setAccountRequired(true);
-   setError(code === 'ai_quota_exceeded' ? 'You have reached today’s AI Tutor limit.' : needsAccount ? 'Create a free PLASTQUEST account to use AI Tutor.' : 'AI Tutor is temporarily unavailable. Your question is still here—please try again shortly.');
+   setError(code === 'ai_capacity_temporarily_paused' ? t('ai.capacityPaused') : code === 'ai_quota_exceeded' ? 'You have reached today’s AI Tutor limit.' : needsAccount ? 'Create a free PLASTQUEST account to use AI Tutor.' : 'AI Tutor is temporarily unavailable. Your question is still here—please try again shortly.');
   }
   finally { setBusy(false); }
  }
@@ -61,7 +64,7 @@ export default function AITutorPanel({ topic, context = '' }: Props) {
    </div>
    <textarea value={question} onChange={(e) => setQuestion(e.target.value)} placeholder={mode === 'challenge' ? 'Give me a difficult question and challenge my reasoning…' : mode === 'recall' ? 'Test my recall. Ask one question at a time…' : 'Ask about this topic, request an algorithm, compare techniques, or explain a concept…'} rows={3}/>
    <button className="ai-tutor-submit" disabled={busy || !question.trim()} onClick={() => ask()}><Sparkles size={16}/>{busy ? 'Building your learning response…' : 'Ask AI tutor'}</button>
-   {error && <div className="ai-tutor-error" role="status"><p>{error}</p>{accountRequired && <><small>Free account: 10 AI Tutor questions per day. Pro: 300 per day.</small><button type="button" onClick={()=>window.dispatchEvent(new Event('plastquest:open-membership'))}>Create free account</button></>}</div>}
+   {error && <div className="ai-tutor-error" role="status"><p>{error}</p>{accountRequired && <><small>{t('ai.tutorQuotaPitch')}</small><button type="button" onClick={()=>window.dispatchEvent(new Event('plastquest:open-membership'))}>Create free account</button></>}</div>}
    {result && <div className="ai-tutor-result">
     <h3>Learning response</h3><div className="ai-tutor-answer">{result.answer}</div>
     {result.sourceBasis && <div className="ai-tutor-source-note"><BookOpen size={15}/><span>{result.sourceBasis}</span></div>}

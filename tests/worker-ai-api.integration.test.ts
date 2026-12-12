@@ -62,6 +62,10 @@ async function usageFor(userId: string, feature: string) {
   ).bind(userId, feature, new Date().toISOString().slice(0, 10)).first<{ used: number; reserved: number }>();
   return row || { used: 0, reserved: 0 };
 }
+async function globalUsageFor(day=new Date().toISOString().slice(0,10)) {
+  const row=await env.DB.prepare("SELECT generations,reserved FROM ai_global_usage_daily WHERE day=?").bind(day).first<{generations:number;reserved:number}>();
+  return row||{generations:0,reserved:0};
+}
 
 function oralFinalReport(history: Array<{question:string;answer:string}>, score: number | null = 8, rubricOverrides: Record<string, number> = {}) {
   return {
@@ -107,6 +111,8 @@ beforeEach(async () => {
   await env.DB.prepare("DELETE FROM ai_cache").run();
   await env.DB.prepare("DELETE FROM ai_request_idempotency").run();
   await env.DB.prepare("DELETE FROM ai_reliability_metrics_daily").run();
+  await env.DB.prepare("DELETE FROM ai_global_usage_reservations").run();
+  await env.DB.prepare("DELETE FROM ai_global_usage_daily").run();
 });
 
 afterEach(() => {
@@ -201,6 +207,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(response.status).toBe(502);
     expect((await response.json() as { error: string }).error).toBe("ai_temporarily_unavailable");
     expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 0, reserved: 0 });
+    expect(await globalUsageFor()).toEqual({ generations: 0, reserved: 0 });
   });
 
   it("releases the Tutor reservation when Gemini network requests fail", async () => {
@@ -481,7 +488,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
       "INSERT OR IGNORE INTO member_profiles (user_id, display_name) VALUES (?, 'Quota Test')"
     ).bind(userId).run();
     await env.DB.prepare(
-      "INSERT INTO ai_feature_usage (user_id, feature, usage_date, used, reserved) VALUES (?, 'ai_evaluator', ?, 3, 0)"
+      "INSERT INTO ai_feature_usage (user_id, feature, usage_date, used, reserved) VALUES (?, 'ai_evaluator', ?, 2, 0)"
     ).bind(userId, today).run();
     let providerCalls = 0;
     network.use(http.post(GEMINI_URL, () => {
@@ -495,7 +502,110 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(response.status).toBe(429);
     expect((await response.json() as { error: string }).error).toBe("ai_quota_exceeded");
     expect(providerCalls).toBe(0);
-    expect(await usageFor(userId, "ai_evaluator")).toEqual({ used: 3, reserved: 0 });
+    expect(await usageFor(userId, "ai_evaluator")).toEqual({ used: 2, reserved: 0 });
+  });
+
+  it("exposes the recalibrated Free and Pro AI quota defaults", async () => {
+    const {cookie,userId}=await createAuthenticatedUser();
+    const response=await exports.default.fetch(new Request("https://example.com/api/entitlements",{headers:{cookie,origin:"https://example.com"}}));
+    expect(response.status).toBe(200);
+    const body=await response.json() as {features:Record<string,{limit:number}>};
+    expect(body.features.ai_oral_exam.limit).toBe(1);
+    expect(body.features.ai_evaluator.limit).toBe(2);
+    expect(body.features.ai_tutor.limit).toBe(6);
+    await env.DB.prepare("UPDATE user_entitlements SET plan='pro',status='active' WHERE user_id=?").bind(userId).run();
+    const proResponse=await exports.default.fetch(new Request("https://example.com/api/entitlements",{headers:{cookie,origin:"https://example.com"}}));
+    expect(proResponse.status).toBe(200);
+    const proBody=await proResponse.json() as {features:Record<string,{limit:number}>};
+    expect(proBody.features.ai_oral_exam.limit).toBe(5);
+    expect(proBody.features.ai_evaluator.limit).toBe(15);
+    expect(proBody.features.ai_tutor.limit).toBe(40);
+  });
+
+  it("blocks new Tutor, Evaluator and Oral Exam starts at the global UTC-day cap without consuming personal credits", async () => {
+    const tutor=await createAuthenticatedUser();
+    const evaluator=await createAuthenticatedUser();
+    const oral=await createAuthenticatedUser();
+    const today=new Date().toISOString().slice(0,10);
+    await env.DB.prepare("INSERT INTO ai_global_usage_daily(day,generations,reserved) VALUES(?,400,0)").bind(today).run();
+    let providerCalls=0;
+    network.use(http.post(GEMINI_URL,()=>{providerCalls++;return geminiSuccess({});}));
+
+    const tutorResponse=await postAi("/api/ai/tutor",tutor.cookie,{topic:"Burns",mode:"teach",question:"Explain burn depth assessment."});
+    const evaluatorResponse=await postAi("/api/ai/evaluate",evaluator.cookie,{topic:"Hand trauma",question:"How would you assess this injury?",answer:"I would assess circulation, sensation, movement and the wound."});
+    const oralResponse=await postAi("/api/ai/oral-exam",oral.cookie,{stage:"start",topic:"Hand trauma",examProfile:"EBOPRAS"});
+
+    for(const response of [tutorResponse,evaluatorResponse,oralResponse]){
+      expect(response.status).toBe(503);
+      expect(await response.json()).toMatchObject({error:"ai_capacity_temporarily_paused",resetsAt:"00:00 UTC"});
+    }
+    expect(providerCalls).toBe(0);
+    expect(await usageFor(tutor.userId,"ai_tutor")).toEqual({used:0,reserved:0});
+    expect(await usageFor(evaluator.userId,"ai_evaluator")).toEqual({used:0,reserved:0});
+    expect(await usageFor(oral.userId,"ai_oral_exam")).toEqual({used:0,reserved:0});
+    expect(await globalUsageFor()).toEqual({generations:400,reserved:0});
+    const metrics=await env.DB.prepare("SELECT feature,event,count FROM ai_reliability_metrics_daily WHERE event='global_budget_exhausted' ORDER BY feature").all<{feature:string;event:string;count:number}>();
+    expect(metrics.results).toEqual([
+      {feature:"ai_evaluator",event:"global_budget_exhausted",count:1},
+      {feature:"ai_oral_exam",event:"global_budget_exhausted",count:1},
+      {feature:"ai_tutor",event:"global_budget_exhausted",count:1}
+    ]);
+  });
+
+  it("atomically admits only one concurrent request when one global generation slot remains", async () => {
+    const first=await createAuthenticatedUser();
+    const second=await createAuthenticatedUser();
+    const today=new Date().toISOString().slice(0,10);
+    await env.DB.prepare("INSERT INTO ai_global_usage_daily(day,generations,reserved) VALUES(?,399,0)").bind(today).run();
+    let providerCalls=0;
+    network.use(http.post(GEMINI_URL,()=>{
+      providerCalls++;
+      return geminiSuccess({answer:"A flap transfers tissue with its own blood supply.",keyPoints:["Independent vascular supply"],examPearls:[],memoryHook:"",miniRecall:[],clinicalApplication:"",sourceBasis:"General knowledge",followUpQuestion:"What is a pedicle?"});
+    }));
+    const responses=await Promise.all([
+      postAi("/api/ai/tutor",first.cookie,{topic:"Flap physiology",mode:"teach",question:"What defines a flap?"}),
+      postAi("/api/ai/tutor",second.cookie,{topic:"Flap physiology",mode:"teach",question:"What defines a flap?"})
+    ]);
+    expect(responses.map(r=>r.status).sort()).toEqual([200,503]);
+    expect(providerCalls).toBe(1);
+    const usages=await Promise.all([usageFor(first.userId,"ai_tutor"),usageFor(second.userId,"ai_tutor")]);
+    expect(usages.filter(x=>x.used===1&&x.reserved===0)).toHaveLength(1);
+    expect(usages.filter(x=>x.used===0&&x.reserved===0)).toHaveLength(1);
+    expect(await globalUsageFor()).toEqual({generations:400,reserved:0});
+  });
+
+  it("allows a validated active Oral Exam turn to use the protected 15 percent grace buffer", async () => {
+    const {cookie,userId}=await createAuthenticatedUser();
+    mockGemini({nextQuestion:"How would you assess the patient?"});
+    const started=await postAi("/api/ai/oral-exam",cookie,{stage:"start",topic:"Hand trauma",examProfile:"EBOPRAS"});
+    expect(started.status).toBe(200);
+    const startBody=await started.json() as {sessionId:string;nextQuestion:string};
+    const today=new Date().toISOString().slice(0,10);
+    await env.DB.prepare("UPDATE ai_global_usage_daily SET generations=400,reserved=0 WHERE day=?").bind(today).run();
+    mockGemini({nextQuestion:"Which investigations would you request?",examinerFeedback:"Explain the purpose of each investigation."});
+    const continued=await postAi("/api/ai/oral-exam",cookie,{
+      stage:"continue",sessionId:startBody.sessionId,topic:"Hand trauma",examProfile:"EBOPRAS",
+      history:[{question:startBody.nextQuestion,answer:"I would assess vascular status, sensation, tendon function and request appropriate radiographs."}]
+    });
+    expect(continued.status).toBe(200);
+    expect((await continued.json() as {nextQuestion:string}).nextQuestion).toContain("investigations");
+    expect(await usageFor(userId,"ai_oral_exam")).toEqual({used:1,reserved:0});
+    expect(await globalUsageFor()).toEqual({generations:401,reserved:0});
+  });
+
+  it("reclaims expired global reservations atomically before admitting the next request", async () => {
+    const {cookie}=await createAuthenticatedUser();
+    const today=new Date().toISOString().slice(0,10);
+    await env.DB.batch([
+      env.DB.prepare("INSERT INTO ai_global_usage_daily(day,generations,reserved) VALUES(?,0,1)").bind(today),
+      env.DB.prepare("INSERT INTO ai_global_usage_reservations(id,day,feature,status,expires_at) VALUES(? ,?,'ai_tutor','reserved',?)").bind("expired-global-reservation",today,"2000-01-01T00:00:00.000Z")
+    ]);
+    mockGemini({answer:"A flap transfers tissue with its own blood supply.",keyPoints:["Independent vascular supply"],examPearls:[],memoryHook:"",miniRecall:[],clinicalApplication:"",sourceBasis:"General knowledge",followUpQuestion:"What is a pedicle?"});
+    const response=await postAi("/api/ai/tutor",cookie,{topic:"Flap physiology",mode:"teach",question:"What defines a flap?"});
+    expect(response.status).toBe(200);
+    expect(await globalUsageFor()).toEqual({generations:1,reserved:0});
+    const expired=await env.DB.prepare("SELECT status FROM ai_global_usage_reservations WHERE id='expired-global-reservation'").first<{status:string}>();
+    expect(expired?.status).toBe("expired");
   });
 
   it("continues and reloads an Oral Exam session without consuming another session credit", async () => {
@@ -553,7 +663,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
       "INSERT OR IGNORE INTO member_profiles (user_id, display_name) VALUES (?, 'Concurrency Test')"
     ).bind(userId).run();
     await env.DB.prepare(
-      "INSERT INTO ai_feature_usage (user_id, feature, usage_date, used, reserved) VALUES (?, 'ai_tutor', ?, 9, 0)"
+      "INSERT INTO ai_feature_usage (user_id, feature, usage_date, used, reserved) VALUES (?, 'ai_tutor', ?, 5, 0)"
     ).bind(userId, today).run();
 
     let providerCalls = 0;
@@ -587,7 +697,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     const rejected = requests.find((response) => response.status === 429)!;
     expect((await rejected.json() as { error: string }).error).toBe("ai_quota_exceeded");
     expect(providerCalls).toBe(1);
-    expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 10, reserved: 0 });
+    expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 6, reserved: 0 });
   });
 
 
@@ -1314,6 +1424,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(mismatch.status).toBe(409);
     expect(providerCalls).toBe(1);
     expect(await usageFor(userId,"ai_tutor")).toEqual({used:1,reserved:0});
+    expect(await globalUsageFor()).toEqual({generations:1,reserved:0});
     const idempotencyMetrics = await env.DB.prepare("SELECT event, count FROM ai_reliability_metrics_daily WHERE feature='ai_tutor' ORDER BY event").all<{event:string;count:number}>();
     expect(idempotencyMetrics.results).toEqual([{event:"idempotency_hash_mismatch",count:1},{event:"idempotency_replay",count:1}]);
   });

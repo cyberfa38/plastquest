@@ -184,5 +184,13 @@
   "flapAtlas.error.networkVerified": "No hay conexión. No se pudo verificar la práctica con sesión iniciada. Reintenta o continúa sin conexión.",
   "flapAtlas.error.dailyLimit": "Se alcanzó el límite diario de sesiones verificadas. Puedes continuar sin conexión.",
   "flapAtlas.error.verifiedUnavailable": "La práctica verificada no está disponible. Continúa sin conexión; el XP no aparecerá en la clasificación.",
-  "flapAtlas.error.networkOffline": "No hay conexión. Continúa sin conexión; el XP no aparecerá en la clasificación."
+  "flapAtlas.error.networkOffline": "No hay conexión. Continúa sin conexión; el XP no aparecerá en la clasificación.",
+  "ai.capacityPaused": "La capacidad compartida de IA de PLASTQUEST está completa por hoy. No se ha consumido tu crédito diario personal. Vuelve a intentarlo después de las 00:00 UTC.",
+  "ai.tutorQuotaPitch": "Free: 6 preguntas diarias de AI Tutor. Pro: 40 al día.",
+  "account.aiQuotaPitch": "Free incluye 6 preguntas diarias de AI Tutor, 2 evaluaciones de AI Evaluator y 1 inicio de Oral Exam. Pro aumenta estos límites a 40, 15 y 5.",
+  "paywall.benefit.oral": "AI Oral Exam: 5 sesiones diarias (Free: 1)",
+  "paywall.benefit.evaluator": "AI Evaluator: 15 evaluaciones diarias (Free: 2)",
+  "paywall.benefit.tutor": "AI Tutor: 40 preguntas diarias (Free: 6)",
+  "paywall.benefit.scorecard": "Informe detallado del examinador en cinco dominios",
+  "paywall.benefit.review": "Omisiones críticas y revisión pregunta por pregunta"
 }

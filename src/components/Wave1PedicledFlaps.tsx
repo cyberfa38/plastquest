@@ -56,6 +56,7 @@ export default function Wave1PedicledFlaps(){
      {!clean&&plate.landmarks.map((p:Point,i:number)=>{const pos=getPoint(plate,p);return <button key={p.id} type="button" className={'wave1-pin'+(editor?' is-editable':'')} style={{left:pos.x+'%',top:pos.y+'%'}} aria-label={localized(p.label,lang)} onPointerDown={e=>beginDrag(e,plate,p)} onClick={()=>{if(!editor)setSelected(f.id+':'+plate.id+':'+p.id)}}><span>{i+1}</span></button>})}
      
     </div>
+    {selected&&selected.startsWith(f.id+':'+plate.id+':')&&(()=>{const p=plate.landmarks.find((x:Point)=>selected.endsWith(':'+x.id));return p?<div className="wave1-selected-detail"><b>{localized(p.label,lang)}</b><p>{localized(notes[p.id]||notes['skin-paddle'],lang)}</p></div>:null})()}
     {!clean&&<ol className="wave1-legend">{plate.landmarks.map((p:Point,i:number)=><li key={p.id}><button type="button" onClick={()=>setSelected(f.id+':'+plate.id+':'+p.id)}><b>{i+1}.</b> {localized(p.label,lang)}</button></li>)}</ol>}
    </section>)}</div>
    <PedicledFlapActions flapId={f.id} flapName={localized(names[f.id as keyof typeof names],lang)}/>{f.id==='pedicled-latissimus-dorsi'&&<p className="wave1-secondary-note">{localized(notes['secondary-segmental-supply'],lang)}</p>}

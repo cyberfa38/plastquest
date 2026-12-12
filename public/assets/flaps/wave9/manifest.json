@@ -1,7 +1,7 @@
 {
   "version": 1,
   "wave": "Wave 9 — Supraclavicular Artery Island Flap + FAMM",
-  "status": "draft",
+  "status": "approved-pending-upload",
   "assetBasePath": "/assets/flaps/wave9/",
   "styleAnchor": [
     "/assets/flaps/wave5/deltopectoral-anatomy-approved.webp",
@@ -9,36 +9,36 @@
   ],
   "requiredAssets": [
     {
-      "file": "supraclavicular-anatomy.webp",
+      "file": "supraclavicular-anatomy-approved.webp",
       "flap": "supraclavicular-artery-island-flap",
-      "clinical_review_status": "pending",
+      "clinical_review_status": "approved",
       "dimensions": "800x600",
       "format": "webp",
       "role": "Right lateral neck, clavicle and upper shoulder; SCM, external jugular vein, supraclavicular artery from transverse cervical artery, spinal accessory nerve",
       "assetPresent": false
     },
     {
-      "file": "supraclavicular-design.webp",
+      "file": "supraclavicular-design-approved.webp",
       "flap": "supraclavicular-artery-island-flap",
-      "clinical_review_status": "pending",
+      "clinical_review_status": "approved",
       "dimensions": "800x600",
       "format": "webp",
       "role": "Supraclavicular pivot, elliptical shoulder/deltoid skin paddle and transfer direction to lower face/parotid/lateral neck",
       "assetPresent": false
     },
     {
-      "file": "famm-anatomy.webp",
+      "file": "famm-anatomy-approved.webp",
       "flap": "facial-artery-musculomucosal-flap",
-      "clinical_review_status": "pending",
+      "clinical_review_status": "approved",
       "dimensions": "800x600",
       "format": "webp",
       "role": "Facial artery superficial to buccinator, buccinator muscle, Stensen duct orifice and submucosal venous plexus",
       "assetPresent": false
     },
     {
-      "file": "famm-design.webp",
+      "file": "famm-design-approved.webp",
       "flap": "facial-artery-musculomucosal-flap",
-      "clinical_review_status": "pending",
+      "clinical_review_status": "approved",
       "dimensions": "800x600",
       "format": "webp",
       "role": "Inferiorly based antegrade and superiorly based retrograde FAMM flap designs with recipient territories",
@@ -62,5 +62,12 @@
     "SCAIF": "Axial fasciocutaneous flap based on supraclavicular artery, usually from transverse cervical artery (thyrocervical trunk). Confirm with handheld Doppler. Pivot in supraclavicular triangle bounded by posterior SCM, EJV and middle–medial third of clavicle, about 3 cm above clavicle. Preserve EJV and CN XI. Prior radical neck dissection with TCA ligation is contraindication. Beyond deltoid insertion distal extension is random-pattern. Donor width about 8–10 cm usually permits primary closure. Indications: parotid/lateral face, neck burn contracture, pharyngocutaneous/tracheostoma, lateral skull base.",
     "FAMM": "Axial musculomucosal flap based on facial artery superficial to buccinator and deep to mimetic muscles. No separate vena comitans; venous drainage via submucosal venous plexus. Preserve 1.5–2 cm mucosal base. Inferiorly based antegrade: retromolar/lower gingivobuccal pivot to floor of mouth, ventral tongue, lower alveolus, lower lip. Superiorly based retrograde via angular artery: upper gingivobuccal/alar pivot to hard/soft palate, nasal septum, upper lip, anterior maxilla. Preserve Stensen duct orifice near upper second molar; include buccinator; facial nerve branches remain deep/lateral to buccinator; bite block in dentate patients; pedicle division may be needed at ~3 weeks."
   },
-  "hotspotCoordinateConvention": "x and y are percentages of the clean 800x600 image canvas, origin at top-left."
+  "hotspotCoordinateConvention": "x and y are percentages of the clean 800x600 image canvas, origin at top-left; 10% grid exists only as separate review previews and is not embedded in clean WebPs.",
+  "coordinateGrid": {
+    "stepPercent": 10,
+    "previewOnly": true,
+    "embeddedInCleanAssets": false,
+    "origin": "top-left",
+    "coordinates": "x/y percentages of 800x600 canvas"
+  }
 }

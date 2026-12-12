@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "status": "approved_assets_ready_for_manual_upload",
+  "styleAnchor": "/assets/flaps/wave1/pmmc-anatomy-approved.webp",
+  "assetBasePath": "/assets/flaps/wave4/",
+  "requiredAssets": [
+    {
+      "file": "temporalis-anatomy-approved.webp",
+      "clinical_review_status": "approved",
+      "role": "single right lateral head profile; fan-shaped temporalis; anterior and posterior deep temporal arteries on deep surface; zygomatic arch; frontal facial nerve branch"
+    },
+    {
+      "file": "temporalis-design-approved.webp",
+      "clinical_review_status": "approved",
+      "role": "same right lateral profile; temporalis rotation beneath zygomatic arch toward orbit/maxilla target"
+    },
+    {
+      "file": "tpf-anatomy-approved.webp",
+      "clinical_review_status": "approved",
+      "role": "single right lateral head-ear profile; superficial TPF plane distinct from temporalis; superficial temporal artery frontal and parietal branches and accompanying vein"
+    },
+    {
+      "file": "tpf-design-approved.webp",
+      "clinical_review_status": "approved",
+      "role": "same right lateral profile; TPF fan-shaped design and rotation toward auricle/periorbital target"
+    }
+  ],
+  "constraints": {
+    "aspectRatio": "4:3",
+    "dimensions": "800x600",
+    "format": "webp",
+    "embeddedText": false,
+    "labelsInArtwork": false,
+    "leaderLines": false,
+    "watermarks": false,
+    "collages": false,
+    "openWounds": false,
+    "clinicalApprovalRequired": true
+  },
+  "hotspots": {
+    "coordinateOrigin": "top-left",
+    "units": "percent",
+    "grid": "10% temporary grid reviewed on each 800x600 plate; repository assets remain grid-free",
+    "temporalisAnatomy": [
+      {
+        "id": "anterior-deep-temporal-artery",
+        "x": 38,
+        "y": 43,
+        "structure": "Anterior deep temporal artery; deep surface of temporalis"
+      },
+      {
+        "id": "posterior-deep-temporal-artery",
+        "x": 49,
+        "y": 42,
+        "structure": "Posterior deep temporal artery; deep surface of temporalis"
+      },
+      {
+        "id": "zygomatic-arch",
+        "x": 43,
+        "y": 53,
+        "structure": "Zygomatic arch"
+      },
+      {
+        "id": "frontal-facial-nerve-branch",
+        "x": 70,
+        "y": 29,
+        "structure": "Frontal branch of facial nerve; protect during superficial dissection"
+      }
+    ],
+    "temporalisDesign": [
+      {
+        "id": "temporalis-muscle-segment",
+        "x": 35,
+        "y": 30,
+        "structure": "Temporalis muscle; full muscle or split/segmental transfer selected according to defect size"
+      },
+      {
+        "id": "zygomatic-arch-pivot",
+        "x": 48,
+        "y": 53,
+        "structure": "Zygomatic arch / transfer pivot"
+      },
+      {
+        "id": "orbital-maxillary-recipient",
+        "x": 77,
+        "y": 57,
+        "structure": "Orbit / maxilla recipient target"
+      }
+    ],
+    "tpfAnatomy": [
+      {
+        "id": "superficial-temporal-artery-trunk",
+        "x": 39,
+        "y": 60,
+        "structure": "Superficial temporal artery trunk; preauricular origin"
+      },
+      {
+        "id": "sta-frontal-branch",
+        "x": 48,
+        "y": 28,
+        "structure": "Frontal branch of superficial temporal artery"
+      },
+      {
+        "id": "sta-parietal-branch",
+        "x": 27,
+        "y": 15,
+        "structure": "Parietal branch of superficial temporal artery"
+      },
+      {
+        "id": "accompanying-vein",
+        "x": 45,
+        "y": 49,
+        "structure": "Accompanying superficial temporal vein"
+      },
+      {
+        "id": "temporoparietal-fascia-plane",
+        "x": 53,
+        "y": 32,
+        "structure": "Superficial temporoparietal fascia plane; separate from temporalis"
+      }
+    ],
+    "tpfDesign": [
+      {
+        "id": "tpf-fan-design",
+        "x": 42,
+        "y": 27,
+        "structure": "Temporoparietal fascia fan-shaped flap design"
+      },
+      {
+        "id": "preauricular-pedicle",
+        "x": 39,
+        "y": 65,
+        "structure": "Preauricular vascular pedicle"
+      },
+      {
+        "id": "auricular-recipient",
+        "x": 24,
+        "y": 58,
+        "structure": "Auricular recipient region"
+      },
+      {
+        "id": "periorbital-recipient",
+        "x": 77,
+        "y": 51,
+        "structure": "Periorbital recipient region"
+      }
+    ],
+    "notes": {
+      "temporalis-anatomy": "Deep temporal arteries run on and enter the deep surface of temporalis; preserve the deep vascular plane.",
+      "temporalis-design": "Select full-muscle or split/segmental transfer according to defect size, reach and required bulk."
+    },
+    "status": "10% grid checked against final 800x600 grid overlays; hotspot values are normalized percentages; approved WebP files remain grid-free."
+  },
+  "flaps": [
+    {
+      "id": "temporalis-muscle-flap",
+      "classification": "Mathes–Nahai III",
+      "pedicle": "Anterior and posterior deep temporal arteries (maxillary artery branches)",
+      "visuals": [
+        "temporalis-anatomy",
+        "temporalis-design"
+      ]
+    },
+    {
+      "id": "temporoparietal-fascia-flap",
+      "classification": "Axial fascial flap",
+      "pedicle": "Superficial temporal artery frontal and parietal branches with accompanying vein",
+      "visuals": [
+        "tpf-anatomy",
+        "tpf-design"
+      ]
+    }
+  ]
+}

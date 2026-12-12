@@ -89,3 +89,71 @@
 .pedicled-note-actions small{margin-right:auto;color:var(--text-secondary,#9299a4);font-size:.72rem}
 .pedicled-note-actions button{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--border-subtle,rgba(128,138,150,.25));border-radius:8px;padding:.45rem .65rem;background:transparent;color:inherit;font:inherit;font-size:.75rem;cursor:pointer}
 .pedicled-note-actions button:disabled{opacity:.45;cursor:not-allowed}
+
+
+/* Wave 4 clinical detail rows in the unified pedicled catalogue. */
+.pedicled-catalog-clinical{display:grid;gap:.4rem;margin-top:.55rem;padding-top:.55rem;border-top:1px solid var(--border-subtle,rgba(80,70,55,.16))}.pedicled-catalog-clinical small{line-height:1.45;white-space:normal}
+
+
+/* Desktop-first clinical atlas refinement — shared across all pedicled waves. */
+.flap-atlas-page{max-width:1280px;padding-left:24px;padding-right:24px}
+.flap-atlas-layout{max-width:1200px;margin:0 auto;grid-template-columns:230px minmax(0,1fr);gap:18px}
+.pedicled-muscle-catalog{max-width:1200px;margin:0 auto}
+.pedicled-catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pedicled-catalog-card{grid-template-columns:68px minmax(0,1fr);padding:10px;gap:10px}
+.pedicled-catalog-card img{width:68px;height:60px}
+.wave1-atlas{max-width:1200px;margin:0 auto;gap:14px}
+.wave1-flap-card{max-width:1200px;margin:0 auto;padding:18px}
+.wave1-tools{display:flex;align-items:center;gap:8px;margin:10px 0 8px}
+.wave1-tools button{min-height:36px;padding:7px 11px;font-size:11px}
+.wave1-plates{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.wave1-plate{display:grid;grid-template-columns:minmax(0,58%) minmax(260px,42%);grid-template-rows:auto minmax(0,1fr) auto;align-items:start;gap:0 16px}
+.wave1-plate>h3{grid-column:1/-1}
+.wave1-stage{grid-column:1;grid-row:2 / span 2;width:100%;align-self:start;aspect-ratio:4/3}
+.wave1-stage>img{object-fit:contain}
+.wave1-legend{grid-column:2;grid-row:3}.wave1-selected-detail{grid-column:2;grid-row:2}
+.wave1-legend{margin:0;padding:10px 14px;align-content:start;max-height:480px;overflow:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.wave1-legend button{font-size:11px;line-height:1.45;padding:6px 0}
+.wave1-selected-detail{grid-column:2;grid-row:2;align-self:start;margin:0 0 8px;padding:12px;border:1px solid var(--accent);border-radius:10px;background:var(--surface-raised)}
+.wave1-selected-detail p{margin:5px 0 0;font-size:11px;line-height:1.55;color:var(--text-muted)}
+.wave1-note{display:none!important}
+.wave1-flap-card>header{align-items:center}
+.pedicled-view-tabs{margin:.5rem 0 .6rem}
+.flap-ai-visual{max-width:1200px;margin:16px auto}
+.flap-ai-visual-toolbar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--border);font-size:11px;font-weight:800}
+.flap-ai-visual-toolbar button{border:1px solid var(--border);border-radius:8px;background:var(--surface-raised);padding:7px 10px;color:var(--text);font-size:10px}
+.flap-ai-visual-layout{display:grid;grid-template-columns:minmax(0,58%) minmax(250px,42%);gap:16px;padding:14px}
+.flap-ai-visual-stage{grid-column:1;grid-row:1;overflow:hidden}
+.flap-ai-visual-stage>img{object-fit:contain}
+.flap-ai-hotspot{width:30px;height:30px;border:2px solid white;background:var(--accent);color:white;font-weight:800}
+.flap-ai-hotspot-label{display:none!important}
+.flap-ai-visual-legend{grid-column:2;grid-row:1;min-width:0}
+.flap-ai-visual-legend ol{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.flap-ai-visual-legend li button{width:100%;padding:9px;text-align:left;border:1px solid var(--border);border-radius:8px;background:var(--surface-raised);color:var(--text);font-size:11px}
+.flap-ai-visual-legend li button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
+.flap-ai-selected-detail{padding:12px;margin-bottom:10px;border:1px solid var(--accent);border-radius:9px;background:var(--surface-raised)}
+.flap-ai-selected-detail p{margin:5px 0 0;color:var(--text-muted);font-size:10px}
+.flap-ai-visual figcaption{padding:8px 14px}
+@media(max-width:1023px){
+ .wave1-plate{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto}
+ .wave1-plate>h3,.wave1-stage,.wave1-selected-detail,.wave1-legend{grid-column:1;grid-row:auto}
+ .wave1-stage{width:100%}
+ .wave1-selected-detail{margin-top:10px}
+ .wave1-legend{max-height:none;margin-top:8px}
+ .flap-ai-visual-layout{grid-template-columns:1fr}
+ .flap-ai-visual-stage,.flap-ai-visual-legend{grid-column:1;grid-row:auto}
+}
+@media(max-width:760px){.pedicled-catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pedicled-catalog-grid{grid-template-columns:1fr}.flap-atlas-page{padding-left:14px;padding-right:14px}}
+
+.wave4-catalog-detail{display:grid;gap:12px;max-width:980px;margin:8px auto;padding:18px;border:1px solid var(--border-subtle,rgba(128,138,150,.2));border-radius:16px;background:var(--surface-card,rgba(255,255,255,.035))}.wave4-catalog-detail>header{display:flex;justify-content:space-between;align-items:center;gap:12px}.wave4-catalog-detail h3{margin:0;font-size:1rem}.wave4-catalog-detail>header button{border:1px solid var(--border);border-radius:8px;background:var(--surface-raised);padding:7px 10px;color:var(--text);font-size:11px}.wave4-catalog-visual{width:100%;max-width:620px;aspect-ratio:4/3;object-fit:contain;margin:0 auto;border-radius:10px}.wave4-clinical-copy{display:grid;gap:5px}.wave4-clinical-copy p{margin:0;color:var(--text-secondary,#9299a4);font-size:12px;line-height:1.5}
+
+.wave4-detail-layout{display:grid;grid-template-columns:minmax(0,58%) minmax(260px,42%);gap:16px;align-items:start}
+.wave4-image-stage{position:relative;min-width:0;aspect-ratio:4/3;background:#f2eadc;border-radius:12px;overflow:hidden}
+.wave4-catalog-visual{display:block;width:100%;height:100%;object-fit:contain}
+.wave4-number-pin{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:28px;height:28px;border:2px solid #fff;border-radius:50%;background:#177f70;color:#fff;font-size:12px;font-weight:900;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}
+.wave4-number-pin.is-selected{outline:3px solid var(--accent);outline-offset:2px}
+.wave4-detail-legend ol{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.wave4-detail-legend li button{width:100%;padding:10px;text-align:left;border:1px solid var(--border);border-radius:9px;background:var(--surface-raised);color:var(--text);font-size:11px;line-height:1.45}
+.wave4-detail-legend li button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
+@media(max-width:1023px){.wave4-detail-layout{grid-template-columns:1fr}.wave4-detail-legend{grid-row:2}}

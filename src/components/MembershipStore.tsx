@@ -3,20 +3,13 @@ import { Capacitor } from '@capacitor/core';
 import { Check, Crown, RefreshCw, ShieldCheck, Sparkles, ExternalLink, LockKeyhole } from 'lucide-react';
 import { hasActiveProEntitlement, loadPurchaseOptions, purchasePlan, restorePurchases, type PurchaseOption, type PurchasePlan } from '../services/purchases';
 import LegalDocuments, { type LegalDocument } from './LegalDocuments';
+import { useI18n } from '../i18n';
 
 type Entitlements = {
   plan: 'free' | 'pro'; status: string; source?: string; provider?: string | null;
   productId?: string | null; currentPeriodStart?: string | null; currentPeriodEnd?: string | null;
   billing?: { provider?: string; purchasesEnabled?: boolean };
 };
-
-const benefits = [
-  'Full AI Oral Exam practice allowance',
-  'Expanded AI Clinical Tutor access',
-  'Advanced clinical evaluation and feedback',
-  'Performance insights and targeted revision',
-  'Priority access to new learning experiences',
-];
 
 async function readEntitlements(): Promise<Entitlements | null> {
   const response = await fetch('/api/entitlements', { credentials: 'include', cache: 'no-store' });
@@ -26,6 +19,8 @@ async function readEntitlements(): Promise<Entitlements | null> {
 }
 
 export default function MembershipStore() {
+  const { t } = useI18n();
+  const benefits = [1,2,3,4,5].map(index => t('membershipStore.benefit' + index));
   const [entitlement, setEntitlement] = useState<Entitlements | null>(null);
   const [options, setOptions] = useState<PurchaseOption[]>([]);
   const [available, setAvailable] = useState(false);
@@ -117,10 +112,10 @@ export default function MembershipStore() {
       <div className="membership-store-orb"><Crown size={27}/></div>
       <div className="membership-store-copy">
         <span className="membership-store-kicker">PLASTQUEST MEMBERSHIP</span>
-        <h2>{active ? 'Your Pro journey is unlocked.' : 'Train beyond the textbook.'}</h2>
-        <p>{active ? 'Your membership and learning access are linked to this account.' : 'A complete visual learning and board-preparation environment for plastic surgeons.'}</p>
+        <h2>{active ? t('membershipStore.activeTitle') : t('membershipStore.freeTitle')}</h2>
+        <p>{active ? t('membershipStore.activeSubtitle') : t('membershipStore.freeSubtitle')}</p>
       </div>
-      <div className={'membership-status-pill ' + (active ? 'is-pro' : '')}><span/>{loading ? 'Checking status' : active ? 'PRO ACTIVE' : 'FREE MEMBERSHIP'}</div>
+      <div className={'membership-status-pill ' + (active ? 'is-pro' : '')}><span/>{loading ? t('membershipStore.checking') : active ? t('membershipStore.proActive') : t('membershipStore.freeMember')}</div>
     </section>
 
     <section className="membership-store-value">
@@ -129,7 +124,7 @@ export default function MembershipStore() {
     </section>
 
     {active ? <section className="membership-active-card">
-      <div><span className="eyebrow">CURRENT PLAN</span><h3><Crown size={18}/> PLASTQUEST PRO</h3><p>{entitlement?.status === 'cancelled' ? 'Your subscription is set not to renew.' : 'All Pro features are available on this account.'}{date ? ' Access through ' + date + '.' : ''}</p><small>Verified account entitlement · {entitlement?.provider || 'Membership'}</small></div>
+      <div><span className="eyebrow">CURRENT PLAN</span><h3><Crown size={18}/> PLASTQUEST PRO</h3><p>{entitlement?.status === 'cancelled' ? t('membershipStore.cancelled') : t('membershipStore.activeAccess')}{date ? ' Access through ' + date + '.' : ''}</p><small>Verified account entitlement · {entitlement?.provider || 'Membership'}</small></div>
       <button type="button" onClick={manage}><ExternalLink size={15}/> Manage subscription</button>
     </section> : <section className="membership-plans-section">
       <div className="membership-store-section-head"><div><span className="eyebrow">CHOOSE YOUR PLAN</span><h3>Unlock PLASTQUEST PRO</h3><p>Secure billing and localized prices are provided by the App Store.</p></div></div>
@@ -138,11 +133,11 @@ export default function MembershipStore() {
           const option = optionFor(plan);
           return <article className={'membership-store-plan ' + (plan === 'yearly' ? 'featured' : '')} key={plan}>
             {plan === 'yearly' && <span className="membership-plan-ribbon">BEST VALUE</span>}
-            <span className="membership-plan-period">{plan === 'yearly' ? 'ANNUAL' : 'MONTHLY'}</span>
-            <h4>{option?.title || (plan === 'yearly' ? 'Annual Pro' : 'Monthly Pro')}</h4>
-            <strong>{option?.price || (loading ? 'Loading price…' : 'Price unavailable')}</strong>
-            <small>{option ? (plan === 'yearly' ? 'Billed once per year. The full renewal price is shown above.' : 'Billed monthly. Renews automatically until cancelled.') : 'This plan becomes available when its App Store product is configured.'}</small>
-            <button type="button" disabled={!nativeIOS || !available || !option || !!busy || loading} onClick={() => void buy(plan)}>{busy === plan ? 'Connecting to App Store…' : 'Continue with App Store'}</button>
+            <span className="membership-plan-period">{plan === 'yearly' ? t('membershipStore.annual') : t('membershipStore.monthly')}</span>
+            <h4>{option?.title || (plan === 'yearly' ? t('membershipStore.annualPlan') : t('membershipStore.monthlyPlan'))}</h4>
+            <strong>{option?.price || (loading ? t('membershipStore.loadingPrice') : t('membershipStore.priceUnavailable'))}</strong>
+            <small>{option ? (plan === 'yearly' ? t('membershipStore.annualBilling') : t('membershipStore.monthlyBilling')) : t('membershipStore.productMissing')}</small>
+            <button type="button" disabled={!nativeIOS || !available || !option || !!busy || loading} onClick={() => void buy(plan)}>{busy === plan ? t('membershipStore.connecting') : t('membershipStore.continueStore')}</button>
           </article>;
         })}
       </div>
@@ -152,7 +147,7 @@ export default function MembershipStore() {
     </section>}
 
     <section className="membership-store-actions">
-      <button type="button" onClick={() => void restore()} disabled={!nativeIOS || !!busy}><RefreshCw size={15}/> {busy === 'restore' ? 'Restoring…' : 'Restore Purchases'}</button>
+      <button type="button" onClick={() => void restore()} disabled={!nativeIOS || !!busy}><RefreshCw size={15}/> {busy === 'restore' ? t('membershipStore.restoring') : t('membershipStore.restore')}</button>
       {active && <button type="button" onClick={manage}><ExternalLink size={15}/> Manage subscription</button>}
       <button type="button" onClick={() => void refresh()} disabled={loading}><RefreshCw size={15}/> Refresh membership</button>
     </section>

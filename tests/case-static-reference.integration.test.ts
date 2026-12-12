@@ -17,7 +17,7 @@ async function createAuthenticatedUser() {
     body: JSON.stringify({ name: "Case Reference Test", email, password: "Test-password-2026!" }),
   }));
   expect(response.status).toBe(200);
-  const cookie = (response.headers.get("set-cookie") || "").split(/,\\s*(?=[^;,]+=)/)
+  const cookie = (response.headers.get("set-cookie") || "").split(/,\s*(?=[^;,]+=)/)
     .map(part => part.split(";")[0].trim()).filter(Boolean).join("; ");
   const user = await env.DB.prepare("SELECT id FROM user WHERE email=?").bind(email).first<{id:string}>();
   expect(user?.id).toBeTruthy();

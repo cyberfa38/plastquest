@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Copy, Eye, EyeOff, GraduationCap } from 'lucide-react';
 import { useI18n } from '../i18n';
+import PedicledFlapActions from './PedicledFlapActions';
 import { flapAtlasWave1 } from '../data/flapAtlasWave1';
 
 type Lang = 'en'|'tr'|'de'|'es'|'fr';

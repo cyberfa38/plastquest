@@ -64,6 +64,25 @@ export const caseStaticReferences = entries.map(entry => ({
   } as StaticCaseReference,
 }));
 
+
+export function buildStaticClinicalAnchor(reference: StaticCaseReference): string {
+  const parts = [
+    "Diagnosis and classification: " + reference.likelyDiagnosisAndClassification,
+    "Prioritised assessment: " + reference.prioritizedAssessment.slice(0, 4).join("; "),
+    "Key management: " + reference.stepByStepManagement.slice(0, 4).map(item => item.step + ": " + item.action).join("; "),
+    "Critical safety and complications: " + reference.complicationsAndMonitoring.slice(0, 3).map(item => item.complication + " — monitor " + item.monitoring + "; action: " + item.action).join("; "),
+    "Focused checks: " + reference.focusedHistoryAndExamination.slice(0, 2).join("; "),
+  ];
+  const words: string[] = [];
+  for (const part of parts) {
+    const next = part.split(/\\s+/).filter(Boolean);
+    if (words.length + next.length <= 220) words.push(...next);
+    else if (words.length < 150) words.push(...next.slice(0, 150 - words.length));
+    if (words.length >= 150) break;
+  }
+  return words.join(" ");
+}
+
 function normalise(value: string): string {
   return value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
     .replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");

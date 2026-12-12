@@ -1,0 +1,29 @@
+{
+  "wave": "local-wave1",
+  "status": "pending",
+  "clinical_review_status": "pending",
+  "assets": [
+    {
+      "id": "rhomboid-limberg-dufourmentel",
+      "name": "Rhomboid flap — Limberg / Dufourmentel",
+      "visible": false,
+      "assetPresent": false,
+      "clinical_review_status": "pending",
+      "anatomy": "/assets/flaps/local-wave1/rhomboid-anatomy.webp",
+      "design": "/assets/flaps/local-wave1/rhomboid-design.webp",
+      "transferClosure": "/assets/flaps/local-wave1/rhomboid-closure.webp",
+      "notes": "Only the two design/transfer previews were generated in this review round. Binary assets are intentionally not uploaded."
+    },
+    {
+      "id": "bilobed-zitelli",
+      "name": "Bilobed flap — Zitelli modification",
+      "visible": false,
+      "assetPresent": false,
+      "clinical_review_status": "pending",
+      "anatomy": "/assets/flaps/local-wave1/bilobed-anatomy.webp",
+      "design": "/assets/flaps/local-wave1/bilobed-design.webp",
+      "transferClosure": "/assets/flaps/local-wave1/bilobed-closure.webp",
+      "notes": "Deferred to a later review round; no Bilobed images generated."
+    }
+  ]
+}

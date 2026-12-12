@@ -184,5 +184,13 @@
   "flapAtlas.error.networkVerified": "Réseau indisponible. L’exercice connecté n’a pas pu être vérifié. Réessayez ou passez à la pratique hors ligne.",
   "flapAtlas.error.dailyLimit": "La limite quotidienne de sessions vérifiées est atteinte. Vous pouvez continuer hors ligne.",
   "flapAtlas.error.verifiedUnavailable": "L’exercice vérifié est indisponible. Continuez hors ligne ; les XP ne seront pas ajoutés au classement.",
-  "flapAtlas.error.networkOffline": "Réseau indisponible. Continuez hors ligne ; les XP ne seront pas ajoutés au classement."
+  "flapAtlas.error.networkOffline": "Réseau indisponible. Continuez hors ligne ; les XP ne seront pas ajoutés au classement.",
+  "ai.capacityPaused": "La capacité IA partagée de PLASTQUEST est épuisée pour aujourd’hui. Votre crédit quotidien personnel n’a pas été utilisé. Réessayez après 00:00 UTC.",
+  "ai.tutorQuotaPitch": "Free : 6 questions AI Tutor par jour. Pro : 40 par jour.",
+  "account.aiQuotaPitch": "Free comprend 6 questions AI Tutor, 2 évaluations AI Evaluator et 1 démarrage d’Oral Exam par jour. Pro porte ces limites à 40, 15 et 5.",
+  "paywall.benefit.oral": "AI Oral Exam : 5 sessions par jour (Free : 1)",
+  "paywall.benefit.evaluator": "AI Evaluator : 15 évaluations par jour (Free : 2)",
+  "paywall.benefit.tutor": "AI Tutor : 40 questions par jour (Free : 6)",
+  "paywall.benefit.scorecard": "Grille d’évaluation détaillée de l’examinateur en cinq domaines",
+  "paywall.benefit.review": "Omissions critiques et analyse question par question"
 }

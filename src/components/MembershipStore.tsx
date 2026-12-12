@@ -11,8 +11,6 @@ type Entitlements = {
   billing?: { provider?: string; purchasesEnabled?: boolean };
 };
 
-const benefits = [1,2,3,4,5].map(index => t('membershipStore.benefit' + index));
-
 async function readEntitlements(): Promise<Entitlements | null> {
   const response = await fetch('/api/entitlements', { credentials: 'include', cache: 'no-store' });
   if (response.status === 401) return null;
@@ -22,6 +20,7 @@ async function readEntitlements(): Promise<Entitlements | null> {
 
 export default function MembershipStore() {
   const { t } = useI18n();
+  const benefits = [1,2,3,4,5].map(index => t('membershipStore.benefit' + index));
   const [entitlement, setEntitlement] = useState<Entitlements | null>(null);
   const [options, setOptions] = useState<PurchaseOption[]>([]);
   const [available, setAvailable] = useState(false);

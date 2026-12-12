@@ -50,7 +50,7 @@ export default function Wave1PedicledFlaps(){
    <button type="button" aria-pressed={clean} onClick={()=>{setClean(v=>!v);setSelected(null)}}>{clean?<Eye size={15}/>:<EyeOff size={15}/ >}{localized(titles.clean,lang)}</button>
    {editor&&<button type="button" onClick={()=>void copy()}><Copy size={15}/>{copied?localized(titles.copied,lang):localized(titles.copy,lang)}</button>}
   </div>
-  {entries.map(f=><article className="wave1-flap-card" key={f.id}>
+  {entries.map(f=><article id={'pedicled-flap-'+f.id} className="wave1-flap-card" key={f.id}>
    <header><h2>{localized(names[f.id as keyof typeof names],lang)}</h2><span>Mathes–Nahai {f.mathesNahai}</span></header>
    <p className="wave1-pedicle"><b>{localized(titles.pedicle,lang)}:</b> {f.id==='pectoralis-major-pmmc'?'Thoracoacromial pectoral branch':'Thoracodorsal artery and venae comitantes'}</p>
    <p className="wave1-description">{localized(f.anatomy as Record<Lang,string>,lang)}</p>

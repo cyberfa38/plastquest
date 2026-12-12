@@ -233,8 +233,8 @@
   "sidebar.footerTagline": "Uzmanlığa giden yolculuk için tasarlandı.",
   "dashboard.legendarySurgeon": "Efsane Cerrah",
   "dashboard.microsurgery": "Mikrocerrahi",
-  "dashboard.flapFamilies": "lapp ailesi",
-  "dashboard.cardsDue": "kart tekrar bekliyor",
+  "dashboard.flapFamilies": "flep ailesi",
+  "dashboard.cardsDue": "tekrar bekleyen kart",
   "dashboard.medicalSearchSubtitle": "Klinik bilgi kütüphanesini keşfet",
   "dashboard.oralExamSubtitle": "EBOPRAS / ABPS sözlü sınav pratiği",
   "dashboard.bossExams": "Boss Sınavları",
@@ -261,5 +261,6 @@
   "dashboard.dailyObjectives": "Günlük ve kilometre taşı hedefleri",
   "dashboard.complete": "tamamlandı",
   "dashboard.inProgress": "devam ediyor",
-  "dashboard.footerTagline": "Öğren. Hatırla. Uygula. Sun. Savun."
+  "dashboard.footerTagline": "Öğren. Hatırla. Uygula. Sun. Savun.",
+  "dashboard.levelShort": "SV"
 }

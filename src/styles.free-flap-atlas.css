@@ -89,3 +89,7 @@
 .pedicled-note-actions small{margin-right:auto;color:var(--text-secondary,#9299a4);font-size:.72rem}
 .pedicled-note-actions button{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--border-subtle,rgba(128,138,150,.25));border-radius:8px;padding:.45rem .65rem;background:transparent;color:inherit;font:inherit;font-size:.75rem;cursor:pointer}
 .pedicled-note-actions button:disabled{opacity:.45;cursor:not-allowed}
+
+
+/* Wave 4 clinical detail rows in the unified pedicled catalogue. */
+.pedicled-catalog-clinical{display:grid;gap:.4rem;margin-top:.55rem;padding-top:.55rem;border-top:1px solid var(--border-subtle,rgba(80,70,55,.16))}.pedicled-catalog-clinical small{line-height:1.45;white-space:normal}

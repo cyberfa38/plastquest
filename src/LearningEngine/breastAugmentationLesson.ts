@@ -31,7 +31,7 @@ export const breastAugmentationLesson: PlasticSurgeryLesson = {
  sourceReviewStatus: 'inspected',
   sources: [
     { sourceId: 'essentials-2022-ch51', title: 'Jeffrey E. Janis, Essentials of Plastic Surgery, 3rd ed. (2022)', chapter: 'Chapter 51: Breast Augmentation', pageRange: 'pp. 686–709', mappingVerified: true, contentInspected: true },
-    { sourceId: 'essentials-qa-2023-ch51', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 51: Breast Augmentation', pageRange: 'pp. 462–465', mappingVerified: true, contentInspected: true },
+    { sourceId: 'essentials-qa-2023-ch51', title: 'Alex P. Jones and Jeffrey E. Janis, Essentials of Plastic Surgery: Q&A Companion, 2nd ed. (2023)', chapter: 'Chapter 51: Breast Augmentation', pageRange: 'pp. 466–473', mappingVerified: true, contentInspected: true },
     { sourceId: 'pearls-2016', title: 'Plastic & Reconstructive Surgery Board Review: Pearls of Wisdom', chapter: 'Chapter 18: Breast Augmentation', pageRange: 'pp. 143–156', mappingVerified: true, contentInspected: true },
     { sourceId: 'case-review-2014', title: 'Plastic Surgery Case Review: Oral Board Study Guide (2014)', chapter: 'Chapter 27: Breast Augmentation', pageRange: 'pp. 115–118', mappingVerified: true, contentInspected: true },
     { sourceId: 'uems-2024-breast-surgery', title: 'UEMS European Training Requirements for PRAS, Version 2/2024', chapter: 'Breast Surgery — Basic Sciences and Breast Assessment; Surgery of the Breast', pageRange: 'pp. 36–37', mappingVerified: true, contentInspected: true },

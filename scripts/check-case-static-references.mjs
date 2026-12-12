@@ -41,7 +41,7 @@ function buildIdealOralAnswer(ref) {
     "Rehabilitation and follow-up include: " + clean(ref.rehabilitationAndFollowUp[0]) + ".",
     "I would explain the options, expected recovery, relevant risks and rehabilitation plan, and reassess function at follow-up."
   ];
-  const countWords = () => parts.join(" ").split(/\\s+/).filter(Boolean).length;
+  const countWords = () => parts.join(" ").split(/\s+/).filter(Boolean).length;
   const extras = [
     ref.stepByStepManagement[2] ? "Further management: " + clean(ref.stepByStepManagement[2].action) + "." : "",
     ref.investigations[1] ? "Additional investigation: " + clean(ref.investigations[1].test) + " to " + clean(ref.investigations[1].purpose).toLowerCase() + "." : "",
@@ -51,7 +51,7 @@ function buildIdealOralAnswer(ref) {
   ].filter(Boolean);
   for (const extra of extras) {
     if (countWords() >= 180) break;
-    const nextCount = (parts.join(" ") + " " + extra).split(/\\s+/).filter(Boolean).length;
+    const nextCount = (parts.join(" ") + " " + extra).split(/\s+/).filter(Boolean).length;
     if (nextCount <= 220) parts.push(extra);
   }
   return parts.join(" ");

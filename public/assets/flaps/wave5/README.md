@@ -1,14 +1,12 @@
-# Wave 5 — Deltopectoral and Tensor Fascia Lata
+# Wave 5 — Deltopectoral (approved scope)
 
-Two pedicled flap entries are integrated directly into `PedicledMuscleCatalog.tsx` with EN/TR/DE/ES/FR clinical copy and per-flap anatomy/design hotspot legends.
+Wave 5 is deliberately limited to the clinically approved Deltopectoral flap. TFL is deferred to Wave 6 with Gluteus maximus (pressure-sore / hip-pelvis package).
 
-## Required standalone plates
-- `deltopectoral-anatomy.webp`
-- `deltopectoral-design.webp`
-- `tfl-anatomy.webp`
-- `tfl-design.webp`
+## Approved plates
+- `deltopectoral-anatomy-approved.webp` — 800×600, 4:3, textless
+- `deltopectoral-design-approved.webp` — 800×600, 4:3, textless
 
-## Art direction
-Match the warm cream surgical textbook style anchor in Wave 1. Each plate is a single full-bleed 4:3 image (800×600), textless, with no collage, margins, borders, watermark, or open wound. Use clean dashed navy planning boundaries and clean dashed navy oval recipient targets.
+## Hotspots
+Coordinates use a top-left origin and percentage units. They were checked against temporary 10% coordinate overlays; overlays are review-only and must never be shipped.
 
-All four images remain pending clinical review. Do not mark assets approved or create a ZIP until the clinical reviewer approves each plate.
+Clinical status: both plates approved by the clinical reviewer. Binary production files must be present in this directory before merge/deploy.

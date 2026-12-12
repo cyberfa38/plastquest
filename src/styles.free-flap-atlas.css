@@ -77,3 +77,15 @@
 .wave1-flap-card[id^="pedicled-flap-"]{scroll-margin-top:100px}
 @media(max-width:900px){.pedicled-catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.pedicled-catalog-grid{grid-template-columns:1fr}.pedicled-catalog-card{grid-template-columns:88px minmax(0,1fr)}.pedicled-catalog-card img{width:88px;height:68px}}
+
+
+/* Pedicled atlas shared detail controls */
+.pedicled-view-tabs{display:flex;flex-wrap:wrap;gap:.45rem;margin:.8rem 0 .65rem;padding:.25rem;border:1px solid var(--border-subtle,rgba(128,138,150,.2));border-radius:12px;width:max-content;max-width:100%}
+.pedicled-view-tabs button{border:0;border-radius:8px;padding:.55rem .8rem;background:transparent;color:var(--text-secondary,#9299a4);font:inherit;font-size:.78rem;cursor:pointer}
+.pedicled-view-tabs button[aria-selected=true]{background:var(--surface-card,rgba(128,138,150,.15));color:var(--text-primary,inherit);font-weight:650}
+.pedicled-my-notes{margin-top:1rem}
+.pedicled-my-notes textarea{width:100%;min-height:90px;resize:vertical;border:1px solid var(--border-subtle,rgba(128,138,150,.25));border-radius:10px;padding:.75rem;background:var(--surface-card,transparent);color:inherit;font:inherit}
+.pedicled-note-actions{display:flex;align-items:center;justify-content:flex-end;gap:.5rem;margin-top:.5rem}
+.pedicled-note-actions small{margin-right:auto;color:var(--text-secondary,#9299a4);font-size:.72rem}
+.pedicled-note-actions button{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--border-subtle,rgba(128,138,150,.25));border-radius:8px;padding:.45rem .65rem;background:transparent;color:inherit;font:inherit;font-size:.75rem;cursor:pointer}
+.pedicled-note-actions button:disabled{opacity:.45;cursor:not-allowed}

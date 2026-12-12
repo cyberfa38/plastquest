@@ -62,6 +62,10 @@ async function usageFor(userId: string, feature: string) {
   ).bind(userId, feature, new Date().toISOString().slice(0, 10)).first<{ used: number; reserved: number }>();
   return row || { used: 0, reserved: 0 };
 }
+async function globalUsageFor(day=new Date().toISOString().slice(0,10)) {
+  const row=await env.DB.prepare("SELECT generations,reserved FROM ai_global_usage_daily WHERE day=?").bind(day).first<{generations:number;reserved:number}>();
+  return row||{generations:0,reserved:0};
+}
 
 function oralFinalReport(history: Array<{question:string;answer:string}>, score: number | null = 8, rubricOverrides: Record<string, number> = {}) {
   return {
@@ -107,6 +111,8 @@ beforeEach(async () => {
   await env.DB.prepare("DELETE FROM ai_cache").run();
   await env.DB.prepare("DELETE FROM ai_request_idempotency").run();
   await env.DB.prepare("DELETE FROM ai_reliability_metrics_daily").run();
+  await env.DB.prepare("DELETE FROM ai_global_usage_reservations").run();
+  await env.DB.prepare("DELETE FROM ai_global_usage_daily").run();
 });
 
 afterEach(() => {
@@ -201,6 +207,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(response.status).toBe(502);
     expect((await response.json() as { error: string }).error).toBe("ai_temporarily_unavailable");
     expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 0, reserved: 0 });
+    expect(await globalUsageFor()).toEqual({ generations: 0, reserved: 0 });
   });
 
   it("releases the Tutor reservation when Gemini network requests fail", async () => {
@@ -481,7 +488,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
       "INSERT OR IGNORE INTO member_profiles (user_id, display_name) VALUES (?, 'Quota Test')"
     ).bind(userId).run();
     await env.DB.prepare(
-      "INSERT INTO ai_feature_usage (user_id, feature, usage_date, used, reserved) VALUES (?, 'ai_evaluator', ?, 3, 0)"
+      "INSERT INTO ai_feature_usage (user_id, feature, usage_date, used, reserved) VALUES (?, 'ai_evaluator', ?, 2, 0)"
     ).bind(userId, today).run();
     let providerCalls = 0;
     network.use(http.post(GEMINI_URL, () => {
@@ -495,7 +502,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(response.status).toBe(429);
     expect((await response.json() as { error: string }).error).toBe("ai_quota_exceeded");
     expect(providerCalls).toBe(0);
-    expect(await usageFor(userId, "ai_evaluator")).toEqual({ used: 3, reserved: 0 });
+    expect(await usageFor(userId, "ai_evaluator")).toEqual({ used: 2, reserved: 0 });
   });
 
   it("continues and reloads an Oral Exam session without consuming another session credit", async () => {
@@ -587,7 +594,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     const rejected = requests.find((response) => response.status === 429)!;
     expect((await rejected.json() as { error: string }).error).toBe("ai_quota_exceeded");
     expect(providerCalls).toBe(1);
-    expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 10, reserved: 0 });
+    expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 6, reserved: 0 });
   });
 
 
@@ -1314,6 +1321,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(mismatch.status).toBe(409);
     expect(providerCalls).toBe(1);
     expect(await usageFor(userId,"ai_tutor")).toEqual({used:1,reserved:0});
+    expect(await globalUsageFor()).toEqual({generations:1,reserved:0});
     const idempotencyMetrics = await env.DB.prepare("SELECT event, count FROM ai_reliability_metrics_daily WHERE feature='ai_tutor' ORDER BY event").all<{event:string;count:number}>();
     expect(idempotencyMetrics.results).toEqual([{event:"idempotency_hash_mismatch",count:1},{event:"idempotency_replay",count:1}]);
   });

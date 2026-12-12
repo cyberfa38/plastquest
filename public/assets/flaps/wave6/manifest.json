@@ -1,7 +1,7 @@
 {
   "version": 1,
   "wave": "Wave 6 — TFL + Gluteus Maximus",
-  "status": "pending_clinical_artwork",
+  "status": "partial_artwork_clinically_approved_gluteus_design_pending",
   "assetBasePath": "/assets/flaps/wave6/",
   "styleAnchor": [
     "/assets/flaps/wave1/pmmc-anatomy-approved.webp",
@@ -9,36 +9,140 @@
   ],
   "requiredAssets": [
     {
-      "file": "tfl-anatomy.webp",
+      "file": "tfl-anatomy-approved.webp",
       "flap": "tensor-fascia-lata-flap",
-      "clinical_review_status": "pending",
+      "clinical_review_status": "approved",
       "dimensions": "800x600",
       "format": "webp",
-      "role": "Right lateral hip/thigh anatomy; anterior on image right, posterior on image left; TFL, iliotibial band, anterior-deep LCFA pedicle entry"
+      "role": "Right lateral hip/thigh anatomy; anterior on image right, posterior on image left; TFL, iliotibial band, anterior-deep LCFA pedicle entry",
+      "hotspots": [
+        {
+          "id": "lcfa-pedicle-entry",
+          "x": 48,
+          "y": 29,
+          "label": "LCFA ascending/transverse pedicle entry on anterior-deep TFL surface, about 8–10 cm distal to ASIS"
+        },
+        {
+          "id": "tfl-muscle-belly",
+          "x": 66,
+          "y": 39,
+          "label": "Tensor fascia lata muscle belly"
+        },
+        {
+          "id": "iliotibial-band",
+          "x": 66,
+          "y": 72,
+          "label": "Iliotibial band / fascia lata"
+        },
+        {
+          "id": "posterolateral-gluteal-contour",
+          "x": 25,
+          "y": 35,
+          "label": "Posterior/lateral gluteal contour"
+        }
+      ]
     },
     {
-      "file": "tfl-design.webp",
+      "file": "tfl-design-approved.webp",
       "flap": "tensor-fascia-lata-flap",
-      "clinical_review_status": "pending",
+      "clinical_review_status": "approved",
       "dimensions": "800x600",
       "format": "webp",
-      "role": "Same orientation; TFL design and rotation toward greater-trochanter target"
+      "role": "Same orientation; TFL design and rotation toward greater-trochanter target",
+      "hotspots": [
+        {
+          "id": "tfl-flap-design",
+          "x": 60,
+          "y": 51,
+          "label": "Longitudinal TFL flap design"
+        },
+        {
+          "id": "greater-trochanter-target",
+          "x": 36,
+          "y": 26,
+          "label": "Greater-trochanter target oval"
+        },
+        {
+          "id": "rotation-vector",
+          "x": 51,
+          "y": 30,
+          "label": "Rotation direction toward greater trochanter"
+        }
+      ]
     },
     {
-      "file": "gluteus-anatomy.webp",
+      "file": "gluteus-anatomy-approved.webp",
       "flap": "gluteus-maximus-flap",
-      "clinical_review_status": "pending",
+      "clinical_review_status": "approved",
       "dimensions": "800x600",
       "format": "webp",
-      "role": "Posterior pelvis; piriformis, SGA above, IGA below and sciatic nerve immediately lateral/deep to IGA"
+      "role": "Posterior pelvis; piriformis, SGA above, IGA below and sciatic nerve immediately lateral/deep to IGA",
+      "hotspots": [
+        {
+          "id": "superior-gluteal-vessels",
+          "x": 61,
+          "y": 29,
+          "label": "Superior gluteal artery and vein above piriformis"
+        },
+        {
+          "id": "piriformis",
+          "x": 50,
+          "y": 51,
+          "label": "Piriformis muscle"
+        },
+        {
+          "id": "inferior-gluteal-vessels",
+          "x": 62,
+          "y": 64,
+          "label": "Inferior gluteal artery and vein below piriformis"
+        },
+        {
+          "id": "sciatic-nerve",
+          "x": 73,
+          "y": 54,
+          "label": "Sciatic nerve, immediately lateral/deep to IGA"
+        }
+      ]
     },
     {
-      "file": "gluteus-design.webp",
+      "file": "gluteus-design-candidate.webp",
       "flap": "gluteus-maximus-flap",
-      "clinical_review_status": "pending",
+      "clinical_review_status": "pending_clinical_approval",
       "dimensions": "800x600",
       "format": "webp",
-      "role": "Posterior pelvis; sacral target oval and unilateral/bilateral V-Y advancement design"
+      "role": "Posterior pelvis; central sacral target oval with bilateral horizontally oriented lateral-apex V-Y advancement triangles and inward advancement arrows",
+      "hotspots": [
+        {
+          "id": "sacral-target",
+          "x": 50,
+          "y": 50,
+          "label": "Central sacral target oval"
+        },
+        {
+          "id": "left-vy-flap",
+          "x": 27,
+          "y": 50,
+          "label": "Left horizontal V-Y advancement triangle; apex points laterally left"
+        },
+        {
+          "id": "right-vy-flap",
+          "x": 73,
+          "y": 50,
+          "label": "Right horizontal V-Y advancement triangle; apex points laterally right"
+        },
+        {
+          "id": "left-advancement-arrow",
+          "x": 36,
+          "y": 50,
+          "label": "Left-to-right advancement vector toward midline"
+        },
+        {
+          "id": "right-advancement-arrow",
+          "x": 64,
+          "y": 50,
+          "label": "Right-to-left advancement vector toward midline"
+        }
+      ]
     }
   ],
   "constraints": {
@@ -62,5 +166,6 @@
   "notes": {
     "tfl": "Mathes–Nahai Type I. Dominant LCFA ascending branch with transverse contribution, LCFA from profunda femoris. ASIS to greater trochanter/IT band axis; distal third random-pattern component. Main indication trochanteric pressure sore; also lower abdominal wall and groin.",
     "gluteus": "Mathes–Nahai Type III. Dual SGA and IGA pedicles, both internal iliac branches. Sacral pressure sore: unilateral/bilateral V–Y advancement using SGA-based superior half or fasciocutaneous option. Ischial pressure sore: inferior rotation or split gluteus maximus. In ambulatory patients preserve function with split/partial elevation or SGAP/IGAP perforator alternatives."
-  }
+  },
+  "hotspotCoordinateConvention": "x and y are percentages of the clean 800x600 image canvas, origin at top-left; temporary 10% grid used for visual verification and is not embedded in deliverable WebP files."
 }

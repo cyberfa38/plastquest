@@ -6,7 +6,7 @@ import { loadPurchaseOptions, purchasePlan, restorePurchases, type PurchasesAvai
 
 type Props = { open: boolean; onClose: () => void };
 type Entitlements = { plan: 'free' | 'pro'; features?: Record<string, { limit: number; used: number; reserved: number; remaining: number }> };
-const benefits = ['AI Oral Exam: 30 daily sessions (Free: 1)','AI Evaluator: 300 daily evaluations (Free: 3)','AI Tutor: 300 daily questions (Free: 10)','Detailed five-domain examiner scorecard','Critical omissions and question-by-question review'];
+const benefitKeys = ['paywall.benefit.oral','paywall.benefit.evaluator','paywall.benefit.tutor','paywall.benefit.scorecard','paywall.benefit.review'];
 
 async function readSessionUserId(): Promise<string | null> {
   const response = await fetch('/api/auth/get-session', { credentials: 'include', cache: 'no-store' });
@@ -115,7 +115,7 @@ export default function PaywallModal({ open, onClose }: Props) {
         {availability?.platform === 'ios' && availability.reason === 'products_not_configured' && <p className="paywall-billing-note">RevenueCat is connected, but the current offering or product IDs are not configured yet.</p>}
         {availability?.platform === 'web' && <p className="paywall-billing-note">Purchases are available in the native iOS app. Browser mode is a safe, non-purchasing fallback.</p>}
         {purchaseMessage && <p className={'paywall-purchase-message ' + (purchaseError ? 'error' : 'success')} role="status">{purchaseMessage}</p>}
-        <section className="paywall-benefits"><h3>{t('paywall.benefits')}</h3><ul>{benefits.map(item => <li key={item}><Check size={15}/><span>{item}</span></li>)}</ul></section>
+        <section className="paywall-benefits"><h3>{t('paywall.benefits')}</h3><ul>{benefitKeys.map(key => <li key={key}><Check size={15}/><span>{t(key)}</span></li>)}</ul></section>
         <div className="paywall-disclaimer"><b>{t('paywall.medicalDisclaimer')}</b><p>PLASTQUEST is an educational and exam-preparation tool. Its content is not medical advice and must not replace clinical judgement, local protocols, specialist supervision, or decisions made for individual patients.</p></div>
         <button type="button" className="paywall-restore" disabled={!availability?.available || !userId || purchaseBusy} onClick={runRestore}><RotateCcw size={15}/> {t('paywall.restore')} {!availability?.available && <Lock size={13}/>}</button>
         <p className="paywall-billing-note">{availability?.available ? 'Restores eligible App Store transactions for this signed-in account.' : t('paywall.restorePending')}</p>

@@ -1,18 +1,18 @@
 {
   "wave": "local-wave2",
-  "status": "pending",
-  "clinical_review_status": "pending",
+  "status": "approved",
+  "clinical_review_status": "approved",
   "assets": [
     {
       "id": "paramedian-forehead-flap",
       "name": "Paramedian forehead flap — Burget & Menick",
-      "visible": false,
-      "assetPresent": false,
-      "clinical_review_status": "pending",
+      "visible": true,
+      "assetPresent": true,
+      "clinical_review_status": "approved",
       "design": "/assets/flaps/local-wave2/paramedian-forehead-design-approved.webp",
       "transferClosure": "/assets/flaps/local-wave2/paramedian-forehead-closure-approved.webp",
       "base": "/assets/flaps/local-wave2/forehead-nose-base-800x600.webp",
-      "notes": "PMFF retouched 800x600 previews locally approved for review; binaries not yet uploaded; hidden until assets and clinical review are complete.",
+      "notes": "Approved 800x600 WebP design and transfer/closure assets committed in local-wave2.",
       "coordinateReferences": {
         "design": [
           {
@@ -73,12 +73,12 @@
     {
       "id": "dorsal-nasal-flap-rieger-marchac",
       "name": "Dorsal nasal flap — Rieger / Marchac modification",
-      "visible": false,
-      "assetPresent": false,
-      "clinical_review_status": "pending",
+      "visible": true,
+      "assetPresent": true,
+      "clinical_review_status": "approved",
       "design": "/assets/flaps/local-wave2/rieger-design-approved.webp",
       "transferClosure": "/assets/flaps/local-wave2/rieger-closure-approved.webp",
-      "notes": "Rieger / Marchac design and transfer-closure previews approved and locked; binaries not yet uploaded; hidden until assets and clinical review are complete.",
+      "notes": "Approved 800x600 WebP design and transfer/closure assets committed in local-wave2.",
       "coordinateReferences": {
         "design": [
           {

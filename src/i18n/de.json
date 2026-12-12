@@ -255,5 +255,6 @@
   "dashboard.dailyObjectives": "Tages- und Meilensteinziele",
   "dashboard.complete": "abgeschlossen",
   "dashboard.inProgress": "In Bearbeitung",
-  "dashboard.footerTagline": "Lernen. Erinnern. Anwenden. Präsentieren. Verteidigen."
+  "dashboard.footerTagline": "Lernen. Erinnern. Anwenden. Präsentieren. Verteidigen.",
+  "dashboard.levelShort": "Lvl."
 }

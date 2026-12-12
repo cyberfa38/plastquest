@@ -8,7 +8,7 @@ import Wave3PedicledFlaps from './Wave3PedicledFlaps';
 type Lang='en'|'tr'|'de'|'es'|'fr';
 type Copy=Record<Lang,string>;
 type Pin={x:number;y:number;label:Copy};
-type CatalogEntry={id:string;name:Copy;type:string;pedicle:Copy;region:Copy;image:string;designImage?:string;clinical?:Copy[];anatomyPins?:Pin[];designPins?:Pin[]};
+type CatalogEntry={id:string;name:Copy;type:string;pedicle:Copy;region:Copy;image:string;designImage?:string;clinical?:Copy[];anatomyPins?:Pin[];designPins?:Pin[];visible?:boolean};
 const c=(en:string,tr:string,de:string,es:string,fr:string):Copy=>({en,tr,de,es,fr});
 const entries:CatalogEntry[]=[
  {id:'pectoralis-major-pmmc',name:c('Pectoralis major (PMMC)','Pektoralis major (PMMC)','M. pectoralis major (PMMC)','Pectoral mayor (PMMC)','Grand pectoral (PMMC)'),type:'V',pedicle:c('Thoracoacromial artery – pectoral branch','Torakoakromiyal arter – pektoral dal','A. thoracoacromialis – Ramus pectoralis','Arteria toracoacromial – rama pectoral','Artère thoraco-acromiale – branche pectorale'),region:c('Chest · head & neck','Göğüs · baş-boyun','Thorax · Kopf-Hals','Tórax · cabeza y cuello','Thorax · tête et cou'),image:'/assets/flaps/wave1/pmmc-anatomy-approved.webp'},

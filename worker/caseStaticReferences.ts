@@ -46,7 +46,7 @@ export function buildStaticIdealOralAnswer(reference: StaticCaseEditorialEntry["
     "Rehabilitation and follow-up include: " + cleanPoint(reference.rehabilitationAndFollowUp[0]) + ".",
     "I would explain the options, expected recovery, relevant risks and rehabilitation plan, and reassess function at follow-up."
   ];
-  const countWords = () => parts.join(" ").split(/\\s+/).filter(Boolean).length;
+  const countWords = () => parts.join(" ").split(/\s+/).filter(Boolean).length;
   const extras = [
     reference.stepByStepManagement[2] ? "Further management: " + cleanPoint(reference.stepByStepManagement[2].action) + "." : "",
     reference.investigations[1] ? "Additional investigation: " + cleanPoint(reference.investigations[1].test) + " to " + cleanPoint(reference.investigations[1].purpose).toLowerCase() + "." : "",
@@ -56,7 +56,7 @@ export function buildStaticIdealOralAnswer(reference: StaticCaseEditorialEntry["
   ].filter(Boolean);
   for (const extra of extras) {
     if (countWords() >= 180) break;
-    const nextCount = (parts.join(" ") + " " + extra).split(/\\s+/).filter(Boolean).length;
+    const nextCount = (parts.join(" ") + " " + extra).split(/\s+/).filter(Boolean).length;
     if (nextCount <= 220) parts.push(extra);
   }
   return parts.join(" ");
@@ -80,7 +80,7 @@ export function buildStaticClinicalAnchor(reference: StaticCaseReference): strin
   ];
   const words: string[] = [];
   for (const part of parts) {
-    const next = part.split(/\\s+/).filter(Boolean);
+    const next = part.split(/\s+/).filter(Boolean);
     if (words.length + next.length <= 220) words.push(...next);
     else if (words.length < 150) words.push(...next.slice(0, 150 - words.length));
     if (words.length >= 150) break;

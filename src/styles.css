@@ -1906,3 +1906,10 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
  .dashboard-mode-grid{gap:7px}
  .dashboard-mode-card{padding:10px;min-height:134px}
 }
+
+/* Interactive sidebar identity card */
+.mini-profile-button{width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer;background:transparent;transition:border-color .18s ease,background .18s ease}
+.mini-profile-button:hover{border-color:var(--accent-text);background:var(--surface-raised)}
+.mini-profile-button:focus-visible{outline:2px solid var(--accent-text);outline-offset:3px}
+.mini-profile-button .pq-avatar-art{width:42px;height:42px;flex:0 0 42px;border:1px solid var(--accent-border)}
+.mini-profile-button .pq-avatar-art svg{width:42px;height:42px}

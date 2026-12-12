@@ -255,5 +255,6 @@
   "dashboard.dailyObjectives": "Objetivos diarios y de progreso",
   "dashboard.complete": "completado",
   "dashboard.inProgress": "En curso",
-  "dashboard.footerTagline": "Aprende. Recuerda. Aplica. Presenta. Defiende."
+  "dashboard.footerTagline": "Aprende. Recuerda. Aplica. Presenta. Defiende.",
+  "dashboard.levelShort": "SV"
 }

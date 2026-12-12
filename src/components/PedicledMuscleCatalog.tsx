@@ -22,7 +22,7 @@ export default function PedicledMuscleCatalog(){
  const jump=(id:string)=>document.getElementById('pedicled-flap-'+id)?.scrollIntoView({behavior:'smooth',block:'start'});
  return <section className="pedicled-muscle-catalog">
   <header className="pedicled-catalog-intro"><div className="eyebrow">{t('flapAtlas.category.pedicled')}</div><h2>{copy.heading}</h2><p>{copy.sub}</p></header>
-  <div className="pedicled-catalog-grid">{entries.map(f=><button type="button" className="pedicled-catalog-card" key={f.id} onClick={()=>jump(f.id)}>
+  <div className="pedicled-catalog-grid">{entries.map(f=><button type="button" className="pedicled-catalog-card" key={f.id} id={'clinical' in f ? 'pedicled-flap-'+f.id : undefined} onClick={()=>jump(f.id)}>
    <img src={f.image} alt="" loading="lazy" decoding="async"/>
    <span className="pedicled-catalog-card-copy"><b>{f.name[lang]}</b><small>{copy.type} {f.type}</small><small><strong>{copy.pedicle}:</strong> {f.pedicle[lang]}</small><small><strong>{copy.region}:</strong> {f.region[lang]}</small>{'clinical' in f && <span className="pedicled-catalog-clinical">{f.clinical.map((d,i)=><small key={i}>{d[lang]}</small>)}</span>}</span>
   </button>)}</div>

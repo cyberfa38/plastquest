@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "wave": "Wave 8 — Upper Limb: Reverse RFFF + PIA",
+  "status": "approved",
+  "assetBasePath": "/assets/flaps/wave8/",
+  "styleAnchor": [
+    "/assets/flaps/wave1/pmmc-anatomy-approved.webp",
+    "/assets/flaps/wave6/tfl-anatomy-approved.webp"
+  ],
+  "requiredAssets": [
+    {
+      "file": "reverse-radial-anatomy-approved.webp",
+      "flap": "reverse-radial-forearm-flap",
+      "clinical_review_status": "approved",
+      "dimensions": "800x600",
+      "format": "webp",
+      "role": "Right volar forearm and palm anatomy; brachioradialis–FCR interval, radial artery and venae comitantes, superficial radial nerve, ulnar artery and palmar arches",
+      "assetPresent": true
+    },
+    {
+      "file": "reverse-radial-design-approved.webp",
+      "flap": "reverse-radial-forearm-flap",
+      "clinical_review_status": "approved",
+      "dimensions": "800x600",
+      "format": "webp",
+      "role": "Volar forearm skin paddle, radial-styloid pivot 2–3 cm proximal to wrist crease, rotation toward hand/first web recipient",
+      "assetPresent": true
+    },
+    {
+      "file": "pia-anatomy-approved.webp",
+      "flap": "posterior-interosseous-artery-flap",
+      "clinical_review_status": "approved",
+      "dimensions": "800x600",
+      "format": "webp",
+      "role": "Right dorsal forearm; PIA in ECU–EDM septum, septocutaneous perforators, proximal PIN, distal AIA anastomosis 2–2.5 cm proximal to ulnar head",
+      "assetPresent": true
+    },
+    {
+      "file": "pia-design-approved.webp",
+      "flap": "posterior-interosseous-artery-flap",
+      "clinical_review_status": "approved",
+      "dimensions": "800x600",
+      "format": "webp",
+      "role": "Middle-third dorsal forearm elliptical skin paddle, distal pivot 2–2.5 cm proximal to ulnar head, rotation toward dorsal hand/first web",
+      "assetPresent": true
+    }
+  ],
+  "constraints": {
+    "aspectRatio": "4:3",
+    "dimensions": "800x600",
+    "format": "webp",
+    "embeddedText": false,
+    "watermarks": false,
+    "collages": false,
+    "margins": false,
+    "borders": false,
+    "openWounds": false,
+    "clinicalApprovalRequired": true,
+    "oneImagePerGenerationCall": true
+  },
+  "clinicalSafety": {
+    "reverseRFFF": "Mandatory Allen test before radial artery sacrifice. Reverse inflow: ulnar artery → superficial/deep palmar arches → distal radial artery; venous return via venae comitantes. Raise in the lateral intermuscular septum between brachioradialis and FCR; protect superficial radial nerve; pivot 2–3 cm proximal to wrist crease at radial styloid level; preserve FCR paratenon. Donor site commonly requires STSG.",
+    "PIA": "PIA runs in ECU–EDM septum and gives septocutaneous perforators. Reverse inflow via distal AIA anastomosis approximately 2–2.5 cm proximal to ulnar head/DRUJ. Preserves radial and ulnar arteries. Protect PIN proximally. Distal AIA anastomosis may be hypoplastic/absent in approximately 5–10%; confirm distal connection before proximal dissection."
+  },
+  "hotspotCoordinateConvention": "x and y are percentages of the clean 800x600 image canvas, origin at top-left. Coordinates are verified against temporary 10% numbered grid previews; grid overlays are not embedded in the approved WebP assets."
+}

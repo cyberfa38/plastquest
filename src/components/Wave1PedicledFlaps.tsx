@@ -35,7 +35,7 @@ const notes:Record<string,Record<Lang,string>> = {
 function localized(value:Record<Lang,string>,lang:Lang){return value[lang]||value.en}
 export default function Wave1PedicledFlaps(){
  const {t,language}=useI18n(); const lang=L(language);
- const [study,setStudy]=useState(false); const [clean,setClean]=useState(false); const [selected,setSelected]=useState<string|null>(null);
+ const [study,setStudy]=useState(false); const [clean,setClean]=useState(false); const [activeView,setActiveView]=useState<'anatomy'|'design'>('anatomy'); const [selected,setSelected]=useState<string|null>(null);
  const [coords,setCoords]=useState<Record<string,{x:number;y:number}>>({});
  const [copied,setCopied]=useState(false);
  const editor=typeof window!=='undefined'&&new URLSearchParams(window.location.search).get('pinEditor')==='1';
@@ -54,7 +54,7 @@ export default function Wave1PedicledFlaps(){
    <header><h2>{localized(names[f.id as keyof typeof names],lang)}</h2><span>Mathes–Nahai {f.mathesNahai}</span></header>
    <p className="wave1-pedicle"><b>{localized(titles.pedicle,lang)}:</b> {f.id==='pectoralis-major-pmmc'?'Thoracoacromial pectoral branch':'Thoracodorsal artery and venae comitantes'}</p>
    <p className="wave1-description">{localized(f.anatomy as Record<Lang,string>,lang)}</p>
-   <div className="wave1-plates">{(f.visuals as unknown as Plate[]).map(plate=><section key={plate.id} className="wave1-plate">
+   <div className="pedicled-view-tabs" role="tablist"><button type="button" role="tab" aria-selected={activeView==='anatomy'} onClick={()=>setActiveView('anatomy')}>{localized(titles.anatomy,lang)} & Pedicle</button><button type="button" role="tab" aria-selected={activeView==='design'} onClick={()=>setActiveView('design')}>{localized(titles.design,lang)}</button></div><div className="wave1-plates">{(f.visuals as unknown as Plate[]).filter(plate=>activeView==='anatomy'?plate.id.endsWith('anatomy'):plate.id.endsWith('design')).map(plate=><section key={plate.id} className="wave1-plate">
     <h3>{plate.id.endsWith('anatomy')?localized(titles.anatomy,lang):localized(titles.design,lang)}</h3>
     <div className="wave1-stage"><img src={'/assets/flaps/wave1/'+plate.file} alt={localized(names[f.id as keyof typeof names],lang)+' — '+plate.id} loading="lazy" decoding="async" onError={e=>{e.currentTarget.style.display='none'}}/>
      {!clean&&plate.landmarks.map((p:Point,i:number)=>{const pos=getPoint(plate,p);return <button key={p.id} type="button" className={'wave1-pin'+(editor?' is-editable':'')} style={{left:pos.x+'%',top:pos.y+'%'}} aria-label={localized(p.label,lang)} onPointerDown={e=>beginDrag(e,plate,p)} onClick={()=>{if(!editor)setSelected(f.id+':'+plate.id+':'+p.id)}}><span>{i+1}</span></button>})}
@@ -62,7 +62,7 @@ export default function Wave1PedicledFlaps(){
     </div>
     {!study&&!clean&&<ol className="wave1-legend">{plate.landmarks.map((p:Point,i:number)=><li key={p.id}><button type="button" onClick={()=>setSelected(f.id+':'+plate.id+':'+p.id)}><b>{i+1}.</b> {localized(p.label,lang)}</button></li>)}</ol>}
    </section>)}</div>
-   {f.id==='pedicled-latissimus-dorsi'&&<p className="wave1-secondary-note">{localized(notes['secondary-segmental-supply'],lang)}</p>}
+   <PedicledFlapActions flapId={f.id} flapName={localized(names[f.id as keyof typeof names],lang)}/>{f.id==='pedicled-latissimus-dorsi'&&<p className="wave1-secondary-note">{localized(notes['secondary-segmental-supply'],lang)}</p>}
   </article>)}
   <p className="wave1-notice">{localized(titles.notice,lang)}</p>
  </section>;

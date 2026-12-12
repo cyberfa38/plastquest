@@ -97,7 +97,7 @@ const labels={
 } as const;
 export default function LocalCutaneousCatalog(){
  const {language}=useI18n();const lang=(['en','tr','de','es','fr'].includes(language)?language:'en') as Lang;
- const [selectedId,setSelectedId]=useState<string|null>(null);const [view,setView]=useState<'geometry'|'transfer'>('geometry');const [clean,setClean]=useState(false);const [selectedPin,setSelectedPin]=useState<number>(1);
+ const [selectedId,setSelectedId]=useState<string|null>(null);const [view,setView]=useState<'geometry'|'transfer'>('geometry');const [clean,setClean]=useState(false);const [selectedPin,setSelectedPin]=useState<number>(1);const [coords,setCoords]=useState<Record<string,{x:number;y:number}>>({});
  const detailRef=useRef<HTMLElement|null>(null);
  const editor=typeof window!=='undefined'&&new URLSearchParams(window.location.search).get('pinEditor')==='1';
  const entries=[limberg,bilobed];
@@ -105,7 +105,7 @@ export default function LocalCutaneousCatalog(){
  const text=labels[lang];
  const visible=entries.filter(entry=>entry.visible);
  const selected=entries.find(entry=>entry.id===selectedId);
- const pins=selected?(view==='geometry'?selected.anatomyPins:selected.designPins):[];
+ const pins=selected?(view==='geometry'?selected.anatomyPins:selected.designPins):[];const pos=(pin:Pin,index:number)=>coords[selectedId+':'+view+':'+index]||{x:pin.x,y:pin.y};
  return <section className="local-cutaneous-catalog">
   <header className="local-catalog-intro"><div className="eyebrow">LOCAL FLAP ATLAS</div><h2>{text.heading}</h2><p>{text.sub}</p></header>
   {visible.length===0&&<div className="local-catalog-pending" role="status"><b>{text.pending}</b><p>{text.pendingText}</p></div>}
@@ -113,8 +113,8 @@ export default function LocalCutaneousCatalog(){
   {selected&&<section className="local-catalog-detail" ref={detailRef as any} tabIndex={-1}>
    <header className="local-detail-heading"><div><button type="button" className="local-back-button" onClick={()=>setSelectedId(null)}>{text.back}</button><h3>{selected.name[lang]}</h3><small>{selected.type[lang]}</small></div><button type="button" onClick={()=>setClean(v=>!v)}>{clean?text.pins:text.clean}</button></header>
    <div className="local-detail-tabs" role="tablist"><button type="button" role="tab" aria-selected={view==='geometry'} onClick={()=>{setView('geometry');setSelectedPin(1)}}>{text.geometry}</button><button type="button" role="tab" aria-selected={view==='transfer'} onClick={()=>{setView('transfer');setSelectedPin(1)}}>{text.transfer}</button></div>
-   {editor&&<div className="local-pin-editor"><small>Pin editor enabled · coordinates are image percentages</small><button type="button" onClick={()=>void navigator.clipboard.writeText(JSON.stringify({flapId:selected.id,view,pins:pins.map((pin,index)=>({index:index+1,x:pin.x,y:pin.y,label:pin.label}))},null,2))}>Copy pin JSON</button></div>}
-   <div className="local-detail-layout"><div className="local-image-stage"><img src={view==='geometry'?selected.designImage:selected.closureImage} alt={selected.name[lang]}/>{!clean&&pins.map((pin,index)=><button key={index} type="button" className={'local-number-pin'+(selectedPin===index+1?' is-selected':'')} style={{left:pin.x+'%',top:pin.y+'%'}} aria-label={pin.label[lang]} aria-pressed={selectedPin===index+1} onClick={()=>setSelectedPin(index+1)}>{index+1}</button>)}</div><aside className="local-pin-legend"><ol>{pins.map((pin,index)=><li key={index}><button type="button" aria-pressed={selectedPin===index+1} onClick={()=>setSelectedPin(index+1)}><b>{index+1}.</b> {pin.label[lang]}</button></li>)}</ol><p>{pins[selectedPin-1]?.label[lang]||''}</p></aside></div>
+   {editor&&<div className="local-pin-editor"><small>Pin editor enabled · coordinates are image percentages</small><button type="button" onClick={()=>void navigator.clipboard.writeText(JSON.stringify({flapId:selected.id,view,pins:pins.map((pin,index)=>({index:index+1,...pos(pin,index),label:pin.label}))},null,2))}>Copy pin JSON</button></div>}
+   <div className="local-detail-layout"><div className="local-image-stage"><img src={view==='geometry'?selected.designImage:selected.closureImage} alt={selected.name[lang]}/>{!clean&&pins.map((pin,index)=><button key={index} type="button" className={'local-number-pin'+(selectedPin===index+1?' is-selected':'')} style={{left:pos(pin,index).x+'%',top:pos(pin,index).y+'%'}} aria-label={pin.label[lang]} aria-pressed={selectedPin===index+1} onClick={()=>setSelectedPin(index+1)} onPointerDown={event=>{if(!editor)return;event.preventDefault();event.currentTarget.setPointerCapture(event.pointerId)}} onPointerMove={event=>{if(!editor||event.buttons!==1)return;const rect=event.currentTarget.parentElement?.getBoundingClientRect();if(!rect)return;setCoords(old=>({...old,[selected.id+':'+view+':'+index]:{x:Math.max(0,Math.min(100,(event.clientX-rect.left)/rect.width*100)),y:Math.max(0,Math.min(100,(event.clientY-rect.top)/rect.height*100))}}))}}>{index+1}</button>)}</div><aside className="local-pin-legend"><ol>{pins.map((pin,index)=><li key={index}><button type="button" aria-pressed={selectedPin===index+1} onClick={()=>setSelectedPin(index+1)}><b>{index+1}.</b> {pin.label[lang]}</button></li>)}</ol><p>{pins[selectedPin-1]?.label[lang]||''}</p></aside></div>
    <div className="local-clinical-copy">{selected.clinical[lang].map((paragraph,index)=><p key={index}>{paragraph}</p>)}</div>
    <PedicledFlapActions flapId={selected.id} flapName={selected.name[lang]}/>
   </section>}

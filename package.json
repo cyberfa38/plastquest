@@ -27,7 +27,9 @@
     "test:clinical-semantic-calibration:strict": "node scripts/check-semantic-score-calibration.mjs --results tests/fixtures/semantic-score-calibration.synthetic.json --strict",
     "prepare:clinical-semantic-review": "node scripts/prepare-semantic-score-review.mjs",
     "import:clinical-semantic-review": "node scripts/import-semantic-score-review.mjs",
-    "test:clinical-semantic-review-roundtrip": "node scripts/test-semantic-score-review-roundtrip.mjs"
+    "test:clinical-semantic-review-roundtrip": "node scripts/test-semantic-score-review-roundtrip.mjs",
+    "predev": "node scripts/generate-flashcard-metadata.mjs",
+    "prebuild": "node scripts/generate-flashcard-metadata.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

@@ -1,6 +1,6 @@
 # Wave 4 — Temporalis and Temporoparietal Fascia
 
-Clinical artwork is pending surgeon review. Do not change manifest statuses to approved until explicit clinical sign-off.
+All four illustrations have received clinical approval. Approved WebP assets are packaged separately for manual upload; keep repository artwork grid-free.
 
 ## Required standalone plates
 - temporalis-anatomy.webp — right lateral head profile; fan-shaped temporalis; anterior and posterior deep temporal arterial pedicles entering the deep surface; zygomatic arch; frontal facial-nerve branch.

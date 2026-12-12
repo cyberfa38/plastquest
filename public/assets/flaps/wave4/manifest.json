@@ -1,27 +1,27 @@
 {
   "version": 1,
-  "status": "clinically_approved_assets_pending_upload",
+  "status": "approved_assets_ready_for_manual_upload",
   "styleAnchor": "/assets/flaps/wave1/pmmc-anatomy-approved.webp",
   "assetBasePath": "/assets/flaps/wave4/",
   "requiredAssets": [
     {
       "file": "temporalis-anatomy-approved.webp",
-      "clinical_review_status": "pending",
+      "clinical_review_status": "approved",
       "role": "single right lateral head profile; fan-shaped temporalis; anterior and posterior deep temporal arteries on deep surface; zygomatic arch; frontal facial nerve branch"
     },
     {
       "file": "temporalis-design-approved.webp",
-      "clinical_review_status": "pending",
+      "clinical_review_status": "approved",
       "role": "same right lateral profile; temporalis rotation beneath zygomatic arch toward orbit/maxilla target"
     },
     {
       "file": "tpf-anatomy-approved.webp",
-      "clinical_review_status": "pending",
+      "clinical_review_status": "approved",
       "role": "single right lateral head-ear profile; superficial TPF plane distinct from temporalis; superficial temporal artery frontal and parietal branches and accompanying vein"
     },
     {
       "file": "tpf-design-approved.webp",
-      "clinical_review_status": "pending",
+      "clinical_review_status": "approved",
       "role": "same right lateral profile; TPF fan-shaped design and rotation toward auricle/periorbital target"
     }
   ],
@@ -72,7 +72,7 @@
         "id": "temporalis-muscle-segment",
         "x": 35,
         "y": 30,
-        "structure": "Temporalis muscle; full muscle or split/segmental transfer according to defect size"
+        "structure": "Temporalis muscle; full muscle or split/segmental transfer selected according to defect size"
       },
       {
         "id": "zygomatic-arch-pivot",
@@ -148,7 +148,8 @@
     "notes": {
       "temporalis-anatomy": "Deep temporal arteries run on and enter the deep surface of temporalis; preserve the deep vascular plane.",
       "temporalis-design": "Select full-muscle or split/segmental transfer according to defect size, reach and required bulk."
-    }
+    },
+    "status": "10% grid checked against final 800x600 grid overlays; hotspot values are normalized percentages; approved WebP files remain grid-free."
   },
   "flaps": [
     {

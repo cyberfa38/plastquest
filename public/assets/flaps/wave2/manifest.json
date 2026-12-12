@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "status": "draft",
+  "styleAnchor": "pmmc-anatomy-approved.webp",
+  "assetBasePath": "/assets/flaps/wave2/",
+  "requiredAssets": [
+    {"file":"rectus-anatomy-approved.webp","owner":"user","status":"user-approved-existing","role":"rectus anatomy"},
+    {"file":"rectus-design.webp","owner":"assistant-generated","status":"awaiting-clinical-review","role":"VRAM/TRAM design"},
+    {"file":"gastroc-anatomy.webp","owner":"assistant-generated","status":"awaiting-clinical-review","role":"posterior lower-leg anatomy"},
+    {"file":"gastroc-design.webp","owner":"assistant-generated","status":"awaiting-clinical-review","role":"medial gastrocnemius rotation design"}
+  ],
+  "constraints": {"aspectRatio":"4:3","format":"webp","embeddedText":false,"labelsInArtwork":false,"leaderLines":false,"watermarks":false,"collages":false,"clinicalApprovalRequired":true},
+  "flaps": [
+    {"id":"rectus-abdominis-vram-tram","mathesNahai":"III","visuals":["rectus-anatomy","rectus-design"]},
+    {"id":"gastrocnemius-medial-lateral","mathesNahai":"I","visuals":["gastroc-anatomy","gastroc-design"]}
+  ]
+}

@@ -64,7 +64,7 @@ export default function AITutorPanel({ topic, context = '' }: Props) {
    </div>
    <textarea value={question} onChange={(e) => setQuestion(e.target.value)} placeholder={mode === 'challenge' ? 'Give me a difficult question and challenge my reasoning…' : mode === 'recall' ? 'Test my recall. Ask one question at a time…' : 'Ask about this topic, request an algorithm, compare techniques, or explain a concept…'} rows={3}/>
    <button className="ai-tutor-submit" disabled={busy || !question.trim()} onClick={() => ask()}><Sparkles size={16}/>{busy ? 'Building your learning response…' : 'Ask AI tutor'}</button>
-   {error && <div className="ai-tutor-error" role="status"><p>{error}</p>{accountRequired && <><small>Free: 6 AI Tutor questions per day. Pro: 40 per day.</small><button type="button" onClick={()=>window.dispatchEvent(new Event('plastquest:open-membership'))}>Create free account</button></>}</div>}
+   {error && <div className="ai-tutor-error" role="status"><p>{error}</p>{accountRequired && <><small>{t('ai.tutorQuotaPitch')}</small><button type="button" onClick={()=>window.dispatchEvent(new Event('plastquest:open-membership'))}>Create free account</button></>}</div>}
    {result && <div className="ai-tutor-result">
     <h3>Learning response</h3><div className="ai-tutor-answer">{result.answer}</div>
     {result.sourceBasis && <div className="ai-tutor-source-note"><BookOpen size={15}/><span>{result.sourceBasis}</span></div>}

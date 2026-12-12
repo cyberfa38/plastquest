@@ -191,5 +191,13 @@
   "flapAtlas.error.networkVerified": "Ağ bağlantısı yok. Oturum açmış kullanıcı için alıştırma doğrulanamadı. Yanıtı tekrar deneyin veya çevrimdışı pratiği başlatın.",
   "flapAtlas.error.dailyLimit": "Günlük doğrulanmış alıştırma oturumu sınırına ulaşıldı. Çevrimdışı pratiğe devam edebilirsiniz.",
   "flapAtlas.error.verifiedUnavailable": "Doğrulanmış alıştırma kullanılamıyor. Çevrimdışı pratiğe devam edebilirsiniz; XP liderlik tablosuna işlenmez.",
-  "flapAtlas.error.networkOffline": "Ağ bağlantısı yok. Çevrimdışı pratiğe devam ediliyor; XP liderlik tablosuna işlenmez."
+  "flapAtlas.error.networkOffline": "Ağ bağlantısı yok. Çevrimdışı pratiğe devam ediliyor; XP liderlik tablosuna işlenmez.",
+  "ai.capacityPaused": "PLASTQUEST’in ortak yapay zekâ kapasitesi bugün için doldu. Kişisel günlük krediniz kullanılmadı. Lütfen 00:00 UTC sonrasında tekrar deneyin.",
+  "ai.tutorQuotaPitch": "Free: günde 6 AI Tutor sorusu. Pro: günde 40 soru.",
+  "account.aiQuotaPitch": "Free üyelikte günde 6 AI Tutor sorusu, 2 AI Evaluator değerlendirmesi ve 1 Oral Exam başlangıcı bulunur. Pro’da bu sınırlar sırasıyla 40, 15 ve 5’tir.",
+  "paywall.benefit.oral": "AI Oral Exam: günde 5 oturum (Free: 1)",
+  "paywall.benefit.evaluator": "AI Evaluator: günde 15 değerlendirme (Free: 2)",
+  "paywall.benefit.tutor": "AI Tutor: günde 40 soru (Free: 6)",
+  "paywall.benefit.scorecard": "Beş alanlı ayrıntılı sınav değerlendirici puan kartı",
+  "paywall.benefit.review": "Kritik eksikler ve soru bazında değerlendirme"
 }

@@ -5,7 +5,7 @@ export type Wave3Visual={id:string;file:string;role:'anatomy'|'design';status:'a
 export type Wave3Flap={id:string;name:Wave3Copy;shortName:Wave3Copy;category:'pedicled_muscle'|'pedicled_fasciocutaneous';mathesNahai:'II'|'NA';regions:Wave3Copy;anatomy:Wave3Copy;pedicle:Wave3Copy;clinicalPearls:Wave3Copy[];visuals:Wave3Visual[]};
 const c=(en:string,tr:string,de:string,es:string,fr:string):Wave3Copy=>({en,tr,de,es,fr});
 const p=(id:string,x:number,y:number,layer:Wave3Point['layer'],label:Wave3Copy,note:Wave3Copy):Wave3Point=>({id,x,y,layer,label,note});
-const v=(id:string,file:string,role:'anatomy'|'design',landmarks:Wave3Point[]):Wave3Visual=>({id,file,role,status:'pending_clinical_review',aspectRatio:'4:3',visualType:'ai_medical_illustration',landmarks});
+const v=(id:string,file:string,role:'anatomy'|'design',landmarks:Wave3Point[]):Wave3Visual=>({id,file,role,status:'approved',aspectRatio:'4:3',visualType:'ai_medical_illustration',landmarks});
 export const flapAtlasWave3={version:1 as const,status:'draft' as const,styleAnchor:'pmmc-anatomy-approved.webp',assetBasePath:'/assets/flaps/wave3/',flaps:[
 {id:'soleus-hemisoleus',category:'pedicled_muscle' as const,mathesNahai:'II' as const,
 name:c('Soleus / Hemisoleus flap','Soleus / Hemisoleus flebi','Soleus-/Hemisoleus-Lappen','Colgajo de sóleo / hemisóleo','Lambeau de soléaire / hémi-soléaire'),

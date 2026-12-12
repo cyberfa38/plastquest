@@ -1875,8 +1875,11 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
  .sidebar{z-index:42;left:-310px;width:min(292px,calc(100vw - 48px));height:100vh;height:100dvh;min-height:0;bottom:0;overflow-y:auto;overscroll-behavior:contain;padding:calc(18px + env(safe-area-inset-top,0px)) 14px calc(18px + env(safe-area-inset-bottom,0px))}
  .sidebar.open{left:0}
  .sidebar-backdrop{display:block;position:fixed;inset:0;z-index:41;width:100%;height:100%;border:0;border-radius:0;background:rgba(2,6,23,.58);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
- .sidebar-navigation{overflow:visible;padding-bottom:14px}
- .sidebar-bottom{padding-bottom:4px}
+ .sidebar-navigation{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:14px;-webkit-overflow-scrolling:touch}
+ .sidebar-bottom{flex:0 0 auto;margin-top:auto;padding-top:10px;padding-bottom:4px;background:var(--bg-surface)}
+ .sidebar-bottom .mini-profile{min-width:0}
+ .sidebar-bottom .mini-profile-text{flex:1;min-width:0;overflow:hidden}
+ .sidebar-bottom .mini-profile-text b,.sidebar-bottom .mini-profile-text small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  .brand{padding-bottom:22px}
  .nav-item{min-height:46px}
  .topbar{padding:0 10px;gap:6px}

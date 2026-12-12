@@ -14,7 +14,7 @@
 | WC-Q3 | Q&A Ch.17, question 3: offset tension but avoid strangulation; no fixed suture count. | Correct answer B is supported. | Good discrimination; “maximal tension” and fixed-count distractors are implausible but useful novice traps. |
 | WC-Q4 | Q&A Ch.17, question 4: face 4–7 days. | Correct answer C is supported as a general guide. | Should retain the contextual caveat: wound factors and deeper support affect timing. |
 | WC-Q5 | Q&A Ch.17, question 5: peak tensile strength about 80% at approximately 90 days; never 100%. | Correct answer D is supported. | Clear single-best-answer item. |
-| WC-Q6 | Q&A Ch.17, question 6: cat bite requires early formal debridement, copious irrigation, open management, daily review, wound irrigation and antibiotics. | Current answer B is directionally correct, but “multiple daily washout procedures” is not what the source states. | **Revise the stem/options** so the keyed answer describes daily review, irrigation and antibiotics, not repeated washouts. Avoid presenting a fixed frequency of operative washout. |
+| WC-Q6 | Q&A Ch.17, question 6: cat bite requires early formal debridement, copious irrigation, open management, daily review, wound irrigation and antibiotics. | Live main uses source-faithful wording for early debridement/irrigation, open management, daily review, wound irrigation and continued antibiotics. | Verified on live main; no further learner-facing change required. |
 | WC-Q7 | Q&A Ch.17, question 7: delayed primary closure follows debridement to viable tissue and later direct closure when suitable. | Correct answer B is supported. | Good. Include sufficient laxity and resolution of active infection/contamination in explanation. |
 | WC-Q8 | Q&A Ch.17, question 8: secondary intention can contract and distort lower eyelid/nasal structures. | Correct answer C is supported. | Good. |
 | WC-Q9 | Q&A Ch.17, question 9: conservative debridement in face/scalp due to vascularity and specialised tissue preservation. | Correct answer A is supported. | The stem asks “which anatomic area” singular; face is the source's keyed answer. Avoid implying scalp is poorly vascularised; it is also richly vascularised in the explanation. |
@@ -36,8 +36,8 @@
 
 ## Source mapping corrections
 
-- WC-Q17: add/point to parent Essentials Chapter 17 and Q&A Companion question 13 (dog-bite context).
-- WC-Q18 and WC-Q20: map to parent Essentials Chapter 17, not Q&A Companion alone.
+- WC-Q17: mapped to parent Essentials Chapter 17; Q&A Companion question 13 (dog-bite context) is retained in internal sourceTopic metadata.
+- WC-Q18 and WC-Q20: already mapped to parent Essentials Chapter 17 on live main; retained.
 - WC-Q13–16 are supported by the Q&A Companion question 16 discussion; identify this as discussion-derived content, not a direct one-question-per-item match.
 
 ## Coverage gaps identified
@@ -50,7 +50,14 @@ These are candidate additions for a later question-bank expansion, not silently 
 
 ## Release gate
 
-- Source mapping: inspected; corrections above required.
+- Source mapping: inspected; WC-Q17 metadata correction completed. WC-Q18/WC-Q20 parent-chapter mappings verified.
 - Answer keys: no key change indicated by this audit.
 - Clinical review: pending independent clinician review.
 - Automated build success does not constitute clinical approval.
+
+## PR #9 live-main verification — 2026-12-12
+
+- WC-Q6 was already corrected before this PR: its keyed answer now states early formal debridement and copious irrigation, open management, daily review, wound irrigation and continued antibiotics. No multiple-daily operative washout claim remains.
+- WC-Q17 now maps to parent Essentials Chapter 17, with Q&A Companion question 13 retained as corroborating dog-bite context.
+- WC-Q18 and WC-Q20 already map to parent Essentials Chapter 17 and were left unchanged.
+- Answer keys and question IDs are unchanged. Independent clinical approval remains pending.

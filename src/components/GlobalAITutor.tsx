@@ -28,6 +28,18 @@ export default function GlobalAITutor({ page, studyTopic, sectionId, onOpenMembe
     : 'Current app area: ' + page + '. The learner is using the global PLASTQUEST Mentor.';
 
   useEffect(() => { if (open) endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }); }, [messages, busy, open]);
+  useEffect(() => {
+    const openForFlap = (event: Event) => {
+      const detail = (event as CustomEvent<{topic?:string}>).detail;
+      const name = detail?.topic?.trim();
+      if (!name) return;
+      setMode('clinical');
+      setDraft('Teach me the surgical anatomy, indications, operative steps, key complications and EBOPRAS oral-exam points for ' + name + '. Distinguish established facts from uncertainty and cite reliable references where possible.');
+      setOpen(true);
+    };
+    window.addEventListener('plastquest:open-ai-tutor', openForFlap);
+    return () => window.removeEventListener('plastquest:open-ai-tutor', openForFlap);
+  }, []);
   useEffect(() => { try { const saved=localStorage.getItem('plastquest-mentor-position'); if(saved){const p=JSON.parse(saved);if(Number.isFinite(p.x)&&Number.isFinite(p.y))setLauncherPosition({x:p.x,y:p.y});} } catch {} }, []);
   const startDrag=(event:PointerEvent<HTMLButtonElement>)=>{if(event.button!==0)return;const rect=event.currentTarget.getBoundingClientRect();didDrag.current=false;dragOffset.current={x:event.clientX-rect.left,y:event.clientY-rect.top};event.currentTarget.setPointerCapture(event.pointerId);};
   const moveDrag=(event:PointerEvent<HTMLButtonElement>)=>{if(!dragOffset.current)return;didDrag.current=true;const x=Math.max(8,Math.min(window.innerWidth-66,event.clientX-dragOffset.current.x));const y=Math.max(8,Math.min(window.innerHeight-66,event.clientY-dragOffset.current.y));setLauncherPosition({x,y});};

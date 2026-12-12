@@ -54,3 +54,10 @@ The five-source project library was checked for this topic:
 - **Question bank:** the 20 current questions remain clinically framed; no learner-facing source/curriculum-recall wording was identified. Source IDs remain internal metadata.
 
 **Audit status:** five-source cross-check completed for relevant available content; clinical reconciliation and independent specialist approval remain pending. No Study Room lesson data has been modified.
+
+## PR #9 implementation update — 2026-12-12
+
+- Added 12 independent section-level Reveal Answer checkpoints, one for each existing teaching section. Prompts are distinct from the final 20-question MCQ bank and use the existing question / expectedAnswer / explanation contract. Extended scripts/check-lesson-checkpoints.mjs to explicitly validate this scaffold, its checkpoint completeness, uniqueness and MCQ separation.
+- Clarified size terminology: projected adult diameter above 20 cm is often grouped as large or giant depending on the classification system and site. The lesson now requires naming the convention and avoids inventing a universal boundary between the labels.
+- Added the directly inspected Pearls of Wisdom Chapter 67 (pp. 643–646) to internal source metadata. Existing topic key, section IDs and final MCQ IDs/keys are unchanged.
+- Review status remains inspected; this correction does not constitute independent specialist clinical approval.

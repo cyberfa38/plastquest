@@ -1,17 +1,19 @@
 # PLASTQUEST Learning Source Policy
 
-## Source hierarchy for the user's four uploaded study sources
+## Canonical five-source library and hierarchy
 
-1. **Primary textbook:** Jeffrey E. Janis, *Essentials of Plastic Surgery*, 3rd edition (2022), the uploaded Markdown transcription.
-2. **Board-review supplement:** *Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom* (uploaded Markdown).
-3. **Curriculum audit:** UEMS European Training Requirements, revised 2024 (uploaded Markdown).
-4. **Case practice:** *Plastic Surgery Case Review – Oral Board Study Guide* (2014, uploaded Markdown).
+1. **Primary teaching source:** Jeffrey E. Janis, *Essentials of Plastic Surgery*, 3rd edition (2022), uploaded Markdown library.
+2. **Assessment companion:** Alex P. Jones and Jeffrey E. Janis, *Essentials of Plastic Surgery: Q&A Companion*, 2nd edition (2023), uploaded Markdown library.
+3. **Board-review supplement:** *Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom*, uploaded Markdown library.
+4. **Case-practice source:** *Plastic Surgery Case Review: Oral Board Study Guide* (2014), uploaded Markdown library; used for Case Arena and case-based oral practice.
+5. **Competency audit:** UEMS European Training Requirements for Plastic, Reconstructive and Aesthetic Surgery (ETR 2024), uploaded Markdown library.
 
 ## Rules
 
-- Build core teaching content from the primary textbook first. Do not substitute another similarly titled handbook.
-- Board-review and case sources supplement, challenge, or provide exam practice; they do not silently override the textbook.
-- UEMS is used to audit competency coverage and learning objectives, not as a textbook.
+
+- Build core teaching content from the corresponding Janis Essentials chapter first. Do not substitute another similarly titled handbook.
+- The Q&A Companion supports assessment design and examinable angles; Pearls of Wisdom provides board-review reinforcement; Case Review provides case-based application and oral practice. These sources supplement, challenge or extend the primary teaching source, but do not silently override it.
+- UEMS ETR 2024 is used to audit competency coverage and learning objectives, not as a textbook or source of detailed operative algorithms.
 - Outside sources/web research may be used only when the task explicitly calls for verification, expansion, comparison, or when a gap/dated recommendation is flagged. Clearly label the material as external/supplementary.
 - Every topic source record must distinguish: source located, content directly inspected, chapter mapping verified, page mapping verified, and UEMS mapping verified. Never infer page/chapter references.
 - A topic may be marked source-reviewed only for the exact content sections directly inspected. Full topic mastery/learning-ready status requires the full content checklist and source mapping criteria.

@@ -76,3 +76,10 @@ These are source-comparison findings and proposed refinements, not independent s
 - Independent specialist clinical validation: pending.
 - Recommended refinements: correct internal source mapping; distinguish the three elements of triple assessment from history and MDT; review four anatomy-heavy MCQs for scope fit; consider more explicit biopsy competency and imaging pathways.
 - Build verification: pending after audit-record update.
+
+## PR #9 implementation update — 2026-12-12
+
+- Corrected the lesson's primary clinical-assessment mapping to Janis Chapter 56 (pp. 763–765) and Q&A Companion Chapter 56 (pp. 508–511). Chapter 49 remains listed only as anatomical prerequisite/context; the source-crosswalk comment now states this distinction.
+- Clarified triple assessment as physical examination, breast imaging (mammography and ultrasound), and pathological evaluation. History remains part of the consultation; the MDT reviews results but is not a component of the triad.
+- Replaced the embryology-focused ba-q13–ba-q16 items in place with original clinical questions on diagnostic imaging selection, concordance, ultrasound-guided core biopsy and red-flag follow-up. IDs and five-option format are preserved; the four new keys are distributed across A, C, D and E.
+- No topic key, section ID, route or Study Room order changed. Review status remains source-inspected; independent specialist clinical validation is pending.

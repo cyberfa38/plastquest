@@ -61,7 +61,6 @@ This tracker is a release gate, not a claim that content is complete. Each case 
 | `syndactyly` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
 | `giant-nevus` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
 | `haemangioma-eye` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
-| `facial-palsy` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
 | `scalp-radiation` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
 | `sternum-defect` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |
 | `blepharoplasty` | PENDING | Full source-to-module review still required; do not treat existing content as validated. |

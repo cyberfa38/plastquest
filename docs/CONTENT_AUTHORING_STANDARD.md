@@ -9,12 +9,19 @@ This document is the permanent editorial and educational standard for every PLAS
 - Complete one topic to the agreed quality standard before moving to the next. Do not skip ahead because another chapter is easier or has a pre-existing pilot.
 - Existing pilot content (including Reconstructive Ladder) is not automatically accepted as finished. Rebuild it when its turn arrives if it does not meet this standard.
 
-## 2. Source hierarchy
-1. **Primary teaching source:** Jeffrey E. Janis, *Essentials of Plastic Surgery*, 3rd edition (2022), using the corresponding chapter as the backbone for lesson structure, terminology, facts, tables, classifications, clinical principles and level of detail.
-2. **Question-writing and assessment companion:** Janis & Jones, *Essentials of Plastic Surgery: Q&A Companion*, 2nd edition (2023). Use it to identify examinable angles, common misconceptions, question coverage and explanations. It supplements assessment; it does not replace the Essentials chapter as the teaching source.
-3. **UEMS 2024 curriculum:** use to map learning outcomes and ensure competency coverage, not to displace the chapter's structure.
-4. **Other guidelines / current evidence:** use only when needed to clarify a time-sensitive or clinically evolving point. Clearly label such additions as external updates and cite the actual guideline/source.
-5. **General model knowledge:** never silently fill gaps or override the book. If the requested sources do not support a detail, state that it is not specified in the source or ask before adding an external explanation.
+## 2. Canonical five-source library and hierarchy
+1. **Primary teaching source:** Jeffrey E. Janis, *Essentials of Plastic Surgery*, 3rd edition (2022). Use the corresponding chapter as the backbone for lesson structure, terminology, facts, classifications, clinical principles and level of detail.
+2. **Assessment companion:** Alex P. Jones and Jeffrey E. Janis, *Essentials of Plastic Surgery: Q&A Companion*, 2nd edition (2023). Use it for examinable angles, common misconceptions, question coverage and explanations; it supplements but does not replace the Essentials teaching chapter.
+3. **Board-review supplement:** *Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom*. Use it for board-level reinforcement and comparison, while checking dated recommendations and historical numerical estimates before use.
+4. **Case-practice source:** *Plastic Surgery Case Review: Oral Board Study Guide* (2014). Use it for Case Arena scenarios, case-based application and oral-exam framing; do not silently turn its dated recommendations into current universal practice.
+5. **Competency audit:** UEMS European Training Requirements for Plastic, Reconstructive and Aesthetic Surgery (ETR 2024). Use it to map learning outcomes and ensure competency coverage, not to displace the textbook's structure or act as a detailed operative textbook.
+
+**Source rules**
+- The five sources above are the canonical internal library. Keep their roles consistent across lessons, reviews, roadmap and source metadata.
+- Use external guidelines/current evidence only when a time-sensitive or evolving point needs verification or a source gap is identified. Label the addition as an external update and cite the actual guideline/source.
+- General model knowledge must never silently fill gaps or override the five-source library. If the requested sources do not support a detail, state that it is not specified in the source or ask before adding an external explanation.
+- Source metadata must distinguish source location, direct content inspection, chapter mapping, page mapping, UEMS mapping and review status. Never infer chapter/page references.
+- Learner-facing prose and questions must not narrate source provenance; retain it in internal metadata and editorial records.
 
 ## 3. Lesson quality — Wound Healing is the reference benchmark
 Every topic must be a complete, coherent teaching module, not a short outline or a list of headings. Match the depth, explanatory quality, organisation and clinical usefulness of the Wound Healing lesson.

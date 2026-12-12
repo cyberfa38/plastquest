@@ -76,3 +76,9 @@ These are source-comparison observations and targeted improvement recommendation
 - Independent specialist clinical validation: pending.
 - Recommended content refinement: teach Grolleau and von Heimburg alongside Meara, with the 2014 Case Review case explicitly mapped to Grolleau.
 - Build verification: pending after audit-record update.
+
+## PR #9 implementation update — 2026-12-12
+
+- Added the Grolleau classification as a distinct system: Type I lower-medial quadrant deficiency; Type II entire lower-pole (lower medial and lateral quadrant) deficiency; Type III deficiency of all quadrants.
+- Retained Meara as its own five-component classification and kept von Heimburg identified as a separate four-grade system. The lesson does not collapse the systems.
+- Existing section ID, topic key and MCQ IDs/keys are unchanged. Review status remains source-inspected/source-mapped; independent specialist clinical validation is pending.

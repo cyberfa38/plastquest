@@ -22,7 +22,7 @@ This separation is authoritative and must be checked before every content task.
 ### Study Room — textbook curriculum
 - Study Room is for systematic topic learning and topic-linked Knowledge Check questions.
 - The canonical sequence is the chapter order of Jeffrey E. Janis, *Essentials of Plastic Surgery*, 3rd edition, organised by its seven parts.
-- The five Markdown source books, Q&A Companion, Pearls of Wisdom and UEMS 2024 support and enrich the relevant textbook topic; they do not reorder the Study Room curriculum.
+- The canonical five-source library supports and enriches the relevant textbook topic; it does not reorder the Study Room curriculum.
 - Each Study Room topic has its own lesson and original Knowledge Check bank. Q&A/Pearls questions are reinforcement mapped to the same textbook topic, not a separate sequence.
 - Do not use Case Review case numbers, case order, or oral-exam scenarios to decide the next Study Room topic.
 - Before adding a new Study Room topic, verify the next chapter in Essentials and check whether a topic already exists under a different label. Do not create a duplicate standalone topic for a case vignette already covered by a textbook chapter.
@@ -65,7 +65,7 @@ This section is mandatory at the beginning and end of every PLASTQUEST work sess
 
 ### Content and product rules that must survive conversation changes
 - Study Room order follows Janis Essentials, not the order of oral-board cases or Q&A questions.
-- The five user-library Markdown sources are the agreed content basis; Janis is primary, Q&A/Pearls reinforce, Case Review belongs in Case Arena, and UEMS maps competencies.
+- The canonical five-source Markdown library is the agreed content basis: Janis is primary, Q&A/Pearls reinforce, Case Review supports Case Arena, and UEMS ETR 2024 maps competencies.
 - Learner-facing content is English. User-facing project discussion and implementation updates are Turkish.
 - One standard learner path; no Beginner/Core/Advanced content-level selector.
 - No duplicate topic names or repeated lesson content; inspect existing topic tree first.
@@ -92,24 +92,22 @@ This section is mandatory at the beginning and end of every PLASTQUEST work sess
 - Clinical review/validation status is a separate editorial state from source provenance. If shown to learners, it must be displayed independently and must never reveal the underlying source citation. Never label a card clinically validated without the required review evidence.
 - This rule applies to the question side, answer/reveal side, explanations, deck descriptions, tooltips and all responsive layouts. Add a regression check so source metadata cannot accidentally leak into the learner UI.
 
-## 1. Source library & hierarchy
-### Primary teaching source
-1. Jeffrey E. Janis — *Essentials of Plastic Surgery*, 3rd ed. (2022) Markdown.
+## 1. Canonical five-source library & hierarchy
 
-### Supporting source material
-2. *Essentials of Plastic Surgery: Q&A Companion* (2023) Markdown — chapter-aligned recall and application questions.
-3. *Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom* Markdown — board-review reinforcement.
-4. *Plastic Surgery Case Review: Oral Board Study Guide* (2014) Markdown — case-based practice and oral framing.
-5. UEMS 2024.31 Revised ETR — Plastic, Reconstructive and Aesthetic Surgery Markdown — competency and coverage audit.
+1. **Primary teaching source:** Jeffrey E. Janis — *Essentials of Plastic Surgery*, 3rd ed. (2022) Markdown.
+2. **Assessment companion:** Alex P. Jones and Jeffrey E. Janis — *Essentials of Plastic Surgery: Q&A Companion*, 2nd ed. (2023) Markdown.
+3. **Board-review supplement:** *Plastic and Reconstructive Surgery Board Review: Pearls of Wisdom* Markdown.
+4. **Case-practice source:** *Plastic Surgery Case Review: Oral Board Study Guide* (2014) Markdown — Case Arena and case-based oral practice.
+5. **Competency audit:** UEMS European Training Requirements for Plastic, Reconstructive and Aesthetic Surgery (ETR 2024) Markdown.
 
 ### Source rules
-- Janis is the default teaching backbone.
-- Q&A/Pearls are reinforcement and self-assessment; do not silently override primary text.
-- Case Review is for clinical application and exam practice.
-- UEMS maps competencies and coverage; it is not a substitute for textbook teaching.
-- External research is explicitly labelled as supplementary and used for updates, verification, or identified gaps.
-- Topic metadata should track: source located, content inspected, chapter mapping verified, page mapping verified, UEMS mapping verified, review status, reviewer, version, last-reviewed date.
-- Copyright-aware implementation: create original summaries, explanations, teaching structures, quizzes, and feedback; do not expose large verbatim copyrighted passages or reproduce source question banks wholesale.
+- Janis Essentials is the primary teaching backbone.
+- The Q&A Companion supports assessment design and examinable angles; Pearls of Wisdom reinforces board-level knowledge; neither silently overrides the primary text.
+- Case Review is for case-based clinical application and exam practice; preserve its case sequence where applicable and flag dated recommendations.
+- UEMS ETR 2024 maps competencies and coverage; it is not a substitute for textbook teaching or a detailed operative algorithm.
+- External research is explicitly labelled as supplementary and used only for updates, verification or identified gaps.
+- Topic metadata tracks source location, direct content inspection, chapter/page mapping, UEMS mapping, review status, reviewer, version and last-reviewed date.
+- Copyright-aware implementation: create original summaries, explanations, teaching structures, quizzes and feedback; do not expose large verbatim copyrighted passages or reproduce source question banks wholesale.
 
 ## 2.0. Lesson rendering and active-recall quality gate (mandatory)
 Before publishing or modifying any Study Room lesson, verify the shared renderer and representative lessons on desktop and mobile. This is a platform-wide rule, not a lesson-specific styling preference.

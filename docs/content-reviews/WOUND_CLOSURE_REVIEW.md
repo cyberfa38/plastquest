@@ -59,3 +59,9 @@ The existing teaching content remains clinically oriented. No facial fracture ma
 
 **Implementation QA:** Structural and content checks completed; automated CI verification pending.  
 **Independent clinical approval:** Pending.
+
+## PR #9 implementation update — 2026-12-12
+
+- Live main verification confirmed WC-Q6 already uses source-faithful wording: early formal debridement and copious irrigation, open management, daily review, wound irrigation and continued antibiotics. No learner-facing content change was needed.
+- Corrected WC-Q17 internal source mapping to the parent Essentials Chapter 17, with Q&A Companion question 13 retained as corroborating dog-bite context. WC-Q18 and WC-Q20 were already mapped to the parent Essentials Chapter 17 and were left unchanged.
+- Question IDs, options and answer keys remain unchanged. Source review is not independent clinical approval.

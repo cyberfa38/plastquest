@@ -89,3 +89,10 @@ These are source-comparison observations, not automatic requests to rewrite teac
 ## Build verification
 
 - GitHub Actions **Build check #2311** completed successfully after the lesson update.
+
+## PR #9 implementation update — 2026-12-12
+
+- Completed soft-palate vascular teaching: the ascending pharyngeal and ascending palatine arteries are identified as the principal velar supply, with the lesser palatine artery also contributing.
+- Added the pharyngeal-flap safety warning that the internal carotid artery may be medially displaced in 22q11/velocardiofacial syndrome; preoperative MR angiography should be considered in the appropriate specialist pathway.
+- Added haemorrhage alongside obstructive sleep-disordered breathing as a major pharyngeal-flap complication.
+- Existing section IDs, question IDs, options and answer keys are unchanged. Review status remains source-inspected/source-mapped; independent specialist clinical validation is pending.

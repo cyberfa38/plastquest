@@ -49,3 +49,8 @@ Scope: Original PLASTQUEST questions reviewed for source-concept consistency, an
 - Status remains `inspected` / `content-inspected`. No UEMS competency code was added because a directly verified topic-specific mapping was not available in the inspected excerpt. Independent specialist clinical review remains outstanding; XP/mastery must remain locked.
 - Initial CI run `47418900453` failed at the Wound Healing quality gate because the script still required four options after the lesson was correctly updated to five. `npm install` passed; build stopped at the explicit option-count assertion, so `worker:check` was skipped.
 - Updated `scripts/check-wound-healing-quality.mjs` to require five non-empty options and report the five-option standard. Follow-up CI run `47419082256` was superseded by run `47419119737` on the latest lesson commit. Run `47419119737` passed all three gates: `npm install`, `npm run build`, and `npm run worker:check`.
+
+## PR #9 regression check — 2026-12-12
+
+- Re-inspected WH-Q19 and WH-Q20 on live main. Their learner-facing prompts, answers and explanations use direct clinical language; source IDs remain internal metadata only. No wording change was required.
+- Question IDs and answer keys are unchanged. Review status remains source-inspected; independent specialist clinical validation is pending.

@@ -1,7 +1,7 @@
 // CI refresh: validate Perineal Reconstruction source mapping.
 // CI refresh: validate Posterior Trunk Reconstruction source mapping.
 // CI refresh: validate Chest Wall Reconstruction source mapping.
-// CI refresh: validate Breast Assessment source mapping.
+// CI refresh: validate Breast Assessment mapping against Janis Chapter 56 and Q&A Companion Chapter 56; Chapter 49 is anatomical prerequisite/context only.
 // CI refresh: validate Nipple-Areolar Reconstruction source mapping.
 // CI refresh: validate current Secondary Breast Reconstruction source mapping.
 // CI refresh: validate current Gynecomastia source mapping.

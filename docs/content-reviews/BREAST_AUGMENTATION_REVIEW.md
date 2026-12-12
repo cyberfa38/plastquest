@@ -83,3 +83,10 @@ The lesson is broadly aligned with the inspected sources on:
 - Independent specialist clinical validation: pending.
 - Build verification: pending after audit-record update.
 - **Next Breast topic in visible App order: Mastopexy.**
+
+## PR #9 implementation update — 2026-12-12
+
+- Added FDA-jurisdictional silicone implant rupture surveillance: first ultrasound or MRI at 5–6 years after implantation, then every 2–3 years; MRI for symptoms or equivocal ultrasound. The lesson explicitly states this is not universal European law and retains device-specific/local guidance.
+- Expanded balanced consent to include rare reports of BIA-SCC and other capsular lymphomas alongside BIA-ALCL, without asserting an incidence or established individual risk.
+- Added directly inspected Pearls of Wisdom Chapter 18 (pp. 143–156) and Plastic Surgery Case Review (2014) Chapter 27 (pp. 115–118) to internal lesson source metadata. Corrected Q&A Companion Chapter 51 page mapping to pp. 466–473.
+- No learner-facing source narration or new section/question IDs. Review status remains source-inspected; independent specialist clinical validation is pending.

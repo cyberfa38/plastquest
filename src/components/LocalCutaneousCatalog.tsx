@@ -76,21 +76,21 @@ const pmff:Entry={
  name:c('Paramedian forehead flap — Burget & Menick','Paramedian alın flebi — Burget & Menick','Paramedianer Stirnlappen — Burget & Menick','Colgajo frontal paramediano — Burget & Menick','Lambeau frontal paramédian — Burget & Menick'),
  type:c('Interpolated axial-pattern flap','İnterpole aksiyel flep','Interpolierter Axialmuster-Lappen','Colgajo interpolado de patrón axial','Lambeau interpolé à pédicule axial'),
  region:c('Distal nose · tip · ala · dorsum · columella','Distal burun · tip · ala · dorsum · kolumella','Distale Nase · Spitze · Ala · Nasenrücken · Kolumella','Nariz distal · punta · ala · dorso · columela','Nez distal · pointe · aile · dorsum · columelle'),
- image:'/assets/flaps/local-wave2/forehead-nose-base-800x600.webp',
- designImage:'/assets/flaps/local-wave2/paramedian-forehead-design.webp',
- closureImage:'/assets/flaps/local-wave2/paramedian-forehead-closure.webp',
+ image:'/assets/flaps/local-wave2/paramedian-forehead-design-approved.webp',
+ designImage:'/assets/flaps/local-wave2/paramedian-forehead-design-approved.webp',
+ closureImage:'/assets/flaps/local-wave2/paramedian-forehead-closure-approved.webp',
  visible:false,
  anatomyPins:[
-  {x:45.6,y:47,label:c('Supratrochlear artery axis — medial brow, 1.7–2.2 cm from midline','Supratroklear arter ekseni — medial kaş, orta hattan 1,7–2,2 cm','A. supratrochlearis — medialer Brauenbereich, 1,7–2,2 cm von der Mittellinie','Eje de la arteria supratroclear — ceja medial, 1,7–2,2 cm de la línea media','Axe de l’artère supratrochléaire — sourcil médial, à 1,7–2,2 cm de la ligne médiane')},
-  {x:45.6,y:47,label:c('Pedicle pivot / supratrochlear emergence','Pedikül pivotu / supratroklear çıkış','Drehpunkt des Stiels / Austritt der A. supratrochlearis','Pivote del pedículo / salida supratroclear','Pivot du pédicule / émergence supratrochléaire')},
-  {x:48,y:20,label:c('Forehead flap territory; preserve a 1.2–1.5 cm pedicle base','Alın flebi alanı; 1,2–1,5 cm pedikül tabanı korunur','Stirnlappengebiet; 1,2–1,5 cm breite Stielbasis erhalten','Territorio del colgajo frontal; conservar una base pedicular de 1,2–1,5 cm','Territoire du lambeau frontal ; préserver une base pédiculaire de 1,2–1,5 cm')},
-  {x:64,y:72,label:c('Distal nasal recipient defect','Distal nazal alıcı defekt','Distaler nasaler Empfängerdefekt','Defecto nasal distal receptor','Défect nasal distal receveur')}
+  {x:56.5,y:41,label:c('Supratrochlear artery emergence / pivot P (452,246)','Supratroklear arter çıkışı / pivot P (452,246)','Austritt der A. supratrochlearis / Drehpunkt P (452,246)','Emergencia de la arteria supratroclear / pivote P (452,246)','Émergence de l’artère supratrochléaire / pivot P (452,246)')},
+  {x:54.5,y:18.3,label:c('Axial supratrochlear artery axis (436,110)','Supratroklear aksiyel arter ekseni (436,110)','Axiale Achse der A. supratrochlearis (436,110)','Eje arterial supratroclear axial (436,110)','Axe artériel axial supratrochléaire (436,110)')},
+  {x:54.5,y:18.3,label:c('Rounded forehead paddle, approximately 46 px wide','Yaklaşık 46 px genişliğinde yuvarlak alın paddle ucu','Abgerundete Stirn-Paddle, etwa 46 px breit','Pala frontal redondeada, de unos 46 px de ancho','Palette frontale arrondie, d’environ 46 px de largeur')},
+  {x:64,y:62,label:c('Distal nasal recipient defect D (512,372; radius 24 px)','Distal nazal alıcı defekt D (512,372; yarıçap 24 px)','Distaler nasaler Empfängerdefekt D (512,372; Radius 24 px)','Defecto nasal distal receptor D (512,372; radio 24 px)','Défect nasal distal receveur D (512,372 ; rayon 24 px)')}
  ],
  designPins:[
-  {x:45.6,y:47,label:c('Supratrochlear axial pedicle axis','Supratroklear aksiyel pedikül ekseni','Axiale Stielachse der A. supratrochlearis','Eje del pedículo axial supratroclear','Axe du pédicule axial supratrochléaire')},
-  {x:45.6,y:47,label:c('Pivot ring at medial brow','Medial kaşta pivot halkası','Drehring an der medialen Augenbraue','Anillo de pivote en la ceja medial','Anneau pivot au sourcil médial')},
-  {x:48,y:20,label:c('Paramedian forehead flap outline; 1.2–1.5 cm base','Paramedian alın flebi sınırı; 1,2–1,5 cm taban','Kontur des paramedianen Stirnlappens; Basis 1,2–1,5 cm','Contorno del colgajo frontal paramediano; base de 1,2–1,5 cm','Contour du lambeau frontal paramédian ; base de 1,2–1,5 cm')},
-  {x:64,y:72,label:c('Distal tip / alar subunit defect template','Distal tip / alar alt birim defekt şablonu','Defektschablone der distalen Spitzen- / Alarsubeinheit','Plantilla del defecto de la subunidad distal de punta / ala','Gabarit du défect de la sous-unité distale pointe / aile')}
+  {x:55,y:25.8,label:c('Primary linear forehead donor closure','Alın donör alanı primer doğrusal kapanması','Primärer linearer Verschluss der Stirnspenderstelle','Cierre lineal primario del área donante frontal','Fermeture linéaire primaire du site donneur frontal')},
+  {x:60.8,y:53.5,label:c('Interpolated pedicle bridge over nasal dorsum','Nazal dorsum üzerinden interpole pedikül köprüsü','Interpolierte Stielbrücke über dem Nasenrücken','Puente pedicular interpolado sobre el dorso nasal','Pont pédiculaire interpolé sur le dorsum nasal')},
+  {x:64,y:62,label:c('Distal nasal inset / recipient defect','Distal nazal inset / alıcı defekt','Distaler nasaler Inset / Empfängerdefekt','Inset nasal distal / defecto receptor','Inset nasal distal / défect receveur')},
+  {x:66,y:39,label:c('Separate 180-degree rotation arc','Ayrı 180 derece rotasyon arkı','Separater Rotationsbogen von 180 Grad','Arco de rotación independiente de 180 grados','Arc de rotation distinct de 180 degrés')}
  ],
  clinical:{
  en:[
@@ -129,17 +129,19 @@ const rieger:Entry={
  name:c('Dorsal nasal flap — Rieger / Marchac modification','Dorsal nazal flep — Rieger / Marchac modifikasyonu','Dorsaler Nasenlappen — Rieger- / Marchac-Modifikation','Colgajo nasal dorsal — modificación de Rieger / Marchac','Lambeau nasal dorsal — modification de Rieger / Marchac'),
  type:c('Rotation-advancement flap','Rotasyon-ilerletme flebi','Rotations-Verschiebelappen','Colgajo de rotación-avance','Lambeau de rotation-avancement'),
  region:c('Distal dorsum · supratip · upper tip','Distal dorsum · supratip · üst tip','Distaler Nasenrücken · Supratip · obere Spitze','Dorso distal · supratip · punta superior','Dorsum distal · supratip · pointe supérieure'),
- image:'/assets/flaps/local-wave2/dorsal-nasal-base.webp',designImage:'/assets/flaps/local-wave2/dorsal-nasal-design.webp',closureImage:'/assets/flaps/local-wave2/dorsal-nasal-closure.webp',
+ image:'/assets/flaps/local-wave2/rieger-design-approved.webp',designImage:'/assets/flaps/local-wave2/rieger-design-approved.webp',closureImage:'/assets/flaps/local-wave2/rieger-closure-approved.webp',
  visible:false,
  anatomyPins:[
-  {x:50,y:20,label:c('Angular artery / lateral nasal branches','Angular arter / lateral nazal dallar','A. angularis / laterale Nasenäste','Arteria angular / ramas nasales laterales','Artère angulaire / branches nasales latérales')},
-  {x:54,y:40,label:c('Nasofacial groove dissection corridor','Nazofasiyal oluk diseksiyon koridoru','Dissektionskorridor der nasofazialen Furche','Corredor de disección del surco nasofacial','Couloir de dissection du sillon nasofacial')},
-  {x:50,y:65,label:c('Distal dorsal recipient defect','Distal dorsal alıcı defekt','Distaler dorsaler Empfängerdefekt','Defecto receptor dorsal distal','Défect receveur dorsal distal')}
+  {x:61,y:34.3,label:c('Glabellar inverted-V apex (488,206)','Glabellar ters-V tepesi (488,206)','Spitze des glabellären invertierten V (488,206)','Vértice de la V invertida glabelar (488,206)','Sommet du V inversé glabellaire (488,206)')},
+  {x:58,y:47,label:c('Nasofacial groove incision corridor (464,282)','Nazofasiyal oluk insizyon koridoru (464,282)','Inzisionskorridor der nasofazialen Furche (464,282)','Corredor de incisión del surco nasofacial (464,282)','Couloir d’incision du sillon nasofacial (464,282)')},
+  {x:64.25,y:41.3,label:c('Open medial pedicle endpoint (514,248)','Açık medial pedikül sonlanma noktası (514,248)','Offenes mediales Stielende (514,248)','Extremo medial abierto del pedículo (514,248)','Extrémité médiale ouverte du pédicule (514,248)')},
+  {x:63.75,y:61,label:c('Distal dorsum / supratip defect D (510,366; radius 19 px)','Distal dorsum / supratip defekti D (510,366; yarıçap 19 px)','Defekt D am distalen Nasenrücken / Supratip (510,366; Radius 19 px)','Defecto D del dorso distal / supratip (510,366; radio 19 px)','Défect D du dorsum distal / supratip (510,366 ; rayon 19 px)')}
  ],
  designPins:[
-  {x:50,y:20,label:c('Broad rotation-advancement design','Geniş rotasyon-ilerletme tasarımı','Breiter Rotations-Verschiebelappen','Diseño amplio de rotación-avance','Dessin large de rotation-avancement')},
-  {x:50,y:20,label:c('Glabellar inverted-V / V-Y extension','Glabellar ters-V / V-Y uzantısı','Invertierte V- / V-Y-Verlängerung glabellär','Extensión glabelar en V invertida / V-Y','Extension glabellaire en V inversé / V-Y')},
-  {x:50,y:65,label:c('Recipient defect; maintain at least 5 mm from free alar rim','Alıcı defekt; serbest alar kenardan en az 5 mm uzaklık','Empfängerdefekt; mindestens 5 mm Abstand zum freien Alarrand','Defecto receptor; mantener al menos 5 mm del borde alar libre','Défect receveur ; maintenir au moins 5 mm du bord alaire libre')}
+  {x:61,y:40.3,label:c('Glabellar Y-body scar (488,206 to 488,242)','Glabellar Y gövdesi skarı (488,206–488,242)','Y-Narbe in der Glabella (488,206 bis 488,242)','Cicatriz del cuerpo de la Y glabelar (488,206 a 488,242)','Cicatrice du corps du Y glabellaire (488,206 à 488,242)')},
+  {x:58,y:47,label:c('Nasofacial scar line','Nazofasiyal skar hattı','Narbenlinie der nasofazialen Furche','Línea de cicatriz nasofacial','Ligne cicatricielle nasofaciale')},
+  {x:64,y:63.5,label:c('Inset lower edge around supratip','Supratip çevresindeki inset alt kenarı','Unterer Inset-Rand am Supratip','Borde inferior del inset alrededor del supratip','Bord inférieur de l’inset autour du supratip')},
+  {x:62,y:53,label:c('Inferomedial rotation-advancement vector','İnferomedial rotasyon-ilerletme vektörü','Inferomedialer Rotations-Verschiebevektor','Vector inferomedial de rotación-avance','Vecteur inféro-médial de rotation-avancement')}
  ],
  clinical:{
  en:[

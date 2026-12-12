@@ -238,7 +238,7 @@ for (const filename of files) {
         if (prompt && finalPrompts.has(prompt.toLowerCase())) errors.push('Congenital melanocytic nevi has duplicate final MCQ prompt: ' + prompt);
         finalPrompts.add(prompt.toLowerCase());
         if (prompt && prompts.has(normalise(prompt))) errors.push('Congenital melanocytic nevi checkpoint duplicates a final MCQ prompt: ' + prompt);
-        const options = findArray(question, 'options');
+        const options = question.match(/"options"\\s*:\\s*\\[([\\s\\S]*?)\\]/)?.[1] ?? null;
         if (options === null || splitTopLevel(options).length !== 5) errors.push('Congenital melanocytic nevi final question ' + id + ' must have five options.');
         const answer = Number(question.match(/"correctIndex"\s*:\s*(\d+)/)?.[1]);
         if (!Number.isInteger(answer) || answer < 0 || answer > 4) errors.push('Congenital melanocytic nevi final question ' + id + ' has an invalid correctIndex.');

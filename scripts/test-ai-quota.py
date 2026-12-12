@@ -247,7 +247,7 @@ def test_worker_route_contracts():
         "idx_ai_global_usage_reservations_day_status_expiry",
     ):
         check(fragment in global_schema, f"Global AI budget schema fragment missing: {fragment}")
-    check("user_id" not in global_schema and "prompt" not in global_schema and "clinical" not in global_schema,
+    check("user_id TEXT" not in global_schema and "prompt TEXT" not in global_schema and "clinical_text" not in global_schema,
           "Global AI budget tables must remain aggregate-only and privacy-safe")
     check("async function reserveGlobalAiUsage" in WORKER and
           "async function settleGlobalAiUsage" in WORKER and

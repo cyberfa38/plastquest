@@ -1,5 +1,5 @@
 import { caseRegistry } from './caseRegistry';
-import { flashcards } from './flashcards';
+import { flashcardMetadata } from './flashcardMetadata.generated';
 
 export type ReadinessAction = 'Study Room' | 'Flashcards' | 'Case Arena' | 'Examiner Mode' | 'AI Oral Exam';
 export type Confidence = 'Insufficient data' | 'Low confidence' | 'Moderate confidence' | 'High confidence';
@@ -107,7 +107,7 @@ export function calculateBoardReadiness(state: ReadinessState): ReadinessResult[
   const weakMastery = Object.values(state.oralWeakPointMastery || {});
 
   return domains.map(domain => {
-    const domainCards = flashcards.filter(card => topicMatches(domain.id, card.topic, card.world, ...card.tags));
+    const domainCards = flashcardMetadata.filter(card => topicMatches(domain.id, card.topic, card.world, ...card.tags));
     const curriculumTopics = [...new Map(domainCards.map(card => [card.world + '::' + card.topic, { key: card.world + '::' + card.topic, world: card.world, topic: card.topic }])).values()];
     const observedTopics = curriculumTopics.map(item => {
       const progress = study.find(([key, value]) => key === item.key || key.endsWith('::' + item.topic) || value.topic === item.key || value.topic === item.topic)?.[1];

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "wave": "Wave 8 — Upper Limb: Reverse RFFF + PIA",
-  "status": "approved-clinical-assets-pending-upload",
+  "status": "approved",
   "assetBasePath": "/assets/flaps/wave8/",
   "styleAnchor": [
     "/assets/flaps/wave1/pmmc-anatomy-approved.webp",
@@ -15,7 +15,7 @@
       "dimensions": "800x600",
       "format": "webp",
       "role": "Right volar forearm and palm anatomy; brachioradialis–FCR interval, radial artery and venae comitantes, superficial radial nerve, ulnar artery and palmar arches",
-      "assetPresent": false
+      "assetPresent": true
     },
     {
       "file": "reverse-radial-design-approved.webp",
@@ -24,7 +24,7 @@
       "dimensions": "800x600",
       "format": "webp",
       "role": "Volar forearm skin paddle, radial-styloid pivot 2–3 cm proximal to wrist crease, rotation toward hand/first web recipient",
-      "assetPresent": false
+      "assetPresent": true
     },
     {
       "file": "pia-anatomy-approved.webp",
@@ -33,7 +33,7 @@
       "dimensions": "800x600",
       "format": "webp",
       "role": "Right dorsal forearm; PIA in ECU–EDM septum, septocutaneous perforators, proximal PIN, distal AIA anastomosis 2–2.5 cm proximal to ulnar head",
-      "assetPresent": false
+      "assetPresent": true
     },
     {
       "file": "pia-design-approved.webp",
@@ -42,7 +42,7 @@
       "dimensions": "800x600",
       "format": "webp",
       "role": "Middle-third dorsal forearm elliptical skin paddle, distal pivot 2–2.5 cm proximal to ulnar head, rotation toward dorsal hand/first web",
-      "assetPresent": false
+      "assetPresent": true
     }
   ],
   "constraints": {

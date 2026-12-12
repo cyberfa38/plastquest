@@ -7,6 +7,7 @@ import {mediaManifest,flapAtlasVisualManifest} from './data/mediaManifest';
 import MedicalFigure from './components/MedicalFigure';
 import FlapAtlasVisualViewer from './components/FlapAtlasVisualViewer';
 import Wave1PedicledFlaps from './components/Wave1PedicledFlaps';
+import Wave2PedicledFlaps from './components/Wave2PedicledFlaps';
 import TranslateButton from './components/TranslateButton';
 import {errorHaptic,selectionHaptic,successHaptic} from './utils/haptics';
 import './styles.free-flap-atlas.css';

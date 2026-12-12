@@ -1,7 +1,7 @@
 {
   "version": 1,
   "wave": "Wave 7 — Gracilis + Serratus Anterior",
-  "status": "clinically_approved_assets_pending_upload",
+  "status": "approved",
   "assetBasePath": "/assets/flaps/wave7/",
   "styleAnchor": [
     "/assets/flaps/wave1/pmmc-anatomy-approved.webp",
@@ -15,7 +15,7 @@
       "dimensions": "800x600",
       "format": "webp",
       "role": "Right medial thigh musculoskeletal anatomy; gracilis, dominant MFCA pedicle, obturator anterior branch, minor distal SFA branches",
-      "assetPresent": false
+      "assetPresent": true
     },
     {
       "file": "gracilis-design-approved.webp",
@@ -24,7 +24,7 @@
       "dimensions": "800x600",
       "format": "webp",
       "role": "Proximal two-thirds gracilis skin paddle and rotation toward upper inguinal/pelvic target",
-      "assetPresent": false
+      "assetPresent": true
     },
     {
       "file": "serratus-anatomy-approved.webp",
@@ -33,7 +33,7 @@
       "dimensions": "800x600",
       "format": "webp",
       "role": "Right lateral chest wall; serratus slips, lateral thoracic artery, thoracodorsal serratus branch, long thoracic nerve",
-      "assetPresent": false
+      "assetPresent": true
     },
     {
       "file": "serratus-design-approved.webp",
@@ -42,7 +42,7 @@
       "dimensions": "800x600",
       "format": "webp",
       "role": "Lower 3–4 serratus slips only; upper 5–6 slips and proximal innervation preserved; rotation toward axilla",
-      "assetPresent": false
+      "assetPresent": true
     }
   ],
   "constraints": {

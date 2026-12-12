@@ -29,7 +29,8 @@
     "import:clinical-semantic-review": "node scripts/import-semantic-score-review.mjs",
     "test:clinical-semantic-review-roundtrip": "node scripts/test-semantic-score-review-roundtrip.mjs",
     "predev": "node scripts/generate-flashcard-metadata.mjs",
-    "prebuild": "node scripts/generate-flashcard-metadata.mjs"
+    "prebuild": "node scripts/generate-flashcard-metadata.mjs",
+    "pretest": "node scripts/generate-flashcard-metadata.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

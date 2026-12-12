@@ -18,6 +18,9 @@ describe('interactive flap anatomy diagrams',()=>{
   for(const diagram of Object.values(flapAnatomyDiagrams)){
    expect(diagram.hotspots.length).toBeGreaterThanOrEqual(6);
    expect(diagram.hotspots.length).toBeLessThanOrEqual(8);
+   const usedLayers=new Set(diagram.hotspots.flatMap(h=>h.layers));
+   expect([...usedLayers]).toEqual(expect.arrayContaining(['landmarks','planes','vascular','nerves']));
+   expect(diagram.hotspots.some(h=>h.dangerZone)).toBe(true);
    for(const hotspot of diagram.hotspots){
     expect(hotspot.x).toBeGreaterThanOrEqual(0);expect(hotspot.x).toBeLessThanOrEqual(640);
     expect(hotspot.y).toBeGreaterThanOrEqual(0);expect(hotspot.y).toBeLessThanOrEqual(440);

@@ -4,14 +4,164 @@
   "styleAnchor": "pmmc-anatomy-approved.webp",
   "assetBasePath": "/assets/flaps/wave2/",
   "requiredAssets": [
-    {"file":"rectus-anatomy-approved.webp","owner":"user","status":"user-approved-existing","role":"rectus anatomy"},
-    {"file":"rectus-design.webp","owner":"assistant-generated","status":"awaiting-clinical-review","role":"VRAM/TRAM design"},
-    {"file":"gastroc-anatomy.webp","owner":"assistant-generated","status":"awaiting-clinical-review","role":"posterior lower-leg anatomy"},
-    {"file":"gastroc-design.webp","owner":"assistant-generated","status":"awaiting-clinical-review","role":"medial gastrocnemius rotation design"}
+    {
+      "file": "rectus-anatomy-approved.webp",
+      "owner": "user",
+      "status": "approved-awaiting-upload",
+      "role": "rectus abdominis vascular anatomy"
+    },
+    {
+      "file": "rectus-design-approved.webp",
+      "owner": "assistant-generated",
+      "status": "clinically-approved-awaiting-upload",
+      "role": "VRAM unilateral and TRAM transverse design"
+    },
+    {
+      "file": "gastroc-anatomy-approved.webp",
+      "owner": "assistant-generated",
+      "status": "clinically-approved-awaiting-upload",
+      "role": "posterior gastrocnemius heads and sural pedicles"
+    },
+    {
+      "file": "gastroc-design-approved.webp",
+      "owner": "assistant-generated",
+      "status": "clinically-approved-awaiting-upload",
+      "role": "medial profile rotation to proximal tibia"
+    }
   ],
-  "constraints": {"aspectRatio":"4:3","format":"webp","embeddedText":false,"labelsInArtwork":false,"leaderLines":false,"watermarks":false,"collages":false,"clinicalApprovalRequired":true},
+  "constraints": {
+    "aspectRatio": "4:3",
+    "dimensions": "800x600",
+    "format": "webp",
+    "embeddedText": false,
+    "labelsInArtwork": false,
+    "leaderLines": false,
+    "watermarks": false,
+    "collages": false,
+    "clinicalApprovalRequired": true
+  },
+  "coordinateGrid": {
+    "method": "temporary 10% x/y grid overlay; grid overlays excluded from production assets",
+    "origin": "top-left",
+    "units": "percent",
+    "coordinatesStoredIn": "src/data/flapAtlasWave2.ts"
+  },
+  "verifiedHotspots": {
+    "rectusAnatomy": [
+      {
+        "id": "superior-epigastric",
+        "x": 42,
+        "y": 18
+      },
+      {
+        "id": "inferior-epigastric",
+        "x": 43,
+        "y": 82
+      },
+      {
+        "id": "deep-surface-entry",
+        "x": 62,
+        "y": 43
+      },
+      {
+        "id": "arcuate-line",
+        "x": 50,
+        "y": 57
+      }
+    ],
+    "rectusDesign": [
+      {
+        "id": "vram-vertical-design",
+        "x": 39,
+        "y": 43
+      },
+      {
+        "id": "tram-transverse-design",
+        "x": 50,
+        "y": 75
+      },
+      {
+        "id": "superior-transfer",
+        "x": 52,
+        "y": 8
+      },
+      {
+        "id": "inferior-transfer",
+        "x": 52,
+        "y": 91
+      }
+    ],
+    "gastrocAnatomy": [
+      {
+        "id": "popliteal-artery",
+        "x": 50,
+        "y": 7
+      },
+      {
+        "id": "medial-sural-pedicle",
+        "x": 43,
+        "y": 13
+      },
+      {
+        "id": "lateral-sural-pedicle",
+        "x": 59,
+        "y": 13
+      },
+      {
+        "id": "medial-head",
+        "x": 37,
+        "y": 48
+      },
+      {
+        "id": "lateral-head",
+        "x": 63,
+        "y": 47
+      },
+      {
+        "id": "midline-raphe",
+        "x": 50,
+        "y": 47
+      },
+      {
+        "id": "common-peroneal-nerve",
+        "x": 76,
+        "y": 40
+      },
+      {
+        "id": "fibular-neck",
+        "x": 77,
+        "y": 49
+      }
+    ],
+    "gastrocDesign": [
+      {
+        "id": "medial-head-rotation",
+        "x": 43,
+        "y": 53
+      },
+      {
+        "id": "proximal-tibia",
+        "x": 68,
+        "y": 54
+      }
+    ]
+  },
   "flaps": [
-    {"id":"rectus-abdominis-vram-tram","mathesNahai":"III","visuals":["rectus-anatomy","rectus-design"]},
-    {"id":"gastrocnemius-medial-lateral","mathesNahai":"I","visuals":["gastroc-anatomy","gastroc-design"]}
+    {
+      "id": "rectus-abdominis-vram-tram",
+      "mathesNahai": "III",
+      "visuals": [
+        "rectus-anatomy-approved",
+        "rectus-design-approved"
+      ]
+    },
+    {
+      "id": "gastrocnemius-medial-lateral",
+      "mathesNahai": "I",
+      "visuals": [
+        "gastroc-anatomy-approved",
+        "gastroc-design-approved"
+      ]
+    }
   ]
 }

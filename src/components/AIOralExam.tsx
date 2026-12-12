@@ -3,7 +3,7 @@ import {Send,RotateCcw,Sparkles,ShieldAlert} from 'lucide-react';
 import {useI18n} from '../i18n';
 type Turn={question:string;answer:string};
 type SavedExamSession={id:string;topic:string;examProfile:ExamProfile;status:'active'|'completed';turnCount:number;updatedAt:string};
-type OralRecord={sessionId:string;date:string;topic:string;score:number;maxScore:number;xpAwarded:number;weakPoints:string[];rubricScores?:Record<string,number>};type ExamProfile='EBOPRAS'|'ABPS';type Entitlements={plan:'free'|'pro';features?:{ai_oral_exam?:{limit:number;used:number;remaining:number}};resetsAt?:string};type Props={onComplete?:(record:OralRecord)=>void;initialTopic?:string|null;onQuotaReached?:()=>void};type QuestionReview={question:string;candidateAnswer:string;missingPoints:string[];idealAnswer:string;expectedPoints:string[];whyItMatters:string};type OralExamResponse={sessionId?:string;caseSummary?:string;prioritizedAssessment?:string[];focusedHistoryAndExamination?:string[];investigations?:{test:string;purpose:string;expectedFinding:string}[];likelyDiagnosisAndClassification?:string;stepByStepManagement?:{step:string;action:string;rationale:string}[];biologicalOptimization?:string[];perioperativePlan?:string[];complicationsAndMonitoring?:{complication:string;monitoring:string;action:string}[];rehabilitationAndFollowUp?:string[];idealOralAnswer?:string;nextQuestion?:string;examinerFeedback?:string;finished?:boolean;summary?:string;score?:number;maxScore?:number;strengths?:string[];criticalOmissions?:string[];weakPointTags?:string[];rubricScores?:Record<string,number>;questionReviews?:QuestionReview[]};
+type OralRecord={sessionId:string;date:string;topic:string;score:number;maxScore:number;xpAwarded:number;weakPoints:string[];rubricScores?:Record<string,number>};type ExamProfile='EBOPRAS'|'ABPS';type Entitlements={plan:'free'|'pro';features?:{ai_oral_exam?:{limit:number;used:number;remaining:number}};resetsAt?:string};type Props={onComplete?:(record:OralRecord)=>void;initialTopic?:string|null;initialCaseId?:string|null;onQuotaReached?:()=>void};type QuestionReview={question:string;candidateAnswer:string;missingPoints:string[];idealAnswer:string;expectedPoints:string[];whyItMatters:string};type OralExamResponse={sessionId?:string;caseSummary?:string;prioritizedAssessment?:string[];focusedHistoryAndExamination?:string[];investigations?:{test:string;purpose:string;expectedFinding:string}[];likelyDiagnosisAndClassification?:string;stepByStepManagement?:{step:string;action:string;rationale:string}[];biologicalOptimization?:string[];perioperativePlan?:string[];complicationsAndMonitoring?:{complication:string;monitoring:string;action:string}[];rehabilitationAndFollowUp?:string[];idealOralAnswer?:string;nextQuestion?:string;examinerFeedback?:string;finished?:boolean;summary?:string;score?:number;maxScore?:number;strengths?:string[];criticalOmissions?:string[];weakPointTags?:string[];rubricScores?:Record<string,number>;questionReviews?:QuestionReview[]};
 
 const ORAL_EXAM_RUBRIC_KEYS = [
   'safety_and_prioritisation',
@@ -74,7 +74,7 @@ function normalizeOralExamResponse(value: unknown): OralExamResponse | null {
   } as OralExamResponse;
 }
 const topics=["Hand injury","Panfacial trauma","Breast reconstruction","Burns","Cleft lip and palate","Free flap complications","Peripheral nerve injury","Flexor tendon injury"];
-export default function AIOralExam({onComplete,initialTopic,onQuotaReached}:Props){
+export default function AIOralExam({onComplete,initialTopic,initialCaseId,onQuotaReached}:Props){
  const {t}=useI18n();
  const [topic,setTopic]=useState(initialTopic||topics[0]);
  const [examProfile,setExamProfile]=useState<ExamProfile>('EBOPRAS');
@@ -125,7 +125,7 @@ export default function AIOralExam({onComplete,initialTopic,onQuotaReached}:Prop
   actionInFlightRef.current=true;
   setLoading(true);setError('');setLoadingMessage(stage==='start'?'Preparing your first clinical question…':history.length>=5?'Scoring your exam and preparing the final report…':'Reviewing your answer and preparing the next question…');
   try{
-   const r=await fetch('/api/ai/oral-exam',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({topic,stage,history,examProfile,sessionId:stage==='start'?null:sessionId})});
+   const r=await fetch('/api/ai/oral-exam',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({topic,caseId:initialCaseId||topic,stage,history,examProfile,sessionId:stage==='start'?null:sessionId})});
    let d:any=null;try{d=await r.json()}catch{d=null}
    if(!r.ok){
     if(r.status===429&&(d?.error==='ai_quota_exceeded'||d?.error==='quota_exceeded')){onQuotaReached?.();throw new Error('Your daily AI Oral Exam quota is used up. Upgrade options are available in PLASTQUEST Pro.')}
@@ -150,7 +150,7 @@ export default function AIOralExam({onComplete,initialTopic,onQuotaReached}:Prop
   actionInFlightRef.current=true;
   setLoading(true);setError('');setLoadingMessage('Recovering your saved examiner report…');
   try{
-   const response=await fetch('/api/ai/oral-exam',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({topic,stage:'recover',history:turns,examProfile,sessionId})});
+   const response=await fetch('/api/ai/oral-exam',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({topic,caseId:initialCaseId||topic,stage:'recover',history:turns,examProfile,sessionId})});
    let payload:any=null;try{payload=await response.json()}catch{}
    if(!response.ok)throw new Error('We could not recover this report yet. Your five answers remain saved.');
    const safe=normalizeOralExamResponse(payload);

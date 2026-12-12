@@ -29,10 +29,10 @@ if (study.includes('lessonSearchIndex') || study.includes('pearlsFlashcards')) e
 
 const pilotImports = [...pilots.matchAll(/import\(['"]\.\/([^'"]+)['"]\)/g)].map(match => match[1]);
 const pilotTopics = [...pilots.matchAll(/^\s*'([^']+)':\s*\(\)\s*=>\s*import/gm)].map(match => match[1]);
-if (pilotImports.length !== 34) errors.push('Expected 34 lazy pilot modules; found ' + pilotImports.length + '.');
+if (new Set(pilotImports).size !== 34) errors.push('Expected 34 unique lazy pilot modules; found ' + new Set(pilotImports).size + '.');
 if (pilotTopics.length !== 35) errors.push('Expected 35 pilot topic aliases; found ' + pilotTopics.length + '.');
 if (new Set(pilotTopics).size !== pilotTopics.length) errors.push('Pilot catalog contains duplicate topic keys.');
-for (const moduleName of pilotImports) {
+for (const moduleName of new Set(pilotImports)) {
   if (!search.includes(moduleName + '.tsx?raw')) errors.push('Lazy pilot is missing from Medical Search source extraction: ' + moduleName);
 }
 if (board.includes("from './flashcards'") || !board.includes("from './flashcardMetadata.generated'")) {

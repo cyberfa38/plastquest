@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Check, Lock, RotateCcw, Sparkles, X, ShieldCheck, FileText, Stethoscope } from 'lucide-react';
 import { useI18n } from '../i18n';
 import LegalDocuments, { type LegalDocument } from './LegalDocuments';
-import { loadPurchaseOptions, purchasePlan, restorePurchases, type PurchasesAvailability, type PurchaseOption, type PurchasePlan } from '../services/purchases';
+import { hasActiveProEntitlement, loadPurchaseOptions, purchasePlan, restorePurchases, type PurchasesAvailability, type PurchaseOption, type PurchasePlan } from '../services/purchases';
 
 type Props = { open: boolean; onClose: () => void };
 type Entitlements = { plan: 'free' | 'pro'; features?: Record<string, { limit: number; used: number; reserved: number; remaining: number }> };
@@ -70,9 +70,20 @@ export default function PaywallModal({ open, onClose }: Props) {
     if (!userId) { setPurchaseError(true); setPurchaseMessage('Sign in before purchasing PLASTQUEST Pro.'); return; }
     setPurchaseBusy(true); setPurchaseError(false); setPurchaseMessage('');
     try {
-      await purchasePlan(userId, plan);
-      setPurchaseMessage('Purchase completed by the App Store. Pro access will update after the verified RevenueCat webhook is received.');
-      await refreshEntitlements().catch(() => undefined);
+      const result = await purchasePlan(userId, plan);
+      if (!hasActiveProEntitlement(result.customerInfo)) throw new Error('The App Store transaction completed, but RevenueCat did not return an active Pro entitlement. Please contact support before trying again.');
+      setPurchaseMessage('Purchase received. Verifying your account entitlement…');
+      let verified = false;
+      for (let attempt = 0; attempt < 6; attempt++) {
+        await refreshEntitlements().catch(() => undefined);
+        const response = await fetch('/api/entitlements', { credentials: 'include', cache: 'no-store' }).catch(() => null);
+        if (response?.ok) {
+          const current = await response.json().catch(() => null);
+          if (current?.plan === 'pro') { verified = true; break; }
+        }
+        if (attempt < 5) await new Promise(resolve => window.setTimeout(resolve, 2000));
+      }
+      setPurchaseMessage(verified ? 'Your Pro membership is active and verified.' : 'Purchase received. Secure account verification is still processing. Refresh your membership status shortly.');
     } catch (error) {
       setPurchaseError(true);
       setPurchaseMessage(error instanceof Error ? error.message : 'Purchase could not be completed.');
@@ -82,9 +93,18 @@ export default function PaywallModal({ open, onClose }: Props) {
     if (!userId) { setPurchaseError(true); setPurchaseMessage('Sign in before restoring purchases.'); return; }
     setPurchaseBusy(true); setPurchaseError(false); setPurchaseMessage('');
     try {
-      await restorePurchases(userId);
-      setPurchaseMessage('Restore request completed. Pro access will update after the verified RevenueCat webhook is received.');
-      await refreshEntitlements().catch(() => undefined);
+      const result = await restorePurchases(userId);
+      const restored = hasActiveProEntitlement(result.customerInfo);
+      let verified = false;
+      if (restored) {
+        for (let attempt = 0; attempt < 6; attempt++) {
+          await refreshEntitlements().catch(() => undefined);
+          const response = await fetch('/api/entitlements', { credentials: 'include', cache: 'no-store' }).catch(() => null);
+          if (response?.ok && (await response.json().catch(() => null))?.plan === 'pro') { verified = true; break; }
+          if (attempt < 5) await new Promise(resolve => window.setTimeout(resolve, 2000));
+        }
+      }
+      setPurchaseMessage(verified ? 'Your existing Pro purchase has been restored.' : 'Restore completed. No active Pro entitlement was verified for this account.');
     } catch (error) {
       setPurchaseError(true);
       setPurchaseMessage(error instanceof Error ? error.message : 'Purchases could not be restored.');

@@ -1,0 +1,78 @@
+{
+  "wave": "local-wave1",
+  "status": "approved",
+  "clinical_review_status": "approved",
+  "assets": [
+    {
+      "id": "rhomboid-limberg-dufourmentel",
+      "name": "Rhomboid flap — Limberg / Dufourmentel",
+      "visible": true,
+      "assetPresent": true,
+      "clinical_review_status": "approved",
+      "anatomy": "/assets/flaps/local-wave1/rhomboid-anatomy.webp",
+      "design": "/assets/flaps/local-wave1/rhomboid-design-approved.webp",
+      "transferClosure": "/assets/flaps/local-wave1/rhomboid-closure-approved.webp",
+      "notes": "Clinical approval received; both approved design and transfer/closure WebP binaries are committed in this wave."
+    },
+    {
+      "id": "bilobed-zitelli",
+      "name": "Bilobed flap — Zitelli modification",
+      "visible": true,
+      "assetPresent": true,
+      "clinical_review_status": "approved",
+      "anatomy": "/assets/flaps/local-wave1/bilobed-anatomy.webp",
+      "design": "/assets/flaps/local-wave1/bilobed-design-approved.webp",
+      "transferClosure": "/assets/flaps/local-wave1/bilobed-closure-approved.webp",
+      "notes": "Clinical approval received; both approved design and transfer/closure WebP binaries are committed in this wave.",
+      "anatomyPins": [
+        {
+          "x": 85.75,
+          "y": 50.666666666666664,
+          "label": "Defect D — 22 px radius, clear of alar rim"
+        },
+        {
+          "x": 79.5,
+          "y": 52.333333333333336,
+          "label": "Pivot P — Burrow triangle apex; pedicle remains open"
+        },
+        {
+          "x": 83,
+          "y": 45.333333333333336,
+          "label": "First lobe L1 — full 21 px radius"
+        },
+        {
+          "x": 78.25,
+          "y": 43.666666666666664,
+          "label": "Second lobe L2 — 15 px half-width; tapered apex"
+        }
+      ],
+      "designPins": [
+        {
+          "x": 85.75,
+          "y": 50.666666666666664,
+          "label": "Recipient defect D"
+        },
+        {
+          "x": 83,
+          "y": 45.333333333333336,
+          "label": "Rounded first lobe L1 — 45°"
+        },
+        {
+          "x": 78.25,
+          "y": 43.666666666666664,
+          "label": "Second lobe L2 — 90° total arc"
+        },
+        {
+          "x": 76.125,
+          "y": 45.833333333333336,
+          "label": "Open lateral-inferior pedicle base — no incision to P"
+        },
+        {
+          "x": 77.5,
+          "y": 39.333333333333336,
+          "label": "Single straight donor closure line"
+        }
+      ]
+    }
+  ]
+}

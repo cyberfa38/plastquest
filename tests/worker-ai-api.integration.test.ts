@@ -545,6 +545,28 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     ]);
   });
 
+  it("atomically admits only one concurrent request when one global generation slot remains", async () => {
+    const first=await createAuthenticatedUser();
+    const second=await createAuthenticatedUser();
+    const today=new Date().toISOString().slice(0,10);
+    await env.DB.prepare("INSERT INTO ai_global_usage_daily(day,generations,reserved) VALUES(?,399,0)").bind(today).run();
+    let providerCalls=0;
+    network.use(http.post(GEMINI_URL,()=>{
+      providerCalls++;
+      return geminiSuccess({answer:"A flap transfers tissue with its own blood supply.",keyPoints:["Independent vascular supply"],examPearls:[],memoryHook:"",miniRecall:[],clinicalApplication:"",sourceBasis:"General knowledge",followUpQuestion:"What is a pedicle?"});
+    }));
+    const responses=await Promise.all([
+      postAi("/api/ai/tutor",first.cookie,{topic:"Flap physiology",mode:"teach",question:"What defines a flap?"}),
+      postAi("/api/ai/tutor",second.cookie,{topic:"Flap physiology",mode:"teach",question:"What defines a flap?"})
+    ]);
+    expect(responses.map(r=>r.status).sort()).toEqual([200,503]);
+    expect(providerCalls).toBe(1);
+    const usages=await Promise.all([usageFor(first.userId,"ai_tutor"),usageFor(second.userId,"ai_tutor")]);
+    expect(usages.filter(x=>x.used===1&&x.reserved===0)).toHaveLength(1);
+    expect(usages.filter(x=>x.used===0&&x.reserved===0)).toHaveLength(1);
+    expect(await globalUsageFor()).toEqual({generations:400,reserved:0});
+  });
+
   it("allows a validated active Oral Exam turn to use the protected 15 percent grace buffer", async () => {
     const {cookie,userId}=await createAuthenticatedUser();
     mockGemini({nextQuestion:"How would you assess the patient?"});

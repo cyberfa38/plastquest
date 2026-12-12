@@ -79,7 +79,7 @@ const pmff:Entry={
  image:'/assets/flaps/local-wave2/paramedian-forehead-design-approved.webp',
  designImage:'/assets/flaps/local-wave2/paramedian-forehead-design-approved.webp',
  closureImage:'/assets/flaps/local-wave2/paramedian-forehead-closure-approved.webp',
- visible:false,
+ visible:true,
  anatomyPins:[
   {x:56.5,y:41,label:c('Supratrochlear artery emergence / pivot P (452,246)','Supratroklear arter çıkışı / pivot P (452,246)','Austritt der A. supratrochlearis / Drehpunkt P (452,246)','Emergencia de la arteria supratroclear / pivote P (452,246)','Émergence de l’artère supratrochléaire / pivot P (452,246)')},
   {x:54.5,y:18.3,label:c('Axial supratrochlear artery axis (436,110)','Supratroklear aksiyel arter ekseni (436,110)','Axiale Achse der A. supratrochlearis (436,110)','Eje arterial supratroclear axial (436,110)','Axe artériel axial supratrochléaire (436,110)')},
@@ -130,7 +130,7 @@ const rieger:Entry={
  type:c('Rotation-advancement flap','Rotasyon-ilerletme flebi','Rotations-Verschiebelappen','Colgajo de rotación-avance','Lambeau de rotation-avancement'),
  region:c('Distal dorsum · supratip · upper tip','Distal dorsum · supratip · üst tip','Distaler Nasenrücken · Supratip · obere Spitze','Dorso distal · supratip · punta superior','Dorsum distal · supratip · pointe supérieure'),
  image:'/assets/flaps/local-wave2/rieger-design-approved.webp',designImage:'/assets/flaps/local-wave2/rieger-design-approved.webp',closureImage:'/assets/flaps/local-wave2/rieger-closure-approved.webp',
- visible:false,
+ visible:true,
  anatomyPins:[
   {x:61,y:34.3,label:c('Glabellar inverted-V apex (488,206)','Glabellar ters-V tepesi (488,206)','Spitze des glabellären invertierten V (488,206)','Vértice de la V invertida glabelar (488,206)','Sommet du V inversé glabellaire (488,206)')},
   {x:58,y:47,label:c('Nasofacial groove incision corridor (464,282)','Nazofasiyal oluk insizyon koridoru (464,282)','Inzisionskorridor der nasofazialen Furche (464,282)','Corredor de incisión del surco nasofacial (464,282)','Couloir d’incision du sillon nasofacial (464,282)')},

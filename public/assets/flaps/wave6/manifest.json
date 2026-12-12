@@ -1,7 +1,7 @@
 {
   "version": 1,
   "wave": "Wave 6 — TFL + Gluteus Maximus",
-  "status": "partial_artwork_clinically_approved_gluteus_design_pending",
+  "status": "approved_artwork_pending_asset_upload",
   "assetBasePath": "/assets/flaps/wave6/",
   "styleAnchor": [
     "/assets/flaps/wave1/pmmc-anatomy-approved.webp",
@@ -105,7 +105,7 @@
       ]
     },
     {
-      "file": "gluteus-design-candidate.webp",
+      "file": "gluteus-design-approved.webp",
       "flap": "gluteus-maximus-flap",
       "clinical_review_status": "pending_clinical_approval",
       "dimensions": "800x600",

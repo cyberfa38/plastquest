@@ -24,7 +24,7 @@ export type FreeFlapFilters = {
 };
 
 const normalizeFlapSearch = (value: string) =>
-  value.normalize('NFKD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('en').trim();
+  value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('en').trim();
 
 export function filterFreeFlaps(
   flaps: readonly FlapSpec[],

@@ -1,0 +1,28 @@
+{
+  "wave": "local-wave2",
+  "status": "pending",
+  "clinical_review_status": "pending",
+  "assets": [
+    {
+      "id": "paramedian-forehead-flap",
+      "name": "Paramedian forehead flap — Burget & Menick",
+      "visible": false,
+      "assetPresent": false,
+      "clinical_review_status": "pending",
+      "design": "/assets/flaps/local-wave2/paramedian-forehead-design.webp",
+      "transferClosure": "/assets/flaps/local-wave2/paramedian-forehead-closure.webp",
+      "base": "/assets/flaps/local-wave2/forehead-nose-base-800x600.webp",
+      "notes": "Five-language clinical catalogue entry added. Three Python preview images are generated locally for review only; no binary assets are committed and visibility remains disabled pending approval."
+    },
+    {
+      "id": "dorsal-nasal-flap-rieger-marchac",
+      "name": "Dorsal nasal flap — Rieger / Marchac modification",
+      "visible": false,
+      "assetPresent": false,
+      "clinical_review_status": "pending",
+      "design": "/assets/flaps/local-wave2/dorsal-nasal-design.webp",
+      "transferClosure": "/assets/flaps/local-wave2/dorsal-nasal-closure.webp",
+      "notes": "Five-language clinical catalogue entry added. Rieger visuals intentionally deferred to the next iteration; no binary assets are committed and visibility remains disabled pending approval."
+    }
+  ]
+}

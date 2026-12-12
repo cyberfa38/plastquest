@@ -319,11 +319,9 @@
   "membershipStore.terms": "Nutzungsbedingungen",
   "membershipStore.privacy": "Datenschutzerklärung",
   "membershipStore.medical": "Medizinischer Haftungsausschluss",
-  "membershipStore.benefits": [
-    "Volles Kontingent für KI-Mündliche Prüfungen",
-    "Erweiterter Zugang zum KI-Kliniktutor",
-    "Erweiterte klinische Bewertung und Feedback",
-    "Leistungsanalysen und gezielte Wiederholung",
-    "Bevorzugter Zugang zu neuen Lernerfahrungen"
-  ]
+  "membershipStore.benefit1": "Volles Kontingent für KI-Mündliche Prüfungen",
+  "membershipStore.benefit2": "Erweiterter Zugang zum KI-Kliniktutor",
+  "membershipStore.benefit3": "Erweiterte klinische Bewertung und Feedback",
+  "membershipStore.benefit4": "Leistungsanalysen und gezielte Wiederholung",
+  "membershipStore.benefit5": "Bevorzugter Zugang zu neuen Lernerfahrungen"
 }

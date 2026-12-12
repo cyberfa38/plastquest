@@ -1,7 +1,7 @@
 export type Wave3Lang='en'|'tr'|'de'|'es'|'fr';
 export type Wave3Copy=Record<Wave3Lang,string>;
 export type Wave3Point={id:string;x:number;y:number;layer:'muscle'|'artery'|'vein'|'nerve'|'bone'|'pedicle'|'incision'|'transfer';label:Wave3Copy;note:Wave3Copy};
-export type Wave3Visual={id:string;file:string;role:'anatomy'|'design';status:'approved';aspectRatio:'4:3';visualType:'ai_medical_illustration';landmarks:Wave3Point[]};
+export type Wave3Visual={id:string;file:string;role:'anatomy'|'design';status:'approved'|'pending_clinical_review';aspectRatio:'4:3';visualType:'ai_medical_illustration';landmarks:Wave3Point[]};
 export type Wave3Flap={id:string;name:Wave3Copy;shortName:Wave3Copy;category:'pedicled_muscle'|'pedicled_fasciocutaneous';mathesNahai:'II'|'NA';regions:Wave3Copy;anatomy:Wave3Copy;pedicle:Wave3Copy;clinicalPearls:Wave3Copy[];visuals:Wave3Visual[]};
 const c=(en:string,tr:string,de:string,es:string,fr:string):Wave3Copy=>({en,tr,de,es,fr});
 const p=(id:string,x:number,y:number,layer:Wave3Point['layer'],label:Wave3Copy,note:Wave3Copy):Wave3Point=>({id,x,y,layer,label,note});

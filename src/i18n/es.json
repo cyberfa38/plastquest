@@ -319,11 +319,9 @@
   "membershipStore.terms": "Condiciones de uso",
   "membershipStore.privacy": "Política de privacidad",
   "membershipStore.medical": "Aviso médico",
-  "membershipStore.benefits": [
-    "Acceso ampliado al examen oral con IA",
-    "Acceso ampliado al tutor clínico de IA",
-    "Evaluación clínica avanzada y comentarios",
-    "Análisis de rendimiento y repaso dirigido",
-    "Acceso prioritario a nuevas experiencias de aprendizaje"
-  ]
+  "membershipStore.benefit1": "Acceso ampliado al examen oral con IA",
+  "membershipStore.benefit2": "Acceso ampliado al tutor clínico de IA",
+  "membershipStore.benefit3": "Evaluación clínica avanzada y comentarios",
+  "membershipStore.benefit4": "Análisis de rendimiento y repaso dirigido",
+  "membershipStore.benefit5": "Acceso prioritario a nuevas experiencias de aprendizaje"
 }

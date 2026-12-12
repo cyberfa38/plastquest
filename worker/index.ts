@@ -3318,7 +3318,7 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
         const byTopic = await env.DB.prepare("SELECT topic, COUNT(*) AS attempts, AVG(score) AS average, MAX(score) AS best FROM ai_evaluations WHERE user_id = ? GROUP BY topic ORDER BY average ASC").bind(user.id).all();
         const recent = await env.DB.prepare("SELECT id, topic, score, created_at, weak_point_tags_json FROM ai_evaluations WHERE user_id = ? ORDER BY created_at DESC LIMIT 20").bind(user.id).all();
         const entitlement=await getEntitlement(env,user.id);const ev=await readAiUsage(env,user.id,"ai_evaluator"),oral=await readAiUsage(env,user.id,"ai_oral_exam");
-        return json({overall,byTopic:byTopic.results,recent:recent.results,usage:{used:ev.used+oral.used,limit:AI_DAILY_LIMITS[entitlement.plan].ai_evaluator+AI_DAILY_LIMITS[entitlement.plan].ai_oral_exam,byFeature:{ai_evaluator:{used:ev.used,limit:AI_DAILY_LIMITS[entitlement.plan].ai_evaluator},ai_oral_exam:{used:oral.used,limit:AI_DAILY_LIMITS[entitlement.plan].ai_oral_exam}}}});
+        return json({overall,byTopic:byTopic.results,recent:recent.results,usage:{used:ev.used+oral.used,limit:aiDailyLimit(env,entitlement.plan,"ai_evaluator")+aiDailyLimit(env,entitlement.plan,"ai_oral_exam"),byFeature:{ai_evaluator:{used:ev.used,limit:aiDailyLimit(env,entitlement.plan,"ai_evaluator")},ai_oral_exam:{used:oral.used,limit:aiDailyLimit(env,entitlement.plan,"ai_oral_exam")}}}});
       }
       if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
       return json({ error: "not_found" }, 404);

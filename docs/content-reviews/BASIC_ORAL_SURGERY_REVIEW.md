@@ -87,5 +87,5 @@ These are source-comparison observations, not automatic requests to rewrite teac
 
 ## PR #9 implementation update — 2026-12-12
 
-- Corrected the ba-q06 stem to specify proclined upper incisors with increased overjet for Class II Division I. The question ID, options, answer key and explanation remain unchanged.
+- Corrected the bos-q06 stem to specify proclined upper incisors with increased overjet for Class II Division I. The question ID, options, answer key and explanation remain unchanged.
 - Review status remains source-inspected/source-mapped; independent specialist clinical validation is pending.

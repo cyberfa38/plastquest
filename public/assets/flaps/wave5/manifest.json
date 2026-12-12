@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "status": "pending_clinical_review",
+  "styleAnchor": "/assets/flaps/wave1/pmmc-anatomy-approved.webp",
+  "assetBasePath": "/assets/flaps/wave5/",
+  "requiredAssets": [
+    {
+      "file": "deltopectoral-anatomy.webp",
+      "clinical_review_status": "pending",
+      "role": "single upper-right anterior chest wall, clavicle, anterior shoulder/deltoid and lower neck; internal mammary perforators 1st-4th intercostal spaces, second dominant; deltopectoral groove; dashed navy axial flap boundary"
+    },
+    {
+      "file": "deltopectoral-design.webp",
+      "clinical_review_status": "pending",
+      "role": "same upper torso and neck framing; medial parasternal base; deltopectoral flap boundary and curved rotation arrow toward clean dashed navy oval target on anterior/lateral neck"
+    },
+    {
+      "file": "tfl-anatomy.webp",
+      "clinical_review_status": "pending",
+      "role": "single right hip and thigh pure lateral profile; exposed TFL muscle and iliotibial band; LCFA pedicle entering deep/anterior surface"
+    },
+    {
+      "file": "tfl-design.webp",
+      "clinical_review_status": "pending",
+      "role": "same single right lateral hip/thigh profile; longitudinal TFL design and clean rotation arrow toward dashed navy oval over greater trochanter"
+    }
+  ],
+  "constraints": {
+    "aspectRatio": "4:3",
+    "dimensions": "800x600",
+    "format": "webp",
+    "embeddedText": false,
+    "labelsInArtwork": false,
+    "watermarks": false,
+    "collages": false,
+    "margins": false,
+    "borders": false,
+    "openWounds": false,
+    "clinicalApprovalRequired": true
+  },
+  "hotspots": {
+    "coordinateOrigin": "top-left",
+    "units": "percent",
+    "deltopectoralAnatomy": [
+      {
+        "id": "ima-perforator-1",
+        "x": 22,
+        "y": 38,
+        "structure": "First internal mammary artery perforator"
+      },
+      {
+        "id": "ima-perforator-2-dominant",
+        "x": 27,
+        "y": 48,
+        "structure": "Second, usually dominant internal mammary artery perforator"
+      },
+      {
+        "id": "ima-perforator-3",
+        "x": 32,
+        "y": 58,
+        "structure": "Third internal mammary artery perforator"
+      },
+      {
+        "id": "ima-perforator-4",
+        "x": 37,
+        "y": 68,
+        "structure": "Fourth internal mammary artery perforator"
+      },
+      {
+        "id": "deltopectoral-groove",
+        "x": 56,
+        "y": 48,
+        "structure": "Deltopectoral groove"
+      },
+      {
+        "id": "anterior-deltoid-extension",
+        "x": 70,
+        "y": 38,
+        "structure": "Flap extension onto anterior deltoid"
+      }
+    ],
+    "deltopectoralDesign": [
+      {
+        "id": "medial-parasternal-base",
+        "x": 28,
+        "y": 48,
+        "structure": "Medial parasternal base"
+      },
+      {
+        "id": "deltopectoral-groove-crossing",
+        "x": 56,
+        "y": 40,
+        "structure": "Flap crosses the deltopectoral groove"
+      },
+      {
+        "id": "neck-recipient-target",
+        "x": 74,
+        "y": 38,
+        "structure": "Anterior/lateral neck recipient target"
+      }
+    ],
+    "tflAnatomy": [
+      {
+        "id": "asis",
+        "x": 28,
+        "y": 31,
+        "structure": "Anterior superior iliac spine"
+      },
+      {
+        "id": "lcfa-pedicle",
+        "x": 47,
+        "y": 39,
+        "structure": "LCFA ascending branch pedicle entering deep/anterior surface about 8–10 cm distal to ASIS"
+      },
+      {
+        "id": "tfl-muscle",
+        "x": 62,
+        "y": 47,
+        "structure": "Tensor fascia lata muscle"
+      },
+      {
+        "id": "iliotibial-band",
+        "x": 76,
+        "y": 65,
+        "structure": "Iliotibial band / fascia lata"
+      },
+      {
+        "id": "greater-trochanter",
+        "x": 73,
+        "y": 39,
+        "structure": "Greater trochanter"
+      }
+    ],
+    "tflDesign": [
+      {
+        "id": "proximal-pivot",
+        "x": 28,
+        "y": 31,
+        "structure": "Proximal pivot near ASIS"
+      },
+      {
+        "id": "longitudinal-skin-paddle",
+        "x": 58,
+        "y": 47,
+        "structure": "Longitudinal TFL skin paddle"
+      },
+      {
+        "id": "trochanteric-target",
+        "x": 74,
+        "y": 39,
+        "structure": "Trochanteric recipient target"
+      }
+    ],
+    "notes": {
+      "deltopectoral": "Axial fasciocutaneous flap based medially on internal mammary artery perforators; the second intercostal perforator is commonly dominant. The lateral portion beyond the deltopectoral groove has a random-pattern component; consider surgical delay when indicated. Donor site usually requires STSG.",
+      "tfl": "Mathes–Nahai Type I muscle flap supplied predominantly by the ascending branch of the lateral circumflex femoral artery, with possible transverse contribution. Pedicle enters the deep/anterior surface approximately 8–10 cm distal to ASIS. Distal third has a random-pattern component."
+    },
+    "status": "Awaiting clinical review of four generated 800x600 textless WebP plates; do not mark approved or package until user approval."
+  }
+}

@@ -270,3 +270,80 @@ html,body,#root,.app-shell,.main{min-width:0;max-width:100%;box-sizing:border-bo
 .wave4-catalog-visual{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
 .wave4-number-pin{z-index:2}
 @media(max-width:850px){.unified-pedicled-detail{scroll-margin-top:76px}.wave4-detail-layout{grid-template-columns:minmax(0,1fr)}.wave4-detail-legend{min-width:0}.unified-pedicled-heading{flex-wrap:wrap}}
+
+
+/* Desktop/tablet/mobile layout normalization for the Pedicled & Muscle atlas.
+   Keep the selected flap detail full-width; never inherit a narrow card column. */
+.flap-atlas-page.page{
+  width:100%;
+  max-width:none;
+  margin:0;
+  padding:clamp(16px,2vw,30px) clamp(14px,2.2vw,36px) 48px;
+}
+.flap-atlas-layout.is-pedicled-catalog{
+  display:block;
+  width:100%;
+  max-width:none;
+  min-width:0;
+}
+.flap-atlas-layout.is-pedicled-catalog>.pedicled-muscle-catalog{
+  width:100%;
+  max-width:none;
+}
+.pedicled-catalog-grid{
+  width:100%;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+}
+.wave4-catalog-detail.unified-pedicled-detail{
+  width:100%;
+  max-width:none;
+  min-width:0;
+  margin:18px 0 48px;
+}
+.wave4-detail-layout{
+  width:100%;
+  min-width:0;
+  grid-template-columns:minmax(0,1.25fr) minmax(280px,.85fr);
+  align-items:start;
+}
+.wave4-image-stage{
+  width:100%;
+  max-width:none;
+  max-height:none;
+  aspect-ratio:4/3;
+}
+.wave4-catalog-visual{
+  display:block;
+  width:100%;
+  max-width:none;
+  height:100%;
+  max-height:none;
+  aspect-ratio:4/3;
+  object-fit:contain;
+}
+.wave4-detail-legend{
+  width:100%;
+  min-width:0;
+  max-height:none;
+  overflow:visible;
+}
+.wave4-clinical-copy,
+.wave4-clinical-copy p{min-width:0;overflow-wrap:anywhere}
+
+@media(max-width:1100px){
+  .pedicled-catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .wave4-detail-layout{grid-template-columns:minmax(0,1fr)}
+  .wave4-detail-legend{grid-row:auto}
+}
+@media(max-width:760px){
+  .flap-atlas-page.page{padding:16px 12px 32px}
+  .pedicled-catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .wave4-catalog-detail.unified-pedicled-detail{padding:12px;margin-top:14px}
+  .unified-pedicled-heading{flex-wrap:wrap}
+  .wave4-image-stage{aspect-ratio:4/3}
+}
+@media(max-width:420px){
+  .pedicled-catalog-grid{grid-template-columns:1fr}
+  .pedicled-catalog-card{grid-template-columns:88px minmax(0,1fr)}
+  .pedicled-catalog-card img{width:88px;height:76px;aspect-ratio:auto}
+}

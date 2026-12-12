@@ -1,7 +1,7 @@
 {
   "version": 1,
   "wave": "Wave 7 — Gracilis + Serratus Anterior",
-  "status": "clinical_review_pending",
+  "status": "clinically_approved_assets_pending_upload",
   "assetBasePath": "/assets/flaps/wave7/",
   "styleAnchor": [
     "/assets/flaps/wave1/pmmc-anatomy-approved.webp",
@@ -9,36 +9,40 @@
   ],
   "requiredAssets": [
     {
-      "file": "gracilis-anatomy.webp",
+      "file": "gracilis-anatomy-approved.webp",
       "flap": "pedicled-gracilis-flap",
-      "clinical_review_status": "pending",
+      "clinical_review_status": "approved",
       "dimensions": "800x600",
       "format": "webp",
-      "role": "Right medial thigh musculoskeletal anatomy; gracilis, dominant MFCA pedicle, obturator anterior branch, minor distal SFA branches"
+      "role": "Right medial thigh musculoskeletal anatomy; gracilis, dominant MFCA pedicle, obturator anterior branch, minor distal SFA branches",
+      "assetPresent": false
     },
     {
-      "file": "gracilis-design.webp",
+      "file": "gracilis-design-approved.webp",
       "flap": "pedicled-gracilis-flap",
-      "clinical_review_status": "pending",
+      "clinical_review_status": "approved",
       "dimensions": "800x600",
       "format": "webp",
-      "role": "Proximal two-thirds gracilis skin paddle and rotation toward upper inguinal/pelvic target"
+      "role": "Proximal two-thirds gracilis skin paddle and rotation toward upper inguinal/pelvic target",
+      "assetPresent": false
     },
     {
-      "file": "serratus-anatomy.webp",
+      "file": "serratus-anatomy-approved.webp",
       "flap": "pedicled-serratus-anterior-flap",
-      "clinical_review_status": "pending",
+      "clinical_review_status": "approved",
       "dimensions": "800x600",
       "format": "webp",
-      "role": "Right lateral chest wall; serratus slips, lateral thoracic artery, thoracodorsal serratus branch, long thoracic nerve"
+      "role": "Right lateral chest wall; serratus slips, lateral thoracic artery, thoracodorsal serratus branch, long thoracic nerve",
+      "assetPresent": false
     },
     {
-      "file": "serratus-design.webp",
+      "file": "serratus-design-approved.webp",
       "flap": "pedicled-serratus-anterior-flap",
-      "clinical_review_status": "pending",
+      "clinical_review_status": "approved",
       "dimensions": "800x600",
       "format": "webp",
-      "role": "Lower 3–4 serratus slips only; upper 5–6 slips and proximal innervation preserved; rotation toward axilla"
+      "role": "Lower 3–4 serratus slips only; upper 5–6 slips and proximal innervation preserved; rotation toward axilla",
+      "assetPresent": false
     }
   ],
   "constraints": {
@@ -60,7 +64,7 @@
     "serratus": "Right lateral chest wall musculoskeletal plate; arm abducted out of frame, nipple excluded. Lateral thoracic artery supplies upper 4–5 slips; thoracodorsal serratus branch supplies lower 3–4. Long thoracic nerve on superficial surface; preserve upper 5–6 slips and proximal innervation."
   },
   "notes": {
-    "gracilis": "Mathes–Nahai Type II. Motor supply from anterior branch of obturator nerve; preserve for dynamic/sphincter reconstruction, denervation may be considered for static bulk. Indications: perineal/pelvic reconstruction, rectovaginal/vesicovaginal fistula, groin/vascular graft coverage, selected ischial pressure sores.",
+    "gracilis": "Mathes–Nahai Type II. Motor supply from anterior branch of obturator nerve; preserve for dynamic/sphincter reconstruction, denervation may be considered for static bulk. Indications: perineal/pelvic reconstruction, rectovaginal/vesicovaginal fistula, groin/vascular graft coverage, selected ischial pressure sores. Skin paddle reliability note: plan the cutaneous island over the proximal two-thirds; the distal one-third is unreliable.",
     "serratus": "Mathes–Nahai Type III. Upper 4–5 slips supplied by lateral thoracic artery; lower 3–4 slips (commonly 6th–9th or 7th–9th ribs) supplied by serratus branch of thoracodorsal artery. Long thoracic nerve C5–C7; protect to prevent winged scapula. Indications: intrathoracic obliteration for BPF/empyema, chest wall, axilla, anterior shoulder; chimeric use with latissimus dorsi."
   },
   "hotspotCoordinateConvention": "x and y are percentages of the clean 800x600 image canvas, origin at top-left; visual hotspots are provisional until final clinical review."

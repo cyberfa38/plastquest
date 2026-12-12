@@ -1,90 +1,73 @@
-import type { ComponentType } from 'react';
-import ReconstructivePrinciplesPilot from './ReconstructivePrinciplesPilot';
-import TissueExpansionPilot from './TissueExpansionPilot';
-import VcaTransplantImmunologyPilot from './VcaTransplantImmunologyPilot';
-import MicrosurgeryPilot from './MicrosurgeryPilot';
-import BiomaterialsPilot from './BiomaterialsPilot';
-import NegativePressureWoundTherapyPilot from './NegativePressureWoundTherapyPilot';
-import LasersPilot from './LasersPilot';
-import AnesthesiaPilot from './AnesthesiaPilot';
-import PainManagementPilot from './PainManagementPilot';
-import PhotographyPilot from './PhotographyPilot';
-import ComplicationPreventionPilot from './ComplicationPreventionPilot';
-import SkinAnatomyPilot from './SkinAnatomyPilot';
-import WoundClosurePilot from './WoundClosurePilot';
-import ScarManagementPilot from './ScarManagementPilot';
-import SkinGraftingPilot from './SkinGraftingPilot';
-import SkinCancerMelanomaPilot from './SkinCancerMelanomaPilot';
-import BurnsPilot from './BurnsPilot';
-import VascularAnomaliesPilot from './VascularAnomaliesPilot';
-import CongenitalMelanocyticNeviPilot from './CongenitalMelanocyticNeviPilot';
-import MelanomaPilot from './MelanomaPilot';
-import NonMelanomaSkinCancerPilot from './NonMelanomaSkinCancerPilot';
-import HeadAndNeckEmbryologyPilot from './HeadAndNeckEmbryologyPilot';
-import MigraineSurgeryPilot from './MigraineSurgeryPilot';
-import CraniosynostosisPilot from './CraniosynostosisPilot';
-import CraniofacialCleftsPilot from './CraniofacialCleftsPilot';
-import DistractionOsteogenesisPilot from './DistractionOsteogenesisPilot';
-import CleftLipPilot from './CleftLipPilot';
-import CleftPalatePilot from './CleftPalatePilot';
-import VelopharyngealDysfunctionPilot from './VelopharyngealDysfunctionPilot';
-import MicrotiaPilot from './MicrotiaPilot';
-import ProminentEarPilot from './ProminentEarPilot';
-import FacialSoftTissueTraumaPilot from './FacialSoftTissueTraumaPilot';
-import BasicOralSurgeryPilot from './BasicOralSurgeryPilot';
-import PierreRobinSequencePilot from './PierreRobinSequencePilot';
+import { useEffect, useState, type ComponentType } from 'react';
 
 type PilotProps = { onComplete: () => void };
 type PilotComponent = ComponentType<PilotProps>;
+type PilotModule = { default: PilotComponent };
+type PilotLoader = () => Promise<PilotModule>;
 
 /**
  * Single registration point for source-reviewed interactive pilot lessons.
- * Keep keys aligned with the visible curriculum topic labels.
+ * Literal dynamic imports keep every pilot out of the initial Study Room chunk.
  */
-const pilotLessonCatalog: Record<string, PilotComponent> = {
-  'Reconstructive ladder': ReconstructivePrinciplesPilot,
-  'Tissue expansion': TissueExpansionPilot,
-  'Vascularized composite allografts and transplant immunology': VcaTransplantImmunologyPilot,
-  'Microsurgery': MicrosurgeryPilot,
-  'Biomaterials': BiomaterialsPilot,
-  'Negative Pressure Wound Therapy': NegativePressureWoundTherapyPilot,
-  'Lasers': LasersPilot,
-  'Anesthesia': AnesthesiaPilot,
-  'Pain management in plastic surgery': PainManagementPilot,
-  'Photography': PhotographyPilot,
-  'Complication prevention': ComplicationPreventionPilot,
-  'Skin anatomy': SkinAnatomyPilot,
-  'Wound closure': WoundClosurePilot,
-  'Scar management': ScarManagementPilot,
-  'Skin grafting': SkinGraftingPilot,
-  'Benign and Premalignant Skin Lesions': SkinCancerMelanomaPilot,
-  'Burns': BurnsPilot,
-  'Vascular anomalies': VascularAnomaliesPilot,
-  'Congenital melanocytic nevi': CongenitalMelanocyticNeviPilot,
-  'Melanoma': MelanomaPilot,
-  'Non-melanoma skin cancer': NonMelanomaSkinCancerPilot,
-  'Head and neck embryology': HeadAndNeckEmbryologyPilot,
-  'Surgical treatment of migraine headaches': MigraineSurgeryPilot,
-  'Craniosynostosis': CraniosynostosisPilot,
-  'Craniofacial clefts': CraniofacialCleftsPilot,
-  'Distraction osteogenesis': DistractionOsteogenesisPilot,
-  'Cleft lip': CleftLipPilot,
-  'Cleft palate': CleftPalatePilot,
-  'Pierre Robin sequence': PierreRobinSequencePilot,
-  'Velopharyngeal dysfunction': VelopharyngealDysfunctionPilot,
-  'Microtia': MicrotiaPilot,
-  'Prominent ear': ProminentEarPilot,
-  'Otoplasty': ProminentEarPilot,
-  'Facial soft-tissue trauma': FacialSoftTissueTraumaPilot,
-  'Basic oral surgery': BasicOralSurgeryPilot,
+const pilotLessonCatalog: Record<string, PilotLoader> = {
+  'Reconstructive ladder': () => import('./ReconstructivePrinciplesPilot'),
+  'Tissue expansion': () => import('./TissueExpansionPilot'),
+  'Vascularized composite allografts and transplant immunology': () => import('./VcaTransplantImmunologyPilot'),
+  'Microsurgery': () => import('./MicrosurgeryPilot'),
+  'Biomaterials': () => import('./BiomaterialsPilot'),
+  'Negative Pressure Wound Therapy': () => import('./NegativePressureWoundTherapyPilot'),
+  'Lasers': () => import('./LasersPilot'),
+  'Anesthesia': () => import('./AnesthesiaPilot'),
+  'Pain management in plastic surgery': () => import('./PainManagementPilot'),
+  'Photography': () => import('./PhotographyPilot'),
+  'Complication prevention': () => import('./ComplicationPreventionPilot'),
+  'Skin anatomy': () => import('./SkinAnatomyPilot'),
+  'Wound closure': () => import('./WoundClosurePilot'),
+  'Scar management': () => import('./ScarManagementPilot'),
+  'Skin grafting': () => import('./SkinGraftingPilot'),
+  'Benign and Premalignant Skin Lesions': () => import('./SkinCancerMelanomaPilot'),
+  'Burns': () => import('./BurnsPilot'),
+  'Vascular anomalies': () => import('./VascularAnomaliesPilot'),
+  'Congenital melanocytic nevi': () => import('./CongenitalMelanocyticNeviPilot'),
+  'Melanoma': () => import('./MelanomaPilot'),
+  'Non-melanoma skin cancer': () => import('./NonMelanomaSkinCancerPilot'),
+  'Head and neck embryology': () => import('./HeadAndNeckEmbryologyPilot'),
+  'Surgical treatment of migraine headaches': () => import('./MigraineSurgeryPilot'),
+  'Craniosynostosis': () => import('./CraniosynostosisPilot'),
+  'Craniofacial clefts': () => import('./CraniofacialCleftsPilot'),
+  'Distraction osteogenesis': () => import('./DistractionOsteogenesisPilot'),
+  'Cleft lip': () => import('./CleftLipPilot'),
+  'Cleft palate': () => import('./CleftPalatePilot'),
+  'Pierre Robin sequence': () => import('./PierreRobinSequencePilot'),
+  'Velopharyngeal dysfunction': () => import('./VelopharyngealDysfunctionPilot'),
+  'Microtia': () => import('./MicrotiaPilot'),
+  'Prominent ear': () => import('./ProminentEarPilot'),
+  'Otoplasty': () => import('./ProminentEarPilot'),
+  'Facial soft-tissue trauma': () => import('./FacialSoftTissueTraumaPilot'),
+  'Basic oral surgery': () => import('./BasicOralSurgeryPilot'),
 };
 
-export function getPilotLessonComponent(topic: string): PilotComponent | undefined {
-  return pilotLessonCatalog[topic];
+export function isPilotLessonTopic(topic: string): boolean {
+  return Object.prototype.hasOwnProperty.call(pilotLessonCatalog, topic);
 }
 
 export function PilotLessonHost({ topic, onComplete }: { topic: string; onComplete: () => void }) {
-  const Lesson = getPilotLessonComponent(topic);
-  if (!Lesson) return null;
-  return <Lesson onComplete={onComplete} />;
+  const [Lesson, setLesson] = useState<PilotComponent | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    let active = true;
+    setLesson(null);
+    setFailed(false);
+    const loader = pilotLessonCatalog[topic];
+    if (!loader) return () => { active = false; };
+    void loader().then(module => {
+      if (active) setLesson(() => module.default);
+    }).catch(() => {
+      if (active) setFailed(true);
+    });
+    return () => { active = false; };
+  }, [topic]);
+  if (failed) return <section className="exam-empty" role="alert">Interactive lesson could not be loaded. Please try again.</section>;
+  if (!Lesson) return <div className="module-loading" role="status" aria-live="polite">Loading interactive lesson…</div>;
+  return <Lesson onComplete={onComplete}/>;
 }

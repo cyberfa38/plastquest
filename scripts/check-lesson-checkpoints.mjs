@@ -191,6 +191,7 @@ for (const filename of files) {
   } else {
     const source = fullSource.slice(start, nextExport);
     let sections, questions;
+    const prompts = new Set();
     try {
       sections = topLevelEntries(findArray(source, 'sections'));
       questions = topLevelEntries(findArray(source, 'knowledgeCheck'));
@@ -203,7 +204,6 @@ for (const filename of files) {
       if (sections.length !== 12) errors.push('Congenital melanocytic nevi must retain 12 teaching sections; found ' + sections.length + '.');
       totals.sections += sections.length;
       const ids = new Set();
-      const prompts = new Set();
       const normalise = value => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
       for (const section of sections) {
         const id = section.match(/"id"\s*:\s*"([^"]+)"/)?.[1] || '(missing id)';

@@ -325,11 +325,9 @@
   "membershipStore.terms": "Terms of Use",
   "membershipStore.privacy": "Privacy Policy",
   "membershipStore.medical": "Medical Disclaimer",
-  "membershipStore.benefits": [
-    "Full AI Oral Exam practice allowance",
-    "Expanded AI Clinical Tutor access",
-    "Advanced clinical evaluation and feedback",
-    "Performance insights and targeted revision",
-    "Priority access to new learning experiences"
-  ]
+  "membershipStore.benefit1": "Full AI Oral Exam practice allowance",
+  "membershipStore.benefit2": "Expanded AI Clinical Tutor access",
+  "membershipStore.benefit3": "Advanced clinical evaluation and feedback",
+  "membershipStore.benefit4": "Performance insights and targeted revision",
+  "membershipStore.benefit5": "Priority access to new learning experiences"
 }

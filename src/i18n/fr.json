@@ -319,11 +319,9 @@
   "membershipStore.terms": "Conditions d’utilisation",
   "membershipStore.privacy": "Politique de confidentialité",
   "membershipStore.medical": "Avertissement médical",
-  "membershipStore.benefits": [
-    "Quota étendu d’examens oraux IA",
-    "Accès étendu au tuteur clinique IA",
-    "Évaluation clinique avancée et commentaires",
-    "Analyses de performance et révisions ciblées",
-    "Accès prioritaire aux nouvelles expériences d’apprentissage"
-  ]
+  "membershipStore.benefit1": "Quota étendu d’examens oraux IA",
+  "membershipStore.benefit2": "Accès étendu au tuteur clinique IA",
+  "membershipStore.benefit3": "Évaluation clinique avancée et commentaires",
+  "membershipStore.benefit4": "Analyses de performance et révisions ciblées",
+  "membershipStore.benefit5": "Accès prioritaire aux nouvelles expériences d’apprentissage"
 }

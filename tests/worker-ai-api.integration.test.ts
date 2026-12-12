@@ -663,7 +663,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
       "INSERT OR IGNORE INTO member_profiles (user_id, display_name) VALUES (?, 'Concurrency Test')"
     ).bind(userId).run();
     await env.DB.prepare(
-      "INSERT INTO ai_feature_usage (user_id, feature, usage_date, used, reserved) VALUES (?, 'ai_tutor', ?, 9, 0)"
+      "INSERT INTO ai_feature_usage (user_id, feature, usage_date, used, reserved) VALUES (?, 'ai_tutor', ?, 5, 0)"
     ).bind(userId, today).run();
 
     let providerCalls = 0;

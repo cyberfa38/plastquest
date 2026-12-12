@@ -7,6 +7,7 @@ const errors = [];
 const study = read('src/LearningEngine/StudyRoomLessonContent.tsx');
 const pilots = read('src/LearningEngine/pilotLessonCatalog.tsx');
 const search = read('src/data/lessonSearchIndex.ts');
+const app = read('src/App.tsx');
 const board = read('src/data/boardReadiness.ts');
 
 const staticLessonImports = study.match(/^import \{ \w+Lesson \} from ['"]\.\//gm) || [];
@@ -37,7 +38,7 @@ for (const moduleName of pilotImports) {
 if (board.includes("from './flashcards'") || !board.includes("from './flashcardMetadata.generated'")) {
   errors.push('Board Readiness must use the compact metadata module, not the full flashcard catalogue.');
 }
-if (search.includes('lessonSearchIndex')) errors.push('Medical Search index must not self-import.');
+if (!app.includes("const KnowledgeSearch = lazy(() => import('./components/KnowledgeSearch'))")) errors.push('Medical Search must remain isolated behind its lazy route.');
 if (errors.length) {
   console.error('Lazy-loading regression check failed:');
   for (const error of errors) console.error(' - ' + error);

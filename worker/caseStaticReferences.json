@@ -347,9 +347,9 @@
           "expectedFinding": "Signals and perfusion documented; abnormal findings prompt urgent vascular action."
         },
         {
-          "test": "Vascular imaging when indicated and safe",
-          "purpose": "Clarify vascular injury/runoff when it changes management without delaying revascularisation.",
-          "expectedFinding": "Arterial injury and potential recipient vessels characterised."
+          "test": "Arteriography in selected stable cases",
+          "purpose": "Assess the zone of injury and vascular access for free-flap planning when this will not delay urgent revascularisation.",
+          "expectedFinding": "Arterial injury, runoff and potential recipient-vessel anatomy defined."
         }
       ],
       "likelyDiagnosisAndClassification": "High-energy open proximal tibial fracture; classify Gustilo–Anderson after debridement. IIIC applies when arterial repair is required to preserve the limb.",
@@ -462,6 +462,11 @@
           "test": "Vascular imaging when indicated",
           "purpose": "Clarify arterial anatomy if examination is abnormal or free-flap planning requires it.",
           "expectedFinding": "Runoff and recipient vessels defined without delaying urgent treatment."
+        },
+        {
+          "test": "Arteriography when vascular injury is suspected or recipient-vessel planning requires it",
+          "purpose": "Define the zone of injury and vascular access in a non-emergent setting; do not delay treatment of a threatened limb.",
+          "expectedFinding": "Arterial injury and suitable recipient-vessel anatomy documented."
         }
       ],
       "likelyDiagnosisAndClassification": "Massive Gustilo IIIB-type middle-third tibial defect with exposed bone/periosteal stripping; final Gustilo grade after debridement.",
@@ -564,6 +569,11 @@
           "test": "Arteriography when indicated",
           "purpose": "Define vessels for reconstruction when clinical findings or planning require it.",
           "expectedFinding": "Recipient-vessel anatomy and single-vessel runoff identified if present."
+        },
+        {
+          "test": "Arteriography when vascular injury is suspected or recipient-vessel planning requires it",
+          "purpose": "Define the zone of injury and vascular access in a non-emergent setting; do not delay treatment of a threatened limb.",
+          "expectedFinding": "Arterial injury and suitable recipient-vessel anatomy documented."
         }
       ],
       "likelyDiagnosisAndClassification": "Open distal-third tibial fracture with major soft-tissue defect; final Gustilo classification after debridement.",
@@ -772,7 +782,7 @@
         },
         {
           "step": "Nonoperative treatment",
-          "action": "Use protective splint/buddy support and early motion for stable acceptable fractures.",
+          "action": "Use ray- and level-specific angulation and shortening thresholds, recognising that published thresholds vary; rotation and scissoring are poorly tolerated.",
           "rationale": "Avoids unnecessary surgery and stiffness."
         },
         {
@@ -864,17 +874,17 @@
       "stepByStepManagement": [
         {
           "step": "Urgent assessment",
-          "action": "Protect the digit and refer early to hand surgery.",
+          "action": "Refer urgently to hand surgery; Type I injuries require urgent repair, ideally within one week, while selected Type II injuries may remain repairable later depending on retraction and tissue quality.",
           "rationale": "Retraction and tendon shortening can make repair more difficult."
         },
         {
           "step": "Classify injury",
-          "action": "Use Leddy–Packer classification and assess bony fragment size and joint congruity.",
+          "action": "Use Leddy–Packer classification: fix a suitable large fragment in Type III; Type IV may require fracture fixation plus FDP advancement/repair.",
           "rationale": "Type guides urgency and fixation versus tendon reinsertion."
         },
         {
           "step": "Repair Type I/II",
-          "action": "Advance and repair tendon when retrievable; Type I requires urgent repair, while selected Type II injuries may remain repairable later.",
+          "action": "Advance and repair the tendon when retrievable; avoid advancement greater than 1 cm to reduce tension and loss of flexion.",
           "rationale": "Preserves tendon length and function."
         },
         {
@@ -1166,7 +1176,7 @@
         },
         {
           "step": "Explore clean sharp injury",
-          "action": "Identify proximal and distal nerve ends and protect adjacent digital artery/tendon.",
+          "action": "For a clean sharp open transection, explore and repair ideally within 24 hours when feasible; contaminated or wide-zone injuries may need staged or delayed repair.",
           "rationale": "Defines repairable injury and associated damage."
         },
         {
@@ -1283,7 +1293,7 @@
         },
         {
           "step": "Repair longer defect",
-          "action": "Use vein graft when direct repair would be under tension; aim to restore perfusion, ideally both forearm arteries when feasible.",
+          "action": "Use a vein graft for a longer gap; selected single-vessel injuries in a normally perfused hand may be ligated, but repair is preferred when feasible and compromised perfusion requires restoration.",
           "rationale": "Maintains reliable inflow."
         },
         {
@@ -1364,6 +1374,11 @@
           "test": "Electrodiagnostic assessment when indicated",
           "purpose": "Assess nerve/muscle status in selected cases.",
           "expectedFinding": "Findings interpreted with onset, duration and clinical examination."
+        },
+        {
+          "test": "Targeted MRI or CT according to suspected cause",
+          "purpose": "Investigate tumour/skull-base/nerve-course pathology with MRI or temporal-bone/traumatic pathology with CT when indicated.",
+          "expectedFinding": "Etiology and relevant nerve or temporal-bone pathology assessed."
         }
       ],
       "likelyDiagnosisAndClassification": "Unilateral facial paralysis; document House–Brackmann grade, branch pattern, duration and likely cause.",

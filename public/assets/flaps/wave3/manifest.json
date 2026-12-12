@@ -5,23 +5,23 @@
   "assetBasePath": "/assets/flaps/wave3/",
   "requiredAssets": [
     {
-      "file": "soleus-anatomy.webp",
-      "clinical_review_status": "pending",
+      "file": "soleus-anatomy-approved.webp",
+      "clinical_review_status": "approved",
       "role": "soleus deep anatomy with reflected gastrocnemius and segmental pedicles"
     },
     {
       "file": "soleus-design.webp",
       "clinical_review_status": "pending",
-      "role": "single right medial profile with hemisoleus rotation to middle-third tibia"
+      "role": "single right medial profile; full tibial shaft; middle-third tibial target"
     },
     {
-      "file": "reverse-sural-anatomy.webp",
-      "clinical_review_status": "pending",
+      "file": "reverse-sural-anatomy-approved.webp",
+      "clinical_review_status": "approved",
       "role": "posterolateral leg with sural nerve, lesser saphenous vein and distal peroneal perforator"
     },
     {
-      "file": "reverse-sural-design.webp",
-      "clinical_review_status": "pending",
+      "file": "reverse-sural-design-approved.webp",
+      "clinical_review_status": "approved",
       "role": "single right lateral profile with reverse sural distal rotation and coverage targets"
     }
   ],
@@ -40,7 +40,7 @@
   "hotspots": {
     "coordinateOrigin": "top-left",
     "units": "percent",
-    "status": "provisional; verify on final artwork with temporary 10% grid before approval"
+    "status": "10-percent grid reviewed; coordinates aligned to current 800x600 plates; final soleus-design clinical approval pending"
   },
   "flaps": [
     {

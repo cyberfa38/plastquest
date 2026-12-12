@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "status": "approved_assets_pending_binary_commit",
+  "styleAnchor": "/assets/flaps/wave1/pmmc-anatomy-approved.webp",
+  "assetBasePath": "/assets/flaps/wave5/",
+  "requiredAssets": [
+    {
+      "file": "deltopectoral-anatomy-approved.webp",
+      "clinical_review_status": "approved",
+      "dimensions": "800x600",
+      "format": "webp",
+      "role": "Deltopectoral anatomy: right upper anterior chest wall, IMA perforators 1st-4th intercostal spaces, second dominant, deltopectoral groove and axial flap boundary"
+    },
+    {
+      "file": "deltopectoral-design-approved.webp",
+      "clinical_review_status": "approved",
+      "dimensions": "800x600",
+      "format": "webp",
+      "role": "Deltopectoral design: medial parasternal base, flap rotation arrow and dashed oval anterior/lateral neck target"
+    }
+  ],
+  "constraints": {
+    "aspectRatio": "4:3",
+    "dimensions": "800x600",
+    "format": "webp",
+    "embeddedText": false,
+    "watermarks": false,
+    "collages": false,
+    "margins": false,
+    "borders": false,
+    "openWounds": false,
+    "clinicalApprovalRequired": true
+  },
+  "hotspots": {
+    "coordinateOrigin": "top-left",
+    "units": "percent",
+    "deltopectoralAnatomy": [
+      {
+        "id": "ima-perforator-1",
+        "x": 74,
+        "y": 47,
+        "structure": "First internal mammary artery perforator"
+      },
+      {
+        "id": "ima-perforator-2-dominant",
+        "x": 74,
+        "y": 59,
+        "structure": "Second, usually dominant internal mammary artery perforator"
+      },
+      {
+        "id": "ima-perforator-3",
+        "x": 74,
+        "y": 72,
+        "structure": "Third internal mammary artery perforator"
+      },
+      {
+        "id": "ima-perforator-4",
+        "x": 74,
+        "y": 83,
+        "structure": "Fourth internal mammary artery perforator"
+      },
+      {
+        "id": "deltopectoral-groove",
+        "x": 45,
+        "y": 42,
+        "structure": "Deltopectoral groove"
+      },
+      {
+        "id": "anterior-deltoid-extension",
+        "x": 22,
+        "y": 32,
+        "structure": "Flap extension onto anterior deltoid"
+      }
+    ],
+    "deltopectoralDesign": [
+      {
+        "id": "medial-parasternal-base",
+        "x": 72,
+        "y": 60,
+        "structure": "Medial parasternal base"
+      },
+      {
+        "id": "deltopectoral-groove-crossing",
+        "x": 44,
+        "y": 43,
+        "structure": "Flap crosses the deltopectoral groove"
+      },
+      {
+        "id": "neck-recipient-target",
+        "x": 72,
+        "y": 14,
+        "structure": "Anterior/lateral neck recipient target"
+      }
+    ],
+    "coordinateValidation": "Coordinates reviewed against 10% overlay grids on the final 800x600 clean images. Grid overlays are review-only and are not included in production assets.",
+    "notes": {
+      "deltopectoral": "Bakamjian axial fasciocutaneous flap based medially on internal mammary perforators; second intercostal perforator commonly dominant. Lateral portion beyond deltopectoral groove has a random-pattern component; consider surgical delay when indicated. Donor site usually requires STSG."
+    }
+  }
+}

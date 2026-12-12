@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "status": "draft",
+  "styleAnchor": "pmmc-anatomy-approved.webp",
+  "assetBasePath": "/assets/flaps/wave3/",
+  "requiredAssets": [
+    {
+      "file": "soleus-anatomy.webp",
+      "clinical_review_status": "pending",
+      "role": "soleus deep anatomy with reflected gastrocnemius and segmental pedicles"
+    },
+    {
+      "file": "soleus-design.webp",
+      "clinical_review_status": "pending",
+      "role": "single right medial profile with hemisoleus rotation to middle-third tibia"
+    },
+    {
+      "file": "reverse-sural-anatomy.webp",
+      "clinical_review_status": "pending",
+      "role": "posterolateral leg with sural nerve, lesser saphenous vein and distal peroneal perforator"
+    },
+    {
+      "file": "reverse-sural-design.webp",
+      "clinical_review_status": "pending",
+      "role": "single right lateral profile with reverse sural distal rotation and coverage targets"
+    }
+  ],
+  "constraints": {
+    "aspectRatio": "4:3",
+    "dimensions": "800x600",
+    "format": "webp",
+    "embeddedText": false,
+    "labelsInArtwork": false,
+    "leaderLines": false,
+    "watermarks": false,
+    "collages": false,
+    "openWounds": false,
+    "clinicalApprovalRequired": true
+  },
+  "hotspots": {
+    "coordinateOrigin": "top-left",
+    "units": "percent",
+    "status": "provisional; verify on final artwork with temporary 10% grid before approval"
+  },
+  "flaps": [
+    {
+      "id": "soleus-hemisoleus",
+      "mathesNahai": "II",
+      "visuals": [
+        "soleus-anatomy",
+        "soleus-design"
+      ]
+    },
+    {
+      "id": "reverse-sural-flap",
+      "classification": "reverse-flow neurocutaneous/fasciocutaneous",
+      "visuals": [
+        "reverse-sural-anatomy",
+        "reverse-sural-design"
+      ]
+    }
+  ]
+}

@@ -506,14 +506,14 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
   });
 
   it("exposes the recalibrated Free and Pro AI quota defaults", async () => {
-    const {cookie}=await createAuthenticatedUser();
+    const {cookie,userId}=await createAuthenticatedUser();
     const response=await exports.default.fetch(new Request("https://example.com/api/entitlements",{headers:{cookie,origin:"https://example.com"}}));
     expect(response.status).toBe(200);
     const body=await response.json() as {features:Record<string,{limit:number}>};
     expect(body.features.ai_oral_exam.limit).toBe(1);
     expect(body.features.ai_evaluator.limit).toBe(2);
     expect(body.features.ai_tutor.limit).toBe(6);
-    await env.DB.prepare("UPDATE user_entitlements SET plan='pro',status='active' WHERE user_id=(SELECT id FROM user WHERE email LIKE 'worker-test-%' ORDER BY created_at DESC LIMIT 1)").run();
+    await env.DB.prepare("UPDATE user_entitlements SET plan='pro',status='active' WHERE user_id=?").bind(userId).run();
     const proResponse=await exports.default.fetch(new Request("https://example.com/api/entitlements",{headers:{cookie,origin:"https://example.com"}}));
     expect(proResponse.status).toBe(200);
     const proBody=await proResponse.json() as {features:Record<string,{limit:number}>};

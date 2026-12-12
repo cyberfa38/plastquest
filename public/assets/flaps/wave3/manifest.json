@@ -10,8 +10,8 @@
       "role": "soleus deep anatomy with reflected gastrocnemius and segmental pedicles"
     },
     {
-      "file": "soleus-design.webp",
-      "clinical_review_status": "pending",
+      "file": "soleus-design-approved.webp",
+      "clinical_review_status": "approved",
       "role": "single right medial profile; full tibial shaft; middle-third tibial target"
     },
     {
@@ -40,7 +40,7 @@
   "hotspots": {
     "coordinateOrigin": "top-left",
     "units": "percent",
-    "status": "10-percent grid reviewed; coordinates aligned to current 800x600 plates; final soleus-design clinical approval pending"
+    "status": "Clinical artwork approved; hotspot positions remain tied to the approved 800x600 assets and should be visually rechecked after upload."
   },
   "flaps": [
     {

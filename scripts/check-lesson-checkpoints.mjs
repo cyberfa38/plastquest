@@ -185,7 +185,7 @@ for (const filename of files) {
   const fullSource = fs.readFileSync(file, 'utf8');
   const marker = 'export const congenitalMelanocyticNeviLessonScaffold';
   const start = fullSource.indexOf(marker);
-  const nextExport = start >= 0 ? fullSource.indexOf('\\nexport const ', start + marker.length) : -1;
+  const nextExport = start >= 0 ? fullSource.indexOf('\nexport const ', start + marker.length) : -1;
   if (start < 0 || nextExport < 0) {
     errors.push('Could not locate the congenital melanocytic nevi scaffold in lessonSchema.ts.');
   } else {
@@ -205,17 +205,17 @@ for (const filename of files) {
       const ids = new Set();
       const prompts = new Set();
       for (const section of sections) {
-        const id = section.match(/"id"\\s*:\\s*"([^"]+)"/)?.[1] || '(missing id)';
+        const id = section.match(/"id"\s*:\s*"([^"]+)"/)?.[1] || '(missing id)';
         if (ids.has(id)) errors.push('Congenital melanocytic nevi has duplicate section id ' + id + '.');
         ids.add(id);
-        const checkpoint = section.match(/"checkpoint"\\s*:\\s*\\{([\\s\\S]*?)\\}/);
+        const checkpoint = section.match(/"checkpoint"\s*:\s*\{([\s\S]*?)\}/);
         if (!checkpoint) {
           errors.push('Congenital melanocytic nevi section ' + id + ' has no independent Reveal Answer checkpoint.');
           continue;
         }
-        const prompt = checkpoint[1].match(/"question"\\s*:\\s*"([^"]+)"/)?.[1] || '';
-        const answer = checkpoint[1].match(/"expectedAnswer"\\s*:\\s*"([^"]+)"/)?.[1] || '';
-        const explanation = checkpoint[1].match(/"explanation"\\s*:\\s*"([^"]+)"/)?.[1] || '';
+        const prompt = checkpoint[1].match(/"question"\s*:\s*"([^"]+)"/)?.[1] || '';
+        const answer = checkpoint[1].match(/"expectedAnswer"\s*:\s*"([^"]+)"/)?.[1] || '';
+        const explanation = checkpoint[1].match(/"explanation"\s*:\s*"([^"]+)"/)?.[1] || '';
         totals.checkpoints++;
         const normalise = value => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
         if (!prompt || !answer || !explanation) errors.push('Congenital melanocytic nevi checkpoint ' + id + ' has incomplete content.');
@@ -232,15 +232,15 @@ for (const filename of files) {
       totals.finalQuestions += questions.length;
       const finalPrompts = new Set();
       for (const question of questions) {
-        const prompt = question.match(/"prompt"\\s*:\\s*"([^"]+)"/)?.[1] || '';
-        const id = question.match(/"id"\\s*:\\s*"([^"]+)"/)?.[1] || '(missing id)';
+        const prompt = question.match(/"prompt"\s*:\s*"([^"]+)"/)?.[1] || '';
+        const id = question.match(/"id"\s*:\s*"([^"]+)"/)?.[1] || '(missing id)';
         if (!prompt) errors.push('Congenital melanocytic nevi final question ' + id + ' has no prompt.');
         if (prompt && finalPrompts.has(prompt.toLowerCase())) errors.push('Congenital melanocytic nevi has duplicate final MCQ prompt: ' + prompt);
         finalPrompts.add(prompt.toLowerCase());
         if (prompt && prompts.has(prompt.toLowerCase())) errors.push('Congenital melanocytic nevi checkpoint duplicates a final MCQ prompt: ' + prompt);
         const options = findArray(question, 'options');
         if (options === null || splitTopLevel(options).length !== 5) errors.push('Congenital melanocytic nevi final question ' + id + ' must have five options.');
-        const answer = Number(question.match(/"correctIndex"\\s*:\\s*(\\d+)/)?.[1]);
+        const answer = Number(question.match(/"correctIndex"\s*:\s*(\d+)/)?.[1]);
         if (!Number.isInteger(answer) || answer < 0 || answer > 4) errors.push('Congenital melanocytic nevi final question ' + id + ' has an invalid correctIndex.');
       }
     }

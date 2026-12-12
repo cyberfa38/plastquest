@@ -1,7 +1,7 @@
 {
   "version": 1,
   "wave": "Wave 9 — Supraclavicular Artery Island Flap + FAMM",
-  "status": "approved-pending-upload",
+  "status": "approved",
   "assetBasePath": "/assets/flaps/wave9/",
   "styleAnchor": [
     "/assets/flaps/wave5/deltopectoral-anatomy-approved.webp",
@@ -15,7 +15,7 @@
       "dimensions": "800x600",
       "format": "webp",
       "role": "Right lateral neck, clavicle and upper shoulder; SCM, external jugular vein, supraclavicular artery from transverse cervical artery, spinal accessory nerve",
-      "assetPresent": false
+      "assetPresent": true
     },
     {
       "file": "supraclavicular-design-approved.webp",
@@ -24,7 +24,7 @@
       "dimensions": "800x600",
       "format": "webp",
       "role": "Supraclavicular pivot, elliptical shoulder/deltoid skin paddle and transfer direction to lower face/parotid/lateral neck",
-      "assetPresent": false
+      "assetPresent": true
     },
     {
       "file": "famm-anatomy-approved.webp",
@@ -33,7 +33,7 @@
       "dimensions": "800x600",
       "format": "webp",
       "role": "Facial artery superficial to buccinator, buccinator muscle, Stensen duct orifice and submucosal venous plexus",
-      "assetPresent": false
+      "assetPresent": true
     },
     {
       "file": "famm-design-approved.webp",
@@ -42,7 +42,7 @@
       "dimensions": "800x600",
       "format": "webp",
       "role": "Inferiorly based antegrade and superiorly based retrograde FAMM flap designs with recipient territories",
-      "assetPresent": false
+      "assetPresent": true
     }
   ],
   "constraints": {

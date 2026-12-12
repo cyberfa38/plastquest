@@ -231,10 +231,47 @@ def test_worker_route_contracts():
 
     limits = section('const AI_DAILY_LIMITS:', 'function activePlan(')
     for fragment in (
-        'ai_oral_exam:1,ai_evaluator:3,ai_tutor:10',
-        'ai_oral_exam:30,ai_evaluator:300,ai_tutor:300',
+        'ai_oral_exam:1,ai_evaluator:2,ai_tutor:6',
+        'ai_oral_exam:5,ai_evaluator:15,ai_tutor:40',
     ):
         check(fragment in limits, f"Expected Free/Pro quota limits missing: {fragment}")
+
+    global_migration = ROOT / "migrations" / "0043_ai_global_daily_budget.sql"
+    check(global_migration.exists(), "Global AI capacity migration is missing")
+    global_schema = global_migration.read_text(encoding="utf-8")
+    for fragment in (
+        "CREATE TABLE IF NOT EXISTS ai_global_usage_daily",
+        "CREATE TABLE IF NOT EXISTS ai_global_usage_reservations",
+        "CHECK (generations >= 0)",
+        "CHECK (reserved >= 0)",
+        "idx_ai_global_usage_reservations_day_status_expiry",
+    ):
+        check(fragment in global_schema, f"Global AI budget schema fragment missing: {fragment}")
+    check("user_id" not in global_schema and "prompt" not in global_schema and "clinical" not in global_schema,
+          "Global AI budget tables must remain aggregate-only and privacy-safe")
+    check("async function reserveGlobalAiUsage" in WORKER and
+          "async function settleGlobalAiUsage" in WORKER and
+          "AI_GLOBAL_DAILY_BUDGET" in WORKER and
+          "Math.ceil(platformBudget*1.15)" in WORKER,
+          "Worker must enforce a bounded global budget and active Oral Exam grace")
+    check("ai_capacity_temporarily_paused" in WORKER and
+          "global_budget_exhausted" in WORKER,
+          "Global capacity pauses must use the stable client error and aggregate admin metric")
+    for route, next_route in (
+        ('if (url.pathname === "/api/ai/tutor"', 'if (url.pathname === "/api/ai/evaluate"'),
+        ('if (url.pathname === "/api/ai/evaluate"', 'if (url.pathname === "/api/ai/oral-exam"'),
+    ):
+        route_source = section(route, next_route)
+        check("reserveGlobalAiUsage" in route_source and "settleGlobalAiUsage" in route_source,
+              f"Global capacity reservation lifecycle missing from {route}")
+    check("reserveGlobalAiUsage(env,\"ai_oral_exam\",globalLimit)" in oral and
+          "settleGlobalAiUsage(env,globalQuota!,\"committed\")" in oral and
+          "if(globalQuota&&!globalQuotaCommitted)await settleGlobalAiUsage" in oral,
+          "Oral Exam must reserve every turn, commit valid generations and release failed turns")
+    check("aiDailyLimit(env,entitlement.plan,\"ai_tutor\")" in tutor and
+          "aiDailyLimit(env,entitlement.plan,\"ai_evaluator\")" in evaluator and
+          "aiDailyLimit(env,entitlement.plan,\"ai_oral_exam\")" in oral,
+          "All routes must use validated environment-aware personal quota limits")
 
 
 def main():

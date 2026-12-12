@@ -184,5 +184,13 @@
   "flapAtlas.error.networkVerified": "Keine Netzwerkverbindung. Der angemeldete Drill konnte nicht verifiziert werden. Versuche es erneut oder übe offline.",
   "flapAtlas.error.dailyLimit": "Das tägliche Limit verifizierter Drill-Sitzungen ist erreicht. Du kannst offline weiterüben.",
   "flapAtlas.error.verifiedUnavailable": "Verifizierter Drill nicht verfügbar. Offline-Übung möglich; XP werden nicht in die Bestenliste übernommen.",
-  "flapAtlas.error.networkOffline": "Keine Netzwerkverbindung. Offline-Übung möglich; XP werden nicht in die Bestenliste übernommen."
+  "flapAtlas.error.networkOffline": "Keine Netzwerkverbindung. Offline-Übung möglich; XP werden nicht in die Bestenliste übernommen.",
+  "ai.capacityPaused": "Die gemeinsame KI-Kapazität von PLASTQUEST ist für heute ausgeschöpft. Dein persönliches Tageskontingent wurde nicht verbraucht. Bitte versuche es nach 00:00 UTC erneut.",
+  "ai.tutorQuotaPitch": "Free: 6 AI-Tutor-Fragen pro Tag. Pro: 40 pro Tag.",
+  "account.aiQuotaPitch": "Free umfasst täglich 6 AI-Tutor-Fragen, 2 AI-Evaluator-Bewertungen und 1 Oral-Exam-Start. Pro erhöht diese Kontingente auf 40, 15 und 5.",
+  "paywall.benefit.oral": "AI Oral Exam: 5 Sitzungen täglich (Free: 1)",
+  "paywall.benefit.evaluator": "AI Evaluator: 15 Bewertungen täglich (Free: 2)",
+  "paywall.benefit.tutor": "AI Tutor: 40 Fragen täglich (Free: 6)",
+  "paywall.benefit.scorecard": "Detaillierte Prüferbewertung in fünf Bereichen",
+  "paywall.benefit.review": "Kritische Auslassungen und Überprüfung jeder Frage"
 }

@@ -157,7 +157,13 @@ export function calculateBoardReadiness(state: ReadinessState): ReadinessResult[
     const oralMetric = metric('oral', oralValues, oralEntries.map(record => record.date), oralEntries.length + ' scored oral sessions', oralTarget?.tag || historicalOralGap || 'Practise a structured oral case', 'AI Oral Exam', oralTarget?.tag || historicalOralGap || oralEntries[0]?.topic || '');
 
     const metrics = [coverage, retention, casesMetric, boss, oralMetric];
-      const priorityMetric = metrics.filter(item => item.samples > 0).sort((a, b) => (a.priorityScore ?? 101) - (b.priorityScore ?? 101))[0] || coverage;
+    // A strong sample count in one modality must not imply broad domain readiness.
+    // Keep the metric score visible, but cap confidence when it is the only evidence type.
+    const evidencedMetrics = metrics.filter(item => item.samples > 0);
+    if (evidencedMetrics.length === 1 && evidencedMetrics[0].confidence !== 'Insufficient data') {
+      evidencedMetrics[0].confidence = 'Low confidence';
+    }
+    const priorityMetric = evidencedMetrics.sort((a, b) => (a.priorityScore ?? 101) - (b.priorityScore ?? 101))[0] || coverage;
     const weakest = priorityMetric.priority || 'Build evidence in this domain';
     return { id: domain.id, metrics, weakest, action: priorityMetric.action, target: priorityMetric.target, sufficientMetrics: metrics.filter(item => item.score !== null).length };
   });

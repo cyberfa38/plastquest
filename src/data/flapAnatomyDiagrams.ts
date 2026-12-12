@@ -27,7 +27,7 @@ hotspots:[
 {id:'alt-4',label:'Vastus lateralis',x:340,y:190,description:'The muscle is a key deep landmark during perforator dissection.',layers:['landmarks','planes']},
 {id:'alt-5',label:'Rectus femoris',x:225,y:190,description:'The rectus femoris forms a medial reference for the intermuscular septum.',layers:['landmarks','planes']},
 {id:'alt-6',label:'Lateral femoral cutaneous nerve',x:175,y:115,description:'Sensory branches may be encountered proximally and should be considered during flap design.',layers:['nerves','landmarks'],dangerZone:true},
-{id:'alt-7',label:'Fascia lata',x:405,y:315,description:'The relationship of the flap to fascia is selected according to the required tissue plane and perforator anatomy.',layers:['planes']},
+{id:'alt-7',label:'Fascia lata',x:405,y:315,description:'The relationship of the flap to fascia is selected based on the required tissue plane and perforator anatomy.',layers:['planes']},
 {id:'alt-8',label:'Greater trochanter reference',x:185,y:133,description:'A surface landmark used with the anterior superior iliac spine to orient the lateral thigh.',layers:['landmarks']}
 ]},
 diep:{flapId:'diep',figureKey:'diep-anatomy',visualReviewStatus:'pending_surgeon_review',orientation:'Anterior abdominal wall schematic',

@@ -161,4 +161,38 @@ describe("curated static oral-exam reference pipeline", () => {
     expect(report.caseSummary).toBe("Unseeded case summary.");
     expect(report.idealOralAnswer).toBe("A full Gemini-generated answer for an unseeded topic.");
   });
+  it("preserves the active session and releases capacity when reference-backed Turn 5 JSON is malformed", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    const topic = "Gustilo–Anderson IIIC ankle injury";
+    const caseId = "trauma-ankle-3c";
+    network.use(http.post(GEMINI_URL, () => geminiSuccess({ nextQuestion: "What is your next priority?" })));
+    const started = await postAi(cookie, { stage: "start", topic, caseId, examProfile: "EBOPRAS" });
+    expect(started.status).toBe(200);
+    const { sessionId } = await started.json() as { sessionId: string };
+    const history = Array.from({ length: 5 }, (_, index) => ({
+      question: `Clinical question ${index + 1}: assess and manage the ankle injury.`,
+      answer: "I would assess perfusion, debride the wound and coordinate limb reconstruction.",
+    }));
+    await env.DB.prepare("UPDATE ai_oral_exam_sessions SET turns_json=? WHERE id=? AND user_id=?")
+      .bind(JSON.stringify(history.slice(0, 4)), sessionId, userId).run();
+    network.use(http.post(GEMINI_URL, () => HttpResponse.json({
+      candidates: [{ finishReason: "STOP", content: { parts: [{ text: "{invalid-json" }] } }],
+    })));
+    const response = await postAi(cookie, {
+      stage: "continue", topic, caseId, examProfile: "EBOPRAS", sessionId, history,
+    });
+    expect(response.status).toBe(502);
+    const saved = await env.DB.prepare(
+      "SELECT status, turns_json, result_json, in_flight_token FROM ai_oral_exam_sessions WHERE id=? AND user_id=?"
+    ).bind(sessionId, userId).first<{status:string;turns_json:string;result_json:string|null;in_flight_token:string|null}>();
+    expect(saved?.status).toBe("active");
+    expect(JSON.parse(saved!.turns_json)).toEqual(history.slice(0, 4));
+    expect(saved?.result_json).toBeNull();
+    expect(saved?.in_flight_token).toBeNull();
+    const global = await env.DB.prepare(
+      "SELECT generations, reserved FROM ai_global_usage_daily WHERE day=date('now')"
+    ).first<{generations:number;reserved:number}>();
+    expect(global?.reserved || 0).toBe(0);
+  });
+
 });

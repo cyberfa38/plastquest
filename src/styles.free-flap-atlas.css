@@ -203,3 +203,58 @@ html,body,#root,.app-shell,.main{min-width:0;max-width:100%;box-sizing:border-bo
  .flap-atlas-category-tabs button{flex:1 1 30%;min-width:0;padding-inline:8px;text-align:center;font-size:11px}
  .wave1-tools{flex-wrap:wrap}
 }
+
+
+/* Final responsive correction: the later desktop override must not reintroduce
+   the narrow two-column free-flap layout below the mobile breakpoint. */
+.flap-atlas-page,
+.flap-atlas-page *{box-sizing:border-box;min-width:0}
+.flap-atlas-layout:not(.is-pedicled-catalog){
+  width:100%;max-width:1200px;margin:0 auto;
+  grid-template-columns:minmax(280px,280px) minmax(0,1fr);
+  gap:20px;align-items:start;
+}
+.flap-list{min-width:0;display:flex;flex-direction:column;gap:8px}
+.flap-list button{width:100%;min-width:0;flex:0 0 auto;white-space:normal;overflow-wrap:anywhere}
+.flap-detail{width:100%;min-width:0}
+.pedicled-muscle-catalog{padding-bottom:96px}
+.pedicled-catalog-grid{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+.pedicled-catalog-card{height:100%;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:9px}
+.pedicled-catalog-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#f2eadc}
+.pedicled-catalog-card-copy{display:grid;gap:5px;align-content:start}
+.pedicled-catalog-card-copy b{font-size:.9rem;line-height:1.25}
+.pedicled-catalog-card-copy small{font-size:.72rem;line-height:1.4}
+.wave4-catalog-detail{margin-bottom:96px}
+@media(max-width:1199px) and (min-width:1024px){
+ .pedicled-catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:1023px){
+ .flap-atlas-layout:not(.is-pedicled-catalog){
+  display:grid;grid-template-columns:minmax(0,1fr);width:100%;max-width:100%;gap:12px
+ }
+ .flap-list{
+  position:static;display:flex;flex-direction:row;flex-wrap:nowrap;
+  width:100%;max-width:100%;max-height:none;overflow-x:auto;overflow-y:hidden;
+  gap:8px;padding:0 0 8px;overscroll-behavior-x:contain
+ }
+ .flap-list button{
+  display:grid;grid-template-columns:42px minmax(0,1fr);
+  flex:0 0 190px;width:190px;min-width:190px;max-width:190px;
+  white-space:normal
+ }
+ .flap-detail{width:100%;max-width:100%;min-width:0}
+ .pedicled-catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .pedicled-catalog-card{grid-template-columns:minmax(0,1fr);padding:10px}
+ .pedicled-catalog-card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
+}
+@media(max-width:560px){
+ .flap-atlas-page{padding-inline:12px;padding-bottom:24px}
+ .flap-atlas-category-tabs{display:flex;flex-wrap:wrap;gap:6px}
+ .flap-atlas-category-tabs button{flex:1 1 30%;min-width:0;padding:10px 7px;font-size:11px;white-space:normal}
+ .flap-filter-panel{margin:12px 0;padding:12px}
+ .flap-filter-row{grid-template-columns:1fr;gap:10px}
+ .pedicled-catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .pedicled-catalog-card{padding:9px;gap:8px}
+ .pedicled-catalog-card-copy small{font-size:.68rem}
+ .flap-detail{margin:0}
+}

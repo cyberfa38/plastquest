@@ -32,6 +32,9 @@ async function postAi(cookie: string, body: unknown) {
 function dynamicFinalReport(history: Array<{question:string;answer:string}>) {
   return {
     summary: "The candidate demonstrated a structured and safe approach.",
+    caseSummary: "MODEL OVERRIDE MUST NOT WIN",
+    idealOralAnswer: "MODEL OVERRIDE MUST NOT WIN",
+    investigations: [{ test: "MODEL OVERRIDE", purpose: "MODEL OVERRIDE", expectedFinding: "MODEL OVERRIDE" }],
     strengths: ["Prioritised assessment"],
     criticalOmissions: [],
     weakPointTags: [],
@@ -122,6 +125,7 @@ describe("curated static oral-exam reference pipeline", () => {
     expect(capturedPrompt).toContain("REVIEWED CLINICAL ANCHOR");
     expect(capturedPrompt).toContain("Gustilo–Anderson IIIC");
     expect(report.summary).toBe(dynamic.summary);
+    expect(report.score).toBe(7.8);
     expect(report.caseSummary).toBe(reference.caseSummary);
     expect(report.idealOralAnswer).toBe(reference.idealOralAnswer);
     expect(report.investigations).toEqual(reference.investigations);

@@ -10,9 +10,9 @@
       "assetPresent": false,
       "clinical_review_status": "pending",
       "anatomy": "/assets/flaps/local-wave1/rhomboid-anatomy.webp",
-      "design": "/assets/flaps/local-wave1/rhomboid-design.webp",
-      "transferClosure": "/assets/flaps/local-wave1/rhomboid-closure.webp",
-      "notes": "Only the two design/transfer previews were generated in this review round. Binary assets are intentionally not uploaded."
+      "design": "/assets/flaps/local-wave1/rhomboid-design-approved.webp",
+      "transferClosure": "/assets/flaps/local-wave1/rhomboid-closure-approved.webp",
+      "notes": "Approved asset path reserved; binary upload and publication remain gated. Keep hidden until the approved binaries are uploaded and the clinical gate is explicitly cleared."
     },
     {
       "id": "bilobed-zitelli",
@@ -21,9 +21,9 @@
       "assetPresent": false,
       "clinical_review_status": "pending",
       "anatomy": "/assets/flaps/local-wave1/bilobed-anatomy.webp",
-      "design": "/assets/flaps/local-wave1/bilobed-design.webp",
-      "transferClosure": "/assets/flaps/local-wave1/bilobed-closure.webp",
-      "notes": "Deferred to a later review round; no Bilobed images generated."
+      "design": "/assets/flaps/local-wave1/bilobed-design-approved.webp",
+      "transferClosure": "/assets/flaps/local-wave1/bilobed-closure-approved.webp",
+      "notes": "Approved asset path reserved; binary upload and publication remain gated. Keep hidden until the approved binaries are uploaded and the clinical gate is explicitly cleared."
     }
   ]
 }

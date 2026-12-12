@@ -177,6 +177,76 @@ for (const filename of files) {
   }
 }
 
+// The congenital melanocytic nevi pilot is a structured scaffold in lessonSchema.ts,
+// not a standalone *Lesson.ts file. Include it explicitly so its section checkpoints
+// are covered by this same release gate.
+{
+  const file = 'src/LearningEngine/lessonSchema.ts';
+  const fullSource = fs.readFileSync(file, 'utf8');
+  const marker = 'export const congenitalMelanocyticNeviLessonScaffold';
+  const start = fullSource.indexOf(marker);
+  const nextExport = start >= 0 ? fullSource.indexOf('\\nexport const ', start + marker.length) : -1;
+  if (start < 0 || nextExport < 0) {
+    errors.push('Could not locate the congenital melanocytic nevi scaffold in lessonSchema.ts.');
+  } else {
+    const source = fullSource.slice(start, nextExport);
+    let sections, questions;
+    try {
+      sections = topLevelEntries(findArray(source, 'sections'));
+      questions = topLevelEntries(findArray(source, 'knowledgeCheck'));
+    } catch (error) {
+      errors.push('Congenital melanocytic nevi scaffold parser error: ' + error.message);
+    }
+    if (sections === null || !sections?.length) {
+      errors.push('Congenital melanocytic nevi scaffold has no structured sections.');
+    } else {
+      if (sections.length !== 12) errors.push('Congenital melanocytic nevi must retain 12 teaching sections; found ' + sections.length + '.');
+      totals.sections += sections.length;
+      const ids = new Set();
+      const prompts = new Set();
+      for (const section of sections) {
+        const id = section.match(/"id"\\s*:\\s*"([^"]+)"/)?.[1] || '(missing id)';
+        if (ids.has(id)) errors.push('Congenital melanocytic nevi has duplicate section id ' + id + '.');
+        ids.add(id);
+        const checkpoint = section.match(/"checkpoint"\\s*:\\s*\\{([\\s\\S]*?)\\}/);
+        if (!checkpoint) {
+          errors.push('Congenital melanocytic nevi section ' + id + ' has no independent Reveal Answer checkpoint.');
+          continue;
+        }
+        const prompt = checkpoint[1].match(/"question"\\s*:\\s*"([^"]+)"/)?.[1] || '';
+        const answer = checkpoint[1].match(/"expectedAnswer"\\s*:\\s*"([^"]+)"/)?.[1] || '';
+        const explanation = checkpoint[1].match(/"explanation"\\s*:\\s*"([^"]+)"/)?.[1] || '';
+        totals.checkpoints++;
+        const normalise = value => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+        if (!prompt || !answer || !explanation) errors.push('Congenital melanocytic nevi checkpoint ' + id + ' has incomplete content.');
+        if (prompt && normalise(prompt) === normalise(answer)) errors.push('Congenital melanocytic nevi checkpoint ' + id + ' repeats its answer in the prompt.');
+        if (prompt && isCurriculumMetaQuestion(prompt)) errors.push('Congenital melanocytic nevi checkpoint ' + id + ' uses curriculum-meta wording.');
+        if (prompt && prompts.has(normalise(prompt))) errors.push('Congenital melanocytic nevi has duplicate checkpoint prompt: ' + prompt);
+        prompts.add(normalise(prompt));
+      }
+    }
+    if (questions === null || !questions?.length) {
+      errors.push('Congenital melanocytic nevi scaffold has no final Knowledge Check.');
+    } else {
+      if (questions.length !== 20) errors.push('Congenital melanocytic nevi must retain 20 final MCQs; found ' + questions.length + '.');
+      totals.finalQuestions += questions.length;
+      const finalPrompts = new Set();
+      for (const question of questions) {
+        const prompt = question.match(/"prompt"\\s*:\\s*"([^"]+)"/)?.[1] || '';
+        const id = question.match(/"id"\\s*:\\s*"([^"]+)"/)?.[1] || '(missing id)';
+        if (!prompt) errors.push('Congenital melanocytic nevi final question ' + id + ' has no prompt.');
+        if (prompt && finalPrompts.has(prompt.toLowerCase())) errors.push('Congenital melanocytic nevi has duplicate final MCQ prompt: ' + prompt);
+        finalPrompts.add(prompt.toLowerCase());
+        if (prompt && prompts.has(prompt.toLowerCase())) errors.push('Congenital melanocytic nevi checkpoint duplicates a final MCQ prompt: ' + prompt);
+        const options = findArray(question, 'options');
+        if (options === null || splitTopLevel(options).length !== 5) errors.push('Congenital melanocytic nevi final question ' + id + ' must have five options.');
+        const answer = Number(question.match(/"correctIndex"\\s*:\\s*(\\d+)/)?.[1]);
+        if (!Number.isInteger(answer) || answer < 0 || answer > 4) errors.push('Congenital melanocytic nevi final question ' + id + ' has an invalid correctIndex.');
+      }
+    }
+  }
+}
+
 console.log('Lesson checkpoint audit:', JSON.stringify(totals));
 if (totals.sections !== totals.checkpoints) errors.push('Section/checkpoint total mismatch: ' + totals.sections + ' sections versus ' + totals.checkpoints + ' checkpoints.');
 if (errors.length) {

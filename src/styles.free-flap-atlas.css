@@ -258,3 +258,15 @@ html,body,#root,.app-shell,.main{min-width:0;max-width:100%;box-sizing:border-bo
  .pedicled-catalog-card-copy small{font-size:.68rem}
  .flap-detail{margin:0}
 }
+
+/* Unified pedicled-flap detail scene: consistent jump target and safe mobile spacing. */
+.unified-pedicled-detail{scroll-margin-top:88px;scroll-padding-top:88px;margin-top:28px}
+.unified-pedicled-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.unified-pedicled-heading h3{margin:12px 0 5px}
+.pedicled-back-button{border:1px solid var(--border-strong);background:var(--surface-raised);color:var(--text);border-radius:10px;padding:9px 12px;font-weight:700;font-size:12px}
+.unified-pin-editor{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-top:1px solid var(--border);color:var(--text-muted);font-size:11px}
+.unified-pin-editor button{border:1px solid var(--border-strong);border-radius:9px;padding:8px 10px;background:var(--surface-raised);color:var(--text);font-size:11px;font-weight:700}
+.wave4-image-stage{position:relative;min-width:0}
+.wave4-catalog-visual{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
+.wave4-number-pin{z-index:2}
+@media(max-width:850px){.unified-pedicled-detail{scroll-margin-top:76px}.wave4-detail-layout{grid-template-columns:minmax(0,1fr)}.wave4-detail-legend{min-width:0}.unified-pedicled-heading{flex-wrap:wrap}}

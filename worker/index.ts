@@ -1491,7 +1491,9 @@ export default {
         let body:any; try { body=await request.json(); } catch { return json({ error:"invalid_json" },400); }
         if(!isRoundsRecord(body))return json({error:"invalid_json"},400);
         if (body.privacyAttested!==true || body.privacyAttestationVersion!==ROUNDS_PRIVACY_ATTESTATION_VERSION) return json({ error:"privacy_attestation_required",version:ROUNDS_PRIVACY_ATTESTATION_VERSION },400);
-        const postType = ["case","technique","complication","question"].includes(body.postType)?body.postType:"";
+        const requestedPostType = ["case","technique","complication","question","discussion"].includes(body.postType)?body.postType:"";
+        const postType = requestedPostType==="discussion"?"question":requestedPostType;
+        const discussionCategory = ["general","exam","career","education","conference","clinical"].includes(body.discussionCategory)?body.discussionCategory:(requestedPostType==="discussion"?"general":"clinical");
         const title = typeof body.title==="string"?body.title.trim():"";
         const summary = typeof body.clinicalSummary==="string"?body.clinicalSummary.trim():"";
         const approach = typeof body.approach==="string"?body.approach.trim():"";
@@ -1528,8 +1530,8 @@ export default {
         if((recentPosts?.count||0)>=20)return json({error:"post_rate_limit",limit:20,windowHours:24},429);
         const id=uuidV7();
         const statements=[
-          env.DB.prepare("INSERT INTO social_posts(id,author_id,post_type,title,clinical_summary,approach,outcome,clinical_question,anatomical_region,pathology,flap_method,specialty_category_id,age_range,sex,privacy_attestation_version) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
-            .bind(id,user.id,postType,title,summary,approach,outcome,clinicalQuestion,anatomicalRegion,pathology,flapMethod,specialtyCategoryId,ageRange,sex,ROUNDS_PRIVACY_ATTESTATION_VERSION),
+          env.DB.prepare("INSERT INTO social_posts(id,author_id,post_type,title,clinical_summary,approach,outcome,clinical_question,anatomical_region,pathology,flap_method,specialty_category_id,age_range,sex,privacy_attestation_version,discussion_category) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
+            .bind(id,user.id,postType,title,summary,approach,outcome,clinicalQuestion,anatomicalRegion||"General",pathology,flapMethod,specialtyCategoryId,ageRange,sex,ROUNDS_PRIVACY_ATTESTATION_VERSION,discussionCategory),
           env.DB.prepare("INSERT INTO notifications(id,recipient_id,actor_id,kind,post_id,payload_json) SELECT lower(hex(randomblob(16))),f.follower_id,?,'new_post',?,'{}' FROM user_follows f WHERE f.followed_id=? AND NOT EXISTS(SELECT 1 FROM user_blocks b WHERE (b.blocker_id=f.follower_id AND b.blocked_id=?) OR (b.blocker_id=? AND b.blocked_id=f.follower_id))")
             .bind(user.id,id,user.id,user.id,user.id),
         ];

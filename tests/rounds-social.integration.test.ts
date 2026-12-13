@@ -63,6 +63,10 @@ describe("Rounds text-only social core",()=>{
     const spam=await request("/api/rounds/posts","POST",author.cookie,postBody({clinicalSummary:"Clinical discussion with links https://a.test https://b.test https://c.test"}));
     expect(spam.status).toBe(422);
     expect(await spam.json()).toMatchObject({error:"content_not_allowed"});
+    const falsePositive=await request("/api/rounds/posts","POST",author.cookie,postBody({clinicalSummary:"This is an epic reconstructive case with a clear clinical question."}));
+    expect(falsePositive.status).toBe(201);
+    const nullBody=await request("/api/rounds/posts","POST",author.cookie,null);
+    expect(nullBody.status).toBe(400);
   });
   it("enforces same-post parent comments and a maximum of two discussion levels",async()=>{
     const author=await createUser("Post Author");
@@ -104,6 +108,10 @@ describe("Rounds text-only social core",()=>{
     for(const reporter of reporters){
       const response=await request("/api/rounds/reports","POST",reporter.cookie,{targetType:"post",targetId:postId,reason:"patient_information",details:"Potentially identifying case details."});
       expect(response.status).toBe(200);
+      if(reporter===reporters[0]){
+        const duplicate=await request("/api/rounds/reports","POST",reporter.cookie,{targetType:"post",targetId:postId,reason:"patient_information",details:"Duplicate report."});
+        expect(duplicate.status).toBe(409);
+      }
     }
     const row=await env.DB.prepare("SELECT moderation_status FROM social_posts WHERE id=?").bind(postId).first<{moderation_status:string}>();
     expect(row?.moderation_status).toBe("hidden");

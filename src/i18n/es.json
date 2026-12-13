@@ -325,5 +325,21 @@
   "membershipStore.benefit2": "Acceso ampliado al tutor clínico de IA",
   "membershipStore.benefit3": "Evaluación clínica avanzada y comentarios",
   "membershipStore.benefit4": "Análisis de rendimiento y repaso dirigido",
-  "membershipStore.benefit5": "Acceso prioritario a nuevas experiencias de aprendizaje"
+  "membershipStore.benefit5": "Acceso prioritario a nuevas experiencias de aprendizaje",
+  "rounds.official": "PLASTQUEST OFICIAL",
+  "rounds.announcements": "Anuncios",
+  "rounds.announcementIntro": "Congresos, cursos, talleres y novedades de la plataforma.",
+  "rounds.newAnnouncement": "Nuevo anuncio",
+  "rounds.close": "Cerrar",
+  "rounds.noAnnouncements": "Aún no hay anuncios oficiales.",
+  "rounds.officialAnnouncement": "ANUNCIO OFICIAL",
+  "rounds.viewDetails": "Ver detalles",
+  "rounds.deleteAnnouncement": "Eliminar anuncio",
+  "rounds.eventRegistration": "Detalles del evento / inscripción",
+  "rounds.discussion": "Comentarios",
+  "rounds.announcementCommentsComing": "Los comentarios del anuncio aparecerán aquí.",
+  "rounds.writeComment": "Escribe un comentario…",
+  "rounds.privacyConfirm": "Confirmo que este comentario no contiene información que identifique al paciente.",
+  "rounds.posting": "Publicando…",
+  "rounds.addComment": "Añadir comentario"
 }

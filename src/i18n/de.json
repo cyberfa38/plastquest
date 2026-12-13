@@ -325,5 +325,21 @@
   "membershipStore.benefit2": "Erweiterter Zugang zum KI-Kliniktutor",
   "membershipStore.benefit3": "Erweiterte klinische Bewertung und Feedback",
   "membershipStore.benefit4": "Leistungsanalysen und gezielte Wiederholung",
-  "membershipStore.benefit5": "Bevorzugter Zugang zu neuen Lernerfahrungen"
+  "membershipStore.benefit5": "Bevorzugter Zugang zu neuen Lernerfahrungen",
+  "rounds.official": "OFFIZIELLES PLASTQUEST",
+  "rounds.announcements": "Ankündigungen",
+  "rounds.announcementIntro": "Kongresse, Kurse, Workshops und Plattform-Updates.",
+  "rounds.newAnnouncement": "Neue Ankündigung",
+  "rounds.close": "Schließen",
+  "rounds.noAnnouncements": "Noch keine offiziellen Ankündigungen.",
+  "rounds.officialAnnouncement": "OFFIZIELLE ANKÜNDIGUNG",
+  "rounds.viewDetails": "Details ansehen",
+  "rounds.deleteAnnouncement": "Ankündigung löschen",
+  "rounds.eventRegistration": "Veranstaltungsdetails / Anmeldung",
+  "rounds.discussion": "Diskussion",
+  "rounds.announcementCommentsComing": "Kommentare zur Ankündigung erscheinen hier.",
+  "rounds.writeComment": "Kommentar schreiben…",
+  "rounds.privacyConfirm": "Ich bestätige, dass dieser Kommentar keine patientenidentifizierenden Informationen enthält.",
+  "rounds.posting": "Wird veröffentlicht…",
+  "rounds.addComment": "Kommentar hinzufügen"
 }

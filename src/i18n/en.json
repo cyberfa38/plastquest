@@ -331,5 +331,21 @@
   "membershipStore.benefit2": "Expanded AI Clinical Tutor access",
   "membershipStore.benefit3": "Advanced clinical evaluation and feedback",
   "membershipStore.benefit4": "Performance insights and targeted revision",
-  "membershipStore.benefit5": "Priority access to new learning experiences"
+  "membershipStore.benefit5": "Priority access to new learning experiences",
+  "rounds.official": "OFFICIAL PLASTQUEST",
+  "rounds.announcements": "Announcements",
+  "rounds.announcementIntro": "Congresses, courses, workshops and platform updates.",
+  "rounds.newAnnouncement": "New announcement",
+  "rounds.close": "Close",
+  "rounds.noAnnouncements": "No official announcements yet.",
+  "rounds.officialAnnouncement": "OFFICIAL ANNOUNCEMENT",
+  "rounds.viewDetails": "View details",
+  "rounds.deleteAnnouncement": "Delete announcement",
+  "rounds.eventRegistration": "Event details / registration",
+  "rounds.discussion": "Discussion",
+  "rounds.announcementCommentsComing": "Announcement comments will be available here.",
+  "rounds.writeComment": "Write a comment…",
+  "rounds.privacyConfirm": "I confirm this comment contains no patient-identifying information.",
+  "rounds.posting": "Posting…",
+  "rounds.addComment": "Add comment"
 }

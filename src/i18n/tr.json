@@ -331,5 +331,21 @@
   "membershipStore.benefit2": "Genişletilmiş AI Klinik Eğitmen erişimi",
   "membershipStore.benefit3": "Gelişmiş klinik değerlendirme ve geri bildirim",
   "membershipStore.benefit4": "Performans analizleri ve hedefli tekrar",
-  "membershipStore.benefit5": "Yeni öğrenme deneyimlerine öncelikli erişim"
+  "membershipStore.benefit5": "Yeni öğrenme deneyimlerine öncelikli erişim",
+  "rounds.official": "RESMÎ PLASTQUEST",
+  "rounds.announcements": "Duyurular",
+  "rounds.announcementIntro": "Kongreler, kurslar, atölyeler ve platform güncellemeleri.",
+  "rounds.newAnnouncement": "Yeni duyuru",
+  "rounds.close": "Kapat",
+  "rounds.noAnnouncements": "Henüz resmî duyuru yok.",
+  "rounds.officialAnnouncement": "RESMÎ DUYURU",
+  "rounds.viewDetails": "Detayları gör",
+  "rounds.deleteAnnouncement": "Duyuruyu sil",
+  "rounds.eventRegistration": "Etkinlik bilgileri / kayıt",
+  "rounds.discussion": "Yorumlar",
+  "rounds.announcementCommentsComing": "Duyuru yorumları burada yer alacak.",
+  "rounds.writeComment": "Yorum yaz…",
+  "rounds.privacyConfirm": "Bu yorumun hasta kimliğini belirleyebilecek bilgi içermediğini onaylıyorum.",
+  "rounds.posting": "Gönderiliyor…",
+  "rounds.addComment": "Yorum ekle"
 }

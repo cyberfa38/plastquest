@@ -1417,7 +1417,7 @@ export default {
         await ensureSocialProfile(env,user);
         if (request.method === "GET") {
           const profile = await env.DB.prepare(
-            "SELECT sp.user_id AS userId,sp.handle,sp.bio,sp.country_code AS countryCode,sp.seniority,sp.account_status AS accountStatus,sp.specialty_category_id AS specialtyCategoryId,sc.label AS specialtyLabel,mp.display_name AS displayName,mp.avatar_json AS avatarJson FROM social_profiles sp LEFT JOIN specialty_categories sc ON sc.id=sp.specialty_category_id LEFT JOIN member_profiles mp ON mp.user_id=sp.user_id WHERE sp.user_id=?"
+            "SELECT sp.user_id AS userId,sp.handle,sp.bio,sp.country_code AS countryCode,sp.seniority,sp.account_status AS accountStatus,sp.specialty_category_id AS specialtyCategoryId,sc.label AS specialtyLabel,COALESCE(NULLIF(mp.display_name,''),u.name,'Surgeon') AS displayName,mp.avatar_json AS avatarJson FROM social_profiles sp LEFT JOIN specialty_categories sc ON sc.id=sp.specialty_category_id LEFT JOIN member_profiles mp ON mp.user_id=sp.user_id LEFT JOIN user u ON u.id=sp.user_id WHERE sp.user_id=?"
           ).bind(user.id).first<any>();
           const admins=(env.TRANSLATION_METRICS_ADMIN_EMAILS||"").split(",").map(x=>x.trim().toLowerCase()).filter(Boolean);
           return json({ profile:profile?{...profile,isAdmin:!!user.email&&admins.includes(user.email.toLowerCase())}:null });
@@ -1429,7 +1429,7 @@ export default {
         const countryCode = typeof body.countryCode === "string" && /^[A-Za-z]{2}$/.test(body.countryCode.trim()) ? body.countryCode.trim().toUpperCase() : null;
         const seniority = ["student","resident","specialist","consultant","other"].includes(body.seniority) ? body.seniority : "resident";
         const specialtyCategoryId = typeof body.specialtyCategoryId === "string" && body.specialtyCategoryId.trim() ? body.specialtyCategoryId.trim() : null;
-        const displayName = typeof body.displayName === "string" ? body.displayName.trim().slice(0,60) : "";
+
         if (!handle) return json({ error:"invalid_handle",message:"Use 3–24 letters, numbers or underscores." },400);
         if (getPatientIdentifierWarnings([bio]).length) return json({ error:"possible_patient_identifiers" },422);
         if (getRoundsContentWarnings(env,[bio]).length) return json({error:"content_not_allowed",message:"Please remove abusive or spam content from your profile."},422);
@@ -1441,7 +1441,7 @@ export default {
           await env.DB.batch([
             env.DB.prepare("UPDATE social_profiles SET handle=?,bio=?,country_code=?,seniority=?,specialty_category_id=?,updated_at=CURRENT_TIMESTAMP WHERE user_id=?")
               .bind(handle,bio,countryCode,seniority,specialtyCategoryId,user.id),
-            ...(displayName.length>=2 ? [env.DB.prepare("UPDATE member_profiles SET display_name=?,updated_at=CURRENT_TIMESTAMP WHERE user_id=?").bind(displayName,user.id)] : []),
+
           ]);
         } catch (error) {
           const message = error instanceof Error ? error.message : "";
@@ -1771,6 +1771,27 @@ export default {
       }
 
       const roundsAnnouncementsAdmin=(user:SessionUser)=>!!user.email&&(env.TRANSLATION_METRICS_ADMIN_EMAILS||"").split(",").map(x=>x.trim().toLowerCase()).filter(Boolean).includes(user.email.toLowerCase());
+      const announcementCommentsMatch=url.pathname.match(/^\/api\/rounds\/announcements\/([^/]+)\/comments$/);
+      if(announcementCommentsMatch&&(request.method==="GET"||request.method==="POST")){
+        const sessionResult=await requireSession(request,env,url.origin);if(sessionResult.ok===false)return sessionResult.response;
+        const announcementId=decodeURIComponent(announcementCommentsMatch[1]);
+        const exists=await env.DB!.prepare("SELECT 1 FROM rounds_announcements WHERE id=? AND deleted_at IS NULL").bind(announcementId).first();
+        if(!exists)return json({error:"announcement_not_found"},404);
+        if(request.method==="GET"){
+          const rows=await env.DB!.prepare("SELECT c.id,c.body,c.created_at AS createdAt,COALESCE(NULLIF(mp.display_name,''),u.name,'Surgeon') AS displayName,mp.avatar_json AS avatarJson FROM rounds_announcement_comments c LEFT JOIN member_profiles mp ON mp.user_id=c.author_id LEFT JOIN user u ON u.id=c.author_id WHERE c.announcement_id=? AND c.deleted_at IS NULL ORDER BY c.created_at ASC LIMIT 100").bind(announcementId).all<any>();
+          return json({comments:rows.results||[]});
+        }
+        let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+        if(!isRoundsRecord(body))return json({error:"invalid_json"},400);
+        const content=typeof body.body==="string"?body.body.trim().slice(0,2000):"";
+        if(content.length<1)return json({error:"empty_comment"},400);
+        if(getPatientIdentifierWarnings([content]).length)return json({error:"possible_patient_identifiers"},422);
+        if(getRoundsContentWarnings(env,[content]).length)return json({error:"content_not_allowed"},422);
+        const id=uuidV7();
+        await env.DB!.prepare("INSERT INTO rounds_announcement_comments(id,announcement_id,author_id,body) VALUES(?,?,?,?)").bind(id,announcementId,sessionResult.user.id,content).run();
+        const comment=await env.DB!.prepare("SELECT c.id,c.body,c.created_at AS createdAt,COALESCE(NULLIF(mp.display_name,''),u.name,'Surgeon') AS displayName,mp.avatar_json AS avatarJson FROM rounds_announcement_comments c LEFT JOIN member_profiles mp ON mp.user_id=c.author_id LEFT JOIN user u ON u.id=c.author_id WHERE c.id=?").bind(id).first<any>();
+        return json({created:true,comment},201);
+      }
       if(url.pathname==="/api/rounds/announcements"&&request.method==="GET"){
         const sessionResult=await requireSession(request,env,url.origin);if(sessionResult.ok===false)return sessionResult.response;
         const rows=await env.DB!.prepare("SELECT a.id,a.title,a.body,a.image_url AS imageUrl,a.link_url AS linkUrl,a.created_at AS createdAt,mp.display_name AS authorName FROM rounds_announcements a LEFT JOIN member_profiles mp ON mp.user_id=a.author_id WHERE a.deleted_at IS NULL ORDER BY a.created_at DESC LIMIT 30").all<any>();

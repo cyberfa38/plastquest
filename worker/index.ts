@@ -815,6 +815,9 @@ function getRoundsContentWarnings(env: Env, values: string[]): string[] {
   if(/(.)\1{9,}/u.test(text))warnings.push("repeated_spam");
   return warnings;
 }
+function isRoundsRecord(value: unknown): value is Record<string,any> {
+  return !!value && typeof value==="object" && !Array.isArray(value);
+}
 function normalizeRoundsHandle(value: unknown): string | null {
   if (typeof value !== "string") return null;
   const handle = value.trim().replace(/^@/,"").toLowerCase();
@@ -1324,6 +1327,7 @@ export default {
           return json({ profile });
         }
         let body:any; try { body = await request.json(); } catch { return json({ error:"invalid_json" },400); }
+        if(!isRoundsRecord(body))return json({error:"invalid_json"},400);
         const handle = normalizeRoundsHandle(body.handle);
         const bio = typeof body.bio === "string" ? body.bio.trim().slice(0,280) : "";
         const countryCode = typeof body.countryCode === "string" && /^[A-Za-z]{2}$/.test(body.countryCode.trim()) ? body.countryCode.trim().toUpperCase() : null;
@@ -1398,6 +1402,7 @@ export default {
         const profile = await env.DB.prepare("SELECT account_status FROM social_profiles WHERE user_id=?").bind(user.id).first<{account_status:string}>();
         if (profile?.account_status!=="active") return json({ error:"posting_restricted" },403);
         let body:any; try { body=await request.json(); } catch { return json({ error:"invalid_json" },400); }
+        if(!isRoundsRecord(body))return json({error:"invalid_json"},400);
         if (body.privacyAttested!==true || body.privacyAttestationVersion!==ROUNDS_PRIVACY_ATTESTATION_VERSION) return json({ error:"privacy_attestation_required",version:ROUNDS_PRIVACY_ATTESTATION_VERSION },400);
         const postType = ["case","technique","complication","question"].includes(body.postType)?body.postType:"";
         const title = typeof body.title==="string"?body.title.trim():"";
@@ -1462,6 +1467,7 @@ export default {
         const profile=await env.DB!.prepare("SELECT account_status FROM social_profiles WHERE user_id=?").bind(user.id).first<{account_status:string}>();
         if(profile?.account_status!=="active")return json({error:"posting_restricted"},403);
         let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+        if(!isRoundsRecord(body))return json({error:"invalid_json"},400);
         if(body.privacyAttested!==true||body.privacyAttestationVersion!==ROUNDS_PRIVACY_ATTESTATION_VERSION)return json({error:"privacy_attestation_required",version:ROUNDS_PRIVACY_ATTESTATION_VERSION},400);
         const commentBody=typeof body.body==="string"?body.body.trim():"";
         if(commentBody.length<1||commentBody.length>2000)return json({error:"invalid_comment"},400);
@@ -1503,6 +1509,7 @@ export default {
         const sessionResult=await requireSession(request,env,url.origin);
         if(sessionResult.ok===false)return sessionResult.response;
         let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+        if(!isRoundsRecord(body))return json({error:"invalid_json"},400);
         const followedId=typeof body.userId==="string"?body.userId:"";
         if(!followedId||followedId===sessionResult.user.id)return json({error:"invalid_follow_target"},400);
         const action=body.action==="unfollow"?"unfollow":"follow";
@@ -1522,6 +1529,7 @@ export default {
         const sessionResult=await requireSession(request,env,url.origin);
         if(sessionResult.ok===false)return sessionResult.response;
         let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+        if(!isRoundsRecord(body))return json({error:"invalid_json"},400);
         const blockedId=typeof body.userId==="string"?body.userId:"";
         if(!blockedId||blockedId===sessionResult.user.id)return json({error:"invalid_block_target"},400);
         const action=body.action==="unblock"?"unblock":"block";
@@ -1541,6 +1549,7 @@ export default {
         const sessionResult=await requireSession(request,env,url.origin);
         if(sessionResult.ok===false)return sessionResult.response;
         let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+        if(!isRoundsRecord(body))return json({error:"invalid_json"},400);
         const targetType=body.targetType==="comment"?"comment":"post";
         const targetId=typeof body.targetId==="string"?body.targetId:"";
         const reactionType=body.reactionType;
@@ -1561,6 +1570,7 @@ export default {
         const sessionResult=await requireSession(request,env,url.origin);
         if(sessionResult.ok===false)return sessionResult.response;
         let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+        if(!isRoundsRecord(body))return json({error:"invalid_json"},400);
         const postId=typeof body.postId==="string"?body.postId:"";
         if(!postId)return json({error:"invalid_post"},400);
         if(body.action==="remove")await env.DB!.prepare("DELETE FROM post_bookmarks WHERE user_id=? AND post_id=?").bind(sessionResult.user.id,postId).run();
@@ -1576,6 +1586,7 @@ export default {
         const sessionResult=await requireSession(request,env,url.origin);
         if(sessionResult.ok===false)return sessionResult.response;
         let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+        if(!isRoundsRecord(body))return json({error:"invalid_json"},400);
         const targetType=body.targetType;
         const targetId=typeof body.targetId==="string"?body.targetId:"";
         const reason=["patient_information","harassment","misinformation","spam","other"].includes(body.reason)?body.reason:"other";
@@ -1630,6 +1641,7 @@ export default {
         const admins=(env.TRANSLATION_METRICS_ADMIN_EMAILS||"").split(",").map(x=>x.trim().toLowerCase()).filter(Boolean);
         if(!sessionResult.user.email||!admins.includes(sessionResult.user.email.toLowerCase()))return json({error:"forbidden"},403);
         let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+        if(!isRoundsRecord(body))return json({error:"invalid_json"},400);
         const reportId=decodeURIComponent(adminRoundsReportMatch[1]);
         const report=await env.DB!.prepare("SELECT post_id,comment_id,reported_user_id FROM post_reports WHERE id=?").bind(reportId).first<any>();
         if(!report)return json({error:"report_not_found"},404);

@@ -827,7 +827,8 @@ async function ensureSocialProfile(env: Env, user: {id:string;name?:string|null}
   await ensureProfile(env,user);
   let profile = await env.DB!.prepare("SELECT handle FROM social_profiles WHERE user_id=?").bind(user.id).first<{handle:string}>();
   if (!profile) {
-    const base = ((user.name || "surgeon").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,20) || "surgeon");
+    const rawBase = (user.name || "surgeon").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,20);
+    const base = rawBase.length>=3?rawBase:"surgeon";
     let handle=base;
     let suffix=2;
     while(await env.DB!.prepare("SELECT 1 FROM social_profiles WHERE handle=? COLLATE NOCASE").bind(handle).first()){

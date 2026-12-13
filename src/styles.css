@@ -1942,3 +1942,11 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
 
 /* Membership plans sit directly below account access, not inside the sign-up form. */
 .account-membership-section{margin:18px 0 0;min-width:0}.account-membership-section .membership-store{width:100%;}
+
+
+/* Membership policies sit after the PRO value and plan information. */
+.membership-store-legal.account-card{display:flex;flex-direction:column;gap:10px;margin-top:4px;padding:18px 20px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.membership-store-legal h3{margin:0;color:var(--text-primary);font-size:16px}
+.membership-store-legal-links{display:flex;flex-wrap:wrap;gap:10px 18px}
+.membership-store-legal-links button{display:inline-flex;align-items:center;gap:7px;padding:4px 0;border:0;background:none;color:var(--text-secondary);font:inherit;font-size:12px;text-decoration:none;cursor:pointer}
+.membership-store-legal-links button:hover{color:var(--text-primary)}

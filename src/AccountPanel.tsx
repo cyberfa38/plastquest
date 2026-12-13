@@ -3,7 +3,6 @@ import { createAuthClient } from 'better-auth/react';
 import { API_BASE_URL } from './services/apiTransport';
 import { ShieldCheck, Cloud, UserRound, LogOut, RefreshCw, DownloadCloud, CheckCircle2, Trash2, FileText, Stethoscope } from 'lucide-react';
 import { ThemeSwitcher } from './contexts/ThemeContext';
-import LegalDocuments, { type LegalDocument } from './components/LegalDocuments';
 import { AvatarPreview, DEFAULT_AVATAR, type AvatarConfig } from './components/AvatarBuilder';
 import { mergeProgressStates } from './data/progressSync';
 import {useI18n} from './i18n';
@@ -70,7 +69,6 @@ export default function AccountPanel({localName,onNameChange,xp,level,attempts,l
  const [message,setMessage]=useState('');const [busy,setBusy]=useState(false);const [isError,setIsError]=useState(false);
  const [syncStatus,setSyncStatus]=useState<'idle'|'synced'|'pending'|'error'>('idle');
  const [deleteConfirmOpen,setDeleteConfirmOpen]=useState(false);const [deletePhrase,setDeletePhrase]=useState('');
- const [legalDocument,setLegalDocument]=useState<LegalDocument|null>(null);
  const [analyticsConsent,setAnalyticsConsent]=useState(false);const [analyticsConsentLoaded,setAnalyticsConsentLoaded]=useState(false);const [analyticsConsentBusy,setAnalyticsConsentBusy]=useState(false);
  const [accountAvatar,setAccountAvatar]=useState<AvatarConfig>(()=>{try{const raw=localStorage.getItem('plastquest-avatar-v1');return raw?JSON.parse(raw) as AvatarConfig:DEFAULT_AVATAR}catch{return DEFAULT_AVATAR}});
  const [accountDisplayName,setAccountDisplayName]=useState(localName);
@@ -134,7 +132,5 @@ export default function AccountPanel({localName,onNameChange,xp,level,attempts,l
  <section className="account-card"><div className="eyebrow"><Cloud size={14}/> LOCAL PROGRESS</div><h2>Current journey</h2><p>Local save remains available offline. Sync merges records with the cloud snapshot.</p><div className="account-summary"><div><b>{xp}</b><small>Total XP</small></div><div><b>Level {level}</b><small>Current level</small></div><div><b>{attempts}</b><small>Boss attempts</small></div></div>
   {user&&<div className="cloud-actions"><button className="account-primary" disabled={busy} onClick={sync}><RefreshCw size={15} style={{verticalAlign:'-2px',marginRight:6}}/>{busy?'Working…':'Sync Progress'}</button><button className="secondary-action" disabled={busy} onClick={restore}><DownloadCloud size={15} style={{verticalAlign:'-2px',marginRight:6}}/>Merge Cloud Save</button><div className="sync-indicator">{syncStatus==='synced'?<><CheckCircle2 size={14}/> Synced</>:syncStatus==='pending'?<>Sync pending…</>:syncStatus==='error'?'Sync error':'Not synced yet'}</div></div>}
  </section></div>
-  <section className="account-card account-legal-links"><div className="eyebrow">LEGAL & SAFETY</div><h2>Policies and notices</h2><div><button type="button" onClick={()=>setLegalDocument('privacy')}><ShieldCheck size={15}/> Privacy Policy</button><button type="button" onClick={()=>setLegalDocument('terms')}><FileText size={15}/> Terms of Use</button><button type="button" onClick={()=>setLegalDocument('medical')}><Stethoscope size={15}/> Medical Disclaimer</button></div></section>
- <LegalDocuments open={legalDocument} onClose={()=>setLegalDocument(null)}/>
  <section className="account-card account-roadmap"><div className="eyebrow">MEMBER EXPERIENCE</div><h2>Cloud progress v1</h2><div className="account-roadmap-item"><ShieldCheck size={18}/><div><b>Authentication & session protection</b><small>Better Auth session required for cloud endpoints</small></div></div><div className="account-roadmap-item"><Cloud size={18}/><div><b>Versioned snapshots</b><small>Snapshot idempotency · account-scoped D1 storage · merge-on-sync</small></div></div><div className="account-roadmap-item"><UserRound size={18}/><div><b>Membership tiers</b><small>Entitlements and payment integration remain future work</small></div></div><p className="account-message">Cloud snapshots are backups of the current client progression model. Server-authoritative XP event validation will be a later hardening step.</p></section></>;
 }

@@ -82,7 +82,7 @@ export default function NotificationCenter(){
  const markAll=async()=>{
   const localItems=items.filter(x=>x.kind!=='rounds').map(x=>x.signature);
   persistRead(Array.from(new Set([...read,...localItems])));
-  if(items.some(x=>x.kind==='rounds'&&!x.readAt)){
+  if(serverUnreadCount>0){
    await fetch('/api/rounds/notifications/read',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({markAll:true})}).catch(()=>null);
    setItems(current=>current.map(item=>item.kind==='rounds'?{...item,readAt:new Date().toISOString()}:item));
    setServerUnreadCount(0);
@@ -92,7 +92,7 @@ export default function NotificationCenter(){
   if(item.kind==='rounds'&&item.notificationId){
    await fetch('/api/rounds/notifications/read',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({notificationId:item.notificationId})}).catch(()=>null);
    setItems(current=>current.map(n=>n.id===item.id?{...n,readAt:new Date().toISOString()}:n));
-   setServerUnreadCount(count=>Math.max(0,count-1));
+   if(!item.readAt)setServerUnreadCount(count=>Math.max(0,count-1));
   }else if(!read.includes(item.signature))persistRead([...read,item.signature]);
   setOpen(false);
   window.dispatchEvent(new CustomEvent('plastquest:navigate',{detail:{page:item.kind==='friend'?'Leaderboard':item.kind==='challenge'?'Friend Challenges':'Rounds'}}));

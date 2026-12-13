@@ -57,6 +57,16 @@
 .rounds-search-row input{border:0;background:transparent;min-width:0;padding:10px 2px}
 .rounds-search-row form button{border:0;border-radius:7px;padding:7px 10px;background:var(--accent-soft);color:var(--accent-text);font-size:.78rem;font-weight:800}
 .rounds-search-row select{padding:9px;font-size:.78rem}
+.rounds-members{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rounds-member-card{display:flex;align-items:flex-start;gap:10px;padding:15px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+.rounds-member-copy{min-width:0;flex:1}
+.rounds-member-copy>b,.rounds-member-copy>small,.rounds-member-copy>span{display:block}
+.rounds-member-copy>b{font-size:.88rem}
+.rounds-member-copy>small{margin-top:3px;color:var(--text-muted);font-size:.69rem}
+.rounds-member-copy>span{margin-top:7px;color:var(--accent-text);font-size:.72rem;font-weight:800}
+.rounds-member-copy>p{margin:7px 0;color:var(--text-muted);font-size:.77rem;line-height:1.45}
+.rounds-tabs{flex-wrap:wrap}
+@media(max-width:720px){.rounds-members{grid-template-columns:1fr}}
 .rounds-feed{display:flex;flex-direction:column;gap:14px}
 .rounds-post{padding:18px 20px}
 .rounds-post-head{display:flex;align-items:center;gap:10px}

@@ -78,7 +78,7 @@ function ClinicalPoll({pollId}:{pollId:string}){
     {error&&<p className="rounds-poll-error">{error}</p>}
   </section>;
 }
-\nexport default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:Props){
+export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:Props){
   const [profile,setProfile]=useState<Profile|null>(null);
   const [categories,setCategories]=useState<Category[]>([]);
   const [posts,setPosts]=useState<Post[]>([]);

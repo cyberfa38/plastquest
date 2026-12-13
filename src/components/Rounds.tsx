@@ -15,6 +15,7 @@ type Post={
   seniority:string;countryCode:string|null;specialtyLabel:string|null;likes:number;
   insightful:number;clinicalPearls:number;commentCount:number;myReaction:string|null;
 };
+type ModerationReport={id:string;postId:string|null;commentId:string|null;reportedUserId:string|null;reason:string;details:string;status:string;postTitle:string|null;commentBody:string|null;reporterHandle:string|null;createdAt:string};
 type Comment={id:string;postId:string;authorId:string;parentCommentId:string|null;body:string;createdAt:string;handle:string;displayName:string;insightful:number;myReaction:string|null};
 type Props={signedIn:boolean;onSignIn:()=>void;onOpenAtlas:()=>void;onOpenStudyRoom:()=>void};
 const PRIVACY_VERSION="rounds-case-privacy-v1";
@@ -46,6 +47,8 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
   const [commentAttested,setCommentAttested]=useState(false);
   const [busy,setBusy]=useState("");
   const [notice,setNotice]=useState("");
+  const [moderationReports,setModerationReports]=useState<ModerationReport[]|null>(null);
+  const [moderationOpen,setModerationOpen]=useState(false);
 
   const loadProfile=useCallback(async()=>{
     const response=await fetch("/api/rounds/profile",{credentials:"include",cache:"no-store"});
@@ -75,8 +78,10 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
     Promise.all([
       fetch("/api/rounds/categories",{credentials:"include"}).then(r=>r.json()),
       loadProfile(),
-    ]).then(([taxonomy])=>{if(active)setCategories(taxonomy.categories||[]);})
-      .catch(e=>{if(active)setError(e instanceof Error?e.message:"Rounds is unavailable");});
+      fetch("/api/admin/rounds/reports?status=open",{credentials:"include",cache:"no-store"}).then(async response=>response.ok?await response.json():null),
+    ]).then(([taxonomy,,moderation])=>{
+      if(active){setCategories(taxonomy.categories||[]);if(moderation)setModerationReports(moderation.reports||[]);}
+    }).catch(e=>{if(active)setError(e instanceof Error?e.message:"Rounds is unavailable");});
     return()=>{active=false;};
   },[signedIn,loadProfile]);
   useEffect(()=>{void loadFeed();},[loadFeed]);
@@ -170,6 +175,20 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
     }catch(e){setError(e instanceof Error?e.message:"Report failed");}
   };
   const block=async(post:Post)=>blockMember(post.authorId,post.handle);
+  const refreshModeration=async()=>{
+    const response=await fetch("/api/admin/rounds/reports?status=open",{credentials:"include",cache:"no-store"});
+    if(response.ok){const payload=await response.json();setModerationReports(payload.reports||[]);}
+  };
+  const moderate=async(report:ModerationReport,action:string)=>{
+    setBusy("moderate:"+report.id);
+    try{
+      const response=await fetch("/api/admin/rounds/reports/"+encodeURIComponent(report.id),{method:"POST",credentials:"include",headers:{"content-type":"application/json"},body:JSON.stringify({action})});
+      const payload=await response.json().catch(()=>null);
+      if(!response.ok)throw new Error(payload?.error||"Moderation action failed");
+      setNotice("Moderation action saved.");await refreshModeration();await loadFeed();
+    }catch(e){setError(e instanceof Error?e.message:"Moderation action failed");}
+    finally{setBusy("");}
+  };
   const dateLabel=(value:string)=>{const date=new Date(value.replace(" ","T")+"Z");return Number.isNaN(date.getTime())?"Recently":date.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});};
   const filteredPosts=useMemo(()=>posts,[posts]);
 
@@ -206,6 +225,13 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
       <label className="rounds-attestation"><input type="checkbox" checked={privacyAttested} onChange={e=>setPrivacyAttested(e.target.checked)}/><span>I confirm this text contains no patient name, exact date, record number, contact details, institution identifier or indirect identifier that could reasonably identify a patient.</span></label>
       <div className="rounds-composer-footer"><small>Text only · No images or videos · Your post is visible to signed-in members.</small><button className="rounds-primary" type="submit" disabled={saving||!privacyAttested}>{saving?"Publishing…":"Publish discussion"}<Send size={15}/></button></div>
     </form>}
+    {moderationReports!==null&&<section className="rounds-moderation">
+      <button className="rounds-moderation-toggle" onClick={()=>setModerationOpen(v=>!v)}><ShieldAlert size={16}/> Moderation queue <span>{moderationReports.length}</span><ChevronDown size={15}/></button>
+      {moderationOpen&&<div className="rounds-moderation-list">{moderationReports.length===0?<p>No open reports.</p>:moderationReports.map(report=><article key={report.id}>
+        <div><b>{report.postTitle||report.commentBody||("Reported member "+(report.reportedUserId||""))}</b><small>{report.reason.replaceAll("_"," ")} · {report.reporterHandle?"@"+report.reporterHandle:"Deleted reporter"} · {dateLabel(report.createdAt)}</small>{report.details&&<p>{report.details}</p>}</div>
+        <div className="rounds-moderation-actions"><button disabled={busy==="moderate:"+report.id} onClick={()=>void moderate(report,"reviewing")}>Review</button>{report.reportedUserId?<button disabled={busy==="moderate:"+report.id} onClick={()=>void moderate(report,"suspend_user")}>Suspend member</button>:<><button disabled={busy==="moderate:"+report.id} onClick={()=>void moderate(report,"hide")}>Hide</button><button disabled={busy==="moderate:"+report.id} onClick={()=>void moderate(report,"remove")}>Remove</button><button disabled={busy==="moderate:"+report.id} onClick={()=>void moderate(report,"restore")}>Restore</button></>}<button disabled={busy==="moderate:"+report.id} onClick={()=>void moderate(report,"dismiss")}>Dismiss</button></div>
+      </article>)}</div>}
+    </section>}
     <div className="rounds-search-row">
       <form onSubmit={e=>{e.preventDefault();setAppliedQuery(query.trim());}}><Search size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search cases, anatomy, pathology or flap…"/><button type="submit">Search</button></form>
       <select value={region} onChange={e=>setRegion(e.target.value)} aria-label="Filter by anatomical region"><option value="">All regions</option>{["Head & neck","Breast","Hand","Trunk","Upper limb","Lower limb","Perineum"].map(x=><option key={x}>{x}</option>)}</select>

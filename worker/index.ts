@@ -1309,6 +1309,57 @@ export default {
           .bind(JSON.stringify(clean), user.id).run();
         return json({ avatar: clean, saved: true });
       }
+      if(url.pathname==="/api/rounds/members"&&request.method==="GET"){
+        const sessionResult=await requireSession(request,env,url.origin);
+        if(sessionResult.ok===false)return sessionResult.response;
+        const viewerId=sessionResult.user.id;
+        const query=(url.searchParams.get("q")||"").trim().slice(0,80).toLowerCase();
+        const specialty=(url.searchParams.get("specialty")||"").trim().slice(0,80);
+        const country=(url.searchParams.get("country")||"").trim().slice(0,2).toUpperCase();
+        const limit=Math.max(1,Math.min(50,Number.parseInt(url.searchParams.get("limit")||"30",10)||30));
+        const where=["sp.account_status='active'","sp.user_id<>?","NOT EXISTS(SELECT 1 FROM user_blocks b WHERE (b.blocker_id=? AND b.blocked_id=sp.user_id) OR (b.blocker_id=sp.user_id AND b.blocked_id=?))"];
+        const bindings:any[]=[viewerId,viewerId,viewerId];
+        if(query){where.push("(lower(sp.handle) LIKE ? OR lower(mp.display_name) LIKE ? OR lower(sp.bio) LIKE ?)");bindings.push("%"+query+"%","%"+query+"%","%"+query+"%");}
+        if(specialty){where.push("sp.specialty_category_id=?");bindings.push(specialty);}
+        if(country){where.push("sp.country_code=?");bindings.push(country);}
+        const rows=await env.DB!.prepare("SELECT sp.user_id AS userId,sp.handle,sp.bio,sp.seniority,sp.country_code AS countryCode,sp.specialty_category_id AS specialtyCategoryId,sc.label AS specialtyLabel,mp.display_name AS displayName,(SELECT COUNT(*) FROM user_follows followers WHERE followers.followed_id=sp.user_id) AS followerCount,EXISTS(SELECT 1 FROM user_follows following WHERE following.follower_id=? AND following.followed_id=sp.user_id) AS isFollowing FROM social_profiles sp LEFT JOIN member_profiles mp ON mp.user_id=sp.user_id LEFT JOIN specialty_categories sc ON sc.id=sp.specialty_category_id WHERE "+where.join(" AND ")+" ORDER BY followerCount DESC,sp.handle COLLATE NOCASE LIMIT ?")
+          .bind(viewerId,...bindings,limit).all<any>();
+        return json({members:rows.results||[]});
+      }
+
+      if(url.pathname==="/api/rounds/bookmarks"&&request.method==="GET"){
+        const sessionResult=await requireSession(request,env,url.origin);
+        if(sessionResult.ok===false)return sessionResult.response;
+        const viewerId=sessionResult.user.id;
+        const limit=Math.max(1,Math.min(50,Number.parseInt(url.searchParams.get("limit")||"25",10)||25));
+        const rows=await env.DB!.prepare("SELECT p.id,p.author_id AS authorId,p.post_type AS postType,p.title,p.clinical_summary AS clinicalSummary,p.approach,p.outcome,p.clinical_question AS clinicalQuestion,p.anatomical_region AS anatomicalRegion,p.pathology,p.flap_method AS flapMethod,p.age_range AS ageRange,p.sex,p.created_at AS createdAt,sp.handle,mp.display_name AS displayName,sp.seniority,sp.country_code AS countryCode,sc.label AS specialtyLabel,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='like') AS likes,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='insightful') AS insightful,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='clinical_pearl') AS clinicalPearls,(SELECT COUNT(*) FROM post_comments c WHERE c.post_id=p.id AND c.moderation_status='visible' AND c.deleted_at IS NULL) AS commentCount,(SELECT reaction_type FROM post_reactions mine WHERE mine.post_id=p.id AND mine.user_id=?) AS myReaction,EXISTS(SELECT 1 FROM user_follows f WHERE f.follower_id=? AND f.followed_id=p.author_id) AS isFollowing,1 AS isBookmarked FROM post_bookmarks b JOIN social_posts p ON p.id=b.post_id JOIN social_profiles sp ON sp.user_id=p.author_id LEFT JOIN member_profiles mp ON mp.user_id=p.author_id LEFT JOIN specialty_categories sc ON sc.id=p.specialty_category_id WHERE b.user_id=? AND p.moderation_status='visible' AND p.deleted_at IS NULL AND sp.account_status='active' AND NOT EXISTS(SELECT 1 FROM user_blocks block WHERE (block.blocker_id=? AND block.blocked_id=p.author_id) OR (block.blocker_id=p.author_id AND block.blocked_id=?)) ORDER BY b.created_at DESC,b.post_id DESC LIMIT ?")
+          .bind(viewerId,viewerId,viewerId,viewerId,viewerId,limit).all<any>();
+        return json({posts:rows.results||[]});
+      }
+
+      if(url.pathname==="/api/rounds/notifications"&&request.method==="GET"){
+        const sessionResult=await requireSession(request,env,url.origin);
+        if(sessionResult.ok===false)return sessionResult.response;
+        const viewerId=sessionResult.user.id;
+        const limit=Math.max(1,Math.min(50,Number.parseInt(url.searchParams.get("limit")||"30",10)||30));
+        const rows=await env.DB!.prepare("SELECT n.id,n.kind,n.actor_id AS actorId,n.payload_json AS payloadJson,n.created_at AS createdAt,n.read_at AS readAt,actorSp.handle AS actorHandle,actorMp.display_name AS actorDisplayName,p.title AS postTitle,c.body AS commentBody FROM notifications n LEFT JOIN social_profiles actorSp ON actorSp.user_id=n.actor_id LEFT JOIN member_profiles actorMp ON actorMp.user_id=n.actor_id LEFT JOIN social_posts p ON p.id=n.post_id LEFT JOIN post_comments c ON c.id=n.comment_id WHERE n.recipient_id=? AND (n.actor_id IS NULL OR NOT EXISTS(SELECT 1 FROM user_blocks b WHERE (b.blocker_id=? AND b.blocked_id=n.actor_id) OR (b.blocker_id=n.actor_id AND b.blocked_id=?))) ORDER BY n.created_at DESC,n.id DESC LIMIT ?")
+          .bind(viewerId,viewerId,viewerId,limit).all<any>();
+        const unread=await env.DB!.prepare("SELECT COUNT(*) AS count FROM notifications n WHERE n.recipient_id=? AND n.read_at IS NULL AND (n.actor_id IS NULL OR NOT EXISTS(SELECT 1 FROM user_blocks b WHERE (b.blocker_id=? AND b.blocked_id=n.actor_id) OR (b.blocker_id=n.actor_id AND b.blocked_id=?)))").bind(viewerId,viewerId,viewerId).first<{count:number}>();
+        return json({notifications:rows.results||[],unreadCount:unread?.count||0});
+      }
+      if(url.pathname==="/api/rounds/notifications/read"&&request.method==="POST"){
+        const sessionResult=await requireSession(request,env,url.origin);
+        if(sessionResult.ok===false)return sessionResult.response;
+        let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+        if(!isRoundsRecord(body))return json({error:"invalid_json"},400);
+        if(body.markAll===true){
+          await env.DB!.prepare("UPDATE notifications SET read_at=COALESCE(read_at,CURRENT_TIMESTAMP) WHERE recipient_id=?").bind(sessionResult.user.id).run();
+        }else if(typeof body.notificationId==="string"&&body.notificationId){
+          await env.DB!.prepare("UPDATE notifications SET read_at=COALESCE(read_at,CURRENT_TIMESTAMP) WHERE id=? AND recipient_id=?").bind(body.notificationId,sessionResult.user.id).run();
+        }else return json({error:"invalid_notification_read_request"},400);
+        return json({updated:true});
+      }
+
       if(url.pathname==="/api/rounds/categories"&&request.method==="GET"){
         const rows=await env.DB!.prepare("SELECT id,slug,label,curriculum_domain_id AS curriculumDomainId FROM specialty_categories WHERE is_active=1 ORDER BY sort_order,label").all<any>();
         return json({categories:rows.results||[]});
@@ -1369,7 +1420,7 @@ export default {
         const query = (url.searchParams.get("q")||"").trim().slice(0,120);
         const followingOnly = url.searchParams.get("tab")==="following";
         const where = ["p.moderation_status='visible'","p.deleted_at IS NULL","sp.account_status='active'","NOT EXISTS (SELECT 1 FROM user_blocks b WHERE (b.blocker_id=? AND b.blocked_id=p.author_id) OR (b.blocker_id=p.author_id AND b.blocked_id=?))"];
-        const bindings:any[] = [viewerId,viewerId,viewerId];
+        const bindings:any[] = [viewerId,viewerId,viewerId,viewerId,viewerId];
         if (followingOnly) { where.push("EXISTS (SELECT 1 FROM user_follows f WHERE f.follower_id=? AND f.followed_id=p.author_id)"); bindings.push(viewerId); }
         if (region) { where.push("p.anatomical_region=?"); bindings.push(region); }
         if (category) { where.push("p.specialty_category_id=?"); bindings.push(category); }
@@ -1384,7 +1435,7 @@ export default {
         if (cursorCreatedAt && cursorId) { where.push("(p.created_at<? OR (p.created_at=? AND p.id<?))"); bindings.push(cursorCreatedAt,cursorCreatedAt,cursorId); }
         const ftsJoin = query ? " JOIN social_posts_fts ON social_posts_fts.rowid=p.rowid" : "";
         const rows = await env.DB.prepare(
-          "SELECT p.id,p.author_id AS authorId,p.post_type AS postType,p.title,p.clinical_summary AS clinicalSummary,p.approach,p.outcome,p.clinical_question AS clinicalQuestion,p.anatomical_region AS anatomicalRegion,p.pathology,p.flap_method AS flapMethod,p.age_range AS ageRange,p.sex,p.created_at AS createdAt,p.updated_at AS updatedAt,sp.handle,mp.display_name AS displayName,sp.seniority,sp.country_code AS countryCode,sc.label AS specialtyLabel,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='like') AS likes,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='insightful') AS insightful,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='clinical_pearl') AS clinicalPearls,(SELECT COUNT(*) FROM post_comments c WHERE c.post_id=p.id AND c.moderation_status='visible' AND c.deleted_at IS NULL) AS commentCount,(SELECT reaction_type FROM post_reactions mine WHERE mine.post_id=p.id AND mine.user_id=?) AS myReaction FROM social_posts p"+ftsJoin+" JOIN social_profiles sp ON sp.user_id=p.author_id LEFT JOIN member_profiles mp ON mp.user_id=p.author_id LEFT JOIN specialty_categories sc ON sc.id=p.specialty_category_id WHERE "+where.join(" AND ")+" ORDER BY p.created_at DESC,p.id DESC LIMIT ?"
+          "SELECT p.id,p.author_id AS authorId,p.post_type AS postType,p.title,p.clinical_summary AS clinicalSummary,p.approach,p.outcome,p.clinical_question AS clinicalQuestion,p.anatomical_region AS anatomicalRegion,p.pathology,p.flap_method AS flapMethod,p.age_range AS ageRange,p.sex,p.created_at AS createdAt,p.updated_at AS updatedAt,sp.handle,mp.display_name AS displayName,sp.seniority,sp.country_code AS countryCode,sc.label AS specialtyLabel,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='like') AS likes,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='insightful') AS insightful,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='clinical_pearl') AS clinicalPearls,(SELECT COUNT(*) FROM post_comments c WHERE c.post_id=p.id AND c.moderation_status='visible' AND c.deleted_at IS NULL) AS commentCount,(SELECT reaction_type FROM post_reactions mine WHERE mine.post_id=p.id AND mine.user_id=?) AS myReaction,(EXISTS(SELECT 1 FROM user_follows f WHERE f.follower_id=? AND f.followed_id=p.author_id)) AS isFollowing,(EXISTS(SELECT 1 FROM post_bookmarks b WHERE b.user_id=? AND b.post_id=p.id)) AS isBookmarked FROM social_posts p"+ftsJoin+" JOIN social_profiles sp ON sp.user_id=p.author_id LEFT JOIN member_profiles mp ON mp.user_id=p.author_id LEFT JOIN specialty_categories sc ON sc.id=p.specialty_category_id WHERE "+where.join(" AND ")+" ORDER BY p.created_at DESC,p.id DESC LIMIT ?"
         ).bind(...bindings,limit+1).all<any>();
         const items = rows.results||[];
         const hasMore = items.length>limit;
@@ -1427,8 +1478,12 @@ export default {
         const recentPosts=await env.DB.prepare("SELECT COUNT(*) AS count FROM social_posts WHERE author_id=? AND created_at>=datetime('now','-1 day')").bind(user.id).first<{count:number}>();
         if((recentPosts?.count||0)>=20)return json({error:"post_rate_limit",limit:20,windowHours:24},429);
         const id=uuidV7();
-        await env.DB.prepare("INSERT INTO social_posts(id,author_id,post_type,title,clinical_summary,approach,outcome,clinical_question,anatomical_region,pathology,flap_method,specialty_category_id,age_range,sex,privacy_attestation_version) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
-          .bind(id,user.id,postType,title,summary,approach,outcome,clinicalQuestion,anatomicalRegion,pathology,flapMethod,specialtyCategoryId,ageRange,sex,ROUNDS_PRIVACY_ATTESTATION_VERSION).run();
+        await env.DB.batch([
+          env.DB.prepare("INSERT INTO social_posts(id,author_id,post_type,title,clinical_summary,approach,outcome,clinical_question,anatomical_region,pathology,flap_method,specialty_category_id,age_range,sex,privacy_attestation_version) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
+            .bind(id,user.id,postType,title,summary,approach,outcome,clinicalQuestion,anatomicalRegion,pathology,flapMethod,specialtyCategoryId,ageRange,sex,ROUNDS_PRIVACY_ATTESTATION_VERSION),
+          env.DB.prepare("INSERT INTO notifications(id,recipient_id,actor_id,kind,post_id,payload_json) SELECT lower(hex(randomblob(16))),f.follower_id,?,'new_post',?,'{}' FROM user_follows f WHERE f.followed_id=? AND NOT EXISTS(SELECT 1 FROM user_blocks b WHERE (b.blocker_id=f.follower_id AND b.blocked_id=?) OR (b.blocker_id=? AND b.blocked_id=f.follower_id))")
+            .bind(user.id,id,user.id,user.id,user.id),
+        ]);
         return json({ created:true,id,privacyAttestationVersion:ROUNDS_PRIVACY_ATTESTATION_VERSION },201);
       }
 
@@ -1508,6 +1563,7 @@ export default {
       if (url.pathname === "/api/rounds/follows" && request.method === "POST") {
         const sessionResult=await requireSession(request,env,url.origin);
         if(sessionResult.ok===false)return sessionResult.response;
+        await ensureSocialProfile(env,sessionResult.user);
         let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
         if(!isRoundsRecord(body))return json({error:"invalid_json"},400);
         const followedId=typeof body.userId==="string"?body.userId:"";
@@ -1557,11 +1613,15 @@ export default {
         if(targetType==="post"){
           const target=await env.DB!.prepare("SELECT p.author_id FROM social_posts p JOIN social_profiles sp ON sp.user_id=p.author_id WHERE p.id=? AND p.moderation_status='visible' AND p.deleted_at IS NULL AND sp.account_status='active'").bind(targetId).first<{author_id:string}>();
           if(!target||await roundsUserIsBlocked(env,sessionResult.user.id,target.author_id))return json({error:"post_not_found"},404);
+          const previous=await env.DB!.prepare("SELECT reaction_type FROM post_reactions WHERE post_id=? AND user_id=?").bind(targetId,sessionResult.user.id).first<{reaction_type:string}>();
           await env.DB!.prepare("INSERT INTO post_reactions(post_id,user_id,reaction_type) VALUES(?,?,?) ON CONFLICT(post_id,user_id) DO UPDATE SET reaction_type=excluded.reaction_type,created_at=CURRENT_TIMESTAMP").bind(targetId,sessionResult.user.id,reactionType).run();
+          if(target.author_id!==sessionResult.user.id&&previous?.reaction_type!==reactionType)await env.DB!.prepare("INSERT INTO notifications(id,recipient_id,actor_id,kind,post_id,payload_json) VALUES(lower(hex(randomblob(16))),?,?,'reaction',?,'{}')").bind(target.author_id,sessionResult.user.id,targetId).run();
         }else{
           const target=await env.DB!.prepare("SELECT c.author_id FROM post_comments c JOIN social_profiles sp ON sp.user_id=c.author_id WHERE c.id=? AND c.moderation_status='visible' AND c.deleted_at IS NULL AND sp.account_status='active'").bind(targetId).first<{author_id:string}>();
           if(!target||await roundsUserIsBlocked(env,sessionResult.user.id,target.author_id))return json({error:"comment_not_found"},404);
+          const previous=await env.DB!.prepare("SELECT reaction_type FROM comment_reactions WHERE comment_id=? AND user_id=?").bind(targetId,sessionResult.user.id).first<{reaction_type:string}>();
           await env.DB!.prepare("INSERT INTO comment_reactions(comment_id,user_id,reaction_type) VALUES(?,?,?) ON CONFLICT(comment_id,user_id) DO UPDATE SET reaction_type=excluded.reaction_type,created_at=CURRENT_TIMESTAMP").bind(targetId,sessionResult.user.id,reactionType).run();
+          if(target.author_id!==sessionResult.user.id&&previous?.reaction_type!==reactionType)await env.DB!.prepare("INSERT INTO notifications(id,recipient_id,actor_id,kind,comment_id,payload_json) VALUES(lower(hex(randomblob(16))),?,?,'reaction',?,'{}')").bind(target.author_id,sessionResult.user.id,targetId).run();
         }
         return json({updated:true});
       }
@@ -1645,6 +1705,9 @@ export default {
         const reportId=decodeURIComponent(adminRoundsReportMatch[1]);
         const report=await env.DB!.prepare("SELECT post_id,comment_id,reported_user_id FROM post_reports WHERE id=?").bind(reportId).first<any>();
         if(!report)return json({error:"report_not_found"},404);
+        let notificationRecipient=report.reported_user_id||null;
+        if(report.post_id)notificationRecipient=(await env.DB!.prepare("SELECT author_id FROM social_posts WHERE id=?").bind(report.post_id).first<{author_id:string}>())?.author_id||null;
+        if(report.comment_id)notificationRecipient=(await env.DB!.prepare("SELECT author_id FROM post_comments WHERE id=?").bind(report.comment_id).first<{author_id:string}>())?.author_id||null;
         const action=body.action;
         if(["hide","remove","restore"].includes(action)){
           const status=action==="hide"?"hidden":action==="remove"?"removed":"visible";
@@ -1657,6 +1720,11 @@ export default {
         }else if(!["reviewing","resolve","dismiss"].includes(action))return json({error:"invalid_moderation_action"},400);
         const status=action==="reviewing"?"reviewing":action==="dismiss"?"dismissed":"resolved";
         await env.DB!.prepare("UPDATE post_reports SET status=?,reviewed_at=CURRENT_TIMESTAMP,reviewer_id=? WHERE id=?").bind(status,sessionResult.user.id,reportId).run();
+        if(notificationRecipient&&notificationRecipient!==sessionResult.user.id&&["hide","remove","restore","suspend_user","unsuspend_user"].includes(action)){
+          const recipientExists=await env.DB!.prepare("SELECT 1 FROM user WHERE id=?").bind(notificationRecipient).first();
+          if(recipientExists)await env.DB!.prepare("INSERT INTO notifications(id,recipient_id,actor_id,kind,post_id,comment_id,payload_json) VALUES(lower(hex(randomblob(16))),?,?,'moderation',?,?,?)")
+            .bind(notificationRecipient,sessionResult.user.id,report.post_id,report.comment_id,JSON.stringify({action})).run();
+        }
         return json({updated:true,status});
       }
 

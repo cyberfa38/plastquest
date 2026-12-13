@@ -343,5 +343,9 @@
   "rounds.deleteAnnouncement": "Duyuruyu sil",
   "rounds.eventRegistration": "Etkinlik bilgileri / kayıt",
   "rounds.discussion": "Yorumlar",
-  "rounds.announcementCommentsComing": "Duyuru yorumları burada yer alacak."
+  "rounds.announcementCommentsComing": "Duyuru yorumları burada yer alacak.",
+  "rounds.writeComment": "Yorum yaz…",
+  "rounds.privacyConfirm": "Bu yorumun hasta kimliğini belirleyebilecek bilgi içermediğini onaylıyorum.",
+  "rounds.posting": "Gönderiliyor…",
+  "rounds.addComment": "Yorum ekle"
 }

@@ -287,7 +287,7 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
   return <div className="page rounds-page">
     <header className="rounds-hero">
       <div><div className="rounds-kicker"><Activity size={15}/> PLASTQUEST COMMUNITY</div><h1>Rounds</h1><p>Daily conversations, exam prep, clinical cases and peer-to-peer learning.</p></div>
-      <div className="rounds-profile-chip">{profile?.avatar?<AvatarPreview value={profile.avatar} size={44}/>:<span>{profile?.displayName?.slice(0,1)||"S"}</span>}<div><b>{profile?.displayName||"Surgeon"}</b><small>@{profile?.handle||"loading"}</small></div></div>
+      <div className="rounds-profile-chip">{profile?.avatar?<AvatarPreview value={profile.avatar} size={44}/>:<span>{profile?.displayName?.slice(0,1)||"S"}</span>}<div><b>{profile?.displayName||"Surgeon"}</b></div></div>
     </header>
     <div className="rounds-safety-note"><ShieldAlert size={17}/><span><b>Text-only clinical discussion.</b> Never share patient names, exact dates, record numbers or details that could identify a patient. Photo and video uploads are not available.</span></div>
     {notice&&<div className="rounds-notice"><Check size={15}/>{notice}<button onClick={()=>setNotice("")} aria-label="Dismiss"><X size={14}/></button></div>}

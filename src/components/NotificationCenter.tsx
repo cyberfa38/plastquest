@@ -1,4 +1,4 @@
-import {useEffect,useMemo,useState} from 'react';
+import {useEffect,useState} from 'react';
 import {Bell,Check,Users,Swords,MessageCircle,ChevronRight} from 'lucide-react';
 
 type Notice={
@@ -77,7 +77,6 @@ export default function NotificationCenter(){
   const refresh=()=>void load();window.addEventListener('focus',refresh);
   return()=>{active=false;window.clearInterval(timer);window.removeEventListener('focus',refresh)};
  },[]);
- const unreadItems=useMemo(()=>items.filter(x=>x.kind==='rounds'?!x.readAt:!read.includes(x.signature)),[items,read]);
  const unreadCount=items.filter(x=>x.kind!=='rounds'&&!read.includes(x.signature)).length+serverUnreadCount;
  const persistRead=(signatures:string[])=>{const bounded=signatures.slice(-500);setRead(bounded);try{localStorage.setItem(STORAGE_KEY,JSON.stringify(bounded));}catch{}};
  const markAll=async()=>{

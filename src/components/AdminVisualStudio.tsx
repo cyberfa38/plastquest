@@ -54,7 +54,7 @@ export default function AdminVisualStudio(){
    if(!file.name.toLowerCase().endsWith('.webp')&&file.type!=='image/webp')throw new Error('Please choose the supplied WebP file.');
    const webp=await compressToWebp(file);
    const listed=await api('/api/admin/visuals');
-   let visual=(listed.visuals||[]).find((item:Visual)=>item.id===manifest.id);
+   let visual:any=(listed.visuals||[]).find((item:Visual)=>item.id===manifest.id);
    if(!visual){
     const created=await api('/api/admin/visuals',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:manifest.id,lessonId:manifest.lessonId,sectionId:manifest.sectionId,placement:manifest.placement,category:manifest.category,mode:manifest.mode,provenance:manifest.provenance,title:manifest.title,caption:manifest.caption,objective:manifest.objective,sourceIds:[]})});
     visual={id:created.id||manifest.id,status:created.status,assets:[],hotspots:[]};

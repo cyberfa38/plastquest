@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "id": "wound-healing-phases-step-1-inflammation",
+  "lessonId": "foundations-wound-healing",
+  "sectionId": "phases",
+  "placement": "after-intro",
+  "category": "mechanism",
+  "mode": "sequence",
+  "provenance": "source-supported",
+  "title": {
+    "en": "Hemostasis and Inflammatory Phase",
+    "tr": "Hemostaz ve İnflamatuvar Faz",
+    "de": "Hämostase und Entzündungsphase",
+    "es": "Hemostasia y fase inflamatoria",
+    "fr": "Hémostase et phase inflammatoire"
+  },
+  "caption": {
+    "en": "Early wound response: Day 1–6",
+    "tr": "Erken yara yanıtı: Gün 1–6",
+    "de": "Frühe Wundreaktion: Tag 1–6",
+    "es": "Respuesta inicial: días 1–6",
+    "fr": "Réponse précoce : jours 1–6"
+  },
+  "objective": {
+    "en": "Identify the clot, neutrophils, macrophages and leukocyte migration.",
+    "tr": "Pıhtıyı, nötrofilleri, makrofajları ve lökosit göçünü tanımak.",
+    "de": "Blutgerinnsel, Neutrophile, Makrophagen und Leukozytenmigration erkennen.",
+    "es": "Identificar el coágulo, neutrófilos, macrófagos y migración leucocitaria.",
+    "fr": "Identifier le caillot, les neutrophiles, les macrophages et la migration leucocytaire."
+  },
+  "asset": {
+    "id": "wound-healing-phases-step-1-inflammation-image",
+    "role": "step",
+    "sortOrder": 0,
+    "filename": "wound-healing-phases-step-1-inflammation-style-anchor.webp",
+    "gridPercent": 10,
+    "alt": {
+      "en": "3D cross-section of an acute skin wound showing a fibrin-rich clot, red blood cells, platelets, neutrophils, macrophages and leukocyte migration through a small vessel.",
+      "tr": "Fibrinden zengin pıhtı, eritrositler, trombositler, nötrofiller, makrofajlar ve küçük bir damardan lökosit geçişini gösteren akut deri yarasının 3D kesiti.",
+      "de": "3D-Querschnitt einer akuten Hautwunde mit fibrinreichem Gerinnsel, Erythrozyten, Thrombozyten, Neutrophilen, Makrophagen und Leukozytenmigration.",
+      "es": "Corte 3D de una herida cutánea aguda con coágulo rico en fibrina, eritrocitos, plaquetas, neutrófilos, macrófagos y migración leucocitaria.",
+      "fr": "Coupe 3D d’une plaie cutanée aiguë montrant un caillot riche en fibrine, des érythrocytes, des plaquettes, des neutrophiles, des macrophages et la migration leucocytaire."
+    }
+  },
+  "hotspots": [
+    {
+      "id": "wound-healing-phases-step-1-fibrin-clot",
+      "xPercent": 50,
+      "yPercent": 20,
+      "emphasis": "default",
+      "sortOrder": 1,
+      "label": {
+        "en": "Fibrin clot",
+        "tr": "Fibrin pıhtısı",
+        "de": "Fibringerinnsel",
+        "es": "Coágulo de fibrina",
+        "fr": "Caillot de fibrine"
+      },
+      "description": {
+        "en": "Fibrin mesh and platelets form the provisional hemostatic matrix.",
+        "tr": "Fibrin ağı ve trombositler geçici hemostatik matriksi oluşturur.",
+        "de": "Fibrinnetz und Thrombozyten bilden die provisorische Matrix.",
+        "es": "La red de fibrina y las plaquetas forman la matriz hemostática provisional.",
+        "fr": "Le réseau de fibrine et les plaquettes forment la matrice hémostatique provisoire."
+      }
+    },
+    {
+      "id": "wound-healing-phases-step-1-red-blood-cells",
+      "xPercent": 40,
+      "yPercent": 40,
+      "emphasis": "default",
+      "sortOrder": 2,
+      "label": {
+        "en": "Red blood cells",
+        "tr": "Eritrositler",
+        "de": "Erythrozyten",
+        "es": "Eritrocitos",
+        "fr": "Érythrocytes"
+      },
+      "description": {
+        "en": "Erythrocytes are trapped within the acute fibrin clot.",
+        "tr": "Akut fibrin pıhtısı içinde hapsolmuş eritrositler görülür.",
+        "de": "Rote Blutkörperchen sind im akuten Fibringerinnsel eingeschlossen.",
+        "es": "Glóbulos rojos atrapados dentro del coágulo agudo de fibrina.",
+        "fr": "Globules rouges piégés dans le caillot aigu de fibrine."
+      }
+    },
+    {
+      "id": "wound-healing-phases-step-1-neutrophils",
+      "xPercent": 50,
+      "yPercent": 70,
+      "emphasis": "default",
+      "sortOrder": 3,
+      "label": {
+        "en": "Neutrophils",
+        "tr": "Nötrofiller",
+        "de": "Neutrophile",
+        "es": "Neutrófilos",
+        "fr": "Neutrophiles"
+      },
+      "description": {
+        "en": "Dominant leukocytes at 24–48 h; perform phagocytosis and early clearance.",
+        "tr": "İlk 24–48 saatte baskın lökositlerdir; fagositoz ve erken temizliği sağlar.",
+        "de": "Dominante Leukozyten nach 24–48 Std.; Phagozytose und frühe Reinigung.",
+        "es": "Leucocitos dominantes a las 24–48 h; realizan fagocitosis y limpieza inicial.",
+        "fr": "Leucocytes dominants à 24–48 h ; assurent la phagocytose et le nettoyage initial."
+      }
+    },
+    {
+      "id": "wound-healing-phases-step-1-macrophages",
+      "xPercent": 80,
+      "yPercent": 60,
+      "emphasis": "default",
+      "sortOrder": 4,
+      "label": {
+        "en": "Macrophages",
+        "tr": "Makrofajlar",
+        "de": "Makrophagen",
+        "es": "Macrófagos",
+        "fr": "Macrophages"
+      },
+      "description": {
+        "en": "Dominant at 48–96 h; critical coordinators of growth-factor signalling.",
+        "tr": "48–96 saatte baskınlaşır; büyüme faktörü sinyallerinin kritik koordinatörüdür.",
+        "de": "Dominant nach 48–96 Std.; zentrale Koordinatoren der Wachstumsfaktoren.",
+        "es": "Dominantes a las 48–96 h; coordinadores clave de los factores de crecimiento.",
+        "fr": "Dominants à 48–96 h ; coordinateurs clés des facteurs de croissance."
+      }
+    },
+    {
+      "id": "wound-healing-phases-step-1-endothelium",
+      "xPercent": 30,
+      "yPercent": 80,
+      "emphasis": "vascular",
+      "sortOrder": 5,
+      "label": {
+        "en": "Endothelium (diapedesis)",
+        "tr": "Endotel (diyapedez)",
+        "de": "Endothel (Diapedese)",
+        "es": "Endotelio (diapédesis)",
+        "fr": "Endothélium (diapédèse)"
+      },
+      "description": {
+        "en": "Leukocytes adhere to the vessel wall and migrate into tissue.",
+        "tr": "Lökositler damar duvarına tutunup doku içine geçer.",
+        "de": "Leukozyten haften an der Gefäßwand und wandern ins Gewebe aus.",
+        "es": "Los leucocitos se adhieren a la pared vascular y migran al tejido.",
+        "fr": "Les leucocytes adhèrent à la paroi vasculaire et migrent dans le tissu."
+      }
+    },
+    {
+      "id": "wound-healing-phases-step-1-dermis",
+      "xPercent": 10,
+      "yPercent": 60,
+      "emphasis": "default",
+      "sortOrder": 6,
+      "label": {
+        "en": "Dermis",
+        "tr": "Dermis",
+        "de": "Dermis",
+        "es": "Dermis",
+        "fr": "Derme"
+      },
+      "description": {
+        "en": "Injured, edematous dermal collagen surrounds the early inflammatory bed.",
+        "tr": "Ödemli ve hasarlı dermal kollajen erken inflamatuvar yatağı çevreler.",
+        "de": "Ödematöses, geschädigtes Kollagen umgibt das frühe Entzündungsbett.",
+        "es": "El colágeno dérmico edematoso y lesionado rodea el lecho inflamatorio inicial.",
+        "fr": "Le collagène dermique œdémateux et lésé entoure le lit inflammatoire précoce."
+      }
+    }
+  ]
+}

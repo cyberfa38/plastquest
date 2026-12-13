@@ -1437,6 +1437,7 @@ export default {
           return json({comments:rows.results||[]});
         }
         const user=sessionResult.user;
+        await ensureSocialProfile(env,user);
         const profile=await env.DB!.prepare("SELECT account_status FROM social_profiles WHERE user_id=?").bind(user.id).first<{account_status:string}>();
         if(profile?.account_status!=="active")return json({error:"posting_restricted"},403);
         let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}

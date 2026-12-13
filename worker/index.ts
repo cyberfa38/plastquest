@@ -1370,7 +1370,7 @@ export default {
         if(optionIds.length<1||optionIds.length>6||new Set(optionIds).size!==optionIds.length)return json({error:"invalid_poll_vote"},400);
         const poll=await env.DB!.prepare("SELECT pp.id,pp.allows_multiple AS allowsMultiple,pp.closes_at AS closesAt,p.author_id AS authorId,p.moderation_status AS moderationStatus,p.deleted_at AS deletedAt,sp.account_status AS authorStatus,(pp.closes_at IS NOT NULL AND datetime(pp.closes_at)<=datetime('now')) AS isClosed FROM post_polls pp JOIN social_posts p ON p.id=pp.post_id JOIN social_profiles sp ON sp.user_id=p.author_id WHERE pp.id=?").bind(pollVoteMatch[1]).first<any>();
         if(!poll||poll.moderationStatus!=="visible"||poll.deletedAt||poll.authorStatus!=="active")return json({error:"poll_not_found"},404);
-        if(await roundsUserIsBlocked(env.DB!,sessionResult.user.id,poll.authorId))return json({error:"member_blocked"},404);
+        if(await roundsUserIsBlocked(env,sessionResult.user.id,poll.authorId))return json({error:"member_blocked"},404);
         if(poll.isClosed)return json({error:"poll_closed"},409);
         if(!poll.allowsMultiple&&optionIds.length!==1)return json({error:"single_choice_poll"},400);
         await ensureSocialProfile(env,sessionResult.user);
@@ -1538,7 +1538,7 @@ export default {
         ];
         if(pollData){
           statements.push(env.DB.prepare("INSERT INTO post_polls(id,post_id,question,allows_multiple) VALUES(?,?,?,?)").bind(pollData.id,id,pollData.question,pollData.allowsMultiple?1:0));
-          pollData.options.forEach((option,position)=>statements.push(env.DB.prepare("INSERT INTO post_poll_options(id,poll_id,option_text,position) VALUES(?,?,?,?)").bind(uuidV7(),pollData!.id,option,position)));
+          pollData.options.forEach((option,position)=>statements.push(env.DB!.prepare("INSERT INTO post_poll_options(id,poll_id,option_text,position) VALUES(?,?,?,?)").bind(uuidV7(),pollData!.id,option,position)));
         }
         await env.DB.batch(statements);
         return json({ created:true,id,privacyAttestationVersion:ROUNDS_PRIVACY_ATTESTATION_VERSION },201);

@@ -45,6 +45,9 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
   const [comments,setComments]=useState<Record<string,Comment[]>>({});
   const [commentDraft,setCommentDraft]=useState("");
   const [commentAttested,setCommentAttested]=useState(false);
+  const [replyingTo,setReplyingTo]=useState<string|null>(null);
+  const [replyDraft,setReplyDraft]=useState("");
+  const [replyAttested,setReplyAttested]=useState(false);
   const [busy,setBusy]=useState("");
   const [notice,setNotice]=useState("");
   const [moderationReports,setModerationReports]=useState<ModerationReport[]|null>(null);
@@ -121,6 +124,18 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
       const data=await refreshed.json();setComments(current=>({...current,[postId]:data.comments||[]}));
       await loadFeed();
     }catch(e){setError(e instanceof Error?e.message:"Could not add comment");}
+    finally{setBusy("");}
+  };
+  const submitReply=async(postId:string,parentCommentId:string)=>{
+    if(!replyDraft.trim()||!replyAttested)return;
+    setBusy("reply:"+parentCommentId);setError("");
+    try{
+      const response=await fetch("/api/rounds/posts/"+encodeURIComponent(postId)+"/comments",{method:"POST",credentials:"include",headers:{"content-type":"application/json"},body:JSON.stringify({body:replyDraft,parentCommentId,privacyAttested:true,privacyAttestationVersion:PRIVACY_VERSION})});
+      const payload=await response.json().catch(()=>null);if(!response.ok)throw new Error(payload?.error||"Could not add reply");
+      setReplyDraft("");setReplyAttested(false);setReplyingTo(null);
+      const refreshed=await fetch("/api/rounds/posts/"+encodeURIComponent(postId)+"/comments",{credentials:"include"});
+      const data=await refreshed.json();setComments(current=>({...current,[postId]:data.comments||[]}));
+    }catch(e){setError(e instanceof Error?e.message:"Could not add reply");}
     finally{setBusy("");}
   };
   const react=async(post:Post,reactionType:string)=>{
@@ -255,7 +270,7 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
           <button disabled={busy==="bookmark:"+post.id} onClick={()=>void bookmark(post.id)}><Bookmark size={15}/>Save</button>
         </div>
         {(post.flapMethod||post.approach)&&<div className="rounds-learning-links"><button onClick={onOpenAtlas}><Activity size={14}/> Open Free Flap Atlas</button><button onClick={onOpenStudyRoom}><FileText size={14}/> Continue in Study Room</button></div>}
-        {commentsFor===post.id&&<section className="rounds-comments"><h3>Case discussion</h3>{(comments[post.id]||[]).map(comment=><div className="rounds-comment" key={comment.id}><div className="rounds-comment-head"><span><b>{comment.displayName||"Surgeon"}</b><small>@{comment.handle} · {dateLabel(comment.createdAt)}</small></span>{profile?.userId!==comment.authorId&&<span className="rounds-comment-safety"><button onClick={()=>void reportComment(comment)} title="Report comment"><ShieldAlert size={13}/></button><button onClick={()=>void blockMember(comment.authorId,comment.handle)} title="Block member"><UserMinus size={13}/></button></span>}</div><p>{comment.body}</p></div>)}<textarea value={commentDraft} onChange={e=>setCommentDraft(e.target.value)} maxLength={2000} rows={2} placeholder="Add a clinical insight or question…"/><label className="rounds-attestation compact"><input type="checkbox" checked={commentAttested} onChange={e=>setCommentAttested(e.target.checked)}/><span>I confirm this comment contains no patient-identifying information.</span></label><button className="rounds-primary" disabled={!commentDraft.trim()||!commentAttested||busy==="comment:"+post.id} onClick={()=>void submitComment(post.id)}>Add comment<Send size={14}/></button></section>}
+        {commentsFor===post.id&&<section className="rounds-comments"><h3>Case discussion</h3>{(comments[post.id]||[]).map(comment=><div className={"rounds-comment "+(comment.parentCommentId?"nested":"")} key={comment.id}><div className="rounds-comment-head"><span><b>{comment.displayName||"Surgeon"}</b><small>@{comment.handle} · {dateLabel(comment.createdAt)}</small></span><span className="rounds-comment-safety">{!comment.parentCommentId&&<button onClick={()=>{setReplyingTo(replyingTo===comment.id?null:comment.id);setReplyDraft("");setReplyAttested(false)}} title="Reply"><MessageCircle size={13}/></button>}{profile?.userId!==comment.authorId&&<><button onClick={()=>void reportComment(comment)} title="Report comment"><ShieldAlert size={13}/></button><button onClick={()=>void blockMember(comment.authorId,comment.handle)} title="Block member"><UserMinus size={13}/></button></>}</span></div><p>{comment.body}</p>{replyingTo===comment.id&&<div className="rounds-reply-box"><textarea value={replyDraft} onChange={e=>setReplyDraft(e.target.value)} rows={2} maxLength={2000} placeholder="Write a focused reply…"/><label className="rounds-attestation compact"><input type="checkbox" checked={replyAttested} onChange={e=>setReplyAttested(e.target.checked)}/><span>No patient-identifying information.</span></label><button className="rounds-primary" disabled={!replyDraft.trim()||!replyAttested||busy==="reply:"+comment.id} onClick={()=>void submitReply(post.id,comment.id)}>Reply<Send size={13}/></button></div>}</div>)}<textarea value={commentDraft} onChange={e=>setCommentDraft(e.target.value)} maxLength={2000} rows={2} placeholder="Add a clinical insight or question…"/><label className="rounds-attestation compact"><input type="checkbox" checked={commentAttested} onChange={e=>setCommentAttested(e.target.checked)}/><span>I confirm this comment contains no patient-identifying information.</span></label><button className="rounds-primary" disabled={!commentDraft.trim()||!commentAttested||busy==="comment:"+post.id} onClick={()=>void submitComment(post.id)}>Add comment<Send size={14}/></button></section>}
       </article>)}</div>}
   </div>;
 }

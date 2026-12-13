@@ -161,3 +161,18 @@
 .rounds-content-filters button{flex:none;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text-muted);padding:7px 12px;font-size:.78rem;font-weight:650;white-space:nowrap}
 .rounds-content-filters button.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-text)}
 .rounds-post-section:has(>b:empty){margin-top:5px}
+
+/* Community identity and fast entry points */
+.rounds-profile-chip .pq-avatar-art{display:block;flex:none}
+.rounds-author-avatar{flex:none}
+.rounds-comment-author{display:flex;align-items:center;gap:8px}
+.rounds-comment-author>span:last-child{display:flex;flex-direction:column}
+.rounds-comment-author .pq-avatar-art{flex:none}
+.rounds-daily-chat-cta{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 14px;border:1px solid var(--accent);border-radius:12px;background:var(--accent-soft);color:var(--accent-text);cursor:pointer;text-align:left}
+.rounds-daily-chat-cta>span{display:flex;flex-direction:column;gap:1px}
+.rounds-daily-chat-cta b{font-size:.82rem}
+.rounds-daily-chat-cta small{font-size:.7rem;color:var(--text-muted)}
+.rounds-daily-chat-cta>svg:last-child{transform:rotate(-90deg);margin-left:auto}
+.rounds-admin-delete{color:var(--coral-text);border-color:color-mix(in srgb,var(--coral-text) 35%,var(--border))}
+.rounds-admin-comment-delete{display:inline-flex;margin:0 0 8px 40px;padding:4px 8px;border:1px solid var(--border);border-radius:7px;background:transparent;color:var(--coral-text);font-size:.7rem;cursor:pointer}
+@media(max-width:640px){.rounds-daily-chat-cta{width:100%;min-height:54px}.rounds-profile-chip{max-width:100%}}

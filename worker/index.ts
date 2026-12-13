@@ -1563,6 +1563,7 @@ export default {
       if (url.pathname === "/api/rounds/follows" && request.method === "POST") {
         const sessionResult=await requireSession(request,env,url.origin);
         if(sessionResult.ok===false)return sessionResult.response;
+        await ensureSocialProfile(env,sessionResult.user);
         let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
         if(!isRoundsRecord(body))return json({error:"invalid_json"},400);
         const followedId=typeof body.userId==="string"?body.userId:"";

@@ -339,7 +339,7 @@ function ClinicalPoll({pollId}:{pollId:string}){
         {post.approach&&<div className="rounds-post-section"><b>Plan / approach</b><p>{post.approach}</p></div>}
         {post.outcome&&<div className="rounds-post-section"><b>Outcome</b><p>{post.outcome}</p></div>}
         {post.clinicalQuestion&&<div className="rounds-question"><Sparkles size={15}/><span>{post.clinicalQuestion}</span></div>}
-        {post.pollId&&<ClinicalPoll pollId={post.pollId}/ >}
+        {post.pollId&&<ClinicalPoll pollId={post.pollId}/>}
         {(post.ageRange||post.sex)&&<div className="rounds-demographics">{post.ageRange&&<span>Age band: {post.ageRange}</span>}{post.sex&&<span>Sex: {post.sex}</span>}</div>}
         <div className="rounds-post-actions">
           <button disabled={busy==="reaction:"+post.id} onClick={()=>void react(post,"like")} className={post.myReaction==="like"?"selected":""}><Heart size={15}/>{post.likes||0}</button>

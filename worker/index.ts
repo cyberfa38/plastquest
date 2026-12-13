@@ -1312,6 +1312,7 @@ export default {
       if(url.pathname==="/api/rounds/members"&&request.method==="GET"){
         const sessionResult=await requireSession(request,env,url.origin);
         if(sessionResult.ok===false)return sessionResult.response;
+        if(!env.DB)return json({error:"database_not_configured"},503);
         const viewerId=sessionResult.user.id;
         const query=(url.searchParams.get("q")||"").trim().slice(0,80).toLowerCase();
         const specialty=(url.searchParams.get("specialty")||"").trim().slice(0,80);
@@ -1350,6 +1351,7 @@ export default {
       if(url.pathname==="/api/rounds/notifications/read"&&request.method==="POST"){
         const sessionResult=await requireSession(request,env,url.origin);
         if(sessionResult.ok===false)return sessionResult.response;
+        if(!env.DB)return json({error:"database_not_configured"},503);
         let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
         if(!isRoundsRecord(body))return json({error:"invalid_json"},400);
         if(body.markAll===true){

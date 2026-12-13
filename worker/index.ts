@@ -61,7 +61,7 @@ export async function publishVisualAssets(bucket:VisualR2Bucket,staged:Array<{ap
  catch(error){for(const key of written){try{await bucket.delete(key)}catch{/* best-effort compensation */}}throw error;}
 }
 export async function revokeVisualAssets(db:D1Database,bucket:VisualR2Bucket,visualId:string,assets:Array<{approved_r2_key?:string|null}>,purgeCache:(key:string)=>Promise<unknown>=async()=>undefined):Promise<void>{
- await db.prepare("UPDATE study_room_visuals SET status='revoked',updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(visualId).run();
+ await db.prepare("UPDATE study_room_visuals SET status='revoked',version=version+1,updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(visualId).run();
  await db.prepare("UPDATE study_room_visual_assets SET approved_r2_key=NULL WHERE visual_id=?").bind(visualId).run();
  for(const asset of assets){if(!asset.approved_r2_key)continue;try{await purgeCache(asset.approved_r2_key)}catch{/* D1 deny-list remains authoritative */}try{await bucket.delete(asset.approved_r2_key)}catch{/* orphan cleanup can be retried */}}
 }
@@ -2111,9 +2111,9 @@ export default {
         const visualLanguages = ["en", "tr", "de", "es", "fr"];
         const hasFiveLanguageText = (value: any) => !!value && typeof value === "object" && visualLanguages.every(language => typeof value[language] === "string" && value[language].trim().length > 0);
         const validHotspotPayload = (body: any) => {
-          const x = Number(body?.xPercent), y = Number(body?.yPercent);
+          const x = body?.xPercent, y = body?.yPercent;
           const emphasis = String(body?.emphasis || "default");
-          return Number.isFinite(x) && x >= 0 && x <= 100 && Number.isFinite(y) && y >= 0 && y <= 100 &&
+          return typeof x === "number" && Number.isFinite(x) && x >= 0 && x <= 100 && typeof y === "number" && Number.isFinite(y) && y >= 0 && y <= 100 &&
             ["default", "vascular", "nerve", "danger-zone"].includes(emphasis) &&
             hasFiveLanguageText(body?.label) && hasFiveLanguageText(body?.description) &&
             (body?.clinicalPearl == null || hasFiveLanguageText(body.clinicalPearl));

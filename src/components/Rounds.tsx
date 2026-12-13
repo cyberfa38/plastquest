@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import {
   Activity, Bookmark, Check, CircleAlert, FileText, Heart,
   MessageCircle, Search, Send, ShieldAlert, Sparkles, Stethoscope,
@@ -82,7 +82,7 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
   useEffect(()=>{void loadFeed();},[loadFeed]);
 
   const updateDraft=(key:keyof typeof emptyDraft,value:string)=>setDraft(current=>({...current,[key]:value}));
-  const submitPost=async(e:React.FormEvent)=>{
+  const submitPost=async(e:FormEvent)=>{
     e.preventDefault();setSaving(true);setError("");setNotice("");
     try{
       const response=await fetch("/api/rounds/posts",{method:"POST",credentials:"include",headers:{"content-type":"application/json"},body:JSON.stringify({...draft,ageRange:draft.ageRange||null,sex:draft.sex||null,specialtyCategoryId:draft.specialtyCategoryId||null,privacyAttested,privacyAttestationVersion:PRIVACY_VERSION})});

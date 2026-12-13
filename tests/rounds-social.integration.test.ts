@@ -185,7 +185,7 @@ describe("Rounds text-only social core",()=>{
     await request("/api/rounds/blocks","POST",follower.cookie,{userId:author.userId,action:"block"});
     const afterBlock=await request("/api/rounds/notifications","GET",follower.cookie);
     const blockedNotifications=await afterBlock.json() as {notifications:Array<{actorHandle:string|null}>};
-    expect(blockedNotifications.notifications.every(item=>item.actorHandle!=="discovery_author")).toBe(true);
+    expect(blockedNotifications.notifications.every(item=>!item.actorHandle?.startsWith("discovery_author"))).toBe(true);
   });
 
 });

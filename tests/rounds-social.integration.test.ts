@@ -184,8 +184,10 @@ describe("Rounds text-only social core",()=>{
     const author=await createUser("Poll Privacy Author");
     const response=await request("/api/rounds/posts","POST",author.cookie,postBody({postType:"question",poll:{question:"Which option for patient 12345678901?",options:["Free ALT","Free gracilis"],allowsMultiple:false}}));
     expect(response.status).toBe(422);
-    const rows=await env.DB.prepare("SELECT COUNT(*) AS count FROM social_posts").first<{count:number}>();
+    const rows=await env.DB.prepare("SELECT COUNT(*) AS count FROM social_posts WHERE author_id=?").bind(author.userId).first<{count:number}>();
+    const polls=await env.DB.prepare("SELECT COUNT(*) AS count FROM post_polls pp JOIN social_posts p ON p.id=pp.post_id WHERE p.author_id=?").bind(author.userId).first<{count:number}>();
     expect(rows?.count).toBe(0);
+    expect(polls?.count).toBe(0);
   });
 
   it("supports member discovery, saved cases and server-backed notifications",async()=>{

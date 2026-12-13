@@ -84,6 +84,8 @@ describe("Rounds text-only social core",()=>{
     expect(tooDeep.status).toBe(400);
     const crossPost=await request(`/api/rounds/posts/${otherPostId}/comments`,"POST",outsider.cookie,{body:"Cannot reply across posts.",parentCommentId:rootId,privacyAttested:true,privacyAttestationVersion:privacyVersion});
     expect(crossPost.status).toBe(404);
+    await expect(env.DB.prepare("INSERT INTO post_comments(id,post_id,author_id,parent_comment_id,body,privacy_attestation_version) VALUES(?,?,?,?,?,?)")
+      .bind(crypto.randomUUID(),otherPostId,outsider.userId,rootId,"Direct cross-post parent attempt.",privacyVersion).run()).rejects.toThrow();
   });
 
   it("hides blocked users from feed and removes mutual follow edges",async()=>{

@@ -182,10 +182,13 @@ describe("Rounds text-only social core",()=>{
     expect(marked.status).toBe(200);
     const afterRead=await env.DB.prepare("SELECT read_at FROM notifications WHERE id=? AND recipient_id=?").bind(firstNotification.id,follower.userId).first<{read_at:string|null}>();
     expect(afterRead?.read_at).toBeTruthy();
-    await request("/api/rounds/blocks","POST",follower.cookie,{userId:author.userId,action:"block"});
+    const blockResponse=await request("/api/rounds/blocks","POST",follower.cookie,{userId:author.userId,action:"block"});
+    expect(blockResponse.status).toBe(200);
+    const blockRow=await env.DB.prepare("SELECT COUNT(*) AS count FROM user_blocks WHERE blocker_id=? AND blocked_id=?").bind(follower.userId,author.userId).first<{count:number}>();
+    expect(blockRow?.count).toBe(1);
     const afterBlock=await request("/api/rounds/notifications","GET",follower.cookie);
-    const blockedNotifications=await afterBlock.json() as {notifications:Array<{actorHandle:string|null}>};
-    expect(blockedNotifications.notifications.every(item=>!item.actorHandle?.startsWith("discovery_author"))).toBe(true);
+    const blockedNotifications=await afterBlock.json() as {notifications:Array<{actorId:string|null}>};
+    expect(blockedNotifications.notifications.every(item=>item.actorId!==author.userId)).toBe(true);
   });
 
 });

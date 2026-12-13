@@ -16,8 +16,11 @@ function mapDynamicVisual(row:ApiVisual):LessonVisualBlock {
  const primaryAsset=assets.find(asset=>asset.role==='primary')||assets[0];
  const secondaryAsset=assets.find(asset=>asset.role==='secondary');
  const layers=assets.filter(asset=>asset.role==='layer').map(asset=>({id:asset.assetId,label:asset.label||asset.alt,asset,defaultVisible:asset.defaultVisible}));
- const steps=assets.filter(asset=>asset.role==='step').map((asset,index)=>({stepNumber:index+1,title:asset.label||asset.alt,description:asset.description||{en:''},asset,hotspots:hotspots.filter(item=>item.assetId===asset.assetId)}));
- return {id:row.id,sectionId:row.sectionId,questionId:row.questionId,category:row.category,mode:row.mode,title:row.title||{en:''},caption:row.caption||undefined,learningObjective:row.learningObjective||undefined,placement:(['after-intro','after-bullets','after-table','before-checkpoint'].includes(row.placement)?row.placement:'after-intro') as LessonVisualBlock['placement'],reviewStatus:'approved',provenance:row.provenance,sourceIds:row.sourceIds||[],approval:row.approval,primaryAsset,secondaryAsset,hotspots,layers,steps};
+ const stepAssets=assets.filter(asset=>asset.role==='step');
+ const steps=stepAssets.map((asset,index)=>({stepNumber:index+1,title:asset.label||asset.alt,description:asset.description||{en:''},asset,hotspots:hotspots.filter(item=>item.assetId===asset.assetId)}));
+ // A single supplied image is a valid hotspot visual; avoid rendering sequence controls as 1/0.
+ const mode=row.mode==='sequence'&&stepAssets.length===1?'hotspots':row.mode;
+ return {id:row.id,sectionId:row.sectionId,questionId:row.questionId,category:row.category,mode,title:row.title||{en:''},caption:row.caption||undefined,learningObjective:row.learningObjective||undefined,placement:(['after-intro','after-bullets','after-table','before-checkpoint'].includes(row.placement)?row.placement:'after-intro') as LessonVisualBlock['placement'],reviewStatus:'approved',provenance:row.provenance,sourceIds:row.sourceIds||[],approval:row.approval,primaryAsset:primaryAsset||stepAssets[0],secondaryAsset,layers,hotspots,steps};
 }
 function mapDynamicQuestion(row:ApiVisual):QuestionVisualAttachment|undefined {
  const block=mapDynamicVisual(row);if(!block.primaryAsset)return undefined;

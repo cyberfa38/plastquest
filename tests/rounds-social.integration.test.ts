@@ -51,7 +51,7 @@ describe("Rounds text-only social core",()=>{
     const author=await createUser("Privacy Test");
     const missing=await request("/api/rounds/posts","POST",author.cookie,postBody({privacyAttested:false}));
     expect(missing.status).toBe(400);
-    const samples=["contact at test.invalid","national id "+"12345"+"678901","surgery date 14.11.2025","MRN: AB123456"];
+    const samples=["email: person@example.test","national id "+"12345"+"678901","surgery date 14.11.2025","MRN: AB123456"];
     for(const sample of samples){
       const response=await request("/api/rounds/posts","POST",author.cookie,postBody({clinicalSummary:sample}));
       expect(response.status).toBe(422);

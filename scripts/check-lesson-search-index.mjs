@@ -47,10 +47,8 @@ if (!source.includes("lesson.id + ':' + section.id")) {
 const pilotCatalogPath = path.join(root, 'src/LearningEngine/pilotLessonCatalog.tsx');
 const pilotCatalog = fs.readFileSync(pilotCatalogPath, 'utf8');
 const pilotLines = pilotCatalog.split('\n');
-const pilotImports = pilotLines
-  .filter(line => line.startsWith('import '))
-  .map(line => { const moduleName = line.split("from './")[1]?.split("'")[0]; return moduleName ? moduleName + '.tsx' : undefined; })
-  .filter(Boolean);
+const pilotImports = [...pilotCatalog.matchAll(/import\(['"]\.\/([^'"]+)['"]\)/g)]
+  .map(match => match[1] + '.tsx');
 const pilotTopics = pilotLines
   .map(line => line.trim())
   .filter(line => line.startsWith("'") && line.includes("':"))

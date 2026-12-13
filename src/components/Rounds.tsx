@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
-  Activity, Bookmark, Check, ChevronDown, CircleAlert, FileText, Heart,
+  Activity, Bookmark, Check, CircleAlert, FileText, Heart,
   MessageCircle, Search, Send, ShieldAlert, Sparkles, Stethoscope,
-  ThumbsUp, UserMinus, UserPlus, X,
+  ThumbsUp, UserMinus, X,
 } from "lucide-react";
 import "./Rounds.css";
 
 type Profile={handle:string;bio:string;countryCode:string|null;seniority:string;accountStatus:string;specialtyCategoryId:string|null;specialtyLabel:string|null;displayName:string};
 type Category={id:string;slug:string;label:string;curriculumDomainId:string|null};
 type Post={
-  id:string;postType:string;title:string;clinicalSummary:string;approach:string;outcome:string;
+  id:string;authorId:string;postType:string;title:string;clinicalSummary:string;approach:string;outcome:string;
   clinicalQuestion:string;anatomicalRegion:string;pathology:string;flapMethod:string;
   ageRange:string|null;sex:string|null;createdAt:string;handle:string;displayName:string;
   seniority:string;countryCode:string|null;specialtyLabel:string|null;likes:number;

@@ -85,8 +85,14 @@ describe("Study Room hotspot API validation and approval lock",()=>{
   expect((await req(path,"POST",admin.cookie,{...payload,assetId:"asset-from-another-visual"})).status).toBe(400);
   const created=await req(path,"POST",admin.cookie,payload);expect(created.status).toBe(201);
   const saved=await created.json() as {id:string};
+  expect((await req(path+"/"+saved.id,"PATCH",undefined,{xPercent:101})).status).toBe(401);
+  expect((await req(path+"/"+saved.id,"PATCH",member.cookie,{xPercent:101})).status).toBe(403);
+  expect((await req(path+"/"+saved.id,"DELETE",undefined)).status).toBe(401);
+  expect((await req(path+"/"+saved.id,"DELETE",member.cookie)).status).toBe(403);
   expect((await req(path+"/"+saved.id,"PATCH",admin.cookie,{xPercent:101})).status).toBe(400);
   expect((await req(path+"/"+saved.id,"PATCH",admin.cookie,{xPercent:42,yPercent:64})).status).toBe(200);
+  const boundary=await req(path,"POST",admin.cookie,{...payload,xPercent:0,yPercent:100});expect(boundary.status).toBe(201);
+  const boundaryPin=await boundary.json() as {id:string};expect((await req(path+"/"+boundaryPin.id,"DELETE",admin.cookie)).status).toBe(200);
   expect((await req(path+"/"+saved.id,"DELETE",admin.cookie)).status).toBe(200);
  });
  it("rejects hotspot creation, editing and deletion on an approved visual with 409",async()=>{
@@ -101,5 +107,25 @@ describe("Study Room hotspot API validation and approval lock",()=>{
   expect((await req(path,"POST",admin.cookie,payload)).status).toBe(409);
   expect((await req(item,"PATCH",admin.cookie,{xPercent:40})).status).toBe(409);
   expect((await req(item,"DELETE",admin.cookie)).status).toBe(409);
+ });
+
+ it("blocks clinical approval until the visual, asset and hotspot copy satisfy the five-language gate",async()=>{
+  const suffix=Date.now()+"-"+(++counter),admin=await signup("Locale Gate Admin","locale-gate-admin-"+suffix+"@example.test");
+  await req("/api/admin/visuals","GET",admin.cookie);await env.DB.prepare("UPDATE member_profiles SET role='admin' WHERE user_id=?").bind(admin.id).run();
+  const visualId="locale-gate-"+suffix,assetId="locale-gate-asset-"+suffix;
+  await insertVisual(visualId,"needs_review");
+  const reviewPath="/api/admin/visuals/"+visualId+"/review";
+  expect((await req(reviewPath,"POST",admin.cookie,{decision:"approved"})).status).toBe(409);
+  const locales={en:"EN",tr:"TR",de:"DE",es:"ES",fr:"FR"};
+  await env.DB.prepare("UPDATE study_room_visuals SET title_json=?,caption_json=?,objective_json=? WHERE id=?").bind(JSON.stringify(locales),JSON.stringify(locales),JSON.stringify(locales),visualId).run();
+  await env.DB.prepare("INSERT INTO study_room_visual_assets(id,visual_id,role,r2_key,sha256,width,height,byte_size) VALUES(?,?,'primary',?,?,800,600,100)").bind(assetId,visualId,"staging/"+assetId+".webp","a".repeat(64)).run();
+  expect((await req(reviewPath,"POST",admin.cookie,{decision:"approved"})).status).toBe(409);
+  await env.DB.prepare("UPDATE study_room_visual_assets SET alt_json=? WHERE id=?").bind(JSON.stringify(locales),assetId).run();
+  const hotspotId="locale-gate-hotspot-"+suffix;await env.DB.prepare("INSERT INTO study_room_visual_hotspots(id,visual_id,asset_id,x_percent,y_percent,emphasis,label_json,description_json) VALUES(?,?,?,20,20,'default',?,?)").bind(hotspotId,visualId,assetId,JSON.stringify({en:"Only EN"}),JSON.stringify({en:"Only EN"})).run();
+  const missingHotspotCopy=await req(reviewPath,"POST",admin.cookie,{decision:"approved"});expect(missingHotspotCopy.status).toBe(409);expect((await missingHotspotCopy.json() as {error:string}).error).toBe("five_language_hotspot_copy_required");
+  await env.DB.prepare("UPDATE study_room_visual_hotspots SET label_json=?,description_json=? WHERE id=?").bind(JSON.stringify(locales),JSON.stringify(locales),hotspotId).run();
+  const validCopyButMissingObject=await req(reviewPath,"POST",admin.cookie,{decision:"approved"});
+  expect(validCopyButMissingObject.status).toBe(409);
+  expect((await validCopyButMissingObject.json() as {error:string}).error).toBe("staging_asset_missing");
  });
 });

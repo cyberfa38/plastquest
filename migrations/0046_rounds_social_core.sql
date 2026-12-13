@@ -169,6 +169,9 @@ CREATE INDEX IF NOT EXISTS idx_post_reports_status_created ON post_reports(statu
 CREATE INDEX IF NOT EXISTS idx_post_reports_post ON post_reports(post_id,created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_post_reports_comment ON post_reports(comment_id,created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_post_reports_user ON post_reports(reported_user_id,created_at DESC);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_post_reports_unique_post_reporter ON post_reports(reporter_id,post_id) WHERE reporter_id IS NOT NULL AND post_id IS NOT NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS idx_post_reports_unique_comment_reporter ON post_reports(reporter_id,comment_id) WHERE reporter_id IS NOT NULL AND comment_id IS NOT NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS idx_post_reports_unique_user_reporter ON post_reports(reporter_id,reported_user_id) WHERE reporter_id IS NOT NULL AND reported_user_id IS NOT NULL;
 
 CREATE TABLE IF NOT EXISTS notifications (
   id TEXT PRIMARY KEY NOT NULL,

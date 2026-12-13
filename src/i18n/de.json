@@ -342,5 +342,15 @@
   "rounds.privacyConfirm": "Ich bestätige, dass dieser Kommentar keine patientenidentifizierenden Informationen enthält.",
   "rounds.posting": "Wird veröffentlicht…",
   "rounds.addComment": "Kommentar hinzufügen",
-  "nav.community": "Community"
+  "nav.community": "Community",
+  "lessonVisual.zoom": "Bild vergrößern",
+  "lessonVisual.close": "Bild schließen",
+  "lessonVisual.previous": "Zurück",
+  "lessonVisual.next": "Weiter",
+  "lessonVisual.step": "Schritt",
+  "lessonVisual.knowledgeCheck": "Wissenscheck",
+  "lessonVisual.hotspot": "Anatomischer Punkt",
+  "lessonVisual.imageAlt": "Klinische Lehrillustration",
+  "lessonVisual.before": "Vorher",
+  "lessonVisual.after": "Nachher"
 }

@@ -72,6 +72,11 @@ describe("Study Room hotspot API validation and approval lock",()=>{
   await req("/api/admin/visuals","GET",admin.cookie);await env.DB.prepare("UPDATE member_profiles SET role='admin' WHERE user_id=?").bind(admin.id).run();
   const visualId="hotspot-visual-"+suffix,assetId="hotspot-asset-"+suffix;
   await insertVisual(visualId,"needs_review");
+  const metadataPath="/api/admin/visuals/"+visualId,localizedCopy={en:"EN",tr:"TR",de:"DE",es:"ES",fr:"FR"};
+  expect((await req(metadataPath,"PATCH",undefined,{title:localizedCopy,caption:localizedCopy,objective:localizedCopy})).status).toBe(401);
+  expect((await req(metadataPath,"PATCH",member.cookie,{title:localizedCopy,caption:localizedCopy,objective:localizedCopy})).status).toBe(403);
+  expect((await req(metadataPath,"PATCH",admin.cookie,{title:{en:"Only EN"},caption:localizedCopy,objective:localizedCopy})).status).toBe(400);
+  expect((await req(metadataPath,"PATCH",admin.cookie,{title:localizedCopy,caption:localizedCopy,objective:localizedCopy})).status).toBe(200);
   await env.DB.prepare("INSERT INTO study_room_visual_assets(id,visual_id,role,r2_key,sha256,width,height,byte_size) VALUES(?,?,'primary',?,?,800,600,100)").bind(assetId,visualId,"staging/"+assetId+".webp","e".repeat(64)).run();
   const path="/api/admin/visuals/"+visualId+"/hotspots";
   const localized=(prefix:string)=>({en:prefix+" EN",tr:prefix+" TR",de:prefix+" DE",es:prefix+" ES",fr:prefix+" FR"});

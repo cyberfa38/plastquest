@@ -2131,6 +2131,25 @@ export default {
           }
           return json({ visuals });
         }
+        const visualItemMatch = url.pathname.match(/^\/api\/admin\/visuals\/([a-zA-Z0-9_-]+)$/);
+        if (visualItemMatch && request.method === "PATCH") {
+          const auth = await requireVisualAdmin(); if (!auth.ok) return auth.response;
+          const visual = await db.prepare("SELECT id,status FROM study_room_visuals WHERE id=?").bind(visualItemMatch[1]).first<{id:string;status:string}>();
+          if (!visual) return json({error:"visual_not_found"},404);
+          if (visual.status === "approved") return json({error:"approved_visual_is_immutable"},409);
+          let body:any; try { body=await request.json(); } catch { return json({error:"invalid_request"},400); }
+          const placements=["after-intro","after-bullets","after-table","before-checkpoint","question"];
+          const categories=["anatomy","surgical-technique","classification","algorithm","mechanism","clinical-case"];
+          const modes=["static-zoom","hotspots","layers","sequence","before-after"];
+          if(!hasFiveLanguageText(body?.title)||!hasFiveLanguageText(body?.caption)||!hasFiveLanguageText(body?.objective))return json({error:"five_language_visual_copy_required"},400);
+          if(body?.placement!==undefined&&!placements.includes(body.placement))return json({error:"invalid_placement"},400);
+          if(body?.category!==undefined&&!categories.includes(body.category))return json({error:"invalid_category"},400);
+          if(body?.mode!==undefined&&!modes.includes(body.mode))return json({error:"invalid_mode"},400);
+          await db.prepare("UPDATE study_room_visuals SET title_json=?,caption_json=?,objective_json=?,placement=COALESCE(?,placement),category=COALESCE(?,category),mode=COALESCE(?,mode),updated_at=CURRENT_TIMESTAMP WHERE id=?")
+            .bind(JSON.stringify(body.title),JSON.stringify(body.caption),JSON.stringify(body.objective),body.placement||null,body.category||null,body.mode||null,visual.id).run();
+          await db.prepare("INSERT INTO study_room_visual_audit_log(id,visual_id,actor_user_id,action,details_json) VALUES(?,?,?,'updated',?)").bind(crypto.randomUUID(),visual.id,auth.user.id,JSON.stringify({operation:"visual_copy_updated"})).run();
+          return json({id:visual.id,updated:true});
+        }
         const hotspotCollectionMatch = url.pathname.match(/^\/api\/admin\/visuals\/([a-zA-Z0-9_-]+)\/hotspots$/);
         const hotspotItemMatch = url.pathname.match(/^\/api\/admin\/visuals\/([a-zA-Z0-9_-]+)\/hotspots\/([a-zA-Z0-9_-]+)$/);
         if ((hotspotCollectionMatch && request.method === "POST") || (hotspotItemMatch && (request.method === "PATCH" || request.method === "DELETE"))) {

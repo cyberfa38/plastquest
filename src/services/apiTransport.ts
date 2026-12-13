@@ -31,6 +31,10 @@ export function installApiTransport(): void {
   if (installed) return;
   installed = true;
   const nativeFetch = window.fetch.bind(window);
-  window.fetch = (input: RequestInfo | URL, init?: RequestInit) =>
-    nativeFetch(rewriteApiRequest(input), init);
+  window.fetch = (input: RequestInfo | URL, init?: RequestInit) => {
+    const originalUrl = typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
+    const isApiRequest = originalUrl.startsWith("/api/") || originalUrl.startsWith(API_BASE_URL + "/api/");
+    const requestInit = isApiRequest ? { ...init, credentials: init?.credentials ?? "include" } : init;
+    return nativeFetch(rewriteApiRequest(input), requestInit);
+  };
 }

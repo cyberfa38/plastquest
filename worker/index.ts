@@ -1459,6 +1459,16 @@ export default {
         return json({created:true,id},201);
       }
 
+      const roundsCommentDeleteMatch=url.pathname.match(/^\\/api\\/rounds\\/comments\\/([^/]+)$/);
+      if(roundsCommentDeleteMatch&&request.method==="DELETE"){
+        const sessionResult=await requireSession(request,env,url.origin);
+        if(sessionResult.ok===false)return sessionResult.response;
+        const commentId=decodeURIComponent(roundsCommentDeleteMatch[1]);
+        const result=await env.DB!.prepare("UPDATE post_comments SET deleted_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP WHERE id=? AND author_id=? AND deleted_at IS NULL").bind(commentId,sessionResult.user.id).run();
+        if(!result.meta?.changes)return json({error:"comment_not_found"},404);
+        return json({deleted:true});
+      }
+
       if (url.pathname === "/api/rounds/follows" && request.method === "POST") {
         const sessionResult=await requireSession(request,env,url.origin);
         if(sessionResult.ok===false)return sessionResult.response;
@@ -1469,8 +1479,10 @@ export default {
         if(action==="unfollow")await env.DB!.prepare("DELETE FROM user_follows WHERE follower_id=? AND followed_id=?").bind(sessionResult.user.id,followedId).run();
         else{
           if(await roundsUserIsBlocked(env,sessionResult.user.id,followedId))return json({error:"user_blocked"},403);
-          await env.DB!.prepare("INSERT OR IGNORE INTO user_follows(follower_id,followed_id) SELECT ?,id FROM user WHERE id=?").bind(sessionResult.user.id,followedId).run();
-          await env.DB!.prepare("INSERT INTO notifications(id,recipient_id,actor_id,kind,payload_json) SELECT ?,?,?,'new_follower','{}' WHERE EXISTS(SELECT 1 FROM user_follows WHERE follower_id=? AND followed_id=?)").bind(uuidV7(),followedId,sessionResult.user.id,sessionResult.user.id,followedId).run();
+          const target=await env.DB!.prepare("SELECT 1 FROM user WHERE id=?").bind(followedId).first();
+          if(!target)return json({error:"user_not_found"},404);
+          const followed=await env.DB!.prepare("INSERT OR IGNORE INTO user_follows(follower_id,followed_id) VALUES(?,?)").bind(sessionResult.user.id,followedId).run();
+          if(followed.meta?.changes)await env.DB!.prepare("INSERT INTO notifications(id,recipient_id,actor_id,kind,payload_json) VALUES(?,?,?,'new_follower','{}')").bind(uuidV7(),followedId,sessionResult.user.id).run();
         }
         return json({updated:true,following:action==="follow"});
       }
@@ -1484,8 +1496,10 @@ export default {
         const action=body.action==="unblock"?"unblock":"block";
         if(action==="unblock")await env.DB!.prepare("DELETE FROM user_blocks WHERE blocker_id=? AND blocked_id=?").bind(sessionResult.user.id,blockedId).run();
         else{
+          const target=await env.DB!.prepare("SELECT 1 FROM user WHERE id=?").bind(blockedId).first();
+          if(!target)return json({error:"user_not_found"},404);
           await env.DB!.batch([
-            env.DB!.prepare("INSERT OR IGNORE INTO user_blocks(blocker_id,blocked_id) SELECT ?,id FROM user WHERE id=?").bind(sessionResult.user.id,blockedId),
+            env.DB!.prepare("INSERT OR IGNORE INTO user_blocks(blocker_id,blocked_id) VALUES(?,?)").bind(sessionResult.user.id,blockedId),
             env.DB!.prepare("DELETE FROM user_follows WHERE (follower_id=? AND followed_id=?) OR (follower_id=? AND followed_id=?)").bind(sessionResult.user.id,blockedId,blockedId,sessionResult.user.id),
           ]);
         }
@@ -1501,11 +1515,11 @@ export default {
         const reactionType=body.reactionType;
         if(!targetId||!["like","insightful","clinical_pearl"].includes(reactionType))return json({error:"invalid_reaction"},400);
         if(targetType==="post"){
-          const target=await env.DB!.prepare("SELECT author_id FROM social_posts WHERE id=? AND moderation_status='visible' AND deleted_at IS NULL").bind(targetId).first<{author_id:string}>();
+          const target=await env.DB!.prepare("SELECT p.author_id FROM social_posts p JOIN social_profiles sp ON sp.user_id=p.author_id WHERE p.id=? AND p.moderation_status='visible' AND p.deleted_at IS NULL AND sp.account_status='active'").bind(targetId).first<{author_id:string}>();
           if(!target||await roundsUserIsBlocked(env,sessionResult.user.id,target.author_id))return json({error:"post_not_found"},404);
           await env.DB!.prepare("INSERT INTO post_reactions(post_id,user_id,reaction_type) VALUES(?,?,?) ON CONFLICT(post_id,user_id) DO UPDATE SET reaction_type=excluded.reaction_type,created_at=CURRENT_TIMESTAMP").bind(targetId,sessionResult.user.id,reactionType).run();
         }else{
-          const target=await env.DB!.prepare("SELECT author_id FROM post_comments WHERE id=? AND moderation_status='visible' AND deleted_at IS NULL").bind(targetId).first<{author_id:string}>();
+          const target=await env.DB!.prepare("SELECT c.author_id FROM post_comments c JOIN social_profiles sp ON sp.user_id=c.author_id WHERE c.id=? AND c.moderation_status='visible' AND c.deleted_at IS NULL AND sp.account_status='active'").bind(targetId).first<{author_id:string}>();
           if(!target||await roundsUserIsBlocked(env,sessionResult.user.id,target.author_id))return json({error:"comment_not_found"},404);
           await env.DB!.prepare("INSERT INTO comment_reactions(comment_id,user_id,reaction_type) VALUES(?,?,?) ON CONFLICT(comment_id,user_id) DO UPDATE SET reaction_type=excluded.reaction_type,created_at=CURRENT_TIMESTAMP").bind(targetId,sessionResult.user.id,reactionType).run();
         }
@@ -1536,6 +1550,7 @@ export default {
         const reason=["patient_information","harassment","misinformation","spam","other"].includes(body.reason)?body.reason:"other";
         const details=typeof body.details==="string"?body.details.trim().slice(0,1000):"";
         if(!targetId||!["post","comment","user"].includes(targetType))return json({error:"invalid_report_target"},400);
+        if(getPatientIdentifierWarnings([details]).length)return json({error:"possible_patient_identifiers",message:"Do not include patient-identifying information in a report."},422);
         let postId:string|null=null,commentId:string|null=null,reportedUserId:string|null=null;
         if(targetType==="post"){
           const target=await env.DB!.prepare("SELECT id,author_id FROM social_posts WHERE id=?").bind(targetId).first<{id:string;author_id:string}>();
@@ -1555,7 +1570,11 @@ export default {
         const statements=[env.DB!.prepare("INSERT INTO post_reports(id,reporter_id,post_id,comment_id,reported_user_id,reason,details) VALUES(?,?,?,?,?,?,?)").bind(reportId,sessionResult.user.id,postId,commentId,reportedUserId,reason,details)];
         if(postId)statements.push(env.DB!.prepare("UPDATE social_posts SET moderation_status='hidden',updated_at=CURRENT_TIMESTAMP WHERE id=? AND (SELECT COUNT(DISTINCT reporter_id) FROM post_reports WHERE post_id=? AND created_at>=datetime('now','-1 day'))>=3").bind(postId,postId));
         if(commentId)statements.push(env.DB!.prepare("UPDATE post_comments SET moderation_status='hidden',updated_at=CURRENT_TIMESTAMP WHERE id=? AND (SELECT COUNT(DISTINCT reporter_id) FROM post_reports WHERE comment_id=? AND created_at>=datetime('now','-1 day'))>=3").bind(commentId,commentId));
-        await env.DB!.batch(statements);
+        try { await env.DB!.batch(statements); }
+        catch (error) {
+          if (/unique/i.test(error instanceof Error?error.message:"")) return json({error:"duplicate_report"},409);
+          throw error;
+        }
         return json({submitted:true,id:reportId});
       }
 

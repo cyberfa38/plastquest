@@ -138,3 +138,20 @@
 .rounds-poll-multiple,.rounds-poll-enable{display:flex!important;align-items:flex-start;gap:9px}
 .rounds-poll-enable>span{display:grid;gap:3px}
 .rounds-poll-enable small{color:var(--text-muted);font-size:.76rem}
+
+
+.rounds-post-type{white-space:nowrap}
+.rounds-post-section p{white-space:pre-wrap;overflow-wrap:anywhere}
+.rounds-clinical-poll .rounds-poll-result>span{display:block}
+.rounds-clinical-poll .rounds-poll-result>span>i{display:block;height:100%;max-width:100%;border-radius:inherit;background:var(--accent)}
+.rounds-clinical-poll .rounds-poll-result>span:after{display:none}
+.rounds-composer .rounds-form-grid>label{min-width:0}
+.rounds-composer textarea{resize:vertical}
+@media(max-width:640px){
+  .rounds-toolbar{align-items:stretch;flex-direction:column}
+  .rounds-tabs{width:100%;overflow-x:auto}
+  .rounds-tabs button{flex:1;white-space:nowrap;padding:9px 10px}
+  .rounds-compose-trigger{width:100%}
+  .rounds-poll-choice{padding:12px}
+  .rounds-clinical-poll-heading{align-items:flex-start;flex-direction:column}
+}

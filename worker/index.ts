@@ -1425,7 +1425,7 @@ export default {
         const sessionResult = await requireSession(request,env,url.origin);
         if (sessionResult.ok === false) return sessionResult.response;
         const postId=decodeURIComponent(roundsCommentsMatch[1]);
-        const post=await env.DB!.prepare("SELECT author_id FROM social_posts WHERE id=? AND moderation_status='visible' AND deleted_at IS NULL").bind(postId).first<{author_id:string}>();
+        const post=await env.DB!.prepare("SELECT p.author_id FROM social_posts p JOIN social_profiles sp ON sp.user_id=p.author_id WHERE p.id=? AND p.moderation_status='visible' AND p.deleted_at IS NULL AND sp.account_status='active'").bind(postId).first<{author_id:string}>();
         if(!post||await roundsUserIsBlocked(env,sessionResult.user.id,post.author_id))return json({error:"post_not_found"},404);
         if(request.method==="GET"){
           const rows=await env.DB!.prepare("SELECT c.id,c.post_id AS postId,c.parent_comment_id AS parentCommentId,c.body,c.created_at AS createdAt,sp.handle,mp.display_name AS displayName,(SELECT COUNT(*) FROM comment_reactions r WHERE r.comment_id=c.id AND r.reaction_type='insightful') AS insightful,(SELECT reaction_type FROM comment_reactions mine WHERE mine.comment_id=c.id AND mine.user_id=?) AS myReaction FROM post_comments c JOIN social_profiles sp ON sp.user_id=c.author_id LEFT JOIN member_profiles mp ON mp.user_id=c.author_id WHERE c.post_id=? AND c.moderation_status='visible' AND c.deleted_at IS NULL AND sp.account_status='active' AND NOT EXISTS(SELECT 1 FROM user_blocks b WHERE (b.blocker_id=? AND b.blocked_id=c.author_id) OR (b.blocker_id=c.author_id AND b.blocked_id=?)) ORDER BY c.created_at ASC,c.id ASC LIMIT 200")
@@ -1479,8 +1479,9 @@ export default {
         if(action==="unfollow")await env.DB!.prepare("DELETE FROM user_follows WHERE follower_id=? AND followed_id=?").bind(sessionResult.user.id,followedId).run();
         else{
           if(await roundsUserIsBlocked(env,sessionResult.user.id,followedId))return json({error:"user_blocked"},403);
-          const target=await env.DB!.prepare("SELECT 1 FROM user WHERE id=?").bind(followedId).first();
+          const target=await env.DB!.prepare("SELECT account_status FROM social_profiles WHERE user_id=?").bind(followedId).first<{account_status:string}>();
           if(!target)return json({error:"user_not_found"},404);
+          if(target.account_status!=="active")return json({error:"user_unavailable"},403);
           const followed=await env.DB!.prepare("INSERT OR IGNORE INTO user_follows(follower_id,followed_id) VALUES(?,?)").bind(sessionResult.user.id,followedId).run();
           if(followed.meta?.changes)await env.DB!.prepare("INSERT INTO notifications(id,recipient_id,actor_id,kind,payload_json) VALUES(?,?,?,'new_follower','{}')").bind(uuidV7(),followedId,sessionResult.user.id).run();
         }
@@ -1534,7 +1535,7 @@ export default {
         if(!postId)return json({error:"invalid_post"},400);
         if(body.action==="remove")await env.DB!.prepare("DELETE FROM post_bookmarks WHERE user_id=? AND post_id=?").bind(sessionResult.user.id,postId).run();
         else{
-          const post=await env.DB!.prepare("SELECT author_id FROM social_posts WHERE id=? AND moderation_status='visible' AND deleted_at IS NULL").bind(postId).first<{author_id:string}>();
+          const post=await env.DB!.prepare("SELECT p.author_id FROM social_posts p JOIN social_profiles sp ON sp.user_id=p.author_id WHERE p.id=? AND p.moderation_status='visible' AND p.deleted_at IS NULL AND sp.account_status='active'").bind(postId).first<{author_id:string}>();
           if(!post||await roundsUserIsBlocked(env,sessionResult.user.id,post.author_id))return json({error:"post_not_found"},404);
           await env.DB!.prepare("INSERT OR IGNORE INTO post_bookmarks(user_id,post_id) VALUES(?,?)").bind(sessionResult.user.id,postId).run();
         }

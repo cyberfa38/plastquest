@@ -1417,7 +1417,7 @@ export default {
         await ensureSocialProfile(env,user);
         if (request.method === "GET") {
           const profile = await env.DB.prepare(
-            "SELECT sp.user_id AS userId,sp.handle,sp.bio,sp.country_code AS countryCode,sp.seniority,sp.account_status AS accountStatus,sp.specialty_category_id AS specialtyCategoryId,sc.label AS specialtyLabel,mp.display_name AS displayName,mp.avatar_json AS avatarJson FROM social_profiles sp LEFT JOIN specialty_categories sc ON sc.id=sp.specialty_category_id LEFT JOIN member_profiles mp ON mp.user_id=sp.user_id WHERE sp.user_id=?"
+            "SELECT sp.user_id AS userId,sp.handle,sp.bio,sp.country_code AS countryCode,sp.seniority,sp.account_status AS accountStatus,sp.specialty_category_id AS specialtyCategoryId,sc.label AS specialtyLabel,COALESCE(NULLIF(mp.display_name,''),u.name,'Surgeon') AS displayName,mp.avatar_json AS avatarJson FROM social_profiles sp LEFT JOIN specialty_categories sc ON sc.id=sp.specialty_category_id LEFT JOIN member_profiles mp ON mp.user_id=sp.user_id LEFT JOIN user u ON u.id=sp.user_id WHERE sp.user_id=?"
           ).bind(user.id).first<any>();
           const admins=(env.TRANSLATION_METRICS_ADMIN_EMAILS||"").split(",").map(x=>x.trim().toLowerCase()).filter(Boolean);
           return json({ profile:profile?{...profile,isAdmin:!!user.email&&admins.includes(user.email.toLowerCase())}:null });
@@ -1429,7 +1429,7 @@ export default {
         const countryCode = typeof body.countryCode === "string" && /^[A-Za-z]{2}$/.test(body.countryCode.trim()) ? body.countryCode.trim().toUpperCase() : null;
         const seniority = ["student","resident","specialist","consultant","other"].includes(body.seniority) ? body.seniority : "resident";
         const specialtyCategoryId = typeof body.specialtyCategoryId === "string" && body.specialtyCategoryId.trim() ? body.specialtyCategoryId.trim() : null;
-        const displayName = typeof body.displayName === "string" ? body.displayName.trim().slice(0,60) : "";
+
         if (!handle) return json({ error:"invalid_handle",message:"Use 3–24 letters, numbers or underscores." },400);
         if (getPatientIdentifierWarnings([bio]).length) return json({ error:"possible_patient_identifiers" },422);
         if (getRoundsContentWarnings(env,[bio]).length) return json({error:"content_not_allowed",message:"Please remove abusive or spam content from your profile."},422);
@@ -1441,7 +1441,7 @@ export default {
           await env.DB.batch([
             env.DB.prepare("UPDATE social_profiles SET handle=?,bio=?,country_code=?,seniority=?,specialty_category_id=?,updated_at=CURRENT_TIMESTAMP WHERE user_id=?")
               .bind(handle,bio,countryCode,seniority,specialtyCategoryId,user.id),
-            ...(displayName.length>=2 ? [env.DB.prepare("UPDATE member_profiles SET display_name=?,updated_at=CURRENT_TIMESTAMP WHERE user_id=?").bind(displayName,user.id)] : []),
+
           ]);
         } catch (error) {
           const message = error instanceof Error ? error.message : "";

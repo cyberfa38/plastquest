@@ -352,5 +352,7 @@
   "lessonVisual.hotspot": "Point anatomique",
   "lessonVisual.imageAlt": "Illustration pédagogique clinique",
   "lessonVisual.before": "Avant",
-  "lessonVisual.after": "Après"
+  "lessonVisual.after": "Après",
+  "lessonVisual.hidePins": "Masquer les repères",
+  "lessonVisual.showPins": "Afficher les repères"
 }

@@ -192,7 +192,6 @@ CREATE INDEX IF NOT EXISTS idx_notifications_recipient_created ON notifications(
 CREATE INDEX IF NOT EXISTS idx_notifications_unread ON notifications(recipient_id,read_at,created_at DESC);
 
 CREATE VIRTUAL TABLE IF NOT EXISTS social_posts_fts USING fts5(
-  post_id UNINDEXED,
   title,
   clinical_summary,
   anatomical_region,
@@ -203,14 +202,14 @@ CREATE VIRTUAL TABLE IF NOT EXISTS social_posts_fts USING fts5(
 );
 
 CREATE TRIGGER IF NOT EXISTS social_posts_fts_insert AFTER INSERT ON social_posts BEGIN
-  INSERT INTO social_posts_fts(post_id,title,clinical_summary,anatomical_region,pathology,flap_method,clinical_question)
-  VALUES(new.id,new.title,new.clinical_summary,new.anatomical_region,new.pathology,new.flap_method,new.clinical_question);
+  INSERT INTO social_posts_fts(rowid,title,clinical_summary,anatomical_region,pathology,flap_method,clinical_question)
+  VALUES(new.rowid,new.title,new.clinical_summary,new.anatomical_region,new.pathology,new.flap_method,new.clinical_question);
 END;
 CREATE TRIGGER IF NOT EXISTS social_posts_fts_update AFTER UPDATE ON social_posts BEGIN
-  DELETE FROM social_posts_fts WHERE post_id=old.id;
-  INSERT INTO social_posts_fts(post_id,title,clinical_summary,anatomical_region,pathology,flap_method,clinical_question)
-  VALUES(new.id,new.title,new.clinical_summary,new.anatomical_region,new.pathology,new.flap_method,new.clinical_question);
+  DELETE FROM social_posts_fts WHERE rowid=old.rowid;
+  INSERT INTO social_posts_fts(rowid,title,clinical_summary,anatomical_region,pathology,flap_method,clinical_question)
+  VALUES(new.rowid,new.title,new.clinical_summary,new.anatomical_region,new.pathology,new.flap_method,new.clinical_question);
 END;
 CREATE TRIGGER IF NOT EXISTS social_posts_fts_delete AFTER DELETE ON social_posts BEGIN
-  DELETE FROM social_posts_fts WHERE post_id=old.id;
+  DELETE FROM social_posts_fts WHERE rowid=old.rowid;
 END;

@@ -1293,6 +1293,11 @@ export default {
           .bind(JSON.stringify(clean), user.id).run();
         return json({ avatar: clean, saved: true });
       }
+      if(url.pathname==="/api/rounds/categories"&&request.method==="GET"){
+        const rows=await env.DB!.prepare("SELECT id,slug,label,curriculum_domain_id AS curriculumDomainId FROM specialty_categories WHERE is_active=1 ORDER BY sort_order,label").all<any>();
+        return json({categories:rows.results||[]});
+      }
+
       if (url.pathname === "/api/rounds/profile" && (request.method === "GET" || request.method === "PUT")) {
         const sessionResult = await requireSession(request, env, url.origin);
         if (sessionResult.ok === false) return sessionResult.response;
@@ -1450,7 +1455,7 @@ export default {
         if((recentComments?.count||0)>=60)return json({error:"comment_rate_limit",limit:60,windowHours:24},429);
         const parentId=typeof body.parentCommentId==="string"&&body.parentCommentId.trim()?body.parentCommentId.trim():null;
         if(parentId){
-          const parent=await env.DB!.prepare("SELECT parent_comment_id FROM post_comments WHERE id=? AND post_id=? AND moderation_status='visible' AND deleted_at IS NULL").bind(parentId,postId).first<{parent_comment_id:string|null}>();
+          const parent=await env.DB!.prepare("SELECT c.parent_comment_id FROM post_comments c JOIN social_profiles sp ON sp.user_id=c.author_id WHERE c.id=? AND c.post_id=? AND c.moderation_status='visible' AND c.deleted_at IS NULL AND sp.account_status='active'").bind(parentId,postId).first<{parent_comment_id:string|null}>();
           if(!parent)return json({error:"parent_comment_not_found"},404);
           if(parent.parent_comment_id)return json({error:"reply_depth_exceeded"},400);
           if(await roundsUserIsBlocked(env,user.id,(await env.DB!.prepare("SELECT author_id FROM post_comments WHERE id=?").bind(parentId).first<{author_id:string}>())?.author_id||""))return json({error:"parent_comment_not_found"},404);

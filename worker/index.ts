@@ -1309,6 +1309,56 @@ export default {
           .bind(JSON.stringify(clean), user.id).run();
         return json({ avatar: clean, saved: true });
       }
+      if(url.pathname==="/api/rounds/members"&&request.method==="GET"){
+        const sessionResult=await requireSession(request,env,url.origin);
+        if(sessionResult.ok===false)return sessionResult.response;
+        const viewerId=sessionResult.user.id;
+        const query=(url.searchParams.get("q")||"").trim().slice(0,80).toLowerCase();
+        const specialty=(url.searchParams.get("specialty")||"").trim().slice(0,80);
+        const country=(url.searchParams.get("country")||"").trim().slice(0,2).toUpperCase();
+        const limit=Math.max(1,Math.min(50,Number.parseInt(url.searchParams.get("limit")||"30",10)||30));
+        const where=["sp.account_status='active'","sp.user_id<>?","NOT EXISTS(SELECT 1 FROM user_blocks b WHERE (b.blocker_id=? AND b.blocked_id=sp.user_id) OR (b.blocker_id=sp.user_id AND b.blocked_id=?))"];
+        const bindings:any[]=[viewerId,viewerId,viewerId];
+        if(query){where.push("(lower(sp.handle) LIKE ? OR lower(mp.display_name) LIKE ? OR lower(sp.bio) LIKE ?)");bindings.push("%"+query+"%","%"+query+"%","%"+query+"%");}
+        if(specialty){where.push("sp.specialty_category_id=?");bindings.push(specialty);}
+        if(country){where.push("sp.country_code=?");bindings.push(country);}
+        const rows=await env.DB!.prepare("SELECT sp.user_id AS userId,sp.handle,sp.bio,sp.seniority,sp.country_code AS countryCode,sp.specialty_category_id AS specialtyCategoryId,sc.label AS specialtyLabel,mp.display_name AS displayName,(SELECT COUNT(*) FROM user_follows followers WHERE followers.followed_id=sp.user_id) AS followerCount,EXISTS(SELECT 1 FROM user_follows following WHERE following.follower_id=? AND following.followed_id=sp.user_id) AS isFollowing FROM social_profiles sp LEFT JOIN member_profiles mp ON mp.user_id=sp.user_id LEFT JOIN specialty_categories sc ON sc.id=sp.specialty_category_id WHERE "+where.join(" AND ")+" ORDER BY followerCount DESC,sp.handle COLLATE NOCASE LIMIT ?")
+          .bind(viewerId,...bindings,limit).all<any>();
+        return json({members:rows.results||[]});
+      }
+
+      if(url.pathname==="/api/rounds/bookmarks"&&request.method==="GET"){
+        const sessionResult=await requireSession(request,env,url.origin);
+        if(sessionResult.ok===false)return sessionResult.response;
+        const viewerId=sessionResult.user.id;
+        const limit=Math.max(1,Math.min(50,Number.parseInt(url.searchParams.get("limit")||"25",10)||25));
+        const rows=await env.DB!.prepare("SELECT p.id,p.author_id AS authorId,p.post_type AS postType,p.title,p.clinical_summary AS clinicalSummary,p.approach,p.outcome,p.clinical_question AS clinicalQuestion,p.anatomical_region AS anatomicalRegion,p.pathology,p.flap_method AS flapMethod,p.age_range AS ageRange,p.sex,p.created_at AS createdAt,sp.handle,mp.display_name AS displayName,sp.seniority,sp.country_code AS countryCode,sc.label AS specialtyLabel,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='like') AS likes,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='insightful') AS insightful,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='clinical_pearl') AS clinicalPearls,(SELECT COUNT(*) FROM post_comments c WHERE c.post_id=p.id AND c.moderation_status='visible' AND c.deleted_at IS NULL) AS commentCount,(SELECT reaction_type FROM post_reactions mine WHERE mine.post_id=p.id AND mine.user_id=?) AS myReaction,EXISTS(SELECT 1 FROM user_follows f WHERE f.follower_id=? AND f.followed_id=p.author_id) AS isFollowing,1 AS isBookmarked FROM post_bookmarks b JOIN social_posts p ON p.id=b.post_id JOIN social_profiles sp ON sp.user_id=p.author_id LEFT JOIN member_profiles mp ON mp.user_id=p.author_id LEFT JOIN specialty_categories sc ON sc.id=p.specialty_category_id WHERE b.user_id=? AND p.moderation_status='visible' AND p.deleted_at IS NULL AND sp.account_status='active' AND NOT EXISTS(SELECT 1 FROM user_blocks block WHERE (block.blocker_id=? AND block.blocked_id=p.author_id) OR (block.blocker_id=p.author_id AND block.blocked_id=?)) ORDER BY b.created_at DESC,b.post_id DESC LIMIT ?")
+          .bind(viewerId,viewerId,viewerId,viewerId,viewerId,limit).all<any>();
+        return json({posts:rows.results||[]});
+      }
+
+      if(url.pathname==="/api/rounds/notifications"&&request.method==="GET"){
+        const sessionResult=await requireSession(request,env,url.origin);
+        if(sessionResult.ok===false)return sessionResult.response;
+        const viewerId=sessionResult.user.id;
+        const limit=Math.max(1,Math.min(50,Number.parseInt(url.searchParams.get("limit")||"30",10)||30));
+        const rows=await env.DB!.prepare("SELECT n.id,n.kind,n.payload_json AS payloadJson,n.created_at AS createdAt,n.read_at AS readAt,actorSp.handle AS actorHandle,actorMp.display_name AS actorDisplayName,p.title AS postTitle,c.body AS commentBody FROM notifications n LEFT JOIN social_profiles actorSp ON actorSp.user_id=n.actor_id LEFT JOIN member_profiles actorMp ON actorMp.user_id=n.actor_id LEFT JOIN social_posts p ON p.id=n.post_id LEFT JOIN post_comments c ON c.id=n.comment_id WHERE n.recipient_id=? AND (n.actor_id IS NULL OR NOT EXISTS(SELECT 1 FROM user_blocks b WHERE (b.blocker_id=? AND b.blocked_id=n.actor_id) OR (b.blocker_id=n.actor_id AND b.blocked_id=?))) ORDER BY n.created_at DESC,n.id DESC LIMIT ?")
+          .bind(viewerId,viewerId,viewerId,limit).all<any>();
+        return json({notifications:rows.results||[],unreadCount:(rows.results||[]).filter((item:any)=>!item.readAt).length});
+      }
+      if(url.pathname==="/api/rounds/notifications/read"&&request.method==="POST"){
+        const sessionResult=await requireSession(request,env,url.origin);
+        if(sessionResult.ok===false)return sessionResult.response;
+        let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+        if(!isRoundsRecord(body))return json({error:"invalid_json"},400);
+        if(body.markAll===true){
+          await env.DB!.prepare("UPDATE notifications SET read_at=COALESCE(read_at,CURRENT_TIMESTAMP) WHERE recipient_id=?").bind(sessionResult.user.id).run();
+        }else if(typeof body.notificationId==="string"&&body.notificationId){
+          await env.DB!.prepare("UPDATE notifications SET read_at=COALESCE(read_at,CURRENT_TIMESTAMP) WHERE id=? AND recipient_id=?").bind(body.notificationId,sessionResult.user.id).run();
+        }else return json({error:"invalid_notification_read_request"},400);
+        return json({updated:true});
+      }
+
       if(url.pathname==="/api/rounds/categories"&&request.method==="GET"){
         const rows=await env.DB!.prepare("SELECT id,slug,label,curriculum_domain_id AS curriculumDomainId FROM specialty_categories WHERE is_active=1 ORDER BY sort_order,label").all<any>();
         return json({categories:rows.results||[]});

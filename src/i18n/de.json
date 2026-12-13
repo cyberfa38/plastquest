@@ -350,5 +350,7 @@
   "lessonVisual.step": "Schritt",
   "lessonVisual.knowledgeCheck": "Wissenscheck",
   "lessonVisual.hotspot": "Anatomischer Punkt",
-  "lessonVisual.imageAlt": "Klinische Lehrillustration"
+  "lessonVisual.imageAlt": "Klinische Lehrillustration",
+  "lessonVisual.before": "Vorher",
+  "lessonVisual.after": "Nachher"
 }

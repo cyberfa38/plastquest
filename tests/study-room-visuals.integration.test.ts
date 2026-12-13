@@ -45,6 +45,8 @@ describe("Study Room visual security and storage failure handling",()=>{
   const id="revoke-"+Date.now()+"-"+(++counter),key="approved/visual-security-test/"+id+".webp",sha="c".repeat(64);
   await insertVisual(id,"approved");
   await env.DB.prepare("INSERT INTO study_room_visual_assets(id,visual_id,role,r2_key,approved_r2_key,sha256,width,height) VALUES(?,?,'primary',?,?,?,800,600)").bind("asset-"+id,id,"staging/"+id+".webp",key,sha).run();
+  const otherVisualId="hotspot-other-visual-"+suffix,otherAssetId="hotspot-other-asset-"+suffix;await insertVisual(otherVisualId,"needs_review");
+  await env.DB.prepare("INSERT INTO study_room_visual_assets(id,visual_id,role,r2_key,sha256,width,height,byte_size) VALUES(?,?,'primary',?,?,800,600,100)").bind(otherAssetId,otherVisualId,"staging/"+otherAssetId+".webp","d".repeat(64)).run();
   await (env as any).VISUALS.put(key,new Uint8Array([82,73,70,70,0,0,0,0,87,69,66,80]));
   let deletes=0,purges=0;const bucket={put:async()=>undefined,get:async()=>{throw Error("R2 get must not occur");},delete:async()=>{deletes++;throw Error("injected R2 delete failure");}} as any;
   await revokeVisualAssets(env.DB,bucket,id,[{approved_r2_key:key}],async()=>{purges++;});
@@ -87,7 +89,7 @@ describe("Study Room hotspot API validation and approval lock",()=>{
   expect((await req(path,"POST",admin.cookie,{...payload,yPercent:100.1})).status).toBe(400);
   expect((await req(path,"POST",admin.cookie,{...payload,emphasis:"artery"})).status).toBe(400);
   expect((await req(path,"POST",admin.cookie,{...payload,label:{en:"Only English"}})).status).toBe(400);
-  expect((await req(path,"POST",admin.cookie,{...payload,assetId:"asset-from-another-visual"})).status).toBe(400);
+  expect((await req(path,"POST",admin.cookie,{...payload,assetId:otherAssetId})).status).toBe(400);
   const created=await req(path,"POST",admin.cookie,payload);expect(created.status).toBe(201);
   const saved=await created.json() as {id:string};
   expect((await req(path+"/"+saved.id,"PATCH",undefined,{xPercent:101})).status).toBe(401);

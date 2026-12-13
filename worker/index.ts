@@ -911,9 +911,9 @@ export default {
         "access-control-allow-origin": requestOrigin,
         "access-control-allow-credentials": "true",
         "access-control-allow-methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
-        "access-control-allow-headers": "content-type, authorization, idempotency-key",
+        "access-control-allow-headers": request.headers.get("access-control-request-headers") || "content-type, authorization, idempotency-key",
         "access-control-max-age": "600",
-        "vary": "Origin",
+        "vary": "Origin, Access-Control-Request-Headers",
         "cache-control": "no-store",
       }});
     }
@@ -3410,7 +3410,9 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
       const headers = new Headers(response.headers);
       headers.set("access-control-allow-origin", requestOrigin);
       headers.set("access-control-allow-credentials", "true");
-      headers.set("vary", "Origin");
+      const existingVary = headers.get("vary");
+      if (!existingVary) headers.set("vary", "Origin");
+      else if (!existingVary.toLowerCase().split(",").map(value => value.trim()).includes("origin")) headers.set("vary", existingVary + ", Origin");
       return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
     }
     return response;

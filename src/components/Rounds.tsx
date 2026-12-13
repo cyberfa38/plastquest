@@ -304,11 +304,11 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
     return post.postType==="question"&&post.discussionCategory===contentFilter;
   }),[posts,contentFilter]);
 
-  if(!signedIn)return <div className="page rounds-page"><section className="rounds-welcome"><div className="rounds-kicker"><Activity size={15}/> PLASTQUEST ROUNDS</div><h1>Clinical discussion, built for surgeons.</h1><p>Share structured, text-only case discussions, learn from colleagues and build a searchable clinical knowledge network.</p><button className="rounds-primary" onClick={onSignIn}>Sign in to join Rounds</button></section></div>;
+  if(!signedIn)return <div className="page rounds-page"><section className="rounds-welcome"><div className="rounds-kicker"><Activity size={15}/> PLASTQUEST COMMUNITY</div><h1>{t('nav.community')}</h1><p>Connect with colleagues, share experience and join professional discussions.</p><button className="rounds-primary" onClick={onSignIn}>Sign in to join Community</button></section></div>;
 
   return <div className="page rounds-page">
     <header className="rounds-hero">
-      <div><div className="rounds-kicker"><Activity size={15}/> PLASTQUEST COMMUNITY</div><h1>Rounds</h1><p>Daily conversations, exam prep, clinical cases and peer-to-peer learning.</p></div>
+      <div><div className="rounds-kicker"><Activity size={15}/> PLASTQUEST COMMUNITY</div><h1>{t('nav.community')}</h1><p>Daily conversations, exam preparation, clinical cases and peer-to-peer learning.</p></div>
       <div className="rounds-profile-chip">{profile?.avatar?<AvatarPreview value={profile.avatar} size={44}/>:<span>{profile?.displayName?.slice(0,1)||"S"}</span>}<div><b>{profile?.displayName||"Surgeon"}</b></div></div>
     </header>
     <section className="rounds-announcements"><div className="rounds-announcements-heading"><div><span className="rounds-kicker"><Megaphone size={14}/> {t("rounds.official")}</span><h2>{t("rounds.announcements")}</h2><p>{t("rounds.announcementIntro")}</p></div>{profile?.isAdmin&&<button type="button" className="rounds-announcement-create" onClick={()=>setAnnouncementOpen(v=>!v)}><Megaphone size={15}/>{announcementOpen?t("rounds.close"):t("rounds.newAnnouncement")}</button>}</div>

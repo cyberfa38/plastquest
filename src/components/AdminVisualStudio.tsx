@@ -58,9 +58,17 @@ export default function AdminVisualStudio(){
    if(!visual){
     const created=await api('/api/admin/visuals',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:manifest.id,lessonId:manifest.lessonId,sectionId:manifest.sectionId,placement:manifest.placement,category:manifest.category,mode:manifest.mode,provenance:manifest.provenance,title:manifest.title,caption:manifest.caption,objective:manifest.objective,sourceIds:[]})});
     visual={id:created.id||manifest.id,status:created.status,assets:[],hotspots:[]};
+   }else if(visual.lesson_id!==manifest.lessonId||visual.section_id!==manifest.sectionId||visual.placement!==manifest.placement){
+    throw new Error('The prepared visual ID is already linked to different lesson content. No changes were made.');
    }
    if(visual.status==='approved')throw new Error('This visual is already approved. Create a new version before replacing it.');
-   if(!(visual.assets||[]).some((asset:Asset)=>asset.id===manifest.asset.id)){
+   const existingAsset=(visual.assets||[]).find((asset:Asset)=>asset.id===manifest.asset.id);
+   if(existingAsset){
+    const digest=await crypto.subtle.digest('SHA-256',await webp.arrayBuffer());
+    const checksum=Array.from(new Uint8Array(digest)).map(value=>value.toString(16).padStart(2,'0')).join('');
+    if(existingAsset.sha256!==checksum)throw new Error('A different image is already staged under this asset ID. No overwrite was attempted.');
+   }
+   if(!existingAsset){
     const form=new FormData();form.set('visualId',manifest.id);form.set('assetId',manifest.asset.id);form.set('role',manifest.asset.role);form.set('sortOrder',String(manifest.asset.sortOrder));form.set('file',webp);form.set('altJson',JSON.stringify(manifest.asset.alt));form.set('labelJson','{}');form.set('descriptionJson','{}');form.set('isAiGenerated','true');
     await api('/api/admin/visuals/upload',{method:'POST',body:form});
    }

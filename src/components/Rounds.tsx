@@ -1,0 +1,226 @@
+import { useCallback, useEffect, useMemo, useState } from "react";
+import {
+  Activity, Bookmark, Check, ChevronDown, CircleAlert, FileText, Heart,
+  MessageCircle, Search, Send, ShieldAlert, Sparkles, Stethoscope,
+  ThumbsUp, UserMinus, UserPlus, X,
+} from "lucide-react";
+import "./Rounds.css";
+
+type Profile={handle:string;bio:string;countryCode:string|null;seniority:string;accountStatus:string;specialtyCategoryId:string|null;specialtyLabel:string|null;displayName:string};
+type Category={id:string;slug:string;label:string;curriculumDomainId:string|null};
+type Post={
+  id:string;postType:string;title:string;clinicalSummary:string;approach:string;outcome:string;
+  clinicalQuestion:string;anatomicalRegion:string;pathology:string;flapMethod:string;
+  ageRange:string|null;sex:string|null;createdAt:string;handle:string;displayName:string;
+  seniority:string;countryCode:string|null;specialtyLabel:string|null;likes:number;
+  insightful:number;clinicalPearls:number;commentCount:number;myReaction:string|null;
+};
+type Comment={id:string;postId:string;parentCommentId:string|null;body:string;createdAt:string;handle:string;displayName:string;insightful:number;myReaction:string|null};
+type Props={signedIn:boolean;onSignIn:()=>void;onOpenAtlas:()=>void;onOpenStudyRoom:()=>void};
+const PRIVACY_VERSION="rounds-case-privacy-v1";
+const emptyDraft={
+  postType:"case",title:"",clinicalSummary:"",approach:"",outcome:"",clinicalQuestion:"",
+  anatomicalRegion:"",pathology:"",flapMethod:"",specialtyCategoryId:"",
+  ageRange:"",sex:"",
+};
+const errorText=(payload:any,fallback:string)=>payload?.message||payload?.error||fallback;
+
+export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:Props){
+  const [profile,setProfile]=useState<Profile|null>(null);
+  const [categories,setCategories]=useState<Category[]>([]);
+  const [posts,setPosts]=useState<Post[]>([]);
+  const [tab,setTab]=useState<"for_you"|"following">("for_you");
+  const [query,setQuery]=useState("");
+  const [appliedQuery,setAppliedQuery]=useState("");
+  const [region,setRegion]=useState("");
+  const [specialty,setSpecialty]=useState("");
+  const [loading,setLoading]=useState(true);
+  const [error,setError]=useState("");
+  const [composerOpen,setComposerOpen]=useState(false);
+  const [draft,setDraft]=useState(emptyDraft);
+  const [privacyAttested,setPrivacyAttested]=useState(false);
+  const [saving,setSaving]=useState(false);
+  const [commentsFor,setCommentsFor]=useState<string|null>(null);
+  const [comments,setComments]=useState<Record<string,Comment[]>>({});
+  const [commentDraft,setCommentDraft]=useState("");
+  const [commentAttested,setCommentAttested]=useState(false);
+  const [busy,setBusy]=useState("");
+  const [notice,setNotice]=useState("");
+
+  const loadProfile=useCallback(async()=>{
+    const response=await fetch("/api/rounds/profile",{credentials:"include",cache:"no-store"});
+    const payload=await response.json().catch(()=>null);
+    if(!response.ok)throw new Error(errorText(payload,"Profile unavailable"));
+    setProfile(payload.profile||null);
+  },[]);
+  const loadFeed=useCallback(async()=>{
+    if(!signedIn){setPosts([]);setLoading(false);return;}
+    setLoading(true);setError("");
+    try{
+      const params=new URLSearchParams({limit:"25",tab:tab==="following"?"following":"all"});
+      if(appliedQuery)params.set("q",appliedQuery);
+      if(region)params.set("region",region);
+      if(specialty)params.set("specialty",specialty);
+      const response=await fetch("/api/rounds/feed?"+params.toString(),{credentials:"include",cache:"no-store"});
+      const payload=await response.json().catch(()=>null);
+      if(!response.ok)throw new Error(errorText(payload,"Could not load Rounds"));
+      setPosts(payload.posts||[]);
+    }catch(e){setError(e instanceof Error?e.message:"Could not load Rounds");}
+    finally{setLoading(false);}
+  },[signedIn,tab,appliedQuery,region,specialty]);
+
+  useEffect(()=>{
+    if(!signedIn)return;
+    let active=true;
+    Promise.all([
+      fetch("/api/rounds/categories",{credentials:"include"}).then(r=>r.json()),
+      loadProfile(),
+    ]).then(([taxonomy])=>{if(active)setCategories(taxonomy.categories||[]);})
+      .catch(e=>{if(active)setError(e instanceof Error?e.message:"Rounds is unavailable");});
+    return()=>{active=false;};
+  },[signedIn,loadProfile]);
+  useEffect(()=>{void loadFeed();},[loadFeed]);
+
+  const updateDraft=(key:keyof typeof emptyDraft,value:string)=>setDraft(current=>({...current,[key]:value}));
+  const submitPost=async(e:React.FormEvent)=>{
+    e.preventDefault();setSaving(true);setError("");setNotice("");
+    try{
+      const response=await fetch("/api/rounds/posts",{method:"POST",credentials:"include",headers:{"content-type":"application/json"},body:JSON.stringify({...draft,ageRange:draft.ageRange||null,sex:draft.sex||null,specialtyCategoryId:draft.specialtyCategoryId||null,privacyAttested,privacyAttestationVersion:PRIVACY_VERSION})});
+      const payload=await response.json().catch(()=>null);
+      if(!response.ok)throw new Error(errorText(payload,"Could not publish the case"));
+      setDraft(emptyDraft);setPrivacyAttested(false);setComposerOpen(false);setNotice("Your clinical discussion has been published.");
+      await loadFeed();
+    }catch(e){setError(e instanceof Error?e.message:"Could not publish the case");}
+    finally{setSaving(false);}
+  };
+  const loadComments=async(postId:string)=>{
+    if(commentsFor===postId){setCommentsFor(null);return;}
+    setCommentsFor(postId);
+    if(comments[postId])return;
+    try{
+      const response=await fetch("/api/rounds/posts/"+encodeURIComponent(postId)+"/comments",{credentials:"include"});
+      const payload=await response.json();
+      if(!response.ok)throw new Error(payload.error||"Comments unavailable");
+      setComments(current=>({...current,[postId]:payload.comments||[]}));
+    }catch(e){setError(e instanceof Error?e.message:"Comments unavailable");}
+  };
+  const submitComment=async(postId:string)=>{
+    if(!commentDraft.trim()||!commentAttested)return;
+    setBusy("comment:"+postId);setError("");
+    try{
+      const response=await fetch("/api/rounds/posts/"+encodeURIComponent(postId)+"/comments",{method:"POST",credentials:"include",headers:{"content-type":"application/json"},body:JSON.stringify({body:commentDraft,privacyAttested:true,privacyAttestationVersion:PRIVACY_VERSION})});
+      const payload=await response.json().catch(()=>null);
+      if(!response.ok)throw new Error(errorText(payload,"Could not add comment"));
+      setCommentDraft("");setCommentAttested(false);
+      const refreshed=await fetch("/api/rounds/posts/"+encodeURIComponent(postId)+"/comments",{credentials:"include"});
+      const data=await refreshed.json();setComments(current=>({...current,[postId]:data.comments||[]}));
+      await loadFeed();
+    }catch(e){setError(e instanceof Error?e.message:"Could not add comment");}
+    finally{setBusy("");}
+  };
+  const react=async(post:Post,reactionType:string)=>{
+    setBusy("reaction:"+post.id);
+    try{
+      const response=await fetch("/api/rounds/reactions",{method:"POST",credentials:"include",headers:{"content-type":"application/json"},body:JSON.stringify({targetType:"post",targetId:post.id,reactionType})});
+      const payload=await response.json().catch(()=>null);if(!response.ok)throw new Error(payload?.error||"Reaction failed");
+      await loadFeed();
+    }catch(e){setError(e instanceof Error?e.message:"Reaction failed");}
+    finally{setBusy("");}
+  };
+  const bookmark=async(postId:string)=>{
+    setBusy("bookmark:"+postId);
+    try{
+      const response=await fetch("/api/rounds/bookmarks",{method:"POST",credentials:"include",headers:{"content-type":"application/json"},body:JSON.stringify({postId})});
+      const payload=await response.json().catch(()=>null);if(!response.ok)throw new Error(payload?.error||"Could not save case");
+      setNotice("Case saved to your bookmarks.");
+    }catch(e){setError(e instanceof Error?e.message:"Could not save case");}
+    finally{setBusy("");}
+  };
+  const follow=async(userId:string)=>{
+    setBusy("follow:"+userId);
+    try{
+      const response=await fetch("/api/rounds/follows",{method:"POST",credentials:"include",headers:{"content-type":"application/json"},body:JSON.stringify({userId,action:"follow"})});
+      const payload=await response.json().catch(()=>null);if(!response.ok)throw new Error(payload?.error||"Could not follow member");
+      setNotice("You are now following this surgeon.");
+    }catch(e){setError(e instanceof Error?e.message:"Could not follow member");}
+    finally{setBusy("");}
+  };
+  const report=async(post:Post)=>{
+    if(!window.confirm("Report this clinical discussion for moderator review?"))return;
+    try{
+      const response=await fetch("/api/rounds/reports",{method:"POST",credentials:"include",headers:{"content-type":"application/json"},body:JSON.stringify({targetType:"post",targetId:post.id,reason:"other",details:""})});
+      const payload=await response.json().catch(()=>null);if(!response.ok)throw new Error(payload?.error||"Report failed");
+      setNotice("Report sent to the moderation team.");
+    }catch(e){setError(e instanceof Error?e.message:"Report failed");}
+  };
+  const block=async(post:Post)=>{
+    if(!window.confirm("Block @"+post.handle+"? Their content will no longer appear to you, and yours will be hidden from them."))return;
+    try{
+      const response=await fetch("/api/rounds/blocks",{method:"POST",credentials:"include",headers:{"content-type":"application/json"},body:JSON.stringify({userId:post.authorId,action:"block"})});
+      const payload=await response.json().catch(()=>null);if(!response.ok)throw new Error(payload?.error||"Block failed");
+      setNotice("Member blocked.");await loadFeed();
+    }catch(e){setError(e instanceof Error?e.message:"Block failed");}
+  };
+  const dateLabel=(value:string)=>{const date=new Date(value.replace(" ","T")+"Z");return Number.isNaN(date.getTime())?"Recently":date.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});};
+  const filteredPosts=useMemo(()=>posts,[posts]);
+
+  if(!signedIn)return <div className="page rounds-page"><section className="rounds-welcome"><div className="rounds-kicker"><Activity size={15}/> PLASTQUEST ROUNDS</div><h1>Clinical discussion, built for surgeons.</h1><p>Share structured, text-only case discussions, learn from colleagues and build a searchable clinical knowledge network.</p><button className="rounds-primary" onClick={onSignIn}>Sign in to join Rounds</button></section></div>;
+
+  return <div className="page rounds-page">
+    <header className="rounds-hero">
+      <div><div className="rounds-kicker"><Activity size={15}/> PLASTQUEST COMMUNITY</div><h1>Rounds</h1><p>Clinical cases, surgical thinking and peer-to-peer learning.</p></div>
+      <div className="rounds-profile-chip"><span>{profile?.displayName?.slice(0,1)||"S"}</span><div><b>{profile?.displayName||"Surgeon"}</b><small>@{profile?.handle||"loading"}</small></div></div>
+    </header>
+    <div className="rounds-safety-note"><ShieldAlert size={17}/><span><b>Text-only clinical discussion.</b> Never share patient names, exact dates, record numbers or details that could identify a patient. Photo and video uploads are not available.</span></div>
+    {notice&&<div className="rounds-notice"><Check size={15}/>{notice}<button onClick={()=>setNotice("")} aria-label="Dismiss"><X size={14}/></button></div>}
+    {error&&<div className="rounds-error" role="alert"><CircleAlert size={15}/>{error}<button onClick={()=>setError("")} aria-label="Dismiss"><X size={14}/></button></div>}
+    <div className="rounds-toolbar">
+      <div className="rounds-tabs"><button className={tab==="for_you"?"active":""} onClick={()=>setTab("for_you")}>For you</button><button className={tab==="following"?"active":""} onClick={()=>setTab("following")}>Following</button></div>
+      <button className="rounds-compose-trigger" onClick={()=>setComposerOpen(v=>!v)}><FileText size={16}/>{composerOpen?"Close composer":"Share a case"}</button>
+    </div>
+    {composerOpen&&<form className="rounds-composer" onSubmit={submitPost}>
+      <div className="rounds-composer-heading"><div><span className="rounds-kicker">STRUCTURED CLINICAL POST</span><h2>Start a discussion</h2></div><button type="button" className="rounds-icon-button" onClick={()=>setComposerOpen(false)} aria-label="Close"><X size={18}/></button></div>
+      <div className="rounds-form-grid">
+        <label>Post type<select value={draft.postType} onChange={e=>updateDraft("postType",e.target.value)}><option value="case">Clinical case</option><option value="technique">Surgical technique</option><option value="complication">Complication / salvage</option><option value="question">Clinical question</option></select></label>
+        <label>Specialty<select value={draft.specialtyCategoryId} onChange={e=>updateDraft("specialtyCategoryId",e.target.value)}><option value="">Select specialty</option>{categories.map(c=><option key={c.id} value={c.id}>{c.label}</option>)}</select></label>
+        <label className="rounds-field-wide">Title<input required minLength={5} maxLength={160} value={draft.title} onChange={e=>updateDraft("title",e.target.value)} placeholder="e.g. Distal third leg defect with exposed hardware"/></label>
+        <label>Anatomical region<input required maxLength={80} value={draft.anatomicalRegion} onChange={e=>updateDraft("anatomicalRegion",e.target.value)} placeholder="e.g. Distal lower limb"/></label>
+        <label>Defect / pathology<input maxLength={120} value={draft.pathology} onChange={e=>updateDraft("pathology",e.target.value)} placeholder="e.g. Traumatic soft tissue defect"/></label>
+        <label>Flap / method<input maxLength={120} value={draft.flapMethod} onChange={e=>updateDraft("flapMethod",e.target.value)} placeholder="e.g. Free ALT flap"/></label>
+        <label>Patient age band<select value={draft.ageRange} onChange={e=>updateDraft("ageRange",e.target.value)}><option value="">Not specified</option><option value="0-17">0–17</option><option value="18-29">18–29</option><option value="30-49">30–49</option><option value="50-69">50–69</option><option value="70+">70+</option></select></label>
+        <label>Sex (optional)<select value={draft.sex} onChange={e=>updateDraft("sex",e.target.value)}><option value="">Not specified</option><option value="female">Female</option><option value="male">Male</option><option value="intersex">Intersex</option><option value="unknown">Unknown</option></select></label>
+        <label className="rounds-field-wide">Clinical summary<textarea required minLength={20} maxLength={4000} rows={3} value={draft.clinicalSummary} onChange={e=>updateDraft("clinicalSummary",e.target.value)} placeholder="Describe the clinical problem without identifying details."/></label>
+        <label className="rounds-field-wide">Plan / approach<textarea maxLength={4000} rows={3} value={draft.approach} onChange={e=>updateDraft("approach",e.target.value)} placeholder="Assessment, options and your chosen approach."/></label>
+        <label className="rounds-field-wide">Outcome / follow-up<textarea maxLength={2000} rows={2} value={draft.outcome} onChange={e=>updateDraft("outcome",e.target.value)} placeholder="Use relative timing only, e.g. postoperative week 2."/></label>
+        <label className="rounds-field-wide">Clinical question<textarea maxLength={1200} rows={2} value={draft.clinicalQuestion} onChange={e=>updateDraft("clinicalQuestion",e.target.value)} placeholder="What would you like colleagues to discuss?"/></label>
+      </div>
+      <label className="rounds-attestation"><input type="checkbox" checked={privacyAttested} onChange={e=>setPrivacyAttested(e.target.checked)}/><span>I confirm this text contains no patient name, exact date, record number, contact details, institution identifier or indirect identifier that could reasonably identify a patient.</span></label>
+      <div className="rounds-composer-footer"><small>Text only · No images or videos · Your post is visible to signed-in members.</small><button className="rounds-primary" type="submit" disabled={saving||!privacyAttested}>{saving?"Publishing…":"Publish discussion"}<Send size={15}/></button></div>
+    </form>}
+    <div className="rounds-search-row">
+      <form onSubmit={e=>{e.preventDefault();setAppliedQuery(query.trim());}}><Search size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search cases, anatomy, pathology or flap…"/><button type="submit">Search</button></form>
+      <select value={region} onChange={e=>setRegion(e.target.value)} aria-label="Filter by anatomical region"><option value="">All regions</option>{["Head & neck","Breast","Hand","Trunk","Upper limb","Lower limb","Perineum"].map(x=><option key={x}>{x}</option>)}</select>
+      <select value={specialty} onChange={e=>setSpecialty(e.target.value)} aria-label="Filter by specialty"><option value="">All specialties</option>{categories.map(c=><option key={c.id} value={c.id}>{c.label}</option>)}</select>
+    </div>
+    {loading?<div className="rounds-empty"><Sparkles size={22}/><b>Loading clinical discussions…</b></div>:
+      filteredPosts.length===0?<div className="rounds-empty"><Stethoscope size={24}/><b>{tab==="following"?"No discussions from followed surgeons yet.":"The first case can start here."}</b><p>Share a structured case or follow a colleague to build your clinical feed.</p><button className="rounds-primary" onClick={()=>setComposerOpen(true)}>Create the first discussion</button></div>:
+      <div className="rounds-feed">{filteredPosts.map(post=><article className="rounds-post" key={post.id}>
+        <div className="rounds-post-head"><div className="rounds-author-avatar">{(post.displayName||"S").slice(0,1).toUpperCase()}</div><div className="rounds-author"><b>{post.displayName||"Surgeon"}</b><small>@{post.handle} · {post.seniority} · {dateLabel(post.createdAt)}</small></div><span className="rounds-post-type">{post.postType}</span><button className="rounds-more" title="Report discussion" onClick={()=>void report(post)}><ShieldAlert size={16}/></button><button className="rounds-more" title="Block member" onClick={()=>void block(post)}><UserMinus size={16}/></button></div>
+        <div className="rounds-post-tags"><span>{post.anatomicalRegion}</span>{post.specialtyLabel&&<span>{post.specialtyLabel}</span>}{post.pathology&&<span>{post.pathology}</span>}{post.flapMethod&&<span className="highlight">{post.flapMethod}</span>}</div>
+        <h2>{post.title}</h2><div className="rounds-post-section"><b>Clinical summary</b><p>{post.clinicalSummary}</p></div>
+        {post.approach&&<div className="rounds-post-section"><b>Plan / approach</b><p>{post.approach}</p></div>}
+        {post.outcome&&<div className="rounds-post-section"><b>Outcome</b><p>{post.outcome}</p></div>}
+        {post.clinicalQuestion&&<div className="rounds-question"><Sparkles size={15}/><span>{post.clinicalQuestion}</span></div>}
+        {(post.ageRange||post.sex)&&<div className="rounds-demographics">{post.ageRange&&<span>Age band: {post.ageRange}</span>}{post.sex&&<span>Sex: {post.sex}</span>}</div>}
+        <div className="rounds-post-actions">
+          <button disabled={busy==="reaction:"+post.id} onClick={()=>void react(post,"like")} className={post.myReaction==="like"?"selected":""}><Heart size={15}/>{post.likes||0}</button>
+          <button disabled={busy==="reaction:"+post.id} onClick={()=>void react(post,"insightful")} className={post.myReaction==="insightful"?"selected":""}><ThumbsUp size={15}/>{post.insightful||0}</button>
+          <button disabled={busy==="reaction:"+post.id} onClick={()=>void react(post,"clinical_pearl")} className={post.myReaction==="clinical_pearl"?"selected":""}><Sparkles size={15}/>{post.clinicalPearls||0}</button>
+          <button onClick={()=>void loadComments(post.id)}><MessageCircle size={15}/>{post.commentCount||0} Comments</button>
+          <button disabled={busy==="bookmark:"+post.id} onClick={()=>void bookmark(post.id)}><Bookmark size={15}/>Save</button>
+        </div>
+        {(post.flapMethod||post.approach)&&<div className="rounds-learning-links"><button onClick={onOpenAtlas}><Activity size={14}/> Open Free Flap Atlas</button><button onClick={onOpenStudyRoom}><FileText size={14}/> Continue in Study Room</button></div>}
+        {commentsFor===post.id&&<section className="rounds-comments"><h3>Case discussion</h3>{(comments[post.id]||[]).map(comment=><div className="rounds-comment" key={comment.id}><div><b>{comment.displayName||"Surgeon"}</b><small>@{comment.handle} · {dateLabel(comment.createdAt)}</small></div><p>{comment.body}</p></div>)}<textarea value={commentDraft} onChange={e=>setCommentDraft(e.target.value)} maxLength={2000} rows={2} placeholder="Add a clinical insight or question…"/><label className="rounds-attestation compact"><input type="checkbox" checked={commentAttested} onChange={e=>setCommentAttested(e.target.checked)}/><span>I confirm this comment contains no patient-identifying information.</span></label><button className="rounds-primary" disabled={!commentDraft.trim()||!commentAttested||busy==="comment:"+post.id} onClick={()=>void submitComment(post.id)}>Add comment<Send size={14}/></button></section>}
+      </article>)}</div>}
+  </div>;
+}

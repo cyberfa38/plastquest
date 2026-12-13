@@ -42,6 +42,10 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
   const [composerOpen,setComposerOpen]=useState(false);
   const [draft,setDraft]=useState(emptyDraft);
   const [privacyAttested,setPrivacyAttested]=useState(false);
+  const [pollEnabled,setPollEnabled]=useState(false);
+  const [pollQuestion,setPollQuestion]=useState("");
+  const [pollOptions,setPollOptions]=useState(["",""]);
+  const [pollAllowsMultiple,setPollAllowsMultiple]=useState(false);
   const [saving,setSaving]=useState(false);
   const [commentsFor,setCommentsFor]=useState<string|null>(null);
   const [comments,setComments]=useState<Record<string,Comment[]>>({});
@@ -101,10 +105,10 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
   const submitPost=async(e:FormEvent)=>{
     e.preventDefault();setSaving(true);setError("");setNotice("");
     try{
-      const response=await fetch("/api/rounds/posts",{method:"POST",credentials:"include",headers:{"content-type":"application/json"},body:JSON.stringify({...draft,ageRange:draft.ageRange||null,sex:draft.sex||null,specialtyCategoryId:draft.specialtyCategoryId||null,privacyAttested,privacyAttestationVersion:PRIVACY_VERSION})});
+      const response=await fetch("/api/rounds/posts",{method:"POST",credentials:"include",headers:{"content-type":"application/json"},body:JSON.stringify({...draft,ageRange:draft.ageRange||null,sex:draft.sex||null,specialtyCategoryId:draft.specialtyCategoryId||null,poll:pollEnabled?{question:pollQuestion,options:pollOptions,allowsMultiple:pollAllowsMultiple}:null,privacyAttested,privacyAttestationVersion:PRIVACY_VERSION})});
       const payload=await response.json().catch(()=>null);
       if(!response.ok)throw new Error(errorText(payload,"Could not publish the case"));
-      setDraft(emptyDraft);setPrivacyAttested(false);setComposerOpen(false);setNotice("Your clinical discussion has been published.");
+      setDraft(emptyDraft);setPrivacyAttested(false);setPollEnabled(false);setPollQuestion("");setPollOptions(["",""]);setPollAllowsMultiple(false);setComposerOpen(false);setNotice("Your clinical discussion has been published.");
       await loadFeed();
     }catch(e){setError(e instanceof Error?e.message:"Could not publish the case");}
     finally{setSaving(false);}
@@ -249,6 +253,15 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
         <label className="rounds-field-wide">Outcome / follow-up<textarea maxLength={2000} rows={2} value={draft.outcome} onChange={e=>updateDraft("outcome",e.target.value)} placeholder="Use relative timing only, e.g. postoperative week 2."/></label>
         <label className="rounds-field-wide">Clinical question<textarea maxLength={1200} rows={2} value={draft.clinicalQuestion} onChange={e=>updateDraft("clinicalQuestion",e.target.value)} placeholder="What would you like colleagues to discuss?"/></label>
       </div>
+      <section className="rounds-poll-builder">
+        <label className="rounds-poll-enable"><input type="checkbox" checked={pollEnabled} onChange={e=>{setPollEnabled(e.target.checked);if(e.target.checked)updateDraft("postType","question");}}/><span><b>Add a clinical decision poll</b><small>Invite colleagues to compare treatment options without sharing patient images.</small></span></label>
+        {pollEnabled&&<div className="rounds-poll-fields">
+          <label>Poll question<input required minLength={8} maxLength={300} value={pollQuestion} onChange={e=>setPollQuestion(e.target.value)} placeholder="Which reconstructive option would you choose?"/></label>
+          {pollOptions.map((option,index)=><label key={index}>Option {index+1}<div className="rounds-poll-option"><input required maxLength={100} value={option} onChange={e=>setPollOptions(current=>current.map((value,i)=>i===index?e.target.value:value))} placeholder={index===0?"Free ALT flap":"Free gracilis flap"}/>{pollOptions.length>2&&<button type="button" onClick={()=>setPollOptions(current=>current.filter((_,i)=>i!==index))} aria-label="Remove option"><X size={14}/></button>}</div></label>)}
+          {pollOptions.length<6&&<button type="button" className="rounds-poll-add" onClick={()=>setPollOptions(current=>[...current,""])}>+ Add option</button>}
+          <label className="rounds-poll-multiple"><input type="checkbox" checked={pollAllowsMultiple} onChange={e=>setPollAllowsMultiple(e.target.checked)}/> Allow multiple selections</label>
+        </div>}
+      </section>
       <label className="rounds-attestation"><input type="checkbox" checked={privacyAttested} onChange={e=>setPrivacyAttested(e.target.checked)}/><span>I confirm this text contains no patient name, exact date, record number, contact details, institution identifier or indirect identifier that could reasonably identify a patient.</span></label>
       <div className="rounds-composer-footer"><small>Text only · No images or videos · Your post is visible to signed-in members.</small><button className="rounds-primary" type="submit" disabled={saving||!privacyAttested}>{saving?"Publishing…":"Publish discussion"}<Send size={15}/></button></div>
     </form>}

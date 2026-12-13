@@ -57,6 +57,12 @@ describe("Rounds text-only social core",()=>{
       expect(response.status).toBe(422);
       expect(await response.json()).toMatchObject({error:"possible_patient_identifiers"});
     }
+    const abusive=await request("/api/rounds/posts","POST",author.cookie,postBody({clinicalSummary:"This is shit and should not be posted in a professional clinical forum."}));
+    expect(abusive.status).toBe(422);
+    expect(await abusive.json()).toMatchObject({error:"content_not_allowed"});
+    const spam=await request("/api/rounds/posts","POST",author.cookie,postBody({clinicalSummary:"Clinical discussion with links https://a.test https://b.test https://c.test"}));
+    expect(spam.status).toBe(422);
+    expect(await spam.json()).toMatchObject({error:"content_not_allowed"});
   });
   it("enforces same-post parent comments and a maximum of two discussion levels",async()=>{
     const author=await createUser("Post Author");

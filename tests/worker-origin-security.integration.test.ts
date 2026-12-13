@@ -13,6 +13,13 @@ describe("Worker origin and CORS security", () => {
     expect(response.headers.get("access-control-allow-origin")).toBeNull();
   });
 
+  it("does not trust development localhost origins in the production defaults", async () => {
+    const response = await worker.fetch(new Request("https://example.com/api/health", {
+      headers: { origin: "http://localhost:5173" },
+    }), env);
+    expect(response.status).toBe(403);
+  });
+
   it("answers credentialed preflight only for an explicit trusted origin", async () => {
     const response = await worker.fetch(new Request("https://example.com/api/account", {
       method: "OPTIONS",

@@ -40,8 +40,9 @@ describe("Rounds text-only social core",()=>{
     const author=await createUser("Rounds Author");
     const postId=await createPost(author);
     expect(postId[14]).toBe("7");
-    const fts=await env.DB.prepare("SELECT post_id FROM social_posts_fts WHERE social_posts_fts MATCH ?").bind('"fixation"').all<{post_id:string}>();
-    expect(fts.results?.some(row=>row.post_id===postId)).toBe(true);
+    const postRow=await env.DB.prepare("SELECT rowid FROM social_posts WHERE id=?").bind(postId).first<{rowid:number}>();
+    const fts=await env.DB.prepare("SELECT rowid FROM social_posts_fts WHERE social_posts_fts MATCH ?").bind('"fixation"').all<{rowid:number}>();
+    expect(fts.results?.some(row=>row.rowid===postRow?.rowid)).toBe(true);
     const feed=await request("/api/rounds/feed?q=fixation","GET",author.cookie);
     expect(feed.status).toBe(200);
     const payload=await feed.json() as {posts:Array<{id:string}>};
@@ -133,6 +134,7 @@ describe("Rounds text-only social core",()=>{
     const reporter=await createUser("Reporter To Delete");
     const author=await createUser("Author To Delete");
     const postId=await createPost(author);
+    const postRow=await env.DB.prepare("SELECT rowid FROM social_posts WHERE id=?").bind(postId).first<{rowid:number}>();
     const report=await request("/api/rounds/reports","POST",reporter.cookie,{targetType:"user",targetId:author.userId,reason:"other",details:"Impersonation concern."});
     expect(report.status).toBe(200);
     const reportId=(await report.json() as {id:string}).id;
@@ -145,7 +147,7 @@ describe("Rounds text-only social core",()=>{
       env.DB.prepare("SELECT COUNT(*) AS count FROM social_profiles WHERE user_id=?").bind(author.userId).first<{count:number}>(),
       env.DB.prepare("SELECT COUNT(*) AS count FROM social_posts WHERE author_id=?").bind(author.userId).first<{count:number}>(),
       env.DB.prepare("SELECT COUNT(*) AS count FROM post_comments WHERE author_id=?").bind(author.userId).first<{count:number}>(),
-      env.DB.prepare("SELECT COUNT(*) AS count FROM social_posts_fts WHERE post_id=?").bind(postId).first<{count:number}>(),
+      env.DB.prepare("SELECT COUNT(*) AS count FROM social_posts_fts WHERE rowid=?").bind(postRow?.rowid).first<{count:number}>(),
     ]);
     expect(counts.every(result=>result?.count===0)).toBe(true);
   });

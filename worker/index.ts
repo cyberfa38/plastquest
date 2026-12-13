@@ -727,13 +727,15 @@ const json = (data: unknown, status = 200) =>
 const PRODUCTION_ORIGIN = "https://plastquest.frknyldz38.workers.dev";
 function getAllowedOrigins(env: Env): string[] {
   const configured = (env.APP_ORIGINS || "").split(",").map(value => value.trim()).filter(Boolean);
+  let canonicalAuthOrigin = "";
+  try { canonicalAuthOrigin = env.BETTER_AUTH_URL ? new URL(env.BETTER_AUTH_URL).origin : ""; } catch {}
   return [...new Set([
     PRODUCTION_ORIGIN,
     "capacitor://localhost",
     "https://localhost",
     "http://localhost:5173",
     "http://127.0.0.1:5173",
-    env.BETTER_AUTH_URL ? env.BETTER_AUTH_URL.replace(/\/$/, "") : "",
+    canonicalAuthOrigin,
     ...configured,
   ].filter(Boolean))];
 }
@@ -911,7 +913,7 @@ export default {
         "access-control-allow-origin": requestOrigin,
         "access-control-allow-credentials": "true",
         "access-control-allow-methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
-        "access-control-allow-headers": "content-type, authorization",
+        "access-control-allow-headers": "content-type, authorization, idempotency-key",
         "access-control-max-age": "600",
         "vary": "Origin",
         "cache-control": "no-store",

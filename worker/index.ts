@@ -1373,6 +1373,7 @@ export default {
         if(await roundsUserIsBlocked(env.DB!,sessionResult.user.id,poll.authorId))return json({error:"member_blocked"},404);
         if(poll.isClosed)return json({error:"poll_closed"},409);
         if(!poll.allowsMultiple&&optionIds.length!==1)return json({error:"single_choice_poll"},400);
+        await ensureSocialProfile(env,sessionResult.user);
         const profile=await env.DB!.prepare("SELECT account_status FROM social_profiles WHERE user_id=?").bind(sessionResult.user.id).first<{account_status:string}>();
         if(profile?.account_status!=="active")return json({error:"voting_restricted"},403);
         const options=await env.DB!.prepare("SELECT id FROM post_poll_options WHERE poll_id=?").bind(pollVoteMatch[1]).all<{id:string}>();

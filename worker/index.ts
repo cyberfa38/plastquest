@@ -1306,7 +1306,7 @@ export default {
         await ensureSocialProfile(env,user);
         if (request.method === "GET") {
           const profile = await env.DB.prepare(
-            "SELECT sp.handle,sp.bio,sp.country_code AS countryCode,sp.seniority,sp.account_status AS accountStatus,sp.specialty_category_id AS specialtyCategoryId,sc.label AS specialtyLabel,mp.display_name AS displayName FROM social_profiles sp LEFT JOIN specialty_categories sc ON sc.id=sp.specialty_category_id LEFT JOIN member_profiles mp ON mp.user_id=sp.user_id WHERE sp.user_id=?"
+            "SELECT sp.user_id AS userId,sp.handle,sp.bio,sp.country_code AS countryCode,sp.seniority,sp.account_status AS accountStatus,sp.specialty_category_id AS specialtyCategoryId,sc.label AS specialtyLabel,mp.display_name AS displayName FROM social_profiles sp LEFT JOIN specialty_categories sc ON sc.id=sp.specialty_category_id LEFT JOIN member_profiles mp ON mp.user_id=sp.user_id WHERE sp.user_id=?"
           ).bind(user.id).first<any>();
           return json({ profile });
         }

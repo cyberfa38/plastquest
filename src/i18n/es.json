@@ -342,5 +342,13 @@
   "rounds.privacyConfirm": "Confirmo que este comentario no contiene información que identifique al paciente.",
   "rounds.posting": "Publicando…",
   "rounds.addComment": "Añadir comentario",
-  "nav.community": "Comunidad"
+  "nav.community": "Comunidad",
+  "lessonVisual.zoom": "Ampliar imagen",
+  "lessonVisual.close": "Cerrar imagen",
+  "lessonVisual.previous": "Anterior",
+  "lessonVisual.next": "Siguiente",
+  "lessonVisual.step": "Paso",
+  "lessonVisual.knowledgeCheck": "Comprobación de conocimientos",
+  "lessonVisual.hotspot": "Punto anatómico",
+  "lessonVisual.imageAlt": "Ilustración clínica educativa"
 }

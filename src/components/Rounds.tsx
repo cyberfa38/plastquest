@@ -15,7 +15,7 @@ type Post={
   seniority:string;countryCode:string|null;specialtyLabel:string|null;likes:number;
   insightful:number;clinicalPearls:number;commentCount:number;myReaction:string|null;
 };
-type Comment={id:string;postId:string;parentCommentId:string|null;body:string;createdAt:string;handle:string;displayName:string;insightful:number;myReaction:string|null};
+type Comment={id:string;postId:string;authorId:string;parentCommentId:string|null;body:string;createdAt:string;handle:string;displayName:string;insightful:number;myReaction:string|null};
 type Props={signedIn:boolean;onSignIn:()=>void;onOpenAtlas:()=>void;onOpenStudyRoom:()=>void};
 const PRIVACY_VERSION="rounds-case-privacy-v1";
 const emptyDraft={
@@ -145,6 +145,22 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
     }catch(e){setError(e instanceof Error?e.message:"Could not follow member");}
     finally{setBusy("");}
   };
+  const reportComment=async(comment:Comment)=>{
+    if(!window.confirm("Report this comment for moderator review?"))return;
+    try{
+      const response=await fetch("/api/rounds/reports",{method:"POST",credentials:"include",headers:{"content-type":"application/json"},body:JSON.stringify({targetType:"comment",targetId:comment.id,reason:"other",details:""})});
+      const payload=await response.json().catch(()=>null);if(!response.ok)throw new Error(payload?.error||"Report failed");
+      setNotice("Comment report sent to the moderation team.");
+    }catch(e){setError(e instanceof Error?e.message:"Report failed");}
+  };
+  const blockMember=async(userId:string,handle:string)=>{
+    if(!window.confirm("Block @"+handle+"? Their content will no longer appear to you, and yours will be hidden from them."))return;
+    try{
+      const response=await fetch("/api/rounds/blocks",{method:"POST",credentials:"include",headers:{"content-type":"application/json"},body:JSON.stringify({userId,action:"block"})});
+      const payload=await response.json().catch(()=>null);if(!response.ok)throw new Error(payload?.error||"Block failed");
+      setNotice("Member blocked.");await loadFeed();
+    }catch(e){setError(e instanceof Error?e.message:"Block failed");}
+  };
   const report=async(post:Post)=>{
     if(!window.confirm("Report this clinical discussion for moderator review?"))return;
     try{
@@ -153,14 +169,7 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
       setNotice("Report sent to the moderation team.");
     }catch(e){setError(e instanceof Error?e.message:"Report failed");}
   };
-  const block=async(post:Post)=>{
-    if(!window.confirm("Block @"+post.handle+"? Their content will no longer appear to you, and yours will be hidden from them."))return;
-    try{
-      const response=await fetch("/api/rounds/blocks",{method:"POST",credentials:"include",headers:{"content-type":"application/json"},body:JSON.stringify({userId:post.authorId,action:"block"})});
-      const payload=await response.json().catch(()=>null);if(!response.ok)throw new Error(payload?.error||"Block failed");
-      setNotice("Member blocked.");await loadFeed();
-    }catch(e){setError(e instanceof Error?e.message:"Block failed");}
-  };
+  const block=async(post:Post)=>blockMember(post.authorId,post.handle);
   const dateLabel=(value:string)=>{const date=new Date(value.replace(" ","T")+"Z");return Number.isNaN(date.getTime())?"Recently":date.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});};
   const filteredPosts=useMemo(()=>posts,[posts]);
 
@@ -220,7 +229,7 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
           <button disabled={busy==="bookmark:"+post.id} onClick={()=>void bookmark(post.id)}><Bookmark size={15}/>Save</button>
         </div>
         {(post.flapMethod||post.approach)&&<div className="rounds-learning-links"><button onClick={onOpenAtlas}><Activity size={14}/> Open Free Flap Atlas</button><button onClick={onOpenStudyRoom}><FileText size={14}/> Continue in Study Room</button></div>}
-        {commentsFor===post.id&&<section className="rounds-comments"><h3>Case discussion</h3>{(comments[post.id]||[]).map(comment=><div className="rounds-comment" key={comment.id}><div><b>{comment.displayName||"Surgeon"}</b><small>@{comment.handle} · {dateLabel(comment.createdAt)}</small></div><p>{comment.body}</p></div>)}<textarea value={commentDraft} onChange={e=>setCommentDraft(e.target.value)} maxLength={2000} rows={2} placeholder="Add a clinical insight or question…"/><label className="rounds-attestation compact"><input type="checkbox" checked={commentAttested} onChange={e=>setCommentAttested(e.target.checked)}/><span>I confirm this comment contains no patient-identifying information.</span></label><button className="rounds-primary" disabled={!commentDraft.trim()||!commentAttested||busy==="comment:"+post.id} onClick={()=>void submitComment(post.id)}>Add comment<Send size={14}/></button></section>}
+        {commentsFor===post.id&&<section className="rounds-comments"><h3>Case discussion</h3>{(comments[post.id]||[]).map(comment=><div className="rounds-comment" key={comment.id}><div className="rounds-comment-head"><span><b>{comment.displayName||"Surgeon"}</b><small>@{comment.handle} · {dateLabel(comment.createdAt)}</small></span>{profile?.userId!==comment.authorId&&<span className="rounds-comment-safety"><button onClick={()=>void reportComment(comment)} title="Report comment"><ShieldAlert size={13}/></button><button onClick={()=>void blockMember(comment.authorId,comment.handle)} title="Block member"><UserMinus size={13}/></button></span>}</div><p>{comment.body}</p></div>)}<textarea value={commentDraft} onChange={e=>setCommentDraft(e.target.value)} maxLength={2000} rows={2} placeholder="Add a clinical insight or question…"/><label className="rounds-attestation compact"><input type="checkbox" checked={commentAttested} onChange={e=>setCommentAttested(e.target.checked)}/><span>I confirm this comment contains no patient-identifying information.</span></label><button className="rounds-primary" disabled={!commentDraft.trim()||!commentAttested||busy==="comment:"+post.id} onClick={()=>void submitComment(post.id)}>Add comment<Send size={14}/></button></section>}
       </article>)}</div>}
   </div>;
 }

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react
 import {
   Activity, Bookmark, Check, ChevronDown, CircleAlert, FileText, Heart, UserPlus,
   MessageCircle, Search, Send, ShieldAlert, Sparkles, Stethoscope,
-  ThumbsUp, UserMinus, Users, X,
+  ThumbsUp, UserMinus, Users, X, BarChart3,
 } from "lucide-react";
 import "./Rounds.css";
 
@@ -14,7 +14,7 @@ type Post={
   clinicalQuestion:string;anatomicalRegion:string;pathology:string;flapMethod:string;
   ageRange:string|null;sex:string|null;createdAt:string;handle:string;displayName:string;
   seniority:string;countryCode:string|null;specialtyLabel:string|null;likes:number;
-  insightful:number;clinicalPearls:number;commentCount:number;myReaction:string|null;isFollowing:number;isBookmarked:number;
+  insightful:number;clinicalPearls:number;commentCount:number;myReaction:string|null;isFollowing:number;isBookmarked:number;pollId?:string|null;
 };
 type ModerationReport={id:string;postId:string|null;commentId:string|null;reportedUserId:string|null;reason:string;details:string;status:string;postTitle:string|null;commentBody:string|null;reporterHandle:string|null;createdAt:string};
 type Comment={id:string;postId:string;authorId:string;parentCommentId:string|null;body:string;createdAt:string;handle:string;displayName:string;insightful:number;myReaction:string|null};
@@ -27,7 +27,58 @@ const emptyDraft={
 };
 const errorText=(payload:any,fallback:string)=>payload?.message||payload?.error||fallback;
 
-export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:Props){
+
+type PollOption={id:string;optionText:string;position:number;voteCount:number;selected:number};
+type PollPayload={id:string;question:string;allowsMultiple:number;closesAt:string|null;isClosed:number;totalVotes:number;options:PollOption[];myVotes:string[]};
+function ClinicalPoll({pollId}:{pollId:string}){
+  const [poll,setPoll]=useState<PollPayload|null>(null);
+  const [selection,setSelection]=useState<string[]>([]);
+  const [loading,setLoading]=useState(true);
+  const [saving,setSaving]=useState(false);
+  const [error,setError]=useState("");
+  const load=useCallback(async()=>{
+    try{
+      const response=await fetch("/api/rounds/polls/"+encodeURIComponent(pollId),{credentials:"include",cache:"no-store"});
+      const payload=await response.json().catch(()=>null);
+      if(!response.ok)throw new Error(payload?.error||"Poll unavailable");
+      setPoll(payload.poll);setSelection(payload.poll?.myVotes||[]);
+    }catch(e){setError(e instanceof Error?e.message:"Poll unavailable");}
+    finally{setLoading(false);}
+  },[pollId]);
+  useEffect(()=>{void load();},[load]);
+  const vote=async()=>{
+    if(!selection.length)return;
+    setSaving(true);setError("");
+    try{
+      const response=await fetch("/api/rounds/polls/"+encodeURIComponent(pollId)+"/vote",{method:"POST",credentials:"include",headers:{"content-type":"application/json"},body:JSON.stringify({optionIds:selection})});
+      const payload=await response.json().catch(()=>null);
+      if(!response.ok)throw new Error(payload?.error||"Could not submit vote");
+      await load();
+    }catch(e){setError(e instanceof Error?e.message:"Could not submit vote");}
+    finally{setSaving(false);}
+  };
+  if(loading)return <section className="rounds-clinical-poll"><span className="rounds-poll-muted">Loading clinical poll…</span></section>;
+  if(error&&!poll)return <section className="rounds-clinical-poll"><span className="rounds-poll-muted">{error}</span></section>;
+  if(!poll)return null;
+  const hasVoted=poll.myVotes.length>0;
+  return <section className="rounds-clinical-poll">
+    <div className="rounds-clinical-poll-heading"><b><BarChart3 size={16}/> Clinical decision poll</b><small>{poll.totalVotes} vote{poll.totalVotes===1?"":"s"}{poll.allowsMultiple?" · Multiple choice":" · Single choice"}</small></div>
+    <h3>{poll.question}</h3>
+    <div className="rounds-clinical-poll-options">{poll.options.map(option=>{
+      const selected=selection.includes(option.id);
+      const percentage=poll.totalVotes?Math.round(option.voteCount/poll.totalVotes*100):0;
+      return <button type="button" key={option.id} className={"rounds-poll-choice"+(selected?" selected":"")} disabled={Boolean(poll.isClosed)||saving||hasVoted} onClick={()=>setSelection(current=>poll.allowsMultiple?(selected?current.filter(id=>id!==option.id):[...current,option.id]):[option.id])}>
+        <span className="rounds-poll-choice-label">{hasVoted||poll.isClosed?<span>{option.optionText}</span>:<><i className={selected?"checked":""}/><span>{option.optionText}</span></>}</span>
+        {(hasVoted||poll.isClosed)&&<span className="rounds-poll-result"><span style={{width:percentage+"%"}}/><b>{percentage}%</b><small>{option.voteCount}</small></span>}
+      </button>;
+    })}</div>
+    {!hasVoted&&!poll.isClosed&&<button type="button" className="rounds-primary rounds-poll-submit" disabled={!selection.length||saving} onClick={()=>void vote()}>{saving?"Submitting…":"Submit vote"}</button>}
+    {hasVoted&&<p className="rounds-poll-muted">Your vote is recorded. Results are visible to members.</p>}
+    {poll.isClosed&&!hasVoted&&<p className="rounds-poll-muted">This poll is closed.</p>}
+    {error&&<p className="rounds-poll-error">{error}</p>}
+  </section>;
+}
+\nexport default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:Props){
   const [profile,setProfile]=useState<Profile|null>(null);
   const [categories,setCategories]=useState<Category[]>([]);
   const [posts,setPosts]=useState<Post[]>([]);
@@ -287,6 +338,7 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
         {post.approach&&<div className="rounds-post-section"><b>Plan / approach</b><p>{post.approach}</p></div>}
         {post.outcome&&<div className="rounds-post-section"><b>Outcome</b><p>{post.outcome}</p></div>}
         {post.clinicalQuestion&&<div className="rounds-question"><Sparkles size={15}/><span>{post.clinicalQuestion}</span></div>}
+        {post.pollId&&<ClinicalPoll pollId={post.pollId}/ >}
         {(post.ageRange||post.sex)&&<div className="rounds-demographics">{post.ageRange&&<span>Age band: {post.ageRange}</span>}{post.sex&&<span>Sex: {post.sex}</span>}</div>}
         <div className="rounds-post-actions">
           <button disabled={busy==="reaction:"+post.id} onClick={()=>void react(post,"like")} className={post.myReaction==="like"?"selected":""}><Heart size={15}/>{post.likes||0}</button>

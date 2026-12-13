@@ -49,6 +49,7 @@
 .rounds-author-avatar{width:36px;height:36px;flex:none}
 .rounds-author{min-width:0;flex:1}
 .rounds-author b{font-size:.88rem}
+.rounds-follow-button{display:inline-flex;align-items:center;gap:5px;padding:6px 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface-raised);color:var(--accent-text);font-size:.7rem;font-weight:800}.rounds-follow-button:disabled{opacity:.5}
 .rounds-post-type{padding:5px 8px;border-radius:7px;background:var(--accent-soft);color:var(--accent-text);font-size:.68rem;font-weight:800;text-transform:capitalize}
 .rounds-more{width:30px;height:30px;background:transparent;border:0}
 .rounds-post-tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 9px}

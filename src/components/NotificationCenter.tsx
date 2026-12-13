@@ -32,6 +32,8 @@ export default function NotificationCenter({userId}:{userId?:string}){
  useEffect(()=>{
   let active=true;
   setItems([]);
+  setOpen(false);
+  setAccessState(userId?'loading':'signed-out');
   setServerUnreadCount(0);
   setRead(readSignatures(userId));
   if(!userId){setAccessState('signed-out');return()=>{active=false};}

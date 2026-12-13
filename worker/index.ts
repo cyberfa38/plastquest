@@ -12,6 +12,7 @@ export interface Env {
   DB?: D1Database;
   BETTER_AUTH_SECRET?: string;
   BETTER_AUTH_URL?: string;
+  APP_ORIGINS?: string;
   GOOGLE_CLIENT_ID?: string;
   GOOGLE_CLIENT_SECRET?: string;
   GEMINI_API_KEY?: string;
@@ -723,16 +724,27 @@ const json = (data: unknown, status = 200) =>
     status,
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
   });
-function createAuth(env: Env, origin: string) {
-  const productionOrigin = "https://plastquest.frknyldz38.workers.dev";
-  const authBaseURL = (env.BETTER_AUTH_URL || productionOrigin).replace(/\/$/, "");
+const PRODUCTION_ORIGIN = "https://plastquest.frknyldz38.workers.dev";
+function getAllowedOrigins(env: Env): string[] {
+  const configured = (env.APP_ORIGINS || "").split(",").map(value => value.trim()).filter(Boolean);
+  return [...new Set([
+    PRODUCTION_ORIGIN,
+    "capacitor://localhost",
+    "https://localhost",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    ...configured,
+  ])];
+}
+function createAuth(env: Env) {
+  const authBaseURL = (env.BETTER_AUTH_URL || PRODUCTION_ORIGIN).replace(/\/$/, "");
   return betterAuth({
     database: env.DB!,
     secret: env.BETTER_AUTH_SECRET!,
-    baseURL: env.BETTER_AUTH_URL || productionOrigin,
+    baseURL: env.BETTER_AUTH_URL || PRODUCTION_ORIGIN,
     emailAndPassword: { enabled: true },
     socialProviders: env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET ? { google: { clientId: env.GOOGLE_CLIENT_ID, clientSecret: env.GOOGLE_CLIENT_SECRET, redirectURI: authBaseURL + "/api/auth/callback/google" } } : {},
-    trustedOrigins: [...new Set([origin, productionOrigin, env.BETTER_AUTH_URL].filter(Boolean) as string[])],
+    trustedOrigins: getAllowedOrigins(env),
   });
 }
 function validProgress(value: unknown): value is ProgressPayload {
@@ -748,7 +760,7 @@ type SessionUser = { id: string; name?: string | null; email?: string | null };
 type SessionResult = { ok: false; response: Response } | { ok: true; user: SessionUser };
 async function requireSession(request: Request, env: Env, origin: string): Promise<SessionResult> {
   if (!env.DB || !env.BETTER_AUTH_SECRET) return { ok: false as const, response: json({ error: "auth_not_configured" }, 503) };
-  const auth = createAuth(env, origin);
+  const auth = createAuth(env);
   const session = await auth.api.getSession({ headers: request.headers });
   if (!session?.user) return { ok: false, response: json({ error: "unauthorized" }, 401) };
   return { ok: true, user: { id: session.user.id, name: session.user.name ?? null, email: session.user.email ?? null } };
@@ -885,7 +897,27 @@ function buildMedicalGlossaryPrompt(glossary: CompiledMedicalGlossaryEntry[], ch
 }
 export default {
   async fetch(request: Request, env: Env, ctx?: TranslationExecutionContext): Promise<Response> {
-    const url = new URL(request.url);
+    const requestUrl = new URL(request.url);
+    const isApiRequest = requestUrl.pathname.startsWith("/api/");
+    const requestOrigin = request.headers.get("origin");
+    const allowedOrigins = getAllowedOrigins(env);
+    if (isApiRequest && requestOrigin && !allowedOrigins.includes(requestOrigin)) {
+      return json({ error: "origin_not_allowed" }, 403);
+    }
+    if (isApiRequest && request.method === "OPTIONS") {
+      if (!requestOrigin || !allowedOrigins.includes(requestOrigin)) return json({ error: "origin_not_allowed" }, 403);
+      return new Response(null, { status: 204, headers: {
+        "access-control-allow-origin": requestOrigin,
+        "access-control-allow-credentials": "true",
+        "access-control-allow-methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+        "access-control-allow-headers": "content-type, authorization",
+        "access-control-max-age": "600",
+        "vary": "Origin",
+        "cache-control": "no-store",
+      }});
+    }
+    const response = await (async (): Promise<Response> => {
+    const url = requestUrl;
     if (url.pathname === "/api/auth-status") {
       const cookieHeader = request.headers.get("cookie") || "";
       const configured = !!env.DB && !!env.BETTER_AUTH_SECRET;
@@ -893,7 +925,7 @@ export default {
       let activeSession: any = null;
       let sessionError: string | undefined;
       if (configured) {
-        try { activeSession = await createAuth(env, url.origin).api.getSession({ headers: request.headers }); }
+        try { activeSession = await createAuth(env).api.getSession({ headers: request.headers }); }
         catch (error) { sessionError = error instanceof Error ? error.message : "session_check_error"; }
       }
       const sessionFound = !!activeSession?.user;
@@ -925,7 +957,7 @@ export default {
             .bind("callback_received",request.method,url.pathname,url.searchParams.has("code")?1:0,url.searchParams.has("state")?1:0,url.searchParams.get("error")).run();
         } catch (e) { console.error("[PLASTQUEST OAuth audit write failed]", e instanceof Error ? e.message : String(e)); }
       }
-      const authHandler = createAuth(env, url.origin).handler;
+      const authHandler = createAuth(env).handler;
       try {
         const authResponse = await authHandler(request);
         if (isGoogleCallback && env.DB) {
@@ -3372,5 +3404,14 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
     secured.headers.set("x-frame-options", "DENY");
     secured.headers.set("permissions-policy", "camera=(), microphone=(self), geolocation=()");
     return secured;
+    })();
+    if (isApiRequest && requestOrigin && allowedOrigins.includes(requestOrigin)) {
+      const headers = new Headers(response.headers);
+      headers.set("access-control-allow-origin", requestOrigin);
+      headers.set("access-control-allow-credentials", "true");
+      headers.set("vary", "Origin");
+      return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+    }
+    return response;
   },
 };

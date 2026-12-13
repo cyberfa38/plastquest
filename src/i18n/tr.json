@@ -347,5 +347,6 @@
   "rounds.writeComment": "Yorum yaz…",
   "rounds.privacyConfirm": "Bu yorumun hasta kimliğini belirleyebilecek bilgi içermediğini onaylıyorum.",
   "rounds.posting": "Gönderiliyor…",
-  "rounds.addComment": "Yorum ekle"
+  "rounds.addComment": "Yorum ekle",
+  "nav.community": "Topluluk"
 }

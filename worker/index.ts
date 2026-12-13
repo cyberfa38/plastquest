@@ -13,6 +13,7 @@ export interface Env {
   BETTER_AUTH_SECRET?: string;
   BETTER_AUTH_URL?: string;
   APP_ORIGINS?: string;
+  ROUNDS_BLOCKED_TERMS?: string;
   GOOGLE_CLIENT_ID?: string;
   GOOGLE_CLIENT_SECRET?: string;
   GEMINI_API_KEY?: string;
@@ -779,6 +780,67 @@ async function ensureProfile(env: Env, user: { id: string; name?: string | null 
   ).bind(user.id, user.name || "Resident").run();
 }
 
+const ROUNDS_PRIVACY_ATTESTATION_VERSION = "rounds-case-privacy-v1";
+function uuidV7(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  let timestamp = BigInt(Date.now());
+  for (let i = 5; i >= 0; i--) { bytes[i] = Number(timestamp & 255n); timestamp >>= 8n; }
+  bytes[6] = (bytes[6] & 15) | 0x70;
+  bytes[8] = (bytes[8] & 63) | 0x80;
+  const hex = Array.from(bytes, value => value.toString(16).padStart(2,"0")).join("");
+  return hex.slice(0,8)+"-"+hex.slice(8,12)+"-"+hex.slice(12,16)+"-"+hex.slice(16,20)+"-"+hex.slice(20);
+}
+function findPotentialPatientIdentifiers(value: string): string[] {
+  const checks: Array<[string,RegExp]> = [
+    ["email", /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i],
+    ["national_id", /\b\d{11}\b/],
+    ["phone", /(?:\+?90[\s().-]?)?0?5\d{2}[\s().-]?\d{3}[\s.-]?\d{2}[\s.-]?\d{2}\b/],
+    ["exact_date", /\b(?:0?[1-9]|[12]\d|3[01])[./-](?:0?[1-9]|1[0-2])[./-](?:19|20)\d{2}\b|\b(?:19|20)\d{2}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])\b/],
+    ["medical_record_number", /\b(?:mrn|protocol|protokol|patient\s*id|hasta\s*(?:no|numarası)|dosya\s*no)\s*[:#-]?\s*[a-z0-9/-]{3,}\b/i],
+  ];
+  return checks.filter(([,pattern])=>pattern.test(value)).map(([kind])=>kind);
+}
+function getPatientIdentifierWarnings(values: string[]): string[] {
+  return [...new Set(values.flatMap(value=>findPotentialPatientIdentifiers(value)))];
+}
+function getRoundsContentWarnings(env: Env, values: string[]): string[] {
+  const defaults = ["fuck","shit","bitch","asshole","cunt","siktir","orospu","amk","pic","gerizekali"];
+  const configured = (env.ROUNDS_BLOCKED_TERMS||"").split(",").map(value=>value.trim()).filter(Boolean);
+  const terms = [...new Set([...defaults,...configured])].map(value=>value.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase()).filter(value=>value.length>=3);
+  const text = values.join(" ").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  const words = new Set(text.split(/[^a-z0-9]+/).filter(Boolean));
+  const warnings:string[] = [];
+  if(terms.some(term=>term.includes(" ")?text.includes(term):words.has(term)))warnings.push("abusive_language");
+  if((text.match(/https?:\/\/|www\./g)||[]).length>2)warnings.push("spam_links");
+  if(/(.)\1{9,}/u.test(text))warnings.push("repeated_spam");
+  return warnings;
+}
+function isRoundsRecord(value: unknown): value is Record<string,any> {
+  return !!value && typeof value==="object" && !Array.isArray(value);
+}
+function normalizeRoundsHandle(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const handle = value.trim().replace(/^@/,"").toLowerCase();
+  return /^[a-z0-9_]{3,24}$/.test(handle) ? handle : null;
+}
+async function ensureSocialProfile(env: Env, user: {id:string;name?:string|null}) {
+  await ensureProfile(env,user);
+  let profile = await env.DB!.prepare("SELECT handle FROM social_profiles WHERE user_id=?").bind(user.id).first<{handle:string}>();
+  if (!profile) {
+    const base = (user.name || "surgeon").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,15) || "surgeon";
+    const suffix = user.id.replace(/[^a-z0-9]/gi,"").slice(-6).toLowerCase().padStart(6,"0");
+    const handle = (base+"_"+suffix).slice(0,24);
+    await env.DB!.prepare("INSERT OR IGNORE INTO social_profiles(user_id,handle) VALUES(?,?)").bind(user.id,handle).run();
+    profile = await env.DB!.prepare("SELECT handle FROM social_profiles WHERE user_id=?").bind(user.id).first<{handle:string}>();
+  }
+  return profile;
+}
+async function roundsUserIsBlocked(env: Env, viewerId: string, authorId: string): Promise<boolean> {
+  const row = await env.DB!.prepare("SELECT 1 AS blocked FROM user_blocks WHERE (blocker_id=? AND blocked_id=?) OR (blocker_id=? AND blocked_id=?) LIMIT 1")
+    .bind(viewerId,authorId,authorId,viewerId).first<{blocked:number}>();
+  return !!row;
+}
+
 type AiFeature = "ai_oral_exam" | "ai_evaluator" | "ai_tutor";
 type EntitlementRow = { plan:"free"|"pro"; status:string; source:string; provider:string|null; product_id:string|null; current_period_start:string|null; current_period_end:string|null };
 const AI_DAILY_LIMITS:Record<"free"|"pro",Record<AiFeature,number>>={free:{ai_oral_exam:1,ai_evaluator:2,ai_tutor:6},pro:{ai_oral_exam:5,ai_evaluator:15,ai_tutor:40}};
@@ -1247,6 +1309,357 @@ export default {
           .bind(JSON.stringify(clean), user.id).run();
         return json({ avatar: clean, saved: true });
       }
+      if(url.pathname==="/api/rounds/categories"&&request.method==="GET"){
+        const rows=await env.DB!.prepare("SELECT id,slug,label,curriculum_domain_id AS curriculumDomainId FROM specialty_categories WHERE is_active=1 ORDER BY sort_order,label").all<any>();
+        return json({categories:rows.results||[]});
+      }
+
+      if (url.pathname === "/api/rounds/profile" && (request.method === "GET" || request.method === "PUT")) {
+        const sessionResult = await requireSession(request, env, url.origin);
+        if (sessionResult.ok === false) return sessionResult.response;
+        if (!env.DB) return json({ error: "database_not_configured" }, 503);
+        const user = sessionResult.user;
+        await ensureSocialProfile(env,user);
+        if (request.method === "GET") {
+          const profile = await env.DB.prepare(
+            "SELECT sp.user_id AS userId,sp.handle,sp.bio,sp.country_code AS countryCode,sp.seniority,sp.account_status AS accountStatus,sp.specialty_category_id AS specialtyCategoryId,sc.label AS specialtyLabel,mp.display_name AS displayName FROM social_profiles sp LEFT JOIN specialty_categories sc ON sc.id=sp.specialty_category_id LEFT JOIN member_profiles mp ON mp.user_id=sp.user_id WHERE sp.user_id=?"
+          ).bind(user.id).first<any>();
+          return json({ profile });
+        }
+        let body:any; try { body = await request.json(); } catch { return json({ error:"invalid_json" },400); }
+        if(!isRoundsRecord(body))return json({error:"invalid_json"},400);
+        const handle = normalizeRoundsHandle(body.handle);
+        const bio = typeof body.bio === "string" ? body.bio.trim().slice(0,280) : "";
+        const countryCode = typeof body.countryCode === "string" && /^[A-Za-z]{2}$/.test(body.countryCode.trim()) ? body.countryCode.trim().toUpperCase() : null;
+        const seniority = ["student","resident","specialist","consultant","other"].includes(body.seniority) ? body.seniority : "resident";
+        const specialtyCategoryId = typeof body.specialtyCategoryId === "string" && body.specialtyCategoryId.trim() ? body.specialtyCategoryId.trim() : null;
+        const displayName = typeof body.displayName === "string" ? body.displayName.trim().slice(0,60) : "";
+        if (!handle) return json({ error:"invalid_handle",message:"Use 3–24 letters, numbers or underscores." },400);
+        if (getPatientIdentifierWarnings([bio]).length) return json({ error:"possible_patient_identifiers" },422);
+        if (getRoundsContentWarnings(env,[bio]).length) return json({error:"content_not_allowed",message:"Please remove abusive or spam content from your profile."},422);
+        if (specialtyCategoryId) {
+          const category = await env.DB.prepare("SELECT 1 FROM specialty_categories WHERE id=? AND is_active=1").bind(specialtyCategoryId).first();
+          if (!category) return json({ error:"invalid_specialty_category" },400);
+        }
+        try {
+          await env.DB.batch([
+            env.DB.prepare("UPDATE social_profiles SET handle=?,bio=?,country_code=?,seniority=?,specialty_category_id=?,updated_at=CURRENT_TIMESTAMP WHERE user_id=?")
+              .bind(handle,bio,countryCode,seniority,specialtyCategoryId,user.id),
+            ...(displayName.length>=2 ? [env.DB.prepare("UPDATE member_profiles SET display_name=?,updated_at=CURRENT_TIMESTAMP WHERE user_id=?").bind(displayName,user.id)] : []),
+          ]);
+        } catch (error) {
+          const message = error instanceof Error ? error.message : "";
+          if (/unique/i.test(message)) return json({ error:"handle_unavailable" },409);
+          throw error;
+        }
+        return json({ updated:true,profile:await env.DB.prepare("SELECT handle,bio,country_code AS countryCode,seniority,specialty_category_id AS specialtyCategoryId FROM social_profiles WHERE user_id=?").bind(user.id).first<any>() });
+      }
+
+      if (url.pathname === "/api/rounds/feed" && request.method === "GET") {
+        const sessionResult = await requireSession(request,env,url.origin);
+        if (sessionResult.ok === false) return sessionResult.response;
+        if (!env.DB) return json({ error:"database_not_configured" },503);
+        const viewerId = sessionResult.user.id;
+        const limit = Math.max(1,Math.min(50,Number.parseInt(url.searchParams.get("limit")||"20",10)||20));
+        const cursorCreatedAt = url.searchParams.get("cursorCreatedAt");
+        const cursorId = url.searchParams.get("cursorId");
+        const region = (url.searchParams.get("region")||"").trim().slice(0,80);
+        const category = (url.searchParams.get("specialty")||"").trim().slice(0,80);
+        const flap = (url.searchParams.get("flap")||"").trim().slice(0,120);
+        const query = (url.searchParams.get("q")||"").trim().slice(0,120);
+        const followingOnly = url.searchParams.get("tab")==="following";
+        const where = ["p.moderation_status='visible'","p.deleted_at IS NULL","sp.account_status='active'","NOT EXISTS (SELECT 1 FROM user_blocks b WHERE (b.blocker_id=? AND b.blocked_id=p.author_id) OR (b.blocker_id=p.author_id AND b.blocked_id=?))"];
+        const bindings:any[] = [viewerId,viewerId,viewerId];
+        if (followingOnly) { where.push("EXISTS (SELECT 1 FROM user_follows f WHERE f.follower_id=? AND f.followed_id=p.author_id)"); bindings.push(viewerId); }
+        if (region) { where.push("p.anatomical_region=?"); bindings.push(region); }
+        if (category) { where.push("p.specialty_category_id=?"); bindings.push(category); }
+        if (flap) { where.push("p.flap_method LIKE ?"); bindings.push("%"+flap+"%"); }
+        if (query) {
+          const terms = query.split(/\s+/).map(term=>term.replace(/[^\p{L}\p{N}_-]/gu,"")).filter(Boolean).slice(0,8);
+          if (!terms.length) return json({posts:[],nextCursor:null});
+          const match = terms.map(term=>'"'+term.replace(/"/g,'""')+'"').join(" AND ");
+          where.push("social_posts_fts MATCH ?");
+          bindings.push(match);
+        }
+        if (cursorCreatedAt && cursorId) { where.push("(p.created_at<? OR (p.created_at=? AND p.id<?))"); bindings.push(cursorCreatedAt,cursorCreatedAt,cursorId); }
+        const ftsJoin = query ? " JOIN social_posts_fts ON social_posts_fts.rowid=p.rowid" : "";
+        const rows = await env.DB.prepare(
+          "SELECT p.id,p.author_id AS authorId,p.post_type AS postType,p.title,p.clinical_summary AS clinicalSummary,p.approach,p.outcome,p.clinical_question AS clinicalQuestion,p.anatomical_region AS anatomicalRegion,p.pathology,p.flap_method AS flapMethod,p.age_range AS ageRange,p.sex,p.created_at AS createdAt,p.updated_at AS updatedAt,sp.handle,mp.display_name AS displayName,sp.seniority,sp.country_code AS countryCode,sc.label AS specialtyLabel,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='like') AS likes,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='insightful') AS insightful,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='clinical_pearl') AS clinicalPearls,(SELECT COUNT(*) FROM post_comments c WHERE c.post_id=p.id AND c.moderation_status='visible' AND c.deleted_at IS NULL) AS commentCount,(SELECT reaction_type FROM post_reactions mine WHERE mine.post_id=p.id AND mine.user_id=?) AS myReaction FROM social_posts p"+ftsJoin+" JOIN social_profiles sp ON sp.user_id=p.author_id LEFT JOIN member_profiles mp ON mp.user_id=p.author_id LEFT JOIN specialty_categories sc ON sc.id=p.specialty_category_id WHERE "+where.join(" AND ")+" ORDER BY p.created_at DESC,p.id DESC LIMIT ?"
+        ).bind(...bindings,limit+1).all<any>();
+        const items = rows.results||[];
+        const hasMore = items.length>limit;
+        if (hasMore) items.pop();
+        const last = items[items.length-1];
+        return json({ posts:items, nextCursor:hasMore&&last?{createdAt:last.createdAt,id:last.id}:null });
+      }
+
+      if (url.pathname === "/api/rounds/posts" && request.method === "POST") {
+        const sessionResult = await requireSession(request,env,url.origin);
+        if (sessionResult.ok === false) return sessionResult.response;
+        if (!env.DB) return json({ error:"database_not_configured" },503);
+        const user = sessionResult.user;
+        await ensureSocialProfile(env,user);
+        const profile = await env.DB.prepare("SELECT account_status FROM social_profiles WHERE user_id=?").bind(user.id).first<{account_status:string}>();
+        if (profile?.account_status!=="active") return json({ error:"posting_restricted" },403);
+        let body:any; try { body=await request.json(); } catch { return json({ error:"invalid_json" },400); }
+        if(!isRoundsRecord(body))return json({error:"invalid_json"},400);
+        if (body.privacyAttested!==true || body.privacyAttestationVersion!==ROUNDS_PRIVACY_ATTESTATION_VERSION) return json({ error:"privacy_attestation_required",version:ROUNDS_PRIVACY_ATTESTATION_VERSION },400);
+        const postType = ["case","technique","complication","question"].includes(body.postType)?body.postType:"";
+        const title = typeof body.title==="string"?body.title.trim():"";
+        const summary = typeof body.clinicalSummary==="string"?body.clinicalSummary.trim():"";
+        const approach = typeof body.approach==="string"?body.approach.trim():"";
+        const outcome = typeof body.outcome==="string"?body.outcome.trim():"";
+        const clinicalQuestion = typeof body.clinicalQuestion==="string"?body.clinicalQuestion.trim():"";
+        const anatomicalRegion = typeof body.anatomicalRegion==="string"?body.anatomicalRegion.trim():"";
+        const pathology = typeof body.pathology==="string"?body.pathology.trim():"";
+        const flapMethod = typeof body.flapMethod==="string"?body.flapMethod.trim():"";
+        const ageRange = body.ageRange==null||body.ageRange===""?null:body.ageRange;
+        const sex = body.sex==null||body.sex===""?null:body.sex;
+        const specialtyCategoryId = typeof body.specialtyCategoryId==="string"&&body.specialtyCategoryId.trim()?body.specialtyCategoryId.trim():null;
+        if (!postType||title.length<5||title.length>160||summary.length<20||summary.length>4000||approach.length>4000||outcome.length>2000||clinicalQuestion.length>1200||anatomicalRegion.length<2||anatomicalRegion.length>80||pathology.length>120||flapMethod.length>120) return json({ error:"invalid_post_fields" },400);
+        if (ageRange!==null&&!["0-17","18-29","30-49","50-69","70+"].includes(ageRange)) return json({ error:"invalid_age_range" },400);
+        if (sex!==null&&!["female","male","intersex","unknown"].includes(sex)) return json({ error:"invalid_sex" },400);
+        if (specialtyCategoryId && !await env.DB.prepare("SELECT 1 FROM specialty_categories WHERE id=? AND is_active=1").bind(specialtyCategoryId).first()) return json({ error:"invalid_specialty_category" },400);
+        const privacyWarnings = getPatientIdentifierWarnings([title,summary,approach,outcome,clinicalQuestion,anatomicalRegion,pathology,flapMethod]);
+        if (privacyWarnings.length) return json({ error:"possible_patient_identifiers",matches:privacyWarnings,message:"Remove names, contact details, exact dates, record numbers and other patient-identifying information before posting." },422);
+        const contentWarnings=getRoundsContentWarnings(env,[title,summary,approach,outcome,clinicalQuestion]);
+        if(contentWarnings.length)return json({error:"content_not_allowed",matches:contentWarnings,message:"Please remove abusive language or spam links before publishing."},422);
+        const recentPosts=await env.DB.prepare("SELECT COUNT(*) AS count FROM social_posts WHERE author_id=? AND created_at>=datetime('now','-1 day')").bind(user.id).first<{count:number}>();
+        if((recentPosts?.count||0)>=20)return json({error:"post_rate_limit",limit:20,windowHours:24},429);
+        const id=uuidV7();
+        await env.DB.prepare("INSERT INTO social_posts(id,author_id,post_type,title,clinical_summary,approach,outcome,clinical_question,anatomical_region,pathology,flap_method,specialty_category_id,age_range,sex,privacy_attestation_version) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
+          .bind(id,user.id,postType,title,summary,approach,outcome,clinicalQuestion,anatomicalRegion,pathology,flapMethod,specialtyCategoryId,ageRange,sex,ROUNDS_PRIVACY_ATTESTATION_VERSION).run();
+        return json({ created:true,id,privacyAttestationVersion:ROUNDS_PRIVACY_ATTESTATION_VERSION },201);
+      }
+
+      const roundsPostMatch = url.pathname.match(/^\/api\/rounds\/posts\/([^/]+)$/);
+      if (roundsPostMatch && request.method === "GET") {
+        const sessionResult = await requireSession(request,env,url.origin);
+        if (sessionResult.ok === false) return sessionResult.response;
+        const postId=decodeURIComponent(roundsPostMatch[1]);
+        const post=await env.DB!.prepare("SELECT p.*,sp.handle,sp.seniority,sp.country_code AS countryCode,mp.display_name AS displayName,sc.label AS specialtyLabel FROM social_posts p JOIN social_profiles sp ON sp.user_id=p.author_id LEFT JOIN member_profiles mp ON mp.user_id=p.author_id LEFT JOIN specialty_categories sc ON sc.id=p.specialty_category_id WHERE p.id=? AND p.moderation_status='visible' AND p.deleted_at IS NULL AND sp.account_status='active' AND NOT EXISTS(SELECT 1 FROM user_blocks b WHERE (b.blocker_id=? AND b.blocked_id=p.author_id) OR (b.blocker_id=p.author_id AND b.blocked_id=?))").bind(postId,sessionResult.user.id,sessionResult.user.id).first<any>();
+        if(!post)return json({error:"post_not_found"},404);
+        return json({post});
+      }
+      if (roundsPostMatch && request.method === "DELETE") {
+        const sessionResult = await requireSession(request,env,url.origin);
+        if (sessionResult.ok === false) return sessionResult.response;
+        const postId=decodeURIComponent(roundsPostMatch[1]);
+        const result=await env.DB!.prepare("UPDATE social_posts SET deleted_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP WHERE id=? AND author_id=? AND deleted_at IS NULL").bind(postId,sessionResult.user.id).run();
+        if(!result.meta?.changes)return json({error:"post_not_found"},404);
+        return json({deleted:true});
+      }
+
+      const roundsCommentsMatch = url.pathname.match(/^\/api\/rounds\/posts\/([^/]+)\/comments$/);
+      if (roundsCommentsMatch && (request.method === "GET" || request.method === "POST")) {
+        const sessionResult = await requireSession(request,env,url.origin);
+        if (sessionResult.ok === false) return sessionResult.response;
+        const postId=decodeURIComponent(roundsCommentsMatch[1]);
+        const post=await env.DB!.prepare("SELECT p.author_id FROM social_posts p JOIN social_profiles sp ON sp.user_id=p.author_id WHERE p.id=? AND p.moderation_status='visible' AND p.deleted_at IS NULL AND sp.account_status='active'").bind(postId).first<{author_id:string}>();
+        if(!post||await roundsUserIsBlocked(env,sessionResult.user.id,post.author_id))return json({error:"post_not_found"},404);
+        if(request.method==="GET"){
+          const rows=await env.DB!.prepare("SELECT c.id,c.post_id AS postId,c.author_id AS authorId,c.parent_comment_id AS parentCommentId,c.body,c.created_at AS createdAt,sp.handle,mp.display_name AS displayName,(SELECT COUNT(*) FROM comment_reactions r WHERE r.comment_id=c.id AND r.reaction_type='insightful') AS insightful,(SELECT reaction_type FROM comment_reactions mine WHERE mine.comment_id=c.id AND mine.user_id=?) AS myReaction FROM post_comments c JOIN social_profiles sp ON sp.user_id=c.author_id LEFT JOIN member_profiles mp ON mp.user_id=c.author_id WHERE c.post_id=? AND c.moderation_status='visible' AND c.deleted_at IS NULL AND sp.account_status='active' AND NOT EXISTS(SELECT 1 FROM user_blocks b WHERE (b.blocker_id=? AND b.blocked_id=c.author_id) OR (b.blocker_id=c.author_id AND b.blocked_id=?)) ORDER BY c.created_at ASC,c.id ASC LIMIT 200")
+            .bind(sessionResult.user.id,postId,sessionResult.user.id,sessionResult.user.id).all<any>();
+          return json({comments:rows.results||[]});
+        }
+        const user=sessionResult.user;
+        await ensureSocialProfile(env,user);
+        const profile=await env.DB!.prepare("SELECT account_status FROM social_profiles WHERE user_id=?").bind(user.id).first<{account_status:string}>();
+        if(profile?.account_status!=="active")return json({error:"posting_restricted"},403);
+        let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+        if(!isRoundsRecord(body))return json({error:"invalid_json"},400);
+        if(body.privacyAttested!==true||body.privacyAttestationVersion!==ROUNDS_PRIVACY_ATTESTATION_VERSION)return json({error:"privacy_attestation_required",version:ROUNDS_PRIVACY_ATTESTATION_VERSION},400);
+        const commentBody=typeof body.body==="string"?body.body.trim():"";
+        if(commentBody.length<1||commentBody.length>2000)return json({error:"invalid_comment"},400);
+        const warnings=getPatientIdentifierWarnings([commentBody]);
+        if(warnings.length)return json({error:"possible_patient_identifiers",matches:warnings},422);
+        const contentWarnings=getRoundsContentWarnings(env,[commentBody]);
+        if(contentWarnings.length)return json({error:"content_not_allowed",matches:contentWarnings},422);
+        const recentComments=await env.DB!.prepare("SELECT COUNT(*) AS count FROM post_comments WHERE author_id=? AND created_at>=datetime('now','-1 day')").bind(user.id).first<{count:number}>();
+        if((recentComments?.count||0)>=60)return json({error:"comment_rate_limit",limit:60,windowHours:24},429);
+        const parentId=typeof body.parentCommentId==="string"&&body.parentCommentId.trim()?body.parentCommentId.trim():null;
+        if(parentId){
+          const parent=await env.DB!.prepare("SELECT c.parent_comment_id FROM post_comments c JOIN social_profiles sp ON sp.user_id=c.author_id WHERE c.id=? AND c.post_id=? AND c.moderation_status='visible' AND c.deleted_at IS NULL AND sp.account_status='active'").bind(parentId,postId).first<{parent_comment_id:string|null}>();
+          if(!parent)return json({error:"parent_comment_not_found"},404);
+          if(parent.parent_comment_id)return json({error:"reply_depth_exceeded"},400);
+          if(await roundsUserIsBlocked(env,user.id,(await env.DB!.prepare("SELECT author_id FROM post_comments WHERE id=?").bind(parentId).first<{author_id:string}>())?.author_id||""))return json({error:"parent_comment_not_found"},404);
+        }
+        const id=uuidV7();
+        await env.DB!.prepare("INSERT INTO post_comments(id,post_id,author_id,parent_comment_id,body,privacy_attestation_version) VALUES(?,?,?,?,?,?)").bind(id,postId,user.id,parentId,commentBody,ROUNDS_PRIVACY_ATTESTATION_VERSION).run();
+        const recipient=parentId
+          ? await env.DB!.prepare("SELECT author_id FROM post_comments WHERE id=?").bind(parentId).first<{author_id:string}>()
+          : post;
+        if(recipient?.author_id&&recipient.author_id!==user.id){
+          await env.DB!.prepare("INSERT INTO notifications(id,recipient_id,actor_id,kind,post_id,comment_id,payload_json) VALUES(?,?,? ,?, ?,?,?)").bind(uuidV7(),recipient.author_id,user.id,parentId?"reply":"comment",postId,id,JSON.stringify({postId})).run();
+        }
+        return json({created:true,id},201);
+      }
+
+      const roundsCommentDeleteMatch=url.pathname.match(/^\/api\/rounds\/comments\/([^/]+)$/);
+      if(roundsCommentDeleteMatch&&request.method==="DELETE"){
+        const sessionResult=await requireSession(request,env,url.origin);
+        if(sessionResult.ok===false)return sessionResult.response;
+        const commentId=decodeURIComponent(roundsCommentDeleteMatch[1]);
+        const result=await env.DB!.prepare("UPDATE post_comments SET deleted_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP WHERE id=? AND author_id=? AND deleted_at IS NULL").bind(commentId,sessionResult.user.id).run();
+        if(!result.meta?.changes)return json({error:"comment_not_found"},404);
+        return json({deleted:true});
+      }
+
+      if (url.pathname === "/api/rounds/follows" && request.method === "POST") {
+        const sessionResult=await requireSession(request,env,url.origin);
+        if(sessionResult.ok===false)return sessionResult.response;
+        let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+        if(!isRoundsRecord(body))return json({error:"invalid_json"},400);
+        const followedId=typeof body.userId==="string"?body.userId:"";
+        if(!followedId||followedId===sessionResult.user.id)return json({error:"invalid_follow_target"},400);
+        const action=body.action==="unfollow"?"unfollow":"follow";
+        if(action==="unfollow")await env.DB!.prepare("DELETE FROM user_follows WHERE follower_id=? AND followed_id=?").bind(sessionResult.user.id,followedId).run();
+        else{
+          if(await roundsUserIsBlocked(env,sessionResult.user.id,followedId))return json({error:"user_blocked"},403);
+          const target=await env.DB!.prepare("SELECT account_status FROM social_profiles WHERE user_id=?").bind(followedId).first<{account_status:string}>();
+          if(!target)return json({error:"user_not_found"},404);
+          if(target.account_status!=="active")return json({error:"user_unavailable"},403);
+          const followed=await env.DB!.prepare("INSERT OR IGNORE INTO user_follows(follower_id,followed_id) VALUES(?,?)").bind(sessionResult.user.id,followedId).run();
+          if(followed.meta?.changes)await env.DB!.prepare("INSERT INTO notifications(id,recipient_id,actor_id,kind,payload_json) VALUES(?,?,?,'new_follower','{}')").bind(uuidV7(),followedId,sessionResult.user.id).run();
+        }
+        return json({updated:true,following:action==="follow"});
+      }
+
+      if (url.pathname === "/api/rounds/blocks" && request.method === "POST") {
+        const sessionResult=await requireSession(request,env,url.origin);
+        if(sessionResult.ok===false)return sessionResult.response;
+        let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+        if(!isRoundsRecord(body))return json({error:"invalid_json"},400);
+        const blockedId=typeof body.userId==="string"?body.userId:"";
+        if(!blockedId||blockedId===sessionResult.user.id)return json({error:"invalid_block_target"},400);
+        const action=body.action==="unblock"?"unblock":"block";
+        if(action==="unblock")await env.DB!.prepare("DELETE FROM user_blocks WHERE blocker_id=? AND blocked_id=?").bind(sessionResult.user.id,blockedId).run();
+        else{
+          const target=await env.DB!.prepare("SELECT 1 FROM user WHERE id=?").bind(blockedId).first();
+          if(!target)return json({error:"user_not_found"},404);
+          await env.DB!.batch([
+            env.DB!.prepare("INSERT OR IGNORE INTO user_blocks(blocker_id,blocked_id) VALUES(?,?)").bind(sessionResult.user.id,blockedId),
+            env.DB!.prepare("DELETE FROM user_follows WHERE (follower_id=? AND followed_id=?) OR (follower_id=? AND followed_id=?)").bind(sessionResult.user.id,blockedId,blockedId,sessionResult.user.id),
+          ]);
+        }
+        return json({updated:true,blocked:action==="block"});
+      }
+
+      if (url.pathname === "/api/rounds/reactions" && request.method === "POST") {
+        const sessionResult=await requireSession(request,env,url.origin);
+        if(sessionResult.ok===false)return sessionResult.response;
+        let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+        if(!isRoundsRecord(body))return json({error:"invalid_json"},400);
+        const targetType=body.targetType==="comment"?"comment":"post";
+        const targetId=typeof body.targetId==="string"?body.targetId:"";
+        const reactionType=body.reactionType;
+        if(!targetId||!["like","insightful","clinical_pearl"].includes(reactionType))return json({error:"invalid_reaction"},400);
+        if(targetType==="post"){
+          const target=await env.DB!.prepare("SELECT p.author_id FROM social_posts p JOIN social_profiles sp ON sp.user_id=p.author_id WHERE p.id=? AND p.moderation_status='visible' AND p.deleted_at IS NULL AND sp.account_status='active'").bind(targetId).first<{author_id:string}>();
+          if(!target||await roundsUserIsBlocked(env,sessionResult.user.id,target.author_id))return json({error:"post_not_found"},404);
+          await env.DB!.prepare("INSERT INTO post_reactions(post_id,user_id,reaction_type) VALUES(?,?,?) ON CONFLICT(post_id,user_id) DO UPDATE SET reaction_type=excluded.reaction_type,created_at=CURRENT_TIMESTAMP").bind(targetId,sessionResult.user.id,reactionType).run();
+        }else{
+          const target=await env.DB!.prepare("SELECT c.author_id FROM post_comments c JOIN social_profiles sp ON sp.user_id=c.author_id WHERE c.id=? AND c.moderation_status='visible' AND c.deleted_at IS NULL AND sp.account_status='active'").bind(targetId).first<{author_id:string}>();
+          if(!target||await roundsUserIsBlocked(env,sessionResult.user.id,target.author_id))return json({error:"comment_not_found"},404);
+          await env.DB!.prepare("INSERT INTO comment_reactions(comment_id,user_id,reaction_type) VALUES(?,?,?) ON CONFLICT(comment_id,user_id) DO UPDATE SET reaction_type=excluded.reaction_type,created_at=CURRENT_TIMESTAMP").bind(targetId,sessionResult.user.id,reactionType).run();
+        }
+        return json({updated:true});
+      }
+
+      if (url.pathname === "/api/rounds/bookmarks" && request.method === "POST") {
+        const sessionResult=await requireSession(request,env,url.origin);
+        if(sessionResult.ok===false)return sessionResult.response;
+        let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+        if(!isRoundsRecord(body))return json({error:"invalid_json"},400);
+        const postId=typeof body.postId==="string"?body.postId:"";
+        if(!postId)return json({error:"invalid_post"},400);
+        if(body.action==="remove")await env.DB!.prepare("DELETE FROM post_bookmarks WHERE user_id=? AND post_id=?").bind(sessionResult.user.id,postId).run();
+        else{
+          const post=await env.DB!.prepare("SELECT p.author_id FROM social_posts p JOIN social_profiles sp ON sp.user_id=p.author_id WHERE p.id=? AND p.moderation_status='visible' AND p.deleted_at IS NULL AND sp.account_status='active'").bind(postId).first<{author_id:string}>();
+          if(!post||await roundsUserIsBlocked(env,sessionResult.user.id,post.author_id))return json({error:"post_not_found"},404);
+          await env.DB!.prepare("INSERT OR IGNORE INTO post_bookmarks(user_id,post_id) VALUES(?,?)").bind(sessionResult.user.id,postId).run();
+        }
+        return json({updated:true,saved:body.action!=="remove"});
+      }
+
+      if (url.pathname === "/api/rounds/reports" && request.method === "POST") {
+        const sessionResult=await requireSession(request,env,url.origin);
+        if(sessionResult.ok===false)return sessionResult.response;
+        let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+        if(!isRoundsRecord(body))return json({error:"invalid_json"},400);
+        const targetType=body.targetType;
+        const targetId=typeof body.targetId==="string"?body.targetId:"";
+        const reason=["patient_information","harassment","misinformation","spam","other"].includes(body.reason)?body.reason:"other";
+        const details=typeof body.details==="string"?body.details.trim().slice(0,1000):"";
+        if(!targetId||!["post","comment","user"].includes(targetType))return json({error:"invalid_report_target"},400);
+        if(getPatientIdentifierWarnings([details]).length)return json({error:"possible_patient_identifiers",message:"Do not include patient-identifying information in a report."},422);
+        if(getRoundsContentWarnings(env,[details]).length)return json({error:"content_not_allowed"},422);
+        const recentReports=await env.DB!.prepare("SELECT COUNT(*) AS count FROM post_reports WHERE reporter_id=? AND created_at>=datetime('now','-1 day')").bind(sessionResult.user.id).first<{count:number}>();
+        if((recentReports?.count||0)>=20)return json({error:"report_rate_limit",limit:20,windowHours:24},429);
+        let postId:string|null=null,commentId:string|null=null,reportedUserId:string|null=null;
+        if(targetType==="post"){
+          const target=await env.DB!.prepare("SELECT id,author_id FROM social_posts WHERE id=?").bind(targetId).first<{id:string;author_id:string}>();
+          if(!target)return json({error:"report_target_not_found"},404);
+          postId=target.id;
+        }else if(targetType==="comment"){
+          const target=await env.DB!.prepare("SELECT id FROM post_comments WHERE id=?").bind(targetId).first<{id:string}>();
+          if(!target)return json({error:"report_target_not_found"},404);
+          commentId=target.id;
+        }else{
+          if(targetId===sessionResult.user.id)return json({error:"cannot_report_self"},400);
+          const target=await env.DB!.prepare("SELECT user_id FROM social_profiles WHERE user_id=?").bind(targetId).first<{user_id:string}>();
+          if(!target)return json({error:"report_target_not_found"},404);
+          reportedUserId=target.user_id;
+        }
+        const reportId=uuidV7();
+        const statements=[env.DB!.prepare("INSERT INTO post_reports(id,reporter_id,post_id,comment_id,reported_user_id,reason,details) VALUES(?,?,?,?,?,?,?)").bind(reportId,sessionResult.user.id,postId,commentId,reportedUserId,reason,details)];
+        if(postId)statements.push(env.DB!.prepare("UPDATE social_posts SET moderation_status='hidden',updated_at=CURRENT_TIMESTAMP WHERE id=? AND (SELECT COUNT(DISTINCT reporter_id) FROM post_reports WHERE post_id=? AND created_at>=datetime('now','-1 day'))>=3").bind(postId,postId));
+        if(commentId)statements.push(env.DB!.prepare("UPDATE post_comments SET moderation_status='hidden',updated_at=CURRENT_TIMESTAMP WHERE id=? AND (SELECT COUNT(DISTINCT reporter_id) FROM post_reports WHERE comment_id=? AND created_at>=datetime('now','-1 day'))>=3").bind(commentId,commentId));
+        try { await env.DB!.batch(statements); }
+        catch (error) {
+          if (/unique/i.test(error instanceof Error?error.message:"")) return json({error:"duplicate_report"},409);
+          throw error;
+        }
+        return json({submitted:true,id:reportId});
+      }
+
+      const adminRoundsReportMatch=url.pathname.match(/^\/api\/admin\/rounds\/reports\/([^/]+)$/);
+      if(url.pathname==="/api/admin/rounds/reports"&&request.method==="GET"){
+        const sessionResult=await requireSession(request,env,url.origin);
+        if(sessionResult.ok===false)return sessionResult.response;
+        const admins=(env.TRANSLATION_METRICS_ADMIN_EMAILS||"").split(",").map(x=>x.trim().toLowerCase()).filter(Boolean);
+        if(!sessionResult.user.email||!admins.includes(sessionResult.user.email.toLowerCase()))return json({error:"forbidden"},403);
+        const status=url.searchParams.get("status");
+        const where=["open","reviewing","resolved","dismissed"].includes(status||"")?"WHERE r.status=?":"";
+        const rows=await env.DB!.prepare("SELECT r.id,r.post_id AS postId,r.comment_id AS commentId,r.reported_user_id AS reportedUserId,r.reason,r.details,r.status,r.created_at AS createdAt,p.title AS postTitle,c.body AS commentBody,reporterSp.handle AS reporterHandle FROM post_reports r LEFT JOIN social_posts p ON p.id=r.post_id LEFT JOIN post_comments c ON c.id=r.comment_id LEFT JOIN social_profiles reporterSp ON reporterSp.user_id=r.reporter_id "+where+" ORDER BY CASE r.status WHEN 'open' THEN 0 WHEN 'reviewing' THEN 1 ELSE 2 END,r.created_at ASC LIMIT 100")
+          .bind(...(where?[status]:[])).all<any>();
+        return json({reports:rows.results||[]});
+      }
+      if(adminRoundsReportMatch&&request.method==="POST"){
+        const sessionResult=await requireSession(request,env,url.origin);
+        if(sessionResult.ok===false)return sessionResult.response;
+        const admins=(env.TRANSLATION_METRICS_ADMIN_EMAILS||"").split(",").map(x=>x.trim().toLowerCase()).filter(Boolean);
+        if(!sessionResult.user.email||!admins.includes(sessionResult.user.email.toLowerCase()))return json({error:"forbidden"},403);
+        let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+        if(!isRoundsRecord(body))return json({error:"invalid_json"},400);
+        const reportId=decodeURIComponent(adminRoundsReportMatch[1]);
+        const report=await env.DB!.prepare("SELECT post_id,comment_id,reported_user_id FROM post_reports WHERE id=?").bind(reportId).first<any>();
+        if(!report)return json({error:"report_not_found"},404);
+        const action=body.action;
+        if(["hide","remove","restore"].includes(action)){
+          const status=action==="hide"?"hidden":action==="remove"?"removed":"visible";
+          if(report.post_id)await env.DB!.prepare("UPDATE social_posts SET moderation_status=?,updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(status,report.post_id).run();
+          else if(report.comment_id)await env.DB!.prepare("UPDATE post_comments SET moderation_status=?,updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(status,report.comment_id).run();
+          else return json({error:"action_not_applicable"},400);
+        }else if(action==="suspend_user"||action==="unsuspend_user"){
+          if(!report.reported_user_id)return json({error:"action_not_applicable"},400);
+          await env.DB!.prepare("UPDATE social_profiles SET account_status=? WHERE user_id=?").bind(action==="suspend_user"?"suspended":"active",report.reported_user_id).run();
+        }else if(!["reviewing","resolve","dismiss"].includes(action))return json({error:"invalid_moderation_action"},400);
+        const status=action==="reviewing"?"reviewing":action==="dismiss"?"dismissed":"resolved";
+        await env.DB!.prepare("UPDATE post_reports SET status=?,reviewed_at=CURRENT_TIMESTAMP,reviewer_id=? WHERE id=?").bind(status,sessionResult.user.id,reportId).run();
+        return json({updated:true,status});
+      }
+
       if (url.pathname === "/api/account/analytics-consent" && (request.method === "GET" || request.method === "POST")) {
         const sessionResult = await requireSession(request, env, url.origin);
         if (sessionResult.ok === false) return sessionResult.response;

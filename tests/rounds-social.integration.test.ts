@@ -1,0 +1,155 @@
+import { env, exports } from "cloudflare:workers";
+import { describe, expect, it } from "vitest";
+
+let counter=0;
+const privacyVersion="rounds-case-privacy-v1";
+const worker=exports.default;
+async function createUser(label:string,fixedEmail?:string){
+  const email=fixedEmail||`rounds-${Date.now()}-${++counter}@example.test`;
+  const response=await worker.fetch(new Request("https://example.com/api/auth/sign-up/email",{
+    method:"POST",headers:{"content-type":"application/json",origin:"https://example.com"},
+    body:JSON.stringify({name:label,email,password:"Test-password-2026!"}),
+  }));
+  expect(response.status).toBe(200);
+  const cookie=(response.headers.get("set-cookie")||"").split(/,\s*(?=[^;,]+=)/).map(part=>part.split(";")[0].trim()).filter(Boolean).join("; ");
+  const user=await env.DB.prepare("SELECT id FROM user WHERE email=?").bind(email).first<{id:string}>();
+  expect(user?.id).toBeTruthy();
+  return {email,cookie,userId:user!.id};
+}
+async function request(path:string,method:string,cookie:string,body?:unknown){
+  return worker.fetch(new Request("https://example.com"+path,{
+    method,headers:{origin:"https://example.com",cookie,...(body===undefined?{}:{"content-type":"application/json"})},
+    ...(body===undefined?{}:{body:JSON.stringify(body)}),
+  }));
+}
+function postBody(overrides:Record<string,unknown>={}){
+  return {privacyAttested:true,privacyAttestationVersion:privacyVersion,postType:"case",
+    title:"Distal lower limb soft tissue defect",
+    clinicalSummary:"A complex soft tissue defect after trauma with exposed fixation hardware.",
+    approach:"Assess perfusion, debride non-viable tissue and select a durable vascularised flap.",
+    outcome:"Stable coverage at early follow-up.",clinicalQuestion:"Which reconstructive option would you choose?",
+    anatomicalRegion:"Lower limb",pathology:"Traumatic defect",flapMethod:"Free ALT",ageRange:"30-49",sex:"male",...overrides};
+}
+async function createPost(user:{cookie:string},overrides:Record<string,unknown>={}){
+  const response=await request("/api/rounds/posts","POST",user.cookie,postBody(overrides));
+  const payload=await response.json() as {id?:string};
+  expect(response.status).toBe(201);expect(payload.id).toBeTruthy();return payload.id!;
+}
+describe("Rounds text-only social core",()=>{
+  it("creates UUIDv7 posts and indexes them in FTS5",async()=>{
+    const author=await createUser("Rounds Author");
+    const postId=await createPost(author);
+    expect(postId[14]).toBe("7");
+    const postRow=await env.DB.prepare("SELECT rowid FROM social_posts WHERE id=?").bind(postId).first<{rowid:number}>();
+    const fts=await env.DB.prepare("SELECT rowid FROM social_posts_fts WHERE social_posts_fts MATCH ?").bind('"fixation"').all<{rowid:number}>();
+    expect(fts.results?.some(row=>row.rowid===postRow?.rowid)).toBe(true);
+    const feed=await request("/api/rounds/feed?q=fixation","GET",author.cookie);
+    expect(feed.status).toBe(200);
+    const payload=await feed.json() as {posts:Array<{id:string}>};
+    expect(payload.posts.some(item=>item.id===postId)).toBe(true);
+  });
+  it("requires the privacy attestation and blocks likely patient identifiers",async()=>{
+    const author=await createUser("Privacy Test");
+    const missing=await request("/api/rounds/posts","POST",author.cookie,postBody({privacyAttested:false}));
+    expect(missing.status).toBe(400);
+    const samples=["email: person@example.test","national id "+"12345"+"678901","surgery date 14.11.2025","The case MRN: AB123456 was recorded in the chart."];
+    for(const sample of samples){
+      const response=await request("/api/rounds/posts","POST",author.cookie,postBody({clinicalSummary:sample}));
+      expect(response.status).toBe(422);
+      expect(await response.json()).toMatchObject({error:"possible_patient_identifiers"});
+    }
+    const abusive=await request("/api/rounds/posts","POST",author.cookie,postBody({clinicalSummary:"This is shit and should not be posted in a professional clinical forum."}));
+    expect(abusive.status).toBe(422);
+    expect(await abusive.json()).toMatchObject({error:"content_not_allowed"});
+    const spam=await request("/api/rounds/posts","POST",author.cookie,postBody({clinicalSummary:"Clinical discussion with links https://a.test https://b.test https://c.test"}));
+    expect(spam.status).toBe(422);
+    expect(await spam.json()).toMatchObject({error:"content_not_allowed"});
+    const falsePositive=await request("/api/rounds/posts","POST",author.cookie,postBody({clinicalSummary:"This is an epic reconstructive case with a clear clinical question."}));
+    expect(falsePositive.status).toBe(201);
+    const nullBody=await request("/api/rounds/posts","POST",author.cookie,null);
+    expect(nullBody.status).toBe(400);
+  });
+  it("enforces same-post parent comments and a maximum of two discussion levels",async()=>{
+    const author=await createUser("Post Author");
+    const responder=await createUser("Responder");
+    const outsider=await createUser("Outsider");
+    const postId=await createPost(author);
+    const otherPostId=await createPost(author,{title:"Another reconstructive case"});
+    const root=await request(`/api/rounds/posts/${postId}/comments`,"POST",responder.cookie,{body:"I would assess recipient vessel quality first.",privacyAttested:true,privacyAttestationVersion:privacyVersion});
+    expect(root.status).toBe(201);
+    const rootId=(await root.json() as {id:string}).id;
+    const reply=await request(`/api/rounds/posts/${postId}/comments`,"POST",author.cookie,{body:"Agreed. I would also plan a backup recipient vessel.",parentCommentId:rootId,privacyAttested:true,privacyAttestationVersion:privacyVersion});
+    expect(reply.status).toBe(201);
+    const replyId=(await reply.json() as {id:string}).id;
+    const tooDeep=await request(`/api/rounds/posts/${postId}/comments`,"POST",outsider.cookie,{body:"Third level should not be allowed.",parentCommentId:replyId,privacyAttested:true,privacyAttestationVersion:privacyVersion});
+    expect(tooDeep.status).toBe(400);
+    const crossPost=await request(`/api/rounds/posts/${otherPostId}/comments`,"POST",outsider.cookie,{body:"Cannot reply across posts.",parentCommentId:rootId,privacyAttested:true,privacyAttestationVersion:privacyVersion});
+    expect(crossPost.status).toBe(404);
+    await expect(env.DB.prepare("INSERT INTO post_comments(id,post_id,author_id,parent_comment_id,body,privacy_attestation_version) VALUES(?,?,?,?,?,?)")
+      .bind(crypto.randomUUID(),otherPostId,outsider.userId,rootId,"Direct cross-post parent attempt.",privacyVersion).run()).rejects.toThrow();
+  });
+
+  it("hides blocked users from feed and removes mutual follow edges",async()=>{
+    const author=await createUser("Blocked Author");
+    const reader=await createUser("Reader");
+    const postId=await createPost(author);
+    await request("/api/rounds/follows","POST",reader.cookie,{userId:author.userId,action:"follow"});
+    const blocked=await request("/api/rounds/blocks","POST",reader.cookie,{userId:author.userId,action:"block"});
+    expect(blocked.status).toBe(200);
+    const feed=await request("/api/rounds/feed","GET",reader.cookie);
+    const payload=await feed.json() as {posts:Array<{id:string}>};
+    expect(payload.posts.some(item=>item.id===postId)).toBe(false);
+    expect((await request(`/api/rounds/posts/${postId}`,"GET",reader.cookie)).status).toBe(404);
+    const follows=await env.DB.prepare("SELECT COUNT(*) AS count FROM user_follows WHERE (follower_id=? AND followed_id=?) OR (follower_id=? AND followed_id=?)").bind(reader.userId,author.userId,author.userId,reader.userId).first<{count:number}>();
+    expect(follows?.count).toBe(0);
+  });
+
+  it("auto-hides after three independent reports and allows a moderator to restore content",async()=>{
+    const author=await createUser("Reported Author");
+    const reporters=await Promise.all([createUser("Reporter One"),createUser("Reporter Two"),createUser("Reporter Three")]);
+    const postId=await createPost(author);
+    for(const reporter of reporters){
+      const response=await request("/api/rounds/reports","POST",reporter.cookie,{targetType:"post",targetId:postId,reason:"patient_information",details:"Potentially identifying case details."});
+      expect(response.status).toBe(200);
+      if(reporter===reporters[0]){
+        const duplicate=await request("/api/rounds/reports","POST",reporter.cookie,{targetType:"post",targetId:postId,reason:"patient_information",details:"Duplicate report."});
+        expect(duplicate.status).toBe(409);
+      }
+    }
+    const row=await env.DB.prepare("SELECT moderation_status FROM social_posts WHERE id=?").bind(postId).first<{moderation_status:string}>();
+    expect(row?.moderation_status).toBe("hidden");
+    const admin=await createUser("Rounds Admin","plastquest-admin@example.test");
+    const list=await request("/api/admin/rounds/reports?status=open","GET",admin.cookie);
+    expect(list.status).toBe(200);
+    const reports=await list.json() as {reports:Array<{id:string}>};
+    const targetReport=reports.reports.find(item=>item.id);
+    expect(targetReport).toBeTruthy();
+    const action=await request(`/api/admin/rounds/reports/${targetReport!.id}`,"POST",admin.cookie,{action:"restore"});
+    expect(action.status).toBe(200);
+    const restored=await env.DB.prepare("SELECT moderation_status FROM social_posts WHERE id=?").bind(postId).first<{moderation_status:string}>();
+    expect(restored?.moderation_status).toBe("visible");
+  });
+
+  it("preserves a report when its reporter deletes the account and cascades author content",async()=>{
+    const reporter=await createUser("Reporter To Delete");
+    const author=await createUser("Author To Delete");
+    const postId=await createPost(author);
+    const postRow=await env.DB.prepare("SELECT rowid FROM social_posts WHERE id=?").bind(postId).first<{rowid:number}>();
+    const report=await request("/api/rounds/reports","POST",reporter.cookie,{targetType:"user",targetId:author.userId,reason:"other",details:"Impersonation concern."});
+    expect(report.status).toBe(200);
+    const reportId=(await report.json() as {id:string}).id;
+    expect((await request("/api/account","DELETE",reporter.cookie)).status).toBe(200);
+    const preserved=await env.DB.prepare("SELECT reporter_id,reported_user_id FROM post_reports WHERE id=?").bind(reportId).first<{reporter_id:string|null;reported_user_id:string}>();
+    expect(preserved?.reporter_id).toBeNull();
+    expect(preserved?.reported_user_id).toBe(author.userId);
+    expect((await request("/api/account","DELETE",author.cookie)).status).toBe(200);
+    const counts=await Promise.all([
+      env.DB.prepare("SELECT COUNT(*) AS count FROM social_profiles WHERE user_id=?").bind(author.userId).first<{count:number}>(),
+      env.DB.prepare("SELECT COUNT(*) AS count FROM social_posts WHERE author_id=?").bind(author.userId).first<{count:number}>(),
+      env.DB.prepare("SELECT COUNT(*) AS count FROM post_comments WHERE author_id=?").bind(author.userId).first<{count:number}>(),
+      env.DB.prepare("SELECT COUNT(*) AS count FROM social_posts_fts WHERE rowid=?").bind(postRow?.rowid).first<{count:number}>(),
+    ]);
+    expect(counts.every(result=>result?.count===0)).toBe(true);
+  });
+
+});

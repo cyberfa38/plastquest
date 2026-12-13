@@ -5,7 +5,9 @@ PRAGMA foreign_keys = ON;
 -- Remove it when the readable base handle is still available.
 UPDATE social_profiles AS current
 SET handle=substr(current.handle,1,length(current.handle)-7),updated_at=CURRENT_TIMESTAMP
-WHERE current.handle GLOB '*_[a-zA-Z0-9][a-zA-Z0-9][a-zA-Z0-9][a-zA-Z0-9][a-zA-Z0-9][a-zA-Z0-9]'
+WHERE length(current.handle)>=10
+  AND substr(current.handle,-7,1)='_'
+  AND lower(substr(current.handle,-6)) NOT GLOB '*[^a-f0-9]*'
   AND length(substr(current.handle,1,length(current.handle)-7))>=3
   AND NOT EXISTS (
     SELECT 1 FROM social_profiles other

@@ -84,6 +84,7 @@ function ClinicalPoll({pollId}:{pollId:string}){
   </section>;
 }
 export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:Props){
+  const {t}=useI18n();
   const [profile,setProfile]=useState<Profile|null>(null);
   const [categories,setCategories]=useState<Category[]>([]);
   const [posts,setPosts]=useState<Post[]>([]);

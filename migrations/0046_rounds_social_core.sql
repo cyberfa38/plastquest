@@ -31,6 +31,7 @@ CREATE TABLE IF NOT EXISTS social_profiles (
   country_code TEXT CHECK (country_code IS NULL OR (length(country_code)=2 AND country_code=upper(country_code))),
   seniority TEXT NOT NULL DEFAULT 'resident'
     CHECK (seniority IN ('student','resident','specialist','consultant','other')),
+  account_status TEXT NOT NULL DEFAULT 'active' CHECK (account_status IN ('active','restricted','suspended')),
   specialty_category_id TEXT,
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,

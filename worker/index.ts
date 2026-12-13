@@ -808,8 +808,9 @@ function getRoundsContentWarnings(env: Env, values: string[]): string[] {
   const configured = (env.ROUNDS_BLOCKED_TERMS||"").split(",").map(value=>value.trim()).filter(Boolean);
   const terms = [...new Set([...defaults,...configured])].map(value=>value.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase()).filter(value=>value.length>=3);
   const text = values.join(" ").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  const words = new Set(text.split(/[^a-z0-9]+/).filter(Boolean));
   const warnings:string[] = [];
-  if(terms.some(term=>text.includes(term)))warnings.push("abusive_language");
+  if(terms.some(term=>term.includes(" ")?text.includes(term):words.has(term)))warnings.push("abusive_language");
   if((text.match(/https?:\/\/|www\./g)||[]).length>2)warnings.push("spam_links");
   if(/(.)\1{9,}/u.test(text))warnings.push("repeated_spam");
   return warnings;

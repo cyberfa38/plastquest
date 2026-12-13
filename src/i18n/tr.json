@@ -348,5 +348,13 @@
   "rounds.privacyConfirm": "Bu yorumun hasta kimliğini belirleyebilecek bilgi içermediğini onaylıyorum.",
   "rounds.posting": "Gönderiliyor…",
   "rounds.addComment": "Yorum ekle",
-  "nav.community": "Topluluk"
+  "nav.community": "Topluluk",
+  "lessonVisual.zoom": "Görseli büyüt",
+  "lessonVisual.close": "Görseli kapat",
+  "lessonVisual.previous": "Önceki",
+  "lessonVisual.next": "Sonraki",
+  "lessonVisual.step": "Adım",
+  "lessonVisual.knowledgeCheck": "Bilgi Kontrolü",
+  "lessonVisual.hotspot": "Anatomik nokta",
+  "lessonVisual.imageAlt": "Klinik eğitim illüstrasyonu"
 }

@@ -1352,7 +1352,9 @@ export default {
         if (category) { where.push("p.specialty_category_id=?"); bindings.push(category); }
         if (flap) { where.push("p.flap_method LIKE ?"); bindings.push("%"+flap+"%"); }
         if (query) {
-          const match = query.split(/\s+/).filter(Boolean).map(term=>'"'+term.replace(/"/g,'""')+'"').join(" AND ");
+          const terms = query.split(/\s+/).map(term=>term.replace(/[^\p{L}\p{N}_-]/gu,"")).filter(Boolean).slice(0,8);
+          if (!terms.length) return json({posts:[],nextCursor:null});
+          const match = terms.map(term=>'"'+term.replace(/"/g,'""')+'"').join(" AND ");
           where.push("social_posts_fts MATCH ?");
           bindings.push(match);
         }

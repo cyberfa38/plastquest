@@ -1495,7 +1495,7 @@ export default {
         return json({created:true,id},201);
       }
 
-      const roundsCommentDeleteMatch=url.pathname.match(/^\\/api\\/rounds\\/comments\\/([^/]+)$/);
+      const roundsCommentDeleteMatch=url.pathname.match(/^\/api\/rounds\/comments\/([^/]+)$/);
       if(roundsCommentDeleteMatch&&request.method==="DELETE"){
         const sessionResult=await requireSession(request,env,url.origin);
         if(sessionResult.ok===false)return sessionResult.response;

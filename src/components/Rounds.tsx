@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react
 import {
   Activity, Bookmark, Check, ChevronDown, CircleAlert, FileText, Heart, UserPlus,
   MessageCircle, Search, Send, ShieldAlert, Sparkles, Stethoscope,
-  ThumbsUp, UserMinus, Users, X,
+  ThumbsUp, UserMinus, Users, X, BarChart3,
 } from "lucide-react";
 import "./Rounds.css";
 
@@ -10,23 +10,74 @@ type Profile={userId:string;handle:string;bio:string;countryCode:string|null;sen
 type Category={id:string;slug:string;label:string;curriculumDomainId:string|null};
 type Member={userId:string;handle:string;bio:string;seniority:string;countryCode:string|null;specialtyLabel:string|null;displayName:string;followerCount:number;isFollowing:number};
 type Post={
-  id:string;authorId:string;postType:string;title:string;clinicalSummary:string;approach:string;outcome:string;
+  id:string;authorId:string;postType:string;discussionCategory?:string;title:string;clinicalSummary:string;approach:string;outcome:string;
   clinicalQuestion:string;anatomicalRegion:string;pathology:string;flapMethod:string;
   ageRange:string|null;sex:string|null;createdAt:string;handle:string;displayName:string;
   seniority:string;countryCode:string|null;specialtyLabel:string|null;likes:number;
-  insightful:number;clinicalPearls:number;commentCount:number;myReaction:string|null;isFollowing:number;isBookmarked:number;
+  insightful:number;clinicalPearls:number;commentCount:number;myReaction:string|null;isFollowing:number;isBookmarked:number;pollId?:string|null;
 };
 type ModerationReport={id:string;postId:string|null;commentId:string|null;reportedUserId:string|null;reason:string;details:string;status:string;postTitle:string|null;commentBody:string|null;reporterHandle:string|null;createdAt:string};
 type Comment={id:string;postId:string;authorId:string;parentCommentId:string|null;body:string;createdAt:string;handle:string;displayName:string;insightful:number;myReaction:string|null};
 type Props={signedIn:boolean;onSignIn:()=>void;onOpenAtlas:()=>void;onOpenStudyRoom:()=>void};
 const PRIVACY_VERSION="rounds-case-privacy-v1";
 const emptyDraft={
-  postType:"case",title:"",clinicalSummary:"",approach:"",outcome:"",clinicalQuestion:"",
+  postType:"case",discussionCategory:"general",title:"",clinicalSummary:"",approach:"",outcome:"",clinicalQuestion:"",
   anatomicalRegion:"",pathology:"",flapMethod:"",specialtyCategoryId:"",
   ageRange:"",sex:"",
 };
 const errorText=(payload:any,fallback:string)=>payload?.message||payload?.error||fallback;
 
+
+type PollOption={id:string;optionText:string;position:number;voteCount:number;selected:number};
+type PollPayload={id:string;question:string;allowsMultiple:number;closesAt:string|null;isClosed:number;totalVotes:number;options:PollOption[];myVotes:string[]};
+function ClinicalPoll({pollId}:{pollId:string}){
+  const [poll,setPoll]=useState<PollPayload|null>(null);
+  const [selection,setSelection]=useState<string[]>([]);
+  const [loading,setLoading]=useState(true);
+  const [saving,setSaving]=useState(false);
+  const [error,setError]=useState("");
+  const load=useCallback(async()=>{
+    try{
+      const response=await fetch("/api/rounds/polls/"+encodeURIComponent(pollId),{credentials:"include",cache:"no-store"});
+      const payload=await response.json().catch(()=>null);
+      if(!response.ok)throw new Error(payload?.error||"Poll unavailable");
+      setPoll(payload.poll);setSelection(payload.poll?.myVotes||[]);
+    }catch(e){setError(e instanceof Error?e.message:"Poll unavailable");}
+    finally{setLoading(false);}
+  },[pollId]);
+  useEffect(()=>{void load();},[load]);
+  const vote=async()=>{
+    if(!selection.length)return;
+    setSaving(true);setError("");
+    try{
+      const response=await fetch("/api/rounds/polls/"+encodeURIComponent(pollId)+"/vote",{method:"POST",credentials:"include",headers:{"content-type":"application/json"},body:JSON.stringify({optionIds:selection})});
+      const payload=await response.json().catch(()=>null);
+      if(!response.ok)throw new Error(payload?.error||"Could not submit vote");
+      await load();
+    }catch(e){setError(e instanceof Error?e.message:"Could not submit vote");}
+    finally{setSaving(false);}
+  };
+  if(loading)return <section className="rounds-clinical-poll"><span className="rounds-poll-muted">Loading clinical poll…</span></section>;
+  if(error&&!poll)return <section className="rounds-clinical-poll"><span className="rounds-poll-muted">{error}</span></section>;
+  if(!poll)return null;
+  const hasVoted=poll.myVotes.length>0;
+  return <section className="rounds-clinical-poll">
+    <div className="rounds-clinical-poll-heading"><b><BarChart3 size={16}/> Clinical decision poll</b><small>{poll.totalVotes} vote{poll.totalVotes===1?"":"s"}{poll.allowsMultiple?" · Multiple choice":" · Single choice"}</small></div>
+    <h3>{poll.question}</h3>
+    <div className="rounds-clinical-poll-options">{poll.options.map(option=>{
+      const selected=selection.includes(option.id);
+      const percentage=poll.totalVotes?Math.round(option.voteCount/poll.totalVotes*100):0;
+      return <button type="button" key={option.id} className={"rounds-poll-choice"+(selected?" selected":"")} disabled={Boolean(poll.isClosed)||saving||hasVoted} onClick={()=>setSelection(current=>poll.allowsMultiple?(selected?current.filter(id=>id!==option.id):[...current,option.id]):[option.id])}>
+        <span className="rounds-poll-choice-label">{hasVoted||poll.isClosed?<span>{option.optionText}</span>:<><i className={selected?"checked":""}/><span>{option.optionText}</span></>}</span>
+        {(hasVoted||poll.isClosed)&&<span className="rounds-poll-result"><span><i style={{width:percentage+"%"}}/></span><b>{percentage}%</b><small>{option.voteCount}</small></span>}
+      </button>;
+    })}</div>
+    {!hasVoted&&!poll.isClosed&&<button type="button" className="rounds-primary rounds-poll-submit" disabled={!selection.length||saving} onClick={()=>void vote()}>{saving?"Submitting…":"Submit vote"}</button>}
+    {hasVoted&&<p className="rounds-poll-muted">Your vote is recorded. Results are visible to members.</p>}
+    {poll.isClosed&&!hasVoted&&<p className="rounds-poll-muted">This poll is closed.</p>}
+    {error&&<p className="rounds-poll-error">{error}</p>}
+  </section>;
+}
 export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:Props){
   const [profile,setProfile]=useState<Profile|null>(null);
   const [categories,setCategories]=useState<Category[]>([]);
@@ -37,11 +88,16 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
   const [appliedQuery,setAppliedQuery]=useState("");
   const [region,setRegion]=useState("");
   const [specialty,setSpecialty]=useState("");
+  const [contentFilter,setContentFilter]=useState("all");
   const [loading,setLoading]=useState(true);
   const [error,setError]=useState("");
   const [composerOpen,setComposerOpen]=useState(false);
   const [draft,setDraft]=useState(emptyDraft);
   const [privacyAttested,setPrivacyAttested]=useState(false);
+  const [pollEnabled,setPollEnabled]=useState(false);
+  const [pollQuestion,setPollQuestion]=useState("");
+  const [pollOptions,setPollOptions]=useState(["",""]);
+  const [pollAllowsMultiple,setPollAllowsMultiple]=useState(false);
   const [saving,setSaving]=useState(false);
   const [commentsFor,setCommentsFor]=useState<string|null>(null);
   const [comments,setComments]=useState<Record<string,Comment[]>>({});
@@ -101,10 +157,10 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
   const submitPost=async(e:FormEvent)=>{
     e.preventDefault();setSaving(true);setError("");setNotice("");
     try{
-      const response=await fetch("/api/rounds/posts",{method:"POST",credentials:"include",headers:{"content-type":"application/json"},body:JSON.stringify({...draft,ageRange:draft.ageRange||null,sex:draft.sex||null,specialtyCategoryId:draft.specialtyCategoryId||null,privacyAttested,privacyAttestationVersion:PRIVACY_VERSION})});
+      const response=await fetch("/api/rounds/posts",{method:"POST",credentials:"include",headers:{"content-type":"application/json"},body:JSON.stringify({...draft,postType:draft.postType==="discussion"?"discussion":draft.postType,discussionCategory:(draft.postType==="discussion"||pollEnabled)?draft.discussionCategory:"clinical",anatomicalRegion:draft.postType==="discussion"?"General":draft.anatomicalRegion,ageRange:draft.postType==="discussion"?null:(draft.ageRange||null),sex:draft.postType==="discussion"?null:(draft.sex||null),specialtyCategoryId:draft.specialtyCategoryId||null,poll:pollEnabled?{question:pollQuestion,options:pollOptions,allowsMultiple:pollAllowsMultiple}:null,privacyAttested,privacyAttestationVersion:PRIVACY_VERSION})});
       const payload=await response.json().catch(()=>null);
       if(!response.ok)throw new Error(errorText(payload,"Could not publish the case"));
-      setDraft(emptyDraft);setPrivacyAttested(false);setComposerOpen(false);setNotice("Your clinical discussion has been published.");
+      setDraft(emptyDraft);setPrivacyAttested(false);setPollEnabled(false);setPollQuestion("");setPollOptions(["",""]);setPollAllowsMultiple(false);setComposerOpen(false);setNotice("Your post has been published.");
       await loadFeed();
     }catch(e){setError(e instanceof Error?e.message:"Could not publish the case");}
     finally{setSaving(false);}
@@ -217,13 +273,17 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
     finally{setBusy("");}
   };
   const dateLabel=(value:string)=>{const date=new Date(value.replace(" ","T")+"Z");return Number.isNaN(date.getTime())?"Recently":date.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});};
-  const filteredPosts=useMemo(()=>posts,[posts]);
+  const filteredPosts=useMemo(()=>posts.filter(post=>{
+    if(contentFilter==="all")return true;
+    if(contentFilter==="cases")return post.postType!=="question"||!post.discussionCategory||post.discussionCategory==="clinical";
+    return post.postType==="question"&&post.discussionCategory===contentFilter;
+  }),[posts,contentFilter]);
 
   if(!signedIn)return <div className="page rounds-page"><section className="rounds-welcome"><div className="rounds-kicker"><Activity size={15}/> PLASTQUEST ROUNDS</div><h1>Clinical discussion, built for surgeons.</h1><p>Share structured, text-only case discussions, learn from colleagues and build a searchable clinical knowledge network.</p><button className="rounds-primary" onClick={onSignIn}>Sign in to join Rounds</button></section></div>;
 
   return <div className="page rounds-page">
     <header className="rounds-hero">
-      <div><div className="rounds-kicker"><Activity size={15}/> PLASTQUEST COMMUNITY</div><h1>Rounds</h1><p>Clinical cases, surgical thinking and peer-to-peer learning.</p></div>
+      <div><div className="rounds-kicker"><Activity size={15}/> PLASTQUEST COMMUNITY</div><h1>Rounds</h1><p>Daily conversations, exam prep, clinical cases and peer-to-peer learning.</p></div>
       <div className="rounds-profile-chip"><span>{profile?.displayName?.slice(0,1)||"S"}</span><div><b>{profile?.displayName||"Surgeon"}</b><small>@{profile?.handle||"loading"}</small></div></div>
     </header>
     <div className="rounds-safety-note"><ShieldAlert size={17}/><span><b>Text-only clinical discussion.</b> Never share patient names, exact dates, record numbers or details that could identify a patient. Photo and video uploads are not available.</span></div>
@@ -231,14 +291,15 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
     {error&&<div className="rounds-error" role="alert"><CircleAlert size={15}/>{error}<button onClick={()=>setError("")} aria-label="Dismiss"><X size={14}/></button></div>}
     <div className="rounds-toolbar">
       <div className="rounds-tabs"><button className={tab==="for_you"?"active":""} onClick={()=>setTab("for_you")}>For you</button><button className={tab==="following"?"active":""} onClick={()=>setTab("following")}>Following</button><button className={tab==="explore"?"active":""} onClick={()=>setTab("explore")}>Explore</button><button className={tab==="saved"?"active":""} onClick={()=>setTab("saved")}>Saved</button></div>
-      <button className="rounds-compose-trigger" onClick={()=>setComposerOpen(v=>!v)}><FileText size={16}/>{composerOpen?"Close composer":"Share a case"}</button>
+      <button className="rounds-compose-trigger" onClick={()=>setComposerOpen(v=>!v)}><FileText size={16}/>{composerOpen?"Close composer":"Create a post"}</button>
     </div>
     {composerOpen&&<form className="rounds-composer" onSubmit={submitPost}>
-      <div className="rounds-composer-heading"><div><span className="rounds-kicker">STRUCTURED CLINICAL POST</span><h2>Start a discussion</h2></div><button type="button" className="rounds-icon-button" onClick={()=>setComposerOpen(false)} aria-label="Close"><X size={18}/></button></div>
+      <div className="rounds-composer-heading"><div><span className="rounds-kicker">PLASTQUEST COMMUNITY</span><h2>What’s on your mind?</h2></div><button type="button" className="rounds-icon-button" onClick={()=>setComposerOpen(false)} aria-label="Close"><X size={18}/></button></div>
       <div className="rounds-form-grid">
-        <label>Post type<select value={draft.postType} onChange={e=>updateDraft("postType",e.target.value)}><option value="case">Clinical case</option><option value="technique">Surgical technique</option><option value="complication">Complication / salvage</option><option value="question">Clinical question</option></select></label>
-        <label>Specialty<select value={draft.specialtyCategoryId} onChange={e=>updateDraft("specialtyCategoryId",e.target.value)}><option value="">Select specialty</option>{categories.map(c=><option key={c.id} value={c.id}>{c.label}</option>)}</select></label>
-        <label className="rounds-field-wide">Title<input required minLength={5} maxLength={160} value={draft.title} onChange={e=>updateDraft("title",e.target.value)} placeholder="e.g. Distal third leg defect with exposed hardware"/></label>
+        <label>Post type<select value={draft.postType} onChange={e=>{updateDraft("postType",e.target.value);if(e.target.value==="discussion")updateDraft("discussionCategory","general");}}><option value="discussion">Community discussion</option><option value="case">Clinical case</option><option value="technique">Surgical technique</option><option value="complication">Complication / salvage</option><option value="question">Clinical question</option></select></label>
+        {draft.postType==="discussion"?<label>Topic<select value={draft.discussionCategory} onChange={e=>updateDraft("discussionCategory",e.target.value)}><option value="general">Daily conversation</option><option value="exam">Exam preparation</option><option value="career">Career & residency</option><option value="education">Courses & education</option><option value="conference">Congress & events</option><option value="clinical">Clinical discussion</option></select></label>:<label>Specialty<select value={draft.specialtyCategoryId} onChange={e=>updateDraft("specialtyCategoryId",e.target.value)}><option value="">Select specialty</option>{categories.map(c=><option key={c.id} value={c.id}>{c.label}</option>)}</select></label>}
+        <label className="rounds-field-wide">Title<input required minLength={5} maxLength={160} value={draft.title} onChange={e=>updateDraft("title",e.target.value)} placeholder={draft.postType==="discussion"?"e.g. What are you studying this week?":"e.g. Distal third leg defect with exposed hardware"}/></label>
+        {draft.postType==="discussion"?<label className="rounds-field-wide">Your post<textarea required minLength={20} maxLength={4000} rows={5} value={draft.clinicalSummary} onChange={e=>updateDraft("clinicalSummary",e.target.value)} placeholder="Share a thought, ask a question, discuss an exam topic, a course, a difficult day at work…"/></label>:<>
         <label>Anatomical region<input required maxLength={80} value={draft.anatomicalRegion} onChange={e=>updateDraft("anatomicalRegion",e.target.value)} placeholder="e.g. Distal lower limb"/></label>
         <label>Defect / pathology<input maxLength={120} value={draft.pathology} onChange={e=>updateDraft("pathology",e.target.value)} placeholder="e.g. Traumatic soft tissue defect"/></label>
         <label>Flap / method<input maxLength={120} value={draft.flapMethod} onChange={e=>updateDraft("flapMethod",e.target.value)} placeholder="e.g. Free ALT flap"/></label>
@@ -247,8 +308,17 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
         <label className="rounds-field-wide">Clinical summary<textarea required minLength={20} maxLength={4000} rows={3} value={draft.clinicalSummary} onChange={e=>updateDraft("clinicalSummary",e.target.value)} placeholder="Describe the clinical problem without identifying details."/></label>
         <label className="rounds-field-wide">Plan / approach<textarea maxLength={4000} rows={3} value={draft.approach} onChange={e=>updateDraft("approach",e.target.value)} placeholder="Assessment, options and your chosen approach."/></label>
         <label className="rounds-field-wide">Outcome / follow-up<textarea maxLength={2000} rows={2} value={draft.outcome} onChange={e=>updateDraft("outcome",e.target.value)} placeholder="Use relative timing only, e.g. postoperative week 2."/></label>
-        <label className="rounds-field-wide">Clinical question<textarea maxLength={1200} rows={2} value={draft.clinicalQuestion} onChange={e=>updateDraft("clinicalQuestion",e.target.value)} placeholder="What would you like colleagues to discuss?"/></label>
+        <label className="rounds-field-wide">Clinical question<textarea maxLength={1200} rows={2} value={draft.clinicalQuestion} onChange={e=>updateDraft("clinicalQuestion",e.target.value)} placeholder="What would you like colleagues to discuss?"/></label></>}
       </div>
+      <section className="rounds-poll-builder">
+        <label className="rounds-poll-enable"><input type="checkbox" disabled={draft.postType!=="discussion"&&draft.postType!=="question"} checked={pollEnabled} onChange={e=>setPollEnabled(e.target.checked)}/><span><b>Add a quick poll</b><small>{draft.postType==="discussion"||draft.postType==="question"?"Get fast opinions on clinical choices, exam questions or everyday topics.":"Choose Community discussion or Clinical question to add a poll."}</small></span></label>
+        {pollEnabled&&<div className="rounds-poll-fields">
+          <label>Poll question<input required minLength={8} maxLength={300} value={pollQuestion} onChange={e=>setPollQuestion(e.target.value)} placeholder="Which reconstructive option would you choose?"/></label>
+          {pollOptions.map((option,index)=><label key={index}>Option {index+1}<div className="rounds-poll-option"><input required maxLength={100} value={option} onChange={e=>setPollOptions(current=>current.map((value,i)=>i===index?e.target.value:value))} placeholder={index===0?"Free ALT flap":"Free gracilis flap"}/>{pollOptions.length>2&&<button type="button" onClick={()=>setPollOptions(current=>current.filter((_,i)=>i!==index))} aria-label="Remove option"><X size={14}/></button>}</div></label>)}
+          {pollOptions.length<6&&<button type="button" className="rounds-poll-add" onClick={()=>setPollOptions(current=>[...current,""])}>+ Add option</button>}
+          <label className="rounds-poll-multiple"><input type="checkbox" checked={pollAllowsMultiple} onChange={e=>setPollAllowsMultiple(e.target.checked)}/> Allow multiple selections</label>
+        </div>}
+      </section>
       <label className="rounds-attestation"><input type="checkbox" checked={privacyAttested} onChange={e=>setPrivacyAttested(e.target.checked)}/><span>I confirm this text contains no patient name, exact date, record number, contact details, institution identifier or indirect identifier that could reasonably identify a patient.</span></label>
       <div className="rounds-composer-footer"><small>Text only · No images or videos · Your post is visible to signed-in members.</small><button className="rounds-primary" type="submit" disabled={saving||!privacyAttested}>{saving?"Publishing…":"Publish discussion"}<Send size={15}/></button></div>
     </form>}
@@ -259,21 +329,25 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
         <div className="rounds-moderation-actions"><button disabled={busy==="moderate:"+report.id} onClick={()=>void moderate(report,"reviewing")}>Review</button>{report.reportedUserId?<button disabled={busy==="moderate:"+report.id} onClick={()=>void moderate(report,"suspend_user")}>Suspend member</button>:<><button disabled={busy==="moderate:"+report.id} onClick={()=>void moderate(report,"hide")}>Hide</button><button disabled={busy==="moderate:"+report.id} onClick={()=>void moderate(report,"remove")}>Remove</button><button disabled={busy==="moderate:"+report.id} onClick={()=>void moderate(report,"restore")}>Restore</button></>}<button disabled={busy==="moderate:"+report.id} onClick={()=>void moderate(report,"dismiss")}>Dismiss</button></div>
       </article>)}</div>}
     </section>}
+    <div className="rounds-content-filters" aria-label="Filter community posts">
+      {[["all","All posts"],["cases","Clinical cases"],["general","Daily chat"],["exam","Exam prep"],["career","Career"],["education","Education"],["conference","Events"]].map(([value,label])=><button type="button" key={value} className={contentFilter===value?"active":""} onClick={()=>setContentFilter(value)}>{label}</button>)}
+    </div>
     <div className="rounds-search-row">
-      <form onSubmit={e=>{e.preventDefault();setAppliedQuery(query.trim());}}><Search size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search cases, anatomy, pathology or flap…"/><button type="submit">Search</button></form>
+      <form onSubmit={e=>{e.preventDefault();setAppliedQuery(query.trim());}}><Search size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search discussions, exam topics, anatomy or flaps…"/><button type="submit">Search</button></form>
       <select value={region} onChange={e=>setRegion(e.target.value)} aria-label="Filter by anatomical region"><option value="">All regions</option>{["Head & neck","Breast","Hand","Trunk","Upper limb","Lower limb","Perineum"].map(x=><option key={x}>{x}</option>)}</select>
       <select value={specialty} onChange={e=>setSpecialty(e.target.value)} aria-label="Filter by specialty"><option value="">All specialties</option>{categories.map(c=><option key={c.id} value={c.id}>{c.label}</option>)}</select>
     </div>
     {loading?<div className="rounds-empty"><Sparkles size={22}/><b>Loading clinical discussions…</b></div>:
       tab==="explore"?members.length===0?<div className="rounds-empty"><Users size={24}/><b>No surgeons found.</b><p>Try another name or specialty.</p></div>:<div className="rounds-members">{members.map(member=><article className="rounds-member-card" key={member.userId}><div className="rounds-author-avatar">{(member.displayName||"S").slice(0,1).toUpperCase()}</div><div className="rounds-member-copy"><b>{member.displayName||"Surgeon"}</b><small>@{member.handle} · {member.seniority}{member.countryCode?" · "+member.countryCode:""}</small>{member.specialtyLabel&&<span>{member.specialtyLabel}</span>}{member.bio&&<p>{member.bio}</p>}<small>{member.followerCount} followers</small></div><button className="rounds-follow-button" disabled={busy==="follow:"+member.userId} onClick={()=>void follow(member.userId,Boolean(member.isFollowing))}><UserPlus size={14}/>{member.isFollowing?"Following":"Follow"}</button></article>)}</div>:
-      filteredPosts.length===0?<div className="rounds-empty"><Stethoscope size={24}/><b>{tab==="following"?"No discussions from followed surgeons yet.":tab==="saved"?"You have no saved cases yet.":"The first case can start here."}</b><p>{tab==="saved"?"Save useful clinical discussions to revisit them.":"Share a structured case or follow a colleague to build your clinical feed."}</p>{tab!=="saved"&&<button className="rounds-primary" onClick={()=>setComposerOpen(true)}>Create the first discussion</button>}</div>:
+      filteredPosts.length===0?<div className="rounds-empty"><Stethoscope size={24}/><b>{tab==="following"?"No posts from followed surgeons yet.":tab==="saved"?"You have no saved discussions yet.":"Start the conversation."}</b><p>{tab==="saved"?"Save useful discussions to revisit them.":"Share a thought, ask an exam question, post a case or start a quick poll."}</p>{tab!=="saved"&&<button className="rounds-primary" onClick={()=>setComposerOpen(true)}>Create the first discussion</button>}</div>:
       <div className="rounds-feed">{filteredPosts.map(post=><article className="rounds-post" key={post.id}>
-        <div className="rounds-post-head"><div className="rounds-author-avatar">{(post.displayName||"S").slice(0,1).toUpperCase()}</div><div className="rounds-author"><b>{post.displayName||"Surgeon"}</b><small>@{post.handle} · {post.seniority} · {dateLabel(post.createdAt)}</small></div>{profile?.userId!==post.authorId&&<button className="rounds-follow-button" disabled={busy==="follow:"+post.authorId} onClick={()=>void follow(post.authorId,Boolean(post.isFollowing))} title={post.isFollowing?"Unfollow surgeon":"Follow surgeon"}><UserPlus size={14}/>{post.isFollowing?"Following":"Follow"}</button>}<span className="rounds-post-type">{post.postType}</span><button className="rounds-more" title="Report discussion" onClick={()=>void report(post)}><ShieldAlert size={16}/></button><button className="rounds-more" title="Block member" onClick={()=>void block(post)}><UserMinus size={16}/></button></div>
-        <div className="rounds-post-tags"><span>{post.anatomicalRegion}</span>{post.specialtyLabel&&<span>{post.specialtyLabel}</span>}{post.pathology&&<span>{post.pathology}</span>}{post.flapMethod&&<span className="highlight">{post.flapMethod}</span>}</div>
-        <h2>{post.title}</h2><div className="rounds-post-section"><b>Clinical summary</b><p>{post.clinicalSummary}</p></div>
+        <div className="rounds-post-head"><div className="rounds-author-avatar">{(post.displayName||"S").slice(0,1).toUpperCase()}</div><div className="rounds-author"><b>{post.displayName||"Surgeon"}</b><small>@{post.handle} · {post.seniority} · {dateLabel(post.createdAt)}</small></div>{profile?.userId!==post.authorId&&<button className="rounds-follow-button" disabled={busy==="follow:"+post.authorId} onClick={()=>void follow(post.authorId,Boolean(post.isFollowing))} title={post.isFollowing?"Unfollow surgeon":"Follow surgeon"}><UserPlus size={14}/>{post.isFollowing?"Following":"Follow"}</button>}<span className="rounds-post-type">{post.discussionCategory&&post.discussionCategory!=="clinical"?post.discussionCategory.replace(/_/g," "):post.postType}</span><button className="rounds-more" title="Report discussion" onClick={()=>void report(post)}><ShieldAlert size={16}/></button><button className="rounds-more" title="Block member" onClick={()=>void block(post)}><UserMinus size={16}/></button></div>
+        {post.postType==="question"&&post.discussionCategory&&post.discussionCategory!=="clinical"?<div className="rounds-post-tags"><span>{post.discussionCategory==="exam"?"Exam preparation":post.discussionCategory==="general"?"Daily conversation":post.discussionCategory==="career"?"Career & residency":post.discussionCategory==="education"?"Courses & education":"Congress & events"}</span>{post.specialtyLabel&&<span>{post.specialtyLabel}</span>}</div>:<div className="rounds-post-tags"><span>{post.anatomicalRegion}</span>{post.specialtyLabel&&<span>{post.specialtyLabel}</span>}{post.pathology&&<span>{post.pathology}</span>}{post.flapMethod&&<span className="highlight">{post.flapMethod}</span>}</div>}
+        <h2>{post.title}</h2><div className="rounds-post-section"><b>{post.postType==="question"&&post.discussionCategory!=="clinical"?"": "Clinical summary"}</b><p>{post.clinicalSummary}</p></div>
         {post.approach&&<div className="rounds-post-section"><b>Plan / approach</b><p>{post.approach}</p></div>}
         {post.outcome&&<div className="rounds-post-section"><b>Outcome</b><p>{post.outcome}</p></div>}
         {post.clinicalQuestion&&<div className="rounds-question"><Sparkles size={15}/><span>{post.clinicalQuestion}</span></div>}
+        {post.pollId&&<ClinicalPoll pollId={post.pollId}/>}
         {(post.ageRange||post.sex)&&<div className="rounds-demographics">{post.ageRange&&<span>Age band: {post.ageRange}</span>}{post.sex&&<span>Sex: {post.sex}</span>}</div>}
         <div className="rounds-post-actions">
           <button disabled={busy==="reaction:"+post.id} onClick={()=>void react(post,"like")} className={post.myReaction==="like"?"selected":""}><Heart size={15}/>{post.likes||0}</button>

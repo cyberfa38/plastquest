@@ -1312,6 +1312,7 @@ export default {
       if(url.pathname==="/api/rounds/members"&&request.method==="GET"){
         const sessionResult=await requireSession(request,env,url.origin);
         if(sessionResult.ok===false)return sessionResult.response;
+        if(!env.DB)return json({error:"database_not_configured"},503);
         const viewerId=sessionResult.user.id;
         const query=(url.searchParams.get("q")||"").trim().slice(0,80).toLowerCase();
         const specialty=(url.searchParams.get("specialty")||"").trim().slice(0,80);
@@ -1332,7 +1333,7 @@ export default {
         if(sessionResult.ok===false)return sessionResult.response;
         const viewerId=sessionResult.user.id;
         const limit=Math.max(1,Math.min(50,Number.parseInt(url.searchParams.get("limit")||"25",10)||25));
-        const rows=await env.DB!.prepare("SELECT p.id,p.author_id AS authorId,p.post_type AS postType,p.title,p.clinical_summary AS clinicalSummary,p.approach,p.outcome,p.clinical_question AS clinicalQuestion,p.anatomical_region AS anatomicalRegion,p.pathology,p.flap_method AS flapMethod,p.age_range AS ageRange,p.sex,p.created_at AS createdAt,sp.handle,mp.display_name AS displayName,sp.seniority,sp.country_code AS countryCode,sc.label AS specialtyLabel,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='like') AS likes,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='insightful') AS insightful,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='clinical_pearl') AS clinicalPearls,(SELECT COUNT(*) FROM post_comments c WHERE c.post_id=p.id AND c.moderation_status='visible' AND c.deleted_at IS NULL) AS commentCount,(SELECT reaction_type FROM post_reactions mine WHERE mine.post_id=p.id AND mine.user_id=?) AS myReaction,EXISTS(SELECT 1 FROM user_follows f WHERE f.follower_id=? AND f.followed_id=p.author_id) AS isFollowing,1 AS isBookmarked FROM post_bookmarks b JOIN social_posts p ON p.id=b.post_id JOIN social_profiles sp ON sp.user_id=p.author_id LEFT JOIN member_profiles mp ON mp.user_id=p.author_id LEFT JOIN specialty_categories sc ON sc.id=p.specialty_category_id WHERE b.user_id=? AND p.moderation_status='visible' AND p.deleted_at IS NULL AND sp.account_status='active' AND NOT EXISTS(SELECT 1 FROM user_blocks block WHERE (block.blocker_id=? AND block.blocked_id=p.author_id) OR (block.blocker_id=p.author_id AND block.blocked_id=?)) ORDER BY b.created_at DESC,b.post_id DESC LIMIT ?")
+        const rows=await env.DB!.prepare("SELECT p.id,p.author_id AS authorId,p.post_type AS postType,p.title,p.clinical_summary AS clinicalSummary,p.approach,p.outcome,p.clinical_question AS clinicalQuestion,p.anatomical_region AS anatomicalRegion,p.pathology,p.flap_method AS flapMethod,p.age_range AS ageRange,p.sex,p.created_at AS createdAt,sp.handle,mp.display_name AS displayName,sp.seniority,sp.country_code AS countryCode,sc.label AS specialtyLabel,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='like') AS likes,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='insightful') AS insightful,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='clinical_pearl') AS clinicalPearls,(SELECT COUNT(*) FROM post_comments c WHERE c.post_id=p.id AND c.moderation_status='visible' AND c.deleted_at IS NULL) AS commentCount,(SELECT reaction_type FROM post_reactions mine WHERE mine.post_id=p.id AND mine.user_id=?) AS myReaction,EXISTS(SELECT 1 FROM user_follows f WHERE f.follower_id=? AND f.followed_id=p.author_id) AS isFollowing,1 AS isBookmarked,p.discussion_category AS discussionCategory,(SELECT id FROM post_polls WHERE post_id=p.id) AS pollId FROM post_bookmarks b JOIN social_posts p ON p.id=b.post_id JOIN social_profiles sp ON sp.user_id=p.author_id LEFT JOIN member_profiles mp ON mp.user_id=p.author_id LEFT JOIN specialty_categories sc ON sc.id=p.specialty_category_id WHERE b.user_id=? AND p.moderation_status='visible' AND p.deleted_at IS NULL AND sp.account_status='active' AND NOT EXISTS(SELECT 1 FROM user_blocks block WHERE (block.blocker_id=? AND block.blocked_id=p.author_id) OR (block.blocker_id=p.author_id AND block.blocked_id=?)) ORDER BY b.created_at DESC,b.post_id DESC LIMIT ?")
           .bind(viewerId,viewerId,viewerId,viewerId,viewerId,limit).all<any>();
         return json({posts:rows.results||[]});
       }
@@ -1350,6 +1351,7 @@ export default {
       if(url.pathname==="/api/rounds/notifications/read"&&request.method==="POST"){
         const sessionResult=await requireSession(request,env,url.origin);
         if(sessionResult.ok===false)return sessionResult.response;
+        if(!env.DB)return json({error:"database_not_configured"},503);
         let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
         if(!isRoundsRecord(body))return json({error:"invalid_json"},400);
         if(body.markAll===true){
@@ -1358,6 +1360,43 @@ export default {
           await env.DB!.prepare("UPDATE notifications SET read_at=COALESCE(read_at,CURRENT_TIMESTAMP) WHERE id=? AND recipient_id=?").bind(body.notificationId,sessionResult.user.id).run();
         }else return json({error:"invalid_notification_read_request"},400);
         return json({updated:true});
+      }
+
+      const pollVoteMatch=url.pathname.match(/^\/api\/rounds\/polls\/([^/]+)\/vote$/);
+      if(pollVoteMatch&&request.method==="POST"){
+        const sessionResult=await requireSession(request,env,url.origin);
+        if(sessionResult.ok===false)return sessionResult.response;
+        let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+        if(!isRoundsRecord(body))return json({error:"invalid_json"},400);
+        const optionIds=Array.isArray(body.optionIds)?body.optionIds.filter((value:unknown):value is string=>typeof value==="string"):[];
+        if(optionIds.length<1||optionIds.length>6||new Set(optionIds).size!==optionIds.length)return json({error:"invalid_poll_vote"},400);
+        const poll=await env.DB!.prepare("SELECT pp.id,pp.allows_multiple AS allowsMultiple,pp.closes_at AS closesAt,p.author_id AS authorId,p.moderation_status AS moderationStatus,p.deleted_at AS deletedAt,sp.account_status AS authorStatus,(pp.closes_at IS NOT NULL AND datetime(pp.closes_at)<=datetime('now')) AS isClosed FROM post_polls pp JOIN social_posts p ON p.id=pp.post_id JOIN social_profiles sp ON sp.user_id=p.author_id WHERE pp.id=?").bind(pollVoteMatch[1]).first<any>();
+        if(!poll||poll.moderationStatus!=="visible"||poll.deletedAt||poll.authorStatus!=="active")return json({error:"poll_not_found"},404);
+        if(await roundsUserIsBlocked(env,sessionResult.user.id,poll.authorId))return json({error:"member_blocked"},404);
+        if(poll.isClosed)return json({error:"poll_closed"},409);
+        if(!poll.allowsMultiple&&optionIds.length!==1)return json({error:"single_choice_poll"},400);
+        await ensureSocialProfile(env,sessionResult.user);
+        const profile=await env.DB!.prepare("SELECT account_status FROM social_profiles WHERE user_id=?").bind(sessionResult.user.id).first<{account_status:string}>();
+        if(profile?.account_status!=="active")return json({error:"voting_restricted"},403);
+        const options=await env.DB!.prepare("SELECT id FROM post_poll_options WHERE poll_id=?").bind(pollVoteMatch[1]).all<{id:string}>();
+        const validIds=new Set((options.results||[]).map(option=>option.id));
+        if(optionIds.some(id=>!validIds.has(id)))return json({error:"invalid_poll_option"},400);
+        const statements=[env.DB!.prepare("DELETE FROM post_poll_votes WHERE poll_id=? AND user_id=?").bind(pollVoteMatch[1],sessionResult.user.id)];
+        optionIds.forEach(optionId=>statements.push(env.DB!.prepare("INSERT INTO post_poll_votes(poll_id,option_id,user_id) VALUES(?,?,?)").bind(pollVoteMatch[1],optionId,sessionResult.user.id)));
+        await env.DB!.batch(statements);
+        return json({voted:true});
+      }
+
+      const pollMatch=url.pathname.match(/^\/api\/rounds\/polls\/([^/]+)$/);
+      if(pollMatch&&request.method==="GET"){
+        const sessionResult=await requireSession(request,env,url.origin);
+        if(sessionResult.ok===false)return sessionResult.response;
+        const viewerId=sessionResult.user.id;
+        const poll=await env.DB!.prepare("SELECT pp.id,pp.post_id AS postId,pp.question,pp.allows_multiple AS allowsMultiple,pp.closes_at AS closesAt,p.author_id AS authorId,(pp.closes_at IS NOT NULL AND datetime(pp.closes_at)<=datetime('now')) AS isClosed,(SELECT COUNT(DISTINCT v.user_id) FROM post_poll_votes v WHERE v.poll_id=pp.id) AS totalVotes FROM post_polls pp JOIN social_posts p ON p.id=pp.post_id WHERE pp.id=? AND p.moderation_status='visible' AND p.deleted_at IS NULL AND NOT EXISTS(SELECT 1 FROM user_blocks b WHERE (b.blocker_id=? AND b.blocked_id=p.author_id) OR (b.blocker_id=p.author_id AND b.blocked_id=?))").bind(pollMatch[1],viewerId,viewerId).first<any>();
+        if(!poll)return json({error:"poll_not_found"},404);
+        const options=await env.DB!.prepare("SELECT o.id,o.option_text AS optionText,o.position,(SELECT COUNT(*) FROM post_poll_votes v WHERE v.poll_id=o.poll_id AND v.option_id=o.id) AS voteCount,EXISTS(SELECT 1 FROM post_poll_votes mine WHERE mine.poll_id=o.poll_id AND mine.option_id=o.id AND mine.user_id=?) AS selected FROM post_poll_options o WHERE o.poll_id=? ORDER BY o.position").bind(viewerId,pollMatch[1]).all<any>();
+        const myVotes=(options.results||[]).filter((option:any)=>option.selected).map((option:any)=>option.id);
+        return json({poll:{...poll,options:options.results||[],myVotes}});
       }
 
       if(url.pathname==="/api/rounds/categories"&&request.method==="GET"){
@@ -1435,7 +1474,7 @@ export default {
         if (cursorCreatedAt && cursorId) { where.push("(p.created_at<? OR (p.created_at=? AND p.id<?))"); bindings.push(cursorCreatedAt,cursorCreatedAt,cursorId); }
         const ftsJoin = query ? " JOIN social_posts_fts ON social_posts_fts.rowid=p.rowid" : "";
         const rows = await env.DB.prepare(
-          "SELECT p.id,p.author_id AS authorId,p.post_type AS postType,p.title,p.clinical_summary AS clinicalSummary,p.approach,p.outcome,p.clinical_question AS clinicalQuestion,p.anatomical_region AS anatomicalRegion,p.pathology,p.flap_method AS flapMethod,p.age_range AS ageRange,p.sex,p.created_at AS createdAt,p.updated_at AS updatedAt,sp.handle,mp.display_name AS displayName,sp.seniority,sp.country_code AS countryCode,sc.label AS specialtyLabel,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='like') AS likes,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='insightful') AS insightful,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='clinical_pearl') AS clinicalPearls,(SELECT COUNT(*) FROM post_comments c WHERE c.post_id=p.id AND c.moderation_status='visible' AND c.deleted_at IS NULL) AS commentCount,(SELECT reaction_type FROM post_reactions mine WHERE mine.post_id=p.id AND mine.user_id=?) AS myReaction,(EXISTS(SELECT 1 FROM user_follows f WHERE f.follower_id=? AND f.followed_id=p.author_id)) AS isFollowing,(EXISTS(SELECT 1 FROM post_bookmarks b WHERE b.user_id=? AND b.post_id=p.id)) AS isBookmarked FROM social_posts p"+ftsJoin+" JOIN social_profiles sp ON sp.user_id=p.author_id LEFT JOIN member_profiles mp ON mp.user_id=p.author_id LEFT JOIN specialty_categories sc ON sc.id=p.specialty_category_id WHERE "+where.join(" AND ")+" ORDER BY p.created_at DESC,p.id DESC LIMIT ?"
+          "SELECT p.id,p.author_id AS authorId,p.post_type AS postType,p.title,p.clinical_summary AS clinicalSummary,p.approach,p.outcome,p.clinical_question AS clinicalQuestion,p.anatomical_region AS anatomicalRegion,p.pathology,p.flap_method AS flapMethod,p.age_range AS ageRange,p.sex,p.created_at AS createdAt,p.updated_at AS updatedAt,sp.handle,mp.display_name AS displayName,sp.seniority,sp.country_code AS countryCode,sc.label AS specialtyLabel,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='like') AS likes,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='insightful') AS insightful,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='clinical_pearl') AS clinicalPearls,(SELECT COUNT(*) FROM post_comments c WHERE c.post_id=p.id AND c.moderation_status='visible' AND c.deleted_at IS NULL) AS commentCount,(SELECT reaction_type FROM post_reactions mine WHERE mine.post_id=p.id AND mine.user_id=?) AS myReaction,(EXISTS(SELECT 1 FROM user_follows f WHERE f.follower_id=? AND f.followed_id=p.author_id)) AS isFollowing,(EXISTS(SELECT 1 FROM post_bookmarks b WHERE b.user_id=? AND b.post_id=p.id)) AS isBookmarked,p.discussion_category AS discussionCategory,(SELECT id FROM post_polls WHERE post_id=p.id) AS pollId FROM social_posts p"+ftsJoin+" JOIN social_profiles sp ON sp.user_id=p.author_id LEFT JOIN member_profiles mp ON mp.user_id=p.author_id LEFT JOIN specialty_categories sc ON sc.id=p.specialty_category_id WHERE "+where.join(" AND ")+" ORDER BY p.created_at DESC,p.id DESC LIMIT ?"
         ).bind(...bindings,limit+1).all<any>();
         const items = rows.results||[];
         const hasMore = items.length>limit;
@@ -1455,13 +1494,15 @@ export default {
         let body:any; try { body=await request.json(); } catch { return json({ error:"invalid_json" },400); }
         if(!isRoundsRecord(body))return json({error:"invalid_json"},400);
         if (body.privacyAttested!==true || body.privacyAttestationVersion!==ROUNDS_PRIVACY_ATTESTATION_VERSION) return json({ error:"privacy_attestation_required",version:ROUNDS_PRIVACY_ATTESTATION_VERSION },400);
-        const postType = ["case","technique","complication","question"].includes(body.postType)?body.postType:"";
+        const requestedPostType = ["case","technique","complication","question","discussion"].includes(body.postType)?body.postType:"";
+        const postType = requestedPostType==="discussion"?"question":requestedPostType;
+        const discussionCategory = ["general","exam","career","education","conference","clinical"].includes(body.discussionCategory)?body.discussionCategory:(requestedPostType==="discussion"?"general":"clinical");
         const title = typeof body.title==="string"?body.title.trim():"";
         const summary = typeof body.clinicalSummary==="string"?body.clinicalSummary.trim():"";
         const approach = typeof body.approach==="string"?body.approach.trim():"";
         const outcome = typeof body.outcome==="string"?body.outcome.trim():"";
         const clinicalQuestion = typeof body.clinicalQuestion==="string"?body.clinicalQuestion.trim():"";
-        const anatomicalRegion = typeof body.anatomicalRegion==="string"?body.anatomicalRegion.trim():"";
+        const anatomicalRegion = typeof body.anatomicalRegion==="string"?body.anatomicalRegion.trim():(requestedPostType==="discussion"?"General":"");
         const pathology = typeof body.pathology==="string"?body.pathology.trim():"";
         const flapMethod = typeof body.flapMethod==="string"?body.flapMethod.trim():"";
         const ageRange = body.ageRange==null||body.ageRange===""?null:body.ageRange;
@@ -1471,6 +1512,19 @@ export default {
         if (ageRange!==null&&!["0-17","18-29","30-49","50-69","70+"].includes(ageRange)) return json({ error:"invalid_age_range" },400);
         if (sex!==null&&!["female","male","intersex","unknown"].includes(sex)) return json({ error:"invalid_sex" },400);
         if (specialtyCategoryId && !await env.DB.prepare("SELECT 1 FROM specialty_categories WHERE id=? AND is_active=1").bind(specialtyCategoryId).first()) return json({ error:"invalid_specialty_category" },400);
+        let pollData:{id:string;question:string;options:string[];allowsMultiple:boolean}|null=null;
+        if(body.poll!==undefined&&body.poll!==null){
+          if(!isRoundsRecord(body.poll)||postType!=="question")return json({error:"invalid_poll"},400);
+          const pollQuestion=typeof body.poll.question==="string"?body.poll.question.trim():"";
+          const pollOptions=Array.isArray(body.poll.options)?body.poll.options.map((value:unknown)=>typeof value==="string"?value.trim():""):[];
+          const allowsMultiple=body.poll.allowsMultiple===true;
+          if(pollQuestion.length<8||pollQuestion.length>300||pollOptions.length<2||pollOptions.length>6||pollOptions.some((value:string)=>value.length<1||value.length>100)||new Set(pollOptions.map((value:string)=>value.toLocaleLowerCase())).size!==pollOptions.length)return json({error:"invalid_poll_fields"},400);
+          const pollPrivacyWarnings=getPatientIdentifierWarnings([pollQuestion,...pollOptions]);
+          if(pollPrivacyWarnings.length)return json({error:"possible_patient_identifiers",matches:pollPrivacyWarnings},422);
+          const pollContentWarnings=getRoundsContentWarnings(env,[pollQuestion,...pollOptions]);
+          if(pollContentWarnings.length)return json({error:"content_not_allowed",matches:pollContentWarnings},422);
+          pollData={id:uuidV7(),question:pollQuestion,options:pollOptions,allowsMultiple};
+        }
         const privacyWarnings = getPatientIdentifierWarnings([title,summary,approach,outcome,clinicalQuestion,anatomicalRegion,pathology,flapMethod]);
         if (privacyWarnings.length) return json({ error:"possible_patient_identifiers",matches:privacyWarnings,message:"Remove names, contact details, exact dates, record numbers and other patient-identifying information before posting." },422);
         const contentWarnings=getRoundsContentWarnings(env,[title,summary,approach,outcome,clinicalQuestion]);
@@ -1478,12 +1532,17 @@ export default {
         const recentPosts=await env.DB.prepare("SELECT COUNT(*) AS count FROM social_posts WHERE author_id=? AND created_at>=datetime('now','-1 day')").bind(user.id).first<{count:number}>();
         if((recentPosts?.count||0)>=20)return json({error:"post_rate_limit",limit:20,windowHours:24},429);
         const id=uuidV7();
-        await env.DB.batch([
-          env.DB.prepare("INSERT INTO social_posts(id,author_id,post_type,title,clinical_summary,approach,outcome,clinical_question,anatomical_region,pathology,flap_method,specialty_category_id,age_range,sex,privacy_attestation_version) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
-            .bind(id,user.id,postType,title,summary,approach,outcome,clinicalQuestion,anatomicalRegion,pathology,flapMethod,specialtyCategoryId,ageRange,sex,ROUNDS_PRIVACY_ATTESTATION_VERSION),
+        const statements=[
+          env.DB.prepare("INSERT INTO social_posts(id,author_id,post_type,title,clinical_summary,approach,outcome,clinical_question,anatomical_region,pathology,flap_method,specialty_category_id,age_range,sex,privacy_attestation_version,discussion_category) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
+            .bind(id,user.id,postType,title,summary,approach,outcome,clinicalQuestion,anatomicalRegion||"General",pathology,flapMethod,specialtyCategoryId,ageRange,sex,ROUNDS_PRIVACY_ATTESTATION_VERSION,discussionCategory),
           env.DB.prepare("INSERT INTO notifications(id,recipient_id,actor_id,kind,post_id,payload_json) SELECT lower(hex(randomblob(16))),f.follower_id,?,'new_post',?,'{}' FROM user_follows f WHERE f.followed_id=? AND NOT EXISTS(SELECT 1 FROM user_blocks b WHERE (b.blocker_id=f.follower_id AND b.blocked_id=?) OR (b.blocker_id=? AND b.blocked_id=f.follower_id))")
             .bind(user.id,id,user.id,user.id,user.id),
-        ]);
+        ];
+        if(pollData){
+          statements.push(env.DB.prepare("INSERT INTO post_polls(id,post_id,question,allows_multiple) VALUES(?,?,?,?)").bind(pollData.id,id,pollData.question,pollData.allowsMultiple?1:0));
+          pollData.options.forEach((option,position)=>statements.push(env.DB!.prepare("INSERT INTO post_poll_options(id,poll_id,option_text,position) VALUES(?,?,?,?)").bind(uuidV7(),pollData!.id,option,position)));
+        }
+        await env.DB.batch(statements);
         return json({ created:true,id,privacyAttestationVersion:ROUNDS_PRIVACY_ATTESTATION_VERSION },201);
       }
 

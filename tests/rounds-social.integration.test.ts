@@ -152,6 +152,44 @@ describe("Rounds text-only social core",()=>{
     expect(counts.every(result=>result?.count===0)).toBe(true);
   });
 
+  it("creates clinical decision polls, enforces single-choice voting and hides blocked polls",async()=>{
+    const author=await createUser("Poll Author");
+    const voter=await createUser("Poll Voter");
+    const postId=await createPost(author,{postType:"question",poll:{question:"Which flap would you choose for distal tibia coverage?",options:["Free ALT flap","Free gracilis flap","Reverse sural flap"],allowsMultiple:false}});
+    const pollRow=await env.DB.prepare("SELECT id FROM post_polls WHERE post_id=?").bind(postId).first<{id:string}>();
+    expect(pollRow?.id).toBeTruthy();
+    const feed=await request("/api/rounds/feed","GET",voter.cookie);
+    const feedData=await feed.json() as {posts:Array<{id:string;pollId:string|null}>};
+    expect(feedData.posts.find(post=>post.id===postId)?.pollId).toBe(pollRow!.id);
+    const pollResponse=await request("/api/rounds/polls/"+pollRow!.id,"GET",voter.cookie);
+    expect(pollResponse.status).toBe(200);
+    const pollData=await pollResponse.json() as {poll:{options:Array<{id:string;voteCount:number}>;totalVotes:number;myVotes:string[]}};
+    expect(pollData.poll.options).toHaveLength(3);
+    expect(pollData.poll.totalVotes).toBe(0);
+    const vote=await request("/api/rounds/polls/"+pollRow!.id+"/vote","POST",voter.cookie,{optionIds:[pollData.poll.options[0].id]});
+    expect(vote.status).toBe(200);
+    const secondChoice=await request("/api/rounds/polls/"+pollRow!.id+"/vote","POST",voter.cookie,{optionIds:[pollData.poll.options[0].id,pollData.poll.options[1].id]});
+    expect(secondChoice.status).toBe(400);
+    const refreshed=await request("/api/rounds/polls/"+pollRow!.id,"GET",voter.cookie);
+    const refreshedData=await refreshed.json() as {poll:{totalVotes:number;myVotes:string[];options:Array<{voteCount:number}>}};
+    expect(refreshedData.poll.totalVotes).toBe(1);
+    expect(refreshedData.poll.myVotes).toHaveLength(1);
+    expect(refreshedData.poll.options[0].voteCount).toBe(1);
+    await request("/api/rounds/blocks","POST",voter.cookie,{userId:author.userId,action:"block"});
+    const hidden=await request("/api/rounds/polls/"+pollRow!.id,"GET",voter.cookie);
+    expect(hidden.status).toBe(404);
+  });
+
+  it("rejects patient identifiers inside clinical poll questions and options",async()=>{
+    const author=await createUser("Poll Privacy Author");
+    const response=await request("/api/rounds/posts","POST",author.cookie,postBody({postType:"question",poll:{question:"Which option for patient 12345678901?",options:["Free ALT","Free gracilis"],allowsMultiple:false}}));
+    expect(response.status).toBe(422);
+    const rows=await env.DB.prepare("SELECT COUNT(*) AS count FROM social_posts WHERE author_id=?").bind(author.userId).first<{count:number}>();
+    const polls=await env.DB.prepare("SELECT COUNT(*) AS count FROM post_polls pp JOIN social_posts p ON p.id=pp.post_id WHERE p.author_id=?").bind(author.userId).first<{count:number}>();
+    expect(rows?.count).toBe(0);
+    expect(polls?.count).toBe(0);
+  });
+
   it("supports member discovery, saved cases and server-backed notifications",async()=>{
     const author=await createUser("Discovery Author");
     const follower=await createUser("Discovery Follower");
@@ -191,6 +229,35 @@ describe("Rounds text-only social core",()=>{
     const afterBlock=await request("/api/rounds/notifications","GET",follower.cookie);
     const blockedNotifications=await afterBlock.json() as {notifications:Array<{actorId:string|null}>};
     expect(blockedNotifications.notifications.every(item=>item.actorId!==author.userId)).toBe(true);
+  });
+
+
+  it("publishes everyday and exam forum discussions without case-only demographics",async()=>{
+    const author=await createUser("Forum Member");
+    const general=await createPost(author,{postType:"discussion",discussionCategory:"general",title:"What are you reading this week?",clinicalSummary:"I am revising flap physiology and would love to hear what everyone is studying this week.",anatomicalRegion:"General",ageRange:null,sex:null});
+    const exam=await createPost(author,{postType:"discussion",discussionCategory:"exam",title:"EBOPRAS oral exam practice group",clinicalSummary:"Would anyone be interested in a short daily oral examination question exchange?",anatomicalRegion:"General",ageRange:null,sex:null});
+    const rows=await env.DB.prepare("SELECT id,post_type,discussion_category,age_range,sex FROM social_posts WHERE id IN (?,?)").bind(general,exam).all<{id:string;post_type:string;discussion_category:string;age_range:string|null;sex:string|null}>();
+    expect(rows.results?.find(row=>row.id===general)).toMatchObject({post_type:"question",discussion_category:"general",age_range:null,sex:null});
+    expect(rows.results?.find(row=>row.id===exam)).toMatchObject({post_type:"question",discussion_category:"exam",age_range:null,sex:null});
+    const feed=await request("/api/rounds/feed","GET",author.cookie);
+    const data=await feed.json() as {posts:Array<{id:string;discussionCategory:string}>};
+    expect(data.posts.some(post=>post.id===general&&post.discussionCategory==="general")).toBe(true);
+    expect(data.posts.some(post=>post.id===exam&&post.discussionCategory==="exam")).toBe(true);
+  });
+
+  it("creates a clinical poll and records one member vote",async()=>{
+    const author=await createUser("Poll Author");
+    const voter=await createUser("Poll Voter");
+    const postId=await createPost(author,{postType:"question",discussionCategory:"exam",title:"Quick flap anatomy question",clinicalSummary:"Which structure provides the dominant blood supply to the selected flap in this short revision question?",anatomicalRegion:"General",poll:{question:"Which answer is correct?",options:["Option A","Option B","Option C"],allowsMultiple:false}});
+    const poll=await env.DB.prepare("SELECT id FROM post_polls WHERE post_id=?").bind(postId).first<{id:string}>();
+    expect(poll?.id).toBeTruthy();
+    const pollData=await request("/api/rounds/polls/"+poll!.id,"GET",voter.cookie);
+    expect(pollData.status).toBe(200);
+    const payload=await pollData.json() as {poll:{options:Array<{id:string}>}};
+    const vote=await request("/api/rounds/polls/"+poll!.id+"/vote","POST",voter.cookie,{optionIds:[payload.poll.options[0]!.id]});
+    expect(vote.status).toBe(200);
+    const count=await env.DB.prepare("SELECT COUNT(*) AS count FROM post_poll_votes WHERE poll_id=? AND user_id=?").bind(poll!.id,voter.userId).first<{count:number}>();
+    expect(count?.count).toBe(1);
   });
 
 });

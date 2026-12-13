@@ -25,8 +25,8 @@ for (const pin of manifest.hotspots) {
 }
 check(image.length >= 16 && image.length <= 512000, 'WebP must be at most 500 KB.');
 check(image.toString('ascii', 0, 4) === 'RIFF' && image.toString('ascii', 8, 12) === 'WEBP', 'Input is not WebP.');
-const width = image.readUIntLE(26, 3) + 1;
-const height = image.readUIntLE(29, 3) + 1;
+const width = image.readUInt16LE(26) & 0x3fff;
+const height = image.readUInt16LE(28) & 0x3fff;
 check(width === 1200 && height === 900, 'Expected 1200x900; got ' + width + 'x' + height + '.');
 const sha256 = createHash('sha256').update(image).digest('hex');
 console.log(JSON.stringify({ visualId: manifest.id, dimensions: [width, height], bytes: image.length, sha256, hotspotCount: manifest.hotspots.length, gridPercent: 10, targetStatus: 'needs_review', autoApproval: false }, null, 2));

@@ -176,7 +176,7 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
   };
   const block=async(post:Post)=>blockMember(post.authorId,post.handle);
   const refreshModeration=async()=>{
-    const response=await fetch("/api/admin/rounds/reports?status=open",{credentials:"include",cache:"no-store"});
+    const response=await fetch("/api/admin/rounds/reports",{credentials:"include",cache:"no-store"});
     if(response.ok){const payload=await response.json();setModerationReports((payload.reports||[]).filter((report:ModerationReport)=>report.status==="open"||report.status==="reviewing"));}
   };
   const moderate=async(report:ModerationReport,action:string)=>{

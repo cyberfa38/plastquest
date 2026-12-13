@@ -343,5 +343,9 @@
   "rounds.deleteAnnouncement": "Delete announcement",
   "rounds.eventRegistration": "Event details / registration",
   "rounds.discussion": "Discussion",
-  "rounds.announcementCommentsComing": "Announcement comments will be available here."
+  "rounds.announcementCommentsComing": "Announcement comments will be available here.",
+  "rounds.writeComment": "Write a comment…",
+  "rounds.privacyConfirm": "I confirm this comment contains no patient-identifying information.",
+  "rounds.posting": "Posting…",
+  "rounds.addComment": "Add comment"
 }

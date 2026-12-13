@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react
 import {
   Activity, Bookmark, Check, ChevronDown, CircleAlert, FileText, Heart, UserPlus,
   MessageCircle, Search, Send, ShieldAlert, Sparkles, Stethoscope,
-  ThumbsUp, UserMinus, X,
+  ThumbsUp, UserMinus, Users, X,
 } from "lucide-react";
 import "./Rounds.css";
 

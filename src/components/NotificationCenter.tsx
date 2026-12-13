@@ -102,7 +102,7 @@ export default function NotificationCenter(){
    <Bell size={19}/>{unreadCount>0&&<span className="pq-notification-count">{unreadCount>99?'99+':unreadCount}</span>}
   </button>
   {open&&<section className="pq-notification-panel" role="dialog" aria-label="Notifications">
-   <header><div><strong>Notifications</strong><small>{accessState==='loading'?'Checking for updates':unread.length+' unread'}</small></div>{accessState==='ready'&&items.length>0&&<button type="button" onClick={()=>void markAll()}><Check size={14}/> Mark all read</button>}</header>
+   <header><div><strong>Notifications</strong><small>{accessState==='loading'?'Checking for updates':unreadCount+' unread'}</small></div>{accessState==='ready'&&items.length>0&&<button type="button" onClick={()=>void markAll()}><Check size={14}/> Mark all read</button>}</header>
    {accessState==='loading'?<p className="pq-notification-empty">Checking your latest updates…</p>:
     accessState==='signed-out'?<p className="pq-notification-empty">Sign in to see friend requests, exam challenges and Rounds activity.</p>:
     accessState==='unavailable'?<p className="pq-notification-empty">Notifications are temporarily unavailable. Please try again shortly.</p>:

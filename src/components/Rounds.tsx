@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import {
-  Activity, Bookmark, Check, CircleAlert, FileText, Heart,
+  Activity, Bookmark, Check, CircleAlert, FileText, Heart, UserPlus,
   MessageCircle, Search, Send, ShieldAlert, Sparkles, Stethoscope,
   ThumbsUp, UserMinus, X,
 } from "lucide-react";
 import "./Rounds.css";
 
-type Profile={handle:string;bio:string;countryCode:string|null;seniority:string;accountStatus:string;specialtyCategoryId:string|null;specialtyLabel:string|null;displayName:string};
+type Profile={userId:string;handle:string;bio:string;countryCode:string|null;seniority:string;accountStatus:string;specialtyCategoryId:string|null;specialtyLabel:string|null;displayName:string};
 type Category={id:string;slug:string;label:string;curriculumDomainId:string|null};
 type Post={
   id:string;authorId:string;postType:string;title:string;clinicalSummary:string;approach:string;outcome:string;
@@ -205,7 +205,7 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
     {loading?<div className="rounds-empty"><Sparkles size={22}/><b>Loading clinical discussions…</b></div>:
       filteredPosts.length===0?<div className="rounds-empty"><Stethoscope size={24}/><b>{tab==="following"?"No discussions from followed surgeons yet.":"The first case can start here."}</b><p>Share a structured case or follow a colleague to build your clinical feed.</p><button className="rounds-primary" onClick={()=>setComposerOpen(true)}>Create the first discussion</button></div>:
       <div className="rounds-feed">{filteredPosts.map(post=><article className="rounds-post" key={post.id}>
-        <div className="rounds-post-head"><div className="rounds-author-avatar">{(post.displayName||"S").slice(0,1).toUpperCase()}</div><div className="rounds-author"><b>{post.displayName||"Surgeon"}</b><small>@{post.handle} · {post.seniority} · {dateLabel(post.createdAt)}</small></div><span className="rounds-post-type">{post.postType}</span><button className="rounds-more" title="Report discussion" onClick={()=>void report(post)}><ShieldAlert size={16}/></button><button className="rounds-more" title="Block member" onClick={()=>void block(post)}><UserMinus size={16}/></button></div>
+        <div className="rounds-post-head"><div className="rounds-author-avatar">{(post.displayName||"S").slice(0,1).toUpperCase()}</div><div className="rounds-author"><b>{post.displayName||"Surgeon"}</b><small>@{post.handle} · {post.seniority} · {dateLabel(post.createdAt)}</small></div>{profile?.userId!==post.authorId&&<button className="rounds-follow-button" disabled={busy==="follow:"+post.authorId} onClick={()=>void follow(post.authorId)} title="Follow surgeon"><UserPlus size={14}/>Follow</button>}<span className="rounds-post-type">{post.postType}</span><button className="rounds-more" title="Report discussion" onClick={()=>void report(post)}><ShieldAlert size={16}/></button><button className="rounds-more" title="Block member" onClick={()=>void block(post)}><UserMinus size={16}/></button></div>
         <div className="rounds-post-tags"><span>{post.anatomicalRegion}</span>{post.specialtyLabel&&<span>{post.specialtyLabel}</span>}{post.pathology&&<span>{post.pathology}</span>}{post.flapMethod&&<span className="highlight">{post.flapMethod}</span>}</div>
         <h2>{post.title}</h2><div className="rounds-post-section"><b>Clinical summary</b><p>{post.clinicalSummary}</p></div>
         {post.approach&&<div className="rounds-post-section"><b>Plan / approach</b><p>{post.approach}</p></div>}

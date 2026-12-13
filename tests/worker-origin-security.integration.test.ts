@@ -1,4 +1,4 @@
-import { exports } from "cloudflare:workers";
+import { env, exports } from "cloudflare:workers";
 import { describe, expect, it } from "vitest";
 
 const worker = exports.default;
@@ -7,7 +7,7 @@ describe("Worker origin and CORS security", () => {
   it("rejects an untrusted browser origin before routing an API request", async () => {
     const response = await worker.fetch(new Request("https://example.com/api/health", {
       headers: { origin: "https://attacker.invalid" },
-    }), {} as any);
+    }), env);
     expect(response.status).toBe(403);
     expect(await response.json()).toMatchObject({ error: "origin_not_allowed" });
     expect(response.headers.get("access-control-allow-origin")).toBeNull();

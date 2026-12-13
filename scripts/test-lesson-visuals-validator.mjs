@@ -16,9 +16,13 @@ writeFileSync(asset, bytes);
 const srcWebp = '/assets/study-room/approved/test.webp';
 const record = { assetId: 'test-visual', srcWebp, reviewStatus: 'approved', reviewerId: 'clinical-reviewer-id', reviewedAt: '2026-12-13T12:00:00.000Z', assetVersion: 'v1', sha256: createHash('sha256').update(bytes).digest('hex') };
 const manifest = path.join(temp, 'public/assets/study-room/approved-manifest.json');
+const sourceDir = path.join(temp, 'src/LearningEngine');
+mkdirSync(sourceDir, { recursive: true });
+const sourceFile = path.join(sourceDir, 'visualFixtureLesson.ts');
 const run = () => spawnSync(process.execPath, [script], { cwd: temp, encoding: 'utf8' });
 const save = value => writeFileSync(manifest, JSON.stringify({ assets: [value] }, null, 2));
 try {
+  writeFileSync(sourceFile, `const visual = { assetId: 'test-visual', sha256: '${record.sha256}' };`);
   save(record);
   assert.equal(run().status, 0, 'valid approved asset should pass');
   save({ ...record, sha256: '0'.repeat(64) });

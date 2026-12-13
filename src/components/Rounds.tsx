@@ -78,9 +78,9 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
     Promise.all([
       fetch("/api/rounds/categories",{credentials:"include"}).then(r=>r.json()),
       loadProfile(),
-      fetch("/api/admin/rounds/reports?status=open",{credentials:"include",cache:"no-store"}).then(async response=>response.ok?await response.json():null),
+      fetch("/api/admin/rounds/reports",{credentials:"include",cache:"no-store"}).then(async response=>response.ok?await response.json():null),
     ]).then(([taxonomy,,moderation])=>{
-      if(active){setCategories(taxonomy.categories||[]);if(moderation)setModerationReports(moderation.reports||[]);}
+      if(active){setCategories(taxonomy.categories||[]);if(moderation)setModerationReports((moderation.reports||[]).filter((report:ModerationReport)=>report.status==="open"||report.status==="reviewing"));}
     }).catch(e=>{if(active)setError(e instanceof Error?e.message:"Rounds is unavailable");});
     return()=>{active=false;};
   },[signedIn,loadProfile]);
@@ -177,7 +177,7 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
   const block=async(post:Post)=>blockMember(post.authorId,post.handle);
   const refreshModeration=async()=>{
     const response=await fetch("/api/admin/rounds/reports?status=open",{credentials:"include",cache:"no-store"});
-    if(response.ok){const payload=await response.json();setModerationReports(payload.reports||[]);}
+    if(response.ok){const payload=await response.json();setModerationReports((payload.reports||[]).filter((report:ModerationReport)=>report.status==="open"||report.status==="reviewing"));}
   };
   const moderate=async(report:ModerationReport,action:string)=>{
     setBusy("moderate:"+report.id);

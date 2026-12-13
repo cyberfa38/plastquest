@@ -1,6 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
+import { installApiTransport } from './services/apiTransport';
 import { ThemeProvider } from './contexts/ThemeContext';
 import OnboardingGate from './components/OnboardingGate';
 import './styles.css';
@@ -35,6 +36,8 @@ class AppErrorBoundary extends React.Component<React.PropsWithChildren, { hasErr
     return this.props.children;
   }
 }
+
+installApiTransport();
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

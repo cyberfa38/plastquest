@@ -33,5 +33,8 @@ jobs:
       - name: Build application
         run: npm run build
 
+      - name: Test Worker origin and CORS security
+        run: npm run test:worker-security
+
       - name: Validate Worker deployment bundle
         run: npm run worker:check

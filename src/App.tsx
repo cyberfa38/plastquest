@@ -10,6 +10,7 @@
 // CI refresh: validate current Study Room routing with the corrected Breast Reduction lesson.
 import { Component, lazy, Suspense, useEffect, useRef, useState, type ComponentType, type ErrorInfo, type ReactNode } from 'react';
 import { createAuthClient } from 'better-auth/react';
+import { API_BASE_URL } from './services/apiTransport';
 import type { LucideProps } from 'lucide-react';
 const CaseArena = lazy(() => import('./CaseArena'));
 const FreeFlapAtlas = lazy(() => import('./FreeFlapAtlas'));
@@ -127,7 +128,7 @@ const examModuleLabels:Record<string,string>={'facial-trauma':'Facial Trauma Bos
 const examModuleIds=Object.keys(examModuleLabels);
 const examModuleCount=examModuleIds.length;
 function examLabel(id:string){return examModuleLabels[id]||id.replace(/-/g,' ').replace(/\\b\\w/g,c=>c.toUpperCase())+' Boss Exam';}
-const appAuth = createAuthClient({ baseURL: window.location.origin });
+const appAuth = createAuthClient({ baseURL: API_BASE_URL });
 function isRecord(value:unknown):value is Record<string,any>{return !!value&&typeof value==='object'&&!Array.isArray(value);}
 function finiteNumber(value:unknown,fallback=0){return typeof value==='number'&&Number.isFinite(value)?value:fallback;}
 function normalizeAppState(value:unknown):AppState{

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { createAuthClient } from 'better-auth/react';
+import { API_BASE_URL } from './services/apiTransport';
 import { ShieldCheck, Cloud, UserRound, LogOut, RefreshCw, DownloadCloud, CheckCircle2, Trash2, FileText, Stethoscope } from 'lucide-react';
 import { ThemeSwitcher } from './contexts/ThemeContext';
 import LegalDocuments, { type LegalDocument } from './components/LegalDocuments';
@@ -7,7 +8,7 @@ import { AvatarPreview, DEFAULT_AVATAR, type AvatarConfig } from './components/A
 import { mergeProgressStates } from './data/progressSync';
 import {useI18n} from './i18n';
 
-const authClient = createAuthClient({ baseURL: window.location.origin });
+const authClient = createAuthClient({ baseURL: API_BASE_URL });
 type LocalProgress = Record<string, unknown> & { done?: string[]; completedTopics?: string[]; xp?: number; exams?: Record<string, any>; memberName?: string };
 type Props={localName:string;onNameChange:(name:string)=>void;xp:number;level:number;attempts:number;localProgress:LocalProgress;onRestore:(progress:LocalProgress)=>void;initialMode?:'signin'|'signup'};
 type LessonReviewRecord={lessonId:string;questionId:string;topic:string;tags:string[];prompt:string;misses:number;correctStreak:number;dueAt:string;lastAttemptAt:string;intervalDays:number;mastered:boolean};

@@ -37,7 +37,7 @@ async function request(path: string, method: string, cookie?: string, body?: unk
 }
 
 describe("privacy, analytics and full account deletion", () => {
-  it("deletes account data across migrations 0001–0042, clears auth cookies and preserves other users", async () => {
+  it("deletes account data across migrations 0001–0045, clears auth cookies and preserves other users", async () => {
     const primary = await createUser("Delete Me");
     const other = await createUser("Keep Me");
     const foreignKeys = await env.DB.prepare("PRAGMA foreign_keys").first<{foreign_keys:number}>();
@@ -72,6 +72,7 @@ describe("privacy, analytics and full account deletion", () => {
       env.DB.prepare("INSERT INTO translation_user_usage_daily(user_id,day,provider_chunks) VALUES(?,?,1)").bind(primary.userId,today),
       env.DB.prepare("INSERT INTO member_friends(user_id,friend_user_id,status,requested_by) VALUES(?,?,'pending',?)").bind(primary.userId,other.userId,primary.userId),
       env.DB.prepare("INSERT INTO member_reports(id,reporter_user_id,reported_user_id,reason) VALUES(?,?,?,'other')").bind(crypto.randomUUID(),primary.userId,other.userId),
+      env.DB.prepare("INSERT INTO flap_notes(user_id,flap_id,note_text) VALUES(?,?,?)").bind(primary.userId,"delete-test-flap","private note"),
       env.DB.prepare("INSERT INTO friend_challenges(id,challenger_id,challenged_id,challenge_type,title,expires_at) VALUES(?,?,?,'case','Delete test',?)").bind(challengeId,primary.userId,other.userId,tomorrow),
       env.DB.prepare("INSERT INTO friend_challenge_attempts(id,challenge_id,user_id,world_id,session_json,answer_key_json,expires_at) VALUES(?,?,?,?,?,?,?)").bind(crypto.randomUUID(),challengeId,primary.userId,"world-test","{}","{}",tomorrow),
       env.DB.prepare("INSERT INTO verified_boss_exam_attempts(id,user_id,world_id,level,session_json,answer_key_json,expires_at) VALUES(?,?,?,'board-candidate','{}','{}',?)").bind(bossAttemptId,primary.userId,"world-test",tomorrow),
@@ -99,6 +100,7 @@ describe("privacy, analytics and full account deletion", () => {
       ["account","SELECT COUNT(*) AS count FROM account WHERE userId=?", [primary.userId]],
       ["verification","SELECT COUNT(*) AS count FROM verification WHERE identifier=? OR (length(identifier)>length(?) AND substr(identifier,-length(?))=? AND substr(identifier,-length(?)-1,1) IN (':','/'))", [primary.email,primary.email,primary.email,primary.email,primary.email]],
       ["member_profiles","SELECT COUNT(*) AS count FROM member_profiles WHERE user_id=?", [primary.userId]],
+      ["flap_notes","SELECT COUNT(*) AS count FROM flap_notes WHERE user_id=?", [primary.userId]],
       ["memberships","SELECT COUNT(*) AS count FROM memberships WHERE user_id=?", [primary.userId]],
       ["xp_transactions","SELECT COUNT(*) AS count FROM xp_transactions WHERE user_id=?", [primary.userId]],
       ["topic_progress","SELECT COUNT(*) AS count FROM topic_progress WHERE user_id=?", [primary.userId]],

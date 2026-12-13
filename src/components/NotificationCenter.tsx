@@ -28,6 +28,7 @@ export default function NotificationCenter(){
  const [read,setRead]=useState<string[]>(readSignatures);
  const [open,setOpen]=useState(false);
  const [accessState,setAccessState]=useState<AccessState>('loading');
+ const [serverUnreadCount,setServerUnreadCount]=useState(0);
  useEffect(()=>{
   let active=true;
   const load=async()=>{
@@ -61,11 +62,13 @@ export default function NotificationCenter(){
     }
     if(rounds.ok){
      const d=await rounds.json();
+     setServerUnreadCount(Number(d.unreadCount)||0);
      for(const n of (d.notifications||[])){
       const copy=roundsCopy(n);
       next.push({id:'rounds:'+String(n.id),signature:'rounds:'+String(n.id),title:copy.title,detail:copy.detail,kind:'rounds',createdAt:n.createdAt,readAt:n.readAt||null,notificationId:String(n.id)});
      }
     }
+    if(!rounds.ok)setServerUnreadCount(0);
     setItems(next.sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||''))));
     setAccessState('ready');
    }catch{if(active)setAccessState('unavailable');}
@@ -74,7 +77,8 @@ export default function NotificationCenter(){
   const refresh=()=>void load();window.addEventListener('focus',refresh);
   return()=>{active=false;window.clearInterval(timer);window.removeEventListener('focus',refresh)};
  },[]);
- const unread=useMemo(()=>items.filter(x=>x.kind==='rounds'?!x.readAt:!read.includes(x.signature)),[items,read]);
+ const unreadItems=useMemo(()=>items.filter(x=>x.kind==='rounds'?!x.readAt:!read.includes(x.signature)),[items,read]);
+ const unreadCount=items.filter(x=>x.kind!=='rounds'&&!read.includes(x.signature)).length+serverUnreadCount;
  const persistRead=(signatures:string[])=>{const bounded=signatures.slice(-500);setRead(bounded);try{localStorage.setItem(STORAGE_KEY,JSON.stringify(bounded));}catch{}};
  const markAll=async()=>{
   const localItems=items.filter(x=>x.kind!=='rounds').map(x=>x.signature);
@@ -82,19 +86,21 @@ export default function NotificationCenter(){
   if(items.some(x=>x.kind==='rounds'&&!x.readAt)){
    await fetch('/api/rounds/notifications/read',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({markAll:true})}).catch(()=>null);
    setItems(current=>current.map(item=>item.kind==='rounds'?{...item,readAt:new Date().toISOString()}:item));
+   setServerUnreadCount(0);
   }
  };
  const go=async(item:Notice)=>{
   if(item.kind==='rounds'&&item.notificationId){
    await fetch('/api/rounds/notifications/read',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({notificationId:item.notificationId})}).catch(()=>null);
    setItems(current=>current.map(n=>n.id===item.id?{...n,readAt:new Date().toISOString()}:n));
+   setServerUnreadCount(count=>Math.max(0,count-1));
   }else if(!read.includes(item.signature))persistRead([...read,item.signature]);
   setOpen(false);
   window.dispatchEvent(new CustomEvent('plastquest:navigate',{detail:{page:item.kind==='friend'?'Leaderboard':item.kind==='challenge'?'Friend Challenges':'Rounds'}}));
  };
  return <div className="pq-notification-center">
-  <button className="pq-notification-trigger" type="button" aria-label={unread.length?'Notifications, '+unread.length+' unread':'Notifications'} aria-expanded={open} onClick={()=>setOpen(v=>!v)}>
-   <Bell size={19}/>{unread.length>0&&<span className="pq-notification-count">{unread.length>99?'99+':unread.length}</span>}
+  <button className="pq-notification-trigger" type="button" aria-label={unreadCount?'Notifications, '+unreadCount+' unread':'Notifications'} aria-expanded={open} onClick={()=>setOpen(v=>!v)}>
+   <Bell size={19}/>{unreadCount>0&&<span className="pq-notification-count">{unreadCount>99?'99+':unreadCount}</span>}
   </button>
   {open&&<section className="pq-notification-panel" role="dialog" aria-label="Notifications">
    <header><div><strong>Notifications</strong><small>{accessState==='loading'?'Checking for updates':unread.length+' unread'}</small></div>{accessState==='ready'&&items.length>0&&<button type="button" onClick={()=>void markAll()}><Check size={14}/> Mark all read</button>}</header>

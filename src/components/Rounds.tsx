@@ -69,7 +69,7 @@ function ClinicalPoll({pollId}:{pollId:string}){
       const percentage=poll.totalVotes?Math.round(option.voteCount/poll.totalVotes*100):0;
       return <button type="button" key={option.id} className={"rounds-poll-choice"+(selected?" selected":"")} disabled={Boolean(poll.isClosed)||saving||hasVoted} onClick={()=>setSelection(current=>poll.allowsMultiple?(selected?current.filter(id=>id!==option.id):[...current,option.id]):[option.id])}>
         <span className="rounds-poll-choice-label">{hasVoted||poll.isClosed?<span>{option.optionText}</span>:<><i className={selected?"checked":""}/><span>{option.optionText}</span></>}</span>
-        {(hasVoted||poll.isClosed)&&<span className="rounds-poll-result"><span style={{width:percentage+"%"}}/><b>{percentage}%</b><small>{option.voteCount}</small></span>}
+        {(hasVoted||poll.isClosed)&&<span className="rounds-poll-result"><span><i style={{width:percentage+"%"}}/></span><b>{percentage}%</b><small>{option.voteCount}</small></span>}
       </button>;
     })}</div>
     {!hasVoted&&!poll.isClosed&&<button type="button" className="rounds-primary rounds-poll-submit" disabled={!selection.length||saving} onClick={()=>void vote()}>{saving?"Submitting…":"Submit vote"}</button>}

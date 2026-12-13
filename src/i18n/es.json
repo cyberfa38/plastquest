@@ -337,5 +337,9 @@
   "rounds.deleteAnnouncement": "Eliminar anuncio",
   "rounds.eventRegistration": "Detalles del evento / inscripción",
   "rounds.discussion": "Comentarios",
-  "rounds.announcementCommentsComing": "Los comentarios del anuncio aparecerán aquí."
+  "rounds.announcementCommentsComing": "Los comentarios del anuncio aparecerán aquí.",
+  "rounds.writeComment": "Escribe un comentario…",
+  "rounds.privacyConfirm": "Confirmo que este comentario no contiene información que identifique al paciente.",
+  "rounds.posting": "Publicando…",
+  "rounds.addComment": "Añadir comentario"
 }

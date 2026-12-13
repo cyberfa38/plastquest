@@ -45,8 +45,6 @@ describe("Study Room visual security and storage failure handling",()=>{
   const id="revoke-"+Date.now()+"-"+(++counter),key="approved/visual-security-test/"+id+".webp",sha="c".repeat(64);
   await insertVisual(id,"approved");
   await env.DB.prepare("INSERT INTO study_room_visual_assets(id,visual_id,role,r2_key,approved_r2_key,sha256,width,height) VALUES(?,?,'primary',?,?,?,800,600)").bind("asset-"+id,id,"staging/"+id+".webp",key,sha).run();
-  const otherVisualId="hotspot-other-visual-"+suffix,otherAssetId="hotspot-other-asset-"+suffix;await insertVisual(otherVisualId,"needs_review");
-  await env.DB.prepare("INSERT INTO study_room_visual_assets(id,visual_id,role,r2_key,sha256,width,height,byte_size) VALUES(?,?,'primary',?,?,800,600,100)").bind(otherAssetId,otherVisualId,"staging/"+otherAssetId+".webp","d".repeat(64)).run();
   await (env as any).VISUALS.put(key,new Uint8Array([82,73,70,70,0,0,0,0,87,69,66,80]));
   let deletes=0,purges=0;const bucket={put:async()=>undefined,get:async()=>{throw Error("R2 get must not occur");},delete:async()=>{deletes++;throw Error("injected R2 delete failure");}} as any;
   await revokeVisualAssets(env.DB,bucket,id,[{approved_r2_key:key}],async()=>{purges++;});
@@ -80,6 +78,8 @@ describe("Study Room hotspot API validation and approval lock",()=>{
   expect((await req(metadataPath,"PATCH",admin.cookie,{title:{en:"Only EN"},caption:localizedCopy,objective:localizedCopy})).status).toBe(400);
   expect((await req(metadataPath,"PATCH",admin.cookie,{title:localizedCopy,caption:localizedCopy,objective:localizedCopy})).status).toBe(200);
   await env.DB.prepare("INSERT INTO study_room_visual_assets(id,visual_id,role,r2_key,sha256,width,height,byte_size) VALUES(?,?,'primary',?,?,800,600,100)").bind(assetId,visualId,"staging/"+assetId+".webp","e".repeat(64)).run();
+  const otherVisualId="hotspot-other-visual-"+suffix,otherAssetId="hotspot-other-asset-"+suffix;await insertVisual(otherVisualId,"needs_review");
+  await env.DB.prepare("INSERT INTO study_room_visual_assets(id,visual_id,role,r2_key,sha256,width,height,byte_size) VALUES(?,?,'primary',?,?,800,600,100)").bind(otherAssetId,otherVisualId,"staging/"+otherAssetId+".webp","d".repeat(64)).run();
   const path="/api/admin/visuals/"+visualId+"/hotspots";
   const localized=(prefix:string)=>({en:prefix+" EN",tr:prefix+" TR",de:prefix+" DE",es:prefix+" ES",fr:prefix+" FR"});
   const payload={assetId,xPercent:50,yPercent:50,emphasis:"vascular",label:localized("Vessel"),description:localized("Description"),clinicalPearl:localized("Pearl")};

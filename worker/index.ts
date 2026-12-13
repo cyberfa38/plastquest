@@ -1344,7 +1344,8 @@ export default {
         const limit=Math.max(1,Math.min(50,Number.parseInt(url.searchParams.get("limit")||"30",10)||30));
         const rows=await env.DB!.prepare("SELECT n.id,n.kind,n.payload_json AS payloadJson,n.created_at AS createdAt,n.read_at AS readAt,actorSp.handle AS actorHandle,actorMp.display_name AS actorDisplayName,p.title AS postTitle,c.body AS commentBody FROM notifications n LEFT JOIN social_profiles actorSp ON actorSp.user_id=n.actor_id LEFT JOIN member_profiles actorMp ON actorMp.user_id=n.actor_id LEFT JOIN social_posts p ON p.id=n.post_id LEFT JOIN post_comments c ON c.id=n.comment_id WHERE n.recipient_id=? AND (n.actor_id IS NULL OR NOT EXISTS(SELECT 1 FROM user_blocks b WHERE (b.blocker_id=? AND b.blocked_id=n.actor_id) OR (b.blocker_id=n.actor_id AND b.blocked_id=?))) ORDER BY n.created_at DESC,n.id DESC LIMIT ?")
           .bind(viewerId,viewerId,viewerId,limit).all<any>();
-        return json({notifications:rows.results||[],unreadCount:(rows.results||[]).filter((item:any)=>!item.readAt).length});
+        const unread=await env.DB!.prepare("SELECT COUNT(*) AS count FROM notifications n WHERE n.recipient_id=? AND n.read_at IS NULL AND (n.actor_id IS NULL OR NOT EXISTS(SELECT 1 FROM user_blocks b WHERE (b.blocker_id=? AND b.blocked_id=n.actor_id) OR (b.blocker_id=n.actor_id AND b.blocked_id=?)))").bind(viewerId,viewerId,viewerId).first<{count:number}>();
+        return json({notifications:rows.results||[],unreadCount:unread?.count||0});
       }
       if(url.pathname==="/api/rounds/notifications/read"&&request.method==="POST"){
         const sessionResult=await requireSession(request,env,url.origin);
@@ -1611,11 +1612,15 @@ export default {
         if(targetType==="post"){
           const target=await env.DB!.prepare("SELECT p.author_id FROM social_posts p JOIN social_profiles sp ON sp.user_id=p.author_id WHERE p.id=? AND p.moderation_status='visible' AND p.deleted_at IS NULL AND sp.account_status='active'").bind(targetId).first<{author_id:string}>();
           if(!target||await roundsUserIsBlocked(env,sessionResult.user.id,target.author_id))return json({error:"post_not_found"},404);
+          const previous=await env.DB!.prepare("SELECT reaction_type FROM post_reactions WHERE post_id=? AND user_id=?").bind(targetId,sessionResult.user.id).first<{reaction_type:string}>();
           await env.DB!.prepare("INSERT INTO post_reactions(post_id,user_id,reaction_type) VALUES(?,?,?) ON CONFLICT(post_id,user_id) DO UPDATE SET reaction_type=excluded.reaction_type,created_at=CURRENT_TIMESTAMP").bind(targetId,sessionResult.user.id,reactionType).run();
+          if(target.author_id!==sessionResult.user.id&&previous?.reaction_type!==reactionType)await env.DB!.prepare("INSERT INTO notifications(id,recipient_id,actor_id,kind,post_id,payload_json) VALUES(lower(hex(randomblob(16))),?,?,'reaction',?,'{}')").bind(target.author_id,sessionResult.user.id,targetId).run();
         }else{
           const target=await env.DB!.prepare("SELECT c.author_id FROM post_comments c JOIN social_profiles sp ON sp.user_id=c.author_id WHERE c.id=? AND c.moderation_status='visible' AND c.deleted_at IS NULL AND sp.account_status='active'").bind(targetId).first<{author_id:string}>();
           if(!target||await roundsUserIsBlocked(env,sessionResult.user.id,target.author_id))return json({error:"comment_not_found"},404);
+          const previous=await env.DB!.prepare("SELECT reaction_type FROM comment_reactions WHERE comment_id=? AND user_id=?").bind(targetId,sessionResult.user.id).first<{reaction_type:string}>();
           await env.DB!.prepare("INSERT INTO comment_reactions(comment_id,user_id,reaction_type) VALUES(?,?,?) ON CONFLICT(comment_id,user_id) DO UPDATE SET reaction_type=excluded.reaction_type,created_at=CURRENT_TIMESTAMP").bind(targetId,sessionResult.user.id,reactionType).run();
+          if(target.author_id!==sessionResult.user.id&&previous?.reaction_type!==reactionType)await env.DB!.prepare("INSERT INTO notifications(id,recipient_id,actor_id,kind,comment_id,payload_json) VALUES(lower(hex(randomblob(16))),?,?,'reaction',?,'{}')").bind(target.author_id,sessionResult.user.id,targetId).run();
         }
         return json({updated:true});
       }

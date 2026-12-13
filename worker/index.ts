@@ -1704,6 +1704,9 @@ export default {
         const reportId=decodeURIComponent(adminRoundsReportMatch[1]);
         const report=await env.DB!.prepare("SELECT post_id,comment_id,reported_user_id FROM post_reports WHERE id=?").bind(reportId).first<any>();
         if(!report)return json({error:"report_not_found"},404);
+        let notificationRecipient=report.reported_user_id||null;
+        if(report.post_id)notificationRecipient=(await env.DB!.prepare("SELECT author_id FROM social_posts WHERE id=?").bind(report.post_id).first<{author_id:string}>())?.author_id||null;
+        if(report.comment_id)notificationRecipient=(await env.DB!.prepare("SELECT author_id FROM post_comments WHERE id=?").bind(report.comment_id).first<{author_id:string}>())?.author_id||null;
         const action=body.action;
         if(["hide","remove","restore"].includes(action)){
           const status=action==="hide"?"hidden":action==="remove"?"removed":"visible";
@@ -1716,6 +1719,10 @@ export default {
         }else if(!["reviewing","resolve","dismiss"].includes(action))return json({error:"invalid_moderation_action"},400);
         const status=action==="reviewing"?"reviewing":action==="dismiss"?"dismissed":"resolved";
         await env.DB!.prepare("UPDATE post_reports SET status=?,reviewed_at=CURRENT_TIMESTAMP,reviewer_id=? WHERE id=?").bind(status,sessionResult.user.id,reportId).run();
+        if(notificationRecipient&&notificationRecipient!==sessionResult.user.id&&["hide","remove","restore","suspend_user","unsuspend_user"].includes(action)){
+          await env.DB!.prepare("INSERT INTO notifications(id,recipient_id,actor_id,kind,post_id,comment_id,payload_json) VALUES(lower(hex(randomblob(16))),?,?,'moderation',?,?,?)")
+            .bind(notificationRecipient,sessionResult.user.id,report.post_id,report.comment_id,JSON.stringify({action})).run();
+        }
         return json({updated:true,status});
       }
 

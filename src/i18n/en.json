@@ -358,5 +358,7 @@
   "lessonVisual.hotspot": "Anatomical point",
   "lessonVisual.imageAlt": "Clinical teaching illustration",
   "lessonVisual.before": "Before",
-  "lessonVisual.after": "After"
+  "lessonVisual.after": "After",
+  "lessonVisual.hidePins": "Hide pins",
+  "lessonVisual.showPins": "Show pins"
 }

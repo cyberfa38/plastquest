@@ -15,7 +15,7 @@ function roundsCopy(item:any):{title:string;detail:string}{
  try{action=String(JSON.parse(item.payloadJson||'{}').action||'')}catch{}
  switch(item.kind){
   case 'new_follower':return {title:'New follower',detail:actor+' followed your profile.'};
-  case 'new_post':return {title:'New clinical discussion',detail:actor+' shared a new case or surgical discussion.'};
+  case 'new_post':{let adminAlert=false;try{adminAlert=JSON.parse(item.payloadJson||'{}').adminAlert===true}catch{}return adminAlert?{title:'New Rounds topic published',detail:actor+' opened a new community discussion. Tap to review it.'}:{title:'New clinical discussion',detail:actor+' shared a new case or surgical discussion.'};}
   case 'comment':return {title:'New case comment',detail:actor+' commented on your clinical discussion.'};
   case 'reply':return {title:'New reply',detail:actor+' replied to your comment.'};
   case 'reaction':return {title:'Clinical reaction',detail:actor+' reacted to your contribution.'};

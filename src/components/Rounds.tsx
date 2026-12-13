@@ -5,19 +5,20 @@ import {
   ThumbsUp, UserMinus, Users, X, BarChart3,
 } from "lucide-react";
 import "./Rounds.css";
+import { AvatarPreview, DEFAULT_AVATAR, type AvatarConfig } from "./AvatarBuilder";
 
-type Profile={userId:string;handle:string;bio:string;countryCode:string|null;seniority:string;accountStatus:string;specialtyCategoryId:string|null;specialtyLabel:string|null;displayName:string};
+type Profile={userId:string;handle:string;bio:string;countryCode:string|null;seniority:string;accountStatus:string;specialtyCategoryId:string|null;specialtyLabel:string|null;displayName:string;avatar:AvatarConfig|null;isAdmin:boolean};
 type Category={id:string;slug:string;label:string;curriculumDomainId:string|null};
-type Member={userId:string;handle:string;bio:string;seniority:string;countryCode:string|null;specialtyLabel:string|null;displayName:string;followerCount:number;isFollowing:number};
+type Member={userId:string;handle:string;bio:string;seniority:string;countryCode:string|null;specialtyLabel:string|null;displayName:string;avatar:AvatarConfig|null;followerCount:number;isFollowing:number};
 type Post={
   id:string;authorId:string;postType:string;discussionCategory?:string;title:string;clinicalSummary:string;approach:string;outcome:string;
   clinicalQuestion:string;anatomicalRegion:string;pathology:string;flapMethod:string;
-  ageRange:string|null;sex:string|null;createdAt:string;handle:string;displayName:string;
+  ageRange:string|null;sex:string|null;createdAt:string;handle:string;displayName:string;avatar:AvatarConfig|null;
   seniority:string;countryCode:string|null;specialtyLabel:string|null;likes:number;
   insightful:number;clinicalPearls:number;commentCount:number;myReaction:string|null;isFollowing:number;isBookmarked:number;pollId?:string|null;
 };
 type ModerationReport={id:string;postId:string|null;commentId:string|null;reportedUserId:string|null;reason:string;details:string;status:string;postTitle:string|null;commentBody:string|null;reporterHandle:string|null;createdAt:string};
-type Comment={id:string;postId:string;authorId:string;parentCommentId:string|null;body:string;createdAt:string;handle:string;displayName:string;insightful:number;myReaction:string|null};
+type Comment={id:string;postId:string;authorId:string;parentCommentId:string|null;body:string;createdAt:string;handle:string;displayName:string;avatar:AvatarConfig|null;insightful:number;myReaction:string|null};
 type Props={signedIn:boolean;onSignIn:()=>void;onOpenAtlas:()=>void;onOpenStudyRoom:()=>void};
 const PRIVACY_VERSION="rounds-case-privacy-v1";
 const emptyDraft={
@@ -26,6 +27,7 @@ const emptyDraft={
   ageRange:"",sex:"",
 };
 const errorText=(payload:any,fallback:string)=>payload?.message||payload?.error||fallback;
+function parseAvatar(value:unknown):AvatarConfig|null{try{const parsed=typeof value==="string"?JSON.parse(value):value;if(!parsed||typeof parsed!=="object")return null;const v=parsed as Record<string,unknown>;if(!["masculine","feminine"].includes(String(v.presentation))||!Number.isFinite(Number(v.characterId))||typeof v.skinTone!=="string"||typeof v.hairColor!=="string"||typeof v.clothingColor!=="string")return null;return {...DEFAULT_AVATAR,...v} as AvatarConfig;}catch{return null;}}
 
 
 type PollOption={id:string;optionText:string;position:number;voteCount:number;selected:number};
@@ -115,7 +117,7 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
     const response=await fetch("/api/rounds/profile",{credentials:"include",cache:"no-store"});
     const payload=await response.json().catch(()=>null);
     if(!response.ok)throw new Error(errorText(payload,"Profile unavailable"));
-    setProfile(payload.profile||null);
+    setProfile(payload.profile?{...payload.profile,avatar:parseAvatar(payload.profile.avatarJson)}:null);
   },[]);
   const loadFeed=useCallback(async()=>{
     if(!signedIn){setPosts([]);setMembers([]);setLoading(false);return;}
@@ -128,13 +130,13 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
         const response=await fetch("/api/rounds/members?"+params.toString(),{credentials:"include",cache:"no-store"});
         const payload=await response.json().catch(()=>null);
         if(!response.ok)throw new Error(errorText(payload,"Could not load members"));
-        setMembers(payload.members||[]);setPosts([]);return;
+        setMembers((payload.members||[]).map((member:any)=>({...member,avatar:parseAvatar(member.avatarJson)})));setPosts([]);return;
       }
       const endpoint=tab==="saved"?"/api/rounds/bookmarks?limit=25":"/api/rounds/feed?"+new URLSearchParams({limit:"25",tab:tab==="following"?"following":"all",...(appliedQuery?{q:appliedQuery}:{}),...(region?{region}:{}),...(specialty?{specialty}:{})}).toString();
       const response=await fetch(endpoint,{credentials:"include",cache:"no-store"});
       const payload=await response.json().catch(()=>null);
       if(!response.ok)throw new Error(errorText(payload,"Could not load Rounds"));
-      setPosts(payload.posts||[]);setMembers([]);
+      setPosts((payload.posts||[]).map((post:any)=>({...post,avatar:parseAvatar(post.avatarJson)})));setMembers([]);
     }catch(e){setError(e instanceof Error?e.message:"Could not load Rounds");}
     finally{setLoading(false);}
   },[signedIn,tab,appliedQuery,region,specialty]);
@@ -173,7 +175,7 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
       const response=await fetch("/api/rounds/posts/"+encodeURIComponent(postId)+"/comments",{credentials:"include"});
       const payload=await response.json();
       if(!response.ok)throw new Error(payload.error||"Comments unavailable");
-      setComments(current=>({...current,[postId]:payload.comments||[]}));
+      setComments(current=>({...current,[postId]:(payload.comments||[]).map((comment:any)=>({...comment,avatar:parseAvatar(comment.avatarJson)}))}));
     }catch(e){setError(e instanceof Error?e.message:"Comments unavailable");}
   };
   const submitComment=async(postId:string)=>{
@@ -185,7 +187,7 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
       if(!response.ok)throw new Error(errorText(payload,"Could not add comment"));
       setCommentDraft("");setCommentAttested(false);
       const refreshed=await fetch("/api/rounds/posts/"+encodeURIComponent(postId)+"/comments",{credentials:"include"});
-      const data=await refreshed.json();setComments(current=>({...current,[postId]:data.comments||[]}));
+      const data=await refreshed.json();setComments(current=>({...current,[postId]:(data.comments||[]).map((comment:any)=>({...comment,avatar:parseAvatar(comment.avatarJson)}))}));
       await loadFeed();
     }catch(e){setError(e instanceof Error?e.message:"Could not add comment");}
     finally{setBusy("");}
@@ -258,6 +260,7 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
     }catch(e){setError(e instanceof Error?e.message:"Report failed");}
   };
   const block=async(post:Post)=>blockMember(post.authorId,post.handle);
+  const adminDelete=async(kind:"post"|"comment",id:string)=>{if(!profile?.isAdmin||!window.confirm(kind==="post"?"Remove this discussion from the community feed?":"Remove this comment from the discussion?"))return;setBusy("admin-delete:"+id);try{const response=await fetch("/api/admin/rounds/"+(kind==="post"?"posts/":"comments/")+encodeURIComponent(id),{method:"DELETE",credentials:"include"});const payload=await response.json().catch(()=>null);if(!response.ok)throw new Error(payload?.error||"Could not remove content");setNotice(kind==="post"?"Discussion removed.":"Comment removed.");if(kind==="post"){setPosts(current=>current.filter(item=>item.id!==id));setCommentsFor(current=>current===id?null:current);}else{setComments(current=>Object.fromEntries(Object.entries(current).map(([postId,items])=>[postId,items.filter(item=>item.id!==id)])));}await loadFeed();}catch(e){setError(e instanceof Error?e.message:"Could not remove content");}finally{setBusy("");}};
   const refreshModeration=async()=>{
     const response=await fetch("/api/admin/rounds/reports",{credentials:"include",cache:"no-store"});
     if(response.ok){const payload=await response.json();setModerationReports((payload.reports||[]).filter((report:ModerationReport)=>report.status==="open"||report.status==="reviewing"));}
@@ -284,13 +287,14 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
   return <div className="page rounds-page">
     <header className="rounds-hero">
       <div><div className="rounds-kicker"><Activity size={15}/> PLASTQUEST COMMUNITY</div><h1>Rounds</h1><p>Daily conversations, exam prep, clinical cases and peer-to-peer learning.</p></div>
-      <div className="rounds-profile-chip"><span>{profile?.displayName?.slice(0,1)||"S"}</span><div><b>{profile?.displayName||"Surgeon"}</b><small>@{profile?.handle||"loading"}</small></div></div>
+      <div className="rounds-profile-chip">{profile?.avatar?<AvatarPreview value={profile.avatar} size={44}/>:<span>{profile?.displayName?.slice(0,1)||"S"}</span>}<div><b>{profile?.displayName||"Surgeon"}</b><small>@{profile?.handle||"loading"}</small></div></div>
     </header>
     <div className="rounds-safety-note"><ShieldAlert size={17}/><span><b>Text-only clinical discussion.</b> Never share patient names, exact dates, record numbers or details that could identify a patient. Photo and video uploads are not available.</span></div>
     {notice&&<div className="rounds-notice"><Check size={15}/>{notice}<button onClick={()=>setNotice("")} aria-label="Dismiss"><X size={14}/></button></div>}
     {error&&<div className="rounds-error" role="alert"><CircleAlert size={15}/>{error}<button onClick={()=>setError("")} aria-label="Dismiss"><X size={14}/></button></div>}
     <div className="rounds-toolbar">
       <div className="rounds-tabs"><button className={tab==="for_you"?"active":""} onClick={()=>setTab("for_you")}>For you</button><button className={tab==="following"?"active":""} onClick={()=>setTab("following")}>Following</button><button className={tab==="explore"?"active":""} onClick={()=>setTab("explore")}>Explore</button><button className={tab==="saved"?"active":""} onClick={()=>setTab("saved")}>Saved</button></div>
+      <button className="rounds-daily-chat-cta" type="button" onClick={()=>{setTab("for_you");setContentFilter("general");setAppliedQuery("");setQuery("");setRegion("");setSpecialty("");}}><MessageCircle size={18}/><span><b>Daily conversation</b><small>Join the community chat</small></span><ChevronDown size={16}/></button>
       <button className="rounds-compose-trigger" onClick={()=>setComposerOpen(v=>!v)}><FileText size={16}/>{composerOpen?"Close composer":"Create a post"}</button>
     </div>
     {composerOpen&&<form className="rounds-composer" onSubmit={submitPost}>
@@ -330,7 +334,7 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
       </article>)}</div>}
     </section>}
     <div className="rounds-content-filters" aria-label="Filter community posts">
-      {[["all","All posts"],["cases","Clinical cases"],["general","Daily chat"],["exam","Exam prep"],["career","Career"],["education","Education"],["conference","Events"]].map(([value,label])=><button type="button" key={value} className={contentFilter===value?"active":""} onClick={()=>setContentFilter(value)}>{label}</button>)}
+      {[["all","All posts"],["cases","Clinical cases"],["general","Daily conversation"],["exam","Exam prep"],["career","Career"],["education","Education"],["conference","Events"]].map(([value,label])=><button type="button" key={value} className={contentFilter===value?"active":""} onClick={()=>setContentFilter(value)}>{label}</button>)}
     </div>
     <div className="rounds-search-row">
       <form onSubmit={e=>{e.preventDefault();setAppliedQuery(query.trim());}}><Search size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search discussions, exam topics, anatomy or flaps…"/><button type="submit">Search</button></form>
@@ -338,10 +342,10 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
       <select value={specialty} onChange={e=>setSpecialty(e.target.value)} aria-label="Filter by specialty"><option value="">All specialties</option>{categories.map(c=><option key={c.id} value={c.id}>{c.label}</option>)}</select>
     </div>
     {loading?<div className="rounds-empty"><Sparkles size={22}/><b>Loading clinical discussions…</b></div>:
-      tab==="explore"?members.length===0?<div className="rounds-empty"><Users size={24}/><b>No surgeons found.</b><p>Try another name or specialty.</p></div>:<div className="rounds-members">{members.map(member=><article className="rounds-member-card" key={member.userId}><div className="rounds-author-avatar">{(member.displayName||"S").slice(0,1).toUpperCase()}</div><div className="rounds-member-copy"><b>{member.displayName||"Surgeon"}</b><small>@{member.handle} · {member.seniority}{member.countryCode?" · "+member.countryCode:""}</small>{member.specialtyLabel&&<span>{member.specialtyLabel}</span>}{member.bio&&<p>{member.bio}</p>}<small>{member.followerCount} followers</small></div><button className="rounds-follow-button" disabled={busy==="follow:"+member.userId} onClick={()=>void follow(member.userId,Boolean(member.isFollowing))}><UserPlus size={14}/>{member.isFollowing?"Following":"Follow"}</button></article>)}</div>:
+      tab==="explore"?members.length===0?<div className="rounds-empty"><Users size={24}/><b>No surgeons found.</b><p>Try another name or specialty.</p></div>:<div className="rounds-members">{members.map(member=><article className="rounds-member-card" key={member.userId}>{member.avatar?<AvatarPreview value={member.avatar} size={42}/>:<div className="rounds-author-avatar">{(member.displayName||"S").slice(0,1).toUpperCase()}</div>}<div className="rounds-member-copy"><b>{member.displayName||"Surgeon"}</b><small>@{member.handle} · {member.seniority}{member.countryCode?" · "+member.countryCode:""}</small>{member.specialtyLabel&&<span>{member.specialtyLabel}</span>}{member.bio&&<p>{member.bio}</p>}<small>{member.followerCount} followers</small></div><button className="rounds-follow-button" disabled={busy==="follow:"+member.userId} onClick={()=>void follow(member.userId,Boolean(member.isFollowing))}><UserPlus size={14}/>{member.isFollowing?"Following":"Follow"}</button></article>)}</div>:
       filteredPosts.length===0?<div className="rounds-empty"><Stethoscope size={24}/><b>{tab==="following"?"No posts from followed surgeons yet.":tab==="saved"?"You have no saved discussions yet.":"Start the conversation."}</b><p>{tab==="saved"?"Save useful discussions to revisit them.":"Share a thought, ask an exam question, post a case or start a quick poll."}</p>{tab!=="saved"&&<button className="rounds-primary" onClick={()=>setComposerOpen(true)}>Create the first discussion</button>}</div>:
       <div className="rounds-feed">{filteredPosts.map(post=><article className="rounds-post" key={post.id}>
-        <div className="rounds-post-head"><div className="rounds-author-avatar">{(post.displayName||"S").slice(0,1).toUpperCase()}</div><div className="rounds-author"><b>{post.displayName||"Surgeon"}</b><small>@{post.handle} · {post.seniority} · {dateLabel(post.createdAt)}</small></div>{profile?.userId!==post.authorId&&<button className="rounds-follow-button" disabled={busy==="follow:"+post.authorId} onClick={()=>void follow(post.authorId,Boolean(post.isFollowing))} title={post.isFollowing?"Unfollow surgeon":"Follow surgeon"}><UserPlus size={14}/>{post.isFollowing?"Following":"Follow"}</button>}<span className="rounds-post-type">{post.discussionCategory&&post.discussionCategory!=="clinical"?post.discussionCategory.replace(/_/g," "):post.postType}</span><button className="rounds-more" title="Report discussion" onClick={()=>void report(post)}><ShieldAlert size={16}/></button><button className="rounds-more" title="Block member" onClick={()=>void block(post)}><UserMinus size={16}/></button></div>
+        <div className="rounds-post-head">{post.avatar?<AvatarPreview value={post.avatar} size={42}/>:<div className="rounds-author-avatar">{(post.displayName||"S").slice(0,1).toUpperCase()}</div>}<div className="rounds-author"><b>{post.displayName||"Surgeon"}</b><small>@{post.handle} · {post.seniority} · {dateLabel(post.createdAt)}</small></div>{profile?.userId!==post.authorId&&<button className="rounds-follow-button" disabled={busy==="follow:"+post.authorId} onClick={()=>void follow(post.authorId,Boolean(post.isFollowing))} title={post.isFollowing?"Unfollow surgeon":"Follow surgeon"}><UserPlus size={14}/>{post.isFollowing?"Following":"Follow"}</button>}<span className="rounds-post-type">{post.discussionCategory&&post.discussionCategory!=="clinical"?post.discussionCategory.replace(/_/g," "):post.postType}</span><button className="rounds-more" title="Report discussion" onClick={()=>void report(post)}><ShieldAlert size={16}/></button><button className="rounds-more" title="Block member" onClick={()=>void block(post)}><UserMinus size={16}/></button>{profile?.isAdmin&&<button className="rounds-more rounds-admin-delete" title="Delete discussion (admin)" disabled={busy==="admin-delete:"+post.id} onClick={()=>void adminDelete("post",post.id)}><X size={16}/></button>}</div>
         {post.postType==="question"&&post.discussionCategory&&post.discussionCategory!=="clinical"?<div className="rounds-post-tags"><span>{post.discussionCategory==="exam"?"Exam preparation":post.discussionCategory==="general"?"Daily conversation":post.discussionCategory==="career"?"Career & residency":post.discussionCategory==="education"?"Courses & education":"Congress & events"}</span>{post.specialtyLabel&&<span>{post.specialtyLabel}</span>}</div>:<div className="rounds-post-tags"><span>{post.anatomicalRegion}</span>{post.specialtyLabel&&<span>{post.specialtyLabel}</span>}{post.pathology&&<span>{post.pathology}</span>}{post.flapMethod&&<span className="highlight">{post.flapMethod}</span>}</div>}
         <h2>{post.title}</h2><div className="rounds-post-section"><b>{post.postType==="question"&&post.discussionCategory!=="clinical"?"": "Clinical summary"}</b><p>{post.clinicalSummary}</p></div>
         {post.approach&&<div className="rounds-post-section"><b>Plan / approach</b><p>{post.approach}</p></div>}
@@ -357,7 +361,7 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
           <button disabled={busy==="bookmark:"+post.id} onClick={()=>void bookmark(post)}><Bookmark size={15}/>{post.isBookmarked?"Saved":"Save"}</button>
         </div>
         {(post.flapMethod||post.approach)&&<div className="rounds-learning-links"><button onClick={onOpenAtlas}><Activity size={14}/> Open Free Flap Atlas</button><button onClick={onOpenStudyRoom}><FileText size={14}/> Continue in Study Room</button></div>}
-        {commentsFor===post.id&&<section className="rounds-comments"><h3>Case discussion</h3>{(comments[post.id]||[]).map(comment=><div className={"rounds-comment "+(comment.parentCommentId?"nested":"")} key={comment.id}><div className="rounds-comment-head"><span><b>{comment.displayName||"Surgeon"}</b><small>@{comment.handle} · {dateLabel(comment.createdAt)}</small></span><span className="rounds-comment-safety">{!comment.parentCommentId&&<button onClick={()=>{setReplyingTo(replyingTo===comment.id?null:comment.id);setReplyDraft("");setReplyAttested(false)}} title="Reply"><MessageCircle size={13}/></button>}{profile?.userId!==comment.authorId&&<><button onClick={()=>void reportComment(comment)} title="Report comment"><ShieldAlert size={13}/></button><button onClick={()=>void blockMember(comment.authorId,comment.handle)} title="Block member"><UserMinus size={13}/></button></>}</span></div><p>{comment.body}</p>{replyingTo===comment.id&&<div className="rounds-reply-box"><textarea value={replyDraft} onChange={e=>setReplyDraft(e.target.value)} rows={2} maxLength={2000} placeholder="Write a focused reply…"/><label className="rounds-attestation compact"><input type="checkbox" checked={replyAttested} onChange={e=>setReplyAttested(e.target.checked)}/><span>No patient-identifying information.</span></label><button className="rounds-primary" disabled={!replyDraft.trim()||!replyAttested||busy==="reply:"+comment.id} onClick={()=>void submitReply(post.id,comment.id)}>Reply<Send size={13}/></button></div>}</div>)}<textarea value={commentDraft} onChange={e=>setCommentDraft(e.target.value)} maxLength={2000} rows={2} placeholder="Add a clinical insight or question…"/><label className="rounds-attestation compact"><input type="checkbox" checked={commentAttested} onChange={e=>setCommentAttested(e.target.checked)}/><span>I confirm this comment contains no patient-identifying information.</span></label><button className="rounds-primary" disabled={!commentDraft.trim()||!commentAttested||busy==="comment:"+post.id} onClick={()=>void submitComment(post.id)}>Add comment<Send size={14}/></button></section>}
+        {commentsFor===post.id&&<section className="rounds-comments"><h3>Case discussion</h3>{(comments[post.id]||[]).map(comment=><div className={"rounds-comment "+(comment.parentCommentId?"nested":"")} key={comment.id}><div className="rounds-comment-head"><span className="rounds-comment-author">{comment.avatar?<AvatarPreview value={comment.avatar} size={30}/>:<span className="rounds-author-avatar">{(comment.displayName||"S").slice(0,1).toUpperCase()}</span>}<span><b>{comment.displayName||"Surgeon"}</b><small>@{comment.handle} · {dateLabel(comment.createdAt)}</small></span></span><span className="rounds-comment-safety">{!comment.parentCommentId&&<button onClick={()=>{setReplyingTo(replyingTo===comment.id?null:comment.id);setReplyDraft("");setReplyAttested(false)}} title="Reply"><MessageCircle size={13}/></button>}{profile?.userId!==comment.authorId&&<><button onClick={()=>void reportComment(comment)} title="Report comment"><ShieldAlert size={13}/></button><button onClick={()=>void blockMember(comment.authorId,comment.handle)} title="Block member"><UserMinus size={13}/></button></>}</span></div><p>{comment.body}</p>{profile?.isAdmin&&<button type="button" className="rounds-admin-comment-delete" disabled={busy==="admin-delete:"+comment.id} onClick={()=>void adminDelete("comment",comment.id)}>Delete comment</button>}{replyingTo===comment.id&&<div className="rounds-reply-box"><textarea value={replyDraft} onChange={e=>setReplyDraft(e.target.value)} rows={2} maxLength={2000} placeholder="Write a focused reply…"/><label className="rounds-attestation compact"><input type="checkbox" checked={replyAttested} onChange={e=>setReplyAttested(e.target.checked)}/><span>No patient-identifying information.</span></label><button className="rounds-primary" disabled={!replyDraft.trim()||!replyAttested||busy==="reply:"+comment.id} onClick={()=>void submitReply(post.id,comment.id)}>Reply<Send size={13}/></button></div>}</div>)}<textarea value={commentDraft} onChange={e=>setCommentDraft(e.target.value)} maxLength={2000} rows={2} placeholder="Add a clinical insight or question…"/><label className="rounds-attestation compact"><input type="checkbox" checked={commentAttested} onChange={e=>setCommentAttested(e.target.checked)}/><span>I confirm this comment contains no patient-identifying information.</span></label><button className="rounds-primary" disabled={!commentDraft.trim()||!commentAttested||busy==="comment:"+post.id} onClick={()=>void submitComment(post.id)}>Add comment<Send size={14}/></button></section>}
       </article>)}</div>}
   </div>;
 }

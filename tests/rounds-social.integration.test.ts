@@ -260,4 +260,27 @@ describe("Rounds text-only social core",()=>{
     expect(count?.count).toBe(1);
   });
 
+  it("creates readable handles without opaque user-id suffixes",async()=>{
+    const member=await createUser("Readable Surgeon");
+    const response=await request("/api/rounds/profile","GET",member.cookie);
+    expect(response.status).toBe(200);
+    const payload=await response.json() as {profile:{handle:string}};
+    expect(payload.profile.handle).toBe("readable_surgeon");
+    expect(payload.profile.handle).not.toMatch(/_[a-f0-9]{6}$/i);
+  });
+
+  it("keeps admin-only deletion endpoints protected from ordinary members",async()=>{
+    const author=await createUser("Non Admin Author");
+    const postId=await createPost(author);
+    const postDelete=await request("/api/admin/rounds/posts/"+postId,"DELETE",author.cookie);
+    expect(postDelete.status).toBe(403);
+    const comment=await request("/api/rounds/posts/"+postId+"/comments","POST",author.cookie,{body:"A useful discussion comment.",privacyAttested:true,privacyAttestationVersion:privacyVersion});
+    expect(comment.status).toBe(201);
+    const commentData=await comment.json() as {id:string};
+    const commentDelete=await request("/api/admin/rounds/comments/"+commentData.id,"DELETE",author.cookie);
+    expect(commentDelete.status).toBe(403);
+    const remaining=await env.DB.prepare("SELECT deleted_at FROM post_comments WHERE id=?").bind(commentData.id).first<{deleted_at:string|null}>();
+    expect(remaining?.deleted_at).toBeNull();
+  });
+
 });

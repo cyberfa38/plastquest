@@ -134,7 +134,7 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
       const payload=await response.json().catch(()=>null);if(!response.ok)throw new Error(payload?.error||"Could not add reply");
       setReplyDraft("");setReplyAttested(false);setReplyingTo(null);
       const refreshed=await fetch("/api/rounds/posts/"+encodeURIComponent(postId)+"/comments",{credentials:"include"});
-      const data=await refreshed.json();setComments(current=>({...current,[postId]:data.comments||[]}));
+      const data=await refreshed.json();setComments(current=>({...current,[postId]:data.comments||[]}));await loadFeed();
     }catch(e){setError(e instanceof Error?e.message:"Could not add reply");}
     finally{setBusy("");}
   };

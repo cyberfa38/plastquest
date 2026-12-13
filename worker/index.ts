@@ -1369,7 +1369,7 @@ export default {
         const query = (url.searchParams.get("q")||"").trim().slice(0,120);
         const followingOnly = url.searchParams.get("tab")==="following";
         const where = ["p.moderation_status='visible'","p.deleted_at IS NULL","sp.account_status='active'","NOT EXISTS (SELECT 1 FROM user_blocks b WHERE (b.blocker_id=? AND b.blocked_id=p.author_id) OR (b.blocker_id=p.author_id AND b.blocked_id=?))"];
-        const bindings:any[] = [viewerId,viewerId,viewerId];
+        const bindings:any[] = [viewerId,viewerId,viewerId,viewerId,viewerId];
         if (followingOnly) { where.push("EXISTS (SELECT 1 FROM user_follows f WHERE f.follower_id=? AND f.followed_id=p.author_id)"); bindings.push(viewerId); }
         if (region) { where.push("p.anatomical_region=?"); bindings.push(region); }
         if (category) { where.push("p.specialty_category_id=?"); bindings.push(category); }
@@ -1384,7 +1384,7 @@ export default {
         if (cursorCreatedAt && cursorId) { where.push("(p.created_at<? OR (p.created_at=? AND p.id<?))"); bindings.push(cursorCreatedAt,cursorCreatedAt,cursorId); }
         const ftsJoin = query ? " JOIN social_posts_fts ON social_posts_fts.rowid=p.rowid" : "";
         const rows = await env.DB.prepare(
-          "SELECT p.id,p.author_id AS authorId,p.post_type AS postType,p.title,p.clinical_summary AS clinicalSummary,p.approach,p.outcome,p.clinical_question AS clinicalQuestion,p.anatomical_region AS anatomicalRegion,p.pathology,p.flap_method AS flapMethod,p.age_range AS ageRange,p.sex,p.created_at AS createdAt,p.updated_at AS updatedAt,sp.handle,mp.display_name AS displayName,sp.seniority,sp.country_code AS countryCode,sc.label AS specialtyLabel,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='like') AS likes,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='insightful') AS insightful,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='clinical_pearl') AS clinicalPearls,(SELECT COUNT(*) FROM post_comments c WHERE c.post_id=p.id AND c.moderation_status='visible' AND c.deleted_at IS NULL) AS commentCount,(SELECT reaction_type FROM post_reactions mine WHERE mine.post_id=p.id AND mine.user_id=?) AS myReaction FROM social_posts p"+ftsJoin+" JOIN social_profiles sp ON sp.user_id=p.author_id LEFT JOIN member_profiles mp ON mp.user_id=p.author_id LEFT JOIN specialty_categories sc ON sc.id=p.specialty_category_id WHERE "+where.join(" AND ")+" ORDER BY p.created_at DESC,p.id DESC LIMIT ?"
+          "SELECT p.id,p.author_id AS authorId,p.post_type AS postType,p.title,p.clinical_summary AS clinicalSummary,p.approach,p.outcome,p.clinical_question AS clinicalQuestion,p.anatomical_region AS anatomicalRegion,p.pathology,p.flap_method AS flapMethod,p.age_range AS ageRange,p.sex,p.created_at AS createdAt,p.updated_at AS updatedAt,sp.handle,mp.display_name AS displayName,sp.seniority,sp.country_code AS countryCode,sc.label AS specialtyLabel,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='like') AS likes,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='insightful') AS insightful,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='clinical_pearl') AS clinicalPearls,(SELECT COUNT(*) FROM post_comments c WHERE c.post_id=p.id AND c.moderation_status='visible' AND c.deleted_at IS NULL) AS commentCount,(SELECT reaction_type FROM post_reactions mine WHERE mine.post_id=p.id AND mine.user_id=?) AS myReaction,(EXISTS(SELECT 1 FROM user_follows f WHERE f.follower_id=? AND f.followed_id=p.author_id)) AS isFollowing,(EXISTS(SELECT 1 FROM post_bookmarks b WHERE b.user_id=? AND b.post_id=p.id)) AS isBookmarked FROM social_posts p"+ftsJoin+" JOIN social_profiles sp ON sp.user_id=p.author_id LEFT JOIN member_profiles mp ON mp.user_id=p.author_id LEFT JOIN specialty_categories sc ON sc.id=p.specialty_category_id WHERE "+where.join(" AND ")+" ORDER BY p.created_at DESC,p.id DESC LIMIT ?"
         ).bind(...bindings,limit+1).all<any>();
         const items = rows.results||[];
         const hasMore = items.length>limit;
@@ -1427,8 +1427,12 @@ export default {
         const recentPosts=await env.DB.prepare("SELECT COUNT(*) AS count FROM social_posts WHERE author_id=? AND created_at>=datetime('now','-1 day')").bind(user.id).first<{count:number}>();
         if((recentPosts?.count||0)>=20)return json({error:"post_rate_limit",limit:20,windowHours:24},429);
         const id=uuidV7();
-        await env.DB.prepare("INSERT INTO social_posts(id,author_id,post_type,title,clinical_summary,approach,outcome,clinical_question,anatomical_region,pathology,flap_method,specialty_category_id,age_range,sex,privacy_attestation_version) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
-          .bind(id,user.id,postType,title,summary,approach,outcome,clinicalQuestion,anatomicalRegion,pathology,flapMethod,specialtyCategoryId,ageRange,sex,ROUNDS_PRIVACY_ATTESTATION_VERSION).run();
+        await env.DB.batch([
+          env.DB.prepare("INSERT INTO social_posts(id,author_id,post_type,title,clinical_summary,approach,outcome,clinical_question,anatomical_region,pathology,flap_method,specialty_category_id,age_range,sex,privacy_attestation_version) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
+            .bind(id,user.id,postType,title,summary,approach,outcome,clinicalQuestion,anatomicalRegion,pathology,flapMethod,specialtyCategoryId,ageRange,sex,ROUNDS_PRIVACY_ATTESTATION_VERSION),
+          env.DB.prepare("INSERT INTO notifications(id,recipient_id,actor_id,kind,post_id,payload_json) SELECT lower(hex(randomblob(16))),f.follower_id,?,'new_post',?,'{}' FROM user_follows f WHERE f.followed_id=? AND NOT EXISTS(SELECT 1 FROM user_blocks b WHERE (b.blocker_id=f.follower_id AND b.blocked_id=?) OR (b.blocker_id=? AND b.blocked_id=f.follower_id))")
+            .bind(user.id,id,user.id,user.id,user.id),
+        ]);
         return json({ created:true,id,privacyAttestationVersion:ROUNDS_PRIVACY_ATTESTATION_VERSION },201);
       }
 

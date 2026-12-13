@@ -28,18 +28,19 @@ describe("Worker origin and CORS security", () => {
         "access-control-request-method": "DELETE",
         "access-control-request-headers": "content-type",
       },
-    }), {} as any);
+    }), env);
     expect(response.status).toBe(204);
     expect(response.headers.get("access-control-allow-origin")).toBe("capacitor://localhost");
     expect(response.headers.get("access-control-allow-credentials")).toBe("true");
-    expect(response.headers.get("vary")).toBe("Origin");
+    expect(response.headers.get("vary")?.toLowerCase()).toContain("origin");
+    expect(response.headers.get("vary")?.toLowerCase()).toContain("access-control-request-headers");
   });
 
   it("does not reflect an arbitrary origin on preflight", async () => {
     const response = await worker.fetch(new Request("https://example.com/api/account", {
       method: "OPTIONS",
       headers: { origin: "https://attacker.invalid" },
-    }), {} as any);
+    }), env);
     expect(response.status).toBe(403);
     expect(response.headers.get("access-control-allow-origin")).toBeNull();
   });
@@ -47,7 +48,7 @@ describe("Worker origin and CORS security", () => {
   it("adds CORS headers to an allowed API response", async () => {
     const response = await worker.fetch(new Request("https://example.com/api/health", {
       headers: { origin: "https://example.com" },
-    }), {} as any);
+    }), env);
     expect(response.headers.get("access-control-allow-origin")).toBe("https://example.com");
     expect(response.headers.get("access-control-allow-credentials")).toBe("true");
   });

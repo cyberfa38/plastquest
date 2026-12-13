@@ -733,8 +733,9 @@ function getAllowedOrigins(env: Env): string[] {
     "https://localhost",
     "http://localhost:5173",
     "http://127.0.0.1:5173",
+    env.BETTER_AUTH_URL ? env.BETTER_AUTH_URL.replace(/\/$/, "") : "",
     ...configured,
-  ])];
+  ].filter(Boolean))];
 }
 function createAuth(env: Env) {
   const authBaseURL = (env.BETTER_AUTH_URL || PRODUCTION_ORIGIN).replace(/\/$/, "");

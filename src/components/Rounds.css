@@ -86,6 +86,7 @@
 .rounds-comments h3{font:700 1rem 'Space Grotesk',sans-serif;margin:0 0 10px}
 .rounds-comment{padding:10px 0;border-bottom:1px solid var(--border)}
 .rounds-comment b{font-size:.8rem}.rounds-comment small{margin-left:8px;color:var(--text-muted);font-size:.68rem}
+.rounds-comment.nested{margin-left:22px;padding-left:12px;border-left:2px solid var(--border-strong)}.rounds-reply-box{margin-top:8px;padding:10px;border-radius:9px;background:var(--surface)}.rounds-reply-box textarea{width:100%;border:1px solid var(--border-strong);border-radius:8px;background:var(--input);color:var(--text);padding:9px;font-size:.8rem;resize:vertical}.rounds-reply-box .rounds-primary{padding:7px 10px;font-size:.74rem}
 .rounds-comment-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.rounds-comment-safety{display:flex;gap:3px}.rounds-comment-safety button{display:grid;place-items:center;width:26px;height:26px;border:0;border-radius:6px;background:transparent;color:var(--text-muted)}.rounds-comment-safety button:hover{background:var(--coral-soft);color:var(--coral-text)}
 .rounds-comment p{margin:5px 0 0;font-size:.83rem;line-height:1.5;white-space:pre-wrap}
 .rounds-comments>.rounds-primary{margin-top:7px}

@@ -88,6 +88,7 @@ function ClinicalPoll({pollId}:{pollId:string}){
   const [appliedQuery,setAppliedQuery]=useState("");
   const [region,setRegion]=useState("");
   const [specialty,setSpecialty]=useState("");
+  const [contentFilter,setContentFilter]=useState("all");
   const [loading,setLoading]=useState(true);
   const [error,setError]=useState("");
   const [composerOpen,setComposerOpen]=useState(false);
@@ -272,7 +273,11 @@ function ClinicalPoll({pollId}:{pollId:string}){
     finally{setBusy("");}
   };
   const dateLabel=(value:string)=>{const date=new Date(value.replace(" ","T")+"Z");return Number.isNaN(date.getTime())?"Recently":date.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});};
-  const filteredPosts=useMemo(()=>posts,[posts]);
+  const filteredPosts=useMemo(()=>posts.filter(post=>{
+    if(contentFilter==="all")return true;
+    if(contentFilter==="cases")return post.postType!=="question"||!post.discussionCategory||post.discussionCategory==="clinical";
+    return post.postType==="question"&&post.discussionCategory===contentFilter;
+  }),[posts,contentFilter]);
 
   if(!signedIn)return <div className="page rounds-page"><section className="rounds-welcome"><div className="rounds-kicker"><Activity size={15}/> PLASTQUEST ROUNDS</div><h1>Clinical discussion, built for surgeons.</h1><p>Share structured, text-only case discussions, learn from colleagues and build a searchable clinical knowledge network.</p><button className="rounds-primary" onClick={onSignIn}>Sign in to join Rounds</button></section></div>;
 
@@ -324,6 +329,9 @@ function ClinicalPoll({pollId}:{pollId:string}){
         <div className="rounds-moderation-actions"><button disabled={busy==="moderate:"+report.id} onClick={()=>void moderate(report,"reviewing")}>Review</button>{report.reportedUserId?<button disabled={busy==="moderate:"+report.id} onClick={()=>void moderate(report,"suspend_user")}>Suspend member</button>:<><button disabled={busy==="moderate:"+report.id} onClick={()=>void moderate(report,"hide")}>Hide</button><button disabled={busy==="moderate:"+report.id} onClick={()=>void moderate(report,"remove")}>Remove</button><button disabled={busy==="moderate:"+report.id} onClick={()=>void moderate(report,"restore")}>Restore</button></>}<button disabled={busy==="moderate:"+report.id} onClick={()=>void moderate(report,"dismiss")}>Dismiss</button></div>
       </article>)}</div>}
     </section>}
+    <div className="rounds-content-filters" aria-label="Filter community posts">
+      {[["all","All posts"],["cases","Clinical cases"],["general","Daily chat"],["exam","Exam prep"],["career","Career"],["education","Education"],["conference","Events"]].map(([value,label])=><button type="button" key={value} className={contentFilter===value?"active":""} onClick={()=>setContentFilter(value)}>{label}</button>)}
+    </div>
     <div className="rounds-search-row">
       <form onSubmit={e=>{e.preventDefault();setAppliedQuery(query.trim());}}><Search size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search cases, anatomy, pathology or flap…"/><button type="submit">Search</button></form>
       <select value={region} onChange={e=>setRegion(e.target.value)} aria-label="Filter by anatomical region"><option value="">All regions</option>{["Head & neck","Breast","Hand","Trunk","Upper limb","Lower limb","Perineum"].map(x=><option key={x}>{x}</option>)}</select>

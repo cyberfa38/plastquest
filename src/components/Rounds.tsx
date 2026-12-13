@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import {
-  Activity, Bookmark, Check, CircleAlert, FileText, Heart, UserPlus,
+  Activity, Bookmark, Check, ChevronDown, CircleAlert, FileText, Heart, UserPlus,
   MessageCircle, Search, Send, ShieldAlert, Sparkles, Stethoscope,
   ThumbsUp, UserMinus, X,
 } from "lucide-react";

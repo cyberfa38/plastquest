@@ -19,7 +19,7 @@ describe("Study Room visual security and storage failure handling",()=>{
   const suffix=Date.now()+"-"+(++counter),member=await signup("Visual Member","visual-member-"+suffix+"@example.test"),admin=await signup("Visual Admin","plastquest-admin@example.test"),id="auth-visual-"+suffix;
   await insertVisual(id,"needs_review");
   const routes:Array<[string,string,unknown?]>=[
-   ["/api/admin/visuals","GET"],["/api/admin/visuals","POST",{id:"new-"+suffix,lessonId:"visual-security-test",placement:"after-intro",category:"anatomy",mode:"static-zoom",provenance:"source-supported"}],
+   ["/api/admin/visuals","GET"],["/api/admin/visuals","POST",{id:"new-"+suffix,lessonId:"visual-security-test",sectionId:"visual-security-section",placement:"after-intro",category:"anatomy",mode:"static-zoom",provenance:"source-supported"}],
    ["/api/admin/visuals/upload","POST"],["/api/admin/visuals/asset/missing-"+suffix,"GET"],["/api/admin/visuals/"+id+"/review","POST",{decision:"rejected"}]
   ];
   for(const [path,method,body] of routes){
@@ -62,5 +62,77 @@ describe("Study Room visual security and storage failure handling",()=>{
   expect(data.visuals.map(v=>v.id)).toContain("learner-approved-"+suffix);
   for(const status of ["draft","needs_review","revoked"])expect(data.visuals.some(v=>v.id==="learner-"+status+"-"+suffix)).toBe(false);
   expect(data.visuals.find(v=>v.id==="learner-approved-"+suffix)?.assets).toHaveLength(1);
+ });
+});
+
+
+describe("Study Room hotspot API validation and approval lock",()=>{
+ it("enforces admin auth, coordinate and emphasis bounds, five-language text, and asset ownership",async()=>{
+  const suffix=Date.now()+"-"+(++counter),member=await signup("Hotspot Member","hotspot-member-"+suffix+"@example.test"),admin=await signup("Hotspot Admin","hotspot-admin-"+suffix+"@example.test");
+  await req("/api/admin/visuals","GET",admin.cookie);await env.DB.prepare("UPDATE member_profiles SET role='admin' WHERE user_id=?").bind(admin.id).run();
+  const visualId="hotspot-visual-"+suffix,assetId="hotspot-asset-"+suffix;
+  await insertVisual(visualId,"needs_review");
+  const metadataPath="/api/admin/visuals/"+visualId,localizedCopy={en:"EN",tr:"TR",de:"DE",es:"ES",fr:"FR"};
+  expect((await req(metadataPath,"PATCH",undefined,{title:localizedCopy,caption:localizedCopy,objective:localizedCopy})).status).toBe(401);
+  expect((await req(metadataPath,"PATCH",member.cookie,{title:localizedCopy,caption:localizedCopy,objective:localizedCopy})).status).toBe(403);
+  expect((await req(metadataPath,"PATCH",admin.cookie,{title:{en:"Only EN"},caption:localizedCopy,objective:localizedCopy})).status).toBe(400);
+  expect((await req(metadataPath,"PATCH",admin.cookie,{title:localizedCopy,caption:localizedCopy,objective:localizedCopy})).status).toBe(200);
+  await env.DB.prepare("INSERT INTO study_room_visual_assets(id,visual_id,role,r2_key,sha256,width,height,byte_size) VALUES(?,?,'primary',?,?,800,600,100)").bind(assetId,visualId,"staging/"+assetId+".webp","e".repeat(64)).run();
+  const otherVisualId="hotspot-other-visual-"+suffix,otherAssetId="hotspot-other-asset-"+suffix;await insertVisual(otherVisualId,"needs_review");
+  await env.DB.prepare("INSERT INTO study_room_visual_assets(id,visual_id,role,r2_key,sha256,width,height,byte_size) VALUES(?,?,'primary',?,?,800,600,100)").bind(otherAssetId,otherVisualId,"staging/"+otherAssetId+".webp","d".repeat(64)).run();
+  const path="/api/admin/visuals/"+visualId+"/hotspots";
+  const localized=(prefix:string)=>({en:prefix+" EN",tr:prefix+" TR",de:prefix+" DE",es:prefix+" ES",fr:prefix+" FR"});
+  const payload={assetId,xPercent:50,yPercent:50,emphasis:"vascular",label:localized("Vessel"),description:localized("Description"),clinicalPearl:localized("Pearl")};
+  expect((await req(path,"POST",undefined,payload)).status).toBe(401);
+  expect((await req(path,"POST",member.cookie,payload)).status).toBe(403);
+  expect((await req(path,"POST",admin.cookie,{...payload,xPercent:-0.1})).status).toBe(400);
+  expect((await req(path,"POST",admin.cookie,{...payload,yPercent:100.1})).status).toBe(400);
+  expect((await req(path,"POST",admin.cookie,{...payload,emphasis:"artery"})).status).toBe(400);
+  expect((await req(path,"POST",admin.cookie,{...payload,label:{en:"Only English"}})).status).toBe(400);
+  expect((await req(path,"POST",admin.cookie,{...payload,assetId:otherAssetId})).status).toBe(400);
+  const created=await req(path,"POST",admin.cookie,payload);expect(created.status).toBe(201);
+  const saved=await created.json() as {id:string};
+  expect((await req(path+"/"+saved.id,"PATCH",undefined,{xPercent:101})).status).toBe(401);
+  expect((await req(path+"/"+saved.id,"PATCH",member.cookie,{xPercent:101})).status).toBe(403);
+  expect((await req(path+"/"+saved.id,"DELETE",undefined)).status).toBe(401);
+  expect((await req(path+"/"+saved.id,"DELETE",member.cookie)).status).toBe(403);
+  expect((await req(path+"/"+saved.id,"PATCH",admin.cookie,{xPercent:101})).status).toBe(400);
+  expect((await req(path+"/"+saved.id,"PATCH",admin.cookie,{xPercent:42,yPercent:64})).status).toBe(200);
+  const boundary=await req(path,"POST",admin.cookie,{...payload,xPercent:0,yPercent:100});expect(boundary.status).toBe(201);
+  const boundaryPin=await boundary.json() as {id:string};expect((await req(path+"/"+boundaryPin.id,"DELETE",admin.cookie)).status).toBe(200);
+  expect((await req(path+"/"+saved.id,"DELETE",admin.cookie)).status).toBe(200);
+ });
+ it("rejects hotspot creation, editing and deletion on an approved visual with 409",async()=>{
+  const suffix=Date.now()+"-"+(++counter),admin=await signup("Approved Hotspot Admin","approved-hotspot-admin-"+suffix+"@example.test");
+  await req("/api/admin/visuals","GET",admin.cookie);await env.DB.prepare("UPDATE member_profiles SET role='admin' WHERE user_id=?").bind(admin.id).run();
+  const visualId="approved-hotspot-"+suffix,assetId="approved-hotspot-asset-"+suffix,hotspotId="locked-hotspot-"+suffix;
+  await insertVisual(visualId,"approved");
+  await env.DB.prepare("INSERT INTO study_room_visual_assets(id,visual_id,role,r2_key,sha256,width,height,byte_size) VALUES(?,?,'primary',?,?,800,600,100)").bind(assetId,visualId,"staging/"+assetId+".webp","f".repeat(64)).run();
+  await env.DB.prepare("INSERT INTO study_room_visual_hotspots(id,visual_id,asset_id,x_percent,y_percent,emphasis,label_json,description_json) VALUES(?,?,?,25,25,'default',?,?)").bind(hotspotId,visualId,assetId,JSON.stringify({en:"A",tr:"A",de:"A",es:"A",fr:"A"}),JSON.stringify({en:"B",tr:"B",de:"B",es:"B",fr:"B"})).run();
+  const path="/api/admin/visuals/"+visualId+"/hotspots",item=path+"/"+hotspotId;
+  const payload={assetId,xPercent:30,yPercent:30,emphasis:"default",label:{en:"A",tr:"A",de:"A",es:"A",fr:"A"},description:{en:"B",tr:"B",de:"B",es:"B",fr:"B"}};
+  expect((await req(path,"POST",admin.cookie,payload)).status).toBe(409);
+  expect((await req(item,"PATCH",admin.cookie,{xPercent:40})).status).toBe(409);
+  expect((await req(item,"DELETE",admin.cookie)).status).toBe(409);
+ });
+
+ it("blocks clinical approval until the visual, asset and hotspot copy satisfy the five-language gate",async()=>{
+  const suffix=Date.now()+"-"+(++counter),admin=await signup("Locale Gate Admin","locale-gate-admin-"+suffix+"@example.test");
+  await req("/api/admin/visuals","GET",admin.cookie);await env.DB.prepare("UPDATE member_profiles SET role='admin' WHERE user_id=?").bind(admin.id).run();
+  const visualId="locale-gate-"+suffix,assetId="locale-gate-asset-"+suffix;
+  await insertVisual(visualId,"needs_review");
+  const reviewPath="/api/admin/visuals/"+visualId+"/review";
+  expect((await req(reviewPath,"POST",admin.cookie,{decision:"approved"})).status).toBe(409);
+  const locales={en:"EN",tr:"TR",de:"DE",es:"ES",fr:"FR"};
+  await env.DB.prepare("UPDATE study_room_visuals SET title_json=?,caption_json=?,objective_json=? WHERE id=?").bind(JSON.stringify(locales),JSON.stringify(locales),JSON.stringify(locales),visualId).run();
+  await env.DB.prepare("INSERT INTO study_room_visual_assets(id,visual_id,role,r2_key,sha256,width,height,byte_size) VALUES(?,?,'primary',?,?,800,600,100)").bind(assetId,visualId,"staging/"+assetId+".webp","a".repeat(64)).run();
+  expect((await req(reviewPath,"POST",admin.cookie,{decision:"approved"})).status).toBe(409);
+  await env.DB.prepare("UPDATE study_room_visual_assets SET alt_json=? WHERE id=?").bind(JSON.stringify(locales),assetId).run();
+  const hotspotId="locale-gate-hotspot-"+suffix;await env.DB.prepare("INSERT INTO study_room_visual_hotspots(id,visual_id,asset_id,x_percent,y_percent,emphasis,label_json,description_json) VALUES(?,?,?,20,20,'default',?,?)").bind(hotspotId,visualId,assetId,JSON.stringify({en:"Only EN"}),JSON.stringify({en:"Only EN"})).run();
+  const missingHotspotCopy=await req(reviewPath,"POST",admin.cookie,{decision:"approved"});expect(missingHotspotCopy.status).toBe(409);expect((await missingHotspotCopy.json() as {error:string}).error).toBe("five_language_hotspot_copy_required");
+  await env.DB.prepare("UPDATE study_room_visual_hotspots SET label_json=?,description_json=? WHERE id=?").bind(JSON.stringify(locales),JSON.stringify(locales),hotspotId).run();
+  const validCopyButMissingObject=await req(reviewPath,"POST",admin.cookie,{decision:"approved"});
+  expect(validCopyButMissingObject.status).toBe(409);
+  expect((await validCopyButMissingObject.json() as {error:string}).error).toBe("staging_asset_missing");
  });
 });

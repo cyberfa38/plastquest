@@ -152,4 +152,40 @@ describe("Rounds text-only social core",()=>{
     expect(counts.every(result=>result?.count===0)).toBe(true);
   });
 
+  it("supports member discovery, saved cases and server-backed notifications",async()=>{
+    const author=await createUser("Discovery Author");
+    const follower=await createUser("Discovery Follower");
+    const firstPost=await createPost(author);
+    await request("/api/rounds/follows","POST",follower.cookie,{userId:author.userId,action:"follow"});
+    await request("/api/rounds/follows","POST",author.cookie,{userId:follower.userId,action:"follow"});
+    await request("/api/rounds/bookmarks","POST",follower.cookie,{postId:firstPost});
+    const feed=await request("/api/rounds/feed","GET",follower.cookie);
+    const feedData=await feed.json() as {posts:Array<{id:string;isFollowing:number;isBookmarked:number}>};
+    const feedPost=feedData.posts.find(post=>post.id===firstPost);
+    expect(feedPost?.isFollowing).toBe(1);
+    expect(feedPost?.isBookmarked).toBe(1);
+    const saved=await request("/api/rounds/bookmarks","GET",follower.cookie);
+    const savedData=await saved.json() as {posts:Array<{id:string;isBookmarked:number}>};
+    expect(savedData.posts.some(post=>post.id===firstPost&&post.isBookmarked===1)).toBe(true);
+    const members=await request("/api/rounds/members?q=Discovery%20Author","GET",follower.cookie);
+    const memberData=await members.json() as {members:Array<{userId:string;isFollowing:number}>};
+    expect(memberData.members.some(member=>member.userId===author.userId&&member.isFollowing===1)).toBe(true);
+    await createPost(author,{title:"A second reconstructive discussion"});
+    await request("/api/rounds/reactions","POST",follower.cookie,{targetType:"post",targetId:firstPost,reactionType:"insightful"});
+    const notifications=await request("/api/rounds/notifications","GET",follower.cookie);
+    const notificationData=await notifications.json() as {notifications:Array<{id:string;kind:string;readAt:string|null}>;unreadCount:number};
+    expect(notificationData.notifications.some(item=>item.kind==="new_post")).toBe(true);
+    expect(notificationData.notifications.some(item=>item.kind==="new_follower")).toBe(true);
+    expect(notificationData.unreadCount).toBeGreaterThan(0);
+    const firstNotification=notificationData.notifications[0];
+    const marked=await request("/api/rounds/notifications/read","POST",follower.cookie,{notificationId:firstNotification.id});
+    expect(marked.status).toBe(200);
+    const afterRead=await env.DB.prepare("SELECT read_at FROM notifications WHERE id=? AND recipient_id=?").bind(firstNotification.id,follower.userId).first<{read_at:string|null}>();
+    expect(afterRead?.read_at).toBeTruthy();
+    await request("/api/rounds/blocks","POST",follower.cookie,{userId:author.userId,action:"block"});
+    const afterBlock=await request("/api/rounds/notifications","GET",follower.cookie);
+    const blockedNotifications=await afterBlock.json() as {notifications:Array<{actorHandle:string|null}>};
+    expect(blockedNotifications.notifications.every(item=>item.actorHandle!=="discovery_author")).toBe(true);
+  });
+
 });

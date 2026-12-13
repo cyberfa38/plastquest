@@ -229,4 +229,33 @@ describe("Rounds text-only social core",()=>{
     expect(blockedNotifications.notifications.every(item=>item.actorId!==author.userId)).toBe(true);
   });
 
+
+  it("publishes everyday and exam forum discussions without case-only demographics",async()=>{
+    const author=await createUser("Forum Member");
+    const general=await createPost(author,{postType:"discussion",discussionCategory:"general",title:"What are you reading this week?",clinicalSummary:"I am revising flap physiology and would love to hear what everyone is studying this week.",anatomicalRegion:"General",ageRange:null,sex:null});
+    const exam=await createPost(author,{postType:"discussion",discussionCategory:"exam",title:"EBOPRAS oral exam practice group",clinicalSummary:"Would anyone be interested in a short daily oral examination question exchange?",anatomicalRegion:"General",ageRange:null,sex:null});
+    const rows=await env.DB.prepare("SELECT id,post_type,discussion_category,age_range,sex FROM social_posts WHERE id IN (?,?)").bind(general,exam).all<{id:string;post_type:string;discussion_category:string;age_range:string|null;sex:string|null}>();
+    expect(rows.results?.find(row=>row.id===general)).toMatchObject({post_type:"question",discussion_category:"general",age_range:null,sex:null});
+    expect(rows.results?.find(row=>row.id===exam)).toMatchObject({post_type:"question",discussion_category:"exam",age_range:null,sex:null});
+    const feed=await request("/api/rounds/feed","GET",author.cookie);
+    const data=await feed.json() as {posts:Array<{id:string;discussionCategory:string}>};
+    expect(data.posts.some(post=>post.id===general&&post.discussionCategory==="general")).toBe(true);
+    expect(data.posts.some(post=>post.id===exam&&post.discussionCategory==="exam")).toBe(true);
+  });
+
+  it("creates a clinical poll and records one member vote",async()=>{
+    const author=await createUser("Poll Author");
+    const voter=await createUser("Poll Voter");
+    const postId=await createPost(author,{postType:"question",discussionCategory:"exam",title:"Quick flap anatomy question",clinicalSummary:"Which structure provides the dominant blood supply to the selected flap in this short revision question?",anatomicalRegion:"General",poll:{question:"Which answer is correct?",options:["Option A","Option B","Option C"],allowsMultiple:false}});
+    const poll=await env.DB.prepare("SELECT id FROM post_polls WHERE post_id=?").bind(postId).first<{id:string}>();
+    expect(poll?.id).toBeTruthy();
+    const pollData=await request("/api/rounds/polls/"+poll!.id,"GET",voter.cookie);
+    expect(pollData.status).toBe(200);
+    const payload=await pollData.json() as {poll:{options:Array<{id:string}>}};
+    const vote=await request("/api/rounds/polls/"+poll!.id+"/vote","POST",voter.cookie,{optionIds:[payload.poll.options[0].id]});
+    expect(vote.status).toBe(200);
+    const count=await env.DB.prepare("SELECT COUNT(*) AS count FROM post_poll_votes WHERE poll_id=? AND user_id=?").bind(poll!.id,voter.userId).first<{count:number}>();
+    expect(count?.count).toBe(1);
+  });
+
 });

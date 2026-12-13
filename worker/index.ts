@@ -806,12 +806,12 @@ function getPatientIdentifierWarnings(values: string[]): string[] {
 function getRoundsContentWarnings(env: Env, values: string[]): string[] {
   const defaults = ["fuck","shit","bitch","asshole","cunt","siktir","orospu","amk","pic","gerizekali"];
   const configured = (env.ROUNDS_BLOCKED_TERMS||"").split(",").map(value=>value.trim()).filter(Boolean);
-  const terms = [...new Set([...defaults,...configured])].map(value=>value.normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase()).filter(value=>value.length>=3);
-  const text = values.join(" ").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase();
+  const terms = [...new Set([...defaults,...configured])].map(value=>value.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase()).filter(value=>value.length>=3);
+  const text = values.join(" ").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
   const warnings:string[] = [];
   if(terms.some(term=>text.includes(term)))warnings.push("abusive_language");
-  if((text.match(/https?:\\/\\/|www\\./g)||[]).length>2)warnings.push("spam_links");
-  if(/(.)\\1{9,}/u.test(text))warnings.push("repeated_spam");
+  if((text.match(/https?:\/\/|www\./g)||[]).length>2)warnings.push("spam_links");
+  if(/(.)\1{9,}/u.test(text))warnings.push("repeated_spam");
   return warnings;
 }
 function normalizeRoundsHandle(value: unknown): string | null {

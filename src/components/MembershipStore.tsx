@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Capacitor } from '@capacitor/core';
-import { Check, Crown, RefreshCw, ShieldCheck, Sparkles, ExternalLink, LockKeyhole } from 'lucide-react';
+import { Check, Crown, RefreshCw, ShieldCheck, Sparkles, ExternalLink, LockKeyhole, Cloud, UserRound } from 'lucide-react';
 import { hasActiveProEntitlement, loadPurchaseOptions, purchasePlan, restorePurchases, type PurchaseOption, type PurchasePlan } from '../services/purchases';
 import LegalDocuments, { type LegalDocument } from './LegalDocuments';
 import { useI18n } from '../i18n';
@@ -154,6 +154,7 @@ export default function MembershipStore() {
     {message && <p className={'membership-store-message ' + (error ? 'error' : 'success')} role="status">{message}</p>}
 
     <section className="membership-store-trust"><ShieldCheck size={17}/><span>Secure App Store billing · Account-linked access · Restore across devices</span></section>
+    <section className="account-card account-roadmap"><div className="eyebrow">MEMBER EXPERIENCE</div><h2>Cloud progress v1</h2><div className="account-roadmap-item"><ShieldCheck size={18}/><div><b>Authentication & session protection</b><small>Better Auth session required for cloud endpoints</small></div></div><div className="account-roadmap-item"><Cloud size={18}/><div><b>Versioned snapshots</b><small>Snapshot idempotency · account-scoped D1 storage · merge-on-sync</small></div></div><div className="account-roadmap-item"><UserRound size={18}/><div><b>Membership tiers</b><small>Entitlements and payment integration remain future work</small></div></div><p className="account-message">Cloud snapshots are backups of the current client progression model. Server-authoritative XP event validation will be a later hardening step.</p></section>
     <section className="membership-store-legal account-card"><div className="eyebrow">LEGAL &amp; SAFETY</div><h3>Policies and notices</h3><div className="membership-store-legal-links"><button type="button" onClick={() => setLegal('privacy')}><ShieldCheck size={15}/> Privacy Policy</button><button type="button" onClick={() => setLegal('terms')}><LockKeyhole size={15}/> Terms of Use</button><button type="button" onClick={() => setLegal('medical')}><ShieldCheck size={15}/> Medical Disclaimer</button></div></section>
     <LegalDocuments open={legal} onClose={() => setLegal(null)}/>
   </div>;

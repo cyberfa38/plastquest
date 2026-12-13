@@ -13,6 +13,7 @@ export interface Env {
   BETTER_AUTH_SECRET?: string;
   BETTER_AUTH_URL?: string;
   APP_ORIGINS?: string;
+  ROUNDS_BLOCKED_TERMS?: string;
   GOOGLE_CLIENT_ID?: string;
   GOOGLE_CLIENT_SECRET?: string;
   GEMINI_API_KEY?: string;
@@ -802,6 +803,17 @@ function findPotentialPatientIdentifiers(value: string): string[] {
 function getPatientIdentifierWarnings(values: string[]): string[] {
   return [...new Set(values.flatMap(value=>findPotentialPatientIdentifiers(value)))];
 }
+function getRoundsContentWarnings(env: Env, values: string[]): string[] {
+  const defaults = ["fuck","shit","bitch","asshole","cunt","siktir","orospu","amk","pic","gerizekali"];
+  const configured = (env.ROUNDS_BLOCKED_TERMS||"").split(",").map(value=>value.trim()).filter(Boolean);
+  const terms = [...new Set([...defaults,...configured])].map(value=>value.normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase()).filter(value=>value.length>=3);
+  const text = values.join(" ").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase();
+  const warnings:string[] = [];
+  if(terms.some(term=>text.includes(term)))warnings.push("abusive_language");
+  if((text.match(/https?:\\/\\/|www\\./g)||[]).length>2)warnings.push("spam_links");
+  if(/(.)\\1{9,}/u.test(text))warnings.push("repeated_spam");
+  return warnings;
+}
 function normalizeRoundsHandle(value: unknown): string | null {
   if (typeof value !== "string") return null;
   const handle = value.trim().replace(/^@/,"").toLowerCase();
@@ -1319,6 +1331,7 @@ export default {
         const displayName = typeof body.displayName === "string" ? body.displayName.trim().slice(0,60) : "";
         if (!handle) return json({ error:"invalid_handle",message:"Use 3–24 letters, numbers or underscores." },400);
         if (getPatientIdentifierWarnings([bio]).length) return json({ error:"possible_patient_identifiers" },422);
+        if (getRoundsContentWarnings(env,[bio]).length) return json({error:"content_not_allowed",message:"Please remove abusive or spam content from your profile."},422);
         if (specialtyCategoryId) {
           const category = await env.DB.prepare("SELECT 1 FROM specialty_categories WHERE id=? AND is_active=1").bind(specialtyCategoryId).first();
           if (!category) return json({ error:"invalid_specialty_category" },400);
@@ -1403,6 +1416,8 @@ export default {
         if (specialtyCategoryId && !await env.DB.prepare("SELECT 1 FROM specialty_categories WHERE id=? AND is_active=1").bind(specialtyCategoryId).first()) return json({ error:"invalid_specialty_category" },400);
         const privacyWarnings = getPatientIdentifierWarnings([title,summary,approach,outcome,clinicalQuestion,anatomicalRegion,pathology,flapMethod]);
         if (privacyWarnings.length) return json({ error:"possible_patient_identifiers",matches:privacyWarnings,message:"Remove names, contact details, exact dates, record numbers and other patient-identifying information before posting." },422);
+        const contentWarnings=getRoundsContentWarnings(env,[title,summary,approach,outcome,clinicalQuestion]);
+        if(contentWarnings.length)return json({error:"content_not_allowed",matches:contentWarnings,message:"Please remove abusive language or spam links before publishing."},422);
         const recentPosts=await env.DB.prepare("SELECT COUNT(*) AS count FROM social_posts WHERE author_id=? AND created_at>=datetime('now','-1 day')").bind(user.id).first<{count:number}>();
         if((recentPosts?.count||0)>=20)return json({error:"post_rate_limit",limit:20,windowHours:24},429);
         const id=uuidV7();
@@ -1451,6 +1466,8 @@ export default {
         if(commentBody.length<1||commentBody.length>2000)return json({error:"invalid_comment"},400);
         const warnings=getPatientIdentifierWarnings([commentBody]);
         if(warnings.length)return json({error:"possible_patient_identifiers",matches:warnings},422);
+        const contentWarnings=getRoundsContentWarnings(env,[commentBody]);
+        if(contentWarnings.length)return json({error:"content_not_allowed",matches:contentWarnings},422);
         const recentComments=await env.DB!.prepare("SELECT COUNT(*) AS count FROM post_comments WHERE author_id=? AND created_at>=datetime('now','-1 day')").bind(user.id).first<{count:number}>();
         if((recentComments?.count||0)>=60)return json({error:"comment_rate_limit",limit:60,windowHours:24},429);
         const parentId=typeof body.parentCommentId==="string"&&body.parentCommentId.trim()?body.parentCommentId.trim():null;
@@ -1564,6 +1581,7 @@ export default {
         const details=typeof body.details==="string"?body.details.trim().slice(0,1000):"";
         if(!targetId||!["post","comment","user"].includes(targetType))return json({error:"invalid_report_target"},400);
         if(getPatientIdentifierWarnings([details]).length)return json({error:"possible_patient_identifiers",message:"Do not include patient-identifying information in a report."},422);
+        if(getRoundsContentWarnings(env,[details]).length)return json({error:"content_not_allowed"},422);
         const recentReports=await env.DB!.prepare("SELECT COUNT(*) AS count FROM post_reports WHERE reporter_id=? AND created_at>=datetime('now','-1 day')").bind(sessionResult.user.id).first<{count:number}>();
         if((recentReports?.count||0)>=20)return json({error:"report_rate_limit",limit:20,windowHours:24},429);
         let postId:string|null=null,commentId:string|null=null,reportedUserId:string|null=null;

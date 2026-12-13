@@ -2205,7 +2205,7 @@ export default {
           const categories=["anatomy","surgical-technique","classification","algorithm","mechanism","clinical-case"];
           const modes=["static-zoom","hotspots","layers","sequence","before-after"];
           const provenance=["source-supported","verified-research","editorial-teaching","awaiting-clinical-review"];
-          if (!lessonId || (!sectionId&&!questionId) || !placements.includes(body?.placement) || !categories.includes(body?.category) || !modes.includes(body?.mode) || !provenance.includes(body?.provenance)) return json({error:"invalid_visual_metadata"},400);
+          if (!lessonId || (!sectionId&&!questionId) || (!!questionId !== (body?.placement === "question")) || !placements.includes(body?.placement) || !categories.includes(body?.category) || !modes.includes(body?.mode) || !provenance.includes(body?.provenance)) return json({error:"invalid_visual_metadata"},400);
           const now=new Date().toISOString();
           if (await db.prepare("SELECT 1 FROM study_room_visuals WHERE id=?").bind(id).first()) return json({error:"visual_already_exists"},409);
           await db.prepare("INSERT INTO study_room_visuals(id,lesson_id,section_id,question_id,placement,category,mode,title_json,caption_json,objective_json,provenance,source_ids_json,status,created_by,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?, 'draft',?,?,?)")

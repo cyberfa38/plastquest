@@ -37,6 +37,20 @@
 .rounds-attestation.compact{margin:8px 0;font-size:.73rem}
 .rounds-composer-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;border-top:1px solid var(--border)}
 .rounds-composer-footer small{color:var(--text-subtle);font-size:.72rem}
+.rounds-moderation{margin:12px 0 16px;border:1px solid var(--gold-border);border-radius:12px;background:var(--gold-soft);overflow:hidden}
+.rounds-moderation-toggle{display:flex;align-items:center;gap:8px;width:100%;padding:12px 14px;border:0;background:transparent;color:var(--gold-text);font-weight:800;text-align:left}
+.rounds-moderation-toggle span{display:grid;place-items:center;min-width:21px;height:21px;border-radius:50%;background:var(--gold);color:#111827;font-size:.7rem}
+.rounds-moderation-toggle svg:last-child{margin-left:auto}
+.rounds-moderation-list{padding:0 12px 12px}
+.rounds-moderation-list article{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--gold-border)}
+.rounds-moderation-list article b,.rounds-moderation-list article small{display:block}
+.rounds-moderation-list article b{font-size:.83rem}
+.rounds-moderation-list article small{margin-top:3px;color:var(--text-muted);font-size:.7rem}
+.rounds-moderation-list article p{font-size:.78rem;color:var(--text-muted);margin:6px 0 0}
+.rounds-moderation-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px}
+.rounds-moderation-actions button{padding:6px 8px;border:1px solid var(--border);border-radius:7px;background:var(--surface);color:var(--text-muted);font-size:.69rem;font-weight:700}
+.rounds-moderation-actions button:hover{border-color:var(--accent);color:var(--accent-text)}
+.rounds-moderation-actions button:disabled{opacity:.45}
 .rounds-search-row{display:grid;grid-template-columns:minmax(220px,1fr) 170px 190px;gap:9px;margin:14px 0}
 .rounds-search-row form{display:flex;align-items:center;gap:8px;padding:0 10px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
 .rounds-search-row form>svg{color:var(--text-muted);flex:none}

@@ -260,4 +260,13 @@ describe("Rounds text-only social core",()=>{
     expect(count?.count).toBe(1);
   });
 
+  it("creates readable handles without opaque user-id suffixes",async()=>{
+    const member=await createUser("Readable Surgeon");
+    const response=await request("/api/rounds/profile","GET",member.cookie);
+    expect(response.status).toBe(200);
+    const payload=await response.json() as {profile:{handle:string}};
+    expect(payload.profile.handle).toBe("readable_surgeon");
+    expect(payload.profile.handle).not.toMatch(/_[a-f0-9]{6}$/i);
+  });
+
 });

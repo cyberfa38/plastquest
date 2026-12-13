@@ -356,5 +356,7 @@
   "lessonVisual.step": "Adım",
   "lessonVisual.knowledgeCheck": "Bilgi Kontrolü",
   "lessonVisual.hotspot": "Anatomik nokta",
-  "lessonVisual.imageAlt": "Klinik eğitim illüstrasyonu"
+  "lessonVisual.imageAlt": "Klinik eğitim illüstrasyonu",
+  "lessonVisual.before": "Önce",
+  "lessonVisual.after": "Sonra"
 }

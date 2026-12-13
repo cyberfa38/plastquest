@@ -155,3 +155,9 @@
   .rounds-poll-choice{padding:12px}
   .rounds-clinical-poll-heading{align-items:flex-start;flex-direction:column}
 }
+
+
+.rounds-content-filters{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;margin:0 0 8px;scrollbar-width:thin}
+.rounds-content-filters button{flex:none;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text-muted);padding:7px 12px;font-size:.78rem;font-weight:650;white-space:nowrap}
+.rounds-content-filters button.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-text)}
+.rounds-post-section:has(>b:empty){margin-top:5px}

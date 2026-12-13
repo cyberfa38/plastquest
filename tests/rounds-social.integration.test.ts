@@ -252,7 +252,7 @@ describe("Rounds text-only social core",()=>{
     const pollData=await request("/api/rounds/polls/"+poll!.id,"GET",voter.cookie);
     expect(pollData.status).toBe(200);
     const payload=await pollData.json() as {poll:{options:Array<{id:string}>}};
-    const vote=await request("/api/rounds/polls/"+poll!.id+"/vote","POST",voter.cookie,{optionIds:[payload.poll.options[0].id]});
+    const vote=await request("/api/rounds/polls/"+poll!.id+"/vote","POST",voter.cookie,{optionIds:[payload.poll.options[0]!.id]});
     expect(vote.status).toBe(200);
     const count=await env.DB.prepare("SELECT COUNT(*) AS count FROM post_poll_votes WHERE poll_id=? AND user_id=?").bind(poll!.id,voter.userId).first<{count:number}>();
     expect(count?.count).toBe(1);

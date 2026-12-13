@@ -1499,7 +1499,7 @@ export default {
         const approach = typeof body.approach==="string"?body.approach.trim():"";
         const outcome = typeof body.outcome==="string"?body.outcome.trim():"";
         const clinicalQuestion = typeof body.clinicalQuestion==="string"?body.clinicalQuestion.trim():"";
-        const anatomicalRegion = typeof body.anatomicalRegion==="string"?body.anatomicalRegion.trim():"";
+        const anatomicalRegion = typeof body.anatomicalRegion==="string"?body.anatomicalRegion.trim():(requestedPostType==="discussion"?"General":"");
         const pathology = typeof body.pathology==="string"?body.pathology.trim():"";
         const flapMethod = typeof body.flapMethod==="string"?body.flapMethod.trim():"";
         const ageRange = body.ageRange==null||body.ageRange===""?null:body.ageRange;

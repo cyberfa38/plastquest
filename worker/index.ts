@@ -779,6 +779,52 @@ async function ensureProfile(env: Env, user: { id: string; name?: string | null 
   ).bind(user.id, user.name || "Resident").run();
 }
 
+const ROUNDS_PRIVACY_ATTESTATION_VERSION = "rounds-case-privacy-v1";
+function uuidV7(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  let timestamp = BigInt(Date.now());
+  for (let i = 5; i >= 0; i--) { bytes[i] = Number(timestamp & 255n); timestamp >>= 8n; }
+  bytes[6] = (bytes[6] & 15) | 0x70;
+  bytes[8] = (bytes[8] & 63) | 0x80;
+  const hex = Array.from(bytes, value => value.toString(16).padStart(2,"0")).join("");
+  return hex.slice(0,8)+"-"+hex.slice(8,12)+"-"+hex.slice(12,16)+"-"+hex.slice(16,20)+"-"+hex.slice(20);
+}
+function findPotentialPatientIdentifiers(value: string): string[] {
+  const checks: Array<[string,RegExp]> = [
+    ["email", /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i],
+    ["national_id", /\b\d{11}\b/],
+    ["phone", /(?:\+?90[\s().-]?)?0?5\d{2}[\s().-]?\d{3}[\s.-]?\d{2}[\s.-]?\d{2}\b/],
+    ["exact_date", /\b(?:0?[1-9]|[12]\d|3[01])[./-](?:0?[1-9]|1[0-2])[./-](?:19|20)\d{2}\b|\b(?:19|20)\d{2}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])\b/],
+    ["medical_record_number", /\b(?:mrn|protocol|protokol|patient\s*id|hasta\s*(?:no|numarası)|dosya\s*no)\s*[:#-]?\s*[a-z0-9/-]{3,}\b/i],
+  ];
+  return checks.filter(([,pattern])=>pattern.test(value)).map(([kind])=>kind);
+}
+function getPatientIdentifierWarnings(values: string[]): string[] {
+  return [...new Set(values.flatMap(value=>findPotentialPatientIdentifiers(value)))];
+}
+function normalizeRoundsHandle(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const handle = value.trim().replace(/^@/,"").toLowerCase();
+  return /^[a-z0-9_]{3,24}$/.test(handle) ? handle : null;
+}
+async function ensureSocialProfile(env: Env, user: {id:string;name?:string|null}) {
+  await ensureProfile(env,user);
+  let profile = await env.DB!.prepare("SELECT handle FROM social_profiles WHERE user_id=?").bind(user.id).first<{handle:string}>();
+  if (!profile) {
+    const base = (user.name || "surgeon").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,15) || "surgeon";
+    const suffix = user.id.replace(/[^a-z0-9]/gi,"").slice(-6).toLowerCase().padStart(6,"0");
+    const handle = (base+"_"+suffix).slice(0,24);
+    await env.DB!.prepare("INSERT OR IGNORE INTO social_profiles(user_id,handle) VALUES(?,?)").bind(user.id,handle).run();
+    profile = await env.DB!.prepare("SELECT handle FROM social_profiles WHERE user_id=?").bind(user.id).first<{handle:string}>();
+  }
+  return profile;
+}
+async function roundsUserIsBlocked(env: Env, viewerId: string, authorId: string): Promise<boolean> {
+  const row = await env.DB!.prepare("SELECT 1 AS blocked FROM user_blocks WHERE (blocker_id=? AND blocked_id=?) OR (blocker_id=? AND blocked_id=?) LIMIT 1")
+    .bind(viewerId,authorId,authorId,viewerId).first<{blocked:number}>();
+  return !!row;
+}
+
 type AiFeature = "ai_oral_exam" | "ai_evaluator" | "ai_tutor";
 type EntitlementRow = { plan:"free"|"pro"; status:string; source:string; provider:string|null; product_id:string|null; current_period_start:string|null; current_period_end:string|null };
 const AI_DAILY_LIMITS:Record<"free"|"pro",Record<AiFeature,number>>={free:{ai_oral_exam:1,ai_evaluator:2,ai_tutor:6},pro:{ai_oral_exam:5,ai_evaluator:15,ai_tutor:40}};

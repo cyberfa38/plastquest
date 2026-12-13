@@ -341,5 +341,6 @@
   "rounds.writeComment": "Kommentar schreiben…",
   "rounds.privacyConfirm": "Ich bestätige, dass dieser Kommentar keine patientenidentifizierenden Informationen enthält.",
   "rounds.posting": "Wird veröffentlicht…",
-  "rounds.addComment": "Kommentar hinzufügen"
+  "rounds.addComment": "Kommentar hinzufügen",
+  "nav.community": "Community"
 }

@@ -1720,7 +1720,8 @@ export default {
         const status=action==="reviewing"?"reviewing":action==="dismiss"?"dismissed":"resolved";
         await env.DB!.prepare("UPDATE post_reports SET status=?,reviewed_at=CURRENT_TIMESTAMP,reviewer_id=? WHERE id=?").bind(status,sessionResult.user.id,reportId).run();
         if(notificationRecipient&&notificationRecipient!==sessionResult.user.id&&["hide","remove","restore","suspend_user","unsuspend_user"].includes(action)){
-          await env.DB!.prepare("INSERT INTO notifications(id,recipient_id,actor_id,kind,post_id,comment_id,payload_json) VALUES(lower(hex(randomblob(16))),?,?,'moderation',?,?,?)")
+          const recipientExists=await env.DB!.prepare("SELECT 1 FROM user WHERE id=?").bind(notificationRecipient).first();
+          if(recipientExists)await env.DB!.prepare("INSERT INTO notifications(id,recipient_id,actor_id,kind,post_id,comment_id,payload_json) VALUES(lower(hex(randomblob(16))),?,?,'moderation',?,?,?)")
             .bind(notificationRecipient,sessionResult.user.id,report.post_id,report.comment_id,JSON.stringify({action})).run();
         }
         return json({updated:true,status});

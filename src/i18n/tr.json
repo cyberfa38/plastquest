@@ -358,5 +358,7 @@
   "lessonVisual.hotspot": "Anatomik nokta",
   "lessonVisual.imageAlt": "Klinik eğitim illüstrasyonu",
   "lessonVisual.before": "Önce",
-  "lessonVisual.after": "Sonra"
+  "lessonVisual.after": "Sonra",
+  "lessonVisual.hidePins": "Noktaları gizle",
+  "lessonVisual.showPins": "Noktaları göster"
 }

@@ -7,6 +7,7 @@ export type LessonSectionKind =
   | 'text' | 'key-points' | 'anatomy' | 'algorithm' | 'comparison'
   | 'clinical-pearl' | 'pitfall' | 'complications' | 'clinical-application' | 'case' | 'visual' | 'recall';
 export type SourceReviewStatus = 'unmapped' | 'mapped' | 'inspected' | 'reviewed' | 'approved';
+import type { LessonVisualBlock, QuestionVisualAttachment } from './visualSchema';
 
 export interface LessonSource {
   sourceId: string;
@@ -29,9 +30,11 @@ export interface LessonSection {
   table?: { headers: string[]; rows: string[][] };
   diagramPrompt?: string;
   checkpoint?: { question: string; expectedAnswer: string; explanation?: string };
+  /** Optional clinically governed visuals rendered inline with this section. */
+  visuals?: LessonVisualBlock[];
 }
 
-export interface LessonQuestion { /** Set true only after explicit clinical review of a safety-critical item. */ criticalSafety?: boolean; id:string; type:'single-best-answer'; prompt:string; options:string[]; correctIndex:number; answer:string; explanation:string; sourceTopic?:string; previewOnly?:boolean; weakPointTags?:string[]; difficulty?:'foundational'|'core'|'advanced'|'board'; reviewStatus?:'draft'|'source-mapped'|'content-inspected'|'clinically-reviewed'|'approved'; clinicalReviewer?:string; sourceId?:string; }
+export interface LessonQuestion { /** Set true only after explicit clinical review of a safety-critical item. */ criticalSafety?: boolean; id:string; type:'single-best-answer'; prompt:string; options:string[]; correctIndex:number; answer:string; explanation:string; sourceTopic?:string; previewOnly?:boolean; weakPointTags?:string[]; difficulty?:'foundational'|'core'|'advanced'|'board'; reviewStatus?:'draft'|'source-mapped'|'content-inspected'|'clinically-reviewed'|'approved'; clinicalReviewer?:string; sourceId?:string; visual?:QuestionVisualAttachment; }
 
 export interface PlasticSurgeryLesson {
   id: string;

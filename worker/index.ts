@@ -827,9 +827,13 @@ async function ensureSocialProfile(env: Env, user: {id:string;name?:string|null}
   await ensureProfile(env,user);
   let profile = await env.DB!.prepare("SELECT handle FROM social_profiles WHERE user_id=?").bind(user.id).first<{handle:string}>();
   if (!profile) {
-    const base = (user.name || "surgeon").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,15) || "surgeon";
-    const suffix = user.id.replace(/[^a-z0-9]/gi,"").slice(-6).toLowerCase().padStart(6,"0");
-    const handle = (base+"_"+suffix).slice(0,24);
+    const base = ((user.name || "surgeon").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,20) || "surgeon");
+    let handle=base;
+    let suffix=2;
+    while(await env.DB!.prepare("SELECT 1 FROM social_profiles WHERE handle=? COLLATE NOCASE").bind(handle).first()){
+      const tail="_"+suffix++;
+      handle=base.slice(0,24-tail.length)+tail;
+    }
     await env.DB!.prepare("INSERT OR IGNORE INTO social_profiles(user_id,handle) VALUES(?,?)").bind(user.id,handle).run();
     profile = await env.DB!.prepare("SELECT handle FROM social_profiles WHERE user_id=?").bind(user.id).first<{handle:string}>();
   }
@@ -1323,7 +1327,7 @@ export default {
         if(query){where.push("(lower(sp.handle) LIKE ? OR lower(mp.display_name) LIKE ? OR lower(sp.bio) LIKE ?)");bindings.push("%"+query+"%","%"+query+"%","%"+query+"%");}
         if(specialty){where.push("sp.specialty_category_id=?");bindings.push(specialty);}
         if(country){where.push("sp.country_code=?");bindings.push(country);}
-        const rows=await env.DB!.prepare("SELECT sp.user_id AS userId,sp.handle,sp.bio,sp.seniority,sp.country_code AS countryCode,sp.specialty_category_id AS specialtyCategoryId,sc.label AS specialtyLabel,mp.display_name AS displayName,(SELECT COUNT(*) FROM user_follows followers WHERE followers.followed_id=sp.user_id) AS followerCount,EXISTS(SELECT 1 FROM user_follows following WHERE following.follower_id=? AND following.followed_id=sp.user_id) AS isFollowing FROM social_profiles sp LEFT JOIN member_profiles mp ON mp.user_id=sp.user_id LEFT JOIN specialty_categories sc ON sc.id=sp.specialty_category_id WHERE "+where.join(" AND ")+" ORDER BY followerCount DESC,sp.handle COLLATE NOCASE LIMIT ?")
+        const rows=await env.DB!.prepare("SELECT sp.user_id AS userId,sp.handle,sp.bio,sp.seniority,sp.country_code AS countryCode,sp.specialty_category_id AS specialtyCategoryId,sc.label AS specialtyLabel,mp.display_name AS displayName,mp.avatar_json AS avatarJson,(SELECT COUNT(*) FROM user_follows followers WHERE followers.followed_id=sp.user_id) AS followerCount,EXISTS(SELECT 1 FROM user_follows following WHERE following.follower_id=? AND following.followed_id=sp.user_id) AS isFollowing FROM social_profiles sp LEFT JOIN member_profiles mp ON mp.user_id=sp.user_id LEFT JOIN specialty_categories sc ON sc.id=sp.specialty_category_id WHERE "+where.join(" AND ")+" ORDER BY followerCount DESC,sp.handle COLLATE NOCASE LIMIT ?")
           .bind(viewerId,...bindings,limit).all<any>();
         return json({members:rows.results||[]});
       }
@@ -1333,7 +1337,7 @@ export default {
         if(sessionResult.ok===false)return sessionResult.response;
         const viewerId=sessionResult.user.id;
         const limit=Math.max(1,Math.min(50,Number.parseInt(url.searchParams.get("limit")||"25",10)||25));
-        const rows=await env.DB!.prepare("SELECT p.id,p.author_id AS authorId,p.post_type AS postType,p.title,p.clinical_summary AS clinicalSummary,p.approach,p.outcome,p.clinical_question AS clinicalQuestion,p.anatomical_region AS anatomicalRegion,p.pathology,p.flap_method AS flapMethod,p.age_range AS ageRange,p.sex,p.created_at AS createdAt,sp.handle,mp.display_name AS displayName,sp.seniority,sp.country_code AS countryCode,sc.label AS specialtyLabel,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='like') AS likes,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='insightful') AS insightful,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='clinical_pearl') AS clinicalPearls,(SELECT COUNT(*) FROM post_comments c WHERE c.post_id=p.id AND c.moderation_status='visible' AND c.deleted_at IS NULL) AS commentCount,(SELECT reaction_type FROM post_reactions mine WHERE mine.post_id=p.id AND mine.user_id=?) AS myReaction,EXISTS(SELECT 1 FROM user_follows f WHERE f.follower_id=? AND f.followed_id=p.author_id) AS isFollowing,1 AS isBookmarked,p.discussion_category AS discussionCategory,(SELECT id FROM post_polls WHERE post_id=p.id) AS pollId FROM post_bookmarks b JOIN social_posts p ON p.id=b.post_id JOIN social_profiles sp ON sp.user_id=p.author_id LEFT JOIN member_profiles mp ON mp.user_id=p.author_id LEFT JOIN specialty_categories sc ON sc.id=p.specialty_category_id WHERE b.user_id=? AND p.moderation_status='visible' AND p.deleted_at IS NULL AND sp.account_status='active' AND NOT EXISTS(SELECT 1 FROM user_blocks block WHERE (block.blocker_id=? AND block.blocked_id=p.author_id) OR (block.blocker_id=p.author_id AND block.blocked_id=?)) ORDER BY b.created_at DESC,b.post_id DESC LIMIT ?")
+        const rows=await env.DB!.prepare("SELECT p.id,p.author_id AS authorId,p.post_type AS postType,p.title,p.clinical_summary AS clinicalSummary,p.approach,p.outcome,p.clinical_question AS clinicalQuestion,p.anatomical_region AS anatomicalRegion,p.pathology,p.flap_method AS flapMethod,p.age_range AS ageRange,p.sex,p.created_at AS createdAt,sp.handle,mp.display_name AS displayName,mp.avatar_json AS avatarJson,sp.seniority,sp.country_code AS countryCode,sc.label AS specialtyLabel,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='like') AS likes,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='insightful') AS insightful,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='clinical_pearl') AS clinicalPearls,(SELECT COUNT(*) FROM post_comments c WHERE c.post_id=p.id AND c.moderation_status='visible' AND c.deleted_at IS NULL) AS commentCount,(SELECT reaction_type FROM post_reactions mine WHERE mine.post_id=p.id AND mine.user_id=?) AS myReaction,EXISTS(SELECT 1 FROM user_follows f WHERE f.follower_id=? AND f.followed_id=p.author_id) AS isFollowing,1 AS isBookmarked,p.discussion_category AS discussionCategory,(SELECT id FROM post_polls WHERE post_id=p.id) AS pollId FROM post_bookmarks b JOIN social_posts p ON p.id=b.post_id JOIN social_profiles sp ON sp.user_id=p.author_id LEFT JOIN member_profiles mp ON mp.user_id=p.author_id LEFT JOIN specialty_categories sc ON sc.id=p.specialty_category_id WHERE b.user_id=? AND p.moderation_status='visible' AND p.deleted_at IS NULL AND sp.account_status='active' AND NOT EXISTS(SELECT 1 FROM user_blocks block WHERE (block.blocker_id=? AND block.blocked_id=p.author_id) OR (block.blocker_id=p.author_id AND block.blocked_id=?)) ORDER BY b.created_at DESC,b.post_id DESC LIMIT ?")
           .bind(viewerId,viewerId,viewerId,viewerId,viewerId,limit).all<any>();
         return json({posts:rows.results||[]});
       }
@@ -1412,9 +1416,10 @@ export default {
         await ensureSocialProfile(env,user);
         if (request.method === "GET") {
           const profile = await env.DB.prepare(
-            "SELECT sp.user_id AS userId,sp.handle,sp.bio,sp.country_code AS countryCode,sp.seniority,sp.account_status AS accountStatus,sp.specialty_category_id AS specialtyCategoryId,sc.label AS specialtyLabel,mp.display_name AS displayName FROM social_profiles sp LEFT JOIN specialty_categories sc ON sc.id=sp.specialty_category_id LEFT JOIN member_profiles mp ON mp.user_id=sp.user_id WHERE sp.user_id=?"
+            "SELECT sp.user_id AS userId,sp.handle,sp.bio,sp.country_code AS countryCode,sp.seniority,sp.account_status AS accountStatus,sp.specialty_category_id AS specialtyCategoryId,sc.label AS specialtyLabel,mp.display_name AS displayName,mp.avatar_json AS avatarJson FROM social_profiles sp LEFT JOIN specialty_categories sc ON sc.id=sp.specialty_category_id LEFT JOIN member_profiles mp ON mp.user_id=sp.user_id WHERE sp.user_id=?"
           ).bind(user.id).first<any>();
-          return json({ profile });
+          const admins=(env.TRANSLATION_METRICS_ADMIN_EMAILS||"").split(",").map(x=>x.trim().toLowerCase()).filter(Boolean);
+          return json({ profile:profile?{...profile,isAdmin:!!user.email&&admins.includes(user.email.toLowerCase())}:null });
         }
         let body:any; try { body = await request.json(); } catch { return json({ error:"invalid_json" },400); }
         if(!isRoundsRecord(body))return json({error:"invalid_json"},400);
@@ -1474,7 +1479,7 @@ export default {
         if (cursorCreatedAt && cursorId) { where.push("(p.created_at<? OR (p.created_at=? AND p.id<?))"); bindings.push(cursorCreatedAt,cursorCreatedAt,cursorId); }
         const ftsJoin = query ? " JOIN social_posts_fts ON social_posts_fts.rowid=p.rowid" : "";
         const rows = await env.DB.prepare(
-          "SELECT p.id,p.author_id AS authorId,p.post_type AS postType,p.title,p.clinical_summary AS clinicalSummary,p.approach,p.outcome,p.clinical_question AS clinicalQuestion,p.anatomical_region AS anatomicalRegion,p.pathology,p.flap_method AS flapMethod,p.age_range AS ageRange,p.sex,p.created_at AS createdAt,p.updated_at AS updatedAt,sp.handle,mp.display_name AS displayName,sp.seniority,sp.country_code AS countryCode,sc.label AS specialtyLabel,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='like') AS likes,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='insightful') AS insightful,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='clinical_pearl') AS clinicalPearls,(SELECT COUNT(*) FROM post_comments c WHERE c.post_id=p.id AND c.moderation_status='visible' AND c.deleted_at IS NULL) AS commentCount,(SELECT reaction_type FROM post_reactions mine WHERE mine.post_id=p.id AND mine.user_id=?) AS myReaction,(EXISTS(SELECT 1 FROM user_follows f WHERE f.follower_id=? AND f.followed_id=p.author_id)) AS isFollowing,(EXISTS(SELECT 1 FROM post_bookmarks b WHERE b.user_id=? AND b.post_id=p.id)) AS isBookmarked,p.discussion_category AS discussionCategory,(SELECT id FROM post_polls WHERE post_id=p.id) AS pollId FROM social_posts p"+ftsJoin+" JOIN social_profiles sp ON sp.user_id=p.author_id LEFT JOIN member_profiles mp ON mp.user_id=p.author_id LEFT JOIN specialty_categories sc ON sc.id=p.specialty_category_id WHERE "+where.join(" AND ")+" ORDER BY p.created_at DESC,p.id DESC LIMIT ?"
+          "SELECT p.id,p.author_id AS authorId,p.post_type AS postType,p.title,p.clinical_summary AS clinicalSummary,p.approach,p.outcome,p.clinical_question AS clinicalQuestion,p.anatomical_region AS anatomicalRegion,p.pathology,p.flap_method AS flapMethod,p.age_range AS ageRange,p.sex,p.created_at AS createdAt,p.updated_at AS updatedAt,sp.handle,mp.display_name AS displayName,mp.avatar_json AS avatarJson,sp.seniority,sp.country_code AS countryCode,sc.label AS specialtyLabel,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='like') AS likes,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='insightful') AS insightful,(SELECT COUNT(*) FROM post_reactions r WHERE r.post_id=p.id AND r.reaction_type='clinical_pearl') AS clinicalPearls,(SELECT COUNT(*) FROM post_comments c WHERE c.post_id=p.id AND c.moderation_status='visible' AND c.deleted_at IS NULL) AS commentCount,(SELECT reaction_type FROM post_reactions mine WHERE mine.post_id=p.id AND mine.user_id=?) AS myReaction,(EXISTS(SELECT 1 FROM user_follows f WHERE f.follower_id=? AND f.followed_id=p.author_id)) AS isFollowing,(EXISTS(SELECT 1 FROM post_bookmarks b WHERE b.user_id=? AND b.post_id=p.id)) AS isBookmarked,p.discussion_category AS discussionCategory,(SELECT id FROM post_polls WHERE post_id=p.id) AS pollId FROM social_posts p"+ftsJoin+" JOIN social_profiles sp ON sp.user_id=p.author_id LEFT JOIN member_profiles mp ON mp.user_id=p.author_id LEFT JOIN specialty_categories sc ON sc.id=p.specialty_category_id WHERE "+where.join(" AND ")+" ORDER BY p.created_at DESC,p.id DESC LIMIT ?"
         ).bind(...bindings,limit+1).all<any>();
         const items = rows.results||[];
         const hasMore = items.length>limit;
@@ -1538,6 +1543,12 @@ export default {
           env.DB.prepare("INSERT INTO notifications(id,recipient_id,actor_id,kind,post_id,payload_json) SELECT lower(hex(randomblob(16))),f.follower_id,?,'new_post',?,'{}' FROM user_follows f WHERE f.followed_id=? AND NOT EXISTS(SELECT 1 FROM user_blocks b WHERE (b.blocker_id=f.follower_id AND b.blocked_id=?) OR (b.blocker_id=? AND b.blocked_id=f.follower_id))")
             .bind(user.id,id,user.id,user.id,user.id),
         ];
+        const adminEmails=(env.TRANSLATION_METRICS_ADMIN_EMAILS||"").split(",").map(x=>x.trim().toLowerCase()).filter(Boolean);
+        if(adminEmails.length){
+          const placeholders=adminEmails.map(()=>"?").join(",");
+          statements.push(env.DB.prepare("INSERT INTO notifications(id,recipient_id,actor_id,kind,post_id,payload_json) SELECT lower(hex(randomblob(16))),u.id,?,'new_post',?,? FROM user u WHERE lower(u.email) IN ("+placeholders+") AND u.id<>?")
+            .bind(user.id,id,JSON.stringify({adminAlert:true,title,discussionCategory,postType}),...adminEmails,user.id));
+        }
         if(pollData){
           statements.push(env.DB.prepare("INSERT INTO post_polls(id,post_id,question,allows_multiple) VALUES(?,?,?,?)").bind(pollData.id,id,pollData.question,pollData.allowsMultiple?1:0));
           pollData.options.forEach((option,position)=>statements.push(env.DB!.prepare("INSERT INTO post_poll_options(id,poll_id,option_text,position) VALUES(?,?,?,?)").bind(uuidV7(),pollData!.id,option,position)));
@@ -1572,7 +1583,7 @@ export default {
         const post=await env.DB!.prepare("SELECT p.author_id FROM social_posts p JOIN social_profiles sp ON sp.user_id=p.author_id WHERE p.id=? AND p.moderation_status='visible' AND p.deleted_at IS NULL AND sp.account_status='active'").bind(postId).first<{author_id:string}>();
         if(!post||await roundsUserIsBlocked(env,sessionResult.user.id,post.author_id))return json({error:"post_not_found"},404);
         if(request.method==="GET"){
-          const rows=await env.DB!.prepare("SELECT c.id,c.post_id AS postId,c.author_id AS authorId,c.parent_comment_id AS parentCommentId,c.body,c.created_at AS createdAt,sp.handle,mp.display_name AS displayName,(SELECT COUNT(*) FROM comment_reactions r WHERE r.comment_id=c.id AND r.reaction_type='insightful') AS insightful,(SELECT reaction_type FROM comment_reactions mine WHERE mine.comment_id=c.id AND mine.user_id=?) AS myReaction FROM post_comments c JOIN social_profiles sp ON sp.user_id=c.author_id LEFT JOIN member_profiles mp ON mp.user_id=c.author_id WHERE c.post_id=? AND c.moderation_status='visible' AND c.deleted_at IS NULL AND sp.account_status='active' AND NOT EXISTS(SELECT 1 FROM user_blocks b WHERE (b.blocker_id=? AND b.blocked_id=c.author_id) OR (b.blocker_id=c.author_id AND b.blocked_id=?)) ORDER BY c.created_at ASC,c.id ASC LIMIT 200")
+          const rows=await env.DB!.prepare("SELECT c.id,c.post_id AS postId,c.author_id AS authorId,c.parent_comment_id AS parentCommentId,c.body,c.created_at AS createdAt,sp.handle,mp.display_name AS displayName,mp.avatar_json AS avatarJson,(SELECT COUNT(*) FROM comment_reactions r WHERE r.comment_id=c.id AND r.reaction_type='insightful') AS insightful,(SELECT reaction_type FROM comment_reactions mine WHERE mine.comment_id=c.id AND mine.user_id=?) AS myReaction FROM post_comments c JOIN social_profiles sp ON sp.user_id=c.author_id LEFT JOIN member_profiles mp ON mp.user_id=c.author_id WHERE c.post_id=? AND c.moderation_status='visible' AND c.deleted_at IS NULL AND sp.account_status='active' AND NOT EXISTS(SELECT 1 FROM user_blocks b WHERE (b.blocker_id=? AND b.blocked_id=c.author_id) OR (b.blocker_id=c.author_id AND b.blocked_id=?)) ORDER BY c.created_at ASC,c.id ASC LIMIT 200")
             .bind(sessionResult.user.id,postId,sessionResult.user.id,sessionResult.user.id).all<any>();
           return json({comments:rows.results||[]});
         }
@@ -1740,6 +1751,22 @@ export default {
           throw error;
         }
         return json({submitted:true,id:reportId});
+      }
+
+      const adminRoundsPostDeleteMatch=url.pathname.match(/^\/api\/admin\/rounds\/posts\/([^/]+)$/);
+      const adminRoundsCommentDeleteMatch=url.pathname.match(/^\/api\/admin\/rounds\/comments\/([^/]+)$/);
+      if((adminRoundsPostDeleteMatch||adminRoundsCommentDeleteMatch)&&request.method==="DELETE"){
+        const sessionResult=await requireSession(request,env,url.origin);
+        if(sessionResult.ok===false)return sessionResult.response;
+        const admins=(env.TRANSLATION_METRICS_ADMIN_EMAILS||"").split(",").map(x=>x.trim().toLowerCase()).filter(Boolean);
+        if(!sessionResult.user.email||!admins.includes(sessionResult.user.email.toLowerCase()))return json({error:"forbidden"},403);
+        const contentId=decodeURIComponent((adminRoundsPostDeleteMatch||adminRoundsCommentDeleteMatch)![1]);
+        const isPost=!!adminRoundsPostDeleteMatch;
+        const result=isPost
+          ?await env.DB!.prepare("UPDATE social_posts SET moderation_status='removed',deleted_at=COALESCE(deleted_at,CURRENT_TIMESTAMP),updated_at=CURRENT_TIMESTAMP WHERE id=? AND deleted_at IS NULL").bind(contentId).run()
+          :await env.DB!.prepare("UPDATE post_comments SET moderation_status='removed',deleted_at=COALESCE(deleted_at,CURRENT_TIMESTAMP),updated_at=CURRENT_TIMESTAMP WHERE id=? AND deleted_at IS NULL").bind(contentId).run();
+        if(!result.meta?.changes)return json({error:isPost?"post_not_found":"comment_not_found"},404);
+        return json({deleted:true,kind:isPost?"post":"comment"});
       }
 
       const adminRoundsReportMatch=url.pathname.match(/^\/api\/admin\/rounds\/reports\/([^/]+)$/);

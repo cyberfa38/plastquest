@@ -8,7 +8,7 @@ type Notice={
 };
 type AccessState='loading'|'signed-out'|'ready'|'unavailable';
 const STORAGE_KEY='plastquest-notifications-read-v1';
-function readSignatures():string[]{try{const v=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');return Array.isArray(v)?v.filter((x:any)=>typeof x==='string'):[]}catch{return[]}}
+function readSignatures(userId?:string):string[]{if(!userId)return[];try{const v=JSON.parse(localStorage.getItem(STORAGE_KEY+':'+userId)||'[]');return Array.isArray(v)?v.filter((x:any)=>typeof x==='string'):[]}catch{return[]}}
 function roundsCopy(item:any):{title:string;detail:string}{
  const actor=String(item.actorDisplayName||item.actorHandle||'A surgeon');
  let action='';
@@ -23,14 +23,18 @@ function roundsCopy(item:any):{title:string;detail:string}{
   default:return {title:'Rounds update',detail:actor+' interacted with your community activity.'};
  }
 }
-export default function NotificationCenter(){
+export default function NotificationCenter({userId}:{userId?:string}){
  const [items,setItems]=useState<Notice[]>([]);
- const [read,setRead]=useState<string[]>(readSignatures);
+ const [read,setRead]=useState<string[]>(()=>readSignatures(userId));
  const [open,setOpen]=useState(false);
  const [accessState,setAccessState]=useState<AccessState>('loading');
  const [serverUnreadCount,setServerUnreadCount]=useState(0);
  useEffect(()=>{
   let active=true;
+  setItems([]);
+  setServerUnreadCount(0);
+  setRead(readSignatures(userId));
+  if(!userId){setAccessState('signed-out');return()=>{active=false};}
   const load=async()=>{
    try{
     const [friends,challenges,rounds]=await Promise.all([
@@ -76,9 +80,9 @@ export default function NotificationCenter(){
   void load();const timer=window.setInterval(()=>void load(),60000);
   const refresh=()=>void load();window.addEventListener('focus',refresh);
   return()=>{active=false;window.clearInterval(timer);window.removeEventListener('focus',refresh)};
- },[]);
+ },[userId]);
  const unreadCount=items.filter(x=>x.kind!=='rounds'&&!read.includes(x.signature)).length+serverUnreadCount;
- const persistRead=(signatures:string[])=>{const bounded=signatures.slice(-500);setRead(bounded);try{localStorage.setItem(STORAGE_KEY,JSON.stringify(bounded));}catch{}};
+ const persistRead=(signatures:string[])=>{const bounded=signatures.slice(-500);setRead(bounded);try{if(userId)localStorage.setItem(STORAGE_KEY+':'+userId,JSON.stringify(bounded));}catch{}};
  const markAll=async()=>{
   const localItems=items.filter(x=>x.kind!=='rounds').map(x=>x.signature);
   persistRead(Array.from(new Set([...read,...localItems])));

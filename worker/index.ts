@@ -2192,7 +2192,7 @@ export default {
           await db.prepare("INSERT INTO study_room_visuals(id,lesson_id,section_id,question_id,placement,category,mode,title_json,caption_json,objective_json,provenance,source_ids_json,status,created_by,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?, 'draft',?,?,?)")
             .bind(id,lessonId,sectionId,questionId,body.placement,body.category,body.mode,JSON.stringify(body.title||{}),body.caption?JSON.stringify(body.caption):null,body.objective?JSON.stringify(body.objective):null,body.provenance,JSON.stringify(Array.isArray(body.sourceIds)?body.sourceIds:[]),auth.user.id,now,now).run();
           await db.prepare("INSERT INTO study_room_visual_audit_log(id,visual_id,actor_user_id,action,details_json) VALUES(?,?,?,'created',?)").bind(crypto.randomUUID(),id,auth.user.id,JSON.stringify({version:1})).run();
-          return json({id,status:"needs_review"},201);
+          return json({id,status:"draft"},201);
         }
         if (url.pathname === "/api/admin/visuals/upload" && request.method === "POST") {
           const auth = await requireVisualAdmin(); if (!auth.ok) return auth.response;

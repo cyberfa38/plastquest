@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import {
-  Activity, Bookmark, Check, ChevronDown, CircleAlert, FileText, Heart, UserPlus,
+  Activity, Bookmark, Check, ChevronDown, CircleAlert, FileText, Heart, UserPlus, Megaphone, ExternalLink,
   MessageCircle, Search, Send, ShieldAlert, Sparkles, Stethoscope,
   ThumbsUp, UserMinus, Users, X, BarChart3,
 } from "lucide-react";
@@ -112,6 +112,13 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
   const [notice,setNotice]=useState("");
   const [moderationReports,setModerationReports]=useState<ModerationReport[]|null>(null);
   const [moderationOpen,setModerationOpen]=useState(false);
+  const [announcements,setAnnouncements]=useState<any[]>([]);
+  const [announcementTitle,setAnnouncementTitle]=useState("");
+  const [announcementBody,setAnnouncementBody]=useState("");
+  const [announcementImageUrl,setAnnouncementImageUrl]=useState("");
+  const [announcementLinkUrl,setAnnouncementLinkUrl]=useState("");
+  const [announcementOpen,setAnnouncementOpen]=useState(false);
+
 
   const loadProfile=useCallback(async()=>{
     const response=await fetch("/api/rounds/profile",{credentials:"include",cache:"no-store"});
@@ -148,8 +155,9 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
       fetch("/api/rounds/categories",{credentials:"include"}).then(r=>r.json()),
       loadProfile(),
       fetch("/api/admin/rounds/reports",{credentials:"include",cache:"no-store"}).then(async response=>response.ok?await response.json():null),
-    ]).then(([taxonomy,,moderation])=>{
-      if(active){setCategories(taxonomy.categories||[]);if(moderation)setModerationReports((moderation.reports||[]).filter((report:ModerationReport)=>report.status==="open"||report.status==="reviewing"));}
+      fetch("/api/rounds/announcements",{credentials:"include",cache:"no-store"}).then(async response=>response.ok?await response.json():null),
+    ]).then(([taxonomy,,moderation,announcementData])=>{
+      if(active){setCategories(taxonomy.categories||[]);setAnnouncements(announcementData?.announcements||[]);if(moderation)setModerationReports((moderation.reports||[]).filter((report:ModerationReport)=>report.status==="open"||report.status==="reviewing"));}
     }).catch(e=>{if(active)setError(e instanceof Error?e.message:"Rounds is unavailable");});
     return()=>{active=false;};
   },[signedIn,loadProfile]);
@@ -167,6 +175,8 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
     }catch(e){setError(e instanceof Error?e.message:"Could not publish the case");}
     finally{setSaving(false);}
   };
+  const publishAnnouncement=async(e:FormEvent)=>{e.preventDefault();setBusy("announcement");setError("");try{const response=await fetch("/api/admin/rounds/announcements",{method:"POST",credentials:"include",headers:{"content-type":"application/json"},body:JSON.stringify({title:announcementTitle,body:announcementBody,imageUrl:announcementImageUrl,linkUrl:announcementLinkUrl})});const payload=await response.json().catch(()=>null);if(!response.ok)throw new Error(errorText(payload,"Could not publish announcement"));setAnnouncementTitle("");setAnnouncementBody("");setAnnouncementImageUrl("");setAnnouncementLinkUrl("");setAnnouncementOpen(false);const refreshed=await fetch("/api/rounds/announcements",{credentials:"include",cache:"no-store"});const data=await refreshed.json();setAnnouncements(data.announcements||[]);setNotice("Official announcement published.");}catch(e){setError(e instanceof Error?e.message:"Could not publish announcement");}finally{setBusy("");}};
+  const deleteAnnouncement=async(id:string)=>{if(!window.confirm("Delete this official announcement?"))return;try{const response=await fetch("/api/admin/rounds/announcements/"+encodeURIComponent(id),{method:"DELETE",credentials:"include"});if(!response.ok)throw new Error("Could not delete announcement");setAnnouncements(current=>current.filter(item=>item.id!==id));}catch(e){setError(e instanceof Error?e.message:"Could not delete announcement");}};
   const loadComments=async(postId:string)=>{
     if(commentsFor===postId){setCommentsFor(null);return;}
     setCommentsFor(postId);
@@ -289,6 +299,10 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
       <div><div className="rounds-kicker"><Activity size={15}/> PLASTQUEST COMMUNITY</div><h1>Rounds</h1><p>Daily conversations, exam prep, clinical cases and peer-to-peer learning.</p></div>
       <div className="rounds-profile-chip">{profile?.avatar?<AvatarPreview value={profile.avatar} size={44}/>:<span>{profile?.displayName?.slice(0,1)||"S"}</span>}<div><b>{profile?.displayName||"Surgeon"}</b><small>@{profile?.handle||"loading"}</small></div></div>
     </header>
+    <section className="rounds-announcements"><div className="rounds-announcements-heading"><div><span className="rounds-kicker"><Megaphone size={14}/> OFFICIAL PLASTQUEST</span><h2>Announcements</h2><p>Congresses, courses, workshops and platform updates.</p></div>{profile?.isAdmin&&<button type="button" className="rounds-announcement-create" onClick={()=>setAnnouncementOpen(v=>!v)}><Megaphone size={15}/>{announcementOpen?"Close":"New announcement"}</button>}</div>
+      {announcementOpen&&profile?.isAdmin&&<form className="rounds-announcement-form" onSubmit={publishAnnouncement}><label>Title<input required minLength={5} maxLength={160} value={announcementTitle} onChange={e=>setAnnouncementTitle(e.target.value)} placeholder="e.g. International Plastic Surgery Congress 2027"/></label><label>Announcement<textarea required minLength={10} maxLength={4000} rows={3} value={announcementBody} onChange={e=>setAnnouncementBody(e.target.value)} placeholder="Share dates, registration information and key details."/></label><label>Poster image URL (HTTPS)<input type="url" value={announcementImageUrl} onChange={e=>setAnnouncementImageUrl(e.target.value)} placeholder="https://…"/></label><label>Event / registration link (optional)<input type="url" value={announcementLinkUrl} onChange={e=>setAnnouncementLinkUrl(e.target.value)} placeholder="https://…"/></label><small>Only admins can publish or delete. Image links must use HTTPS; member image uploads remain disabled.</small><button className="rounds-primary" type="submit" disabled={busy==="announcement"||!announcementTitle.trim()||!announcementBody.trim()}>{busy==="announcement"?"Publishing…":"Publish announcement"}<Send size={14}/></button></form>}
+      {announcements.length===0?<p className="rounds-announcements-empty">No official announcements yet.</p>:<div className="rounds-announcement-list">{announcements.map(item=><article className="rounds-announcement-card" key={item.id}>{item.imageUrl&&<img src={item.imageUrl} alt="" loading="lazy" referrerPolicy="no-referrer"/>}<div className="rounds-announcement-copy"><span className="rounds-announcement-label">OFFICIAL ANNOUNCEMENT</span><h3>{item.title}</h3><p>{item.body}</p><small>{item.authorName||"PLASTQUEST Team"} · {dateLabel(item.createdAt)}</small>{item.linkUrl&&<a href={item.linkUrl} target="_blank" rel="noopener noreferrer">Event details / registration <ExternalLink size={13}/></a>}</div>{profile?.isAdmin&&<button type="button" className="rounds-announcement-delete" onClick={()=>void deleteAnnouncement(item.id)} aria-label="Delete announcement"><X size={16}/></button>}</article>)}</div>}
+    </section>
     <div className="rounds-safety-note"><ShieldAlert size={17}/><span><b>Text-only clinical discussion.</b> Never share patient names, exact dates, record numbers or details that could identify a patient. Photo and video uploads are not available.</span></div>
     {notice&&<div className="rounds-notice"><Check size={15}/>{notice}<button onClick={()=>setNotice("")} aria-label="Dismiss"><X size={14}/></button></div>}
     {error&&<div className="rounds-error" role="alert"><CircleAlert size={15}/>{error}<button onClick={()=>setError("")} aria-label="Dismiss"><X size={14}/></button></div>}

@@ -1770,6 +1770,32 @@ export default {
         return json({deleted:true,kind:isPost?"post":"comment"});
       }
 
+      const roundsAnnouncementsAdmin=(user:SessionUser)=>!!user.email&&(env.TRANSLATION_METRICS_ADMIN_EMAILS||"").split(",").map(x=>x.trim().toLowerCase()).filter(Boolean).includes(user.email.toLowerCase());
+      if(url.pathname==="/api/rounds/announcements"&&request.method==="GET"){
+        const sessionResult=await requireSession(request,env,url.origin);if(sessionResult.ok===false)return sessionResult.response;
+        const rows=await env.DB!.prepare("SELECT a.id,a.title,a.body,a.image_url AS imageUrl,a.link_url AS linkUrl,a.created_at AS createdAt,mp.display_name AS authorName FROM rounds_announcements a LEFT JOIN member_profiles mp ON mp.user_id=a.author_id WHERE a.deleted_at IS NULL ORDER BY a.created_at DESC LIMIT 30").all<any>();
+        return json({announcements:rows.results||[]});
+      }
+      if(url.pathname==="/api/admin/rounds/announcements"&&request.method==="POST"){
+        const sessionResult=await requireSession(request,env,url.origin);if(sessionResult.ok===false)return sessionResult.response;
+        if(!roundsAnnouncementsAdmin(sessionResult.user))return json({error:"forbidden"},403);
+        let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}if(!isRoundsRecord(body))return json({error:"invalid_json"},400);
+        const title=typeof body.title==="string"?body.title.trim().slice(0,160):"",content=typeof body.body==="string"?body.body.trim().slice(0,4000):"";
+        const safeUrl=(value:unknown)=>{if(value==null||value==="")return null;if(typeof value!=="string"||value.length>2048)return undefined;try{const parsed=new URL(value);return parsed.protocol==="https:"?parsed.toString():undefined}catch{return undefined}};
+        const imageUrl=safeUrl(body.imageUrl),linkUrl=safeUrl(body.linkUrl);
+        if(title.length<5||content.length<10)return json({error:"invalid_announcement"},400);
+        if(imageUrl===undefined||linkUrl===undefined)return json({error:"https_url_required"},400);
+        const id=uuidV7();await env.DB!.prepare("INSERT INTO rounds_announcements(id,author_id,title,body,image_url,link_url) VALUES(?,?,?,?,?,?)").bind(id,sessionResult.user.id,title,content,imageUrl,linkUrl).run();
+        return json({created:true,id},201);
+      }
+      const roundsAnnouncementDelete=url.pathname.match(/^\/api\/admin\/rounds\/announcements\/([^/]+)$/);
+      if(roundsAnnouncementDelete&&request.method==="DELETE"){
+        const sessionResult=await requireSession(request,env,url.origin);if(sessionResult.ok===false)return sessionResult.response;
+        if(!roundsAnnouncementsAdmin(sessionResult.user))return json({error:"forbidden"},403);
+        const result=await env.DB!.prepare("UPDATE rounds_announcements SET deleted_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP WHERE id=? AND deleted_at IS NULL").bind(decodeURIComponent(roundsAnnouncementDelete[1])).run();
+        if(!result.meta?.changes)return json({error:"announcement_not_found"},404);return json({deleted:true});
+      }
+
       const adminRoundsReportMatch=url.pathname.match(/^\/api\/admin\/rounds\/reports\/([^/]+)$/);
       if(url.pathname==="/api/admin/rounds/reports"&&request.method==="GET"){
         const sessionResult=await requireSession(request,env,url.origin);

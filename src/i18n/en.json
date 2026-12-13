@@ -348,5 +348,13 @@
   "rounds.privacyConfirm": "I confirm this comment contains no patient-identifying information.",
   "rounds.posting": "Posting…",
   "rounds.addComment": "Add comment",
-  "nav.community": "Community"
+  "nav.community": "Community",
+  "lessonVisual.zoom": "Zoom image",
+  "lessonVisual.close": "Close image",
+  "lessonVisual.previous": "Previous",
+  "lessonVisual.next": "Next",
+  "lessonVisual.step": "Step",
+  "lessonVisual.knowledgeCheck": "Knowledge Check",
+  "lessonVisual.hotspot": "Anatomical point",
+  "lessonVisual.imageAlt": "Clinical teaching illustration"
 }

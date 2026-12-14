@@ -5,6 +5,7 @@ import { installApiTransport } from './services/apiTransport';
 import { ThemeProvider } from './contexts/ThemeContext';
 import OnboardingGate from './components/OnboardingGate';
 import './styles.css';
+import './styles.design-system.css';
 import './styles.i18n.css';
 import './styles.ios.css';
 

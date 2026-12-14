@@ -1,4 +1,4 @@
-import {useEffect,useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import {Bell,Check,Users,Swords,MessageCircle,ChevronRight} from 'lucide-react';
 
 type Notice={
@@ -29,6 +29,28 @@ export default function NotificationCenter({userId}:{userId?:string}){
  const [open,setOpen]=useState(false);
  const [accessState,setAccessState]=useState<AccessState>('loading');
  const [serverUnreadCount,setServerUnreadCount]=useState(0);
+ const triggerRef=useRef<HTMLButtonElement>(null);
+ const panelRef=useRef<HTMLElement>(null);
+ useEffect(()=>{
+  if(!open)return;
+  const previousFocus=document.activeElement instanceof HTMLElement?document.activeElement:null;
+  const panel=panelRef.current;
+  const first=panel?.querySelector<HTMLElement>('button:not([disabled]),a[href],input:not([disabled]),[tabindex]:not([tabindex="-1"])');
+  first?.focus();
+  const onKeyDown=(event:KeyboardEvent)=>{
+   if(event.key==='Escape'){
+    event.preventDefault();
+    setOpen(false);
+    triggerRef.current?.focus();
+   }
+  };
+  document.addEventListener('keydown',onKeyDown);
+  return()=>{
+   document.removeEventListener('keydown',onKeyDown);
+   if(document.activeElement===document.body||panel?.contains(document.activeElement))triggerRef.current?.focus();
+   else if(previousFocus?.isConnected)previousFocus.focus();
+  };
+ },[open]);
  useEffect(()=>{
   let active=true;
   setItems([]);
@@ -104,10 +126,10 @@ export default function NotificationCenter({userId}:{userId?:string}){
   window.dispatchEvent(new CustomEvent('plastquest:navigate',{detail:{page:item.kind==='friend'?'Leaderboard':item.kind==='challenge'?'Friend Challenges':'Rounds'}}));
  };
  return <div className="pq-notification-center">
-  <button className="pq-notification-trigger" type="button" aria-label={unreadCount?'Notifications, '+unreadCount+' unread':'Notifications'} aria-expanded={open} onClick={()=>setOpen(v=>!v)}>
+  <button ref={triggerRef} className="pq-notification-trigger" type="button" aria-label={unreadCount?'Notifications, '+unreadCount+' unread':'Notifications'} aria-expanded={open} onClick={()=>setOpen(v=>!v)}>
    <Bell size={19}/>{unreadCount>0&&<span className="pq-notification-count">{unreadCount>99?'99+':unreadCount}</span>}
   </button>
-  {open&&<section className="pq-notification-panel" role="dialog" aria-label="Notifications">
+  {open&&<section ref={panelRef} className="pq-notification-panel" role="dialog" aria-label="Notifications" aria-modal="false">
    <header><div><strong>Notifications</strong><small>{accessState==='loading'?'Checking for updates':unreadCount+' unread'}</small></div>{accessState==='ready'&&items.length>0&&<button type="button" onClick={()=>void markAll()}><Check size={14}/> Mark all read</button>}</header>
    {accessState==='loading'?<p className="pq-notification-empty">Checking your latest updates…</p>:
     accessState==='signed-out'?<p className="pq-notification-empty">Sign in to see friend requests, exam challenges and Rounds activity.</p>:

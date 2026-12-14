@@ -6,7 +6,7 @@ import { hasActiveProEntitlement, loadPurchaseOptions, purchasePlan, restorePurc
 
 type Props = { open: boolean; onClose: () => void };
 type Entitlements = { plan: 'free' | 'pro'; features?: Record<string, { limit: number; used: number; reserved: number; remaining: number }> };
-const benefitKeys = ['paywall.benefit.oral','paywall.benefit.evaluator','paywall.benefit.tutor','paywall.benefit.scorecard','paywall.benefit.review'];
+const benefitKeys = ['paywall.benefit.oral','paywall.benefit.voice','paywall.benefit.evaluator','paywall.benefit.tutor','paywall.benefit.scorecard','paywall.benefit.review'];
 
 async function readSessionUserId(): Promise<string | null> {
   const response = await fetch('/api/auth/get-session', { credentials: 'include', cache: 'no-store' });

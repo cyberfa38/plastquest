@@ -3129,3 +3129,43 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
     touch-action:manipulation;
   }
 }
+
+
+/* Landscape phone drawer sizing: use the available short-wide viewport instead
+   of inheriting the tiny compact-navigation dimensions. */
+@media (max-width:1100px) and (orientation:landscape) and (max-height:560px){
+  .sidebar{
+    width:min(360px,46vw) !important;
+    min-width:min(320px,42vw) !important;
+    max-width:46vw !important;
+    padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(12px + env(safe-area-inset-bottom,0px)) !important;
+  }
+  .sidebar .brand{
+    gap:12px;
+    padding:8px 8px 18px !important;
+  }
+  .sidebar .brand-mark{
+    width:46px !important;
+    height:46px !important;
+    flex-basis:46px !important;
+  }
+  .sidebar .brand strong{font-size:17px !important;letter-spacing:.04em}
+  .sidebar .brand small{font-size:10px !important;letter-spacing:.12em}
+  .sidebar-navigation{gap:9px !important;padding:0 2px 12px !important}
+  .sidebar .nav-group{gap:4px !important}
+  .sidebar .nav-group+.nav-group{padding-top:9px !important}
+  .sidebar .nav-group-title{font-size:10px !important;margin:0 10px 5px !important}
+  .sidebar .nav-item{
+    min-height:50px !important;
+    padding:10px 12px !important;
+    gap:12px !important;
+    font-size:14px !important;
+    line-height:1.25;
+  }
+  .sidebar .nav-item svg{width:19px !important;height:19px !important;flex:0 0 19px}
+  .sidebar-bottom{padding-top:10px !important}
+  .sidebar .mini-profile{min-height:54px}
+  .sidebar .mini-profile-avatar{width:42px;height:42px}
+  .sidebar .mini-profile-text b{font-size:14px}
+  .sidebar .mini-profile-text small{font-size:12px}
+}

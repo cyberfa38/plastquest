@@ -34,14 +34,14 @@ Weekly UTC per-account Oral Exam limits and daily limits for other AI features (
 | AI Evaluator generations | 2 | 15 |
 | AI Tutor generations | 6 | 40 |
 
-Oral Exam allowance is consumed once when a session starts, not once per follow-up turn. Tutor and Evaluator each consume one personal credit per successful generation. `GET /api/entitlements` reports the effective limits and remaining credits.
+Oral Exam allowance is consumed once when a session starts, not once per follow-up turn. The weekly period resets Monday at 00:00 UTC. Tutor and Evaluator each consume one personal credit per successful generation. `GET /api/entitlements` reports the effective limits and remaining credits.
 
 The platform also enforces a shared global capacity budget of **400 generation requests per UTC day** by default across Tutor, Evaluator and every Oral Exam start/continue/recover turn. An already-started Oral Exam turn may use a bounded 15% grace buffer (up to 460 total) so a viva is not stranded by unrelated traffic. The global counter is aggregate-only: it stores no user IDs, prompts, answers or clinical text.
 
 Both personal and global capacity use atomic D1 reservations with a 10-minute expiry. Expired reservations are reclaimed on the next reservation attempt. Idempotent replays are returned before either reservation is made. A global-capacity rejection returns `503 ai_capacity_temporarily_paused`, releases any personal reservation, and does not consume the learner's daily credit. If Gemini returns an error, times out, produces invalid JSON/schema, or all models are cooling down, the personal credit is released. The global reservation is committed only after `callGemini` returns a valid generated response; if no valid provider generation succeeds, it is released. This deliberately counts one accepted provider generation per learner request rather than counting each model fallback attempt.
 
 Optional Worker overrides (positive integers only; invalid, zero, negative, fractional or out-of-range values fall back to defaults):
-- `AI_FREE_ORAL_LIMIT` (default 1), `AI_PRO_ORAL_LIMIT` (default 10)
+- `AI_FREE_ORAL_LIMIT` (default 2 per week), `AI_PRO_ORAL_LIMIT` (default 50 per week)
 - `AI_FREE_EVAL_LIMIT` (default 2), `AI_PRO_EVAL_LIMIT` (default 15)
 - `AI_FREE_TUTOR_LIMIT` (default 6), `AI_PRO_TUTOR_LIMIT` (default 40)
 - `AI_GLOBAL_DAILY_BUDGET` (default 400; active Oral Exam continuation/recovery may use the 15% grace buffer)

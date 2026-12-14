@@ -563,6 +563,18 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(proBody.features.ai_tutor.limit).toBe(10000);
   });
 
+  it("reports weekly Evaluator usage accurately in the AI performance summary", async () => {
+    const {cookie,userId}=await createAuthenticatedUser();
+    const weekStart=new Date();weekStart.setUTCHours(0,0,0,0);weekStart.setUTCDate(weekStart.getUTCDate()-((weekStart.getUTCDay()+6)%7));
+    const weekKey=weekStart.toISOString().slice(0,10);
+    await env.DB.prepare("INSERT INTO ai_feature_usage (user_id,feature,usage_date,used,reserved) VALUES(?,'ai_evaluator',?,1,0)").bind(userId,weekKey).run();
+    await env.DB.prepare("INSERT INTO ai_feature_usage (user_id,feature,usage_date,used,reserved) VALUES(?,'ai_oral_exam',?,1,0)").bind(userId,weekKey).run();
+    const response=await exports.default.fetch(new Request("https://example.com/api/ai/summary",{headers:{cookie,origin:"https://example.com"}}));
+    expect(response.status).toBe(200);
+    const body=await response.json() as {usage:{used:number;limit:number;plan:string;period:string}};
+    expect(body.usage).toMatchObject({used:1,limit:1,plan:"free",period:"weekly"});
+  });
+
   it("blocks new Tutor, Evaluator and Oral Exam starts at the global UTC-day cap without consuming personal credits", async () => {
     const tutor=await createAuthenticatedUser();
     const evaluator=await createAuthenticatedUser();

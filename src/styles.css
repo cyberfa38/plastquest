@@ -3097,3 +3097,35 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
   .sidebar-bottom{flex:0 0 auto;margin-top:8px}
   .sidebar-backdrop{display:block}
 }
+
+
+/* Hotfix: the landscape drawer must sit above its backdrop so nav buttons
+   receive taps. Keep the backdrop below the drawer but above page content. */
+@media (max-width:1100px) and (orientation:landscape) and (max-height:560px){
+  .sidebar{
+    z-index:160 !important;
+    pointer-events:auto !important;
+    touch-action:pan-y;
+  }
+  .sidebar.open{
+    z-index:160 !important;
+    transform:translate3d(0,0,0) !important;
+    left:0 !important;
+  }
+  .sidebar-backdrop{
+    z-index:150 !important;
+    pointer-events:auto;
+  }
+  .sidebar .sidebar-navigation,
+  .sidebar .nav-group,
+  .sidebar .nav-item,
+  .sidebar .sidebar-bottom,
+  .sidebar .mini-profile{
+    pointer-events:auto !important;
+  }
+  .sidebar .nav-item{
+    position:relative;
+    z-index:1;
+    touch-action:manipulation;
+  }
+}

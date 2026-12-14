@@ -2266,3 +2266,29 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
  .main>.topbar>.top-actions .pq-notification-panel{right:-35px}
 }
 @media(prefers-reduced-motion:reduce){.main>.topbar *{scroll-behavior:auto;transition:none!important}}
+
+
+/* Notification center contrast follows semantic accent tokens in light theme. */
+:root[data-theme="light"] .pq-notification-panel>header button{
+  color:var(--accent-text);
+}
+:root[data-theme="light"] .pq-notification-icon{
+  color:var(--accent-text);
+  background:color-mix(in srgb,var(--accent-text) 12%,var(--surface));
+}
+:root[data-theme="light"] .pq-notification-item.unread{
+  background:color-mix(in srgb,var(--accent-text) 7%,var(--surface));
+}
+:root[data-theme="light"] .pq-notification-panel{
+  border-color:var(--border-strong);
+}
+:root[data-theme="light"] .pq-notification-panel>header{
+  border-bottom-color:var(--border-strong);
+}
+:root[data-theme="light"] .pq-notification-item{
+  border-bottom-color:var(--border);
+}
+:root[data-theme="light"] .pq-notification-trigger:focus-visible,
+:root[data-theme="light"] .pq-notification-panel button:focus-visible{
+  outline-color:var(--accent-text);
+}

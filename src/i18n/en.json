@@ -264,7 +264,7 @@
   "dashboard.dailyObjectives": "Daily & milestone objectives",
   "dashboard.complete": "complete",
   "dashboard.inProgress": "In progress",
-  "dashboard.footerTagline": "Learn. Recall. Apply. Present. Defend.",
+  "dashboard.footerTagline": "Learn. Share. Advance.",
   "dashboard.levelShort": "LVL",
   "flapAtlas.category.free": "Free Flaps",
   "flapAtlas.category.pedicled": "Pedicled, Regional & Muscle",
@@ -379,5 +379,6 @@
   "dashboard.freeFlapAtlas": "Free Flap Atlas",
   "dashboard.boardReadiness": "Board Readiness",
   "dashboard.medicalSearch": "Medical Search",
-  "dashboard.activityLabel": "Your activity"
+  "dashboard.activityLabel": "Your activity",
+  "dashboard.learningPlanSummary": "Your learning plan · Daily focus and objectives"
 }

@@ -447,27 +447,27 @@ export default function App(){
  {page==='Board Readiness Map'?<Suspense fallback={<ModuleLoading label={t('boardReadiness.title')+'…'}/>}><BoardReadinessMap state={state} t={t} onNavigate={(action,topic)=>{setStudyTopic(action==='Study Room'?(topic.includes('::')?topic:null):action==='AI Oral Exam'?topic:null);if(action==='Study Room')setStudyStage(0);if(action==='Flashcards')setSelectedFlashcardId(topic||undefined);if(action==='Case Arena'){setChallengeCaseId(topic||undefined);setActiveChallengeId(undefined)}if(action==='Examiner Mode')setReadinessBossWorldId(topic.startsWith('boss-')?topic.slice(5):undefined);setPage(action)}}/></Suspense>:page==='Free Flap Atlas'?<Suspense fallback={<ModuleLoading label="Loading Free Flap Atlas…"/>}><FreeFlapAtlas signedIn={!!sessionQuery.data?.user?.id} onAward={(amount,verification)=>{if(verification?.verified){void syncServerStreak();setState(prev=>markXPBaseline(prev,{...prev,xp:(prev.xp||0)+amount},amount));return;}const eventId='flap-drill-local:'+utcDay()+':'+Date.now();setState(prev=>reconcileRewards({...prev,xp:(prev.xp||0)+amount}),{id:eventId,source:'recall',amount,metadata:{module:'free-flap-atlas'},localOnly:true})}}/></Suspense>:page==='Flashcards'?<Suspense fallback={<ModuleLoading label="Loading flashcards…"/>}><Flashcards progress={state.flashcardProgress||{}} onReview={handleFlashcardReview} initialCardId={selectedFlashcardId}/></Suspense>:page==='Medical Search'?<Suspense fallback={<ModuleLoading label="Loading medical search…"/>}><KnowledgeSearch onOpenFlashcard={(cardId)=>{setSelectedFlashcardId(cardId);setPage('Flashcards')}} onOpenTopic={(world,topic,action,sectionId)=>{if(action==='exam'){setStudyTopic(topic);setPage('AI Oral Exam')}else{setStudyTopic(world+'::'+topic);setStudySectionId(sectionId||null);setStudyStage(0);setPage('Study Room')}}}/></Suspense>:page==='Dashboard'?<div className="page dashboard-page premium-dashboard">
  <section className="dashboard-welcome">
   <div className="dashboard-welcome-copy">
-   <span className="dashboard-overline">PLASTQUEST · YOUR PROFESSIONAL SPACE</span>
-   <h1>Knowledge moves surgery forward.</h1>
-   <p>Explore clinical knowledge, sharpen your skills and connect with the plastic surgery community.</p>
+   <span className="dashboard-overline">{t('dashboard.welcomeOverline')}</span>
+   <h1>{t('dashboard.welcomeTitle')}</h1>
+   <p>{t('dashboard.welcomeDescription')}</p>
   </div>
   <div className="dashboard-welcome-mark" aria-hidden="true"><Stethoscope size={27}/></div>
  </section>
  <section className="dashboard-mode-section premium-dashboard-modules" aria-labelledby="dashboard-modules-title">
-  <div className="dashboard-section-heading"><div><span>LEARN &amp; PRACTICE</span><h2 id="dashboard-modules-title">Your workspace</h2></div></div>
+  <div className="dashboard-section-heading"><div><span>{t('dashboard.workspaceEyebrow')}</span><h2 id="dashboard-modules-title">{t('dashboard.workspaceTitle')}</h2></div></div>
   <div className="dashboard-mode-grid dashboard-primary-grid">
-   <button className="dashboard-mode-card mode-oral" onClick={()=>{setStudyTopic(null);setPage('AI Oral Exam')}}><span className="dashboard-mode-icon"><Sparkles size={21}/></span><span className="dashboard-mode-title">{t('nav.aiExam')}</span><span className="dashboard-mode-subtitle">Practice clinical reasoning and oral presentation</span><ChevronRight className="dashboard-mode-arrow" size={17}/></button>
-   <button className="dashboard-mode-card mode-study" onClick={()=>{setStudyTopic(null);setStudySectionId(null);setStudyStage(0);setPage('Study Room')}}><span className="dashboard-mode-icon"><BookOpen size={21}/></span><span className="dashboard-mode-title">{t('nav.studyRoom')}</span><span className="dashboard-mode-subtitle">Explore structured lessons and clinical knowledge</span><ChevronRight className="dashboard-mode-arrow" size={17}/></button>
+   <button className="dashboard-mode-card mode-oral" onClick={()=>{setStudyTopic(null);setPage('AI Oral Exam')}}><span className="dashboard-mode-icon"><Sparkles size={21}/></span><span className="dashboard-mode-title">{t('nav.aiExam')}</span><span className="dashboard-mode-subtitle">{t('dashboard.oralSubtitle')}</span><ChevronRight className="dashboard-mode-arrow" size={17}/></button>
+   <button className="dashboard-mode-card mode-study" onClick={()=>{setStudyTopic(null);setStudySectionId(null);setStudyStage(0);setPage('Study Room')}}><span className="dashboard-mode-icon"><BookOpen size={21}/></span><span className="dashboard-mode-title">{t('nav.studyRoom')}</span><span className="dashboard-mode-subtitle">{t('dashboard.studySubtitle')}</span><ChevronRight className="dashboard-mode-arrow" size={17}/></button>
    <button className="dashboard-mode-card mode-flashcards" onClick={()=>setPage('Flashcards')}><span className="dashboard-mode-icon"><Layers size={21}/></span><span className="dashboard-mode-title">{t('nav.flashcards')}</span><span className="dashboard-mode-subtitle">{t('dashboard.rapidRecall')}{flashcardDue>0?' · '+flashcardDue+' cards due':''}</span><ChevronRight className="dashboard-mode-arrow" size={17}/></button>
-   <button className="dashboard-mode-card mode-boss" onClick={()=>setPage('Examiner Mode')}><span className="dashboard-mode-icon"><Shield size={21}/></span><span className="dashboard-mode-title">{t('dashboard.bossExams')}</span><span className="dashboard-mode-subtitle">Test your knowledge with advanced challenges</span><ChevronRight className="dashboard-mode-arrow" size={17}/></button>
+   <button className="dashboard-mode-card mode-boss" onClick={()=>setPage('Examiner Mode')}><span className="dashboard-mode-icon"><Shield size={21}/></span><span className="dashboard-mode-title">{t('dashboard.bossExams')}</span><span className="dashboard-mode-subtitle">{t('dashboard.bossSubtitle')}</span><ChevronRight className="dashboard-mode-arrow" size={17}/></button>
   </div>
  </section>
  <button className="dashboard-community-entry" onClick={()=>setPage('Community')}>
   <span className="dashboard-community-icon"><MessageCircle size={19}/></span>
-  <span className="dashboard-community-copy"><b>{t('nav.community')}</b><small>Clinical discussions, shared experience and professional connections</small></span>
-  <span className="dashboard-community-action">Explore <ChevronRight size={16}/></span>
+  <span className="dashboard-community-copy"><b>{t('nav.community')}</b><small>{t('dashboard.communityDescription')}</small></span>
+  <span className="dashboard-community-action">{t('dashboard.communityExplore')} <ChevronRight size={16}/></span>
  </button>
- <section className="dashboard-quick-row" aria-label="Your activity">
+ <section className="dashboard-quick-row" aria-label={t('dashboard.activityLabel')}>
   <div className="dashboard-quick-stat"><Flame size={16}/><span><small>{t('dashboard.streak')}</small><b>{progression.streak} {t('dashboard.days')}</b></span></div>
   <div className="dashboard-quick-stat"><Zap size={16}/><span><small>{t('dashboard.totalXp')}</small><b>{progression.xp.toLocaleString()} XP</b></span></div>
   <div className="dashboard-quick-stat dashboard-quick-level"><Trophy size={16}/><span><small>{t('dashboard.level')} {level}</small><b>{levelInfo.levelName}</b></span><div className="dashboard-quick-track"><span style={{width:(levelInfo.maxLevel?100:Math.min(100,levelXp/Math.max(1,levelInfo.nextLevelXp)*100))+'%'}}/></div></div>
@@ -477,13 +477,13 @@ export default function App(){
  </section>
  <section className="dashboard-secondary-area">
   <details className="dashboard-more">
-   <summary>Explore more · Cases, curriculum and reference</summary>
+   <summary>{t('dashboard.exploreMore')}</summary>
    <div className="dashboard-more-content"><div className="dashboard-secondary-links">
-    <button onClick={()=>{setChallengeCaseId(undefined);setActiveChallengeId(undefined);setPage('Case Arena')}}><Stethoscope size={16}/> Case Arena <ChevronRight size={14}/></button>
-    <button onClick={()=>setPage('Curriculum')}><BookOpen size={16}/> Curriculum <ChevronRight size={14}/></button>
-    <button onClick={()=>setPage('Free Flap Atlas')}><Layers size={16}/> Free Flap Atlas <ChevronRight size={14}/></button>
-    <button onClick={()=>setPage('Board Readiness Map')}><Target size={16}/> Board Readiness <ChevronRight size={14}/></button>
-    <button onClick={()=>setPage('Medical Search')}><Search size={16}/> Medical Search <ChevronRight size={14}/></button>
+    <button onClick={()=>{setChallengeCaseId(undefined);setActiveChallengeId(undefined);setPage('Case Arena')}}><Stethoscope size={16}/> {t('dashboard.caseArena')} <ChevronRight size={14}/></button>
+    <button onClick={()=>setPage('Curriculum')}><BookOpen size={16}/> {t('dashboard.curriculum')} <ChevronRight size={14}/></button>
+    <button onClick={()=>setPage('Free Flap Atlas')}><Layers size={16}/> {t('dashboard.freeFlapAtlas')} <ChevronRight size={14}/></button>
+    <button onClick={()=>setPage('Board Readiness Map')}><Target size={16}/> {t('dashboard.boardReadiness')} <ChevronRight size={14}/></button>
+    <button onClick={()=>setPage('Medical Search')}><Search size={16}/> {t('dashboard.medicalSearch')} <ChevronRight size={14}/></button>
    </div></div>
   </details>
   <details className="dashboard-more dashboard-learning-plan"><summary>Your learning plan · Daily focus and objectives</summary><div className="dashboard-more-content"><section className="today-focus-card">

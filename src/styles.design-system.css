@@ -559,8 +559,8 @@
   line-height:1.7;
 }
 .case-arena .oral-phrase{
-  border-left-color:var(--pq-success);
-  background:color-mix(in srgb,var(--pq-success) 8%,var(--pq-surface-2));
+  border-left-color:var(--success-soft);
+  background:color-mix(in srgb,var(--success-soft) 8%,var(--pq-surface-2));
 }
 .case-arena .exam-question,
 .case-arena .source-box{

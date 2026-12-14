@@ -465,7 +465,7 @@ export default function App(){
  <button className="dashboard-community-entry" onClick={()=>setPage('Community')}>
   <span className="dashboard-community-icon"><MessageCircle size={19}/></span>
   <span className="dashboard-community-copy"><b>{t('nav.community')}</b><small>{t('dashboard.communityDescription')}</small></span>
-  <span className="dashboard-community-action">Explore <ChevronRight size={16}/></span>
+  <span className="dashboard-community-action">{t('dashboard.communityExplore')} <ChevronRight size={16}/></span>
  </button>
  <section className="dashboard-quick-row" aria-label={t('dashboard.activityLabel')}>
   <div className="dashboard-quick-stat"><Flame size={16}/><span><small>{t('dashboard.streak')}</small><b>{progression.streak} {t('dashboard.days')}</b></span></div>
@@ -479,11 +479,11 @@ export default function App(){
   <details className="dashboard-more">
    <summary>{t('dashboard.exploreMore')}</summary>
    <div className="dashboard-more-content"><div className="dashboard-secondary-links">
-    <button onClick={()=>{setChallengeCaseId(undefined);setActiveChallengeId(undefined);setPage('Case Arena')}}><Stethoscope size={16}/> Case Arena <ChevronRight size={14}/></button>
-    <button onClick={()=>setPage('Curriculum')}><BookOpen size={16}/> Curriculum <ChevronRight size={14}/></button>
-    <button onClick={()=>setPage('Free Flap Atlas')}><Layers size={16}/> Free Flap Atlas <ChevronRight size={14}/></button>
-    <button onClick={()=>setPage('Board Readiness Map')}><Target size={16}/> Board Readiness <ChevronRight size={14}/></button>
-    <button onClick={()=>setPage('Medical Search')}><Search size={16}/> Medical Search <ChevronRight size={14}/></button>
+    <button onClick={()=>{setChallengeCaseId(undefined);setActiveChallengeId(undefined);setPage('Case Arena')}}><Stethoscope size={16}/> {t('dashboard.caseArena')} <ChevronRight size={14}/></button>
+    <button onClick={()=>setPage('Curriculum')}><BookOpen size={16}/> {t('dashboard.curriculum')} <ChevronRight size={14}/></button>
+    <button onClick={()=>setPage('Free Flap Atlas')}><Layers size={16}/> {t('dashboard.freeFlapAtlas')} <ChevronRight size={14}/></button>
+    <button onClick={()=>setPage('Board Readiness Map')}><Target size={16}/> {t('dashboard.boardReadiness')} <ChevronRight size={14}/></button>
+    <button onClick={()=>setPage('Medical Search')}><Search size={16}/> {t('dashboard.medicalSearch')} <ChevronRight size={14}/></button>
    </div></div>
   </details>
   <details className="dashboard-more dashboard-learning-plan"><summary>Your learning plan · Daily focus and objectives</summary><div className="dashboard-more-content"><section className="today-focus-card">

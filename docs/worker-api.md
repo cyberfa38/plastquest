@@ -30,7 +30,7 @@ Daily UTC per-account limits (defaults; the Worker may override these with valid
 
 | Feature | Free | Pro |
 |---|---:|---:|
-| AI Oral Exam starts | 1 | 5 |
+| AI Oral Exam starts | 1 | 10 |
 | AI Evaluator generations | 2 | 15 |
 | AI Tutor generations | 6 | 40 |
 
@@ -41,12 +41,16 @@ The platform also enforces a shared global capacity budget of **400 generation r
 Both personal and global capacity use atomic D1 reservations with a 10-minute expiry. Expired reservations are reclaimed on the next reservation attempt. Idempotent replays are returned before either reservation is made. A global-capacity rejection returns `503 ai_capacity_temporarily_paused`, releases any personal reservation, and does not consume the learner's daily credit. If Gemini returns an error, times out, produces invalid JSON/schema, or all models are cooling down, the personal credit is released. The global reservation is committed only after `callGemini` returns a valid generated response; if no valid provider generation succeeds, it is released. This deliberately counts one accepted provider generation per learner request rather than counting each model fallback attempt.
 
 Optional Worker overrides (positive integers only; invalid, zero, negative, fractional or out-of-range values fall back to defaults):
-- `AI_FREE_ORAL_LIMIT` (default 1), `AI_PRO_ORAL_LIMIT` (default 5)
+- `AI_FREE_ORAL_LIMIT` (default 1), `AI_PRO_ORAL_LIMIT` (default 10)
 - `AI_FREE_EVAL_LIMIT` (default 2), `AI_PRO_EVAL_LIMIT` (default 15)
 - `AI_FREE_TUTOR_LIMIT` (default 6), `AI_PRO_TUTOR_LIMIT` (default 40)
 - `AI_GLOBAL_DAILY_BUDGET` (default 400; active Oral Exam continuation/recovery may use the 15% grace buffer)
 
 Personal feature overrides are bounded to 10,000; the global budget is bounded to 1,000,000. Configure them as Worker variables to adjust limits later without changing code.
+
+## Audio transcription quotas
+
+Daily per-account voice transcription limits are 20 recordings for Free and 60 recordings for Pro. Each recording is limited to six minutes and 12 MB. Pro usage counters are intentionally not displayed in the learner interface; server-side fair-use and abuse safeguards remain active. Failed transcription attempts release their reservation and do not consume a completed recording credit.
 
 ## RevenueCat configuration
 

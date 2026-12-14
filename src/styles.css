@@ -997,12 +997,12 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
 
 .paywall-current-plan{margin:16px 0 8px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-raised);color:var(--text-secondary);font-size:11px}
 .paywall-current-plan b{color:var(--accent-text);font-weight:900}
-.paywall-quota-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0 14px}
+.paywall-quota-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:8px 0 14px}
 .paywall-quota-grid>div{display:grid;gap:4px;padding:9px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
 .paywall-quota-grid b{font-size:9px;color:var(--text-secondary);line-height:1.3}
 .paywall-quota-grid strong{font:700 16px 'Space Grotesk';color:var(--text)}
 .paywall-quota-grid small{font-size:9px;color:var(--text-muted)}
-@media(max-width:420px){.paywall-quota-grid{grid-template-columns:1fr}.paywall-quota-grid>div{grid-template-columns:1fr auto;align-items:center}.paywall-quota-grid small{grid-column:1/-1}}
+@media(max-width:640px){.paywall-quota-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.paywall-quota-grid{grid-template-columns:1fr}.paywall-quota-grid>div{grid-template-columns:1fr auto;align-items:center}.paywall-quota-grid small{grid-column:1/-1}}
 
 
 /* Translation performance dashboard */

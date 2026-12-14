@@ -5,7 +5,7 @@ import LegalDocuments, { type LegalDocument } from './LegalDocuments';
 import { hasActiveProEntitlement, loadPurchaseOptions, purchasePlan, restorePurchases, type PurchasesAvailability, type PurchaseOption, type PurchasePlan } from '../services/purchases';
 
 type Props = { open: boolean; onClose: () => void };
-type Entitlements = { plan: 'free' | 'pro'; features?: Record<string, { limit: number; used: number; reserved: number; remaining: number }> };
+type Entitlements = { plan: 'free' | 'pro'; features?: Record<string, { limit: number; used: number; reserved: number; remaining: number }>; featurePeriods?: Record<string, 'weekly' | 'daily'> };
 const benefitKeys = ['paywall.benefit.oral','paywall.benefit.voice','paywall.benefit.evaluator','paywall.benefit.tutor','paywall.benefit.scorecard','paywall.benefit.review'];
 
 async function readSessionUserId(): Promise<string | null> {
@@ -24,6 +24,7 @@ export default function PaywallModal({ open, onClose }: Props) {
   const [purchaseBusy, setPurchaseBusy] = useState(false);
   const [purchaseMessage, setPurchaseMessage] = useState('');
   const [purchaseError, setPurchaseError] = useState(false);
+  const [voiceUsage, setVoiceUsage] = useState<{remaining:number;limit:number}|null>(null);
   const [legalDocument, setLegalDocument] = useState<LegalDocument | null>(null);
   const modalRef = useRef<HTMLElement>(null);
   const legalDialogOpenRef = useRef(false);
@@ -40,6 +41,7 @@ export default function PaywallModal({ open, onClose }: Props) {
     let active = true;
     setLoading(true);
     setPurchaseMessage('');
+    fetch('/api/audio/transcription-usage', {credentials:'include',cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{if(data&&typeof data.remaining==='number')setVoiceUsage(data)}).catch(()=>{});
     (async () => {
       try {
         const [sessionId] = await Promise.all([readSessionUserId(), refreshEntitlements().catch(() => undefined)]);
@@ -159,7 +161,7 @@ export default function PaywallModal({ open, onClose }: Props) {
       <section ref={modalRef} tabIndex={-1} className="paywall-modal" role="dialog" aria-modal="true" aria-labelledby="paywall-title">
         <header className="paywall-header"><div><span className="paywall-kicker"><Sparkles size={14}/> PLASTQUEST PRO</span><h2 id="paywall-title">{t('paywall.title')}</h2><p>{t('paywall.subtitle')}</p></div><button className="paywall-close" onClick={onClose} aria-label="Close"><X size={18}/></button></header>
         <div className="paywall-current-plan">{loading ? 'Loading current plan…' : entitlements ? <>Current plan: <b>{entitlements.plan.toUpperCase()}</b></> : 'Sign in to view your current plan and quota usage'}</div>
-        {entitlements?.features && <section className="paywall-quota-grid" aria-label="AI quotas">{[{key:'ai_oral_exam',label:'AI Oral Exam'},{key:'ai_evaluator',label:'AI Evaluator'},{key:'ai_tutor',label:'AI Tutor'}].map(item => { const q = entitlements.features?.[item.key]; return q ? <div key={item.key}><b>{item.label}</b>{item.key==='ai_oral_exam'&&entitlements.plan==='pro'?<><strong>Unlimited</strong><small>Pro access</small></>:<><strong>{q.remaining} / {q.limit}</strong><small>{item.key==='ai_oral_exam'?'remaining this week':'remaining today'}</small></>}</div> : null; })}</section>}
+        {entitlements?.features && <section className="paywall-quota-grid" aria-label="AI quotas">{[{key:'ai_oral_exam',label:'AI Oral Exam'},{key:'ai_evaluator',label:'AI Evaluator'},{key:'ai_tutor',label:'AI Tutor'}].map(item => { const q = entitlements.features?.[item.key]; return q ? <div key={item.key}><b>{item.label}</b>{entitlements.plan==='pro'?<><strong>Unlimited</strong><small>Included with Pro</small></>:<><strong>{q.remaining} / {q.limit}</strong><small>remaining {entitlements.featurePeriods?.[item.key]==='weekly'?'this week':'today'}</small></>}</div> : null; })}<div key="ai_voice_dictation"><b>AI Voice Dictation</b>{entitlements.plan==='pro'?<><strong>Unlimited</strong><small>Included with Pro</small></>:<><strong>{voiceUsage?.remaining ?? '—'} / {voiceUsage?.limit ?? 5}</strong><small>remaining this week</small></>}</div></section>}
         <div className="paywall-plans">{planCard('monthly', t('paywall.monthly'), 'Monthly plan')}{planCard('yearly', t('paywall.yearly') + ' · BEST VALUE', 'Annual plan')}</div>
         {!userId && <p className="paywall-billing-note">Sign in to your PLASTQUEST account to link purchases to your entitlement.</p>}
         {availability?.platform === 'ios' && availability.reason === 'products_not_configured' && <p className="paywall-billing-note">RevenueCat is connected, but the current offering or product IDs are not configured yet.</p>}

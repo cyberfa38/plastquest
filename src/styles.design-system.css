@@ -161,3 +161,44 @@
   .pq-ui-button,.pq-ui-progress>span{transition:none}
   .pq-ui-button:active{transform:none}
 }
+
+
+/* Accessible control states: disabled controls remain legible in both themes. */
+:root{
+  --pq-disabled-bg:#263449;
+  --pq-disabled-text:#CBD5E1;
+  --pq-disabled-border:#475569;
+}
+:root[data-theme="light"]{
+  --pq-disabled-bg:#E2E8F0;
+  --pq-disabled-text:#475569;
+  --pq-disabled-border:#CBD5E1;
+}
+:where(input,select,textarea):disabled{
+  opacity:1;
+  border-color:var(--pq-disabled-border);
+  background:var(--pq-disabled-bg);
+  color:var(--pq-disabled-text);
+  -webkit-text-fill-color:var(--pq-disabled-text);
+  cursor:not-allowed;
+}
+:where(input,textarea)::placeholder{color:var(--text-subtle);opacity:1}
+:where(input,select,textarea)[aria-invalid="true"]{
+  border-color:var(--coral-border);
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--coral-border) 28%,transparent);
+}
+:where(input,select,textarea)[aria-invalid="true"]:focus-visible{
+  outline-color:var(--coral-text);
+  outline-offset:2px;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--coral-border) 22%,transparent);
+}
+.pq-ui-button:disabled,
+.pq-ui-button[aria-disabled="true"]{
+  opacity:1;
+  border-color:var(--pq-disabled-border);
+  background:var(--pq-disabled-bg);
+  color:var(--pq-disabled-text);
+  cursor:not-allowed;
+  transform:none;
+  box-shadow:none;
+}

@@ -2876,3 +2876,5 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
 @media(prefers-reduced-motion:reduce){
   .sidebar{transition:none}
 }
+
+@media(min-width:1101px){.mobile-menu{display:none!important}}

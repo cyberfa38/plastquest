@@ -631,3 +631,501 @@
   .case-arena .module-tabs button,
   .case-arena .module-section-nav button{transition:none}
 }
+
+
+/* AI Oral Exam: focused, premium examiner workspace. */
+.ai-oral-page{
+  --oral-reading-size:clamp(14px,1.02vw,16px);
+  max-width:1120px;
+  margin-inline:auto;
+}
+.ai-oral-page .curriculum-intro{
+  margin-bottom:22px;
+}
+.ai-oral-page .curriculum-intro h1{
+  font-family:var(--pq-font-display);
+  font-size:clamp(28px,3.2vw,38px);
+  font-weight:700;
+  line-height:1.12;
+  letter-spacing:-.04em;
+  color:var(--pq-content-primary);
+}
+.ai-oral-page .curriculum-intro>p{
+  max-width:66ch;
+  color:var(--pq-content-secondary);
+  font-size:var(--pq-text-md);
+  line-height:1.7;
+}
+.ai-oral-page .ai-oral-card{
+  padding:clamp(17px,2.6vw,30px);
+  border:1px solid var(--pq-border-subtle);
+  border-radius:var(--pq-radius-xl);
+  background:linear-gradient(150deg,var(--pq-surface-1),var(--pq-surface-2));
+  color:var(--pq-content-primary);
+  box-shadow:var(--pq-shadow-card);
+}
+.ai-oral-page .oral-quota-header{
+  gap:9px;
+  margin-bottom:20px;
+}
+.ai-oral-page .oral-profile-pill,
+.ai-oral-page .oral-quota-pill{
+  min-height:30px;
+  padding:7px 11px;
+  border-color:var(--pq-border-subtle);
+  background:var(--pq-surface-2);
+  color:var(--pq-content-secondary);
+  font-size:var(--pq-text-xs);
+  letter-spacing:.045em;
+}
+.ai-oral-page .oral-quota-pill{
+  color:var(--accent-text);
+  border-color:color-mix(in srgb,var(--accent) 32%,var(--pq-border-subtle));
+  background:var(--accent-soft);
+}
+.ai-oral-page .oral-saved-sessions{
+  margin:0 0 22px;
+  padding:clamp(15px,2vw,21px);
+  border:1px solid var(--pq-border-subtle);
+  border-radius:var(--pq-radius-lg);
+  background:var(--pq-surface-2);
+}
+.ai-oral-page .oral-saved-heading h3{
+  font-family:var(--pq-font-display);
+  color:var(--pq-content-primary);
+  font-size:var(--pq-text-lg);
+  font-weight:700;
+}
+.ai-oral-page .oral-saved-heading p{
+  color:var(--pq-content-secondary);
+  font-size:var(--pq-text-sm);
+  line-height:1.6;
+}
+.ai-oral-page .oral-saved-card{
+  border:1px solid var(--pq-border-subtle);
+  border-radius:var(--pq-radius-md);
+  background:var(--pq-surface-1);
+  box-shadow:none;
+}
+.ai-oral-page .oral-saved-topic{
+  color:var(--pq-content-primary);
+  font-size:var(--pq-text-md);
+  line-height:1.45;
+}
+.ai-oral-page .oral-saved-meta,
+.ai-oral-page .oral-saved-meta span{
+  color:var(--pq-content-secondary);
+  font-size:var(--pq-text-xs);
+}
+.ai-oral-page .oral-profile-picker button{
+  min-height:82px;
+  padding:15px;
+  border-color:var(--pq-border-subtle);
+  border-radius:var(--pq-radius-md);
+  background:var(--pq-surface-1);
+  color:var(--pq-content-primary);
+  transition:border-color var(--pq-motion-fast),background var(--pq-motion-fast),box-shadow var(--pq-motion-fast);
+}
+.ai-oral-page .oral-profile-picker button.active{
+  border-color:var(--accent);
+  background:var(--accent-soft);
+  box-shadow:inset 0 0 0 1px var(--accent);
+}
+.ai-oral-page .ai-oral-rules{
+  padding:16px 18px;
+  border:1px solid var(--pq-border-subtle);
+  border-radius:var(--pq-radius-md);
+  background:var(--pq-surface-2);
+  color:var(--pq-content-secondary);
+  font-size:var(--pq-text-sm);
+  line-height:1.7;
+}
+.ai-oral-page .ai-oral-label{
+  margin:20px 0 9px;
+  color:var(--pq-content-primary);
+  font-size:var(--pq-text-sm);
+  font-weight:750;
+}
+.ai-oral-page .oral-timer-bar{
+  display:flex;
+  align-items:center;
+  gap:clamp(12px,2vw,22px);
+  padding:13px 16px;
+  border:1px solid var(--pq-border-subtle);
+  border-radius:var(--pq-radius-md);
+  background:var(--pq-surface-2);
+}
+.ai-oral-page .oral-timer-bar>div{
+  display:grid;
+  gap:3px;
+  min-width:74px;
+}
+.ai-oral-page .oral-timer-bar small{
+  color:var(--pq-content-tertiary);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.08em;
+}
+.ai-oral-page .oral-timer-bar strong{
+  color:var(--pq-content-primary);
+  font-family:var(--pq-font-display);
+  font-size:19px;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
+.ai-oral-page .oral-timer-bar>span{
+  margin-left:auto;
+  color:var(--accent-text);
+  font-size:var(--pq-text-xs);
+  font-weight:800;
+  letter-spacing:.06em;
+}
+.ai-oral-page .ai-oral-progress{
+  margin:18px 0;
+  color:var(--pq-content-secondary);
+  font-size:var(--pq-text-xs);
+  font-weight:800;
+  letter-spacing:.08em;
+}
+.ai-oral-page .ai-oral-progress>div{
+  height:6px;
+  margin-top:9px;
+  overflow:hidden;
+  border-radius:var(--pq-radius-pill);
+  background:var(--pq-surface-3);
+}
+.ai-oral-page .ai-oral-progress i{
+  display:block;
+  height:100%;
+  border-radius:inherit;
+  background:var(--accent);
+  transition:width var(--pq-motion-standard);
+}
+.ai-oral-page .ai-oral-question{
+  padding:clamp(17px,2.3vw,25px);
+  border:1px solid color-mix(in srgb,var(--accent) 24%,var(--pq-border-subtle));
+  border-left:4px solid var(--accent);
+  border-radius:var(--pq-radius-lg);
+  background:linear-gradient(145deg,var(--pq-surface-2),var(--pq-surface-1));
+}
+.ai-oral-page .ai-oral-question b{
+  color:var(--accent-text);
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:.13em;
+}
+.ai-oral-page .ai-oral-question p{
+  margin:10px 0 0;
+  color:var(--pq-content-primary);
+  font-family:var(--pq-font-display);
+  font-size:clamp(19px,2vw,25px);
+  font-weight:650;
+  line-height:1.5;
+  letter-spacing:-.018em;
+}
+.ai-oral-page .ai-oral-feedback{
+  padding:15px 17px;
+  border:1px solid color-mix(in srgb,var(--success) 28%,var(--pq-border-subtle));
+  border-left:3px solid var(--success);
+  border-radius:var(--pq-radius-md);
+  background:var(--success-soft);
+}
+.ai-oral-page .ai-oral-feedback b{
+  color:var(--pq-content-primary);
+  font-size:var(--pq-text-xs);
+  font-weight:850;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+.ai-oral-page .ai-oral-feedback p{
+  color:var(--pq-content-primary);
+  font-size:var(--oral-reading-size);
+  line-height:1.7;
+}
+.ai-oral-page .ai-oral-card textarea,
+.ai-oral-page .ai-oral-card select{
+  min-height:48px;
+  border:1px solid var(--pq-border-strong);
+  border-radius:var(--pq-radius-md);
+  background:var(--pq-surface-1);
+  color:var(--pq-content-primary);
+  font-family:var(--pq-font-body);
+  font-size:var(--oral-reading-size);
+  line-height:1.65;
+}
+.ai-oral-page .ai-oral-card textarea{
+  min-height:180px;
+  padding:15px 16px;
+  resize:vertical;
+}
+.ai-oral-page .ai-oral-card textarea::placeholder{
+  color:var(--pq-content-tertiary);
+}
+.ai-oral-page .ai-oral-card textarea:focus,
+.ai-oral-page .ai-oral-card select:focus{
+  border-color:var(--accent);
+  outline:none;
+  box-shadow:var(--pq-focus-ring);
+}
+.ai-oral-page .oral-answer-tools{
+  align-items:center;
+  gap:10px 13px;
+  margin:12px 0;
+}
+.ai-oral-page .oral-voice-button{
+  min-height:42px;
+  padding:9px 14px;
+  border:1px solid var(--pq-border-subtle);
+  border-radius:var(--pq-radius-md);
+  background:var(--pq-surface-2);
+  color:var(--pq-content-primary);
+  font-size:var(--pq-text-xs);
+  font-weight:750;
+}
+.ai-oral-page .oral-answer-tools>span{
+  color:var(--pq-content-tertiary);
+  font-size:var(--pq-text-xs);
+  line-height:1.5;
+}
+.ai-oral-page .oral-quick-structure button{
+  min-height:34px;
+  padding:7px 11px;
+  border:1px solid var(--pq-border-subtle);
+  border-radius:var(--pq-radius-pill);
+  background:var(--pq-surface-2);
+  color:var(--pq-content-secondary);
+  font-size:var(--pq-text-xs);
+  font-weight:650;
+}
+.ai-oral-page .ai-oral-start.lesson-primary-action{
+  min-height:48px;
+  padding:12px 18px;
+  border-radius:var(--pq-radius-md);
+  font-size:var(--pq-text-sm);
+  font-weight:800;
+}
+.ai-oral-page .ai-oral-reset{
+  min-height:42px;
+  border-radius:var(--pq-radius-md);
+  font-size:var(--pq-text-xs);
+}
+.ai-oral-page .ai-oral-final{
+  display:grid;
+  gap:17px;
+}
+.ai-oral-page .ai-oral-final>h3{
+  margin:0;
+  color:var(--pq-content-primary);
+  font-family:var(--pq-font-display);
+  font-size:clamp(22px,2.3vw,28px);
+  font-weight:700;
+  letter-spacing:-.03em;
+}
+.ai-oral-page .ai-oral-final>p{
+  margin:0;
+  color:var(--pq-content-secondary);
+  font-size:var(--oral-reading-size);
+  line-height:1.75;
+}
+.ai-oral-page .ai-oral-final-score{
+  min-height:92px;
+  padding:19px 22px;
+  border:1px solid color-mix(in srgb,var(--accent) 26%,var(--pq-border-subtle));
+  border-radius:var(--pq-radius-lg);
+  background:linear-gradient(120deg,var(--accent-soft),var(--pq-surface-2));
+}
+.ai-oral-page .ai-oral-final-score span{
+  color:var(--accent-text);
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:.12em;
+}
+.ai-oral-page .ai-oral-final-score strong{
+  color:var(--pq-content-primary);
+  font-family:var(--pq-font-display);
+  font-size:clamp(30px,4vw,42px);
+  font-weight:750;
+  font-variant-numeric:tabular-nums;
+}
+.ai-oral-page .ai-oral-final-score small{
+  color:var(--pq-content-secondary);
+  font-family:var(--pq-font-body);
+  font-size:var(--pq-text-sm);
+}
+.ai-oral-page .oral-review-section,
+.ai-oral-page .oral-critical-omissions,
+.ai-oral-page .oral-scorecard,
+.ai-oral-page .case-solution{
+  margin:0;
+  padding:clamp(15px,2vw,21px);
+  border:1px solid var(--pq-border-subtle);
+  border-radius:var(--pq-radius-lg);
+  background:var(--pq-surface-2);
+}
+.ai-oral-page .oral-review-section>h3,
+.ai-oral-page .oral-critical-omissions>h3,
+.ai-oral-page .oral-scorecard>header h3,
+.ai-oral-page .case-solution>h3{
+  color:var(--pq-content-primary);
+  font-family:var(--pq-font-display);
+  font-size:var(--pq-text-lg);
+  font-weight:700;
+  line-height:1.35;
+}
+.ai-oral-page .oral-review-card{
+  border:1px solid var(--pq-border-subtle);
+  border-radius:var(--pq-radius-md);
+  background:var(--pq-surface-1);
+}
+.ai-oral-page .oral-review-card>header{
+  padding:15px 17px;
+  border-bottom:1px solid var(--pq-border-subtle);
+  background:var(--pq-surface-2);
+}
+.ai-oral-page .oral-review-card>header span{
+  color:var(--accent-text);
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:.1em;
+}
+.ai-oral-page .oral-review-card>header h4{
+  margin:7px 0 0;
+  color:var(--pq-content-primary);
+  font-family:var(--pq-font-display);
+  font-size:var(--pq-text-md);
+  line-height:1.55;
+}
+.ai-oral-page .oral-review-block{
+  padding:15px 17px;
+  border-color:var(--pq-border-subtle);
+}
+.ai-oral-page .oral-review-block>b{
+  color:var(--pq-content-secondary);
+  font-size:var(--pq-text-xs);
+  font-weight:850;
+  letter-spacing:.045em;
+}
+.ai-oral-page .oral-review-block p,
+.ai-oral-page .oral-review-block li{
+  color:var(--pq-content-primary);
+  font-size:var(--oral-reading-size);
+  line-height:1.75;
+}
+.ai-oral-page .oral-review-block.missed{
+  background:color-mix(in srgb,var(--coral-soft) 55%,var(--pq-surface-1));
+}
+.ai-oral-page .oral-review-block.rationale{
+  background:var(--pq-surface-2);
+}
+.ai-oral-page .oral-review-block.ideal{
+  background:color-mix(in srgb,var(--success-soft) 55%,var(--pq-surface-1));
+}
+.ai-oral-page .oral-scorecard>header{
+  padding-bottom:13px;
+  border-color:var(--pq-border-subtle);
+}
+.ai-oral-page .oral-scorecard>header>div>span{
+  color:var(--accent-text);
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:.1em;
+}
+.ai-oral-page .oral-scorecard>header h3{
+  margin:5px 0 0;
+}
+.ai-oral-page .oral-scorecard>header>b{
+  color:var(--pq-content-primary);
+  font-family:var(--pq-font-display);
+  font-size:clamp(26px,3vw,34px);
+}
+.ai-oral-page .oral-scorecard>header>b small{
+  color:var(--pq-content-tertiary);
+  font-family:var(--pq-font-body);
+}
+.ai-oral-page .oral-scorecard-row{
+  border-color:var(--pq-border-subtle);
+}
+.ai-oral-page .oral-scorecard-row>div:first-child>b{
+  color:var(--pq-content-primary);
+  font-size:var(--pq-text-sm);
+}
+.ai-oral-page .oral-scorecard-row>div:first-child>small{
+  color:var(--pq-content-tertiary);
+  font-size:var(--pq-text-xs);
+  line-height:1.5;
+}
+.ai-oral-page .oral-scorecard-row>strong{
+  color:var(--pq-content-primary);
+  font-variant-numeric:tabular-nums;
+}
+.ai-oral-page .oral-rubric-track{
+  height:6px;
+  border-radius:var(--pq-radius-pill);
+  background:var(--pq-surface-3);
+}
+.ai-oral-page .oral-rubric-track i{
+  border-radius:inherit;
+  background:var(--accent);
+}
+.ai-oral-page .case-solution-section{
+  padding:15px 17px;
+  border:1px solid var(--pq-border-subtle);
+  border-radius:var(--pq-radius-md);
+  background:var(--pq-surface-1);
+}
+.ai-oral-page .case-solution-section h4{
+  color:var(--accent-text);
+  font-size:var(--pq-text-sm);
+  font-weight:800;
+}
+.ai-oral-page .case-solution-section p,
+.ai-oral-page .case-solution-section li{
+  color:var(--pq-content-primary);
+  font-size:var(--oral-reading-size);
+  line-height:1.75;
+}
+.ai-oral-page .oral-critical-omissions li,
+.ai-oral-page .oral-critical-omissions p{
+  color:var(--pq-content-primary);
+  font-size:var(--oral-reading-size);
+  line-height:1.7;
+}
+.ai-oral-page .ai-oral-xp-earned{
+  padding:11px 14px;
+  border:1px solid color-mix(in srgb,var(--success) 28%,var(--pq-border-subtle));
+  border-radius:var(--pq-radius-md);
+  background:var(--success-soft);
+  color:var(--pq-content-primary);
+  font-size:var(--pq-text-sm);
+  font-weight:700;
+}
+.ai-oral-page .ai-eval-tags span{
+  border:1px solid var(--pq-border-subtle);
+  border-radius:var(--pq-radius-pill);
+  background:var(--pq-surface-2);
+  color:var(--pq-content-secondary);
+  font-size:var(--pq-text-xs);
+}
+.ai-oral-page .ai-eval-error{
+  border:1px solid color-mix(in srgb,var(--coral) 35%,var(--pq-border-subtle));
+  border-radius:var(--pq-radius-md);
+  background:var(--coral-soft);
+  color:var(--pq-content-primary);
+}
+@media(max-width:700px){
+  .ai-oral-page .ai-oral-card{padding:15px;border-radius:var(--pq-radius-lg)}
+  .ai-oral-page .oral-timer-bar{gap:10px;padding:11px}
+  .ai-oral-page .oral-timer-bar>div{min-width:0}
+  .ai-oral-page .oral-timer-bar strong{font-size:17px}
+  .ai-oral-page .oral-timer-bar>span{font-size:10px}
+  .ai-oral-page .ai-oral-question{padding:17px}
+  .ai-oral-page .ai-oral-question p{font-size:19px}
+  .ai-oral-page .ai-oral-card textarea{min-height:160px}
+  .ai-oral-page .oral-profile-picker{grid-template-columns:1fr}
+  .ai-oral-page .oral-answer-tools>span{flex:1 1 100%}
+  .ai-oral-page .ai-oral-final-score{min-height:78px;padding:15px 17px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ai-oral-page .ai-oral-progress i,
+  .ai-oral-page .oral-profile-picker button{transition:none}
+}

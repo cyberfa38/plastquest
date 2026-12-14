@@ -133,8 +133,8 @@ def test_worker_route_contracts():
           "Every Gemini feature must respect GEMINI_MODEL and then use the shared fallback chain")
     check("const MAX_RECORDING_DURATION_MS = 6 * 60 * 1000;" in ORAL_EXAM and "MAX_RECORDING_DURATION_MS);" in ORAL_EXAM and "under 6 minutes" in ORAL_EXAM and "under 6 minutes" in WORKER,
           "Whisper dictation must enforce and communicate the six-minute recording limit in both client and Worker")
-    check('audioEntitlement.plan === "pro" ? 150 : 10' in WORKER and "transcriptionLimit,userId,today,now" in WORKER,
-          "Separate Free/Pro transcription quotas must be enforced server-side")
+    check('audioEntitlement.plan === "pro" ? 10000 : 5' in WORKER and "transcriptionLimit,userId,today,now" in WORKER,
+          "Free weekly dictation allowance and hidden Pro fair-use safeguard must be enforced server-side")
     check("entitlements?.plan==='free'&&" in ORAL_EXAM,
           "Only Free users should see the Whisper quota meter")
     check("function audioWeekKey" in WORKER and "function usagePeriodKey" in WORKER, "Voice and Oral Exam quotas must use weekly UTC periods")
@@ -207,7 +207,7 @@ def test_worker_route_contracts():
         'settleAiReservation(env, user.id, quota.reservationId, "released")',
         'releaseAiIdempotency(env.DB!, idempotencyClaim)',
         'return json({ error: "ai_evaluation_save_failed"',
-        'Your daily evaluation credit has not been consumed.',
+        'Your weekly evaluation credit has not been consumed.',
     ):
         check(fragment in evaluator, f"Evaluator failure refund/idempotency contract missing: {fragment}")
 
@@ -237,8 +237,8 @@ def test_worker_route_contracts():
 
     limits = section('const AI_DAILY_LIMITS:', 'function activePlan(')
     for fragment in (
-        'ai_oral_exam:2,ai_evaluator:2,ai_tutor:6',
-        'ai_oral_exam:50,ai_evaluator:15,ai_tutor:40',
+        'ai_oral_exam:1,ai_evaluator:1,ai_tutor:5',
+        'ai_oral_exam:10000,ai_evaluator:10000,ai_tutor:10000',
     ):
         check(fragment in limits, f"Expected Free/Pro quota limits missing: {fragment}")
 

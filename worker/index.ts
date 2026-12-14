@@ -867,8 +867,8 @@ async function roundsUserIsBlocked(env: Env, viewerId: string, authorId: string)
 
 type AiFeature = "ai_oral_exam" | "ai_evaluator" | "ai_tutor";
 type EntitlementRow = { plan:"free"|"pro"; status:string; source:string; provider:string|null; product_id:string|null; current_period_start:string|null; current_period_end:string|null };
-const AI_DAILY_LIMITS:Record<"free"|"pro",Record<AiFeature,number>>={free:{ai_oral_exam:2,ai_evaluator:2,ai_tutor:6},pro:{ai_oral_exam:50,ai_evaluator:15,ai_tutor:40}};
-function usagePeriodKey(feature:AiFeature,now=new Date()):string{const d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()));if(feature==="ai_oral_exam")d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return d.toISOString().slice(0,10)}
+const AI_DAILY_LIMITS:Record<"free"|"pro",Record<AiFeature,number>>={free:{ai_oral_exam:1,ai_evaluator:1,ai_tutor:5},pro:{ai_oral_exam:10000,ai_evaluator:10000,ai_tutor:10000}};
+function usagePeriodKey(feature:AiFeature,now=new Date()):string{const d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()));if(feature==="ai_oral_exam"||feature==="ai_evaluator")d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return d.toISOString().slice(0,10)}
 function audioWeekKey(now=new Date()):string{const d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()));d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return d.toISOString().slice(0,10)}
 function boundedPositiveInt(raw:string|undefined,fallback:number,max=100000):number{
  if(typeof raw!=="string"||!/^[1-9]\d*$/.test(raw.trim()))return fallback;
@@ -929,7 +929,7 @@ async function settleAiReservation(env:Env,userId:string,id:string,outcome:"comm
 async function entitlementPayload(env:Env,userId:string){
  const ent=await getEntitlement(env,userId),features={} as Record<AiFeature,{limit:number;used:number;reserved:number;remaining:number}>;
  for(const feature of ["ai_oral_exam","ai_evaluator","ai_tutor"] as AiFeature[]){const usage=await readAiUsage(env,userId,feature),limit=aiDailyLimit(env,ent.plan,feature);features[feature]={limit,used:usage.used,reserved:usage.reserved,remaining:Math.max(0,limit-usage.used-usage.reserved)}}
- return{plan:ent.plan,status:ent.isAdmin?"active":ent.row?.status||"active",source:ent.isAdmin?"admin_override":ent.row?.source||"default",provider:ent.row?.provider||null,productId:ent.row?.product_id||null,currentPeriodStart:ent.row?.current_period_start||null,currentPeriodEnd:ent.row?.current_period_end||null,features,billing:{provider:(env.REVENUECAT_WEBHOOK_SECRET || env.REVENUECAT_WEBHOOK_AUTHORIZATION) && env.REVENUECAT_ENTITLEMENT_ID ? "revenuecat" : "not_configured",purchasesEnabled:Boolean((env.REVENUECAT_WEBHOOK_SECRET || env.REVENUECAT_WEBHOOK_AUTHORIZATION) && env.REVENUECAT_ENTITLEMENT_ID),restorePurchasesEnabled:Boolean((env.REVENUECAT_WEBHOOK_SECRET || env.REVENUECAT_WEBHOOK_AUTHORIZATION) && env.REVENUECAT_ENTITLEMENT_ID)},resetsAt:"00:00 UTC"}
+ return{plan:ent.plan,status:ent.isAdmin?"active":ent.row?.status||"active",source:ent.isAdmin?"admin_override":ent.row?.source||"default",provider:ent.row?.provider||null,productId:ent.row?.product_id||null,currentPeriodStart:ent.row?.current_period_start||null,currentPeriodEnd:ent.row?.current_period_end||null,features,featurePeriods:{ai_oral_exam:"weekly",ai_evaluator:"weekly",ai_tutor:"daily"},billing:{provider:(env.REVENUECAT_WEBHOOK_SECRET || env.REVENUECAT_WEBHOOK_AUTHORIZATION) && env.REVENUECAT_ENTITLEMENT_ID ? "revenuecat" : "not_configured",purchasesEnabled:Boolean((env.REVENUECAT_WEBHOOK_SECRET || env.REVENUECAT_WEBHOOK_AUTHORIZATION) && env.REVENUECAT_ENTITLEMENT_ID),restorePurchasesEnabled:Boolean((env.REVENUECAT_WEBHOOK_SECRET || env.REVENUECAT_WEBHOOK_AUTHORIZATION) && env.REVENUECAT_ENTITLEMENT_ID)},resetsAt:"00:00 UTC"}
 }
 
 type MedicalGlossaryTranslation = { preferred: string; alternatives?: string[]; avoid?: string[] };
@@ -3919,7 +3919,7 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
           await settleAiReservation(env, user.id, quota.reservationId, "released");
           await releaseAiIdempotency(env.DB!, idempotencyClaim).catch(() => {});
           console.error("ai_evaluation_save_failed", error instanceof Error ? error.message : "unknown");
-          return json({ error: "ai_evaluation_save_failed", message: "Your evaluation could not be saved. Your daily evaluation credit has not been consumed." }, 503);
+          return json({ error: "ai_evaluation_save_failed", message: "Your evaluation could not be saved. Your weekly evaluation credit has not been consumed." }, 503);
         }
         await settleAiReservation(env, user.id, quota.reservationId, "committed");
         const usageAfter = await readAiUsage(env, user.id, "ai_evaluator", today);
@@ -3934,7 +3934,7 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
         const today = audioWeekKey();
         const now = new Date().toISOString();
         const entitlement = await getEntitlement(env,sessionResult.user.id);
-        const limit = entitlement.plan === "pro" ? 150 : 10;
+        const limit = entitlement.plan === "pro" ? 10000 : 5;
         try {
           const [usage, active] = await Promise.all([
             env.DB.prepare("SELECT count FROM audio_transcription_usage WHERE user_id=? AND usage_date=?")
@@ -3958,7 +3958,7 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
         if (audio.size > 12 * 1024 * 1024) return json({ error: "audio_too_large", message: "Audio must be under 12 MB. Keep recordings under 6 minutes." }, 413);
         const userId = sessionResult.user.id;
         const audioEntitlement = await getEntitlement(env,userId);
-        const transcriptionLimit = audioEntitlement.plan === "pro" ? 150 : 10;
+        const transcriptionLimit = audioEntitlement.plan === "pro" ? 10000 : 5;
         const today = audioWeekKey();
         const now = new Date().toISOString();
         const reservationId = crypto.randomUUID();
@@ -4293,7 +4293,7 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
         const byTopic = await env.DB.prepare("SELECT topic, COUNT(*) AS attempts, AVG(score) AS average, MAX(score) AS best FROM ai_evaluations WHERE user_id = ? GROUP BY topic ORDER BY average ASC").bind(user.id).all();
         const recent = await env.DB.prepare("SELECT id, topic, score, created_at, weak_point_tags_json FROM ai_evaluations WHERE user_id = ? ORDER BY created_at DESC LIMIT 20").bind(user.id).all();
         const entitlement=await getEntitlement(env,user.id);const ev=await readAiUsage(env,user.id,"ai_evaluator"),oral=await readAiUsage(env,user.id,"ai_oral_exam");
-        return json({overall,byTopic:byTopic.results,recent:recent.results,usage:{used:ev.used+oral.used,limit:aiDailyLimit(env,entitlement.plan,"ai_evaluator")+aiDailyLimit(env,entitlement.plan,"ai_oral_exam"),byFeature:{ai_evaluator:{used:ev.used,limit:aiDailyLimit(env,entitlement.plan,"ai_evaluator")},ai_oral_exam:{used:oral.used,limit:aiDailyLimit(env,entitlement.plan,"ai_oral_exam")}}}});
+        return json({overall,byTopic:byTopic.results,recent:recent.results,usage:{used:ev.used,limit:aiDailyLimit(env,entitlement.plan,"ai_evaluator"),plan:entitlement.plan,period:"weekly"}});
       }
       if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
       return json({ error: "not_found" }, 404);

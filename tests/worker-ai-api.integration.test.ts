@@ -522,14 +522,14 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(await usageFor(userId, "ai_evaluator")).toEqual({ used: 1, reserved: 0 });
   });
 
-  it("rejects an Evaluator request at the Free daily limit without calling Gemini", async () => {
+  it("rejects an Evaluator request at the Free weekly limit without calling Gemini", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
-    const today = new Date().toISOString().slice(0, 10);
+    const todayDate = new Date(); todayDate.setUTCDate(todayDate.getUTCDate()-((todayDate.getUTCDay()+6)%7)); const today = todayDate.toISOString().slice(0, 10);
     await env.DB.prepare(
       "INSERT OR IGNORE INTO member_profiles (user_id, display_name) VALUES (?, 'Quota Test')"
     ).bind(userId).run();
     await env.DB.prepare(
-      "INSERT INTO ai_feature_usage (user_id, feature, usage_date, used, reserved) VALUES (?, 'ai_evaluator', ?, 2, 0)"
+      "INSERT INTO ai_feature_usage (user_id, feature, usage_date, used, reserved) VALUES (?, 'ai_evaluator', ?, 1, 0)"
     ).bind(userId, today).run();
     let providerCalls = 0;
     network.use(http.post(GEMINI_URL, () => {
@@ -543,7 +543,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(response.status).toBe(429);
     expect((await response.json() as { error: string }).error).toBe("ai_quota_exceeded");
     expect(providerCalls).toBe(0);
-    expect(await usageFor(userId, "ai_evaluator")).toEqual({ used: 2, reserved: 0 });
+    expect(await usageFor(userId, "ai_evaluator")).toEqual({ used: 1, reserved: 0 });
   });
 
   it("exposes the recalibrated Free and Pro AI quota defaults", async () => {
@@ -551,16 +551,29 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     const response=await exports.default.fetch(new Request("https://example.com/api/entitlements",{headers:{cookie,origin:"https://example.com"}}));
     expect(response.status).toBe(200);
     const body=await response.json() as {features:Record<string,{limit:number}>};
-    expect(body.features.ai_oral_exam.limit).toBe(2);
-    expect(body.features.ai_evaluator.limit).toBe(2);
-    expect(body.features.ai_tutor.limit).toBe(6);
+    expect(body.features.ai_oral_exam.limit).toBe(1);
+    expect(body.features.ai_evaluator.limit).toBe(1);
+    expect(body.features.ai_tutor.limit).toBe(5);
     await env.DB.prepare("UPDATE user_entitlements SET plan='pro',status='active' WHERE user_id=?").bind(userId).run();
     const proResponse=await exports.default.fetch(new Request("https://example.com/api/entitlements",{headers:{cookie,origin:"https://example.com"}}));
     expect(proResponse.status).toBe(200);
     const proBody=await proResponse.json() as {features:Record<string,{limit:number}>};
-    expect(proBody.features.ai_oral_exam.limit).toBe(50);
-    expect(proBody.features.ai_evaluator.limit).toBe(15);
-    expect(proBody.features.ai_tutor.limit).toBe(40);
+    expect(proBody.features.ai_oral_exam.limit).toBe(10000);
+    expect(proBody.features.ai_evaluator.limit).toBe(10000);
+    expect(proBody.features.ai_tutor.limit).toBe(10000);
+  });
+
+  it("reports weekly Evaluator usage accurately in the AI performance summary", async () => {
+    const {cookie,userId}=await createAuthenticatedUser();
+    const weekStart=new Date();weekStart.setUTCHours(0,0,0,0);weekStart.setUTCDate(weekStart.getUTCDate()-((weekStart.getUTCDay()+6)%7));
+    const weekKey=weekStart.toISOString().slice(0,10);
+    await env.DB.prepare("INSERT OR IGNORE INTO member_profiles (user_id, display_name) VALUES (?, 'Summary Test')").bind(userId).run();
+    await env.DB.prepare("INSERT INTO ai_feature_usage (user_id,feature,usage_date,used,reserved) VALUES(?,'ai_evaluator',?,1,0)").bind(userId,weekKey).run();
+    await env.DB.prepare("INSERT INTO ai_feature_usage (user_id,feature,usage_date,used,reserved) VALUES(?,'ai_oral_exam',?,1,0)").bind(userId,weekKey).run();
+    const response=await exports.default.fetch(new Request("https://example.com/api/ai/summary",{headers:{cookie,origin:"https://example.com"}}));
+    expect(response.status).toBe(200);
+    const body=await response.json() as {usage:{used:number;limit:number;plan:string;period:string}};
+    expect(body.usage).toMatchObject({used:1,limit:1,plan:"free",period:"weekly"});
   });
 
   it("blocks new Tutor, Evaluator and Oral Exam starts at the global UTC-day cap without consuming personal credits", async () => {
@@ -704,7 +717,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
       "INSERT OR IGNORE INTO member_profiles (user_id, display_name) VALUES (?, 'Concurrency Test')"
     ).bind(userId).run();
     await env.DB.prepare(
-      "INSERT INTO ai_feature_usage (user_id, feature, usage_date, used, reserved) VALUES (?, 'ai_tutor', ?, 5, 0)"
+      "INSERT INTO ai_feature_usage (user_id, feature, usage_date, used, reserved) VALUES (?, 'ai_tutor', ?, 4, 0)"
     ).bind(userId, today).run();
 
     let providerCalls = 0;
@@ -738,11 +751,11 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     const rejected = requests.find((response) => response.status === 429)!;
     expect((await rejected.json() as { error: string }).error).toBe("ai_quota_exceeded");
     expect(providerCalls).toBe(1);
-    expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 6, reserved: 0 });
+    expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 5, reserved: 0 });
   });
 
 
-  it("allows two concurrent Free Oral Exam starts within the weekly allowance", async () => {
+  it("allows only one concurrent Free Oral Exam start within the weekly allowance", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
     let providerCalls = 0;
     network.use(http.post(GEMINI_URL, () => {
@@ -753,15 +766,16 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
       postAi("/api/ai/oral-exam", cookie, { stage: "start", topic: "Lower limb reconstruction", examProfile: "EBOPRAS" }),
       postAi("/api/ai/oral-exam", cookie, { stage: "start", topic: "Breast reconstruction", examProfile: "EBOPRAS" }),
     ]);
-    expect(requests.map((response) => response.status).sort((a,b)=>a-b)).toEqual([200,200]);
-    const bodies = await Promise.all(requests.map((response) => response.json() as Promise<{sessionId:string}>));
-    expect(bodies.every((body)=>Boolean(body.sessionId))).toBe(true);
-    expect(new Set(bodies.map((body)=>body.sessionId)).size).toBe(2);
-    expect(providerCalls).toBe(2);
+    expect(requests.map((response) => response.status).sort((a,b)=>a-b)).toEqual([200,429]);
+    const accepted = requests.find((response)=>response.status===200)!;
+    const rejected = requests.find((response)=>response.status===429)!;
+    expect((await accepted.json() as {sessionId:string}).sessionId).toBeTruthy();
+    expect((await rejected.json() as {error:string}).error).toBe("ai_quota_exceeded");
+    expect(providerCalls).toBe(1);
     const sessions = await env.DB.prepare("SELECT COUNT(*) AS count FROM ai_oral_exam_sessions WHERE user_id=?")
       .bind(userId).first<{count:number}>();
-    expect(sessions?.count).toBe(2);
-    expect(await usageFor(userId,"ai_oral_exam")).toEqual({used:2,reserved:0});
+    expect(sessions?.count).toBe(1);
+    expect(await usageFor(userId,"ai_oral_exam")).toEqual({used:1,reserved:0});
   });
   it("uses the shared model fallback when translation returns malformed JSON", async () => {
     const { cookie } = await createAuthenticatedUser();
@@ -1521,7 +1535,7 @@ describe("audio transcription reservation safety", () => {
       headers:{cookie,origin:"https://example.com"}
     }));
     expect(response.status).toBe(200);
-    expect(await response.json()).toMatchObject({used:4,limit:10,remaining:6});
+    expect(await response.json()).toMatchObject({used:4,limit:5,remaining:1});
   });
 
   it("deletes legacy audio usage and cascades reservations when an account is deleted", async () => {

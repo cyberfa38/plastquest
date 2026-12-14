@@ -1643,3 +1643,298 @@
 @media(prefers-reduced-motion:reduce){
   .account-card *,.account-theme-card *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+
+/* Premium readability pass — My Progress, Knowledge Check coverage and Search filters. */
+.progress-page{
+  width:100%;
+  max-width:1240px;
+  margin-inline:auto;
+}
+.progress-page>.curriculum-intro{
+  position:relative;
+  overflow:hidden;
+  margin:0 0 20px;
+  padding:clamp(20px,3vw,30px);
+  border:1px solid var(--pq-border-subtle);
+  border-radius:var(--pq-radius-xl);
+  background:
+    radial-gradient(ellipse at 92% 8%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 42%),
+    linear-gradient(145deg,var(--pq-surface-2),var(--pq-surface-1));
+  box-shadow:var(--pq-shadow-card);
+}
+.progress-page>.curriculum-intro .eyebrow{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:var(--accent-text);
+  font-size:var(--pq-text-xs);
+  font-weight:800;
+  letter-spacing:.13em;
+}
+.progress-page>.curriculum-intro h1{
+  margin:10px 0 7px;
+  font-size:clamp(28px,3.5vw,40px);
+}
+.progress-page>.curriculum-intro p{
+  max-width:68ch;
+  margin:0;
+  color:var(--pq-content-secondary);
+  font-size:var(--pq-text-md);
+  line-height:var(--pq-leading-reading);
+}
+.progress-page .ai-progress-panel{
+  margin:0 0 18px;
+  padding:clamp(17px,2.4vw,24px);
+  border:1px solid var(--pq-border-subtle);
+  border-radius:var(--pq-radius-xl);
+  background:linear-gradient(145deg,var(--pq-surface-2),var(--pq-surface-1));
+  box-shadow:var(--pq-shadow-card);
+}
+.progress-page .ai-progress-panel>header{
+  align-items:center;
+  margin-bottom:18px;
+}
+.progress-page .ai-progress-panel>header h2{
+  margin:5px 0 0;
+  font-size:var(--pq-text-xl);
+}
+.progress-page .ai-progress-stats{
+  gap:10px;
+  margin-bottom:18px;
+}
+.progress-page .ai-progress-stats>div{
+  min-width:0;
+  padding:14px 15px;
+  border:1px solid var(--pq-border-subtle);
+  border-radius:var(--pq-radius-md);
+  background:var(--pq-surface-1);
+}
+.progress-page .ai-progress-stats small{
+  color:var(--pq-content-secondary);
+  font-size:var(--pq-text-xs);
+  line-height:1.4;
+}
+.progress-page .ai-progress-stats strong{
+  display:block;
+  margin-top:5px;
+  color:var(--pq-content-primary);
+  font-family:var(--pq-font-display);
+  font-size:clamp(22px,2.5vw,30px);
+  font-variant-numeric:tabular-nums;
+}
+.progress-page .stats-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  margin:18px 0 28px;
+}
+.progress-page .stat-card{
+  position:relative;
+  min-width:0;
+  min-height:132px;
+  overflow:hidden;
+  padding:19px;
+  border:1px solid var(--pq-border-subtle);
+  border-radius:var(--pq-radius-lg);
+  background:
+    radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 54%),
+    linear-gradient(145deg,var(--pq-surface-2),var(--pq-surface-1));
+  box-shadow:var(--pq-shadow-card);
+}
+.progress-page .stat-card:after{
+  position:absolute;
+  right:0;
+  bottom:0;
+  left:0;
+  height:3px;
+  background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 12%,transparent));
+  content:"";
+  opacity:.75;
+}
+.progress-page .stat-label{
+  color:var(--pq-content-secondary);
+  font-size:var(--pq-text-xs);
+  line-height:1.45;
+  letter-spacing:.09em;
+}
+.progress-page .stat-value{
+  margin-top:12px;
+  color:var(--pq-content-primary);
+  font-family:var(--pq-font-display);
+  font-size:clamp(27px,3vw,36px);
+  font-weight:700;
+  line-height:1.1;
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;
+}
+.progress-page .stat-value small{
+  color:var(--pq-content-secondary);
+  font-family:var(--pq-font-body);
+  font-size:var(--pq-text-xs);
+  font-weight:650;
+}
+.progress-page>.section-heading{
+  align-items:center;
+  margin:30px 0 14px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--pq-border-subtle);
+}
+.progress-page>.section-heading .eyebrow{
+  color:var(--accent-text);
+  font-size:var(--pq-text-xs);
+  font-weight:800;
+  letter-spacing:.12em;
+}
+.progress-page>.section-heading h2{
+  margin-top:5px;
+  font-size:var(--pq-text-xl);
+}
+.progress-page .exam-record-card,
+.progress-page .oral-weak-progress,
+.progress-page .exam-empty{
+  border-color:var(--pq-border-subtle);
+  border-radius:var(--pq-radius-lg);
+  background:var(--pq-surface-1);
+  box-shadow:var(--pq-shadow-card);
+}
+.progress-page .exam-record-card{
+  padding:clamp(15px,2vw,20px);
+}
+.progress-page .exam-record-card h3{
+  font-size:var(--pq-text-md);
+}
+.progress-page .exam-record-card header small,
+.progress-page .exam-history,
+.progress-page .exam-history span{
+  color:var(--pq-content-secondary);
+  font-size:var(--pq-text-xs);
+  line-height:1.55;
+}
+.progress-page .oral-weak-progress{
+  padding:clamp(15px,2vw,20px);
+}
+.progress-page .oral-weak-info b,
+.progress-page .oral-weak-list article{
+  color:var(--pq-content-primary);
+}
+.progress-page .oral-weak-info small{
+  color:var(--pq-content-secondary);
+  font-size:var(--pq-text-xs);
+  line-height:1.55;
+}
+.progress-page .exam-empty{
+  padding:18px;
+  color:var(--pq-content-secondary);
+  font-size:var(--pq-text-sm);
+  line-height:var(--pq-leading-reading);
+}
+
+/* Topic Coverage — explicit theme-aware foreground/background pairs. */
+.mcq-coverage-card{
+  padding:clamp(15px,2vw,19px);
+  border-color:var(--pq-border-subtle);
+  border-radius:var(--pq-radius-lg);
+  background:var(--pq-surface-2);
+  color:var(--pq-content-primary);
+}
+.mcq-coverage-card .coverage-heading{
+  align-items:center;
+  gap:10px;
+  margin-bottom:13px;
+}
+.mcq-coverage-card .coverage-heading b{
+  color:var(--accent-text);
+  font-size:var(--pq-text-xs);
+  letter-spacing:.12em;
+}
+.mcq-coverage-card .coverage-heading span{
+  color:var(--pq-content-primary);
+  font-size:var(--pq-text-xs);
+  font-weight:750;
+  text-align:right;
+}
+.mcq-coverage-card .coverage-tags{
+  gap:8px;
+  margin-bottom:12px;
+}
+.mcq-coverage-card .coverage-tag,
+.mcq-coverage-card .coverage-tag.covered{
+  display:inline-flex;
+  align-items:center;
+  max-width:100%;
+  padding:7px 10px;
+  border:1px solid var(--pq-border-strong);
+  border-radius:9px;
+  background:var(--pq-surface-1);
+  color:var(--pq-content-primary);
+  font-size:var(--pq-text-xs);
+  font-weight:650;
+  line-height:1.45;
+  overflow-wrap:anywhere;
+}
+:root[data-theme="light"] .mcq-coverage-card .coverage-tag.covered{
+  border-color:#86D7B0;
+  background:#E7F7EF;
+  color:#145A3A;
+}
+:root[data-theme="dark"] .mcq-coverage-card .coverage-tag.covered{
+  border-color:#287A5B;
+  background:#153B30;
+  color:#B8F1D4;
+}
+.mcq-coverage-card>small{
+  display:block;
+  color:var(--pq-content-secondary);
+  font-size:var(--pq-text-xs);
+  line-height:1.55;
+}
+
+/* Medical Search category chips — never use white text on a surface-colored chip. */
+.knowledge-filters{
+  align-items:center;
+  gap:9px;
+  margin:18px 0 22px;
+}
+.knowledge-filters button{
+  min-height:40px;
+  padding:9px 15px;
+  border:1px solid var(--pq-border-strong);
+  border-radius:var(--pq-radius-pill);
+  background:var(--pq-surface-2);
+  color:var(--pq-content-secondary);
+  font-size:var(--pq-text-sm);
+  font-weight:650;
+  line-height:1.2;
+  transition:background var(--pq-motion-fast),border-color var(--pq-motion-fast),color var(--pq-motion-fast),box-shadow var(--pq-motion-fast);
+}
+.knowledge-filters button:hover{
+  border-color:var(--accent);
+  background:var(--pq-surface-3);
+  color:var(--pq-content-primary);
+}
+.knowledge-filters button.selected{
+  border-color:var(--accent);
+  background:var(--accent-soft);
+  color:var(--accent-text);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 18%,transparent);
+  font-weight:800;
+}
+.knowledge-filters button:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+  box-shadow:var(--pq-focus-ring);
+}
+@media(max-width:700px){
+  .progress-page .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .progress-page .stat-card{min-height:116px;padding:14px}
+  .progress-page .stat-value{font-size:clamp(24px,7vw,30px)}
+  .progress-page .ai-progress-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .progress-page .ai-progress-stats>div{padding:11px 9px}
+  .progress-page .ai-progress-stats strong{font-size:21px}
+  .knowledge-filters{gap:7px}
+  .knowledge-filters button{min-height:42px;padding:9px 12px}
+}
+@media(max-width:380px){
+  .progress-page .stats-grid{grid-template-columns:1fr}
+  .progress-page .ai-progress-stats{grid-template-columns:1fr}
+}

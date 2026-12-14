@@ -1,0 +1,163 @@
+/* PLASTQUEST Premium Design System v1
+ * Semantic tokens and opt-in primitives. Existing legacy variables remain the source
+ * of truth so current screens keep their established light/dark theme behavior.
+ */
+:root{
+  --pq-font-body:'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --pq-font-display:'Space Grotesk','DM Sans',system-ui,sans-serif;
+  --pq-text-xs:clamp(0.6875rem,0.66rem + 0.08vw,0.75rem);
+  --pq-text-sm:clamp(0.8125rem,0.78rem + 0.12vw,0.875rem);
+  --pq-text-md:clamp(0.9375rem,0.9rem + 0.16vw,1rem);
+  --pq-text-lg:clamp(1.0625rem,1rem + 0.24vw,1.1875rem);
+  --pq-text-xl:clamp(1.25rem,1.12rem + 0.45vw,1.5rem);
+  --pq-text-display:clamp(1.75rem,1.35rem + 1.3vw,2.5rem);
+  --pq-leading-tight:1.2;
+  --pq-leading-normal:1.55;
+  --pq-leading-reading:1.72;
+  --pq-space-1:4px;--pq-space-2:8px;--pq-space-3:12px;--pq-space-4:16px;
+  --pq-space-5:20px;--pq-space-6:24px;--pq-space-8:32px;--pq-space-10:40px;
+  --pq-radius-sm:8px;--pq-radius-md:12px;--pq-radius-lg:16px;--pq-radius-xl:20px;--pq-radius-pill:999px;
+  --pq-border-subtle:color-mix(in srgb,var(--border) 76%,transparent);
+  --pq-border-strong:var(--border-strong,var(--border));
+  --pq-surface-1:var(--surface);
+  --pq-surface-2:var(--surface-raised,var(--surface));
+  --pq-surface-3:var(--surface-overlay,var(--surface-raised,var(--surface)));
+  --pq-content-primary:var(--text-primary,var(--text));
+  --pq-content-secondary:var(--text-secondary,var(--text-muted));
+  --pq-content-tertiary:var(--text-subtle,var(--text-muted));
+  --pq-focus-ring:0 0 0 3px color-mix(in srgb,var(--accent) 28%,transparent);
+  --pq-shadow-card:0 8px 24px color-mix(in srgb,var(--shadow-color) 55%,transparent);
+  --pq-shadow-elevated:0 18px 48px color-mix(in srgb,var(--shadow-color) 72%,transparent);
+  --pq-motion-fast:140ms ease;
+  --pq-motion-standard:220ms cubic-bezier(.2,.7,.2,1);
+  --pq-touch-target:44px;
+}
+:root[data-theme="light"]{
+  --pq-shadow-card:0 8px 24px rgba(15,23,42,.055);
+  --pq-shadow-elevated:0 18px 48px rgba(15,23,42,.10);
+}
+:root[data-theme="dark"]{
+  --pq-shadow-card:0 8px 24px rgba(0,0,0,.18);
+  --pq-shadow-elevated:0 18px 48px rgba(0,0,0,.32);
+}
+
+/* Opt-in building blocks for new and progressively migrated screens. */
+.pq-ui-card{
+  min-width:0;
+  border:1px solid var(--pq-border-subtle);
+  border-radius:var(--pq-radius-lg);
+  background:var(--pq-surface-1);
+  color:var(--pq-content-primary);
+  box-shadow:var(--pq-shadow-card);
+}
+.pq-ui-panel{
+  min-width:0;
+  border:1px solid var(--pq-border-subtle);
+  border-radius:var(--pq-radius-md);
+  background:var(--pq-surface-2);
+  color:var(--pq-content-primary);
+}
+.pq-ui-kicker{
+  color:var(--accent-text);
+  font-size:var(--pq-text-xs);
+  font-weight:800;
+  letter-spacing:.13em;
+  line-height:1.35;
+  text-transform:uppercase;
+}
+.pq-ui-reading{
+  max-width:68ch;
+  color:var(--pq-content-secondary);
+  font-size:var(--pq-text-md);
+  line-height:var(--pq-leading-reading);
+  overflow-wrap:break-word;
+}
+.pq-ui-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:var(--pq-space-2);
+  min-height:var(--pq-touch-target);
+  padding:10px 16px;
+  border:1px solid var(--pq-border-strong);
+  border-radius:var(--pq-radius-md);
+  background:var(--pq-surface-2);
+  color:var(--pq-content-primary);
+  font:600 var(--pq-text-sm)/1.25 var(--pq-font-body);
+  text-align:center;
+  cursor:pointer;
+  transition:background var(--pq-motion-fast),border-color var(--pq-motion-fast),transform var(--pq-motion-fast);
+}
+.pq-ui-button:hover{border-color:var(--accent);background:var(--pq-surface-3)}
+.pq-ui-button:active{transform:translateY(1px)}
+.pq-ui-button:disabled{opacity:.48;cursor:not-allowed;transform:none}
+.pq-ui-button-primary{border-color:var(--accent);background:var(--accent-button,var(--accent));color:var(--text-on-accent,#042f2e)}
+.pq-ui-button-primary:hover{border-color:var(--accent-hover);background:var(--accent-hover)}
+.pq-ui-progress{
+  height:7px;
+  overflow:hidden;
+  border-radius:var(--pq-radius-pill);
+  background:var(--pq-surface-3);
+}
+.pq-ui-progress>span{
+  display:block;
+  width:var(--pq-progress,0%);
+  height:100%;
+  border-radius:inherit;
+  background:linear-gradient(90deg,var(--accent),var(--accent-hover));
+  transition:width var(--pq-motion-standard);
+}
+.pq-ui-card :where(img,video,svg){max-width:100%}
+:where(.pq-ui-button,[data-pq-interactive="true"]):focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+  box-shadow:var(--pq-focus-ring);
+}
+
+/* First adoption: Study Room reading surfaces use shared hierarchy and spacing. */
+.lesson-engine{
+  border-color:var(--pq-border-subtle);
+  border-radius:var(--pq-radius-xl);
+  background:var(--pq-surface-1);
+}
+.lesson-hero{padding:var(--pq-space-4) var(--pq-space-2) var(--pq-space-6)}
+.lesson-hero .eyebrow,.lesson-section-label{font-family:var(--pq-font-body);font-weight:800}
+.lesson-hero h1{font-family:var(--pq-font-display);font-size:var(--pq-text-display);line-height:var(--pq-leading-tight);letter-spacing:-.035em}
+.lesson-hero p{max-width:66ch;font-size:var(--pq-text-md);line-height:var(--pq-leading-reading);color:var(--pq-content-secondary)}
+.lesson-meta{font-size:var(--pq-text-xs);font-variant-numeric:tabular-nums}
+.lesson-outline,.lesson-section-card{
+  border-color:var(--pq-border-subtle);
+  border-radius:var(--pq-radius-lg);
+  background:var(--pq-surface-1);
+}
+.lesson-outline button{min-height:var(--pq-touch-target);font-size:var(--pq-text-xs);line-height:1.4}
+.lesson-outline button.active{background:var(--accent-soft);box-shadow:inset 2px 0 0 var(--accent)}
+.lesson-section-card{padding:clamp(16px,2.2vw,24px)}
+.lesson-section-card h2{font-family:var(--pq-font-display);font-size:var(--pq-text-xl);line-height:var(--pq-leading-tight);letter-spacing:-.025em}
+.lesson-section-card>p,.lesson-section-card li{
+  max-width:72ch;
+  color:var(--pq-content-secondary);
+  font-size:var(--pq-text-sm);
+  line-height:var(--pq-leading-reading);
+}
+.lesson-checkpoint{
+  border-color:var(--pq-border-subtle);
+  border-radius:var(--pq-radius-lg);
+  background:var(--pq-surface-2);
+  padding:var(--pq-space-4);
+}
+.lesson-checkpoint>b{font-size:var(--pq-text-sm);font-weight:800}
+.lesson-section-footer{gap:var(--pq-space-3)}
+.lesson-section-card .lesson-section-footer button{min-height:var(--pq-touch-target);border-radius:var(--pq-radius-md)}
+@media(max-width:700px){
+  .lesson-engine{padding:12px;border-radius:var(--pq-radius-lg)}
+  .lesson-hero{padding:var(--pq-space-3) 2px var(--pq-space-4)}
+  .lesson-hero p{font-size:var(--pq-text-sm);line-height:1.6}
+  .lesson-section-card{padding:var(--pq-space-4)}
+  .lesson-section-card>p,.lesson-section-card li{font-size:var(--pq-text-sm);line-height:1.68}
+  .lesson-checkpoint{padding:var(--pq-space-3)}
+}
+@media(prefers-reduced-motion:reduce){
+  .pq-ui-button,.pq-ui-progress>span{transition:none}
+  .pq-ui-button:active{transform:none}
+}

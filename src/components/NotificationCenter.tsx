@@ -124,7 +124,7 @@ export default function NotificationCenter({userId}:{userId?:string}){
    const rect=trigger.getBoundingClientRect();
    const viewportWidth=document.documentElement.clientWidth||window.innerWidth;
    const width=Math.min(360,Math.max(0,viewportWidth-24));
-   const left=Math.max(12,Math.min(rect.right-width,viewportWidth-width-12));
+   const left=Math.max(12,viewportWidth-width-12);
    setPanelPosition({position:'fixed',top:Math.max(8,rect.bottom+8),left,width,maxWidth:width,boxSizing:'border-box'});
   }else setPanelPosition(undefined);
   setOpen(true);

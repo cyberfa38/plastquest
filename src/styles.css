@@ -2249,8 +2249,8 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
  }
  .main>.topbar>.top-actions .pq-notification-center{position:relative;z-index:120;flex:0 0 36px}
  .main>.topbar>.top-actions .pq-notification-panel{
-  position:absolute;top:44px;right:-42px;left:auto;width:min(340px,calc(100vw - 20px));
-  max-width:calc(100vw - 20px);max-height:min(480px,70dvh);border-radius:16px
+  position:absolute;top:44px;right:0;left:auto;width:min(360px,calc(100vw - 24px));
+  max-width:calc(100vw - 24px);box-sizing:border-box;max-height:min(480px,70dvh);border-radius:16px
  }
  .main>.topbar button:focus-visible,.main>.topbar select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 }
@@ -2271,7 +2271,7 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
  .main>.topbar>.top-actions>.profile-button,
  .main>.topbar>.top-actions .pq-notification-trigger{width:33px;height:33px;min-width:33px;min-height:33px}
  .main>.topbar>.top-actions .pq-notification-center{flex-basis:33px}
- .main>.topbar>.top-actions .pq-notification-panel{right:-35px}
+ .main>.topbar>.top-actions .pq-notification-panel{right:0;width:min(360px,calc(100vw - 18px));max-width:calc(100vw - 18px)}
 }
 @media(prefers-reduced-motion:reduce){.main>.topbar *{scroll-behavior:auto;transition:none!important}}
 

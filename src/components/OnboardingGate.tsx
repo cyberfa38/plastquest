@@ -1,12 +1,12 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { ArrowRight, BookOpen, Check, Languages, Sparkles, Stethoscope, Target } from 'lucide-react';
+import { ArrowRight, BookOpen, Brain, Check, Languages, Shield, Sparkles, Target } from 'lucide-react';
 import { setAppLanguage, useI18n, type AppLanguage } from '../i18n';
 import AvatarBuilder from './AvatarBuilder';
 
 type Language = 'English' | 'Türkçe' | 'Español' | 'Deutsch' | 'Français';
 type Level = 'Medical student' | 'Resident' | 'Specialist';
 type Goal = 'EBOPRAS preparation' | 'ABPS preparation' | 'Clinical knowledge' | 'Daily practice';
-type StartAt = 'Case Arena' | 'Flashcards';
+type StartAt = 'AI Oral Exam' | 'Study Room' | 'Flashcards' | 'Examiner Mode';
 const DONE_KEY = 'plastquest-onboarding-v1';
 const START_KEY = 'plastquest-onboarding-next';
 const languageLocale: Record<Language, AppLanguage> = { English: 'en', 'Türkçe': 'tr', Español: 'es', Deutsch: 'de', Français: 'fr' };
@@ -32,7 +32,7 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<Language>(getSavedLanguage);
   const [level, setLevel] = useState<Level>('Resident');
   const [goal, setGoal] = useState<Goal>('EBOPRAS preparation');
-  const [startAt, setStartAt] = useState<StartAt>('Case Arena');
+  const [startAt, setStartAt] = useState<StartAt>('Study Room');
   const [rankingChoice, setRankingChoice] = useState<'join'|'private'|null>(null);
   const tr = language === 'Türkçe';
   const finish = () => {
@@ -69,10 +69,12 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
         <button className={rankingChoice === 'private' ? 'selected' : ''} onClick={() => setRankingChoice('private')}><span>🔒 {tr ? 'Şimdilik gizli kal' : 'Keep my profile private'}<small>{tr ? 'Daha sonra Ayarlar’dan katılabilirsin.' : 'You can join later from your settings.'}</small></span>{rankingChoice === 'private' && <Check size={18}/>}</button>
       </div>
     </> : <>
-      <div className="onboarding-icon"><Target size={22}/></div><h1 id="onboarding-title">{tr ? 'İlk görevine başla' : 'Start your first mission'}</h1><p>{tr ? 'Giriş yapmadan öğrenmeye başlayabilirsin. Hesabını daha sonra bağlayabilirsin.' : 'Start learning now. You can connect an account later to sync your progress.'}</p>
-      <div className="onboarding-options activity-options">
-        <button className={startAt === 'Case Arena' ? 'selected' : ''} onClick={() => setStartAt('Case Arena')}><span><Stethoscope size={19}/> {tr ? 'Günlük klinik vaka' : 'Daily clinical case'}<small>{tr ? 'Bir vaka çözerek başla' : 'Start with a clinical case'}</small></span>{startAt === 'Case Arena' && <Check size={18}/>}</button>
-        <button className={startAt === 'Flashcards' ? 'selected' : ''} onClick={() => setStartAt('Flashcards')}><span><BookOpen size={19}/> Flashcards<small>{tr ? 'Hızlı aktif hatırlama' : 'Quick active recall'}</small></span>{startAt === 'Flashcards' && <Check size={18}/>}</button>
+      <div className="onboarding-icon"><Target size={22}/></div><h1 id="onboarding-title">{tr ? 'İlk görevine başla' : 'Start your first mission'}</h1><p>{tr ? 'İlk olarak hangi deneyimle başlayacağını seç. Diğer modları istediğin zaman keşfedebilirsin.' : 'Choose the first experience you want to try. You can explore the other learning modes any time.'}</p>
+      <div className="onboarding-options activity-options mission-options">
+        <button className={startAt === 'AI Oral Exam' ? 'selected' : ''} onClick={() => setStartAt('AI Oral Exam')}><span><Sparkles size={20}/><b>AI Oral Exam</b><small>{tr ? 'Yapay zekâ ile sözlü sınav pratiği' : 'Practice clinical reasoning and oral answers'}</small></span>{startAt === 'AI Oral Exam' && <Check size={18}/>}</button>
+        <button className={startAt === 'Study Room' ? 'selected' : ''} onClick={() => setStartAt('Study Room')}><span><BookOpen size={20}/><b>Study Room</b><small>{tr ? 'Konuları adım adım öğren' : 'Learn structured plastic surgery topics'}</small></span>{startAt === 'Study Room' && <Check size={18}/>}</button>
+        <button className={startAt === 'Flashcards' ? 'selected' : ''} onClick={() => setStartAt('Flashcards')}><span><Brain size={20}/><b>Flashcards</b><small>{tr ? 'Hızlı aktif hatırlama ve tekrar' : 'Build recall with focused reviews'}</small></span>{startAt === 'Flashcards' && <Check size={18}/>}</button>
+        <button className={startAt === 'Examiner Mode' ? 'selected' : ''} onClick={() => setStartAt('Examiner Mode')}><span><Shield size={20}/><b>{tr ? 'Boss Exam' : 'Boss Exam'}</b><small>{tr ? 'Zamanlı sınav ve bilgi meydan okuması' : 'Test yourself under exam conditions'}</small></span>{startAt === 'Examiner Mode' && <Check size={18}/>}</button>
       </div>
     </>}
     <div className="onboarding-actions">{step > 0 && <button className="onboarding-back" onClick={() => setStep(step - 1)}>{tr ? 'Geri' : 'Back'}</button>}<button className="onboarding-next" onClick={() => step < 4 ? setStep(step + 1) : finish()}>{step < 4 ? (tr ? 'Devam et' : 'Continue') : (tr ? 'Öğrenmeye başla' : 'Start learning')} <ArrowRight size={17}/></button></div>

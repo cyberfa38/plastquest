@@ -3015,3 +3015,85 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
  .mission-options button>span b{font-size:12px}
  .mission-options button small{font-size:9px}
 }
+
+
+/* Study Room memory: constrain long topic labels and keep review actions inside the card. */
+.study-review-summary{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  overflow:hidden;
+}
+.study-review-summary .study-memory-resume{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  box-sizing:border-box;
+  overflow:hidden;
+}
+.study-review-summary .study-memory-resume>span{
+  flex:1 1 auto;
+  width:0;
+  min-width:0;
+  overflow:hidden;
+}
+.study-review-summary .study-memory-resume span small{
+  display:block;
+  max-width:100%;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  line-height:1.4;
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  overflow:hidden;
+}
+.study-review-summary>button:not(.study-memory-resume){
+  width:100%;
+  min-width:0;
+  align-items:flex-start;
+  overflow:hidden;
+}
+.study-review-summary>button:not(.study-memory-resume) small{
+  flex:0 0 auto;
+  white-space:nowrap;
+}
+
+/* Landscape phone/tablet drawer: compact width, full-height scrollable navigation. */
+@media (max-width:1100px) and (orientation:landscape) and (max-height:560px){
+  .sidebar{
+    width:min(296px,calc(100vw - 56px));
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    height:100dvh;
+    max-height:100dvh;
+    overflow:hidden;
+    padding:calc(10px + env(safe-area-inset-top,0px)) 13px calc(8px + env(safe-area-inset-bottom,0px));
+  }
+  .sidebar .brand{
+    flex:0 0 auto;
+    min-width:0;
+    padding:3px 5px 12px;
+  }
+  .sidebar-navigation{
+    display:flex;
+    flex:1 1 0%;
+    flex-direction:column;
+    min-width:0;
+    min-height:0;
+    height:auto;
+    max-height:none;
+    overflow-x:hidden;
+    overflow-y:auto;
+    visibility:visible;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain;
+  }
+  .sidebar .nav-group{flex:0 0 auto;min-width:0}
+  .sidebar .nav-item{width:100%;min-width:0}
+  .sidebar-bottom{flex:0 0 auto;margin-top:8px}
+  .sidebar-backdrop{display:block}
+}

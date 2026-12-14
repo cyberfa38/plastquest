@@ -207,7 +207,7 @@ def test_worker_route_contracts():
         'settleAiReservation(env, user.id, quota.reservationId, "released")',
         'releaseAiIdempotency(env.DB!, idempotencyClaim)',
         'return json({ error: "ai_evaluation_save_failed"',
-        'Your daily evaluation credit has not been consumed.',
+        'Your weekly evaluation credit has not been consumed.',
     ):
         check(fragment in evaluator, f"Evaluator failure refund/idempotency contract missing: {fragment}")
 

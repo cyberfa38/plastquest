@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Check, Lock, RotateCcw, Sparkles, X, ShieldCheck, FileText, Stethoscope } from 'lucide-react';
 import { useI18n } from '../i18n';
 import LegalDocuments, { type LegalDocument } from './LegalDocuments';
@@ -25,6 +25,9 @@ export default function PaywallModal({ open, onClose }: Props) {
   const [purchaseMessage, setPurchaseMessage] = useState('');
   const [purchaseError, setPurchaseError] = useState(false);
   const [legalDocument, setLegalDocument] = useState<LegalDocument | null>(null);
+  const modalRef = useRef<HTMLElement>(null);
+  const legalDialogOpenRef = useRef(false);
+  legalDialogOpenRef.current = legalDocument !== null;
   const { t } = useI18n();
 
   const refreshEntitlements = async () => {
@@ -62,6 +65,33 @@ export default function PaywallModal({ open, onClose }: Props) {
     })();
     return () => { active = false; };
   }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const dialog = modalRef.current;
+    const focusable = () => dialog?.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])') ?? [];
+    const initial = focusable()[0];
+    initial?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (legalDialogOpenRef.current) return;
+      if (event.key === 'Escape') { event.preventDefault(); onClose(); return; }
+      if (event.key !== 'Tab') return;
+      const nodes = Array.from(focusable()).filter(node => node.getAttribute('aria-hidden') !== 'true');
+      if (!nodes.length) { event.preventDefault(); return; }
+      const first = nodes[0], last = nodes[nodes.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !dialog?.contains(document.activeElement))) {
+        event.preventDefault(); last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !dialog?.contains(document.activeElement))) {
+        event.preventDefault(); first.focus();
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      previousFocus?.focus();
+    };
+  }, [open, onClose]);
 
   if (!open) return null;
 
@@ -126,7 +156,7 @@ export default function PaywallModal({ open, onClose }: Props) {
 
   return <>
     <div className="paywall-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
-      <section className="paywall-modal" role="dialog" aria-modal="true" aria-labelledby="paywall-title">
+      <section ref={modalRef} tabIndex={-1} className="paywall-modal" role="dialog" aria-modal="true" aria-labelledby="paywall-title">
         <header className="paywall-header"><div><span className="paywall-kicker"><Sparkles size={14}/> PLASTQUEST PRO</span><h2 id="paywall-title">{t('paywall.title')}</h2><p>{t('paywall.subtitle')}</p></div><button className="paywall-close" onClick={onClose} aria-label="Close"><X size={18}/></button></header>
         <div className="paywall-current-plan">{loading ? 'Loading current plan…' : entitlements ? <>Current plan: <b>{entitlements.plan.toUpperCase()}</b></> : 'Sign in to view your current plan and quota usage'}</div>
         {entitlements?.features && <section className="paywall-quota-grid" aria-label="Daily AI quotas">{[{key:'ai_oral_exam',label:'AI Oral Exam'},{key:'ai_evaluator',label:'AI Evaluator'},{key:'ai_tutor',label:'AI Tutor'}].map(item => { const q = entitlements.features?.[item.key]; return q ? <div key={item.key}><b>{item.label}</b><strong>{q.remaining} / {q.limit}</strong><small>remaining today</small></div> : null; })}</section>}

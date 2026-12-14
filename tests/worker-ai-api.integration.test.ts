@@ -522,14 +522,14 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(await usageFor(userId, "ai_evaluator")).toEqual({ used: 1, reserved: 0 });
   });
 
-  it("rejects an Evaluator request at the Free daily limit without calling Gemini", async () => {
+  it("rejects an Evaluator request at the Free weekly limit without calling Gemini", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
-    const today = new Date().toISOString().slice(0, 10);
+    const todayDate = new Date(); todayDate.setUTCDate(todayDate.getUTCDate()-((todayDate.getUTCDay()+6)%7)); const today = todayDate.toISOString().slice(0, 10);
     await env.DB.prepare(
       "INSERT OR IGNORE INTO member_profiles (user_id, display_name) VALUES (?, 'Quota Test')"
     ).bind(userId).run();
     await env.DB.prepare(
-      "INSERT INTO ai_feature_usage (user_id, feature, usage_date, used, reserved) VALUES (?, 'ai_evaluator', ?, 2, 0)"
+      "INSERT INTO ai_feature_usage (user_id, feature, usage_date, used, reserved) VALUES (?, 'ai_evaluator', ?, 1, 0)"
     ).bind(userId, today).run();
     let providerCalls = 0;
     network.use(http.post(GEMINI_URL, () => {
@@ -543,7 +543,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(response.status).toBe(429);
     expect((await response.json() as { error: string }).error).toBe("ai_quota_exceeded");
     expect(providerCalls).toBe(0);
-    expect(await usageFor(userId, "ai_evaluator")).toEqual({ used: 2, reserved: 0 });
+    expect(await usageFor(userId, "ai_evaluator")).toEqual({ used: 1, reserved: 0 });
   });
 
   it("exposes the recalibrated Free and Pro AI quota defaults", async () => {
@@ -551,16 +551,16 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     const response=await exports.default.fetch(new Request("https://example.com/api/entitlements",{headers:{cookie,origin:"https://example.com"}}));
     expect(response.status).toBe(200);
     const body=await response.json() as {features:Record<string,{limit:number}>};
-    expect(body.features.ai_oral_exam.limit).toBe(2);
-    expect(body.features.ai_evaluator.limit).toBe(2);
-    expect(body.features.ai_tutor.limit).toBe(6);
+    expect(body.features.ai_oral_exam.limit).toBe(1);
+    expect(body.features.ai_evaluator.limit).toBe(1);
+    expect(body.features.ai_tutor.limit).toBe(5);
     await env.DB.prepare("UPDATE user_entitlements SET plan='pro',status='active' WHERE user_id=?").bind(userId).run();
     const proResponse=await exports.default.fetch(new Request("https://example.com/api/entitlements",{headers:{cookie,origin:"https://example.com"}}));
     expect(proResponse.status).toBe(200);
     const proBody=await proResponse.json() as {features:Record<string,{limit:number}>};
-    expect(proBody.features.ai_oral_exam.limit).toBe(50);
-    expect(proBody.features.ai_evaluator.limit).toBe(15);
-    expect(proBody.features.ai_tutor.limit).toBe(40);
+    expect(proBody.features.ai_oral_exam.limit).toBe(10000);
+    expect(proBody.features.ai_evaluator.limit).toBe(10000);
+    expect(proBody.features.ai_tutor.limit).toBe(10000);
   });
 
   it("blocks new Tutor, Evaluator and Oral Exam starts at the global UTC-day cap without consuming personal credits", async () => {
@@ -1521,7 +1521,7 @@ describe("audio transcription reservation safety", () => {
       headers:{cookie,origin:"https://example.com"}
     }));
     expect(response.status).toBe(200);
-    expect(await response.json()).toMatchObject({used:4,limit:10,remaining:6});
+    expect(await response.json()).toMatchObject({used:4,limit:5,remaining:1});
   });
 
   it("deletes legacy audio usage and cascades reservations when an account is deleted", async () => {

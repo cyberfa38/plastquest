@@ -2728,3 +2728,59 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
 @media(prefers-reduced-motion:reduce){
  .lesson-engine *, .lesson-engine *:before, .lesson-engine *:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+
+/* XP micro-feedback: quick, quiet and glanceable; major milestones stay celebratory */
+.reward-toast-wrap.is-xp-only{
+  inset:auto 14px auto auto;
+  top:calc(env(safe-area-inset-top,0px) + 76px);
+  width:auto;height:auto;padding:0;
+  display:flex;justify-content:flex-end;align-items:flex-start;
+  pointer-events:none;
+}
+.reward-toast--micro{
+  width:auto;max-width:112px;min-width:0;
+  padding:7px 11px;border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);
+  border-radius:999px;
+  background:color-mix(in srgb,var(--surface) 76%,transparent);
+  color:var(--accent-text);
+  box-shadow:0 3px 12px rgba(15,23,42,.07);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  font-size:12px;font-weight:700;letter-spacing:.01em;line-height:1.2;
+  animation:xp-micro-in .16s ease-out both;
+}
+:root[data-theme="dark"] .reward-toast--micro{
+  background:color-mix(in srgb,var(--surface) 74%,transparent);
+  border-color:color-mix(in srgb,var(--accent) 24%,transparent);
+  box-shadow:0 3px 14px rgba(0,0,0,.16);
+}
+.reward-toast-wrap.is-xp-only .reward-toast--micro:before{display:none}
+.reward-toast-wrap.is-major-reward{
+  inset:0;width:100%;height:100%;
+  padding:calc(env(safe-area-inset-top,0px) + 12px) 14px 16px;
+  display:flex;justify-content:center;align-items:flex-start;
+  pointer-events:none;
+}
+.reward-toast-wrap.is-major-reward .reward-toast{
+  width:min(340px,calc(100vw - 28px));
+  max-height:34vh;overflow-y:auto;
+  padding:16px 17px 13px;border-radius:18px;
+  background:color-mix(in srgb,var(--surface) 90%,var(--accent-soft));
+  box-shadow:0 10px 30px rgba(15,23,42,.12);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+}
+:root[data-theme="dark"] .reward-toast-wrap.is-major-reward .reward-toast{
+  background:color-mix(in srgb,var(--surface) 91%,#0f766e);
+  box-shadow:0 12px 34px rgba(0,0,0,.3);
+}
+.reward-toast-wrap.is-major-reward .reward-toast:before{display:none}
+.reward-toast-wrap.is-major-reward .reward-toast-icon{font-size:1.8rem;margin:4px 0}
+.reward-toast-wrap.is-major-reward .reward-toast-kicker{font-size:.64rem;letter-spacing:.14em}
+.reward-toast-wrap.is-major-reward .reward-xp{font-size:1.3rem;margin:5px 0}
+.reward-toast-wrap.is-major-reward .reward-toast-footer{margin-top:6px}
+@keyframes xp-micro-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){
+ .reward-toast-wrap.is-xp-only{top:calc(env(safe-area-inset-top,0px) + 70px);right:12px}
+ .reward-toast--micro{padding:6px 10px;font-size:11px}
+ .reward-toast-wrap.is-major-reward .reward-toast{width:min(310px,calc(100vw - 28px));padding:14px 15px 12px}
+}

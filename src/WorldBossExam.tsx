@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, Clock3, Crown, Heart, RotateCcw, Share2, Shield, Skull, Swords, Trophy, Zap } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Clock3, Crown, Heart, RotateCcw, Share2, Shield, Skull, Swords, Trophy, Zap } from 'lucide-react';
 import { errorHaptic, lightImpactHaptic, successHaptic } from './utils/haptics';
 import { getBossWorldQuestionCounts, getBossWorlds, type BossLearnerLevel, type BossMode, type BossQuestion, type BossSession, type BossWorld } from './data/bossExamSources';
 import './styles.boss-exam.css';
@@ -291,7 +291,7 @@ export default function WorldBossExam({ onExamComplete,initialWorldId,challengeI
       </div>}
       <div className="boss-question-actions">{!answered
         ? <button className="complete-topic" disabled={choice === null||answerSubmitting} onClick={() => void resolveAnswer(choice)}><Shield size={15}/> Lock decision</button>
-        : <button className="complete-topic" onClick={nextQuestion}>{questionIndex + 1 === totalQuestions || hearts <= 0 ? 'View battle result' : 'Next question'} <ArrowLeft size={15}/></button>}
+        : <button className="complete-topic" onClick={nextQuestion}>{questionIndex + 1 === totalQuestions || hearts <= 0 ? 'View battle result' : 'Next question'} <ArrowRight size={15}/></button>}
       </div>
       <div className="boss-question-foot"><span>{phases[phaseIndex]}</span><span>{totalQuestions - questionIndex - 1} questions after this</span></div>
     </section>}

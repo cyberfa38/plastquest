@@ -374,5 +374,6 @@
   "dashboard.boardReadiness": "Preparación para el Board",
   "dashboard.medicalSearch": "Búsqueda médica",
   "dashboard.activityLabel": "Tu actividad",
-  "dashboard.learningPlanSummary": "Tu plan de aprendizaje · Enfoque y objetivos diarios"
+  "dashboard.learningPlanSummary": "Tu plan de aprendizaje · Enfoque y objetivos diarios",
+  "dashboard.cardsDueLabel": "tarjetas pendientes"
 }

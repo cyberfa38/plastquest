@@ -356,5 +356,22 @@
   "lessonVisual.before": "Avant",
   "lessonVisual.after": "Après",
   "lessonVisual.hidePins": "Masquer les repères",
-  "lessonVisual.showPins": "Afficher les repères"
+  "lessonVisual.showPins": "Afficher les repères",
+  "dashboard.welcomeOverline": "PLASTQUEST · VOTRE ESPACE PROFESSIONNEL",
+  "dashboard.welcomeTitle": "Le savoir fait progresser la chirurgie.",
+  "dashboard.welcomeDescription": "Approfondissez vos connaissances cliniques, développez vos compétences et échangez avec la communauté de chirurgie plastique.",
+  "dashboard.workspaceEyebrow": "APPRENDRE ET PRATIQUER",
+  "dashboard.workspaceTitle": "Votre espace de travail",
+  "dashboard.oralSubtitle": "Entraînez le raisonnement clinique et la présentation orale",
+  "dashboard.studySubtitle": "Explorez des cours structurés et des connaissances cliniques",
+  "dashboard.bossSubtitle": "Testez vos connaissances avec des défis avancés",
+  "dashboard.communityDescription": "Discussions cliniques, partage d’expérience et liens professionnels",
+  "dashboard.communityExplore": "Explorer",
+  "dashboard.exploreMore": "Explorer davantage · Cas, programme et références",
+  "dashboard.caseArena": "Arène de cas",
+  "dashboard.curriculum": "Programme",
+  "dashboard.freeFlapAtlas": "Atlas des lambeaux libres",
+  "dashboard.boardReadiness": "Préparation au Board",
+  "dashboard.medicalSearch": "Recherche médicale",
+  "dashboard.activityLabel": "Votre activité"
 }

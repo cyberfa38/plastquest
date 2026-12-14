@@ -231,7 +231,7 @@
   "dashboard.legendarySurgeon": "Legendärer Chirurg",
   "dashboard.microsurgery": "Mikrochirurgie",
   "dashboard.flapFamilies": "Lappenfamilien",
-  "dashboard.cardsDue": "Karten fällig",
+  "dashboard.cardsDue": "fällige Karten",
   "dashboard.medicalSearchSubtitle": "Die klinische Wissensbibliothek erkunden",
   "dashboard.oralExamSubtitle": "EBOPRAS / ABPS-Prüfungstraining",
   "dashboard.bossExams": "Boss-Prüfungen",
@@ -258,7 +258,7 @@
   "dashboard.dailyObjectives": "Tages- und Meilensteinziele",
   "dashboard.complete": "abgeschlossen",
   "dashboard.inProgress": "In Bearbeitung",
-  "dashboard.footerTagline": "Lernen. Erinnern. Anwenden. Präsentieren. Verteidigen.",
+  "dashboard.footerTagline": "Lernen. Teilen. Weiterkommen.",
   "dashboard.levelShort": "Lvl.",
   "flapAtlas.category.free": "Freie Lappen",
   "flapAtlas.category.pedicled": "Gestielte, regionale und Muskellappen",
@@ -373,5 +373,6 @@
   "dashboard.freeFlapAtlas": "Freier-Lappen-Atlas",
   "dashboard.boardReadiness": "Board-Vorbereitung",
   "dashboard.medicalSearch": "Medizinische Suche",
-  "dashboard.activityLabel": "Deine Aktivität"
+  "dashboard.activityLabel": "Deine Aktivität",
+  "dashboard.learningPlanSummary": "Dein Lernplan · Tagesfokus und Ziele"
 }

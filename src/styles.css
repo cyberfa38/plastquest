@@ -2168,3 +2168,48 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
   .case-arena .case-card,.case-arena .case-filter button{transition:none}
   .case-arena .case-card:hover{transform:none}
 }
+
+
+/* Premium design-system adoption: Player Profile + Membership */
+.player-profile-page .profile-hero,
+.player-profile-page .profile-section,
+.player-profile-page .skill-tree-panel,
+.player-profile-page .skill-evidence-panel,
+.player-profile-page .achievement-collection,
+.player-profile-page .level-rewards-panel{
+ border-color:var(--pq-border-subtle,var(--border));border-radius:var(--pq-radius-lg,18px);box-shadow:var(--pq-shadow-card,0 8px 24px rgba(0,0,0,.12))
+}
+.player-profile-page .curriculum-intro h1{font-family:var(--pq-font-display,'Space Grotesk',sans-serif);letter-spacing:-.045em}
+.player-profile-page .profile-hero{background:radial-gradient(ellipse at 95% 0%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 44%),linear-gradient(145deg,var(--pq-surface-2,var(--surface-raised)),var(--pq-surface-1,var(--surface)))}
+.player-profile-page .profile-pro-trigger{min-height:40px;padding:9px 13px;border:1px solid var(--pq-border-subtle,var(--border));border-radius:12px;background:var(--pq-surface-2,var(--surface-raised));transition:border-color var(--pq-motion-fast,140ms ease),transform var(--pq-motion-fast,140ms ease)}
+.player-profile-page .profile-pro-trigger:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
+.player-profile-page .profile-subtabs{gap:5px;padding:5px;border:1px solid var(--pq-border-subtle,var(--border));border-radius:14px;background:var(--pq-surface-2,var(--surface-raised))}
+.player-profile-page .profile-subtabs button{min-height:40px;border-radius:10px;transition:background var(--pq-motion-fast,140ms ease),color var(--pq-motion-fast,140ms ease)}
+.player-profile-page .profile-subtabs button.active{background:var(--pq-surface-1,var(--surface));box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.player-profile-page .stat-card{border-color:var(--pq-border-subtle,var(--border));border-radius:var(--pq-radius-md,14px);background:linear-gradient(145deg,var(--pq-surface-2,var(--surface-raised)),var(--pq-surface-1,var(--surface)));box-shadow:var(--pq-shadow-card,0 6px 18px rgba(0,0,0,.1))}
+.player-profile-page .stat-value{font-family:var(--pq-font-display,'Space Grotesk',sans-serif);font-variant-numeric:tabular-nums}
+.player-profile-page .skill-node,.player-profile-page .achievement-badge,.player-profile-page .achievement-card-copy,.player-profile-page .skill-evidence-card{border-radius:var(--pq-radius-md,14px)}
+.membership-page{gap:22px}
+.membership-page .membership-account-section{max-width:1040px;width:100%;margin:0 auto;padding:clamp(17px,3vw,26px);border:1px solid var(--pq-border-subtle,var(--border));border-radius:var(--pq-radius-lg,18px);background:linear-gradient(150deg,var(--pq-surface-2,var(--surface-raised)),var(--pq-surface-1,var(--surface)));box-shadow:var(--pq-shadow-card,0 8px 24px rgba(0,0,0,.12))}
+.membership-page .membership-account-section h2{font-family:var(--pq-font-display,'Space Grotesk',sans-serif);letter-spacing:-.025em}
+.membership-store{gap:18px}
+.membership-store-hero{border-color:var(--pq-border-subtle,var(--border));border-radius:22px;background:radial-gradient(ellipse at 92% 8%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 44%),linear-gradient(145deg,var(--pq-surface-2,var(--surface-raised)),var(--pq-surface-1,var(--surface)));box-shadow:var(--pq-shadow-elevated,0 16px 38px rgba(0,0,0,.18))}
+.membership-store-value,.membership-plans-section,.membership-active-card,.membership-store-legal{border-color:var(--pq-border-subtle,var(--border));border-radius:var(--pq-radius-lg,18px);box-shadow:var(--pq-shadow-card,0 8px 24px rgba(0,0,0,.12))}
+.membership-store-plan{border-color:var(--pq-border-subtle,var(--border));border-radius:var(--pq-radius-lg,18px);background:linear-gradient(150deg,var(--pq-surface-2,var(--surface-raised)),var(--pq-surface-1,var(--surface)))}
+.membership-store-plan.featured{border-color:color-mix(in srgb,var(--accent) 58%,var(--border));box-shadow:0 12px 30px color-mix(in srgb,var(--accent) 12%,transparent)}
+.membership-store-plan button,.membership-active-card button{min-height:46px;border-radius:12px;transition:filter var(--pq-motion-fast,140ms ease),transform var(--pq-motion-fast,140ms ease)}
+.membership-store-plan button:hover,.membership-active-card button:hover{filter:brightness(1.06);transform:translateY(-1px)}
+@media(max-width:700px){
+ .player-profile-page .curriculum-intro h1{font-size:clamp(28px,8vw,36px)}
+ .player-profile-page .profile-hero{padding:15px;border-radius:16px}
+ .player-profile-page .profile-subtabs{margin-inline:-2px}
+ .membership-page{gap:16px}
+ .membership-page .membership-account-section{padding:16px;border-radius:16px}
+ .membership-store{gap:14px}
+ .membership-store-hero{align-items:flex-start;flex-wrap:wrap;padding:18px;border-radius:18px}
+ .membership-store-orb{width:50px;height:50px;flex-basis:50px;border-radius:15px}
+ .membership-store-copy{flex-basis:calc(100% - 70px)}
+ .membership-store-hero>.membership-status-pill{margin-left:0}
+ .membership-store-plans{grid-template-columns:minmax(0,1fr)}
+ .membership-store-plan{padding:17px}
+}

@@ -362,5 +362,22 @@
   "lessonVisual.before": "Önce",
   "lessonVisual.after": "Sonra",
   "lessonVisual.hidePins": "Noktaları gizle",
-  "lessonVisual.showPins": "Noktaları göster"
+  "lessonVisual.showPins": "Noktaları göster",
+  "dashboard.welcomeOverline": "PLASTQUEST · PROFESYONEL ALANIN",
+  "dashboard.welcomeTitle": "Bilgi, cerrahiyi ileri taşır.",
+  "dashboard.welcomeDescription": "Klinik bilgini geliştir, becerilerini keskinleştir ve plastik cerrahi topluluğuyla bağlantı kur.",
+  "dashboard.workspaceEyebrow": "ÖĞREN VE PRATİK YAP",
+  "dashboard.workspaceTitle": "Çalışma alanın",
+  "dashboard.oralSubtitle": "Klinik akıl yürütme ve sözlü sunum pratiği yap",
+  "dashboard.studySubtitle": "Yapılandırılmış dersleri ve klinik bilgiyi keşfet",
+  "dashboard.bossSubtitle": "İleri düzey meydan okumalarla bilgini test et",
+  "dashboard.communityDescription": "Klinik tartışmalar, deneyim paylaşımı ve mesleki bağlantılar",
+  "dashboard.communityExplore": "Keşfet",
+  "dashboard.exploreMore": "Daha fazlası · Vakalar, müfredat ve kaynaklar",
+  "dashboard.caseArena": "Vaka Arenası",
+  "dashboard.curriculum": "Müfredat",
+  "dashboard.freeFlapAtlas": "Serbest Flep Atlası",
+  "dashboard.boardReadiness": "Board Hazırlığı",
+  "dashboard.medicalSearch": "Tıbbi Arama",
+  "dashboard.activityLabel": "Aktiviten"
 }

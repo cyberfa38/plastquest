@@ -26,11 +26,11 @@ The public `/api/auth-debug` route is disabled and returns 404. Do not re-enable
 - Billing readiness is reported as RevenueCat only when the Worker has both `REVENUECAT_WEBHOOK_SECRET` and `REVENUECAT_ENTITLEMENT_ID` configured. This indicates webhook-side configuration, not proof that App Store purchase, renewal, refund or restore flows have passed end-to-end testing.
 - The iOS client also requires its RevenueCat public SDK key and matching product identifiers at build time.
 
-Daily UTC per-account limits (defaults; the Worker may override these with validated environment values):
+Weekly UTC per-account Oral Exam limits and daily limits for other AI features (defaults; the Worker may override these with validated environment values):
 
 | Feature | Free | Pro |
 |---|---:|---:|
-| AI Oral Exam starts | 1 | 10 |
+| AI Oral Exam starts | 2 | 50 |
 | AI Evaluator generations | 2 | 15 |
 | AI Tutor generations | 6 | 40 |
 
@@ -50,7 +50,7 @@ Personal feature overrides are bounded to 10,000; the global budget is bounded t
 
 ## Audio transcription quotas
 
-Daily per-account voice transcription limits are 20 recordings for Free and 60 recordings for Pro. Each recording is limited to six minutes and 12 MB. Pro usage counters are intentionally not displayed in the learner interface; server-side fair-use and abuse safeguards remain active. Failed transcription attempts release their reservation and do not consume a completed recording credit.
+Weekly per-account voice transcription limits are 10 recordings for Free and 150 recordings for Pro. Each recording is limited to six minutes and 12 MB. Pro usage counters are intentionally not displayed in the learner interface; the Pro experience is marketed as unlimited. Server-side fair-use and abuse safeguards remain active. Failed transcription attempts release their reservation and do not consume a completed recording credit.
 
 ## RevenueCat configuration
 

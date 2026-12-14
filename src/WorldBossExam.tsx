@@ -284,9 +284,9 @@ export default function WorldBossExam({ onExamComplete,initialWorldId,challengeI
     {question && <section className="boss-question-card">
       <div className="boss-question-top"><span>{question.topic}</span><span>{question.difficulty.toUpperCase()}{question.criticalSafety ? ' · CRITICAL SAFETY' : ''}</span></div>
       <h2>{question.question}</h2>
-      <div className="boss-answer-options">{question.options.map((option, index) => <button key={index} className={'boss-answer-option ' + (choice === index ? 'selected' : '') + (answered && (challengeId ? lastAnswerCorrect && choice === index : index === question.correct) ? ' correct' : '') + (answered && choice === index && (challengeId ? !lastAnswerCorrect : index !== question.correct) ? ' incorrect' : '')} disabled={answered} onClick={() => { void lightImpactHaptic(); setChoice(index); }}>{option}</button>)}</div>
-      {answered && <div className={'boss-answer-feedback ' + ((challengeId?lastAnswerCorrect:choice === question.correct) && !timedOut ? 'is-correct' : 'is-wrong')}>
-        <b>{timedOut ? 'TIME EXPIRED' : (challengeId?lastAnswerCorrect:choice === question.correct) ? 'DIRECT HIT' : question.criticalSafety ? 'CRITICAL SAFETY ERROR · HEART LOST' : 'BOSS BLOCKED THE ATTACK'}</b>
+      <div className="boss-answer-options">{question.options.map((option, index) => <button key={index} className={'boss-answer-option ' + (choice === index ? 'selected' : '') + (answered && (lastAnswerCorrect === true && choice === index) ? ' correct' : '') + (answered && choice === index && (lastAnswerCorrect === false && choice === index) ? ' incorrect' : '')} disabled={answered} onClick={() => { void lightImpactHaptic(); setChoice(index); }}>{option}</button>)}</div>
+      {answered && <div className={'boss-answer-feedback ' + (lastAnswerCorrect === true && !timedOut ? 'is-correct' : 'is-wrong')}>
+        <b>{timedOut ? 'TIME EXPIRED' : lastAnswerCorrect === true ? 'DIRECT HIT' : question.criticalSafety ? 'CRITICAL SAFETY ERROR · HEART LOST' : 'BOSS BLOCKED THE ATTACK'}</b>
         <p>{challengeId?lastAnswerFeedback:question.feedback}</p>
       </div>}
       <div className="boss-question-actions">{!answered

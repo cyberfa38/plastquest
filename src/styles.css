@@ -2883,7 +2883,7 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
 /* Tablet and landscape navigation: keep the sidebar dismissible and make the full
    navigation list independently scrollable instead of trapping the page in a
    narrow desktop split view. */
-@media (min-width:701px) and (max-width:1100px) and (orientation:landscape),
+@media (min-width:701px) and (max-width:1366px) and (orientation:landscape),
        (max-height:560px) and (orientation:landscape) {
   .app-shell{min-height:100dvh}
   .sidebar{
@@ -2944,7 +2944,7 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
   }
   .main{width:100%;min-width:0}
   .mobile-menu{
-    display:inline-grid;
+    display:inline-grid!important;
     flex:0 0 44px;
     width:44px;
     height:44px;

@@ -2235,7 +2235,10 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
  .main>.topbar>.mobile-brand small{font-size:7px;letter-spacing:.11em}
  .main>.topbar>.breadcrumb{display:none!important}
  .main>.topbar>.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:5px;flex:0 0 auto;min-width:0}
- .main>.topbar>.top-actions>.language-picker{display:none!important}
+ .main>.topbar>.top-actions>.language-picker{display:flex!important;flex:0 0 48px;width:48px;min-width:48px;height:36px;min-height:36px;justify-content:center;gap:2px;padding:0 4px;border-radius:11px;background:var(--pq-surface-2,var(--surface-raised));border-color:var(--pq-border-subtle,var(--border))}
+ .main>.topbar>.top-actions>.language-picker svg{width:14px;height:14px;flex:0 0 14px}
+ .main>.topbar>.top-actions>.language-picker select{width:27px;min-width:27px;font-size:10px;font-weight:800}
+
  .main>.topbar>.top-actions>.theme-switcher{margin:0;flex:0 0 auto}
  .main>.topbar>.top-actions>.theme-switcher button,
  .main>.topbar>.top-actions>.profile-button,
@@ -2259,6 +2262,11 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
  .main>.topbar>.mobile-brand strong{font-size:10px}
  .main>.topbar>.mobile-brand small{font-size:6px}
  .main>.topbar>.top-actions{gap:3px}
+ .main>.topbar>.top-actions>.language-picker{flex-basis:44px;width:44px;min-width:44px;height:33px;min-height:33px}
+ .main>.topbar>.top-actions>.language-picker select{width:25px;min-width:25px;font-size:9px}
+ .main>.topbar>.mobile-brand{overflow:hidden}
+ .main>.topbar>.mobile-brand span{min-width:0;overflow:hidden}
+
  .main>.topbar>.top-actions>.theme-switcher button,
  .main>.topbar>.top-actions>.profile-button,
  .main>.topbar>.top-actions .pq-notification-trigger{width:33px;height:33px;min-width:33px;min-height:33px}

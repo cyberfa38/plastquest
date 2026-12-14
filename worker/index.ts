@@ -867,7 +867,9 @@ async function roundsUserIsBlocked(env: Env, viewerId: string, authorId: string)
 
 type AiFeature = "ai_oral_exam" | "ai_evaluator" | "ai_tutor";
 type EntitlementRow = { plan:"free"|"pro"; status:string; source:string; provider:string|null; product_id:string|null; current_period_start:string|null; current_period_end:string|null };
-const AI_DAILY_LIMITS:Record<"free"|"pro",Record<AiFeature,number>>={free:{ai_oral_exam:1,ai_evaluator:2,ai_tutor:6},pro:{ai_oral_exam:5,ai_evaluator:15,ai_tutor:40}};
+const AI_DAILY_LIMITS:Record<"free"|"pro",Record<AiFeature,number>>={free:{ai_oral_exam:2,ai_evaluator:2,ai_tutor:6},pro:{ai_oral_exam:50,ai_evaluator:15,ai_tutor:40}};
+function usagePeriodKey(feature:AiFeature,now=new Date()):string{const d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()));if(feature==="ai_oral_exam")d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return d.toISOString().slice(0,10)}
+function audioWeekKey(now=new Date()):string{const d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()));d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return d.toISOString().slice(0,10)}
 function boundedPositiveInt(raw:string|undefined,fallback:number,max=100000):number{
  if(typeof raw!=="string"||!/^[1-9]\d*$/.test(raw.trim()))return fallback;
  const value=Number(raw);
@@ -905,9 +907,9 @@ async function settleGlobalAiUsage(env:Env,reservation:GlobalAiReservation,outco
 function aiCapacityPausedPayload(){return{error:"ai_capacity_temporarily_paused",message:"Daily platform AI capacity has been reached for today. Your personal daily credit was not consumed; please try again after 00:00 UTC.",resetsAt:"00:00 UTC"};}
 function activePlan(row:EntitlementRow|null):"free"|"pro"{if(!row||row.plan!=="pro"||!["active","trialing","cancelled"].includes(row.status))return"free";if(row.current_period_end&&Date.parse(row.current_period_end)<=Date.now())return"free";if(row.status==="cancelled"&&!row.current_period_end)return"free";return"pro"}
 async function getEntitlement(env:Env,userId:string){await ensureProfile(env,{id:userId});await env.DB!.prepare("INSERT OR IGNORE INTO user_entitlements(user_id,plan,status,source) VALUES(?,'free','active','default')").bind(userId).run();const [row,profile]=await Promise.all([env.DB!.prepare("SELECT plan,status,source,provider,product_id,current_period_start,current_period_end FROM user_entitlements WHERE user_id=?").bind(userId).first<EntitlementRow>(),env.DB!.prepare("SELECT p.role,u.email FROM member_profiles p LEFT JOIN user u ON u.id=p.user_id WHERE p.user_id=?").bind(userId).first<{role:string;email:string|null}>()]);const adminEmails=(env.TRANSLATION_METRICS_ADMIN_EMAILS||"").split(",").map(value=>value.trim().toLowerCase()).filter(Boolean);const email=(profile?.email||"").trim().toLowerCase();const isAdmin=profile?.role==="admin"||(!!email&&adminEmails.includes(email));return{row,plan:isAdmin?"pro":activePlan(row),isAdmin}}
-async function readAiUsage(env:Env,userId:string,feature:AiFeature,date=new Date().toISOString().slice(0,10)){return await env.DB!.prepare("SELECT used,reserved FROM ai_feature_usage WHERE user_id=? AND feature=? AND usage_date=?").bind(userId,feature,date).first<{used:number;reserved:number}>()||{used:0,reserved:0}}
+async function readAiUsage(env:Env,userId:string,feature:AiFeature,date=usagePeriodKey(feature)){return await env.DB!.prepare("SELECT used,reserved FROM ai_feature_usage WHERE user_id=? AND feature=? AND usage_date=?").bind(userId,feature,date).first<{used:number;reserved:number}>()||{used:0,reserved:0}}
 async function reserveAiUsage(env:Env,userId:string,feature:AiFeature,limit:number){
- const date=new Date().toISOString().slice(0,10),now=new Date().toISOString(),expires=new Date(Date.now()+600000).toISOString(),id=crypto.randomUUID();
+ const date=usagePeriodKey(feature),now=new Date().toISOString(),expires=new Date(Date.now()+600000).toISOString(),id=crypto.randomUUID();
  const results=await env.DB!.batch([
   env.DB!.prepare("UPDATE ai_feature_usage SET reserved=MAX(0,reserved-(SELECT COUNT(*) FROM ai_usage_reservations WHERE user_id=? AND feature=? AND usage_date=? AND status='reserved' AND expires_at<=?)),updated_at=CURRENT_TIMESTAMP WHERE user_id=? AND feature=? AND usage_date=?").bind(userId,feature,date,now,userId,feature,date),
   env.DB!.prepare("UPDATE ai_usage_reservations SET status='expired' WHERE user_id=? AND feature=? AND usage_date=? AND status='reserved' AND expires_at<=?").bind(userId,feature,date,now),
@@ -3929,9 +3931,10 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
         const sessionResult = await requireSession(request, env, url.origin);
         if (sessionResult.ok === false) return sessionResult.response;
         if (!env.DB) return json({ error: "database_not_configured" }, 503);
-        const today = new Date().toISOString().slice(0,10);
+        const today = audioWeekKey();
         const now = new Date().toISOString();
-        const limit = 20;
+        const entitlement = await getEntitlement(env,sessionResult.user.id);
+        const limit = entitlement.plan === "pro" ? 150 : 10;
         try {
           const [usage, active] = await Promise.all([
             env.DB.prepare("SELECT count FROM audio_transcription_usage WHERE user_id=? AND usage_date=?")
@@ -3940,7 +3943,7 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
               .bind(sessionResult.user.id,today,now).first<{count:number}>(),
           ]);
           const used = Number(usage?.count || 0) + Number(active?.count || 0);
-          return json({used,limit,remaining:Math.max(0,limit-used),resetsAt:"00:00 UTC"});
+          return json({used,limit,remaining:Math.max(0,limit-used),plan:entitlement.plan,resetsAt:"Monday 00:00 UTC"});
         } catch { return json({error:"usage_limit_unavailable"},503); }
       }
       if (url.pathname === "/api/audio/transcribe" && request.method === "POST") {
@@ -3954,7 +3957,9 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
         if (!(audio instanceof File) || audio.size < 1) return json({ error: "audio_required" }, 400);
         if (audio.size > 12 * 1024 * 1024) return json({ error: "audio_too_large", message: "Audio must be under 12 MB. Keep recordings under 6 minutes." }, 413);
         const userId = sessionResult.user.id;
-        const today = new Date().toISOString().slice(0,10);
+        const audioEntitlement = await getEntitlement(env,userId);
+        const transcriptionLimit = audioEntitlement.plan === "pro" ? 150 : 10;
+        const today = audioWeekKey();
         const now = new Date().toISOString();
         const reservationId = crypto.randomUUID();
         const expiresAt = new Date(Date.now() + 90_000).toISOString();
@@ -3964,8 +3969,8 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
               .bind(userId,today,now),
             env.DB.prepare("INSERT OR IGNORE INTO audio_transcription_usage(user_id,usage_date,count) SELECT ?,?,0 WHERE EXISTS(SELECT 1 FROM user WHERE id=?)")
               .bind(userId,today,userId),
-            env.DB.prepare("INSERT INTO audio_transcription_reservations(id,user_id,usage_date,status,expires_at) SELECT ?,?,?,'reserved',? WHERE EXISTS(SELECT 1 FROM user WHERE id=?) AND (COALESCE((SELECT count FROM audio_transcription_usage WHERE user_id=? AND usage_date=?),0)+(SELECT COUNT(*) FROM audio_transcription_reservations WHERE user_id=? AND usage_date=? AND status='reserved' AND expires_at>?))<20 AND (SELECT COUNT(*) FROM audio_transcription_reservations WHERE user_id=? AND usage_date=? AND status='reserved' AND expires_at>?)<2")
-              .bind(reservationId,userId,today,expiresAt,userId,userId,today,userId,today,now,userId,today,now),
+            env.DB.prepare("INSERT INTO audio_transcription_reservations(id,user_id,usage_date,status,expires_at) SELECT ?,?,?,'reserved',? WHERE EXISTS(SELECT 1 FROM user WHERE id=?) AND (COALESCE((SELECT count FROM audio_transcription_usage WHERE user_id=? AND usage_date=?),0)+(SELECT COUNT(*) FROM audio_transcription_reservations WHERE user_id=? AND usage_date=? AND status='reserved' AND expires_at>?))<? AND (SELECT COUNT(*) FROM audio_transcription_reservations WHERE user_id=? AND usage_date=? AND status='reserved' AND expires_at>?)<2")
+              .bind(reservationId,userId,today,expiresAt,userId,userId,today,userId,today,now,transcriptionLimit,userId,today,now),
           ]);
           if ((reserved[2]?.meta?.changes ?? 0) !== 1) {
             const [usage, active, account] = await Promise.all([
@@ -3975,7 +3980,7 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
             ]);
             if (!account) return json({error:"session_expired"},401);
             const used = Number(usage?.count || 0) + Number(active?.count || 0);
-            if (used >= 20) return json({error:"daily_transcription_limit",message:"Daily free dictation limit reached (20 recordings). Try again tomorrow."},429);
+            if (used >= transcriptionLimit) return json({error:"daily_transcription_limit",message:"Weekly voice dictation allowance reached."},429);
             return json({error:"transcription_busy",message:"Two recordings are already being processed. Please wait and try again."},429);
           }
         } catch { return json({error:"usage_limit_unavailable"},503); }

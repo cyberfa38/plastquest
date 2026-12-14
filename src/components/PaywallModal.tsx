@@ -6,7 +6,7 @@ import { hasActiveProEntitlement, loadPurchaseOptions, purchasePlan, restorePurc
 
 type Props = { open: boolean; onClose: () => void };
 type Entitlements = { plan: 'free' | 'pro'; features?: Record<string, { limit: number; used: number; reserved: number; remaining: number }> };
-const benefitKeys = ['paywall.benefit.oral','paywall.benefit.evaluator','paywall.benefit.tutor','paywall.benefit.scorecard','paywall.benefit.review'];
+const benefitKeys = ['paywall.benefit.oral','paywall.benefit.voice','paywall.benefit.evaluator','paywall.benefit.tutor','paywall.benefit.scorecard','paywall.benefit.review'];
 
 async function readSessionUserId(): Promise<string | null> {
   const response = await fetch('/api/auth/get-session', { credentials: 'include', cache: 'no-store' });
@@ -159,7 +159,7 @@ export default function PaywallModal({ open, onClose }: Props) {
       <section ref={modalRef} tabIndex={-1} className="paywall-modal" role="dialog" aria-modal="true" aria-labelledby="paywall-title">
         <header className="paywall-header"><div><span className="paywall-kicker"><Sparkles size={14}/> PLASTQUEST PRO</span><h2 id="paywall-title">{t('paywall.title')}</h2><p>{t('paywall.subtitle')}</p></div><button className="paywall-close" onClick={onClose} aria-label="Close"><X size={18}/></button></header>
         <div className="paywall-current-plan">{loading ? 'Loading current plan…' : entitlements ? <>Current plan: <b>{entitlements.plan.toUpperCase()}</b></> : 'Sign in to view your current plan and quota usage'}</div>
-        {entitlements?.features && <section className="paywall-quota-grid" aria-label="Daily AI quotas">{[{key:'ai_oral_exam',label:'AI Oral Exam'},{key:'ai_evaluator',label:'AI Evaluator'},{key:'ai_tutor',label:'AI Tutor'}].map(item => { const q = entitlements.features?.[item.key]; return q ? <div key={item.key}><b>{item.label}</b><strong>{q.remaining} / {q.limit}</strong><small>remaining today</small></div> : null; })}</section>}
+        {entitlements?.features && <section className="paywall-quota-grid" aria-label="AI quotas">{[{key:'ai_oral_exam',label:'AI Oral Exam'},{key:'ai_evaluator',label:'AI Evaluator'},{key:'ai_tutor',label:'AI Tutor'}].map(item => { const q = entitlements.features?.[item.key]; return q ? <div key={item.key}><b>{item.label}</b>{item.key==='ai_oral_exam'&&entitlements.plan==='pro'?<><strong>Unlimited</strong><small>Pro access</small></>:<><strong>{q.remaining} / {q.limit}</strong><small>{item.key==='ai_oral_exam'?'remaining this week':'remaining today'}</small></>}</div> : null; })}</section>}
         <div className="paywall-plans">{planCard('monthly', t('paywall.monthly'), 'Monthly plan')}{planCard('yearly', t('paywall.yearly') + ' · BEST VALUE', 'Annual plan')}</div>
         {!userId && <p className="paywall-billing-note">Sign in to your PLASTQUEST account to link purchases to your entitlement.</p>}
         {availability?.platform === 'ios' && availability.reason === 'products_not_configured' && <p className="paywall-billing-note">RevenueCat is connected, but the current offering or product IDs are not configured yet.</p>}

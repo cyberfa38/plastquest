@@ -904,7 +904,7 @@ async function settleGlobalAiUsage(env:Env,reservation:GlobalAiReservation,outco
   env.DB!.prepare("UPDATE ai_global_usage_reservations SET status=? WHERE id=? AND status='reserved'").bind(outcome,reservation.id)
  ]);
 }
-function aiCapacityPausedPayload(){return{error:"ai_capacity_temporarily_paused",message:"Daily platform AI capacity has been reached for today. Your personal daily credit was not consumed; please try again after 00:00 UTC.",resetsAt:"Monday 00:00 UTC"};}
+function aiCapacityPausedPayload(){return{error:"ai_capacity_temporarily_paused",message:"Daily platform AI capacity has been reached for today. Your personal daily credit was not consumed; please try again after 00:00 UTC.",resetsAt:"00:00 UTC"};}
 function activePlan(row:EntitlementRow|null):"free"|"pro"{if(!row||row.plan!=="pro"||!["active","trialing","cancelled"].includes(row.status))return"free";if(row.current_period_end&&Date.parse(row.current_period_end)<=Date.now())return"free";if(row.status==="cancelled"&&!row.current_period_end)return"free";return"pro"}
 async function getEntitlement(env:Env,userId:string){await ensureProfile(env,{id:userId});await env.DB!.prepare("INSERT OR IGNORE INTO user_entitlements(user_id,plan,status,source) VALUES(?,'free','active','default')").bind(userId).run();const [row,profile]=await Promise.all([env.DB!.prepare("SELECT plan,status,source,provider,product_id,current_period_start,current_period_end FROM user_entitlements WHERE user_id=?").bind(userId).first<EntitlementRow>(),env.DB!.prepare("SELECT p.role,u.email FROM member_profiles p LEFT JOIN user u ON u.id=p.user_id WHERE p.user_id=?").bind(userId).first<{role:string;email:string|null}>()]);const adminEmails=(env.TRANSLATION_METRICS_ADMIN_EMAILS||"").split(",").map(value=>value.trim().toLowerCase()).filter(Boolean);const email=(profile?.email||"").trim().toLowerCase();const isAdmin=profile?.role==="admin"||(!!email&&adminEmails.includes(email));return{row,plan:isAdmin?"pro":activePlan(row),isAdmin}}
 async function readAiUsage(env:Env,userId:string,feature:AiFeature,date=usagePeriodKey(feature)){return await env.DB!.prepare("SELECT used,reserved FROM ai_feature_usage WHERE user_id=? AND feature=? AND usage_date=?").bind(userId,feature,date).first<{used:number;reserved:number}>()||{used:0,reserved:0}}
@@ -3943,7 +3943,7 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
               .bind(sessionResult.user.id,today,now).first<{count:number}>(),
           ]);
           const used = Number(usage?.count || 0) + Number(active?.count || 0);
-          return json({used,limit,remaining:Math.max(0,limit-used),plan:entitlement.plan,resetsAt:"00:00 UTC"});
+          return json({used,limit,remaining:Math.max(0,limit-used),plan:entitlement.plan,resetsAt:"Monday 00:00 UTC"});
         } catch { return json({error:"usage_limit_unavailable"},503); }
       }
       if (url.pathname === "/api/audio/transcribe" && request.method === "POST") {
@@ -3980,7 +3980,7 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
             ]);
             if (!account) return json({error:"session_expired"},401);
             const used = Number(usage?.count || 0) + Number(active?.count || 0);
-            if (used >= transcriptionLimit) return json({error:"daily_transcription_limit",message:"Daily voice dictation allowance reached."},429);
+            if (used >= transcriptionLimit) return json({error:"daily_transcription_limit",message:"Weekly voice dictation allowance reached."},429);
             return json({error:"transcription_busy",message:"Two recordings are already being processed. Please wait and try again."},429);
           }
         } catch { return json({error:"usage_limit_unavailable"},503); }

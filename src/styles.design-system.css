@@ -202,3 +202,104 @@
   transform:none;
   box-shadow:none;
 }
+
+
+/* Site-wide adoption: one visual language across the application shell and content.
+   Keep semantic layouts intact: tables stay tables, reading stays reading, and
+   interactive surfaces retain their component-specific behavior. */
+:root{
+  font-family:var(--pq-font-body);
+  text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+.main>.topbar{
+  background:color-mix(in srgb,var(--surface) 94%,transparent);
+  border-bottom-color:var(--pq-border-subtle);
+  backdrop-filter:saturate(150%) blur(16px);
+  -webkit-backdrop-filter:saturate(150%) blur(16px);
+}
+.sidebar{
+  background:var(--pq-surface-1);
+  border-right-color:var(--pq-border-subtle);
+}
+.sidebar .brand{padding-bottom:clamp(22px,3vh,34px)}
+.sidebar .nav-group{margin-bottom:8px}
+.sidebar .nav-label{
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.14em;
+  color:var(--pq-content-tertiary);
+}
+.sidebar .nav-item{
+  min-height:42px;
+  border-radius:12px;
+  font-family:var(--pq-font-body);
+  font-size:var(--pq-text-sm);
+  font-weight:550;
+  transition:background var(--pq-motion-fast),color var(--pq-motion-fast),transform var(--pq-motion-fast);
+}
+.sidebar .nav-item:hover{background:var(--pq-surface-2);color:var(--pq-content-primary)}
+.sidebar .nav-item.active{
+  background:var(--accent-soft);
+  color:var(--accent-text);
+  box-shadow:inset 2px 0 0 var(--accent);
+  font-weight:750;
+}
+.page :where(h1,h2,h3,h4){
+  font-family:var(--pq-font-display);
+  color:var(--pq-content-primary);
+  text-wrap:balance;
+}
+.page :where(h1){font-weight:650;letter-spacing:-.035em;line-height:var(--pq-leading-tight)}
+.page :where(h2){font-weight:650;letter-spacing:-.025em;line-height:1.25}
+.page :where(h3,h4){font-weight:650;letter-spacing:-.015em;line-height:1.3}
+.page :where(p,li,dd,figcaption){text-wrap:pretty}
+.page :where(button,input,select,textarea){font-family:var(--pq-font-body)}
+.page :where(button):focus-visible,
+.page :where(a):focus-visible,
+.sidebar :where(button,a):focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+  box-shadow:var(--pq-focus-ring);
+}
+.page :where(input,select,textarea){
+  border-radius:var(--pq-radius-md);
+  border-color:var(--pq-border-strong);
+  font-size:var(--pq-text-sm);
+  transition:border-color var(--pq-motion-fast),box-shadow var(--pq-motion-fast),background var(--pq-motion-fast);
+}
+.page :where(input,select,textarea):focus{
+  border-color:var(--accent);
+  box-shadow:var(--pq-focus-ring);
+}
+.page :where(table){
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  color:var(--pq-content-primary);
+  font-size:var(--pq-text-sm);
+  line-height:1.55;
+  font-variant-numeric:tabular-nums;
+}
+.page :where(th){
+  color:var(--pq-content-secondary);
+  font-size:var(--pq-text-xs);
+  font-weight:800;
+  letter-spacing:.055em;
+  text-align:left;
+}
+.page :where(td,th){padding:11px 13px;border-bottom:1px solid var(--pq-border-subtle);vertical-align:top}
+.page :where(tbody tr:last-child td){border-bottom:0}
+.page :where(tbody tr:hover){background:color-mix(in srgb,var(--accent-soft) 42%,transparent)}
+.page :where(hr){border:0;border-top:1px solid var(--pq-border-subtle)}
+@media(max-width:1100px){
+  .page :where(table){display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+@media(max-width:700px){
+  .page :where(h1){letter-spacing:-.03em}
+  .page :where(td,th){padding:10px 11px}
+}
+@media(prefers-reduced-motion:reduce){
+  .sidebar .nav-item,.page :where(input,select,textarea){transition:none}
+}

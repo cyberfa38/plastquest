@@ -742,7 +742,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
   });
 
 
-  it("allows two concurrent Free Oral Exam starts within the weekly allowance", async () => {
+  it("allows only one concurrent Free Oral Exam start within the weekly allowance", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
     let providerCalls = 0;
     network.use(http.post(GEMINI_URL, () => {
@@ -753,15 +753,16 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
       postAi("/api/ai/oral-exam", cookie, { stage: "start", topic: "Lower limb reconstruction", examProfile: "EBOPRAS" }),
       postAi("/api/ai/oral-exam", cookie, { stage: "start", topic: "Breast reconstruction", examProfile: "EBOPRAS" }),
     ]);
-    expect(requests.map((response) => response.status).sort((a,b)=>a-b)).toEqual([200,200]);
-    const bodies = await Promise.all(requests.map((response) => response.json() as Promise<{sessionId:string}>));
-    expect(bodies.every((body)=>Boolean(body.sessionId))).toBe(true);
-    expect(new Set(bodies.map((body)=>body.sessionId)).size).toBe(2);
-    expect(providerCalls).toBe(2);
+    expect(requests.map((response) => response.status).sort((a,b)=>a-b)).toEqual([200,429]);
+    const accepted = requests.find((response)=>response.status===200)!;
+    const rejected = requests.find((response)=>response.status===429)!;
+    expect((await accepted.json() as {sessionId:string}).sessionId).toBeTruthy();
+    expect((await rejected.json() as {error:string}).error).toBe("ai_quota_exceeded");
+    expect(providerCalls).toBe(1);
     const sessions = await env.DB.prepare("SELECT COUNT(*) AS count FROM ai_oral_exam_sessions WHERE user_id=?")
       .bind(userId).first<{count:number}>();
-    expect(sessions?.count).toBe(2);
-    expect(await usageFor(userId,"ai_oral_exam")).toEqual({used:2,reserved:0});
+    expect(sessions?.count).toBe(1);
+    expect(await usageFor(userId,"ai_oral_exam")).toEqual({used:1,reserved:0});
   });
   it("uses the shared model fallback when translation returns malformed JSON", async () => {
     const { cookie } = await createAuthenticatedUser();

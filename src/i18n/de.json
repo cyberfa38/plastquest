@@ -356,5 +356,22 @@
   "lessonVisual.before": "Vorher",
   "lessonVisual.after": "Nachher",
   "lessonVisual.hidePins": "Markierungen ausblenden",
-  "lessonVisual.showPins": "Markierungen anzeigen"
+  "lessonVisual.showPins": "Markierungen anzeigen",
+  "dashboard.welcomeOverline": "PLASTQUEST · DEIN PROFESSIONELLER BEREICH",
+  "dashboard.welcomeTitle": "Wissen bringt die Chirurgie voran.",
+  "dashboard.welcomeDescription": "Vertiefe dein klinisches Wissen, verbessere deine Fähigkeiten und vernetze dich mit der plastisch-chirurgischen Community.",
+  "dashboard.workspaceEyebrow": "LERNEN & ÜBEN",
+  "dashboard.workspaceTitle": "Dein Arbeitsbereich",
+  "dashboard.oralSubtitle": "Klinisches Denken und mündliche Präsentation trainieren",
+  "dashboard.studySubtitle": "Strukturierte Lektionen und klinisches Wissen entdecken",
+  "dashboard.bossSubtitle": "Wissen mit anspruchsvollen Herausforderungen testen",
+  "dashboard.communityDescription": "Klinische Diskussionen, Erfahrungsaustausch und berufliche Kontakte",
+  "dashboard.communityExplore": "Entdecken",
+  "dashboard.exploreMore": "Mehr entdecken · Fälle, Curriculum und Nachschlagewerke",
+  "dashboard.caseArena": "Fall-Arena",
+  "dashboard.curriculum": "Curriculum",
+  "dashboard.freeFlapAtlas": "Freier-Lappen-Atlas",
+  "dashboard.boardReadiness": "Board-Vorbereitung",
+  "dashboard.medicalSearch": "Medizinische Suche",
+  "dashboard.activityLabel": "Deine Aktivität"
 }

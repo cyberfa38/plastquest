@@ -1,4 +1,4 @@
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useRef,useState,type CSSProperties} from 'react';
 import {Bell,Check,Users,Swords,MessageCircle,ChevronRight} from 'lucide-react';
 
 type Notice={
@@ -27,6 +27,7 @@ export default function NotificationCenter({userId}:{userId?:string}){
  const [items,setItems]=useState<Notice[]>([]);
  const [read,setRead]=useState<string[]>(()=>readSignatures(userId));
  const [open,setOpen]=useState(false);
+ const [panelPosition,setPanelPosition]=useState<CSSProperties|undefined>(undefined);
  const [accessState,setAccessState]=useState<AccessState>('loading');
  const [serverUnreadCount,setServerUnreadCount]=useState(0);
  const triggerRef=useRef<HTMLButtonElement>(null);
@@ -116,6 +117,18 @@ export default function NotificationCenter({userId}:{userId?:string}){
   const refresh=()=>void load();window.addEventListener('focus',refresh);
   return()=>{active=false;window.clearInterval(timer);window.removeEventListener('focus',refresh)};
  },[userId]);
+ const togglePanel=()=>{
+  if(open){setOpen(false);return;}
+  const trigger=triggerRef.current;
+  if(trigger&&window.matchMedia('(max-width:700px)').matches){
+   const rect=trigger.getBoundingClientRect();
+   const viewportWidth=document.documentElement.clientWidth||window.innerWidth;
+   const width=Math.min(360,Math.max(0,viewportWidth-24));
+   const left=Math.max(12,viewportWidth-width-12);
+   setPanelPosition({position:'fixed',top:Math.max(8,rect.bottom+8),left,width,maxWidth:width,boxSizing:'border-box'});
+  }else setPanelPosition(undefined);
+  setOpen(true);
+ };
  const unreadCount=items.filter(x=>x.kind!=='rounds'&&!read.includes(x.signature)).length+serverUnreadCount;
  const persistRead=(signatures:string[])=>{const bounded=signatures.slice(-500);setRead(bounded);try{if(userId)localStorage.setItem(STORAGE_KEY+':'+userId,JSON.stringify(bounded));}catch{}};
  const markAll=async()=>{
@@ -137,10 +150,10 @@ export default function NotificationCenter({userId}:{userId?:string}){
   window.dispatchEvent(new CustomEvent('plastquest:navigate',{detail:{page:item.kind==='friend'?'Leaderboard':item.kind==='challenge'?'Friend Challenges':'Rounds'}}));
  };
  return <div className="pq-notification-center">
-  <button ref={triggerRef} className="pq-notification-trigger" type="button" aria-label={unreadCount?'Notifications, '+unreadCount+' unread':'Notifications'} aria-expanded={open} onClick={()=>setOpen(v=>!v)}>
+  <button ref={triggerRef} className="pq-notification-trigger" type="button" aria-label={unreadCount?'Notifications, '+unreadCount+' unread':'Notifications'} aria-expanded={open} onClick={togglePanel}>
    <Bell size={19}/>{unreadCount>0&&<span className="pq-notification-count">{unreadCount>99?'99+':unreadCount}</span>}
   </button>
-  {open&&<section ref={panelRef} className="pq-notification-panel" role="dialog" aria-label="Notifications" aria-modal="false" tabIndex={-1}>
+  {open&&<section ref={panelRef} className="pq-notification-panel" style={panelPosition} role="dialog" aria-label="Notifications" aria-modal="false" tabIndex={-1}>
    <header><div><strong>Notifications</strong><small>{accessState==='loading'?'Checking for updates':unreadCount+' unread'}</small></div>{accessState==='ready'&&items.length>0&&<button type="button" onClick={()=>void markAll()}><Check size={14}/> Mark all read</button>}</header>
    {accessState==='loading'?<p className="pq-notification-empty">Checking your latest updates…</p>:
     accessState==='signed-out'?<p className="pq-notification-empty">Sign in to see friend requests, exam challenges and Rounds activity.</p>:

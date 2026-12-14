@@ -3169,3 +3169,52 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
   .sidebar .mini-profile-text b{font-size:14px}
   .sidebar .mini-profile-text small{font-size:12px}
 }
+
+
+/* Landscape drawer layout: reserve a real scroll region between the brand and
+   profile footer. Grid rows avoid flex-basis/available-height collapse in iOS Safari. */
+@media (max-width:1366px) and (orientation:landscape) and (max-height:600px){
+  .sidebar{
+    display:grid !important;
+    grid-template-rows:auto minmax(0,1fr) auto !important;
+    align-content:stretch !important;
+    height:100vh !important;
+    height:100dvh !important;
+    min-height:0 !important;
+    max-height:100dvh !important;
+    overflow:hidden !important;
+    padding-top:calc(10px + env(safe-area-inset-top,0px)) !important;
+    padding-bottom:calc(8px + env(safe-area-inset-bottom,0px)) !important;
+  }
+  .sidebar .brand{
+    min-height:0 !important;
+    flex:none !important;
+    padding:4px 8px 10px !important;
+  }
+  .sidebar-navigation{
+    display:block !important;
+    width:100% !important;
+    min-height:0 !important;
+    height:auto !important;
+    max-height:none !important;
+    flex:none !important;
+    overflow-x:hidden !important;
+    overflow-y:auto !important;
+    overscroll-behavior-y:contain;
+    -webkit-overflow-scrolling:touch;
+    touch-action:pan-y;
+    scrollbar-width:thin;
+    padding:0 3px 12px !important;
+  }
+  .sidebar .nav-group{flex:none !important;min-width:0}
+  .sidebar .nav-item{min-height:44px;touch-action:manipulation}
+  .sidebar-bottom{
+    min-height:0 !important;
+    flex:none !important;
+    margin:0 !important;
+    padding-top:8px !important;
+    padding-bottom:env(safe-area-inset-bottom,0px) !important;
+    background:var(--surface);
+  }
+  .sidebar-foot{display:none !important}
+}

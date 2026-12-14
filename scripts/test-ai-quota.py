@@ -232,7 +232,7 @@ def test_worker_route_contracts():
     limits = section('const AI_DAILY_LIMITS:', 'function activePlan(')
     for fragment in (
         'ai_oral_exam:1,ai_evaluator:2,ai_tutor:6',
-        'ai_oral_exam:5,ai_evaluator:15,ai_tutor:40',
+        'ai_oral_exam:10,ai_evaluator:15,ai_tutor:40',
     ):
         check(fragment in limits, f"Expected Free/Pro quota limits missing: {fragment}")
 

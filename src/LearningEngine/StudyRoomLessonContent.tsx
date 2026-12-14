@@ -115,7 +115,7 @@ type Props = {
   setStudyStage: Dispatch<SetStateAction<number>>;
   studyRating: number;
   setStudyRating: Dispatch<SetStateAction<number>>;
-  onExit: () => void;
+  onExit: (sectionId?: string | null, progress?: { completed: number; total: number; percent: number; sectionIndex: number }) => void;
   onPilotComplete: () => void;
   onCompleteStep: () => void;
   onCompleteSession: () => void;

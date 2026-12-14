@@ -2213,3 +2213,56 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
  .membership-store-plans{grid-template-columns:minmax(0,1fr)}
  .membership-store-plan{padding:17px}
 }
+
+
+/* Mobile shell consistency pass — final overrides after legacy header rules */
+@media(max-width:700px){
+ .main>.topbar{
+  position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:10px;
+  min-height:64px;height:64px;padding:0 12px;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);
+  border-bottom:1px solid var(--pq-border-subtle,var(--border));
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)
+ }
+ .main>.topbar>.mobile-menu{
+  display:grid;width:40px;height:40px;min-width:40px;flex:0 0 40px;
+  border-radius:13px;background:var(--pq-surface-2,var(--surface-raised));
+  border-color:var(--pq-border-subtle,var(--border))
+ }
+ .main>.topbar>.mobile-brand{display:flex;flex:1 1 auto;min-width:0;margin:0 0 0 2px;gap:8px}
+ .main>.topbar>.mobile-brand img{width:30px;height:30px;border-radius:9px}
+ .main>.topbar>.mobile-brand strong{font-size:11px;letter-spacing:.085em}
+ .main>.topbar>.mobile-brand small{font-size:7px;letter-spacing:.11em}
+ .main>.topbar>.breadcrumb{display:none!important}
+ .main>.topbar>.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:5px;flex:0 0 auto;min-width:0}
+ .main>.topbar>.top-actions>.language-picker{display:none!important}
+ .main>.topbar>.top-actions>.theme-switcher{margin:0;flex:0 0 auto}
+ .main>.topbar>.top-actions>.theme-switcher button,
+ .main>.topbar>.top-actions>.profile-button,
+ .main>.topbar>.top-actions .pq-notification-trigger{
+  display:grid;place-items:center;width:36px;height:36px;min-width:36px;min-height:36px;
+  border-radius:11px;background:var(--pq-surface-2,var(--surface-raised));
+  border:1px solid var(--pq-border-subtle,var(--border));box-shadow:none
+ }
+ .main>.topbar>.top-actions .pq-notification-center{position:relative;z-index:120;flex:0 0 36px}
+ .main>.topbar>.top-actions .pq-notification-panel{
+  position:absolute;top:44px;right:-42px;left:auto;width:min(340px,calc(100vw - 20px));
+  max-width:calc(100vw - 20px);max-height:min(480px,70dvh);border-radius:16px
+ }
+ .main>.topbar button:focus-visible,.main>.topbar select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+}
+@media(max-width:390px){
+ .main>.topbar{gap:7px;padding-inline:9px}
+ .main>.topbar>.mobile-menu{width:36px;height:36px;min-width:36px;flex-basis:36px}
+ .main>.topbar>.mobile-brand{gap:6px}
+ .main>.topbar>.mobile-brand img{width:27px;height:27px}
+ .main>.topbar>.mobile-brand strong{font-size:10px}
+ .main>.topbar>.mobile-brand small{font-size:6px}
+ .main>.topbar>.top-actions{gap:3px}
+ .main>.topbar>.top-actions>.theme-switcher button,
+ .main>.topbar>.top-actions>.profile-button,
+ .main>.topbar>.top-actions .pq-notification-trigger{width:33px;height:33px;min-width:33px;min-height:33px}
+ .main>.topbar>.top-actions .pq-notification-center{flex-basis:33px}
+ .main>.topbar>.top-actions .pq-notification-panel{right:-35px}
+}
+@media(prefers-reduced-motion:reduce){.main>.topbar *{scroll-behavior:auto;transition:none!important}}

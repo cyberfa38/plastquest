@@ -20,7 +20,7 @@ async function readEntitlements(): Promise<Entitlements | null> {
 
 export default function MembershipStore() {
   const { t } = useI18n();
-  const benefits = [1,2,3,4,5,6].map(index => t('membershipStore.benefit' + index));
+  const benefits = [1,2,3,4,5,6,7,8].map(index => t('membershipStore.benefit' + index));
   const [entitlement, setEntitlement] = useState<Entitlements | null>(null);
   const [options, setOptions] = useState<PurchaseOption[]>([]);
   const [available, setAvailable] = useState(false);

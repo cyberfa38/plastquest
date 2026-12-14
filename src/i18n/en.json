@@ -380,5 +380,6 @@
   "dashboard.boardReadiness": "Board Readiness",
   "dashboard.medicalSearch": "Medical Search",
   "dashboard.activityLabel": "Your activity",
-  "dashboard.learningPlanSummary": "Your learning plan · Daily focus and objectives"
+  "dashboard.learningPlanSummary": "Your learning plan · Daily focus and objectives",
+  "dashboard.cardsDueLabel": "cards due"
 }

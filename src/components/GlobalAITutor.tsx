@@ -79,7 +79,7 @@ export default function GlobalAITutor({ page, studyTopic, sectionId, onOpenMembe
       const message = err instanceof Error ? err.message : '';
       const needsAccount = message === 'unauthorized';
       if (needsAccount) setAccountRequired(true);
-      setError(message === 'ai_capacity_temporarily_paused' ? t('ai.capacityPaused') : message === 'ai_quota_exceeded' ? 'You have reached today’s Mentor limit. Your usage will reset tomorrow.' : needsAccount ? 'Create a free PLASTQUEST account to start learning with Mentor.' : 'Mentor is having a brief connection issue. Your message is saved—please try again.');
+      setError(message === 'ai_capacity_temporarily_paused' ? t('ai.capacityPaused') : message === 'ai_quota_exceeded' ? 'You have used your 5 free AI Tutor questions for today. Upgrade to Pro for unlimited AI Tutor access.' : needsAccount ? 'Create a free PLASTQUEST account to start learning with Mentor.' : 'Mentor is having a brief connection issue. Your message is saved—please try again.');
       setFailedQuestion(message === 'ai_quota_exceeded' || needsAccount ? '' : question);
     } finally {
       setBusy(false);

@@ -403,3 +403,231 @@
   .daily-challenge-button,.dashboard-mode-card{transition:none}
   .daily-challenge-button:hover,.dashboard-mode-card:hover{transform:none}
 }
+
+
+/* Case Arena: premium clinical reading and focused exam surfaces. */
+.page.case-arena{
+  --case-reading-size:clamp(14px,1.05vw,16px);
+}
+.case-arena .case-workspace{
+  padding:clamp(16px,2.2vw,26px);
+  border:1px solid var(--pq-border-subtle);
+  border-radius:var(--pq-radius-xl);
+  background:linear-gradient(155deg,var(--pq-surface-1),var(--pq-surface-2));
+  box-shadow:var(--pq-shadow-card);
+}
+.case-arena .case-workspace-head{
+  align-items:flex-start;
+  gap:18px;
+  padding-bottom:18px;
+  border-bottom:1px solid var(--pq-border-subtle);
+}
+.case-arena .case-workspace-head h1{
+  font-family:var(--pq-font-display);
+  font-size:clamp(25px,3vw,34px);
+  font-weight:700;
+  line-height:1.16;
+  letter-spacing:-.035em;
+  margin:8px 0 10px;
+}
+.case-arena .case-subtitle{
+  max-width:68ch;
+  color:var(--pq-content-secondary);
+  font-size:var(--pq-text-sm);
+  line-height:1.65;
+  margin:0;
+}
+.case-arena .case-number{
+  flex-shrink:0;
+  border:1px solid var(--pq-border-subtle);
+  border-radius:var(--pq-radius-pill);
+  background:var(--pq-surface-3);
+  color:var(--accent-text);
+  font-size:var(--pq-text-xs);
+  font-weight:800;
+  letter-spacing:.08em;
+  padding:8px 11px;
+}
+.case-arena .module-tabs{
+  gap:7px;
+  margin:18px 0 12px;
+  padding-bottom:4px;
+  scrollbar-width:thin;
+}
+.case-arena .module-tabs button{
+  min-height:42px;
+  padding:10px 14px;
+  border:1px solid var(--pq-border-subtle);
+  border-radius:var(--pq-radius-pill);
+  background:var(--pq-surface-2);
+  color:var(--pq-content-secondary);
+  font-size:var(--pq-text-xs);
+  font-weight:750;
+  letter-spacing:.025em;
+}
+.case-arena .module-tabs button.active{
+  border-color:color-mix(in srgb,var(--accent) 55%,var(--pq-border-subtle));
+  background:var(--accent-soft);
+  color:var(--accent-text);
+}
+.case-arena .module-section-nav{
+  gap:7px;
+  padding:5px 0 14px;
+}
+.case-arena .module-section-nav button{
+  flex:0 0 auto;
+  min-width:36px;
+  height:36px;
+  border:1px solid var(--pq-border-subtle);
+  border-radius:11px;
+  background:var(--pq-surface-2);
+  color:var(--pq-content-secondary);
+  font-size:var(--pq-text-xs);
+  font-weight:750;
+}
+.case-arena .module-section-nav button.active{
+  border-color:var(--accent);
+  background:var(--accent-soft);
+  color:var(--accent-text);
+  box-shadow:inset 0 -2px 0 var(--accent);
+}
+.case-arena .module-content,
+.case-arena .case-stage{
+  padding:clamp(17px,2.2vw,26px);
+  border:1px solid var(--pq-border-subtle);
+  border-radius:var(--pq-radius-lg);
+  background:var(--pq-surface-1);
+  box-shadow:var(--pq-shadow-card);
+}
+.case-arena .module-content h2,
+.case-arena .case-stage-title h2{
+  font-family:var(--pq-font-display);
+  color:var(--pq-content-primary);
+  font-size:clamp(20px,2vw,25px);
+  font-weight:700;
+  line-height:1.25;
+  letter-spacing:-.025em;
+  margin:8px 0 16px;
+}
+.case-arena .learning-points{gap:13px}
+.case-arena .learning-points li,
+.case-arena .drawing-steps li{
+  color:var(--pq-content-primary);
+  font-size:var(--case-reading-size);
+  line-height:1.72;
+}
+.case-arena .learning-points svg{color:var(--accent);width:17px;height:17px}
+.case-arena .model-paragraph{
+  color:var(--pq-content-primary);
+  font-size:var(--case-reading-size);
+  line-height:1.8;
+  max-width:76ch;
+}
+.case-arena .case-stage>p{
+  color:var(--pq-content-secondary);
+  font-size:var(--pq-text-sm);
+  line-height:1.7;
+}
+.case-arena .case-stage li{
+  color:var(--pq-content-primary);
+  font-size:var(--pq-text-sm);
+  line-height:1.65;
+}
+.case-arena .decision-note,
+.case-arena .oral-phrase,
+.case-arena .case-challenge{
+  padding:15px 17px;
+  border:1px solid var(--pq-border-subtle);
+  border-left:3px solid var(--accent);
+  border-radius:var(--pq-radius-md);
+  background:var(--pq-surface-2);
+}
+.case-arena .decision-note b,
+.case-arena .oral-phrase b,
+.case-arena .case-challenge b{
+  color:var(--accent-text);
+  font-size:var(--pq-text-xs);
+  font-weight:850;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+}
+.case-arena .decision-note p,
+.case-arena .oral-phrase p,
+.case-arena .case-challenge p{
+  color:var(--pq-content-primary);
+  font-size:var(--pq-text-sm);
+  line-height:1.7;
+}
+.case-arena .oral-phrase{
+  border-left-color:var(--pq-success);
+  background:color-mix(in srgb,var(--pq-success) 8%,var(--pq-surface-2));
+}
+.case-arena .exam-question,
+.case-arena .source-box{
+  padding:clamp(15px,2vw,21px);
+  border:1px solid var(--pq-border-subtle);
+  border-radius:var(--pq-radius-lg);
+  background:var(--pq-surface-2);
+}
+.case-arena .exam-question h3{
+  color:var(--pq-content-primary);
+  font-family:var(--pq-font-display);
+  font-size:clamp(17px,1.5vw,20px);
+  font-weight:650;
+  line-height:1.5;
+}
+.case-arena .exam-answer{
+  color:var(--pq-content-primary);
+  font-size:var(--pq-text-sm);
+  line-height:1.75;
+  border-color:var(--pq-border-subtle);
+}
+.case-arena .source-box b{
+  color:var(--pq-content-secondary);
+  font-size:var(--pq-text-xs);
+  letter-spacing:.06em;
+}
+.case-arena .source-box li,
+.case-arena .source-box small{
+  color:var(--pq-content-secondary);
+  font-size:var(--pq-text-xs);
+  line-height:1.65;
+}
+.case-arena .reveal-answer{
+  min-height:40px;
+  padding:9px 14px;
+  border:1px solid var(--pq-border-subtle);
+  border-radius:var(--pq-radius-md);
+  background:var(--pq-surface-1);
+  color:var(--pq-content-primary);
+  font-size:var(--pq-text-xs);
+  font-weight:750;
+}
+.case-arena .case-nav-actions button,
+.case-arena .secondary-action,
+.case-arena .complete-topic{
+  min-height:42px;
+  border-radius:var(--pq-radius-md);
+  font-size:var(--pq-text-xs);
+  font-weight:750;
+}
+.case-arena .back-link{
+  min-height:40px;
+  border-radius:var(--pq-radius-md);
+  font-size:var(--pq-text-sm);
+}
+@media(max-width:700px){
+  .case-arena .case-workspace{padding:14px;border-radius:var(--pq-radius-lg)}
+  .case-arena .case-workspace-head{flex-direction:column;gap:9px}
+  .case-arena .case-workspace-head h1{font-size:25px}
+  .case-arena .module-tabs{margin-top:14px}
+  .case-arena .module-tabs button{min-height:40px;padding:9px 12px}
+  .case-arena .module-content,
+  .case-arena .case-stage{padding:16px}
+  .case-arena .case-nav-actions{flex-wrap:wrap}
+  .case-arena .case-nav-actions>*{flex:1 1 140px}
+}
+@media(prefers-reduced-motion:reduce){
+  .case-arena .module-tabs button,
+  .case-arena .module-section-nav button{transition:none}
+}

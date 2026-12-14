@@ -362,5 +362,15 @@
   "lessonVisual.before": "Before",
   "lessonVisual.after": "After",
   "lessonVisual.hidePins": "Hide pins",
-  "lessonVisual.showPins": "Show pins"
+  "lessonVisual.showPins": "Show pins",
+  "onboarding.missionTitle": "Start your first mission",
+  "onboarding.missionDescription": "Choose the first experience you want to try. You can explore the other learning modes any time.",
+  "onboarding.missionOral": "Practice clinical reasoning and oral answers",
+  "onboarding.missionStudy": "Learn structured plastic surgery topics",
+  "onboarding.missionFlashcards": "Build recall with focused reviews",
+  "onboarding.missionBoss": "Test yourself under exam conditions",
+  "onboarding.back": "Back",
+  "onboarding.continue": "Continue",
+  "onboarding.startLearning": "Start learning",
+  "onboarding.freeToStart": "Free to start · Account creation is optional"
 }

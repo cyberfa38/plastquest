@@ -241,10 +241,12 @@ def test_worker_route_contracts():
 
     limits = section('const AI_DAILY_LIMITS:', 'function activePlan(')
     for fragment in (
-        'ai_oral_exam:2,ai_evaluator:2,ai_tutor:6',
-        'ai_oral_exam:50,ai_evaluator:15,ai_tutor:40',
+        'ai_oral_exam:1,ai_evaluator:1,ai_tutor:5',
+        'ai_oral_exam:10000,ai_evaluator:10000,ai_tutor:10000',
     ):
         check(fragment in limits, f"Expected Free/Pro quota limits missing: {fragment}")
+    check('feature==="ai_oral_exam"||feature==="ai_evaluator"' in WORKER,
+          "AI Oral Exam and AI Evaluator must both use weekly quota periods")
 
     global_migration = ROOT / "migrations" / "0043_ai_global_daily_budget.sql"
     check(global_migration.exists(), "Global AI capacity migration is missing")

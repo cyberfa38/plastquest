@@ -69,15 +69,15 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
         <button className={rankingChoice === 'private' ? 'selected' : ''} onClick={() => setRankingChoice('private')}><span>🔒 {tr ? 'Şimdilik gizli kal' : 'Keep my profile private'}<small>{tr ? 'Daha sonra Ayarlar’dan katılabilirsin.' : 'You can join later from your settings.'}</small></span>{rankingChoice === 'private' && <Check size={18}/>}</button>
       </div>
     </> : <>
-      <div className="onboarding-icon"><Target size={22}/></div><h1 id="onboarding-title">{tr ? 'İlk görevine başla' : 'Start your first mission'}</h1><p>{tr ? 'İlk olarak hangi deneyimle başlayacağını seç. Diğer modları istediğin zaman keşfedebilirsin.' : 'Choose the first experience you want to try. You can explore the other learning modes any time.'}</p>
+      <div className="onboarding-icon"><Target size={22}/></div><h1 id="onboarding-title">{t('onboarding.missionTitle')}</h1><p>{t('onboarding.missionDescription')}</p>
       <div className="onboarding-options activity-options mission-options">
-        <button className={startAt === 'AI Oral Exam' ? 'selected' : ''} onClick={() => setStartAt('AI Oral Exam')}><span><Sparkles size={20}/><b>AI Oral Exam</b><small>{tr ? 'Yapay zekâ ile sözlü sınav pratiği' : 'Practice clinical reasoning and oral answers'}</small></span>{startAt === 'AI Oral Exam' && <Check size={18}/>}</button>
-        <button className={startAt === 'Study Room' ? 'selected' : ''} onClick={() => setStartAt('Study Room')}><span><BookOpen size={20}/><b>Study Room</b><small>{tr ? 'Konuları adım adım öğren' : 'Learn structured plastic surgery topics'}</small></span>{startAt === 'Study Room' && <Check size={18}/>}</button>
-        <button className={startAt === 'Flashcards' ? 'selected' : ''} onClick={() => setStartAt('Flashcards')}><span><Brain size={20}/><b>Flashcards</b><small>{tr ? 'Hızlı aktif hatırlama ve tekrar' : 'Build recall with focused reviews'}</small></span>{startAt === 'Flashcards' && <Check size={18}/>}</button>
-        <button className={startAt === 'Examiner Mode' ? 'selected' : ''} onClick={() => setStartAt('Examiner Mode')}><span><Shield size={20}/><b>{tr ? 'Boss Exam' : 'Boss Exam'}</b><small>{tr ? 'Zamanlı sınav ve bilgi meydan okuması' : 'Test yourself under exam conditions'}</small></span>{startAt === 'Examiner Mode' && <Check size={18}/>}</button>
+        <button className={startAt === 'AI Oral Exam' ? 'selected' : ''} onClick={() => setStartAt('AI Oral Exam')}><span><Sparkles size={20}/><b>AI Oral Exam</b><small>{t('onboarding.missionOral')}</small></span>{startAt === 'AI Oral Exam' && <Check size={18}/>}</button>
+        <button className={startAt === 'Study Room' ? 'selected' : ''} onClick={() => setStartAt('Study Room')}><span><BookOpen size={20}/><b>Study Room</b><small>{t('onboarding.missionStudy')}</small></span>{startAt === 'Study Room' && <Check size={18}/>}</button>
+        <button className={startAt === 'Flashcards' ? 'selected' : ''} onClick={() => setStartAt('Flashcards')}><span><Brain size={20}/><b>Flashcards</b><small>{t('onboarding.missionFlashcards')}</small></span>{startAt === 'Flashcards' && <Check size={18}/>}</button>
+        <button className={startAt === 'Examiner Mode' ? 'selected' : ''} onClick={() => setStartAt('Examiner Mode')}><span><Shield size={20}/><b>{tr ? 'Boss Exam' : 'Boss Exam'}</b><small>{t('onboarding.missionBoss')}</small></span>{startAt === 'Examiner Mode' && <Check size={18}/>}</button>
       </div>
     </>}
-    <div className="onboarding-actions">{step > 0 && <button className="onboarding-back" onClick={() => setStep(step - 1)}>{tr ? 'Geri' : 'Back'}</button>}<button className="onboarding-next" onClick={() => step < 4 ? setStep(step + 1) : finish()}>{step < 4 ? (tr ? 'Devam et' : 'Continue') : (tr ? 'Öğrenmeye başla' : 'Start learning')} <ArrowRight size={17}/></button></div>
-    <div className="onboarding-footnote">{tr ? 'Ücretsiz başlayabilirsin · Hesap oluşturmak isteğe bağlı' : 'Free to start · Account creation is optional'}</div>
+    <div className="onboarding-actions">{step > 0 && <button className="onboarding-back" onClick={() => setStep(step - 1)}>{t('onboarding.back')}</button>}<button className="onboarding-next" onClick={() => step < 4 ? setStep(step + 1) : finish()}>{step < 4 ? t('onboarding.continue') : t('onboarding.startLearning')} <ArrowRight size={17}/></button></div>
+    <div className="onboarding-footnote">{t('onboarding.freeToStart')}</div>
   </section></main>;
 }

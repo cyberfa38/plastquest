@@ -567,6 +567,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     const {cookie,userId}=await createAuthenticatedUser();
     const weekStart=new Date();weekStart.setUTCHours(0,0,0,0);weekStart.setUTCDate(weekStart.getUTCDate()-((weekStart.getUTCDay()+6)%7));
     const weekKey=weekStart.toISOString().slice(0,10);
+    await env.DB.prepare("INSERT OR IGNORE INTO member_profiles (user_id, display_name) VALUES (?, 'Summary Test')").bind(userId).run();
     await env.DB.prepare("INSERT INTO ai_feature_usage (user_id,feature,usage_date,used,reserved) VALUES(?,'ai_evaluator',?,1,0)").bind(userId,weekKey).run();
     await env.DB.prepare("INSERT INTO ai_feature_usage (user_id,feature,usage_date,used,reserved) VALUES(?,'ai_oral_exam',?,1,0)").bind(userId,weekKey).run();
     const response=await exports.default.fetch(new Request("https://example.com/api/ai/summary",{headers:{cookie,origin:"https://example.com"}}));
@@ -716,7 +717,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
       "INSERT OR IGNORE INTO member_profiles (user_id, display_name) VALUES (?, 'Concurrency Test')"
     ).bind(userId).run();
     await env.DB.prepare(
-      "INSERT INTO ai_feature_usage (user_id, feature, usage_date, used, reserved) VALUES (?, 'ai_tutor', ?, 5, 0)"
+      "INSERT INTO ai_feature_usage (user_id, feature, usage_date, used, reserved) VALUES (?, 'ai_tutor', ?, 4, 0)"
     ).bind(userId, today).run();
 
     let providerCalls = 0;
@@ -750,7 +751,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     const rejected = requests.find((response) => response.status === 429)!;
     expect((await rejected.json() as { error: string }).error).toBe("ai_quota_exceeded");
     expect(providerCalls).toBe(1);
-    expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 6, reserved: 0 });
+    expect(await usageFor(userId, "ai_tutor")).toEqual({ used: 5, reserved: 0 });
   });
 
 

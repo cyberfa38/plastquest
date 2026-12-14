@@ -258,7 +258,7 @@
   "dashboard.dailyObjectives": "Objectifs quotidiens et étapes clés",
   "dashboard.complete": "terminé",
   "dashboard.inProgress": "En cours",
-  "dashboard.footerTagline": "Apprendre. Mémoriser. Appliquer. Présenter. Défendre.",
+  "dashboard.footerTagline": "Apprendre. Partager. Progresser.",
   "dashboard.levelShort": "Niv.",
   "flapAtlas.category.free": "Lam​​beaux libres",
   "flapAtlas.category.pedicled": "Lam​​beaux pédiculés, régionaux et musculaires",
@@ -373,5 +373,6 @@
   "dashboard.freeFlapAtlas": "Atlas des lambeaux libres",
   "dashboard.boardReadiness": "Préparation au Board",
   "dashboard.medicalSearch": "Recherche médicale",
-  "dashboard.activityLabel": "Votre activité"
+  "dashboard.activityLabel": "Votre activité",
+  "dashboard.learningPlanSummary": "Votre plan d’apprentissage · Priorités et objectifs du jour"
 }

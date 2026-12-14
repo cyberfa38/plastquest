@@ -2533,3 +2533,36 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
 @media(prefers-reduced-motion:reduce){
   .flashcards-page *, .flashcards-page *:before, .flashcards-page *:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+
+/* Study Room lesson reading system — comfortable long-form typography */
+.lesson-engine .lesson-section-card>p,
+.lesson-engine .lesson-section-card>ul{
+  color:#475569;
+  font-size:15px;
+  font-weight:500;
+  line-height:1.78;
+  letter-spacing:0;
+}
+.lesson-engine .lesson-section-card>p{margin:14px 0 18px}
+.lesson-engine .lesson-section-card>ul{padding-left:22px;margin:14px 0 20px}
+.lesson-engine .lesson-section-card>ul li{padding-left:3px;margin:0 0 7px}
+.lesson-engine .lesson-section-type{font-size:12px;font-weight:600;color:#64748B}
+.lesson-engine .lesson-checkpoint{padding:16px;border-radius:14px}
+.lesson-engine .lesson-checkpoint>b{display:block;font-size:15px;font-weight:750;line-height:1.4;letter-spacing:.01em}
+.lesson-engine .lesson-checkpoint>p{font-size:15px;font-weight:500;line-height:1.6;color:#1E293B;margin:12px 0 14px}
+.lesson-engine .lesson-checkpoint>button{min-height:42px;padding:9px 14px;font-size:13px;font-weight:650}
+.lesson-engine .lesson-checkpoint .lesson-checkpoint-answer{font-size:14px;line-height:1.7;font-weight:500}
+.lesson-engine .lesson-checkpoint .lesson-checkpoint-answer small{font-size:13px;line-height:1.7}
+:root[data-theme="dark"] .lesson-engine .lesson-section-card>p,
+:root[data-theme="dark"] .lesson-engine .lesson-section-card>ul{color:#CBD5E1}
+:root[data-theme="dark"] .lesson-engine .lesson-section-type{color:#A8B5C9}
+:root[data-theme="dark"] .lesson-engine .lesson-checkpoint>p{color:#F1F5F9}
+@media(max-width:600px){
+  .lesson-engine .lesson-section-card>p,
+  .lesson-engine .lesson-section-card>ul{font-size:15.5px;line-height:1.8}
+  .lesson-engine .lesson-section-card>ul{padding-left:21px}
+  .lesson-engine .lesson-checkpoint{padding:16px}
+  .lesson-engine .lesson-checkpoint>b{font-size:15px}
+  .lesson-engine .lesson-checkpoint>p{font-size:15.5px;line-height:1.62}
+}

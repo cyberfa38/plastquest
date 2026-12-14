@@ -42,3 +42,7 @@
   .local-detail-layout{grid-template-columns:minmax(0,1fr)}
   .local-image-stage{width:100%;aspect-ratio:4/3}
 }
+
+
+/* The local catalogue is a single-child view; let it occupy the full atlas desktop grid. */
+.flap-atlas-layout.is-local-catalog > .local-cutaneous-catalog{grid-column:1/-1;width:100%;max-width:none;min-width:0}

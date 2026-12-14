@@ -26,6 +26,8 @@ export default function PaywallModal({ open, onClose }: Props) {
   const [purchaseError, setPurchaseError] = useState(false);
   const [legalDocument, setLegalDocument] = useState<LegalDocument | null>(null);
   const modalRef = useRef<HTMLElement>(null);
+  const legalDialogOpenRef = useRef(false);
+  legalDialogOpenRef.current = legalDocument !== null;
   const { t } = useI18n();
 
   const refreshEntitlements = async () => {
@@ -72,6 +74,7 @@ export default function PaywallModal({ open, onClose }: Props) {
     const initial = focusable()[0];
     initial?.focus();
     const onKeyDown = (event: KeyboardEvent) => {
+      if (legalDialogOpenRef.current) return;
       if (event.key === 'Escape') { event.preventDefault(); onClose(); return; }
       if (event.key !== 'Tab') return;
       const nodes = Array.from(focusable()).filter(node => node.getAttribute('aria-hidden') !== 'true');

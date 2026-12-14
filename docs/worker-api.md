@@ -26,31 +26,31 @@ The public `/api/auth-debug` route is disabled and returns 404. Do not re-enable
 - Billing readiness is reported as RevenueCat only when the Worker has both `REVENUECAT_WEBHOOK_SECRET` and `REVENUECAT_ENTITLEMENT_ID` configured. This indicates webhook-side configuration, not proof that App Store purchase, renewal, refund or restore flows have passed end-to-end testing.
 - The iOS client also requires its RevenueCat public SDK key and matching product identifiers at build time.
 
-Weekly UTC per-account Oral Exam limits and daily limits for other AI features (defaults; the Worker may override these with validated environment values):
+Weekly UTC per-account limits for AI Oral Exam and AI Evaluator, plus a daily AI Tutor limit (defaults; the Worker may override these with validated environment values):
 
 | Feature | Free | Pro |
 |---|---:|---:|
-| AI Oral Exam starts | 2 | 50 |
-| AI Evaluator generations | 2 | 15 |
-| AI Tutor generations | 6 | 40 |
+| AI Oral Exam starts | 1 per week | Unlimited (hidden fair-use safeguard) |
+| AI Evaluator generations | 1 per week | Unlimited (hidden fair-use safeguard) |
+| AI Tutor generations | 5 per day | Unlimited (hidden fair-use safeguard) |
 
-Oral Exam allowance is consumed once when a session starts, not once per follow-up turn. The weekly period resets Monday at 00:00 UTC. Tutor and Evaluator each consume one personal credit per successful generation. `GET /api/entitlements` reports the effective limits and remaining credits.
+Oral Exam allowance is consumed once when a session starts, not once per follow-up turn. Oral Exam and Evaluator weekly periods reset Monday at 00:00 UTC; Tutor resets daily. Each consumes one personal credit per successful generation. `GET /api/entitlements` reports the effective limits, remaining credits and each feature's period. Pro is presented as Unlimited; the Worker retains high, non-user-facing fair-use safeguards and a shared global capacity budget.
 
 The platform also enforces a shared global capacity budget of **400 generation requests per UTC day** by default across Tutor, Evaluator and every Oral Exam start/continue/recover turn. An already-started Oral Exam turn may use a bounded 15% grace buffer (up to 460 total) so a viva is not stranded by unrelated traffic. The global counter is aggregate-only: it stores no user IDs, prompts, answers or clinical text.
 
 Both personal and global capacity use atomic D1 reservations with a 10-minute expiry. Expired reservations are reclaimed on the next reservation attempt. Idempotent replays are returned before either reservation is made. A global-capacity rejection returns `503 ai_capacity_temporarily_paused`, releases any personal reservation, and does not consume the learner's daily credit. If Gemini returns an error, times out, produces invalid JSON/schema, or all models are cooling down, the personal credit is released. The global reservation is committed only after `callGemini` returns a valid generated response; if no valid provider generation succeeds, it is released. This deliberately counts one accepted provider generation per learner request rather than counting each model fallback attempt.
 
 Optional Worker overrides (positive integers only; invalid, zero, negative, fractional or out-of-range values fall back to defaults):
-- `AI_FREE_ORAL_LIMIT` (default 2 per week), `AI_PRO_ORAL_LIMIT` (default 50 per week)
-- `AI_FREE_EVAL_LIMIT` (default 2), `AI_PRO_EVAL_LIMIT` (default 15)
-- `AI_FREE_TUTOR_LIMIT` (default 6), `AI_PRO_TUTOR_LIMIT` (default 40)
+- `AI_FREE_ORAL_LIMIT` (default 1 per week), `AI_PRO_ORAL_LIMIT` (default 10,000 hidden fair-use threshold)
+- `AI_FREE_EVAL_LIMIT` (default 1 per week), `AI_PRO_EVAL_LIMIT` (default 10,000 hidden fair-use threshold)
+- `AI_FREE_TUTOR_LIMIT` (default 5 per day), `AI_PRO_TUTOR_LIMIT` (default 10,000 hidden fair-use threshold)
 - `AI_GLOBAL_DAILY_BUDGET` (default 400; active Oral Exam continuation/recovery may use the 15% grace buffer)
 
 Personal feature overrides are bounded to 10,000; the global budget is bounded to 1,000,000. Configure them as Worker variables to adjust limits later without changing code.
 
 ## Audio transcription quotas
 
-Weekly per-account voice transcription limits are 10 recordings for Free and 150 recordings for Pro. Each recording is limited to six minutes and 12 MB. Pro usage counters are intentionally not displayed in the learner interface; the Pro experience is marketed as unlimited. Server-side fair-use and abuse safeguards remain active. Failed transcription attempts release their reservation and do not consume a completed recording credit.
+Weekly per-account voice transcription limits are 5 recordings for Free and a high, hidden fair-use threshold for Pro (10,000). Each recording is limited to six minutes and 12 MB. Pro usage counters are intentionally not displayed in the learner interface; the Pro experience is marketed as unlimited. Server-side fair-use and abuse safeguards remain active. Failed transcription attempts release their reservation and do not consume a completed recording credit.
 
 ## RevenueCat configuration
 

@@ -258,7 +258,7 @@
   "dashboard.dailyObjectives": "Objetivos diarios y de progreso",
   "dashboard.complete": "completado",
   "dashboard.inProgress": "En curso",
-  "dashboard.footerTagline": "Aprende. Recuerda. Aplica. Presenta. Defiende.",
+  "dashboard.footerTagline": "Aprende. Comparte. Avanza.",
   "dashboard.levelShort": "Niv.",
   "flapAtlas.category.free": "Colgajos libres",
   "flapAtlas.category.pedicled": "Colgajos pediculados, regionales y musculares",
@@ -373,5 +373,6 @@
   "dashboard.freeFlapAtlas": "Atlas de colgajos libres",
   "dashboard.boardReadiness": "Preparación para el Board",
   "dashboard.medicalSearch": "Búsqueda médica",
-  "dashboard.activityLabel": "Tu actividad"
+  "dashboard.activityLabel": "Tu actividad",
+  "dashboard.learningPlanSummary": "Tu plan de aprendizaje · Enfoque y objetivos diarios"
 }

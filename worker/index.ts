@@ -3919,7 +3919,7 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
           await settleAiReservation(env, user.id, quota.reservationId, "released");
           await releaseAiIdempotency(env.DB!, idempotencyClaim).catch(() => {});
           console.error("ai_evaluation_save_failed", error instanceof Error ? error.message : "unknown");
-          return json({ error: "ai_evaluation_save_failed", message: "Your evaluation could not be saved. Your daily evaluation credit has not been consumed." }, 503);
+          return json({ error: "ai_evaluation_save_failed", message: "Your evaluation could not be saved. Your weekly evaluation credit has not been consumed." }, 503);
         }
         await settleAiReservation(env, user.id, quota.reservationId, "committed");
         const usageAfter = await readAiUsage(env, user.id, "ai_evaluator", today);

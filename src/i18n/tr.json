@@ -237,7 +237,7 @@
   "dashboard.legendarySurgeon": "Efsane Cerrah",
   "dashboard.microsurgery": "Mikrocerrahi",
   "dashboard.flapFamilies": "flep ailesi",
-  "dashboard.cardsDue": "bekleyen kart",
+  "dashboard.cardsDue": "tekrar bekleyen kart",
   "dashboard.medicalSearchSubtitle": "Klinik bilgi kütüphanesini keşfet",
   "dashboard.oralExamSubtitle": "EBOPRAS / ABPS sözlü sınav pratiği",
   "dashboard.bossExams": "Boss Sınavları",
@@ -380,5 +380,6 @@
   "dashboard.boardReadiness": "Board Hazırlığı",
   "dashboard.medicalSearch": "Tıbbi Arama",
   "dashboard.activityLabel": "Aktiviten",
-  "dashboard.learningPlanSummary": "Öğrenme planın · Günlük odak ve hedefler"
+  "dashboard.learningPlanSummary": "Öğrenme planın · Günlük odak ve hedefler",
+  "dashboard.cardsDueLabel": "tekrar bekleyen kart"
 }

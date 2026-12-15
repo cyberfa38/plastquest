@@ -431,5 +431,9 @@
   "audio.history": "Listening history",
   "audio.resume": "Resume where you left off",
   "audio.close": "Hide player",
-  "audio.stop": "Stop"
+  "audio.stop": "Stop",
+  "audio.cloudVoice": "Cloud TTS",
+  "audio.cloudPreferred": "Cloud TTS preferred",
+  "audio.fallbackQuota": "Monthly cloud quota reached. Continuing with your device voice.",
+  "audio.fallbackUnavailable": "Cloud TTS is temporarily unavailable. Continuing with your device voice."
 }

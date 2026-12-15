@@ -112,4 +112,17 @@ describe('mergeProgressStates', () => {
     expect(merged.studyProgress.breast).toMatchObject({ attempts: 2, mastery: 70, recallRating: 4, applyRating: 3 });
   });
 
+  it('combines guest progress with existing account and cloud progress', () => {
+    const guest = { completedTopics: ['Hand Surgery'], rewardLedger: ['quest:guest'], xp: 80, studyProgress: { hand: { attempts: 2, mastery: 60, lastStudied: '2026-12-12T10:00:00Z' } } };
+    const account = { completedTopics: ['Breast'], rewardLedger: ['quest:account'], xp: 120, studyProgress: { breast: { attempts: 1, mastery: 40, lastStudied: '2026-12-11T10:00:00Z' } } };
+    const cloud = { completedTopics: ['Burns'], rewardLedger: ['quest:cloud'], xp: 150 };
+    const localWithGuest = mergeProgressStates(guest, account);
+    const merged = mergeProgressStates(localWithGuest, cloud);
+    expect(merged.completedTopics).toEqual(['Burns', 'Breast', 'Hand Surgery']);
+    expect(merged.rewardLedger).toEqual(['quest:cloud', 'quest:account', 'quest:guest']);
+    expect(merged.studyProgress).toHaveProperty('hand');
+    expect(merged.studyProgress).toHaveProperty('breast');
+    expect(merged.xp).toBe(150);
+  });
+
 });

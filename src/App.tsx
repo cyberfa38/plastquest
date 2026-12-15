@@ -246,13 +246,18 @@ export default function App(){
     const envelope=await response.json() as {synced?:boolean;snapshot?:{id?:string}|null;progress?:{progress?:unknown}|null};
     if(!active)return;
     needsInitialSync=!envelope.synced||!envelope.snapshot?.id;
-    const local=loadState(accountKey);
+    const accountLocal=loadState(accountKey);
+    const guestMigrationKey='plastquest-guest-progress-migrated:v1';
+    const guestAlreadyMigrated=localStorage.getItem(guestMigrationKey)==='1';
+    const guestLocal=guestAlreadyMigrated?normalizeAppState({}):loadState('plastquest-state:guest');
+    const local=guestAlreadyMigrated?accountLocal:mergeProgressStates(guestLocal,accountLocal) as AppState;
     const remoteState=envelope.progress&&isRecord(envelope.progress)?envelope.progress.progress:undefined;
     const merged=mergeProgressStates(local,remoteState) as AppState;
     syncRef.snapshotId=envelope.snapshot?.id||null;
     latestStateRef.current=merged;
     const mergedSerialized=JSON.stringify(merged);
     if(localStorage.getItem(accountKey)!==mergedSerialized){localStorage.setItem(accountKey,mergedSerialized);setState(merged);needsInitialSync=false;}
+    if(!guestAlreadyMigrated)localStorage.setItem(guestMigrationKey,'1');
    }catch(error){
     console.warn('[PLASTQUEST progress sync] Initial cloud restore unavailable; local progress remains available.',error);
    }finally{if(active){syncRef.ready=true;if(needsInitialSync)setState(current=>({...current}));}}

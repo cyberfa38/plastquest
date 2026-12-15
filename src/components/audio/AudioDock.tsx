@@ -49,13 +49,20 @@ export default function AudioDock() {
   }, []);
 
   useEffect(() => {
-    if (!track) return;
-    if (snapshot.state === 'ended') {
-      try {
-        const raw = JSON.parse(localStorage.getItem('plastquest-audio-resume-v1') || '{}');
-        if (raw.trackId === track.trackId) localStorage.setItem('plastquest-audio-resume-v1', JSON.stringify({ ...raw, state: 'ended', chunkIndex: snapshot.chunkIndex, updatedAt: new Date().toISOString() }));
-      } catch { /* Resume history is optional. */ }
-    }
+    if (!track || !['playing', 'paused', 'ended'].includes(snapshot.state)) return;
+    try {
+      const raw = JSON.parse(localStorage.getItem('plastquest-audio-resume-v1') || '{}');
+      const saved = raw.trackId === track.trackId ? raw : {};
+      localStorage.setItem('plastquest-audio-resume-v1', JSON.stringify({
+        ...saved,
+        trackId: track.trackId,
+        title: track.title,
+        language: track.language,
+        state: snapshot.state,
+        chunkIndex: snapshot.chunkIndex,
+        updatedAt: new Date().toISOString()
+      }));
+    } catch { /* Resume history is optional. */ }
   }, [snapshot.state, snapshot.chunkIndex, track]);
 
   useEffect(() => {

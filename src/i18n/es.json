@@ -407,5 +407,18 @@
   "onboarding.keepPrivateDescription": "Puedes unirte más adelante desde los ajustes.",
   "onboarding.avatarTitle": "Crea tu avatar de cirujano",
   "onboarding.avatarDescription": "Elige tu aspecto, peinado, vello facial y accesorios. Puedes cambiarlo cuando quieras.",
-  "onboarding.avatarBuilderTitle": "Diseña tu personaje"
+  "onboarding.avatarBuilderTitle": "Diseña tu personaje",
+  "audio.listen": "Escuchar esta sección",
+  "audio.deviceVoice": "VOZ DEL DISPOSITIVO",
+  "audio.playing": "Reproduciendo",
+  "audio.paused": "En pausa",
+  "audio.finished": "Finalizado",
+  "audio.ready": "Listo",
+  "audio.speed": "Velocidad",
+  "audio.note": "Utiliza la mejor voz instalada disponible en este dispositivo. La calidad depende de la configuración del dispositivo.",
+  "audio.unsupported": "Este navegador no admite la reproducción de audio.",
+  "audio.previousPhrase": "Frase anterior",
+  "audio.nextPhrase": "Frase siguiente",
+  "audio.play": "Reproducir audio",
+  "audio.pause": "Pausar audio"
 }

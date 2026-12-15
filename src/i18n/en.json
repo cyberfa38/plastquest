@@ -431,5 +431,24 @@
   "audio.history": "Listening history",
   "audio.resume": "Resume where you left off",
   "audio.close": "Hide player",
-  "audio.stop": "Stop"
+  "audio.stop": "Stop",
+  "library": {
+    "eyebrow": "PERSONAL COLLECTION",
+    "title": "My Library",
+    "description": "Your saved clinical learning, all in one place.",
+    "savedItems": "saved items",
+    "search": "Search your saved items",
+    "filter": "Filter saved items",
+    "all": "All",
+    "studyroom": "Study Room",
+    "flashcard": "Flashcards",
+    "mcq": "Questions",
+    "open": "Open",
+    "remove": "Remove saved item",
+    "noResults": "No matching items",
+    "noResultsDescription": "Try another search term.",
+    "emptyTitle": "Your library is ready",
+    "emptyFiltered": "Nothing saved here yet",
+    "emptyDescription": "Bookmark a Study Room section, flashcard or question to keep it close for your next revision."
+  }
 }

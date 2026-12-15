@@ -422,7 +422,7 @@ export default function App(){
     }).catch(()=>{});
  };
  useEffect(()=>{const onSavedToggle=(event:Event)=>{const item=(event as CustomEvent<SavedItem>).detail;if(!item||!item.type||!item.contentId||!item.sourceId)return;setState(prev=>({...prev,savedItems:toggleSavedItem(prev.savedItems,item)}));};window.addEventListener('plastquest:saved-toggle',onSavedToggle);return()=>window.removeEventListener('plastquest:saved-toggle',onSavedToggle);},[]);
- useEffect(()=>{window.dispatchEvent(new CustomEvent('plastquest:saved-items-changed',{detail:state.savedItems||[]}));},[state.savedItems]);
+ useEffect(()=>{const publish=()=>window.dispatchEvent(new CustomEvent('plastquest:saved-items-changed',{detail:state.savedItems||[]}));const request=()=>publish();window.addEventListener('plastquest:saved-items-request',request);publish();return()=>window.removeEventListener('plastquest:saved-items-request',request);},[state.savedItems]);
  const navGroups: {id:string;label:string;items:[string,ComponentType<LucideProps>][]}[]=[
 {id:'overview',label:t('nav.group.overview'),items:[['Dashboard',House],['Medical Search',Search],['Board Readiness Map',Target]]},
 {id:'learn',label:t('nav.group.learn'),items:[['Curriculum',BookOpen],['Study Room',Brain],['Flashcards',Layers],['My Library',Bookmark],['Free Flap Atlas',Layers]]},

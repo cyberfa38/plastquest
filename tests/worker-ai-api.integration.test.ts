@@ -1941,10 +1941,10 @@ describe("authenticated Study Room cloud text-to-speech", () => {
     expect(providerCalls).toBe(0);
   });
 
-  it("allows Free users cloud TTS up to 10,000 characters per month", async () => {
+  it("enforces the 30,000-character monthly Free Cloud TTS ceiling", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
     const month = new Date().toISOString().slice(0, 7);
-    await env.DB.prepare("INSERT INTO tts_usage_user_monthly(user_id,month_key,chars_used) VALUES(?,?,9990)")
+    await env.DB.prepare("INSERT INTO tts_usage_user_monthly(user_id,month_key,chars_used) VALUES(?,?,29990)")
       .bind(userId, month).run();
     let providerCalls = 0;
     network.use(http.post(googleTtsUrl, () => {
@@ -1953,7 +1953,7 @@ describe("authenticated Study Room cloud text-to-speech", () => {
     }));
     const response = await postAi("/api/audio/synthesize", cookie, { text: "01234567890", language: "en" });
     expect(response.status).toBe(429);
-    expect(await response.json()).toMatchObject({ error: "monthly_tts_limit_reached", limit: 10000, used: 9990, remaining: 10 });
+    expect(await response.json()).toMatchObject({ error: "monthly_tts_limit_reached", limit: 30000, used: 29990, remaining: 10 });
     expect(providerCalls).toBe(0);
   });
 

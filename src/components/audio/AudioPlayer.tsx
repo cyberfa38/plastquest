@@ -60,6 +60,13 @@ export default function AudioPlayer({ title, text, language, trackId }: Props) {
     setResumePoint(readResume(stableTrackId));
   }, [trackSignature, stableTrackId]);
 
+  useEffect(() => audioEngine.subscribe(next => {
+    try {
+      const current = JSON.parse(localStorage.getItem('plastquest-audio-current-track-v1') || 'null');
+      if (current?.trackId === stableTrackId) setSnapshot(next);
+    } catch { /* The dock remains the primary playback surface if storage is unavailable. */ }
+  }), [stableTrackId]);
+
   const progress = snapshot.state === 'ended' ? 100 : snapshot.chunkCount ? Math.min(100, Math.round(((snapshot.chunkIndex + 0.15) / snapshot.chunkCount) * 100)) : 0;
   const playing = snapshot.state === 'playing';
   const start = (from = 0) => {

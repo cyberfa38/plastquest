@@ -410,5 +410,8 @@
   "onboarding.joinLeaderboard": "Sıralamaya katıl",
   "onboarding.joinLeaderboardDescription": "Görünen adın ve XP puanın üyelere gösterilir.",
   "onboarding.keepPrivate": "Profilimi gizli tut",
-  "onboarding.keepPrivateDescription": "Daha sonra ayarlarından katılabilirsin."
+  "onboarding.keepPrivateDescription": "Daha sonra ayarlarından katılabilirsin.",
+  "onboarding.avatarTitle": "Cerrah avatarını oluştur",
+  "onboarding.avatarDescription": "Görünümünü, saçını, sakalını ve aksesuarlarını seç. Bunları istediğin zaman değiştirebilirsin.",
+  "onboarding.avatarBuilderTitle": "Karakterini tasarla"
 }

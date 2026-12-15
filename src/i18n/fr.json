@@ -356,5 +356,15 @@
   "lessonVisual.before": "Avant",
   "lessonVisual.after": "Après",
   "lessonVisual.hidePins": "Masquer les repères",
-  "lessonVisual.showPins": "Afficher les repères"
+  "lessonVisual.showPins": "Afficher les repères",
+  "onboarding.missionTitle": "Commencez votre première mission",
+  "onboarding.missionDescription": "Choisissez la première expérience à essayer. Vous pourrez découvrir les autres modes à tout moment.",
+  "onboarding.missionOral": "Entraînez le raisonnement clinique et les réponses orales",
+  "onboarding.missionStudy": "Apprenez les thèmes structurés de chirurgie plastique",
+  "onboarding.missionFlashcards": "Renforcez votre mémoire avec des révisions ciblées",
+  "onboarding.missionBoss": "Évaluez-vous en conditions d’examen",
+  "onboarding.back": "Retour",
+  "onboarding.continue": "Continuer",
+  "onboarding.startLearning": "Commencer à apprendre",
+  "onboarding.freeToStart": "Gratuit au démarrage · La création d’un compte est facultative"
 }

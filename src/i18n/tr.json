@@ -362,5 +362,15 @@
   "lessonVisual.before": "Önce",
   "lessonVisual.after": "Sonra",
   "lessonVisual.hidePins": "Noktaları gizle",
-  "lessonVisual.showPins": "Noktaları göster"
+  "lessonVisual.showPins": "Noktaları göster",
+  "onboarding.missionTitle": "İlk görevine başla",
+  "onboarding.missionDescription": "Önce hangi deneyimle başlayacağını seç. Diğer öğrenme modlarını istediğin zaman keşfedebilirsin.",
+  "onboarding.missionOral": "Klinik akıl yürütme ve sözlü yanıt pratiği",
+  "onboarding.missionStudy": "Plastik cerrahi konularını yapılandırılmış şekilde öğren",
+  "onboarding.missionFlashcards": "Odaklı tekrarlarla bilgini pekiştir",
+  "onboarding.missionBoss": "Sınav koşullarında kendini test et",
+  "onboarding.back": "Geri",
+  "onboarding.continue": "Devam et",
+  "onboarding.startLearning": "Öğrenmeye başla",
+  "onboarding.freeToStart": "Ücretsiz başlayabilirsin · Hesap oluşturmak isteğe bağlı"
 }

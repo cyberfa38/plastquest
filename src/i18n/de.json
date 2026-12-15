@@ -356,5 +356,15 @@
   "lessonVisual.before": "Vorher",
   "lessonVisual.after": "Nachher",
   "lessonVisual.hidePins": "Markierungen ausblenden",
-  "lessonVisual.showPins": "Markierungen anzeigen"
+  "lessonVisual.showPins": "Markierungen anzeigen",
+  "onboarding.missionTitle": "Starte deine erste Mission",
+  "onboarding.missionDescription": "Wähle dein erstes Lernerlebnis. Die anderen Lernmodi kannst du jederzeit entdecken.",
+  "onboarding.missionOral": "Trainiere klinisches Denken und mündliche Antworten",
+  "onboarding.missionStudy": "Lerne strukturierte Themen der plastischen Chirurgie",
+  "onboarding.missionFlashcards": "Festige dein Wissen mit gezielten Wiederholungen",
+  "onboarding.missionBoss": "Teste dich unter Prüfungsbedingungen",
+  "onboarding.back": "Zurück",
+  "onboarding.continue": "Weiter",
+  "onboarding.startLearning": "Lernen starten",
+  "onboarding.freeToStart": "Kostenlos starten · Ein Konto ist optional"
 }

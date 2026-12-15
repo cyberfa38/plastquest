@@ -1885,7 +1885,9 @@ describe("authenticated premium Study Room text-to-speech", () => {
   it("synthesizes an allowlisted language and records only successful characters", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
     let providerRequest: any;
+    let providerHeaders: Headers | undefined;
     network.use(http.post(googleTtsUrl, async ({ request }) => {
+      providerHeaders = request.headers;
       providerRequest = await request.json();
       return HttpResponse.json({ audioContent: "AQID" });
     }));
@@ -1899,6 +1901,7 @@ describe("authenticated premium Study Room text-to-speech", () => {
     expect(body.audioContent).toBe("AQID");
     expect(body.provider).toBe("chirp-3-hd");
     expect(body.chars).toBe("Flap perfusion is assessed clinically.".length);
+    expect(providerHeaders?.get("x-goog-api-key")).toBe("synthetic-google-tts-test-key");
     expect(providerRequest.voice.languageCode).toBe("en-US");
     expect(providerRequest.voice.name).toBe("en-US-Chirp3-HD-Achird");
     const usage = await env.DB.prepare("SELECT chars_used FROM tts_usage_daily WHERE user_id=?")

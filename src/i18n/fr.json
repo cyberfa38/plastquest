@@ -425,5 +425,24 @@
   "audio.history": "Historique d’écoute",
   "audio.resume": "Reprendre là où vous en étiez",
   "audio.close": "Masquer le lecteur",
-  "audio.stop": "Arrêter"
+  "audio.stop": "Arrêter",
+  "library": {
+    "eyebrow": "COLLECTION PERSONNELLE",
+    "title": "Ma bibliothèque",
+    "description": "Tous vos contenus cliniques enregistrés au même endroit.",
+    "savedItems": "éléments enregistrés",
+    "search": "Rechercher dans vos éléments",
+    "filter": "Filtrer les éléments",
+    "all": "Tout",
+    "studyroom": "Study Room",
+    "flashcard": "Cartes mémoire",
+    "mcq": "Questions",
+    "open": "Ouvrir",
+    "remove": "Retirer des éléments enregistrés",
+    "noResults": "Aucun résultat",
+    "noResultsDescription": "Essayez un autre terme.",
+    "emptyTitle": "Votre bibliothèque est prête",
+    "emptyFiltered": "Aucun élément enregistré ici",
+    "emptyDescription": "Enregistrez une section Study Room, une carte ou une question pour la réviser plus tard."
+  }
 }

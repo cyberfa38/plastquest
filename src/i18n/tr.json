@@ -434,6 +434,6 @@
   "audio.stop": "Durdur",
   "audio.cloudVoice": "Bulut sesi",
   "audio.cloudPreferred": "Öncelik: bulut sesi",
-  "audio.fallbackQuota": "Aylık bulut seslendirme kotası doldu. Cihaz seslendirmesiyle devam ediliyor.",
+  "audio.fallbackQuota": "Bu ses parçası için kalan aylık bulut seslendirme kotası yetersiz. Cihaz seslendirmesiyle devam ediliyor.",
   "audio.fallbackUnavailable": "Bulut seslendirme şu anda kullanılamıyor. Cihaz seslendirmesiyle devam ediliyor."
 }

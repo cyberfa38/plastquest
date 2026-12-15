@@ -407,5 +407,15 @@
   "onboarding.keepPrivateDescription": "Du kannst später in den Einstellungen teilnehmen.",
   "onboarding.avatarTitle": "Erstelle deinen Chirurgen-Avatar",
   "onboarding.avatarDescription": "Wähle dein Aussehen, deine Frisur, deinen Bart und deine Accessoires. Du kannst alles jederzeit ändern.",
-  "onboarding.avatarBuilderTitle": "Gestalte deinen Charakter"
+  "onboarding.avatarBuilderTitle": "Gestalte deinen Charakter",
+  "dashboard.nextMissionKicker": "DEIN NÄCHSTER SCHRITT",
+  "dashboard.nextMission.oral.title": "Mache Schwächen zu Stärken",
+  "dashboard.nextMission.oral.description": "Wiederhole diese wiederkehrende Wissenslücke: {{topic}}",
+  "dashboard.nextMission.boss.title": "Meistere deine verpassten Prüfungsentscheidungen",
+  "dashboard.nextMission.boss.description": "Bearbeite offene Schwachstellen aus Boss Exams und gewinne Sicherheit.",
+  "dashboard.nextMission.flashcards.title": "Stärke dein Langzeitgedächtnis",
+  "dashboard.nextMission.flashcards.description": "Wiederhole fällige Karteikarten und festige dein Wissen.",
+  "dashboard.nextMission.study.title": "Starte deine erste Lernmission",
+  "dashboard.nextMission.study.description": "Wähle ein fokussiertes Thema im Study Room und baue deine klinischen Grundlagen auf.",
+  "dashboard.nextMission.action": "Mission starten"
 }

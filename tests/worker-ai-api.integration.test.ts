@@ -1959,6 +1959,7 @@ describe("authenticated Study Room cloud text-to-speech", () => {
 
   it("enforces the 100,000-character monthly Pro ceiling while retaining Pro entitlement", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
+    await env.DB.prepare("INSERT OR IGNORE INTO member_profiles(user_id,display_name) VALUES(?,'TTS Pro Quota Test')").bind(userId).run();
     await env.DB.prepare("INSERT INTO user_entitlements(user_id,plan,status,source) VALUES(?,'pro','active','manual') ON CONFLICT(user_id) DO UPDATE SET plan='pro',status='active',source='manual',current_period_end=NULL")
       .bind(userId).run();
     const month = new Date().toISOString().slice(0, 7);

@@ -407,5 +407,15 @@
   "onboarding.keepPrivateDescription": "Puedes unirte más adelante desde los ajustes.",
   "onboarding.avatarTitle": "Crea tu avatar de cirujano",
   "onboarding.avatarDescription": "Elige tu aspecto, peinado, vello facial y accesorios. Puedes cambiarlo cuando quieras.",
-  "onboarding.avatarBuilderTitle": "Diseña tu personaje"
+  "onboarding.avatarBuilderTitle": "Diseña tu personaje",
+  "dashboard.nextMissionKicker": "TU SIGUIENTE PASO",
+  "dashboard.nextMission.oral.title": "Convierte tus puntos débiles en fortalezas",
+  "dashboard.nextMission.oral.description": "Repasa esta dificultad recurrente: {{topic}}",
+  "dashboard.nextMission.boss.title": "Domina las decisiones que fallaste en el examen",
+  "dashboard.nextMission.boss.description": "Vuelve a los puntos pendientes de Boss Exam y gana consistencia.",
+  "dashboard.nextMission.flashcards.title": "Refuerza tu memoria a largo plazo",
+  "dashboard.nextMission.flashcards.description": "Repasa las tarjetas pendientes y consolida lo aprendido.",
+  "dashboard.nextMission.study.title": "Comienza tu primera misión de aprendizaje",
+  "dashboard.nextMission.study.description": "Elige un tema específico en Study Room y construye tu base clínica.",
+  "dashboard.nextMission.action": "Iniciar misión"
 }

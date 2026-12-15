@@ -3949,7 +3949,8 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
         const chars = textValue.length;
         const entitlement = await getEntitlement(env, userId);
         const dailyLimit = entitlement.plan === "pro" ? 25000 : 12000;
-        const voiceName = locales[language] + "-Chirp3-HD-Achird";
+        const voiceStyles: Record<string, string> = { en: "Achird", tr: "Achird", de: "Rasalgethi", es: "Achird", fr: "Achird" };
+        const voiceName = locales[language] + "-Chirp3-HD-" + voiceStyles[language];
         try {
           const reserved = await env.DB.batch([
             env.DB.prepare("INSERT OR IGNORE INTO tts_usage_monthly(month_key,chars_used) VALUES(?,0)").bind(month),

@@ -113,8 +113,9 @@ export default function TranslateButton({ contentType, contentId, sourceText, on
   const telemetrySentRef = useRef(false);
 
   useEffect(() => {
-    onTranslationChange?.(showTranslation && translated ? translated : sourceText, showTranslation && translated ? language : 'en');
-  }, [onTranslationChange, showTranslation, translated, sourceText, language]);
+    const useCompletedTranslation = showTranslation && !!translated && !loading && !error;
+    onTranslationChange?.(useCompletedTranslation ? translated : sourceText, useCompletedTranslation ? language : 'en');
+  }, [onTranslationChange, showTranslation, translated, sourceText, language, loading, error]);
 
   const flushTelemetry = () => {
     const pending = pendingTelemetryRef.current;

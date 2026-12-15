@@ -34,6 +34,7 @@ class PreferredAudioEngine {
   private audio?: HTMLAudioElement;
   private objectUrl?: string;
   private requestId = 0;
+  private controller?: AbortController;
   private usingNative = false;
 
   get supported(): boolean {
@@ -88,15 +89,19 @@ class PreferredAudioEngine {
       return;
     }
     try {
+      const controller = new AbortController();
+      this.controller = controller;
       const response = await fetch('/api/audio/synthesize', {
         method: 'POST',
         credentials: 'include',
         headers: { 'content-type': 'application/json', accept: 'application/json' },
-        body: JSON.stringify({ text: this.chunks[this.index], language: this.language })
+        body: JSON.stringify({ text: this.chunks[this.index], language: this.language }),
+        signal: controller.signal
       });
       if (!response.ok) throw new Error('cloud_tts_unavailable');
       const payload = await response.json() as { audioContent?: string };
       if (requestId !== this.requestId) return;
+      if (this.controller === controller) this.controller = undefined;
       if (!payload.audioContent) throw new Error('empty_audio');
       const binary = atob(payload.audioContent);
       const bytes = new Uint8Array(binary.length);
@@ -150,6 +155,8 @@ class PreferredAudioEngine {
 
   stop() {
     this.requestId += 1;
+    this.controller?.abort();
+    this.controller = undefined;
     this.releaseAudio();
     audioEngine.stop();
     this.state = 'idle';
@@ -158,8 +165,12 @@ class PreferredAudioEngine {
   }
 
   dispose() {
-    this.stop();
+    this.requestId += 1;
+    this.controller?.abort();
+    this.controller = undefined;
+    this.releaseAudio();
     audioEngine.dispose();
+    this.state = 'idle';
     this.listener = undefined;
   }
 
@@ -168,6 +179,8 @@ class PreferredAudioEngine {
     if (!this.chunks.length) return;
     this.index = Math.max(0, Math.min(this.chunks.length - 1, this.index + delta));
     this.requestId += 1;
+    this.controller?.abort();
+    this.controller = undefined;
     this.releaseAudio();
     void this.playCurrent(this.requestId);
   }

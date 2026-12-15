@@ -35,6 +35,7 @@ class PreferredAudioEngine {
   private objectUrl?: string;
   private requestId = 0;
   private controller?: AbortController;
+  private audioCache = new Map<string, string>();
   private usingNative = false;
 
   get supported(): boolean {
@@ -89,21 +90,32 @@ class PreferredAudioEngine {
       return;
     }
     try {
-      const controller = new AbortController();
-      this.controller = controller;
-      const response = await fetch('/api/audio/synthesize', {
-        method: 'POST',
-        credentials: 'include',
-        headers: { 'content-type': 'application/json', accept: 'application/json' },
-        body: JSON.stringify({ text: this.chunks[this.index], language: this.language }),
-        signal: controller.signal
-      });
-      if (!response.ok) throw new Error('cloud_tts_unavailable');
-      const payload = await response.json() as { audioContent?: string };
+      const cacheKey = this.language + ':' + this.chunks[this.index];
+      let audioContent = this.audioCache.get(cacheKey);
+      if (audioContent) {
+        this.audioCache.delete(cacheKey);
+        this.audioCache.set(cacheKey, audioContent);
+      } else {
+        const controller = new AbortController();
+        this.controller = controller;
+        const response = await fetch('/api/audio/synthesize', {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'content-type': 'application/json', accept: 'application/json' },
+          body: JSON.stringify({ text: this.chunks[this.index], language: this.language }),
+          signal: controller.signal
+        });
+        if (!response.ok) throw new Error('cloud_tts_unavailable');
+        const payload = await response.json() as { audioContent?: string };
+        if (requestId !== this.requestId) return;
+        if (this.controller === controller) this.controller = undefined;
+        if (!payload.audioContent) throw new Error('empty_audio');
+        audioContent = payload.audioContent;
+        this.audioCache.set(cacheKey, audioContent);
+        if (this.audioCache.size > 24) this.audioCache.delete(this.audioCache.keys().next().value!);
+      }
       if (requestId !== this.requestId) return;
-      if (this.controller === controller) this.controller = undefined;
-      if (!payload.audioContent) throw new Error('empty_audio');
-      const binary = atob(payload.audioContent);
+      const binary = atob(audioContent);
       const bytes = new Uint8Array(binary.length);
       for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
       this.objectUrl = URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' }));

@@ -3979,7 +3979,8 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
               input: { text: textValue },
               voice: { languageCode: locales[language], name: voiceName },
               audioConfig: { audioEncoding: "MP3" }
-            })
+            }),
+            signal: request.signal
           });
           const payload = await providerResponse.json() as { audioContent?: string; error?: { message?: string } };
           if (!providerResponse.ok || typeof payload.audioContent !== "string") {

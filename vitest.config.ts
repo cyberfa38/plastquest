@@ -23,6 +23,7 @@ export default defineConfig({
             TRANSLATION_METRICS_ADMIN_EMAILS: "plastquest-admin@example.test",
             GEMINI_API_KEY: "synthetic-gemini-test-key",
             GEMINI_MODEL: "gemini-test-model",
+            GOOGLE_TTS_API_KEY: "synthetic-google-tts-test-key",
             TEST_MIGRATIONS: migrations,
           },
         },

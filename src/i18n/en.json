@@ -413,5 +413,18 @@
   "onboarding.keepPrivateDescription": "You can join later from your settings.",
   "onboarding.avatarTitle": "Create your surgeon avatar",
   "onboarding.avatarDescription": "Choose your look, hair, facial hair and accessories. You can change it any time.",
-  "onboarding.avatarBuilderTitle": "Design your character"
+  "onboarding.avatarBuilderTitle": "Design your character",
+  "audio.listen": "Listen to this section",
+  "audio.deviceVoice": "DEVICE VOICE",
+  "audio.playing": "Playing",
+  "audio.paused": "Paused",
+  "audio.finished": "Finished",
+  "audio.ready": "Ready",
+  "audio.speed": "Speed",
+  "audio.note": "Uses the best available voice installed on this device. Voice quality depends on your device settings.",
+  "audio.unsupported": "Audio playback is not supported in this browser.",
+  "audio.previousPhrase": "Previous phrase",
+  "audio.nextPhrase": "Next phrase",
+  "audio.play": "Play audio",
+  "audio.pause": "Pause audio"
 }

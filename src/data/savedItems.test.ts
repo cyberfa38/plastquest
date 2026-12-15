@@ -27,7 +27,7 @@ describe('saved learning items', () => {
     expect(values[0].title).toBe('Updated title');
     expect(isSavedItem(values, section)).toBe(true);
   });
-  it('removes only the saved record without mutating its input', () => {
+  it('preserves the complete MCQ payload for later practice', () => {\n    const mcq = { type: 'mcq' as const, sourceId: 'lesson-a', contentId: 'q-1', title: 'Which flap?', question: { prompt: 'Which flap?', options: ['A', 'B'], correctIndex: 1, answer: 'B', explanation: 'Clinical rationale.' } };\n    const saved = normalizeSavedItems(toggleSavedItem([], mcq));\n    expect(saved[0].question?.options).toEqual(['A', 'B']);\n    expect(saved[0].question?.correctIndex).toBe(1);\n    expect(saved[0].question?.explanation).toBe('Clinical rationale.');\n  });\n  it('removes only the saved record without mutating its input', () => {
     const saved = toggleSavedItem([], section);
     const removed = toggleSavedItem(saved, section);
     expect(saved).toHaveLength(1);

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AudioLines, Pause, Play, SkipBack, SkipForward, Volume2 } from 'lucide-react';
-import { audioEngine, type AudioLanguage, type AudioSnapshot } from '../../audio/audioEngine';
+import { preferredAudioEngine as audioEngine } from '../../audio/cloudAudioEngine';
+import type { AudioLanguage, AudioSnapshot } from '../../audio/audioEngine';
 import { useI18n } from '../../i18n';
 import './audio-player.css';
 

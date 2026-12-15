@@ -153,6 +153,12 @@ class NativeAudioEngine {
     this.publish();
   }
 
+  dispose() {
+    if (this.supported) window.speechSynthesis.cancel();
+    this.state = 'idle';
+    this.listener = undefined;
+  }
+
   seek(delta: number) {
     if (!this.chunks.length || !this.supported) return;
     this.index = Math.max(0, Math.min(this.chunks.length - 1, this.index + delta));

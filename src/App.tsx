@@ -479,7 +479,7 @@ export default function App(){
   <div className="dashboard-quick-stat dashboard-quick-level"><Trophy size={16}/><span><small>{t('dashboard.level')} {level}</small><b>{levelInfo.levelName}</b></span><div className="dashboard-quick-track"><span style={{width:(levelInfo.maxLevel?100:Math.min(100,levelXp/Math.max(1,levelInfo.nextLevelXp)*100))+'%'}}/></div></div>
  </section>
  <section className="dashboard-next-mission" aria-labelledby="dashboard-next-mission-title">
-  <div className="dashboard-next-mission-copy"><span className="dashboard-next-mission-kicker"><Sparkles size={13}/> {t('dashboard.nextMissionKicker')}</span><h2 id="dashboard-next-mission-title">{t('dashboard.nextMission.'+nextMission.kind+'.title')}</h2><p>{nextMission.kind==='oral'?t('dashboard.nextMission.oral.description',{topic:nextMission.topic}):t('dashboard.nextMission.'+nextMission.kind+'.description')}</p></div>
+  <div className="dashboard-next-mission-copy"><span className="dashboard-next-mission-kicker"><Sparkles size={13}/> {t('dashboard.nextMissionKicker')}</span><h2 id="dashboard-next-mission-title">{t('dashboard.nextMission.'+nextMission.kind+'.title')}</h2><p>{t('dashboard.nextMission.'+nextMission.kind+'.description')}{nextMission.kind==='oral'&&<> <strong>{nextMission.topic}</strong></>}</p></div>
   <button type="button" className="dashboard-next-mission-action" onClick={()=>{if(nextMission.kind==='oral')setStudyTopic(nextMission.topic);if(nextMission.kind==='study'){setStudyTopic(null);setStudySectionId(null);setStudyStage(0)}setPage(nextMission.page)}}>{t('dashboard.nextMission.action')} <ChevronRight size={16}/></button>
  </section>
  <section className="dashboard-daily-strip">

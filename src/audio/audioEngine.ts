@@ -80,7 +80,9 @@ class NativeAudioEngine {
   private selectVoice(locale: string): SpeechSynthesisVoice | undefined {
     const voices = this.getAvailableVoices();
     const matching = voices.filter(voice => voice.lang.toLowerCase() === locale.toLowerCase());
-    return matching.find(voice => voice.default) || matching[0] ||
+    return matching.find(voice => /enhanced|premium|neural|natural/i.test(voice.name)) ||
+      matching.find(voice => voice.default) || matching[0] ||
+      voices.find(voice => voice.lang.toLowerCase().startsWith(locale.slice(0, 2) && /enhanced|premium|neural|natural/i.test(voice.name))) ||
       voices.find(voice => voice.lang.toLowerCase().startsWith(locale.slice(0, 2))) ||
       voices.find(voice => voice.default);
   }

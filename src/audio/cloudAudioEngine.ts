@@ -40,6 +40,10 @@ class PreferredAudioEngine {
     return typeof window !== 'undefined' && typeof Audio !== 'undefined';
   }
 
+  getAvailableVoices(): SpeechSynthesisVoice[] {
+    return audioEngine.getAvailableVoices();
+  }
+
   private publish(currentText = this.chunks[this.index] || '') {
     this.listener?.({ state: this.state, chunkIndex: this.index, chunkCount: this.chunks.length, currentText });
   }

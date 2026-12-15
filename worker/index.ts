@@ -35,6 +35,7 @@ export interface Env {
   AI_GLOBAL_DAILY_BUDGET?: string;
   TRANSCRIPTION_PRIMARY_TIMEOUT_MS?: string;
   TRANSCRIPTION_FALLBACK_TIMEOUT_MS?: string;
+  GOOGLE_TTS_API_KEY?: string;
   REVENUECAT_WEBHOOK_SECRET?: string;
   REVENUECAT_WEBHOOK_AUTHORIZATION?: string;
   REVENUECAT_PUBLIC_API_KEY?: string;
@@ -1926,6 +1927,7 @@ export default {
             env.DB.prepare("DELETE FROM ai_request_idempotency WHERE user_id=?").bind(userId),
             env.DB.prepare("DELETE FROM ai_usage_reservations WHERE user_id=?").bind(userId),
             env.DB.prepare("DELETE FROM ai_feature_usage WHERE user_id=?").bind(userId),
+            env.DB.prepare("DELETE FROM tts_usage_daily WHERE user_id=?").bind(userId),
             env.DB.prepare("DELETE FROM audio_transcription_reservations WHERE user_id=?").bind(userId),
             env.DB.prepare("DELETE FROM audio_transcription_usage WHERE user_id=?").bind(userId),
             env.DB.prepare("DELETE FROM translation_user_usage_daily WHERE user_id=?").bind(userId),
@@ -3926,6 +3928,76 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
         const responseBody = { evaluation, evaluationId, usage: { used: usageAfter.used, limit: quota.limit, remaining: Math.max(0, quota.limit - usageAfter.used), plan: entitlement.plan } };
         await completeAiIdempotency(env.DB!, idempotencyClaim, responseBody);
         return json(responseBody);
+      }
+      if (url.pathname === "/api/audio/synthesize" && request.method === "POST") {
+        const sessionResult = await requireSession(request, env, url.origin);
+        if (sessionResult.ok === false) return sessionResult.response;
+        if (!env.DB) return json({ error: "database_not_configured" }, 503);
+        if (!env.GOOGLE_TTS_API_KEY) return json({ error: "cloud_tts_not_configured", fallback: "native" }, 503);
+        let body: any;
+        try { body = await request.json(); } catch { return json({ error: "invalid_json" }, 400); }
+        const textValue = typeof body?.text === "string" ? body.text.trim() : "";
+        const language = typeof body?.language === "string" ? body.language : "";
+        const locales: Record<string, string> = { en: "en-US", tr: "tr-TR", de: "de-DE", es: "es-ES", fr: "fr-FR" };
+        if (!textValue) return json({ error: "text_required" }, 400);
+        if (textValue.length > 3500) return json({ error: "text_too_long", maxChars: 3500 }, 413);
+        if (!Object.prototype.hasOwnProperty.call(locales, language)) return json({ error: "unsupported_language" }, 400);
+        const userId = sessionResult.user.id;
+        const now = new Date();
+        const month = now.toISOString().slice(0, 7);
+        const day = now.toISOString().slice(0, 10);
+        const chars = textValue.length;
+        const entitlement = await getEntitlement(env, userId);
+        const dailyLimit = entitlement.plan === "pro" ? 25000 : 12000;
+        const voiceName = locales[language] + "-Chirp3-HD-Achird";
+        try {
+          const reserved = await env.DB.batch([
+            env.DB.prepare("INSERT OR IGNORE INTO tts_usage_monthly(month_key,chars_used) VALUES(?,0)").bind(month),
+            env.DB.prepare("INSERT OR IGNORE INTO tts_usage_daily(user_id,usage_day,chars_used) SELECT ?,?,0 WHERE EXISTS(SELECT 1 FROM user WHERE id=?)").bind(userId,day,userId),
+            env.DB.prepare("UPDATE tts_usage_monthly SET chars_used=chars_used+? WHERE month_key=? AND chars_used+?<=900000").bind(chars,month,chars),
+            env.DB.prepare("UPDATE tts_usage_daily SET chars_used=chars_used+? WHERE user_id=? AND usage_day=? AND chars_used+?<=?").bind(chars,userId,day,chars,dailyLimit)
+          ]);
+          const monthReserved = (reserved[2]?.meta?.changes || 0) === 1;
+          const dayReserved = (reserved[3]?.meta?.changes || 0) === 1;
+          if (!monthReserved || !dayReserved) {
+            if (monthReserved) await env.DB.prepare("UPDATE tts_usage_monthly SET chars_used=MAX(0,chars_used-?) WHERE month_key=?").bind(chars,month).run();
+            if (dayReserved) await env.DB.prepare("UPDATE tts_usage_daily SET chars_used=MAX(0,chars_used-?) WHERE user_id=? AND usage_day=?").bind(chars,userId,day).run();
+            const monthUsage = await env.DB.prepare("SELECT chars_used FROM tts_usage_monthly WHERE month_key=?").bind(month).first<{chars_used:number}>();
+            const dayUsage = await env.DB.prepare("SELECT chars_used FROM tts_usage_daily WHERE user_id=? AND usage_day=?").bind(userId,day).first<{chars_used:number}>();
+            if (Number(monthUsage?.chars_used || 0) + chars > 900000) return json({ error: "monthly_tts_budget_reached", fallback: "native" }, 429);
+            return json({ error: "daily_tts_limit_reached", limit: dailyLimit, used: Number(dayUsage?.chars_used || 0), fallback: "native" }, 429);
+          }
+        } catch {
+          return json({ error: "tts_usage_unavailable", fallback: "native" }, 503);
+        }
+        let committed = false;
+        try {
+          const providerResponse = await fetch("https://texttospeech.googleapis.com/v1/text:synthesize?key=" + encodeURIComponent(env.GOOGLE_TTS_API_KEY), {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({
+              input: { text: textValue },
+              voice: { languageCode: locales[language], name: voiceName },
+              audioConfig: { audioEncoding: "MP3" }
+            })
+          });
+          const payload = await providerResponse.json() as { audioContent?: string; error?: { message?: string } };
+          if (!providerResponse.ok || typeof payload.audioContent !== "string") {
+            console.error("google_tts_provider_error", providerResponse.status, payload.error?.message || "invalid_audio_response");
+            return json({ error: "cloud_tts_unavailable", fallback: "native" }, 502);
+          }
+          committed = true;
+          return json({ audioContent: payload.audioContent, audioEncoding: "MP3", chars, provider: "chirp-3-hd" });
+        } catch {
+          return json({ error: "cloud_tts_unavailable", fallback: "native" }, 502);
+        } finally {
+          if (!committed) {
+            await env.DB.batch([
+              env.DB.prepare("UPDATE tts_usage_monthly SET chars_used=MAX(0,chars_used-?) WHERE month_key=?").bind(chars,month),
+              env.DB.prepare("UPDATE tts_usage_daily SET chars_used=MAX(0,chars_used-?) WHERE user_id=? AND usage_day=?").bind(chars,userId,day)
+            ]);
+          }
+        }
       }
       if (url.pathname === "/api/audio/transcription-usage" && request.method === "GET") {
         const sessionResult = await requireSession(request, env, url.origin);

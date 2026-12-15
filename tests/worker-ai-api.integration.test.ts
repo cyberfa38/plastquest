@@ -56,10 +56,18 @@ async function postAi(path: string, cookie: string, body: unknown, extraHeaders:
   }));
 }
 
+function mondayUtcUsageDate(now = new Date()) {
+  const date = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  date.setUTCDate(date.getUTCDate() - ((date.getUTCDay() + 6) % 7));
+  return date.toISOString().slice(0, 10);
+}
 async function usageFor(userId: string, feature: string) {
+  const usageDate = feature === "ai_oral_exam" || feature === "ai_evaluator"
+    ? mondayUtcUsageDate()
+    : new Date().toISOString().slice(0, 10);
   const row = await env.DB.prepare(
     "SELECT used, reserved FROM ai_feature_usage WHERE user_id=? AND feature=? AND usage_date=?"
-  ).bind(userId, feature, new Date().toISOString().slice(0, 10)).first<{ used: number; reserved: number }>();
+  ).bind(userId, feature, usageDate).first<{ used: number; reserved: number }>();
   return row || { used: 0, reserved: 0 };
 }
 async function globalUsageFor(day=new Date().toISOString().slice(0,10)) {
@@ -1522,7 +1530,7 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
 describe("audio transcription reservation safety", () => {
   it("counts active reservations but ignores expired reservations in the usage endpoint", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
-    const today = new Date().toISOString().slice(0,10);
+    const today = mondayUtcUsageDate();
     await env.DB.prepare("INSERT INTO audio_transcription_usage(user_id,usage_date,count) VALUES(?,?,3)")
       .bind(userId,today).run();
     await env.DB.batch([
@@ -1540,7 +1548,7 @@ describe("audio transcription reservation safety", () => {
 
   it("deletes legacy audio usage and cascades reservations when an account is deleted", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
-    const today = new Date().toISOString().slice(0,10);
+    const today = mondayUtcUsageDate();
     await env.DB.prepare("INSERT INTO audio_transcription_usage(user_id,usage_date,count) VALUES(?,?,2)")
       .bind(userId,today).run();
     await env.DB.prepare("INSERT INTO audio_transcription_reservations(id,user_id,usage_date,status,expires_at) VALUES(?,?,?,'reserved',?)")

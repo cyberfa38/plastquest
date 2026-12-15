@@ -410,7 +410,7 @@
   "onboarding.avatarBuilderTitle": "Personnalisez votre personnage",
   "dashboard.nextMissionKicker": "TA PROCHAINE ÉTAPE",
   "dashboard.nextMission.oral.title": "Transforme tes points faibles en forces",
-  "dashboard.nextMission.oral.description": "Révise cette difficulté récurrente : {{topic}}",
+  "dashboard.nextMission.oral.description": "Révise cette difficulté récurrente :",
   "dashboard.nextMission.boss.title": "Maîtrise les décisions manquées à l’examen",
   "dashboard.nextMission.boss.description": "Reprends les points faibles non résolus de Boss Exam pour gagner en régularité.",
   "dashboard.nextMission.flashcards.title": "Renforce ta mémoire à long terme",

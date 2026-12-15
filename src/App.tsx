@@ -66,7 +66,7 @@ import { recordStudyStage, getStudyDue, type StudySessionRecord } from './data/l
 import { queueRankingXPBatch, flushRankingXP } from './data/ranking';
 import { mergeProgressStates } from './data/progressSync';
 import SavedLibrary from './components/SavedLibrary';
-import { toggleSavedItem, type SavedItem } from './data/savedItems';
+import { normalizeSavedItems, toggleSavedItem, type SavedItem } from './data/savedItems';
 import { normalizeXPLedger, reconcileXPUpdate, type XPEventMeta } from './data/xpLedger';
 
 type World = {name:string;emoji:string;color:string;description:string;topics:string[]};
@@ -149,7 +149,7 @@ function normalizeAppState(value:unknown):AppState{
  const daily=isRecord(raw.dailyQuest)?raw.dailyQuest:{};
  const counts=isRecord(daily.counts)?daily.counts:{};
  const xpLedger=normalizeXPLedger(raw);
- return {...raw,...xpLedger,done:Array.isArray(raw.done)?raw.done.filter((x:any)=>typeof x==='string'):[],completedTopics:Array.isArray(raw.completedTopics)?raw.completedTopics.filter((x:any)=>typeof x==='string'):[],exams,masteryRecords,aiOralHistory,rewardLedger:Array.isArray(raw.rewardLedger)?raw.rewardLedger.filter((x:any)=>typeof x==='string'):[],earnedAchievementIds:Array.isArray(raw.earnedAchievementIds)?raw.earnedAchievementIds.filter((x:any)=>typeof x==='string'):[],completedQuestIds:Array.isArray(raw.completedQuestIds)?raw.completedQuestIds.filter((x:any)=>typeof x==='string'):[],dailyQuest:{date:String(daily.date||''),counts:{learn:finiteNumber(counts.learn),case:finiteNumber(counts.case),review:finiteNumber(counts.review)},claimed:daily.claimed===true,lastActiveDate:typeof daily.lastActiveDate==='string'?daily.lastActiveDate:undefined,reviewTags:Array.isArray(daily.reviewTags)?daily.reviewTags.filter((x:any)=>typeof x==='string'):[]}};
+ return {...raw,...xpLedger,savedItems:normalizeSavedItems(raw.savedItems),done:Array.isArray(raw.done)?raw.done.filter((x:any)=>typeof x==='string'):[],completedTopics:Array.isArray(raw.completedTopics)?raw.completedTopics.filter((x:any)=>typeof x==='string'):[],exams,masteryRecords,aiOralHistory,rewardLedger:Array.isArray(raw.rewardLedger)?raw.rewardLedger.filter((x:any)=>typeof x==='string'):[],earnedAchievementIds:Array.isArray(raw.earnedAchievementIds)?raw.earnedAchievementIds.filter((x:any)=>typeof x==='string'):[],completedQuestIds:Array.isArray(raw.completedQuestIds)?raw.completedQuestIds.filter((x:any)=>typeof x==='string'):[],dailyQuest:{date:String(daily.date||''),counts:{learn:finiteNumber(counts.learn),case:finiteNumber(counts.case),review:finiteNumber(counts.review)},claimed:daily.claimed===true,lastActiveDate:typeof daily.lastActiveDate==='string'?daily.lastActiveDate:undefined,reviewTags:Array.isArray(daily.reviewTags)?daily.reviewTags.filter((x:any)=>typeof x==='string'):[]}};
 }
 function loadState(storageKey='plastquest-state:guest'):AppState{try{return normalizeAppState(JSON.parse(localStorage.getItem(storageKey)||'{}'))}catch{return normalizeAppState({})}}
 const utcDay=()=>new Date().toISOString().slice(0,10);
@@ -254,7 +254,7 @@ export default function App(){
     const guestLocal=guestAlreadyMigrated?normalizeAppState({}):loadState('plastquest-state:guest');
     const local=guestAlreadyMigrated?accountLocal:mergeProgressStates(guestLocal,accountLocal) as AppState;
     const remoteState=envelope.progress&&isRecord(envelope.progress)?envelope.progress.progress:undefined;
-    const merged=mergeProgressStates(local,remoteState) as AppState;
+    const merged=normalizeAppState(mergeProgressStates(local,remoteState)) as AppState;
     syncRef.snapshotId=envelope.snapshot?.id||null;
     latestStateRef.current=merged;
     const mergedSerialized=JSON.stringify(merged);

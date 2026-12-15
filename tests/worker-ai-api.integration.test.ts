@@ -116,6 +116,8 @@ function oralFinalReport(history: Array<{question:string;answer:string}>, score:
 
 beforeEach(async () => {
   env.GOOGLE_TTS_API_KEY = "synthetic-google-tts-test-key";
+  await env.DB.prepare("DELETE FROM tts_usage_daily").run();
+  await env.DB.prepare("DELETE FROM tts_usage_monthly").run();
   await env.DB.prepare("DELETE FROM ai_model_cooldown").run();
   await env.DB.prepare("DELETE FROM ai_cache").run();
   await env.DB.prepare("DELETE FROM ai_request_idempotency").run();

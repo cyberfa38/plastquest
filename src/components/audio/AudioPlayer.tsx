@@ -57,6 +57,7 @@ export default function AudioPlayer({ title, text, language }: Props) {
         <div className="study-audio-progress" role="progressbar" aria-label="Audio progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}>
           <span style={{ width: progress + '%' }} />
         </div>
+        {snapshot.currentText && (playing || snapshot.state === 'paused') && <p className="study-audio-caption" aria-live="polite">{snapshot.currentText}</p>}
         <div className="study-audio-controls">
           <button type="button" className="study-audio-skip" onClick={() => snapshot.chunkCount ? audioEngine.seek(-1) : start()} disabled={!preparedText} aria-label={t('audio.previousPhrase')}><SkipBack size={17} /></button>
           <button type="button" className="study-audio-play" onClick={toggle} disabled={!preparedText} aria-label={playing ? t('audio.pause') : t('audio.play')}>

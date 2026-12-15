@@ -404,5 +404,8 @@
   "onboarding.joinLeaderboard": "An Rangliste teilnehmen",
   "onboarding.joinLeaderboardDescription": "Dein Anzeigename und deine XP sind für Mitglieder sichtbar.",
   "onboarding.keepPrivate": "Mein Profil privat halten",
-  "onboarding.keepPrivateDescription": "Du kannst später in den Einstellungen teilnehmen."
+  "onboarding.keepPrivateDescription": "Du kannst später in den Einstellungen teilnehmen.",
+  "onboarding.avatarTitle": "Erstelle deinen Chirurgen-Avatar",
+  "onboarding.avatarDescription": "Wähle dein Aussehen, deine Frisur, deinen Bart und deine Accessoires. Du kannst alles jederzeit ändern.",
+  "onboarding.avatarBuilderTitle": "Gestalte deinen Charakter"
 }

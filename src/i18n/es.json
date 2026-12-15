@@ -404,5 +404,8 @@
   "onboarding.joinLeaderboard": "Unirme a la clasificación",
   "onboarding.joinLeaderboardDescription": "Tu nombre visible y tus XP estarán disponibles para los miembros.",
   "onboarding.keepPrivate": "Mantener mi perfil privado",
-  "onboarding.keepPrivateDescription": "Puedes unirte más adelante desde los ajustes."
+  "onboarding.keepPrivateDescription": "Puedes unirte más adelante desde los ajustes.",
+  "onboarding.avatarTitle": "Crea tu avatar de cirujano",
+  "onboarding.avatarDescription": "Elige tu aspecto, peinado, vello facial y accesorios. Puedes cambiarlo cuando quieras.",
+  "onboarding.avatarBuilderTitle": "Diseña tu personaje"
 }

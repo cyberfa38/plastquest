@@ -410,5 +410,8 @@
   "onboarding.joinLeaderboard": "Join the leaderboard",
   "onboarding.joinLeaderboardDescription": "Your display name and XP will be visible to members.",
   "onboarding.keepPrivate": "Keep my profile private",
-  "onboarding.keepPrivateDescription": "You can join later from your settings."
+  "onboarding.keepPrivateDescription": "You can join later from your settings.",
+  "onboarding.avatarTitle": "Create your surgeon avatar",
+  "onboarding.avatarDescription": "Choose your look, hair, facial hair and accessories. You can change it any time.",
+  "onboarding.avatarBuilderTitle": "Design your character"
 }

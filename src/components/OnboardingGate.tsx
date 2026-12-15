@@ -34,7 +34,6 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
   const [goal, setGoal] = useState<Goal>('EBOPRAS preparation');
   const [startAt, setStartAt] = useState<StartAt>('Study Room');
   const [rankingChoice, setRankingChoice] = useState<'join'|'private'|null>(null);
-  const tr = language === 'Türkçe';
   const finish = () => {
     try {
       localStorage.setItem(DONE_KEY, 'complete');
@@ -59,8 +58,8 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
       <label className="onboarding-field"><span>{t('onboarding.currentLevel')}</span><select value={level} onChange={e => setLevel(e.target.value as Level)}><option value="Medical student">{t('onboarding.levelStudent')}</option><option value="Resident">{t('onboarding.levelResident')}</option><option value="Specialist">{t('onboarding.levelSpecialist')}</option></select></label>
       <label className="onboarding-field"><span>{t('onboarding.mainGoal')}</span><select value={goal} onChange={e => setGoal(e.target.value as Goal)}><option value="EBOPRAS preparation">{t('onboarding.goalEbopras')}</option><option value="ABPS preparation">{t('onboarding.goalAbps')}</option><option value="Clinical knowledge">{t('onboarding.goalClinical')}</option><option value="Daily practice">{t('onboarding.goalDaily')}</option></select></label>
     </> : step === 2 ? <>
-      <div className="onboarding-icon"><Sparkles size={22}/></div><h1 id="onboarding-title">{tr ? 'Kendi cerrah karakterini oluştur' : 'Create your surgeon avatar'}</h1><p>{tr ? 'Saçını, sakalını, yüz görünümünü ve aksesuarlarını seç. Dilediğin zaman değiştirebilirsin.' : 'Choose your look, hair, facial hair and accessories. You can change it any time.'}</p>
-      <AvatarBuilder compact title={tr ? 'Karakterini tasarla' : 'Design your character'}/>
+      <div className="onboarding-icon"><Sparkles size={22}/></div><h1 id="onboarding-title">{t('onboarding.avatarTitle')}</h1><p>{t('onboarding.avatarDescription')}</p>
+      <AvatarBuilder compact title={t('onboarding.avatarBuilderTitle')}/>
     </> : step === 3 ? <>
       <div className="onboarding-icon"><Sparkles size={22}/></div><h1 id="onboarding-title">{t('onboarding.socialTitle')}</h1><p>{t('onboarding.socialDescription')}</p>
       <div className="onboarding-social-preview"><div className="onboarding-social-icon">🏆</div><div><b>{t('onboarding.weeklyLeagues')}</b><small>{t('onboarding.weeklyLeaguesDescription')}</small></div></div>
@@ -74,7 +73,7 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
         <button className={startAt === 'AI Oral Exam' ? 'selected' : ''} onClick={() => setStartAt('AI Oral Exam')}><span><Sparkles size={20}/><b>AI Oral Exam</b><small>{t('onboarding.missionOral')}</small></span>{startAt === 'AI Oral Exam' && <Check size={18}/>}</button>
         <button className={startAt === 'Study Room' ? 'selected' : ''} onClick={() => setStartAt('Study Room')}><span><BookOpen size={20}/><b>Study Room</b><small>{t('onboarding.missionStudy')}</small></span>{startAt === 'Study Room' && <Check size={18}/>}</button>
         <button className={startAt === 'Flashcards' ? 'selected' : ''} onClick={() => setStartAt('Flashcards')}><span><Brain size={20}/><b>Flashcards</b><small>{t('onboarding.missionFlashcards')}</small></span>{startAt === 'Flashcards' && <Check size={18}/>}</button>
-        <button className={startAt === 'Examiner Mode' ? 'selected' : ''} onClick={() => setStartAt('Examiner Mode')}><span><Shield size={20}/><b>{tr ? 'Boss Exam' : 'Boss Exam'}</b><small>{t('onboarding.missionBoss')}</small></span>{startAt === 'Examiner Mode' && <Check size={18}/>}</button>
+        <button className={startAt === 'Examiner Mode' ? 'selected' : ''} onClick={() => setStartAt('Examiner Mode')}><span><Shield size={20}/><b>Boss Exam</b><small>{t('onboarding.missionBoss')}</small></span>{startAt === 'Examiner Mode' && <Check size={18}/>}</button>
       </div>
     </>}
     <div className="onboarding-actions">{step > 0 && <button className="onboarding-back" onClick={() => setStep(step - 1)}>{t('onboarding.back')}</button>}<button className="onboarding-next" onClick={() => step < 4 ? setStep(step + 1) : finish()}>{step < 4 ? t('onboarding.continue') : t('onboarding.startLearning')} <ArrowRight size={17}/></button></div>

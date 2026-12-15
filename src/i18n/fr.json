@@ -404,5 +404,8 @@
   "onboarding.joinLeaderboard": "Rejoindre le classement",
   "onboarding.joinLeaderboardDescription": "Votre nom affiché et vos XP seront visibles par les membres.",
   "onboarding.keepPrivate": "Garder mon profil privé",
-  "onboarding.keepPrivateDescription": "Vous pourrez rejoindre le classement plus tard dans les paramètres."
+  "onboarding.keepPrivateDescription": "Vous pourrez rejoindre le classement plus tard dans les paramètres.",
+  "onboarding.avatarTitle": "Créez votre avatar de chirurgien",
+  "onboarding.avatarDescription": "Choisissez votre apparence, votre coiffure, votre barbe et vos accessoires. Vous pourrez tout modifier à tout moment.",
+  "onboarding.avatarBuilderTitle": "Personnalisez votre personnage"
 }

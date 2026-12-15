@@ -410,7 +410,7 @@
   "onboarding.avatarBuilderTitle": "Diseña tu personaje",
   "dashboard.nextMissionKicker": "TU SIGUIENTE PASO",
   "dashboard.nextMission.oral.title": "Convierte tus puntos débiles en fortalezas",
-  "dashboard.nextMission.oral.description": "Repasa esta dificultad recurrente: {{topic}}",
+  "dashboard.nextMission.oral.description": "Repasa esta dificultad recurrente:",
   "dashboard.nextMission.boss.title": "Domina las decisiones que fallaste en el examen",
   "dashboard.nextMission.boss.description": "Vuelve a los puntos pendientes de Boss Exam y gana consistencia.",
   "dashboard.nextMission.flashcards.title": "Refuerza tu memoria a largo plazo",

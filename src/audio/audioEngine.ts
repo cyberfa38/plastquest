@@ -155,14 +155,9 @@ class NativeAudioEngine {
 
   seek(delta: number) {
     if (!this.chunks.length || !this.supported) return;
-    const wasPlaying = this.state === 'playing';
     this.index = Math.max(0, Math.min(this.chunks.length - 1, this.index + delta));
     window.speechSynthesis.cancel();
-    if (wasPlaying) this.speakCurrent();
-    else {
-      this.state = 'paused';
-      this.publish();
-    }
+    this.speakCurrent();
   }
 
   setRate(rate: number) {

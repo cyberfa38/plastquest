@@ -425,5 +425,9 @@
   "audio.history": "Historial de escucha",
   "audio.resume": "Continuar donde lo dejaste",
   "audio.close": "Ocultar reproductor",
-  "audio.stop": "Detener"
+  "audio.stop": "Detener",
+  "audio.cloudVoice": "Voz en la nube",
+  "audio.cloudPreferred": "Prioridad: voz en la nube",
+  "audio.fallbackQuota": "Se alcanzó el límite mensual de voz en la nube. Se continúa con la voz del dispositivo.",
+  "audio.fallbackUnavailable": "La voz en la nube no está disponible temporalmente. Se continúa con la voz del dispositivo."
 }

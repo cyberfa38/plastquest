@@ -407,5 +407,15 @@
   "onboarding.keepPrivateDescription": "Vous pourrez rejoindre le classement plus tard dans les paramètres.",
   "onboarding.avatarTitle": "Créez votre avatar de chirurgien",
   "onboarding.avatarDescription": "Choisissez votre apparence, votre coiffure, votre barbe et vos accessoires. Vous pourrez tout modifier à tout moment.",
-  "onboarding.avatarBuilderTitle": "Personnalisez votre personnage"
+  "onboarding.avatarBuilderTitle": "Personnalisez votre personnage",
+  "dashboard.nextMissionKicker": "TA PROCHAINE ÉTAPE",
+  "dashboard.nextMission.oral.title": "Transforme tes points faibles en forces",
+  "dashboard.nextMission.oral.description": "Révise cette difficulté récurrente : {{topic}}",
+  "dashboard.nextMission.boss.title": "Maîtrise les décisions manquées à l’examen",
+  "dashboard.nextMission.boss.description": "Reprends les points faibles non résolus de Boss Exam pour gagner en régularité.",
+  "dashboard.nextMission.flashcards.title": "Renforce ta mémoire à long terme",
+  "dashboard.nextMission.flashcards.description": "Révise les cartes dues et consolide tes connaissances récentes.",
+  "dashboard.nextMission.study.title": "Commence ta première mission d’apprentissage",
+  "dashboard.nextMission.study.description": "Choisis un sujet ciblé dans Study Room et construis tes bases cliniques.",
+  "dashboard.nextMission.action": "Commencer"
 }

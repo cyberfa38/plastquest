@@ -61,6 +61,7 @@ class NativeAudioEngine {
   private state: AudioPlaybackState = 'idle';
   private listener?: (snapshot: AudioSnapshot) => void;
   private voices: SpeechSynthesisVoice[] = [];
+  private pauseAfterStart = false;
 
   get supported(): boolean {
     return typeof window !== 'undefined' && 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
@@ -116,7 +117,14 @@ class NativeAudioEngine {
     utterance.rate = this.rate;
     const voice = this.selectVoice(locale);
     if (voice) utterance.voice = voice;
-    utterance.onstart = () => { this.state = 'playing'; this.publish(); };
+    utterance.onstart = () => {
+      if (this.pauseAfterStart) {
+        this.pauseAfterStart = false;
+        window.speechSynthesis.pause();
+        this.state = 'paused';
+      } else this.state = 'playing';
+      this.publish();
+    };
     utterance.onend = () => {
       if (this.state !== 'playing') return;
       this.index += 1;
@@ -161,15 +169,19 @@ class NativeAudioEngine {
 
   seek(delta: number) {
     if (!this.chunks.length || !this.supported) return;
+    const wasPaused = this.state === 'paused';
     this.index = Math.max(0, Math.min(this.chunks.length - 1, this.index + delta));
     window.speechSynthesis.cancel();
+    this.pauseAfterStart = wasPaused;
     this.speakCurrent();
   }
 
   setRate(rate: number) {
     this.rate = rate;
-    if (this.state === 'playing') {
+    if (this.state === 'playing' || this.state === 'paused') {
+      const wasPaused = this.state === 'paused';
       if (this.supported) window.speechSynthesis.cancel();
+      this.pauseAfterStart = wasPaused;
       this.speakCurrent();
     }
   }

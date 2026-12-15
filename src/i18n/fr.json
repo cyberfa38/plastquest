@@ -192,6 +192,7 @@
   "account.aiQuotaPitch": "Free comprend 1 AI Oral Exam par semaine, 1 évaluation AI Evaluator par semaine, 5 questions AI Tutor par jour et 5 dictées vocales par semaine. Pro offre un accès illimité aux quatre outils IA.",
   "paywall.benefit.oral": "AI Oral Exam illimité",
   "paywall.benefit.voice": "Dictée vocale IA illimitée",
+  "paywall.benefit.tts": "Synthèse vocale cloud illimitée",
   "paywall.benefit.evaluator": "AI Evaluator illimité",
   "paywall.benefit.tutor": "AI Tutor illimité",
   "paywall.benefit.scorecard": "Grille d’évaluation détaillée de l’examinateur en cinq domaines",

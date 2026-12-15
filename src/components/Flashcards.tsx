@@ -38,7 +38,7 @@ export default function Flashcards({ progress, onReview, initialCardId }: Props)
   const [search, setSearch] = useState('');
   const [activeWorld, setActiveWorld] = useState<string | null>(null);
   const [savedItems, setSavedItems] = useState<unknown[]>([]);
-  useEffect(() => { const update=(event:Event)=>setSavedItems((event as CustomEvent<unknown[]>).detail||[]); window.addEventListener('plastquest:saved-items-changed',update); return ()=>window.removeEventListener('plastquest:saved-items-changed',update); }, []);
+  useEffect(() => { const update=(event:Event)=>setSavedItems((event as CustomEvent<unknown[]>).detail||[]); window.addEventListener('plastquest:saved-items-changed',update); window.dispatchEvent(new Event('plastquest:saved-items-request')); return ()=>window.removeEventListener('plastquest:saved-items-changed',update); }, []);
 
   const stats = useMemo(() => getFlashcardStats(flashcards, progress), [progress]);
   const decks = useMemo(() => getFlashcardDecks(flashcards), []);

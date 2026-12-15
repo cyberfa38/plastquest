@@ -448,5 +448,9 @@
   "library.noResultsDescription": "Başka bir arama terimi dene.",
   "library.emptyTitle": "Kütüphanen hazır",
   "library.emptyFiltered": "Burada henüz kayıt yok",
-  "library.emptyDescription": "Daha sonra tekrar etmek için Study Room bölümünü, flashcard'ı veya soruyu kaydet."
+  "library.emptyDescription": "Daha sonra tekrar etmek için Study Room bölümünü, flashcard'ı veya soruyu kaydet.",
+  "audio.cloudVoice": "Bulut sesi",
+  "audio.cloudPreferred": "Öncelik: bulut sesi",
+  "audio.fallbackQuota": "Bu ses parçası için kalan aylık bulut seslendirme kotası yetersiz. Cihaz seslendirmesiyle devam ediliyor.",
+  "audio.fallbackUnavailable": "Bulut seslendirme şu anda kullanılamıyor. Cihaz seslendirmesiyle devam ediliyor."
 }

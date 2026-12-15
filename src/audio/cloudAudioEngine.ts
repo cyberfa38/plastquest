@@ -37,6 +37,7 @@ class PreferredAudioEngine {
   private controller?: AbortController;
   private audioCache = new Map<string, string>();
   private usingNative = false;
+  private subscribers = new Set<(snapshot: AudioSnapshot) => void>();
 
   get supported(): boolean {
     return typeof window !== 'undefined' && typeof Audio !== 'undefined';
@@ -47,7 +48,23 @@ class PreferredAudioEngine {
   }
 
   private publish(currentText = this.chunks[this.index] || '') {
-    this.listener?.({ state: this.state, chunkIndex: this.index, chunkCount: this.chunks.length, currentText });
+    const snapshot = { state: this.state, chunkIndex: this.index, chunkCount: this.chunks.length, currentText };
+    this.listener?.(snapshot);
+    this.subscribers.forEach(subscriber => subscriber(snapshot));
+  }
+
+  getSnapshot(): AudioSnapshot {
+    return { state: this.state, chunkIndex: this.index, chunkCount: this.chunks.length, currentText: this.chunks[this.index] || '' };
+  }
+
+  subscribe(subscriber: (snapshot: AudioSnapshot) => void): () => void {
+    this.subscribers.add(subscriber);
+    subscriber(this.getSnapshot());
+    return () => this.subscribers.delete(subscriber);
+  }
+
+  detach(listener: (snapshot: AudioSnapshot) => void) {
+    if (this.listener === listener) this.listener = undefined;
   }
 
   private releaseAudio() {

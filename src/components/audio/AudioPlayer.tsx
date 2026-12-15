@@ -1,20 +1,41 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AudioLines, Pause, Play, SkipBack, SkipForward, Volume2 } from 'lucide-react';
 import { preferredAudioEngine as audioEngine } from '../../audio/cloudAudioEngine';
 import type { AudioLanguage, AudioSnapshot } from '../../audio/audioEngine';
 import { useI18n } from '../../i18n';
 import './audio-player.css';
 
-type Props = { title: string; text: string; language: AudioLanguage };
-
+type Props = { title: string; text: string; language: AudioLanguage; trackId?: string };
+type SavedResume = { trackId: string; title: string; language: AudioLanguage; chunkIndex: number; state: string; updatedAt: string };
 const SPEEDS = [0.75, 1, 1.25, 1.5];
+const RESUME_KEY = 'plastquest-audio-resume-v1';
 
-export default function AudioPlayer({ title, text, language }: Props) {
+function readResume(trackId: string, language: AudioLanguage): SavedResume | null {
+  try {
+    const value = JSON.parse(localStorage.getItem(RESUME_KEY) || 'null') as SavedResume | null;
+    return value?.trackId === trackId && value.language === language && value.state !== 'ended' ? value : null;
+  } catch { return null; }
+}
+
+export default function AudioPlayer({ title, text, language, trackId }: Props) {
   const { t } = useI18n();
   const [snapshot, setSnapshot] = useState<AudioSnapshot>({ state: 'idle', chunkIndex: 0, chunkCount: 0 });
   const [rate, setRate] = useState(1);
   const [available, setAvailable] = useState(true);
   const preparedText = useMemo(() => text.trim(), [text]);
+  const stableTrackId = trackId || title;
+  const trackSignature = stableTrackId + ':' + language;
+  const previousTrack = useRef(trackSignature);
+  const [resumePoint, setResumePoint] = useState<SavedResume | null>(() => readResume(stableTrackId, language));
+
+  const handleSnapshot = useCallback((next: AudioSnapshot) => {
+    setSnapshot(next);
+    try {
+      const saved: SavedResume = { trackId: stableTrackId, title, language, chunkIndex: next.chunkIndex, state: next.state, updatedAt: new Date().toISOString() };
+      localStorage.setItem(RESUME_KEY, JSON.stringify(saved));
+      setResumePoint(next.state === 'ended' ? null : saved);
+    } catch { /* Listening progress is best-effort when storage is unavailable. */ }
+  }, [stableTrackId, title, language]);
 
   useEffect(() => {
     const refresh = () => {
@@ -26,22 +47,36 @@ export default function AudioPlayer({ title, text, language }: Props) {
     window.speechSynthesis.addEventListener?.('voiceschanged', refresh);
     return () => {
       window.speechSynthesis.removeEventListener?.('voiceschanged', refresh);
-      audioEngine.dispose();
+      audioEngine.detach(handleSnapshot);
     };
-  }, []);
+  }, [handleSnapshot]);
 
   useEffect(() => {
-    audioEngine.stop();
-    setSnapshot({ state: 'idle', chunkIndex: 0, chunkCount: 0 });
-  }, [preparedText, language]);
+    if (previousTrack.current !== trackSignature) {
+      audioEngine.stop();
+      setSnapshot({ state: 'idle', chunkIndex: 0, chunkCount: 0 });
+      previousTrack.current = trackSignature;
+    }
+    setResumePoint(readResume(stableTrackId, language));
+  }, [trackSignature, stableTrackId]);
+
+  useEffect(() => audioEngine.subscribe(next => {
+    try {
+      const current = JSON.parse(localStorage.getItem('plastquest-audio-current-track-v1') || 'null');
+      if (current?.trackId === stableTrackId) setSnapshot(next);
+    } catch { /* The dock remains the primary playback surface if storage is unavailable. */ }
+  }), [stableTrackId]);
 
   const progress = snapshot.state === 'ended' ? 100 : snapshot.chunkCount ? Math.min(100, Math.round(((snapshot.chunkIndex + 0.15) / snapshot.chunkCount) * 100)) : 0;
   const playing = snapshot.state === 'playing';
-  const start = (from = 0) => audioEngine.play(preparedText, language, rate, setSnapshot, from);
+  const start = (from = 0) => {
+    window.dispatchEvent(new CustomEvent('plastquest-audio-track', { detail: { title, language, trackId: stableTrackId } }));
+    void audioEngine.play(preparedText, language, rate, handleSnapshot, from);
+  };
   const toggle = () => {
     if (playing) audioEngine.pause();
     else if (snapshot.state === 'paused') audioEngine.resume();
-    else start(snapshot.state === 'ended' ? 0 : snapshot.chunkIndex);
+    else start(snapshot.state === 'ended' ? 0 : (resumePoint?.chunkIndex ?? snapshot.chunkIndex));
   };
 
   return (
@@ -55,6 +90,7 @@ export default function AudioPlayer({ title, text, language }: Props) {
         <span className="study-audio-native"><Volume2 size={12} /> {t('audio.deviceVoice')}</span>
       </div>
       {available ? <>
+        {resumePoint && snapshot.state === 'idle' && <button type="button" className="study-audio-resume" onClick={() => start(resumePoint.chunkIndex)}>{t('audio.resume')} · {t('audio.history')}</button>}
         <div className="study-audio-progress" role="progressbar" aria-label="Audio progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}>
           <span style={{ width: progress + '%' }} />
         </div>

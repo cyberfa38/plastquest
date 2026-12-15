@@ -4,6 +4,7 @@ import App from './App';
 import { installApiTransport } from './services/apiTransport';
 import { ThemeProvider } from './contexts/ThemeContext';
 import OnboardingGate from './components/OnboardingGate';
+import AudioDock from './components/audio/AudioDock';
 import './styles.css';
 import './styles.design-system.css';
 import './styles.i18n.css';
@@ -47,6 +48,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
         <OnboardingGate>
           <App />
         </OnboardingGate>
+        <AudioDock />
       </ThemeProvider>
     </AppErrorBoundary>
   </React.StrictMode>

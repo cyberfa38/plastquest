@@ -426,5 +426,10 @@
   "audio.previousPhrase": "Previous phrase",
   "audio.nextPhrase": "Next phrase",
   "audio.play": "Play audio",
-  "audio.pause": "Pause audio"
+  "audio.pause": "Pause audio",
+  "audio.backgroundTitle": "Background playback",
+  "audio.history": "Listening history",
+  "audio.resume": "Resume where you left off",
+  "audio.close": "Hide player",
+  "audio.stop": "Stop"
 }

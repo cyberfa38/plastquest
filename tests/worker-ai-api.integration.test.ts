@@ -116,6 +116,7 @@ function oralFinalReport(history: Array<{question:string;answer:string}>, score:
 
 beforeEach(async () => {
   env.GOOGLE_TTS_API_KEY = "synthetic-google-tts-test-key";
+  await env.DB.prepare("DELETE FROM tts_usage_user_monthly").run();
   await env.DB.prepare("DELETE FROM tts_usage_daily").run();
   await env.DB.prepare("DELETE FROM tts_usage_monthly").run();
   await env.DB.prepare("DELETE FROM ai_model_cooldown").run();
@@ -565,7 +566,8 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(body.features.ai_oral_exam.limit).toBe(1);
     expect(body.features.ai_evaluator.limit).toBe(1);
     expect(body.features.ai_tutor.limit).toBe(5);
-    await env.DB.prepare("UPDATE user_entitlements SET plan='pro',status='active' WHERE user_id=?").bind(userId).run();
+    await env.DB.prepare("INSERT INTO user_entitlements(user_id,plan,status,source) VALUES(?,'pro','active','manual') ON CONFLICT(user_id) DO UPDATE SET plan='pro',status='active',source='manual',current_period_end=NULL")
+      .bind(userId).run();
     const proResponse=await exports.default.fetch(new Request("https://example.com/api/entitlements",{headers:{cookie,origin:"https://example.com"}}));
     expect(proResponse.status).toBe(200);
     const proBody=await proResponse.json() as {features:Record<string,{limit:number}>};
@@ -1879,7 +1881,7 @@ describe("server-authoritative standard Boss Exam XP", () => {
 });
 
 
-describe("authenticated premium Study Room text-to-speech", () => {
+describe("authenticated Study Room cloud text-to-speech", () => {
   const googleTtsUrl = "https://texttospeech.googleapis.com/v1/text:synthesize";
 
   it("synthesizes an allowlisted language and records only successful characters", async () => {
@@ -1904,8 +1906,9 @@ describe("authenticated premium Study Room text-to-speech", () => {
     expect(providerHeaders?.get("x-goog-api-key")).toBe("synthetic-google-tts-test-key");
     expect(providerRequest.voice.languageCode).toBe("en-US");
     expect(providerRequest.voice.name).toBe("en-US-Chirp3-HD-Achird");
-    const usage = await env.DB.prepare("SELECT chars_used FROM tts_usage_daily WHERE user_id=?")
-      .bind(userId).first<{ chars_used: number }>();
+    const month = new Date().toISOString().slice(0, 7);
+    const usage = await env.DB.prepare("SELECT chars_used FROM tts_usage_user_monthly WHERE user_id=? AND month_key=?")
+      .bind(userId, month).first<{ chars_used: number }>();
     expect(usage?.chars_used).toBe(body.chars);
   });
 
@@ -1938,6 +1941,41 @@ describe("authenticated premium Study Room text-to-speech", () => {
     expect(providerCalls).toBe(0);
   });
 
+  it("allows Free users cloud TTS up to 10,000 characters per month", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    const month = new Date().toISOString().slice(0, 7);
+    await env.DB.prepare("INSERT INTO tts_usage_user_monthly(user_id,month_key,chars_used) VALUES(?,?,9990)")
+      .bind(userId, month).run();
+    let providerCalls = 0;
+    network.use(http.post(googleTtsUrl, () => {
+      providerCalls += 1;
+      return HttpResponse.json({ audioContent: "AQID" });
+    }));
+    const response = await postAi("/api/audio/synthesize", cookie, { text: "01234567890", language: "en" });
+    expect(response.status).toBe(429);
+    expect(await response.json()).toMatchObject({ error: "monthly_tts_limit_reached", limit: 10000, used: 9990, remaining: 10 });
+    expect(providerCalls).toBe(0);
+  });
+
+  it("enforces the 100,000-character monthly Pro ceiling while retaining Pro entitlement", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    await env.DB.prepare("INSERT OR IGNORE INTO member_profiles(user_id,display_name) VALUES(?,'TTS Pro Quota Test')").bind(userId).run();
+    await env.DB.prepare("INSERT INTO user_entitlements(user_id,plan,status,source) VALUES(?,'pro','active','manual') ON CONFLICT(user_id) DO UPDATE SET plan='pro',status='active',source='manual',current_period_end=NULL")
+      .bind(userId).run();
+    const month = new Date().toISOString().slice(0, 7);
+    await env.DB.prepare("INSERT INTO tts_usage_user_monthly(user_id,month_key,chars_used) VALUES(?,?,99995)")
+      .bind(userId, month).run();
+    let providerCalls = 0;
+    network.use(http.post(googleTtsUrl, () => {
+      providerCalls += 1;
+      return HttpResponse.json({ audioContent: "AQID" });
+    }));
+    const response = await postAi("/api/audio/synthesize", cookie, { text: "123456", language: "en" });
+    expect(response.status).toBe(429);
+    expect(await response.json()).toMatchObject({ error: "monthly_tts_limit_reached", limit: 100000, used: 99995, remaining: 5 });
+    expect(providerCalls).toBe(0);
+  });
+
   it("enforces the global monthly hard ceiling without calling Google", async () => {
     const { cookie } = await createAuthenticatedUser();
     const month = new Date().toISOString().slice(0, 7);
@@ -1951,23 +1989,23 @@ describe("authenticated premium Study Room text-to-speech", () => {
 
     const response = await postAi("/api/audio/synthesize", cookie, { text: "two chars", language: "en" });
     expect(response.status).toBe(429);
-    expect((await response.json() as { error: string }).error).toBe("monthly_tts_budget_reached");
+    expect((await response.json() as { error: string }).error).toBe("monthly_tts_platform_budget_reached");
     expect(providerCalls).toBe(0);
   });
 
-  it("releases daily and monthly character reservations when Google fails", async () => {
+  it("releases per-user and platform monthly reservations when Google fails", async () => {
     const { cookie, userId } = await createAuthenticatedUser();
     network.use(http.post(googleTtsUrl, () => HttpResponse.json({ error: { message: "synthetic failure" } }, { status: 500 })));
 
     const response = await postAi("/api/audio/synthesize", cookie, { text: "Test speech", language: "tr" });
     expect(response.status).toBe(502);
-    const daily = await env.DB.prepare("SELECT chars_used FROM tts_usage_daily WHERE user_id=?")
-      .bind(userId).first<{ chars_used: number }>();
     const month = new Date().toISOString().slice(0, 7);
-    const monthly = await env.DB.prepare("SELECT chars_used FROM tts_usage_monthly WHERE month_key=?")
+    const userMonthly = await env.DB.prepare("SELECT chars_used FROM tts_usage_user_monthly WHERE user_id=? AND month_key=?")
+      .bind(userId, month).first<{ chars_used: number }>();
+    const platformMonthly = await env.DB.prepare("SELECT chars_used FROM tts_usage_monthly WHERE month_key=?")
       .bind(month).first<{ chars_used: number }>();
-    expect(daily?.chars_used).toBe(0);
-    expect(monthly?.chars_used).toBe(0);
+    expect(userMonthly?.chars_used).toBe(0);
+    expect(platformMonthly?.chars_used).toBe(0);
   });
 
   it("requires authentication", async () => {

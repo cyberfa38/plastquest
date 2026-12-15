@@ -416,7 +416,7 @@
   "onboarding.avatarBuilderTitle": "Karakterini tasarla",
   "dashboard.nextMissionKicker": "SIRADAKİ ADIMIN",
   "dashboard.nextMission.oral.title": "Zayıf noktalarını güçlü yönlere dönüştür",
-  "dashboard.nextMission.oral.description": "Tekrarlayan şu eksiğini gözden geçir: {{topic}}",
+  "dashboard.nextMission.oral.description": "Tekrarlayan şu eksiğini gözden geçir:",
   "dashboard.nextMission.boss.title": "Kaçırdığın sınav kararlarında ustalaş",
   "dashboard.nextMission.boss.description": "Çözülmemiş Boss Exam eksiklerine dön ve tutarlılık kazan.",
   "dashboard.nextMission.flashcards.title": "Uzun süreli hatırlamanı güçlendir",

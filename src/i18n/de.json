@@ -192,6 +192,7 @@
   "account.aiQuotaPitch": "Free umfasst 1 AI Oral Exam pro Woche, 1 AI-Evaluator-Bewertung pro Woche, 5 AI-Tutor-Fragen pro Tag und 5 KI-Sprachdiktate pro Woche. Pro bietet unbegrenzten Zugang zu allen vier KI-Tools.",
   "paywall.benefit.oral": "Unbegrenztes AI Oral Exam",
   "paywall.benefit.voice": "Unbegrenzte KI-Sprachdiktate",
+  "paywall.benefit.tts": "Unbegrenzte Cloud-Text-to-Speech-Funktion",
   "paywall.benefit.evaluator": "Unbegrenzter AI Evaluator",
   "paywall.benefit.tutor": "Unbegrenzter AI Tutor",
   "paywall.benefit.scorecard": "Detaillierte Prüferbewertung in fünf Bereichen",

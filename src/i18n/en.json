@@ -413,5 +413,15 @@
   "onboarding.keepPrivateDescription": "You can join later from your settings.",
   "onboarding.avatarTitle": "Create your surgeon avatar",
   "onboarding.avatarDescription": "Choose your look, hair, facial hair and accessories. You can change it any time.",
-  "onboarding.avatarBuilderTitle": "Design your character"
+  "onboarding.avatarBuilderTitle": "Design your character",
+  "dashboard.nextMissionKicker": "YOUR NEXT STEP",
+  "dashboard.nextMission.oral.title": "Turn your weak points into strengths",
+  "dashboard.nextMission.oral.description": "Review this recurring gap:",
+  "dashboard.nextMission.boss.title": "Master your missed exam decisions",
+  "dashboard.nextMission.boss.description": "Return to your unresolved Boss Exam weak points and build consistency.",
+  "dashboard.nextMission.flashcards.title": "Strengthen your long-term recall",
+  "dashboard.nextMission.flashcards.description": "Review due flashcards and reinforce recently studied knowledge.",
+  "dashboard.nextMission.study.title": "Begin your first learning mission",
+  "dashboard.nextMission.study.description": "Choose a focused Study Room topic and build your clinical foundation.",
+  "dashboard.nextMission.action": "Start mission"
 }

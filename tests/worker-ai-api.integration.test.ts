@@ -1906,6 +1906,20 @@ describe("authenticated premium Study Room text-to-speech", () => {
     expect(usage?.chars_used).toBe(body.chars);
   });
 
+
+  it("selects a supported Chirp 3 HD voice for German", async () => {
+    const { cookie } = await createAuthenticatedUser();
+    let providerRequest: any;
+    network.use(http.post(googleTtsUrl, async ({ request }) => {
+      providerRequest = await request.json();
+      return HttpResponse.json({ audioContent: "AQID" });
+    }));
+    const response = await postAi("/api/audio/synthesize", cookie, { text: "Geweberekonstruktion", language: "de" });
+    expect(response.status).toBe(200);
+    expect(providerRequest.voice.languageCode).toBe("de-DE");
+    expect(providerRequest.voice.name).toBe("de-DE-Chirp3-HD-Rasalgethi");
+  });
+
   it("rejects unsupported languages and oversized text before contacting Google", async () => {
     const { cookie } = await createAuthenticatedUser();
     let providerCalls = 0;

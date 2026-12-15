@@ -35,7 +35,7 @@ export function normalizeSavedItems(value: unknown): SavedItem[] {
       excerpt: typeof item.excerpt === 'string' ? item.excerpt : undefined,
       topic: typeof item.topic === 'string' ? item.topic : undefined,
       sectionId: typeof item.sectionId === 'string' ? item.sectionId : undefined,
-      savedAt: typeof item.savedAt === 'string' ? item.savedAt : new Date(0).toISOString(),
+      savedAt: typeof item.savedAt === 'string' ? item.savedAt : new Date(0).toISOString(),\n      question: item.question && typeof item.question === 'object' && typeof item.question.prompt === 'string' && Array.isArray(item.question.options) ? { prompt: item.question.prompt, options: item.question.options.filter((option): option is string => typeof option === 'string'), correctIndex: Number.isInteger(item.question.correctIndex) ? item.question.correctIndex : 0, answer: typeof item.question.answer === 'string' ? item.question.answer : undefined, explanation: typeof item.question.explanation === 'string' ? item.question.explanation : undefined } : undefined,
     };
     const key = savedItemKey(normalized);
     const previous = unique.get(key);

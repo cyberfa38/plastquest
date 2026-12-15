@@ -125,4 +125,23 @@ describe('mergeProgressStates', () => {
     expect(merged.xp).toBe(150);
   });
 
+  it('merges saved learning items across devices without resurrecting removed records', () => {
+    const saved = { id: 'flashcard:lesson-a:card-1', type: 'flashcard', sourceId: 'lesson-a', contentId: 'card-1', title: 'Card', savedAt: '2026-12-15T10:00:00.000Z' };
+    const merged = mergeProgressStates(
+      { savedItems: [], savedItemTombstones: { 'flashcard:lesson-a:card-1': '2026-12-15T10:05:00.000Z' } },
+      { savedItems: [saved], savedItemTombstones: {} },
+    );
+    expect(merged.savedItems).toEqual([]);
+    expect(merged.savedItemTombstones['flashcard:lesson-a:card-1']).toBe('2026-12-15T10:05:00.000Z');
+  });
+
+  it('keeps a newly re-saved item newer than an older removal tombstone', () => {
+    const saved = { id: 'flashcard:lesson-a:card-1', type: 'flashcard', sourceId: 'lesson-a', contentId: 'card-1', title: 'Card', savedAt: '2026-12-15T10:10:00.000Z' };
+    const merged = mergeProgressStates(
+      { savedItems: [saved], savedItemTombstones: {} },
+      { savedItems: [], savedItemTombstones: { 'flashcard:lesson-a:card-1': '2026-12-15T10:05:00.000Z' } },
+    );
+    expect(merged.savedItems).toHaveLength(1);
+    expect(merged.savedItemTombstones).toEqual({});
+  });
 });

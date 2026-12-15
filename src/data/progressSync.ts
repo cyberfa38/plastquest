@@ -1,4 +1,5 @@
 import { mergeXPLedgers } from './xpLedger';
+import { normalizeSavedItems, savedItemKey } from './savedItems';
 
 type AnyRecord = Record<string, any>;
 
@@ -170,6 +171,26 @@ export function mergeProgressStates(localValue: unknown, remoteValue: unknown): 
   merged.exams = mergeExamProgress(local.exams, remote.exams);
   merged.lessonReviewQueue = mergeLessonReviewLists(local.lessonReviewQueue, remote.lessonReviewQueue);
   merged.lessonProgress = mergeLessonProgressMaps(local.lessonProgress, remote.lessonProgress);
+
+  const savedTombstones: Record<string, string> = {};
+  for (const source of [remote.savedItemTombstones, local.savedItemTombstones]) {
+    if (!isRecord(source)) continue;
+    for (const [key, value] of Object.entries(source)) {
+      if (typeof value !== 'string') continue;
+      if (!savedTombstones[key] || Date.parse(value) > Date.parse(savedTombstones[key])) savedTombstones[key] = value;
+    }
+  }
+  const savedByKey = new Map<string, ReturnType<typeof normalizeSavedItems>[number]>();
+  for (const item of normalizeSavedItems([...(Array.isArray(remote.savedItems) ? remote.savedItems : []), ...(Array.isArray(local.savedItems) ? local.savedItems : [])])) {
+    const key = savedItemKey(item);
+    const removedAt = savedTombstones[key];
+    if (removedAt && Date.parse(removedAt) >= Date.parse(item.savedAt)) continue;
+    const previous = savedByKey.get(key);
+    if (!previous || Date.parse(item.savedAt) > Date.parse(previous.savedAt)) savedByKey.set(key, item);
+    if (removedAt && Date.parse(item.savedAt) > Date.parse(removedAt)) delete savedTombstones[key];
+  }
+  merged.savedItems = [...savedByKey.values()].sort((a, b) => Date.parse(b.savedAt) - Date.parse(a.savedAt));
+  merged.savedItemTombstones = savedTombstones;
 
   const oralHistory = new Map<string, AnyRecord>();
   for (const item of [...(Array.isArray(remote.aiOralHistory) ? remote.aiOralHistory : []), ...(Array.isArray(local.aiOralHistory) ? local.aiOralHistory : [])]) {

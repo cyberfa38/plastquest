@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import TranslateButton from './TranslateButton';
 import { useI18n } from '../i18n';
 import { lightImpactHaptic } from '../utils/haptics';
-import { ArrowLeft, BookOpen, CheckCircle2, Layers, MousePointerClick, RotateCcw, Search, Sparkles } from 'lucide-react';
+import { ArrowLeft, Bookmark, BookmarkCheck, BookOpen, CheckCircle2, Layers, MousePointerClick, RotateCcw, Search, Sparkles } from 'lucide-react';
+import { isSavedItem } from '../data/savedItems';
 import {
   flashcards, getFlashcardDecks, getFlashcardStats, selectFlashcardSession,
   type Flashcard, type FlashcardProgress, type FlashcardRating,
@@ -36,6 +37,8 @@ export default function Flashcards({ progress, onReview, initialCardId }: Props)
   const [sessionTitle, setSessionTitle] = useState('Daily Review');
   const [search, setSearch] = useState('');
   const [activeWorld, setActiveWorld] = useState<string | null>(null);
+  const [savedItems, setSavedItems] = useState<unknown[]>([]);
+  useEffect(() => { const update=(event:Event)=>setSavedItems((event as CustomEvent<unknown[]>).detail||[]); window.addEventListener('plastquest:saved-items-changed',update); window.dispatchEvent(new Event('plastquest:saved-items-request')); return ()=>window.removeEventListener('plastquest:saved-items-changed',update); }, []);
 
   const stats = useMemo(() => getFlashcardStats(flashcards, progress), [progress]);
   const decks = useMemo(() => getFlashcardDecks(flashcards), []);
@@ -137,7 +140,7 @@ export default function Flashcards({ progress, onReview, initialCardId }: Props)
         aria-label={revealed ? 'Return to question' : undefined}
         style={revealed ? { cursor: 'pointer' } : undefined}
       >
-        <div className="flashcard-kicker">{revealed ? t('flashcards.answer') : t('flashcards.question')} · CARD {index + 1}</div>
+        <button type="button" className={'saved-bookmark-button flashcard-bookmark'+(isSavedItem(savedItems,{type:'flashcard',sourceId:card.lessonId,contentId:card.id})?' is-saved':'')} aria-label={isSavedItem(savedItems,{type:'flashcard',sourceId:card.lessonId,contentId:card.id})?'Remove saved flashcard':'Save flashcard to My Library'} title={isSavedItem(savedItems,{type:'flashcard',sourceId:card.lessonId,contentId:card.id})?'Saved to My Library':'Save to My Library'} onClick={event=>{event.stopPropagation();window.dispatchEvent(new CustomEvent('plastquest:saved-toggle',{detail:{type:'flashcard',sourceId:card.lessonId,contentId:card.id,title:card.question,subtitle:card.sectionTitle,topic:card.topic,excerpt:card.answer.slice(0,180)}}))}}>{isSavedItem(savedItems,{type:'flashcard',sourceId:card.lessonId,contentId:card.id})?<BookmarkCheck size={17}/>:<Bookmark size={17}/>}</button><div className="flashcard-kicker">{revealed ? t('flashcards.answer') : t('flashcards.question')} · CARD {index + 1}</div>
         <h2>{revealed ? card.answer : card.question}</h2>
         {revealed && card.explanation && <div className="flashcard-explanation"><b>{t('flashcards.whyItMatters')}</b><p>{card.explanation}</p></div>}
         {!revealed

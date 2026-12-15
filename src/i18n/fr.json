@@ -407,5 +407,18 @@
   "onboarding.keepPrivateDescription": "Vous pourrez rejoindre le classement plus tard dans les paramètres.",
   "onboarding.avatarTitle": "Créez votre avatar de chirurgien",
   "onboarding.avatarDescription": "Choisissez votre apparence, votre coiffure, votre barbe et vos accessoires. Vous pourrez tout modifier à tout moment.",
-  "onboarding.avatarBuilderTitle": "Personnalisez votre personnage"
+  "onboarding.avatarBuilderTitle": "Personnalisez votre personnage",
+  "audio.listen": "Écouter cette section",
+  "audio.deviceVoice": "VOIX DE L’APPAREIL",
+  "audio.playing": "Lecture",
+  "audio.paused": "En pause",
+  "audio.finished": "Terminé",
+  "audio.ready": "Prêt",
+  "audio.speed": "Vitesse",
+  "audio.note": "Utilise la meilleure voix disponible installée sur cet appareil. La qualité dépend des réglages de l’appareil.",
+  "audio.unsupported": "La lecture audio n’est pas prise en charge par ce navigateur.",
+  "audio.previousPhrase": "Phrase précédente",
+  "audio.nextPhrase": "Phrase suivante",
+  "audio.play": "Lire l’audio",
+  "audio.pause": "Mettre l’audio en pause"
 }

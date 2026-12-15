@@ -416,7 +416,7 @@
   "onboarding.avatarBuilderTitle": "Design your character",
   "dashboard.nextMissionKicker": "YOUR NEXT STEP",
   "dashboard.nextMission.oral.title": "Turn your weak points into strengths",
-  "dashboard.nextMission.oral.description": "Review this recurring gap: {{topic}}",
+  "dashboard.nextMission.oral.description": "Review this recurring gap:",
   "dashboard.nextMission.boss.title": "Master your missed exam decisions",
   "dashboard.nextMission.boss.description": "Return to your unresolved Boss Exam weak points and build consistency.",
   "dashboard.nextMission.flashcards.title": "Strengthen your long-term recall",

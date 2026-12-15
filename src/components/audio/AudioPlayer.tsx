@@ -10,10 +10,10 @@ type SavedResume = { trackId: string; title: string; language: AudioLanguage; ch
 const SPEEDS = [0.75, 1, 1.25, 1.5];
 const RESUME_KEY = 'plastquest-audio-resume-v1';
 
-function readResume(trackId: string): SavedResume | null {
+function readResume(trackId: string, language: AudioLanguage): SavedResume | null {
   try {
     const value = JSON.parse(localStorage.getItem(RESUME_KEY) || 'null') as SavedResume | null;
-    return value?.trackId === trackId && value.state !== 'ended' ? value : null;
+    return value?.trackId === trackId && value.language === language && value.state !== 'ended' ? value : null;
   } catch { return null; }
 }
 
@@ -26,7 +26,7 @@ export default function AudioPlayer({ title, text, language, trackId }: Props) {
   const stableTrackId = trackId || title;
   const trackSignature = stableTrackId + ':' + language;
   const previousTrack = useRef(trackSignature);
-  const [resumePoint, setResumePoint] = useState<SavedResume | null>(() => readResume(stableTrackId));
+  const [resumePoint, setResumePoint] = useState<SavedResume | null>(() => readResume(stableTrackId, language));
 
   const handleSnapshot = useCallback((next: AudioSnapshot) => {
     setSnapshot(next);
@@ -57,7 +57,7 @@ export default function AudioPlayer({ title, text, language, trackId }: Props) {
       setSnapshot({ state: 'idle', chunkIndex: 0, chunkCount: 0 });
       previousTrack.current = trackSignature;
     }
-    setResumePoint(readResume(stableTrackId));
+    setResumePoint(readResume(stableTrackId, language));
   }, [trackSignature, stableTrackId]);
 
   useEffect(() => audioEngine.subscribe(next => {

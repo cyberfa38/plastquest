@@ -1,6 +1,6 @@
 export type AudioLanguage = 'en' | 'tr' | 'de' | 'es' | 'fr';
 export type AudioPlaybackState = 'idle' | 'playing' | 'paused' | 'ended' | 'unsupported';
-export type AudioSnapshot = { state: AudioPlaybackState; chunkIndex: number; chunkCount: number; currentText?: string };
+export type AudioSnapshot = { state: AudioPlaybackState; chunkIndex: number; chunkCount: number; currentText?: string; engine?: 'cloud' | 'native'; fallbackReason?: string };
 
 const LOCALES: Record<AudioLanguage, string> = {
   en: 'en-US', tr: 'tr-TR', de: 'de-DE', es: 'es-ES', fr: 'fr-FR',

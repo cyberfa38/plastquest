@@ -420,5 +420,10 @@
   "audio.previousPhrase": "Phrase précédente",
   "audio.nextPhrase": "Phrase suivante",
   "audio.play": "Lire l’audio",
-  "audio.pause": "Mettre l’audio en pause"
+  "audio.pause": "Mettre l’audio en pause",
+  "audio.backgroundTitle": "Lecture en arrière-plan",
+  "audio.history": "Historique d’écoute",
+  "audio.resume": "Reprendre là où vous en étiez",
+  "audio.close": "Masquer le lecteur",
+  "audio.stop": "Arrêter"
 }

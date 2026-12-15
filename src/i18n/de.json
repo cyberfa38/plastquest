@@ -425,5 +425,24 @@
   "audio.history": "Wiedergabeverlauf",
   "audio.resume": "An letzter Stelle fortsetzen",
   "audio.close": "Player ausblenden",
-  "audio.stop": "Stopp"
+  "audio.stop": "Stopp",
+  "library": {
+    "eyebrow": "PERSÖNLICHE SAMMLUNG",
+    "title": "Meine Bibliothek",
+    "description": "Deine gespeicherten Lerninhalte an einem Ort.",
+    "savedItems": "gespeicherte Inhalte",
+    "search": "Gespeicherte Inhalte suchen",
+    "filter": "Inhalte filtern",
+    "all": "Alle",
+    "studyroom": "Study Room",
+    "flashcard": "Lernkarten",
+    "mcq": "Fragen",
+    "open": "Öffnen",
+    "remove": "Gespeicherten Inhalt entfernen",
+    "noResults": "Keine passenden Inhalte",
+    "noResultsDescription": "Versuche einen anderen Suchbegriff.",
+    "emptyTitle": "Deine Bibliothek ist bereit",
+    "emptyFiltered": "Hier noch nichts gespeichert",
+    "emptyDescription": "Speichere einen Study-Room-Abschnitt, eine Lernkarte oder eine Frage für deine nächste Wiederholung."
+  }
 }

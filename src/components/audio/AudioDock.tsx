@@ -104,7 +104,7 @@ export default function AudioDock() {
         </button>
         <button type="button" onClick={() => audioEngine.seek(1)} aria-label={t('audio.nextPhrase')}><SkipForward size={16} /></button>
         <span>{playing ? t('audio.playing') : t('audio.paused')}</span>
-        <button type="button" className="study-audio-dock-stop" onClick={() => { audioEngine.stop(); setDismissed(true); }} aria-label={t('audio.stop')}>{t('audio.stop')}</button>
+        <button type="button" className="study-audio-dock-stop" onClick={() => { audioEngine.stop(); try { const saved = JSON.parse(localStorage.getItem('plastquest-audio-resume-v1') || '{}'); if (saved.trackId === track.trackId) localStorage.setItem('plastquest-audio-resume-v1', JSON.stringify({ ...saved, state: 'ended', updatedAt: new Date().toISOString() })); } catch { /* Resume data is optional. */ } setDismissed(true); }} aria-label={t('audio.stop')}>{t('audio.stop')}</button>
       </div>
       {history.length > 1 && <details className="study-audio-dock-history">
         <summary>{t('audio.history')} · {history.length}</summary>

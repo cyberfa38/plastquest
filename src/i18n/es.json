@@ -442,5 +442,9 @@
   "library.noResultsDescription": "Prueba con otro término.",
   "library.emptyTitle": "Tu biblioteca está lista",
   "library.emptyFiltered": "Todavía no hay elementos guardados",
-  "library.emptyDescription": "Guarda una sección de Study Room, una tarjeta o una pregunta para repasarla después."
+  "library.emptyDescription": "Guarda una sección de Study Room, una tarjeta o una pregunta para repasarla después.",
+  "audio.cloudVoice": "Voz en la nube",
+  "audio.cloudPreferred": "Prioridad: voz en la nube",
+  "audio.fallbackQuota": "El cupo mensual restante de voz en la nube no es suficiente para este fragmento. Se continúa con la voz del dispositivo.",
+  "audio.fallbackUnavailable": "La voz en la nube no está disponible temporalmente. Se continúa con la voz del dispositivo."
 }

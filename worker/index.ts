@@ -3947,7 +3947,7 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
         const month = now.toISOString().slice(0, 7);
         const chars = textValue.length;
         const entitlement = await getEntitlement(env, userId);
-        const monthlyLimit = entitlement.plan === "pro" ? 100000 : 10000;
+        const monthlyLimit = entitlement.plan === "pro" ? 100000 : 30000;
         const voiceStyles: Record<string, string> = { en: "Achird", tr: "Achird", de: "Rasalgethi", es: "Achird", fr: "Achird" };
         const voiceName = locales[language] + "-Chirp3-HD-" + voiceStyles[language];
         try {

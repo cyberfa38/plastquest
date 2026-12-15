@@ -448,5 +448,9 @@
   "library.noResultsDescription": "Try another search term.",
   "library.emptyTitle": "Your library is ready",
   "library.emptyFiltered": "Nothing saved here yet",
-  "library.emptyDescription": "Bookmark a Study Room section, flashcard or question to keep it close for your next revision."
+  "library.emptyDescription": "Bookmark a Study Room section, flashcard or question to keep it close for your next revision.",
+  "audio.cloudVoice": "Cloud TTS",
+  "audio.cloudPreferred": "Cloud TTS preferred",
+  "audio.fallbackQuota": "The remaining monthly cloud quota is too small for this audio segment. Continuing with your device voice.",
+  "audio.fallbackUnavailable": "Cloud TTS is temporarily unavailable. Continuing with your device voice."
 }

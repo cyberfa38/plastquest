@@ -87,7 +87,7 @@ export default function AudioPlayer({ title, text, language, trackId }: Props) {
           <strong>{t('audio.listen')}</strong>
           <span>{title}</span>
         </div>
-        <span className="study-audio-native"><Volume2 size={12} /> {t('audio.deviceVoice')}</span>
+        <span className="study-audio-native"><Volume2 size={12} /> {t(snapshot.engine === 'cloud' ? 'audio.cloudVoice' : snapshot.engine === 'native' ? 'audio.deviceVoice' : 'audio.cloudPreferred')}</span>
       </div>
       {available ? <>
         {resumePoint && snapshot.state === 'idle' && <button type="button" className="study-audio-resume" onClick={() => start(resumePoint.chunkIndex)}>{t('audio.resume')} · {t('audio.history')}</button>}
@@ -108,7 +108,7 @@ export default function AudioPlayer({ title, text, language, trackId }: Props) {
             </select>
           </label>
         </div>
-        <p className="study-audio-note">{t('audio.note')}</p>
+        <p className="study-audio-note">{snapshot.engine === 'native' ? t(snapshot.fallbackReason === 'monthly_tts_limit_reached' ? 'audio.fallbackQuota' : 'audio.fallbackUnavailable') : t('audio.note')}</p>
       </> : <p className="study-audio-note">{t('audio.unsupported')}</p>}
     </section>
   );

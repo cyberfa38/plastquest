@@ -431,5 +431,24 @@
   "audio.history": "Dinleme geçmişi",
   "audio.resume": "Kaldığın yerden devam et",
   "audio.close": "Oynatıcıyı gizle",
-  "audio.stop": "Durdur"
+  "audio.stop": "Durdur",
+  "library": {
+    "eyebrow": "KİŞİSEL KOLEKSİYON",
+    "title": "Kütüphanem",
+    "description": "Kaydettiğin klinik öğrenme içerikleri tek yerde.",
+    "savedItems": "kayıtlı içerik",
+    "search": "Kayıtlarında ara",
+    "filter": "Kayıtları filtrele",
+    "all": "Tümü",
+    "studyroom": "Study Room",
+    "flashcard": "Flashcard",
+    "mcq": "Sorular",
+    "open": "Aç",
+    "remove": "Kaydı kaldır",
+    "noResults": "Eşleşen içerik yok",
+    "noResultsDescription": "Başka bir arama terimi dene.",
+    "emptyTitle": "Kütüphanen hazır",
+    "emptyFiltered": "Burada henüz kayıt yok",
+    "emptyDescription": "Daha sonra tekrar etmek için Study Room bölümünü, flashcard'ı veya soruyu kaydet."
+  }
 }

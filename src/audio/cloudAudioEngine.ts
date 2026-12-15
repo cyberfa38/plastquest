@@ -37,6 +37,7 @@ class PreferredAudioEngine {
   private controller?: AbortController;
   private audioCache = new Map<string, string>();
   private usingNative = false;
+  private fallbackReason?: string;
   private subscribers = new Set<(snapshot: AudioSnapshot) => void>();
 
   get supported(): boolean {
@@ -48,7 +49,7 @@ class PreferredAudioEngine {
   }
 
   private publish(currentText = this.chunks[this.index] || '') {
-    const snapshot = { state: this.state, chunkIndex: this.index, chunkCount: this.chunks.length, currentText };
+    const snapshot: AudioSnapshot = { state: this.state, chunkIndex: this.index, chunkCount: this.chunks.length, currentText, engine: this.usingNative ? 'native' : 'cloud', fallbackReason: this.fallbackReason };
     this.listener?.(snapshot);
     this.subscribers.forEach(subscriber => subscriber(snapshot));
   }
@@ -90,6 +91,7 @@ class PreferredAudioEngine {
     this.chunks = splitCloudText(prepareSpeechText(text));
     this.index = Math.max(0, Math.min(startAt, Math.max(0, this.chunks.length - 1)));
     this.usingNative = false;
+    this.fallbackReason = undefined;
     if (!this.chunks.length) {
       this.state = 'ended';
       this.publish('');
@@ -122,8 +124,8 @@ class PreferredAudioEngine {
           body: JSON.stringify({ text: this.chunks[this.index], language: this.language }),
           signal: controller.signal
         });
-        if (!response.ok) throw new Error('cloud_tts_unavailable');
-        const payload = await response.json() as { audioContent?: string };
+        const payload = await response.json().catch(() => ({})) as { audioContent?: string; error?: string };
+        if (!response.ok) throw new Error(payload.error || `cloud_tts_http_${response.status}`);
         if (requestId !== this.requestId) return;
         if (this.controller === controller) this.controller = undefined;
         if (!payload.audioContent) throw new Error('empty_audio');
@@ -144,24 +146,28 @@ class PreferredAudioEngine {
         this.index += 1;
         void this.playCurrent(requestId);
       };
-      this.audio.onerror = () => this.fallbackToNative();
+      this.audio.onerror = () => this.fallbackToNative('cloud_audio_playback_error');
       await this.audio.play();
       if (requestId !== this.requestId) return;
       this.state = 'playing';
       this.publish();
     } catch {
-      if (requestId === this.requestId) this.fallbackToNative();
+      if (requestId === this.requestId) this.fallbackToNative(error instanceof Error ? error.message : 'cloud_tts_unavailable');
     }
   }
 
-  private fallbackToNative() {
+  private fallbackToNative(reason = 'cloud_tts_unavailable') {
     if (this.usingNative) return;
     this.usingNative = true;
+    this.fallbackReason = reason;
     this.releaseAudio();
     this.state = 'idle';
+    this.publish();
     audioEngine.play(this.originalText, this.language, this.rate, snapshot => {
       this.state = snapshot.state;
-      this.listener?.(snapshot);
+      const next: AudioSnapshot = { ...snapshot, engine: 'native', fallbackReason: this.fallbackReason };
+      this.listener?.(next);
+      this.subscribers.forEach(subscriber => subscriber(next));
     });
   }
 
@@ -190,6 +196,7 @@ class PreferredAudioEngine {
     audioEngine.stop();
     this.state = 'idle';
     this.usingNative = false;
+    this.fallbackReason = undefined;
     this.publish('');
   }
 

@@ -426,5 +426,10 @@
   "audio.previousPhrase": "Önceki ifade",
   "audio.nextPhrase": "Sonraki ifade",
   "audio.play": "Sesi oynat",
-  "audio.pause": "Sesi duraklat"
+  "audio.pause": "Sesi duraklat",
+  "audio.backgroundTitle": "Arka planda oynatma",
+  "audio.history": "Dinleme geçmişi",
+  "audio.resume": "Kaldığın yerden devam et",
+  "audio.close": "Oynatıcıyı gizle",
+  "audio.stop": "Durdur"
 }

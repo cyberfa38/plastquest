@@ -3973,9 +3973,9 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
         }
         let committed = false;
         try {
-          const providerResponse = await fetch("https://texttospeech.googleapis.com/v1/text:synthesize?key=" + encodeURIComponent(env.GOOGLE_TTS_API_KEY), {
+          const providerResponse = await fetch("https://texttospeech.googleapis.com/v1/text:synthesize", {
             method: "POST",
-            headers: { "content-type": "application/json" },
+            headers: { "content-type": "application/json", "x-goog-api-key": env.GOOGLE_TTS_API_KEY },
             body: JSON.stringify({
               input: { text: textValue },
               voice: { languageCode: locales[language], name: voiceName },

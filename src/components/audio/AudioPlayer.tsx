@@ -25,7 +25,7 @@ export default function AudioPlayer({ title, text, language }: Props) {
     window.speechSynthesis.addEventListener?.('voiceschanged', refresh);
     return () => {
       window.speechSynthesis.removeEventListener?.('voiceschanged', refresh);
-      audioEngine.stop();
+      audioEngine.dispose();
     };
   }, []);
 

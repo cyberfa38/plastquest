@@ -566,7 +566,8 @@ describe("AI routes through the real Worker runtime and isolated D1", () => {
     expect(body.features.ai_oral_exam.limit).toBe(1);
     expect(body.features.ai_evaluator.limit).toBe(1);
     expect(body.features.ai_tutor.limit).toBe(5);
-    await env.DB.prepare("UPDATE user_entitlements SET plan='pro',status='active' WHERE user_id=?").bind(userId).run();
+    await env.DB.prepare("INSERT INTO user_entitlements(user_id,plan,status,source) VALUES(?,'pro','active','manual') ON CONFLICT(user_id) DO UPDATE SET plan='pro',status='active',source='manual',current_period_end=NULL")
+      .bind(userId).run();
     const proResponse=await exports.default.fetch(new Request("https://example.com/api/entitlements",{headers:{cookie,origin:"https://example.com"}}));
     expect(proResponse.status).toBe(200);
     const proBody=await proResponse.json() as {features:Record<string,{limit:number}>};

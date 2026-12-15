@@ -431,5 +431,9 @@
   "audio.history": "Dinleme geçmişi",
   "audio.resume": "Kaldığın yerden devam et",
   "audio.close": "Oynatıcıyı gizle",
-  "audio.stop": "Durdur"
+  "audio.stop": "Durdur",
+  "audio.cloudVoice": "Bulut sesi",
+  "audio.cloudPreferred": "Öncelik: bulut sesi",
+  "audio.fallbackQuota": "Aylık bulut seslendirme kotası doldu. Cihaz seslendirmesiyle devam ediliyor.",
+  "audio.fallbackUnavailable": "Bulut seslendirme şu anda kullanılamıyor. Cihaz seslendirmesiyle devam ediliyor."
 }

@@ -3948,25 +3948,25 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
         const day = now.toISOString().slice(0, 10);
         const chars = textValue.length;
         const entitlement = await getEntitlement(env, userId);
-        const dailyLimit = entitlement.plan === "pro" ? 25000 : 12000;
+        const monthlyLimit = entitlement.plan === "pro" ? 100000 : 10000;
         const voiceStyles: Record<string, string> = { en: "Achird", tr: "Achird", de: "Rasalgethi", es: "Achird", fr: "Achird" };
         const voiceName = locales[language] + "-Chirp3-HD-" + voiceStyles[language];
         try {
           const reserved = await env.DB.batch([
             env.DB.prepare("INSERT OR IGNORE INTO tts_usage_monthly(month_key,chars_used) VALUES(?,0)").bind(month),
-            env.DB.prepare("INSERT OR IGNORE INTO tts_usage_daily(user_id,usage_day,chars_used) SELECT ?,?,0 WHERE EXISTS(SELECT 1 FROM user WHERE id=?)").bind(userId,day,userId),
+            env.DB.prepare("INSERT OR IGNORE INTO tts_usage_user_monthly(user_id,month_key,chars_used) SELECT ?,?,0 WHERE EXISTS(SELECT 1 FROM user WHERE id=?)").bind(userId,month,userId),
             env.DB.prepare("UPDATE tts_usage_monthly SET chars_used=chars_used+? WHERE month_key=? AND chars_used+?<=900000").bind(chars,month,chars),
-            env.DB.prepare("UPDATE tts_usage_daily SET chars_used=chars_used+? WHERE user_id=? AND usage_day=? AND chars_used+?<=?").bind(chars,userId,day,chars,dailyLimit)
+            env.DB.prepare("UPDATE tts_usage_user_monthly SET chars_used=chars_used+? WHERE user_id=? AND month_key=? AND chars_used+?<=?").bind(chars,userId,month,chars,monthlyLimit)
           ]);
-          const monthReserved = (reserved[2]?.meta?.changes || 0) === 1;
-          const dayReserved = (reserved[3]?.meta?.changes || 0) === 1;
-          if (!monthReserved || !dayReserved) {
-            if (monthReserved) await env.DB.prepare("UPDATE tts_usage_monthly SET chars_used=MAX(0,chars_used-?) WHERE month_key=?").bind(chars,month).run();
-            if (dayReserved) await env.DB.prepare("UPDATE tts_usage_daily SET chars_used=MAX(0,chars_used-?) WHERE user_id=? AND usage_day=?").bind(chars,userId,day).run();
-            const monthUsage = await env.DB.prepare("SELECT chars_used FROM tts_usage_monthly WHERE month_key=?").bind(month).first<{chars_used:number}>();
-            const dayUsage = await env.DB.prepare("SELECT chars_used FROM tts_usage_daily WHERE user_id=? AND usage_day=?").bind(userId,day).first<{chars_used:number}>();
-            if (Number(monthUsage?.chars_used || 0) + chars > 900000) return json({ error: "monthly_tts_budget_reached", fallback: "native" }, 429);
-            return json({ error: "daily_tts_limit_reached", limit: dailyLimit, used: Number(dayUsage?.chars_used || 0), fallback: "native" }, 429);
+          const platformReserved = (reserved[2]?.meta?.changes || 0) === 1;
+          const userReserved = (reserved[3]?.meta?.changes || 0) === 1;
+          if (!platformReserved || !userReserved) {
+            if (platformReserved) await env.DB.prepare("UPDATE tts_usage_monthly SET chars_used=MAX(0,chars_used-?) WHERE month_key=?").bind(chars,month).run();
+            if (userReserved) await env.DB.prepare("UPDATE tts_usage_user_monthly SET chars_used=MAX(0,chars_used-?) WHERE user_id=? AND month_key=?").bind(chars,userId,month).run();
+            const platformUsage = await env.DB.prepare("SELECT chars_used FROM tts_usage_monthly WHERE month_key=?").bind(month).first<{chars_used:number}>();
+            const userUsage = await env.DB.prepare("SELECT chars_used FROM tts_usage_user_monthly WHERE user_id=? AND month_key=?").bind(userId,month).first<{chars_used:number}>();
+            if (Number(platformUsage?.chars_used || 0) + chars > 900000) return json({ error: "monthly_tts_platform_budget_reached", fallback: "native" }, 429);
+            return json({ error: "monthly_tts_limit_reached", limit: monthlyLimit, used: Number(userUsage?.chars_used || 0), remaining: Math.max(0, monthlyLimit - Number(userUsage?.chars_used || 0)), period: month, fallback: "native" }, 429);
           }
         } catch {
           return json({ error: "tts_usage_unavailable", fallback: "native" }, 503);
@@ -3996,7 +3996,7 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
           if (!committed) {
             await env.DB.batch([
               env.DB.prepare("UPDATE tts_usage_monthly SET chars_used=MAX(0,chars_used-?) WHERE month_key=?").bind(chars,month),
-              env.DB.prepare("UPDATE tts_usage_daily SET chars_used=MAX(0,chars_used-?) WHERE user_id=? AND usage_day=?").bind(chars,userId,day)
+              env.DB.prepare("UPDATE tts_usage_user_monthly SET chars_used=MAX(0,chars_used-?) WHERE user_id=? AND month_key=?").bind(chars,userId,month)
             ]);
           }
         }

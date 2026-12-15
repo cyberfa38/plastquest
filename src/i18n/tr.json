@@ -199,6 +199,7 @@
   "account.aiQuotaPitch": "Free üyelikte haftada 1 AI Oral Exam, haftada 1 AI Evaluator değerlendirmesi, günde 5 AI Tutor sorusu ve haftada 5 AI Sesli Dikte kaydı bulunur. Pro ile dört AI aracının tamamına sınırsız erişim açılır.",
   "paywall.benefit.oral": "Sınırsız AI Oral Exam",
   "paywall.benefit.voice": "Sınırsız AI Sesli Dikte",
+  "paywall.benefit.tts": "Sınırsız Cloud Text-to-Speech",
   "paywall.benefit.evaluator": "Sınırsız AI Evaluator",
   "paywall.benefit.tutor": "Sınırsız AI Tutor",
   "paywall.benefit.scorecard": "Beş alanlı ayrıntılı sınav değerlendirici puan kartı",

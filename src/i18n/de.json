@@ -425,5 +425,9 @@
   "audio.history": "Wiedergabeverlauf",
   "audio.resume": "An letzter Stelle fortsetzen",
   "audio.close": "Player ausblenden",
-  "audio.stop": "Stopp"
+  "audio.stop": "Stopp",
+  "audio.cloudVoice": "Cloud-Stimme",
+  "audio.cloudPreferred": "Cloud-Stimme bevorzugt",
+  "audio.fallbackQuota": "Das monatliche Cloud-Kontingent ist aufgebraucht. Wiedergabe mit der Gerätestimme.",
+  "audio.fallbackUnavailable": "Cloud-TTS ist vorübergehend nicht verfügbar. Wiedergabe mit der Gerätestimme."
 }

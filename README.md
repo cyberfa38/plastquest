@@ -140,3 +140,25 @@ PLASTQUEST aims to publish original, referenced educational material and does no
 The web/PWA brand icon is also the single source for Capacitor's native app icon. On macOS with Xcode installed, run `npm run cap:ios:prepare` once to create the iOS project, generate the iOS icon and launch-screen assets, and sync the web bundle and Capacitor plugins. For subsequent web/plugin updates, run `npm run build && npx cap sync ios`. Open the native project with `npm run cap:open:ios`; signing, provisioning, archive, and TestFlight distribution require an Apple Developer account and Xcode on macOS.
 
 The iOS bundle identifier is `com.plastquest.app`; the display name is `PLASTQUEST`.
+
+
+## Study Room cloud speech cost and fallback safeguards
+
+The Study Room prefers Google Cloud Text-to-Speech only when the Worker secret `GOOGLE_TTS_API_KEY` is configured. Otherwise, and whenever cloud synthesis fails or a quota is reached, playback falls back to the browser/device speech engine. Do not remove this native fallback.
+
+Application-side usage protections:
+
+- The Worker reserves input characters before calling Google and enforces a shared monthly ceiling of 900,000 characters for PLASTQUEST requests.
+- Per-account daily limits are 12,000 characters for Free and 25,000 for Pro.
+- Provider failures release the reserved usage; failed or over-limit requests fall back to native speech in the client.
+- The Google API key is held only as a Cloudflare Worker secret and sent to Google in the `x-goog-api-key` request header. Restrict the key to the Cloud Text-to-Speech API.
+
+Google Cloud monitoring is a separate, project-level safeguard and must be configured by the project owner:
+
+1. In Google Cloud Console, open **APIs & Services → Enabled APIs & services → Cloud Text-to-Speech API → Quotas & System Limits** and review the available request/quota controls. These are provider quotas, not a monthly billing hard stop.
+2. In **Monitoring → Metrics Explorer**, filter for the Cloud Text-to-Speech API and review request/usage metrics. Create an alert so unexpected activity is noticed early.
+3. In **Billing → Budgets & alerts**, create a small budget and notification thresholds. Budget alerts are notifications, not automatic spending caps.
+4. Keep this Google project and API key dedicated to PLASTQUEST. Do not reuse the key in other apps or expose it in client code, Git, or chat.
+5. Review Google Cloud billing and TTS usage regularly. Google may change free-tier terms; the 900,000-character Worker limit protects only requests routed through PLASTQUEST and cannot constrain other uses of the Google project or key.
+
+A 0 TL guarantee cannot be made while a billable Google Cloud account is linked. If absolute zero cost is required, leave the Google key unset and use native speech only.

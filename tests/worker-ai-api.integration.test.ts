@@ -115,6 +115,9 @@ function oralFinalReport(history: Array<{question:string;answer:string}>, score:
 
 
 beforeEach(async () => {
+  env.GOOGLE_TTS_API_KEY = "synthetic-google-tts-test-key";
+  await env.DB.prepare("DELETE FROM tts_usage_daily").run();
+  await env.DB.prepare("DELETE FROM tts_usage_monthly").run();
   await env.DB.prepare("DELETE FROM ai_model_cooldown").run();
   await env.DB.prepare("DELETE FROM ai_cache").run();
   await env.DB.prepare("DELETE FROM ai_request_idempotency").run();
@@ -1872,5 +1875,107 @@ describe("server-authoritative standard Boss Exam XP", () => {
     });
     expect(forged.status).toBe(403);
     expect(await forged.json()).toMatchObject({ error: "server_verified_xp_required" });
+  });
+});
+
+
+describe("authenticated premium Study Room text-to-speech", () => {
+  const googleTtsUrl = "https://texttospeech.googleapis.com/v1/text:synthesize";
+
+  it("synthesizes an allowlisted language and records only successful characters", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    let providerRequest: any;
+    let providerHeaders: Headers | undefined;
+    network.use(http.post(googleTtsUrl, async ({ request }) => {
+      providerHeaders = request.headers;
+      providerRequest = await request.json();
+      return HttpResponse.json({ audioContent: "AQID" });
+    }));
+
+    const response = await postAi("/api/audio/synthesize", cookie, {
+      text: "Flap perfusion is assessed clinically.",
+      language: "en",
+    });
+    expect(response.status).toBe(200);
+    const body = await response.json() as { audioContent: string; provider: string; chars: number };
+    expect(body.audioContent).toBe("AQID");
+    expect(body.provider).toBe("chirp-3-hd");
+    expect(body.chars).toBe("Flap perfusion is assessed clinically.".length);
+    expect(providerHeaders?.get("x-goog-api-key")).toBe("synthetic-google-tts-test-key");
+    expect(providerRequest.voice.languageCode).toBe("en-US");
+    expect(providerRequest.voice.name).toBe("en-US-Chirp3-HD-Achird");
+    const usage = await env.DB.prepare("SELECT chars_used FROM tts_usage_daily WHERE user_id=?")
+      .bind(userId).first<{ chars_used: number }>();
+    expect(usage?.chars_used).toBe(body.chars);
+  });
+
+
+  it("selects a supported Chirp 3 HD voice for German", async () => {
+    const { cookie } = await createAuthenticatedUser();
+    let providerRequest: any;
+    network.use(http.post(googleTtsUrl, async ({ request }) => {
+      providerRequest = await request.json();
+      return HttpResponse.json({ audioContent: "AQID" });
+    }));
+    const response = await postAi("/api/audio/synthesize", cookie, { text: "Geweberekonstruktion", language: "de" });
+    expect(response.status).toBe(200);
+    expect(providerRequest.voice.languageCode).toBe("de-DE");
+    expect(providerRequest.voice.name).toBe("de-DE-Chirp3-HD-Rasalgethi");
+  });
+
+  it("rejects unsupported languages and oversized text before contacting Google", async () => {
+    const { cookie } = await createAuthenticatedUser();
+    let providerCalls = 0;
+    network.use(http.post(googleTtsUrl, () => {
+      providerCalls += 1;
+      return HttpResponse.json({ audioContent: "AQID" });
+    }));
+
+    const unsupported = await postAi("/api/audio/synthesize", cookie, { text: "Hello", language: "it" });
+    expect(unsupported.status).toBe(400);
+    const oversized = await postAi("/api/audio/synthesize", cookie, { text: "x".repeat(3501), language: "en" });
+    expect(oversized.status).toBe(413);
+    expect(providerCalls).toBe(0);
+  });
+
+  it("enforces the global monthly hard ceiling without calling Google", async () => {
+    const { cookie } = await createAuthenticatedUser();
+    const month = new Date().toISOString().slice(0, 7);
+    await env.DB.prepare("INSERT INTO tts_usage_monthly(month_key,chars_used) VALUES(?,899999)")
+      .bind(month).run();
+    let providerCalls = 0;
+    network.use(http.post(googleTtsUrl, () => {
+      providerCalls += 1;
+      return HttpResponse.json({ audioContent: "AQID" });
+    }));
+
+    const response = await postAi("/api/audio/synthesize", cookie, { text: "two chars", language: "en" });
+    expect(response.status).toBe(429);
+    expect((await response.json() as { error: string }).error).toBe("monthly_tts_budget_reached");
+    expect(providerCalls).toBe(0);
+  });
+
+  it("releases daily and monthly character reservations when Google fails", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    network.use(http.post(googleTtsUrl, () => HttpResponse.json({ error: { message: "synthetic failure" } }, { status: 500 })));
+
+    const response = await postAi("/api/audio/synthesize", cookie, { text: "Test speech", language: "tr" });
+    expect(response.status).toBe(502);
+    const daily = await env.DB.prepare("SELECT chars_used FROM tts_usage_daily WHERE user_id=?")
+      .bind(userId).first<{ chars_used: number }>();
+    const month = new Date().toISOString().slice(0, 7);
+    const monthly = await env.DB.prepare("SELECT chars_used FROM tts_usage_monthly WHERE month_key=?")
+      .bind(month).first<{ chars_used: number }>();
+    expect(daily?.chars_used).toBe(0);
+    expect(monthly?.chars_used).toBe(0);
+  });
+
+  it("requires authentication", async () => {
+    const response = await exports.default.fetch(new Request("https://example.com/api/audio/synthesize", {
+      method: "POST",
+      headers: { origin: "https://example.com", "content-type": "application/json" },
+      body: JSON.stringify({ text: "hello", language: "en" }),
+    }));
+    expect(response.status).toBe(401);
   });
 });

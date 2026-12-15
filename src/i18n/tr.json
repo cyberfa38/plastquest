@@ -413,5 +413,18 @@
   "onboarding.keepPrivateDescription": "Daha sonra ayarlarından katılabilirsin.",
   "onboarding.avatarTitle": "Cerrah avatarını oluştur",
   "onboarding.avatarDescription": "Görünümünü, saçını, sakalını ve aksesuarlarını seç. Bunları istediğin zaman değiştirebilirsin.",
-  "onboarding.avatarBuilderTitle": "Karakterini tasarla"
+  "onboarding.avatarBuilderTitle": "Karakterini tasarla",
+  "audio.listen": "Bu bölümü dinle",
+  "audio.deviceVoice": "AKILLI SES",
+  "audio.playing": "Çalıyor",
+  "audio.paused": "Duraklatıldı",
+  "audio.finished": "Tamamlandı",
+  "audio.ready": "Hazır",
+  "audio.speed": "Hız",
+  "audio.note": "Premium bulut sesi etkinse onu kullanır; bağlantı veya kota sorunu olursa cihaz sesine geçer.",
+  "audio.unsupported": "Bu tarayıcı sesli okumayı desteklemiyor.",
+  "audio.previousPhrase": "Önceki ifade",
+  "audio.nextPhrase": "Sonraki ifade",
+  "audio.play": "Sesi oynat",
+  "audio.pause": "Sesi duraklat"
 }

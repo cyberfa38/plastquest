@@ -151,7 +151,7 @@ class PreferredAudioEngine {
       if (requestId !== this.requestId) return;
       this.state = 'playing';
       this.publish();
-    } catch {
+    } catch (error) {
       if (requestId === this.requestId) this.fallbackToNative(error instanceof Error ? error.message : 'cloud_tts_unavailable');
     }
   }

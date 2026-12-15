@@ -410,7 +410,7 @@
   "onboarding.avatarBuilderTitle": "Gestalte deinen Charakter",
   "dashboard.nextMissionKicker": "DEIN NÄCHSTER SCHRITT",
   "dashboard.nextMission.oral.title": "Mache Schwächen zu Stärken",
-  "dashboard.nextMission.oral.description": "Wiederhole diese wiederkehrende Wissenslücke: {{topic}}",
+  "dashboard.nextMission.oral.description": "Wiederhole diese wiederkehrende Wissenslücke:",
   "dashboard.nextMission.boss.title": "Meistere deine verpassten Prüfungsentscheidungen",
   "dashboard.nextMission.boss.description": "Bearbeite offene Schwachstellen aus Boss Exams und gewinne Sicherheit.",
   "dashboard.nextMission.flashcards.title": "Stärke dein Langzeitgedächtnis",

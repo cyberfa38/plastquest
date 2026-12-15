@@ -425,5 +425,9 @@
   "audio.history": "Historique d’écoute",
   "audio.resume": "Reprendre là où vous en étiez",
   "audio.close": "Masquer le lecteur",
-  "audio.stop": "Arrêter"
+  "audio.stop": "Arrêter",
+  "audio.cloudVoice": "Voix cloud",
+  "audio.cloudPreferred": "Voix cloud prioritaire",
+  "audio.fallbackQuota": "Le quota mensuel de voix cloud est atteint. Lecture avec la voix de l’appareil.",
+  "audio.fallbackUnavailable": "La synthèse vocale cloud est temporairement indisponible. Lecture avec la voix de l’appareil."
 }

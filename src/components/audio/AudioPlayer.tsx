@@ -35,7 +35,7 @@ export default function AudioPlayer({ title, text, language }: Props) {
     setSnapshot({ state: 'idle', chunkIndex: 0, chunkCount: 0 });
   }, [preparedText, language]);
 
-  const progress = snapshot.chunkCount ? Math.min(100, Math.round(((snapshot.chunkIndex + (snapshot.state === 'ended' ? 0 : 0.15)) / snapshot.chunkCount) * 100)) : 0;
+  const progress = snapshot.state === 'ended' ? 100 : snapshot.chunkCount ? Math.min(100, Math.round(((snapshot.chunkIndex + 0.15) / snapshot.chunkCount) * 100)) : 0;
   const playing = snapshot.state === 'playing';
   const start = (from = 0) => audioEngine.play(preparedText, language, rate, setSnapshot, from);
   const toggle = () => {

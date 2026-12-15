@@ -1,5 +1,13 @@
 export type SavedContentType = 'study-room' | 'flashcard' | 'mcq';
 
+export type SavedQuestionData = {
+  prompt: string;
+  options: string[];
+  correctIndex: number;
+  answer?: string;
+  explanation?: string;
+};
+
 export type SavedItem = {
   id: string;
   type: SavedContentType;
@@ -11,6 +19,7 @@ export type SavedItem = {
   topic?: string;
   sectionId?: string;
   savedAt: string;
+  question?: SavedQuestionData;
 };
 
 export function savedItemKey(item: Pick<SavedItem, 'type' | 'contentId' | 'sourceId'>): string {
@@ -25,6 +34,15 @@ export function normalizeSavedItems(value: unknown): SavedItem[] {
     const item = raw as Partial<SavedItem>;
     if (!['study-room', 'flashcard', 'mcq'].includes(String(item.type))) continue;
     if (typeof item.contentId !== 'string' || !item.contentId || typeof item.sourceId !== 'string' || !item.sourceId) continue;
+    const question = item.question && typeof item.question === 'object' && typeof item.question.prompt === 'string' && Array.isArray(item.question.options)
+      ? {
+          prompt: item.question.prompt,
+          options: item.question.options.filter((option): option is string => typeof option === 'string'),
+          correctIndex: Number.isInteger(item.question.correctIndex) ? item.question.correctIndex : 0,
+          answer: typeof item.question.answer === 'string' ? item.question.answer : undefined,
+          explanation: typeof item.question.explanation === 'string' ? item.question.explanation : undefined,
+        }
+      : undefined;
     const normalized: SavedItem = {
       id: savedItemKey(item as SavedItem),
       type: item.type as SavedContentType,
@@ -35,7 +53,8 @@ export function normalizeSavedItems(value: unknown): SavedItem[] {
       excerpt: typeof item.excerpt === 'string' ? item.excerpt : undefined,
       topic: typeof item.topic === 'string' ? item.topic : undefined,
       sectionId: typeof item.sectionId === 'string' ? item.sectionId : undefined,
-      savedAt: typeof item.savedAt === 'string' ? item.savedAt : new Date(0).toISOString(),\n      question: item.question && typeof item.question === 'object' && typeof item.question.prompt === 'string' && Array.isArray(item.question.options) ? { prompt: item.question.prompt, options: item.question.options.filter((option): option is string => typeof option === 'string'), correctIndex: Number.isInteger(item.question.correctIndex) ? item.question.correctIndex : 0, answer: typeof item.question.answer === 'string' ? item.question.answer : undefined, explanation: typeof item.question.explanation === 'string' ? item.question.explanation : undefined } : undefined,
+      savedAt: typeof item.savedAt === 'string' ? item.savedAt : new Date(0).toISOString(),
+      question,
     };
     const key = savedItemKey(normalized);
     const previous = unique.get(key);

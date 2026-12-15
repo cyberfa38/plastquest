@@ -55,7 +55,7 @@ class PreferredAudioEngine {
   }
 
   getSnapshot(): AudioSnapshot {
-    return { state: this.state, chunkIndex: this.index, chunkCount: this.chunks.length, currentText: this.chunks[this.index] || '' };
+    return { state: this.state, chunkIndex: this.index, chunkCount: this.chunks.length, currentText: this.chunks[this.index] || '', engine: this.usingNative ? 'native' : 'cloud', fallbackReason: this.fallbackReason };
   }
 
   subscribe(subscriber: (snapshot: AudioSnapshot) => void): () => void {

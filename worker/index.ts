@@ -3945,7 +3945,6 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
         const userId = sessionResult.user.id;
         const now = new Date();
         const month = now.toISOString().slice(0, 7);
-        const day = now.toISOString().slice(0, 10);
         const chars = textValue.length;
         const entitlement = await getEntitlement(env, userId);
         const monthlyLimit = entitlement.plan === "pro" ? 100000 : 10000;

@@ -23,7 +23,7 @@ async function translationCacheKey(contentType: string, contentId: string, sourc
   return `plastquest:translation:v4:${generation}:${contentType}:${contentId}:${language}:${hash}`;
 }
 
-type Props = { contentType: 'lesson' | 'flashcard' | 'case'; contentId: string; sourceText: string };
+type Props = { contentType: 'lesson' | 'flashcard' | 'case'; contentId: string; sourceText: string; onTranslationChange?: (text: string, language: import('../i18n').AppLanguage) => void };
 
 let translationPrefetchInProgress = false;
 
@@ -97,7 +97,7 @@ type StreamEvent =
   | { type: 'done'; total: number; failedChunks: number; complete: boolean; sourceHash: string }
   | { type: 'fatal'; error: string };
 
-export default function TranslateButton({ contentType, contentId, sourceText }: Props) {
+export default function TranslateButton({ contentType, contentId, sourceText, onTranslationChange }: Props) {
   const { language, t } = useI18n();
   const [translated, setTranslated] = useState('');
   const [showTranslation, setShowTranslation] = useState(false);
@@ -111,6 +111,10 @@ export default function TranslateButton({ contentType, contentId, sourceText }: 
   const firstChunkCacheStatusRef = useRef<'hit' | 'miss' | 'unknown'>('unknown');
   const pendingTelemetryRef = useRef<{ totalMs: number; resultStatus: 'success' | 'partial' | 'error'; finished: boolean } | null>(null);
   const telemetrySentRef = useRef(false);
+
+  useEffect(() => {
+    onTranslationChange?.(showTranslation && translated ? translated : sourceText, showTranslation && translated ? language : 'en');
+  }, [onTranslationChange, showTranslation, translated, sourceText, language]);
 
   const flushTelemetry = () => {
     const pending = pendingTelemetryRef.current;

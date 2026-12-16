@@ -515,5 +515,6 @@
   "professional.saved": "Profesyonel profil kaydedildi.",
   "professional.loadFailed": "Profesyonel profil yüklenemedi. Lütfen tekrar deneyin.",
   "professional.suggested": "Kurum öneriniz incelemeye gönderildi.",
-  "professional.signIn": "Kurum önermek için giriş yapmalısınız."
+  "professional.signIn": "Kurum önermek için giriş yapmalısınız.",
+  "professional.loading": "Profil yükleniyor…"
 }

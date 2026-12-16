@@ -305,6 +305,7 @@ describe("Rounds text-only social core",()=>{
   it("supports private direct messages only between accepted, unblocked colleagues",async()=>{
     const sender=await createUser("Message Sender");
     const recipient=await createUser("Message Recipient");
+    await env.DB.prepare("INSERT OR IGNORE INTO member_profiles(user_id,display_name) VALUES(?,?),(?,?)").bind(sender.userId,"Message Sender",recipient.userId,"Message Recipient").run();
     await env.DB.prepare("INSERT INTO member_friends(user_id,friend_user_id,status,requested_by) VALUES(?,?,'accepted',?),(?,?, 'accepted',?)")
       .bind(sender.userId,recipient.userId,sender.userId,recipient.userId,sender.userId,recipient.userId).run();
     const start=await request("/api/messages/start","POST",sender.cookie,{userId:recipient.userId});

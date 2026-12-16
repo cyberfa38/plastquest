@@ -3334,7 +3334,7 @@ ${chunk}`;
           return json({saved:true});
         }
         if(url.pathname==="/api/institutions/search" && request.method==="GET"){
-          const query=(url.searchParams.get("q")||"").trim().replace(/[%_\\\\]/g," ");
+          const query=(url.searchParams.get("q")||"").trim().replace(/[%_\\]/g," ");
           const type=(url.searchParams.get("type")||"").trim();
           const country=(url.searchParams.get("country")||"").trim().toUpperCase();
           if(query.length<2||query.length>100||!["university","hospital","clinic","research"].includes(type))return json({institutions:[]});
@@ -3764,7 +3764,7 @@ ${chunk}`;
           return json({removed:true});
         }
         if(url.pathname==="/api/community/people" && request.method==="GET"){
-          const query=(url.searchParams.get("q")||"").trim().replace(/[%_\\\\]/g," ").slice(0,80);
+          const query=(url.searchParams.get("q")||"").trim().replace(/[%_\\]/g," ").slice(0,80);
           const country=(url.searchParams.get("country")||"").trim().slice(0,100);
           const institution=(url.searchParams.get("institution")||"").trim().slice(0,180);
           if(query.length===1)return json({people:[]});

@@ -22,7 +22,7 @@ type Post={
 };
 type ModerationReport={id:string;postId:string|null;commentId:string|null;reportedUserId:string|null;reason:string;details:string;status:string;postTitle:string|null;commentBody:string|null;reporterHandle:string|null;createdAt:string};
 type Comment={id:string;postId:string;authorId:string;parentCommentId:string|null;body:string;createdAt:string;handle:string;displayName:string;avatar:AvatarConfig|null;insightful:number;myReaction:string|null};
-type Props={signedIn:boolean;onSignIn:()=>void;onOpenAtlas:()=>void;onOpenStudyRoom:()=>void};
+type Props={signedIn:boolean;onSignIn:()=>void;onOpenAtlas:()=>void;onOpenStudyRoom:()=>void;initialTab?:'messages'|null};
 const PRIVACY_VERSION="rounds-case-privacy-v1";
 const emptyDraft={
   postType:"case",discussionCategory:"general",title:"",clinicalSummary:"",approach:"",outcome:"",clinicalQuestion:"",
@@ -83,7 +83,7 @@ function ClinicalPoll({pollId}:{pollId:string}){
     {error&&<p className="rounds-poll-error">{error}</p>}
   </section>;
 }
-export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:Props){
+export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom,initialTab}:Props){
   const {t}=useI18n();
   const [profile,setProfile]=useState<Profile|null>(null);
   const [categories,setCategories]=useState<Category[]>([]);
@@ -98,7 +98,7 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
   const [messageLoading,setMessageLoading]=useState(false);
   const [countryFilter,setCountryFilter]=useState("");
   const [institutionFilter,setInstitutionFilter]=useState("");
-  const [tab,setTab]=useState<"for_you"|"following"|"explore"|"network"|"messages"|"saved">("for_you");
+  const [tab,setTab]=useState<"for_you"|"following"|"explore"|"network"|"messages"|"saved">(initialTab||"for_you");
   const [query,setQuery]=useState("");
   const [appliedQuery,setAppliedQuery]=useState("");
   const [region,setRegion]=useState("");
@@ -309,6 +309,7 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
     }catch(e){setError(e instanceof Error?e.message:"Could not open conversation");}
     finally{setBusy("");}
   };
+  useEffect(()=>{if(initialTab==='messages')setTab('messages');},[initialTab]);
   const loadDirectThread=async(conversation:any)=>{
     setMessageLoading(true);setActiveConversation(conversation);
     try{const response=await fetch("/api/messages/"+conversation.id,{credentials:"include",cache:"no-store"});const payload=await response.json().catch(()=>null);if(!response.ok)throw new Error(payload?.error||"Could not load conversation");setActiveConversation(payload.conversation);setDirectMessages(payload.messages||[]);setConversations(current=>current.map(item=>item.id===conversation.id?{...item,unreadCount:0}:item));}

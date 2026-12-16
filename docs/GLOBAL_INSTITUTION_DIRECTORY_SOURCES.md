@@ -7,7 +7,7 @@ Last reviewed: 2026-12-16
 - Every ISO 3166-1 alpha-2 country code is selectable, independently of catalogue coverage.
 - A selectable country is not a promise that every hospital, clinic, university, or training site in that country has already been imported.
 - A directory entry is marked `verified` only when it has a traceable registry/source record or has passed the documented admin review workflow.
-- Preserve the source name, source record ID, source URL, country code, institution type, and verification timestamp for imported records.
+- Preserve the source name, source record ID, source URL, country code, institution type, and verification timestamp for imported records. The search API returns the source name, source URL, and last verification timestamp with each result so clients can display provenance.
 - Do not scrape sites whose terms prohibit automated collection. Do not infer missing data or label user-submitted suggestions as verified.
 - Prefer official national registers for healthcare facilities and ROR for global research/education organisations. Keep source-specific adapters separate so one provider's schema does not leak into the common directory.
 

@@ -3122,14 +3122,18 @@ ${chunk}`;
                 rorSearch: for(const rorType of rorTypes){
                   for(const rorQuery of queryVariants){
                     const rorFilter="types:"+rorType+(selectedCountryCode?",country.country_code:"+selectedCountryCode:"");
-                    const rorUrl="https://api.ror.org/v2/organizations?query="+encodeURIComponent(rorQuery)+"&filter="+encodeURIComponent(rorFilter)+"&page=1&page_size=20";
-                    const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),4500);
-                    let response:Response;
-                    try{response=await fetch(rorUrl,{headers:{Accept:"application/json"},signal:controller.signal});}finally{clearTimeout(timer);}
-                    if(!response.ok)continue;
-                    const payload:any=await response.json();
-                    for(const record of (Array.isArray(payload?.items)?payload.items:[]).slice(0,20)){
-                      if(record?.status!=="active"||!Array.isArray(record.types)||!record.types.includes(rorType))continue;
+                    for(let rorPage=1;rorPage<=3&&rorMatchesFound<50;rorPage++){
+                      const rorUrl="https://api.ror.org/v2/organizations?query="+encodeURIComponent(rorQuery)+"&filter="+encodeURIComponent(rorFilter)+"&page="+rorPage+"&page_size=20";
+                      const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),4500);
+                      let response:Response;
+                      try{response=await fetch(rorUrl,{headers:{Accept:"application/json"},signal:controller.signal});}finally{clearTimeout(timer);}
+                      if(!response.ok)break;
+                      const payload:any=await response.json();
+                      const rorItems=Array.isArray(payload?.items)?payload.items:[];
+                      if(!rorItems.length)break;
+                      for(const record of rorItems.slice(0,20)){
+                        if(rorMatchesFound>=50)break;
+                        if(record?.status!=="active"||!Array.isArray(record.types)||!record.types.includes(rorType))continue;
                       const rorId=typeof record.id==="string"?record.id:"";
                       const mainName=Array.isArray(record.names)?record.names.find((name:any)=>Array.isArray(name.types)&&name.types.includes("ror_display"))?.value:"";
                       if(!rorId||typeof mainName!=="string"||!mainName.trim())continue;
@@ -3158,6 +3162,7 @@ ${chunk}`;
                       if(saved&&query.trim().toLocaleLowerCase("en-US")!==mainName.trim().toLocaleLowerCase("en-US")){
                         await env.DB!.prepare("INSERT OR IGNORE INTO institution_aliases(id,institution_id,alias,normalized_alias,language_code) VALUES(?,?,?,?,NULL)")
                           .bind(crypto.randomUUID(),saved.id,query.trim(),query.trim().toLocaleLowerCase("en-US")).run();
+                      }
                       }
                     }
                     if(rorMatchesFound>0)break rorSearch;

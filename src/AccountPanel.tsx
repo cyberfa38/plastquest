@@ -6,6 +6,7 @@ import { ThemeSwitcher } from './contexts/ThemeContext';
 import { AvatarPreview, DEFAULT_AVATAR, type AvatarConfig } from './components/AvatarBuilder';
 import { mergeProgressStates } from './data/progressSync';
 import {useI18n} from './i18n';
+import ProfessionalProfileEditor from './components/ProfessionalProfileEditor';
 
 const authClient = createAuthClient({ baseURL: API_BASE_URL });
 type LocalProgress = Record<string, unknown> & { done?: string[]; completedTopics?: string[]; xp?: number; exams?: Record<string, any>; memberName?: string };

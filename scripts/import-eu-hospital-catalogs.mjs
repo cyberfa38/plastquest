@@ -9,7 +9,7 @@ const COUNTRIES = [
   { code: "NL", name: "Netherlands", source: "RIVM via Eurostat GISCO" },
 ];
 const OUTPUT_DIR = process.env.INSTITUTION_IMPORT_DIR || ".tmp-institution-import";
-const BATCH_SIZE = 25;
+const BATCH_SIZE = 75;
 
 function value(props, keys) {
   for (const key of keys) {

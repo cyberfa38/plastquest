@@ -3839,6 +3839,8 @@ ${chunk}`;
             let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
             const content=typeof body.body==="string"?body.body.trim():"";
             if(content.length<1||content.length>2000)return json({error:"invalid_message",message:"Messages must be 1–2,000 characters."},400);
+            const recent=await env.DB!.prepare("SELECT COUNT(*) AS count FROM direct_messages WHERE sender_id=? AND created_at>=datetime('now','-1 minute')").bind(user.id).first<{count:number}>();
+            if(Number(recent?.count||0)>=20)return json({error:"message_rate_limited",message:"Please wait a moment before sending more messages."},429);
             const id=crypto.randomUUID();
             await env.DB!.prepare("INSERT INTO direct_messages(id,conversation_id,sender_id,recipient_id,body) VALUES(?,?,?,?,?)").bind(id,conversationId,user.id,otherId,content).run();
             await env.DB!.prepare("UPDATE direct_conversations SET updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(conversationId).run();

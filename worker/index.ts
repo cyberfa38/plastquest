@@ -3108,7 +3108,7 @@ ${chunk}`;
           const type=(url.searchParams.get("type")||"").trim();
           const selectedCountryCode=(url.searchParams.get("country")||"").trim().toUpperCase();
           if(query.length<2||!["university","hospital","clinic","research"].includes(type)||(selectedCountryCode&&!/^[A-Z]{2}$/.test(selectedCountryCode)))return json({institutions:[]});
-          const readLocal=()=>env.DB!.prepare("SELECT DISTINCT i.id,i.institution_type AS type,i.country_code AS countryCode,i.country_name AS countryName,i.official_name AS name,i.source_name AS source FROM institutions i LEFT JOIN institution_aliases a ON a.institution_id=i.id WHERE i.verification_status='verified' AND i.institution_type=? AND (?='' OR i.country_code=?) AND (i.normalized_name LIKE ? OR a.normalized_alias LIKE ?) ORDER BY i.official_name LIMIT 15")
+          const readLocal=()=>env.DB!.prepare("SELECT DISTINCT i.id,i.institution_type AS type,i.country_code AS countryCode,i.country_name AS countryName,i.official_name AS name,i.source_name AS source FROM institutions i LEFT JOIN institution_aliases a ON a.institution_id=i.id WHERE i.verification_status='verified' AND i.institution_type=? AND (?='' OR i.country_code=?) AND (i.normalized_name LIKE ? OR a.normalized_alias LIKE ?) ORDER BY i.official_name LIMIT 50")
             .bind(type,selectedCountryCode,selectedCountryCode,"%"+query.toLocaleLowerCase("en-US")+"%","%"+query.toLocaleLowerCase("en-US")+"%");
           let local=await readLocal().all<any>();
           if((local.results||[]).length<8&&!(local.results||[]).some((item:any)=>item.source==="ROR")&&(type==="university"||type==="hospital"||type==="clinic")){
@@ -3122,13 +3122,13 @@ ${chunk}`;
                 rorSearch: for(const rorType of rorTypes){
                   for(const rorQuery of queryVariants){
                     const rorFilter="types:"+rorType+(selectedCountryCode?",country.country_code:"+selectedCountryCode:"");
-                    const rorUrl="https://api.ror.org/v2/organizations?query="+encodeURIComponent(rorQuery)+"&filter="+encodeURIComponent(rorFilter)+"&page=1";
+                    const rorUrl="https://api.ror.org/v2/organizations?query="+encodeURIComponent(rorQuery)+"&filter="+encodeURIComponent(rorFilter)+"&page=1&page_size=50";
                     const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),4500);
                     let response:Response;
                     try{response=await fetch(rorUrl,{headers:{Accept:"application/json"},signal:controller.signal});}finally{clearTimeout(timer);}
                     if(!response.ok)continue;
                     const payload:any=await response.json();
-                    for(const record of (Array.isArray(payload?.items)?payload.items:[]).slice(0,20)){
+                    for(const record of (Array.isArray(payload?.items)?payload.items:[]).slice(0,50)){
                       if(record?.status!=="active"||!Array.isArray(record.types)||!record.types.includes(rorType))continue;
                       const rorId=typeof record.id==="string"?record.id:"";
                       const mainName=Array.isArray(record.names)?record.names.find((name:any)=>Array.isArray(name.types)&&name.types.includes("ror_display"))?.value:"";

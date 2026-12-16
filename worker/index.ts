@@ -3373,47 +3373,51 @@ ${chunk}`;
           let local=await readLocal().all<any>();
           if((local.results||[]).length<8&&!(local.results||[]).some((item:any)=>item.source==="ROR")&&(type==="university"||type==="hospital"||type==="clinic")){
             try{
-              const rorType=type==="university"?"education":"healthcare";
-              const rorFilter="types:"+rorType+(selectedCountryCode?",country.country_code:"+selectedCountryCode:"");
-              const rorUrl="https://api.ror.org/v2/organizations?query="+encodeURIComponent(query)+"&filter="+encodeURIComponent(rorFilter)+"&page=1";
+              const rorTypes=type==="university"?["education"]:type==="hospital"?["healthcare","education","facility"]:["healthcare","facility"];
+              const queryVariants=[query,query.replace(/\\s+(university\\s+hospital|hospital|clinic|medical\\s+center|medical\\s+centre)$/i,"").trim()].filter((value,index,array)=>value&&array.indexOf(value)===index);
               const rorCacheKey=["ROR",selectedCountryCode,type,query.toLocaleLowerCase("en-US")].join(":");
               const rorCacheHit=await env.DB!.prepare("SELECT 1 AS cached FROM institution_search_cache WHERE cache_key=? AND expires_at>CURRENT_TIMESTAMP").bind(rorCacheKey).first<{cached:number}>();
               if(!rorCacheHit){
-                const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),4500);
-                let response:Response;
-                try{response=await fetch(rorUrl,{headers:{Accept:"application/json"},signal:controller.signal});}finally{clearTimeout(timer);}
-                if(response.ok){
-                const payload:any=await response.json();
-                for(const record of (Array.isArray(payload?.items)?payload.items:[]).slice(0,20)){
-                  if(record?.status!=="active"||!Array.isArray(record.types)||!record.types.includes(rorType))continue;
-                  const rorId=typeof record.id==="string"?record.id:"";
-                  const mainName=Array.isArray(record.names)?record.names.find((name:any)=>Array.isArray(name.types)&&name.types.includes("ror_display"))?.value:"";
-                  if(!rorId||typeof mainName!=="string"||!mainName.trim())continue;
-                  const locations=Array.isArray(record.locations)?record.locations:[];
-                  const matchingLocation=selectedCountryCode
-                    ?locations.find((entry:any)=>String(entry?.geonames_details?.country_code||"").toUpperCase()===selectedCountryCode)
-                    :null;
-                  const location=(matchingLocation||locations[0])?.geonames_details||null;
-                  const countryCode=typeof location?.country_code==="string"?location.country_code.toUpperCase():null;
-                  const countryName=typeof location?.country_name==="string"?location.country_name:null;
-                  if(selectedCountryCode&&(!matchingLocation||countryCode!==selectedCountryCode))continue;
-                  const localId="ror:"+rorId.split("/").filter(Boolean).pop();
-                  await env.DB!.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at,updated_at) VALUES(?,?,?,?,?,?,'ROR',?,?, 'verified',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP) ON CONFLICT(source_name,source_record_id) DO UPDATE SET institution_type=excluded.institution_type,country_code=excluded.country_code,country_name=excluded.country_name,official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified',last_verified_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP")
-                    .bind(localId,type,countryCode,countryName,mainName.trim(),mainName.trim().toLocaleLowerCase("en-US"),"https://ror.org/"+localId.slice(4),rorId).run();
-                  const saved=await env.DB!.prepare("SELECT id FROM institutions WHERE source_name='ROR' AND source_record_id=?").bind(rorId).first<{id:string}>();
-                  if(saved&&Array.isArray(record.names)){
-                    for(const name of record.names){
-                      const alias=typeof name?.value==="string"?name.value.trim():"";
-                      if(!alias||alias.toLocaleLowerCase("en-US")===mainName.trim().toLocaleLowerCase("en-US"))continue;
-                      await env.DB!.prepare("INSERT OR IGNORE INTO institution_aliases(id,institution_id,alias,normalized_alias,language_code) VALUES(?,?,?,?,?)")
-                        .bind(crypto.randomUUID(),saved.id,alias,alias.toLocaleLowerCase("en-US"),typeof name.lang==="string"?name.lang:null).run();
+                for(const rorType of rorTypes){
+                  for(const rorQuery of queryVariants){
+                    const rorFilter="types:"+rorType+(selectedCountryCode?",country.country_code:"+selectedCountryCode:"");
+                    const rorUrl="https://api.ror.org/v2/organizations?query="+encodeURIComponent(rorQuery)+"&filter="+encodeURIComponent(rorFilter)+"&page=1";
+                    const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),4500);
+                    let response:Response;
+                    try{response=await fetch(rorUrl,{headers:{Accept:"application/json"},signal:controller.signal});}finally{clearTimeout(timer);}
+                    if(!response.ok)continue;
+                    const payload:any=await response.json();
+                    for(const record of (Array.isArray(payload?.items)?payload.items:[]).slice(0,20)){
+                      if(record?.status!=="active"||!Array.isArray(record.types)||!record.types.includes(rorType))continue;
+                      const rorId=typeof record.id==="string"?record.id:"";
+                      const mainName=Array.isArray(record.names)?record.names.find((name:any)=>Array.isArray(name.types)&&name.types.includes("ror_display"))?.value:"";
+                      if(!rorId||typeof mainName!=="string"||!mainName.trim())continue;
+                      const locations=Array.isArray(record.locations)?record.locations:[];
+                      const matchingLocation=selectedCountryCode
+                        ?locations.find((entry:any)=>String(entry?.geonames_details?.country_code||"").toUpperCase()===selectedCountryCode)
+                        :null;
+                      const location=(matchingLocation||locations[0])?.geonames_details||null;
+                      const countryCode=typeof location?.country_code==="string"?location.country_code.toUpperCase():null;
+                      const countryName=typeof location?.country_name==="string"?location.country_name:null;
+                      if(selectedCountryCode&&(!matchingLocation||countryCode!==selectedCountryCode))continue;
+                      const localId="ror:"+rorId.split("/").filter(Boolean).pop();
+                      await env.DB!.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at,updated_at) VALUES(?,?,?,?,?,?,'ROR',?,?, 'verified',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP) ON CONFLICT(source_name,source_record_id) DO UPDATE SET institution_type=excluded.institution_type,country_code=excluded.country_code,country_name=excluded.country_name,official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified',last_verified_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP")
+                        .bind(localId,type,countryCode,countryName,mainName.trim(),mainName.trim().toLocaleLowerCase("en-US"),"https://ror.org/"+localId.slice(4),rorId).run();
+                      const saved=await env.DB!.prepare("SELECT id FROM institutions WHERE source_name='ROR' AND source_record_id=?").bind(rorId).first<{id:string}>();
+                      if(saved&&Array.isArray(record.names)){
+                        for(const name of record.names){
+                          const alias=typeof name?.value==="string"?name.value.trim():"";
+                          if(!alias||alias.toLocaleLowerCase("en-US")===mainName.trim().toLocaleLowerCase("en-US"))continue;
+                          await env.DB!.prepare("INSERT OR IGNORE INTO institution_aliases(id,institution_id,alias,normalized_alias,language_code) VALUES(?,?,?,?,?)")
+                            .bind(crypto.randomUUID(),saved.id,alias,alias.toLocaleLowerCase("en-US"),typeof name.lang==="string"?name.lang:null).run();
+                        }
+                      }
                     }
                   }
                 }
                 await env.DB!.prepare("INSERT INTO institution_search_cache(cache_key,expires_at,updated_at) VALUES(?,datetime('now','+10 minutes'),CURRENT_TIMESTAMP) ON CONFLICT(cache_key) DO UPDATE SET expires_at=excluded.expires_at,updated_at=CURRENT_TIMESTAMP").bind(rorCacheKey).run();
                 await env.DB!.prepare("DELETE FROM institution_search_cache WHERE expires_at<=CURRENT_TIMESTAMP").run();
                 local=await readLocal().all<any>();
-                }
               }
             }catch(error){console.warn("[PLASTQUEST institution directory ROR lookup]",error instanceof Error?error.message:"lookup_failed");}
           }

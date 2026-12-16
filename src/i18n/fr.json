@@ -509,5 +509,6 @@
   "professional.saved": "Profil professionnel enregistré.",
   "professional.loadFailed": "Impossible de charger votre profil professionnel. Veuillez réessayer.",
   "professional.suggested": "La suggestion d’établissement a été envoyée pour examen.",
-  "professional.signIn": "Connectez-vous pour suggérer un établissement."
+  "professional.signIn": "Connectez-vous pour suggérer un établissement.",
+  "professional.loading": "Chargement du profil…"
 }

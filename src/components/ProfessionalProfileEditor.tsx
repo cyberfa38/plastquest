@@ -57,7 +57,7 @@ function InstitutionPicker({ label, type, countryName, value, onChange, t }: { l
   const suggest = async () => {
     setSuggesting(true); setNotice("");
     try {
-      const response = await fetch('/api/institutions/suggest', { method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ type, name: value, countryName }) });
+      const response = await fetch('/api/institutions/suggest', { method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ type, name: value, countryName, countryCode: countryCodeFromName(countryName) }) });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'suggestion_failed');
       setNotice(t('professional.suggested'));

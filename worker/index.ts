@@ -3262,7 +3262,8 @@ ${chunk}`;
                 let formResponse:Response;
                 try{formResponse=await fetch(formUrl,{headers:{Accept:"text/html"},signal:getController.signal});}finally{clearTimeout(getTimer);}
                 if(formResponse.ok){
-                  const rawCookies=(formResponse.headers as any).getSetCookie?.()||[formResponse.headers.get("set-cookie")||""];
+                  const formHeaders=formResponse.headers as any;
+                  const rawCookies=typeof formHeaders.getAll==="function"?formHeaders.getAll("Set-Cookie"):typeof formHeaders.getSetCookie==="function"?formHeaders.getSetCookie():[formResponse.headers.get("set-cookie")||""];
                   const cookieHeader=rawCookies.flatMap((value:string)=>value.split(/,(?=\s*[^;,\s]+=)/)).map((value:string)=>value.split(";")[0]).filter(Boolean).join("; ");
                   const formHtml=new TextDecoder("iso-8859-1").decode(await formResponse.arrayBuffer());
                   const formTag=/<form\b[^>]*>/i.exec(formHtml)?.[0]||"";

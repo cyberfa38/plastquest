@@ -91,6 +91,7 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
   const [members,setMembers]=useState<Member[]>([]);
   const [networkPeople,setNetworkPeople]=useState<any[]>([]);
   const [conversations,setConversations]=useState<any[]>([]);
+  const unreadMessageTotal=conversations.reduce((total,item)=>total+Math.max(0,Number(item.unreadCount)||0),0);
   const [activeConversation,setActiveConversation]=useState<any>(null);
   const [directMessages,setDirectMessages]=useState<any[]>([]);
   const [messageDraft,setMessageDraft]=useState("");
@@ -310,7 +311,7 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
   };
   const loadDirectThread=async(conversation:any)=>{
     setMessageLoading(true);setActiveConversation(conversation);
-    try{const response=await fetch("/api/messages/"+conversation.id,{credentials:"include",cache:"no-store"});const payload=await response.json().catch(()=>null);if(!response.ok)throw new Error(payload?.error||"Could not load conversation");setActiveConversation(payload.conversation);setDirectMessages(payload.messages||[]);}
+    try{const response=await fetch("/api/messages/"+conversation.id,{credentials:"include",cache:"no-store"});const payload=await response.json().catch(()=>null);if(!response.ok)throw new Error(payload?.error||"Could not load conversation");setActiveConversation(payload.conversation);setDirectMessages(payload.messages||[]);setConversations(current=>current.map(item=>item.id===conversation.id?{...item,unreadCount:0}:item));}
     catch(e){setError(e instanceof Error?e.message:"Could not load conversation");}
     finally{setMessageLoading(false);}
   };
@@ -395,7 +396,7 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
     {notice&&<div className="rounds-notice"><Check size={15}/>{notice}<button onClick={()=>setNotice("")} aria-label="Dismiss"><X size={14}/></button></div>}
     {error&&<div className="rounds-error" role="alert"><CircleAlert size={15}/>{error}<button onClick={()=>setError("")} aria-label="Dismiss"><X size={14}/></button></div>}
     <div className="rounds-toolbar">
-      <div className="rounds-tabs"><button className={tab==="for_you"?"active":""} onClick={()=>setTab("for_you")}>For you</button><button className={tab==="following"?"active":""} onClick={()=>setTab("following")}>Following</button><button className={tab==="explore"?"active":""} onClick={()=>setTab("explore")}>Explore</button><button className={tab==="network"?"active":""} onClick={()=>{setActiveConversation(null);setTab("network")}}>{t("rounds.peopleTab")}</button><button className={tab==="messages"?"active":""} onClick={()=>{setActiveConversation(null);setTab("messages")}}>{t("rounds.messagesTab")}</button><button className={tab==="saved"?"active":""} onClick={()=>setTab("saved")}>Saved</button></div>
+      <div className="rounds-tabs"><button className={tab==="for_you"?"active":""} onClick={()=>setTab("for_you")}>For you</button><button className={tab==="following"?"active":""} onClick={()=>setTab("following")}>Following</button><button className={tab==="explore"?"active":""} onClick={()=>setTab("explore")}>Explore</button><button className={tab==="network"?"active":""} onClick={()=>{setActiveConversation(null);setTab("network")}}>{t("rounds.peopleTab")}</button><button className={tab==="messages"?"active":""} onClick={()=>{setActiveConversation(null);setTab("messages")}}>{t("rounds.messagesTab")}{unreadMessageTotal>0&&<span className="rounds-unread-tab-count" aria-label={`${unreadMessageTotal} unread messages`}>{unreadMessageTotal>99?"99+":unreadMessageTotal}</span>}</button><button className={tab==="saved"?"active":""} onClick={()=>setTab("saved")}>Saved</button></div>
       <button className="rounds-daily-chat-cta" type="button" onClick={()=>{setTab("for_you");setContentFilter("general");setAppliedQuery("");setQuery("");setRegion("");setSpecialty("");setDraft({...emptyDraft,postType:"discussion",discussionCategory:"general"});setPrivacyAttested(false);setPollEnabled(false);setComposerOpen(true);}}><MessageCircle size={18}/><span><b>Create Daily conversation</b><small>Start a general community discussion</small></span><ChevronDown size={16}/></button>
       <button className="rounds-compose-trigger" onClick={()=>setComposerOpen(v=>!v)}><FileText size={16}/>{composerOpen?"Close composer":"Create a post"}</button>
     </div>

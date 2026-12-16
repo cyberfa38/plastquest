@@ -13,6 +13,22 @@ type Profile = {
 };
 type Institution = { id: string; type: string; name: string; countryCode: string | null; countryName: string | null; source: string };
 const COUNTRY_CODES = "AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW".split(" ");
+function countryNameFor(code: string, locale = (typeof document !== 'undefined' ? document.documentElement.lang : 'en')) {
+  try { return new Intl.DisplayNames([locale || 'en'], { type: 'region' }).of(code) || code; }
+  catch { return new Intl.DisplayNames(['en'], { type: 'region' }).of(code) || code; }
+}
+function countryCodeFromName(countryName: string) {
+  const normalized = countryName.trim().toLocaleLowerCase();
+  if (!normalized) return '';
+  const aliases: Record<string, string> = { turkey: 'TR', turkiye: 'TR', türkiye: 'TR', 'united states': 'US', 'united states of america': 'US', usa: 'US', us: 'US', 'united kingdom': 'GB', uk: 'GB', britain: 'GB', 'great britain': 'GB' };
+  if (aliases[normalized]) return aliases[normalized];
+  for (const locale of ['en', 'tr', 'de', 'es', 'fr']) {
+    const names = new Intl.DisplayNames([locale], { type: 'region' });
+    const match = COUNTRY_CODES.find(code => (names.of(code) || code).toLocaleLowerCase(locale) === normalized);
+    if (match) return match;
+  }
+  return '';
+}
 const emptyProfile: Profile = { countryName: "", universityName: "", currentInstitutionName: "", professionalProfilePublic: true, showCountry: false, showUniversity: false, showInstitution: false };
 function InstitutionPicker({ label, type, countryName, value, onChange, t }: { label: string; type: 'university' | 'hospital'; countryName: string; value: string; onChange: (value: string) => void; t: (key: string) => string }) {
   const [results, setResults] = useState<Institution[]>([]);
@@ -27,9 +43,9 @@ function InstitutionPicker({ label, type, countryName, value, onChange, t }: { l
     const timer = window.setTimeout(async () => {
       setLoading(true);
       try {
-        const country = COUNTRY_CODES.map(code => ({ code, name: new Intl.DisplayNames(['en'], { type: 'region' }).of(code) || code })).find(item => item.name.toLocaleLowerCase('en') === countryName.trim().toLocaleLowerCase('en') || (item.code === 'TR' && ['turkey','türkiye','turkiye'].includes(countryName.trim().toLocaleLowerCase('tr'))));
+        const countryCode = countryCodeFromName(countryName);
         const params = new URLSearchParams({ q, type });
-        if (country) params.set('country', country.code);
+        if (countryCode) params.set('country', countryCode);
         const response = await fetch('/api/institutions/search?' + params.toString(), { credentials: 'include', cache: 'no-store' });
         const data = response.ok ? await response.json() : {};
         if (active) setResults(Array.isArray(data.institutions) ? data.institutions : []);
@@ -56,7 +72,7 @@ export default function ProfessionalProfileEditor() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState("");
-  const countries = useMemo(() => COUNTRY_CODES.map(code => ({ code, name: new Intl.DisplayNames(['en'], { type: 'region' }).of(code) || code })).sort((a,b) => a.name.localeCompare(b.name)), []);
+  const countries = useMemo(() => COUNTRY_CODES.map(code => ({ code, name: countryNameFor(code) })).sort((a,b) => a.name.localeCompare(b.name)), []);
   useEffect(() => {
     let active = true;
     fetch('/api/member/professional-profile', { credentials: 'include', cache: 'no-store' }).then(async response => {

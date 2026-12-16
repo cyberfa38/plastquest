@@ -128,6 +128,14 @@ describe("Rounds text-only social core",()=>{
     expect(action.status).toBe(200);
     const restored=await env.DB.prepare("SELECT moderation_status FROM social_posts WHERE id=?").bind(postId).first<{moderation_status:string}>();
     expect(restored?.moderation_status).toBe("visible");
+    const suggestionOwner=await createUser("Institution Suggestion Author");
+    const submitted=await request("/api/institutions/suggest","POST",suggestionOwner.cookie,{type:"hospital",name:"Verified Country Hospital",countryName:"Türkiye",countryCode:"TR"});
+    expect(submitted.status).toBe(201);
+    const suggestionId=(await submitted.json() as {suggestionId:string}).suggestionId;
+    const approved=await request("/api/admin/institutions/suggestions","POST",admin.cookie,{id:suggestionId,action:"approve"});
+    expect(approved.status).toBe(200);
+    const approvedInstitution=await env.DB.prepare("SELECT country_code FROM institutions WHERE source_name='admin-reviewed' AND source_record_id=?").bind(suggestionId).first<{country_code:string|null}>();
+    expect(approvedInstitution?.country_code).toBe("TR");
   });
 
   it("preserves a report when its reporter deletes the account and cascades author content",async()=>{
@@ -371,6 +379,82 @@ describe("Rounds text-only social core",()=>{
     }finally{rorFetch.mockRestore();}
   });
 
+  it("finds university hospitals through ROR education records when users type the full hospital name",async()=>{
+    const member=await createUser("University Hospital Searcher");
+    await env.DB.prepare("DELETE FROM institution_search_cache WHERE cache_key=?").bind("ROR:TR:hospital:zonguldak bülent ecevit university hospital").run();
+    await env.DB.prepare("DELETE FROM institutions WHERE source_name='ROR' AND source_record_id=?").bind("https://ror.org/01zbeu123").run();
+    const originalFetch=globalThis.fetch;
+    const requested:Array<{query:string;filter:string}>=[];
+    const upstream=vi.spyOn(globalThis,"fetch").mockImplementation(async input=>{
+      const requestUrl=String(input);
+      if(requestUrl.startsWith("https://api.ror.org/v2/organizations?")){
+        const parsed=new URL(requestUrl);
+        const query=parsed.searchParams.get("query")||"";
+        const filter=parsed.searchParams.get("filter")||"";
+        requested.push({query,filter});
+        const match=filter.startsWith("types:education")&&query==="Zonguldak Bülent Ecevit University";
+        return new Response(JSON.stringify({items:match?[{
+          id:"https://ror.org/01zbeu123",
+          status:"active",
+          types:["education"],
+          names:[{value:"Zonguldak Bülent Ecevit University",types:["ror_display"]}],
+          locations:[{geonames_details:{country_code:"TR",country_name:"Türkiye"}}]
+        }]:[]}),{status:200,headers:{"content-type":"application/json"}});
+      }
+      return originalFetch(input);
+    });
+    try{
+      const response=await request("/api/institutions/search?q=Zonguldak%20Bülent%20Ecevit%20University%20Hospital&type=hospital&country=TR","GET",member.cookie);
+      expect(response.status).toBe(200);
+      const payload=await response.json() as {institutions:Array<{name:string;type:string;countryCode:string;source:string}>};
+      expect(payload.institutions).toContainEqual(expect.objectContaining({
+        name:"Zonguldak Bülent Ecevit University",type:"hospital",countryCode:"TR",source:"ROR"
+      }));
+      expect(requested).toContainEqual(expect.objectContaining({query:"Zonguldak Bülent Ecevit University",filter:"types:education,country.country_code:TR"}));
+    }finally{upstream.mockRestore();}
+  });
+
+  it("uses the official NHS ODS register for UK hospital search and caches upstream lookups",async()=>{
+    const member=await createUser("UK Institution Searcher");
+    const originalFetch=globalThis.fetch;
+    let rorCalls=0;
+    let odsCalls=0;
+    const upstream=vi.spyOn(globalThis,"fetch").mockImplementation(async (input,init)=>{
+      const requestUrl=String(input);
+      if(requestUrl.startsWith("https://api.ror.org/v2/organizations?")){
+        rorCalls++;
+        return new Response(JSON.stringify({items:[]}),{status:200,headers:{"content-type":"application/json"}});
+      }
+      if(requestUrl.startsWith("https://directory.spineservices.nhs.uk/ORD/2-0-0/organisations?")){
+        odsCalls++;
+        const parsed=new URL(requestUrl);
+        expect(parsed.searchParams.get("Name")).toBe("Royal");
+        expect(parsed.searchParams.get("Status")).toBe("Active");
+        expect(parsed.searchParams.get("OrgRecordClass")).toBe("RC2");
+        return new Response(JSON.stringify({Organisations:[{
+          Name:"ROYAL LONDON HOSPITAL",
+          OrgId:"R1ABC",
+          Status:"Active",
+          OrgRecordClass:"RC2",
+          PrimaryRoleDescription:"HOSPITAL SITE"
+        }]}),{status:200,headers:{"content-type":"application/json"}});
+      }
+      return originalFetch(input,init);
+    });
+    try{
+      const first=await request("/api/institutions/search?q=Royal&type=hospital&country=GB","GET",member.cookie);
+      expect(first.status).toBe(200);
+      const payload=await first.json() as {institutions:Array<{name:string;countryCode:string;source:string}>};
+      expect(payload.institutions).toContainEqual(expect.objectContaining({
+        name:"ROYAL LONDON HOSPITAL",countryCode:"GB",source:"NHS-ODS"
+      }));
+      const second=await request("/api/institutions/search?q=Royal&type=hospital&country=GB","GET",member.cookie);
+      expect(second.status).toBe(200);
+      expect(rorCalls).toBe(3);
+      expect(odsCalls).toBe(1);
+    }finally{upstream.mockRestore();}
+  });
+
   it("searches only verified institutions and accepts user suggestions for review",async()=>{
     const member=await createUser("Institution Searcher");
     await env.DB.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_record_id,verification_status,last_verified_at) VALUES(?,?,?,?,?,?,?,?,?,CURRENT_TIMESTAMP)")
@@ -396,10 +480,12 @@ describe("Rounds text-only social core",()=>{
     const countryFiltered=await request("/api/institutions/search?q=Ankara&type=university&country=DE","GET",member.cookie);
     const countryPayload=await countryFiltered.json() as {institutions:Array<{name:string}>};
     expect(countryPayload.institutions.map(item=>item.name)).not.toContain("Ankara University");
-    const suggestion=await request("/api/institutions/suggest","POST",member.cookie,{type:"hospital",name:"Example Teaching Hospital",countryName:"Türkiye"});
+    const suggestion=await request("/api/institutions/suggest","POST",member.cookie,{type:"hospital",name:"Example Teaching Hospital",countryName:"Türkiye",countryCode:"TR"});
     expect(suggestion.status).toBe(201);
     const count=await env.DB.prepare("SELECT COUNT(*) AS count FROM institution_suggestions WHERE suggested_by=? AND institution_name=?").bind(member.userId,"Example Teaching Hospital").first<{count:number}>();
     expect(count?.count).toBe(1);
+    const suggestionCountry=await env.DB.prepare("SELECT country_code FROM institution_suggestions WHERE suggested_by=? AND institution_name=?").bind(member.userId,"Example Teaching Hospital").first<{country_code:string|null}>();
+    expect(suggestionCountry?.country_code).toBe("TR");
   });
 
 });

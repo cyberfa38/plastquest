@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { ArrowRight, BookOpen, Brain, Check, Languages, Shield, Sparkles, Target, Globe2, Building2, Eye } from 'lucide-react';
 import { setAppLanguage, useI18n, type AppLanguage } from '../i18n';
 import AvatarBuilder from './AvatarBuilder';
+import CountrySearchField from './CountrySearchField';
 
 type Language = 'English' | 'Türkçe' | 'Español' | 'Deutsch' | 'Français';
 type Level = 'Medical student' | 'Resident' | 'Specialist';
@@ -51,11 +52,11 @@ function InstitutionSearchField({label,placeholder,value,onChange,type,countryNa
   const [selectedInstitution,setSelectedInstitution]=useState(false);
   useEffect(()=>{
     const query=value.trim();
-    if(query.length<2){setResults([]);setLoading(false);return;}
+    if(query.length<2||selectedInstitution){setResults([]);setLoading(false);return;}
     let active=true;const timer=window.setTimeout(async()=>{setLoading(true);try{const params=new URLSearchParams({q:query,type});const countryCode=getCountryCode(countryName,locale);if(countryCode)params.set('country',countryCode);const response=await fetch('/api/institutions/search?'+params.toString(),{credentials:'include',cache:'no-store'});const data=response.ok?await response.json():{institutions:[]};if(active)setResults(Array.isArray(data.institutions)?data.institutions:[]);}catch{if(active)setResults([]);}finally{if(active)setLoading(false);}},360);
     return()=>{active=false;window.clearTimeout(timer)};
-  },[value,type,countryName,locale]);
-  const suggest=async()=>{setSuggesting(true);setMessage('');try{const response=await fetch('/api/institutions/suggest',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({type,name:value,countryName})});const data=await response.json();if(!response.ok)throw new Error(data.error||'suggestion_failed');setMessage(t('onboarding.suggestionReceived'));}catch{setMessage(t('onboarding.suggestionSignIn'));}finally{setSuggesting(false)}};
+  },[value,type,countryName,locale,selectedInstitution]);
+  const suggest=async()=>{setSuggesting(true);setMessage('');try{const response=await fetch('/api/institutions/suggest',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({type,name:value,countryName,countryCode:getCountryCode(countryName,locale)})});const data=await response.json();if(!response.ok)throw new Error(data.error||'suggestion_failed');setMessage(t('onboarding.suggestionReceived'));}catch{setMessage(t('onboarding.suggestionSignIn'));}finally{setSuggesting(false)}};
   return <div className="onboarding-field onboarding-institution-field"><span>{label}</span><input value={value} onChange={e=>{onChange(e.target.value);setSelectedInstitution(false);setMessage('')}} maxLength={180} placeholder={placeholder} autoComplete="organization" aria-label={label}/>{loading&&<small className="onboarding-search-status">{t('onboarding.searchingInstitutions')}</small>}{results.length>0&&<div className="onboarding-institution-results">{results.map(item=><button type="button" key={item.id} onClick={()=>{onChange(item.name);setSelectedInstitution(true);setResults([]);setMessage('')}}><span><b>{item.name}</b><small>{[item.countryName||item.countryCode,item.source].filter(Boolean).join(' · ')}</small></span><Check size={16}/></button>)}</div>}{value.trim().length>=2&&results.length===0&&!loading&&!selectedInstitution&&<button type="button" className="onboarding-suggest-button" onClick={()=>void suggest()} disabled={suggesting}>{suggesting?t('onboarding.suggestingInstitution'):t('onboarding.suggestInstitution')}</button>}{message&&<small className="onboarding-search-status" role="status">{message}</small>}</div>;
 }
 function hasExistingJourney() {
@@ -116,7 +117,7 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
       <div className="onboarding-icon"><Globe2 size={22}/></div>
       <h1 id="onboarding-title">{t('onboarding.networkTitle')}</h1>
       <p>{t('onboarding.networkDescription')}</p>
-      <label className="onboarding-field"><span>{t('onboarding.country')}</span><select value={countryName} onChange={e=>{setCountryName(e.target.value);setUniversityName("");setCurrentInstitutionName("");}}><option value="">{t('onboarding.countryPlaceholder')}</option>{getCountryOptions(languageLocale[language]).map(country=><option key={country.code} value={country.name}>{country.name}</option>)}</select></label>
+      <label className="onboarding-field onboarding-country-field"><span>{t('onboarding.country')}</span><CountrySearchField value={countryName} onChange={value=>{setCountryName(value);setUniversityName("");setCurrentInstitutionName("");}} options={getCountryOptions(languageLocale[language])} placeholder={t('onboarding.countryPlaceholder')} ariaLabel={t('onboarding.country')}/></label>
       <InstitutionSearchField label={t('onboarding.university')} placeholder={t('onboarding.universityPlaceholder')} value={universityName} onChange={setUniversityName} type="university" countryName={countryName} locale={languageLocale[language]} t={t}/>
       <InstitutionSearchField label={t('onboarding.currentInstitution')} placeholder={t('onboarding.institutionPlaceholder')} value={currentInstitutionName} onChange={setCurrentInstitutionName} type="hospital" countryName={countryName} locale={languageLocale[language]} t={t}/>
       <div className="onboarding-privacy-panel">

@@ -3374,3 +3374,12 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
 .professional-profile-card .onboarding-institution-results{position:relative;z-index:5;max-height:220px;overflow:auto}
 .professional-profile-card .onboarding-institution-results button{width:100%}
 @media(max-width:640px){.professional-profile-card{grid-column:auto}}
+
+
+.pq-country-search{position:relative;width:100%}
+.pq-country-search>input{width:100%;min-height:44px;padding:11px 13px;border:1px solid var(--pq-border-subtle,var(--border));border-radius:12px;background:var(--pq-surface-1,var(--surface));color:var(--pq-content-primary,var(--text));font:inherit;font-size:13px;outline:none}
+.pq-country-search>input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)}
+.pq-country-options{position:absolute;z-index:80;top:calc(100% + 6px);left:0;right:0;display:grid;gap:3px;max-height:230px;overflow:auto;padding:6px;border:1px solid var(--pq-border-subtle,var(--border));border-radius:13px;background:var(--pq-surface-1,var(--surface));box-shadow:var(--pq-shadow-elevated)}
+.pq-country-options button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:40px;padding:8px 10px;border:0;border-radius:9px;background:transparent;color:var(--pq-content-primary,var(--text));text-align:left;cursor:pointer}
+.pq-country-options button:hover,.pq-country-options button[aria-selected=true]{background:var(--accent-soft)}
+.pq-country-options small{color:var(--pq-content-tertiary,var(--text-muted));font-size:10px}

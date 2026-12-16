@@ -3108,7 +3108,7 @@ ${chunk}`;
           const type=(url.searchParams.get("type")||"").trim();
           const selectedCountryCode=(url.searchParams.get("country")||"").trim().toUpperCase();
           if(query.length<2||!["university","hospital","clinic","research"].includes(type)||(selectedCountryCode&&!/^[A-Z]{2}$/.test(selectedCountryCode)))return json({institutions:[]});
-          const readLocal=()=>env.DB!.prepare("SELECT DISTINCT i.id,i.institution_type AS type,i.country_code AS countryCode,i.country_name AS countryName,i.official_name AS name,i.source_name AS source FROM institutions i LEFT JOIN institution_aliases a ON a.institution_id=i.id WHERE i.verification_status='verified' AND i.institution_type=? AND (?='' OR i.country_code=?) AND (i.normalized_name LIKE ? OR a.normalized_alias LIKE ?) ORDER BY i.official_name LIMIT 50")
+          const readLocal=()=>env.DB!.prepare("SELECT DISTINCT i.id,i.institution_type AS type,i.country_code AS countryCode,i.country_name AS countryName,i.official_name AS name,i.source_name AS source,i.source_url AS sourceUrl,i.last_verified_at AS lastVerifiedAt FROM institutions i LEFT JOIN institution_aliases a ON a.institution_id=i.id WHERE i.verification_status='verified' AND i.institution_type=? AND (?='' OR i.country_code=?) AND (i.normalized_name LIKE ? OR a.normalized_alias LIKE ?) ORDER BY i.official_name LIMIT 50")
             .bind(type,selectedCountryCode,selectedCountryCode,"%"+query.toLocaleLowerCase("en-US")+"%","%"+query.toLocaleLowerCase("en-US")+"%");
           let local=await readLocal().all<any>();
           if((local.results||[]).length<8&&!(local.results||[]).some((item:any)=>item.source==="ROR")&&(type==="university"||type==="hospital"||type==="clinic")){

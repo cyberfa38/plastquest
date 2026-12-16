@@ -379,6 +379,39 @@ describe("Rounds text-only social core",()=>{
     }finally{rorFetch.mockRestore();}
   });
 
+  it("finds university hospitals through ROR education records when users type the full hospital name",async()=>{
+    const member=await createUser("University Hospital Searcher");
+    const originalFetch=globalThis.fetch;
+    const requested:Array<{query:string;filter:string}>=[];
+    const upstream=vi.spyOn(globalThis,"fetch").mockImplementation(async input=>{
+      const requestUrl=String(input);
+      if(requestUrl.startsWith("https://api.ror.org/v2/organizations?")){
+        const parsed=new URL(requestUrl);
+        const query=parsed.searchParams.get("query")||"";
+        const filter=parsed.searchParams.get("filter")||"";
+        requested.push({query,filter});
+        const match=filter.startsWith("types:education")&&query==="Zonguldak Bülent Ecevit University";
+        return new Response(JSON.stringify({items:match?[{
+          id:"https://ror.org/01zbeu123",
+          status:"active",
+          types:["education"],
+          names:[{value:"Zonguldak Bülent Ecevit University",types:["ror_display"]}],
+          locations:[{geonames_details:{country_code:"TR",country_name:"Türkiye"}}]
+        }]:[]}),{status:200,headers:{"content-type":"application/json"}});
+      }
+      return originalFetch(input);
+    });
+    try{
+      const response=await request("/api/institutions/search?q=Zonguldak%20Bülent%20Ecevit%20University%20Hospital&type=hospital&country=TR","GET",member.cookie);
+      expect(response.status).toBe(200);
+      const payload=await response.json() as {institutions:Array<{name:string;type:string;countryCode:string;source:string}>};
+      expect(payload.institutions).toContainEqual(expect.objectContaining({
+        name:"Zonguldak Bülent Ecevit University",type:"hospital",countryCode:"TR",source:"ROR"
+      }));
+      expect(requested).toContainEqual(expect.objectContaining({query:"Zonguldak Bülent Ecevit University",filter:"types:education,country.country_code:TR"}));
+    }finally{upstream.mockRestore();}
+  });
+
   it("uses the official NHS ODS register for UK hospital search and caches upstream lookups",async()=>{
     const member=await createUser("UK Institution Searcher");
     const originalFetch=globalThis.fetch;
@@ -415,7 +448,7 @@ describe("Rounds text-only social core",()=>{
       }));
       const second=await request("/api/institutions/search?q=Royal&type=hospital&country=GB","GET",member.cookie);
       expect(second.status).toBe(200);
-      expect(rorCalls).toBe(1);
+      expect(rorCalls).toBe(3);
       expect(odsCalls).toBe(1);
     }finally{upstream.mockRestore();}
   });

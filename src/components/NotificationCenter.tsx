@@ -3,7 +3,7 @@ import {Bell,Check,Users,Swords,MessageCircle,ChevronRight} from 'lucide-react';
 
 type Notice={
  id:string;signature:string;title:string;detail:string;
- kind:'friend'|'challenge'|'rounds'|'message';createdAt?:string;conversationId?:string;
+ kind:'friend'|'challenge'|'rounds'|'message';createdAt?:string;conversationId?:string;unreadCount?:number;
  readAt?:string|null;notificationId?:string;
 };
 type AccessState='loading'|'signed-out'|'ready'|'unavailable';
@@ -111,7 +111,7 @@ export default function NotificationCenter({userId}:{userId?:string}){
       const id=String(conversation.id);
       const sender=String(conversation.otherDisplayName||'A colleague');
       const preview=String(conversation.lastMessage||'').trim().slice(0,110);
-      next.push({id:'message:'+id,signature:'message:'+id+':'+String(conversation.lastMessageAt||''),title:'New message from '+sender,detail:preview||'You have an unread direct message.',kind:'message',createdAt:conversation.lastMessageAt||conversation.updatedAt,conversationId:id});
+      next.push({id:'message:'+id,signature:'message:'+id+':'+String(conversation.lastMessageAt||''),title:'New message from '+sender,detail:preview||'You have an unread direct message.',kind:'message',createdAt:conversation.lastMessageAt||conversation.updatedAt,conversationId:id,unreadCount:Math.max(0,Number(conversation.unreadCount)||0)});
      }
     }else setMessageUnreadCount(0);
     if(rounds.ok){
@@ -151,6 +151,7 @@ export default function NotificationCenter({userId}:{userId?:string}){
   const unreadMessages=items.filter(item=>item.kind==='message'&&item.conversationId);
   await Promise.all(unreadMessages.map(item=>fetch('/api/messages/'+encodeURIComponent(item.conversationId!),{credentials:'include',cache:'no-store'}).catch(()=>null)));
   setMessageUnreadCount(0);
+  setItems(current=>current.map(item=>item.kind==='message'?{...item,readAt:new Date().toISOString()}:item));
   if(serverUnreadCount>0){
    await fetch('/api/rounds/notifications/read',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({markAll:true})}).catch(()=>null);
    setItems(current=>current.map(item=>item.kind==='rounds'?{...item,readAt:new Date().toISOString()}:item));
@@ -164,7 +165,8 @@ export default function NotificationCenter({userId}:{userId?:string}){
    if(!item.readAt)setServerUnreadCount(count=>Math.max(0,count-1));
   }else if(item.kind==='message'){
    if(item.conversationId)await fetch('/api/messages/'+encodeURIComponent(item.conversationId),{credentials:'include',cache:'no-store'}).catch(()=>null);
-   setMessageUnreadCount(count=>Math.max(0,count-1));
+   setMessageUnreadCount(count=>Math.max(0,count-(item.unreadCount||1)));
+   setItems(current=>current.map(n=>n.id===item.id?{...n,readAt:new Date().toISOString()}:n));
   }else if(!read.includes(item.signature))persistRead([...read,item.signature]);
   setOpen(false);
   window.dispatchEvent(new CustomEvent('plastquest:navigate',{detail:{page:item.kind==='friend'?'Leaderboard':item.kind==='challenge'?'Friend Challenges':'Rounds',...(item.kind==='message'?{tab:'messages'}:{})}}));
@@ -179,7 +181,7 @@ export default function NotificationCenter({userId}:{userId?:string}){
     accessState==='signed-out'?<p className="pq-notification-empty">Sign in to see friend requests, exam challenges and Rounds activity.</p>:
     accessState==='unavailable'?<p className="pq-notification-empty">Notifications are temporarily unavailable. Please try again shortly.</p>:
     items.length===0?<p className="pq-notification-empty">You’re all caught up. Friend requests, exam challenges, direct messages and Rounds activity will appear here.</p>:
-    <div className="pq-notification-list">{items.map(item=><button type="button" key={item.id} className={'pq-notification-item '+((item.kind==='rounds'?!item.readAt:!read.includes(item.signature))?'unread':'')} onClick={()=>void go(item)}>
+    <div className="pq-notification-list">{items.map(item=><button type="button" key={item.id} className={'pq-notification-item '+((item.kind==='rounds'||item.kind==='message'?!item.readAt:!read.includes(item.signature))?'unread':'')} onClick={()=>void go(item)}>
       <span className="pq-notification-icon">{item.kind==='friend'?<Users size={17}/>:item.kind==='challenge'?<Swords size={17}/>:<MessageCircle size={17}/>}</span><span className="pq-notification-copy"><strong>{item.title}</strong><small>{item.detail}</small></span><ChevronRight size={15}/>
     </button>)}</div>}
   </section>}

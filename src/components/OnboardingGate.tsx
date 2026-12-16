@@ -104,7 +104,7 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
       <div className="onboarding-icon"><Globe2 size={22}/></div>
       <h1 id="onboarding-title">{t('onboarding.networkTitle')}</h1>
       <p>{t('onboarding.networkDescription')}</p>
-      <div className="onboarding-field"><span>{t('onboarding.country')}</span><input list="pq-country-options" value={countryName} onChange={e=>setCountryName(e.target.value)} maxLength={100} placeholder={t('onboarding.countryPlaceholder')} autoComplete="country-name"/><datalist id="pq-country-options">{getCountryOptions(languageLocale[language]).map(country=><option key={country.code} value={country.name}/>)}</datalist></div>
+      <label className="onboarding-field"><span>{t('onboarding.country')}</span><select value={countryName} onChange={e=>{setCountryName(e.target.value);setUniversityName("");setCurrentInstitutionName("");}}><option value="">{t('onboarding.countryPlaceholder')}</option>{getCountryOptions(languageLocale[language]).map(country=><option key={country.code} value={country.name}>{country.name}</option>)}</select></label>
       <InstitutionSearchField label={t('onboarding.university')} placeholder={t('onboarding.universityPlaceholder')} value={universityName} onChange={setUniversityName} type="university" countryName={countryName} locale={languageLocale[language]} t={t}/>
       <InstitutionSearchField label={t('onboarding.currentInstitution')} placeholder={t('onboarding.institutionPlaceholder')} value={currentInstitutionName} onChange={setCurrentInstitutionName} type="hospital" countryName={countryName} locale={languageLocale[language]} t={t}/>
       <div className="onboarding-privacy-panel">

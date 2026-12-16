@@ -3,7 +3,7 @@ import {Bell,Check,Users,Swords,MessageCircle,ChevronRight} from 'lucide-react';
 
 type Notice={
  id:string;signature:string;title:string;detail:string;
- kind:'friend'|'challenge'|'rounds';createdAt?:string;
+ kind:'friend'|'challenge'|'rounds'|'message';createdAt?:string;conversationId?:string;
  readAt?:string|null;notificationId?:string;
 };
 type AccessState='loading'|'signed-out'|'ready'|'unavailable';
@@ -30,6 +30,7 @@ export default function NotificationCenter({userId}:{userId?:string}){
  const [panelPosition,setPanelPosition]=useState<CSSProperties|undefined>(undefined);
  const [accessState,setAccessState]=useState<AccessState>('loading');
  const [serverUnreadCount,setServerUnreadCount]=useState(0);
+ const [messageUnreadCount,setMessageUnreadCount]=useState(0);
  const triggerRef=useRef<HTMLButtonElement>(null);
  const panelRef=useRef<HTMLElement>(null);
  useEffect(()=>{
@@ -69,18 +70,20 @@ export default function NotificationCenter({userId}:{userId?:string}){
   setOpen(false);
   setAccessState(userId?'loading':'signed-out');
   setServerUnreadCount(0);
+  setMessageUnreadCount(0);
   setRead(readSignatures(userId));
   if(!userId){setAccessState('signed-out');return()=>{active=false};}
   const load=async()=>{
    try{
-    const [friends,challenges,rounds]=await Promise.all([
+    const [friends,challenges,rounds,messages]=await Promise.all([
      fetch('/api/ranking/friends/requests',{credentials:'include',cache:'no-store'}),
      fetch('/api/challenges',{credentials:'include',cache:'no-store'}),
-     fetch('/api/rounds/notifications?limit=30',{credentials:'include',cache:'no-store'})
+     fetch('/api/rounds/notifications?limit=30',{credentials:'include',cache:'no-store'}),
+     fetch('/api/messages/conversations',{credentials:'include',cache:'no-store'})
     ]);
     if(!active)return;
-    const authorized=friends.ok||challenges.ok||rounds.ok;
-    if(!authorized&&friends.status===401&&challenges.status===401&&rounds.status===401){
+    const authorized=friends.ok||challenges.ok||rounds.ok||messages.ok;
+    if(!authorized&&friends.status===401&&challenges.status===401&&rounds.status===401&&messages.status===401){
      setItems([]);setAccessState('signed-out');return;
     }
     if(!authorized){setAccessState('unavailable');return;}
@@ -100,6 +103,17 @@ export default function NotificationCenter({userId}:{userId?:string}){
       if(c.status==='completed')next.push({id:'challenge:'+id+':completed',signature:'challenge:'+id+':completed',title:'Challenge completed',detail:'Your challenge “'+String(c.title||'Boss Exam')+'” has a result.',kind:'challenge',createdAt:c.updated_at||c.created_at});
      }
     }
+    if(messages.ok){
+     const d=await messages.json();
+     const unread=(d.conversations||[]).filter((conversation:any)=>Number(conversation.unreadCount)>0);
+     setMessageUnreadCount(unread.reduce((sum:number,conversation:any)=>sum+Math.max(0,Number(conversation.unreadCount)||0),0));
+     for(const conversation of unread){
+      const id=String(conversation.id);
+      const sender=String(conversation.otherDisplayName||'A colleague');
+      const preview=String(conversation.lastMessage||'').trim().slice(0,110);
+      next.push({id:'message:'+id,signature:'message:'+id+':'+String(conversation.lastMessageAt||''),title:'New message from '+sender,detail:preview||'You have an unread direct message.',kind:'message',createdAt:conversation.lastMessageAt||conversation.updatedAt,conversationId:id});
+     }
+    }else setMessageUnreadCount(0);
     if(rounds.ok){
      const d=await rounds.json();
      setServerUnreadCount(Number(d.unreadCount)||0);
@@ -129,11 +143,14 @@ export default function NotificationCenter({userId}:{userId?:string}){
   }else setPanelPosition(undefined);
   setOpen(true);
  };
- const unreadCount=items.filter(x=>x.kind!=='rounds'&&!read.includes(x.signature)).length+serverUnreadCount;
+ const unreadCount=items.filter(x=>x.kind!=='rounds'&&x.kind!=='message'&&!read.includes(x.signature)).length+serverUnreadCount+messageUnreadCount;
  const persistRead=(signatures:string[])=>{const bounded=signatures.slice(-500);setRead(bounded);try{if(userId)localStorage.setItem(STORAGE_KEY+':'+userId,JSON.stringify(bounded));}catch{}};
  const markAll=async()=>{
   const localItems=items.filter(x=>x.kind!=='rounds').map(x=>x.signature);
   persistRead(Array.from(new Set([...read,...localItems])));
+  const unreadMessages=items.filter(item=>item.kind==='message'&&item.conversationId);
+  await Promise.all(unreadMessages.map(item=>fetch('/api/messages/'+encodeURIComponent(item.conversationId!),{credentials:'include',cache:'no-store'}).catch(()=>null)));
+  setMessageUnreadCount(0);
   if(serverUnreadCount>0){
    await fetch('/api/rounds/notifications/read',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({markAll:true})}).catch(()=>null);
    setItems(current=>current.map(item=>item.kind==='rounds'?{...item,readAt:new Date().toISOString()}:item));
@@ -145,9 +162,12 @@ export default function NotificationCenter({userId}:{userId?:string}){
    await fetch('/api/rounds/notifications/read',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({notificationId:item.notificationId})}).catch(()=>null);
    setItems(current=>current.map(n=>n.id===item.id?{...n,readAt:new Date().toISOString()}:n));
    if(!item.readAt)setServerUnreadCount(count=>Math.max(0,count-1));
+  }else if(item.kind==='message'){
+   if(item.conversationId)await fetch('/api/messages/'+encodeURIComponent(item.conversationId),{credentials:'include',cache:'no-store'}).catch(()=>null);
+   setMessageUnreadCount(count=>Math.max(0,count-1));
   }else if(!read.includes(item.signature))persistRead([...read,item.signature]);
   setOpen(false);
-  window.dispatchEvent(new CustomEvent('plastquest:navigate',{detail:{page:item.kind==='friend'?'Leaderboard':item.kind==='challenge'?'Friend Challenges':'Rounds'}}));
+  window.dispatchEvent(new CustomEvent('plastquest:navigate',{detail:{page:item.kind==='friend'?'Leaderboard':item.kind==='challenge'?'Friend Challenges':'Rounds',...(item.kind==='message'?{tab:'messages'}:{})}}));
  };
  return <div className="pq-notification-center">
   <button ref={triggerRef} className="pq-notification-trigger" type="button" aria-label={unreadCount?'Notifications, '+unreadCount+' unread':'Notifications'} aria-expanded={open} onClick={togglePanel}>
@@ -158,7 +178,7 @@ export default function NotificationCenter({userId}:{userId?:string}){
    {accessState==='loading'?<p className="pq-notification-empty">Checking your latest updates…</p>:
     accessState==='signed-out'?<p className="pq-notification-empty">Sign in to see friend requests, exam challenges and Rounds activity.</p>:
     accessState==='unavailable'?<p className="pq-notification-empty">Notifications are temporarily unavailable. Please try again shortly.</p>:
-    items.length===0?<p className="pq-notification-empty">You’re all caught up. Friend requests, exam challenges and Rounds activity will appear here.</p>:
+    items.length===0?<p className="pq-notification-empty">You’re all caught up. Friend requests, exam challenges, direct messages and Rounds activity will appear here.</p>:
     <div className="pq-notification-list">{items.map(item=><button type="button" key={item.id} className={'pq-notification-item '+((item.kind==='rounds'?!item.readAt:!read.includes(item.signature))?'unread':'')} onClick={()=>void go(item)}>
       <span className="pq-notification-icon">{item.kind==='friend'?<Users size={17}/>:item.kind==='challenge'?<Swords size={17}/>:<MessageCircle size={17}/>}</span><span className="pq-notification-copy"><strong>{item.title}</strong><small>{item.detail}</small></span><ChevronRight size={15}/>
     </button>)}</div>}

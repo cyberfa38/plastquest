@@ -3322,7 +3322,7 @@ ${chunk}`;
         }
         if(url.pathname==="/api/member/professional-profile" && request.method==="POST"){
           let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
-          const clean=(value:unknown,max:number)=>typeof value==="string"?value.trim().replace(/\\s+/g," ").slice(0,max)||null:null;
+          const clean=(value:unknown,max:number)=>typeof value==="string"?value.trim().replace(/\s+/g," ").slice(0,max)||null:null;
           const countryName=clean(body.countryName,100);
           const universityName=clean(body.universityName,180);
           const institutionName=clean(body.currentInstitutionName,180);
@@ -3345,7 +3345,7 @@ ${chunk}`;
         if(url.pathname==="/api/institutions/suggest" && request.method==="POST"){
           let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
           const type=String(body.type||"");
-          const name=typeof body.name==="string"?body.name.trim().replace(/\\s+/g," "):"";
+          const name=typeof body.name==="string"?body.name.trim().replace(/\s+/g," "):"";
           const countryName=typeof body.countryName==="string"?body.countryName.trim().slice(0,100):"";
           if(!["university","hospital","clinic","research"].includes(type)||name.length<3||name.length>180)return json({error:"invalid_institution_suggestion"},400);
           const duplicate=await env.DB!.prepare("SELECT id FROM institution_suggestions WHERE suggested_by=? AND institution_type=? AND lower(institution_name)=lower(?) AND status='pending' LIMIT 1").bind(user.id,type,name).first<{id:string}>();

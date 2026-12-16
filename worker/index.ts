@@ -3432,7 +3432,7 @@ ${chunk}`;
                   const records=Array.isArray(payload?.Organisations)?payload.Organisations:[];
                   for(const record of records.slice(0,20)){
                     const orgId=typeof record?.OrgId==="string"?record.OrgId.trim().toUpperCase():"";
-                    const name=typeof record?.Name==="string"?record.Name.trim().replace(/\\s+/g," "):"";
+                    const name=typeof record?.Name==="string"?record.Name.trim().replace(/\s+/g," "):"";
                     const status=String(record?.Status||"").toLowerCase();
                     const recordClass=String(record?.OrgRecordClass||"").toUpperCase();
                     const role=String(record?.PrimaryRoleDescription||"").toLowerCase();

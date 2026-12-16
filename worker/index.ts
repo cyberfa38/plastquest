@@ -3316,6 +3316,44 @@ ${chunk}`;
           await env.DB!.prepare("INSERT INTO member_reports(id,reporter_user_id,reported_user_id,reason,details) VALUES(?,?,?,?,?)").bind(id,user.id,target,reason,details).run();
           return json({submitted:true,reportId:id},201);
         }
+        if(url.pathname==="/api/member/professional-profile" && request.method==="GET"){
+          const profile=await env.DB!.prepare("SELECT country_name,university_name,current_institution_name,professional_profile_public,show_country,show_university,show_institution FROM member_profiles WHERE user_id=?").bind(user.id).first<any>();
+          return json({profile:profile||{country_name:null,university_name:null,current_institution_name:null,professional_profile_public:0,show_country:0,show_university:0,show_institution:0}});
+        }
+        if(url.pathname==="/api/member/professional-profile" && request.method==="POST"){
+          let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+          const clean=(value:unknown,max:number)=>typeof value==="string"?value.trim().replace(/\\s+/g," ").slice(0,max)||null:null;
+          const countryName=clean(body.countryName,100);
+          const universityName=clean(body.universityName,180);
+          const institutionName=clean(body.currentInstitutionName,180);
+          const flags=["professionalProfilePublic","showCountry","showUniversity","showInstitution"];
+          if(flags.some(key=>typeof body[key]!=="boolean"))return json({error:"invalid_profile_visibility"},400);
+          const publicProfile=body.professionalProfilePublic?1:0;
+          await env.DB!.prepare("UPDATE member_profiles SET country_name=?,university_name=?,current_institution_name=?,professional_profile_public=?,show_country=?,show_university=?,show_institution=?,updated_at=CURRENT_TIMESTAMP WHERE user_id=?")
+            .bind(countryName,universityName,institutionName,publicProfile,body.showCountry?1:0,body.showUniversity?1:0,body.showInstitution?1:0,user.id).run();
+          return json({saved:true});
+        }
+        if(url.pathname==="/api/institutions/search" && request.method==="GET"){
+          const query=(url.searchParams.get("q")||"").trim().replace(/[%_\\\\]/g," ");
+          const type=(url.searchParams.get("type")||"").trim();
+          const country=(url.searchParams.get("country")||"").trim().toUpperCase();
+          if(query.length<2||query.length>100||!["university","hospital","clinic","research"].includes(type))return json({institutions:[]});
+          const rows=await env.DB!.prepare("SELECT DISTINCT i.id,i.institution_type AS type,i.country_code AS countryCode,i.country_name AS countryName,i.official_name AS name,i.source_name AS source FROM institutions i LEFT JOIN institution_aliases a ON a.institution_id=i.id WHERE i.verification_status='verified' AND i.institution_type=? AND (i.normalized_name LIKE ? OR a.normalized_alias LIKE ?) AND (?='' OR i.country_code=?) ORDER BY i.official_name LIMIT 15")
+            .bind(type,"%"+query.toLocaleLowerCase("en-US")+"%","%"+query.toLocaleLowerCase("en-US")+"%",country,country).all<any>();
+          return json({institutions:rows.results||[]});
+        }
+        if(url.pathname==="/api/institutions/suggest" && request.method==="POST"){
+          let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+          const type=String(body.type||"");
+          const name=typeof body.name==="string"?body.name.trim().replace(/\\s+/g," "):"";
+          const countryName=typeof body.countryName==="string"?body.countryName.trim().slice(0,100):"";
+          if(!["university","hospital","clinic","research"].includes(type)||name.length<3||name.length>180)return json({error:"invalid_institution_suggestion"},400);
+          const duplicate=await env.DB!.prepare("SELECT id FROM institution_suggestions WHERE suggested_by=? AND institution_type=? AND lower(institution_name)=lower(?) AND status='pending' LIMIT 1").bind(user.id,type,name).first<{id:string}>();
+          if(duplicate)return json({suggested:true,duplicate:true});
+          const id=crypto.randomUUID();
+          await env.DB!.prepare("INSERT INTO institution_suggestions(id,suggested_by,institution_type,country_name,institution_name) VALUES(?,?,?,?,?)").bind(id,user.id,type,countryName||null,name).run();
+          return json({suggested:true,suggestionId:id},201);
+        }
         if(url.pathname==="/api/ranking/visibility" && request.method==="GET"){const p=await env.DB!.prepare("SELECT ranking_public FROM member_profiles WHERE user_id=?").bind(user.id).first<{ranking_public:number}>();return json({public:!!(p?.ranking_public??0)});}
         if(url.pathname==="/api/ranking/visibility" && request.method==="POST"){
           let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}

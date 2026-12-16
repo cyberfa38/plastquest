@@ -3378,6 +3378,7 @@ ${chunk}`;
               const rorCacheKey=["ROR",selectedCountryCode,type,query.toLocaleLowerCase("en-US")].join(":");
               const rorCacheHit=await env.DB!.prepare("SELECT 1 AS cached FROM institution_search_cache WHERE cache_key=? AND expires_at>CURRENT_TIMESTAMP").bind(rorCacheKey).first<{cached:number}>();
               if(!rorCacheHit){
+                let rorMatchesFound=0;
                 rorSearch: for(const rorType of rorTypes){
                   for(const rorQuery of queryVariants){
                     const rorFilter="types:"+rorType+(selectedCountryCode?",country.country_code:"+selectedCountryCode:"");
@@ -3403,6 +3404,7 @@ ${chunk}`;
                       const localId="ror:"+rorId.split("/").filter(Boolean).pop();
                       await env.DB!.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at,updated_at) VALUES(?,?,?,?,?,?,'ROR',?,?, 'verified',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP) ON CONFLICT(source_name,source_record_id) DO UPDATE SET institution_type=excluded.institution_type,country_code=excluded.country_code,country_name=excluded.country_name,official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified',last_verified_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP")
                         .bind(localId,type,countryCode,countryName,mainName.trim(),mainName.trim().toLocaleLowerCase("en-US"),"https://ror.org/"+localId.slice(4),rorId).run();
+                      rorMatchesFound++;
                       const saved=await env.DB!.prepare("SELECT id FROM institutions WHERE source_name='ROR' AND source_record_id=?").bind(rorId).first<{id:string}>();
                       if(saved&&Array.isArray(record.names)){
                         for(const name of record.names){
@@ -3413,8 +3415,7 @@ ${chunk}`;
                         }
                       }
                     }
-                    local=await readLocal().all<any>();
-                    if((local.results||[]).length>0)break rorSearch;
+                    if(rorMatchesFound>0)break rorSearch;
                   }
                 }
                 await env.DB!.prepare("INSERT INTO institution_search_cache(cache_key,expires_at,updated_at) VALUES(?,datetime('now','+10 minutes'),CURRENT_TIMESTAMP) ON CONFLICT(cache_key) DO UPDATE SET expires_at=excluded.expires_at,updated_at=CURRENT_TIMESTAMP").bind(rorCacheKey).run();

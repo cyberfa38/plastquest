@@ -132,6 +132,6 @@ export default function AccountPanel({localName,onNameChange,xp,level,attempts,l
   {message&&<p className={'account-message '+(isError?'error':'success')}>{message}</p>}</section>
  <section className="account-card"><div className="eyebrow"><Cloud size={14}/> LOCAL PROGRESS</div><h2>Current journey</h2><p>Local save remains available offline. Sync merges records with the cloud snapshot.</p><div className="account-summary"><div><b>{xp}</b><small>Total XP</small></div><div><b>Level {level}</b><small>Current level</small></div><div><b>{attempts}</b><small>Boss attempts</small></div></div>
   {user&&<div className="cloud-actions"><button className="account-primary" disabled={busy} onClick={sync}><RefreshCw size={15} style={{verticalAlign:'-2px',marginRight:6}}/>{busy?'Working…':'Sync Progress'}</button><button className="secondary-action" disabled={busy} onClick={restore}><DownloadCloud size={15} style={{verticalAlign:'-2px',marginRight:6}}/>Merge Cloud Save</button><div className="sync-indicator">{syncStatus==='synced'?<><CheckCircle2 size={14}/> Synced</>:syncStatus==='pending'?<>Sync pending…</>:syncStatus==='error'?'Sync error':'Not synced yet'}</div></div>}
- </section></div>
+ </section></div>{user&&<ProfessionalProfileEditor/>}
  </>;
 }

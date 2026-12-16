@@ -301,6 +301,41 @@ describe("Rounds text-only social core",()=>{
     expect(await requestFriend.json()).toMatchObject({status:"pending"});
   });
 
+
+  it("supports private direct messages only between accepted, unblocked colleagues",async()=>{
+    const sender=await createUser("Message Sender");
+    const recipient=await createUser("Message Recipient");
+    await env.DB.prepare("INSERT INTO member_friends(user_id,friend_user_id,status,requested_by) VALUES(?,?,'accepted',?),(?,?, 'accepted',?)")
+      .bind(sender.userId,recipient.userId,sender.userId,recipient.userId,sender.userId,recipient.userId).run();
+    const start=await request("/api/messages/start","POST",sender.cookie,{userId:recipient.userId});
+    expect(start.status).toBe(201);
+    const {conversationId}=await start.json() as {conversationId:string};
+    const sent=await request("/api/messages/"+conversationId,"POST",sender.cookie,{body:"Hello, colleague. Would you like to discuss this case?"});
+    expect(sent.status).toBe(201);
+    expect(await sent.json()).toMatchObject({sent:true,message:{senderId:sender.userId,recipientId:recipient.userId}});
+    const inbox=await request("/api/messages/conversations","GET",recipient.cookie);
+    expect(inbox.status).toBe(200);
+    expect(await inbox.json()).toMatchObject({conversations:[{otherUserId:sender.userId,unreadCount:1}]});
+    const thread=await request("/api/messages/"+conversationId,"GET",recipient.cookie);
+    expect(thread.status).toBe(200);
+    expect(await thread.json()).toMatchObject({messages:[{body:"Hello, colleague. Would you like to discuss this case?",senderId:sender.userId}]});
+    const read=await env.DB.prepare("SELECT read_at FROM direct_messages WHERE conversation_id=?").bind(conversationId).first<{read_at:string|null}>();
+    expect(read?.read_at).toBeTruthy();
+    await env.DB.prepare("UPDATE member_friends SET status='blocked' WHERE user_id=? AND friend_user_id=?").bind(sender.userId,recipient.userId).run();
+    const blockedSend=await request("/api/messages/"+conversationId,"POST",sender.cookie,{body:"This should be blocked."});
+    expect(blockedSend.status).toBe(404);
+    const blockedRead=await request("/api/messages/"+conversationId,"GET",recipient.cookie);
+    expect(blockedRead.status).toBe(404);
+  });
+
+  it("does not allow direct messages before a mutual connection is accepted",async()=>{
+    const sender=await createUser("Unconnected Sender");
+    const recipient=await createUser("Unconnected Recipient");
+    const start=await request("/api/messages/start","POST",sender.cookie,{userId:recipient.userId});
+    expect(start.status).toBe(403);
+    expect(await start.json()).toMatchObject({error:"connection_required"});
+  });
+
   it("searches only verified institutions and accepts user suggestions for review",async()=>{
     const member=await createUser("Institution Searcher");
     await env.DB.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_record_id,verification_status,last_verified_at) VALUES(?,?,?,?,?,?,?,?,?,CURRENT_TIMESTAMP)")

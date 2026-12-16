@@ -381,6 +381,8 @@ describe("Rounds text-only social core",()=>{
 
   it("finds university hospitals through ROR education records when users type the full hospital name",async()=>{
     const member=await createUser("University Hospital Searcher");
+    await env.DB.prepare("DELETE FROM institution_search_cache WHERE cache_key=?").bind("ROR:TR:hospital:zonguldak bülent ecevit university hospital").run();
+    await env.DB.prepare("DELETE FROM institutions WHERE source_name='ROR' AND source_record_id=?").bind("https://ror.org/01zbeu123").run();
     const originalFetch=globalThis.fetch;
     const requested:Array<{query:string;filter:string}>=[];
     const upstream=vi.spyOn(globalThis,"fetch").mockImplementation(async input=>{

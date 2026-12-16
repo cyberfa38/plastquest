@@ -305,6 +305,10 @@ describe("Rounds text-only social core",()=>{
     const member=await createUser("Institution Searcher");
     await env.DB.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_record_id,verification_status,last_verified_at) VALUES(?,?,?,?,?,?,?,?,?,CURRENT_TIMESTAMP)")
       .bind("test-uni-1","university","TR","Türkiye","Ankara University","ankara university","test-fixture","ankara-1","verified").run();
+    for(let index=0;index<7;index++){
+      await env.DB.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_record_id,verification_status) VALUES(?,?,?,?,?,?,?,?,?)")
+        .bind("test-uni-extra-"+index,"university","TR","Türkiye","Ankara Test University "+index,"ankara test university "+index,"test-fixture","ankara-extra-"+index,"verified").run();
+    }
     await env.DB.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_record_id,verification_status) VALUES(?,?,?,?,?,?,?,?,?)")
       .bind("test-uni-2","university","TR","Türkiye","Unverified Example University","unverified example university","test-fixture","unverified-1","pending").run();
     const search=await request("/api/institutions/search?q=Ankara&type=university","GET",member.cookie);

@@ -283,4 +283,39 @@ describe("Rounds text-only social core",()=>{
     expect(remaining?.deleted_at).toBeNull();
   });
 
+  it("stores optional professional details privately and exposes only opted-in fields",async()=>{
+    const visible=await createUser("Network Surgeon");
+    const hidden=await createUser("Private Surgeon");
+    const saved=await request("/api/member/professional-profile","POST",visible.cookie,{countryName:"Türkiye",universityName:"Ankara University",currentInstitutionName:"Ankara City Hospital",professionalProfilePublic:true,showCountry:true,showUniversity:true,showInstitution:false});
+    expect(saved.status).toBe(200);
+    const privateSave=await request("/api/member/professional-profile","POST",hidden.cookie,{countryName:"Germany",universityName:"Berlin University",currentInstitutionName:"Berlin Hospital",professionalProfilePublic:false,showCountry:true,showUniversity:true,showInstitution:true});
+    expect(privateSave.status).toBe(200);
+    const result=await request("/api/community/people?country=Türkiye&institution=Ankara","GET",visible.cookie);
+    expect(result.status).toBe(200);
+    const payload=await result.json() as {people:Array<{userId:string;country:string|null;university:string|null;institution:string|null}>};
+    const found=payload.people.find(person=>person.userId===visible.userId);
+    expect(found).toMatchObject({country:"Türkiye",university:"Ankara University",institution:null});
+    expect(payload.people.some(person=>person.userId===hidden.userId)).toBe(false);
+    const requestFriend=await request("/api/ranking/friends/request","POST",hidden.cookie,{displayName:"Network Surgeon"});
+    expect(requestFriend.status).toBe(200);
+    expect(await requestFriend.json()).toMatchObject({status:"pending"});
+  });
+
+  it("searches only verified institutions and accepts user suggestions for review",async()=>{
+    const member=await createUser("Institution Searcher");
+    await env.DB.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_record_id,verification_status,last_verified_at) VALUES(?,?,?,?,?,?,?,?,?,CURRENT_TIMESTAMP)")
+      .bind("test-uni-1","university","TR","Türkiye","Ankara University","ankara university","test-fixture","ankara-1","verified").run();
+    await env.DB.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_record_id,verification_status) VALUES(?,?,?,?,?,?,?,?,?)")
+      .bind("test-uni-2","university","TR","Türkiye","Unverified Example University","unverified example university","test-fixture","unverified-1","pending").run();
+    const search=await request("/api/institutions/search?q=Ankara&type=university","GET",member.cookie);
+    expect(search.status).toBe(200);
+    const payload=await search.json() as {institutions:Array<{name:string}>};
+    expect(payload.institutions.map(item=>item.name)).toContain("Ankara University");
+    expect(payload.institutions.map(item=>item.name)).not.toContain("Unverified Example University");
+    const suggestion=await request("/api/institutions/suggest","POST",member.cookie,{type:"hospital",name:"Example Teaching Hospital",countryName:"Türkiye"});
+    expect(suggestion.status).toBe(201);
+    const count=await env.DB.prepare("SELECT COUNT(*) AS count FROM institution_suggestions WHERE suggested_by=? AND institution_name=?").bind(member.userId,"Example Teaching Hospital").first<{count:number}>();
+    expect(count?.count).toBe(1);
+  });
+
 });

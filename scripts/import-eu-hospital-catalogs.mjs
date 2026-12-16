@@ -5,7 +5,7 @@ import path from "node:path";
 const VERSION = "2026";
 const COUNTRIES = [
   { code: "FR", name: "France", source: "FINESS+/Agence du Numérique en Santé via Eurostat GISCO" },
-  { code: "IT", name: "Italy", source: "Ministero della Salute via Eurostat GISCO" },
+  { code: "IT", name: "Italy", source: "Ministero della Salute via Eurostat GISCO" },\n  { code: "NL", name: "Netherlands", source: "RIVM via Eurostat GISCO" },
 ];
 const OUTPUT_DIR = process.env.INSTITUTION_IMPORT_DIR || ".tmp-institution-import";
 const BATCH_SIZE = 25;

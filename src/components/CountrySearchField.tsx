@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 export type CountryOption = { code: string; name: string };
 
 function normalize(value: string) {
-  return value.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase();
+  return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase();
 }
 
 export default function CountrySearchField({ value, onChange, options, placeholder, ariaLabel }: {

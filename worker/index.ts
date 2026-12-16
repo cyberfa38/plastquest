@@ -3411,6 +3411,7 @@ ${chunk}`;
                   }
                 }
                 await env.DB!.prepare("INSERT INTO institution_search_cache(cache_key,expires_at,updated_at) VALUES(?,datetime('now','+10 minutes'),CURRENT_TIMESTAMP) ON CONFLICT(cache_key) DO UPDATE SET expires_at=excluded.expires_at,updated_at=CURRENT_TIMESTAMP").bind(rorCacheKey).run();
+                await env.DB!.prepare("DELETE FROM institution_search_cache WHERE expires_at<=CURRENT_TIMESTAMP").run();
                 local=await readLocal().all<any>();
                 }
               }
@@ -3442,6 +3443,7 @@ ${chunk}`;
                       .bind(localId,name,name.toLocaleLowerCase("en-US"),sourceUrl,orgId).run();
                   }
                   await env.DB!.prepare("INSERT INTO institution_search_cache(cache_key,expires_at,updated_at) VALUES(?,datetime('now','+10 minutes'),CURRENT_TIMESTAMP) ON CONFLICT(cache_key) DO UPDATE SET expires_at=excluded.expires_at,updated_at=CURRENT_TIMESTAMP").bind(odsCacheKey).run();
+                  await env.DB!.prepare("DELETE FROM institution_search_cache WHERE expires_at<=CURRENT_TIMESTAMP").run();
                   local=await readLocal().all<any>();
                 }
               }

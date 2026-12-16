@@ -509,5 +509,6 @@
   "professional.saved": "Perfil profesional guardado.",
   "professional.loadFailed": "No se pudo cargar el perfil profesional. Inténtalo de nuevo.",
   "professional.suggested": "La sugerencia de institución se envió para revisión.",
-  "professional.signIn": "Inicia sesión para sugerir una institución."
+  "professional.signIn": "Inicia sesión para sugerir una institución.",
+  "professional.loading": "Cargando perfil…"
 }

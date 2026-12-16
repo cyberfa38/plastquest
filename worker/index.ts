@@ -3374,7 +3374,7 @@ ${chunk}`;
           if((local.results||[]).length<8&&!(local.results||[]).some((item:any)=>item.source==="ROR")&&(type==="university"||type==="hospital"||type==="clinic")){
             try{
               const rorTypes=type==="university"?["education"]:type==="hospital"?["healthcare","education","facility"]:["healthcare","facility"];
-              const queryVariants=[query,query.replace(/\s+(university\s+hospital|hospital|clinic|medical\s+center|medical\s+centre)$/i,"").trim()].filter((value,index,array)=>value&&array.indexOf(value)===index);
+              const queryVariants=[query,query.replace(/\s+(hospital|clinic|medical\s+center|medical\s+centre)$/i,"").trim(),query.replace(/\s+(university\s+hospital|hospital|clinic|medical\s+center|medical\s+centre)$/i,"").trim()].filter((value,index,array)=>value&&array.indexOf(value)===index);
               const rorCacheKey=["ROR",selectedCountryCode,type,query.toLocaleLowerCase("en-US")].join(":");
               const rorCacheHit=await env.DB!.prepare("SELECT 1 AS cached FROM institution_search_cache WHERE cache_key=? AND expires_at>CURRENT_TIMESTAMP").bind(rorCacheKey).first<{cached:number}>();
               if(!rorCacheHit){

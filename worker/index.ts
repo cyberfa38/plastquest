@@ -3211,7 +3211,7 @@ ${chunk}`;
                 const cmsParams=new URLSearchParams({limit:"50"});
                 cmsParams.set("conditions[0][property]","facility_name");
                 cmsParams.set("conditions[0][value]",query);
-                cmsParams.set("conditions[0][operator]","contains");
+                cmsParams.set("conditions[0][operator]","CONTAINS");
                 const cmsUrl="https://data.cms.gov/provider-data/api/1/datastore/query/xubh-q36u/0?"+cmsParams.toString();
                 const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),4500);
                 let response:Response;

@@ -3296,6 +3296,7 @@ ${chunk}`;
                     }finally{clearTimeout(postTimer);}
                     if(resultResponse.ok){
                       const resultHtml=new TextDecoder("iso-8859-1").decode(await resultResponse.arrayBuffer());
+                      if(!resultHtml.includes("listadoCentros.jsp")||!/<tr\\b/i.test(resultHtml)||!resultHtml.includes("CCN"))throw new Error("unexpected_REGCESS_result");
                       const decodeHtml=(value:string)=>value
                         .replace(/<br\s*\/?>/gi," ")
                         .replace(/<[^>]*>/g," ")

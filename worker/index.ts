@@ -3376,10 +3376,13 @@ ${chunk}`;
               const rorType=type==="university"?"education":"healthcare";
               const rorFilter="types:"+rorType+(selectedCountryCode?",country.country_code:"+selectedCountryCode:"");
               const rorUrl="https://api.ror.org/v2/organizations?query="+encodeURIComponent(query)+"&filter="+encodeURIComponent(rorFilter)+"&page=1";
-              const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),4500);
-              let response:Response;
-              try{response=await fetch(rorUrl,{headers:{Accept:"application/json"},signal:controller.signal});}finally{clearTimeout(timer);}
-              if(response.ok){
+              const rorCacheKey=["ROR",selectedCountryCode,type,query.toLocaleLowerCase("en-US")].join(":");
+              const rorCacheHit=await env.DB!.prepare("SELECT 1 AS cached FROM institution_search_cache WHERE cache_key=? AND expires_at>CURRENT_TIMESTAMP").bind(rorCacheKey).first<{cached:number}>();
+              if(!rorCacheHit){
+                const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),4500);
+                let response:Response;
+                try{response=await fetch(rorUrl,{headers:{Accept:"application/json"},signal:controller.signal});}finally{clearTimeout(timer);}
+                if(response.ok){
                 const payload:any=await response.json();
                 for(const record of (Array.isArray(payload?.items)?payload.items:[]).slice(0,20)){
                   if(record?.status!=="active"||!Array.isArray(record.types)||!record.types.includes(rorType))continue;
@@ -3407,9 +3410,42 @@ ${chunk}`;
                     }
                   }
                 }
+                await env.DB!.prepare("INSERT INTO institution_search_cache(cache_key,expires_at,updated_at) VALUES(?,datetime('now','+10 minutes'),CURRENT_TIMESTAMP) ON CONFLICT(cache_key) DO UPDATE SET expires_at=excluded.expires_at,updated_at=CURRENT_TIMESTAMP").bind(rorCacheKey).run();
                 local=await readLocal().all<any>();
+                }
               }
             }catch(error){console.warn("[PLASTQUEST institution directory ROR lookup]",error instanceof Error?error.message:"lookup_failed");}
+          }
+          if((local.results||[]).length<8&&type==="hospital"&&selectedCountryCode==="GB"&&query.length>=3){
+            const odsCacheKey=["NHS-ODS",selectedCountryCode,type,query.toLocaleLowerCase("en-US")].join(":");
+            try{
+              const odsCacheHit=await env.DB!.prepare("SELECT 1 AS cached FROM institution_search_cache WHERE cache_key=? AND expires_at>CURRENT_TIMESTAMP").bind(odsCacheKey).first<{cached:number}>();
+              if(!odsCacheHit){
+                const odsParams=new URLSearchParams({Name:query,Status:"Active",OrgRecordClass:"RC2",Limit:"20",_format:"json"});
+                const odsUrl="https://directory.spineservices.nhs.uk/ORD/2-0-0/organisations?"+odsParams.toString();
+                const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),3500);
+                let response:Response;
+                try{response=await fetch(odsUrl,{headers:{Accept:"application/json"},signal:controller.signal});}finally{clearTimeout(timer);}
+                if(response.ok){
+                  const payload:any=await response.json();
+                  const records=Array.isArray(payload?.Organisations)?payload.Organisations:[];
+                  for(const record of records.slice(0,20)){
+                    const orgId=typeof record?.OrgId==="string"?record.OrgId.trim().toUpperCase():"";
+                    const name=typeof record?.Name==="string"?record.Name.trim().replace(/\\s+/g," "):"";
+                    const status=String(record?.Status||"").toLowerCase();
+                    const recordClass=String(record?.OrgRecordClass||"").toUpperCase();
+                    const role=String(record?.PrimaryRoleDescription||"").toLowerCase();
+                    if(!/^[A-Z0-9]{1,20}$/.test(orgId)||name.length<3||status!=="active"||recordClass!=="RC2"||(!name.toLowerCase().includes("hospital")&&!role.includes("hospital")))continue;
+                    const localId="nhs-ods:"+orgId;
+                    const sourceUrl="https://directory.spineservices.nhs.uk/ORD/2-0-0/organisations/"+encodeURIComponent(orgId);
+                    await env.DB!.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at,updated_at) VALUES(?, 'hospital','GB','United Kingdom',?,?, 'NHS-ODS',?,?, 'verified',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP) ON CONFLICT(source_name,source_record_id) DO UPDATE SET official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified',last_verified_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP")
+                      .bind(localId,name,name.toLocaleLowerCase("en-US"),sourceUrl,orgId).run();
+                  }
+                  await env.DB!.prepare("INSERT INTO institution_search_cache(cache_key,expires_at,updated_at) VALUES(?,datetime('now','+10 minutes'),CURRENT_TIMESTAMP) ON CONFLICT(cache_key) DO UPDATE SET expires_at=excluded.expires_at,updated_at=CURRENT_TIMESTAMP").bind(odsCacheKey).run();
+                  local=await readLocal().all<any>();
+                }
+              }
+            }catch(error){console.warn("[PLASTQUEST institution directory NHS ODS lookup]",error instanceof Error?error.message:"lookup_failed");}
           }
           return json({institutions:local.results||[],source:"verified-directory"});
         }

@@ -1,13 +1,6 @@
 name: Import European official hospital catalogues
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - scripts/import-eu-hospital-catalogs.mjs
-      - wrangler.jsonc
-      - migrations/**
   workflow_dispatch:
   schedule:
     - cron: "17 4 15 1,4,7,10 *"

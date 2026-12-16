@@ -3414,6 +3414,11 @@ ${chunk}`;
                             .bind(crypto.randomUUID(),saved.id,alias,alias.toLocaleLowerCase("en-US"),typeof name.lang==="string"?name.lang:null).run();
                         }
                       }
+                      // Preserve the exact user query as an alias when a suffix-stripped ROR match was used.
+                      if(saved&&query.trim().toLocaleLowerCase("en-US")!==mainName.trim().toLocaleLowerCase("en-US")){
+                        await env.DB!.prepare("INSERT OR IGNORE INTO institution_aliases(id,institution_id,alias,normalized_alias,language_code) VALUES(?,?,?,?,NULL)")
+                          .bind(crypto.randomUUID(),saved.id,query.trim(),query.trim().toLocaleLowerCase("en-US")).run();
+                      }
                     }
                     if(rorMatchesFound>0)break rorSearch;
                   }

@@ -3374,7 +3374,8 @@ ${chunk}`;
           if((local.results||[]).length<8&&(type==="university"||type==="hospital")){
             try{
               const rorType=type==="university"?"education":"healthcare";
-              const rorUrl="https://api.ror.org/v2/organizations?query="+encodeURIComponent(query)+"&filter=types:"+rorType+"&page=1";
+              const rorFilter="types:"+rorType+(selectedCountryCode?",country.country_code:"+selectedCountryCode:"");
+              const rorUrl="https://api.ror.org/v2/organizations?query="+encodeURIComponent(query)+"&filter="+encodeURIComponent(rorFilter)+"&page=1";
               const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),4500);
               let response:Response;
               try{response=await fetch(rorUrl,{headers:{Accept:"application/json"},signal:controller.signal});}finally{clearTimeout(timer);}

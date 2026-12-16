@@ -509,5 +509,6 @@
   "professional.saved": "Berufsprofil gespeichert.",
   "professional.loadFailed": "Berufsprofil konnte nicht geladen werden. Bitte erneut versuchen.",
   "professional.suggested": "Einrichtungsvorschlag wurde zur Prüfung eingereicht.",
-  "professional.signIn": "Bitte melden Sie sich an, um eine Einrichtung vorzuschlagen."
+  "professional.signIn": "Bitte melden Sie sich an, um eine Einrichtung vorzuschlagen.",
+  "professional.loading": "Profil wird geladen…"
 }

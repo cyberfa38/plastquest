@@ -3371,7 +3371,7 @@ ${chunk}`;
           const readLocal=()=>env.DB!.prepare("SELECT DISTINCT i.id,i.institution_type AS type,i.country_code AS countryCode,i.country_name AS countryName,i.official_name AS name,i.source_name AS source FROM institutions i LEFT JOIN institution_aliases a ON a.institution_id=i.id WHERE i.verification_status='verified' AND i.institution_type=? AND (?='' OR i.country_code=?) AND (i.normalized_name LIKE ? OR a.normalized_alias LIKE ?) ORDER BY i.official_name LIMIT 15")
             .bind(type,selectedCountryCode,selectedCountryCode,"%"+query.toLocaleLowerCase("en-US")+"%","%"+query.toLocaleLowerCase("en-US")+"%");
           let local=await readLocal().all<any>();
-          if((local.results||[]).length<8&&(type==="university"||type==="hospital"||type==="clinic")){
+          if((local.results||[]).length<8&&!(local.results||[]).some((item:any)=>item.source==="ROR")&&(type==="university"||type==="hospital"||type==="clinic")){
             try{
               const rorType=type==="university"?"education":"healthcare";
               const rorFilter="types:"+rorType+(selectedCountryCode?",country.country_code:"+selectedCountryCode:"");
@@ -3416,7 +3416,7 @@ ${chunk}`;
               }
             }catch(error){console.warn("[PLASTQUEST institution directory ROR lookup]",error instanceof Error?error.message:"lookup_failed");}
           }
-          if((local.results||[]).length<8&&type==="hospital"&&selectedCountryCode==="GB"&&query.length>=3){
+          if(!(local.results||[]).some((item:any)=>item.source==="NHS-ODS")&&type==="hospital"&&selectedCountryCode==="GB"&&query.length>=3){
             const odsCacheKey=["NHS-ODS",selectedCountryCode,type,query.toLocaleLowerCase("en-US")].join(":");
             try{
               const odsCacheHit=await env.DB!.prepare("SELECT 1 AS cached FROM institution_search_cache WHERE cache_key=? AND expires_at>CURRENT_TIMESTAMP").bind(odsCacheKey).first<{cached:number}>();

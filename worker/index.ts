@@ -3366,9 +3366,10 @@ ${chunk}`;
         if(url.pathname==="/api/institutions/search" && request.method==="GET"){
           const query=(url.searchParams.get("q")||"").trim().replace(/[%_\\\\]/g," ").slice(0,100);
           const type=(url.searchParams.get("type")||"").trim();
-          if(query.length<2||!["university","hospital","clinic","research"].includes(type))return json({institutions:[]});
-          const readLocal=()=>env.DB!.prepare("SELECT DISTINCT i.id,i.institution_type AS type,i.country_code AS countryCode,i.country_name AS countryName,i.official_name AS name,i.source_name AS source FROM institutions i LEFT JOIN institution_aliases a ON a.institution_id=i.id WHERE i.verification_status='verified' AND i.institution_type=? AND (i.normalized_name LIKE ? OR a.normalized_alias LIKE ?) ORDER BY i.official_name LIMIT 15")
-            .bind(type,"%"+query.toLocaleLowerCase("en-US")+"%","%"+query.toLocaleLowerCase("en-US")+"%");
+          const selectedCountryCode=(url.searchParams.get("country")||"").trim().toUpperCase();
+          if(query.length<2||!["university","hospital","clinic","research"].includes(type)||(selectedCountryCode&&!/^[A-Z]{2}$/.test(selectedCountryCode)))return json({institutions:[]});
+          const readLocal=()=>env.DB!.prepare("SELECT DISTINCT i.id,i.institution_type AS type,i.country_code AS countryCode,i.country_name AS countryName,i.official_name AS name,i.source_name AS source FROM institutions i LEFT JOIN institution_aliases a ON a.institution_id=i.id WHERE i.verification_status='verified' AND i.institution_type=? AND (?='' OR i.country_code=?) AND (i.normalized_name LIKE ? OR a.normalized_alias LIKE ?) ORDER BY i.official_name LIMIT 15")
+            .bind(type,selectedCountryCode,selectedCountryCode,"%"+query.toLocaleLowerCase("en-US")+"%","%"+query.toLocaleLowerCase("en-US")+"%");
           let local=await readLocal().all<any>();
           if((local.results||[]).length<8&&(type==="university"||type==="hospital")){
             try{
@@ -3387,6 +3388,7 @@ ${chunk}`;
                   const location=Array.isArray(record.locations)?record.locations[0]?.geonames_details:null;
                   const countryCode=typeof location?.country_code==="string"?location.country_code.toUpperCase():null;
                   const countryName=typeof location?.country_name==="string"?location.country_name:null;
+                  if(selectedCountryCode&&countryCode!==selectedCountryCode)continue;
                   const localId="ror:"+rorId.split("/").filter(Boolean).pop();
                   await env.DB!.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at,updated_at) VALUES(?,?,?,?,?,?,'ROR',?,?, 'verified',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP) ON CONFLICT(source_name,source_record_id) DO UPDATE SET institution_type=excluded.institution_type,country_code=excluded.country_code,country_name=excluded.country_name,official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified',last_verified_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP")
                     .bind(localId,type,countryCode,countryName,mainName.trim(),mainName.trim().toLocaleLowerCase("en-US"),"https://ror.org/"+localId.slice(4),rorId).run();

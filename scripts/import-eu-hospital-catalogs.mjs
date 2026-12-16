@@ -8,7 +8,7 @@ const COUNTRIES = [
   { code: "IT", name: "Italy", source: "Ministero della Salute via Eurostat GISCO" },
 ];
 const OUTPUT_DIR = process.env.INSTITUTION_IMPORT_DIR || ".tmp-institution-import";
-const BATCH_SIZE = 100;
+const BATCH_SIZE = 25;
 
 function value(props, keys) {
   for (const key of keys) {

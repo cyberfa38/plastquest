@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { ArrowRight, BookOpen, Brain, Check, Languages, Shield, Sparkles, Target } from 'lucide-react';
+import { ArrowRight, BookOpen, Brain, Check, Languages, Shield, Sparkles, Target, Globe2, Building2, Eye, EyeOff } from 'lucide-react';
 import { setAppLanguage, useI18n, type AppLanguage } from '../i18n';
 import AvatarBuilder from './AvatarBuilder';
 
@@ -34,22 +34,30 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
   const [goal, setGoal] = useState<Goal>('EBOPRAS preparation');
   const [startAt, setStartAt] = useState<StartAt>('Study Room');
   const [rankingChoice, setRankingChoice] = useState<'join'|'private'|null>(null);
-  const finish = () => {
+  const [countryName,setCountryName]=useState('');
+  const [universityName,setUniversityName]=useState('');
+  const [currentInstitutionName,setCurrentInstitutionName]=useState('');
+  const [professionalProfilePublic,setProfessionalProfilePublic]=useState(false);
+  const [showCountry,setShowCountry]=useState(false);
+  const [showUniversity,setShowUniversity]=useState(false);
+  const [showInstitution,setShowInstitution]=useState(false);
+  const finish = async () => {
     try {
       localStorage.setItem(DONE_KEY, 'complete');
-      localStorage.setItem('plastquest-preferences', JSON.stringify({ language, level, goal }));
+      localStorage.setItem('plastquest-preferences', JSON.stringify({ language, level, goal, countryName, universityName, currentInstitutionName, professionalProfilePublic, showCountry, showUniversity, showInstitution }));
       if (rankingChoice) localStorage.setItem('plastquest-ranking-opt-in-pending', rankingChoice);
       setAppLanguage(languageLocale[language]);
       document.documentElement.lang = languageLocale[language];
       localStorage.setItem(START_KEY, startAt);
     } catch {}
+    try { await fetch('/api/member/professional-profile',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({countryName,universityName,currentInstitutionName,professionalProfilePublic,showCountry,showUniversity,showInstitution})}); } catch {}
     setComplete(true);
   };
   if (complete) return <>{children}</>;
   return <main className="onboarding-shell"><section className="onboarding-card" aria-labelledby="onboarding-title">
     <div className="onboarding-brand"><span className="onboarding-mark"><img src="/icons/icon-192.png" alt="" aria-hidden="true" width={42} height={42} loading="eager" fetchPriority="high" decoding="sync"/></span><span>PLASTQUEST<small>PLASTIC SURGERY MASTERY RPG</small></span></div>
-    <div className="onboarding-progress" aria-label={`Step ${step + 1} of 5`}>{[0,1,2,3,4].map(i => <span key={i} className={i <= step ? 'active' : ''}/>)}</div>
-    <div className="onboarding-step-label">STEP {step + 1} / 5</div>
+    <div className="onboarding-progress" aria-label={`Step ${step + 1} of 6`}>{[0,1,2,3,4,5].map(i => <span key={i} className={i <= step ? 'active' : ''}/>)}</div>
+    <div className="onboarding-step-label">STEP {step + 1} / 6</div>
     {step === 0 ? <>
       <div className="onboarding-icon"><Languages size={22}/></div><h1 id="onboarding-title">{t('onboarding.chooseLanguage')}</h1><p>{t('onboarding.languageDescription')}</p>
       <div className="onboarding-options">{(['English','Türkçe','Español','Deutsch','Français'] as Language[]).map(item => <button key={item} className={language === item ? 'selected' : ''} onClick={() => { setLanguage(item); setAppLanguage(languageLocale[item]); }}><span className="onboarding-language-label" style={{display:"inline-flex",alignItems:"center",gap:10}}><LanguageFlag language={item}/>{item}</span>{language === item && <Check size={18}/>}</button>)}</div>
@@ -67,6 +75,23 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
         <button className={rankingChoice === 'join' ? 'selected' : ''} onClick={() => setRankingChoice('join')}><span>🌟 {t('onboarding.joinLeaderboard')}<small>{t('onboarding.joinLeaderboardDescription')}</small></span>{rankingChoice === 'join' && <Check size={18}/>}</button>
         <button className={rankingChoice === 'private' ? 'selected' : ''} onClick={() => setRankingChoice('private')}><span>🔒 {t('onboarding.keepPrivate')}<small>{t('onboarding.keepPrivateDescription')}</small></span>{rankingChoice === 'private' && <Check size={18}/>}</button>
       </div>
+    </> : step === 4 ? <>
+      <div className="onboarding-icon"><Globe2 size={22}/></div>
+      <h1 id="onboarding-title">{t('onboarding.networkTitle')}</h1>
+      <p>{t('onboarding.networkDescription')}</p>
+      <div className="onboarding-field"><span>{t('onboarding.country')}</span><input value={countryName} onChange={e=>setCountryName(e.target.value)} maxLength={100} placeholder={t('onboarding.countryPlaceholder')} autoComplete="country-name"/></div>
+      <div className="onboarding-field"><span><Building2 size={14}/> {t('onboarding.university')}</span><input value={universityName} onChange={e=>setUniversityName(e.target.value)} maxLength={180} placeholder={t('onboarding.universityPlaceholder')} autoComplete="organization"/></div>
+      <div className="onboarding-field"><span><Building2 size={14}/> {t('onboarding.currentInstitution')}</span><input value={currentInstitutionName} onChange={e=>setCurrentInstitutionName(e.target.value)} maxLength={180} placeholder={t('onboarding.institutionPlaceholder')} autoComplete="organization"/></div>
+      <div className="onboarding-privacy-panel">
+        <div className="onboarding-privacy-heading"><Eye size={16}/><b>{t('onboarding.networkPrivacyTitle')}</b></div>
+        <label className="onboarding-toggle"><span><b>{t('onboarding.profileDiscovery')}</b><small>{t('onboarding.profileDiscoveryDescription')}</small></span><input type="checkbox" checked={professionalProfilePublic} onChange={e=>setProfessionalProfilePublic(e.target.checked)}/></label>
+        <div className="onboarding-visibility-options">
+          <label><input type="checkbox" checked={showCountry} onChange={e=>setShowCountry(e.target.checked)} disabled={!professionalProfilePublic}/><span>{t('onboarding.showCountry')}</span></label>
+          <label><input type="checkbox" checked={showUniversity} onChange={e=>setShowUniversity(e.target.checked)} disabled={!professionalProfilePublic}/><span>{t('onboarding.showUniversity')}</span></label>
+          <label><input type="checkbox" checked={showInstitution} onChange={e=>setShowInstitution(e.target.checked)} disabled={!professionalProfilePublic}/><span>{t('onboarding.showInstitution')}</span></label>
+        </div>
+      </div>
+      <div className="onboarding-network-note"><EyeOff size={14}/>{t('onboarding.networkOptionalNote')}</div>
     </> : <>
       <div className="onboarding-icon"><Target size={22}/></div><h1 id="onboarding-title">{t('onboarding.missionTitle')}</h1><p>{t('onboarding.missionDescription')}</p>
       <div className="onboarding-options activity-options mission-options">
@@ -76,7 +101,7 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
         <button className={startAt === 'Examiner Mode' ? 'selected' : ''} onClick={() => setStartAt('Examiner Mode')}><span><Shield size={20}/><b>Boss Exam</b><small>{t('onboarding.missionBoss')}</small></span>{startAt === 'Examiner Mode' && <Check size={18}/>}</button>
       </div>
     </>}
-    <div className="onboarding-actions">{step > 0 && <button className="onboarding-back" onClick={() => setStep(step - 1)}>{t('onboarding.back')}</button>}<button className="onboarding-next" onClick={() => step < 4 ? setStep(step + 1) : finish()}>{step < 4 ? t('onboarding.continue') : t('onboarding.startLearning')} <ArrowRight size={17}/></button></div>
+    <div className="onboarding-actions">{step > 0 && <button className="onboarding-back" onClick={() => setStep(step - 1)}>{t('onboarding.back')}</button>}<button className="onboarding-next" onClick={() => step < 5 ? setStep(step + 1) : void finish()}>{step < 5 ? t('onboarding.continue') : t('onboarding.startLearning')} <ArrowRight size={17}/></button></div>
     <div className="onboarding-footnote">{t('onboarding.freeToStart')}</div>
   </section></main>;
 }

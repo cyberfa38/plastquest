@@ -3334,13 +3334,47 @@ ${chunk}`;
           return json({saved:true});
         }
         if(url.pathname==="/api/institutions/search" && request.method==="GET"){
-          const query=(url.searchParams.get("q")||"").trim().replace(/[%_\\]/g," ");
+          const query=(url.searchParams.get("q")||"").trim().replace(/[%_\\\\]/g," ").slice(0,100);
           const type=(url.searchParams.get("type")||"").trim();
-          const country=(url.searchParams.get("country")||"").trim().toUpperCase();
-          if(query.length<2||query.length>100||!["university","hospital","clinic","research"].includes(type))return json({institutions:[]});
-          const rows=await env.DB!.prepare("SELECT DISTINCT i.id,i.institution_type AS type,i.country_code AS countryCode,i.country_name AS countryName,i.official_name AS name,i.source_name AS source FROM institutions i LEFT JOIN institution_aliases a ON a.institution_id=i.id WHERE i.verification_status='verified' AND i.institution_type=? AND (i.normalized_name LIKE ? OR a.normalized_alias LIKE ?) AND (?='' OR i.country_code=?) ORDER BY i.official_name LIMIT 15")
-            .bind(type,"%"+query.toLocaleLowerCase("en-US")+"%","%"+query.toLocaleLowerCase("en-US")+"%",country,country).all<any>();
-          return json({institutions:rows.results||[]});
+          if(query.length<2||!["university","hospital","clinic","research"].includes(type))return json({institutions:[]});
+          const readLocal=()=>env.DB!.prepare("SELECT DISTINCT i.id,i.institution_type AS type,i.country_code AS countryCode,i.country_name AS countryName,i.official_name AS name,i.source_name AS source FROM institutions i LEFT JOIN institution_aliases a ON a.institution_id=i.id WHERE i.verification_status='verified' AND i.institution_type=? AND (i.normalized_name LIKE ? OR a.normalized_alias LIKE ?) ORDER BY i.official_name LIMIT 15")
+            .bind(type,"%"+query.toLocaleLowerCase("en-US")+"%","%"+query.toLocaleLowerCase("en-US")+"%");
+          let local=await readLocal().all<any>();
+          if((local.results||[]).length<8&&(type==="university"||type==="hospital")){
+            try{
+              const rorType=type==="university"?"education":"healthcare";
+              const rorUrl="https://api.ror.org/v2/organizations?query="+encodeURIComponent(query)+"&filter=types:"+rorType+"&page=1";
+              const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),4500);
+              let response:Response;
+              try{response=await fetch(rorUrl,{headers:{Accept:"application/json"},signal:controller.signal}});}finally{clearTimeout(timer);}
+              if(response.ok){
+                const payload:any=await response.json();
+                for(const record of (Array.isArray(payload?.items)?payload.items:[]).slice(0,20)){
+                  if(record?.status!=="active"||!Array.isArray(record.types)||!record.types.includes(rorType))continue;
+                  const rorId=typeof record.id==="string"?record.id:"";
+                  const mainName=Array.isArray(record.names)?record.names.find((name:any)=>Array.isArray(name.types)&&name.types.includes("ror_display"))?.value:"";
+                  if(!rorId||typeof mainName!=="string"||!mainName.trim())continue;
+                  const location=Array.isArray(record.locations)?record.locations[0]?.geonames_details:null;
+                  const countryCode=typeof location?.country_code==="string"?location.country_code.toUpperCase():null;
+                  const countryName=typeof location?.country_name==="string"?location.country_name:null;
+                  const localId="ror:"+rorId.split("/").filter(Boolean).pop();
+                  await env.DB!.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at,updated_at) VALUES(?,?,?,?,?,?,'ROR',?,?, 'verified',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP) ON CONFLICT(source_name,source_record_id) DO UPDATE SET institution_type=excluded.institution_type,country_code=excluded.country_code,country_name=excluded.country_name,official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified',last_verified_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP")
+                    .bind(localId,type,countryCode,countryName,mainName.trim(),mainName.trim().toLocaleLowerCase("en-US"),"https://ror.org/"+localId.slice(4),rorId).run();
+                  const saved=await env.DB!.prepare("SELECT id FROM institutions WHERE source_name='ROR' AND source_record_id=?").bind(rorId).first<{id:string}>();
+                  if(saved&&Array.isArray(record.names)){
+                    for(const name of record.names){
+                      const alias=typeof name?.value==="string"?name.value.trim():"";
+                      if(!alias||alias.toLocaleLowerCase("en-US")===mainName.trim().toLocaleLowerCase("en-US"))continue;
+                      await env.DB!.prepare("INSERT OR IGNORE INTO institution_aliases(id,institution_id,alias,normalized_alias,language_code) VALUES(?,?,?,?,?)")
+                        .bind(crypto.randomUUID(),saved.id,alias,alias.toLocaleLowerCase("en-US"),typeof name.lang==="string"?name.lang:null).run();
+                    }
+                  }
+                }
+                local=await readLocal().all<any>();
+              }
+            }catch(error){console.warn("[PLASTQUEST institution directory ROR lookup]",error instanceof Error?error.message:"lookup_failed");}
+          }
+          return json({institutions:local.results||[],source:"verified-directory"});
         }
         if(url.pathname==="/api/institutions/suggest" && request.method==="POST"){
           let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}

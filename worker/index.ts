@@ -1278,22 +1278,25 @@ export default {
         const user = sessionResult.user;
         await ensureProfile(env, user);
         if (request.method === "GET") {
-          const profile = await env.DB.prepare("SELECT display_name, name_change_used FROM member_profiles WHERE user_id=?")
-            .bind(user.id).first<{display_name:string;name_change_used:number}>();
-          return json({ displayName: profile?.display_name || user.name || "Resident", canChangeName: !profile?.name_change_used });
+          const profile = await env.DB.prepare("SELECT display_name, name_change_count FROM member_profiles WHERE user_id=?")
+            .bind(user.id).first<{display_name:string;name_change_count:number}>();
+          const changesUsed=Number(profile?.name_change_count||0);
+          return json({ displayName: profile?.display_name || user.name || "Resident", nameChangesUsed:changesUsed, nameChangesRemaining:Math.max(0,2-changesUsed), canChangeName:changesUsed<2 });
         }
         let body: any;
         try { body = await request.json(); } catch { return json({ error: "invalid_request" }, 400); }
         const displayName = typeof body?.displayName === "string" ? body.displayName.trim().replace(/ +/g, " ") : "";
         if (displayName.length < 2 || displayName.length > 40) return json({ error: "invalid_display_name", message: "Name must be 2–40 characters." }, 400);
         const results = await env.DB.batch([
-          env.DB.prepare("UPDATE member_profiles SET display_name=?,name_change_used=1,updated_at=CURRENT_TIMESTAMP WHERE user_id=? AND name_change_used=0")
+          env.DB.prepare("UPDATE member_profiles SET display_name=?,name_change_count=name_change_count+1,name_change_used=CASE WHEN name_change_count+1>=2 THEN 1 ELSE 0 END,updated_at=CURRENT_TIMESTAMP WHERE user_id=? AND name_change_count<2")
             .bind(displayName, user.id),
-          env.DB.prepare("UPDATE user SET name=?,updatedAt=CURRENT_TIMESTAMP WHERE id=? AND EXISTS(SELECT 1 FROM member_profiles WHERE user_id=? AND name_change_used=1 AND display_name=?)")
+          env.DB.prepare("UPDATE user SET name=?,updatedAt=CURRENT_TIMESTAMP WHERE id=? AND EXISTS(SELECT 1 FROM member_profiles WHERE user_id=? AND name_change_count<=2 AND display_name=?)")
             .bind(displayName, user.id, user.id, displayName)
         ]);
-        if (!(results[0]?.meta?.changes || 0)) return json({ error: "name_change_already_used", message: "Your one-time display-name change has already been used." }, 409);
-        return json({ displayName, canChangeName: false, updated: true });
+        if (!(results[0]?.meta?.changes || 0)) return json({ error: "name_change_limit_reached", message: "You have used both display-name changes." }, 409);
+        const used=await env.DB.prepare("SELECT name_change_count FROM member_profiles WHERE user_id=?").bind(user.id).first<{name_change_count:number}>();
+        const changesUsed=Number(used?.name_change_count||0);
+        return json({ displayName, nameChangesUsed:changesUsed, nameChangesRemaining:Math.max(0,2-changesUsed), canChangeName:changesUsed<2, updated: true });
       }
       if (url.pathname === "/api/account/avatar" && (request.method === "GET" || request.method === "POST")) {
         const sessionResult = await requireSession(request, env, url.origin);
@@ -3796,6 +3799,52 @@ ${chunk}`;
             env.DB!.prepare("DELETE FROM member_friends WHERE user_id=? AND friend_user_id=? AND status='accepted'").bind(target,user.id)
           ]);
           return json({removed:true});
+        }
+        if(url.pathname==="/api/messages/conversations" && request.method==="GET"){
+          const rows=await env.DB!.prepare("SELECT c.id,c.updated_at AS updatedAt,CASE WHEN c.user_low=? THEN c.user_high ELSE c.user_low END AS otherUserId,p.display_name AS otherDisplayName,p.avatar_json AS otherAvatar,(SELECT body FROM direct_messages m WHERE m.conversation_id=c.id AND m.deleted_at IS NULL ORDER BY m.created_at DESC,m.id DESC LIMIT 1) AS lastMessage,(SELECT created_at FROM direct_messages m WHERE m.conversation_id=c.id AND m.deleted_at IS NULL ORDER BY m.created_at DESC,m.id DESC LIMIT 1) AS lastMessageAt,(SELECT COUNT(*) FROM direct_messages m WHERE m.conversation_id=c.id AND m.recipient_id=? AND m.read_at IS NULL AND m.deleted_at IS NULL) AS unreadCount FROM direct_conversations c JOIN member_profiles p ON p.user_id=CASE WHEN c.user_low=? THEN c.user_high ELSE c.user_low END WHERE (c.user_low=? OR c.user_high=?) AND NOT EXISTS(SELECT 1 FROM member_friends b WHERE b.status='blocked' AND ((b.user_id=? AND b.friend_user_id=p.user_id) OR (b.friend_user_id=? AND b.user_id=p.user_id))) ORDER BY COALESCE(lastMessageAt,c.updated_at) DESC LIMIT 50")
+            .bind(user.id,user.id,user.id,user.id,user.id,user.id,user.id).all<any>();
+          return json({conversations:rows.results||[]});
+        }
+        if(url.pathname==="/api/messages/start" && request.method==="POST"){
+          let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+          const targetId=typeof body.userId==="string"?body.userId.trim():"";
+          if(!targetId||targetId===user.id||targetId.length>200)return json({error:"invalid_recipient"},400);
+          const blocked=await env.DB!.prepare("SELECT 1 FROM member_friends WHERE status='blocked' AND ((user_id=? AND friend_user_id=?) OR (user_id=? AND friend_user_id=?)) LIMIT 1").bind(user.id,targetId,targetId,user.id).first();
+          if(blocked)return json({error:"member_blocked"},403);
+          const friendship=await env.DB!.prepare("SELECT 1 FROM member_friends WHERE status='accepted' AND ((user_id=? AND friend_user_id=?) OR (user_id=? AND friend_user_id=?)) LIMIT 1").bind(user.id,targetId,targetId,user.id).first();
+          if(!friendship)return json({error:"connection_required",message:"Connect with this colleague before sending a message."},403);
+          const low=user.id<targetId?user.id:targetId;const high=user.id<targetId?targetId:user.id;
+          const conversationId=crypto.randomUUID();
+          await env.DB!.prepare("INSERT INTO direct_conversations(id,user_low,user_high) VALUES(?,?,?) ON CONFLICT(user_low,user_high) DO NOTHING").bind(conversationId,low,high).run();
+          const existing=await env.DB!.prepare("SELECT id FROM direct_conversations WHERE user_low=? AND user_high=?").bind(low,high).first<{id:string}>();
+          return json({conversationId:existing?.id||conversationId},201);
+        }
+        const messageConversationMatch=url.pathname.match(/^\\/api\\/messages\\/([0-9a-f-]{36})$/i);
+        if(messageConversationMatch){
+          const conversationId=messageConversationMatch[1];
+          const conversation=await env.DB!.prepare("SELECT id,user_low,user_high FROM direct_conversations WHERE id=? AND (user_low=? OR user_high=?)").bind(conversationId,user.id,user.id).first<{id:string;user_low:string;user_high:string}>();
+          if(!conversation)return json({error:"conversation_not_found"},404);
+          const otherId=conversation.user_low===user.id?conversation.user_high:conversation.user_low;
+          const blocked=await env.DB!.prepare("SELECT 1 FROM member_friends WHERE status='blocked' AND ((user_id=? AND friend_user_id=?) OR (user_id=? AND friend_user_id=?)) LIMIT 1").bind(user.id,otherId,otherId,user.id).first();
+          if(blocked)return json({error:"conversation_not_found"},404);
+          if(request.method==="GET"){
+            await env.DB!.prepare("UPDATE direct_messages SET read_at=CURRENT_TIMESTAMP WHERE conversation_id=? AND recipient_id=? AND read_at IS NULL").bind(conversationId,user.id).run();
+            const rows=await env.DB!.prepare("SELECT m.id,m.sender_id AS senderId,m.recipient_id AS recipientId,m.body,m.created_at AS createdAt,m.read_at AS readAt,p.display_name AS senderName FROM direct_messages m JOIN member_profiles p ON p.user_id=m.sender_id WHERE m.conversation_id=? AND m.deleted_at IS NULL ORDER BY m.created_at DESC,m.id DESC LIMIT 100").bind(conversationId).all<any>();
+            const other=await env.DB!.prepare("SELECT display_name,avatar_json FROM member_profiles WHERE user_id=?").bind(otherId).first<any>();
+            return json({conversation:{id:conversationId,otherUserId:otherId,otherDisplayName:other?.display_name||"Surgeon",otherAvatar:readAvatarConfig(other?.avatar_json)},messages:(rows.results||[]).reverse()});
+          }
+          if(request.method==="POST"){
+            const friendship=await env.DB!.prepare("SELECT 1 FROM member_friends WHERE status='accepted' AND ((user_id=? AND friend_user_id=?) OR (user_id=? AND friend_user_id=?)) LIMIT 1").bind(user.id,otherId,otherId,user.id).first();
+            if(!friendship)return json({error:"connection_required"},403);
+            let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+            const content=typeof body.body==="string"?body.body.trim():"";
+            if(content.length<1||content.length>2000)return json({error:"invalid_message",message:"Messages must be 1–2,000 characters."},400);
+            const id=crypto.randomUUID();
+            await env.DB!.prepare("INSERT INTO direct_messages(id,conversation_id,sender_id,recipient_id,body) VALUES(?,?,?,?,?)").bind(id,conversationId,user.id,otherId,content).run();
+            await env.DB!.prepare("UPDATE direct_conversations SET updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(conversationId).run();
+            return json({sent:true,message:{id,senderId:user.id,recipientId:otherId,body:content,createdAt:new Date().toISOString(),readAt:null}},201);
+          }
+          return json({error:"method_not_allowed"},405);
         }
         if(url.pathname==="/api/community/people" && request.method==="GET"){
           const query=(url.searchParams.get("q")||"").trim().replace(/[%_\\]/g," ").slice(0,80);

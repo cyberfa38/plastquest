@@ -89,7 +89,12 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
   const [categories,setCategories]=useState<Category[]>([]);
   const [posts,setPosts]=useState<Post[]>([]);
   const [members,setMembers]=useState<Member[]>([]);
-  const [networkPeople,setNetworkPeople]=useState<any[]>([]);\n  const [conversations,setConversations]=useState<any[]>([]);\n  const [activeConversation,setActiveConversation]=useState<any>(null);\n  const [directMessages,setDirectMessages]=useState<any[]>([]);\n  const [messageDraft,setMessageDraft]=useState("");\n  const [messageLoading,setMessageLoading]=useState(false);
+  const [networkPeople,setNetworkPeople]=useState<any[]>([]);
+  const [conversations,setConversations]=useState<any[]>([]);
+  const [activeConversation,setActiveConversation]=useState<any>(null);
+  const [directMessages,setDirectMessages]=useState<any[]>([]);
+  const [messageDraft,setMessageDraft]=useState("");
+  const [messageLoading,setMessageLoading]=useState(false);
   const [countryFilter,setCountryFilter]=useState("");
   const [institutionFilter,setInstitutionFilter]=useState("");
   const [tab,setTab]=useState<"for_you"|"following"|"explore"|"network"|"messages"|"saved">("for_you");

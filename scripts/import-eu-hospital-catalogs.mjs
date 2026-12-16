@@ -65,7 +65,7 @@ async function flush() {
   if (!batch.length) return;
   batchNumber += 1;
   const file = path.join(OUTPUT_DIR, `batch-${String(batchNumber).padStart(4, "0")}.sql`);
-  await writeFile(file, `BEGIN TRANSACTION;\n${batch.join("\n")}\nCOMMIT;\n`, "utf8");
+  await writeFile(file, `${batch.join("\n")}\n`, "utf8");
   batch = [];
 }
 for (const country of COUNTRIES) {

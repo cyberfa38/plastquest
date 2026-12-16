@@ -515,5 +515,6 @@
   "professional.saved": "Professional profile saved.",
   "professional.loadFailed": "Could not load your professional profile. Please retry.",
   "professional.suggested": "Institution suggestion submitted for review.",
-  "professional.signIn": "Please sign in to suggest an institution."
+  "professional.signIn": "Please sign in to suggest an institution.",
+  "professional.loading": "Loading profile…"
 }

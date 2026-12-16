@@ -30,7 +30,8 @@
     "prepare:clinical-semantic-review": "node scripts/prepare-semantic-score-review.mjs",
     "import:clinical-semantic-review": "node scripts/import-semantic-score-review.mjs",
     "test:clinical-semantic-review-roundtrip": "node scripts/test-semantic-score-review-roundtrip.mjs",
-    "test:webp-parser": "vitest run --config vitest.webp.config.ts"
+    "test:webp-parser": "vitest run --config vitest.webp.config.ts",
+    "build-reel": "npm --prefix video-factory run build-reel --"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

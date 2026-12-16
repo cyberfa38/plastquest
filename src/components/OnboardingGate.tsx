@@ -17,7 +17,8 @@ function getCountryOptions(language: AppLanguage) {
 }
 function getCountryCode(countryName: string, language: AppLanguage) {
   const normalized = countryName.trim().toLocaleLowerCase(language);
-  return getCountryOptions(language).find(country => country.name.toLocaleLowerCase(language) === normalized)?.code || '';
+  return getCountryOptions(language).find(country => country.name.toLocaleLowerCase(language) === normalized)?.code ||
+    (['turkey', 'türkiye', 'turkiye'].includes(normalized) ? 'TR' : '');
 }
 function getSavedLanguage(): Language {
   try { const saved = JSON.parse(localStorage.getItem('plastquest-preferences') || '{}').language; return ['English', 'Türkçe', 'Español', 'Deutsch', 'Français'].includes(saved) ? saved as Language : 'English'; } catch { return 'English'; }

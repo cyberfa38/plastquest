@@ -3221,7 +3221,7 @@ ${chunk}`;
                   const records=Array.isArray(payload?.data)?payload.data:Array.isArray(payload?.results)?payload.results:[];
                   for(const record of records.slice(0,50)){
                     const facilityId=String(record?.facility_id||"").trim();
-                    const name=typeof record?.facility_name==="string"?record.facility_name.trim().replace(/\\s+/g," "):"";
+                    const name=typeof record?.facility_name==="string"?record.facility_name.trim().replace(/\s+/g," "):"";
                     if(!facilityId||name.length<3||!name.toLocaleLowerCase("en-US").includes(query.toLocaleLowerCase("en-US")))continue;
                     const localId="cms:"+facilityId;
                     const city=typeof record?.citytown==="string"?record.citytown.trim():"";

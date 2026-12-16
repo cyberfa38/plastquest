@@ -3001,13 +3001,13 @@ ${chunk}`;
             return json({ error: "invalid_display_name", message: "Name must be 2–40 characters." }, 400);
           await ensureProfile(env, user);
           const results = await env.DB.batch([
-            env.DB.prepare("UPDATE member_profiles SET display_name=?,name_change_used=1,updated_at=CURRENT_TIMESTAMP WHERE user_id=? AND name_change_used=0")
+            env.DB.prepare("UPDATE member_profiles SET display_name=?,name_change_count=name_change_count+1,name_change_used=CASE WHEN name_change_count+1>=2 THEN 1 ELSE 0 END,updated_at=CURRENT_TIMESTAMP WHERE user_id=? AND name_change_count<2")
               .bind(normalizedName, user.id),
-            env.DB.prepare("UPDATE user SET name=?,updatedAt=CURRENT_TIMESTAMP WHERE id=? AND EXISTS(SELECT 1 FROM member_profiles WHERE user_id=? AND name_change_used=1 AND display_name=?)")
+            env.DB.prepare("UPDATE user SET name=?,updatedAt=CURRENT_TIMESTAMP WHERE id=? AND EXISTS(SELECT 1 FROM member_profiles WHERE user_id=? AND name_change_count<=2 AND display_name=?)")
               .bind(normalizedName, user.id, user.id, normalizedName),
           ]);
           if (!(results[0]?.meta?.changes || 0))
-            return json({ error: "name_change_already_used", message: "Your one-time display-name change has already been used." }, 409);
+            return json({ error: "name_change_limit_reached", message: "You have used both display-name changes." }, 409);
           updatedName = normalizedName;
         }
         await ensureProfile(env, user);

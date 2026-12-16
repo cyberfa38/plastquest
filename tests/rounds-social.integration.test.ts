@@ -1,5 +1,5 @@
 import { env, exports } from "cloudflare:workers";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 let counter=0;
 const privacyVersion="rounds-case-privacy-v1";
@@ -335,6 +335,40 @@ describe("Rounds text-only social core",()=>{
     const start=await request("/api/messages/start","POST",sender.cookie,{userId:recipient.userId});
     expect(start.status).toBe(403);
     expect(await start.json()).toMatchObject({error:"connection_required"});
+  });
+
+  it("matches ROR organizations using the selected country across all listed locations",async()=>{
+    const member=await createUser("Global Institution Searcher");
+    const originalFetch=globalThis.fetch;
+    const rorFetch=vi.spyOn(globalThis,"fetch").mockImplementation(async (input,init)=>{
+      const requestUrl=String(input);
+      if(requestUrl.startsWith("https://api.ror.org/v2/organizations?")){
+        const parsed=new URL(requestUrl);
+        expect(parsed.searchParams.get("filter")).toBe("types:education,country.country_code:US");
+        return new Response(JSON.stringify({items:[{
+          id:"https://ror.org/01abc1234",
+          status:"active",
+          types:["education"],
+          names:[
+            {value:"Global University United States",types:["ror_display"]},
+            {value:"GUUS",types:["acronym"],lang:"en"}
+          ],
+          locations:[
+            {geonames_details:{country_code:"CA",country_name:"Canada"}},
+            {geonames_details:{country_code:"US",country_name:"United States"}}
+          ]
+        }]}),{status:200,headers:{"content-type":"application/json"}});
+      }
+      return originalFetch(input,init);
+    });
+    try{
+      const response=await request("/api/institutions/search?q=Global&type=university&country=US","GET",member.cookie);
+      expect(response.status).toBe(200);
+      const payload=await response.json() as {institutions:Array<{name:string;countryCode:string;countryName:string;source:string}>};
+      expect(payload.institutions).toContainEqual(expect.objectContaining({
+        name:"Global University United States",countryCode:"US",countryName:"United States",source:"ROR"
+      }));
+    }finally{rorFetch.mockRestore();}
   });
 
   it("searches only verified institutions and accepts user suggestions for review",async()=>{

@@ -1848,7 +1848,7 @@ export default {
         if(!sessionResult.user.email||!admins.includes(sessionResult.user.email.toLowerCase()))return json({error:"forbidden"},403);
         if(request.method==="GET"){
           const status=url.searchParams.get("status")==="all"?"all":"pending";
-          const rows=await env.DB!.prepare("SELECT s.id,s.suggested_by AS suggestedBy,s.institution_type AS type,s.country_name AS countryName,s.institution_name AS name,s.status,s.created_at AS createdAt,p.display_name AS suggestedByName FROM institution_suggestions s LEFT JOIN member_profiles p ON p.user_id=s.suggested_by WHERE (?='all' OR s.status=?) ORDER BY CASE WHEN s.status='pending' THEN 0 ELSE 1 END,s.created_at DESC LIMIT 200").bind(status,status).all<any>();
+          const rows=await env.DB!.prepare("SELECT s.id,s.suggested_by AS suggestedBy,s.institution_type AS type,s.country_name AS countryName,s.country_code AS countryCode,s.institution_name AS name,s.status,s.created_at AS createdAt,p.display_name AS suggestedByName FROM institution_suggestions s LEFT JOIN member_profiles p ON p.user_id=s.suggested_by WHERE (?='all' OR s.status=?) ORDER BY CASE WHEN s.status='pending' THEN 0 ELSE 1 END,s.created_at DESC LIMIT 200").bind(status,status).all<any>();
           return json({suggestions:rows.results||[]});
         }
         let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
@@ -1863,8 +1863,8 @@ export default {
         const normalized=String(suggestion.institution_name||"").trim().toLocaleLowerCase("en-US");
         const institutionId="admin:"+id;
         await env.DB!.batch([
-          env.DB!.prepare("INSERT INTO institutions(id,institution_type,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at) VALUES(?,?,?,?,?,'admin-reviewed',NULL,?,'verified',CURRENT_TIMESTAMP) ON CONFLICT(source_name,source_record_id) DO NOTHING")
-            .bind(institutionId,suggestion.institution_type,suggestion.country_name,suggestion.institution_name,normalized,id),
+          env.DB!.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at) VALUES(?,?,?,?,?,?,'admin-reviewed',NULL,?,'verified',CURRENT_TIMESTAMP) ON CONFLICT(source_name,source_record_id) DO NOTHING")
+            .bind(institutionId,suggestion.institution_type,suggestion.country_code||null,suggestion.country_name,suggestion.institution_name,normalized,id),
           env.DB!.prepare("UPDATE institution_suggestions SET status='approved',reviewed_at=CURRENT_TIMESTAMP WHERE id=? AND status='pending'").bind(id)
         ]);
         return json({reviewed:true,status:"approved",institutionId});
@@ -3456,11 +3456,12 @@ ${chunk}`;
           const type=String(body.type||"");
           const name=typeof body.name==="string"?body.name.trim().replace(/\s+/g," "):"";
           const countryName=typeof body.countryName==="string"?body.countryName.trim().slice(0,100):"";
+          const countryCode=typeof body.countryCode==="string"&&/^[A-Z]{2}$/i.test(body.countryCode.trim())?body.countryCode.trim().toUpperCase():null;
           if(!["university","hospital","clinic","research"].includes(type)||name.length<3||name.length>180)return json({error:"invalid_institution_suggestion"},400);
           const duplicate=await env.DB!.prepare("SELECT id FROM institution_suggestions WHERE suggested_by=? AND institution_type=? AND lower(institution_name)=lower(?) AND status='pending' LIMIT 1").bind(user.id,type,name).first<{id:string}>();
           if(duplicate)return json({suggested:true,duplicate:true});
           const id=crypto.randomUUID();
-          await env.DB!.prepare("INSERT INTO institution_suggestions(id,suggested_by,institution_type,country_name,institution_name) VALUES(?,?,?,?,?)").bind(id,user.id,type,countryName||null,name).run();
+          await env.DB!.prepare("INSERT INTO institution_suggestions(id,suggested_by,institution_type,country_name,country_code,institution_name) VALUES(?,?,?,?,?,?)").bind(id,user.id,type,countryName||null,countryCode,name).run();
           return json({suggested:true,suggestionId:id},201);
         }
         if(url.pathname==="/api/ranking/visibility" && request.method==="GET"){const p=await env.DB!.prepare("SELECT ranking_public FROM member_profiles WHERE user_id=?").bind(user.id).first<{ranking_public:number}>();return json({public:!!(p?.ranking_public??0)});}

@@ -128,6 +128,14 @@ describe("Rounds text-only social core",()=>{
     expect(action.status).toBe(200);
     const restored=await env.DB.prepare("SELECT moderation_status FROM social_posts WHERE id=?").bind(postId).first<{moderation_status:string}>();
     expect(restored?.moderation_status).toBe("visible");
+    const suggestionOwner=await createUser("Institution Suggestion Author");
+    const submitted=await request("/api/institutions/suggest","POST",suggestionOwner.cookie,{type:"hospital",name:"Verified Country Hospital",countryName:"Türkiye",countryCode:"TR"});
+    expect(submitted.status).toBe(201);
+    const suggestionId=(await submitted.json() as {suggestionId:string}).suggestionId;
+    const approved=await request("/api/admin/institutions/suggestions","POST",admin.cookie,{id:suggestionId,action:"approve"});
+    expect(approved.status).toBe(200);
+    const approvedInstitution=await env.DB.prepare("SELECT country_code FROM institutions WHERE source_name='admin-reviewed' AND source_record_id=?").bind(suggestionId).first<{country_code:string|null}>();
+    expect(approvedInstitution?.country_code).toBe("TR");
   });
 
   it("preserves a report when its reporter deletes the account and cascades author content",async()=>{
@@ -437,10 +445,12 @@ describe("Rounds text-only social core",()=>{
     const countryFiltered=await request("/api/institutions/search?q=Ankara&type=university&country=DE","GET",member.cookie);
     const countryPayload=await countryFiltered.json() as {institutions:Array<{name:string}>};
     expect(countryPayload.institutions.map(item=>item.name)).not.toContain("Ankara University");
-    const suggestion=await request("/api/institutions/suggest","POST",member.cookie,{type:"hospital",name:"Example Teaching Hospital",countryName:"Türkiye"});
+    const suggestion=await request("/api/institutions/suggest","POST",member.cookie,{type:"hospital",name:"Example Teaching Hospital",countryName:"Türkiye",countryCode:"TR"});
     expect(suggestion.status).toBe(201);
     const count=await env.DB.prepare("SELECT COUNT(*) AS count FROM institution_suggestions WHERE suggested_by=? AND institution_name=?").bind(member.userId,"Example Teaching Hospital").first<{count:number}>();
     expect(count?.count).toBe(1);
+    const suggestionCountry=await env.DB.prepare("SELECT country_code FROM institution_suggestions WHERE suggested_by=? AND institution_name=?").bind(member.userId,"Example Teaching Hospital").first<{country_code:string|null}>();
+    expect(suggestionCountry?.country_code).toBe("TR");
   });
 
 });

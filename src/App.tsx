@@ -225,6 +225,23 @@ export default function App(){
  useEffect(()=>{if(!rewardToast)return;const isMajor=rewardToast.achievements.length>0||Boolean(rewardToast.levelUp);const timer=window.setTimeout(()=>setRewardToast(null),isMajor?4200:1600);return()=>window.clearTimeout(timer)},[rewardToast]);const skipSaveRef=useRef(false);const [profileTab,setProfileTab]=useState<'overview'|'skills'|'achievements'|'titles'>('overview');const [paywallOpen,setPaywallOpen]=useState(false);const [page,setPage]=useState<string>(()=>{try{const initial=localStorage.getItem('plastquest-onboarding-next')||'Dashboard';localStorage.removeItem('plastquest-onboarding-next');return initial}catch{return 'Dashboard'}});const [selectedFlashcardId,setSelectedFlashcardId]=useState<string|undefined>();const [readinessBossWorldId,setReadinessBossWorldId]=useState<string|undefined>();const [challengeCaseId,setChallengeCaseId]=useState<string|undefined>();const [activeChallengeId,setActiveChallengeId]=useState<string|undefined>();const [menu,setMenu]=useState(false);const [canViewTranslationMetrics,setCanViewTranslationMetrics]=useState(false); useEffect(()=>{const media=window.matchMedia('(max-width: 1100px)');if(!menu||!media.matches)return;const previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';const onKeyDown=(event:KeyboardEvent)=>{if(event.key==='Escape')setMenu(false)};const onBreakpointChange=(event:MediaQueryListEvent)=>{if(!event.matches)setMenu(false)};window.addEventListener('keydown',onKeyDown);media.addEventListener('change',onBreakpointChange);return()=>{document.body.style.overflow=previousOverflow;window.removeEventListener('keydown',onKeyDown);media.removeEventListener('change',onBreakpointChange)}},[menu]);const [selectedWorld,setSelectedWorld]=useState<World|null>(null);const [curriculumSearch,setCurriculumSearch]=useState('');const [selectedTopic,setSelectedTopic]=useState<string|null>(null);const [curriculumNode,setCurriculumNode]=useState<{objectives?:string[]}|null>(null);const [studyTopic,setStudyTopic]=useState<string|null>(null);const [lastStudyResume,setLastStudyResume]=useState<{topic:string;sectionId:string|null;progress?:{completed:number;total:number;percent:number;sectionIndex:number};updatedAt:string}|null>(()=>{try{const raw=localStorage.getItem('plastquest-learning-memory-resume');return raw?JSON.parse(raw):null}catch{return null}});const [studySessionId,setStudySessionId]=useState<string|null>(null);const [studySectionId,setStudySectionId]=useState<string|null>(null);const [studyStage,setStudyStage]=useState<number>(0);const [studyRating,setStudyRating]=useState<number>(3);const [rematchIndex,setRematchIndex]=useState(0);const [rematchChoice,setRematchChoice]=useState<number|null>(null);const [rematchFeedback,setRematchFeedback]=useState(false);const [rematchSubmitting,setRematchSubmitting]=useState(false);
  useEffect(()=>{suppressNextRewardRef.current=true;rewardPrevRef.current=null;setRewardToast(null);skipSaveRef.current=true;setState(loadState(accountKey))},[accountKey]);
  useEffect(()=>{
+  const userId=sessionQuery.data?.user?.id;
+  if(!userId)return;
+  const marker='plastquest-network-profile-synced:'+userId;
+  try{if(localStorage.getItem(marker)==='1')return;}catch{return;}
+  let active=true;
+  void (async()=>{
+   try{
+    const preferences=JSON.parse(localStorage.getItem('plastquest-preferences')||'{}');
+    const hasDetails=Boolean(preferences.countryName||preferences.universityName||preferences.currentInstitutionName);
+    if(!hasDetails)return;
+    const response=await fetch('/api/member/professional-profile',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({countryName:preferences.countryName||'',universityName:preferences.universityName||'',currentInstitutionName:preferences.currentInstitutionName||'',professionalProfilePublic:preferences.professionalProfilePublic===true,showCountry:preferences.showCountry===true,showUniversity:preferences.showUniversity===true,showInstitution:preferences.showInstitution===true})});
+    if(active&&response.ok)localStorage.setItem(marker,'1');
+   }catch{/* Keep the local onboarding details available for a later retry. */}
+  })();
+  return()=>{active=false};
+ },[accountKey,sessionQuery.data?.user?.id]);
+ useEffect(()=>{
   let active=true;
   setStudySessionId(null);
   const userId=sessionQuery.data?.user?.id;

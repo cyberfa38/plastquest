@@ -3250,6 +3250,100 @@ ${chunk}`;
               }
             }catch(error){console.warn("[PLASTQUEST institution directory CMS lookup]",error instanceof Error?error.message:"lookup_failed");}
           }
+          // REGCESS: Spain's public national register of authorised C1 hospitals.
+          // The Ministry permits commercial/non-commercial reuse with source and update-date attribution.
+          if(type==="hospital"&&selectedCountryCode==="ES"&&query.length>=3&&!(local.results||[]).some((item:any)=>item.source==="REGCESS")){
+            const regcessCacheKey=["REGCESS","ES","hospital",query.toLocaleLowerCase("en-US")].join(":");
+            try{
+              const regcessCacheHit=await env.DB!.prepare("SELECT 1 AS cached FROM institution_search_cache WHERE cache_key=? AND expires_at>CURRENT_TIMESTAMP").bind(regcessCacheKey).first<{cached:number}>();
+              if(!regcessCacheHit){
+                const formUrl="https://regcess.mscbs.es/regcessWeb/inicioBuscarCentrosAction.do";
+                const getController=new AbortController();const getTimer=setTimeout(()=>getController.abort(),4500);
+                let formResponse:Response;
+                try{formResponse=await fetch(formUrl,{headers:{Accept:"text/html"},signal:getController.signal});}finally{clearTimeout(getTimer);}
+                if(formResponse.ok){
+                  const rawCookies=(formResponse.headers as any).getSetCookie?.()||[formResponse.headers.get("set-cookie")||""];
+                  const cookieHeader=rawCookies.flatMap((value:string)=>value.split(/,(?=\s*[^;,\s]+=)/)).map((value:string)=>value.split(";")[0]).filter(Boolean).join("; ");
+                  const formHtml=new TextDecoder("iso-8859-1").decode(await formResponse.arrayBuffer());
+                  const formTag=/<form\b[^>]*>/i.exec(formHtml)?.[0]||"";
+                  const actionMatch=/\baction=["']([^"']+)["']/i.exec(formTag);
+                  const inputTags=[...formHtml.matchAll(/<input\b[^>]*>/gi)].map(match=>match[0]);
+                  const tokenTag=inputTags.find(tag=>/\bname=["']org\.apache\.struts\.taglib\.html\.TOKEN["']/i.test(tag))||"";
+                  const tokenMatch=/\bvalue=["']([^"']+)["']/i.exec(tokenTag);
+                  if(actionMatch&&tokenMatch){
+                    const formData=new URLSearchParams();
+                    formData.set("org.apache.struts.taglib.html.TOKEN",tokenMatch[1]);
+                    formData.set("metodo","");
+                    formData.set("comboPadre","");
+                    formData.set("vieneDesdePantallaFormulario","true");
+                    formData.set("codCentro","");
+                    formData.set("nombreVia","");
+                    formData.set("numeroVia","");
+                    formData.set("nombreCentro",query);
+                    formData.set("codAgente","-1");
+                    formData.set("provincia","-1");
+                    formData.set("municipio","-1");
+                    formData.set("codTipoVia","-1");
+                    for(const classCode of ["C11","C12","C13","C14"])formData.append("alTipoCentros",classCode);
+                    formData.set("codServicio","");
+                    formData.set("codTipoDependencia","");
+                    const actionUrl=new URL(actionMatch[1],formUrl).toString();
+                    const postController=new AbortController();const postTimer=setTimeout(()=>postController.abort(),4500);
+                    let resultResponse:Response;
+                    try{
+                      resultResponse=await fetch(actionUrl,{method:"POST",headers:{Accept:"text/html","Content-Type":"application/x-www-form-urlencoded",Referer:formUrl,Origin:"https://regcess.mscbs.es",...(cookieHeader?{Cookie:cookieHeader}:{})},body:formData.toString(),signal:postController.signal});
+                    }finally{clearTimeout(postTimer);}
+                    if(resultResponse.ok){
+                      const resultHtml=new TextDecoder("iso-8859-1").decode(await resultResponse.arrayBuffer());
+                      const decodeHtml=(value:string)=>value
+                        .replace(/<br\s*\/?>/gi," ")
+                        .replace(/<[^>]*>/g," ")
+                        .replace(/&nbsp;/gi," ")
+                        .replace(/&amp;/gi,"&")
+                        .replace(/&quot;/gi,'"')
+                        .replace(/&#39;|&apos;/gi,"'")
+                        .replace(/&aacute;/gi,"á").replace(/&eacute;/gi,"é").replace(/&iacute;/gi,"í").replace(/&oacute;/gi,"ó").replace(/&uacute;/gi,"ú")
+                        .replace(/&ntilde;/gi,"ñ").replace(/&uuml;/gi,"ü").replace(/&ccedil;/gi,"ç")
+                        .replace(/&#(\d+);/g,(_match:string,code:string)=>String.fromCharCode(Number(code)))
+                        .replace(/&#x([0-9a-f]+);/gi,(_match:string,code:string)=>String.fromCodePoint(parseInt(code,16)))
+                        .replace(/\s+/g," ").trim();
+                      const normalize=(value:string)=>value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("en-US").replace(/\s+/g," ").trim();
+                      const rows=[...resultHtml.matchAll(/<tr\b[\s\S]*?<\/tr>/gi)];
+                      let imported=0;
+                      for(const row of rows){
+                        const cells=[...row[0].matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/gi)].map(cell=>decodeHtml(cell[1]));
+                        if(cells.length<7)continue;
+                        const ccn=cells[0].trim();
+                        const name=cells[1].trim().replace(/\s+/g," ");
+                        const region=cells[3]||"";
+                        const province=cells[4]||"";
+                        const city=cells[5]||"";
+                        const category=cells[6]||"";
+                        if(!/^\d{8,12}$/.test(ccn)||name.length<3||!/hospitales/i.test(category)||!normalize(name).includes(normalize(query)))continue;
+                        const localId="regcess:"+ccn;
+                        const sourceUrl="https://regcess.mscbs.es/regcessWeb/inicioBuscarCentrosAction.do";
+                        await env.DB!.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at,updated_at) VALUES(?, 'hospital','ES','Spain',?,?, 'REGCESS',?,?, 'verified',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP) ON CONFLICT(source_name,source_record_id) DO UPDATE SET official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified',last_verified_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP")
+                          .bind(localId,name,normalize(name),sourceUrl,ccn).run();
+                        const saved=await env.DB!.prepare("SELECT id FROM institutions WHERE source_name='REGCESS' AND source_record_id=?").bind(ccn).first<{id:string}>();
+                        const location=[city,province,region].filter(Boolean).join(", ");
+                        if(saved&&location){
+                          const normalizedLocation=normalize(location);
+                          const aliasId="regcess-alias:"+ccn+":"+normalizedLocation.replace(/[^a-z0-9]+/g,"-").slice(0,70);
+                          await env.DB!.prepare("INSERT OR IGNORE INTO institution_aliases(id,institution_id,alias,normalized_alias,language_code) VALUES(?,?,?,?, 'es')")
+                            .bind(aliasId,saved.id,location,normalizedLocation).run();
+                        }
+                        imported++;
+                        if(imported>=50)break;
+                      }
+                      await env.DB!.prepare("INSERT INTO institution_search_cache(cache_key,expires_at,updated_at) VALUES(?,datetime('now','+10 minutes'),CURRENT_TIMESTAMP) ON CONFLICT(cache_key) DO UPDATE SET expires_at=excluded.expires_at,updated_at=CURRENT_TIMESTAMP").bind(regcessCacheKey).run();
+                      await env.DB!.prepare("DELETE FROM institution_search_cache WHERE expires_at<=CURRENT_TIMESTAMP").run();
+                      local=await readLocal().all<any>();
+                    }
+                  }
+                }
+              }
+            }catch(error){console.warn("[PLASTQUEST institution directory REGCESS lookup]",error instanceof Error?error.message:"lookup_failed");}
+          }
           return json({institutions:local.results||[],source:"verified-directory"});
         }
       if (url.pathname.startsWith("/api/ranking") || url.pathname.startsWith("/api/challenges") || url.pathname.startsWith("/api/boss-exams") || url.pathname.startsWith("/api/study-sessions") || url.pathname.startsWith("/api/flashcards") || url.pathname.startsWith("/api/rematch") || url.pathname.startsWith("/api/flap-drills") || url.pathname.startsWith("/api/streaks") || url.pathname.startsWith("/api/member/") || url.pathname.startsWith("/api/institutions/") || url.pathname.startsWith("/api/community/") || url.pathname.startsWith("/api/messages/")) {

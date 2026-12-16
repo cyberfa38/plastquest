@@ -371,6 +371,47 @@ describe("Rounds text-only social core",()=>{
     }finally{rorFetch.mockRestore();}
   });
 
+  it("uses the official NHS ODS register for UK hospital search and caches upstream lookups",async()=>{
+    const member=await createUser("UK Institution Searcher");
+    const originalFetch=globalThis.fetch;
+    let rorCalls=0;
+    let odsCalls=0;
+    const upstream=vi.spyOn(globalThis,"fetch").mockImplementation(async (input,init)=>{
+      const requestUrl=String(input);
+      if(requestUrl.startsWith("https://api.ror.org/v2/organizations?")){
+        rorCalls++;
+        return new Response(JSON.stringify({items:[]}),{status:200,headers:{"content-type":"application/json"}});
+      }
+      if(requestUrl.startsWith("https://directory.spineservices.nhs.uk/ORD/2-0-0/organisations?")){
+        odsCalls++;
+        const parsed=new URL(requestUrl);
+        expect(parsed.searchParams.get("Name")).toBe("Royal");
+        expect(parsed.searchParams.get("Status")).toBe("Active");
+        expect(parsed.searchParams.get("OrgRecordClass")).toBe("RC2");
+        return new Response(JSON.stringify({Organisations:[{
+          Name:"ROYAL LONDON HOSPITAL",
+          OrgId:"R1ABC",
+          Status:"Active",
+          OrgRecordClass:"RC2",
+          PrimaryRoleDescription:"HOSPITAL SITE"
+        }]}),{status:200,headers:{"content-type":"application/json"}});
+      }
+      return originalFetch(input,init);
+    });
+    try{
+      const first=await request("/api/institutions/search?q=Royal&type=hospital&country=GB","GET",member.cookie);
+      expect(first.status).toBe(200);
+      const payload=await first.json() as {institutions:Array<{name:string;countryCode:string;source:string}>};
+      expect(payload.institutions).toContainEqual(expect.objectContaining({
+        name:"ROYAL LONDON HOSPITAL",countryCode:"GB",source:"NHS-ODS"
+      }));
+      const second=await request("/api/institutions/search?q=Royal&type=hospital&country=GB","GET",member.cookie);
+      expect(second.status).toBe(200);
+      expect(rorCalls).toBe(1);
+      expect(odsCalls).toBe(1);
+    }finally{upstream.mockRestore();}
+  });
+
   it("searches only verified institutions and accepts user suggestions for review",async()=>{
     const member=await createUser("Institution Searcher");
     await env.DB.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_record_id,verification_status,last_verified_at) VALUES(?,?,?,?,?,?,?,?,?,CURRENT_TIMESTAMP)")

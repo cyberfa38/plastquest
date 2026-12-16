@@ -3346,7 +3346,7 @@ ${chunk}`;
               const rorUrl="https://api.ror.org/v2/organizations?query="+encodeURIComponent(query)+"&filter=types:"+rorType+"&page=1";
               const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),4500);
               let response:Response;
-              try{response=await fetch(rorUrl,{headers:{Accept:"application/json"},signal:controller.signal}});}finally{clearTimeout(timer);}
+              try{response=await fetch(rorUrl,{headers:{Accept:"application/json"},signal:controller.signal});}finally{clearTimeout(timer);}
               if(response.ok){
                 const payload:any=await response.json();
                 for(const record of (Array.isArray(payload?.items)?payload.items:[]).slice(0,20)){

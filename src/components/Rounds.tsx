@@ -206,7 +206,7 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
     }).catch(e=>{if(active)setError(e instanceof Error?e.message:"Rounds is unavailable");});
     return()=>{active=false;};
   },[signedIn,loadProfile]);
-  useEffect(()=>{void loadFeed();},[loadFeed]);
+  useEffect(()=>{const timer=window.setTimeout(()=>void loadFeed(),tab==="network"?350:0);return()=>window.clearTimeout(timer);},[loadFeed,tab]);
 
   const updateDraft=(key:keyof typeof emptyDraft,value:string)=>setDraft(current=>({...current,[key]:value}));
   const submitPost=async(e:FormEvent)=>{

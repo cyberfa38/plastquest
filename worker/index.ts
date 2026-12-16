@@ -3378,7 +3378,7 @@ ${chunk}`;
               const rorCacheKey=["ROR",selectedCountryCode,type,query.toLocaleLowerCase("en-US")].join(":");
               const rorCacheHit=await env.DB!.prepare("SELECT 1 AS cached FROM institution_search_cache WHERE cache_key=? AND expires_at>CURRENT_TIMESTAMP").bind(rorCacheKey).first<{cached:number}>();
               if(!rorCacheHit){
-                for(const rorType of rorTypes){
+                rorSearch: for(const rorType of rorTypes){
                   for(const rorQuery of queryVariants){
                     const rorFilter="types:"+rorType+(selectedCountryCode?",country.country_code:"+selectedCountryCode:"");
                     const rorUrl="https://api.ror.org/v2/organizations?query="+encodeURIComponent(rorQuery)+"&filter="+encodeURIComponent(rorFilter)+"&page=1";
@@ -3413,6 +3413,8 @@ ${chunk}`;
                         }
                       }
                     }
+                    local=await readLocal().all<any>();
+                    if((local.results||[]).length>0)break rorSearch;
                   }
                 }
                 await env.DB!.prepare("INSERT INTO institution_search_cache(cache_key,expires_at,updated_at) VALUES(?,datetime('now','+10 minutes'),CURRENT_TIMESTAMP) ON CONFLICT(cache_key) DO UPDATE SET expires_at=excluded.expires_at,updated_at=CURRENT_TIMESTAMP").bind(rorCacheKey).run();

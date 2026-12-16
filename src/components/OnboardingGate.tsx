@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { ArrowRight, BookOpen, Brain, Check, Languages, Shield, Sparkles, Target, Globe2, Building2, Eye, EyeOff } from 'lucide-react';
+import { ArrowRight, BookOpen, Brain, Check, Languages, Shield, Sparkles, Target, Globe2, Building2, Eye } from 'lucide-react';
 import { setAppLanguage, useI18n, type AppLanguage } from '../i18n';
 import AvatarBuilder from './AvatarBuilder';
 
@@ -62,7 +62,7 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
   const [countryName,setCountryName]=useState('');
   const [universityName,setUniversityName]=useState('');
   const [currentInstitutionName,setCurrentInstitutionName]=useState('');
-  const [professionalProfilePublic,setProfessionalProfilePublic]=useState(false);
+  const [professionalProfilePublic,setProfessionalProfilePublic]=useState(true);
   const [showCountry,setShowCountry]=useState(false);
   const [showUniversity,setShowUniversity]=useState(false);
   const [showInstitution,setShowInstitution]=useState(false);
@@ -116,7 +116,7 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
           <label><input type="checkbox" checked={showInstitution} onChange={e=>setShowInstitution(e.target.checked)} disabled={!professionalProfilePublic}/><span>{t('onboarding.showInstitution')}</span></label>
         </div>
       </div>
-      <div className="onboarding-network-note"><EyeOff size={14}/>{t('onboarding.networkOptionalNote')}</div>
+      <div className="onboarding-network-note"><Eye size={14}/>{t('onboarding.networkOptionalNote')}</div>
     </> : <>
       <div className="onboarding-icon"><Target size={22}/></div><h1 id="onboarding-title">{t('onboarding.missionTitle')}</h1><p>{t('onboarding.missionDescription')}</p>
       <div className="onboarding-options activity-options mission-options">

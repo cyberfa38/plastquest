@@ -73,4 +73,11 @@ The current live directory has:
 - NHS ODS typeahead for selected UK hospital searches (England/Wales coverage only);
 - CMS typeahead for US Medicare-registered hospitals (not a complete US facility register).
 
-The national sources above are the import roadmap, not a claim that their complete datasets are already loaded.\n\n## Automated catalogue refresh\n\n- `scripts/import-eu-hospital-catalogs.mjs` downloads the 2026 GISCO GeoJSON country extracts for France and Italy, maps hospital/site names and location aliases, and emits bounded SQL batches.\n- `.github/workflows/import-eu-institution-catalogs.yml` imports those batches into remote D1 on manual dispatch and quarterly schedule. It uses the repository's existing Cloudflare deployment secrets and does not commit source data or generated SQL.\n- The importer is idempotent on `source_name + source_record_id`. It refreshes matching records and aliases; it does not automatically delete or deactivate records absent from a later snapshot.\n- Spain remains excluded from automated import until its download/reuse terms are verified. Germany is kept as a separate Destatis workbook import because the GISCO metadata does not state a clear reuse licence for its country extract.\n
+The national sources above are the import roadmap, not a claim that their complete datasets are already loaded.
+
+## Automated catalogue refresh
+
+- `scripts/import-eu-hospital-catalogs.mjs` downloads the 2026 GISCO GeoJSON country extracts for France, Italy, and the Netherlands, maps hospital/site names and location aliases, and emits bounded SQL batches.
+- `.github/workflows/import-eu-institution-catalogs.yml` imports those batches into remote D1 on main-branch updates, manual dispatch, and quarterly schedule. It uses the repository's existing Cloudflare deployment secrets and does not commit source data or generated SQL.
+- The importer is idempotent on `source_name + source_record_id`. It refreshes matching records and aliases; it does not automatically delete or deactivate records absent from a later snapshot.
+- Spain remains excluded from automated import until its download/reuse terms are verified. Germany is kept as a separate Destatis workbook import because the GISCO metadata does not state a clear reuse licence for its country extract.

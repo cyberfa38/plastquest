@@ -1,0 +1,79 @@
+import { useEffect, useMemo, useState } from 'react';
+import { Check, Globe2, Save } from 'lucide-react';
+
+type Profile = {
+  countryName: string;
+  universityName: string;
+  currentInstitutionName: string;
+  professionalProfilePublic: boolean;
+  showCountry: boolean;
+  showUniversity: boolean;
+  showInstitution: boolean;
+};
+type Institution = { id: string; type: string; name: string; countryCode: string | null; countryName: string | null; source: string };
+const COUNTRY_CODES = "AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW".split(" ");
+const emptyProfile: Profile = { countryName: "", universityName: "", currentInstitutionName: "", professionalProfilePublic: true, showCountry: false, showUniversity: false, showInstitution: false };
+function InstitutionPicker({ label, type, countryName, value, onChange }: { label: string; type: 'university' | 'hospital'; countryName: string; value: string; onChange: (value: string) => void }) {
+  const [results, setResults] = useState<Institution[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [suggesting, setSuggesting] = useState(false);
+  const [notice, setNotice] = useState("");
+  const [selected, setSelected] = useState(false);
+  useEffect(() => {
+    const q = value.trim();
+    if (q.length < 2 || selected) { setResults([]); return; }
+    let active = true;
+    const timer = window.setTimeout(async () => {
+      setLoading(true);
+      try {
+        const country = COUNTRY_CODES.map(code => ({ code, name: new Intl.DisplayNames(['en'], { type: 'region' }).of(code) || code })).find(item => item.name.toLocaleLowerCase('en') === countryName.trim().toLocaleLowerCase('en') || (item.code === 'TR' && ['turkey','türkiye','turkiye'].includes(countryName.trim().toLocaleLowerCase('tr'))));
+        const params = new URLSearchParams({ q, type });
+        if (country) params.set('country', country.code);
+        const response = await fetch('/api/institutions/search?' + params.toString(), { credentials: 'include', cache: 'no-store' });
+        const data = response.ok ? await response.json() : {};
+        if (active) setResults(Array.isArray(data.institutions) ? data.institutions : []);
+      } catch { if (active) setResults([]); }
+      finally { if (active) setLoading(false); }
+    }, 300);
+    return () => { active = false; window.clearTimeout(timer); };
+  }, [value, type, countryName, selected]);
+  const suggest = async () => {
+    setSuggesting(true); setNotice("");
+    try {
+      const response = await fetch('/api/institutions/suggest', { method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ type, name: value, countryName }) });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'suggestion_failed');
+      setNotice('Institution suggestion submitted for review.');
+    } catch { setNotice('Please sign in to suggest an institution.'); }
+    finally { setSuggesting(false); }
+  };
+  return <label className="professional-profile-field"><span>{label}</span><input value={value} maxLength={180} autoComplete="organization" placeholder={type === 'hospital' ? 'Search hospital, city or abbreviation…' : 'Search university or medical school…'} onChange={event => { onChange(event.target.value); setSelected(false); setNotice(""); }} />{loading && <small>Searching verified institutions…</small>}{results.length > 0 && <div className="onboarding-institution-results" role="listbox">{results.map(item => <button type="button" key={item.id} onClick={() => { onChange(item.name); setSelected(true); setResults([]); }}><span><b>{item.name}</b><small>{[item.countryName, item.source].filter(Boolean).join(' · ')}</small></span><Check size={16}/></button>)}</div>}{value.trim().length >= 2 && !loading && results.length === 0 && !selected && <button type="button" className="onboarding-suggest-button" disabled={suggesting} onClick={() => void suggest()}>{suggesting ? 'Submitting…' : 'Can’t find it? Suggest this institution'}</button>}{notice && <small role="status">{notice}</small>}</label>;
+}
+export default function ProfessionalProfileEditor() {
+  const [profile, setProfile] = useState<Profile>(emptyProfile);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [notice, setNotice] = useState("");
+  const countries = useMemo(() => COUNTRY_CODES.map(code => ({ code, name: new Intl.DisplayNames(['en'], { type: 'region' }).of(code) || code })).sort((a,b) => a.name.localeCompare(b.name)), []);
+  useEffect(() => {
+    let active = true;
+    fetch('/api/member/professional-profile', { credentials: 'include', cache: 'no-store' }).then(async response => {
+      if (!response.ok) throw new Error('Could not load professional profile');
+      const data = await response.json(); const p = data.profile || {};
+      if (active) setProfile({ countryName: p.country_name || '', universityName: p.university_name || '', currentInstitutionName: p.current_institution_name || '', professionalProfilePublic: !!p.professional_profile_public, showCountry: !!p.show_country, showUniversity: !!p.show_university, showInstitution: !!p.show_institution });
+    }).catch(() => { if (active) setNotice('Could not load your professional profile. Please retry.'); }).finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, []);
+  const update = (patch: Partial<Profile>) => setProfile(current => ({ ...current, ...patch }));
+  const save = async () => {
+    setSaving(true); setNotice("");
+    try {
+      const response = await fetch('/api/member/professional-profile', { method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify(profile) });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Could not save professional profile');
+      setNotice('Professional profile saved.');
+    } catch (error) { setNotice(error instanceof Error ? error.message : 'Could not save professional profile.'); }
+    finally { setSaving(false); }
+  };
+  return <section className="account-card professional-profile-card"><div className="eyebrow"><Globe2 size={14}/> PROFESSIONAL NETWORK</div><h2>Professional profile</h2><p>Choose your country, medical school and current workplace. You can update these details at any time.</p>{loading ? <p>Loading profile…</p> : <><label className="professional-profile-field"><span>Country</span><select value={profile.countryName} onChange={event => update({ countryName: event.target.value, universityName: '', currentInstitutionName: '' })}><option value="">Select your country</option>{countries.map(country => <option key={country.code} value={country.name}>{country.name}</option>)}</select></label><InstitutionPicker label="University / medical school" type="university" countryName={profile.countryName} value={profile.universityName} onChange={universityName => update({ universityName })}/><InstitutionPicker label="Current hospital / institution" type="hospital" countryName={profile.countryName} value={profile.currentInstitutionName} onChange={currentInstitutionName => update({ currentInstitutionName })}/><div className="professional-profile-privacy"><label><input type="checkbox" checked={profile.professionalProfilePublic} onChange={event => update({ professionalProfilePublic: event.target.checked })}/><span><b>Show me in professional discovery</b><small>Other members can find you in the People directory.</small></span></label><label><input type="checkbox" checked={profile.showCountry} disabled={!profile.professionalProfilePublic} onChange={event => update({ showCountry: event.target.checked })}/> Show my country</label><label><input type="checkbox" checked={profile.showUniversity} disabled={!profile.professionalProfilePublic} onChange={event => update({ showUniversity: event.target.checked })}/> Show my university</label><label><input type="checkbox" checked={profile.showInstitution} disabled={!profile.professionalProfilePublic} onChange={event => update({ showInstitution: event.target.checked })}/> Show my current institution</label></div><button className="account-primary" type="button" onClick={() => void save()} disabled={saving}><Save size={14} style={{verticalAlign:'-2px',marginRight:7}}/>{saving ? 'Saving…' : 'Save professional profile'}</button></>}{notice && <p className="account-message">{notice}</p>}</section>;
+}

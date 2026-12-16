@@ -1,0 +1,20 @@
+name: Temporary REGCESS form probe
+
+on:
+  push:
+    branches:
+      - debug/regcess-form-probe
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Inspect public REGCESS form contract
+        run: node scripts/probe-regcess-form.mjs

@@ -3338,3 +3338,21 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
 .onboarding-institution-results small,.onboarding-search-status{font-size:10px;color:var(--pq-content-tertiary,var(--text-muted))}
 .onboarding-suggest-button{display:flex;align-items:center;justify-content:center;width:100%;min-height:38px;margin-top:7px;padding:8px 10px;border:1px dashed color-mix(in srgb,var(--accent) 55%,var(--border));border-radius:10px;background:var(--accent-soft);color:var(--accent-text);font-size:11px;font-weight:750;cursor:pointer}
 .onboarding-suggest-button:disabled{opacity:.55;cursor:wait}
+
+
+.admin-institution-review{display:grid;gap:16px;margin-top:20px}
+.admin-institution-list{display:grid;gap:10px}
+.admin-institution-card{display:flex;align-items:center;gap:13px;padding:15px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.admin-institution-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:13px;background:var(--accent-soft);color:var(--accent-text)}
+.admin-institution-copy{display:grid;gap:4px;min-width:0;flex:1}
+.admin-institution-copy>b{font-size:14px;overflow-wrap:anywhere}
+.admin-institution-copy>span,.admin-institution-copy>small{color:var(--text-secondary);font-size:11px}
+.admin-institution-status{width:max-content;text-transform:capitalize}
+.admin-institution-status.pending{color:var(--warning,#b7791f)}
+.admin-institution-status.approved{color:var(--success,#16845b)}
+.admin-institution-actions{display:flex;gap:7px;flex-wrap:wrap}
+.admin-institution-actions button{display:flex;align-items:center;gap:5px;min-height:34px;padding:0 10px;border-radius:9px;font-size:11px;font-weight:700;cursor:pointer}
+.admin-institution-approve{border:1px solid color-mix(in srgb,var(--success,#16845b) 45%,var(--border));background:color-mix(in srgb,var(--success,#16845b) 10%,var(--surface));color:var(--success,#16845b)}
+.admin-institution-reject{border:1px solid var(--border);background:var(--surface);color:var(--text-secondary)}
+.admin-institution-actions button:disabled{opacity:.5;cursor:wait}
+@media(max-width:620px){.admin-institution-card{align-items:flex-start;flex-wrap:wrap}.admin-institution-actions{width:100%;padding-left:55px}}

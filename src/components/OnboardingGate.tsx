@@ -29,8 +29,8 @@ function InstitutionSearchField({label,placeholder,value,onChange,type,countryNa
   const [message,setMessage]=useState('');
   useEffect(()=>{
     const query=value.trim();
-    if(query.length<2){setResults([]);setLoading(false);return;}
-    let active=true;const timer=window.setTimeout(async()=>{setLoading(true);try{const params=new URLSearchParams({q:query,type});const response=await fetch('/api/institutions/search?'+params.toString(),{credentials:'include',cache:'no-store'});const data=response.ok?await response.json():{institutions:[]};if(active)setResults(Array.isArray(data.institutions)?data.institutions:[]);}catch{if(active)setResults([]);}finally{if(active)setLoading(false);}},260);
+    if(query.length<3){setResults([]);setLoading(false);return;}
+    let active=true;const timer=window.setTimeout(async()=>{setLoading(true);try{const params=new URLSearchParams({q:query,type});const response=await fetch('/api/institutions/search?'+params.toString(),{credentials:'include',cache:'no-store'});const data=response.ok?await response.json():{institutions:[]};if(active)setResults(Array.isArray(data.institutions)?data.institutions:[]);}catch{if(active)setResults([]);}finally{if(active)setLoading(false);}},360);
     return()=>{active=false;window.clearTimeout(timer)};
   },[value,type]);
   const suggest=async()=>{setSuggesting(true);setMessage('');try{const response=await fetch('/api/institutions/suggest',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({type,name:value,countryName})});const data=await response.json();if(!response.ok)throw new Error(data.error||'suggestion_failed');setMessage(t('onboarding.suggestionReceived'));}catch{setMessage(t('onboarding.suggestionSignIn'));}finally{setSuggesting(false)}};

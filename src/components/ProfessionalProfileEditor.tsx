@@ -37,9 +37,10 @@ function InstitutionPicker({ label, type, countryName, value, onChange, t }: { l
   const [suggesting, setSuggesting] = useState(false);
   const [notice, setNotice] = useState("");
   const [selected, setSelected] = useState(false);
+  const [searchEnabled, setSearchEnabled] = useState(false);
   useEffect(() => {
     const q = value.trim();
-    if (q.length < 2 || selected) { setResults([]); return; }
+    if (q.length < 2 || selected || !searchEnabled) { setResults([]); return; }
     let active = true;
     const timer = window.setTimeout(async () => {
       setLoading(true);
@@ -54,7 +55,7 @@ function InstitutionPicker({ label, type, countryName, value, onChange, t }: { l
       finally { if (active) setLoading(false); }
     }, 300);
     return () => { active = false; window.clearTimeout(timer); };
-  }, [value, type, countryName, selected]);
+  }, [value, type, countryName, selected, searchEnabled]);
   const suggest = async () => {
     setSuggesting(true); setNotice("");
     try {
@@ -65,7 +66,7 @@ function InstitutionPicker({ label, type, countryName, value, onChange, t }: { l
     } catch { setNotice(t('professional.signIn')); }
     finally { setSuggesting(false); }
   };
-  return <label className="professional-profile-field"><span>{label}</span><input value={value} maxLength={180} autoComplete="organization" placeholder={type === 'hospital' ? t('professional.hospitalPlaceholder') : t('professional.universityPlaceholder')} onChange={event => { onChange(event.target.value); setSelected(false); setNotice(""); }} />{loading && <small>{t('professional.searching')}</small>}{results.length > 0 && <div className="onboarding-institution-results" role="listbox">{results.map(item => <button type="button" key={item.id} onClick={() => { onChange(item.name); setSelected(true); setResults([]); }}><span><b>{item.name}</b><small>{[item.countryName, item.source].filter(Boolean).join(' · ')}</small></span><Check size={16}/></button>)}</div>}{value.trim().length >= 2 && !loading && results.length === 0 && !selected && <button type="button" className="onboarding-suggest-button" disabled={suggesting} onClick={() => void suggest()}>{suggesting ? t('professional.submitting') : t('professional.suggest')}</button>}{notice && <small role="status">{notice}</small>}</label>;
+  return <label className="professional-profile-field"><span>{label}</span><input value={value} maxLength={180} autoComplete="organization" placeholder={type === 'hospital' ? t('professional.hospitalPlaceholder') : t('professional.universityPlaceholder')} onChange={event => { onChange(event.target.value); setSearchEnabled(true); setSelected(false); setNotice(""); }} />{loading && <small>{t('professional.searching')}</small>}{results.length > 0 && <div className="onboarding-institution-results" role="listbox">{results.map(item => <button type="button" key={item.id} onClick={() => { onChange(item.name); setSelected(true); setResults([]); }}><span><b>{item.name}</b><small>{[item.countryName, item.source].filter(Boolean).join(' · ')}</small></span><Check size={16}/></button>)}</div>}{value.trim().length >= 2 && !loading && results.length === 0 && !selected && <button type="button" className="onboarding-suggest-button" disabled={suggesting} onClick={() => void suggest()}>{suggesting ? t('professional.submitting') : t('professional.suggest')}</button>}{notice && <small role="status">{notice}</small>}</label>;
 }
 export default function ProfessionalProfileEditor() {
   const { t } = useI18n();

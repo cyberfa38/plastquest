@@ -147,11 +147,11 @@ describe("privacy, analytics and full account deletion", () => {
   it("does not allow exact-name friend requests to discover private members", async () => {
     const requester = await createUser("Requester");
     const target = await createUser("Private Member");
-    await env.DB.prepare("UPDATE member_profiles SET display_name='Private Target',ranking_public=0 WHERE user_id=?").bind(target.userId).run();
+    await env.DB.prepare("UPDATE member_profiles SET display_name='Private Target',ranking_public=0,professional_profile_public=0 WHERE user_id=?").bind(target.userId).run();
     const hidden = await request("/api/ranking/friends/request","POST",requester.cookie,{displayName:"Private Target"});
     expect(hidden.status).toBe(404);
     expect(await hidden.json()).toMatchObject({error:"member_not_found"});
-    await env.DB.prepare("UPDATE member_profiles SET ranking_public=1 WHERE user_id=?").bind(target.userId).run();
+    await env.DB.prepare("UPDATE member_profiles SET ranking_public=1,professional_profile_public=1 WHERE user_id=?").bind(target.userId).run();
     const visible = await request("/api/ranking/friends/request","POST",requester.cookie,{displayName:"Private Target"});
     expect(visible.status).toBe(200);
     expect(await visible.json()).toMatchObject({status:"pending",target:"Private Target"});

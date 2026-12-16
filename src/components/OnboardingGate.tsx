@@ -21,6 +21,21 @@ function LanguageFlag({language}:{language:Language}) {
   if(language==='Deutsch')return <svg {...common}><rect width="24" height="5.34" fill="#111"/><rect y="5.33" width="24" height="5.34" fill="#d00"/><rect y="10.66" width="24" height="5.34" fill="#ffce00"/></svg>;
   return <svg {...common}><rect width="8" height="16" fill="#0055a4"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" fill="#ef4135"/></svg>;
 }
+type InstitutionResult={id:string;type:string;name:string;countryCode:string|null;countryName:string|null;source:string};
+function InstitutionSearchField({label,placeholder,value,onChange,type,countryName,t}:{label:string;placeholder:string;value:string;onChange:(value:string)=>void;type:'university'|'hospital';countryName:string;t:(key:string)=>string}){
+  const [results,setResults]=useState<InstitutionResult[]>([]);
+  const [loading,setLoading]=useState(false);
+  const [suggesting,setSuggesting]=useState(false);
+  const [message,setMessage]=useState('');
+  useEffect(()=>{
+    const query=value.trim();
+    if(query.length<2){setResults([]);setLoading(false);return;}
+    let active=true;const timer=window.setTimeout(async()=>{setLoading(true);try{const params=new URLSearchParams({q:query,type});const response=await fetch('/api/institutions/search?'+params.toString(),{credentials:'include',cache:'no-store'});const data=response.ok?await response.json():{institutions:[]};if(active)setResults(Array.isArray(data.institutions)?data.institutions:[]);}catch{if(active)setResults([]);}finally{if(active)setLoading(false);}},260);
+    return()=>{active=false;window.clearTimeout(timer)};
+  },[value,type]);
+  const suggest=async()=>{setSuggesting(true);setMessage('');try{const response=await fetch('/api/institutions/suggest',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({type,name:value,countryName})});const data=await response.json();if(!response.ok)throw new Error(data.error||'suggestion_failed');setMessage(t('onboarding.suggestionReceived'));}catch{setMessage(t('onboarding.suggestionSignIn'));}finally{setSuggesting(false)}};
+  return <div className="onboarding-field onboarding-institution-field"><span>{label}</span><input value={value} onChange={e=>{onChange(e.target.value);setMessage('')}} maxLength={180} placeholder={placeholder} autoComplete="organization" aria-label={label}/>{loading&&<small className="onboarding-search-status">{t('onboarding.searchingInstitutions')}</small>}{results.length>0&&<div className="onboarding-institution-results">{results.map(item=><button type="button" key={item.id} onClick={()=>{onChange(item.name);setResults([]);setMessage('')}}><span><b>{item.name}</b><small>{item.countryName||item.countryCode||item.source}</small></span><Check size={16}/></button>)}</div>}{value.trim().length>=3&&results.length===0&&!loading&&<button type="button" className="onboarding-suggest-button" onClick={()=>void suggest()} disabled={suggesting}>{suggesting?t('onboarding.suggestingInstitution'):t('onboarding.suggestInstitution')}</button>}{message&&<small className="onboarding-search-status" role="status">{message}</small>}</div>;
+}
 function hasExistingJourney() {
   try { const raw = localStorage.getItem('plastquest-state:guest'); if (raw) { const state = JSON.parse(raw); if (state && typeof state === 'object' && (Number(state.xp || 0) > 0 || (state.done || []).length || (state.completedTopics || []).length || state.memberName)) return true; } return Object.keys(localStorage).some(key => key.startsWith('plastquest-state:') && key !== 'plastquest-state:guest'); } catch { return false; }
 }
@@ -80,8 +95,8 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
       <h1 id="onboarding-title">{t('onboarding.networkTitle')}</h1>
       <p>{t('onboarding.networkDescription')}</p>
       <div className="onboarding-field"><span>{t('onboarding.country')}</span><input value={countryName} onChange={e=>setCountryName(e.target.value)} maxLength={100} placeholder={t('onboarding.countryPlaceholder')} autoComplete="country-name"/></div>
-      <div className="onboarding-field"><span><Building2 size={14}/> {t('onboarding.university')}</span><input value={universityName} onChange={e=>setUniversityName(e.target.value)} maxLength={180} placeholder={t('onboarding.universityPlaceholder')} autoComplete="organization"/></div>
-      <div className="onboarding-field"><span><Building2 size={14}/> {t('onboarding.currentInstitution')}</span><input value={currentInstitutionName} onChange={e=>setCurrentInstitutionName(e.target.value)} maxLength={180} placeholder={t('onboarding.institutionPlaceholder')} autoComplete="organization"/></div>
+      <InstitutionSearchField label={t('onboarding.university')} placeholder={t('onboarding.universityPlaceholder')} value={universityName} onChange={setUniversityName} type="university" countryName={countryName} t={t}/>
+      <InstitutionSearchField label={t('onboarding.currentInstitution')} placeholder={t('onboarding.institutionPlaceholder')} value={currentInstitutionName} onChange={setCurrentInstitutionName} type="hospital" countryName={countryName} t={t}/>
       <div className="onboarding-privacy-panel">
         <div className="onboarding-privacy-heading"><Eye size={16}/><b>{t('onboarding.networkPrivacyTitle')}</b></div>
         <label className="onboarding-toggle"><span><b>{t('onboarding.profileDiscovery')}</b><small>{t('onboarding.profileDiscoveryDescription')}</small></span><input type="checkbox" checked={professionalProfilePublic} onChange={e=>setProfessionalProfilePublic(e.target.checked)}/></label>

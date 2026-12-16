@@ -4,7 +4,7 @@ PRAGMA foreign_keys = ON;
 ALTER TABLE member_profiles ADD COLUMN country_name TEXT;
 ALTER TABLE member_profiles ADD COLUMN university_name TEXT;
 ALTER TABLE member_profiles ADD COLUMN current_institution_name TEXT;
-ALTER TABLE member_profiles ADD COLUMN professional_profile_public INTEGER NOT NULL DEFAULT 0 CHECK(professional_profile_public IN (0,1));
+ALTER TABLE member_profiles ADD COLUMN professional_profile_public INTEGER NOT NULL DEFAULT 1 CHECK(professional_profile_public IN (0,1));
 ALTER TABLE member_profiles ADD COLUMN show_country INTEGER NOT NULL DEFAULT 0 CHECK(show_country IN (0,1));
 ALTER TABLE member_profiles ADD COLUMN show_university INTEGER NOT NULL DEFAULT 0 CHECK(show_university IN (0,1));
 ALTER TABLE member_profiles ADD COLUMN show_institution INTEGER NOT NULL DEFAULT 0 CHECK(show_institution IN (0,1));

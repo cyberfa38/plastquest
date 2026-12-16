@@ -347,6 +347,13 @@ describe("Rounds text-only social core",()=>{
     }
     await env.DB.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_record_id,verification_status) VALUES(?,?,?,?,?,?,?,?,?)")
       .bind("test-uni-2","university","TR","Türkiye","Unverified Example University","unverified example university","test-fixture","unverified-1","pending").run();
+    const shortSearch=await request("/api/institutions/search?q=BE&type=university&country=TR","GET",member.cookie);
+    expect(shortSearch.status).toBe(200);
+    const shortPayload=await shortSearch.json() as {institutions:Array<{name:string}>};
+    expect(shortPayload.institutions.map(item=>item.name)).toContain("Zonguldak Bülent Ecevit University");
+    const hospitalSearch=await request("/api/institutions/search?q=BEÜ&type=hospital&country=TR","GET",member.cookie);
+    const hospitalPayload=await hospitalSearch.json() as {institutions:Array<{name:string}>};
+    expect(hospitalPayload.institutions.map(item=>item.name)).toContain("Zonguldak Bülent Ecevit University Hospital");
     const search=await request("/api/institutions/search?q=Ankara&type=university","GET",member.cookie);
     expect(search.status).toBe(200);
     const payload=await search.json() as {institutions:Array<{name:string}>};

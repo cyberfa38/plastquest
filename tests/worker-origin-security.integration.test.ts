@@ -52,4 +52,16 @@ describe("Worker origin and CORS security", () => {
     expect(response.headers.get("access-control-allow-origin")).toBe("https://example.com");
     expect(response.headers.get("access-control-allow-credentials")).toBe("true");
   });
+
+  it("allows unauthenticated onboarding to search the verified institution directory", async () => {
+    const response = await worker.fetch(new Request(
+      "https://example.com/api/institutions/search?q=Zonguldak&type=university&country=TR",
+      { headers: { origin: "https://example.com" } },
+    ), env);
+    expect(response.status).toBe(200);
+    const payload = await response.json() as { institutions: Array<{ name: string; countryCode: string }> };
+    expect(payload.institutions.some(item =>
+      item.name === "Zonguldak Bülent Ecevit University" && item.countryCode === "TR"
+    )).toBe(true);
+  });
 });

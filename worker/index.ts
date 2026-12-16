@@ -3819,7 +3819,7 @@ ${chunk}`;
           const existing=await env.DB!.prepare("SELECT id FROM direct_conversations WHERE user_low=? AND user_high=?").bind(low,high).first<{id:string}>();
           return json({conversationId:existing?.id||conversationId},201);
         }
-        const messageConversationMatch=url.pathname.match(/^\\/api\\/messages\\/([0-9a-f-]{36})$/i);
+        const messageConversationMatch=url.pathname.match(/^\/api\/messages\/([0-9a-f-]{36})$/i);
         if(messageConversationMatch){
           const conversationId=messageConversationMatch[1];
           const conversation=await env.DB!.prepare("SELECT id,user_low,user_high FROM direct_conversations WHERE id=? AND (user_low=? OR user_high=?)").bind(conversationId,user.id,user.id).first<{id:string;user_low:string;user_high:string}>();

@@ -283,4 +283,82 @@ describe("Rounds text-only social core",()=>{
     expect(remaining?.deleted_at).toBeNull();
   });
 
+  it("stores optional professional details privately and exposes only opted-in fields",async()=>{
+    const visible=await createUser("Network Surgeon");
+    const hidden=await createUser("Private Surgeon");
+    const saved=await request("/api/member/professional-profile","POST",visible.cookie,{countryName:"Türkiye",universityName:"Ankara University",currentInstitutionName:"Ankara City Hospital",professionalProfilePublic:true,showCountry:true,showUniversity:true,showInstitution:false});
+    expect(saved.status).toBe(200);
+    const privateSave=await request("/api/member/professional-profile","POST",hidden.cookie,{countryName:"Germany",universityName:"Berlin University",currentInstitutionName:"Berlin Hospital",professionalProfilePublic:false,showCountry:true,showUniversity:true,showInstitution:true});
+    expect(privateSave.status).toBe(200);
+    const result=await request("/api/community/people?country=Türkiye&institution=Ankara","GET",visible.cookie);
+    expect(result.status).toBe(200);
+    const payload=await result.json() as {people:Array<{userId:string;country:string|null;university:string|null;institution:string|null}>};
+    const found=payload.people.find(person=>person.userId===visible.userId);
+    expect(found).toMatchObject({country:"Türkiye",university:"Ankara University",institution:null});
+    expect(payload.people.some(person=>person.userId===hidden.userId)).toBe(false);
+    const requestFriend=await request("/api/ranking/friends/request","POST",hidden.cookie,{displayName:"Network Surgeon"});
+    expect(requestFriend.status).toBe(200);
+    expect(await requestFriend.json()).toMatchObject({status:"pending"});
+  });
+
+
+  it("supports private direct messages only between accepted, unblocked colleagues",async()=>{
+    const sender=await createUser("Message Sender");
+    const recipient=await createUser("Message Recipient");
+    await env.DB.prepare("INSERT OR IGNORE INTO member_profiles(user_id,display_name) VALUES(?,?),(?,?)").bind(sender.userId,"Message Sender",recipient.userId,"Message Recipient").run();
+    await env.DB.prepare("INSERT INTO member_friends(user_id,friend_user_id,status,requested_by) VALUES(?,?,'accepted',?),(?,?, 'accepted',?)")
+      .bind(sender.userId,recipient.userId,sender.userId,recipient.userId,sender.userId,recipient.userId).run();
+    const start=await request("/api/messages/start","POST",sender.cookie,{userId:recipient.userId});
+    expect(start.status).toBe(201);
+    const {conversationId}=await start.json() as {conversationId:string};
+    const sent=await request("/api/messages/"+conversationId,"POST",sender.cookie,{body:"Hello, colleague. Would you like to discuss this case?"});
+    expect(sent.status).toBe(201);
+    expect(await sent.json()).toMatchObject({sent:true,message:{senderId:sender.userId,recipientId:recipient.userId}});
+    const inbox=await request("/api/messages/conversations","GET",recipient.cookie);
+    expect(inbox.status).toBe(200);
+    expect(await inbox.json()).toMatchObject({conversations:[{otherUserId:sender.userId,unreadCount:1}]});
+    const thread=await request("/api/messages/"+conversationId,"GET",recipient.cookie);
+    expect(thread.status).toBe(200);
+    expect(await thread.json()).toMatchObject({messages:[{body:"Hello, colleague. Would you like to discuss this case?",senderId:sender.userId}]});
+    const read=await env.DB.prepare("SELECT read_at FROM direct_messages WHERE conversation_id=?").bind(conversationId).first<{read_at:string|null}>();
+    expect(read?.read_at).toBeTruthy();
+    await env.DB.prepare("UPDATE member_friends SET status='blocked' WHERE user_id=? AND friend_user_id=?").bind(sender.userId,recipient.userId).run();
+    const blockedSend=await request("/api/messages/"+conversationId,"POST",sender.cookie,{body:"This should be blocked."});
+    expect(blockedSend.status).toBe(404);
+    const blockedRead=await request("/api/messages/"+conversationId,"GET",recipient.cookie);
+    expect(blockedRead.status).toBe(404);
+  });
+
+  it("does not allow direct messages before a mutual connection is accepted",async()=>{
+    const sender=await createUser("Unconnected Sender");
+    const recipient=await createUser("Unconnected Recipient");
+    const start=await request("/api/messages/start","POST",sender.cookie,{userId:recipient.userId});
+    expect(start.status).toBe(403);
+    expect(await start.json()).toMatchObject({error:"connection_required"});
+  });
+
+  it("searches only verified institutions and accepts user suggestions for review",async()=>{
+    const member=await createUser("Institution Searcher");
+    await env.DB.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_record_id,verification_status,last_verified_at) VALUES(?,?,?,?,?,?,?,?,?,CURRENT_TIMESTAMP)")
+      .bind("test-uni-1","university","TR","Türkiye","Ankara University","ankara university","test-fixture","ankara-1","verified").run();
+    for(let index=0;index<7;index++){
+      await env.DB.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_record_id,verification_status) VALUES(?,?,?,?,?,?,?,?,?)")
+        .bind("test-uni-extra-"+index,"university","TR","Türkiye","Ankara Test University "+index,"ankara test university "+index,"test-fixture","ankara-extra-"+index,"verified").run();
+    }
+    await env.DB.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_record_id,verification_status) VALUES(?,?,?,?,?,?,?,?,?)")
+      .bind("test-uni-2","university","TR","Türkiye","Unverified Example University","unverified example university","test-fixture","unverified-1","pending").run();
+    const search=await request("/api/institutions/search?q=Ankara&type=university","GET",member.cookie);
+    expect(search.status).toBe(200);
+    const payload=await search.json() as {institutions:Array<{name:string}>};
+    expect(payload.institutions.map(item=>item.name)).toContain("Ankara University");
+    expect(payload.institutions.map(item=>item.name)).not.toContain("Unverified Example University");
+    const countryFiltered=await request("/api/institutions/search?q=Ankara&type=university&country=DE","GET",member.cookie);
+    const countryPayload=await countryFiltered.json() as {institutions:Array<{name:string}>};
+    expect(countryPayload.institutions.map(item=>item.name)).not.toContain("Ankara University");
+    const suggestion=await request("/api/institutions/suggest","POST",member.cookie,{type:"hospital",name:"Example Teaching Hospital",countryName:"Türkiye"});
+    expect(suggestion.status).toBe(201);
+    const count=await env.DB.prepare("SELECT COUNT(*) AS count FROM institution_suggestions WHERE suggested_by=? AND institution_name=?").bind(member.userId,"Example Teaching Hospital").first<{count:number}>();
+    expect(count?.count).toBe(1);
+  });
+
 });

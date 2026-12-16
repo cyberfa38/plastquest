@@ -1278,22 +1278,25 @@ export default {
         const user = sessionResult.user;
         await ensureProfile(env, user);
         if (request.method === "GET") {
-          const profile = await env.DB.prepare("SELECT display_name, name_change_used FROM member_profiles WHERE user_id=?")
-            .bind(user.id).first<{display_name:string;name_change_used:number}>();
-          return json({ displayName: profile?.display_name || user.name || "Resident", canChangeName: !profile?.name_change_used });
+          const profile = await env.DB.prepare("SELECT display_name, name_change_count FROM member_profiles WHERE user_id=?")
+            .bind(user.id).first<{display_name:string;name_change_count:number}>();
+          const changesUsed=Number(profile?.name_change_count||0);
+          return json({ displayName: profile?.display_name || user.name || "Resident", nameChangesUsed:changesUsed, nameChangesRemaining:Math.max(0,2-changesUsed), canChangeName:changesUsed<2 });
         }
         let body: any;
         try { body = await request.json(); } catch { return json({ error: "invalid_request" }, 400); }
         const displayName = typeof body?.displayName === "string" ? body.displayName.trim().replace(/ +/g, " ") : "";
         if (displayName.length < 2 || displayName.length > 40) return json({ error: "invalid_display_name", message: "Name must be 2–40 characters." }, 400);
         const results = await env.DB.batch([
-          env.DB.prepare("UPDATE member_profiles SET display_name=?,name_change_used=1,updated_at=CURRENT_TIMESTAMP WHERE user_id=? AND name_change_used=0")
+          env.DB.prepare("UPDATE member_profiles SET display_name=?,name_change_count=name_change_count+1,name_change_used=CASE WHEN name_change_count+1>=2 THEN 1 ELSE 0 END,updated_at=CURRENT_TIMESTAMP WHERE user_id=? AND name_change_count<2")
             .bind(displayName, user.id),
-          env.DB.prepare("UPDATE user SET name=?,updatedAt=CURRENT_TIMESTAMP WHERE id=? AND EXISTS(SELECT 1 FROM member_profiles WHERE user_id=? AND name_change_used=1 AND display_name=?)")
+          env.DB.prepare("UPDATE user SET name=?,updatedAt=CURRENT_TIMESTAMP WHERE id=? AND EXISTS(SELECT 1 FROM member_profiles WHERE user_id=? AND name_change_count<=2 AND display_name=?)")
             .bind(displayName, user.id, user.id, displayName)
         ]);
-        if (!(results[0]?.meta?.changes || 0)) return json({ error: "name_change_already_used", message: "Your one-time display-name change has already been used." }, 409);
-        return json({ displayName, canChangeName: false, updated: true });
+        if (!(results[0]?.meta?.changes || 0)) return json({ error: "name_change_limit_reached", message: "You have used both display-name changes." }, 409);
+        const used=await env.DB.prepare("SELECT name_change_count FROM member_profiles WHERE user_id=?").bind(user.id).first<{name_change_count:number}>();
+        const changesUsed=Number(used?.name_change_count||0);
+        return json({ displayName, nameChangesUsed:changesUsed, nameChangesRemaining:Math.max(0,2-changesUsed), canChangeName:changesUsed<2, updated: true });
       }
       if (url.pathname === "/api/account/avatar" && (request.method === "GET" || request.method === "POST")) {
         const sessionResult = await requireSession(request, env, url.origin);
@@ -1839,6 +1842,33 @@ export default {
         if(!result.meta?.changes)return json({error:"announcement_not_found"},404);return json({deleted:true});
       }
 
+      if(url.pathname==="/api/admin/institutions/suggestions"&&(request.method==="GET"||request.method==="POST")){
+        const sessionResult=await requireSession(request,env,url.origin);if(sessionResult.ok===false)return sessionResult.response;
+        const admins=(env.TRANSLATION_METRICS_ADMIN_EMAILS||"").split(",").map(x=>x.trim().toLowerCase()).filter(Boolean);
+        if(!sessionResult.user.email||!admins.includes(sessionResult.user.email.toLowerCase()))return json({error:"forbidden"},403);
+        if(request.method==="GET"){
+          const status=url.searchParams.get("status")==="all"?"all":"pending";
+          const rows=await env.DB!.prepare("SELECT s.id,s.suggested_by AS suggestedBy,s.institution_type AS type,s.country_name AS countryName,s.institution_name AS name,s.status,s.created_at AS createdAt,p.display_name AS suggestedByName FROM institution_suggestions s LEFT JOIN member_profiles p ON p.user_id=s.suggested_by WHERE (?='all' OR s.status=?) ORDER BY CASE WHEN s.status='pending' THEN 0 ELSE 1 END,s.created_at DESC LIMIT 200").bind(status,status).all<any>();
+          return json({suggestions:rows.results||[]});
+        }
+        let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+        const id=typeof body.id==="string"?body.id:"";const action=body.action;
+        if(!id||!["approve","reject"].includes(action))return json({error:"invalid_action"},400);
+        const suggestion=await env.DB!.prepare("SELECT * FROM institution_suggestions WHERE id=? AND status='pending'").bind(id).first<any>();
+        if(!suggestion)return json({error:"suggestion_not_found"},404);
+        if(action==="reject"){
+          await env.DB!.prepare("UPDATE institution_suggestions SET status='rejected',reviewed_at=CURRENT_TIMESTAMP WHERE id=? AND status='pending'").bind(id).run();
+          return json({reviewed:true,status:"rejected"});
+        }
+        const normalized=String(suggestion.institution_name||"").trim().toLocaleLowerCase("en-US");
+        const institutionId="admin:"+id;
+        await env.DB!.batch([
+          env.DB!.prepare("INSERT INTO institutions(id,institution_type,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at) VALUES(?,?,?,?,?,'admin-reviewed',NULL,?,'verified',CURRENT_TIMESTAMP) ON CONFLICT(source_name,source_record_id) DO NOTHING")
+            .bind(institutionId,suggestion.institution_type,suggestion.country_name,suggestion.institution_name,normalized,id),
+          env.DB!.prepare("UPDATE institution_suggestions SET status='approved',reviewed_at=CURRENT_TIMESTAMP WHERE id=? AND status='pending'").bind(id)
+        ]);
+        return json({reviewed:true,status:"approved",institutionId});
+      }
       const adminRoundsReportMatch=url.pathname.match(/^\/api\/admin\/rounds\/reports\/([^/]+)$/);
       if(url.pathname==="/api/admin/rounds/reports"&&request.method==="GET"){
         const sessionResult=await requireSession(request,env,url.origin);
@@ -2998,13 +3028,13 @@ ${chunk}`;
             return json({ error: "invalid_display_name", message: "Name must be 2–40 characters." }, 400);
           await ensureProfile(env, user);
           const results = await env.DB.batch([
-            env.DB.prepare("UPDATE member_profiles SET display_name=?,name_change_used=1,updated_at=CURRENT_TIMESTAMP WHERE user_id=? AND name_change_used=0")
+            env.DB.prepare("UPDATE member_profiles SET display_name=?,name_change_count=name_change_count+1,name_change_used=CASE WHEN name_change_count+1>=2 THEN 1 ELSE 0 END,updated_at=CURRENT_TIMESTAMP WHERE user_id=? AND name_change_count<2")
               .bind(normalizedName, user.id),
-            env.DB.prepare("UPDATE user SET name=?,updatedAt=CURRENT_TIMESTAMP WHERE id=? AND EXISTS(SELECT 1 FROM member_profiles WHERE user_id=? AND name_change_used=1 AND display_name=?)")
+            env.DB.prepare("UPDATE user SET name=?,updatedAt=CURRENT_TIMESTAMP WHERE id=? AND EXISTS(SELECT 1 FROM member_profiles WHERE user_id=? AND name_change_count<=2 AND display_name=?)")
               .bind(normalizedName, user.id, user.id, normalizedName),
           ]);
           if (!(results[0]?.meta?.changes || 0))
-            return json({ error: "name_change_already_used", message: "Your one-time display-name change has already been used." }, 409);
+            return json({ error: "name_change_limit_reached", message: "You have used both display-name changes." }, 409);
           updatedName = normalizedName;
         }
         await ensureProfile(env, user);
@@ -3073,7 +3103,7 @@ ${chunk}`;
         const rows = await env.DB!.prepare("SELECT id, schema_version, created_at FROM progress_sync_snapshots WHERE user_id = ? ORDER BY created_at DESC LIMIT 20").bind(sessionResult.user.id).all<{id:string;schema_version:number;created_at:string}>();
         return json({ history: rows.results || [] });
       }
-      if (url.pathname.startsWith("/api/ranking") || url.pathname.startsWith("/api/challenges") || url.pathname.startsWith("/api/boss-exams") || url.pathname.startsWith("/api/study-sessions") || url.pathname.startsWith("/api/flashcards") || url.pathname.startsWith("/api/rematch") || url.pathname.startsWith("/api/flap-drills") || url.pathname.startsWith("/api/streaks")) {
+      if (url.pathname.startsWith("/api/ranking") || url.pathname.startsWith("/api/challenges") || url.pathname.startsWith("/api/boss-exams") || url.pathname.startsWith("/api/study-sessions") || url.pathname.startsWith("/api/flashcards") || url.pathname.startsWith("/api/rematch") || url.pathname.startsWith("/api/flap-drills") || url.pathname.startsWith("/api/streaks") || url.pathname.startsWith("/api/member/") || url.pathname.startsWith("/api/institutions/") || url.pathname.startsWith("/api/community/") || url.pathname.startsWith("/api/messages/")) {
         const sessionResult = await requireSession(request, env, url.origin);
         if (sessionResult.ok === false) return sessionResult.response;
         const user=sessionResult.user; await ensureProfile(env,user);
@@ -3315,6 +3345,80 @@ ${chunk}`;
           const id=crypto.randomUUID();
           await env.DB!.prepare("INSERT INTO member_reports(id,reporter_user_id,reported_user_id,reason,details) VALUES(?,?,?,?,?)").bind(id,user.id,target,reason,details).run();
           return json({submitted:true,reportId:id},201);
+        }
+        if(url.pathname==="/api/member/professional-profile" && request.method==="GET"){
+          const profile=await env.DB!.prepare("SELECT country_name,university_name,current_institution_name,professional_profile_public,show_country,show_university,show_institution FROM member_profiles WHERE user_id=?").bind(user.id).first<any>();
+          return json({profile:profile||{country_name:null,university_name:null,current_institution_name:null,professional_profile_public:0,show_country:0,show_university:0,show_institution:0}});
+        }
+        if(url.pathname==="/api/member/professional-profile" && request.method==="POST"){
+          let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+          const clean=(value:unknown,max:number)=>typeof value==="string"?value.trim().replace(/\s+/g," ").slice(0,max)||null:null;
+          const countryName=clean(body.countryName,100);
+          const universityName=clean(body.universityName,180);
+          const institutionName=clean(body.currentInstitutionName,180);
+          const flags=["professionalProfilePublic","showCountry","showUniversity","showInstitution"];
+          if(flags.some(key=>typeof body[key]!=="boolean"))return json({error:"invalid_profile_visibility"},400);
+          const publicProfile=body.professionalProfilePublic?1:0;
+          await env.DB!.prepare("UPDATE member_profiles SET country_name=?,university_name=?,current_institution_name=?,professional_profile_public=?,show_country=?,show_university=?,show_institution=?,updated_at=CURRENT_TIMESTAMP WHERE user_id=?")
+            .bind(countryName,universityName,institutionName,publicProfile,publicProfile&&body.showCountry?1:0,publicProfile&&body.showUniversity?1:0,publicProfile&&body.showInstitution?1:0,user.id).run();
+          return json({saved:true});
+        }
+        if(url.pathname==="/api/institutions/search" && request.method==="GET"){
+          const query=(url.searchParams.get("q")||"").trim().replace(/[%_\\\\]/g," ").slice(0,100);
+          const type=(url.searchParams.get("type")||"").trim();
+          const selectedCountryCode=(url.searchParams.get("country")||"").trim().toUpperCase();
+          if(query.length<2||!["university","hospital","clinic","research"].includes(type)||(selectedCountryCode&&!/^[A-Z]{2}$/.test(selectedCountryCode)))return json({institutions:[]});
+          const readLocal=()=>env.DB!.prepare("SELECT DISTINCT i.id,i.institution_type AS type,i.country_code AS countryCode,i.country_name AS countryName,i.official_name AS name,i.source_name AS source FROM institutions i LEFT JOIN institution_aliases a ON a.institution_id=i.id WHERE i.verification_status='verified' AND i.institution_type=? AND (?='' OR i.country_code=?) AND (i.normalized_name LIKE ? OR a.normalized_alias LIKE ?) ORDER BY i.official_name LIMIT 15")
+            .bind(type,selectedCountryCode,selectedCountryCode,"%"+query.toLocaleLowerCase("en-US")+"%","%"+query.toLocaleLowerCase("en-US")+"%");
+          let local=await readLocal().all<any>();
+          if((local.results||[]).length<8&&(type==="university"||type==="hospital")){
+            try{
+              const rorType=type==="university"?"education":"healthcare";
+              const rorUrl="https://api.ror.org/v2/organizations?query="+encodeURIComponent(query)+"&filter=types:"+rorType+"&page=1";
+              const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),4500);
+              let response:Response;
+              try{response=await fetch(rorUrl,{headers:{Accept:"application/json"},signal:controller.signal});}finally{clearTimeout(timer);}
+              if(response.ok){
+                const payload:any=await response.json();
+                for(const record of (Array.isArray(payload?.items)?payload.items:[]).slice(0,20)){
+                  if(record?.status!=="active"||!Array.isArray(record.types)||!record.types.includes(rorType))continue;
+                  const rorId=typeof record.id==="string"?record.id:"";
+                  const mainName=Array.isArray(record.names)?record.names.find((name:any)=>Array.isArray(name.types)&&name.types.includes("ror_display"))?.value:"";
+                  if(!rorId||typeof mainName!=="string"||!mainName.trim())continue;
+                  const location=Array.isArray(record.locations)?record.locations[0]?.geonames_details:null;
+                  const countryCode=typeof location?.country_code==="string"?location.country_code.toUpperCase():null;
+                  const countryName=typeof location?.country_name==="string"?location.country_name:null;
+                  if(selectedCountryCode&&countryCode!==selectedCountryCode)continue;
+                  const localId="ror:"+rorId.split("/").filter(Boolean).pop();
+                  await env.DB!.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at,updated_at) VALUES(?,?,?,?,?,?,'ROR',?,?, 'verified',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP) ON CONFLICT(source_name,source_record_id) DO UPDATE SET institution_type=excluded.institution_type,country_code=excluded.country_code,country_name=excluded.country_name,official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified',last_verified_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP")
+                    .bind(localId,type,countryCode,countryName,mainName.trim(),mainName.trim().toLocaleLowerCase("en-US"),"https://ror.org/"+localId.slice(4),rorId).run();
+                  const saved=await env.DB!.prepare("SELECT id FROM institutions WHERE source_name='ROR' AND source_record_id=?").bind(rorId).first<{id:string}>();
+                  if(saved&&Array.isArray(record.names)){
+                    for(const name of record.names){
+                      const alias=typeof name?.value==="string"?name.value.trim():"";
+                      if(!alias||alias.toLocaleLowerCase("en-US")===mainName.trim().toLocaleLowerCase("en-US"))continue;
+                      await env.DB!.prepare("INSERT OR IGNORE INTO institution_aliases(id,institution_id,alias,normalized_alias,language_code) VALUES(?,?,?,?,?)")
+                        .bind(crypto.randomUUID(),saved.id,alias,alias.toLocaleLowerCase("en-US"),typeof name.lang==="string"?name.lang:null).run();
+                    }
+                  }
+                }
+                local=await readLocal().all<any>();
+              }
+            }catch(error){console.warn("[PLASTQUEST institution directory ROR lookup]",error instanceof Error?error.message:"lookup_failed");}
+          }
+          return json({institutions:local.results||[],source:"verified-directory"});
+        }
+        if(url.pathname==="/api/institutions/suggest" && request.method==="POST"){
+          let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+          const type=String(body.type||"");
+          const name=typeof body.name==="string"?body.name.trim().replace(/\s+/g," "):"";
+          const countryName=typeof body.countryName==="string"?body.countryName.trim().slice(0,100):"";
+          if(!["university","hospital","clinic","research"].includes(type)||name.length<3||name.length>180)return json({error:"invalid_institution_suggestion"},400);
+          const duplicate=await env.DB!.prepare("SELECT id FROM institution_suggestions WHERE suggested_by=? AND institution_type=? AND lower(institution_name)=lower(?) AND status='pending' LIMIT 1").bind(user.id,type,name).first<{id:string}>();
+          if(duplicate)return json({suggested:true,duplicate:true});
+          const id=crypto.randomUUID();
+          await env.DB!.prepare("INSERT INTO institution_suggestions(id,suggested_by,institution_type,country_name,institution_name) VALUES(?,?,?,?,?)").bind(id,user.id,type,countryName||null,name).run();
+          return json({suggested:true,suggestionId:id},201);
         }
         if(url.pathname==="/api/ranking/visibility" && request.method==="GET"){const p=await env.DB!.prepare("SELECT ranking_public FROM member_profiles WHERE user_id=?").bind(user.id).first<{ranking_public:number}>();return json({public:!!(p?.ranking_public??0)});}
         if(url.pathname==="/api/ranking/visibility" && request.method==="POST"){
@@ -3725,6 +3829,64 @@ ${chunk}`;
           ]);
           return json({removed:true});
         }
+        if(url.pathname==="/api/messages/conversations" && request.method==="GET"){
+          const rows=await env.DB!.prepare("SELECT c.id,c.updated_at AS updatedAt,CASE WHEN c.user_low=? THEN c.user_high ELSE c.user_low END AS otherUserId,p.display_name AS otherDisplayName,p.avatar_json AS otherAvatar,(SELECT body FROM direct_messages m WHERE m.conversation_id=c.id AND m.deleted_at IS NULL ORDER BY m.created_at DESC,m.id DESC LIMIT 1) AS lastMessage,(SELECT created_at FROM direct_messages m WHERE m.conversation_id=c.id AND m.deleted_at IS NULL ORDER BY m.created_at DESC,m.id DESC LIMIT 1) AS lastMessageAt,(SELECT COUNT(*) FROM direct_messages m WHERE m.conversation_id=c.id AND m.recipient_id=? AND m.read_at IS NULL AND m.deleted_at IS NULL) AS unreadCount FROM direct_conversations c JOIN member_profiles p ON p.user_id=CASE WHEN c.user_low=? THEN c.user_high ELSE c.user_low END WHERE (c.user_low=? OR c.user_high=?) AND NOT EXISTS(SELECT 1 FROM member_friends b WHERE b.status='blocked' AND ((b.user_id=? AND b.friend_user_id=p.user_id) OR (b.friend_user_id=? AND b.user_id=p.user_id))) ORDER BY COALESCE(lastMessageAt,c.updated_at) DESC LIMIT 50")
+            .bind(user.id,user.id,user.id,user.id,user.id,user.id,user.id).all<any>();
+          return json({conversations:rows.results||[]});
+        }
+        if(url.pathname==="/api/messages/start" && request.method==="POST"){
+          let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+          const targetId=typeof body.userId==="string"?body.userId.trim():"";
+          if(!targetId||targetId===user.id||targetId.length>200)return json({error:"invalid_recipient"},400);
+          const blocked=await env.DB!.prepare("SELECT 1 FROM member_friends WHERE status='blocked' AND ((user_id=? AND friend_user_id=?) OR (user_id=? AND friend_user_id=?)) LIMIT 1").bind(user.id,targetId,targetId,user.id).first();
+          if(blocked)return json({error:"member_blocked"},403);
+          const friendship=await env.DB!.prepare("SELECT 1 FROM member_friends WHERE status='accepted' AND ((user_id=? AND friend_user_id=?) OR (user_id=? AND friend_user_id=?)) LIMIT 1").bind(user.id,targetId,targetId,user.id).first();
+          if(!friendship)return json({error:"connection_required",message:"Connect with this colleague before sending a message."},403);
+          const low=user.id<targetId?user.id:targetId;const high=user.id<targetId?targetId:user.id;
+          const conversationId=crypto.randomUUID();
+          await env.DB!.prepare("INSERT INTO direct_conversations(id,user_low,user_high) VALUES(?,?,?) ON CONFLICT(user_low,user_high) DO NOTHING").bind(conversationId,low,high).run();
+          const existing=await env.DB!.prepare("SELECT id FROM direct_conversations WHERE user_low=? AND user_high=?").bind(low,high).first<{id:string}>();
+          return json({conversationId:existing?.id||conversationId},201);
+        }
+        const messageConversationMatch=url.pathname.match(/^\/api\/messages\/([0-9a-f-]{36})$/i);
+        if(messageConversationMatch){
+          const conversationId=messageConversationMatch[1];
+          const conversation=await env.DB!.prepare("SELECT id,user_low,user_high FROM direct_conversations WHERE id=? AND (user_low=? OR user_high=?)").bind(conversationId,user.id,user.id).first<{id:string;user_low:string;user_high:string}>();
+          if(!conversation)return json({error:"conversation_not_found"},404);
+          const otherId=conversation.user_low===user.id?conversation.user_high:conversation.user_low;
+          const blocked=await env.DB!.prepare("SELECT 1 FROM member_friends WHERE status='blocked' AND ((user_id=? AND friend_user_id=?) OR (user_id=? AND friend_user_id=?)) LIMIT 1").bind(user.id,otherId,otherId,user.id).first();
+          if(blocked)return json({error:"conversation_not_found"},404);
+          if(request.method==="GET"){
+            await env.DB!.prepare("UPDATE direct_messages SET read_at=CURRENT_TIMESTAMP WHERE conversation_id=? AND recipient_id=? AND read_at IS NULL").bind(conversationId,user.id).run();
+            const rows=await env.DB!.prepare("SELECT m.id,m.sender_id AS senderId,m.recipient_id AS recipientId,m.body,m.created_at AS createdAt,m.read_at AS readAt,p.display_name AS senderName FROM direct_messages m JOIN member_profiles p ON p.user_id=m.sender_id WHERE m.conversation_id=? AND m.deleted_at IS NULL ORDER BY m.created_at DESC,m.id DESC LIMIT 100").bind(conversationId).all<any>();
+            const other=await env.DB!.prepare("SELECT display_name,avatar_json FROM member_profiles WHERE user_id=?").bind(otherId).first<any>();
+            return json({conversation:{id:conversationId,otherUserId:otherId,otherDisplayName:other?.display_name||"Surgeon",otherAvatar:readAvatarConfig(other?.avatar_json)},messages:(rows.results||[]).reverse()});
+          }
+          if(request.method==="POST"){
+            const friendship=await env.DB!.prepare("SELECT 1 FROM member_friends WHERE status='accepted' AND ((user_id=? AND friend_user_id=?) OR (user_id=? AND friend_user_id=?)) LIMIT 1").bind(user.id,otherId,otherId,user.id).first();
+            if(!friendship)return json({error:"connection_required"},403);
+            let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
+            const content=typeof body.body==="string"?body.body.trim():"";
+            if(content.length<1||content.length>2000)return json({error:"invalid_message",message:"Messages must be 1–2,000 characters."},400);
+            const recent=await env.DB!.prepare("SELECT COUNT(*) AS count FROM direct_messages WHERE sender_id=? AND created_at>=datetime('now','-1 minute')").bind(user.id).first<{count:number}>();
+            if(Number(recent?.count||0)>=20)return json({error:"message_rate_limited",message:"Please wait a moment before sending more messages."},429);
+            const id=crypto.randomUUID();
+            await env.DB!.prepare("INSERT INTO direct_messages(id,conversation_id,sender_id,recipient_id,body) VALUES(?,?,?,?,?)").bind(id,conversationId,user.id,otherId,content).run();
+            await env.DB!.prepare("UPDATE direct_conversations SET updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(conversationId).run();
+            return json({sent:true,message:{id,senderId:user.id,recipientId:otherId,body:content,createdAt:new Date().toISOString(),readAt:null}},201);
+          }
+          return json({error:"method_not_allowed"},405);
+        }
+        if(url.pathname==="/api/community/people" && request.method==="GET"){
+          const query=(url.searchParams.get("q")||"").trim().replace(/[%_\\]/g," ").slice(0,80);
+          const country=(url.searchParams.get("country")||"").trim().slice(0,100);
+          const institution=(url.searchParams.get("institution")||"").trim().slice(0,180);
+          if(query.length===1)return json({people:[]});
+          const rows=await env.DB!.prepare("SELECT p.user_id,p.display_name,p.avatar_json,CASE WHEN p.show_country=1 THEN p.country_name ELSE NULL END AS country_name,CASE WHEN p.show_university=1 THEN p.university_name ELSE NULL END AS university_name,CASE WHEN p.show_institution=1 THEN p.current_institution_name ELSE NULL END AS institution_name,CASE WHEN EXISTS(SELECT 1 FROM member_friends f WHERE f.status='accepted' AND ((f.user_id=? AND f.friend_user_id=p.user_id) OR (f.user_id=p.user_id AND f.friend_user_id=?))) THEN 'accepted' WHEN EXISTS(SELECT 1 FROM member_friends f WHERE f.status='pending' AND ((f.user_id=? AND f.friend_user_id=p.user_id) OR (f.user_id=p.user_id AND f.friend_user_id=?))) THEN 'pending' ELSE 'none' END AS friend_status FROM member_profiles p WHERE p.professional_profile_public=1 AND (?='' OR p.display_name LIKE ?) AND (?='' OR (p.show_country=1 AND p.country_name LIKE ?)) AND (?='' OR ((p.show_university=1 AND p.university_name LIKE ?) OR (p.show_institution=1 AND p.current_institution_name LIKE ?))) AND NOT EXISTS(SELECT 1 FROM member_friends b WHERE b.status='blocked' AND ((b.user_id=? AND b.friend_user_id=p.user_id) OR (b.friend_user_id=? AND b.user_id=p.user_id))) ORDER BY CASE WHEN p.user_id=? THEN 0 ELSE 1 END,p.display_name LIMIT 30")
+            .bind(user.id,user.id,user.id,user.id,query,query?"%"+query+"%":"",country,country?"%"+country+"%":"",institution,institution?"%"+institution+"%":"",institution?"%"+institution+"%":"",user.id,user.id,user.id).all<any>();
+          const people=(rows.results||[]).map((row:any)=>({userId:row.user_id,displayName:row.display_name,avatar:readAvatarConfig(row.avatar_json),country:row.country_name,university:row.university_name,institution:row.institution_name,friendStatus:row.friend_status,isYou:row.user_id===user.id}));
+          return json({people});
+        }
         if(url.pathname==="/api/ranking/members" && request.method==="GET"){
           const q=(url.searchParams.get("q")||"").trim().replace(/[%_\\]/g,"");
           if(q.length<2)return json({members:[]});
@@ -3737,7 +3899,7 @@ ${chunk}`;
         if(url.pathname==="/api/ranking/friends/request" && request.method==="POST"){
           let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
           const name=String(body.displayName||"").trim();if(name.length<2||name.length>60)return json({error:"invalid_display_name"},400);
-          const target=await env.DB!.prepare("SELECT user_id,display_name FROM member_profiles WHERE display_name=? AND ranking_public=1 AND user_id<>? LIMIT 1").bind(name,user.id).first<{user_id:string;display_name:string}>();
+          const target=await env.DB!.prepare("SELECT user_id,display_name FROM member_profiles WHERE display_name=? AND (ranking_public=1 OR professional_profile_public=1) AND user_id<>? LIMIT 1").bind(name,user.id).first<{user_id:string;display_name:string}>();
           if(!target)return json({error:"member_not_found"},404);
           const blocked=await env.DB!.prepare("SELECT 1 FROM member_friends WHERE status='blocked' AND ((user_id=? AND friend_user_id=?) OR (user_id=? AND friend_user_id=?)) LIMIT 1").bind(user.id,target.user_id,target.user_id,user.id).first();
           if(blocked)return json({error:"member_blocked"},403);

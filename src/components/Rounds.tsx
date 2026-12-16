@@ -89,7 +89,16 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
   const [categories,setCategories]=useState<Category[]>([]);
   const [posts,setPosts]=useState<Post[]>([]);
   const [members,setMembers]=useState<Member[]>([]);
-  const [tab,setTab]=useState<"for_you"|"following"|"explore"|"saved">("for_you");
+  const [networkPeople,setNetworkPeople]=useState<any[]>([]);
+  const [conversations,setConversations]=useState<any[]>([]);
+  const unreadMessageTotal=conversations.reduce((total,item)=>total+Math.max(0,Number(item.unreadCount)||0),0);
+  const [activeConversation,setActiveConversation]=useState<any>(null);
+  const [directMessages,setDirectMessages]=useState<any[]>([]);
+  const [messageDraft,setMessageDraft]=useState("");
+  const [messageLoading,setMessageLoading]=useState(false);
+  const [countryFilter,setCountryFilter]=useState("");
+  const [institutionFilter,setInstitutionFilter]=useState("");
+  const [tab,setTab]=useState<"for_you"|"following"|"explore"|"network"|"messages"|"saved">("for_you");
   const [query,setQuery]=useState("");
   const [appliedQuery,setAppliedQuery]=useState("");
   const [region,setRegion]=useState("");
@@ -162,6 +171,22 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
     if(!signedIn){setPosts([]);setMembers([]);setLoading(false);return;}
     setLoading(true);setError("");
     try{
+      if(tab==="messages"){
+        const response=await fetch("/api/messages/conversations",{credentials:"include",cache:"no-store"});
+        const payload=await response.json().catch(()=>null);
+        if(!response.ok)throw new Error(errorText(payload,"Could not load messages"));
+        setConversations(payload.conversations||[]);setPosts([]);setMembers([]);return;
+      }
+      if(tab==="network"){
+        const params=new URLSearchParams();
+        if(appliedQuery)params.set("q",appliedQuery);
+        if(countryFilter)params.set("country",countryFilter);
+        if(institutionFilter)params.set("institution",institutionFilter);
+        const response=await fetch("/api/community/people?"+params.toString(),{credentials:"include",cache:"no-store"});
+        const payload=await response.json().catch(()=>null);
+        if(!response.ok)throw new Error(errorText(payload,"Could not load professional network"));
+        setNetworkPeople(payload.people||[]);setMembers([]);setPosts([]);return;
+      }
       if(tab==="explore"){
         const params=new URLSearchParams({limit:"30"});
         if(appliedQuery)params.set("q",appliedQuery);
@@ -178,7 +203,7 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
       setPosts((payload.posts||[]).map((post:any)=>({...post,avatar:parseAvatar(post.avatarJson)})));setMembers([]);
     }catch(e){setError(e instanceof Error?e.message:"Could not load Rounds");}
     finally{setLoading(false);}
-  },[signedIn,tab,appliedQuery,region,specialty]);
+  },[signedIn,tab,appliedQuery,region,specialty,countryFilter,institutionFilter]);
 
   useEffect(()=>{
     if(!signedIn)return;
@@ -193,7 +218,7 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
     }).catch(e=>{if(active)setError(e instanceof Error?e.message:"Rounds is unavailable");});
     return()=>{active=false;};
   },[signedIn,loadProfile]);
-  useEffect(()=>{void loadFeed();},[loadFeed]);
+  useEffect(()=>{const timer=window.setTimeout(()=>void loadFeed(),tab==="network"?350:0);return()=>window.clearTimeout(timer);},[loadFeed,tab]);
 
   const updateDraft=(key:keyof typeof emptyDraft,value:string)=>setDraft(current=>({...current,[key]:value}));
   const submitPost=async(e:FormEvent)=>{
@@ -264,6 +289,37 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
       setNotice(action==="save"?"Case saved to your bookmarks.":"Case removed from your bookmarks.");
       await loadFeed();
     }catch(e){setError(e instanceof Error?e.message:"Could not update saved case");}
+    finally{setBusy("");}
+  };
+  const connectFromNetwork=async(displayName:string)=>{
+    setBusy("friend:"+displayName);
+    try{const response=await fetch("/api/ranking/friends/request",{method:"POST",credentials:"include",headers:{"content-type":"application/json"},body:JSON.stringify({displayName})});const payload=await response.json().catch(()=>null);if(!response.ok)throw new Error(payload?.error||"Could not send friend request");setNotice(payload.status==="accepted"?"You are now connected.":"Friend request sent.");await loadFeed();}
+    catch(e){setError(e instanceof Error?e.message:"Could not send friend request");}
+    finally{setBusy("");}
+  };
+  const openDirectMessage=async(userId:string)=>{
+    setBusy("message:"+userId);setError("");
+    try{
+      const response=await fetch("/api/messages/start",{method:"POST",credentials:"include",headers:{"content-type":"application/json"},body:JSON.stringify({userId})});
+      const payload=await response.json().catch(()=>null);if(!response.ok)throw new Error(payload?.message||payload?.error||"Could not open conversation");
+      setActiveConversation({id:payload.conversationId,otherUserId:userId});
+      const thread=await fetch("/api/messages/"+payload.conversationId,{credentials:"include",cache:"no-store"});
+      const data=await thread.json().catch(()=>null);if(!thread.ok)throw new Error(data?.error||"Could not load conversation");
+      setActiveConversation(data.conversation);setDirectMessages(data.messages||[]);setTab("messages");
+    }catch(e){setError(e instanceof Error?e.message:"Could not open conversation");}
+    finally{setBusy("");}
+  };
+  const loadDirectThread=async(conversation:any)=>{
+    setMessageLoading(true);setActiveConversation(conversation);
+    try{const response=await fetch("/api/messages/"+conversation.id,{credentials:"include",cache:"no-store"});const payload=await response.json().catch(()=>null);if(!response.ok)throw new Error(payload?.error||"Could not load conversation");setActiveConversation(payload.conversation);setDirectMessages(payload.messages||[]);setConversations(current=>current.map(item=>item.id===conversation.id?{...item,unreadCount:0}:item));}
+    catch(e){setError(e instanceof Error?e.message:"Could not load conversation");}
+    finally{setMessageLoading(false);}
+  };
+  const sendDirectMessage=async(e:FormEvent)=>{
+    e.preventDefault();if(!activeConversation||!messageDraft.trim())return;
+    const body=messageDraft.trim();setBusy("send-message");
+    try{const response=await fetch("/api/messages/"+activeConversation.id,{method:"POST",credentials:"include",headers:{"content-type":"application/json"},body:JSON.stringify({body})});const payload=await response.json().catch(()=>null);if(!response.ok)throw new Error(payload?.message||payload?.error||"Could not send message");setDirectMessages(current=>[...current,payload.message]);setMessageDraft("");}
+    catch(e){setError(e instanceof Error?e.message:"Could not send message");}
     finally{setBusy("");}
   };
   const follow=async(userId:string,isFollowing=false)=>{
@@ -340,7 +396,7 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
     {notice&&<div className="rounds-notice"><Check size={15}/>{notice}<button onClick={()=>setNotice("")} aria-label="Dismiss"><X size={14}/></button></div>}
     {error&&<div className="rounds-error" role="alert"><CircleAlert size={15}/>{error}<button onClick={()=>setError("")} aria-label="Dismiss"><X size={14}/></button></div>}
     <div className="rounds-toolbar">
-      <div className="rounds-tabs"><button className={tab==="for_you"?"active":""} onClick={()=>setTab("for_you")}>For you</button><button className={tab==="following"?"active":""} onClick={()=>setTab("following")}>Following</button><button className={tab==="explore"?"active":""} onClick={()=>setTab("explore")}>Explore</button><button className={tab==="saved"?"active":""} onClick={()=>setTab("saved")}>Saved</button></div>
+      <div className="rounds-tabs"><button className={tab==="for_you"?"active":""} onClick={()=>setTab("for_you")}>For you</button><button className={tab==="following"?"active":""} onClick={()=>setTab("following")}>Following</button><button className={tab==="explore"?"active":""} onClick={()=>setTab("explore")}>Explore</button><button className={tab==="network"?"active":""} onClick={()=>{setActiveConversation(null);setTab("network")}}>{t("rounds.peopleTab")}</button><button className={tab==="messages"?"active":""} onClick={()=>{setActiveConversation(null);setTab("messages")}}>{t("rounds.messagesTab")}{unreadMessageTotal>0&&<span className="rounds-unread-tab-count" aria-label={`${unreadMessageTotal} unread messages`}>{unreadMessageTotal>99?"99+":unreadMessageTotal}</span>}</button><button className={tab==="saved"?"active":""} onClick={()=>setTab("saved")}>Saved</button></div>
       <button className="rounds-daily-chat-cta" type="button" onClick={()=>{setTab("for_you");setContentFilter("general");setAppliedQuery("");setQuery("");setRegion("");setSpecialty("");setDraft({...emptyDraft,postType:"discussion",discussionCategory:"general"});setPrivacyAttested(false);setPollEnabled(false);setComposerOpen(true);}}><MessageCircle size={18}/><span><b>Create Daily conversation</b><small>Start a general community discussion</small></span><ChevronDown size={16}/></button>
       <button className="rounds-compose-trigger" onClick={()=>setComposerOpen(v=>!v)}><FileText size={16}/>{composerOpen?"Close composer":"Create a post"}</button>
     </div>
@@ -380,16 +436,15 @@ export default function Rounds({signedIn,onSignIn,onOpenAtlas,onOpenStudyRoom}:P
         <div className="rounds-moderation-actions"><button disabled={busy==="moderate:"+report.id} onClick={()=>void moderate(report,"reviewing")}>Review</button>{report.reportedUserId?<button disabled={busy==="moderate:"+report.id} onClick={()=>void moderate(report,"suspend_user")}>Suspend member</button>:<><button disabled={busy==="moderate:"+report.id} onClick={()=>void moderate(report,"hide")}>Hide</button><button disabled={busy==="moderate:"+report.id} onClick={()=>void moderate(report,"remove")}>Remove</button><button disabled={busy==="moderate:"+report.id} onClick={()=>void moderate(report,"restore")}>Restore</button></>}<button disabled={busy==="moderate:"+report.id} onClick={()=>void moderate(report,"dismiss")}>Dismiss</button></div>
       </article>)}</div>}
     </section>}
-    <div className="rounds-content-filters" aria-label="Filter community posts">
+    {tab!=="network"&&tab!=="messages"&&<div className="rounds-content-filters" aria-label="Filter community posts">
       {[["all","All posts"],["cases","Clinical cases"],["general","Daily conversation"],["exam","Exam prep"],["career","Career"],["education","Education"],["conference","Events"]].map(([value,label])=><button type="button" key={value} className={contentFilter===value?"active":""} onClick={()=>setContentFilter(value)}>{label}</button>)}
-    </div>
-    <div className="rounds-search-row">
-      <form onSubmit={e=>{e.preventDefault();setAppliedQuery(query.trim());}}><Search size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search discussions, exam topics, anatomy or flaps…"/><button type="submit">Search</button></form>
-      <select value={region} onChange={e=>setRegion(e.target.value)} aria-label="Filter by anatomical region"><option value="">All regions</option>{["Head & neck","Breast","Hand","Trunk","Upper limb","Lower limb","Perineum"].map(x=><option key={x}>{x}</option>)}</select>
-      <select value={specialty} onChange={e=>setSpecialty(e.target.value)} aria-label="Filter by specialty"><option value="">All specialties</option>{categories.map(c=><option key={c.id} value={c.id}>{c.label}</option>)}</select>
-    </div>
+    </div>}
+    {tab!=="messages"&&<div className="rounds-search-row">
+      <form onSubmit={e=>{e.preventDefault();setAppliedQuery(query.trim());}}><Search size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder={tab==="network"?t("rounds.peopleSearchPlaceholder"):"Search discussions, exam topics, anatomy or flaps…"}/><button type="submit">Search</button></form>
+      {tab==="network"?<><input value={countryFilter} onChange={e=>setCountryFilter(e.target.value)} placeholder={t("rounds.countryFilter")}/><input value={institutionFilter} onChange={e=>setInstitutionFilter(e.target.value)} placeholder={t("rounds.institutionFilter")}/></>:<><select value={region} onChange={e=>setRegion(e.target.value)} aria-label="Filter by anatomical region"><option value="">All regions</option>{["Head & neck","Breast","Hand","Trunk","Upper limb","Lower limb","Perineum"].map(x=><option key={x}>{x}</option>)}</select><select value={specialty} onChange={e=>setSpecialty(e.target.value)} aria-label="Filter by specialty"><option value="">All specialties</option>{categories.map(c=><option key={c.id} value={c.id}>{c.label}</option>)}</select></>}
+    </div>}
     {loading?<div className="rounds-empty"><Sparkles size={22}/><b>Loading clinical discussions…</b></div>:
-      tab==="explore"?members.length===0?<div className="rounds-empty"><Users size={24}/><b>No surgeons found.</b><p>Try another name or specialty.</p></div>:<div className="rounds-members">{members.map(member=><article className="rounds-member-card" key={member.userId}>{member.avatar?<AvatarPreview value={member.avatar} size={42}/>:<div className="rounds-author-avatar">{(member.displayName||"S").slice(0,1).toUpperCase()}</div>}<div className="rounds-member-copy"><b>{member.displayName||"Surgeon"}</b><small>{member.seniority}{member.countryCode?" · "+member.countryCode:""}</small>{member.specialtyLabel&&<span>{member.specialtyLabel}</span>}{member.bio&&<p>{member.bio}</p>}<small>{member.followerCount} followers</small></div><button className="rounds-follow-button" disabled={busy==="follow:"+member.userId} onClick={()=>void follow(member.userId,Boolean(member.isFollowing))}><UserPlus size={14}/>{member.isFollowing?"Following":"Follow"}</button></article>)}</div>:
+      tab==="messages"?<div className="rounds-messages-layout"><aside className="rounds-conversation-list"><h3>{t("rounds.messagesTitle")}</h3>{conversations.length===0?<p className="rounds-muted">{t("rounds.messageEmpty")}</p>:conversations.map(item=><button type="button" key={item.id} className={"rounds-conversation-item"+(activeConversation?.id===item.id?" active":"")} onClick={()=>void loadDirectThread(item)}><b>{item.otherDisplayName}</b><span>{item.lastMessage||"Start a conversation"}</span>{item.unreadCount>0&&<i>{item.unreadCount}</i>}</button>)}</aside><section className="rounds-message-thread">{activeConversation?<><header><button type="button" onClick={()=>setActiveConversation(null)}>{t("rounds.backMessages")}</button><b>{activeConversation.otherDisplayName||conversations.find(x=>x.id===activeConversation.id)?.otherDisplayName||"Colleague"}</b></header><div className="rounds-message-history">{messageLoading?<p>Loading…</p>:directMessages.map(message=><article key={message.id} className={message.senderId===profile?.userId?"mine":""}><p>{message.body}</p><small>{new Date(message.createdAt).toLocaleString()}</small></article>)}</div><form className="rounds-message-compose" onSubmit={sendDirectMessage}><textarea value={messageDraft} onChange={e=>setMessageDraft(e.target.value)} maxLength={2000} placeholder={t("rounds.writeMessage")} rows={2}/><button type="submit" disabled={!messageDraft.trim()||busy==="send-message"}><Send size={16}/> {t("rounds.sendMessage")}</button></form></>:<div className="rounds-empty"><MessageCircle size={24}/><b>Your professional conversations</b><p>{t("rounds.messageSelect")}</p></div>}</section></div>:tab==="network"?networkPeople.length===0?<div className="rounds-empty"><Users size={24}/><b>{t("rounds.peopleEmptyTitle")}</b><p>{t("rounds.peopleEmptyDescription")}</p></div>:<div className="rounds-members rounds-network-members">{networkPeople.map(person=><article className="rounds-member-card" key={person.userId}><div className="rounds-author-avatar">{(person.displayName||"S").slice(0,1).toUpperCase()}</div><div className="rounds-member-copy"><b>{person.displayName||"Surgeon"}{person.isYou?" · "+t("rounds.you"):""}</b>{person.country&&<small>{person.country}</small>}{person.university&&<span>{person.university}</span>}{person.institution&&<span>{person.institution}</span>}</div>{!person.isYou&&person.friendStatus!=="accepted"&&<button className="rounds-follow-button" disabled={busy==="friend:"+person.displayName||person.friendStatus==="pending"} onClick={()=>void connectFromNetwork(person.displayName)}><UserPlus size={14}/>{person.friendStatus==="pending"?t("rounds.pending"):t("rounds.connect")}</button>}{!person.isYou&&person.friendStatus==="accepted"&&<button className="rounds-follow-button" disabled={busy==="message:"+person.userId} onClick={()=>void openDirectMessage(person.userId)}><MessageCircle size={14}/> Message</button>}</article>)}</div>:tab==="explore"?members.length===0?<div className="rounds-empty"><Users size={24}/><b>No surgeons found.</b><p>Try another name or specialty.</p></div>:<div className="rounds-members">{members.map(member=><article className="rounds-member-card" key={member.userId}>{member.avatar?<AvatarPreview value={member.avatar} size={42}/>:<div className="rounds-author-avatar">{(member.displayName||"S").slice(0,1).toUpperCase()}</div>}<div className="rounds-member-copy"><b>{member.displayName||"Surgeon"}</b><small>{member.seniority}{member.countryCode?" · "+member.countryCode:""}</small>{member.specialtyLabel&&<span>{member.specialtyLabel}</span>}{member.bio&&<p>{member.bio}</p>}<small>{member.followerCount} followers</small></div><button className="rounds-follow-button" disabled={busy==="follow:"+member.userId} onClick={()=>void follow(member.userId,Boolean(member.isFollowing))}><UserPlus size={14}/>{member.isFollowing?"Following":"Follow"}</button></article>)}</div>:
       filteredPosts.length===0?<div className="rounds-empty"><Stethoscope size={24}/><b>{tab==="following"?"No posts from followed surgeons yet.":tab==="saved"?"You have no saved discussions yet.":"Start the conversation."}</b><p>{tab==="saved"?"Save useful discussions to revisit them.":"Share a thought, ask an exam question, post a case or start a quick poll."}</p>{tab!=="saved"&&<button className="rounds-primary" onClick={()=>setComposerOpen(true)}>Create the first discussion</button>}</div>:
       <div className="rounds-feed">{filteredPosts.map(post=><article className="rounds-post" key={post.id}>
         <div className="rounds-post-head">{post.avatar?<AvatarPreview value={post.avatar} size={42}/>:<div className="rounds-author-avatar">{(post.displayName||"S").slice(0,1).toUpperCase()}</div>}<div className="rounds-author"><b>{post.displayName||"Surgeon"}</b><small>{post.seniority} · {dateLabel(post.createdAt)}</small></div>{profile?.userId!==post.authorId&&<button className="rounds-follow-button" disabled={busy==="follow:"+post.authorId} onClick={()=>void follow(post.authorId,Boolean(post.isFollowing))} title={post.isFollowing?"Unfollow surgeon":"Follow surgeon"}><UserPlus size={14}/>{post.isFollowing?"Following":"Follow"}</button>}<span className="rounds-post-type">{post.discussionCategory&&post.discussionCategory!=="clinical"?post.discussionCategory.replace(/_/g," "):post.postType}</span><button className="rounds-more" title="Report discussion" onClick={()=>void report(post)}><ShieldAlert size={16}/></button><button className="rounds-more" title="Block member" onClick={()=>void block(post)}><UserMinus size={16}/></button>{profile?.isAdmin&&<button className="rounds-more rounds-admin-delete" title="Delete discussion (admin)" disabled={busy==="admin-delete:"+post.id} onClick={()=>void adminDelete("post",post.id)}><X size={16}/></button>}</div>

@@ -9,18 +9,18 @@ function attr(source, name) {
   const match = new RegExp(name + "\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s>]+))", "i").exec(source);
   return match ? (match[1] ?? match[2] ?? match[3] ?? "") : "";
 }
-function clean(value) { return value.replace(/<[^>]*>/g, " ").replace(/\\s+/g, " ").trim(); }
-const forms = [...html.matchAll(/<form\\b[^>]*>/gi)].map(match => match[0]);
+function clean(value) { return value.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim(); }
+const forms = [...html.matchAll(/<form\b[^>]*>/gi)].map(match => match[0]);
 const formTag = forms[0] || "";
 const formAction = attr(formTag, "action");
 const formMethod = (attr(formTag, "method") || "get").toLowerCase();
-const inputs = [...html.matchAll(/<input\\b[^>]*>/gi)].map(match => ({
+const inputs = [...html.matchAll(/<input\b[^>]*>/gi)].map(match => ({
   name: attr(match[0], "name"), value: attr(match[0], "value"), type: attr(match[0], "type") || "text"
 }));
-const selects = [...html.matchAll(/<select\\b([^>]*)>([\\s\\S]*?)<\\/select>/gi)].map(match => ({
+const selects = [...html.matchAll(/<select\b([^>]*)>([\s\S]*?)<\/select>/gi)].map(match => ({
   name: attr(match[1], "name"),
-  multiple: /\\bmultiple\\b/i.test(match[1]),
-  options: [...match[2].matchAll(/<option\\b([^>]*)>([\\s\\S]*?)<\\/option>/gi)].map(option => ({
+  multiple: /\bmultiple\b/i.test(match[1]),
+  options: [...match[2].matchAll(/<option\b([^>]*)>([\s\S]*?)<\/option>/gi)].map(option => ({
     value: attr(option[1], "value"), text: clean(option[2])
   }))
 }));
@@ -32,10 +32,10 @@ process.stdout.write(JSON.stringify({
   formMethod,
   inputs: inputs.map(({name,value,type})=>({name,value,type})),
   selects: selects.map(({name,multiple,options})=>({name,multiple,options:options.filter(o=>/C1|hospital|auton|provincia/i.test(o.value+" "+o.text)).slice(0,30)}))
-}, null, 2) + "\\n");
+}, null, 2) + "\n");
 const nameInput = inputs.find(input => /nombreCentro/i.test(input.name));
 if (!formTag || !nameInput || !formAction) {
-  process.stdout.write("No usable search form found; diagnostic stopped without submitting.\\n");
+  process.stdout.write("No usable search form found; diagnostic stopped without submitting.\n");
   process.exit(0);
 }
 const data = new URLSearchParams();
@@ -58,11 +58,11 @@ const submitted = await fetch(actionUrl, {
   redirect: "follow"
 });
 const resultHtml = await submitted.text();
-const rowMatches = [...resultHtml.matchAll(/<tr\\b[\\s\\S]*?<\\/tr>/gi)].slice(0,8).map(row => clean(row[0]));
+const rowMatches = [...resultHtml.matchAll(/<tr\b[\s\S]*?<\/tr>/gi)].slice(0,8).map(row => clean(row[0]));
 process.stdout.write(JSON.stringify({
   submitStatus: submitted.status,
   resultBytes: resultHtml.length,
   resultUrl: submitted.url,
   rowSamples: rowMatches,
-  resultTitle: (/<title[^>]*>([\\s\\S]*?)<\\/title>/i.exec(resultHtml)?.[1] || "").trim()
-}, null, 2) + "\\n");
+  resultTitle: (/<title[^>]*>([\s\S]*?)<\/title>/i.exec(resultHtml)?.[1] || "").trim()
+}, null, 2) + "\n");

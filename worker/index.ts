@@ -3122,13 +3122,13 @@ ${chunk}`;
                 rorSearch: for(const rorType of rorTypes){
                   for(const rorQuery of queryVariants){
                     const rorFilter="types:"+rorType+(selectedCountryCode?",country.country_code:"+selectedCountryCode:"");
-                    const rorUrl="https://api.ror.org/v2/organizations?query="+encodeURIComponent(rorQuery)+"&filter="+encodeURIComponent(rorFilter)+"&page=1&page_size=50";
+                    const rorUrl="https://api.ror.org/v2/organizations?query="+encodeURIComponent(rorQuery)+"&filter="+encodeURIComponent(rorFilter)+"&page=1&page_size=20";
                     const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),4500);
                     let response:Response;
                     try{response=await fetch(rorUrl,{headers:{Accept:"application/json"},signal:controller.signal});}finally{clearTimeout(timer);}
                     if(!response.ok)continue;
                     const payload:any=await response.json();
-                    for(const record of (Array.isArray(payload?.items)?payload.items:[]).slice(0,50)){
+                    for(const record of (Array.isArray(payload?.items)?payload.items:[]).slice(0,20)){
                       if(record?.status!=="active"||!Array.isArray(record.types)||!record.types.includes(rorType))continue;
                       const rorId=typeof record.id==="string"?record.id:"";
                       const mainName=Array.isArray(record.names)?record.names.find((name:any)=>Array.isArray(name.types)&&name.types.includes("ror_display"))?.value:"";
@@ -3200,6 +3200,50 @@ ${chunk}`;
                 }
               }
             }catch(error){console.warn("[PLASTQUEST institution directory NHS ODS lookup]",error instanceof Error?error.message:"lookup_failed");}
+          }
+          // CMS Hospital General Information: official US Medicare-registered hospital directory.
+          // This is a useful national source, but it is not a census of every US healthcare facility.
+          if(type==="hospital"&&selectedCountryCode==="US"&&query.length>=2&&!(local.results||[]).some((item:any)=>item.source==="CMS")){
+            const cmsCacheKey=["CMS-HOSPITALS","US",query.toLocaleLowerCase("en-US")].join(":");
+            try{
+              const cmsCacheHit=await env.DB!.prepare("SELECT 1 AS cached FROM institution_search_cache WHERE cache_key=? AND expires_at>CURRENT_TIMESTAMP").bind(cmsCacheKey).first<{cached:number}>();
+              if(!cmsCacheHit){
+                const cmsParams=new URLSearchParams({limit:"50"});
+                cmsParams.set("conditions[0][property]","facility_name");
+                cmsParams.set("conditions[0][value]",query);
+                cmsParams.set("conditions[0][operator]","CONTAINS");
+                const cmsUrl="https://data.cms.gov/provider-data/api/1/datastore/query/xubh-q36u/0?"+cmsParams.toString();
+                const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),4500);
+                let response:Response;
+                try{response=await fetch(cmsUrl,{headers:{Accept:"application/json"},signal:controller.signal});}finally{clearTimeout(timer);}
+                if(response.ok){
+                  const payload:any=await response.json();
+                  const records=Array.isArray(payload?.data)?payload.data:Array.isArray(payload?.results)?payload.results:[];
+                  for(const record of records.slice(0,50)){
+                    const facilityId=String(record?.facility_id||"").trim();
+                    const name=typeof record?.facility_name==="string"?record.facility_name.trim().replace(/\s+/g," "):"";
+                    if(!facilityId||name.length<3||!name.toLocaleLowerCase("en-US").includes(query.toLocaleLowerCase("en-US")))continue;
+                    const localId="cms:"+facilityId;
+                    const city=typeof record?.citytown==="string"?record.citytown.trim():"";
+                    const state=typeof record?.state==="string"?record.state.trim():"";
+                    const address=typeof record?.address==="string"?record.address.trim():"";
+                    const location=[city,state].filter(Boolean).join(", ");
+                    const sourceUrl="https://data.cms.gov/provider-data/dataset/xubh-q36u";
+                    await env.DB!.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at,updated_at) VALUES(?, 'hospital','US','United States',?,?, 'CMS',?,?, 'verified',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP) ON CONFLICT(source_name,source_record_id) DO UPDATE SET official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified',last_verified_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP")
+                      .bind(localId,name,name.toLocaleLowerCase("en-US"),sourceUrl,facilityId).run();
+                    const saved=await env.DB!.prepare("SELECT id FROM institutions WHERE source_name='CMS' AND source_record_id=?").bind(facilityId).first<{id:string}>();
+                    if(saved&&location){
+                      const alias=[name,location,address].filter(Boolean).join(" · ");
+                      await env.DB!.prepare("INSERT OR IGNORE INTO institution_aliases(id,institution_id,alias,normalized_alias,language_code) VALUES(?,?,?,?, 'en')")
+                        .bind(crypto.randomUUID(),saved.id,alias,alias.toLocaleLowerCase("en-US")).run();
+                    }
+                  }
+                  await env.DB!.prepare("INSERT INTO institution_search_cache(cache_key,expires_at,updated_at) VALUES(?,datetime('now','+10 minutes'),CURRENT_TIMESTAMP) ON CONFLICT(cache_key) DO UPDATE SET expires_at=excluded.expires_at,updated_at=CURRENT_TIMESTAMP").bind(cmsCacheKey).run();
+                  await env.DB!.prepare("DELETE FROM institution_search_cache WHERE expires_at<=CURRENT_TIMESTAMP").run();
+                  local=await readLocal().all<any>();
+                }
+              }
+            }catch(error){console.warn("[PLASTQUEST institution directory CMS lookup]",error instanceof Error?error.message:"lookup_failed");}
           }
           return json({institutions:local.results||[],source:"verified-directory"});
         }

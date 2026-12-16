@@ -23,8 +23,8 @@ ROR documentation: https://ror.readme.io/docs/rest-api, https://ror.readme.io/do
 
 | Country | Source | What it covers | Access / licensing notes | Status |
 |---|---|---|---|---|
-| US (US) | [CMS Hospital General Information](https://data.cms.gov/provider-data/dataset/xubh-q36u) | Hospitals registered with Medicare; includes hospital name, address, phone, type, and other fields. Not every US healthcare facility. | US government data is public domain; CMS requests attribution and prohibits implying government endorsement. | Suitable for a sourced import after field mapping. |
-| UK (GB) | [NHS England Organisation Data Service (ODS)](https://digital.nhs.uk/services/organisation-data-service) | Health and social care organisations across England and Wales, with some wider UK records supplied by independent national sources. Coverage must be checked by nation; do not treat one ODS endpoint as a complete UK-wide register. | ODS reference data is published under the Open Government Licence. ORD API is open access, but consumers should stay below 5 requests/second. ORD is under review for deprecation; the FHIR R4 API is the intended successor. Scotland and Northern Ireland require separate sources. | Suitable for an England/Wales adapter; do not label it complete UK coverage. |
+| US (US) | [CMS Hospital General Information](https://data.cms.gov/provider-data/dataset/xubh-q36u) | Hospitals registered with Medicare; includes hospital name, address, phone, type, and other fields. Not every US healthcare facility. | US government data is public domain; CMS requests attribution and prohibits implying government endorsement. | Live typeahead adapter implemented; source-limited coverage is disclosed. |
+| UK (GB) | [NHS England Organisation Data Service (ODS)](https://digital.nhs.uk/services/organisation-data-service) | Health and social care organisations across England and Wales, with some wider UK records supplied by independent national sources. Coverage must be checked by nation; do not treat one ODS endpoint as a complete UK-wide register. | ODS reference data is published under the Open Government Licence. ORD API is open access, but consumers should stay below 5 requests/second. ORD is under review for deprecation; the FHIR R4 API is the intended successor. Scotland and Northern Ireland require separate sources. | Existing live typeahead adapter; migration to FHIR R4 and separate national coverage remain planned. |
 | France (FR) | [FINESS](https://esante.gouv.fr/produits-services/repertoire-finess) | National directory of health, medico-social, social, and health-education structures; records need category filtering to isolate hospitals/clinics. | Official datasets are published through data.gouv.fr as open data. Confirm the exact dataset licence and refresh date at import time. | Suitable for a national import after category mapping and licence check. |
 | Germany (DE) | [Statistical Offices Krankenhausverzeichnis 2025](https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Gesundheit/Krankenhauser/krankenhausverzeichnis.html) | Official directory of hospitals and preventive/rehabilitation facilities, including names, addresses, contacts, ownership, and bed/department information. | The statistical offices' 2025 directory (published 14 December 2026) may be reused without restriction with source attribution. Pin the reporting year and source file in each import batch. | Suitable for a versioned annual import. |
 | Italy (IT) | [Ministero della Salute – ASL and inpatient facilities](https://www.salute.gov.it/new/it/banche-dati/elenco-aziende-sanitarie-locali-e-strutture-di-ricovero/) | National list of local health authorities and public/private active inpatient facilities; the current page references data through 2026 and annual updates. | Some related datasets explicitly use Italian Open Data License v2.0. Confirm the licence attached to the exact file before each import. | Suitable for a versioned annual import after schema and licence review. |
@@ -46,9 +46,9 @@ ROR documentation: https://ror.readme.io/docs/rest-api, https://ror.readme.io/do
 
 ## Initial rollout order
 
-1. ROR global search for universities/research organisations and healthcare organisations that ROR actually contains.
-2. US CMS hospitals.
-3. UK ODS (England and Wales only; Scotland and Northern Ireland separately).
+1. ROR global search for universities/research organisations and healthcare organisations that ROR actually contains (20 records per page; use paging only when the query needs it).
+2. US CMS hospitals (live typeahead adapter; Medicare-registered facilities only).
+3. UK ODS (existing live typeahead adapter for England/Wales; Scotland and Northern Ireland separately).
 4. France FINESS.
 5. Germany Destatis.
 6. Italy Ministry of Health.
@@ -62,6 +62,8 @@ The current live directory has:
 - all 249 ISO country codes in the onboarding and account profile selectors;
 - verified local records and multilingual aliases;
 - user institution suggestions with admin review;
-- ROR v2 search fallback for university and hospital queries, filtered by selected country and type.
+- ROR v2 search fallback for university and hospital queries, filtered by selected country and type;
+- NHS ODS typeahead for selected UK hospital searches (England/Wales coverage only);
+- CMS typeahead for US Medicare-registered hospitals (not a complete US facility register).
 
 The national sources above are the import roadmap, not a claim that their complete datasets are already loaded.

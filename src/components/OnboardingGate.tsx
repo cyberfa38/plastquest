@@ -31,7 +31,7 @@ function LanguageFlag({language}:{language:Language}) {
   return <svg {...common}><rect width="8" height="16" fill="#0055a4"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" fill="#ef4135"/></svg>;
 }
 type InstitutionResult={id:string;type:string;name:string;countryCode:string|null;countryName:string|null;source:string};
-function InstitutionSearchField({label,placeholder,value,onChange,type,countryName,t}:{label:string;placeholder:string;value:string;onChange:(value:string)=>void;type:'university'|'hospital';countryName:string;t:(key:string)=>string}){
+function InstitutionSearchField({label,placeholder,value,onChange,type,countryName,locale,t}:{label:string;placeholder:string;value:string;onChange:(value:string)=>void;type:'university'|'hospital';countryName:string;locale:AppLanguage;t:(key:string)=>string}){
   const [results,setResults]=useState<InstitutionResult[]>([]);
   const [loading,setLoading]=useState(false);
   const [suggesting,setSuggesting]=useState(false);
@@ -40,9 +40,9 @@ function InstitutionSearchField({label,placeholder,value,onChange,type,countryNa
   useEffect(()=>{
     const query=value.trim();
     if(query.length<3){setResults([]);setLoading(false);return;}
-    let active=true;const timer=window.setTimeout(async()=>{setLoading(true);try{const params=new URLSearchParams({q:query,type});const countryCode=getCountryCode(countryName,languageLocale[language]);if(countryCode)params.set('country',countryCode);const response=await fetch('/api/institutions/search?'+params.toString(),{credentials:'include',cache:'no-store'});const data=response.ok?await response.json():{institutions:[]};if(active)setResults(Array.isArray(data.institutions)?data.institutions:[]);}catch{if(active)setResults([]);}finally{if(active)setLoading(false);}},360);
+    let active=true;const timer=window.setTimeout(async()=>{setLoading(true);try{const params=new URLSearchParams({q:query,type});const countryCode=getCountryCode(countryName,locale);if(countryCode)params.set('country',countryCode);const response=await fetch('/api/institutions/search?'+params.toString(),{credentials:'include',cache:'no-store'});const data=response.ok?await response.json():{institutions:[]};if(active)setResults(Array.isArray(data.institutions)?data.institutions:[]);}catch{if(active)setResults([]);}finally{if(active)setLoading(false);}},360);
     return()=>{active=false;window.clearTimeout(timer)};
-  },[value,type,countryName]);
+  },[value,type,countryName,locale]);
   const suggest=async()=>{setSuggesting(true);setMessage('');try{const response=await fetch('/api/institutions/suggest',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({type,name:value,countryName})});const data=await response.json();if(!response.ok)throw new Error(data.error||'suggestion_failed');setMessage(t('onboarding.suggestionReceived'));}catch{setMessage(t('onboarding.suggestionSignIn'));}finally{setSuggesting(false)}};
   return <div className="onboarding-field onboarding-institution-field"><span>{label}</span><input value={value} onChange={e=>{onChange(e.target.value);setSelectedInstitution(false);setMessage('')}} maxLength={180} placeholder={placeholder} autoComplete="organization" aria-label={label}/>{loading&&<small className="onboarding-search-status">{t('onboarding.searchingInstitutions')}</small>}{results.length>0&&<div className="onboarding-institution-results">{results.map(item=><button type="button" key={item.id} onClick={()=>{onChange(item.name);setSelectedInstitution(true);setResults([]);setMessage('')}}><span><b>{item.name}</b><small>{[item.countryName||item.countryCode,item.source].filter(Boolean).join(' · ')}</small></span><Check size={16}/></button>)}</div>}{value.trim().length>=3&&results.length===0&&!loading&&!selectedInstitution&&<button type="button" className="onboarding-suggest-button" onClick={()=>void suggest()} disabled={suggesting}>{suggesting?t('onboarding.suggestingInstitution'):t('onboarding.suggestInstitution')}</button>}{message&&<small className="onboarding-search-status" role="status">{message}</small>}</div>;
 }
@@ -105,8 +105,8 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
       <h1 id="onboarding-title">{t('onboarding.networkTitle')}</h1>
       <p>{t('onboarding.networkDescription')}</p>
       <div className="onboarding-field"><span>{t('onboarding.country')}</span><input list="pq-country-options" value={countryName} onChange={e=>setCountryName(e.target.value)} maxLength={100} placeholder={t('onboarding.countryPlaceholder')} autoComplete="country-name"/><datalist id="pq-country-options">{getCountryOptions(languageLocale[language]).map(country=><option key={country.code} value={country.name}/>)}</datalist></div>
-      <InstitutionSearchField label={t('onboarding.university')} placeholder={t('onboarding.universityPlaceholder')} value={universityName} onChange={setUniversityName} type="university" countryName={countryName} t={t}/>
-      <InstitutionSearchField label={t('onboarding.currentInstitution')} placeholder={t('onboarding.institutionPlaceholder')} value={currentInstitutionName} onChange={setCurrentInstitutionName} type="hospital" countryName={countryName} t={t}/>
+      <InstitutionSearchField label={t('onboarding.university')} placeholder={t('onboarding.universityPlaceholder')} value={universityName} onChange={setUniversityName} type="university" countryName={countryName} locale={languageLocale[language]} t={t}/>
+      <InstitutionSearchField label={t('onboarding.currentInstitution')} placeholder={t('onboarding.institutionPlaceholder')} value={currentInstitutionName} onChange={setCurrentInstitutionName} type="hospital" countryName={countryName} locale={languageLocale[language]} t={t}/>
       <div className="onboarding-privacy-panel">
         <div className="onboarding-privacy-heading"><Eye size={16}/><b>{t('onboarding.networkPrivacyTitle')}</b></div>
         <label className="onboarding-toggle"><span><b>{t('onboarding.profileDiscovery')}</b><small>{t('onboarding.profileDiscoveryDescription')}</small></span><input type="checkbox" checked={professionalProfilePublic} onChange={e=>setProfessionalProfilePublic(e.target.checked)}/></label>

@@ -352,6 +352,9 @@ describe("Rounds text-only social core",()=>{
     const payload=await search.json() as {institutions:Array<{name:string}>};
     expect(payload.institutions.map(item=>item.name)).toContain("Ankara University");
     expect(payload.institutions.map(item=>item.name)).not.toContain("Unverified Example University");
+    const countryFiltered=await request("/api/institutions/search?q=Ankara&type=university&country=DE","GET",member.cookie);
+    const countryPayload=await countryFiltered.json() as {institutions:Array<{name:string}>};
+    expect(countryPayload.institutions.map(item=>item.name)).not.toContain("Ankara University");
     const suggestion=await request("/api/institutions/suggest","POST",member.cookie,{type:"hospital",name:"Example Teaching Hospital",countryName:"Türkiye"});
     expect(suggestion.status).toBe(201);
     const count=await env.DB.prepare("SELECT COUNT(*) AS count FROM institution_suggestions WHERE suggested_by=? AND institution_name=?").bind(member.userId,"Example Teaching Hospital").first<{count:number}>();

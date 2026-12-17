@@ -3108,8 +3108,9 @@ ${chunk}`;
           const type=(url.searchParams.get("type")||"").trim();
           const selectedCountryCode=(url.searchParams.get("country")||"").trim().toUpperCase();
           if(query.length<2||!["university","hospital","clinic","research"].includes(type)||(selectedCountryCode&&!/^[A-Z]{2}$/.test(selectedCountryCode)))return json({institutions:[]});
-          const readLocal=()=>env.DB!.prepare("SELECT DISTINCT i.id,i.institution_type AS type,i.country_code AS countryCode,i.country_name AS countryName,i.official_name AS name,i.source_name AS source FROM institutions i LEFT JOIN institution_aliases a ON a.institution_id=i.id WHERE i.verification_status='verified' AND i.institution_type=? AND (?='' OR i.country_code=?) AND (i.normalized_name LIKE ? OR a.normalized_alias LIKE ?) ORDER BY i.official_name LIMIT 50")
-            .bind(type,selectedCountryCode,selectedCountryCode,"%"+query.toLocaleLowerCase("en-US")+"%","%"+query.toLocaleLowerCase("en-US")+"%");
+          const normalizedQuery=query.toLocaleLowerCase("en-US").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").replace(/\\s+/g," ").trim();
+          const readLocal=()=>env.DB!.prepare("SELECT DISTINCT i.id,i.institution_type AS type,i.country_code AS countryCode,i.country_name AS countryName,i.official_name AS name,i.source_name AS source FROM institutions i LEFT JOIN institution_aliases a ON a.institution_id=i.id WHERE i.verification_status='verified' AND i.institution_type=? AND (?='' OR i.country_code=?) AND (i.normalized_name LIKE ? OR a.normalized_alias LIKE ?) ORDER BY CASE WHEN lower(i.normalized_name)=? THEN 0 WHEN lower(i.normalized_name) LIKE ? THEN 1 WHEN EXISTS(SELECT 1 FROM institution_aliases ax WHERE ax.institution_id=i.id AND lower(ax.normalized_alias)=?) THEN 2 WHEN EXISTS(SELECT 1 FROM institution_aliases ax WHERE ax.institution_id=i.id AND lower(ax.normalized_alias) LIKE ?) THEN 3 ELSE 4 END, length(i.official_name), i.official_name LIMIT 20")
+            .bind(type,selectedCountryCode,selectedCountryCode,"%"+normalizedQuery+"%","%"+normalizedQuery+"%",normalizedQuery,normalizedQuery+"%",normalizedQuery,normalizedQuery+"%");
           let local=await readLocal().all<any>();
           if((local.results||[]).length<8&&(type==="university"||type==="hospital"||type==="clinic")){
             try{
@@ -3137,6 +3138,11 @@ ${chunk}`;
                       const rorId=typeof record.id==="string"?record.id:"";
                       const mainName=Array.isArray(record.names)?record.names.find((name:any)=>Array.isArray(name.types)&&name.types.includes("ror_display"))?.value:"";
                       if(!rorId||typeof mainName!=="string"||!mainName.trim())continue;
+                      // ROR's fuzzy search may return broadly related records. Only persist a
+                      // result when its official or alternate name actually matches the query.
+                      const candidateNames=Array.isArray(record.names)?record.names.map((name:any)=>typeof name?.value==="string"?name.value:""):[];
+                      const normalizedCandidates=candidateNames.map((name:string)=>name.toLocaleLowerCase("en-US").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").replace(/\\s+/g," ").trim());
+                      if(!normalizedCandidates.some((name:string)=>name.includes(normalizedQuery)||name.split(/[^a-z0-9]+/).some((token:string)=>token.startsWith(normalizedQuery))))continue;
                       const locations=Array.isArray(record.locations)?record.locations:[];
                       const matchingLocation=selectedCountryCode
                         ?locations.find((entry:any)=>String(entry?.geonames_details?.country_code||"").toUpperCase()===selectedCountryCode)
@@ -3157,11 +3163,6 @@ ${chunk}`;
                           await env.DB!.prepare("INSERT OR IGNORE INTO institution_aliases(id,institution_id,alias,normalized_alias,language_code) VALUES(?,?,?,?,?)")
                             .bind(crypto.randomUUID(),saved.id,alias,alias.toLocaleLowerCase("en-US"),typeof name.lang==="string"?name.lang:null).run();
                         }
-                      }
-                      // Preserve the exact user query as an alias when a suffix-stripped ROR match was used.
-                      if(saved&&query.trim().toLocaleLowerCase("en-US")!==mainName.trim().toLocaleLowerCase("en-US")){
-                        await env.DB!.prepare("INSERT OR IGNORE INTO institution_aliases(id,institution_id,alias,normalized_alias,language_code) VALUES(?,?,?,?,NULL)")
-                          .bind(crypto.randomUUID(),saved.id,query.trim(),query.trim().toLocaleLowerCase("en-US")).run();
                       }
                       }
                     }

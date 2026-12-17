@@ -3143,7 +3143,8 @@ ${chunk}`;
                       // result when its official or alternate name actually matches the query.
                       const candidateNames=Array.isArray(record.names)?record.names.map((name:any)=>typeof name?.value==="string"?name.value:""):[];
                       const normalizedCandidates=candidateNames.map((name:string)=>name.toLocaleLowerCase("en-US").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim());
-                      if(!normalizedCandidates.some((name:string)=>name.includes(normalizedQuery)||name.split(/[^a-z0-9]+/).some((token:string)=>token.startsWith(normalizedQuery))))continue;
+                      const normalizedVariants=queryVariants.map((value:string)=>value.toLocaleLowerCase("en-US").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim());
+                      if(!normalizedCandidates.some((name:string)=>normalizedVariants.some((variant:string)=>name.includes(variant)||name.split(/[^a-z0-9]+/).some((token:string)=>token.startsWith(variant)))))continue;
                       const locations=Array.isArray(record.locations)?record.locations:[];
                       const matchingLocation=selectedCountryCode
                         ?locations.find((entry:any)=>String(entry?.geonames_details?.country_code||"").toUpperCase()===selectedCountryCode)
@@ -3252,7 +3253,8 @@ ${chunk}`;
               }
             }catch(error){console.warn("[PLASTQUEST institution directory CMS lookup]",error instanceof Error?error.message:"lookup_failed");}
           }
-          return json({institutions:local.results||[],source:"verified-directory"});
+          const uniqueInstitutions=Array.from(new Map((local.results||[]).map((item:any)=>[item.type+":"+item.name.toLocaleLowerCase("en-US").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim(),item])).values());
+          return json({institutions:uniqueInstitutions,source:"verified-directory"});
         }
       if (url.pathname.startsWith("/api/ranking") || url.pathname.startsWith("/api/challenges") || url.pathname.startsWith("/api/boss-exams") || url.pathname.startsWith("/api/study-sessions") || url.pathname.startsWith("/api/flashcards") || url.pathname.startsWith("/api/rematch") || url.pathname.startsWith("/api/flap-drills") || url.pathname.startsWith("/api/streaks") || url.pathname.startsWith("/api/member/") || url.pathname.startsWith("/api/institutions/") || url.pathname.startsWith("/api/community/") || url.pathname.startsWith("/api/messages/")) {
         const sessionResult = await requireSession(request, env, url.origin);

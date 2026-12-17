@@ -3330,7 +3330,7 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
 
 
 .onboarding-institution-field{position:relative}
-.onboarding-institution-results{display:grid;gap:5px;margin-top:7px;padding:6px;border:1px solid var(--pq-border-subtle,var(--border));border-radius:13px;background:var(--pq-surface-1,var(--surface));box-shadow:var(--pq-shadow-elevated);max-height:190px;overflow:auto}
+.onboarding-institution-results{display:grid;gap:4px;margin-top:7px;padding:5px;border:1px solid var(--pq-border-subtle,var(--border));border-radius:13px;background:var(--pq-surface-1,var(--surface));box-shadow:var(--pq-shadow-elevated);max-height:156px;overflow-y:auto;overscroll-behavior:contain;z-index:20}
 .onboarding-institution-results button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:9px 11px;border:0;border-radius:9px;background:transparent;color:var(--pq-content-primary,var(--text));text-align:left;cursor:pointer}
 .onboarding-institution-results button:hover{background:var(--accent-soft)}
 .onboarding-institution-results button>span{display:grid;gap:3px;min-width:0}

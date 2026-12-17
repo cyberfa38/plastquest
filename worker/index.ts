@@ -3112,13 +3112,23 @@ ${chunk}`;
           // SQLite replace() expressions (D1/SQLite has a 100-level expression-tree limit).
           const normalizeInstitutionQuery=(value:string)=>value.toLocaleLowerCase("tr-TR").replace(/\\s+/g," ").trim();
           const expandInstitutionVariants=(value:string)=>{
-            const map:Record<string,string[]>={i:["i","ı","İ"],g:["g","ğ"],u:["u","ü"],s:["s","ş"],o:["o","ö"],c:["c","ç"],a:["a","á","à","ä","â"],e:["e","é","è","ë","ê"],n:["n","ñ"],y:["y","ý"],z:["z","ž"],r:["r","ř"],l:["l","ł"]};
-            let variants=[""];
-            for(const char of value){
-              const choices=map[char]||[char];
-              variants=variants.flatMap(prefix=>choices.map(choice=>prefix+choice)).slice(0,80);
+            const map:Record<string,string[]>={i:["i","ı"],g:["g","ğ"],u:["u","ü"],s:["s","ş"],o:["o","ö"],c:["c","ç"],a:["a","á","à","ä","â"],e:["e","é","è","ë","ê"],n:["n","ñ"],y:["y","ý"],z:["z","ž"],r:["r","ř"],l:["l","ł"]};
+            // Breadth-first expansion keeps alternatives from later characters reachable.
+            // A left-to-right Cartesian product truncated at 80 can silently discard
+            // the only spelling that matches an accent near the end of a long query.
+            const variants=[value];
+            const seen=new Set(variants);
+            for(let cursor=0;cursor<variants.length&&variants.length<80;cursor++){
+              const current=variants[cursor];
+              for(let index=0;index<current.length&&variants.length<80;index++){
+                const choices=map[current[index]]||[];
+                for(const choice of choices){
+                  const candidate=current.slice(0,index)+choice+current.slice(index+1);
+                  if(!seen.has(candidate)){seen.add(candidate);variants.push(candidate);if(variants.length>=80)break;}
+                }
+              }
             }
-            return [...new Set(variants)];
+            return variants;
           };
           const normalizedQuery=normalizeInstitutionQuery(query);
           const queryVariants=expandInstitutionVariants(normalizedQuery);

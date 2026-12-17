@@ -3112,12 +3112,21 @@ ${chunk}`;
           // The directory stores source spellings; SQL-side folding lets old rows work without a destructive migration.
           const normalizeInstitutionQuery=(value:string)=>value.toLocaleLowerCase("tr-TR")
             .replace(/[ıİ]/g,"i").replace(/ğ/g,"g").replace(/ü/g,"u").replace(/ş/g,"s")
-            .replace(/ö/g,"o").replace(/ç/g,"c").replace(/[â]/g,"a").replace(/[î]/g,"i").replace(/[û]/g,"u")
+            .replace(/ö/g,"o").replace(/ç/g,"c").replace(/ß/g,"ss").replace(/æ/g,"ae").replace(/œ/g,"oe").replace(/ø/g,"o").replace(/ł/g,"l").replace(/đ/g,"d")
             .normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").replace(/\s+/g," ").trim();
           const normalizedQuery=normalizeInstitutionQuery(query);
-          const foldedName="replace(replace(replace(replace(replace(replace(replace(replace(lower(i.official_name),'ı','i'),'ğ','g'),'ü','u'),'ş','s'),'ö','o'),'ç','c'),'â','a'),'î','i')";
-          const foldedAlias="replace(replace(replace(replace(replace(replace(replace(replace(lower(a.alias),'ı','i'),'ğ','g'),'ü','u'),'ş','s'),'ö','o'),'ç','c'),'â','a'),'î','i')";
-          const foldedAliasExists="replace(replace(replace(replace(replace(replace(replace(replace(lower(ax.alias),'ı','i'),'ğ','g'),'ü','u'),'ş','s'),'ö','o'),'ç','c'),'â','a'),'î','i')";
+          const foldSql=(column:string)=>[
+            ["ı","i"],["ğ","g"],["ü","u"],["ş","s"],["ö","o"],["ç","c"],["ß","ss"],["æ","ae"],["œ","oe"],["ø","o"],["ł","l"],["đ","d"],
+            ["à","a"],["á","a"],["â","a"],["ã","a"],["ä","a"],["å","a"],["ā","a"],["ă","a"],["ą","a"],
+            ["è","e"],["é","e"],["ê","e"],["ë","e"],["ē","e"],["ė","e"],["ę","e"],["ě","e"],
+            ["ì","i"],["í","i"],["î","i"],["ï","i"],["ī","i"],["į","i"],
+            ["ò","o"],["ó","o"],["ô","o"],["õ","o"],["ö","o"],["ō","o"],["ő","o"],
+            ["ù","u"],["ú","u"],["û","u"],["ü","u"],["ū","u"],["ů","u"],["ű","u"],
+            ["ý","y"],["ÿ","y"],["ñ","n"],["ń","n"],["ň","n"],["ś","s"],["š","s"],["ź","z"],["ž","z"],["ż","z"],["ć","c"],["č","c"],["ř","r"],["ł","l"],["đ","d"],["þ","th"]
+          ].reduce((expression,pair)=>"replace("+expression+",'"+pair[0]+"','"+pair[1]+"')","lower("+column+")");
+          const foldedName=foldSql("i.official_name");
+          const foldedAlias=foldSql("a.alias");
+          const foldedAliasExists=foldSql("ax.alias");
           const readLocal=()=>env.DB!.prepare("SELECT DISTINCT i.id,i.institution_type AS type,i.country_code AS countryCode,i.country_name AS countryName,i.official_name AS name,i.source_name AS source FROM institutions i LEFT JOIN institution_aliases a ON a.institution_id=i.id WHERE i.verification_status='verified' AND i.institution_type=? AND (?='' OR i.country_code=?) AND ("+foldedName+" LIKE ? OR "+foldedAlias+" LIKE ?) ORDER BY CASE WHEN "+foldedName+"=? THEN 0 WHEN "+foldedName+" LIKE ? THEN 1 WHEN EXISTS(SELECT 1 FROM institution_aliases ax WHERE ax.institution_id=i.id AND "+foldedAliasExists+"=?) THEN 2 WHEN EXISTS(SELECT 1 FROM institution_aliases ax WHERE ax.institution_id=i.id AND "+foldedAliasExists+" LIKE ?) THEN 3 ELSE 4 END, length(i.official_name), i.official_name LIMIT 40")
             .bind(type,selectedCountryCode,selectedCountryCode,"%"+normalizedQuery+"%","%"+normalizedQuery+"%",normalizedQuery,normalizedQuery+"%",normalizedQuery,normalizedQuery+"%");
           let local=await readLocal().all<any>();

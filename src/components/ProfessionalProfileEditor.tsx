@@ -37,7 +37,7 @@ function InstitutionPicker({ label, type, countryName, value, onChange, t }: { l
   const [suggesting, setSuggesting] = useState(false);
   const [notice, setNotice] = useState("");
   const [selected, setSelected] = useState(false);
-  const [searchEnabled, setSearchEnabled] = useState(false);
+  const [searchEnabled, setSearchEnabled] = useState(true);
   useEffect(() => {
     const q = value.trim();
     if (q.length < 2 || selected || !searchEnabled) { setResults([]); return; }

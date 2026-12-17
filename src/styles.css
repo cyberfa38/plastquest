@@ -3329,8 +3329,9 @@ button.ai-evaluate-button:disabled{opacity:.58;cursor:not-allowed}
 @media(max-width:560px){.onboarding-visibility-options{grid-template-columns:1fr}.onboarding-visibility-options label{min-height:40px}.onboarding-privacy-panel{padding:12px}.onboarding-shell{align-items:flex-start;padding:16px 12px}.onboarding-card{max-height:calc(100dvh - 32px);overflow-y:auto}}
 
 
-.onboarding-institution-field{position:relative}
-.onboarding-institution-results{display:grid;gap:4px;margin-top:7px;padding:5px;border:1px solid var(--pq-border-subtle,var(--border));border-radius:13px;background:var(--pq-surface-1,var(--surface));box-shadow:var(--pq-shadow-elevated);max-height:156px;overflow-y:auto;overscroll-behavior:contain;z-index:20}
+.onboarding-institution-field,.professional-profile-field{position:relative}
+.onboarding-institution-field:focus-within,.professional-profile-field:focus-within{z-index:40}
+.onboarding-institution-results{position:absolute;top:calc(100% + 4px);left:0;right:0;display:grid;gap:4px;margin:0;padding:5px;border:1px solid var(--pq-border-subtle,var(--border));border-radius:13px;background:var(--pq-surface-1,var(--surface));box-shadow:var(--pq-shadow-elevated);max-height:min(220px,32dvh);overflow-y:auto;overscroll-behavior:contain;z-index:50}
 .onboarding-institution-results button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:9px 11px;border:0;border-radius:9px;background:transparent;color:var(--pq-content-primary,var(--text));text-align:left;cursor:pointer}
 .onboarding-institution-results button:hover{background:var(--accent-soft)}
 .onboarding-institution-results button>span{display:grid;gap:3px;min-width:0}

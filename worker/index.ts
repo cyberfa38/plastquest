@@ -3108,30 +3108,23 @@ ${chunk}`;
           const type=(url.searchParams.get("type")||"").trim();
           const selectedCountryCode=(url.searchParams.get("country")||"").trim().toUpperCase();
           if(query.length<2||!["university","hospital","clinic","research"].includes(type)||(selectedCountryCode&&!/^[A-Z]{2}$/.test(selectedCountryCode)))return json({institutions:[]});
-          // Fold Turkish and common Latin diacritics consistently on BOTH the query and stored names.
-          // The directory stores source spellings; SQL-side folding lets old rows work without a destructive migration.
-          const normalizeInstitutionQuery=(value:string)=>value.toLocaleLowerCase("tr-TR")
-            .replace(/[ıİ]/g,"i").replace(/ğ/g,"g").replace(/ü/g,"u").replace(/ş/g,"s")
-            .replace(/ö/g,"o").replace(/ç/g,"c").replace(/ß/g,"ss").replace(/æ/g,"ae").replace(/œ/g,"oe").replace(/ø/g,"o").replace(/ł/g,"l").replace(/đ/g,"d")
-            .normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").replace(/\s+/g," ").trim();
+          // Build a bounded set of equivalent spellings in JavaScript. Avoid deeply nested
+          // SQLite replace() expressions (D1/SQLite has a 100-level expression-tree limit).
+          const normalizeInstitutionQuery=(value:string)=>value.toLocaleLowerCase("tr-TR").replace(/\\s+/g," ").trim();
+          const expandInstitutionVariants=(value:string)=>{
+            const map:Record<string,string[]>={i:["i","ı","İ"],g:["g","ğ"],u:["u","ü"],s:["s","ş"],o:["o","ö"],c:["c","ç"],a:["a","á","à","ä","â"],e:["e","é","è","ë","ê"],n:["n","ñ"],y:["y","ý"],z:["z","ž"],r:["r","ř"],l:["l","ł"]};
+            let variants=[""];
+            for(const char of value){
+              const choices=map[char]||[char];
+              variants=variants.flatMap(prefix=>choices.map(choice=>prefix+choice)).slice(0,128);
+            }
+            return [...new Set(variants)];
+          };
           const normalizedQuery=normalizeInstitutionQuery(query);
-          const foldSql=(column:string)=>[
-            ["İ","i"],["I","i"],["ı","i"],["Ğ","g"],["ğ","g"],["Ü","u"],["ü","u"],["Ş","s"],["ş","s"],["Ö","o"],["ö","o"],["Ç","c"],["ç","c"],
-            ["À","a"],["Á","a"],["Â","a"],["Ã","a"],["Ä","a"],["Å","a"],["Ā","a"],["Ă","a"],["Ą","a"],["à","a"],["á","a"],["â","a"],["ã","a"],["ä","a"],["å","a"],["ā","a"],["ă","a"],["ą","a"],
-            ["È","e"],["É","e"],["Ê","e"],["Ë","e"],["Ē","e"],["Ė","e"],["Ę","e"],["Ě","e"],["è","e"],["é","e"],["ê","e"],["ë","e"],["ē","e"],["ė","e"],["ę","e"],["ě","e"],
-            ["Ì","i"],["Í","i"],["Î","i"],["Ï","i"],["Ī","i"],["Į","i"],["ì","i"],["í","i"],["î","i"],["ï","i"],["ī","i"],["į","i"],
-            ["Ò","o"],["Ó","o"],["Ô","o"],["Õ","o"],["Ō","o"],["Ő","o"],["ò","o"],["ó","o"],["ô","o"],["õ","o"],["ō","o"],["ő","o"],
-            ["Ù","u"],["Ú","u"],["Û","u"],["Ū","u"],["Ů","u"],["Ű","u"],["ù","u"],["ú","u"],["û","u"],["ū","u"],["ů","u"],["ű","u"],
-            ["Ý","y"],["Ÿ","y"],["ý","y"],["ÿ","y"],["Ñ","n"],["Ń","n"],["Ň","n"],["ñ","n"],["ń","n"],["ň","n"],
-            ["Ś","s"],["Š","s"],["ś","s"],["š","s"],["Ź","z"],["Ž","z"],["Ż","z"],["ź","z"],["ž","z"],["ż","z"],
-            ["Ć","c"],["Č","c"],["ć","c"],["č","c"],["Ř","r"],["ř","r"],["Ł","l"],["ł","l"],["Đ","d"],["đ","d"],["Þ","th"],["þ","th"],
-            ["ß","ss"],["Æ","ae"],["æ","ae"],["Œ","oe"],["œ","oe"],["Ø","o"],["ø","o"]
-          ].reduce((expression,pair)=>"replace("+expression+",'"+pair[0]+"','"+pair[1]+"')","lower("+column+")");
-          const foldedName=foldSql("i.official_name");
-          const foldedAlias=foldSql("a.alias");
-          const foldedAliasExists=foldSql("ax.alias");
-          const readLocal=()=>env.DB!.prepare("SELECT DISTINCT i.id,i.institution_type AS type,i.country_code AS countryCode,i.country_name AS countryName,i.official_name AS name,i.source_name AS source FROM institutions i LEFT JOIN institution_aliases a ON a.institution_id=i.id WHERE i.verification_status='verified' AND i.institution_type=? AND (?='' OR i.country_code=?) AND ("+foldedName+" LIKE ? OR "+foldedAlias+" LIKE ?) ORDER BY CASE WHEN "+foldedName+"=? THEN 0 WHEN "+foldedName+" LIKE ? THEN 1 WHEN EXISTS(SELECT 1 FROM institution_aliases ax WHERE ax.institution_id=i.id AND "+foldedAliasExists+"=?) THEN 2 WHEN EXISTS(SELECT 1 FROM institution_aliases ax WHERE ax.institution_id=i.id AND "+foldedAliasExists+" LIKE ?) THEN 3 ELSE 4 END, length(i.official_name), i.official_name LIMIT 40")
-            .bind(type,selectedCountryCode,selectedCountryCode,"%"+normalizedQuery+"%","%"+normalizedQuery+"%",normalizedQuery,normalizedQuery+"%",normalizedQuery,normalizedQuery+"%");
+          const queryVariants=expandInstitutionVariants(normalizedQuery);
+          const placeholders=queryVariants.map(()=>"?").join(",");
+          const readLocal=()=>env.DB!.prepare("SELECT DISTINCT i.id,i.institution_type AS type,i.country_code AS countryCode,i.country_name AS countryName,i.official_name AS name,i.source_name AS source FROM institutions i LEFT JOIN institution_aliases a ON a.institution_id=i.id WHERE i.verification_status='verified' AND i.institution_type=? AND (?='' OR i.country_code=?) AND (lower(i.normalized_name) LIKE ? OR lower(a.normalized_alias) LIKE ? OR lower(i.normalized_name) IN ("+placeholders+") OR lower(a.normalized_alias) IN ("+placeholders+")) ORDER BY length(i.official_name), i.official_name LIMIT 5000")
+            .bind(type,selectedCountryCode,selectedCountryCode,"%"+normalizedQuery+"%","%"+normalizedQuery+"%",...queryVariants,...queryVariants);
           let local=await readLocal().all<any>();
           if(type==="university"||type==="hospital"||type==="clinic"){
             try{

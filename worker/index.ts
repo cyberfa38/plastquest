@@ -3116,7 +3116,7 @@ ${chunk}`;
             let variants=[""];
             for(const char of value){
               const choices=map[char]||[char];
-              variants=variants.flatMap(prefix=>choices.map(choice=>prefix+choice)).slice(0,128);
+              variants=variants.flatMap(prefix=>choices.map(choice=>prefix+choice)).slice(0,80);
             }
             return [...new Set(variants)];
           };

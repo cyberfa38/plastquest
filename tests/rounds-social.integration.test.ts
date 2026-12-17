@@ -552,6 +552,10 @@ describe("Rounds text-only social core",()=>{
     }
     await env.DB.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_record_id,verification_status) VALUES(?,?,?,?,?,?,?,?,?)")
       .bind("test-uni-2","university","TR","Türkiye","Unverified Example University","unverified example university","test-fixture","unverified-1","pending").run();
+    await env.DB.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_record_id,verification_status) VALUES(?,?,?,?,?,?,?,?,?)")
+      .bind("test-uni-duplicate","university","TR","Türkiye","Ankara University","ankara university","test-fixture-secondary","ankara-duplicate","verified").run();
+    await env.DB.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_record_id,verification_status) VALUES(?,?,?,?,?,?,?,?,?)")
+      .bind("test-uni-same-name-other-country","university","US","United States","Ankara University","ankara university","test-fixture","ankara-us","verified").run();
     const shortSearch=await request("/api/institutions/search?q=BE&type=university&country=TR","GET",member.cookie);
     expect(shortSearch.status).toBe(200);
     const shortPayload=await shortSearch.json() as {institutions:Array<{name:string}>};
@@ -569,6 +573,9 @@ describe("Rounds text-only social core",()=>{
     expect(search.status).toBe(200);
     const payload=await search.json() as {institutions:Array<{name:string}>};
     expect(payload.institutions.map(item=>item.name)).toContain("Ankara University");
+    expect(payload.institutions.filter(item=>item.name==="Ankara University"&&item.countryCode==="TR")).toHaveLength(1);
+    expect(payload.institutions.some(item=>item.name==="Ankara University"&&item.countryCode==="US")).toBe(true);
+
     expect(payload.institutions.map(item=>item.name)).not.toContain("Unverified Example University");
     const countryFiltered=await request("/api/institutions/search?q=Ankara&type=university&country=DE","GET",member.cookie);
     const countryPayload=await countryFiltered.json() as {institutions:Array<{name:string}>};

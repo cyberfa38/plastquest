@@ -3108,8 +3108,8 @@ ${chunk}`;
           const type=(url.searchParams.get("type")||"").trim();
           const selectedCountryCode=(url.searchParams.get("country")||"").trim().toUpperCase();
           if(query.length<2||!["university","hospital","clinic","research"].includes(type)||(selectedCountryCode&&!/^[A-Z]{2}$/.test(selectedCountryCode)))return json({institutions:[]});
-          const normalizedQuery=query.toLocaleLowerCase("en-US").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").replace(/\\s+/g," ").trim();
-          const localQuery=query.toLocaleLowerCase("en-US").replace(/\\s+/g," ").trim();
+          const normalizedQuery=query.toLocaleLowerCase("en-US").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim();
+          const localQuery=query.toLocaleLowerCase("en-US").replace(/\s+/g," ").trim();
           const readLocal=()=>env.DB!.prepare("SELECT DISTINCT i.id,i.institution_type AS type,i.country_code AS countryCode,i.country_name AS countryName,i.official_name AS name,i.source_name AS source FROM institutions i LEFT JOIN institution_aliases a ON a.institution_id=i.id WHERE i.verification_status='verified' AND i.institution_type=? AND (?='' OR i.country_code=?) AND (i.normalized_name LIKE ? OR a.normalized_alias LIKE ?) ORDER BY CASE WHEN lower(i.normalized_name)=? THEN 0 WHEN lower(i.normalized_name) LIKE ? THEN 1 WHEN EXISTS(SELECT 1 FROM institution_aliases ax WHERE ax.institution_id=i.id AND lower(ax.normalized_alias)=?) THEN 2 WHEN EXISTS(SELECT 1 FROM institution_aliases ax WHERE ax.institution_id=i.id AND lower(ax.normalized_alias) LIKE ?) THEN 3 ELSE 4 END, length(i.official_name), i.official_name LIMIT 20")
             .bind(type,selectedCountryCode,selectedCountryCode,"%"+localQuery+"%","%"+localQuery+"%",localQuery,localQuery+"%",localQuery,localQuery+"%");
           let local=await readLocal().all<any>();
@@ -3142,7 +3142,7 @@ ${chunk}`;
                       // ROR's fuzzy search may return broadly related records. Only persist a
                       // result when its official or alternate name actually matches the query.
                       const candidateNames=Array.isArray(record.names)?record.names.map((name:any)=>typeof name?.value==="string"?name.value:""):[];
-                      const normalizedCandidates=candidateNames.map((name:string)=>name.toLocaleLowerCase("en-US").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").replace(/\\s+/g," ").trim());
+                      const normalizedCandidates=candidateNames.map((name:string)=>name.toLocaleLowerCase("en-US").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim());
                       if(!normalizedCandidates.some((name:string)=>name.includes(normalizedQuery)||name.split(/[^a-z0-9]+/).some((token:string)=>token.startsWith(normalizedQuery))))continue;
                       const locations=Array.isArray(record.locations)?record.locations:[];
                       const matchingLocation=selectedCountryCode

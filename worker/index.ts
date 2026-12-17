@@ -3122,9 +3122,9 @@ ${chunk}`;
           };
           const normalizedQuery=normalizeInstitutionQuery(query);
           const queryVariants=expandInstitutionVariants(normalizedQuery);
-          const placeholders=queryVariants.map(()=>"?").join(",");
-          const readLocal=()=>env.DB!.prepare("SELECT DISTINCT i.id,i.institution_type AS type,i.country_code AS countryCode,i.country_name AS countryName,i.official_name AS name,i.source_name AS source FROM institutions i LEFT JOIN institution_aliases a ON a.institution_id=i.id WHERE i.verification_status='verified' AND i.institution_type=? AND (?='' OR i.country_code=?) AND (lower(i.normalized_name) LIKE ? OR lower(a.normalized_alias) LIKE ? OR lower(i.normalized_name) IN ("+placeholders+") OR lower(a.normalized_alias) IN ("+placeholders+")) ORDER BY length(i.official_name), i.official_name LIMIT 5000")
-            .bind(type,selectedCountryCode,selectedCountryCode,"%"+normalizedQuery+"%","%"+normalizedQuery+"%",...queryVariants,...queryVariants);
+          const variantRows=queryVariants.map(()=>"(?)").join(",");
+          const readLocal=()=>env.DB!.prepare("WITH query_variants(value) AS (VALUES "+variantRows+") SELECT DISTINCT i.id,i.institution_type AS type,i.country_code AS countryCode,i.country_name AS countryName,i.official_name AS name,i.source_name AS source FROM institutions i LEFT JOIN institution_aliases a ON a.institution_id=i.id WHERE i.verification_status='verified' AND i.institution_type=? AND (?='' OR i.country_code=?) AND EXISTS (SELECT 1 FROM query_variants q WHERE instr(lower(i.normalized_name),q.value)>0 OR instr(lower(a.normalized_alias),q.value)>0) ORDER BY length(i.official_name), i.official_name LIMIT 5000")
+            .bind(...queryVariants,type,selectedCountryCode,selectedCountryCode);
           let local=await readLocal().all<any>();
           if(type==="university"||type==="hospital"||type==="clinic"){
             try{

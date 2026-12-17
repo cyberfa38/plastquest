@@ -3108,12 +3108,35 @@ ${chunk}`;
           const type=(url.searchParams.get("type")||"").trim();
           const selectedCountryCode=(url.searchParams.get("country")||"").trim().toUpperCase();
           if(query.length<2||!["university","hospital","clinic","research"].includes(type)||(selectedCountryCode&&!/^[A-Z]{2}$/.test(selectedCountryCode)))return json({institutions:[]});
-          const normalizedQuery=query.toLocaleLowerCase("en-US").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim();
-          const localQuery=query.toLocaleLowerCase("en-US").replace(/\s+/g," ").trim();
-          const readLocal=()=>env.DB!.prepare("SELECT DISTINCT i.id,i.institution_type AS type,i.country_code AS countryCode,i.country_name AS countryName,i.official_name AS name,i.source_name AS source FROM institutions i LEFT JOIN institution_aliases a ON a.institution_id=i.id WHERE i.verification_status='verified' AND i.institution_type=? AND (?='' OR i.country_code=?) AND (i.normalized_name LIKE ? OR a.normalized_alias LIKE ?) ORDER BY CASE WHEN lower(i.normalized_name)=? THEN 0 WHEN lower(i.normalized_name) LIKE ? THEN 1 WHEN EXISTS(SELECT 1 FROM institution_aliases ax WHERE ax.institution_id=i.id AND lower(ax.normalized_alias)=?) THEN 2 WHEN EXISTS(SELECT 1 FROM institution_aliases ax WHERE ax.institution_id=i.id AND lower(ax.normalized_alias) LIKE ?) THEN 3 ELSE 4 END, length(i.official_name), i.official_name LIMIT 20")
-            .bind(type,selectedCountryCode,selectedCountryCode,"%"+localQuery+"%","%"+localQuery+"%",localQuery,localQuery+"%",localQuery,localQuery+"%");
+          // Build a bounded set of equivalent spellings in JavaScript. Avoid deeply nested
+          // SQLite replace() expressions (D1/SQLite has a 100-level expression-tree limit).
+          const normalizeInstitutionQuery=(value:string)=>value.toLocaleLowerCase("tr-TR").replace(/\\s+/g," ").trim();
+          const expandInstitutionVariants=(value:string)=>{
+            const map:Record<string,string[]>={i:["i","ı"],g:["g","ğ"],u:["u","ü"],s:["s","ş"],o:["o","ö"],c:["c","ç"],a:["a","á","à","ä","â"],e:["e","é","è","ë","ê"],n:["n","ñ"],y:["y","ý"],z:["z","ž"],r:["r","ř"],l:["l","ł"]};
+            // Breadth-first expansion keeps alternatives from later characters reachable.
+            // A left-to-right Cartesian product truncated at 80 can silently discard
+            // the only spelling that matches an accent near the end of a long query.
+            const variants=[value];
+            const seen=new Set(variants);
+            for(let cursor=0;cursor<variants.length&&variants.length<80;cursor++){
+              const current=variants[cursor];
+              for(let index=0;index<current.length&&variants.length<80;index++){
+                const choices=map[current[index]]||[];
+                for(const choice of choices){
+                  const candidate=current.slice(0,index)+choice+current.slice(index+1);
+                  if(!seen.has(candidate)){seen.add(candidate);variants.push(candidate);if(variants.length>=80)break;}
+                }
+              }
+            }
+            return variants;
+          };
+          const normalizedQuery=normalizeInstitutionQuery(query);
+          const queryVariants=expandInstitutionVariants(normalizedQuery);
+          const variantRows=queryVariants.map(()=>"(?)").join(",");
+          const readLocal=()=>env.DB!.prepare("WITH query_variants(value) AS (VALUES "+variantRows+") SELECT DISTINCT i.id,i.institution_type AS type,i.country_code AS countryCode,i.country_name AS countryName,i.official_name AS name,i.source_name AS source FROM institutions i LEFT JOIN institution_aliases a ON a.institution_id=i.id WHERE i.verification_status='verified' AND i.institution_type=? AND (?='' OR i.country_code=?) AND EXISTS (SELECT 1 FROM query_variants q WHERE instr(lower(i.normalized_name),q.value)>0 OR instr(lower(a.normalized_alias),q.value)>0) ORDER BY length(i.official_name), i.official_name LIMIT 5000")
+            .bind(...queryVariants,type,selectedCountryCode,selectedCountryCode);
           let local=await readLocal().all<any>();
-          if((local.results||[]).length<8&&(type==="university"||type==="hospital"||type==="clinic")){
+          if(type==="university"||type==="hospital"||type==="clinic"){
             try{
               const rorTypes=type==="university"?["education"]:type==="hospital"?["healthcare","education","facility"]:["healthcare","facility"];
               const queryVariants=[query,query.replace(/\s+(hospital|clinic|medical\s+center|medical\s+centre)$/i,"").trim(),query.replace(/\s+(university\s+hospital|hospital|clinic|medical\s+center|medical\s+centre)$/i,"").trim()].filter((value,index,array)=>value&&array.indexOf(value)===index);

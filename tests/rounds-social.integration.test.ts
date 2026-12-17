@@ -559,6 +559,12 @@ describe("Rounds text-only social core",()=>{
     const hospitalSearch=await request("/api/institutions/search?q=BEÜ&type=hospital&country=TR","GET",member.cookie);
     const hospitalPayload=await hospitalSearch.json() as {institutions:Array<{name:string}>};
     expect(hospitalPayload.institutions.map(item=>item.name)).toContain("Zonguldak Bülent Ecevit University Hospital");
+    const unaccentedAlias=await request("/api/institutions/search?q=BEU&type=university&country=TR","GET",member.cookie);
+    const unaccentedAliasPayload=await unaccentedAlias.json() as {institutions:Array<{name:string}>};
+    expect(unaccentedAliasPayload.institutions.map(item=>item.name)).toContain("Zonguldak Bülent Ecevit University");
+    const unaccentedName=await request("/api/institutions/search?q=Zonguldak%20Bulent%20Ecevit&type=university&country=TR","GET",member.cookie);
+    const unaccentedNamePayload=await unaccentedName.json() as {institutions:Array<{name:string}>};
+    expect(unaccentedNamePayload.institutions.map(item=>item.name)).toContain("Zonguldak Bülent Ecevit University");
     const search=await request("/api/institutions/search?q=Ankara&type=university","GET",member.cookie);
     expect(search.status).toBe(200);
     const payload=await search.json() as {institutions:Array<{name:string}>};

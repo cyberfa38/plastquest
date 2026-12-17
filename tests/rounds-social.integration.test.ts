@@ -438,7 +438,7 @@ describe("Rounds text-only social core",()=>{
       expect(response.status).toBe(200);
       const payload=await response.json() as {institutions:Array<{name:string;type:string;countryCode:string;source:string}>};
       expect(payload.institutions).toContainEqual(expect.objectContaining({
-        name:"Zonguldak Bülent Ecevit University",type:"hospital",countryCode:"TR",source:"ROR"
+        name:"Zonguldak Bülent Ecevit University Hospital",type:"hospital",countryCode:"TR",source:"official-curated"
       }));
       expect(requested).toContainEqual(expect.objectContaining({query:"Zonguldak Bülent Ecevit University",filter:"types:education,country.country_code:TR"}));
     }finally{upstream.mockRestore();}
@@ -516,6 +516,29 @@ describe("Rounds text-only social core",()=>{
     expect(count?.count).toBe(1);
     const suggestionCountry=await env.DB.prepare("SELECT country_code FROM institution_suggestions WHERE suggested_by=? AND institution_name=?").bind(member.userId,"Example Teaching Hospital").first<{country_code:string|null}>();
     expect(suggestionCountry?.country_code).toBe("TR");
+  });
+
+  it("filters fuzzy ROR matches and ranks the typed institution first",async()=>{
+    const member=await createUser("Institution Relevance Searcher");
+    const originalFetch=globalThis.fetch;
+    const upstream=vi.spyOn(globalThis,"fetch").mockImplementation(async(input,init)=>{
+      const requestUrl=String(input);
+      if(requestUrl.startsWith("https://api.ror.org/v2/organizations?")){
+        return new Response(JSON.stringify({items:[
+          {id:"https://ror.org/01abc0001",status:"active",types:["education"],names:[{value:"Acibadem University",types:["ror_display"]}],locations:[{geonames_details:{country_code:"TR",country_name:"Türkiye"}}]},
+          {id:"https://ror.org/01abc0002",status:"active",types:["education"],names:[{value:"Zonguldak Bülent Ecevit University",types:["ror_display"]}],locations:[{geonames_details:{country_code:"TR",country_name:"Türkiye"}}]}
+        ]}),{status:200,headers:{"content-type":"application/json"}});
+      }
+      return originalFetch(input,init);
+    });
+    try{
+      const response=await request("/api/institutions/search?q=Zongu&type=university&country=TR","GET",member.cookie);
+      expect(response.status).toBe(200);
+      const payload=await response.json() as {institutions:Array<{name:string}>};
+      expect(payload.institutions.map(item=>item.name)).toEqual(["Zonguldak Bülent Ecevit University"]);
+      const unrelated=await env.DB.prepare("SELECT COUNT(*) AS count FROM institutions WHERE source_name='ROR' AND source_record_id='https://ror.org/01abc0001'").first<{count:number}>();
+      expect(unrelated?.count).toBe(0);
+    }finally{upstream.mockRestore();}
   });
 
 });

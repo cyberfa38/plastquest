@@ -438,7 +438,7 @@ describe("Rounds text-only social core",()=>{
       expect(response.status).toBe(200);
       const payload=await response.json() as {institutions:Array<{name:string;type:string;countryCode:string;source:string}>};
       expect(payload.institutions).toContainEqual(expect.objectContaining({
-        name:"Zonguldak Bülent Ecevit University",type:"hospital",countryCode:"TR",source:"ROR"
+        name:"Zonguldak Bülent Ecevit University Hospital",type:"hospital",countryCode:"TR",source:"official-curated"
       }));
       expect(requested).toContainEqual(expect.objectContaining({query:"Zonguldak Bülent Ecevit University",filter:"types:education,country.country_code:TR"}));
     }finally{upstream.mockRestore();}

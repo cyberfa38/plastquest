@@ -3111,7 +3111,7 @@ ${chunk}`;
           const readLocal=()=>env.DB!.prepare("SELECT DISTINCT i.id,i.institution_type AS type,i.country_code AS countryCode,i.country_name AS countryName,i.official_name AS name,i.source_name AS source FROM institutions i LEFT JOIN institution_aliases a ON a.institution_id=i.id WHERE i.verification_status='verified' AND i.institution_type=? AND (?='' OR i.country_code=?) AND (i.normalized_name LIKE ? OR a.normalized_alias LIKE ?) ORDER BY i.official_name LIMIT 50")
             .bind(type,selectedCountryCode,selectedCountryCode,"%"+query.toLocaleLowerCase("en-US")+"%","%"+query.toLocaleLowerCase("en-US")+"%");
           let local=await readLocal().all<any>();
-          if((local.results||[]).length<8&&!(local.results||[]).some((item:any)=>item.source==="ROR")&&(type==="university"||type==="hospital"||type==="clinic")){
+          if((local.results||[]).length<8&&(type==="university"||type==="hospital"||type==="clinic")){
             try{
               const rorTypes=type==="university"?["education"]:type==="hospital"?["healthcare","education","facility"]:["healthcare","facility"];
               const queryVariants=[query,query.replace(/\s+(hospital|clinic|medical\s+center|medical\s+centre)$/i,"").trim(),query.replace(/\s+(university\s+hospital|hospital|clinic|medical\s+center|medical\s+centre)$/i,"").trim()].filter((value,index,array)=>value&&array.indexOf(value)===index);

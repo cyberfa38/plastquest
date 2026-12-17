@@ -379,6 +379,36 @@ describe("Rounds text-only social core",()=>{
     }finally{rorFetch.mockRestore();}
   });
 
+  it("continues ROR discovery when matching local results already include a ROR record",async()=>{
+    const member=await createUser("Repeated ROR Searcher");
+    await env.DB.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at) VALUES(?,?,?,?,?,?,?,?,?,'verified',CURRENT_TIMESTAMP)")
+      .bind("ror-existing-new","university","TR","Türkiye","University of New York","university of new york","ROR","https://ror.org/01existing","https://ror.org/01existing").run();
+    await env.DB.prepare("DELETE FROM institution_search_cache WHERE cache_key=?").bind("ROR:TR:university:new").run();
+    const originalFetch=globalThis.fetch;
+    let rorCalls=0;
+    const upstream=vi.spyOn(globalThis,"fetch").mockImplementation(async input=>{
+      const requestUrl=String(input);
+      if(requestUrl.startsWith("https://api.ror.org/v2/organizations?")){
+        rorCalls++;
+        const parsed=new URL(requestUrl);
+        expect(parsed.searchParams.get("filter")).toBe("types:education,country.country_code:TR");
+        return new Response(JSON.stringify({items:[{
+          id:"https://ror.org/01newuni123",status:"active",types:["education"],
+          names:[{value:"New University of Türkiye",types:["ror_display"]}],
+          locations:[{geonames_details:{country_code:"TR",country_name:"Türkiye"}}]
+        }]}),{status:200,headers:{"content-type":"application/json"}});
+      }
+      return originalFetch(input);
+    });
+    try{
+      const response=await request("/api/institutions/search?q=New&type=university&country=TR","GET",member.cookie);
+      expect(response.status).toBe(200);
+      const payload=await response.json() as {institutions:Array<{name:string;source:string}>};
+      expect(payload.institutions).toContainEqual(expect.objectContaining({name:"New University of Türkiye",source:"ROR"}));
+      expect(rorCalls).toBeGreaterThan(0);
+    }finally{upstream.mockRestore();}
+  });
+
   it("finds university hospitals through ROR education records when users type the full hospital name",async()=>{
     const member=await createUser("University Hospital Searcher");
     await env.DB.prepare("DELETE FROM institution_search_cache WHERE cache_key=?").bind("ROR:TR:hospital:zonguldak bülent ecevit university hospital").run();

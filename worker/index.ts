@@ -3146,7 +3146,7 @@ ${chunk}`;
                       const normalizedVariants=queryVariants.map((value:string)=>value.toLocaleLowerCase("en-US").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim());
                       if(!normalizedCandidates.some((name:string)=>normalizedVariants.some((variant:string)=>name.includes(variant)||name.split(/[^a-z0-9]+/).some((token:string)=>token.startsWith(variant)))))continue;
                       if(type==="hospital"){
-                        const hospitalTerms=/\\b(hospital|hospitals|clinic|clinics|medical center|medical centre|university hospital|hospital universitario|centro hospitalario|centro hospitalar|hôpital|ospedale|krankenhaus|klinikum|ziekenhuis|sjukhus|sykehus)\\b/;
+                        const hospitalTerms=/\b(hospital|hospitals|clinic|clinics|medical center|medical centre|university hospital|hospital universitario|centro hospitalario|centro hospitalar|hôpital|ospedale|krankenhaus|klinikum|ziekenhuis|sjukhus|sykehus)\b/;
                         const hasHospitalType=record.types.some((value:string)=>value==="healthcare"||value==="facility");
                         const hasHospitalName=normalizedCandidates.some((name:string)=>hospitalTerms.test(name));
                         if(!hasHospitalType&&!hasHospitalName)continue;

@@ -485,6 +485,32 @@ describe("Rounds text-only social core",()=>{
     }finally{upstream.mockRestore();}
   });
 
+  it("does not show education-only ROR organisations as hospitals",async()=>{
+    const member=await createUser("Hospital Type Searcher");
+    const originalFetch=globalThis.fetch;
+    const upstream=vi.spyOn(globalThis,"fetch").mockImplementation(async(input,init)=>{
+      const requestUrl=String(input);
+      if(requestUrl.startsWith("https://api.ror.org/v2/organizations?")){
+        const parsed=new URL(requestUrl);
+        const filter=parsed.searchParams.get("filter")||"";
+        if(filter.startsWith("types:healthcare"))return new Response(JSON.stringify({items:[]}),{status:200,headers:{"content-type":"application/json"}});
+        if(filter.startsWith("types:education"))return new Response(JSON.stringify({items:[
+          {id:"https://ror.org/01universityonly",status:"active",types:["education"],names:[{value:"Zonguldak Bülent Ecevit University",types:["ror_display"]}],locations:[{geonames_details:{country_code:"TR",country_name:"Türkiye"}}]},
+          {id:"https://ror.org/01universityhospital",status:"active",types:["education"],names:[{value:"Zonguldak Bülent Ecevit University Hospital",types:["ror_display"]}],locations:[{geonames_details:{country_code:"TR",country_name:"Türkiye"}}]}
+        ]}),{status:200,headers:{"content-type":"application/json"}});
+        return new Response(JSON.stringify({items:[]}),{status:200,headers:{"content-type":"application/json"}});
+      }
+      return originalFetch(input,init);
+    });
+    try{
+      const response=await request("/api/institutions/search?q=Zongu&type=hospital&country=TR","GET",member.cookie);
+      expect(response.status).toBe(200);
+      const payload=await response.json() as {institutions:Array<{name:string;source:string}>};
+      expect(payload.institutions.map(item=>item.name)).toEqual(["Zonguldak Bülent Ecevit University Hospital"]);
+      expect(payload.institutions[0].source).toBe("ROR");
+    }finally{upstream.mockRestore();}
+  });
+
   it("imports only official Spanish REGCESS hospital records during typeahead",async()=>{
     const member=await createUser("Spain REGCESS Searcher");
     const originalFetch=globalThis.fetch;

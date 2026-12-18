@@ -100,3 +100,10 @@ The national sources above are the import roadmap, not a claim that their comple
 - `.github/workflows/import-eu-institution-catalogs.yml` imports those batches into remote D1 on main-branch updates, manual dispatch, and quarterly schedule. It uses the repository's existing Cloudflare deployment secrets and does not commit source data or generated SQL.
 - The importer is idempotent on `source_name + source_record_id`. It refreshes matching records and aliases; it does not automatically delete or deactivate records absent from a later snapshot.
 - Spain remains excluded from automated import until its download/reuse terms are verified. Germany is kept as a separate Destatis workbook import because the GISCO metadata does not state a clear reuse licence for its country extract.
+
+
+## Türkiye – Ministry health-tourism authorised facilities (supplemental)
+- Source: Turkish Ministry of Health, Department of Health Tourism, authorised health facilities list: https://shgmturizmdb.saglik.gov.tr/TR-25360/yetkili-saglik-tesisleri-ve-araci-kuruluslar.html
+- Machine-readable transcription: TurkClinics Guide dataset, accessed 29 October 2026, CC BY 4.0: https://github.com/turkclinicsguide/licensed-health-tourism-facilities-turkey
+- 680 facilities across 55 provinces: 545 hospitals (including dental and university hospitals) and 135 medical centres. Imported as hospital/clinic records respectively.
+- This is a health-tourism-authorised subset and is not a complete national register of all licensed Turkish hospitals. It supplements the curated provincial and university sources; do not infer that absence means a facility is unlicensed.

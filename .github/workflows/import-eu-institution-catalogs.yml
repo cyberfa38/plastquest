@@ -24,7 +24,6 @@ concurrency:
 
 jobs:
   import:
-    if: ${{ github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') }}
     name: Refresh European and national hospital records
     runs-on: ubuntu-latest
     timeout-minutes: 30

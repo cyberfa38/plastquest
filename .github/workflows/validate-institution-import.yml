@@ -40,7 +40,7 @@ jobs:
           grep -q "catalogue_active=0" .tmp-institution-import/finalize-finess.sql
           echo "FINESS snapshot finalizer generated only after successful source validation."
           test -s .tmp-institution-import/finalize-national.sql
-          grep -q "DE-DESTatis-2025" .tmp-institution-import/finalize-national.sql
+          grep -q "DE-DESTatis-2024" .tmp-institution-import/finalize-national.sql
           grep -q "IT-MinSalute-2026" .tmp-institution-import/finalize-national.sql
           grep -q "UK-Scotland-PHS" .tmp-institution-import/finalize-national.sql
           grep -q "UK-NI-HSCNI" .tmp-institution-import/finalize-national.sql

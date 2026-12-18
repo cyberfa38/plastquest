@@ -136,7 +136,7 @@ function finessHospitalStatements(columns, cells) {
       row.domaine.trim().toUpperCase() !== "SAN" ||
       !/(centre hospitalier|h[oô]pital|hopital|centre de lutte contre le cancer)/i.test(category)) return [];
   const id = "finess+:" + finessId;
-  const sourceUrl = "https://github.com/Irreductix/referentiels-sante/releases/download/donnees-du-mois/finess-etablissements.csv";
+  const sourceUrl = "https://www.data.gouv.fr/datasets/finess-en-csv-conversion-mensuelle-de-finess";
   const normalized = name.toLocaleLowerCase("fr-FR").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
   const statements = [`INSERT INTO institutions (id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at,updated_at) VALUES (${sql(id)},'hospital','FR','France',${sql(name)},${sql(normalized)},'FINESS+',${sql(sourceUrl)},${sql(finessId)},'verified',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP) ON CONFLICT(source_name,source_record_id) DO UPDATE SET official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified',last_verified_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP;`];
   const city = (row.commune_acheminement || "").trim();

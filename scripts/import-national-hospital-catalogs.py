@@ -122,12 +122,12 @@ for row in de_wb[" KHV_2024"].iter_rows(values_only=True):
     if not hospital_code.replace("|","").isdigit(): continue
     legal_name=str(row[4] or "").strip()
     site_name=str(row[5] or "").strip()
-    name=site_name or legal_name
+    name=legal_name or site_name
     street=" ".join(str(x or "").strip() for x in row[6:8]).strip()
     postcode=str(row[8] or "").strip()
     city=str(row[9] or "").strip()
     if len(name)<3 or not postcode or not city: continue
-    add("DE","Germany","DE-DESTatis-2024",de_url,name,street,city,postcode,hospital_code,[legal_name])
+    add("DE","Germany","DE-DESTatis-2024",de_url,name,street,city,postcode,hospital_code,[site_name])
     de_count+=1
 if de_count<1000: raise RuntimeError(f"Destatis KHV_2024 produced only {de_count} hospital sites.")
 COUNTS["DE-DESTatis-2024"]=de_count

@@ -56,6 +56,7 @@ def pick(headers, patterns):
     return None
 def workbook_rows(data, country, source, source_url, min_count, name_patterns, address_patterns, city_patterns, postcode_patterns, id_patterns=(), allow_sheet=None):
     wb=load_workbook(io.BytesIO(data),read_only=True,data_only=True)
+    print(f"{source} workbook sheets: {wb.sheetnames}")
     count=0; diagnostics=[]
     for ws in wb.worksheets:
         if allow_sheet and not allow_sheet(ws.title): continue
@@ -71,6 +72,7 @@ def workbook_rows(data, country, source, source_url, min_count, name_patterns, a
         if header is None:
             diagnostics.append({"sheet":ws.title,"sample":sample}); continue
         ni,ai,ci,pi,ri=indices
+        print(f"{source} sheet {ws.title}: header={header[:20]}")
         for row in row_iter:
             vals=[str(v).strip() if v is not None else "" for v in row]
             if ni>=len(vals): continue

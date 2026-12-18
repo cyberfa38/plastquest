@@ -182,6 +182,7 @@ parseDelimited(finessText, ";", (cells) => {
   finessCount += 1;
   if (batch.length >= BATCH_SIZE * 5) flushSync();
 });
+if (!finessCount) throw new Error("FINESS+ returned zero active hospital records; refusing to continue.");
 process.stdout.write(`Prepared ${finessCount} active sanitary hospital records from FINESS+ (${finessUrl})\n`);
 await flush();
 if (!total) throw new Error("No institution records were generated; refusing an empty import.");

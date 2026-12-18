@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: plastquest-institution-directory-refresh
+  group: plastquest-institution-directory-refresh-v2
   cancel-in-progress: false
 
 jobs:
@@ -61,7 +61,7 @@ jobs:
           set -euo pipefail
           for file in .tmp-institution-import/batch-*.sql .tmp-institution-import/national-*.sql; do
             echo "Importing $file"
-            npx wrangler d1 execute "${{ steps.d1.outputs.database_name }}" --remote --config wrangler.jsonc --file "$file"
+            npx wrangler d1 execute "${{ steps.d1.outputs.database_name }}" --remote --yes --config wrangler.jsonc --file "$file"
           done
-          npx wrangler d1 execute "${{ steps.d1.outputs.database_name }}" --remote --config wrangler.jsonc --file .tmp-institution-import/finalize-finess.sql
-          npx wrangler d1 execute "${{ steps.d1.outputs.database_name }}" --remote --config wrangler.jsonc --file .tmp-institution-import/finalize-national.sql
+          npx wrangler d1 execute "${{ steps.d1.outputs.database_name }}" --remote --yes --config wrangler.jsonc --file .tmp-institution-import/finalize-finess.sql
+          npx wrangler d1 execute "${{ steps.d1.outputs.database_name }}" --remote --yes --config wrangler.jsonc --file .tmp-institution-import/finalize-national.sql

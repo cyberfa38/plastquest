@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { mkdir, rm, writeFile } from "node:fs/promises";
+import { writeFileSync } from "node:fs";
 import path from "node:path";
 
 const VERSION = "2026";
@@ -69,6 +70,13 @@ async function flush() {
   await writeFile(file, `${batch.join("\n")}\n`, "utf8");
   batch = [];
 }
+function flushSync() {
+  if (!batch.length) return;
+  batchNumber += 1;
+  const file = path.join(OUTPUT_DIR, `batch-${String(batchNumber).padStart(4, "0")}.sql`);
+  writeFileSync(file, `${batch.join("\n")}\n`, "utf8");
+  batch = [];
+}
 for (const country of COUNTRIES) {
   const url = `https://gisco-services.ec.europa.eu/pub/healthcare/${VERSION}/geojson/${country.code}.geojson`;
   const response = await fetch(url, { headers: { Accept: "application/geo+json, application/json" }, signal: AbortSignal.timeout(90000) });
@@ -99,7 +107,7 @@ function parseDelimited(text, delimiter, onRow) {
   let row = [], field = "", quoted = false, first = true;
   for (let i = 0; i < text.length; i++) {
     const ch = text[i];
-    if (first) { first = false; if (ch === "\\uFEFF") continue; }
+    if (first) { first = false; if (ch === "\uFEFF") continue; }
     if (quoted) {
       if (ch === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else quoted = false; }
       else field += ch;
@@ -107,8 +115,8 @@ function parseDelimited(text, delimiter, onRow) {
     }
     if (ch === '"' && field.length === 0) { quoted = true; continue; }
     if (ch === delimiter) { row.push(field); field = ""; continue; }
-    if (ch === "\\n" || ch === "\\r") {
-      if (ch === "\\r" && text[i + 1] === "\\n") i++;
+    if (ch === "\n" || ch === "\r") {
+      if (ch === "\r" && text[i + 1] === "\n") i++;
       row.push(field); field = "";
       if (row.some(value => value.length)) onRow(row);
       row = [];
@@ -122,23 +130,35 @@ function parseDelimited(text, delimiter, onRow) {
 function finessHospitalStatements(columns, cells) {
   const row = Object.fromEntries(columns.map((column, index) => [column, cells[index] || ""]));
   const finessId = row.finess_et.trim();
-  const name = (row.nom_court || row.nom_long || "").trim().replace(/\\s+/g, " ");
+  const name = (row.nom_court || row.nom_long || "").trim().replace(/\s+/g, " ");
   const category = (row.categorie_libelle || "").trim();
-  if (!/^\\d{9}$/.test(finessId) || name.length < 3 || row.etat.trim().toUpperCase() !== "A" ||
+  if (!/^\d{9}$/.test(finessId) || name.length < 3 || row.etat.trim().toUpperCase() !== "A" ||
       row.domaine.trim().toUpperCase() !== "SAN" ||
       !/(centre hospitalier|h[oô]pital|hopital|centre de lutte contre le cancer)/i.test(category)) return [];
   const id = "finess+:" + finessId;
   const sourceUrl = "https://github.com/Irreductix/referentiels-sante/releases/download/donnees-du-mois/finess-etablissements.csv";
-  const normalized = name.toLocaleLowerCase("fr-FR").normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").replace(/\\s+/g, " ").trim();
+  const normalized = name.toLocaleLowerCase("fr-FR").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
   const statements = [`INSERT INTO institutions (id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at,updated_at) VALUES (${sql(id)},'hospital','FR','France',${sql(name)},${sql(normalized)},'FINESS+',${sql(sourceUrl)},${sql(finessId)},'verified',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP) ON CONFLICT(source_name,source_record_id) DO UPDATE SET official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified',last_verified_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP;`];
   const city = (row.commune_acheminement || "").trim();
   const postcode = (row.code_postal || "").trim();
   const alias = [postcode, city].filter(Boolean).join(" ");
   if (alias) {
-    const normalizedAlias = alias.toLocaleLowerCase("fr-FR").normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").replace(/\\s+/g, " ").trim();
+    const normalizedAlias = alias.toLocaleLowerCase("fr-FR").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
     statements.push(`INSERT OR IGNORE INTO institution_aliases (id,institution_id,alias,normalized_alias,language_code) VALUES (${sql("finess+-alias:"+finessId)},${sql(id)},${sql(alias)},${sql(normalizedAlias)},'fr');`);
   }
   return statements;
+}
+
+
+// Guard the source mapping and filtering rules with representative FINESS+ rows.
+const fixtureColumns = ["finess_et","nom_court","categorie_libelle","etat","domaine","code_postal","commune_acheminement"];
+const activeHospital = ["123456789","Centre Hospitalier de Test","Centre hospitalier (CH)","A","SAN","75001","PARIS"];
+const inactiveHospital = ["123456780","Ancien Hôpital","Centre hospitalier (CH)","I","SAN","75001","PARIS"];
+const socialFacility = ["123456781","EHPAD de Test","Etablissement d'hébergement pour personnes âgées dépendantes","A","SOC","75001","PARIS"];
+if (finessHospitalStatements(fixtureColumns, activeHospital).length !== 2 ||
+    finessHospitalStatements(fixtureColumns, inactiveHospital).length !== 0 ||
+    finessHospitalStatements(fixtureColumns, socialFacility).length !== 0) {
+  throw new Error("FINESS+ source mapping/filter self-test failed.");
 }
 
 parseDelimited(finessText, ";", (cells) => {
@@ -154,8 +174,9 @@ parseDelimited(finessText, ";", (cells) => {
   batch.push(...statementsForFacility);
   total += 1;
   finessCount += 1;
+  if (batch.length >= BATCH_SIZE * 5) flushSync();
 });
-process.stdout.write(`Prepared ${finessCount} active sanitary hospital records from FINESS+ (${finessUrl})\\n`);
+process.stdout.write(`Prepared ${finessCount} active sanitary hospital records from FINESS+ (${finessUrl})\n`);
 await flush();
 if (!total) throw new Error("No institution records were generated; refusing an empty import.");
 process.stdout.write(`Prepared ${total} institution records in ${batchNumber} SQL batches at ${OUTPUT_DIR}\n`);

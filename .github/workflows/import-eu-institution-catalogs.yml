@@ -3,9 +3,6 @@ name: Import European official hospital catalogues
 on:
   push:
     branches: [main]
-    paths:
-      - "scripts/import-eu-hospital-catalogs.mjs"
-      - "scripts/import-national-hospital-catalogs.py"
   workflow_dispatch:
   workflow_run:
     workflows: ["Deploy to Cloudflare"]
@@ -22,6 +19,7 @@ concurrency:
 
 jobs:
   import:
+    if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, 'catalogue') || contains(github.event.head_commit.message, 'hospital') }}
     name: Refresh European and national hospital records
     runs-on: ubuntu-latest
     timeout-minutes: 30

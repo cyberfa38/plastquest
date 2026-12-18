@@ -6,7 +6,6 @@ on:
     paths:
       - "scripts/import-eu-hospital-catalogs.mjs"
       - "scripts/import-national-hospital-catalogs.py"
-      - ".github/workflows/import-eu-institution-catalogs.yml"
   workflow_dispatch:
   workflow_run:
     workflows: ["Deploy to Cloudflare"]

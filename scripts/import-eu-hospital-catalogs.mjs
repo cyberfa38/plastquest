@@ -4,6 +4,7 @@ import { writeFileSync } from "node:fs";
 import path from "node:path";
 
 const VERSION = "2026";
+const FINESS_SNAPSHOT_ID = new Date().toISOString().slice(0, 10);
 const COUNTRIES = [
   { code: "FR", name: "France", source: "FINESS+/Agence du Numérique en Santé via Eurostat GISCO" },
   { code: "IT", name: "Italy", source: "Ministero della Salute via Eurostat GISCO" },
@@ -138,7 +139,7 @@ function finessHospitalStatements(columns, cells) {
   const id = "finess+:" + finessId;
   const sourceUrl = "https://www.data.gouv.fr/datasets/finess-en-csv-conversion-mensuelle-de-finess";
   const normalized = name.toLocaleLowerCase("fr-FR").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
-  const statements = [`INSERT INTO institutions (id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at,updated_at) VALUES (${sql(id)},'hospital','FR','France',${sql(name)},${sql(normalized)},'FINESS+',${sql(sourceUrl)},${sql(finessId)},'verified',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP) ON CONFLICT(source_name,source_record_id) DO UPDATE SET official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified',last_verified_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP;`];
+  const statements = [`INSERT INTO institutions (id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at,updated_at,catalogue_active,source_snapshot_id) VALUES (${sql(id)},'hospital','FR','France',${sql(name)},${sql(normalized)},'FINESS+',${sql(sourceUrl)},${sql(finessId)},'verified',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP,1,${sql(FINESS_SNAPSHOT_ID)}) ON CONFLICT(source_name,source_record_id) DO UPDATE SET official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified',last_verified_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP,catalogue_active=1,source_snapshot_id=excluded.source_snapshot_id;`];
   const city = (row.commune_acheminement || "").trim();
   const postcode = (row.code_postal || "").trim();
   const alias = [postcode, city].filter(Boolean).join(" ");
@@ -187,3 +188,5 @@ process.stdout.write(`Prepared ${finessCount} active sanitary hospital records f
 await flush();
 if (!total) throw new Error("No institution records were generated; refusing an empty import.");
 process.stdout.write(`Prepared ${total} institution records in ${batchNumber} SQL batches at ${OUTPUT_DIR}\n`);
+await writeFile(path.join(OUTPUT_DIR, "finalize-finess.sql"), "UPDATE institutions SET catalogue_active=0, updated_at=CURRENT_TIMESTAMP WHERE source_name='FINESS+' AND country_code='FR' AND COALESCE(source_snapshot_id, '') <> '" + FINESS_SNAPSHOT_ID + "';\n", "utf8");
+

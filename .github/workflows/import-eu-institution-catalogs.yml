@@ -2,6 +2,10 @@ name: Import European official hospital catalogues
 
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Deploy to Cloudflare"]
+    types: [completed]
+    branches: [main]
   schedule:
     - cron: "17 4 15 1,4,7,10 *"
 
@@ -14,12 +18,15 @@ concurrency:
 
 jobs:
   import:
+    if: ${{ github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') }}
     name: Refresh France, Italy and Netherlands hospital records
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Checkout
+      - name: Checkout deployed commit
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -50,3 +57,4 @@ jobs:
             echo "Importing $file"
             npx wrangler d1 execute "${{ steps.d1.outputs.database_name }}" --remote --config wrangler.jsonc --file "$file"
           done
+          npx wrangler d1 execute "${{ steps.d1.outputs.database_name }}" --remote --config wrangler.jsonc --file .tmp-institution-import/finalize-finess.sql

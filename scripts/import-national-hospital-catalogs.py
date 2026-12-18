@@ -99,7 +99,7 @@ class LinkParser(HTMLParser):
 # Germany: Destatis 2025 official national hospital directory.
 de_page="https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Gesundheit/Krankenhaeuser/Publikationen/Downloads-Krankenhaeuser/krankenhausverzeichnis-3500100257005.html"
 de_html=get(de_page).decode("utf-8","replace")
-de_links=re.findall(r'href=["\\']([^"\\']+\\.xlsx[^"\\']*)',de_html,re.I)
+de_links=re.findall(r"""href=["']([^"']+\\.xlsx[^"']*)""",de_html,re.I)
 if not de_links: raise RuntimeError("Destatis 2025 directory page did not expose its XLSX download.")
 de_url=urllib.parse.urljoin(de_page,html.unescape(de_links[0]))
 de_data=get(de_url)

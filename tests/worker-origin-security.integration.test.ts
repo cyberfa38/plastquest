@@ -64,4 +64,23 @@ describe("Worker origin and CORS security", () => {
       item.name === "Zonguldak Bülent Ecevit University" && item.countryCode === "TR"
     )).toBe(true);
   });
+
+  it("finds Dokuz Eylül University and its university hospital by official and alias prefixes", async () => {
+    const universityResponse = await worker.fetch(new Request(
+      "https://example.com/api/institutions/search?q=Dokuz&type=university&country=TR",
+      { headers: { origin: "https://example.com" } },
+    ), env);
+    expect(universityResponse.status).toBe(200);
+    const universityPayload = await universityResponse.json() as { institutions: Array<{ name: string }> };
+    expect(universityPayload.institutions.some(item => item.name === "Dokuz Eylül Üniversitesi")).toBe(true);
+
+    const hospitalResponse = await worker.fetch(new Request(
+      "https://example.com/api/institutions/search?q=DEÜ&type=hospital&country=TR",
+      { headers: { origin: "https://example.com" } },
+    ), env);
+    expect(hospitalResponse.status).toBe(200);
+    const hospitalPayload = await hospitalResponse.json() as { institutions: Array<{ name: string }> };
+    expect(hospitalPayload.institutions.some(item => item.name === "Dokuz Eylül Üniversitesi Araştırma ve Uygulama Hastanesi")).toBe(true);
+  });
+
 });

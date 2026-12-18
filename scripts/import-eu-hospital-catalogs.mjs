@@ -151,7 +151,7 @@ function finessHospitalStatements(columns, cells) {
 
 
 // Guard the CSV parser, source mapping and filtering rules with representative FINESS+ rows.
-const csvFixture = '\\uFEFFfiness_et;nom_court\\r\\n"123456789";"Centre ""A"" de test"\\r\\n';
+const csvFixture = '\uFEFFfiness_et;nom_court\r\n"123456789";"Centre ""A"" de test"\r\n';
 const parsedFixture = [];
 parseDelimited(csvFixture, ";", row => parsedFixture.push(row));
 if (parsedFixture.length !== 2 || parsedFixture[1][1] !== 'Centre "A" de test') {
@@ -182,6 +182,7 @@ parseDelimited(finessText, ";", (cells) => {
   finessCount += 1;
   if (batch.length >= BATCH_SIZE * 5) flushSync();
 });
+if (!finessCount) throw new Error("FINESS+ returned zero active hospital records; refusing to continue.");
 if (!finessCount) throw new Error("FINESS+ returned zero active hospital records; refusing to continue.");
 process.stdout.write(`Prepared ${finessCount} active sanitary hospital records from FINESS+ (${finessUrl})\n`);
 await flush();

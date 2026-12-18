@@ -102,4 +102,22 @@ describe("Worker origin and CORS security", () => {
     }
   });
 
+
+  it("finds public hospitals from multiple provincial health directorate directories", async () => {
+    for (const [query, expected] of [
+      ["Bayburt", "Bayburt Devlet Hastanesi"],
+      ["Nazilli", "Nazilli Devlet Hastanesi"],
+      ["Gaziantep Şehir", "Gaziantep Şehir Hastanesi"],
+      ["Siirt Eruh", "Siirt Eruh Devlet Hastanesi"],
+    ]) {
+      const response = await worker.fetch(new Request(
+        `https://example.com/api/institutions/search?q=${encodeURIComponent(query)}&type=hospital&country=TR`,
+        { headers: { origin: "https://example.com" } },
+      ), env);
+      expect(response.status).toBe(200);
+      const payload = await response.json() as { institutions: Array<{ name: string }> };
+      expect(payload.institutions.some(item => item.name === expected)).toBe(true);
+    }
+  });
+
 });

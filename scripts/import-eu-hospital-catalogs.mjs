@@ -3,7 +3,7 @@ import { mkdir, rm, writeFile } from "node:fs/promises";
 import { writeFileSync } from "node:fs";
 import path from "node:path";
 
-// Source downloads use bounded retries to tolerate intermittent upstream network timeouts.
+// Source downloads use bounded retries and this source registry is refreshed with the institution catalogue workflow.
 const VERSION = "2026";
 const FINESS_SNAPSHOT_ID = new Date().toISOString().slice(0, 10);
 const COUNTRIES = [

@@ -87,5 +87,75 @@ for (const country of COUNTRIES) {
   process.stdout.write(`Prepared ${countryCount} ${country.code} healthcare records from ${url}\n`);
 }
 await flush();
+// FINESS+ national directory: stable monthly establishments CSV.
+const finessUrl = "https://github.com/Irreductix/referentiels-sante/releases/download/donnees-du-mois/finess-etablissements.csv";
+const finessResponse = await fetch(finessUrl, { headers: { Accept: "text/csv" }, signal: AbortSignal.timeout(90000) });
+if (!finessResponse.ok) throw new Error(`FINESS+ download failed: HTTP ${finessResponse.status}`);
+const finessText = await finessResponse.text();
+let finessColumns = [];
+let finessCount = 0;
+
+function parseDelimited(text, delimiter, onRow) {
+  let row = [], field = "", quoted = false, first = true;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (first) { first = false; if (ch === "\\uFEFF") continue; }
+    if (quoted) {
+      if (ch === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else quoted = false; }
+      else field += ch;
+      continue;
+    }
+    if (ch === '"' && field.length === 0) { quoted = true; continue; }
+    if (ch === delimiter) { row.push(field); field = ""; continue; }
+    if (ch === "\\n" || ch === "\\r") {
+      if (ch === "\\r" && text[i + 1] === "\\n") i++;
+      row.push(field); field = "";
+      if (row.some(value => value.length)) onRow(row);
+      row = [];
+      continue;
+    }
+    field += ch;
+  }
+  row.push(field);
+  if (row.some(value => value.length)) onRow(row);
+}
+function finessHospitalStatements(columns, cells) {
+  const row = Object.fromEntries(columns.map((column, index) => [column, cells[index] || ""]));
+  const finessId = row.finess_et.trim();
+  const name = (row.nom_court || row.nom_long || "").trim().replace(/\\s+/g, " ");
+  const category = (row.categorie_libelle || "").trim();
+  if (!/^\\d{9}$/.test(finessId) || name.length < 3 || row.etat.trim().toUpperCase() !== "A" ||
+      row.domaine.trim().toUpperCase() !== "SAN" ||
+      !/(centre hospitalier|h[oô]pital|hopital|centre de lutte contre le cancer)/i.test(category)) return [];
+  const id = "finess+:" + finessId;
+  const sourceUrl = "https://github.com/Irreductix/referentiels-sante/releases/download/donnees-du-mois/finess-etablissements.csv";
+  const normalized = name.toLocaleLowerCase("fr-FR").normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").replace(/\\s+/g, " ").trim();
+  const statements = [`INSERT INTO institutions (id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at,updated_at) VALUES (${sql(id)},'hospital','FR','France',${sql(name)},${sql(normalized)},'FINESS+',${sql(sourceUrl)},${sql(finessId)},'verified',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP) ON CONFLICT(source_name,source_record_id) DO UPDATE SET official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified',last_verified_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP;`];
+  const city = (row.commune_acheminement || "").trim();
+  const postcode = (row.code_postal || "").trim();
+  const alias = [postcode, city].filter(Boolean).join(" ");
+  if (alias) {
+    const normalizedAlias = alias.toLocaleLowerCase("fr-FR").normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").replace(/\\s+/g, " ").trim();
+    statements.push(`INSERT OR IGNORE INTO institution_aliases (id,institution_id,alias,normalized_alias,language_code) VALUES (${sql("finess+-alias:"+finessId)},${sql(id)},${sql(alias)},${sql(normalizedAlias)},'fr');`);
+  }
+  return statements;
+}
+
+parseDelimited(finessText, ";", (cells) => {
+  if (!finessColumns.length) {
+    finessColumns = cells.map(value => value.trim().toLowerCase());
+    for (const required of ["finess_et","nom_court","categorie_libelle","etat","domaine","code_postal","commune_acheminement"]) {
+      if (!finessColumns.includes(required)) throw new Error(`FINESS+ CSV schema missing required column: ${required}`);
+    }
+    return;
+  }
+  const statementsForFacility = finessHospitalStatements(finessColumns, cells);
+  if (!statementsForFacility.length) return;
+  batch.push(...statementsForFacility);
+  total += 1;
+  finessCount += 1;
+});
+process.stdout.write(`Prepared ${finessCount} active sanitary hospital records from FINESS+ (${finessUrl})\\n`);
+await flush();
 if (!total) throw new Error("No institution records were generated; refusing an empty import.");
 process.stdout.write(`Prepared ${total} institution records in ${batchNumber} SQL batches at ${OUTPUT_DIR}\n`);

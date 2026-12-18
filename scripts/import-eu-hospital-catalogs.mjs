@@ -184,7 +184,61 @@ parseDelimited(finessText, ";", (cells) => {
   if (batch.length >= BATCH_SIZE * 5) flushSync();
 });
 if (!finessCount) throw new Error("FINESS+ returned zero active hospital records; refusing to continue.");
-process.stdout.write(`Prepared ${finessCount} active sanitary hospital records from FINESS+ (${finessUrl})\n`);
+
+process.stdout.write(`Prepared ${finessCount} active sanitary hospital records from FINESS+ (${finessUrl})\\n`);
+
+// Türkiye Ministry of Health health-tourism authorisation list, transcribed to CC BY 4.0 CSV/JSON.
+// This is an additional verified subset, not a claim that it represents every licensed Turkish hospital.
+const turkeyUrl = "https://raw.githubusercontent.com/turkclinicsguide/licensed-health-tourism-facilities-turkey/main/data/licensed-health-tourism-facilities-turkey.json";
+const turkeyResponse = await fetch(turkeyUrl, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(90000) });
+if (!turkeyResponse.ok) throw new Error(`Türkiye health facility catalogue download failed: HTTP ${turkeyResponse.status}`);
+const turkeyPayload = await turkeyResponse.json();
+if (!Array.isArray(turkeyPayload?.facilities) || turkeyPayload.facilities.length < 500) {
+  throw new Error("Türkiye health facility catalogue schema/count validation failed; refusing partial import.");
+}
+const turkeyTypes = new Map([
+  ["Private hospital", "hospital"],
+  ["Public hospital", "hospital"],
+  ["Public university hospital", "hospital"],
+  ["Private (foundation) university hospital", "hospital"],
+  ["Public dental hospital", "hospital"],
+  ["Private dental hospital", "hospital"],
+  ["Private medical centre", "clinic"],
+]);
+const turkeyCounts = {};
+let turkeyCount = 0;
+for (const facility of turkeyPayload.facilities) {
+  const institutionType = turkeyTypes.get(String(facility.type_en || "").trim());
+  if (!institutionType) continue;
+  const name = String(facility.name || "").trim().replace(/\\s+/g, " ");
+  const province = String(facility.province || "").trim();
+  const district = String(facility.district || "").trim();
+  const address = String(facility.address || "").trim();
+  if (name.length < 3 || !province) continue;
+  const normalized = name.toLocaleLowerCase("tr-TR").normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").replace(/\\s+/g, " ").trim();
+  const recordKey = [normalized, province.toLocaleLowerCase("tr-TR"), district.toLocaleLowerCase("tr-TR"), institutionType].join("|");
+  const recordId = createHash("sha256").update(recordKey).digest("hex").slice(0, 32);
+  const id = `tr-healthtourism:${recordId}`;
+  const sourceUrl = "https://shgmturizmdb.saglik.gov.tr/TR-25360/yetkili-saglik-tesisleri-ve-araci-kuruluslar.html";
+  const sourceName = "TR-HealthTourism-2026";
+  const statements = [
+    `INSERT INTO institutions (id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at,updated_at,catalogue_active,source_snapshot_id) VALUES (${sql(id)},${sql(institutionType)},'TR','Türkiye',${sql(name)},${sql(normalized)},${sql(sourceName)},${sql(sourceUrl)},${sql(recordId)},'verified',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP,1,'2026-10-29') ON CONFLICT(source_name,source_record_id) DO UPDATE SET official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified',last_verified_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP,catalogue_active=1,source_snapshot_id=excluded.source_snapshot_id;`
+  ];
+  const aliases = new Set([province, district ? `${district}, ${province}` : "", address].filter(Boolean));
+  for (const alias of aliases) {
+    const normalizedAlias = alias.toLocaleLowerCase("tr-TR").normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").replace(/\\s+/g, " ").trim();
+    if (!normalizedAlias || normalizedAlias === normalized) continue;
+    const aliasId = `tr-healthtourism-alias:${createHash("sha256").update(recordId + "|" + normalizedAlias).digest("hex").slice(0, 32)}`;
+    statements.push(`INSERT OR IGNORE INTO institution_aliases (id,institution_id,alias,normalized_alias,language_code) VALUES (${sql(aliasId)},${sql(id)},${sql(alias)},${sql(normalizedAlias)},'tr');`);
+  }
+  batch.push(...statements);
+  turkeyCount += 1;
+  turkeyCounts[facility.type_en] = (turkeyCounts[facility.type_en] || 0) + 1;
+  total += 1;
+  if (batch.length >= BATCH_SIZE * 5) flushSync();
+}
+if (turkeyCount < 500) throw new Error(`Türkiye health facility catalogue produced only ${turkeyCount} records; refusing partial import.`);
+process.stdout.write(`Prepared ${turkeyCount} Türkiye health-tourism-authorised hospitals/medical centres: ${JSON.stringify(turkeyCounts)}\\n`);
 await flush();
 if (!total) throw new Error("No institution records were generated; refusing an empty import.");
 process.stdout.write(`Prepared ${total} institution records in ${batchNumber} SQL batches at ${OUTPUT_DIR}\n`);

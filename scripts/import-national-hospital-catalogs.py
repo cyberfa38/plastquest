@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Import official national hospital registers for Germany, Italy and UK home nations."""
-import csv, hashlib, html, io, json, os, re, sys, urllib.request
+import csv, hashlib, html, io, json, os, re, sys, urllib.request, urllib.parse
 from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path

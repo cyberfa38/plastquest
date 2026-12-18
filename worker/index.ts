@@ -3133,7 +3133,7 @@ ${chunk}`;
           const normalizedQuery=normalizeInstitutionQuery(query);
           const queryVariants=expandInstitutionVariants(normalizedQuery);
           const variantRows=queryVariants.map(()=>"(?)").join(",");
-          const readLocal=()=>env.DB!.prepare(`WITH query_variants(value) AS (VALUES ${variantRows}) SELECT DISTINCT i.id,i.institution_type AS type,i.country_code AS countryCode,i.country_name AS countryName,i.official_name AS name,i.source_name AS source FROM institutions i LEFT JOIN institution_aliases a ON a.institution_id=i.id WHERE i.verification_status='verified' AND i.institution_type=? AND (?='' OR i.country_code=?) AND EXISTS (SELECT 1 FROM query_variants q WHERE instr(lower(i.normalized_name),q.value)>0 OR instr(lower(a.normalized_alias),q.value)>0) ORDER BY
+          const readLocal=()=>env.DB!.prepare(`WITH query_variants(value) AS (VALUES ${variantRows}) SELECT DISTINCT i.id,i.institution_type AS type,i.country_code AS countryCode,i.country_name AS countryName,i.official_name AS name,i.source_name AS source FROM institutions i LEFT JOIN institution_aliases a ON a.institution_id=i.id WHERE i.catalogue_active=1 AND i.verification_status='verified' AND i.institution_type=? AND (?='' OR i.country_code=?) AND EXISTS (SELECT 1 FROM query_variants q WHERE instr(lower(i.normalized_name),q.value)>0 OR instr(lower(a.normalized_alias),q.value)>0) ORDER BY
             CASE
               WHEN EXISTS (SELECT 1 FROM query_variants q WHERE substr(lower(i.normalized_name),1,length(q.value))=q.value) THEN 0
               WHEN EXISTS (SELECT 1 FROM query_variants q WHERE EXISTS (SELECT 1 FROM institution_aliases pa WHERE pa.institution_id=i.id AND substr(lower(pa.normalized_alias),1,length(q.value))=q.value)) THEN 1

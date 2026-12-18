@@ -50,7 +50,7 @@ jobs:
           if (databases.length !== 1 || !databases[0].database_name) {
             throw new Error('Expected exactly one named D1 database in wrangler.jsonc');
           }
-          fs.appendFileSync(process.env.GITHUB_OUTPUT, `database_name=${databases[0].database_name}\\n`);
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `database_name=${databases[0].database_name}\n`);
           NODE
       - name: Import verified records into remote D1
         if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, 'catalogue') || contains(github.event.head_commit.message, 'hospital') }}

@@ -3383,7 +3383,7 @@ ${chunk}`;
             return [item.type,String(item.countryCode||"").toUpperCase(),normalizedName].join(":");
           };
           const sourcePriority=(source:string)=>{
-            if(source==="ROR")return 0;
+            if(source==="ROR")return 4;
             if(source==="NHS-ODS"||source==="CMS"||source==="REGCESS")return 3;
             return 2;
           };

@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""Import official national hospital registers for Germany, Italy and UK home nations."""
+import csv, hashlib, html, io, json, os, re, sys, urllib.request
+from datetime import date
+from html.parser import HTMLParser
+from pathlib import Path
+from openpyxl import load_workbook
+
+OUT = Path(os.environ.get("INSTITUTION_IMPORT_DIR", ".tmp-institution-import"))
+OUT.mkdir(parents=True, exist_ok=True)
+TODAY = date.today().isoformat()
+BATCH = []
+FILES = []
+COUNTS = {}
+def q(v):
+    return "'" + str(v or "").replace("\x00","").replace("'","''") + "'"
+def norm(s):
+    return re.sub(r"\s+"," ",str(s or "").strip()).casefold()
+def identity(country, source, name, address, city, source_id=""):
+    raw = source_id or "|".join((country,norm(name),norm(address),norm(city)))
+    rid = hashlib.sha256(raw.encode()).hexdigest()[:32]
+    return rid, f"{source}:{rid}"
+def add(country, country_name, source, source_url, name, address="", city="", postcode="", source_id="", aliases=()):
+    name = re.sub(r"\s+"," ",str(name or "")).strip()
+    if len(name) < 3: return
+    rid, iid = identity(country,source,name,address,city,source_id)
+    normalized = norm(name)
+    BATCH.append(
+      "INSERT INTO institutions (id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at,updated_at,catalogue_active,source_snapshot_id) "
+      f"VALUES ({q(iid)},'hospital',{q(country)},{q(country_name)},{q(name)},{q(normalized)},{q(source)},{q(source_url)},{q(rid)},'verified',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP,1,{q(TODAY)}) "
+      "ON CONFLICT(source_name,source_record_id) DO UPDATE SET official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified',last_verified_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP,catalogue_active=1,source_snapshot_id=excluded.source_snapshot_id;"
+    )
+    vals = list(aliases) + [address, city, postcode, " ".join(x for x in (postcode,city) if x)]
+    seen=set()
+    for a in vals:
+        a = re.sub(r"\s+"," ",str(a or "")).strip()
+        na=norm(a)
+        if not na or na == normalized or na in seen: continue
+        seen.add(na)
+        aid = hashlib.sha256((iid+"|"+na).encode()).hexdigest()[:32]
+        BATCH.append(f"INSERT OR IGNORE INTO institution_aliases (id,institution_id,alias,normalized_alias,language_code) VALUES ({q(source+'-alias:'+aid)},{q(iid)},{q(a)},{q(na)},NULL);")
+def flush():
+    if not BATCH: return
+    path=OUT/f"national-{len(FILES)+1:04d}.sql"
+    path.write_text("\n".join(BATCH)+"\n",encoding="utf-8")
+    FILES.append(path); BATCH.clear()
+def get(url):
+    req=urllib.request.Request(url,headers={"User-Agent":"PLASTQUEST-institution-directory/1.0","Accept":"*/*"})
+    with urllib.request.urlopen(req,timeout=120) as r: return r.read()
+def key(s):
+    return re.sub(r"[^a-z0-9]+","",str(s or "").casefold().replace("ä","ae").replace("ö","oe").replace("ü","ue").replace("ß","ss"))
+def pick(headers, patterns):
+    for p in patterns:
+        for i,h in enumerate(headers):
+            if p in key(h): return i
+    return None
+def workbook_rows(data, country, source, source_url, min_count, name_patterns, address_patterns, city_patterns, postcode_patterns, id_patterns=(), allow_sheet=None):
+    wb=load_workbook(io.BytesIO(data),read_only=True,data_only=True)
+    count=0; diagnostics=[]
+    for ws in wb.worksheets:
+        if allow_sheet and not allow_sheet(ws.title): continue
+        rows=ws.iter_rows(values_only=True)
+        sample=[]
+        header=None; row_iter=None; indices=None
+        for rn,row in enumerate(rows,1):
+            vals=[str(v).strip() if v is not None else "" for v in row]
+            if rn<=8: sample.append(vals[:14])
+            ni=pick(vals,name_patterns); ai=pick(vals,address_patterns); ci=pick(vals,city_patterns)
+            if ni is not None and (ci is not None or ai is not None):
+                header=vals; indices=(ni,ai,ci,pick(vals,postcode_patterns),pick(vals,id_patterns)); row_iter=rows; break
+        if header is None:
+            diagnostics.append({"sheet":ws.title,"sample":sample}); continue
+        ni,ai,ci,pi,ri=indices
+        for row in row_iter:
+            vals=[str(v).strip() if v is not None else "" for v in row]
+            if ni>=len(vals): continue
+            name=vals[ni]
+            if not name or len(name)<3: continue
+            address=vals[ai] if ai is not None and ai<len(vals) else ""
+            city=vals[ci] if ci is not None and ci<len(vals) else ""
+            postcode=vals[pi] if pi is not None and pi<len(vals) else ""
+            sid=vals[ri] if ri is not None and ri<len(vals) else ""
+            add(country,{"DE":"Germany","IT":"Italy"}[country],source,source_url,name,address,city,postcode,sid)
+            count+=1
+    if count < min_count:
+        raise RuntimeError(f"{source} produced {count} records; expected >= {min_count}. Header diagnostics: {json.dumps(diagnostics,ensure_ascii=False)[:5000]}")
+    COUNTS[source]=count
+    flush()
+class LinkParser(HTMLParser):
+    def __init__(self): super().__init__(); self.href=None; self.links=[]
+    def handle_starttag(self,tag,attrs):
+        if tag=="a":
+            self.href=dict(attrs).get("href"); self.text=""
+    def handle_data(self,data):
+        if self.href is not None: self.text += data
+    def handle_endtag(self,tag):
+        if tag=="a" and self.href is not None:
+            self.links.append((self.href,self.text.strip())); self.href=None
+# Germany: Destatis 2025 official national hospital directory.
+de_url="https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Gesundheit/Krankenhaeuser/Publikationen/Downloads-Krankenhaeuser/krankenhausverzeichnis-3500100257005.xlsx?__blob=publicationFile&v=4"
+de_data=get(de_url)
+workbook_rows(de_data,"DE","DE-DESTatis-2025",de_url,1000,
+ ["name des krankenhauses","krankenhausname","name der einrichtung","krankenhaus"],
+ ["strasse","straße","anschrift","adresse"],
+ ["ort","gemeinde","sitz"],
+ ["plz","postleitzahl"],
+ ["krankenhausnummer","iknummer","institutionskennzeichen","ik"])
+# Italy: resolve the current official active inpatient-facility XLSX from Ministry page.
+it_page="https://www.salute.gov.it/new/it/banche-dati/elenco-aziende-sanitarie-locali-e-strutture-di-ricovero/"
+page=get(it_page).decode("utf-8","replace")
+lp=LinkParser(); lp.feed(page)
+candidates=[html.unescape(h) for h,t in lp.links if "xlsx" in h.lower() and ("Strutture" in t or "ricovero" in t.lower() or "2026" in t)]
+if not candidates:
+    # Search encoded hrefs if the CMS emits an unlabelled download button.
+    candidates=re.findall(r'href=["\']([^"\']+\.xlsx[^"\']*)',page,re.I)
+if not candidates: raise RuntimeError("Could not resolve Ministry of Health Italy active inpatient-facility XLSX from official page.")
+it_url=urllib.parse.urljoin(it_page,candidates[0])
+it_data=get(it_url)
+workbook_rows(it_data,"IT","IT-MinSalute-2026",it_url,500,
+ ["denominazione struttura","denominazione presidio","denominazione","struttura di ricovero","nome struttura"],
+ ["indirizzo","via","ubicazione"],
+ ["comune","localita","località"],
+ ["cap","codice postale"],
+ ["codice struttura","codice presidio","codice"])
+# Scotland: complete current NHS hospitals CSV (not acute-only).
+sc_url="https://www.opendata.nhs.scot/dataset/cbd1802e-0e04-4282-88eb-d7bdcfb120f0/resource/c698f450-eeed-41a0-88f7-c1e40a568acc/download/hospitals.csv"
+sc_text=get(sc_url).decode("utf-8-sig")
+sc_rows=list(csv.DictReader(io.StringIO(sc_text)))
+if len(sc_rows)<100: raise RuntimeError(f"Scotland hospital list unexpectedly small: {len(sc_rows)}")
+for r in sc_rows:
+    name=r.get("HospitalName","").strip()
+    address=", ".join(x for x in [r.get("AddressLine1",""),r.get("AddressLine2",""),r.get("AddressLine3","")] if x)
+    city=r.get("AddressLine4","") or r.get("CouncilArea","")
+    postcode=r.get("Postcode","")
+    add("GB","United Kingdom","UK-Scotland-PHS",sc_url,name,address,city,postcode,r.get("HospitalCode",""))
+COUNTS["UK-Scotland-PHS"]=len(sc_rows); flush()
+# Northern Ireland: official HSCNI service finder hospital table.
+ni_url="https://online.hscni.net/hsc-service-finder/"
+ni_html=get(ni_url).decode("utf-8","replace")
+# The published page's accessible table is pipe/tabular content rendered in HTML. Parse table rows/cells.
+class TableParser(HTMLParser):
+    def __init__(self): super().__init__(); self.rows=[]; self.row=None; self.cell=None
+    def handle_starttag(self,t,a):
+        if t=="tr": self.row=[]
+        elif t in ("td","th") and self.row is not None: self.cell=""
+    def handle_data(self,d):
+        if self.cell is not None: self.cell+=d
+    def handle_endtag(self,t):
+        if t in ("td","th") and self.cell is not None:
+            self.row.append(re.sub(r"\s+"," ",self.cell).strip()); self.cell=None
+        elif t=="tr" and self.row is not None:
+            if self.row: self.rows.append(self.row)
+            self.row=None
+tp=TableParser(); tp.feed(ni_html)
+ni_count=0
+for row in tp.rows:
+    if len(row)<7: continue
+    if key(row[0])!="hospital": continue
+    name,address1,address2,city,county,postcode=row[1:7]
+    add("GB","United Kingdom","UK-NI-HSCNI",ni_url,name,", ".join(x for x in (address1,address2) if x),city,postcode,"|".join((name,postcode,city)))
+    ni_count+=1
+if ni_count<25: raise RuntimeError(f"Northern Ireland HSCNI hospital source returned only {ni_count} hospitals.")
+COUNTS["UK-NI-HSCNI"]=ni_count; flush()
+# All snapshot finalizers are written only after every source passes its minimum-count guard.
+final=[]
+for source,country in [("DE-DESTatis-2025","DE"),("IT-MinSalute-2026","IT"),("UK-Scotland-PHS","GB"),("UK-NI-HSCNI","GB")]:
+    final.append(f"UPDATE institutions SET catalogue_active=0,updated_at=CURRENT_TIMESTAMP WHERE source_name={q(source)} AND country_code={q(country)} AND COALESCE(source_snapshot_id,'')<>{q(TODAY)};")
+(OUT/"finalize-national.sql").write_text("\n".join(final)+"\n",encoding="utf-8")
+print(json.dumps({"counts":COUNTS,"total":sum(COUNTS.values()),"batches":[p.name for p in FILES],"finalizer":str(OUT/"finalize-national.sql")},ensure_ascii=False))

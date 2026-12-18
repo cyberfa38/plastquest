@@ -553,6 +553,23 @@ describe("Rounds text-only social core",()=>{
     }finally{upstream.mockRestore();}
   });
 
+  it("returns Mersin and İstanbul Üniversitesi-Cerrahpaşa first for short Turkish prefixes",async()=>{
+    const member=await createUser("Turkish Prefix Searcher");
+    const mersin=await request("/api/institutions/search?q=Mer&type=university&country=TR","GET",member.cookie);
+    expect(mersin.status).toBe(200);
+    const mersinPayload=await mersin.json() as {institutions:Array<{name:string}>};
+    expect(mersinPayload.institutions[0]?.name).toBe("Mersin Üniversitesi");
+
+    const cerrahpasa=await request("/api/institutions/search?q=Cer&type=university&country=TR","GET",member.cookie);
+    expect(cerrahpasa.status).toBe(200);
+    const cerrahpasaPayload=await cerrahpasa.json() as {institutions:Array<{name:string}>};
+    expect(cerrahpasaPayload.institutions[0]?.name).toBe("İstanbul Üniversitesi-Cerrahpaşa");
+
+    const unaccented=await request("/api/institutions/search?q=Cerrahpasa&type=university&country=TR","GET",member.cookie);
+    const unaccentedPayload=await unaccented.json() as {institutions:Array<{name:string}>};
+    expect(unaccentedPayload.institutions[0]?.name).toBe("İstanbul Üniversitesi-Cerrahpaşa");
+  });
+
   it("searches only verified institutions and accepts user suggestions for review",async()=>{
     const member=await createUser("Institution Searcher");
     await env.DB.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_record_id,verification_status,last_verified_at) VALUES(?,?,?,?,?,?,?,?,?,CURRENT_TIMESTAMP)")

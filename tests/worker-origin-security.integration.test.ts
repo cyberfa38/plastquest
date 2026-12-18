@@ -83,4 +83,23 @@ describe("Worker origin and CORS security", () => {
     expect(hospitalPayload.institutions.some(item => item.name === "Dokuz Eylül Üniversitesi Araştırma ve Uygulama Hastanesi")).toBe(true);
   });
 
+
+  it("finds additional universities across different regions from the national directory", async () => {
+    for (const [query, expected] of [
+      ["Tarsus", "Tarsus Üniversitesi"],
+      ["Medipol", "İstanbul Medipol Üniversitesi"],
+      ["Katip", "İzmir Katip Çelebi Üniversitesi"],
+      ["Karadeniz", "Karadeniz Teknik Üniversitesi"],
+      ["Amasya", "Amasya Üniversitesi"],
+    ]) {
+      const response = await worker.fetch(new Request(
+        `https://example.com/api/institutions/search?q=${encodeURIComponent(query)}&type=university&country=TR`,
+        { headers: { origin: "https://example.com" } },
+      ), env);
+      expect(response.status).toBe(200);
+      const payload = await response.json() as { institutions: Array<{ name: string }> };
+      expect(payload.institutions.some(item => item.name === expected)).toBe(true);
+    }
+  });
+
 });

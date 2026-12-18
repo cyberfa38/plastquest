@@ -210,12 +210,12 @@ let turkeyCount = 0;
 for (const facility of turkeyPayload.facilities) {
   const institutionType = turkeyTypes.get(String(facility.type_en || "").trim());
   if (!institutionType) continue;
-  const name = String(facility.name || "").trim().replace(/\\s+/g, " ");
+  const name = String(facility.name || "").trim().replace(/\s+/g, " ");
   const province = String(facility.province || "").trim();
   const district = String(facility.district || "").trim();
   const address = String(facility.address || "").trim();
   if (name.length < 3 || !province) continue;
-  const normalized = name.toLocaleLowerCase("tr-TR").normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").replace(/\\s+/g, " ").trim();
+  const normalized = name.toLocaleLowerCase("tr-TR").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
   const recordKey = [normalized, province.toLocaleLowerCase("tr-TR"), district.toLocaleLowerCase("tr-TR"), institutionType].join("|");
   const recordId = createHash("sha256").update(recordKey).digest("hex").slice(0, 32);
   const id = `tr-healthtourism:${recordId}`;
@@ -226,7 +226,7 @@ for (const facility of turkeyPayload.facilities) {
   ];
   const aliases = new Set([province, district ? `${district}, ${province}` : "", address].filter(Boolean));
   for (const alias of aliases) {
-    const normalizedAlias = alias.toLocaleLowerCase("tr-TR").normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").replace(/\\s+/g, " ").trim();
+    const normalizedAlias = alias.toLocaleLowerCase("tr-TR").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
     if (!normalizedAlias || normalizedAlias === normalized) continue;
     const aliasId = `tr-healthtourism-alias:${createHash("sha256").update(recordId + "|" + normalizedAlias).digest("hex").slice(0, 32)}`;
     statements.push(`INSERT OR IGNORE INTO institution_aliases (id,institution_id,alias,normalized_alias,language_code) VALUES (${sql(aliasId)},${sql(id)},${sql(alias)},${sql(normalizedAlias)},'tr');`);

@@ -105,7 +105,8 @@ workbook_rows(de_data,"DE","DE-DESTatis-2024",de_url,1000,
  ["ort","gemeinde","sitz"],
  ["plz","postleitzahl"],
  ["krankenhausnummer","iknummer","institutionskennzeichen","ik"])
-# Italy: Ministry dataset is documented but its protected XLSX endpoint is not currently automatable.\n# Scotland: complete current NHS hospitals CSV (not acute-only).
+# Italy: Ministry dataset is documented but its protected XLSX endpoint is not currently automatable.
+# Scotland: complete current NHS hospitals CSV (not acute-only).
 sc_url="https://www.opendata.nhs.scot/dataset/cbd1802e-0e04-4282-88eb-d7bdcfb120f0/resource/c698f450-eeed-41a0-88f7-c1e40a568acc/download/hospitals.csv"
 sc_text=get(sc_url).decode("utf-8-sig")
 sc_rows=list(csv.DictReader(io.StringIO(sc_text)))
@@ -146,7 +147,7 @@ if ni_count<25: raise RuntimeError(f"Northern Ireland HSCNI hospital source retu
 COUNTS["UK-NI-HSCNI"]=ni_count; flush()
 # All snapshot finalizers are written only after every source passes its minimum-count guard.
 final=[]
-for source,country in [("DE-DESTatis-2025","DE"),("IT-MinSalute-2026","IT"),("UK-Scotland-PHS","GB"),("UK-NI-HSCNI","GB")]:
+for source,country in [("DE-DESTatis-2024","DE"),("UK-Scotland-PHS","GB"),("UK-NI-HSCNI","GB")]:
     final.append(f"UPDATE institutions SET catalogue_active=0,updated_at=CURRENT_TIMESTAMP WHERE source_name={q(source)} AND country_code={q(country)} AND COALESCE(source_snapshot_id,'')<>{q(TODAY)};")
 (OUT/"finalize-national.sql").write_text("\n".join(final)+"\n",encoding="utf-8")
 print(json.dumps({"counts":COUNTS,"total":sum(COUNTS.values()),"batches":[p.name for p in FILES],"finalizer":str(OUT/"finalize-national.sql")},ensure_ascii=False))

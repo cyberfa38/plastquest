@@ -31,4 +31,7 @@ jobs:
         run: |
           test -n "$(find .tmp-institution-import -maxdepth 1 -name 'batch-*.sql' -print -quit)"
           echo "Generated SQL batches:"
-          ls -lh .tmp-institution-import/batch-*.sql
+          test -s .tmp-institution-import/finalize-finess.sql
+          grep -q "catalogue_active=0" .tmp-institution-import/finalize-finess.sql
+          echo "FINESS snapshot finalizer generated only after successful source validation."
+          ls -lh .tmp-institution-import/batch-*.sql .tmp-institution-import/finalize-finess.sql

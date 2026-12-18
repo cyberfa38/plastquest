@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Import official national hospital registers for Germany, Italy and UK home nations."""
-import csv, hashlib, html, io, json, os, re, sys, urllib.request, urllib.parse
+import csv, hashlib, html, io, json, os, re, sys, time, urllib.request, urllib.parse, urllib.error
 from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
@@ -44,9 +44,22 @@ def flush():
     path=OUT/f"national-{len(FILES)+1:04d}.sql"
     path.write_text("\n".join(BATCH)+"\n",encoding="utf-8")
     FILES.append(path); BATCH.clear()
-def get(url):
+def get(url, attempts=4):
     req=urllib.request.Request(url,headers={"User-Agent":"PLASTQUEST-institution-directory/1.0","Accept":"*/*"})
-    with urllib.request.urlopen(req,timeout=120) as r: return r.read()
+    last_error=None
+    for attempt in range(1,attempts+1):
+        try:
+            with urllib.request.urlopen(req,timeout=120) as r: return r.read()
+        except urllib.error.HTTPError as exc:
+            if exc.code < 500 and exc.code != 429: raise
+            last_error=exc
+        except (urllib.error.URLError, TimeoutError) as exc:
+            last_error=exc
+        if attempt < attempts:
+            delay=min(15,1.5*(2**(attempt-1)))
+            print(f"Retrying {url} after transient download failure (attempt {attempt+1}/{attempts})...")
+            time.sleep(delay)
+    raise last_error or RuntimeError(f"Download failed after {attempts} attempts: {url}")
 def key(s):
     return re.sub(r"[^a-z0-9]+","",str(s or "").casefold().replace("ä","ae").replace("ö","oe").replace("ü","ue").replace("ß","ss"))
 def pick(headers, patterns):

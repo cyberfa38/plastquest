@@ -1,6 +1,6 @@
 # Global institution directory: source registry
 
-Last reviewed: 2026-12-18
+Last reviewed: 2026-12-19
 
 ## Product contract
 
@@ -43,7 +43,8 @@ ROR documentation: https://ror.readme.io/docs/rest-api, https://ror.readme.io/do
 - ULAKBİM's public university directory is used as the provenance source for the first ten Türkiye university records. The imported official display names remain in Turkish; English display names are not guessed. The source directory includes KKTC and international institutions, so only entries independently identified as Türkiye-based are seeded.
 - The official [SBÜ affiliated Ministry training hospital directory](https://sbu.edu.tr/saglik-hizmeti/saglik-uygulama-ve-arastirma-merkezleri/saglik-bakanligi-egitim-ve-arastirma-hastaneleri/) supplies hospital names and faculty-to-hospital pairs. Phase 1 seeds the first 24 listed pairs and their distinct hospital records.
 - SBÜ's own institutional overview describes these as Ministry hospitals under joint-use/affiliation protocols, not hospitals owned by the university. The schema therefore stores faculties as academic units and links them to separately selectable hospital records through `institution_affiliations.relationship_type='joint_use_affiliation'`.
-- Migration: `0059_turkey_institution_catalogue_phase1.sql`. This is a verified starter catalogue, not an exhaustive Turkish university or hospital register. Further records should be added only after source-level cross-checking and duplicate reconciliation.
+- Migrations: `0059_turkey_institution_catalogue_phase1.sql` (initial university/SBÜ affiliation seed), `0063` (additional verified university catalogue records), and `0064_turkey_ministry_hospital_catalogue_phase1.sql` (36 public hospitals curated from six provincial health directorate directories). These are verified starter records, not an exhaustive Turkish university or hospital register. Further records should be added only after source-level cross-checking and duplicate reconciliation.
+- The phase-1 public-hospital additions cover official directory entries from Ankara, Aydın, Gaziantep, Şanlıurfa, Bayburt, and Siirt. The source directory is retained per migration/PR; the records do not imply a complete Ministry of Health census.
 - Source references: https://veri.ulakbim.gov.tr/universiteler ; https://sbu.edu.tr/saglik-hizmeti/saglik-uygulama-ve-arastirma-merkezleri/saglik-bakanligi-egitim-ve-arastirma-hastaneleri/ ; https://sbu.edu.tr/universitemiz/kurumsal-bilgilerimiz/genel-bilgiler/
 
 ## Import and verification rules
@@ -63,13 +64,13 @@ ROR documentation: https://ror.readme.io/docs/rest-api, https://ror.readme.io/do
 
 1. ROR global search for universities/research organisations and healthcare organisations that ROR actually contains (20 records per page; use paging only when the query needs it).
 2. US CMS hospitals (live typeahead adapter; Medicare-registered facilities only).
-3. UK ODS (existing live typeahead adapter for England/Wales; Scotland and Northern Ireland separately).
-4. France FINESS.
-5. Germany Destatis.
-6. Italy Ministry of Health.
-7. Spain REGCESS.
-8. Türkiye national sources after access/licensing is verified.
-9. Expand other countries using the same adapter contract.
+3. UK ODS (live typeahead adapter for England/Wales; Scotland and Northern Ireland need separate sources).
+4. Spain REGCESS (live typeahead for authorised C1.1–C1.4 hospitals; full national catalogue import remains separate).
+5. France FINESS+ full-register adapter.
+6. Germany Destatis 2025 hospital workbook importer.
+7. Italy Ministry of Health full active-facility dataset.
+8. Expand Türkiye's official-source curation and reconcile duplicates across provincial directories.
+9. Add further national sources only after access, reuse terms, and type mappings are verified.
 
 ## Known implementation boundary
 
@@ -79,7 +80,10 @@ The current live directory has:
 - user institution suggestions with admin review;
 - ROR v2 search fallback for university and hospital queries, filtered by selected country and type;
 - NHS ODS typeahead for selected UK hospital searches (England/Wales coverage only);
-- CMS typeahead for US Medicare-registered hospitals (not a complete US facility register).
+- CMS typeahead for US Medicare-registered hospitals (not a complete US facility register);
+- Spain REGCESS typeahead for authorised hospital classes C1.1–C1.4;
+- scheduled Eurostat GISCO hospital snapshot imports for France, Italy, and the Netherlands;
+- manually curated, source-traceable Türkiye university and public-hospital records (see the phase notes below).
 
 The national sources above are the import roadmap, not a claim that their complete datasets are already loaded.
 

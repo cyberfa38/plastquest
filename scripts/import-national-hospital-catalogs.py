@@ -96,14 +96,10 @@ class LinkParser(HTMLParser):
     def handle_endtag(self,tag):
         if tag=="a" and self.href is not None:
             self.links.append((self.href,self.text.strip())); self.href=None
-# Germany: Destatis 2025 official national hospital directory.
-de_page="https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Gesundheit/Krankenhaeuser/Publikationen/Downloads-Krankenhaeuser/krankenhausverzeichnis-3500100257005.html"
-de_html=get(de_page).decode("utf-8","replace")
-de_links=re.findall(r"""href=["']([^"']+\.xlsx[^"']*)""",de_html,re.I)
-if not de_links: raise RuntimeError("Destatis 2025 directory page did not expose its XLSX download.")
-de_url=urllib.parse.urljoin(de_page,html.unescape(de_links[0]))
+# Germany: official Statistikportal/Destatis national directory (reference date 31 Dec 2024).
+de_url="https://www.statistikportal.de/sites/default/files/2026-06/krankenhausverzeichnis_24.xlsx"
 de_data=get(de_url)
-workbook_rows(de_data,"DE","DE-DESTatis-2025",de_url,1000,
+workbook_rows(de_data,"DE","DE-DESTatis-2024",de_url,1000,
  ["name des krankenhauses","krankenhausname","name der einrichtung","krankenhaus"],
  ["strasse","straße","anschrift","adresse"],
  ["ort","gemeinde","sitz"],

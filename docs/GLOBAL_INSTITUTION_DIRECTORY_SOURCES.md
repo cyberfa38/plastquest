@@ -116,3 +116,7 @@ The national sources above are the import roadmap, not a claim that their comple
 - Northern Ireland: HSCNI Service Finder official hospital table, category-filtered to Hospital rows: https://online.hscni.net/hsc-service-finder/
 - Import implementation: `scripts/import-national-hospital-catalogs.py` imports Germany and UK home-nation sources. It uses stable source IDs where available, deterministic fallback IDs otherwise, generates SQL batches, enforces minimum row-count guards, and writes stale-record finalizers only after all sources pass validation.
 - Scope caveat: Germany's Destatis directory includes both hospitals and preventive/rehabilitation facilities; the importer must only include rows explicitly classified as hospitals. UK Scotland list includes all NHS hospitals, not only acute hospitals. Northern Ireland Service Finder is an official HSC service list, not a complete private-sector hospital register.
+
+
+### Germany hospital-name mapping correction
+- In the Destatis 2024 `KHV_2024` sheet, the legal hospital/operator name is stored separately from the site label. The importer now uses the legal name as `official_name` and preserves the site label, postal code, city and address as searchable aliases/fields. This avoids displaying location-code strings such as `01 64646 Heppenheim` as the hospital's name.

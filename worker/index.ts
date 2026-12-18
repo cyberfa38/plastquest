@@ -3110,7 +3110,7 @@ ${chunk}`;
           if(query.length<2||!["university","hospital","clinic","research"].includes(type)||(selectedCountryCode&&!/^[A-Z]{2}$/.test(selectedCountryCode)))return json({institutions:[]});
           // Build a bounded set of equivalent spellings in JavaScript. Avoid deeply nested
           // SQLite replace() expressions (D1/SQLite has a 100-level expression-tree limit).
-          const normalizeInstitutionQuery=(value:string)=>value.toLocaleLowerCase("tr-TR").replace(/\\s+/g," ").trim();
+          const normalizeInstitutionQuery=(value:string)=>value.toLocaleLowerCase("tr-TR").replace(/\s+/g," ").trim();
           const expandInstitutionVariants=(value:string)=>{
             const map:Record<string,string[]>={i:["i","ı"],g:["g","ğ"],u:["u","ü"],s:["s","ş"],o:["o","ö"],c:["c","ç"],a:["a","á","à","ä","â"],e:["e","é","è","ë","ê"],n:["n","ñ"],y:["y","ý"],z:["z","ž"],r:["r","ř"],l:["l","ł"]};
             // Breadth-first expansion keeps alternatives from later characters reachable.
@@ -3378,7 +3378,22 @@ ${chunk}`;
               }
             }catch(error){console.warn("[PLASTQUEST institution directory REGCESS lookup]",error instanceof Error?error.message:"lookup_failed");}
           }
-          const uniqueInstitutions=Array.from(new Map((local.results||[]).map((item:any)=>[item.type+":"+item.name.toLocaleLowerCase("en-US").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim(),item])).values());
+          const institutionIdentityKey=(item:any)=>{
+            const normalizedName=String(item.name||"").toLocaleLowerCase("tr-TR").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").replace(/\\s+/g," ").trim();
+            return [item.type,String(item.countryCode||"").toUpperCase(),normalizedName].join(":");
+          };
+          const sourcePriority=(source:string)=>{
+            if(source==="ROR")return 4;
+            if(source==="NHS-ODS"||source==="CMS"||source==="REGCESS")return 3;
+            return 2;
+          };
+          const uniqueByIdentity=new Map<string,any>();
+          for(const item of (local.results||[])){
+            const key=institutionIdentityKey(item);
+            const existing=uniqueByIdentity.get(key);
+            if(!existing||sourcePriority(String(item.source||""))>sourcePriority(String(existing.source||"")))uniqueByIdentity.set(key,item);
+          }
+          const uniqueInstitutions=Array.from(uniqueByIdentity.values());
           return json({institutions:uniqueInstitutions,source:"verified-directory"});
         }
       if (url.pathname.startsWith("/api/ranking") || url.pathname.startsWith("/api/challenges") || url.pathname.startsWith("/api/boss-exams") || url.pathname.startsWith("/api/study-sessions") || url.pathname.startsWith("/api/flashcards") || url.pathname.startsWith("/api/rematch") || url.pathname.startsWith("/api/flap-drills") || url.pathname.startsWith("/api/streaks") || url.pathname.startsWith("/api/member/") || url.pathname.startsWith("/api/institutions/") || url.pathname.startsWith("/api/community/") || url.pathname.startsWith("/api/messages/")) {

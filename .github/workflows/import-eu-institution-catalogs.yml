@@ -26,7 +26,7 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
-      - name: Download and prepare official-source records
+      - name: Download GISCO and FINESS+ official-source records
         run: node scripts/import-eu-hospital-catalogs.mjs
       - name: Resolve D1 database name
         id: d1

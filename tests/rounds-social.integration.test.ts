@@ -565,6 +565,11 @@ describe("Rounds text-only social core",()=>{
     const cerrahpasaPayload=await cerrahpasa.json() as {institutions:Array<{name:string}>};
     expect(cerrahpasaPayload.institutions[0]?.name).toBe("İstanbul Üniversitesi-Cerrahpaşa");
 
+    const hospital=await request("/api/institutions/search?q=Cer&type=hospital&country=TR","GET",member.cookie);
+    expect(hospital.status).toBe(200);
+    const hospitalPayload=await hospital.json() as {institutions:Array<{name:string}>};
+    expect(hospitalPayload.institutions[0]?.name).toBe("Cerrahpaşa Tıp Fakültesi Hastanesi");
+
     const unaccented=await request("/api/institutions/search?q=Cerrahpasa&type=university&country=TR","GET",member.cookie);
     const unaccentedPayload=await unaccented.json() as {institutions:Array<{name:string}>};
     expect(unaccentedPayload.institutions[0]?.name).toBe("İstanbul Üniversitesi-Cerrahpaşa");

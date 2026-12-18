@@ -1,6 +1,6 @@
 # Global institution directory: source registry
 
-Last reviewed: 2026-12-16
+Last reviewed: 2026-12-18
 
 ## Product contract
 
@@ -37,6 +37,14 @@ ROR documentation: https://ror.readme.io/docs/rest-api, https://ror.readme.io/do
 | Spain (ES) | [REGCESS](https://www.sanidad.gob.es/estadEstudios/sistInfSanit/centrosServicios/regcess/consulta/home.htm) | National public register of authorised health centres, services, and establishments. The public search supports hospital classes C1.1–C1.4; outpatient and other facility classes are excluded from hospital results. | The Ministry permits commercial and non-commercial reuse with source and last-update attribution; preserve the source record CCN and do not imply complete coverage. | Live typeahead adapter implemented for C1.1–C1.4. Results are cached for 10 minutes and source CCN is retained. Full national catalogue import and source update-date ingestion remain separate work. |
 | Netherlands (NL) | [RIVM/VZinfo hospital locations](https://www.vzinfo.nl/documenten/ziekenhuislocaties-2025) | National hospital-location list; the published list distinguishes hospital organisations/sites and includes a reference date. It is not a full register of every healthcare provider. | VZinfo states the data are freely reusable with clear attribution. GISCO's 2023 source entry is marked Open Data. | GISCO hospital baseline scheduled import enabled. |
 | Türkiye (TR) | Ministry of Health facility directories; [SBÜ affiliated training hospitals](https://sbu.edu.tr/saglik-hizmeti/saglik-uygulama-ve-arastirma-merkezleri/saglik-bakanligi-egitim-ve-arastirma-hastaneleri/); [SHGM hospital/facility directory](https://shgmshpdb.saglik.gov.tr/Siteagaci) | Official sources are fragmented by institution type. SBÜ publishes a named list of affiliated Ministry training hospitals; SHGM pages expose province-organised facility listings. These are useful for discovery and manual cross-checking, not proof of a complete national hospital register. | Do not scrape HealthTürkiye or other portals without confirmed reuse terms/API permission. Use an authorised API, openly licensed dataset, or manually curated records with a traceable official source URL and review date. | Manual official-source curation is viable for training hospitals and selected public/private facilities; automated bulk import remains blocked pending clear dataset reuse terms. |
+
+## Türkiye catalogue: phase 1
+
+- ULAKBİM's public university directory is used as the provenance source for the first ten Türkiye university records. The imported official display names remain in Turkish; English display names are not guessed. The source directory includes KKTC and international institutions, so only entries independently identified as Türkiye-based are seeded.
+- The official [SBÜ affiliated Ministry training hospital directory](https://sbu.edu.tr/saglik-hizmeti/saglik-uygulama-ve-arastirma-merkezleri/saglik-bakanligi-egitim-ve-arastirma-hastaneleri/) supplies hospital names and faculty-to-hospital pairs. Phase 1 seeds the first 24 listed pairs and their distinct hospital records.
+- SBÜ's own institutional overview describes these as Ministry hospitals under joint-use/affiliation protocols, not hospitals owned by the university. The schema therefore stores faculties as academic units and links them to separately selectable hospital records through `institution_affiliations.relationship_type='joint_use_affiliation'`.
+- Migration: `0059_turkey_institution_catalogue_phase1.sql`. This is a verified starter catalogue, not an exhaustive Turkish university or hospital register. Further records should be added only after source-level cross-checking and duplicate reconciliation.
+- Source references: https://veri.ulakbim.gov.tr/universiteler ; https://sbu.edu.tr/saglik-hizmeti/saglik-uygulama-ve-arastirma-merkezleri/saglik-bakanligi-egitim-ve-arastirma-hastaneleri/ ; https://sbu.edu.tr/universitemiz/kurumsal-bilgilerimiz/genel-bilgiler/
 
 ## Import and verification rules
 

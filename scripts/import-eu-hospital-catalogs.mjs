@@ -13,6 +13,28 @@ const COUNTRIES = [
 const OUTPUT_DIR = process.env.INSTITUTION_IMPORT_DIR || ".tmp-institution-import";
 const BATCH_SIZE = 75;
 
+async function fetchWithRetry(url, options = {}, attempts = 4) {
+  let lastError;
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    try {
+      const response = await fetch(url, { ...options, signal: AbortSignal.timeout(120000) });
+      if (response.ok) return response;
+      const error = new Error(`Download failed: HTTP ${response.status} for ${url}`);
+      if (response.status < 500 && response.status !== 429) throw error;
+      lastError = error;
+    } catch (error) {
+      lastError = error;
+      if (error?.message?.includes("HTTP 4") && !error?.message?.includes("HTTP 429")) throw error;
+    }
+    if (attempt < attempts) {
+      const delay = Math.min(15000, 1500 * (2 ** (attempt - 1)));
+      process.stdout.write(`Retrying ${url} after transient download failure (attempt ${attempt + 1}/${attempts})...\\n`);
+      await new Promise(resolve => setTimeout(resolve, delay));
+    }
+  }
+  throw lastError || new Error(`Download failed after ${attempts} attempts: ${url}`);
+}
+
 function value(props, keys) {
   for (const key of keys) {
     const candidate = props?.[key];
@@ -80,7 +102,7 @@ function flushSync() {
 }
 for (const country of COUNTRIES) {
   const url = `https://gisco-services.ec.europa.eu/pub/healthcare/${VERSION}/geojson/${country.code}.geojson`;
-  const response = await fetch(url, { headers: { Accept: "application/geo+json, application/json" }, signal: AbortSignal.timeout(90000) });
+  const response = await fetchWithRetry(url, { headers: { Accept: "application/geo+json, application/json" } });
   if (!response.ok) throw new Error(`GISCO ${country.code} download failed: HTTP ${response.status}`);
   const payload = await response.json();
   if (!Array.isArray(payload?.features)) throw new Error(`GISCO ${country.code} response is not a GeoJSON FeatureCollection`);
@@ -98,7 +120,7 @@ for (const country of COUNTRIES) {
 await flush();
 // FINESS+ national directory: stable monthly establishments CSV.
 const finessUrl = "https://github.com/Irreductix/referentiels-sante/releases/download/donnees-du-mois/finess-etablissements.csv";
-const finessResponse = await fetch(finessUrl, { headers: { Accept: "text/csv" }, signal: AbortSignal.timeout(90000) });
+const finessResponse = await fetchWithRetry(finessUrl, { headers: { Accept: "text/csv" } });
 if (!finessResponse.ok) throw new Error(`FINESS+ download failed: HTTP ${finessResponse.status}`);
 const finessText = await finessResponse.text();
 let finessColumns = [];
@@ -190,7 +212,7 @@ process.stdout.write(`Prepared ${finessCount} active sanitary hospital records f
 // Türkiye Ministry of Health health-tourism authorisation list, transcribed to CC BY 4.0 CSV/JSON.
 // This is an additional verified subset, not a claim that it represents every licensed Turkish hospital.
 const turkeyUrl = "https://raw.githubusercontent.com/turkclinicsguide/licensed-health-tourism-facilities-turkey/main/data/licensed-health-tourism-facilities-turkey.json";
-const turkeyResponse = await fetch(turkeyUrl, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(90000) });
+const turkeyResponse = await fetchWithRetry(turkeyUrl, { headers: { Accept: "application/json" } });
 if (!turkeyResponse.ok) throw new Error(`Türkiye health facility catalogue download failed: HTTP ${turkeyResponse.status}`);
 const turkeyPayload = await turkeyResponse.json();
 if (!Array.isArray(turkeyPayload?.facilities) || turkeyPayload.facilities.length < 500) {

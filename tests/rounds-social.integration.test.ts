@@ -144,7 +144,7 @@ describe("Rounds text-only social core",()=>{
     const affiliations=await env.DB.prepare("SELECT COUNT(*) AS count FROM institution_affiliations WHERE source_name='SBÜ' AND verification_status='verified'").first<{count:number}>();
     expect(universities?.count).toBeGreaterThanOrEqual(11);
     expect(hospitals?.count).toBeGreaterThanOrEqual(24);
-    expect(affiliations?.count).toBe(24);
+    expect(affiliations?.count).toBeGreaterThanOrEqual(68);
     const bursa=await env.DB.prepare("SELECT u.unit_name,i.official_name FROM institution_affiliations a JOIN institution_academic_units u ON u.id=a.academic_unit_id JOIN institutions i ON i.id=a.institution_id WHERE a.source_record_id='003'").first<{unit_name:string;official_name:string}>();
     expect(bursa).toEqual({unit_name:"Bursa Tıp Fakültesi",official_name:"Bursa Şehir Hastanesi"});
   });

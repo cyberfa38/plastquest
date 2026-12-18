@@ -120,4 +120,21 @@ describe("Worker origin and CORS security", () => {
     }
   });
 
+
+  it("ranks official-name and alias prefix matches before substring matches", async () => {
+    for (const [query, expected] of [
+      ["Mer", "Mersin Üniversitesi"],
+      ["Cer", "İstanbul Üniversitesi-Cerrahpaşa"],
+      ["Dokuz", "Dokuz Eylül Üniversitesi"],
+    ]) {
+      const response = await worker.fetch(new Request(
+        `https://example.com/api/institutions/search?q=${encodeURIComponent(query)}&type=university&country=TR`,
+        { headers: { origin: "https://example.com" } },
+      ), env);
+      expect(response.status).toBe(200);
+      const payload = await response.json() as { institutions: Array<{ name: string }> };
+      expect(payload.institutions[0]?.name).toBe(expected);
+    }
+  });
+
 });

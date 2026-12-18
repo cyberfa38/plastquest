@@ -35,7 +35,11 @@ jobs:
         run: npm install
       - name: Download GISCO and FINESS+ official-source records
         run: node scripts/import-eu-hospital-catalogs.mjs
-      - name: Install Python workbook parser\n        run: python -m pip install --disable-pip-version-check openpyxl\n      - name: Import Germany Italy Scotland and Northern Ireland official catalogues\n        run: python scripts/import-national-hospital-catalogs.py\n      - name: Resolve D1 database name
+      - name: Install Python workbook parser
+        run: python -m pip install --disable-pip-version-check openpyxl
+      - name: Import Germany Italy Scotland and Northern Ireland official catalogues
+        run: python scripts/import-national-hospital-catalogs.py
+      - name: Resolve D1 database name
         id: d1
         run: |
           node <<'NODE'
@@ -45,7 +49,8 @@ jobs:
           if (databases.length !== 1 || !databases[0].database_name) {
             throw new Error('Expected exactly one named D1 database in wrangler.jsonc');
           }
-          fs.appendFileSync(process.env.GITHUB_OUTPUT, `database_name=${databases[0].database_name}\n`);
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `database_name=${databases[0].database_name}
+`);
           NODE
       - name: Import verified records into remote D1
         env:
@@ -57,4 +62,5 @@ jobs:
             echo "Importing $file"
             npx wrangler d1 execute "${{ steps.d1.outputs.database_name }}" --remote --config wrangler.jsonc --file "$file"
           done
-          npx wrangler d1 execute "${{ steps.d1.outputs.database_name }}" --remote --config wrangler.jsonc --file .tmp-institution-import/finalize-finess.sql\n          npx wrangler d1 execute "${{ steps.d1.outputs.database_name }}" --remote --config wrangler.jsonc --file .tmp-institution-import/finalize-national.sql
+          npx wrangler d1 execute "${{ steps.d1.outputs.database_name }}" --remote --config wrangler.jsonc --file .tmp-institution-import/finalize-finess.sql
+          npx wrangler d1 execute "${{ steps.d1.outputs.database_name }}" --remote --config wrangler.jsonc --file .tmp-institution-import/finalize-national.sql

@@ -150,7 +150,13 @@ function finessHospitalStatements(columns, cells) {
 }
 
 
-// Guard the source mapping and filtering rules with representative FINESS+ rows.
+// Guard the CSV parser, source mapping and filtering rules with representative FINESS+ rows.
+const csvFixture = '\\uFEFFfiness_et;nom_court\\r\\n"123456789";"Centre ""A"" de test"\\r\\n';
+const parsedFixture = [];
+parseDelimited(csvFixture, ";", row => parsedFixture.push(row));
+if (parsedFixture.length !== 2 || parsedFixture[1][1] !== 'Centre "A" de test') {
+  throw new Error("FINESS+ CSV parser self-test failed.");
+}
 const fixtureColumns = ["finess_et","nom_court","categorie_libelle","etat","domaine","code_postal","commune_acheminement"];
 const activeHospital = ["123456789","Centre Hospitalier de Test","Centre hospitalier (CH)","A","SAN","75001","PARIS"];
 const inactiveHospital = ["123456780","Ancien Hôpital","Centre hospitalier (CH)","I","SAN","75001","PARIS"];

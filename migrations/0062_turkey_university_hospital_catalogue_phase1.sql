@@ -3,6 +3,7 @@
 -- Hospital facilities are checked against the Ministry of Health Health Services Planning
 -- Directorate facility tree; Dokuz Eylul is additionally checked against its own hospital site.
 -- This is a verified university-hospital tranche, not yet the complete national hospital inventory.
+-- Ministry-listed joint-use hospitals are not assigned to universities unless the source explicitly establishes that relationship.
 
 INSERT OR IGNORE INTO institutions
 (id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at)

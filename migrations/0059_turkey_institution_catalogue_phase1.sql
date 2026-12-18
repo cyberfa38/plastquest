@@ -43,16 +43,16 @@ CREATE INDEX IF NOT EXISTS idx_institution_affiliations_institution
 INSERT OR IGNORE INTO institutions
   (id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at)
 VALUES
-  ('tr-uni-agu','university','TR','Türkiye','Abdullah Gül University','abdullah gül university','ULAKBIM','https://veri.ulakbim.gov.tr/universiteler','abdullah-gul-university','verified',CURRENT_TIMESTAMP),
-  ('tr-uni-acibadem','university','TR','Türkiye','Acıbadem Mehmet Ali Aydınlar University','acıbadem mehmet ali aydınlar university','ULAKBIM','https://veri.ulakbim.gov.tr/universiteler','acibadem-mehmet-ali-aydinlar-university','verified',CURRENT_TIMESTAMP),
-  ('tr-uni-adana-btu','university','TR','Türkiye','Adana Alparslan Türkeş Science and Technology University','adana alparslan türkeş science and technology university','ULAKBIM','https://veri.ulakbim.gov.tr/universiteler','adana-alparslan-turkes-science-and-technology-university','verified',CURRENT_TIMESTAMP),
-  ('tr-uni-adiyaman','university','TR','Türkiye','Adıyaman University','adiyaman university','ULAKBIM','https://veri.ulakbim.gov.tr/universiteler','adiyaman-university','verified',CURRENT_TIMESTAMP),
-  ('tr-uni-afyon-kocatepe','university','TR','Türkiye','Afyon Kocatepe University','afyon kocatepe university','ULAKBIM','https://veri.ulakbim.gov.tr/universiteler','afyon-kocatepe-university','verified',CURRENT_TIMESTAMP),
-  ('tr-uni-afyon-saglik','university','TR','Türkiye','Afyonkarahisar Health Sciences University','afyonkarahisar health sciences university','ULAKBIM','https://veri.ulakbim.gov.tr/universiteler','afyonkarahisar-health-sciences-university','verified',CURRENT_TIMESTAMP),
-  ('tr-uni-agri','university','TR','Türkiye','Ağrı İbrahim Çeçen University','ağrı ibrahim çeçen university','ULAKBIM','https://veri.ulakbim.gov.tr/universiteler','agri-ibrahim-cecen-university','verified',CURRENT_TIMESTAMP),
-  ('tr-uni-akdeniz','university','TR','Türkiye','Akdeniz University','akdeniz university','ULAKBIM','https://veri.ulakbim.gov.tr/universiteler','akdeniz-university','verified',CURRENT_TIMESTAMP),
-  ('tr-uni-aksaray','university','TR','Türkiye','Aksaray University','aksaray university','ULAKBIM','https://veri.ulakbim.gov.tr/universiteler','aksaray-university','verified',CURRENT_TIMESTAMP),
-  ('tr-uni-alanya-alaaddin','university','TR','Türkiye','Alanya Alaaddin Keykubat University','alanya alaaddin keykubat university','ULAKBIM','https://veri.ulakbim.gov.tr/universiteler','alanya-alaaddin-keykubat-university','verified',CURRENT_TIMESTAMP),
+  ('tr-uni-agu','university','TR','Türkiye','Abdullah Gül Üniversitesi','abdullah gül üniversitesi','ULAKBIM','https://veri.ulakbim.gov.tr/universiteler','abdullah-gul-university','verified',CURRENT_TIMESTAMP),
+  ('tr-uni-acibadem','university','TR','Türkiye','Acıbadem Mehmet Ali Aydınlar Üniversitesi','acıbadem mehmet ali aydınlar üniversitesi','ULAKBIM','https://veri.ulakbim.gov.tr/universiteler','acibadem-mehmet-ali-aydinlar-university','verified',CURRENT_TIMESTAMP),
+  ('tr-uni-adana-btu','university','TR','Türkiye','Adana Alparslan Türkeş Bilim ve Teknoloji Üniversitesi','adana alparslan türkeş bilim ve teknoloji üniversitesi','ULAKBIM','https://veri.ulakbim.gov.tr/universiteler','adana-alparslan-turkes-science-and-technology-university','verified',CURRENT_TIMESTAMP),
+  ('tr-uni-adiyaman','university','TR','Türkiye','Adıyaman Üniversitesi','adiyaman üniversitesi','ULAKBIM','https://veri.ulakbim.gov.tr/universiteler','adiyaman-university','verified',CURRENT_TIMESTAMP),
+  ('tr-uni-afyon-kocatepe','university','TR','Türkiye','Afyon Kocatepe Üniversitesi','afyon kocatepe üniversitesi','ULAKBIM','https://veri.ulakbim.gov.tr/universiteler','afyon-kocatepe-university','verified',CURRENT_TIMESTAMP),
+  ('tr-uni-afyon-saglik','university','TR','Türkiye','Afyonkarahisar Sağlık Bilimleri Üniversitesi','afyonkarahisar sağlık bilimleri üniversitesi','ULAKBIM','https://veri.ulakbim.gov.tr/universiteler','afyonkarahisar-health-sciences-university','verified',CURRENT_TIMESTAMP),
+  ('tr-uni-agri','university','TR','Türkiye','Ağrı İbrahim Çeçen Üniversitesi','ağrı ibrahim çeçen üniversitesi','ULAKBIM','https://veri.ulakbim.gov.tr/universiteler','agri-ibrahim-cecen-university','verified',CURRENT_TIMESTAMP),
+  ('tr-uni-akdeniz','university','TR','Türkiye','Akdeniz Üniversitesi','akdeniz üniversitesi','ULAKBIM','https://veri.ulakbim.gov.tr/universiteler','akdeniz-university','verified',CURRENT_TIMESTAMP),
+  ('tr-uni-aksaray','university','TR','Türkiye','Aksaray Üniversitesi','aksaray üniversitesi','ULAKBIM','https://veri.ulakbim.gov.tr/universiteler','aksaray-university','verified',CURRENT_TIMESTAMP),
+  ('tr-uni-alanya-alaaddin','university','TR','Türkiye','Alanya Alaaddin Keykubat Üniversitesi','alanya alaaddin keykubat üniversitesi','ULAKBIM','https://veri.ulakbim.gov.tr/universiteler','alanya-alaaddin-keykubat-university','verified',CURRENT_TIMESTAMP),
   ('tr-uni-sbu','university','TR','Türkiye','University of Health Sciences','university of health sciences','official-curated','https://www.sbu.edu.tr/universitemiz/kurumsal-bilgilerimiz/genel-bilgiler/','sbu-turkiye','verified',CURRENT_TIMESTAMP);
 
 INSERT OR IGNORE INTO institution_aliases(id,institution_id,alias,normalized_alias,language_code) VALUES

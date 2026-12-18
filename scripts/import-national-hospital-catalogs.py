@@ -56,7 +56,6 @@ def pick(headers, patterns):
     return None
 def workbook_rows(data, country, source, source_url, min_count, name_patterns, address_patterns, city_patterns, postcode_patterns, id_patterns=(), allow_sheet=None):
     wb=load_workbook(io.BytesIO(data),read_only=True,data_only=True)
-    print(f"{source} workbook sheets: {wb.sheetnames}")
     count=0; diagnostics=[]
     for ws in wb.worksheets:
         if allow_sheet and not allow_sheet(ws.title): continue
@@ -72,7 +71,6 @@ def workbook_rows(data, country, source, source_url, min_count, name_patterns, a
         if header is None:
             diagnostics.append({"sheet":ws.title,"sample":sample}); continue
         ni,ai,ci,pi,ri=indices
-        print(f"{source} sheet {ws.title}: header={header[:20]}")
         for row in row_iter:
             vals=[str(v).strip() if v is not None else "" for v in row]
             if ni>=len(vals): continue
@@ -99,14 +97,29 @@ class LinkParser(HTMLParser):
         if tag=="a" and self.href is not None:
             self.links.append((self.href,self.text.strip())); self.href=None
 # Germany: official Statistikportal/Destatis national directory (reference date 31 Dec 2024).
+# KHV_2024 contains hospitals; RHV_2024 is the separate prevention/rehabilitation sheet and is intentionally excluded.
 de_url="https://www.statistikportal.de/sites/default/files/2026-06/krankenhausverzeichnis_24.xlsx"
-de_data=get(de_url)
-workbook_rows(de_data,"DE","DE-DESTatis-2024",de_url,1000,
- ["name des krankenhauses","krankenhausname","name der einrichtung","krankenhaus"],
- ["strasse","straße","anschrift","adresse"],
- ["ort","gemeinde","sitz"],
- ["plz","postleitzahl"],
- ["krankenhausnummer","iknummer","institutionskennzeichen","ik"])
+de_wb=load_workbook(io.BytesIO(get(de_url)),read_only=True,data_only=True)
+if " KHV_2024" not in de_wb.sheetnames:
+    raise RuntimeError(f"Destatis workbook has no expected hospital sheet: {de_wb.sheetnames}")
+de_count=0
+for row in de_wb[" KHV_2024"].iter_rows(values_only=True):
+    if len(row)<10: continue
+    hospital_code="|".join(str(x or "").strip() for x in row[:4])
+    if not hospital_code.replace("|","").isdigit(): continue
+    legal_name=str(row[4] or "").strip()
+    site_name=str(row[5] or "").strip()
+    name=site_name or legal_name
+    street=" ".join(str(x or "").strip() for x in row[6:8]).strip()
+    postcode=str(row[8] or "").strip()
+    city=str(row[9] or "").strip()
+    if len(name)<3 or not postcode or not city: continue
+    add("DE","Germany","DE-DESTatis-2024",de_url,name,street,city,postcode,hospital_code,[legal_name])
+    de_count+=1
+if de_count<1000: raise RuntimeError(f"Destatis KHV_2024 produced only {de_count} hospital sites.")
+COUNTS["DE-DESTatis-2024"]=de_count
+flush()
+print(f"DE-DESTatis-2024 imported {de_count} hospital sites; RHV_2024 rehabilitation sheet excluded.")
 # Italy: Ministry dataset is documented but its protected XLSX endpoint is not currently automatable.
 # Scotland: complete current NHS hospitals CSV (not acute-only).
 sc_url="https://www.opendata.nhs.scot/dataset/cbd1802e-0e04-4282-88eb-d7bdcfb120f0/resource/c698f450-eeed-41a0-88f7-c1e40a568acc/download/hospitals.csv"

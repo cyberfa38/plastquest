@@ -105,24 +105,7 @@ workbook_rows(de_data,"DE","DE-DESTatis-2024",de_url,1000,
  ["ort","gemeinde","sitz"],
  ["plz","postleitzahl"],
  ["krankenhausnummer","iknummer","institutionskennzeichen","ik"])
-# Italy: resolve the current official active inpatient-facility XLSX from Ministry page.
-it_page="https://www.salute.gov.it/new/it/banche-dati/elenco-aziende-sanitarie-locali-e-strutture-di-ricovero/"
-page=get(it_page).decode("utf-8","replace")
-lp=LinkParser(); lp.feed(page)
-candidates=[html.unescape(h) for h,t in lp.links if "xlsx" in h.lower() and ("Strutture" in t or "ricovero" in t.lower() or "2026" in t)]
-if not candidates:
-    # Search encoded hrefs if the CMS emits an unlabelled download button.
-    candidates=re.findall(r'href=["\']([^"\']+\.xlsx[^"\']*)',page,re.I)
-if not candidates: raise RuntimeError("Could not resolve Ministry of Health Italy active inpatient-facility XLSX from official page.")
-it_url=urllib.parse.urljoin(it_page,candidates[0])
-it_data=get(it_url)
-workbook_rows(it_data,"IT","IT-MinSalute-2026",it_url,500,
- ["denominazione struttura","denominazione presidio","denominazione","struttura di ricovero","nome struttura"],
- ["indirizzo","via","ubicazione"],
- ["comune","localita","località"],
- ["cap","codice postale"],
- ["codice struttura","codice presidio","codice"])
-# Scotland: complete current NHS hospitals CSV (not acute-only).
+# Italy: Ministry dataset is documented but its protected XLSX endpoint is not currently automatable.\n# Scotland: complete current NHS hospitals CSV (not acute-only).
 sc_url="https://www.opendata.nhs.scot/dataset/cbd1802e-0e04-4282-88eb-d7bdcfb120f0/resource/c698f450-eeed-41a0-88f7-c1e40a568acc/download/hospitals.csv"
 sc_text=get(sc_url).decode("utf-8-sig")
 sc_rows=list(csv.DictReader(io.StringIO(sc_text)))

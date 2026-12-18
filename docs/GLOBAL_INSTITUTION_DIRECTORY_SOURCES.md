@@ -107,3 +107,12 @@ The national sources above are the import roadmap, not a claim that their comple
 - Machine-readable transcription: TurkClinics Guide dataset, accessed 29 October 2026, CC BY 4.0: https://github.com/turkclinicsguide/licensed-health-tourism-facilities-turkey
 - 680 facilities across 55 provinces: 545 hospitals (including dental and university hospitals) and 135 medical centres. Imported as hospital/clinic records respectively.
 - This is a health-tourism-authorised subset and is not a complete national register of all licensed Turkish hospitals. It supplements the curated provincial and university sources; do not infer that absence means a facility is unlicensed.
+
+
+## National hospital catalogues – Germany, Italy and UK home nations
+- Germany: Destatis 2025 national directory (reference date 31 December 2025), official XLSX, unrestricted reuse with attribution: https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Gesundheit/Krankenhaeuser/Publikationen/Downloads-Krankenhaeuser/krankenhausverzeichnis-3500100257005.html
+- Italy: Ministry of Health / NSIS active public and private inpatient facilities at 1 October 2026, annual official XLSX: https://www.salute.gov.it/new/it/banche-dati/elenco-aziende-sanitarie-locali-e-strutture-di-ricovero/
+- Scotland: Public Health Scotland current NHS hospitals CSV, all open NHS hospitals (not acute-only), monthly snapshot, UK Open Government Licence: https://www.opendata.nhs.scot/dataset/hospital-codes
+- Northern Ireland: HSCNI Service Finder official hospital table, category-filtered to Hospital rows: https://online.hscni.net/hsc-service-finder/
+- Import implementation: `scripts/import-national-hospital-catalogs.py`. It uses stable source IDs where available, deterministic fallback IDs otherwise, generates SQL batches, enforces minimum row-count guards, and writes stale-record finalizers only after all sources pass validation.
+- Scope caveat: Germany's Destatis directory includes both hospitals and preventive/rehabilitation facilities; the importer must only include rows explicitly classified as hospitals. UK Scotland list includes all NHS hospitals, not only acute hospitals. Northern Ireland Service Finder is an official HSC service list, not a complete private-sector hospital register.

@@ -4153,8 +4153,12 @@ ${chunk}`;
         }
         if(url.pathname==="/api/ranking/friends/request" && request.method==="POST"){
           let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
-          const name=String(body.displayName||"").trim();if(name.length<2||name.length>60)return json({error:"invalid_display_name"},400);
-          const target=await env.DB!.prepare("SELECT user_id,display_name FROM member_profiles WHERE display_name=? AND (ranking_public=1 OR professional_profile_public=1) AND user_id<>? LIMIT 1").bind(name,user.id).first<{user_id:string;display_name:string}>();
+          const targetUserId=typeof body.userId==="string"?body.userId.trim():"";
+          const name=String(body.displayName||"").trim();
+          if(targetUserId.length>128||(!targetUserId&&(name.length<2||name.length>60)))return json({error:"invalid_target"},400);
+          const target=targetUserId
+            ? await env.DB!.prepare("SELECT user_id,display_name FROM member_profiles WHERE user_id=? AND (ranking_public=1 OR professional_profile_public=1) AND user_id<>? LIMIT 1").bind(targetUserId,user.id).first<{user_id:string;display_name:string}>()
+            : await env.DB!.prepare("SELECT user_id,display_name FROM member_profiles WHERE display_name=? AND (ranking_public=1 OR professional_profile_public=1) AND user_id<>? LIMIT 1").bind(name,user.id).first<{user_id:string;display_name:string}>();
           if(!target)return json({error:"member_not_found"},404);
           const blocked=await env.DB!.prepare("SELECT 1 FROM member_friends WHERE status='blocked' AND ((user_id=? AND friend_user_id=?) OR (user_id=? AND friend_user_id=?)) LIMIT 1").bind(user.id,target.user_id,target.user_id,user.id).first();
           if(blocked)return json({error:"member_blocked"},403);

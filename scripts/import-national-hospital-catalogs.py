@@ -173,9 +173,65 @@ for row in tp.rows:
     ni_count+=1
 if ni_count<25: raise RuntimeError(f"Northern Ireland HSCNI hospital source returned only {ni_count} hospitals.")
 COUNTS["UK-NI-HSCNI"]=ni_count; flush()
+# United States: CMS Hospital General Information national register.
+# The dataset ID is stable; index 0 is the current CSV distribution. Page the official API in bounded batches.
+cms_api_base="https://data.cms.gov/provider-data/api/1/datastore/query/xubh-q36u/0"
+cms_source_url="https://data.cms.gov/provider-data/dataset/xubh-q36u"
+cms_rows=[]; cms_total=None; cms_limit=1000; cms_offset=0
+while cms_offset < 10000:
+    cms_query=urllib.parse.urlencode({"limit":str(cms_limit),"offset":str(cms_offset)})
+    cms_payload=json.loads(get(cms_api_base+"?"+cms_query))
+    page=cms_payload.get("data") if isinstance(cms_payload.get("data"),list) else cms_payload.get("results")
+    if not isinstance(page,list):
+        raise RuntimeError(f"CMS API returned an unexpected response at offset {cms_offset}: {list(cms_payload)[:12]}")
+    if cms_total is None:
+        try: cms_total=int(cms_payload.get("count") or cms_payload.get("total") or 0)
+        except (TypeError,ValueError): cms_total=None
+    cms_rows.extend(page)
+    if not page or len(page)<cms_limit: break
+    cms_offset+=len(page)
+if cms_total is not None and cms_total>0 and len(cms_rows)<cms_total:
+    raise RuntimeError(f"CMS API pagination incomplete: received {len(cms_rows)} of {cms_total} records.")
+cms_seen=set(); cms_count=0
+for row in cms_rows:
+    facility_id=str(row.get("facility_id") or "").strip()
+    name=str(row.get("facility_name") or "").strip()
+    if not facility_id or not name or facility_id in cms_seen: continue
+    cms_seen.add(facility_id)
+    city=str(row.get("citytown") or "").strip()
+    state=str(row.get("state") or "").strip()
+    postcode=str(row.get("zip_code") or "").strip()
+    address=str(row.get("address") or "").strip()
+    phone=str(row.get("telephone_number") or "").strip()
+    hospital_type=str(row.get("hospital_type") or "").strip()
+    aliases=[", ".join(x for x in (city,state) if x), " ".join(x for x in (postcode,city,state) if x), phone, hospital_type]
+    normalized=norm(name)
+    cms_id="cms:"+facility_id
+    BATCH.append(
+      "INSERT INTO institutions (id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at,updated_at,catalogue_active,source_snapshot_id) "
+      f"VALUES ({q(cms_id)},'hospital','US','United States',{q(name)},{q(normalized)},'CMS',{q(cms_source_url)},{q(facility_id)},'verified',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP,1,{q(TODAY)}) "
+      "ON CONFLICT(source_name,source_record_id) DO UPDATE SET official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified',last_verified_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP,catalogue_active=1,source_snapshot_id=excluded.source_snapshot_id;"
+    )
+    seen_aliases=set()
+    for alias in aliases+[address,city,postcode]:
+        alias=re.sub(r"\\s+"," ",str(alias or "")).strip()
+        alias_normalized=norm(alias)
+        if not alias_normalized or alias_normalized==normalized or alias_normalized in seen_aliases: continue
+        seen_aliases.add(alias_normalized)
+        alias_id=hashlib.sha256((cms_id+"|"+alias_normalized).encode()).hexdigest()[:32]
+        BATCH.append(f"INSERT OR IGNORE INTO institution_aliases (id,institution_id,alias,normalized_alias,language_code) VALUES ({q('CMS-alias:'+alias_id)},{q(cms_id)},{q(alias)},{q(alias_normalized)},'en');")
+    cms_count+=1
+    if len(BATCH)>=1000: flush()
+if cms_count<4000:
+    raise RuntimeError(f"CMS Hospital General Information returned only {cms_count} unique facilities; expected >= 4000. Refusing partial US catalogue import.")
+if cms_total is not None and cms_total>0 and cms_count!=cms_total:
+    raise RuntimeError(f"CMS unique facility count {cms_count} does not match API total {cms_total}.")
+COUNTS["US-CMS-Hospital-General-Information"]=cms_count
+flush()
+print(f"US-CMS-Hospital-General-Information imported {cms_count} unique Medicare-registered hospital records from the current CMS API distribution.")
 # All snapshot finalizers are written only after every source passes its minimum-count guard.
 final=[]
-for source,country in [("DE-DESTatis-2024","DE"),("UK-Scotland-PHS","GB"),("UK-NI-HSCNI","GB")]:
+for source,country in [("DE-DESTatis-2024","DE"),("UK-Scotland-PHS","GB"),("UK-NI-HSCNI","GB"),("CMS","US")]:
     final.append(f"UPDATE institutions SET catalogue_active=0,updated_at=CURRENT_TIMESTAMP WHERE source_name={q(source)} AND country_code={q(country)} AND COALESCE(source_snapshot_id,'')<>{q(TODAY)};")
 (OUT/"finalize-national.sql").write_text("\n".join(final)+"\n",encoding="utf-8")
 print(json.dumps({"counts":COUNTS,"total":sum(COUNTS.values()),"batches":[p.name for p in FILES],"finalizer":str(OUT/"finalize-national.sql")},ensure_ascii=False))

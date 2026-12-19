@@ -6,6 +6,7 @@ on:
       - "scripts/import-eu-hospital-catalogs.mjs"
       - "scripts/import-national-hospital-catalogs.py"
       - ".github/workflows/import-eu-institution-catalogs.yml"
+      - ".github/workflows/refresh-institution-directory.yml"
       - ".github/workflows/validate-institution-import.yml"
   workflow_dispatch:
 
@@ -43,4 +44,5 @@ jobs:
           grep -q "DE-DESTatis-2024" .tmp-institution-import/finalize-national.sql
           grep -q "UK-Scotland-PHS" .tmp-institution-import/finalize-national.sql
           grep -q "UK-NI-HSCNI" .tmp-institution-import/finalize-national.sql
+          grep -q "source_name='CMS'" .tmp-institution-import/finalize-national.sql
           ls -lh .tmp-institution-import/*.sql

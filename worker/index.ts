@@ -3108,24 +3108,19 @@ ${chunk}`;
           const type=(url.searchParams.get("type")||"").trim();
           const selectedCountryCode=(url.searchParams.get("country")||"").trim().toUpperCase();
           if(query.length<2||!["university","hospital","clinic","research"].includes(type)||(selectedCountryCode&&!/^[A-Z]{2}$/.test(selectedCountryCode)))return json({institutions:[]});
-          // Build a bounded set of equivalent spellings in JavaScript. Avoid deeply nested
-          // SQLite replace() expressions (D1/SQLite has a 100-level expression-tree limit).
-          const normalizeInstitutionQuery=(value:string)=>value.toLocaleLowerCase("tr-TR").replace(/\s+/g," ").trim();
+          // Keep typeahead SQL small: generate the original spelling plus a bounded
+          // set of single-character diacritic alternatives. The previous breadth-first
+          // Cartesian expansion produced up to 80 VALUES rows for every keystroke.
+          const normalizeInstitutionQuery=(value:string)=>value.toLocaleLowerCase("tr-TR").replace(/\\s+/g," ").trim();
           const expandInstitutionVariants=(value:string)=>{
-            const map:Record<string,string[]>={i:["i","ı"],g:["g","ğ"],u:["u","ü"],s:["s","ş"],o:["o","ö"],c:["c","ç"],a:["a","á","à","ä","â"],e:["e","é","è","ë","ê"],n:["n","ñ"],y:["y","ý"],z:["z","ž"],r:["r","ř"],l:["l","ł"]};
-            // Breadth-first expansion keeps alternatives from later characters reachable.
-            // A left-to-right Cartesian product truncated at 80 can silently discard
-            // the only spelling that matches an accent near the end of a long query.
+            const map:Record<string,string[]>={i:["ı"],g:["ğ"],u:["ü"],s:["ş"],o:["ö"],c:["ç"],a:["á","à","ä","â"],e:["é","è","ë","ê"],n:["ñ"],y:["ý"],z:["ž"],r:["ř"],l:["ł"]};
             const variants=[value];
             const seen=new Set(variants);
-            for(let cursor=0;cursor<variants.length&&variants.length<80;cursor++){
-              const current=variants[cursor];
-              for(let index=0;index<current.length&&variants.length<80;index++){
-                const choices=map[current[index]]||[];
-                for(const choice of choices){
-                  const candidate=current.slice(0,index)+choice+current.slice(index+1);
-                  if(!seen.has(candidate)){seen.add(candidate);variants.push(candidate);if(variants.length>=80)break;}
-                }
+            for(let index=0;index<value.length&&variants.length<24;index++){
+              for(const choice of map[value[index]]||[]){
+                const candidate=value.slice(0,index)+choice+value.slice(index+1);
+                if(!seen.has(candidate)){seen.add(candidate);variants.push(candidate);}
+                if(variants.length>=24)break;
               }
             }
             return variants;
@@ -3133,10 +3128,10 @@ ${chunk}`;
           const normalizedQuery=normalizeInstitutionQuery(query);
           const queryVariants=expandInstitutionVariants(normalizedQuery);
           const variantRows=queryVariants.map(()=>"(?)").join(",");
-          const readLocal=()=>env.DB!.prepare(`WITH query_variants(value) AS (VALUES ${variantRows}) SELECT DISTINCT i.id,i.institution_type AS type,i.country_code AS countryCode,i.country_name AS countryName,i.official_name AS name,i.source_name AS source FROM institutions i LEFT JOIN institution_aliases a ON a.institution_id=i.id WHERE i.catalogue_active=1 AND i.verification_status='verified' AND i.institution_type=? AND (?='' OR i.country_code=?) AND EXISTS (SELECT 1 FROM query_variants q WHERE instr(lower(i.normalized_name),q.value)>0 OR instr(lower(a.normalized_alias),q.value)>0) ORDER BY
+          const readLocal=()=>env.DB!.prepare(`WITH query_variants(value) AS (VALUES ${variantRows}) SELECT i.id,i.institution_type AS type,i.country_code AS countryCode,i.country_name AS countryName,i.official_name AS name,i.source_name AS source FROM institutions i WHERE i.catalogue_active=1 AND i.verification_status='verified' AND i.institution_type=? AND (?='' OR i.country_code=?) AND (EXISTS (SELECT 1 FROM query_variants q WHERE instr(lower(i.normalized_name),q.value)>0) OR EXISTS (SELECT 1 FROM institution_aliases a JOIN query_variants q ON instr(lower(a.normalized_alias),q.value)>0 WHERE a.institution_id=i.id)) ORDER BY
             CASE
               WHEN EXISTS (SELECT 1 FROM query_variants q WHERE substr(lower(i.normalized_name),1,length(q.value))=q.value) THEN 0
-              WHEN EXISTS (SELECT 1 FROM query_variants q WHERE EXISTS (SELECT 1 FROM institution_aliases pa WHERE pa.institution_id=i.id AND substr(lower(pa.normalized_alias),1,length(q.value))=q.value)) THEN 1
+              WHEN EXISTS (SELECT 1 FROM institution_aliases pa JOIN query_variants q ON substr(lower(pa.normalized_alias),1,length(q.value))=q.value WHERE pa.institution_id=i.id) THEN 1
               ELSE 2
             END,
             length(i.official_name), i.official_name LIMIT 5000`)

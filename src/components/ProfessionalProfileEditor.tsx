@@ -75,6 +75,7 @@ export default function ProfessionalProfileEditor() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState("");
+  const [isEditing, setIsEditing] = useState(true);
   const countries = useMemo(() => COUNTRY_CODES.map(code => ({ code, name: countryNameFor(code) })).sort((a,b) => a.name.localeCompare(b.name)), []);
   useEffect(() => {
     let active = true;

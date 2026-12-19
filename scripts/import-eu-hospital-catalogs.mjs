@@ -216,7 +216,9 @@ process.stdout.write(`Prepared ${finessCount} active sanitary hospital records f
 const turkeyUrl = "https://raw.githubusercontent.com/turkclinicsguide/licensed-health-tourism-facilities-turkey/main/data/licensed-health-tourism-facilities-turkey.json";
 const turkeyResponse = await fetchWithRetry(turkeyUrl, { headers: { Accept: "application/json" } });
 if (!turkeyResponse.ok) throw new Error(`Türkiye health facility catalogue download failed: HTTP ${turkeyResponse.status}`);
-const turkeyPayload = await turkeyResponse.json();
+const turkeyRaw = Buffer.from(await turkeyResponse.arrayBuffer());
+const turkeySnapshotId = createHash("sha256").update(turkeyRaw).digest("hex").slice(0, 20);
+const turkeyPayload = JSON.parse(turkeyRaw.toString("utf8"));
 if (!Array.isArray(turkeyPayload?.facilities) || turkeyPayload.facilities.length < 500) {
   throw new Error("Türkiye health facility catalogue schema/count validation failed; refusing partial import.");
 }
@@ -246,7 +248,7 @@ for (const facility of turkeyPayload.facilities) {
   const sourceUrl = "https://shgmturizmdb.saglik.gov.tr/TR-25360/yetkili-saglik-tesisleri-ve-araci-kuruluslar.html";
   const sourceName = "TR-HealthTourism-2026";
   const statements = [
-    `INSERT INTO institutions (id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at,updated_at,catalogue_active,source_snapshot_id) VALUES (${sql(id)},${sql(institutionType)},'TR','Türkiye',${sql(name)},${sql(normalized)},${sql(sourceName)},${sql(sourceUrl)},${sql(recordId)},'verified',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP,1,'2026-10-29') ON CONFLICT(source_name,source_record_id) DO UPDATE SET official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified',last_verified_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP,catalogue_active=1,source_snapshot_id=excluded.source_snapshot_id WHERE institutions.official_name IS NOT excluded.official_name OR institutions.normalized_name IS NOT excluded.normalized_name OR institutions.source_url IS NOT excluded.source_url OR institutions.catalogue_active IS NOT 1 OR institutions.source_snapshot_id IS NOT excluded.source_snapshot_id;`
+    `INSERT INTO institutions (id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at,updated_at,catalogue_active,source_snapshot_id) VALUES (${sql(id)},${sql(institutionType)},'TR','Türkiye',${sql(name)},${sql(normalized)},${sql(sourceName)},${sql(sourceUrl)},${sql(recordId)},'verified',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP,1,${sql(turkeySnapshotId)}) ON CONFLICT(source_name,source_record_id) DO UPDATE SET official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified',last_verified_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP,catalogue_active=1,source_snapshot_id=excluded.source_snapshot_id WHERE institutions.official_name IS NOT excluded.official_name OR institutions.normalized_name IS NOT excluded.normalized_name OR institutions.source_url IS NOT excluded.source_url OR institutions.catalogue_active IS NOT 1 OR institutions.source_snapshot_id IS NOT excluded.source_snapshot_id;`
   ];
   const aliases = new Set([province, district ? `${district}, ${province}` : "", address].filter(Boolean));
   for (const alias of aliases) {

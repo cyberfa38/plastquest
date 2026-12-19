@@ -207,6 +207,7 @@ for row in cms_rows:
     aliases=[", ".join(x for x in (city,state) if x), " ".join(x for x in (postcode,city,state) if x), phone, hospital_type]
     add("US","United States","US-CMS-Hospital-General-Information",cms_source_url,name,address,city,postcode,facility_id,aliases)
     cms_count+=1
+    if len(BATCH)>=1000: flush()
 if cms_count<4000:
     raise RuntimeError(f"CMS Hospital General Information returned only {cms_count} unique facilities; expected >= 4000. Refusing partial US catalogue import.")
 if cms_total is not None and cms_total>0 and cms_count!=cms_total:

@@ -30,7 +30,7 @@ function countryCodeFromName(countryName: string) {
   }
   return '';
 }
-const emptyProfile: Profile = { countryName: "", universityName: "", currentInstitutionName: "", professionalProfilePublic: true, showCountry: false, showUniversity: false, showInstitution: false };
+const emptyProfile: Profile = { countryName: "", universityName: "", currentInstitutionName: "", professionalProfilePublic: true, showCountry: true, showUniversity: true, showInstitution: true };
 function InstitutionPicker({ label, type, countryName, value, onChange, t }: { label: string; type: 'university' | 'hospital'; countryName: string; value: string; onChange: (value: string) => void; t: (key: string) => string }) {
   const [results, setResults] = useState<Institution[]>([]);
   const [loading, setLoading] = useState(false);

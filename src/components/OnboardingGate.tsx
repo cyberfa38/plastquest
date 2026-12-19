@@ -76,9 +76,9 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
   const [universityName,setUniversityName]=useState('');
   const [currentInstitutionName,setCurrentInstitutionName]=useState('');
   const [professionalProfilePublic,setProfessionalProfilePublic]=useState(true);
-  const [showCountry,setShowCountry]=useState(false);
-  const [showUniversity,setShowUniversity]=useState(false);
-  const [showInstitution,setShowInstitution]=useState(false);
+  const [showCountry,setShowCountry]=useState(true);
+  const [showUniversity,setShowUniversity]=useState(true);
+  const [showInstitution,setShowInstitution]=useState(true);
   const finish = async () => {
     try {
       localStorage.setItem(DONE_KEY, 'complete');

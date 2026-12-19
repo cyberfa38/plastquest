@@ -301,3 +301,9 @@
 .rounds-message-compose button:disabled{opacity:.45;cursor:not-allowed}
 .rounds-muted{color:var(--pq-content-secondary,var(--text-muted));font-size:12px;line-height:1.5}
 @media(max-width:680px){.rounds-messages-layout{grid-template-columns:1fr;min-height:0}.rounds-conversation-list{max-height:220px;border-right:0;border-bottom:1px solid var(--pq-border-subtle,var(--border))}.rounds-message-thread{min-height:430px}.rounds-message-history{min-height:260px;max-height:420px}.rounds-message-compose{padding:10px}.rounds-message-compose button{padding:0 11px}}
+
+
+/* Quick colleague-discovery shortcuts */
+.rounds-discovery-shortcuts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.rounds-discovery-shortcuts button{border:1px solid var(--rounds-border,rgba(128,128,128,.28));background:var(--rounds-surface,transparent);color:inherit;border-radius:999px;padding:8px 13px;font:inherit;font-size:12px;font-weight:650;cursor:pointer;transition:background .15s,border-color .15s}
+.rounds-discovery-shortcuts button:hover,.rounds-discovery-shortcuts button.active{border-color:var(--rounds-accent,currentColor);background:var(--rounds-accent-soft,rgba(128,128,128,.12))}

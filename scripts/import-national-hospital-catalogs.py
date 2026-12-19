@@ -29,7 +29,7 @@ def add(country, country_name, source, source_url, name, address="", city="", po
     BATCH.append(
       "INSERT INTO institutions (id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at,updated_at,catalogue_active,source_snapshot_id) "
       f"VALUES ({q(iid)},'hospital',{q(country)},{q(country_name)},{q(name)},{q(normalized)},{q(source)},{q(source_url)},{q(rid)},'verified',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP,1,{q(SNAPSHOT_ID)}) "
-      "ON CONFLICT(source_name,source_record_id) DO UPDATE SET official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified',last_verified_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP,catalogue_active=1,source_snapshot_id=excluded.source_snapshot_id;"
+      "ON CONFLICT(source_name,source_record_id) DO UPDATE SET official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified',last_verified_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP,catalogue_active=1,source_snapshot_id=excluded.source_snapshot_id WHERE institutions.official_name<>excluded.official_name OR institutions.normalized_name<>excluded.normalized_name OR institutions.source_url<>excluded.source_url OR institutions.verification_status<>'verified' OR institutions.catalogue_active<>1 OR COALESCE(institutions.source_snapshot_id,'')<>COALESCE(excluded.source_snapshot_id,'');"
     )
     vals = list(aliases) + [address, city, postcode, " ".join(x for x in (postcode,city) if x)]
     seen=set()
@@ -219,7 +219,7 @@ for row in cms_rows:
     BATCH.append(
       "INSERT INTO institutions (id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at,updated_at,catalogue_active,source_snapshot_id) "
       f"VALUES ({q(cms_id)},'hospital','US','United States',{q(name)},{q(normalized)},'CMS',{q(cms_source_url)},{q(facility_id)},'verified',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP,1,{q(cms_snapshot_id)}) "
-      "ON CONFLICT(source_name,source_record_id) DO UPDATE SET official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified',last_verified_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP,catalogue_active=1,source_snapshot_id=excluded.source_snapshot_id;"
+      "ON CONFLICT(source_name,source_record_id) DO UPDATE SET official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified',last_verified_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP,catalogue_active=1,source_snapshot_id=excluded.source_snapshot_id WHERE institutions.official_name<>excluded.official_name OR institutions.normalized_name<>excluded.normalized_name OR institutions.source_url<>excluded.source_url OR institutions.catalogue_active<>1 OR COALESCE(institutions.source_snapshot_id,'')<>COALESCE(excluded.source_snapshot_id,'');"
     )
     seen_aliases=set()
     for alias in aliases+[address,city,postcode]:

@@ -44,5 +44,5 @@ jobs:
           grep -q "DE-DESTatis-2024" .tmp-institution-import/finalize-national.sql
           grep -q "UK-Scotland-PHS" .tmp-institution-import/finalize-national.sql
           grep -q "UK-NI-HSCNI" .tmp-institution-import/finalize-national.sql
-          grep -q "US-CMS-Hospital-General-Information" .tmp-institution-import/finalize-national.sql
+          grep -q "source_name='CMS'" .tmp-institution-import/finalize-national.sql
           ls -lh .tmp-institution-import/*.sql

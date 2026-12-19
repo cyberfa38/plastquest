@@ -56,5 +56,6 @@ jobs:
             echo "Importing $file"
             npx wrangler d1 execute "${{ steps.d1.outputs.database_name }}" --remote --yes --config wrangler.jsonc --file "$file"
           done
+          npx wrangler d1 execute "${{ steps.d1.outputs.database_name }}" --remote --yes --config wrangler.jsonc --file .tmp-institution-import/finalize-gisco.sql
           npx wrangler d1 execute "${{ steps.d1.outputs.database_name }}" --remote --yes --config wrangler.jsonc --file .tmp-institution-import/finalize-finess.sql
           npx wrangler d1 execute "${{ steps.d1.outputs.database_name }}" --remote --yes --config wrangler.jsonc --file .tmp-institution-import/finalize-national.sql

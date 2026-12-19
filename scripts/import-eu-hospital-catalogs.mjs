@@ -5,7 +5,7 @@ import path from "node:path";
 
 // Source downloads use bounded retries and this source registry is refreshed with the institution catalogue workflow.
 const VERSION = "2026";
-const FINESS_SNAPSHOT_ID = new Date().toISOString().slice(0, 10);
+let FINESS_SNAPSHOT_ID = "";
 const COUNTRIES = [
   { code: "FR", name: "France", source: "FINESS+/Agence du Numérique en Santé via Eurostat GISCO" },
   { code: "IT", name: "Italy", source: "Ministero della Salute via Eurostat GISCO" },

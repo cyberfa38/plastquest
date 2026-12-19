@@ -124,6 +124,7 @@ const finessUrl = "https://github.com/Irreductix/referentiels-sante/releases/dow
 const finessResponse = await fetchWithRetry(finessUrl, { headers: { Accept: "text/csv" } });
 if (!finessResponse.ok) throw new Error(`FINESS+ download failed: HTTP ${finessResponse.status}`);
 const finessText = await finessResponse.text();
+FINESS_SNAPSHOT_ID = createHash("sha256").update(finessText, "utf8").digest("hex").slice(0, 20);
 let finessColumns = [];
 let finessCount = 0;
 

@@ -52,7 +52,7 @@ function stableId(country, recordId, fallback) {
   const sourceId = recordId || createHash("sha256").update(fallback).digest("hex").slice(0, 24);
   return { id: `gisco:${country}:${sourceId}`, sourceId };
 }
-function statements(country, feature) {
+function statements(country, feature, snapshotId) {
   const p = feature?.properties || {};
   const institutionName = value(p, ["hospital_name", "HOSPITAL_NAME", "name"]);
   const siteName = value(p, ["site_name", "SITE_NAME"]);
@@ -71,7 +71,7 @@ function statements(country, feature) {
   const sourceUrl = `https://gisco-services.ec.europa.eu/pub/healthcare/${VERSION}/geojson/${country.code}.geojson`;
   const normalized = displayName.toLocaleLowerCase("en-US").replace(/\s+/g, " ").trim();
   const rows = [
-    `INSERT INTO institutions (id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at,updated_at) VALUES (${sql(identity.id)},'hospital',${sql(country.code)},${sql(country.name)},${sql(displayName)},${sql(normalized)},${sql(sourceName)},${sql(sourceUrl)},${sql(identity.sourceId)},'verified',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP) ON CONFLICT(source_name,source_record_id) DO UPDATE SET official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified',last_verified_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP;`
+    `INSERT INTO institutions (id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at,updated_at,catalogue_active,source_snapshot_id) VALUES (${sql(identity.id)},'hospital',${sql(country.code)},${sql(country.name)},${sql(displayName)},${sql(normalized)},${sql(sourceName)},${sql(sourceUrl)},${sql(identity.sourceId)},'verified',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP,1,${sql(snapshotId)}) ON CONFLICT(source_name,source_record_id) DO UPDATE SET official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified',last_verified_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP,catalogue_active=1,source_snapshot_id=excluded.source_snapshot_id WHERE institutions.official_name IS NOT excluded.official_name OR institutions.normalized_name IS NOT excluded.normalized_name OR institutions.source_url IS NOT excluded.source_url OR institutions.catalogue_active IS NOT 1 OR institutions.source_snapshot_id IS NOT excluded.source_snapshot_id;`
   ];
   const aliases = new Set([institutionName, siteName, location, [street, postcode, city].filter(Boolean).join(", ")].filter(Boolean));
   for (const alias of aliases) {
@@ -85,6 +85,7 @@ function statements(country, feature) {
 await rm(OUTPUT_DIR, { recursive: true, force: true });
 await mkdir(OUTPUT_DIR, { recursive: true });
 let total = 0;
+const giscoFinalizers = [];
 let batch = [];
 let batchNumber = 0;
 async function flush() {
@@ -105,20 +106,25 @@ for (const country of COUNTRIES) {
   const url = `https://gisco-services.ec.europa.eu/pub/healthcare/${VERSION}/geojson/${country.code}.geojson`;
   const response = await fetchWithRetry(url, { headers: { Accept: "application/geo+json, application/json" } });
   if (!response.ok) throw new Error(`GISCO ${country.code} download failed: HTTP ${response.status}`);
-  const payload = await response.json();
-  if (!Array.isArray(payload?.features)) throw new Error(`GISCO ${country.code} response is not a GeoJSON FeatureCollection`);
+  const raw = Buffer.from(await response.arrayBuffer());
+  const snapshotId = createHash("sha256").update(raw).digest("hex").slice(0, 20);
+  const payload = JSON.parse(raw.toString("utf8"));
+  if (!Array.isArray(payload?.features) || payload.features.length < 10) throw new Error(`GISCO ${country.code} response is not a valid healthcare FeatureCollection`);
   let countryCount = 0;
   for (const feature of payload.features) {
-    const statementsForFeature = statements(country, feature);
+    const statementsForFeature = statements(country, feature, snapshotId);
     if (!statementsForFeature.length) continue;
     batch.push(...statementsForFeature);
     total += 1;
     countryCount += 1;
     if (batch.length >= BATCH_SIZE * 5) await flush();
   }
-  process.stdout.write(`Prepared ${countryCount} ${country.code} healthcare records from ${url}\n`);
+  if (countryCount < 10) throw new Error(`GISCO ${country.code} produced only ${countryCount} usable hospital records; refusing snapshot finalization.`);
+  giscoFinalizers.push(`UPDATE institutions SET catalogue_active=0,updated_at=CURRENT_TIMESTAMP WHERE source_name=${sql(`Eurostat-GISCO-${country.code}`)} AND country_code=${sql(country.code)} AND COALESCE(source_snapshot_id,'')<>${sql(snapshotId)};`);
+  process.stdout.write(`Prepared ${countryCount} ${country.code} healthcare records from ${url} (snapshot ${snapshotId})\n`);
 }
 await flush();
+await writeFile(path.join(OUTPUT_DIR, "finalize-gisco.sql"), giscoFinalizers.join("\n") + "\n", "utf8");
 // FINESS+ national directory: stable monthly establishments CSV.
 const finessUrl = "https://github.com/Irreductix/referentiels-sante/releases/download/donnees-du-mois/finess-etablissements.csv";
 const finessResponse = await fetchWithRetry(finessUrl, { headers: { Accept: "text/csv" } });

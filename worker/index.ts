@@ -3114,13 +3114,17 @@ ${chunk}`;
           const normalizeInstitutionQuery=(value:string)=>value.toLocaleLowerCase("tr-TR").replace(/\\s+/g," ").trim();
           const expandInstitutionVariants=(value:string)=>{
             const map:Record<string,string[]>={i:["ı"],g:["ğ"],u:["ü"],s:["ş"],o:["ö"],c:["ç"],a:["á","à","ä","â"],e:["é","è","ë","ê"],n:["ñ"],y:["ý"],z:["ž"],r:["ř"],l:["ł"]};
+            // Breadth-first combinations preserve multi-diacritic matching while keeping
+            // the SQL VALUES list bounded for every keystroke.
             const variants=[value];
             const seen=new Set(variants);
-            for(let index=0;index<value.length&&variants.length<24;index++){
-              for(const choice of map[value[index]]||[]){
-                const candidate=value.slice(0,index)+choice+value.slice(index+1);
-                if(!seen.has(candidate)){seen.add(candidate);variants.push(candidate);}
-                if(variants.length>=24)break;
+            for(let cursor=0;cursor<variants.length&&variants.length<24;cursor++){
+              const current=variants[cursor];
+              for(let index=0;index<current.length&&variants.length<24;index++){
+                for(const choice of map[current[index]]||[]){
+                  const candidate=current.slice(0,index)+choice+current.slice(index+1);
+                  if(!seen.has(candidate)){seen.add(candidate);variants.push(candidate);if(variants.length>=24)break;}
+                }
               }
             }
             return variants;
@@ -3184,7 +3188,7 @@ ${chunk}`;
                       const countryName=typeof location?.country_name==="string"?location.country_name:null;
                       if(selectedCountryCode&&(!matchingLocation||countryCode!==selectedCountryCode))continue;
                       const localId="ror:"+rorId.split("/").filter(Boolean).pop();
-                      await env.DB!.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at,updated_at) VALUES(?,?,?,?,?,?,'ROR',?,?, 'verified',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP) ON CONFLICT(source_name,source_record_id) DO UPDATE SET institution_type=excluded.institution_type,country_code=excluded.country_code,country_name=excluded.country_name,official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified',last_verified_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP")
+                      await env.DB!.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at,updated_at) VALUES(?,?,?,?,?,?,'ROR',?,?, 'verified',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP) ON CONFLICT(source_name,source_record_id) DO UPDATE SET institution_type=excluded.institution_type,country_code=excluded.country_code,country_name=excluded.country_name,official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified' WHERE institutions.institution_type IS NOT excluded.institution_type OR institutions.country_code IS NOT excluded.country_code OR institutions.country_name IS NOT excluded.country_name OR institutions.official_name IS NOT excluded.official_name OR institutions.normalized_name IS NOT excluded.normalized_name OR institutions.source_url IS NOT excluded.source_url OR institutions.verification_status IS NOT 'verified'")
                         .bind(localId,type,countryCode,countryName,mainName.trim(),mainName.trim().toLocaleLowerCase("en-US"),"https://ror.org/"+localId.slice(4),rorId).run();
                       rorMatchesFound++;
                       const saved=await env.DB!.prepare("SELECT id FROM institutions WHERE source_name='ROR' AND source_record_id=?").bind(rorId).first<{id:string}>();
@@ -3201,8 +3205,8 @@ ${chunk}`;
                     if(rorMatchesFound>0)break rorSearch;
                   }
                 }
-                await env.DB!.prepare("INSERT INTO institution_search_cache(cache_key,expires_at,updated_at) VALUES(?,datetime('now','+10 minutes'),CURRENT_TIMESTAMP) ON CONFLICT(cache_key) DO UPDATE SET expires_at=excluded.expires_at,updated_at=CURRENT_TIMESTAMP").bind(rorCacheKey).run();
-                await env.DB!.prepare("DELETE FROM institution_search_cache WHERE expires_at<=CURRENT_TIMESTAMP").run();
+                await env.DB!.prepare("INSERT INTO institution_search_cache(cache_key,expires_at,updated_at) VALUES(?,datetime('now','+24 hours'),CURRENT_TIMESTAMP) ON CONFLICT(cache_key) DO UPDATE SET expires_at=excluded.expires_at,updated_at=CURRENT_TIMESTAMP").bind(rorCacheKey).run();
+
                 local=await readLocal().all<any>();
               }
             }catch(error){console.warn("[PLASTQUEST institution directory ROR lookup]",error instanceof Error?error.message:"lookup_failed");}
@@ -3229,11 +3233,11 @@ ${chunk}`;
                     if(!/^[A-Z0-9]{1,20}$/.test(orgId)||name.length<3||status!=="active"||recordClass!=="RC2"||(!name.toLowerCase().includes("hospital")&&!role.includes("hospital")))continue;
                     const localId="nhs-ods:"+orgId;
                     const sourceUrl="https://directory.spineservices.nhs.uk/ORD/2-0-0/organisations/"+encodeURIComponent(orgId);
-                    await env.DB!.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at,updated_at) VALUES(?, 'hospital','GB','United Kingdom',?,?, 'NHS-ODS',?,?, 'verified',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP) ON CONFLICT(source_name,source_record_id) DO UPDATE SET official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified',last_verified_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP")
+                    await env.DB!.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at,updated_at) VALUES(?, 'hospital','GB','United Kingdom',?,?, 'NHS-ODS',?,?, 'verified',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP) ON CONFLICT(source_name,source_record_id) DO UPDATE SET official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified' WHERE institutions.official_name IS NOT excluded.official_name OR institutions.normalized_name IS NOT excluded.normalized_name OR institutions.source_url IS NOT excluded.source_url OR institutions.verification_status IS NOT 'verified'")
                       .bind(localId,name,name.toLocaleLowerCase("en-US"),sourceUrl,orgId).run();
                   }
-                  await env.DB!.prepare("INSERT INTO institution_search_cache(cache_key,expires_at,updated_at) VALUES(?,datetime('now','+10 minutes'),CURRENT_TIMESTAMP) ON CONFLICT(cache_key) DO UPDATE SET expires_at=excluded.expires_at,updated_at=CURRENT_TIMESTAMP").bind(odsCacheKey).run();
-                  await env.DB!.prepare("DELETE FROM institution_search_cache WHERE expires_at<=CURRENT_TIMESTAMP").run();
+                  await env.DB!.prepare("INSERT INTO institution_search_cache(cache_key,expires_at,updated_at) VALUES(?,datetime('now','+24 hours'),CURRENT_TIMESTAMP) ON CONFLICT(cache_key) DO UPDATE SET expires_at=excluded.expires_at,updated_at=CURRENT_TIMESTAMP").bind(odsCacheKey).run();
+
                   local=await readLocal().all<any>();
                 }
               }
@@ -3267,7 +3271,7 @@ ${chunk}`;
                     const address=typeof record?.address==="string"?record.address.trim():"";
                     const location=[city,state].filter(Boolean).join(", ");
                     const sourceUrl="https://data.cms.gov/provider-data/dataset/xubh-q36u";
-                    await env.DB!.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at,updated_at) VALUES(?, 'hospital','US','United States',?,?, 'CMS',?,?, 'verified',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP) ON CONFLICT(source_name,source_record_id) DO UPDATE SET official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified',last_verified_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP")
+                    await env.DB!.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at,updated_at) VALUES(?, 'hospital','US','United States',?,?, 'CMS',?,?, 'verified',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP) ON CONFLICT(source_name,source_record_id) DO UPDATE SET official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified' WHERE institutions.official_name IS NOT excluded.official_name OR institutions.normalized_name IS NOT excluded.normalized_name OR institutions.source_url IS NOT excluded.source_url OR institutions.verification_status IS NOT 'verified'")
                       .bind(localId,name,name.toLocaleLowerCase("en-US"),sourceUrl,facilityId).run();
                     const saved=await env.DB!.prepare("SELECT id FROM institutions WHERE source_name='CMS' AND source_record_id=?").bind(facilityId).first<{id:string}>();
                     if(saved&&location){
@@ -3276,8 +3280,8 @@ ${chunk}`;
                         .bind(crypto.randomUUID(),saved.id,alias,alias.toLocaleLowerCase("en-US")).run();
                     }
                   }
-                  await env.DB!.prepare("INSERT INTO institution_search_cache(cache_key,expires_at,updated_at) VALUES(?,datetime('now','+10 minutes'),CURRENT_TIMESTAMP) ON CONFLICT(cache_key) DO UPDATE SET expires_at=excluded.expires_at,updated_at=CURRENT_TIMESTAMP").bind(cmsCacheKey).run();
-                  await env.DB!.prepare("DELETE FROM institution_search_cache WHERE expires_at<=CURRENT_TIMESTAMP").run();
+                  await env.DB!.prepare("INSERT INTO institution_search_cache(cache_key,expires_at,updated_at) VALUES(?,datetime('now','+24 hours'),CURRENT_TIMESTAMP) ON CONFLICT(cache_key) DO UPDATE SET expires_at=excluded.expires_at,updated_at=CURRENT_TIMESTAMP").bind(cmsCacheKey).run();
+
                   local=await readLocal().all<any>();
                 }
               }
@@ -3357,7 +3361,7 @@ ${chunk}`;
                         if(!/^\d{8,12}$/.test(ccn)||name.length<3||!/hospitales/i.test(category)||!normalize(name).includes(normalize(query)))continue;
                         const localId="regcess:"+ccn;
                         const sourceUrl="https://regcess.mscbs.es/regcessWeb/inicioBuscarCentrosAction.do";
-                        await env.DB!.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at,updated_at) VALUES(?, 'hospital','ES','Spain',?,?, 'REGCESS',?,?, 'verified',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP) ON CONFLICT(source_name,source_record_id) DO UPDATE SET official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified',last_verified_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP")
+                        await env.DB!.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at,updated_at) VALUES(?, 'hospital','ES','Spain',?,?, 'REGCESS',?,?, 'verified',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP) ON CONFLICT(source_name,source_record_id) DO UPDATE SET official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified' WHERE institutions.official_name IS NOT excluded.official_name OR institutions.normalized_name IS NOT excluded.normalized_name OR institutions.source_url IS NOT excluded.source_url OR institutions.verification_status IS NOT 'verified'")
                           .bind(localId,name,normalize(name),sourceUrl,ccn).run();
                         const saved=await env.DB!.prepare("SELECT id FROM institutions WHERE source_name='REGCESS' AND source_record_id=?").bind(ccn).first<{id:string}>();
                         const location=[city,province,region].filter(Boolean).join(", ");
@@ -3370,8 +3374,8 @@ ${chunk}`;
                         imported++;
                         if(imported>=50)break;
                       }
-                      await env.DB!.prepare("INSERT INTO institution_search_cache(cache_key,expires_at,updated_at) VALUES(?,datetime('now','+10 minutes'),CURRENT_TIMESTAMP) ON CONFLICT(cache_key) DO UPDATE SET expires_at=excluded.expires_at,updated_at=CURRENT_TIMESTAMP").bind(regcessCacheKey).run();
-                      await env.DB!.prepare("DELETE FROM institution_search_cache WHERE expires_at<=CURRENT_TIMESTAMP").run();
+                      await env.DB!.prepare("INSERT INTO institution_search_cache(cache_key,expires_at,updated_at) VALUES(?,datetime('now','+24 hours'),CURRENT_TIMESTAMP) ON CONFLICT(cache_key) DO UPDATE SET expires_at=excluded.expires_at,updated_at=CURRENT_TIMESTAMP").bind(regcessCacheKey).run();
+
                       local=await readLocal().all<any>();
                     }
                   }

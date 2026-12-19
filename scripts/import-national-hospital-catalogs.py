@@ -173,60 +173,47 @@ for row in tp.rows:
     ni_count+=1
 if ni_count<25: raise RuntimeError(f"Northern Ireland HSCNI hospital source returned only {ni_count} hospitals.")
 COUNTS["UK-NI-HSCNI"]=ni_count; flush()
-# United States: CMS Hospital General Information national release.
-# Resolve the latest CSV from CMS's official data.json catalogue rather than pinning a dated file URL.
-cms_catalog_url="https://data.cms.gov/data.json"
-cms_catalog=json.loads(get(cms_catalog_url))
-cms_series=next((item for item in cms_catalog.get("datasetSeries",[]) if norm(item.get("title"))==norm("Hospital General Information")),None)
-if not cms_series:
-    raise RuntimeError("CMS data.json does not contain the Hospital General Information series.")
-cms_last=cms_series.get("last")
-if isinstance(cms_last,dict): cms_latest_id=cms_last.get("@id") or cms_last.get("id")
-elif isinstance(cms_last,str): cms_latest_id=cms_last
-else: cms_latest_id=None
-if not cms_latest_id:
-    raise RuntimeError("CMS Hospital General Information series has no latest release identifier.")
-cms_dataset=next((item for item in cms_catalog.get("dataset",[]) if item.get("@id")==cms_latest_id),None)
-if not cms_dataset:
-    raise RuntimeError(f"CMS latest release {cms_latest_id} is absent from data.json dataset entries.")
-cms_distribution=next((item for item in cms_dataset.get("distribution",[]) if str(item.get("mediaType","")).lower().startswith("text/csv") and item.get("downloadURL")),None)
-if not cms_distribution:
-    raise RuntimeError("CMS latest Hospital General Information release has no CSV download.")
-cms_download_url=cms_distribution["downloadURL"]
-cms_text=get(cms_download_url).decode("utf-8-sig")
-cms_reader=csv.DictReader(io.StringIO(cms_text))
-if not cms_reader.fieldnames:
-    raise RuntimeError("CMS Hospital General Information CSV has no header.")
-cms_headers={key(name):name for name in cms_reader.fieldnames}
-def cms_value(row,*names):
-    for name in names:
-        original=cms_headers.get(key(name))
-        if original and str(row.get(original) or "").strip(): return str(row[original]).strip()
-    return ""
-required_cms=["facility_id","facility_name","address","citytown","state","zip_code"]
-missing_cms=[field for field in required_cms if key(field) not in cms_headers]
-if missing_cms:
-    raise RuntimeError(f"CMS Hospital General Information CSV missing required columns: {missing_cms}; got {cms_reader.fieldnames}")
+# United States: CMS Hospital General Information national register.
+# The dataset ID is stable; index 0 is the current CSV distribution. Page the official API in bounded batches.
+cms_api_base="https://data.cms.gov/provider-data/api/1/datastore/query/xubh-q36u/0"
+cms_source_url="https://data.cms.gov/provider-data/dataset/xubh-q36u"
+cms_rows=[]; cms_total=None; cms_limit=1000; cms_offset=0
+while cms_offset < 10000:
+    cms_query=urllib.parse.urlencode({"limit":str(cms_limit),"offset":str(cms_offset)})
+    cms_payload=json.loads(get(cms_api_base+"?"+cms_query))
+    page=cms_payload.get("data") if isinstance(cms_payload.get("data"),list) else cms_payload.get("results")
+    if not isinstance(page,list):
+        raise RuntimeError(f"CMS API returned an unexpected response at offset {cms_offset}: {list(cms_payload)[:12]}")
+    if cms_total is None:
+        try: cms_total=int(cms_payload.get("count") or cms_payload.get("total") or 0)
+        except (TypeError,ValueError): cms_total=None
+    cms_rows.extend(page)
+    if not page or len(page)<cms_limit: break
+    cms_offset+=len(page)
+if cms_total is not None and cms_total>0 and len(cms_rows)<cms_total:
+    raise RuntimeError(f"CMS API pagination incomplete: received {len(cms_rows)} of {cms_total} records.")
 cms_seen=set(); cms_count=0
-for row in cms_reader:
-    facility_id=cms_value(row,"facility_id")
-    name=cms_value(row,"facility_name")
+for row in cms_rows:
+    facility_id=str(row.get("facility_id") or "").strip()
+    name=str(row.get("facility_name") or "").strip()
     if not facility_id or not name or facility_id in cms_seen: continue
     cms_seen.add(facility_id)
-    city=cms_value(row,"citytown")
-    state=cms_value(row,"state")
-    postcode=cms_value(row,"zip_code")
-    address=cms_value(row,"address")
-    phone=cms_value(row,"telephone_number")
-    hospital_type=cms_value(row,"hospital_type")
+    city=str(row.get("citytown") or "").strip()
+    state=str(row.get("state") or "").strip()
+    postcode=str(row.get("zip_code") or "").strip()
+    address=str(row.get("address") or "").strip()
+    phone=str(row.get("telephone_number") or "").strip()
+    hospital_type=str(row.get("hospital_type") or "").strip()
     aliases=[", ".join(x for x in (city,state) if x), " ".join(x for x in (postcode,city,state) if x), phone, hospital_type]
-    add("US","United States","US-CMS-Hospital-General-Information",cms_download_url,name,address,city,postcode,facility_id,aliases)
+    add("US","United States","US-CMS-Hospital-General-Information",cms_source_url,name,address,city,postcode,facility_id,aliases)
     cms_count+=1
 if cms_count<4000:
     raise RuntimeError(f"CMS Hospital General Information returned only {cms_count} unique facilities; expected >= 4000. Refusing partial US catalogue import.")
+if cms_total is not None and cms_total>0 and cms_count!=cms_total:
+    raise RuntimeError(f"CMS unique facility count {cms_count} does not match API total {cms_total}.")
 COUNTS["US-CMS-Hospital-General-Information"]=cms_count
 flush()
-print(f"US-CMS-Hospital-General-Information imported {cms_count} unique Medicare-registered hospital records from latest CMS release {cms_latest_id}.")
+print(f"US-CMS-Hospital-General-Information imported {cms_count} unique Medicare-registered hospital records from the current CMS API distribution.")
 # All snapshot finalizers are written only after every source passes its minimum-count guard.
 final=[]
 for source,country in [("DE-DESTatis-2024","DE"),("UK-Scotland-PHS","GB"),("UK-NI-HSCNI","GB"),("US-CMS-Hospital-General-Information","US")]:

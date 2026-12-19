@@ -205,7 +205,21 @@ for row in cms_rows:
     phone=str(row.get("telephone_number") or "").strip()
     hospital_type=str(row.get("hospital_type") or "").strip()
     aliases=[", ".join(x for x in (city,state) if x), " ".join(x for x in (postcode,city,state) if x), phone, hospital_type]
-    add("US","United States","US-CMS-Hospital-General-Information",cms_source_url,name,address,city,postcode,facility_id,aliases)
+    normalized=norm(name)
+    cms_id="cms:"+facility_id
+    BATCH.append(
+      "INSERT INTO institutions (id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at,updated_at,catalogue_active,source_snapshot_id) "
+      f"VALUES ({q(cms_id)},'hospital','US','United States',{q(name)},{q(normalized)},'CMS',{q(cms_source_url)},{q(facility_id)},'verified',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP,1,{q(TODAY)}) "
+      "ON CONFLICT(source_name,source_record_id) DO UPDATE SET official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified',last_verified_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP,catalogue_active=1,source_snapshot_id=excluded.source_snapshot_id;"
+    )
+    seen_aliases=set()
+    for alias in aliases+[address,city,postcode]:
+        alias=re.sub(r"\\s+"," ",str(alias or "")).strip()
+        alias_normalized=norm(alias)
+        if not alias_normalized or alias_normalized==normalized or alias_normalized in seen_aliases: continue
+        seen_aliases.add(alias_normalized)
+        alias_id=hashlib.sha256((cms_id+"|"+alias_normalized).encode()).hexdigest()[:32]
+        BATCH.append(f"INSERT OR IGNORE INTO institution_aliases (id,institution_id,alias,normalized_alias,language_code) VALUES ({q('CMS-alias:'+alias_id)},{q(cms_id)},{q(alias)},{q(alias_normalized)},'en');")
     cms_count+=1
     if len(BATCH)>=1000: flush()
 if cms_count<4000:
@@ -217,7 +231,7 @@ flush()
 print(f"US-CMS-Hospital-General-Information imported {cms_count} unique Medicare-registered hospital records from the current CMS API distribution.")
 # All snapshot finalizers are written only after every source passes its minimum-count guard.
 final=[]
-for source,country in [("DE-DESTatis-2024","DE"),("UK-Scotland-PHS","GB"),("UK-NI-HSCNI","GB"),("US-CMS-Hospital-General-Information","US")]:
+for source,country in [("DE-DESTatis-2024","DE"),("UK-Scotland-PHS","GB"),("UK-NI-HSCNI","GB"),("CMS","US")]:
     final.append(f"UPDATE institutions SET catalogue_active=0,updated_at=CURRENT_TIMESTAMP WHERE source_name={q(source)} AND country_code={q(country)} AND COALESCE(source_snapshot_id,'')<>{q(TODAY)};")
 (OUT/"finalize-national.sql").write_text("\n".join(final)+"\n",encoding="utf-8")
 print(json.dumps({"counts":COUNTS,"total":sum(COUNTS.values()),"batches":[p.name for p in FILES],"finalizer":str(OUT/"finalize-national.sql")},ensure_ascii=False))

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Check, Globe2, Save } from 'lucide-react';
+import { Check, CheckCircle2, Globe2, Pencil, Save } from 'lucide-react';
 import CountrySearchField from './CountrySearchField';
 import { useI18n } from '../i18n';
 
@@ -36,6 +36,7 @@ function InstitutionPicker({ label, type, countryName, value, onChange, t }: { l
   const [loading, setLoading] = useState(false);
   const [suggesting, setSuggesting] = useState(false);
   const [notice, setNotice] = useState("");
+  const [isEditing, setIsEditing] = useState(true);
   const [selected, setSelected] = useState(false);
   const [searchEnabled, setSearchEnabled] = useState(true);
   useEffect(() => {
@@ -89,11 +90,26 @@ export default function ProfessionalProfileEditor() {
     setSaving(true); setNotice("");
     try {
       const response = await fetch('/api/member/professional-profile', { method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify(profile) });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Could not save professional profile');
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(typeof data.error === 'string' ? data.error : `Save failed (${response.status}).`);
       setNotice(t('professional.saved'));
-    } catch (error) { setNotice(error instanceof Error ? error.message : 'Could not save professional profile.'); }
+      setIsEditing(false);
+    } catch (error) {
+      console.error('[professional-profile] save failed', error);
+      setNotice(error instanceof Error && error.message.startsWith('Save failed') ? error.message : 'Could not save your profile. Please check your connection and try again.');
+    }
     finally { setSaving(false); }
   };
-  return <section className="account-card professional-profile-card"><div className="eyebrow"><Globe2 size={14}/> {t('professional.title').toUpperCase()}</div><h2>{t('professional.title')}</h2><p>{t('professional.description')}</p>{loading ? <p>{t('professional.loading')}</p> : <><label className="professional-profile-field professional-country-field"><span>{t('professional.country')}</span><CountrySearchField value={profile.countryName} onChange={countryName => update({ countryName, universityName: '', currentInstitutionName: '' })} options={countries} placeholder={t('professional.countryPlaceholder')} ariaLabel={t('professional.country')}/></label><InstitutionPicker label={t("professional.university")} type="university" countryName={profile.countryName} value={profile.universityName} onChange={universityName => update({ universityName })} t={t}/><InstitutionPicker label={t("professional.hospital")} type="hospital" countryName={profile.countryName} value={profile.currentInstitutionName} onChange={currentInstitutionName => update({ currentInstitutionName })} t={t}/><div className="professional-profile-privacy"><label><input type="checkbox" checked={profile.professionalProfilePublic} onChange={event => update({ professionalProfilePublic: event.target.checked })}/><span><b>{t("professional.discovery")}</b><small>{t("professional.discoveryDescription")}</small></span></label><label><input type="checkbox" checked={profile.showCountry} disabled={!profile.professionalProfilePublic} onChange={event => update({ showCountry: event.target.checked })}/> {t("professional.showCountry")}</label><label><input type="checkbox" checked={profile.showUniversity} disabled={!profile.professionalProfilePublic} onChange={event => update({ showUniversity: event.target.checked })}/> {t("professional.showUniversity")}</label><label><input type="checkbox" checked={profile.showInstitution} disabled={!profile.professionalProfilePublic} onChange={event => update({ showInstitution: event.target.checked })}/> {t("professional.showInstitution")}</label></div><button className="account-primary" type="button" onClick={() => void save()} disabled={saving}><Save size={14} style={{verticalAlign:'-2px',marginRight:7}}/>{saving ? t('professional.saving') : t('professional.save')}</button></>}{notice && <p className="account-message">{notice}</p>}</section>;
+  const summary = [profile.countryName, profile.universityName, profile.currentInstitutionName].filter(Boolean);
+  if (!loading && !isEditing) return <section className="account-card professional-profile-card professional-profile-collapsed">
+    <div className="professional-profile-collapsed-icon"><CheckCircle2 size={22}/></div>
+    <div className="professional-profile-collapsed-copy">
+      <div className="eyebrow"><Globe2 size={14}/> {t('professional.title').toUpperCase()}</div>
+      <h2>{t('professional.title')}</h2>
+      <p>{summary.length ? summary.join(' · ') : t('professional.description')}</p>
+      <small><Check size={13}/> {t('professional.saved')}</small>
+    </div>
+    <button type="button" className="complete-topic professional-profile-edit" onClick={() => { setIsEditing(true); setNotice(''); }}><Pencil size={14}/> Edit</button>
+  </section>;
+  return <section className="account-card professional-profile-card"><div className="eyebrow"><Globe2 size={14}/> {t('professional.title').toUpperCase()}</div><h2>{t('professional.title')}</h2><p>{t('professional.description')}</p>{loading ? <p>{t('professional.loading')}</p> : <><label className="professional-profile-field professional-country-field"><span>{t('professional.country')}</span><CountrySearchField value={profile.countryName} onChange={countryName => update({ countryName, universityName: '', currentInstitutionName: '' })} options={countries} placeholder={t('professional.countryPlaceholder')} ariaLabel={t('professional.country')}/></label><InstitutionPicker label={t("professional.university")} type="university" countryName={profile.countryName} value={profile.universityName} onChange={universityName => update({ universityName })} t={t}/><InstitutionPicker label={t("professional.hospital")} type="hospital" countryName={profile.countryName} value={profile.currentInstitutionName} onChange={currentInstitutionName => update({ currentInstitutionName })} t={t}/><div className="professional-profile-privacy"><label><input type="checkbox" checked={profile.professionalProfilePublic} onChange={event => update({ professionalProfilePublic: event.target.checked })}/><span><b>{t("professional.discovery")}</b><small>{t("professional.discoveryDescription")}</small></span></label><label><input type="checkbox" checked={profile.showCountry} disabled={!profile.professionalProfilePublic} onChange={event => update({ showCountry: event.target.checked })}/> {t("professional.showCountry")}</label><label><input type="checkbox" checked={profile.showUniversity} disabled={!profile.professionalProfilePublic} onChange={event => update({ showUniversity: event.target.checked })}/> {t("professional.showUniversity")}</label><label><input type="checkbox" checked={profile.showInstitution} disabled={!profile.professionalProfilePublic} onChange={event => update({ showInstitution: event.target.checked })}/> {t("professional.showInstitution")}</label></div><button className="account-primary" type="button" onClick={() => void save()} disabled={saving}><Save size={14} style={{verticalAlign:'-2px',marginRight:7}}/>{saving ? t('professional.saving') : t('professional.save')}</button></>}{notice && <p className="account-message" role="status">{notice}</p>}</section>;
 }

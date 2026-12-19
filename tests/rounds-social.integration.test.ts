@@ -309,7 +309,7 @@ describe("Rounds text-only social core",()=>{
     expect(saved.status).toBe(200);
     const privateSave=await request("/api/member/professional-profile","POST",hidden.cookie,{countryName:"Germany",universityName:"Berlin University",currentInstitutionName:"Berlin Hospital",professionalProfilePublic:false,showCountry:true,showUniversity:true,showInstitution:true});
     expect(privateSave.status).toBe(200);
-    const result=await request("/api/community/people?country=Türkiye&institution=Ankara","GET",visible.cookie);
+    const result=await request("/api/community/people?country=Türkiye&university=Ankara","GET",visible.cookie);
     expect(result.status).toBe(200);
     const payload=await result.json() as {people:Array<{userId:string;country:string|null;university:string|null;institution:string|null}>};
     const found=payload.people.find(person=>person.userId===visible.userId);

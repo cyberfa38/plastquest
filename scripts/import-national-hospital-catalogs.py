@@ -173,9 +173,63 @@ for row in tp.rows:
     ni_count+=1
 if ni_count<25: raise RuntimeError(f"Northern Ireland HSCNI hospital source returned only {ni_count} hospitals.")
 COUNTS["UK-NI-HSCNI"]=ni_count; flush()
+# United States: CMS Hospital General Information national release.
+# Resolve the latest CSV from CMS's official data.json catalogue rather than pinning a dated file URL.
+cms_catalog_url="https://data.cms.gov/data.json"
+cms_catalog=json.loads(get(cms_catalog_url))
+cms_series=next((item for item in cms_catalog.get("datasetSeries",[]) if norm(item.get("title"))==norm("Hospital General Information")),None)
+if not cms_series:
+    raise RuntimeError("CMS data.json does not contain the Hospital General Information series.")
+cms_last=cms_series.get("last")
+if isinstance(cms_last,dict): cms_latest_id=cms_last.get("@id") or cms_last.get("id")
+elif isinstance(cms_last,str): cms_latest_id=cms_last
+else: cms_latest_id=None
+if not cms_latest_id:
+    raise RuntimeError("CMS Hospital General Information series has no latest release identifier.")
+cms_dataset=next((item for item in cms_catalog.get("dataset",[]) if item.get("@id")==cms_latest_id),None)
+if not cms_dataset:
+    raise RuntimeError(f"CMS latest release {cms_latest_id} is absent from data.json dataset entries.")
+cms_distribution=next((item for item in cms_dataset.get("distribution",[]) if str(item.get("mediaType","")).lower().startswith("text/csv") and item.get("downloadURL")),None)
+if not cms_distribution:
+    raise RuntimeError("CMS latest Hospital General Information release has no CSV download.")
+cms_download_url=cms_distribution["downloadURL"]
+cms_text=get(cms_download_url).decode("utf-8-sig")
+cms_reader=csv.DictReader(io.StringIO(cms_text))
+if not cms_reader.fieldnames:
+    raise RuntimeError("CMS Hospital General Information CSV has no header.")
+cms_headers={key(name):name for name in cms_reader.fieldnames}
+def cms_value(row,*names):
+    for name in names:
+        original=cms_headers.get(key(name))
+        if original and str(row.get(original) or "").strip(): return str(row[original]).strip()
+    return ""
+required_cms=["facility_id","facility_name","address","citytown","state","zip_code"]
+missing_cms=[field for field in required_cms if key(field) not in cms_headers]
+if missing_cms:
+    raise RuntimeError(f"CMS Hospital General Information CSV missing required columns: {missing_cms}; got {cms_reader.fieldnames}")
+cms_seen=set(); cms_count=0
+for row in cms_reader:
+    facility_id=cms_value(row,"facility_id")
+    name=cms_value(row,"facility_name")
+    if not facility_id or not name or facility_id in cms_seen: continue
+    cms_seen.add(facility_id)
+    city=cms_value(row,"citytown")
+    state=cms_value(row,"state")
+    postcode=cms_value(row,"zip_code")
+    address=cms_value(row,"address")
+    phone=cms_value(row,"telephone_number")
+    hospital_type=cms_value(row,"hospital_type")
+    aliases=[", ".join(x for x in (city,state) if x), " ".join(x for x in (postcode,city,state) if x), phone, hospital_type]
+    add("US","United States","US-CMS-Hospital-General-Information",cms_download_url,name,address,city,postcode,facility_id,aliases)
+    cms_count+=1
+if cms_count<4000:
+    raise RuntimeError(f"CMS Hospital General Information returned only {cms_count} unique facilities; expected >= 4000. Refusing partial US catalogue import.")
+COUNTS["US-CMS-Hospital-General-Information"]=cms_count
+flush()
+print(f"US-CMS-Hospital-General-Information imported {cms_count} unique Medicare-registered hospital records from latest CMS release {cms_latest_id}.")
 # All snapshot finalizers are written only after every source passes its minimum-count guard.
 final=[]
-for source,country in [("DE-DESTatis-2024","DE"),("UK-Scotland-PHS","GB"),("UK-NI-HSCNI","GB")]:
+for source,country in [("DE-DESTatis-2024","DE"),("UK-Scotland-PHS","GB"),("UK-NI-HSCNI","GB"),("US-CMS-Hospital-General-Information","US")]:
     final.append(f"UPDATE institutions SET catalogue_active=0,updated_at=CURRENT_TIMESTAMP WHERE source_name={q(source)} AND country_code={q(country)} AND COALESCE(source_snapshot_id,'')<>{q(TODAY)};")
 (OUT/"finalize-national.sql").write_text("\n".join(final)+"\n",encoding="utf-8")
 print(json.dumps({"counts":COUNTS,"total":sum(COUNTS.values()),"batches":[p.name for p in FILES],"finalizer":str(OUT/"finalize-national.sql")},ensure_ascii=False))

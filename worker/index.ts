@@ -3131,15 +3131,30 @@ ${chunk}`;
           };
           const normalizedQuery=normalizeInstitutionQuery(query);
           const queryVariants=expandInstitutionVariants(normalizedQuery);
-          const variantRows=queryVariants.map(()=>"(?)").join(",");
-          const readLocal=()=>env.DB!.prepare(`WITH query_variants(value) AS (VALUES ${variantRows}) SELECT i.id,i.institution_type AS type,i.country_code AS countryCode,i.country_name AS countryName,i.official_name AS name,i.source_name AS source FROM institutions i WHERE i.catalogue_active=1 AND i.verification_status='verified' AND i.institution_type=? AND (?='' OR i.country_code=?) AND (EXISTS (SELECT 1 FROM query_variants q WHERE instr(lower(i.normalized_name),q.value)>0) OR EXISTS (SELECT 1 FROM institution_aliases a JOIN query_variants q ON instr(lower(a.normalized_alias),q.value)>0 WHERE a.institution_id=i.id)) ORDER BY
-            CASE
-              WHEN EXISTS (SELECT 1 FROM query_variants q WHERE substr(lower(i.normalized_name),1,length(q.value))=q.value) THEN 0
-              WHEN EXISTS (SELECT 1 FROM institution_aliases pa JOIN query_variants q ON substr(lower(pa.normalized_alias),1,length(q.value))=q.value WHERE pa.institution_id=i.id) THEN 1
-              ELSE 2
-            END,
-            length(i.official_name), i.official_name LIMIT 5000`)
-            .bind(...queryVariants,type,selectedCountryCode,selectedCountryCode);
+          // Prefix matching keeps typeahead searches on the catalogue indexes.
+          // Substring scans (instr/lower) read the entire directory for every keystroke.
+          const escapeLikePrefix=(value:string)=>value.replace(/[\\\\%_]/g,"\\\\$&")+"%";
+          const namePrefixSql=queryVariants.map(()=>"i.normalized_name LIKE ?").join(" OR ");
+          const aliasPrefixSql=queryVariants.map(()=>"a.normalized_alias LIKE ?").join(" OR ");
+          const namePrefixParams=queryVariants.map(escapeLikePrefix);
+          const aliasPrefixParams=queryVariants.map(escapeLikePrefix);
+          const readLocal=()=>{
+            const countryFilter=selectedCountryCode?" AND i.country_code=?":"";
+            const sql=`SELECT i.id,i.institution_type AS type,i.country_code AS countryCode,i.country_name AS countryName,i.official_name AS name,i.source_name AS source
+              FROM institutions i
+              WHERE i.catalogue_active=1 AND i.verification_status='verified' AND i.institution_type=?${countryFilter}
+                AND ((${namePrefixSql}) OR EXISTS (
+                  SELECT 1 FROM institution_aliases a
+                  WHERE a.institution_id=i.id AND (${aliasPrefixSql})
+                ))
+              ORDER BY
+                CASE WHEN i.normalized_name LIKE ? THEN 0
+                  WHEN EXISTS (SELECT 1 FROM institution_aliases pa WHERE pa.institution_id=i.id AND (${aliasPrefixSql})) THEN 1
+                  ELSE 2 END,
+                length(i.official_name), i.official_name LIMIT 100`;
+            const params=[type,...(selectedCountryCode?[selectedCountryCode]:[]),...namePrefixParams,...aliasPrefixParams,escapeLikePrefix(normalizedQuery),...aliasPrefixParams];
+            return env.DB!.prepare(sql).bind(...params);
+          };
           let local=await readLocal().all<any>();
           if(type==="university"||type==="hospital"||type==="clinic"){
             try{

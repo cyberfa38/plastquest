@@ -3114,13 +3114,17 @@ ${chunk}`;
           const normalizeInstitutionQuery=(value:string)=>value.toLocaleLowerCase("tr-TR").replace(/\\s+/g," ").trim();
           const expandInstitutionVariants=(value:string)=>{
             const map:Record<string,string[]>={i:["ı"],g:["ğ"],u:["ü"],s:["ş"],o:["ö"],c:["ç"],a:["á","à","ä","â"],e:["é","è","ë","ê"],n:["ñ"],y:["ý"],z:["ž"],r:["ř"],l:["ł"]};
+            // Breadth-first combinations preserve multi-diacritic matching while keeping
+            // the SQL VALUES list bounded for every keystroke.
             const variants=[value];
             const seen=new Set(variants);
-            for(let index=0;index<value.length&&variants.length<24;index++){
-              for(const choice of map[value[index]]||[]){
-                const candidate=value.slice(0,index)+choice+value.slice(index+1);
-                if(!seen.has(candidate)){seen.add(candidate);variants.push(candidate);}
-                if(variants.length>=24)break;
+            for(let cursor=0;cursor<variants.length&&variants.length<24;cursor++){
+              const current=variants[cursor];
+              for(let index=0;index<current.length&&variants.length<24;index++){
+                for(const choice of map[current[index]]||[]){
+                  const candidate=current.slice(0,index)+choice+current.slice(index+1);
+                  if(!seen.has(candidate)){seen.add(candidate);variants.push(candidate);if(variants.length>=24)break;}
+                }
               }
             }
             return variants;

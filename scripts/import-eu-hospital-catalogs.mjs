@@ -268,5 +268,5 @@ process.stdout.write(`Prepared ${turkeyCount} Türkiye health-tourism-authorised
 await flush();
 if (!total) throw new Error("No institution records were generated; refusing an empty import.");
 process.stdout.write(`Prepared ${total} institution records in ${batchNumber} SQL batches at ${OUTPUT_DIR}\n`);
-await writeFile(path.join(OUTPUT_DIR, "finalize-finess.sql"), "UPDATE institutions SET catalogue_active=0, updated_at=CURRENT_TIMESTAMP WHERE source_name='FINESS+' AND country_code='FR' AND COALESCE(source_snapshot_id, '') <> '" + FINESS_SNAPSHOT_ID + "';\n", "utf8");
+await writeFile(path.join(OUTPUT_DIR, "finalize-finess.sql"), "UPDATE institutions SET catalogue_active=0, updated_at=CURRENT_TIMESTAMP WHERE source_name='FINESS+' AND country_code='FR' AND COALESCE(source_snapshot_id, '') <> '" + FINESS_SNAPSHOT_ID + "';\nUPDATE institutions SET catalogue_active=0, updated_at=CURRENT_TIMESTAMP WHERE source_name='TR-HealthTourism-2026' AND country_code='TR' AND COALESCE(source_snapshot_id, '') <> '" + turkeySnapshotId + "';\n", "utf8");
 

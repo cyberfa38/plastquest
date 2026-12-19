@@ -3135,7 +3135,7 @@ ${chunk}`;
           // Substring scans (instr/lower) read the entire directory for every keystroke.
           const escapeLikePrefix=(value:string)=>value.replace(/[\\\\%_]/g,"\\\\$&")+"%";
           const namePrefixSql=queryVariants.map(()=>"i.normalized_name LIKE ?").join(" OR ");
-          const aliasPrefixSql=queryVariants.map(()=>"a.alias LIKE ? COLLATE NOCASE").join(" OR ");
+          const aliasPrefixSql=queryVariants.map(()=>"a.normalized_alias LIKE ?").join(" OR ");
           const namePrefixParams=queryVariants.map(escapeLikePrefix);
           const aliasPrefixParams=queryVariants.map(escapeLikePrefix);
           const readLocal=()=>{

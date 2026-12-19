@@ -5,7 +5,7 @@ import path from "node:path";
 
 // Source downloads use bounded retries and this source registry is refreshed with the institution catalogue workflow.
 const VERSION = "2026";
-const FINESS_SNAPSHOT_ID = new Date().toISOString().slice(0, 10);
+let FINESS_SNAPSHOT_ID = "";
 const COUNTRIES = [
   { code: "FR", name: "France", source: "FINESS+/Agence du Numérique en Santé via Eurostat GISCO" },
   { code: "IT", name: "Italy", source: "Ministero della Salute via Eurostat GISCO" },
@@ -124,6 +124,7 @@ const finessUrl = "https://github.com/Irreductix/referentiels-sante/releases/dow
 const finessResponse = await fetchWithRetry(finessUrl, { headers: { Accept: "text/csv" } });
 if (!finessResponse.ok) throw new Error(`FINESS+ download failed: HTTP ${finessResponse.status}`);
 const finessText = await finessResponse.text();
+FINESS_SNAPSHOT_ID = createHash("sha256").update(finessText, "utf8").digest("hex").slice(0, 20);
 let finessColumns = [];
 let finessCount = 0;
 
@@ -162,7 +163,7 @@ function finessHospitalStatements(columns, cells) {
   const id = "finess+:" + finessId;
   const sourceUrl = "https://www.data.gouv.fr/datasets/finess-en-csv-conversion-mensuelle-de-finess";
   const normalized = name.toLocaleLowerCase("fr-FR").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
-  const statements = [`INSERT INTO institutions (id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at,updated_at,catalogue_active,source_snapshot_id) VALUES (${sql(id)},'hospital','FR','France',${sql(name)},${sql(normalized)},'FINESS+',${sql(sourceUrl)},${sql(finessId)},'verified',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP,1,${sql(FINESS_SNAPSHOT_ID)}) ON CONFLICT(source_name,source_record_id) DO UPDATE SET official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified',last_verified_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP,catalogue_active=1,source_snapshot_id=excluded.source_snapshot_id;`];
+  const statements = [`INSERT INTO institutions (id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at,updated_at,catalogue_active,source_snapshot_id) VALUES (${sql(id)},'hospital','FR','France',${sql(name)},${sql(normalized)},'FINESS+',${sql(sourceUrl)},${sql(finessId)},'verified',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP,1,${sql(FINESS_SNAPSHOT_ID)}) ON CONFLICT(source_name,source_record_id) DO UPDATE SET official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified',last_verified_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP,catalogue_active=1,source_snapshot_id=excluded.source_snapshot_id WHERE institutions.official_name IS NOT excluded.official_name OR institutions.normalized_name IS NOT excluded.normalized_name OR institutions.source_url IS NOT excluded.source_url OR institutions.catalogue_active IS NOT 1 OR institutions.source_snapshot_id IS NOT excluded.source_snapshot_id;`];
   const city = (row.commune_acheminement || "").trim();
   const postcode = (row.code_postal || "").trim();
   const alias = [postcode, city].filter(Boolean).join(" ");
@@ -215,7 +216,9 @@ process.stdout.write(`Prepared ${finessCount} active sanitary hospital records f
 const turkeyUrl = "https://raw.githubusercontent.com/turkclinicsguide/licensed-health-tourism-facilities-turkey/main/data/licensed-health-tourism-facilities-turkey.json";
 const turkeyResponse = await fetchWithRetry(turkeyUrl, { headers: { Accept: "application/json" } });
 if (!turkeyResponse.ok) throw new Error(`Türkiye health facility catalogue download failed: HTTP ${turkeyResponse.status}`);
-const turkeyPayload = await turkeyResponse.json();
+const turkeyRaw = Buffer.from(await turkeyResponse.arrayBuffer());
+const turkeySnapshotId = createHash("sha256").update(turkeyRaw).digest("hex").slice(0, 20);
+const turkeyPayload = JSON.parse(turkeyRaw.toString("utf8"));
 if (!Array.isArray(turkeyPayload?.facilities) || turkeyPayload.facilities.length < 500) {
   throw new Error("Türkiye health facility catalogue schema/count validation failed; refusing partial import.");
 }
@@ -245,7 +248,7 @@ for (const facility of turkeyPayload.facilities) {
   const sourceUrl = "https://shgmturizmdb.saglik.gov.tr/TR-25360/yetkili-saglik-tesisleri-ve-araci-kuruluslar.html";
   const sourceName = "TR-HealthTourism-2026";
   const statements = [
-    `INSERT INTO institutions (id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at,updated_at,catalogue_active,source_snapshot_id) VALUES (${sql(id)},${sql(institutionType)},'TR','Türkiye',${sql(name)},${sql(normalized)},${sql(sourceName)},${sql(sourceUrl)},${sql(recordId)},'verified',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP,1,'2026-10-29') ON CONFLICT(source_name,source_record_id) DO UPDATE SET official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified',last_verified_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP,catalogue_active=1,source_snapshot_id=excluded.source_snapshot_id;`
+    `INSERT INTO institutions (id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at,updated_at,catalogue_active,source_snapshot_id) VALUES (${sql(id)},${sql(institutionType)},'TR','Türkiye',${sql(name)},${sql(normalized)},${sql(sourceName)},${sql(sourceUrl)},${sql(recordId)},'verified',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP,1,${sql(turkeySnapshotId)}) ON CONFLICT(source_name,source_record_id) DO UPDATE SET official_name=excluded.official_name,normalized_name=excluded.normalized_name,source_url=excluded.source_url,verification_status='verified',last_verified_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP,catalogue_active=1,source_snapshot_id=excluded.source_snapshot_id WHERE institutions.official_name IS NOT excluded.official_name OR institutions.normalized_name IS NOT excluded.normalized_name OR institutions.source_url IS NOT excluded.source_url OR institutions.catalogue_active IS NOT 1 OR institutions.source_snapshot_id IS NOT excluded.source_snapshot_id;`
   ];
   const aliases = new Set([province, district ? `${district}, ${province}` : "", address].filter(Boolean));
   for (const alias of aliases) {
@@ -265,5 +268,5 @@ process.stdout.write(`Prepared ${turkeyCount} Türkiye health-tourism-authorised
 await flush();
 if (!total) throw new Error("No institution records were generated; refusing an empty import.");
 process.stdout.write(`Prepared ${total} institution records in ${batchNumber} SQL batches at ${OUTPUT_DIR}\n`);
-await writeFile(path.join(OUTPUT_DIR, "finalize-finess.sql"), "UPDATE institutions SET catalogue_active=0, updated_at=CURRENT_TIMESTAMP WHERE source_name='FINESS+' AND country_code='FR' AND COALESCE(source_snapshot_id, '') <> '" + FINESS_SNAPSHOT_ID + "';\n", "utf8");
+await writeFile(path.join(OUTPUT_DIR, "finalize-finess.sql"), "UPDATE institutions SET catalogue_active=0, updated_at=CURRENT_TIMESTAMP WHERE source_name='FINESS+' AND country_code='FR' AND COALESCE(source_snapshot_id, '') <> '" + FINESS_SNAPSHOT_ID + "';\nUPDATE institutions SET catalogue_active=0, updated_at=CURRENT_TIMESTAMP WHERE source_name='TR-HealthTourism-2026' AND country_code='TR' AND COALESCE(source_snapshot_id, '') <> '" + turkeySnapshotId + "';\n", "utf8");
 

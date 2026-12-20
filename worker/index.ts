@@ -3167,7 +3167,7 @@ ${chunk}`;
             return env.DB!.prepare(sql).bind(...params);
           };
           let local=await readLocal().all<any>();
-          if(type==="university"||type==="hospital"||type==="clinic"){
+          if(local.length===0&&query.length>=3&&(type==="university"||type==="hospital"||type==="clinic")){
             try{
               const rorTypes=type==="university"?["education"]:type==="hospital"?["healthcare","education","facility"]:["healthcare","facility"];
               const queryVariants=[query,query.replace(/\s+(hospital|clinic|medical\s+center|medical\s+centre)$/i,"").trim(),query.replace(/\s+(university\s+hospital|hospital|clinic|medical\s+center|medical\s+centre)$/i,"").trim()].filter((value,index,array)=>value&&array.indexOf(value)===index);
@@ -3237,7 +3237,7 @@ ${chunk}`;
               }
             }catch(error){console.warn("[PLASTQUEST institution directory ROR lookup]",error instanceof Error?error.message:"lookup_failed");}
           }
-          if(type==="hospital"&&selectedCountryCode==="GB"&&query.length>=3){
+          if(local.length===0&&type==="hospital"&&selectedCountryCode==="GB"&&query.length>=3){
             const odsCacheKey=["NHS-ODS",selectedCountryCode,type,query.toLocaleLowerCase("en-US")].join(":");
             try{
               const odsCacheHit=await env.DB!.prepare("SELECT 1 AS cached FROM institution_search_cache WHERE cache_key=? AND expires_at>CURRENT_TIMESTAMP").bind(odsCacheKey).first<{cached:number}>();
@@ -3271,7 +3271,7 @@ ${chunk}`;
           }
           // CMS Hospital General Information: official US Medicare-registered hospital directory.
           // This is a useful national source, but it is not a census of every US healthcare facility.
-          if(type==="hospital"&&selectedCountryCode==="US"&&query.length>=2){
+          if(local.length===0&&type==="hospital"&&selectedCountryCode==="US"&&query.length>=3){
             const cmsCacheKey=["CMS-HOSPITALS","US",query.toLocaleLowerCase("en-US")].join(":");
             try{
               const cmsCacheHit=await env.DB!.prepare("SELECT 1 AS cached FROM institution_search_cache WHERE cache_key=? AND expires_at>CURRENT_TIMESTAMP").bind(cmsCacheKey).first<{cached:number}>();
@@ -3315,7 +3315,7 @@ ${chunk}`;
           }
           // REGCESS: Spain's public national register of authorised C1 hospitals.
           // The Ministry permits commercial/non-commercial reuse with source and update-date attribution.
-          if(type==="hospital"&&selectedCountryCode==="ES"&&query.length>=3){
+          if(local.length===0&&type==="hospital"&&selectedCountryCode==="ES"&&query.length>=3){
             const regcessCacheKey=["REGCESS","ES","hospital",query.toLocaleLowerCase("en-US")].join(":");
             try{
               const regcessCacheHit=await env.DB!.prepare("SELECT 1 AS cached FROM institution_search_cache WHERE cache_key=? AND expires_at>CURRENT_TIMESTAMP").bind(regcessCacheKey).first<{cached:number}>();

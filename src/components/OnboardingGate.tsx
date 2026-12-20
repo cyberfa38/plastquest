@@ -3,6 +3,8 @@ import { ArrowRight, BookOpen, Brain, Check, Languages, Shield, Sparkles, Target
 import { setAppLanguage, useI18n, type AppLanguage } from '../i18n';
 import AvatarBuilder from './AvatarBuilder';
 import CountrySearchField from './CountrySearchField';
+import { searchTurkeyInstitutions } from '../data/institutionSearch';
+import type { TurkeyInstitutionCatalogue } from '../data/institutionSearch';
 
 type Language = 'English' | 'Türkçe' | 'Español' | 'Deutsch' | 'Français';
 type Level = 'Medical student' | 'Resident' | 'Specialist';
@@ -50,14 +52,62 @@ function InstitutionSearchField({label,placeholder,value,onChange,type,countryNa
   const [suggesting,setSuggesting]=useState(false);
   const [message,setMessage]=useState('');
   const [selectedInstitution,setSelectedInstitution]=useState(false);
+  const [globalSearchRequested,setGlobalSearchRequested]=useState(false);
+  const countryCode=getCountryCode(countryName,locale);
   useEffect(()=>{
     const query=value.trim();
-    if(query.length<2||selectedInstitution){setResults([]);setLoading(false);return;}
-    let active=true;const timer=window.setTimeout(async()=>{setLoading(true);try{const params=new URLSearchParams({q:query,type});const countryCode=getCountryCode(countryName,locale);if(countryCode)params.set('country',countryCode);const response=await fetch('/api/institutions/search?'+params.toString(),{credentials:'include',cache:'no-store'});const data=response.ok?await response.json():{institutions:[]};if(active)setResults(Array.isArray(data.institutions)?data.institutions:[]);}catch{if(active)setResults([]);}finally{if(active)setLoading(false);}},360);
-    return()=>{active=false;window.clearTimeout(timer)};
-  },[value,type,countryName,locale,selectedInstitution]);
-  const suggest=async()=>{setSuggesting(true);setMessage('');try{const response=await fetch('/api/institutions/suggest',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({type,name:value,countryName,countryCode:getCountryCode(countryName,locale)})});const data=await response.json();if(!response.ok)throw new Error(data.error||'suggestion_failed');setMessage(t('onboarding.suggestionReceived'));}catch{setMessage(t('onboarding.suggestionSignIn'));}finally{setSuggesting(false)}};
-  return <div className="onboarding-field onboarding-institution-field"><span>{label}</span><input value={value} onChange={e=>{onChange(e.target.value);setSelectedInstitution(false);setMessage('')}} maxLength={180} placeholder={placeholder} autoComplete="organization" aria-label={label}/>{loading&&<small className="onboarding-search-status">{t('onboarding.searchingInstitutions')}</small>}{results.length>0&&<div className="onboarding-institution-results">{results.map(item=><button type="button" key={item.id} onClick={()=>{onChange(item.name);setSelectedInstitution(true);setResults([]);setMessage('')}}><span><b>{item.name}</b><small>{[item.countryName||item.countryCode,item.source].filter(Boolean).join(' · ')}</small></span><Check size={16}/></button>)}</div>}{value.trim().length>=2&&results.length===0&&!loading&&!selectedInstitution&&<button type="button" className="onboarding-suggest-button" onClick={()=>void suggest()} disabled={suggesting}>{suggesting?t('onboarding.suggestingInstitution'):t('onboarding.suggestInstitution')}</button>}{message&&<small className="onboarding-search-status" role="status">{message}</small>}</div>;
+    if(query.length<2||selectedInstitution||countryCode!=='TR'){setResults([]);setLoading(false);return;}
+    let active=true;
+    const timer=window.setTimeout(async()=>{
+      setLoading(true);
+      try{
+        const [{default:catalogue},{searchTurkeyInstitutions}]=await Promise.all([
+          import('../data/institutions.tr.v1.json'),
+          import('../data/institutionSearch'),
+        ]);
+        const matches=searchTurkeyInstitutions(catalogue as TurkeyInstitutionCatalogue,query,type,30);
+        if(active)setResults(matches.map(item=>({id:item.id,type:item.type,name:item.name,countryCode:item.countryCode,countryName:item.countryName,source:item.source})));
+      }catch(error){
+        console.error('[onboarding-institution-picker] local catalogue search failed',error);
+        if(active)setResults([]);
+      }finally{if(active)setLoading(false);}
+    },120);
+    return()=>{active=false;window.clearTimeout(timer);};
+  },[value,type,countryCode,selectedInstitution]);
+  const searchGlobalDirectory=async()=>{
+    const query=value.trim();
+    if(query.length<2||countryCode==='TR')return;
+    setLoading(true);setMessage('');setGlobalSearchRequested(true);
+    try{
+      const params=new URLSearchParams({q:query,type});
+      if(countryCode)params.set('country',countryCode);
+      const response=await fetch('/api/institutions/search?'+params.toString(),{credentials:'include',cache:'no-store'});
+      const data=response.ok?await response.json():{};
+      setResults(Array.isArray(data.institutions)?data.institutions:[]);
+      if(!Array.isArray(data.institutions)||data.institutions.length===0)setMessage('No directory match found. You can submit a suggestion.');
+    }catch{setResults([]);setMessage('Directory search failed. Please try again.');}
+    finally{setLoading(false);}
+  };
+  const suggest=async()=>{
+    setSuggesting(true);setMessage('');
+    try{
+      const response=await fetch('/api/institutions/suggest',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({type,name:value,countryName,countryCode})});
+      const data=await response.json();
+      if(!response.ok)throw new Error(data.error||'suggestion_failed');
+      setMessage(t('onboarding.suggestionReceived'));
+    }catch{setMessage(t('onboarding.suggestionSignIn'));}
+    finally{setSuggesting(false);}
+  };
+  const canSuggest=value.trim().length>=2&&!loading&&results.length===0&&!selectedInstitution;
+  return <div className="onboarding-field onboarding-institution-field">
+    <span>{label}</span>
+    <input value={value} onChange={e=>{onChange(e.target.value);setSelectedInstitution(false);setGlobalSearchRequested(false);setResults([]);setMessage('');}} maxLength={180} placeholder={placeholder} autoComplete="organization" aria-label={label}/>
+    {loading&&<small className="onboarding-search-status">{t('onboarding.searchingInstitutions')}</small>}
+    {results.length>0&&<div className="onboarding-institution-results">{results.map(item=><button type="button" key={item.id} onClick={()=>{onChange(item.name);setSelectedInstitution(true);setResults([]);setMessage('')}}><span><b>{item.name}</b><small>{[item.countryName||item.countryCode,item.source].filter(Boolean).join(' · ')}</small></span><Check size={16}/></button>)}</div>}
+    {canSuggest&&countryCode!=='TR'&&!globalSearchRequested&&<button type="button" className="onboarding-suggest-button" onClick={()=>void searchGlobalDirectory()}>Search international directory</button>}
+    {canSuggest&&(countryCode==='TR'||globalSearchRequested)&&<button type="button" className="onboarding-suggest-button" onClick={()=>void suggest()} disabled={suggesting}>{suggesting?t('onboarding.suggestingInstitution'):t('onboarding.suggestInstitution')}</button>}
+    {message&&<small className="onboarding-search-status" role="status">{message}</small>}
+  </div>;
 }
 function hasExistingJourney() {
   try { const raw = localStorage.getItem('plastquest-state:guest'); if (raw) { const state = JSON.parse(raw); if (state && typeof state === 'object' && (Number(state.xp || 0) > 0 || (state.done || []).length || (state.completedTopics || []).length || state.memberName)) return true; } return Object.keys(localStorage).some(key => key.startsWith('plastquest-state:') && key !== 'plastquest-state:guest'); } catch { return false; }

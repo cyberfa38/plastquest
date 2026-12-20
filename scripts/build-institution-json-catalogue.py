@@ -60,6 +60,32 @@ for path in sql_files:
     except sqlite3.Error as exc:
         raise SystemExit(f"Could not validate {path.name}: {exc}") from exc
 
+# Preserve verified Turkish institutions historically seeded by migrations.
+# Replay only institution and alias INSERT statements; no D1 connection is used.
+turkey_seed_migrations = [
+    "0056_turkey_institution_directory_seed.sql",
+    "0059_turkey_institution_catalogue_phase1.sql",
+    "0060_turkey_university_prefix_catalogue.sql",
+    "0061_turkey_sbu_hospital_catalogue_phase2.sql",
+    "0062_turkey_university_hospital_catalogue_phase1.sql",
+    "0063_turkey_university_directory_phase2.sql",
+    "0064_turkey_ministry_hospital_catalogue_phase1.sql",
+]
+for filename in turkey_seed_migrations:
+    migration = ROOT / "migrations" / filename
+    if not migration.exists():
+        continue
+    for statement in migration.read_text(encoding="utf-8").split(";"):
+        lines = [line for line in statement.splitlines() if not line.lstrip().startswith("--")]
+        normalized = "\n".join(lines).strip()
+        if normalized.upper().startswith((
+            "INSERT OR IGNORE INTO INSTITUTIONS", "INSERT OR IGNORE INTO INSTITUTION_ALIASES"
+        )):
+            try:
+                db.executescript(normalized + ";")
+            except sqlite3.Error as exc:
+                raise SystemExit(f"Could not import Turkish seed {filename}: {exc}") from exc
+
 records = {}
 for row in db.execute("""
   SELECT id,institution_type,country_code,country_name,official_name,

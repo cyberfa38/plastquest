@@ -20,16 +20,19 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   validate:
     name: Download, parse and validate public catalogue sources
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          ref: ${{ github.event.pull_request.head.ref || github.ref }}
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -81,3 +84,25 @@ jobs:
           path: src/data/institutions.global.v1.json
           if-no-files-found: error
           retention-days: 7
+
+      - name: Build and test Worker with the generated international snapshot
+        run: |
+          npm install
+          npm run build
+          npm run test:worker-security
+          npm run worker:check
+
+      - name: Commit validated global snapshot to this PR
+        if: github.event_name == 'pull_request'
+        env:
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/institutions.global.v1.json
+          if git diff --cached --quiet; then
+            echo "Global institution snapshot is already current."
+            exit 0
+          fi
+          git commit -m "Add validated global institution directory snapshot"
+          git push origin "HEAD:${BRANCH}"

@@ -7,6 +7,7 @@ on:
       - "scripts/import-national-hospital-catalogs.py"
       - "scripts/build-institution-json-catalogue.py"
       - "src/data/institutions.tr.v1.json"
+      - "src/data/institutions.global.v1.json"
       - "migrations/0056_turkey_institution_directory_seed.sql"
       - "migrations/0059_turkey_institution_catalogue_phase1.sql"
       - "migrations/0060_turkey_university_prefix_catalogue.sql"

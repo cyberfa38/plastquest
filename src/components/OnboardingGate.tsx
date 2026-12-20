@@ -61,10 +61,7 @@ function InstitutionSearchField({label,placeholder,value,onChange,type,countryNa
     const timer=window.setTimeout(async()=>{
       setLoading(true);
       try{
-        const [{default:catalogue},{searchTurkeyInstitutions}]=await Promise.all([
-          import('../data/institutions.tr.v1.json'),
-          import('../data/institutionSearch'),
-        ]);
+        const {default:catalogue}=await import('../data/institutions.tr.v1.json');
         const matches=searchTurkeyInstitutions(catalogue as TurkeyInstitutionCatalogue,query,type,30);
         if(active)setResults(matches.map(item=>({id:item.id,type:item.type,name:item.name,countryCode:item.countryCode,countryName:item.countryName,source:item.source})));
       }catch(error){

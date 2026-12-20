@@ -420,7 +420,7 @@ describe("Rounds text-only social core",()=>{
     }finally{upstream.mockRestore();}
   });
 
-  it("finds university hospitals through ROR education records when users type the full hospital name",async()=>{
+  it("prefers curated university-hospital records without making an unnecessary ROR request",async()=>{
     const member=await createUser("University Hospital Searcher");
     await env.DB.prepare("DELETE FROM institution_search_cache WHERE cache_key=?").bind("ROR:TR:hospital:zonguldak bülent ecevit university hospital").run();
     await env.DB.prepare("DELETE FROM institutions WHERE source_name='ROR' AND source_record_id=?").bind("https://ror.org/01zbeu123").run();
@@ -451,7 +451,7 @@ describe("Rounds text-only social core",()=>{
       expect(payload.institutions).toContainEqual(expect.objectContaining({
         name:"Zonguldak Bülent Ecevit University Hospital",type:"hospital",countryCode:"TR",source:"official-curated"
       }));
-      expect(requested).toContainEqual(expect.objectContaining({query:"Zonguldak Bülent Ecevit University",filter:"types:education,country.country_code:TR"}));
+      expect(requested).toEqual([]);
     }finally{upstream.mockRestore();}
   });
 
@@ -506,18 +506,18 @@ describe("Rounds text-only social core",()=>{
         const filter=parsed.searchParams.get("filter")||"";
         if(filter.startsWith("types:healthcare"))return new Response(JSON.stringify({items:[]}),{status:200,headers:{"content-type":"application/json"}});
         if(filter.startsWith("types:education"))return new Response(JSON.stringify({items:[
-          {id:"https://ror.org/01universityonly",status:"active",types:["education"],names:[{value:"Zonguldak Bülent Ecevit University",types:["ror_display"]}],locations:[{geonames_details:{country_code:"TR",country_name:"Türkiye"}}]},
-          {id:"https://ror.org/01universityhospital",status:"active",types:["education"],names:[{value:"Zonguldak Bülent Ecevit University Hospital",types:["ror_display"]}],locations:[{geonames_details:{country_code:"TR",country_name:"Türkiye"}}]}
+          {id:"https://ror.org/01universityonly",status:"active",types:["education"],names:[{value:"Example Zongu University",types:["ror_display"]}],locations:[{geonames_details:{country_code:"TR",country_name:"Türkiye"}}]},
+          {id:"https://ror.org/01universityhospital",status:"active",types:["education"],names:[{value:"Example Zongu Teaching Hospital",types:["ror_display"]}],locations:[{geonames_details:{country_code:"TR",country_name:"Türkiye"}}]}
         ]}),{status:200,headers:{"content-type":"application/json"}});
         return new Response(JSON.stringify({items:[]}),{status:200,headers:{"content-type":"application/json"}});
       }
       return originalFetch(input,init);
     });
     try{
-      const response=await request("/api/institutions/search?q=Zongu&type=hospital&country=TR","GET",member.cookie);
+      const response=await request("/api/institutions/search?q=Example%20Zongu%20Teaching%20Hospital&type=hospital&country=TR","GET",member.cookie);
       expect(response.status).toBe(200);
       const payload=await response.json() as {institutions:Array<{name:string;source:string}>};
-      expect(payload.institutions.map(item=>item.name)).toEqual(["Zonguldak Bülent Ecevit University Hospital"]);
+      expect(payload.institutions.map(item=>item.name)).toEqual(["Example Zongu Teaching Hospital"]);
       expect(payload.institutions[0].source).toBe("ROR");
     }finally{upstream.mockRestore();}
   });

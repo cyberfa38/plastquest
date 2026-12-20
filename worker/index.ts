@@ -3136,24 +3136,34 @@ ${chunk}`;
           const escapeLikePrefix=(value:string)=>value.replace(/[\\\\%_]/g,"\\\\$&")+"%";
           const namePrefixSql=queryVariants.map(()=>"i.normalized_name LIKE ?").join(" OR ");
           const aliasPrefixSql=queryVariants.map(()=>"a.normalized_alias LIKE ?").join(" OR ");
-          const priorityAliasPrefixSql=queryVariants.map(()=> "pa.normalized_alias LIKE ?").join(" OR ");
           const namePrefixParams=queryVariants.map(escapeLikePrefix);
           const aliasPrefixParams=queryVariants.map(escapeLikePrefix);
           const readLocal=()=>{
             const countryFilter=selectedCountryCode?" AND i.country_code=?":"";
-            const sql=`SELECT i.id,i.institution_type AS type,i.country_code AS countryCode,i.country_name AS countryName,i.official_name AS name,i.source_name AS source
-              FROM institutions i
-              WHERE i.catalogue_active=1 AND i.verification_status='verified' AND i.institution_type=?${countryFilter}
-                AND ((${namePrefixSql}) OR EXISTS (
-                  SELECT 1 FROM institution_aliases a
-                  WHERE a.institution_id=i.id AND (${aliasPrefixSql})
-                ))
-              ORDER BY
-                CASE WHEN i.normalized_name LIKE ? THEN 0
-                  WHEN EXISTS (SELECT 1 FROM institution_aliases pa WHERE pa.institution_id=i.id AND (${priorityAliasPrefixSql})) THEN 1
-                  ELSE 2 END,
-                length(i.official_name), i.official_name LIMIT 100`;
-            const params=[type,...(selectedCountryCode?[selectedCountryCode]:[]),...namePrefixParams,...aliasPrefixParams,escapeLikePrefix(normalizedQuery),...aliasPrefixParams];
+            // Build a small candidate set from two indexable prefix scans, then
+            // join it back to the canonical directory. Avoid scanning every institution
+            // and running a correlated alias lookup for each row.
+            const sql=`WITH candidates AS (
+                SELECT i.id,0 AS priority
+                FROM institutions i
+                WHERE i.catalogue_active=1 AND i.verification_status='verified'
+                  AND i.institution_type=?${countryFilter}
+                  AND (${namePrefixSql})
+                UNION ALL
+                SELECT a.institution_id AS id,1 AS priority
+                FROM institution_aliases a
+                JOIN institutions i ON i.id=a.institution_id
+                WHERE i.catalogue_active=1 AND i.verification_status='verified'
+                  AND i.institution_type=?${countryFilter}
+                  AND (${aliasPrefixSql})
+              ), ranked AS (
+                SELECT id,MIN(priority) AS priority FROM candidates GROUP BY id
+              )
+              SELECT i.id,i.institution_type AS type,i.country_code AS countryCode,
+                i.country_name AS countryName,i.official_name AS name,i.source_name AS source
+              FROM ranked r JOIN institutions i ON i.id=r.id
+              ORDER BY r.priority,length(i.official_name),i.official_name LIMIT 100`;
+            const params=[type,...(selectedCountryCode?[selectedCountryCode]:[]),...namePrefixParams,type,...(selectedCountryCode?[selectedCountryCode]:[]),...aliasPrefixParams];
             return env.DB!.prepare(sql).bind(...params);
           };
           let local=await readLocal().all<any>();

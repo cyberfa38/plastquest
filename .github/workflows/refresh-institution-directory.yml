@@ -34,7 +34,9 @@ jobs:
         run: python -m pip install --disable-pip-version-check openpyxl
       - name: Build Germany, UK and US national catalogue batches
         run: python scripts/import-national-hospital-catalogs.py
-      - name: Verify generated snapshot files
+      - name: Build versioned JSON catalogue from validated source batches
+        run: python scripts/build-institution-json-catalogue.py
+      - name: Verify generated JSON snapshot
         shell: bash
         run: |
           set -euo pipefail
@@ -42,14 +44,20 @@ jobs:
             echo 'Catalogue refresh must never write to remote D1 or require Cloudflare credentials.' >&2
             exit 1
           fi
-          test -d .tmp-institution-import
-          find .tmp-institution-import -maxdepth 1 -type f -size +0c -print | sort
-          test -n "$(find .tmp-institution-import -maxdepth 1 -type f -name '*.sql' -size +0c -print -quit)"
-          echo "Catalogue source downloads and parser guards passed."
-      - name: Preserve generated snapshot for review
+          test -s src/data/institutions.global.v1.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = json.loads(Path("src/data/institutions.global.v1.json").read_text(encoding="utf-8"))
+          assert p.get("version") == 1
+          assert isinstance(p.get("institutions"), list) and len(p["institutions"]) >= 5000
+          assert all(x.get("id") and x.get("name") and x.get("countryCode") and x.get("source") for x in p["institutions"])
+          print("Validated", len(p["institutions"]), "records across", len(p.get("coverage", [])), "country catalogues")
+          PY
+      - name: Preserve generated JSON snapshot for review
         uses: actions/upload-artifact@v4
         with:
-          name: institution-catalogue-snapshot-${{ github.run_number }}
-          path: .tmp-institution-import/
+          name: institution-catalogue-json-${{ github.run_number }}
+          path: src/data/institutions.global.v1.json
           if-no-files-found: error
           retention-days: 14

@@ -3136,6 +3136,7 @@ ${chunk}`;
           const escapeLikePrefix=(value:string)=>value.replace(/[\\\\%_]/g,"\\\\$&")+"%";
           const namePrefixSql=queryVariants.map(()=>"i.normalized_name LIKE ?").join(" OR ");
           const aliasPrefixSql=queryVariants.map(()=>"a.normalized_alias LIKE ?").join(" OR ");
+          const priorityAliasPrefixSql=queryVariants.map(()=> "pa.normalized_alias LIKE ?").join(" OR ");
           const namePrefixParams=queryVariants.map(escapeLikePrefix);
           const aliasPrefixParams=queryVariants.map(escapeLikePrefix);
           const readLocal=()=>{
@@ -3149,7 +3150,7 @@ ${chunk}`;
                 ))
               ORDER BY
                 CASE WHEN i.normalized_name LIKE ? THEN 0
-                  WHEN EXISTS (SELECT 1 FROM institution_aliases pa WHERE pa.institution_id=i.id AND (${aliasPrefixSql})) THEN 1
+                  WHEN EXISTS (SELECT 1 FROM institution_aliases pa WHERE pa.institution_id=i.id AND (${priorityAliasPrefixSql})) THEN 1
                   ELSE 2 END,
                 length(i.official_name), i.official_name LIMIT 100`;
             const params=[type,...(selectedCountryCode?[selectedCountryCode]:[]),...namePrefixParams,...aliasPrefixParams,escapeLikePrefix(normalizedQuery),...aliasPrefixParams];

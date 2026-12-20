@@ -38,24 +38,57 @@ function InstitutionPicker({ label, type, countryName, value, onChange, t }: { l
   const [notice, setNotice] = useState("");
   const [selected, setSelected] = useState(false);
   const [searchEnabled, setSearchEnabled] = useState(true);
+  const countryCode = countryCodeFromName(countryName);
   useEffect(() => {
     const q = value.trim();
-    if (q.length < 2 || selected || !searchEnabled) { setResults([]); return; }
+    if (q.length < 2 || selected || !searchEnabled || countryCode !== 'TR') {
+      setResults([]);
+      return;
+    }
     let active = true;
     const timer = window.setTimeout(async () => {
       setLoading(true);
       try {
-        const countryCode = countryCodeFromName(countryName);
-        const params = new URLSearchParams({ q, type });
-        if (countryCode) params.set('country', countryCode);
-        const response = await fetch('/api/institutions/search?' + params.toString(), { credentials: 'include', cache: 'no-store' });
-        const data = response.ok ? await response.json() : {};
-        if (active) setResults(Array.isArray(data.institutions) ? data.institutions : []);
-      } catch { if (active) setResults([]); }
-      finally { if (active) setLoading(false); }
-    }, 300);
+        const [{ default: catalogue }, { searchTurkeyInstitutions }] = await Promise.all([
+          import('../data/institutions.tr.v1.json'),
+          import('../data/institutionSearch'),
+        ]);
+        const matches = searchTurkeyInstitutions(catalogue, q, type, 30);
+        if (active) setResults(matches.map(item => ({
+          id: item.id, type: item.type, name: item.name,
+          countryCode: item.countryCode, countryName: item.countryName, source: item.source,
+        })));
+      } catch (error) {
+        console.error('[institution-picker] local catalogue search failed', error);
+        if (active) setResults([]);
+      } finally {
+        if (active) setLoading(false);
+      }
+    }, 120);
     return () => { active = false; window.clearTimeout(timer); };
-  }, [value, type, countryName, selected, searchEnabled]);
+  }, [value, type, countryCode, selected, searchEnabled]);
+
+  const searchGlobalDirectory = async () => {
+    const q = value.trim();
+    if (q.length < 2 || countryCode === 'TR') return;
+    setLoading(true);
+    setNotice('');
+    try {
+      const params = new URLSearchParams({ q, type });
+      if (countryCode) params.set('country', countryCode);
+      const response = await fetch('/api/institutions/search?' + params.toString(), {
+        credentials: 'include', cache: 'no-store',
+      });
+      const data = response.ok ? await response.json() : {};
+      setResults(Array.isArray(data.institutions) ? data.institutions : []);
+      if (!Array.isArray(data.institutions) || data.institutions.length === 0) setNotice('No directory match found. You can submit a suggestion.');
+    } catch {
+      setResults([]);
+      setNotice('Directory search failed. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
   const suggest = async () => {
     setSuggesting(true); setNotice("");
     try {
@@ -66,7 +99,7 @@ function InstitutionPicker({ label, type, countryName, value, onChange, t }: { l
     } catch { setNotice(t('professional.signIn')); }
     finally { setSuggesting(false); }
   };
-  return <label className="professional-profile-field"><span>{label}</span><input value={value} maxLength={180} autoComplete="organization" placeholder={type === 'hospital' ? t('professional.hospitalPlaceholder') : t('professional.universityPlaceholder')} onChange={event => { onChange(event.target.value); setSearchEnabled(true); setSelected(false); setNotice(""); }} />{loading && <small>{t('professional.searching')}</small>}{results.length > 0 && <div className="onboarding-institution-results" role="listbox">{results.map(item => <button type="button" key={item.id} onClick={() => { onChange(item.name); setSelected(true); setResults([]); }}><span><b>{item.name}</b><small>{[item.countryName, item.source].filter(Boolean).join(' · ')}</small></span><Check size={16}/></button>)}</div>}{value.trim().length >= 2 && !loading && results.length === 0 && !selected && <button type="button" className="onboarding-suggest-button" disabled={suggesting} onClick={() => void suggest()}>{suggesting ? t('professional.submitting') : t('professional.suggest')}</button>}{notice && <small role="status">{notice}</small>}</label>;
+  return <label className="professional-profile-field"><span>{label}</span><input value={value} maxLength={180} autoComplete="organization" placeholder={type === 'hospital' ? t('professional.hospitalPlaceholder') : t('professional.universityPlaceholder')} onChange={event => { onChange(event.target.value); setSearchEnabled(true); setSelected(false); setResults([]); setNotice(""); }} />{loading && <small>{t('professional.searching')}</small>}{results.length > 0 && <div className="onboarding-institution-results" role="listbox">{results.map(item => <button type="button" key={item.id} onClick={() => { onChange(item.name); setSelected(true); setResults([]); }}><span><b>{item.name}</b><small>{[item.countryName, item.source].filter(Boolean).join(' · ')}</small></span><Check size={16}/></button>)}</div>}{value.trim().length >= 2 && countryCode !== 'TR' && !loading && !selected && <button type="button" className="onboarding-suggest-button" onClick={() => void searchGlobalDirectory()}>Search international directory</button>}{value.trim().length >= 2 && !loading && results.length === 0 && !selected && <button type="button" className="onboarding-suggest-button" disabled={suggesting} onClick={() => void suggest()}>{suggesting ? t('professional.submitting') : t('professional.suggest')}</button>}{notice && <small role="status">{notice}</small>}</label>;
 }
 export default function ProfessionalProfileEditor() {
   const { t } = useI18n();

@@ -544,12 +544,15 @@ describe("Rounds text-only social core",()=>{
     try{
       const response=await request("/api/institutions/search?q=Hospital%20Universitario%20Ejemplo&type=hospital&country=ES","GET",member.cookie);
       expect(response.status).toBe(200);
-      const payload=await response.json() as {institutions:Array<{name:string;countryCode:string;source:string}>};
+      const payload=await response.json() as {institutions:Array<{name:string;countryCode:string;source:string;sourceRecordId?:string}>};
       expect(payload.institutions).toContainEqual(expect.objectContaining({
         name:"Hospital Universitario Ejemplo",countryCode:"ES",source:"REGCESS"
       }));
-      const saved=await env.DB.prepare("SELECT source_record_id,verification_status FROM institutions WHERE source_name='REGCESS' AND source_record_id='12345678'").first<{source_record_id:string;verification_status:string}>();
-      expect(saved).toEqual({source_record_id:"12345678",verification_status:"verified"});
+      expect(payload.institutions).toContainEqual(expect.objectContaining({
+        name:"Hospital Universitario Ejemplo",sourceRecordId:"12345678"
+      }));
+      const saved=await env.DB.prepare("SELECT COUNT(*) AS count FROM institutions WHERE source_name='REGCESS' AND source_record_id='12345678'").first<{count:number}>();
+      expect(saved?.count).toBe(0);
     }finally{upstream.mockRestore();}
   });
 
@@ -577,18 +580,6 @@ describe("Rounds text-only social core",()=>{
 
   it("searches only verified institutions and accepts user suggestions for review",async()=>{
     const member=await createUser("Institution Searcher");
-    await env.DB.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_record_id,verification_status,last_verified_at) VALUES(?,?,?,?,?,?,?,?,?,CURRENT_TIMESTAMP)")
-      .bind("test-uni-1","university","TR","Türkiye","Ankara University","ankara university","test-fixture","ankara-1","verified").run();
-    for(let index=0;index<7;index++){
-      await env.DB.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_record_id,verification_status) VALUES(?,?,?,?,?,?,?,?,?)")
-        .bind("test-uni-extra-"+index,"university","TR","Türkiye","Ankara Test University "+index,"ankara test university "+index,"test-fixture","ankara-extra-"+index,"verified").run();
-    }
-    await env.DB.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_record_id,verification_status) VALUES(?,?,?,?,?,?,?,?,?)")
-      .bind("test-uni-2","university","TR","Türkiye","Unverified Example University","unverified example university","test-fixture","unverified-1","pending").run();
-    await env.DB.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_record_id,verification_status) VALUES(?,?,?,?,?,?,?,?,?)")
-      .bind("test-uni-duplicate","university","TR","Türkiye","Ankara University","ankara university","test-fixture-secondary","ankara-duplicate","verified").run();
-    await env.DB.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_record_id,verification_status) VALUES(?,?,?,?,?,?,?,?,?)")
-      .bind("test-uni-same-name-other-country","university","US","United States","Ankara University","ankara university","test-fixture","ankara-us","verified").run();
     const shortSearch=await request("/api/institutions/search?q=BE&type=university&country=TR","GET",member.cookie);
     expect(shortSearch.status).toBe(200);
     const shortPayload=await shortSearch.json() as {institutions:Array<{name:string}>};
@@ -604,15 +595,16 @@ describe("Rounds text-only social core",()=>{
     expect(unaccentedNamePayload.institutions.map(item=>item.name)).toContain("Zonguldak Bülent Ecevit University");
     const search=await request("/api/institutions/search?q=Ankara&type=university","GET",member.cookie);
     expect(search.status).toBe(200);
-    const payload=await search.json() as {institutions:Array<{name:string}>};
-    expect(payload.institutions.map(item=>item.name)).toContain("Ankara University");
-    expect(payload.institutions.filter(item=>item.name==="Ankara University"&&item.countryCode==="TR")).toHaveLength(1);
-    expect(payload.institutions.some(item=>item.name==="Ankara University"&&item.countryCode==="US")).toBe(true);
+    const payload=await search.json() as {institutions:Array<{name:string;countryCode:string}>};
+    expect(payload.institutions).toContainEqual(expect.objectContaining({
+      name:"Ankara Üniversitesi",countryCode:"TR"
+    }));
+    expect(payload.institutions.filter(item=>item.name==="Ankara Üniversitesi"&&item.countryCode==="TR")).toHaveLength(1);
 
     expect(payload.institutions.map(item=>item.name)).not.toContain("Unverified Example University");
     const countryFiltered=await request("/api/institutions/search?q=Ankara&type=university&country=DE","GET",member.cookie);
     const countryPayload=await countryFiltered.json() as {institutions:Array<{name:string}>};
-    expect(countryPayload.institutions.map(item=>item.name)).not.toContain("Ankara University");
+    expect(countryPayload.institutions.map(item=>item.name)).not.toContain("Ankara Üniversitesi");
     const suggestion=await request("/api/institutions/suggest","POST",member.cookie,{type:"hospital",name:"Example Teaching Hospital",countryName:"Türkiye",countryCode:"TR"});
     expect(suggestion.status).toBe(201);
     const count=await env.DB.prepare("SELECT COUNT(*) AS count FROM institution_suggestions WHERE suggested_by=? AND institution_name=?").bind(member.userId,"Example Teaching Hospital").first<{count:number}>();

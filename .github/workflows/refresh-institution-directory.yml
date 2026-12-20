@@ -6,22 +6,23 @@ on:
     - cron: "17 4 15 * *"
 
 permissions:
-  contents: read
+  contents: write
+  pull-requests: write
 
 concurrency:
-  group: plastquest-institution-directory-refresh-v2
+  group: plastquest-institution-directory-refresh-v3
   cancel-in-progress: false
 
 jobs:
-  import:
-    name: Refresh verified institution catalogues
+  build-catalogue:
+    name: Build and validate institution catalogue snapshot
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Confirm refresh trigger
-        run: echo "Institution directory refresh workflow started."
+        run: echo "Institution directory snapshot build started."
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -32,30 +33,50 @@ jobs:
         run: node scripts/import-eu-hospital-catalogs.mjs
       - name: Install Python workbook parser
         run: python -m pip install --disable-pip-version-check openpyxl
-      - name: Import Germany, UK and US national hospital catalogues
+      - name: Build Germany, UK and US national catalogue batches
         run: python scripts/import-national-hospital-catalogs.py
-      - name: Resolve D1 database name
-        id: d1
-        run: |
-          node <<'NODE'
-          const fs = require('node:fs');
-          const config = JSON.parse(fs.readFileSync('wrangler.jsonc', 'utf8'));
-          const databases = config.d1_databases || [];
-          if (databases.length !== 1 || !databases[0].database_name) {
-            throw new Error('Expected exactly one named D1 database in wrangler.jsonc');
-          }
-          fs.appendFileSync(process.env.GITHUB_OUTPUT, `database_name=${databases[0].database_name}\\n`);
-          NODE
-      - name: Import verified records into remote D1
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Build versioned JSON catalogue from validated source batches
+        run: python scripts/build-institution-json-catalogue.py
+      - name: Verify generated JSON snapshot
+        shell: bash
         run: |
           set -euo pipefail
-          for file in .tmp-institution-import/batch-*.sql .tmp-institution-import/national-*.sql; do
-            echo "Importing $file"
-            npx wrangler d1 execute "${{ steps.d1.outputs.database_name }}" --remote --yes --config wrangler.jsonc --file "$file"
-          done
-          npx wrangler d1 execute "${{ steps.d1.outputs.database_name }}" --remote --yes --config wrangler.jsonc --file .tmp-institution-import/finalize-gisco.sql
-          npx wrangler d1 execute "${{ steps.d1.outputs.database_name }}" --remote --yes --config wrangler.jsonc --file .tmp-institution-import/finalize-finess.sql
-          npx wrangler d1 execute "${{ steps.d1.outputs.database_name }}" --remote --yes --config wrangler.jsonc --file .tmp-institution-import/finalize-national.sql
+          if grep -Eq 'wrangler[[:space:]]+d1[[:space:]]+execute.*--remote|CLOUDFLARE_API_TOKEN|CLOUDFLARE_ACCOUNT_ID' .github/workflows/refresh-institution-directory.yml; then
+            echo 'Catalogue refresh must never write to remote D1 or require Cloudflare credentials.' >&2
+            exit 1
+          fi
+          test -s src/data/institutions.global.v1.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = json.loads(Path("src/data/institutions.global.v1.json").read_text(encoding="utf-8"))
+          assert p.get("version") == 1
+          assert isinstance(p.get("institutions"), list) and len(p["institutions"]) >= 5000
+          assert all(x.get("id") and x.get("name") and x.get("countryCode") and x.get("source") for x in p["institutions"])
+          print("Validated", len(p["institutions"]), "records across", len(p.get("coverage", [])), "country catalogues")
+          PY
+      - name: Preserve generated JSON snapshot for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: institution-catalogue-json-${{ github.run_number }}
+          path: src/data/institutions.global.v1.json
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Open catalogue snapshot pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: data/institution-catalogue-snapshot
+          delete-branch: false
+          add-paths: src/data/institutions.global.v1.json
+          commit-message: "chore(data): refresh global institution catalogue"
+          title: "chore(data): refresh global institution catalogue"
+          body: |
+            Automated, source-validated institution catalogue snapshot.
+
+            - Generated from existing national source adapters.
+            - Source provenance and country coverage metadata retained.
+            - No production D1 reads or writes.
+            - Review country counts and scope before merging.
+          labels: data,automated

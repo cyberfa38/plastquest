@@ -12,7 +12,7 @@ export type TurkeyInstitution = {
 export type TurkeyInstitutionCatalogue = {
   version: number;
   generatedAt: string;
-  countryCode: 'TR';
+  countryCode: string;
   source: string;
   institutions: TurkeyInstitution[];
 };

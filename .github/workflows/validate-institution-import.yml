@@ -73,3 +73,11 @@ jobs:
           assert any(row.get("name") == "İstanbul Üniversitesi-Cerrahpaşa" for row in rows), "Missing Cerrahpaşa seed"
           print(f"Validated {len(rows)} institutions across {len(countries)} country codes.")
           PY
+
+      - name: Upload generated international institution snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: institutions-global-v1
+          path: src/data/institutions.global.v1.json
+          if-no-files-found: error
+          retention-days: 7

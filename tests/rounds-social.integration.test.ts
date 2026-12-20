@@ -595,7 +595,7 @@ describe("Rounds text-only social core",()=>{
     expect(unaccentedNamePayload.institutions.map(item=>item.name)).toContain("Zonguldak Bülent Ecevit University");
     const search=await request("/api/institutions/search?q=Ankara&type=university","GET",member.cookie);
     expect(search.status).toBe(200);
-    const payload=await search.json() as {institutions:Array<{name:string}>};
+    const payload=await search.json() as {institutions:Array<{name:string;countryCode:string}>};
     expect(payload.institutions).toContainEqual(expect.objectContaining({
       name:"Ankara Üniversitesi",countryCode:"TR"
     }));

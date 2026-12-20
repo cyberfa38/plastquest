@@ -21,6 +21,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -61,14 +63,30 @@ jobs:
 
       - name: Detect migration changes
         id: migrations
+        shell: bash
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          elif git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" -- migrations/ | grep -q .; then
-            echo "changed=true" >> "$GITHUB_OUTPUT"
+          set -euo pipefail
+          before="${{ github.event.before }}"
+          current="${{ github.sha }}"
+
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            changed=true
+          elif [[ "$before" =~ ^0+$ ]]; then
+            # First push to a branch: apply migrations rather than silently skipping them.
+            changed=true
           else
-            echo "changed=false" >> "$GITHUB_OUTPUT"
+            # Fail closed if the comparison commit is unavailable. Never treat a git error as
+            # proof that no migration files changed.
+            git cat-file -e "${before}^{commit}"
+            if git diff --name-only "$before" "$current" -- migrations/ | grep -q .; then
+              changed=true
+            else
+              changed=false
+            fi
           fi
+
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+          echo "D1 migration files changed: $changed"
 
       - name: Apply pending D1 migrations
         if: steps.migrations.outputs.changed == 'true'

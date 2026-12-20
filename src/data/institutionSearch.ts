@@ -1,7 +1,7 @@
 export type TurkeyInstitution = {
   id: string;
-  type: 'university' | 'hospital' | 'clinic';
-  countryCode: 'TR';
+  type: string;
+  countryCode: string;
   countryName: string;
   name: string;
   source: string;

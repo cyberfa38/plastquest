@@ -6,7 +6,8 @@ on:
     - cron: "17 4 15 * *"
 
 permissions:
-  contents: read
+  contents: write
+  pull-requests: write
 
 concurrency:
   group: plastquest-institution-directory-refresh-v3
@@ -61,3 +62,21 @@ jobs:
           path: src/data/institutions.global.v1.json
           if-no-files-found: error
           retention-days: 14
+
+      - name: Open catalogue snapshot pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: data/institution-catalogue-snapshot
+          delete-branch: false
+          add-paths: src/data/institutions.global.v1.json
+          commit-message: "chore(data): refresh global institution catalogue"
+          title: "chore(data): refresh global institution catalogue"
+          body: |
+            Automated, source-validated institution catalogue snapshot.
+
+            - Generated from existing national source adapters.
+            - Source provenance and country coverage metadata retained.
+            - No production D1 reads or writes.
+            - Review country counts and scope before merging.
+          labels: data,automated

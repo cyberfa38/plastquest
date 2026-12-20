@@ -2,6 +2,8 @@
 -- Substring scans over the full catalogue on each keystroke exhausted D1 row-read quota.
 CREATE INDEX IF NOT EXISTS idx_institutions_active_prefix
   ON institutions(catalogue_active,verification_status,institution_type,country_code,normalized_name COLLATE NOCASE);
+CREATE INDEX IF NOT EXISTS idx_institutions_active_prefix_global
+  ON institutions(catalogue_active,verification_status,institution_type,normalized_name COLLATE NOCASE);
 
 -- Alias lookup is driven by the typed prefix, so the prefix column must lead the index.
 CREATE INDEX IF NOT EXISTS idx_institution_aliases_prefix

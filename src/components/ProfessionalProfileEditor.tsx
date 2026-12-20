@@ -40,21 +40,27 @@ function InstitutionPicker({ label, type, countryName, value, onChange, t }: { l
   const [searchEnabled, setSearchEnabled] = useState(true);
   useEffect(() => {
     const q = value.trim();
-    if (q.length < 2 || selected || !searchEnabled) { setResults([]); return; }
+    if (q.length < 3 || selected || !searchEnabled) { setResults([]); return; }
     let active = true;
+    const controller = new AbortController();
     const timer = window.setTimeout(async () => {
       setLoading(true);
       try {
         const countryCode = countryCodeFromName(countryName);
         const params = new URLSearchParams({ q, type });
         if (countryCode) params.set('country', countryCode);
-        const response = await fetch('/api/institutions/search?' + params.toString(), { credentials: 'include', cache: 'no-store' });
+        const response = await fetch('/api/institutions/search?' + params.toString(), {
+          credentials: 'include', cache: 'no-store', signal: controller.signal,
+        });
         const data = response.ok ? await response.json() : {};
         if (active) setResults(Array.isArray(data.institutions) ? data.institutions : []);
-      } catch { if (active) setResults([]); }
-      finally { if (active) setLoading(false); }
-    }, 300);
-    return () => { active = false; window.clearTimeout(timer); };
+      } catch (error) {
+        if (active && !(error instanceof DOMException && error.name === 'AbortError')) setResults([]);
+      } finally {
+        if (active) setLoading(false);
+      }
+    }, 450);
+    return () => { active = false; window.clearTimeout(timer); controller.abort(); };
   }, [value, type, countryName, selected, searchEnabled]);
   const suggest = async () => {
     setSuggesting(true); setNotice("");

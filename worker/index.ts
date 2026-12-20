@@ -3108,6 +3108,68 @@ ${chunk}`;
           const type=(url.searchParams.get("type")||"").trim();
           const selectedCountryCode=(url.searchParams.get("country")||"").trim().toUpperCase();
           if(query.length<2||!["university","hospital","clinic","research"].includes(type)||(selectedCountryCode&&!/^[A-Z]{2}$/.test(selectedCountryCode)))return json({institutions:[]});
+
+          // International directory typeahead is served from public registries and the
+          // Worker Cache API. Never read or write D1 in this request path.
+          const cacheUrl=new URL(request.url);
+          cacheUrl.searchParams.set("q",query.toLocaleLowerCase("en-US"));
+          cacheUrl.searchParams.set("type",type);
+          cacheUrl.searchParams.set("country",selectedCountryCode);
+          const cacheRequest=new Request(cacheUrl.toString(),{method:"GET"});
+          const cache=caches.default;
+          const cached=await cache.match(cacheRequest);
+          if(cached)return cached;
+
+          const normalizeName=(value:string)=>value.toLocaleLowerCase("en-US").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").replace(/\\s+/g," ").trim();
+          const searchTerms=[query,query.replace(/\\s+(hospital|clinic|medical\\s+center|medical\\s+centre)$/i,"").trim()].filter((value,index,array)=>value&&array.indexOf(value)===index);
+          const rorTypes=type==="university"?["education"]:type==="research"?["education"]:type==="hospital"?["healthcare","facility"]:["healthcare","facility"];
+          const institutions:any[]=[];
+          const seen=new Set<string>();
+          for(const rorType of rorTypes){
+            for(const term of searchTerms){
+              const filter="types:"+rorType+(selectedCountryCode?",country.country_code:"+selectedCountryCode:"");
+              for(let page=1;page<=3&&institutions.length<50;page++){
+                const rorUrl="https://api.ror.org/v2/organizations?query="+encodeURIComponent(term)+"&filter="+encodeURIComponent(filter)+"&page="+page+"&page_size=20";
+                const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),4500);
+                let response:Response;
+                try{response=await fetch(rorUrl,{headers:{Accept:"application/json"},signal:controller.signal});}finally{clearTimeout(timer);}
+                if(!response.ok)break;
+                const payload:any=await response.json();
+                const records=Array.isArray(payload?.items)?payload.items:[];
+                if(!records.length)break;
+                for(const record of records){
+                  if(record?.status!=="active"||!Array.isArray(record.types)||!record.types.includes(rorType))continue;
+                  const rorId=typeof record.id==="string"?record.id:"";
+                  const name=Array.isArray(record.names)?record.names.find((entry:any)=>Array.isArray(entry.types)&&entry.types.includes("ror_display"))?.value:"";
+                  if(!rorId||typeof name!=="string"||!name.trim())continue;
+                  const names=Array.isArray(record.names)?record.names.map((entry:any)=>typeof entry?.value==="string"?entry.value:""):[];
+                  const terms=searchTerms.map(normalizeName);
+                  if(!names.some((candidate:string)=>{const normalized=normalizeName(candidate);return terms.some(term=>normalized.includes(normalizeName(term))||normalized.split(/[^a-z0-9]+/).some(token=>token.startsWith(normalizeName(term))));}))continue;
+                  if(type==="hospital"&&!names.some((candidate:string)=>/\\b(hospital|hospitals|clinic|clinics|medical center|medical centre|university hospital|hôpital|ospedale|krankenhaus|klinikum|ziekenhuis)\\b/i.test(candidate)))continue;
+                  const locations=Array.isArray(record.locations)?record.locations:[];
+                  const location=selectedCountryCode?locations.find((entry:any)=>String(entry?.geonames_details?.country_code||"").toUpperCase()===selectedCountryCode):locations[0];
+                  const details=location?.geonames_details||{};
+                  const countryCode=typeof details.country_code==="string"?details.country_code.toUpperCase():null;
+                  if(selectedCountryCode&&countryCode!==selectedCountryCode)continue;
+                  const key=[type,countryCode||"",normalizeName(name)];
+                  const identity=key.join(":");
+                  if(seen.has(identity))continue;
+                  seen.add(identity);
+                  institutions.push({id:"ror:"+rorId.split("/").filter(Boolean).pop(),type,name:name.trim(),countryCode,countryName:typeof details.country_name==="string"?details.country_name:null,source:"ROR"});
+                  if(institutions.length>=50)break;
+                }
+                if(records.length<20)break;
+              }
+              if(institutions.length>=50)break;
+            }
+            if(institutions.length>=50)break;
+          }
+          const result=json({institutions,source:"verified-directory",coverage:"ROR global research and education registry; hospital coverage is not exhaustive"});
+          const headers=new Headers(result.headers);
+          headers.set("Cache-Control","public, max-age=21600");
+          const response=new Response(result.body,{status:result.status,headers});
+          await cache.put(cacheRequest,response.clone());
+          return response;
           // Keep typeahead SQL small: generate the original spelling plus a bounded
           // set of single-character diacritic alternatives. The previous breadth-first
           // Cartesian expansion produced up to 80 VALUES rows for every keystroke.

@@ -5,6 +5,15 @@ on:
     paths:
       - "scripts/import-eu-hospital-catalogs.mjs"
       - "scripts/import-national-hospital-catalogs.py"
+      - "scripts/build-institution-json-catalogue.py"
+      - "src/data/institutions.tr.v1.json"
+      - "migrations/0056_turkey_institution_directory_seed.sql"
+      - "migrations/0059_turkey_institution_catalogue_phase1.sql"
+      - "migrations/0060_turkey_university_prefix_catalogue.sql"
+      - "migrations/0061_turkey_sbu_hospital_catalogue_phase2.sql"
+      - "migrations/0062_turkey_university_hospital_catalogue_phase1.sql"
+      - "migrations/0063_turkey_university_directory_phase2.sql"
+      - "migrations/0064_turkey_ministry_hospital_catalogue_phase1.sql"
       - ".github/workflows/import-eu-institution-catalogs.yml"
       - ".github/workflows/refresh-institution-directory.yml"
       - ".github/workflows/validate-institution-import.yml"
@@ -46,3 +55,21 @@ jobs:
           grep -q "UK-NI-HSCNI" .tmp-institution-import/finalize-national.sql
           grep -q "source_name='CMS'" .tmp-institution-import/finalize-national.sql
           ls -lh .tmp-institution-import/*.sql
+
+      - name: Build and validate the complete static JSON snapshot
+        run: |
+          python scripts/build-institution-json-catalogue.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          payload = json.loads(Path("src/data/institutions.global.v1.json").read_text(encoding="utf-8"))
+          assert payload.get("version") == 1
+          rows = payload.get("institutions")
+          assert isinstance(rows, list) and len(rows) >= 5000
+          countries = {row.get("countryCode") for row in rows}
+          required = {"TR", "DE", "FR", "IT", "NL", "GB", "US"}
+          assert required.issubset(countries), f"Missing country snapshots: {sorted(required - countries)}"
+          assert any(row.get("name") == "Mersin Üniversitesi" for row in rows), "Missing Mersin University seed"
+          assert any(row.get("name") == "İstanbul Üniversitesi-Cerrahpaşa" for row in rows), "Missing Cerrahpaşa seed"
+          print(f"Validated {len(rows)} institutions across {len(countries)} country codes.")
+          PY

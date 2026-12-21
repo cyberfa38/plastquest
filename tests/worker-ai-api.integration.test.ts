@@ -3,6 +3,7 @@ import { http, HttpResponse } from "msw";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { network } from "./network";
 import { calculateFiveDomainAverage, computeCooldownSeconds } from "../worker/ai-reliability";
+import { handleAdminMembersRoute } from "../worker/routes/admin-members";
 
 const GEMINI_URL = /^https:\/\/generativelanguage\.googleapis\.com\/v1beta\/models\/[^/]+:generateContent$/;
 const PRIMARY_MODEL = "gemini-3.1-flash-lite";
@@ -2107,6 +2108,60 @@ describe("translation metrics access route", () => {
       }));
       expect(response.status).toBe(403);
       expect(await response.json()).toEqual({ error: "forbidden" });
+    } finally {
+      env.TRANSLATION_METRICS_ADMIN_EMAILS = previous;
+    }
+  });
+});
+
+describe("admin members route", () => {
+  it("requires an authenticated session", async () => {
+    const response = await exports.default.fetch(new Request("https://example.com/api/admin/members", {
+      headers: { origin: "https://example.com" },
+    }));
+    expect(response.status).toBe(401);
+  });
+
+  it("denies authenticated users outside the configured admin list", async () => {
+    const { cookie } = await createAuthenticatedUser();
+    const previous = env.TRANSLATION_METRICS_ADMIN_EMAILS;
+    env.TRANSLATION_METRICS_ADMIN_EMAILS = "another-admin@example.test";
+    try {
+      const response = await exports.default.fetch(new Request("https://example.com/api/admin/members", {
+        headers: { cookie, origin: "https://example.com" },
+      }));
+      expect(response.status).toBe(403);
+      expect(await response.json()).toEqual({ error: "forbidden" });
+    } finally {
+      env.TRANSLATION_METRICS_ADMIN_EMAILS = previous;
+    }
+  });
+
+  it("returns the filtered member directory to configured admins", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    const user = await env.DB.prepare("SELECT email FROM user WHERE id=?")
+      .bind(userId).first<{ email: string }>();
+    const previous = env.TRANSLATION_METRICS_ADMIN_EMAILS;
+    env.TRANSLATION_METRICS_ADMIN_EMAILS = `  ${user!.email.toUpperCase()} , another-admin@example.test `;
+    try {
+      const response = await exports.default.fetch(new Request(
+        "https://example.com/api/admin/members?q=" + encodeURIComponent(user!.email) + "&offset=-10",
+        { headers: { cookie, origin: "https://example.com" } },
+      ));
+      expect(response.status).toBe(200);
+      const payload = await response.json() as {
+        total: number;
+        offset: number;
+        limit: number;
+        members: Array<{ email: string; plan: string; membershipStatus: string }>;
+      };
+      expect(payload.offset).toBe(0);
+      expect(payload.limit).toBe(50);
+      expect(payload.total).toBe(1);
+      expect(payload.members).toHaveLength(1);
+      expect(payload.members[0].email).toBe(user!.email);
+      expect(payload.members[0].plan).toBe("free");
+      expect(payload.members[0].membershipStatus).toBe("active");
     } finally {
       env.TRANSLATION_METRICS_ADMIN_EMAILS = previous;
     }

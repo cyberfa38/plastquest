@@ -21,6 +21,7 @@ import { handleProgressHistoryRoute } from "./routes/progress-history";
 import { handleRoundsCategoriesRoute } from "./routes/rounds-categories";
 import { handleRoundsNotificationsRoute } from "./routes/rounds-notifications";
 import { handleChallengesWorldsRoute } from "./routes/challenges-worlds";
+import { handleMemberProfessionalProfileRoute } from "./routes/member-professional-profile";
 
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -3171,23 +3172,8 @@ ${chunk}`;
           await env.DB!.prepare("INSERT INTO member_reports(id,reporter_user_id,reported_user_id,reason,details) VALUES(?,?,?,?,?)").bind(id,user.id,target,reason,details).run();
           return json({submitted:true,reportId:id},201);
         }
-        if(url.pathname==="/api/member/professional-profile" && request.method==="GET"){
-          const profile=await env.DB!.prepare("SELECT country_name,university_name,current_institution_name,professional_profile_public,show_country,show_university,show_institution FROM member_profiles WHERE user_id=?").bind(user.id).first<any>();
-          return json({profile:profile||{country_name:null,university_name:null,current_institution_name:null,professional_profile_public:0,show_country:0,show_university:0,show_institution:0}});
-        }
-        if(url.pathname==="/api/member/professional-profile" && request.method==="POST"){
-          let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
-          const clean=(value:unknown,max:number)=>typeof value==="string"?value.trim().replace(/\s+/g," ").slice(0,max)||null:null;
-          const countryName=clean(body.countryName,100);
-          const universityName=clean(body.universityName,180);
-          const institutionName=clean(body.currentInstitutionName,180);
-          const flags=["professionalProfilePublic","showCountry","showUniversity","showInstitution"];
-          if(flags.some(key=>typeof body[key]!=="boolean"))return json({error:"invalid_profile_visibility"},400);
-          const publicProfile=body.professionalProfilePublic?1:0;
-          await env.DB!.prepare("UPDATE member_profiles SET country_name=?,university_name=?,current_institution_name=?,professional_profile_public=?,show_country=?,show_university=?,show_institution=?,updated_at=CURRENT_TIMESTAMP WHERE user_id=?")
-            .bind(countryName,universityName,institutionName,publicProfile,publicProfile&&body.showCountry?1:0,publicProfile&&body.showUniversity?1:0,publicProfile&&body.showInstitution?1:0,user.id).run();
-          return json({saved:true});
-        }
+        const professionalProfileResponse = await handleMemberProfessionalProfileRoute(request, env, url, json, requireSession);
+        if (professionalProfileResponse) return professionalProfileResponse;
         if(url.pathname==="/api/institutions/suggest" && request.method==="POST"){
           let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
           const type=String(body.type||"");

@@ -17,6 +17,7 @@ import { handleAdminMembersRoute } from "./routes/admin-members";
 import { handleAdminMemberReportsRoute } from "./routes/admin-member-reports";
 import { handleAdminMembershipOverviewRoute } from "./routes/admin-membership-overview";
 import { handleMetaRoute } from "./routes/meta";
+import { handleProgressHistoryRoute } from "./routes/progress-history";
 
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -2933,12 +2934,11 @@ ${chunk}`;
         }
         return json({ synced: true, snapshotId: p.snapshotId, duplicate: !!exists, updatedAt: p.updatedAt });
       }
-      if (url.pathname === "/api/progress/history" && request.method === "GET") {
-        const sessionResult = await requireSession(request, env, url.origin);
-        if (sessionResult.ok === false) return sessionResult.response;
-        const rows = await env.DB!.prepare("SELECT id, schema_version, created_at FROM progress_sync_snapshots WHERE user_id = ? ORDER BY created_at DESC LIMIT 20").bind(sessionResult.user.id).all<{id:string;schema_version:number;created_at:string}>();
-        return json({ history: rows.results || [] });
-      }
+      const progressHistoryResponse = await handleProgressHistoryRoute(request, env, url, {
+        requireSession: (routeRequest, origin) => requireSession(routeRequest, env, origin),
+        json,
+      });
+      if (progressHistoryResponse) return progressHistoryResponse;
         if(url.pathname==="/api/institutions/search" && request.method==="GET"){
           const institutions = await searchInstitutionDirectory(
             url.searchParams.get("q") || "",

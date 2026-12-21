@@ -248,8 +248,10 @@ describe("Rounds text-only social core",()=>{
     const directVisible=await env.DB.prepare("SELECT n.actor_id FROM notifications n WHERE n.recipient_id=? AND (n.actor_id IS NULL OR NOT EXISTS(SELECT 1 FROM user_blocks b WHERE (b.blocker_id=? AND b.blocked_id=n.actor_id) OR (b.blocker_id=n.actor_id AND b.blocked_id=?)))").bind(follower.userId,follower.userId,follower.userId).all<{actor_id:string|null}>();
     expect(directVisible.results?.every(item=>item.actor_id!==author.userId)).toBe(true);
     const afterBlock=await request("/api/rounds/notifications","GET",follower.cookie);
-    const blockedNotifications=await afterBlock.json() as {notifications:Array<{actorId:string|null}>};
+    const blockedNotifications=await afterBlock.json() as {notifications:Array<{actorId:string|null}>;unreadCount:number};
     expect(blockedNotifications.notifications.every(item=>item.actorId!==author.userId)).toBe(true);
+    const expectedUnread=await env.DB.prepare("SELECT COUNT(*) AS count FROM notifications n WHERE n.recipient_id=? AND n.read_at IS NULL AND (n.actor_id IS NULL OR NOT EXISTS(SELECT 1 FROM user_blocks b WHERE (b.blocker_id=? AND b.blocked_id=n.actor_id) OR (b.blocker_id=n.actor_id AND b.blocked_id=?)))").bind(follower.userId,follower.userId,follower.userId).first<{count:number}>();
+    expect(blockedNotifications.unreadCount).toBe(expectedUnread?.count||0);
   });
 
 

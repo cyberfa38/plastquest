@@ -34,6 +34,14 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Validate new D1 migration numbering
+        if: github.event_name == 'pull_request'
+        env:
+          GITHUB_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          GITHUB_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+        run: node scripts/check-new-migration-prefixes.mjs
+
       - name: Detect validation scope
         id: scope
         env:

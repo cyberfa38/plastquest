@@ -112,6 +112,21 @@ describe("Rounds text-only social core",()=>{
     expect(await blockedComment.json()).toMatchObject({error:"post_not_found"});
   });
 
+  it("preserves reaction notification behavior while reading prior reactions with the target",async()=>{
+    const author=await createUser("Reaction Author");
+    const viewer=await createUser("Reaction Viewer");
+    const postId=await createPost(author);
+    const first=await request("/api/rounds/reactions","POST",viewer.cookie,{targetType:"post",targetId:postId,reactionType:"like"});
+    expect(first.status).toBe(200);
+    const repeated=await request("/api/rounds/reactions","POST",viewer.cookie,{targetType:"post",targetId:postId,reactionType:"like"});
+    expect(repeated.status).toBe(200);
+    let notifications=await env.DB.prepare("SELECT COUNT(*) AS count FROM notifications WHERE recipient_id=? AND actor_id=? AND kind='reaction' AND post_id=?").bind(author.userId,viewer.userId,postId).first<{count:number}>();
+    expect(notifications?.count).toBe(1);
+    const changed=await request("/api/rounds/reactions","POST",viewer.cookie,{targetType:"post",targetId:postId,reactionType:"insightful"});
+    expect(changed.status).toBe(200);
+    notifications=await env.DB.prepare("SELECT COUNT(*) AS count FROM notifications WHERE recipient_id=? AND actor_id=? AND kind='reaction' AND post_id=?").bind(author.userId,viewer.userId,postId).first<{count:number}>();
+    expect(notifications?.count).toBe(2);
+  });
   it("keeps blocked post and comment targets unavailable to reactions and bookmarks",async()=>{
     const author=await createUser("Blocked Content Author");
     const viewer=await createUser("Blocked Content Viewer");
@@ -229,7 +244,10 @@ describe("Rounds text-only social core",()=>{
     expect(refreshedData.poll.options[0].voteCount).toBe(1);
     await request("/api/rounds/blocks","POST",voter.cookie,{userId:author.userId,action:"block"});
     const hidden=await request("/api/rounds/polls/"+pollRow!.id,"GET",voter.cookie);
-    expect(hidden.status).toBe(404);
+    expect(hidden.status).toBe(404);    const blockedVote=await request("/api/rounds/polls/"+pollRow!.id+"/vote","POST",voter.cookie,{optionIds:[pollData.poll.options[0].id]});
+    expect(blockedVote.status).toBe(404);
+    const blockedVoteCount=await env.DB.prepare("SELECT COUNT(*) AS count FROM post_poll_votes WHERE poll_id=? AND user_id=?").bind(pollRow!.id,voter.userId).first<{count:number}>();
+    expect(blockedVoteCount?.count).toBe(1);
   });
 
   it("rejects patient identifiers inside clinical poll questions and options",async()=>{

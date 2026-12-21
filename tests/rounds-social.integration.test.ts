@@ -106,6 +106,31 @@ describe("Rounds text-only social core",()=>{
     expect(follows?.count).toBe(0);
   });
 
+  it("keeps blocked post and comment targets unavailable to reactions and bookmarks",async()=>{
+    const author=await createUser("Blocked Content Author");
+    const viewer=await createUser("Blocked Content Viewer");
+    const postId=await createPost(author);
+    const comment=await request(`/api/rounds/posts/${postId}/comments`,"POST",author.cookie,{body:"A useful clinical discussion comment.",privacyAttested:true,privacyAttestationVersion:privacyVersion});
+    expect(comment.status).toBe(201);
+    const commentId=(await comment.json() as {id:string}).id;
+    const blocked=await request("/api/rounds/blocks","POST",viewer.cookie,{userId:author.userId,action:"block"});
+    expect(blocked.status).toBe(200);
+
+    const postReaction=await request("/api/rounds/reactions","POST",viewer.cookie,{targetType:"post",targetId:postId,reactionType:"like"});
+    const commentReaction=await request("/api/rounds/reactions","POST",viewer.cookie,{targetType:"comment",targetId:commentId,reactionType:"insightful"});
+    const bookmark=await request("/api/rounds/bookmarks","POST",viewer.cookie,{postId});
+    expect(postReaction.status).toBe(404);
+    expect(commentReaction.status).toBe(404);
+    expect(bookmark.status).toBe(404);
+
+    const counts=await Promise.all([
+      env.DB.prepare("SELECT COUNT(*) AS count FROM post_reactions WHERE post_id=? AND user_id=?").bind(postId,viewer.userId).first<{count:number}>(),
+      env.DB.prepare("SELECT COUNT(*) AS count FROM comment_reactions WHERE comment_id=? AND user_id=?").bind(commentId,viewer.userId).first<{count:number}>(),
+      env.DB.prepare("SELECT COUNT(*) AS count FROM post_bookmarks WHERE post_id=? AND user_id=?").bind(postId,viewer.userId).first<{count:number}>(),
+    ]);
+    expect(counts.map(row=>row?.count||0)).toEqual([0,0,0]);
+  });
+
   it("auto-hides after three independent reports and allows a moderator to restore content",async()=>{
     const author=await createUser("Reported Author");
     const reporters=await Promise.all([createUser("Reporter One"),createUser("Reporter Two"),createUser("Reporter Three")]);

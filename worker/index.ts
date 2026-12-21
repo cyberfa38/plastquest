@@ -836,7 +836,7 @@ function normalizeRoundsHandle(value: unknown): string | null {
 }
 async function ensureSocialProfile(env: Env, user: {id:string;name?:string|null}) {
   await ensureProfile(env,user);
-  let profile = await env.DB!.prepare("SELECT handle FROM social_profiles WHERE user_id=?").bind(user.id).first<{handle:string}>();
+  let profile = await env.DB!.prepare("SELECT handle,account_status FROM social_profiles WHERE user_id=?").bind(user.id).first<{handle:string;account_status:string}>();
   if (!profile) {
     const rawBase = (user.name || "surgeon").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,20);
     const base = rawBase.length>=3?rawBase:"surgeon";
@@ -847,7 +847,7 @@ async function ensureSocialProfile(env: Env, user: {id:string;name?:string|null}
       handle=base.slice(0,24-tail.length)+tail;
     }
     await env.DB!.prepare("INSERT OR IGNORE INTO social_profiles(user_id,handle) VALUES(?,?)").bind(user.id,handle).run();
-    profile = await env.DB!.prepare("SELECT handle FROM social_profiles WHERE user_id=?").bind(user.id).first<{handle:string}>();
+    profile = await env.DB!.prepare("SELECT handle,account_status FROM social_profiles WHERE user_id=?").bind(user.id).first<{handle:string;account_status:string}>();
   }
   return profile;
 }
@@ -1395,8 +1395,7 @@ export default {
         if(!poll||poll.moderationStatus!=="visible"||poll.deletedAt||poll.authorStatus!=="active")return json({error:"poll_not_found"},404);
         if(poll.isClosed)return json({error:"poll_closed"},409);
         if(!poll.allowsMultiple&&optionIds.length!==1)return json({error:"single_choice_poll"},400);
-        await ensureSocialProfile(env,sessionResult.user);
-        const profile=await env.DB!.prepare("SELECT account_status FROM social_profiles WHERE user_id=?").bind(sessionResult.user.id).first<{account_status:string}>();
+        const profile=await ensureSocialProfile(env,sessionResult.user);
         if(profile?.account_status!=="active")return json({error:"voting_restricted"},403);
         const options=await env.DB!.prepare("SELECT id FROM post_poll_options WHERE poll_id=?").bind(pollVoteMatch[1]).all<{id:string}>();
         const validIds=new Set((options.results||[]).map(option=>option.id));
@@ -1509,8 +1508,7 @@ export default {
         if (sessionResult.ok === false) return sessionResult.response;
         if (!env.DB) return json({ error:"database_not_configured" },503);
         const user = sessionResult.user;
-        await ensureSocialProfile(env,user);
-        const profile = await env.DB.prepare("SELECT account_status FROM social_profiles WHERE user_id=?").bind(user.id).first<{account_status:string}>();
+        const profile = await ensureSocialProfile(env,user);
         if (profile?.account_status!=="active") return json({ error:"posting_restricted" },403);
         let body:any; try { body=await request.json(); } catch { return json({ error:"invalid_json" },400); }
         if(!isRoundsRecord(body))return json({error:"invalid_json"},400);
@@ -1604,8 +1602,7 @@ export default {
           return json({comments:rows.results||[]});
         }
         const user=sessionResult.user;
-        await ensureSocialProfile(env,user);
-        const profile=await env.DB!.prepare("SELECT account_status FROM social_profiles WHERE user_id=?").bind(user.id).first<{account_status:string}>();
+        const profile=await ensureSocialProfile(env,user);
         if(profile?.account_status!=="active")return json({error:"posting_restricted"},403);
         let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
         if(!isRoundsRecord(body))return json({error:"invalid_json"},400);

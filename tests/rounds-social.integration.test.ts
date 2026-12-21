@@ -48,6 +48,28 @@ describe("Rounds text-only social core",()=>{
     const payload=await feed.json() as {posts:Array<{id:string}>};
     expect(payload.posts.some(item=>item.id===postId)).toBe(true);
   });
+  it("reuses the ensured social profile status for posting, commenting and poll voting",async()=>{
+    const author=await createUser("Profile Status Author");
+    const member=await createUser("Profile Status Member");
+    const postId=await createPost(author,{poll:{question:"Which reconstructive option is preferred?",options:["Option A","Option B"]}});
+    await request("/api/rounds/profile","GET",member.cookie);
+    await env.DB.prepare("UPDATE social_profiles SET account_status='suspended' WHERE user_id=?").bind(member.userId).run();
+
+    const post=await request("/api/rounds/posts","POST",member.cookie,postBody());
+    expect(post.status).toBe(403);
+    expect(await post.json()).toMatchObject({error:"posting_restricted"});
+
+    const comment=await request(`/api/rounds/posts/${postId}/comments`,"POST",member.cookie,{body:"This suspended member cannot comment.",privacyAttested:true,privacyAttestationVersion:privacyVersion});
+    expect(comment.status).toBe(403);
+    expect(await comment.json()).toMatchObject({error:"posting_restricted"});
+
+    const poll=await env.DB.prepare("SELECT id FROM post_polls WHERE post_id=?").bind(postId).first<{id:string}>();
+    const option=await env.DB.prepare("SELECT id FROM post_poll_options WHERE poll_id=? ORDER BY position LIMIT 1").bind(poll!.id).first<{id:string}>();
+    const vote=await request(`/api/rounds/polls/${poll!.id}/vote`,"POST",member.cookie,{optionIds:[option!.id]});
+    expect(vote.status).toBe(403);
+    expect(await vote.json()).toMatchObject({error:"voting_restricted"});
+  });
+
   it("requires the privacy attestation and blocks likely patient identifiers",async()=>{
     const author=await createUser("Privacy Test");
     const missing=await request("/api/rounds/posts","POST",author.cookie,postBody({privacyAttested:false}));

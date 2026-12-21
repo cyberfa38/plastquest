@@ -510,5 +510,15 @@
   "professional.loadFailed": "No se pudo cargar el perfil profesional. Inténtalo de nuevo.",
   "professional.suggested": "La sugerencia de institución se envió para revisión.",
   "professional.signIn": "Inicia sesión para sugerir una institución.",
-  "professional.loading": "Cargando perfil…"
+  "professional.loading": "Cargando perfil…",
+  "dashboard.nextMissionKicker": "TU SIGUIENTE PASO",
+  "dashboard.nextMission.oral.title": "Convierte tus puntos débiles en fortalezas",
+  "dashboard.nextMission.oral.description": "Repasa esta dificultad clínica recurrente:",
+  "dashboard.nextMission.boss.title": "Mejora tus decisiones de examen",
+  "dashboard.nextMission.boss.description": "Vuelve a los puntos pendientes de Boss Exam.",
+  "dashboard.nextMission.flashcards.title": "Refuerza tu memoria a largo plazo",
+  "dashboard.nextMission.flashcards.description": "Repasa las tarjetas pendientes y consolida tus conocimientos.",
+  "dashboard.nextMission.study.title": "Comienza tu próxima misión",
+  "dashboard.nextMission.study.description": "Elige un tema específico en Study Room.",
+  "dashboard.nextMission.action": "Iniciar misión"
 }

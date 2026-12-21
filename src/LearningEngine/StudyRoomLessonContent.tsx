@@ -19,7 +19,7 @@ type Props = {
 };
 
 type LessonLoader = () => Promise<PlasticSurgeryLesson>;
-const lessonLoaders: Record<string, LessonLoader> = {
+const lessonLoaders: Partial<Record<string, LessonLoader>> = {
   "facial trauma": () => import('./facialTraumaLesson').then(module => module.facialTraumaLesson),
   "facial fractures": () => import('./facialFracturesLesson').then(module => module.facialFracturesLesson),
   "mandibular fractures": () => import('./mandibularFracturesLesson').then(module => module.mandibularFracturesLesson),

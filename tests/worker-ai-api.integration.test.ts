@@ -172,6 +172,59 @@ describe("authenticated flap atlas notes", () => {
   });
 });
 
+describe("account analytics consent route", () => {
+  it("returns the default consent state and persists explicit consent changes", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    const get = () => exports.default.fetch(new Request("https://example.com/api/account/analytics-consent", {
+      method: "GET", headers: { cookie, origin: "https://example.com" },
+    }));
+    const post = (body: unknown) => exports.default.fetch(new Request("https://example.com/api/account/analytics-consent", {
+      method: "POST",
+      headers: { cookie, origin: "https://example.com", "content-type": "application/json" },
+      body: JSON.stringify(body),
+    }));
+
+    const initial = await get();
+    expect(initial.status).toBe(200);
+    expect(await initial.json()).toEqual({ consent: false, updatedAt: null });
+
+    const invalid = await post({ consent: "yes" });
+    expect(invalid.status).toBe(400);
+    expect(await invalid.json()).toEqual({ error: "invalid_consent_value" });
+
+    const enabled = await post({ consent: true });
+    expect(enabled.status).toBe(200);
+    expect(await enabled.json()).toEqual({ consent: true, updated: true });
+
+    const persisted = await get();
+    expect(persisted.status).toBe(200);
+    const persistedBody = await persisted.json() as { consent: boolean; updatedAt: string | null };
+    expect(persistedBody.consent).toBe(true);
+    expect(persistedBody.updatedAt).toBeTruthy();
+
+    const row = await env.DB.prepare(
+      "SELECT analytics_consent AS consent FROM member_profiles WHERE user_id=?"
+    ).bind(userId).first<{ consent: number }>();
+    expect(row?.consent).toBe(1);
+  });
+
+  it("rejects malformed JSON and requires an authenticated session", async () => {
+    const { cookie } = await createAuthenticatedUser();
+    const malformed = await exports.default.fetch(new Request("https://example.com/api/account/analytics-consent", {
+      method: "POST",
+      headers: { cookie, origin: "https://example.com", "content-type": "application/json" },
+      body: "{",
+    }));
+    expect(malformed.status).toBe(400);
+    expect(await malformed.json()).toEqual({ error: "invalid_request" });
+
+    const unauthenticated = await exports.default.fetch(new Request("https://example.com/api/account/analytics-consent", {
+      method: "GET", headers: { origin: "https://example.com" },
+    }));
+    expect(unauthenticated.status).toBe(401);
+  });
+});
+
 describe("AI routes through the real Worker runtime and isolated D1", () => {
   it("uses the validated rubric mean and persists critical omission feedback", async () => {
     const { cookie, userId } = await createAuthenticatedUser();

@@ -84,3 +84,20 @@ Do not select Rounds, auth, billing, AI quota, or RevenueCat as the first extrac
 ## Next safe work
 
 Continue with a read-only dependency map of the route dispatcher and the existing iOS login/logout/purchase call sites. The first runtime extraction must be proposed only after that map and a focused regression test are ready.
+
+
+## Follow-up call-site inspection
+
+- `src/main.tsx` installs the API transport once during app startup.
+- `src/AccountPanel.tsx` creates a Better Auth client using `API_BASE_URL` and calls `authClient.signOut()` for logout.
+- Purchase entry points are in `src/components/PaywallModal.tsx` and `src/components/MembershipStore.tsx`; both call the shared purchase/restore service and then wait for server-side entitlement verification.
+- A repository code search did not find a call to RevenueCat's `Purchases.logOut()`. The purchase service keeps a module-level `configuredUserId` and calls RevenueCat `logIn` when a later operation supplies a different user ID. This is a test/review item, not a confirmed defect: inspect the full account-switch lifecycle and RevenueCat identity expectations before changing it.
+- A request for the `ios/` directory on the audited main commit returned 404. This confirms there is no tracked native iOS project directory at that commit; it does not prevent Capacitor from generating one locally.
+
+### Focused iOS regression scenarios to add before modifying auth/purchases
+
+1. Sign in as account A, configure RevenueCat, sign out, then sign in as account B; verify SDK identity and server entitlement remain associated with B.
+2. Restore purchases for account A, then sign in as B; verify no stale customer entitlement is presented to B.
+3. Relaunch the native app and confirm the Better Auth session and API requests are still valid.
+4. Exercise Google OAuth callback and session refresh from the actual iOS WebView origin.
+5. Confirm logout clears the app's authenticated state even if the RevenueCat SDK is unavailable or its identity transition fails.

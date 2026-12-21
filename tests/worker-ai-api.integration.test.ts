@@ -2071,3 +2071,44 @@ describe("authenticated Study Room cloud text-to-speech", () => {
     expect(response.status).toBe(401);
   });
 });
+
+describe("translation metrics access route", () => {
+  it("requires an authenticated session", async () => {
+    const response = await exports.default.fetch(new Request("https://example.com/api/admin/translation-metrics/access", {
+      headers: { origin: "https://example.com" },
+    }));
+    expect(response.status).toBe(401);
+  });
+
+  it("allows configured admin emails case-insensitively", async () => {
+    const { cookie, userId } = await createAuthenticatedUser();
+    const user = await env.DB.prepare("SELECT email FROM user WHERE id=?")
+      .bind(userId).first<{ email: string }>();
+    const previous = env.TRANSLATION_METRICS_ADMIN_EMAILS;
+    env.TRANSLATION_METRICS_ADMIN_EMAILS = `  ${user!.email.toUpperCase()} , other@example.test `;
+    try {
+      const response = await exports.default.fetch(new Request("https://example.com/api/admin/translation-metrics/access", {
+        headers: { cookie, origin: "https://example.com" },
+      }));
+      expect(response.status).toBe(200);
+      expect(await response.json()).toEqual({ allowed: true });
+    } finally {
+      env.TRANSLATION_METRICS_ADMIN_EMAILS = previous;
+    }
+  });
+
+  it("denies authenticated users outside the configured admin list", async () => {
+    const { cookie } = await createAuthenticatedUser();
+    const previous = env.TRANSLATION_METRICS_ADMIN_EMAILS;
+    env.TRANSLATION_METRICS_ADMIN_EMAILS = "another-admin@example.test";
+    try {
+      const response = await exports.default.fetch(new Request("https://example.com/api/admin/translation-metrics/access", {
+        headers: { cookie, origin: "https://example.com" },
+      }));
+      expect(response.status).toBe(403);
+      expect(await response.json()).toEqual({ error: "forbidden" });
+    } finally {
+      env.TRANSLATION_METRICS_ADMIN_EMAILS = previous;
+    }
+  });
+});

@@ -516,5 +516,15 @@
   "professional.loadFailed": "Profesyonel profil yüklenemedi. Lütfen tekrar deneyin.",
   "professional.suggested": "Kurum öneriniz incelemeye gönderildi.",
   "professional.signIn": "Kurum önermek için giriş yapmalısınız.",
-  "professional.loading": "Profil yükleniyor…"
+  "professional.loading": "Profil yükleniyor…",
+  "dashboard.nextMissionKicker": "SIRADAKİ ADIMIN",
+  "dashboard.nextMission.oral.title": "Zayıf noktalarını güçlü yönlere dönüştür",
+  "dashboard.nextMission.oral.description": "Tekrarlayan klinik bilgi eksiğini gözden geçir:",
+  "dashboard.nextMission.boss.title": "Kaçırdığın sınav kararlarını pekiştir",
+  "dashboard.nextMission.boss.description": "Çözülmemiş Boss Exam eksiklerine dön ve tutarlılık kazan.",
+  "dashboard.nextMission.flashcards.title": "Uzun süreli hatırlamanı güçlendir",
+  "dashboard.nextMission.flashcards.description": "Zamanı gelen kartları tekrarla ve bilgini pekiştir.",
+  "dashboard.nextMission.study.title": "Yeni öğrenme görevine başla",
+  "dashboard.nextMission.study.description": "Study Room'dan odaklı bir konu seç ve klinik temelini güçlendir.",
+  "dashboard.nextMission.action": "Göreve başla"
 }

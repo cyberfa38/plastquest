@@ -21,6 +21,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -31,6 +33,12 @@ jobs:
 
       - name: Install dependencies
         run: npm install
+
+      - name: Validate new D1 migration numbering
+        env:
+          GITHUB_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          GITHUB_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/check-new-migration-prefixes.mjs
 
       - name: Validate institution catalogue importer syntax
         run: node --check scripts/import-eu-hospital-catalogs.mjs

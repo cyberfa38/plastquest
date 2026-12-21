@@ -51,7 +51,7 @@ describe("Rounds text-only social core",()=>{
   it("reuses the ensured social profile status for posting, commenting and poll voting",async()=>{
     const author=await createUser("Profile Status Author");
     const member=await createUser("Profile Status Member");
-    const postId=await createPost(author,{poll:{question:"Which reconstructive option is preferred?",options:["Option A","Option B"]}});
+    const postId=await createPost(author,{postType:"question",poll:{question:"Which reconstructive option is preferred?",options:["Option A","Option B"],allowsMultiple:false}});
     await request("/api/rounds/profile","GET",member.cookie);
     await env.DB.prepare("UPDATE social_profiles SET account_status='suspended' WHERE user_id=?").bind(member.userId).run();
 

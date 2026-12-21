@@ -516,5 +516,15 @@
   "professional.loadFailed": "Could not load your professional profile. Please retry.",
   "professional.suggested": "Institution suggestion submitted for review.",
   "professional.signIn": "Please sign in to suggest an institution.",
-  "professional.loading": "Loading profile…"
+  "professional.loading": "Loading profile…",
+  "dashboard.nextMissionKicker": "YOUR NEXT STEP",
+  "dashboard.nextMission.oral.title": "Turn your weak points into strengths",
+  "dashboard.nextMission.oral.description": "Review this recurring clinical knowledge gap:",
+  "dashboard.nextMission.boss.title": "Master your missed exam decisions",
+  "dashboard.nextMission.boss.description": "Return to unresolved Boss Exam weak points and build consistency.",
+  "dashboard.nextMission.flashcards.title": "Strengthen your long-term recall",
+  "dashboard.nextMission.flashcards.description": "Review due flashcards and reinforce your knowledge.",
+  "dashboard.nextMission.study.title": "Begin your next learning mission",
+  "dashboard.nextMission.study.description": "Choose a focused topic in Study Room and build your clinical foundation.",
+  "dashboard.nextMission.action": "Start mission"
 }

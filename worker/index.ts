@@ -7,6 +7,7 @@ import { claimAiIdempotency, completeAiIdempotency, releaseAiIdempotency, calcul
 import { FLASHCARD_IDS } from "./flashcard-catalog";
 import { freeFlaps } from "../src/data/freeFlapAtlas";
 import { searchInstitutionDirectory } from "./institution-directory";
+import { periodBounds } from "./ranking-period";
 import { createFreeFlapDrills } from "../src/engines/freeFlapDrillEngine";
 import { buildStaticClinicalAnchor, resolveStaticCaseReferenceId } from "./caseStaticReferences";
 
@@ -124,18 +125,7 @@ async function recordTranslationProviderFailure(
     failure.sourceChars, failure.providerMs).run();
 }
 
-type RankingPeriod = "weekly" | "monthly" | "lifetime";
-function periodBounds(period:RankingPeriod, now=new Date()){
- const start=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()));
- if(period==="weekly"){const day=(start.getUTCDay()+6)%7;start.setUTCDate(start.getUTCDate()-day);}
- if(period==="monthly")start.setUTCDate(1);
- const end=new Date(start);
- if(period==="weekly")end.setUTCDate(end.getUTCDate()+7);
- else if(period==="monthly")end.setUTCMonth(end.getUTCMonth()+1);
- else end.setTime(0);
- const sqliteUtc=(value:Date)=>value.toISOString().slice(0,19).replace("T"," ");
- return {start:sqliteUtc(start),end:sqliteUtc(end)};
-}
+
 const XP_CAPS:Record<string,{amount:number;daily:number}>={learn:{amount:10,daily:100},recall:{amount:15,daily:150},case:{amount:30,daily:180},oral:{amount:75,daily:150},review:{amount:10,daily:100},boss:{amount:50,daily:250},quest:{amount:60,daily:300},achievement:{amount:100,daily:300}};
 const XP_GLOBAL_DAILY_CAP=500;
 type VerifiedActivitySource = "study" | "flashcard" | "boss" | "rematch" | "oral" | "challenge" | "flap_drill";

@@ -510,5 +510,15 @@
   "professional.loadFailed": "Berufsprofil konnte nicht geladen werden. Bitte erneut versuchen.",
   "professional.suggested": "Einrichtungsvorschlag wurde zur Prüfung eingereicht.",
   "professional.signIn": "Bitte melden Sie sich an, um eine Einrichtung vorzuschlagen.",
-  "professional.loading": "Profil wird geladen…"
+  "professional.loading": "Profil wird geladen…",
+  "dashboard.nextMissionKicker": "DEIN NÄCHSTER SCHRITT",
+  "dashboard.nextMission.oral.title": "Verwandle Schwächen in Stärken",
+  "dashboard.nextMission.oral.description": "Wiederhole diese klinische Wissenslücke:",
+  "dashboard.nextMission.boss.title": "Verbessere deine Prüfungsentscheidungen",
+  "dashboard.nextMission.boss.description": "Bearbeite offene Schwachstellen aus Boss Exams.",
+  "dashboard.nextMission.flashcards.title": "Stärke dein Langzeitgedächtnis",
+  "dashboard.nextMission.flashcards.description": "Wiederhole fällige Karteikarten und festige dein Wissen.",
+  "dashboard.nextMission.study.title": "Starte deine nächste Lernmission",
+  "dashboard.nextMission.study.description": "Wähle ein gezieltes Thema im Study Room.",
+  "dashboard.nextMission.action": "Mission starten"
 }

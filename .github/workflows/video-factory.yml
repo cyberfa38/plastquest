@@ -1,0 +1,26 @@
+name: Video Factory
+
+on:
+  pull_request:
+    paths:
+      - "video-factory/**"
+      - ".github/workflows/video-factory.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: video-factory/package.json
+      - name: Install Video Factory dependencies
+        run: npm install --prefix video-factory
+      - name: Typecheck Video Factory
+        run: npm --prefix video-factory run typecheck

@@ -7,7 +7,7 @@ import { claimAiIdempotency, completeAiIdempotency, releaseAiIdempotency, calcul
 import { FLASHCARD_IDS } from "./flashcard-catalog";
 import { freeFlaps } from "../src/data/freeFlapAtlas";
 import { searchInstitutionDirectory } from "./institution-directory";
-import { periodBounds } from "./ranking-period";
+import { periodBounds, type RankingPeriod } from "./ranking-period";
 import { createFreeFlapDrills } from "../src/engines/freeFlapDrillEngine";
 import { buildStaticClinicalAnchor, resolveStaticCaseReferenceId } from "./caseStaticReferences";
 

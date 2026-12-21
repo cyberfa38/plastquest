@@ -3,7 +3,6 @@ import { http, HttpResponse } from "msw";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { network } from "./network";
 import { calculateFiveDomainAverage, computeCooldownSeconds } from "../worker/ai-reliability";
-import { handleAdminMembersRoute } from "../worker/routes/admin-members";
 
 const GEMINI_URL = /^https:\/\/generativelanguage\.googleapis\.com\/v1beta\/models\/[^/]+:generateContent$/;
 const PRIMARY_MODEL = "gemini-3.1-flash-lite";

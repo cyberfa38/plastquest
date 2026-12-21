@@ -104,6 +104,12 @@ describe("Rounds text-only social core",()=>{
     expect((await request(`/api/rounds/posts/${postId}`,"GET",reader.cookie)).status).toBe(404);
     const follows=await env.DB.prepare("SELECT COUNT(*) AS count FROM user_follows WHERE (follower_id=? AND followed_id=?) OR (follower_id=? AND followed_id=?)").bind(reader.userId,author.userId,author.userId,reader.userId).first<{count:number}>();
     expect(follows?.count).toBe(0);
+    const blockedFollow=await request("/api/rounds/follows","POST",reader.cookie,{userId:author.userId,action:"follow"});
+    expect(blockedFollow.status).toBe(403);
+    expect(await blockedFollow.json()).toMatchObject({error:"user_blocked"});
+    const blockedComment=await request(`/api/rounds/posts/${postId}/comments`,"POST",reader.cookie,{body:"This comment must remain unavailable.",privacyAttested:true,privacyAttestationVersion:privacyVersion});
+    expect(blockedComment.status).toBe(404);
+    expect(await blockedComment.json()).toMatchObject({error:"post_not_found"});
   });
 
   it("keeps blocked post and comment targets unavailable to reactions and bookmarks",async()=>{

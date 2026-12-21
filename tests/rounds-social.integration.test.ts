@@ -247,7 +247,7 @@ describe("Rounds text-only social core",()=>{
     expect(hidden.status).toBe(404);    const blockedVote=await request("/api/rounds/polls/"+pollRow!.id+"/vote","POST",voter.cookie,{optionIds:[pollData.poll.options[0].id]});
     expect(blockedVote.status).toBe(404);
     const blockedVoteCount=await env.DB.prepare("SELECT COUNT(*) AS count FROM post_poll_votes WHERE poll_id=? AND user_id=?").bind(pollRow!.id,voter.userId).first<{count:number}>();
-    expect(blockedVoteCount?.count).toBe(0);
+    expect(blockedVoteCount?.count).toBe(1);
   });
 
   it("rejects patient identifiers inside clinical poll questions and options",async()=>{

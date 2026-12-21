@@ -31,7 +31,8 @@
     "import:clinical-semantic-review": "node scripts/import-semantic-score-review.mjs",
     "test:clinical-semantic-review-roundtrip": "node scripts/test-semantic-score-review-roundtrip.mjs",
     "test:webp-parser": "vitest run --config vitest.webp.config.ts",
-    "test:institution-search": "vitest run --config vitest.institution-search.config.ts"
+    "test:institution-search": "vitest run --config vitest.institution-search.config.ts",
+    "test:ios-readiness": "node scripts/check-ios-readiness.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

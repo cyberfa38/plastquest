@@ -32,6 +32,9 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Validate iOS and Safari readiness baseline
+        run: npm run test:ios-readiness
+
       - name: Validate institution catalogue importer syntax
         run: node --check scripts/import-eu-hospital-catalogs.mjs
 

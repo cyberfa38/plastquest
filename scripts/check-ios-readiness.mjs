@@ -1,0 +1,24 @@
+#!/usr/bin/env node
+import { readFileSync, existsSync } from 'node:fs';
+const read=(p)=>readFileSync(p,'utf8');
+const checks=[];
+const check=(name,ok,detail)=>checks.push({name,ok,detail});
+const index=read('index.html'), manifest=read('public/manifest.webmanifest'), css=read('src/styles.ios.css'), main=read('src/main.tsx'), cap=read('capacitor.config.ts'), pkg=JSON.parse(read('package.json'));
+check('Viewport safe-area metadata',/viewport-fit=cover/.test(index),'Add viewport-fit=cover.');
+check('Apple standalone metadata',/apple-mobile-web-app-capable[^>]*content="yes"/.test(index),'Apple standalone metadata missing.');
+check('Apple touch icon asset',/apple-touch-icon/.test(index)&&existsSync('public/icons/apple-touch-icon.png'),'Apple touch icon missing.');
+check('PWA manifest linked',/rel="manifest"/.test(index),'Manifest link missing.');
+check('Standalone manifest and standard icons',/"display"\s*:\s*"standalone"/.test(manifest)&&/icon-192\.png/.test(manifest)&&/icon-512\.png/.test(manifest),'Manifest display or 192/512 icons missing.');
+check('iOS stylesheet imported',/styles\.ios\.css/.test(main),'Import styles.ios.css from main.tsx.');
+check('Safe-area and dynamic viewport CSS',/safe-area-inset-bottom/.test(css)&&/100dvh/.test(css),'Safe-area/dvh rules missing.');
+check('Safari form auto-zoom prevention',/input,select,textarea\s*\{[^}]*font-size:\s*16px/s.test(css),'Use at least 16px form-control text.');
+check('Reduced-motion support',/prefers-reduced-motion:\s*reduce/.test(css),'Reduced-motion support missing.');
+check('Capacitor iOS dependencies',Boolean(pkg.dependencies?.['@capacitor/core'])&&Boolean(pkg.dependencies?.['@capacitor/ios']),'Capacitor core/iOS packages missing.');
+check('Native iOS content mode and status bar',/preferredContentMode:\s*'mobile'/.test(cap)&&/StatusBar:/.test(cap),'Review Capacitor iOS configuration.');
+check('RevenueCat restore implementation',/restorePurchases/.test(read('src/services/purchases.ts')),'Purchase restore flow missing.');
+check('Native haptics platform guard',/Capacitor\.isNativePlatform\(\)/.test(read('src/utils/haptics.ts')),'Haptics must be guarded to native runtime.');
+console.log('PLASTQUEST iOS / Safari readiness checks');
+for(const c of checks)console.log((c.ok?'PASS  ':'FAIL  ')+c.name+(c.ok?'':' — '+c.detail));
+const sw=/serviceWorker\.register/.test(main)||existsSync('public/service-worker.js');
+console.log((sw?'INFO  ':'WARN  ')+(sw?'Service Worker registration detected.':'No Service Worker registration detected; offline support is not verified.'));
+if(checks.some(c=>!c.ok))process.exit(1);

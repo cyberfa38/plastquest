@@ -91,3 +91,13 @@ Last updated: 2026-12-01
 - [ ] Keep source bibliography, chapter/page mapping, UEMS crosswalk and editorial review-status metadata out of the learner-facing product UI unless a specific license or legal obligation requires attribution.
 - [ ] Retain complete internal source provenance and rights/permission evidence for editorial QA and App Review/legal requests.
 - [ ] Verify lesson text, MCQs, explanations, figures and other assets are original or properly licensed; removing visible source labels does not cure copyright infringement or plagiarism.
+
+
+## iOS Safari compatibility gate — source-level automation
+- [ ] Run `npm run test:ios-readiness` in CI. It checks viewport/safe-area metadata, Apple touch icon and PWA manifest, iOS CSS import, dynamic viewport and safe-area rules, form zoom prevention, reduced-motion support, Capacitor iOS dependencies/configuration, native purchase restore presence, and guarded haptics.
+- [ ] Treat a missing Service Worker as **no verified offline support**; do not market offline capability until an explicit cache/update strategy and real-device tests exist.
+- [ ] Test iPhone Safari and iPad Safari in portrait and landscape: sidebar open/close, backdrop dismissal, repeated taps, page scroll, modal scroll, keyboard focus, and orientation changes.
+- [ ] Test Add to Home Screen separately from Safari browser mode; verify standalone launch, icon, status-bar appearance, safe-area spacing, and return-from-background behavior.
+- [ ] Test native Capacitor builds on physical devices; source-level CI checks do not validate Xcode signing, native plugin wiring, App Store entitlements, or actual device rendering.
+- [ ] Verify touch targets, VoiceOver labels/focus order, text zoom, reduced motion, and external keyboard navigation.
+- [ ] Verify RevenueCat purchase, cancellation, entitlement refresh, and restore flows in Apple sandbox/TestFlight.

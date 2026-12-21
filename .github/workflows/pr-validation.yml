@@ -21,6 +21,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -32,17 +34,33 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Detect validation scope
+        id: scope
+        env:
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_BASE_REF: ${{ github.base_ref }}
+        run: node scripts/detect-pr-validation-scope.mjs
+
       - name: Validate iOS and Safari readiness baseline
         run: npm run test:ios-readiness
 
       - name: Validate institution catalogue importer syntax
         run: node --check scripts/import-eu-hospital-catalogs.mjs
 
-      - name: Build application
+      - name: Run full clinical and application validation
+        if: steps.scope.outputs.full_validation == 'true'
         run: npm run build
 
+      - name: Compile and bundle UI-only changes
+        if: steps.scope.outputs.full_validation != 'true'
+        run: npm run build:app
+
+      - name: Test WebP parser
+        run: npm run test:webp-parser
+
       - name: Test Worker origin and CORS security
-        run: npm run test:worker-security
+        if: steps.scope.outputs.full_validation != 'true'
+        run: npm run test:worker-security:integration
 
       - name: Validate Worker deployment bundle
         run: npm run worker:check

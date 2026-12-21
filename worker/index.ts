@@ -18,6 +18,7 @@ import { handleAdminMemberReportsRoute } from "./routes/admin-member-reports";
 import { handleAdminMembershipOverviewRoute } from "./routes/admin-membership-overview";
 import { handleMetaRoute } from "./routes/meta";
 import { handleProgressHistoryRoute } from "./routes/progress-history";
+import { handleRoundsCategoriesRoute } from "./routes/rounds-categories";
 
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -1423,10 +1424,8 @@ export default {
         return json({poll:{...poll,options:options.results||[],myVotes}});
       }
 
-      if(url.pathname==="/api/rounds/categories"&&request.method==="GET"){
-        const rows=await env.DB!.prepare("SELECT id,slug,label,curriculum_domain_id AS curriculumDomainId FROM specialty_categories WHERE is_active=1 ORDER BY sort_order,label").all<any>();
-        return json({categories:rows.results||[]});
-      }
+      const roundsCategoriesResponse = await handleRoundsCategoriesRoute(request, env, url, json);
+      if (roundsCategoriesResponse) return roundsCategoriesResponse;
 
       if (url.pathname === "/api/rounds/profile" && (request.method === "GET" || request.method === "PUT")) {
         const sessionResult = await requireSession(request, env, url.origin);

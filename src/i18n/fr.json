@@ -510,5 +510,15 @@
   "professional.loadFailed": "Impossible de charger votre profil professionnel. Veuillez réessayer.",
   "professional.suggested": "La suggestion d’établissement a été envoyée pour examen.",
   "professional.signIn": "Connectez-vous pour suggérer un établissement.",
-  "professional.loading": "Chargement du profil…"
+  "professional.loading": "Chargement du profil…",
+  "dashboard.nextMissionKicker": "TA PROCHAINE ÉTAPE",
+  "dashboard.nextMission.oral.title": "Transforme tes points faibles en forces",
+  "dashboard.nextMission.oral.description": "Révise cette difficulté clinique récurrente :",
+  "dashboard.nextMission.boss.title": "Améliore tes décisions d’examen",
+  "dashboard.nextMission.boss.description": "Reprends les points faibles non résolus de Boss Exam.",
+  "dashboard.nextMission.flashcards.title": "Renforce ta mémoire à long terme",
+  "dashboard.nextMission.flashcards.description": "Révise les cartes dues et consolide tes connaissances.",
+  "dashboard.nextMission.study.title": "Commence ta prochaine mission",
+  "dashboard.nextMission.study.description": "Choisis un sujet ciblé dans Study Room.",
+  "dashboard.nextMission.action": "Commencer"
 }

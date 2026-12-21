@@ -1,22 +1,12 @@
 /** Authenticated PLAST Rounds notification list and read-state routes. */
-type NotificationsEnv = {
-  ASSETS: { fetch(request: Request): Promise<Response> };
-  DB?: {
-    prepare(query: string): {
-      bind(...values: unknown[]): {
-        all<T = unknown>(): Promise<{ results: T[] }>;
-        run(): Promise<unknown>;
-      };
-    };
-  };
-};
+import type { Env } from "../index";
 type JsonResponse = (body: unknown, status?: number) => Response;
-type SessionResult = (request: Request, env: NotificationsEnv, origin: string) => Promise<any>;
+type SessionResult = (request: Request, env: Env, origin: string) => Promise<any>;
 type IsRoundsRecord = (value: unknown) => boolean;
 
 export async function handleRoundsNotificationsRoute(
   request: Request,
-  env: NotificationsEnv,
+  env: Env,
   url: URL,
   json: JsonResponse,
   requireSession: SessionResult,

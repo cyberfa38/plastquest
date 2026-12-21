@@ -3,8 +3,8 @@ import { handleRoundsCategoriesRoute } from "../worker/routes/rounds-categories"
 
 describe("PLAST Rounds categories route", () => {
   it("does not claim unrelated paths or methods", async () => {
-    const prepare = vi.fn();
-    const json = vi.fn();
+    const prepare = vi.fn().mockReturnValue({ all: vi.fn() });
+    const json = vi.fn((body: unknown) => Response.json(body));
     const env = { DB: { prepare } };
     const pathUrl = new URL("https://app.test/api/rounds/members");
     const methodUrl = new URL("https://app.test/api/rounds/categories");

@@ -11,6 +11,7 @@ import { periodBounds, type RankingPeriod } from "./ranking-period";
 import { createFreeFlapDrills } from "../src/engines/freeFlapDrillEngine";
 import { buildStaticClinicalAnchor, resolveStaticCaseReferenceId } from "./caseStaticReferences";
 import { handleFlapNotesRoute } from "./routes/flap-notes";
+import { handleAnalyticsConsentRoute } from "./routes/analytics-consent";
 
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -1899,22 +1900,12 @@ export default {
         return json({updated:true,status});
       }
 
-      if (url.pathname === "/api/account/analytics-consent" && (request.method === "GET" || request.method === "POST")) {
-        const sessionResult = await requireSession(request, env, url.origin);
-        if (sessionResult.ok === false) return sessionResult.response;
-        if (!env.DB) return json({ error: "database_not_configured" }, 503);
-        const user = sessionResult.user;
-        await ensureProfile(env, user);
-        if (request.method === "GET") {
-          const profile = await env.DB.prepare("SELECT analytics_consent AS consent, analytics_consent_updated_at AS updatedAt FROM member_profiles WHERE user_id=?").bind(user.id).first<{consent:number;updatedAt:string|null}>();
-          return json({ consent: !!profile?.consent, updatedAt: profile?.updatedAt ?? null });
-        }
-        let body: any;
-        try { body = await request.json(); } catch { return json({ error: "invalid_request" }, 400); }
-        if (typeof body?.consent !== "boolean") return json({ error: "invalid_consent_value" }, 400);
-        await env.DB.prepare("UPDATE member_profiles SET analytics_consent=?,analytics_consent_updated_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP WHERE user_id=?").bind(body.consent ? 1 : 0, user.id).run();
-        return json({ consent: body.consent, updated: true });
-      }
+      const analyticsConsentResponse = await handleAnalyticsConsentRoute(request, env, url, {
+        requireSession: (routeRequest, origin) => requireSession(routeRequest, env, origin),
+        ensureProfile: (user) => ensureProfile(env, user),
+        json,
+      });
+      if (analyticsConsentResponse) return analyticsConsentResponse;
 
       if (url.pathname === "/api/account" && request.method === "DELETE") {
         const sessionResult = await requireSession(request, env, url.origin);

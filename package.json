@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run test:flap-drill && npm run test:curriculum && node scripts/run-build-checks.mjs && tsc -b && tsc -p tsconfig.worker.json && vite build && npm run test:ai-api",
+    "build": "npm run test:flap-drill && npm run test:curriculum && node scripts/run-build-checks.mjs && npm run build:app && npm run test:ai-api",
     "preview": "vite preview",
     "deploy": "npm run build && wrangler deploy",
     "dev:worker": "npm run build && wrangler dev",
@@ -32,7 +32,8 @@
     "test:clinical-semantic-review-roundtrip": "node scripts/test-semantic-score-review-roundtrip.mjs",
     "test:webp-parser": "vitest run --config vitest.webp.config.ts",
     "test:institution-search": "vitest run --config vitest.institution-search.config.ts",
-    "test:ios-readiness": "node scripts/check-ios-readiness.mjs"
+    "test:ios-readiness": "node scripts/check-ios-readiness.mjs",
+    "build:app": "tsc -b && tsc -p tsconfig.worker.json && vite build"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

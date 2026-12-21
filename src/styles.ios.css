@@ -44,3 +44,30 @@ html,body,#root{min-height:100%;min-height:100dvh}
   .account-legal-links button,.paywall-legal-links button{flex:1;justify-content:center;min-width:calc(50% - 8px)}
   .paywall-plan-action{font-size:9px;padding:8px 5px}
 }
+
+
+/* iOS Safari / Capacitor interaction hardening. Additive by design. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;min-height:100%;min-height:100dvh;overscroll-behavior-y:none}
+body{min-height:100%;min-height:100dvh;-webkit-tap-highlight-color:transparent}
+button,[role="button"],a,input,select,textarea{touch-action:manipulation}
+button,[role="button"],a{-webkit-touch-callout:none}
+input,select,textarea{font-size:16px}
+:focus:not(:focus-visible){outline:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@supports (-webkit-touch-callout:none){
+  .app-shell{min-height:100vh;min-height:100dvh}
+  .sidebar{-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+  .legal-body,.paywall-modal{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  .legal-backdrop,.paywall-backdrop{min-height:100vh;min-height:100dvh}
+}
+@media(hover:none) and (pointer:coarse){
+  button,.nav-item,.mobile-menu,.profile-button,.quest-action,.text-button{-webkit-tap-highlight-color:transparent}
+  .world-card:hover{transform:none}
+}
+@media(max-width:700px){
+  .mobile-menu,.profile-button{min-width:44px;min-height:44px}
+  .nav-item{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}

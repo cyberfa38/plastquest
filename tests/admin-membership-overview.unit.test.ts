@@ -19,7 +19,7 @@ function setup(options: {
         bind(...values: unknown[]) { this.values = values; return this; },
         async first() {
           calls.push({ sql, values: this.values, operation: "first" });
-          if (sql.includes("COUNT(*) AS count FROM user\"")) return { count: 42 };
+          if (sql.trim() === "SELECT COUNT(*) AS count FROM user") return { count: 42 };
           if (sql.includes("COUNT(*) AS count FROM subscription_events WHERE received_at")) return { count: 7 };
           if (sql.includes("COUNT(*) AS count FROM subscription_events WHERE processed_at")) return { count: 2 };
           if (sql.includes("proNotEntitled") || sql.includes("e.plan='pro'")) return { count: 3 };

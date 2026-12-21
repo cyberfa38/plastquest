@@ -137,4 +137,28 @@ describe("Worker origin and CORS security", () => {
     }
   });
 
+
+  it("serves institution search without touching the D1 binding", async () => {
+    let d1Touched = false;
+    const guardedEnv = {
+      ...env,
+      DB: {
+        prepare() {
+          d1Touched = true;
+          throw new Error("Institution search must not access D1");
+        },
+      } as unknown as NonNullable<typeof env.DB>,
+    };
+
+    const response = await worker.fetch(new Request(
+      "https://example.com/api/institutions/search?q=Mersin&type=university&country=TR",
+      { headers: { origin: "https://example.com" } },
+    ), guardedEnv);
+
+    expect(response.status).toBe(200);
+    const payload = await response.json() as { institutions: Array<{ name: string }> };
+    expect(payload.institutions[0]?.name).toBe("Mersin Üniversitesi");
+    expect(d1Touched).toBe(false);
+  });
+
 });

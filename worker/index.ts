@@ -15,6 +15,7 @@ import { handleAnalyticsConsentRoute } from "./routes/analytics-consent";
 import { handleTranslationMetricsAccessRoute } from "./routes/translation-metrics-access";
 import { handleAdminMembersRoute } from "./routes/admin-members";
 import { handleAdminMemberReportsRoute } from "./routes/admin-member-reports";
+import { handleMetaRoute } from "./routes/meta";
 
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -1101,11 +1102,8 @@ export default {
           ...(databaseError ? { databaseError } : {}),
         }, healthy ? 200 : 503);
       }
-      if (url.pathname === "/api/meta" && request.method === "GET") return json({
-        name: "PLASTQUEST", stage: "private-beta-prototype", membership: "preview",
-        authentication: env.DB && env.BETTER_AUTH_SECRET ? "configured" : "not_configured",
-        cloudProgress: env.DB ? "v1" : "not_configured",
-      });
+      const metaResponse = handleMetaRoute(request, env, url);
+      if (metaResponse) return metaResponse;
       if (url.pathname === "/api/webhooks/revenuecat" && request.method === "POST") {
         if (!env.DB) return json({ error: "database_not_configured" }, 503);
         if (!env.REVENUECAT_WEBHOOK_SECRET && !env.REVENUECAT_WEBHOOK_AUTHORIZATION) return json({ error: "revenuecat_webhook_not_configured" }, 503);

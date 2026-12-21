@@ -19,6 +19,7 @@ import { handleAdminMembershipOverviewRoute } from "./routes/admin-membership-ov
 import { handleMetaRoute } from "./routes/meta";
 import { handleProgressHistoryRoute } from "./routes/progress-history";
 import { handleRoundsCategoriesRoute } from "./routes/rounds-categories";
+import { handleRoundsAnnouncementsRoute } from "./routes/rounds-announcements";
 import { handleRoundsNotificationsRoute } from "./routes/rounds-notifications";
 import { handleChallengesWorldsRoute } from "./routes/challenges-worlds";
 import { handleMemberProfessionalProfileRoute } from "./routes/member-professional-profile";
@@ -1766,8 +1767,7 @@ export default {
       }
       if(url.pathname==="/api/rounds/announcements"&&request.method==="GET"){
         const sessionResult=await requireSession(request,env,url.origin);if(sessionResult.ok===false)return sessionResult.response;
-        const rows=await env.DB!.prepare("SELECT a.id,a.title,a.body,a.image_url AS imageUrl,a.link_url AS linkUrl,a.created_at AS createdAt,mp.display_name AS authorName FROM rounds_announcements a LEFT JOIN member_profiles mp ON mp.user_id=a.author_id WHERE a.deleted_at IS NULL ORDER BY a.created_at DESC LIMIT 30").all<any>();
-        return json({announcements:rows.results||[]});
+        return (await handleRoundsAnnouncementsRoute(request,env,url,json))!;
       }
       if(url.pathname==="/api/admin/rounds/announcements"&&request.method==="POST"){
         const sessionResult=await requireSession(request,env,url.origin);if(sessionResult.ok===false)return sessionResult.response;

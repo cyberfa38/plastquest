@@ -1,5 +1,11 @@
+type AnalyticsConsentStatement = {
+  bind(...values: unknown[]): AnalyticsConsentStatement;
+  first<T = unknown>(): Promise<T | null>;
+  run(): Promise<unknown>;
+};
+
 type AnalyticsConsentEnv = {
-  DB?: D1Database;
+  DB?: { prepare(query: string): AnalyticsConsentStatement };
 };
 
 type AnalyticsConsentSessionResult =

@@ -1,5 +1,6 @@
 /** Authenticated PLAST Rounds notification list and read-state routes. */
 type NotificationsEnv = {
+  ASSETS: { fetch(request: Request): Promise<Response> };
   DB?: {
     prepare(query: string): {
       bind(...values: unknown[]): {

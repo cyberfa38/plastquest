@@ -81,6 +81,8 @@ describe("Rounds text-only social core",()=>{
     const reply=await request(`/api/rounds/posts/${postId}/comments`,"POST",author.cookie,{body:"Agreed. I would also plan a backup recipient vessel.",parentCommentId:rootId,privacyAttested:true,privacyAttestationVersion:privacyVersion});
     expect(reply.status).toBe(201);
     const replyId=(await reply.json() as {id:string}).id;
+    const replyNotification=await env.DB.prepare("SELECT recipient_id,kind,comment_id FROM notifications WHERE comment_id=?").bind(replyId).first<{recipient_id:string;kind:string;comment_id:string}>();
+    expect(replyNotification).toMatchObject({recipient_id:responder.userId,kind:"reply",comment_id:replyId});
     const tooDeep=await request(`/api/rounds/posts/${postId}/comments`,"POST",outsider.cookie,{body:"Third level should not be allowed.",parentCommentId:replyId,privacyAttested:true,privacyAttestationVersion:privacyVersion});
     expect(tooDeep.status).toBe(400);
     const crossPost=await request(`/api/rounds/posts/${otherPostId}/comments`,"POST",outsider.cookie,{body:"Cannot reply across posts.",parentCommentId:rootId,privacyAttested:true,privacyAttestationVersion:privacyVersion});

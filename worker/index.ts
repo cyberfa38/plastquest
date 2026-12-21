@@ -1698,14 +1698,14 @@ export default {
         const reactionType=body.reactionType;
         if(!targetId||!["like","insightful","clinical_pearl"].includes(reactionType))return json({error:"invalid_reaction"},400);
         if(targetType==="post"){
-          const target=await env.DB!.prepare("SELECT p.author_id FROM social_posts p JOIN social_profiles sp ON sp.user_id=p.author_id WHERE p.id=? AND p.moderation_status='visible' AND p.deleted_at IS NULL AND sp.account_status='active'").bind(targetId).first<{author_id:string}>();
-          if(!target||await roundsUserIsBlocked(env,sessionResult.user.id,target.author_id))return json({error:"post_not_found"},404);
+          const target=await env.DB!.prepare("SELECT p.author_id FROM social_posts p JOIN social_profiles sp ON sp.user_id=p.author_id WHERE p.id=? AND p.moderation_status='visible' AND p.deleted_at IS NULL AND sp.account_status='active' AND NOT EXISTS(SELECT 1 FROM user_blocks b WHERE (b.blocker_id=? AND b.blocked_id=p.author_id) OR (b.blocker_id=p.author_id AND b.blocked_id=?))").bind(targetId,sessionResult.user.id,sessionResult.user.id).first<{author_id:string}>();
+          if(!target)return json({error:"post_not_found"},404);
           const previous=await env.DB!.prepare("SELECT reaction_type FROM post_reactions WHERE post_id=? AND user_id=?").bind(targetId,sessionResult.user.id).first<{reaction_type:string}>();
           await env.DB!.prepare("INSERT INTO post_reactions(post_id,user_id,reaction_type) VALUES(?,?,?) ON CONFLICT(post_id,user_id) DO UPDATE SET reaction_type=excluded.reaction_type,created_at=CURRENT_TIMESTAMP").bind(targetId,sessionResult.user.id,reactionType).run();
           if(target.author_id!==sessionResult.user.id&&previous?.reaction_type!==reactionType)await env.DB!.prepare("INSERT INTO notifications(id,recipient_id,actor_id,kind,post_id,payload_json) VALUES(lower(hex(randomblob(16))),?,?,'reaction',?,'{}')").bind(target.author_id,sessionResult.user.id,targetId).run();
         }else{
-          const target=await env.DB!.prepare("SELECT c.author_id FROM post_comments c JOIN social_profiles sp ON sp.user_id=c.author_id WHERE c.id=? AND c.moderation_status='visible' AND c.deleted_at IS NULL AND sp.account_status='active'").bind(targetId).first<{author_id:string}>();
-          if(!target||await roundsUserIsBlocked(env,sessionResult.user.id,target.author_id))return json({error:"comment_not_found"},404);
+          const target=await env.DB!.prepare("SELECT c.author_id FROM post_comments c JOIN social_profiles sp ON sp.user_id=c.author_id WHERE c.id=? AND c.moderation_status='visible' AND c.deleted_at IS NULL AND sp.account_status='active' AND NOT EXISTS(SELECT 1 FROM user_blocks b WHERE (b.blocker_id=? AND b.blocked_id=c.author_id) OR (b.blocker_id=c.author_id AND b.blocked_id=?))").bind(targetId,sessionResult.user.id,sessionResult.user.id).first<{author_id:string}>();
+          if(!target)return json({error:"comment_not_found"},404);
           const previous=await env.DB!.prepare("SELECT reaction_type FROM comment_reactions WHERE comment_id=? AND user_id=?").bind(targetId,sessionResult.user.id).first<{reaction_type:string}>();
           await env.DB!.prepare("INSERT INTO comment_reactions(comment_id,user_id,reaction_type) VALUES(?,?,?) ON CONFLICT(comment_id,user_id) DO UPDATE SET reaction_type=excluded.reaction_type,created_at=CURRENT_TIMESTAMP").bind(targetId,sessionResult.user.id,reactionType).run();
           if(target.author_id!==sessionResult.user.id&&previous?.reaction_type!==reactionType)await env.DB!.prepare("INSERT INTO notifications(id,recipient_id,actor_id,kind,comment_id,payload_json) VALUES(lower(hex(randomblob(16))),?,?,'reaction',?,'{}')").bind(target.author_id,sessionResult.user.id,targetId).run();
@@ -1722,8 +1722,8 @@ export default {
         if(!postId)return json({error:"invalid_post"},400);
         if(body.action==="remove")await env.DB!.prepare("DELETE FROM post_bookmarks WHERE user_id=? AND post_id=?").bind(sessionResult.user.id,postId).run();
         else{
-          const post=await env.DB!.prepare("SELECT p.author_id FROM social_posts p JOIN social_profiles sp ON sp.user_id=p.author_id WHERE p.id=? AND p.moderation_status='visible' AND p.deleted_at IS NULL AND sp.account_status='active'").bind(postId).first<{author_id:string}>();
-          if(!post||await roundsUserIsBlocked(env,sessionResult.user.id,post.author_id))return json({error:"post_not_found"},404);
+          const post=await env.DB!.prepare("SELECT p.author_id FROM social_posts p JOIN social_profiles sp ON sp.user_id=p.author_id WHERE p.id=? AND p.moderation_status='visible' AND p.deleted_at IS NULL AND sp.account_status='active' AND NOT EXISTS(SELECT 1 FROM user_blocks b WHERE (b.blocker_id=? AND b.blocked_id=p.author_id) OR (b.blocker_id=p.author_id AND b.blocked_id=?))").bind(postId,sessionResult.user.id,sessionResult.user.id).first<{author_id:string}>();
+          if(!post)return json({error:"post_not_found"},404);
           await env.DB!.prepare("INSERT OR IGNORE INTO post_bookmarks(user_id,post_id) VALUES(?,?)").bind(sessionResult.user.id,postId).run();
         }
         return json({updated:true,saved:body.action!=="remove"});

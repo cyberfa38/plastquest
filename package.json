@@ -34,7 +34,8 @@
     "test:institution-search": "vitest run --config vitest.institution-search.config.ts",
     "test:ios-readiness": "node scripts/check-ios-readiness.mjs",
     "build:app": "tsc -b && tsc -p tsconfig.worker.json && vite build",
-    "test:worker-security:integration": "vitest run --config vitest.config.ts tests/worker-origin-security.integration.test.ts tests/account-deletion.integration.test.ts tests/rounds-social.integration.test.ts tests/study-room-visuals.integration.test.ts"
+    "test:worker-security:integration": "vitest run --config vitest.config.ts tests/worker-origin-security.integration.test.ts tests/account-deletion.integration.test.ts tests/rounds-social.integration.test.ts tests/study-room-visuals.integration.test.ts",
+    "build-reel": "npm --prefix video-factory run build-reel --"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

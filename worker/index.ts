@@ -1620,17 +1620,17 @@ export default {
         const recentComments=await env.DB!.prepare("SELECT COUNT(*) AS count FROM post_comments WHERE author_id=? AND created_at>=datetime('now','-1 day')").bind(user.id).first<{count:number}>();
         if((recentComments?.count||0)>=60)return json({error:"comment_rate_limit",limit:60,windowHours:24},429);
         const parentId=typeof body.parentCommentId==="string"&&body.parentCommentId.trim()?body.parentCommentId.trim():null;
+        let parentAuthorId:string|null=null;
         if(parentId){
-          const parent=await env.DB!.prepare("SELECT c.parent_comment_id FROM post_comments c JOIN social_profiles sp ON sp.user_id=c.author_id WHERE c.id=? AND c.post_id=? AND c.moderation_status='visible' AND c.deleted_at IS NULL AND sp.account_status='active'").bind(parentId,postId).first<{parent_comment_id:string|null}>();
+          const parent=await env.DB!.prepare("SELECT c.parent_comment_id,c.author_id FROM post_comments c JOIN social_profiles sp ON sp.user_id=c.author_id WHERE c.id=? AND c.post_id=? AND c.moderation_status='visible' AND c.deleted_at IS NULL AND sp.account_status='active'").bind(parentId,postId).first<{parent_comment_id:string|null;author_id:string}>();
           if(!parent)return json({error:"parent_comment_not_found"},404);
           if(parent.parent_comment_id)return json({error:"reply_depth_exceeded"},400);
-          if(await roundsUserIsBlocked(env,user.id,(await env.DB!.prepare("SELECT author_id FROM post_comments WHERE id=?").bind(parentId).first<{author_id:string}>())?.author_id||""))return json({error:"parent_comment_not_found"},404);
+          parentAuthorId=parent.author_id;
+          if(await roundsUserIsBlocked(env,user.id,parentAuthorId))return json({error:"parent_comment_not_found"},404);
         }
         const id=uuidV7();
         await env.DB!.prepare("INSERT INTO post_comments(id,post_id,author_id,parent_comment_id,body,privacy_attestation_version) VALUES(?,?,?,?,?,?)").bind(id,postId,user.id,parentId,commentBody,ROUNDS_PRIVACY_ATTESTATION_VERSION).run();
-        const recipient=parentId
-          ? await env.DB!.prepare("SELECT author_id FROM post_comments WHERE id=?").bind(parentId).first<{author_id:string}>()
-          : post;
+        const recipient=parentId ? {author_id:parentAuthorId} : post;
         if(recipient?.author_id&&recipient.author_id!==user.id){
           await env.DB!.prepare("INSERT INTO notifications(id,recipient_id,actor_id,kind,post_id,comment_id,payload_json) VALUES(?,?,? ,?, ?,?,?)").bind(uuidV7(),recipient.author_id,user.id,parentId?"reply":"comment",postId,id,JSON.stringify({postId})).run();
         }

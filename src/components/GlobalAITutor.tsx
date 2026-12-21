@@ -64,7 +64,15 @@ export default function GlobalAITutor({ page, studyTopic, sectionId, onOpenMembe
     };
   }, []);
   useEffect(() => {
-    const clamp = () => setLauncherPosition(current => {
+    const clamp = () => {
+      // Do not reposition the launcher while Safari's on-screen keyboard
+      // is changing the visual viewport for a focused form control.
+      const active = document.activeElement;
+      if (active instanceof HTMLElement && (
+        active.isContentEditable ||
+        active.matches('input, textarea, select')
+      )) return;
+      setLauncherPosition(current => {
       if (!current) return current;
       const maxX = Math.max(8, window.innerWidth - 66);
       const maxY = Math.max(8, window.innerHeight - 66);
@@ -73,7 +81,8 @@ export default function GlobalAITutor({ page, studyTopic, sectionId, onOpenMembe
         try { localStorage.setItem('plastquest-mentor-position', JSON.stringify(next)); } catch {}
       }
       return next;
-    });
+      });
+    };
     window.addEventListener('resize', clamp);
     window.addEventListener('orientationchange', clamp);
     return () => {

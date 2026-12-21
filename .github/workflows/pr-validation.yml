@@ -55,8 +55,12 @@ jobs:
         if: steps.scope.outputs.full_validation != 'true'
         run: npm run build:app
 
+      - name: Test WebP parser
+        run: npm run test:webp-parser
+
       - name: Test Worker origin and CORS security
-        run: npm run test:worker-security
+        if: steps.scope.outputs.full_validation != 'true'
+        run: npm run test:worker-security:integration
 
       - name: Validate Worker deployment bundle
         run: npm run worker:check

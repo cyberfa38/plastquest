@@ -19,6 +19,7 @@ import { handleAdminMembershipOverviewRoute } from "./routes/admin-membership-ov
 import { handleMetaRoute } from "./routes/meta";
 import { handleProgressHistoryRoute } from "./routes/progress-history";
 import { handleRoundsCategoriesRoute } from "./routes/rounds-categories";
+import { handleChallengesWorldsRoute } from "./routes/challenges-worlds";
 
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -3312,10 +3313,8 @@ ${chunk}`;
           const rows=await env.DB!.prepare("SELECT p.user_id,p.display_name FROM member_friends f JOIN member_profiles p ON p.user_id=f.friend_user_id WHERE f.user_id=? AND f.status='accepted' ORDER BY p.display_name").bind(user.id).all<{user_id:string;display_name:string}>();
           return json({friends:rows.results||[]});
         }
-        if(url.pathname==="/api/challenges/worlds" && request.method==="GET"){
-          const counts=await getBossWorldQuestionCounts("board-candidate");
-          return json({worlds:getBossWorlds().map(world=>({...world,questionCount:counts[world.id]||0}))});
-        }
+        const challengesWorldsResponse = await handleChallengesWorldsRoute(request, url, json);
+        if (challengesWorldsResponse) return challengesWorldsResponse;
         if(url.pathname==="/api/challenges" && request.method==="GET"){
           const rows=await env.DB!.prepare("SELECT c.*,CASE WHEN c.challenged_id=? THEN 1 ELSE 0 END AS is_incoming,p1.display_name AS challenger_name,p2.display_name AS challenged_name FROM friend_challenges c JOIN member_profiles p1 ON p1.user_id=c.challenger_id JOIN member_profiles p2 ON p2.user_id=c.challenged_id WHERE (c.challenger_id=? OR c.challenged_id=?) AND NOT EXISTS (SELECT 1 FROM member_friends b WHERE b.status='blocked' AND ((b.user_id=c.challenger_id AND b.friend_user_id=c.challenged_id) OR (b.user_id=c.challenged_id AND b.friend_user_id=c.challenger_id))) ORDER BY c.created_at DESC LIMIT 50").bind(user.id,user.id,user.id).all<any>();
           return json({challenges:rows.results||[]});

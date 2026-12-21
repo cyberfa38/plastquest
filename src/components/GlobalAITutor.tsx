@@ -41,6 +41,47 @@ export default function GlobalAITutor({ page, studyTopic, sectionId, onOpenMembe
     return () => window.removeEventListener('plastquest:open-ai-tutor', openForFlap);
   }, []);
   useEffect(() => { try { const saved=localStorage.getItem('plastquest-mentor-position'); if(saved){const p=JSON.parse(saved);if(Number.isFinite(p.x)&&Number.isFinite(p.y))setLauncherPosition({x:p.x,y:p.y});} } catch {} }, []);
+  // Keep the floating Mentor inside the actually visible Safari viewport,
+  // which shrinks and may shift when the iOS keyboard opens.
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    if (!viewport) return;
+    const update = () => {
+      const root = document.documentElement;
+      root.style.setProperty('--pq-visual-viewport-height', viewport.height + 'px');
+      root.style.setProperty('--pq-visual-viewport-top', viewport.offsetTop + 'px');
+    };
+    update();
+    viewport.addEventListener('resize', update);
+    viewport.addEventListener('scroll', update);
+    window.addEventListener('orientationchange', update);
+    return () => {
+      viewport.removeEventListener('resize', update);
+      viewport.removeEventListener('scroll', update);
+      window.removeEventListener('orientationchange', update);
+      document.documentElement.style.removeProperty('--pq-visual-viewport-height');
+      document.documentElement.style.removeProperty('--pq-visual-viewport-top');
+    };
+  }, []);
+  useEffect(() => {
+    const clamp = () => setLauncherPosition(current => {
+      if (!current) return current;
+      const maxX = Math.max(8, window.innerWidth - 66);
+      const maxY = Math.max(8, window.innerHeight - 66);
+      const next = { x: Math.min(current.x, maxX), y: Math.min(current.y, maxY) };
+      if (next.x !== current.x || next.y !== current.y) {
+        try { localStorage.setItem('plastquest-mentor-position', JSON.stringify(next)); } catch {}
+      }
+      return next;
+    });
+    window.addEventListener('resize', clamp);
+    window.addEventListener('orientationchange', clamp);
+    return () => {
+      window.removeEventListener('resize', clamp);
+      window.removeEventListener('orientationchange', clamp);
+    };
+  }, []);
+
   const startDrag=(event:PointerEvent<HTMLButtonElement>)=>{if(event.button!==0)return;const rect=event.currentTarget.getBoundingClientRect();didDrag.current=false;dragOffset.current={x:event.clientX-rect.left,y:event.clientY-rect.top};event.currentTarget.setPointerCapture(event.pointerId);};
   const moveDrag=(event:PointerEvent<HTMLButtonElement>)=>{if(!dragOffset.current)return;didDrag.current=true;const x=Math.max(8,Math.min(window.innerWidth-66,event.clientX-dragOffset.current.x));const y=Math.max(8,Math.min(window.innerHeight-66,event.clientY-dragOffset.current.y));setLauncherPosition({x,y});};
   const stopDrag=()=>{const current=launcherPosition;dragOffset.current=null;if(current){try{localStorage.setItem('plastquest-mentor-position',JSON.stringify(current));}catch{}}};

@@ -1,4 +1,4 @@
-import type { CSSProperties, RefObject } from 'react';
+import { useEffect, type CSSProperties, type RefObject } from 'react';
 import { Check, Users, Swords, MessageCircle, ChevronRight } from 'lucide-react';
 
 type Notice={
@@ -18,6 +18,13 @@ type Props={
  onGo:(item:Notice)=>void|Promise<void>;
 };
 export default function NotificationPanel({panelRef,panelPosition,accessState,unreadCount,items,read,onMarkAll,onGo}:Props){
+ useEffect(()=>{
+  // The parent opens the dialog before this lazy chunk has loaded.
+  // Restore the original initial-focus behavior once the dialog exists.
+  const panel=panelRef.current;
+  const first=panel?.querySelector<HTMLElement>('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])');
+  (first||panel)?.focus();
+ },[panelRef]);
  return <section ref={panelRef} id="pq-notification-dialog" className="pq-notification-panel" style={panelPosition} role="dialog" aria-label="Notifications" aria-modal="false" tabIndex={-1}>
   <header><div><strong>Notifications</strong><small>{accessState==='loading'?'Checking for updates':unreadCount+' unread'}</small></div>{accessState==='ready'&&items.length>0&&<button type="button" onClick={()=>void onMarkAll()}><Check size={14}/> Mark all read</button>}</header>
   {accessState==='loading'?<p className="pq-notification-empty">Checking your latest updates…</p>:

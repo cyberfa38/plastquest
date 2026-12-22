@@ -1,7 +1,7 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
 import { ArrowRight, BookOpen, Brain, Check, Languages, Shield, Sparkles, Target, Globe2, Building2, Eye } from 'lucide-react';
 import { setAppLanguage, useI18n, type AppLanguage } from '../i18n';
-import AvatarBuilder from './AvatarBuilder';
+const AvatarBuilder = lazy(() => import('./AvatarBuilder'));
 import CountrySearchField from './CountrySearchField';
 import { searchTurkeyInstitutions } from '../data/institutionSearch';
 import type { TurkeyInstitutionCatalogue } from '../data/institutionSearch';
@@ -152,7 +152,7 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
       <label className="onboarding-field"><span>{t('onboarding.mainGoal')}</span><select value={goal} onChange={e => setGoal(e.target.value as Goal)}><option value="EBOPRAS preparation">{t('onboarding.goalEbopras')}</option><option value="ABPS preparation">{t('onboarding.goalAbps')}</option><option value="Clinical knowledge">{t('onboarding.goalClinical')}</option><option value="Daily practice">{t('onboarding.goalDaily')}</option></select></label>
     </> : step === 2 ? <>
       <div className="onboarding-icon"><Sparkles size={22}/></div><h1 id="onboarding-title">{t('onboarding.avatarTitle')}</h1><p>{t('onboarding.avatarDescription')}</p>
-      <AvatarBuilder compact title={t('onboarding.avatarBuilderTitle')}/>
+      <Suspense fallback={null}><AvatarBuilder compact title={t('onboarding.avatarBuilderTitle')}/></Suspense>
     </> : step === 3 ? <>
       <div className="onboarding-icon"><Sparkles size={22}/></div><h1 id="onboarding-title">{t('onboarding.socialTitle')}</h1><p>{t('onboarding.socialDescription')}</p>
       <div className="onboarding-social-preview"><div className="onboarding-social-icon">🏆</div><div><b>{t('onboarding.weeklyLeagues')}</b><small>{t('onboarding.weeklyLeaguesDescription')}</small></div></div>

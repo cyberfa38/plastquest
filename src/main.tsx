@@ -4,11 +4,24 @@ import App from './App';
 import { installApiTransport } from './services/apiTransport';
 import { ThemeProvider } from './contexts/ThemeContext';
 import OnboardingGate from './components/OnboardingGate';
-import AudioDock from './components/audio/AudioDock';
 import './styles.css';
 import './styles.design-system.css';
 import './styles.i18n.css';
 import './styles.ios.css';
+
+const AudioDock = React.lazy(() => import('./components/audio/AudioDock'));
+
+function AudioDockGate() {
+  const [requested, setRequested] = React.useState(false);
+
+  React.useEffect(() => {
+    const loadDock = () => setRequested(true);
+    window.addEventListener('plastquest-audio-track', loadDock);
+    return () => window.removeEventListener('plastquest-audio-track', loadDock);
+  }, []);
+
+  return requested ? <React.Suspense fallback={null}><AudioDock /></React.Suspense> : null;
+}
 
 class AppErrorBoundary extends React.Component<React.PropsWithChildren, { hasError: boolean }> {
   state = { hasError: false };
@@ -48,7 +61,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
         <OnboardingGate>
           <App />
         </OnboardingGate>
-        <AudioDock />
+        <AudioDockGate />
       </ThemeProvider>
     </AppErrorBoundary>
   </React.StrictMode>

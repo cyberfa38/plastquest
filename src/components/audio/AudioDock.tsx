@@ -6,6 +6,7 @@ import { useI18n } from '../../i18n';
 import './audio-dock.css';
 
 type Track = { title: string; language: string; trackId: string; updatedAt: string };
+type AudioDockProps = { initialTrack?: Omit<Track, 'updatedAt'> | null };
 const TRACK_KEY = 'plastquest-audio-current-track-v1';
 const HISTORY_KEY = 'plastquest-audio-history-v1';
 
@@ -19,12 +20,23 @@ function readHistory(): Track[] {
   } catch { return []; }
 }
 
-export default function AudioDock() {
+export default function AudioDock({ initialTrack = null }: AudioDockProps) {
   const { t } = useI18n();
-  const [track, setTrack] = useState<Track | null>(readTrack);
+  const [track, setTrack] = useState<Track | null>(() => initialTrack ? { ...initialTrack, updatedAt: new Date().toISOString() } : readTrack());
   const [history, setHistory] = useState<Track[]>(readHistory);
   const [snapshot, setSnapshot] = useState<AudioSnapshot>(() => audioEngine.getSnapshot());
   const [dismissed, setDismissed] = useState(false);
+
+  useEffect(() => {
+    if (!initialTrack?.title || !initialTrack.trackId) return;
+    const next = { ...initialTrack, updatedAt: new Date().toISOString() };
+    localStorage.setItem(TRACK_KEY, JSON.stringify(next));
+    setHistory(current => {
+      const updated = [next, ...current.filter(item => item.trackId !== next.trackId)].slice(0, 5);
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(updated));
+      return updated;
+    });
+  }, [initialTrack]);
 
   useEffect(() => {
     const unsubscribe = audioEngine.subscribe(setSnapshot);

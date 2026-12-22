@@ -34,7 +34,8 @@ export default function GlobalAITutorGate(props: Props) {
     const openFromEvent = (event: Event) => {
       const detail = (event as CustomEvent<{ topic?: string }>).detail;
       const topic = detail?.topic?.trim();
-      setOpenPrompt(topic ? flapPrompt(topic) : '');
+      if (!topic) return;
+      setOpenPrompt(flapPrompt(topic));
       setOpenRequestId(current => current + 1);
       setLoaded(true);
     };

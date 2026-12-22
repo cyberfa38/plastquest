@@ -11,16 +11,22 @@ import './styles.ios.css';
 
 const AudioDock = React.lazy(() => import('./components/audio/AudioDock'));
 
+type AudioTrackEvent = { title: string; language: string; trackId: string };
+
 function AudioDockGate() {
-  const [requested, setRequested] = React.useState(false);
+  const [track, setTrack] = React.useState<AudioTrackEvent | null>(null);
 
   React.useEffect(() => {
-    const loadDock = () => setRequested(true);
+    const loadDock = (event: Event) => {
+      const detail = (event as CustomEvent<AudioTrackEvent>).detail;
+      if (!detail?.title || !detail.trackId) return;
+      setTrack(detail);
+    };
     window.addEventListener('plastquest-audio-track', loadDock);
     return () => window.removeEventListener('plastquest-audio-track', loadDock);
   }, []);
 
-  return requested ? <React.Suspense fallback={null}><AudioDock /></React.Suspense> : null;
+  return track ? <React.Suspense fallback={null}><AudioDock initialTrack={track} /></React.Suspense> : null;
 }
 
 class AppErrorBoundary extends React.Component<React.PropsWithChildren, { hasError: boolean }> {

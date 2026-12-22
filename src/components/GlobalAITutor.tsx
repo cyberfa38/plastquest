@@ -3,11 +3,11 @@ import { ChevronDown, MessageCircle, Minimize2, Send, X } from 'lucide-react';
 const PaywallModal = lazy(() => import('./PaywallModal'));
 import {useI18n} from '../i18n';
 
-type Props = { page: string; studyTopic: string | null; sectionId: string | null; onOpenMembership: () => void };
+type Props = { page: string; studyTopic: string | null; sectionId: string | null; onOpenMembership: () => void; openRequestId: number; openPrompt: string };
 type Message = { id: string; role: 'user' | 'assistant'; text: string; keyPoints?: string[]; examPearls?: string[]; sourceBasis?: string; followUpQuestion?: string };
 const modes = [{ id: 'teach', label: 'Teach' }, { id: 'clinical', label: 'Clinical' }, { id: 'challenge', label: 'Challenge' }, { id: 'explain', label: 'Simple' }, { id: 'recall', label: 'Recall' }];
 
-export default function GlobalAITutor({ page, studyTopic, sectionId, onOpenMembership }: Props) {
+export default function GlobalAITutor({ page, studyTopic, sectionId, onOpenMembership, openRequestId, openPrompt }: Props) {
   const {t}=useI18n();
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState('teach');
@@ -29,17 +29,13 @@ export default function GlobalAITutor({ page, studyTopic, sectionId, onOpenMembe
 
   useEffect(() => { if (open) endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }); }, [messages, busy, open]);
   useEffect(() => {
-    const openForFlap = (event: Event) => {
-      const detail = (event as CustomEvent<{topic?:string}>).detail;
-      const name = detail?.topic?.trim();
-      if (!name) return;
+    if (openRequestId <= 0) return;
+    setOpen(true);
+    if (openPrompt) {
       setMode('clinical');
-      setDraft('Teach me the surgical anatomy, indications, operative steps, key complications and EBOPRAS oral-exam points for ' + name + '. Distinguish established facts from uncertainty and cite reliable references where possible.');
-      setOpen(true);
-    };
-    window.addEventListener('plastquest:open-ai-tutor', openForFlap);
-    return () => window.removeEventListener('plastquest:open-ai-tutor', openForFlap);
-  }, []);
+      setDraft(openPrompt);
+    }
+  }, [openRequestId, openPrompt]);
   useEffect(() => { try { const saved=localStorage.getItem('plastquest-mentor-position'); if(saved){const p=JSON.parse(saved);if(Number.isFinite(p.x)&&Number.isFinite(p.y))setLauncherPosition({x:p.x,y:p.y});} } catch {} }, []);
   // Keep the floating Mentor inside the actually visible Safari viewport,
   // which shrinks and may shift when the iOS keyboard opens.

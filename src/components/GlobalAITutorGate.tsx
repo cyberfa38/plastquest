@@ -27,6 +27,7 @@ export default function GlobalAITutorGate(props: Props) {
   const [openRequestId, setOpenRequestId] = useState(0);
   const [openPrompt, setOpenPrompt] = useState('');
   const [position, setPosition] = useState<{ x: number; y: number } | null>(loadPosition);
+  const positionRef = useRef(position);
   const dragOffset = useRef<{ x: number; y: number } | null>(null);
   const didDrag = useRef(false);
 
@@ -53,15 +54,17 @@ export default function GlobalAITutorGate(props: Props) {
   const moveDrag = (event: PointerEvent<HTMLButtonElement>) => {
     if (!dragOffset.current) return;
     didDrag.current = true;
-    setPosition({
+    const next = {
       x: Math.max(8, Math.min(window.innerWidth - 66, event.clientX - dragOffset.current.x)),
       y: Math.max(8, Math.min(window.innerHeight - 66, event.clientY - dragOffset.current.y)),
-    });
+    };
+    positionRef.current = next;
+    setPosition(next);
   };
   const stopDrag = () => {
     dragOffset.current = null;
-    if (position) {
-      try { localStorage.setItem('plastquest-mentor-position', JSON.stringify(position)); } catch {}
+    if (positionRef.current) {
+      try { localStorage.setItem('plastquest-mentor-position', JSON.stringify(positionRef.current)); } catch {}
     }
   };
   const openFromTap = () => {

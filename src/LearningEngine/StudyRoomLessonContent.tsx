@@ -1,7 +1,6 @@
 import { useEffect, useState, type Dispatch, type SetStateAction } from 'react';
 import LessonRenderer from './LessonRenderer';
 import { PilotLessonHost, isPilotLessonTopic } from './pilotLessonCatalog';
-import { woundHealingLessonScaffold, complexWoundManagementLessonScaffold, suturesAndNeedlesLessonScaffold, woundClosureLessonScaffold, scarManagementLessonScaffold, basicsOfFlapsLessonScaffold, perforatorFlapsLessonScaffold, tissueExpansionLessonScaffold, reconstructiveLadderLessonScaffold, microsurgeryLessonScaffold } from './lessonSchema';
 import { CheckCircle2, ChevronRight } from 'lucide-react';
 import type { PlasticSurgeryLesson } from './lessonSchema';
 

@@ -17,7 +17,7 @@ check('Capacitor iOS dependencies',Boolean(pkg.dependencies?.['@capacitor/core']
 check('Native iOS content mode and status bar',/preferredContentMode:\s*'mobile'/.test(cap)&&/StatusBar:/.test(cap),'Review Capacitor iOS configuration.');
 check('RevenueCat restore implementation',/restorePurchases/.test(read('src/services/purchases.ts')),'Purchase restore flow missing.');
 check('Native haptics platform guard',/Capacitor\.isNativePlatform\(\)/.test(read('src/utils/haptics.ts')),'Haptics must be guarded to native runtime.');
-check('iPad/Safari drawer hit-testing layer',/Safari\\/iPad navigation hit-testing guard/.test(read('src/styles.css'))&&/\\.sidebar\\{z-index:2002;pointer-events:none\\}/.test(read('src/styles.css'))&&/\\.sidebar-backdrop\\{z-index:2001;pointer-events:auto\\}/.test(read('src/styles.css')),'Keep the open sidebar above its backdrop so taps reach navigation items.');
+check('iPad/Safari drawer hit-testing layer',read('src/styles.css').includes('Safari/iPad navigation hit-testing guard')&&read('src/styles.css').includes('.sidebar{z-index:2002;pointer-events:none}')&&read('src/styles.css').includes('.sidebar-backdrop{z-index:2001;pointer-events:auto}'),'Keep the open sidebar above its backdrop so taps reach navigation items.');
 console.log('PLASTQUEST iOS / Safari readiness checks');
 for(const c of checks)console.log((c.ok?'PASS  ':'FAIL  ')+c.name+(c.ok?'':' — '+c.detail));
 const sw=/serviceWorker\.register/.test(main)||existsSync('public/service-worker.js');

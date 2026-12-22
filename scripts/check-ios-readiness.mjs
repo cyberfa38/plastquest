@@ -19,6 +19,10 @@ check('RevenueCat restore implementation',/restorePurchases/.test(read('src/serv
 check('Native haptics platform guard',/Capacitor\.isNativePlatform\(\)/.test(read('src/utils/haptics.ts')),'Haptics must be guarded to native runtime.');
 check('iPad/Safari drawer hit-testing layer',read('src/styles.css').includes('Safari/iPad navigation hit-testing guard')&&read('src/styles.css').includes('.sidebar{z-index:2002;pointer-events:none}')&&read('src/styles.css').includes('.sidebar-backdrop{z-index:2001;pointer-events:auto}'),'Keep the open sidebar above its backdrop so taps reach navigation items.');
 const app=read('src/App.tsx');
+const tutorGate=read('src/components/GlobalAITutorGate.tsx');
+const tutor=read('src/components/GlobalAITutor.tsx');
+check('AI Tutor deferred until first interaction',app.includes("GlobalAITutorGate")&&!app.includes("from './components/GlobalAITutor';")&&tutorGate.includes("lazy(() => import('./GlobalAITutor'))"),'Keep the AI Tutor out of the initial application bundle.');
+check('AI Tutor open-event bridge preserved',tutorGate.includes("plastquest:open-ai-tutor")&&tutor.includes('openRequestId')&&tutor.includes('openPrompt'),'Preserve app-triggered Mentor opening after lazy loading.');
 check('iPad/Safari breakpoint close stabilization',app.includes('breakpointCloseTimer=window.setTimeout(()=>{breakpointCloseTimer=undefined;if(!media.matches)setMenu(false)},180)')&&app.includes('if(breakpointCloseTimer!==undefined)window.clearTimeout(breakpointCloseTimer)'),'Debounce breakpoint exits and re-check the media query before closing the drawer.');
 console.log('PLASTQUEST iOS / Safari readiness checks');
 for(const c of checks)console.log((c.ok?'PASS  ':'FAIL  ')+c.name+(c.ok?'':' — '+c.detail));

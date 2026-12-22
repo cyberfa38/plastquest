@@ -107,8 +107,8 @@ export function calculateBoardReadiness(state: ReadinessState): ReadinessResult[
   const weakMastery = Object.values(state.oralWeakPointMastery || {});
 
   return domains.map(domain => {
-    const domainCards = flashcardMetadata.filter(card => topicMatches(domain.id, card.topic, card.world, ...card.tags));
-    const curriculumTopics = [...new Map(domainCards.map(card => [card.world + '::' + card.topic, { key: card.world + '::' + card.topic, world: card.world, topic: card.topic }])).values()];
+    const domainCards = flashcardMetadata.filter(([, world, topic, tags]) => topicMatches(domain.id, topic, world, ...tags.split('|')));
+    const curriculumTopics = [...new Map(domainCards.map(([, world, topic]) => [world + '::' + topic, { key: world + '::' + topic, world, topic }])).values()];
     const observedTopics = curriculumTopics.map(item => {
       const progress = study.find(([key, value]) => key === item.key || key.endsWith('::' + item.topic) || value.topic === item.key || value.topic === item.topic)?.[1];
       const isComplete = completed.has(item.key) || completed.has(item.topic) || completed.has(item.world + '::' + item.topic);
@@ -120,7 +120,7 @@ export function calculateBoardReadiness(state: ReadinessState): ReadinessResult[
     const coverageScore = curriculumTopics.length ? (observedTopics.reduce((sum, item) => sum + item.score, 0) / curriculumTopics.length) * 100 / 100 : 0;
     const coverage = metric('coverage', coverageEvidence.map(item => item.score), coverageEvidence.map(item => item.date), coverageEvidence.length + ' / ' + curriculumTopics.length + ' curriculum topics evidenced', coverageEvidence.length ? coverageEvidence.sort((a, b) => a.score - b.score)[0].topic : 'Start a curriculum topic', 'Study Room', coverageEvidence.length ? coverageEvidence.sort((a, b) => a.score - b.score)[0].key : (curriculumTopics[0]?.key || ''), coverageScore);
 
-    const cardIds = new Set(domainCards.map(card => card.id));
+    const cardIds = new Set(domainCards.map(([id]) => id));
     const flashEntries = flash.filter(([id]) => cardIds.has(id));
     const ratingScore = (rating: string) => rating === 'easy' ? 100 : rating === 'good' ? 80 : rating === 'hard' ? 50 : 0;
     const retentionValues = flashEntries.map(([, value]) => ratingScore(value.lastRating));

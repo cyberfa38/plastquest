@@ -38,6 +38,7 @@
     "build-reel": "npm --prefix video-factory run build-reel --",
     "predev": "node scripts/generate-flashcard-metadata.mjs",
     "prebuild": "node scripts/generate-flashcard-metadata.mjs",
+    "prebuild:app": "node scripts/generate-flashcard-metadata.mjs",
     "pretest:curriculum": "node scripts/generate-flashcard-metadata.mjs"
   },
   "dependencies": {

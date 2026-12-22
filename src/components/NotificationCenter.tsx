@@ -1,5 +1,5 @@
-import {useEffect,useRef,useState,type CSSProperties} from 'react';
-import {Bell,Check,Users,Swords,MessageCircle,ChevronRight} from 'lucide-react';
+import {lazy,Suspense,useEffect,useRef,useState,type CSSProperties} from 'react';
+import {Bell} from 'lucide-react';
 
 type Notice={
  id:string;signature:string;title:string;detail:string;
@@ -23,6 +23,7 @@ function roundsCopy(item:any):{title:string;detail:string}{
   default:return {title:'Rounds update',detail:actor+' interacted with your community activity.'};
  }
 }
+const LazyNotificationPanel=lazy(()=>import('./NotificationPanel'));
 export default function NotificationCenter({userId}:{userId?:string}){
  const [items,setItems]=useState<Notice[]>([]);
  const [read,setRead]=useState<string[]>(()=>readSignatures(userId));
@@ -195,15 +196,6 @@ export default function NotificationCenter({userId}:{userId?:string}){
   <button ref={triggerRef} className="pq-notification-trigger" type="button" aria-label={unreadCount?'Notifications, '+unreadCount+' unread':'Notifications'} aria-haspopup="dialog" aria-controls="pq-notification-dialog" aria-expanded={open} onClick={togglePanel}>
    <Bell size={19}/>{unreadCount>0&&<span className="pq-notification-count">{unreadCount>99?'99+':unreadCount}</span>}
   </button>
-  {open&&<section ref={panelRef} id="pq-notification-dialog" className="pq-notification-panel" style={panelPosition} role="dialog" aria-label="Notifications" aria-modal="false" tabIndex={-1}>
-   <header><div><strong>Notifications</strong><small>{accessState==='loading'?'Checking for updates':unreadCount+' unread'}</small></div>{accessState==='ready'&&items.length>0&&<button type="button" onClick={()=>void markAll()}><Check size={14}/> Mark all read</button>}</header>
-   {accessState==='loading'?<p className="pq-notification-empty">Checking your latest updates…</p>:
-    accessState==='signed-out'?<p className="pq-notification-empty">Sign in to see friend requests, exam challenges and Rounds activity.</p>:
-    accessState==='unavailable'?<p className="pq-notification-empty">Notifications are temporarily unavailable. Please try again shortly.</p>:
-    items.length===0?<p className="pq-notification-empty">You’re all caught up. Friend requests, exam challenges, direct messages and Rounds activity will appear here.</p>:
-    <div className="pq-notification-list">{items.map(item=><button type="button" key={item.id} className={'pq-notification-item '+((item.kind==='rounds'||item.kind==='message'?!item.readAt:!read.includes(item.signature))?'unread':'')} onClick={()=>void go(item)}>
-      <span className="pq-notification-icon">{item.kind==='friend'?<Users size={17}/>:item.kind==='challenge'?<Swords size={17}/>:<MessageCircle size={17}/>}</span><span className="pq-notification-copy"><strong>{item.title}</strong><small>{item.detail}</small></span><ChevronRight size={15}/>
-    </button>)}</div>}
-  </section>}
+  {open&&<Suspense fallback={null}><LazyNotificationPanel panelRef={panelRef} panelPosition={panelPosition} accessState={accessState} unreadCount={unreadCount} items={items} read={read} onMarkAll={markAll} onGo={go}/></Suspense>}
  </div>;
 }

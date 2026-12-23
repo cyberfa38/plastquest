@@ -106,7 +106,8 @@ describe("rounds reports write route", () => {
     const statements = h.batch.mock.calls[0][0];
     expect(statements).toHaveLength(2);
     expect(statements[0].bind).toHaveBeenCalledWith("report-id-1", "reporter-1", null, "comment-1", null, "other", "");
-    expect(h.prepare.mock.calls[2][0]).toContain("UPDATE post_comments SET moderation_status='hidden'");
+    expect(h.prepare.mock.calls[2][0]).toContain("INSERT INTO post_reports");
+    expect(h.prepare.mock.calls[3][0]).toContain("UPDATE post_comments SET moderation_status='hidden'");
   });
 
   it("rejects self-reports and unknown targets without writing", async () => {

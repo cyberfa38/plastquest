@@ -17,8 +17,11 @@ const reportId = () => "report-id-1";
 function createHarness(firstValues: unknown[] = [{ count: 0 }, { id: "post-1", author_id: "author-1" }], batchResult: unknown = []) {
   const first = vi.fn();
   for (const value of firstValues) first.mockResolvedValueOnce(value);
-  const bind = vi.fn().mockReturnValue({ first });
-  const statement = { bind, first };
+  const statement: { bind: ReturnType<typeof vi.fn>; first: ReturnType<typeof vi.fn> } = {
+    bind: vi.fn(),
+    first,
+  };
+  statement.bind.mockReturnValue(statement);
   const prepare = vi.fn().mockReturnValue(statement);
   const batch = vi.fn().mockResolvedValue(batchResult);
   const auth = vi.fn().mockResolvedValue({ ok: true, user });

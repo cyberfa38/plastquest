@@ -5,7 +5,8 @@ type JsonResponse = (body: unknown, status?: number) => Response;
 type SessionResult = (request: Request, env: Env, origin: string) => Promise<any>;
 type EnsureSocialProfile = (env: Env, user: any) => Promise<any>;
 type NormalizeHandle = (value: unknown) => string;
-type ContentWarnings = (values: string[]) => string[];
+type ContentWarnings = (env: Env, values: string[]) => string[];
+type IsRoundsRecord = (value: unknown) => value is Record<string, unknown>;
 
 export async function handleRoundsProfileRoute(
   request: Request,
@@ -46,7 +47,7 @@ export async function handleRoundsProfileRoute(
 
   if (!handle) return json({ error: "invalid_handle", message: "Use 3–24 letters, numbers or underscores." }, 400);
   if (getPatientIdentifierWarnings([bio]).length) return json({ error: "possible_patient_identifiers" }, 422);
-  if (getRoundsContentWarnings([bio]).length) return json({ error: "content_not_allowed", message: "Please remove abusive or spam content from your profile." }, 422);
+  if (getRoundsContentWarnings(env, [bio]).length) return json({ error: "content_not_allowed", message: "Please remove abusive or spam content from your profile." }, 422);
   if (specialtyCategoryId) {
     const category = await env.DB.prepare("SELECT 1 FROM specialty_categories WHERE id=? AND is_active=1").bind(specialtyCategoryId).first();
     if (!category) return json({ error: "invalid_specialty_category" }, 400);

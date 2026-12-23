@@ -27,7 +27,8 @@ export async function handleRoundsReportsWriteRoute(
 
   const targetType = body.targetType as ReportTarget;
   const targetId = typeof body.targetId === "string" ? body.targetId : "";
-  const reason = ["patient_information", "harassment", "misinformation", "spam", "other"].includes(body.reason)
+  const allowedReasons = ["patient_information", "harassment", "misinformation", "spam", "other"];
+  const reason = typeof body.reason === "string" && allowedReasons.includes(body.reason)
     ? body.reason
     : "other";
   const details = typeof body.details === "string" ? body.details.trim().slice(0, 1000) : "";

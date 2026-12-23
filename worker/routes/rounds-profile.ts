@@ -5,6 +5,7 @@ type JsonResponse = (body: unknown, status?: number) => Response;
 type SessionResult = (request: Request, env: Env, origin: string) => Promise<any>;
 type EnsureSocialProfile = (env: Env, user: any) => Promise<any>;
 type NormalizeHandle = (value: unknown) => string;
+type PatientWarnings = (values: string[]) => string[];
 type ContentWarnings = (env: Env, values: string[]) => string[];
 type IsRoundsRecord = (value: unknown) => value is Record<string, unknown>;
 
@@ -16,7 +17,7 @@ export async function handleRoundsProfileRoute(
   requireSession: SessionResult,
   ensureSocialProfile: EnsureSocialProfile,
   normalizeRoundsHandle: NormalizeHandle,
-  getPatientIdentifierWarnings: ContentWarnings,
+  getPatientIdentifierWarnings: PatientWarnings,
   getRoundsContentWarnings: ContentWarnings,
 ): Promise<Response | null> {
   if (url.pathname !== "/api/rounds/profile" ||

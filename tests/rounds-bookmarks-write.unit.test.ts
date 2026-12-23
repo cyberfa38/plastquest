@@ -5,8 +5,8 @@ const json = (body: unknown, status = 200) => Response.json(body, { status });
 const url = () => new URL("https://app.test/api/rounds/bookmarks");
 const request = (body?: unknown, method = "POST") => new Request(url(), {
   method,
-  headers: body === undefined ? undefined : { "content-type": "application/json" },
-  body: body === undefined ? undefined : JSON.stringify(body),
+  headers: body === undefined || method === "GET" || method === "HEAD" ? undefined : { "content-type": "application/json" },
+  body: body === undefined || method === "GET" || method === "HEAD" ? undefined : JSON.stringify(body),
 });
 const user = { id: "viewer-1" };
 const isRoundsRecord = (value: unknown): value is Record<string, unknown> =>

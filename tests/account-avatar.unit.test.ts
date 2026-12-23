@@ -76,7 +76,7 @@ describe("account avatar route", () => {
     const malformed = await handleAccountAvatarRoute(request("POST", "{"), { DB: { prepare } }, url(), json, auth, ensure, () => null);
     expect(malformed?.status).toBe(400);
     expect(await malformed?.json()).toEqual({ error: "invalid_request" });
-    const invalid = await handleAccountAvatarRoute(request("POST", { ...validAvatar, characterId: 0 }), { DB: { prepare } }, url(), json, auth, ensure, () => null);
+    const invalid = await handleAccountAvatarRoute(request("POST", { avatar: { ...validAvatar, characterId: 0 } }), { DB: { prepare } }, url(), json, auth, ensure, () => null);
     expect(invalid?.status).toBe(400);
     expect(await invalid?.json()).toEqual({ error: "invalid_avatar" });
     expect(prepare).not.toHaveBeenCalled();
@@ -88,7 +88,7 @@ describe("account avatar route", () => {
     const prepare = vi.fn().mockReturnValue({ bind });
     const auth = vi.fn().mockResolvedValue({ ok: true, user });
     const ensure = vi.fn().mockResolvedValue(undefined);
-    const response = await handleAccountAvatarRoute(request("POST", validAvatar), { DB: { prepare } }, url(), json, auth, ensure, () => null);
+    const response = await handleAccountAvatarRoute(request("POST", { avatar: validAvatar }), { DB: { prepare } }, url(), json, auth, ensure, () => null);
     const expected = { ...validAvatar, characterId: 12, outfit: "scrubs" };
     expect(prepare).toHaveBeenCalledWith("UPDATE member_profiles SET avatar_json=?,updated_at=CURRENT_TIMESTAMP WHERE user_id=?");
     expect(bind).toHaveBeenCalledWith(JSON.stringify(expected), "u1");

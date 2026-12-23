@@ -22,7 +22,7 @@ export async function handleRoundsReactionsWriteRoute(
   const targetType = body.targetType === "comment" ? "comment" : "post";
   const targetId = typeof body.targetId === "string" ? body.targetId : "";
   const reactionType = body.reactionType;
-  if (!targetId || !["like", "insightful", "clinical_pearl"].includes(reactionType)) {
+  if (!targetId || typeof reactionType !== "string" || !["like", "insightful", "clinical_pearl"].includes(reactionType)) {
     return json({ error: "invalid_reaction" }, 400);
   }
 

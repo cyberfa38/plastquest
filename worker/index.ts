@@ -1274,11 +1274,10 @@ export default {
         if (!(results[0]?.meta?.changes || 0)) return json({ received: true, duplicate: true });
         return json({ received: true, duplicate: false, entitlementUpdated: isTransfer ? transferAccounts.length > 0 : !!(nextPlan && nextStatus) });
       }
-      const displayNameResponse = await handleAccountDisplayNameRoute(request, env, url, json, requireSession, ensureP      const accountAvatarResponse = await handleAccountAvatarRoute(request, env, url, json, requireSession, ensureProfile, readAvatarConfig);
+      const displayNameResponse = await handleAccountDisplayNameRoute(request, env, url, json, requireSession, ensureProfile);
+      if (displayNameResponse) return displayNameResponse;
+      const accountAvatarResponse = await handleAccountAvatarRoute(request, env, url, json, requireSession, ensureProfile, readAvatarConfig);
       if (accountAvatarResponse) return accountAvatarResponse;
-run();
-        return json({ avatar: clean, saved: true });
-      }
       if(url.pathname==="/api/rounds/members"&&request.method==="GET"){
         const sessionResult=await requireSession(request,env,url.origin);
         if(sessionResult.ok===false)return sessionResult.response;

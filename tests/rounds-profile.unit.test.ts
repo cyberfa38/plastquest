@@ -90,7 +90,7 @@ describe("rounds profile route", () => {
     const request = new Request(url(), { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ handle: "Surgeon_1", bio: "  hello  ", countryCode: "tr", seniority: "resident", specialtyCategoryId: "hand" }) });
     const response = await handleRoundsProfileRoute(request, env, url(), json, auth, ensure, normalize, patientWarnings, contentWarnings, isRecord);
     expect(prepare).toHaveBeenCalledTimes(3);
-    expect(prepare).toHaveBeenNthCalledWith(2, "SELECT 1 FROM specialty_categories WHERE id=? AND is_active=1");
+    expect(prepare).toHaveBeenNthCalledWith(1, "SELECT 1 FROM specialty_categories WHERE id=? AND is_active=1");
     expect(batch).toHaveBeenCalledOnce();
     expect(batch.mock.calls[0][0]).toHaveLength(1);
     expect(updateBind).toHaveBeenCalledWith("surgeon_1", "hello", "TR", "resident", "hand", "u1");

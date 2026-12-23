@@ -10,7 +10,7 @@ describe("rounds members route", () => {
   it("ignores unrelated paths and unsupported methods", async () => {
     const auth = vi.fn(), prepare = vi.fn();
     const env = { DB: { prepare } };
-    expect(await handleRoundsMembersRoute(request(new URL("https://app.test/api/rounds/bookmarks")), env, url("/api/rounds/bookmarks"), json, auth)).toBeNull();
+    expect(await handleRoundsMembersRoute(request(new URL("https://app.test/api/rounds/bookmarks")), env, new URL("https://app.test/api/rounds/bookmarks"), json, auth)).toBeNull();
     expect(await handleRoundsMembersRoute(new Request(url(), { method: "POST" }), env, url(), json, auth)).toBeNull();
     expect(auth).not.toHaveBeenCalled();
     expect(prepare).not.toHaveBeenCalled();
@@ -43,7 +43,7 @@ describe("rounds members route", () => {
     expect(prepare.mock.calls[0][0]).toContain("FROM social_profiles sp");
     expect(prepare.mock.calls[0][0]).toContain("sp.account_status='active'");
     expect(prepare.mock.calls[0][0]).toContain("ORDER BY followerCount DESC,sp.handle COLLATE NOCASE LIMIT ?");
-    expect(bind).toHaveBeenCalledWith("viewer-1", "viewer-1", "viewer-1", "viewer-1", "viewer-1", "viewer-1", 30);
+    expect(bind).toHaveBeenCalledWith("viewer-1", "viewer-1", "viewer-1", "viewer-1", 30);
     expect(await response?.json()).toEqual({ members: rows });
   });
 

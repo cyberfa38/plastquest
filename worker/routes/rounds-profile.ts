@@ -19,6 +19,7 @@ export async function handleRoundsProfileRoute(
   normalizeRoundsHandle: NormalizeHandle,
   getPatientIdentifierWarnings: PatientWarnings,
   getRoundsContentWarnings: ContentWarnings,
+  isRoundsRecord: IsRoundsRecord,
 ): Promise<Response | null> {
   if (url.pathname !== "/api/rounds/profile" ||
       (request.method !== "GET" && request.method !== "PUT")) return null;

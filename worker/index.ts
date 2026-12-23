@@ -32,6 +32,7 @@ import { handleRoundsBlocksWriteRoute } from "./routes/rounds-blocks-write";
 import { handleRoundsReportsWriteRoute } from "./routes/rounds-reports-write";
 import { handleRoundsFollowsWriteRoute } from "./routes/rounds-follows-write";
 import { handleRoundsFeedReadRoute } from "./routes/rounds-feed-read";
+import { handleRoundsPostDetailRoute } from "./routes/rounds-post-detail";
 
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -1446,23 +1447,8 @@ export default {
         return json({ created:true,id,privacyAttestationVersion:ROUNDS_PRIVACY_ATTESTATION_VERSION },201);
       }
 
-      const roundsPostMatch = url.pathname.match(/^\/api\/rounds\/posts\/([^/]+)$/);
-      if (roundsPostMatch && request.method === "GET") {
-        const sessionResult = await requireSession(request,env,url.origin);
-        if (sessionResult.ok === false) return sessionResult.response;
-        const postId=decodeURIComponent(roundsPostMatch[1]);
-        const post=await env.DB!.prepare("SELECT p.*,sp.handle,sp.seniority,sp.country_code AS countryCode,mp.display_name AS displayName,sc.label AS specialtyLabel FROM social_posts p JOIN social_profiles sp ON sp.user_id=p.author_id LEFT JOIN member_profiles mp ON mp.user_id=p.author_id LEFT JOIN specialty_categories sc ON sc.id=p.specialty_category_id WHERE p.id=? AND p.moderation_status='visible' AND p.deleted_at IS NULL AND sp.account_status='active' AND NOT EXISTS(SELECT 1 FROM user_blocks b WHERE (b.blocker_id=? AND b.blocked_id=p.author_id) OR (b.blocker_id=p.author_id AND b.blocked_id=?))").bind(postId,sessionResult.user.id,sessionResult.user.id).first<any>();
-        if(!post)return json({error:"post_not_found"},404);
-        return json({post});
-      }
-      if (roundsPostMatch && request.method === "DELETE") {
-        const sessionResult = await requireSession(request,env,url.origin);
-        if (sessionResult.ok === false) return sessionResult.response;
-        const postId=decodeURIComponent(roundsPostMatch[1]);
-        const result=await env.DB!.prepare("UPDATE social_posts SET deleted_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP WHERE id=? AND author_id=? AND deleted_at IS NULL").bind(postId,sessionResult.user.id).run();
-        if(!result.meta?.changes)return json({error:"post_not_found"},404);
-        return json({deleted:true});
-      }
+      const roundsPostDetailResponse = await handleRoundsPostDetailRoute(request, env, url, json, requireSession);
+      if (roundsPostDetailResponse) return roundsPostDetailResponse;
 
       const roundsCommentsMatch = url.pathname.match(/^\/api\/rounds\/posts\/([^/]+)\/comments$/);
       if (roundsCommentsMatch && (request.method === "GET" || request.method === "POST")) {

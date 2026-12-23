@@ -9,7 +9,7 @@ const normalize = (value: unknown) => typeof value === "string" && /^[a-z0-9_]{3
 describe("rounds profile route", () => {
   it("ignores unrelated paths and methods", async () => {
     const auth = vi.fn(), prepare = vi.fn(), ensure = vi.fn();
-    expect(await handleRoundsProfileRoute(new Request("https://app.test/api/rounds/members"), { DB: { prepare } }, new URL("https://app.test/api/rounds/members"), json, auth, ensure, normalize, () => [], () => [])).toBeNull();
+    expect(await handleRoundsProfileRoute(new Request("https://app.test/api/rounds/members"), { DB: { prepare } }, new URL("https://app.test/api/rounds/members"), json, auth, ensure, normalize, (_env, _values) => [], (_env, _values) => [], (value): value is Record<string, unknown> => !!value && typeof value === "object" && !Array.isArray(value))).toBeNull();
     expect(await handleRoundsProfileRoute(new Request(url(), { method: "POST" }), { DB: { prepare } }, url(), json, auth, ensure, normalize, () => [], () => [])).toBeNull();
     expect(auth).not.toHaveBeenCalled();
     expect(prepare).not.toHaveBeenCalled();
@@ -67,10 +67,10 @@ describe("rounds profile route", () => {
     const prepare = vi.fn().mockReturnValue({ bind: vi.fn().mockReturnValue({ first: vi.fn().mockResolvedValue({}) }) });
     const body = { handle: "surgeon_1", bio: "bio", specialtyCategoryId: "hand" };
     const request = () => new Request(url(), { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
-    const privacy = await handleRoundsProfileRoute(request(), { DB: { prepare } }, url(), json, auth, ensure, normalize, () => ["identifier"], () => []);
+    const privacy = await handleRoundsProfileRoute(request(), { DB: { prepare } }, url(), json, auth, ensure, normalize, (_env, _values) => ["identifier"], (_env, _values) => [], (value): value is Record<string, unknown> => !!value && typeof value === "object" && !Array.isArray(value));
     expect(privacy?.status).toBe(422);
     expect(await privacy?.json()).toEqual({ error: "possible_patient_identifiers" });
-    const content = await handleRoundsProfileRoute(request(), { DB: { prepare } }, url(), json, auth, ensure, normalize, () => [], () => ["blocked"]);
+    const content = await handleRoundsProfileRoute(request(), { DB: { prepare } }, url(), json, auth, ensure, normalize, (_env, _values) => [], (_env, _values) => ["blocked"], (value): value is Record<string, unknown> => !!value && typeof value === "object" && !Array.isArray(value));
     expect(content?.status).toBe(422);
     expect(await content?.json()).toEqual({ error: "content_not_allowed", message: "Please remove abusive or spam content from your profile." });
   });

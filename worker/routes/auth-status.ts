@@ -13,7 +13,7 @@ type AuthStatusSession = {
 
 type AuthStatusRouteDependencies = {
   json(data: unknown, status?: number): Response;
-  createAuth(env: AuthStatusRouteEnv): {
+  createAuth(env: any): {
     api: {
       getSession(input: { headers: Headers }): Promise<AuthStatusSession | null>;
     };

@@ -18,6 +18,7 @@ import { handleAdminMemberReportsRoute } from "./routes/admin-member-reports";
 import { handleAdminMembershipOverviewRoute } from "./routes/admin-membership-overview";
 import { handleMetaRoute } from "./routes/meta";
 import { handleHealthRoute } from "./routes/health";
+import { handleAuthStatusRoute } from "./routes/auth-status";
 import { handleProgressHistoryRoute } from "./routes/progress-history";
 import { handleRoundsCategoriesRoute } from "./routes/rounds-categories";
 import { handleRoundsAnnouncementsRoute } from "./routes/rounds-announcements";
@@ -1027,33 +1028,8 @@ export default {
     }
     const response = await (async (): Promise<Response> => {
     const url = requestUrl;
-    if (url.pathname === "/api/auth-status") {
-      const cookieHeader = request.headers.get("cookie") || "";
-      const configured = !!env.DB && !!env.BETTER_AUTH_SECRET;
-      const googleConfigured = !!env.GOOGLE_CLIENT_ID && !!env.GOOGLE_CLIENT_SECRET;
-      let activeSession: any = null;
-      let sessionError: string | undefined;
-      if (configured) {
-        try { activeSession = await createAuth(env).api.getSession({ headers: request.headers }); }
-        catch (error) { sessionError = error instanceof Error ? error.message : "session_check_error"; }
-      }
-      const sessionFound = !!activeSession?.user;
-      const safeState = { configured, googleConfigured, sessionFound };
-      const allowedEmails = (env.TRANSLATION_METRICS_ADMIN_EMAILS || "").split(",").map(value => value.trim().toLowerCase()).filter(Boolean);
-      const sessionEmail = String(activeSession?.user?.email || "").trim().toLowerCase();
-      if (!sessionFound || !sessionEmail || !allowedEmails.includes(sessionEmail)) return json(safeState);
-      const cookieNames = cookieHeader.split(";").map(value => value.trim().split("=")[0]).filter(Boolean);
-      return json({
-        ...safeState,
-        databaseConfigured: !!env.DB,
-        secretConfigured: !!env.BETTER_AUTH_SECRET,
-        requestOrigin: url.origin,
-        canonicalAuthUrl: env.BETTER_AUTH_URL || "https://plastquest.frknyldz38.workers.dev",
-        cookiePresent: cookieHeader.length > 0,
-        cookieNames,
-        sessionError
-      });
-    }
+    const authStatusResponse = await handleAuthStatusRoute(request, env, url, { json, createAuth });
+    if (authStatusResponse) return authStatusResponse;
     if (url.pathname === "/api/auth-debug") {
       return json({ error: "not_found" }, 404);
     }

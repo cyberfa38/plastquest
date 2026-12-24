@@ -36,6 +36,7 @@ import { handleRoundsReactionsWriteRoute } from "./routes/rounds-reactions-write
 import { handleRoundsFeedReadRoute } from "./routes/rounds-feed-read";
 import { handleRoundsPostDetailRoute } from "./routes/rounds-post-detail";
 import { handleRoundsProfileRoute } from "./routes/rounds-profile";
+import { handleInstitutionSearchRoute } from "./routes/institution-search";
 
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -2646,14 +2647,11 @@ ${chunk}`;
         json,
       });
       if (progressHistoryResponse) return progressHistoryResponse;
-        if(url.pathname==="/api/institutions/search" && request.method==="GET"){
-          const institutions = await searchInstitutionDirectory(
-            url.searchParams.get("q") || "",
-            url.searchParams.get("type") || "",
-            url.searchParams.get("country") || ""
-          );
-          return json({institutions,source:"verified-directory"});
-        }
+        const institutionSearchResponse = await handleInstitutionSearchRoute(request, url, {
+          searchInstitutionDirectory,
+          json,
+        });
+        if (institutionSearchResponse) return institutionSearchResponse;
       if (url.pathname.startsWith("/api/ranking") || url.pathname.startsWith("/api/challenges") || url.pathname.startsWith("/api/boss-exams") || url.pathname.startsWith("/api/study-sessions") || url.pathname.startsWith("/api/flashcards") || url.pathname.startsWith("/api/rematch") || url.pathname.startsWith("/api/flap-drills") || url.pathname.startsWith("/api/streaks") || url.pathname.startsWith("/api/member/") || url.pathname.startsWith("/api/institutions/") || url.pathname.startsWith("/api/community/") || url.pathname.startsWith("/api/messages/")) {
         const sessionResult = await requireSession(request, env, url.origin);
         if (sessionResult.ok === false) return sessionResult.response;

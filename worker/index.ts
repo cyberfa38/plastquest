@@ -37,6 +37,7 @@ import { handleRoundsFeedReadRoute } from "./routes/rounds-feed-read";
 import { handleRoundsPostDetailRoute } from "./routes/rounds-post-detail";
 import { handleRoundsProfileRoute } from "./routes/rounds-profile";
 import { handleInstitutionSearchRoute } from "./routes/institution-search";
+import { handleTranslationCacheVersionRoute } from "./routes/translation-cache-version";
 
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -2165,20 +2166,8 @@ export default {
           firstVisibleMs ?? 0, firstVisibleMs === null ? 0 : 1, firstVisibleMs ?? 0, Math.round(totalMs), Math.round(totalMs)).run();
         return json({ recorded: true }, 202);
       }
-      if (url.pathname === "/api/translate/cache-version" && request.method === "GET") {
-        if (!env.DB) return json({ error: "database_not_configured" }, 503);
-        const contentType = String(url.searchParams.get("contentType") || "");
-        const contentId = String(url.searchParams.get("contentId") || "").trim();
-        const targetLang = String(url.searchParams.get("targetLang") || "").toLowerCase();
-        if (!["lesson", "flashcard", "case"].includes(contentType) || !contentId || contentId.length > 200 ||
-            !["tr", "es", "de", "fr"].includes(targetLang)) return json({ error: "invalid_translation_request" }, 400);
-        const scope = contentType + ":" + contentId + ":" + targetLang;
-        const [globalVersion, scopedVersion] = await Promise.all([
-          env.DB.prepare("SELECT generation FROM translation_cache_generation WHERE cache_scope='*'").first<{generation:number}>(),
-          env.DB.prepare("SELECT generation FROM translation_cache_generation WHERE cache_scope=?").bind(scope).first<{generation:number}>()
-        ]);
-        return json({ generation: String(globalVersion?.generation ?? 1) + "-" + String(scopedVersion?.generation ?? 1) });
-      }
+      const translationCacheVersionResponse = await handleTranslationCacheVersionRoute(request, env, url, { json });
+      if (translationCacheVersionResponse) return translationCacheVersionResponse;
       if (url.pathname === "/api/translate" && request.method === "POST") {
         if (!env.DB) return json({ error: "database_not_configured" }, 503);
         const translationSession = await requireSession(request, env, url.origin);

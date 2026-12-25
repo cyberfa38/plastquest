@@ -40,6 +40,7 @@ import { handleRoundsPostDetailRoute } from "./routes/rounds-post-detail";
 import { handleRoundsProfileRoute } from "./routes/rounds-profile";
 import { handleInstitutionSearchRoute } from "./routes/institution-search";
 import { handleTranslationCacheVersionRoute } from "./routes/translation-cache-version";
+import { handleAudioTranscriptionUsageRoute } from "./routes/audio-transcription-usage";
 
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -3622,25 +3623,14 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
           }
         }
       }
-      if (url.pathname === "/api/audio/transcription-usage" && request.method === "GET") {
-        const sessionResult = await requireSession(request, env, url.origin);
-        if (sessionResult.ok === false) return sessionResult.response;
-        if (!env.DB) return json({ error: "database_not_configured" }, 503);
-        const today = audioWeekKey();
-        const now = new Date().toISOString();
-        const entitlement = await getEntitlement(env,sessionResult.user.id);
-        const limit = entitlement.plan === "pro" ? 10000 : 5;
-        try {
-          const [usage, active] = await Promise.all([
-            env.DB.prepare("SELECT count FROM audio_transcription_usage WHERE user_id=? AND usage_date=?")
-              .bind(sessionResult.user.id,today).first<{count:number}>(),
-            env.DB.prepare("SELECT COUNT(*) AS count FROM audio_transcription_reservations WHERE user_id=? AND usage_date=? AND status='reserved' AND expires_at>?")
-              .bind(sessionResult.user.id,today,now).first<{count:number}>(),
-          ]);
-          const used = Number(usage?.count || 0) + Number(active?.count || 0);
-          return json({used,limit,remaining:Math.max(0,limit-used),plan:entitlement.plan,resetsAt:"Monday 00:00 UTC"});
-        } catch { return json({error:"usage_limit_unavailable"},503); }
-      }
+      const audioTranscriptionUsageResponse = await handleAudioTranscriptionUsageRoute(request, env, url, {
+        requireSession: (req, origin) => requireSession(req, env, origin),
+        getEntitlement: (userId) => getEntitlement(env, userId),
+        audioWeekKey,
+        now: () => new Date().toISOString(),
+        json,
+      });
+      if (audioTranscriptionUsageResponse) return audioTranscriptionUsageResponse;
       if (url.pathname === "/api/audio/transcribe" && request.method === "POST") {
         const sessionResult = await requireSession(request, env, url.origin);
         if (sessionResult.ok === false) return sessionResult.response;

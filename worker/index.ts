@@ -3724,7 +3724,7 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
           return json({error:"transcription_failed",message:"Free AI transcription is temporarily unavailable. Please try again."},502);
         }
       }
-      const oralExamSessionsResponse = await handleOralExamSessionsRoute(request, env, url, { requireSession, json });
+      const oralExamSessionsResponse = await handleOralExamSessionsRoute(request, env, url, { requireSession: (routeRequest, origin) => requireSession(routeRequest, env, origin), json });
       if (oralExamSessionsResponse) return oralExamSessionsResponse;
       if (url.pathname === "/api/ai/oral-exam/session" && request.method === "GET") {
         const sessionResult = await requireSession(request, env, url.origin);

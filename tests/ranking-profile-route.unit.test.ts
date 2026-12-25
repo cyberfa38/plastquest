@@ -10,14 +10,14 @@ describe("ranking profile route", () => {
 
   it("does not claim unrelated paths", async () => {
     const deps = dependencies();
-    expect(await handleRankingProfileRoute({}, new URL("https://app.test/api/meta"), "user-1", deps)).toBeNull();
+    expect(await handleRankingProfileRoute(new Request("https://app.test/api/meta"), {}, new URL("https://app.test/api/meta"), "user-1", deps)).toBeNull();
     expect(deps.json).not.toHaveBeenCalled();
   });
 
   it("validates the requested user id before querying D1", async () => {
     const deps = dependencies();
     const prepare = vi.fn();
-    const result = await handleRankingProfileRoute({ DB: { prepare } }, new URL("https://app.test/api/ranking/profile"), "user-1", deps);
+    const result = await handleRankingProfileRoute(new Request("https://app.test/api/ranking/profile"), { DB: { prepare } }, new URL("https://app.test/api/ranking/profile"), "user-1", deps);
     expect(result?.status).toBe(400);
     expect(await result?.json()).toEqual({ error: "invalid_user" });
     expect(prepare).not.toHaveBeenCalled();
@@ -30,7 +30,7 @@ describe("ranking profile route", () => {
     const env = { DB: { prepare } };
     const url = new URL("https://app.test/api/ranking/profile?userId=other");
     for (let i = 0; i < 2; i++) {
-      const result = await handleRankingProfileRoute(env, url, "viewer", deps);
+      const result = await handleRankingProfileRoute(new Request(url), env, url, "viewer", deps);
       expect(result?.status).toBe(404);
       expect(await result?.json()).toEqual({ error: "profile_not_found" });
     }
@@ -46,7 +46,7 @@ describe("ranking profile route", () => {
       .mockResolvedValueOnce({ total: 3 })
       .mockResolvedValueOnce(null);
     const prepare = vi.fn(() => ({ bind: vi.fn(() => ({ first })) }));
-    const result = await handleRankingProfileRoute({ DB: { prepare } }, new URL("https://app.test/api/ranking/profile?userId=owner"), "owner", deps);
+    const result = await handleRankingProfileRoute(new Request("https://app.test/api/ranking/profile?userId=owner"), { DB: { prepare } }, new URL("https://app.test/api/ranking/profile?userId=owner"), "owner", deps);
     expect(await result?.json()).toEqual({ profile: {
       displayName: "Owner", avatar: null, lifetimeXP: 10, weeklyXP: 0, monthlyXP: 4, league: "Bronze",
       friendCount: 2, completedChallenges: 3, isYou: true, friendStatus: "none", requestSent: false,
@@ -61,7 +61,7 @@ describe("ranking profile route", () => {
       .mockResolvedValueOnce({ user_id: "other", display_name: "Other", avatar_json: null, ranking_public: 1 })
       .mockResolvedValueOnce({ blocked: 1 });
     const prepare = vi.fn(() => ({ bind: vi.fn(() => ({ first })) }));
-    const result = await handleRankingProfileRoute({ DB: { prepare } }, new URL("https://app.test/api/ranking/profile?userId=other"), "viewer", deps);
+    const result = await handleRankingProfileRoute(new Request("https://app.test/api/ranking/profile?userId=other"), { DB: { prepare } }, new URL("https://app.test/api/ranking/profile?userId=other"), "viewer", deps);
     expect(result?.status).toBe(404);
     expect(await result?.json()).toEqual({ error: "profile_not_found" });
     expect(prepare).toHaveBeenCalledTimes(2);

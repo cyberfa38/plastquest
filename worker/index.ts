@@ -19,6 +19,7 @@ import { handleAdminMembershipOverviewRoute } from "./routes/admin-membership-ov
 import { handleMetaRoute } from "./routes/meta";
 import { handleHealthRoute } from "./routes/health";
 import { handleAuthStatusRoute } from "./routes/auth-status";
+import { handleEntitlementsRoute } from "./routes/entitlements";
 import { handleProgressHistoryRoute } from "./routes/progress-history";
 import { handleRoundsCategoriesRoute } from "./routes/rounds-categories";
 import { handleRoundsAnnouncementsRoute } from "./routes/rounds-announcements";
@@ -2518,11 +2519,13 @@ ${chunk}`;
         json,
       });
       if (flapNotesResponse) return flapNotesResponse;
-      if(url.pathname==="/api/entitlements"&&request.method==="GET"){
-        const sessionResult=await requireSession(request,env,url.origin);if(sessionResult.ok===false)return sessionResult.response;
-        await ensureProfile(env,sessionResult.user);
-        try{return json(await entitlementPayload(env,sessionResult.user.id))}catch(error){console.error("Entitlement read failed",error instanceof Error?error.message:String(error));return json({error:"entitlements_unavailable"},503)}
-      }
+      const entitlementsResponse = await handleEntitlementsRoute(request, url, {
+        requireSession: (routeRequest, origin) => requireSession(routeRequest, env, origin),
+        ensureProfile: user => ensureProfile(env, user),
+        entitlementPayload: userId => entitlementPayload(env, userId),
+        json,
+      });
+      if (entitlementsResponse) return entitlementsResponse;
       if (url.pathname === "/api/me" || url.pathname === "/api/profile") {
         if (request.method !== "GET" && request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
         const sessionResult = await requireSession(request, env, url.origin);

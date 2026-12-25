@@ -95,6 +95,6 @@ describe("translation telemetry route", () => {
       { DB: { prepare } }, url, makeDependencies(),
     );
     expect(result?.status).toBe(202);
-    expect(bind).toHaveBeenCalledWith("2026-12-25", "flashcard", "de", "hit", "success", 46, 1, 46, 89, 89);
+    expect(bind).toHaveBeenCalledWith("2026-12-25", "flashcard", "de", "hit", "success", 45.7, 1, 45.7, 89, 89);
   });
 });

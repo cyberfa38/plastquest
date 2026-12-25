@@ -72,7 +72,7 @@ describe("audio transcription usage route", () => {
 
   it("returns a stable 503 when usage reads fail", async () => {
     const db = makeDb();
-    db.first.mockRejectedValue(new Error("database read failed"));
+    db.first.mockReset().mockRejectedValue(new Error("database read failed"));
     const deps = dependencies();
     const url = new URL("https://app.test/api/audio/transcription-usage");
     const response = await handleAudioTranscriptionUsageRoute(new Request(url), db, url, deps);

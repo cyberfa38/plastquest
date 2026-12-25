@@ -44,6 +44,7 @@ import { handleAudioTranscriptionUsageRoute } from "./routes/audio-transcription
 import { handleStreakStatusRoute } from "./routes/streak-status";
 import { handleOralExamSessionsRoute } from "./routes/oral-exam-sessions";
 import { handleRankingVisibilityRoute } from "./routes/ranking-visibility";
+import { handleProgressReadRoute } from "./routes/progress-read";
 
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -2530,6 +2531,12 @@ ${chunk}`;
         json,
       });
       if (entitlementsResponse) return entitlementsResponse;
+      const progressReadResponse = await handleProgressReadRoute(request, env, url, {
+        requireSession: (routeRequest, origin) => requireSession(routeRequest, env, origin),
+        ensureProfile: user => ensureProfile(env, user),
+        json,
+      });
+      if (progressReadResponse) return progressReadResponse;
       if (url.pathname === "/api/me" || url.pathname === "/api/profile") {
         if (request.method !== "GET" && request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
         const sessionResult = await requireSession(request, env, url.origin);
@@ -2557,18 +2564,6 @@ ${chunk}`;
         await ensureProfile(env, user);
         const profile = await env.DB!.prepare("SELECT user_id, display_name, role, created_at, updated_at FROM member_profiles WHERE user_id = ?").bind(user.id).first();
         return json({ user: { id: user.id, name: updatedName || user.name, email: user.email }, profile });
-      }
-
-      if (url.pathname === "/api/progress" && request.method === "GET") {
-        const sessionResult = await requireSession(request, env, url.origin);
-        if (sessionResult.ok === false) return sessionResult.response;
-        const user = sessionResult.user; await ensureProfile(env, user);
-        const latest = await env.DB!.prepare(
-          "SELECT s.id, s.schema_version, s.payload_json, s.created_at FROM progress_sync_snapshots s JOIN progress_sync_state st ON st.latest_snapshot_id = s.id AND st.user_id = s.user_id WHERE s.user_id = ? LIMIT 1"
-        ).bind(user.id).first<{id:string;schema_version:number;payload_json:string;created_at:string}>();
-        if (!latest) return json({ synced: false, snapshot: null, progress: null });
-        let progress: unknown; try { progress = JSON.parse(latest.payload_json); } catch { return json({ error: "snapshot_corrupt" }, 500); }
-        return json({ synced: true, snapshot: { id: latest.id, schemaVersion: latest.schema_version, createdAt: latest.created_at }, progress });
       }
 
       if (url.pathname === "/api/progress/sync" && request.method === "POST") {

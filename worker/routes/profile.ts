@@ -3,7 +3,7 @@ type ProfileRouteSessionResult =
   | { ok: false; response: Response }
   | { ok: true; user: ProfileRouteUser };
 
-type ProfileRouteEnv = {
+type ProfileRouteStatement = {\n  bind(...values: unknown[]): ProfileRouteStatement;\n  first<T = unknown>(): Promise<T | null>;\n};\n\ntype ProfileRouteEnv = {
   DB?: {
     prepare(query: string): {
       bind(...values: unknown[]): {

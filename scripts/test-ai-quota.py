@@ -193,7 +193,7 @@ def test_worker_route_contracts():
           "Oral Exam must use native schemas and deterministic server-side scoring")
     check('case_static_reference' in WORKER and 'STATIC CASE REFERENCE IS PROVIDED BY THE SERVER' in WORKER,
           "Oral Exam must support static case references with a dynamic-only evaluation")
-    evaluator = section('if (url.pathname === "/api/ai/evaluate"', 'if (url.pathname === "/api/audio/transcription-usage"')
+    evaluator = section('if (url.pathname === "/api/ai/evaluate"', 'const audioTranscriptionUsageResponse = await handleAudioTranscriptionUsageRoute')
     ordered(evaluator,
         'claimAiIdempotency(env.DB!, user.id, "ai_evaluator"',
         'reserveAiUsage(env, user.id, "ai_evaluator"',

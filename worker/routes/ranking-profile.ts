@@ -16,12 +16,13 @@ type RankingProfileDependencies = {
 
 /** Reads a public ranking profile while respecting private and blocked-account rules. */
 export async function handleRankingProfileRoute(
+  request: Request,
   env: RankingProfileEnv,
   url: URL,
   userId: string,
   dependencies: RankingProfileDependencies,
 ): Promise<Response | null> {
-  if (url.pathname !== "/api/ranking/profile" || url.searchParams.has("__route_probe__")) return null;
+  if (url.pathname !== "/api/ranking/profile" || request.method !== "GET") return null;
 
   const targetId = String(url.searchParams.get("userId") || "");
   if (!targetId || targetId.length > 200) return dependencies.json({ error: "invalid_user" }, 400);

@@ -45,6 +45,7 @@ import { handleStreakStatusRoute } from "./routes/streak-status";
 import { handleOralExamSessionsRoute } from "./routes/oral-exam-sessions";
 import { handleRankingVisibilityRoute } from "./routes/ranking-visibility";
 import { handleProgressReadRoute } from "./routes/progress-read";
+import { handleAiSummaryRoute } from "./routes/ai-summary";
 
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -2537,6 +2538,14 @@ ${chunk}`;
         json,
       });
       if (progressReadResponse) return progressReadResponse;
+      const aiSummaryResponse = await handleAiSummaryRoute(request, env, url, {
+        requireSession: (routeRequest, origin) => requireSession(routeRequest, env, origin),
+        getEntitlement: userId => getEntitlement(env, userId),
+        readAiUsage: (userId, feature) => readAiUsage(env, userId, feature),
+        aiDailyLimit: (plan, feature) => aiDailyLimit(env, plan, feature),
+        json,
+      });
+      if (aiSummaryResponse) return aiSummaryResponse;
       if (url.pathname === "/api/me" || url.pathname === "/api/profile") {
         if (request.method !== "GET" && request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
         const sessionResult = await requireSession(request, env, url.origin);

@@ -16,8 +16,8 @@ type RoundsPollSessionResult =
   | { ok: true; user: { id: string; [key: string]: unknown } };
 
 type RoundsPollDependencies = {
-  requireSession(request: Request, env: RoundsPollEnv, origin: string): Promise<RoundsPollSessionResult>;
-  ensureSocialProfile(env: RoundsPollEnv, user: { id: string; [key: string]: unknown }): Promise<{ account_status?: string | null } | null>;
+  requireSession(request: Request, env: any, origin: string): Promise<RoundsPollSessionResult>;
+  ensureSocialProfile(env: any, user: any): Promise<{ account_status?: string | null } | null>;
   isRoundsRecord(value: unknown): value is Record<string, unknown>;
   json(data: unknown, status?: number): Response;
 };

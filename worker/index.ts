@@ -47,6 +47,7 @@ import { handleRankingVisibilityRoute } from "./routes/ranking-visibility";
 import { handleProgressReadRoute } from "./routes/progress-read";
 import { handleAiSummaryRoute } from "./routes/ai-summary";
 import { handleAdminAiMetricsRoute } from "./routes/admin-ai-metrics";
+import { handleTranslationMetricsRoute } from "./routes/translation-metrics";
 
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -1096,6 +1097,8 @@ export default {
       if (metaResponse) return metaResponse;
       const adminAiMetricsResponse = await handleAdminAiMetricsRoute(request, env, url, { requireSession, json, now: () => Date.now() });
       if (adminAiMetricsResponse) return adminAiMetricsResponse;
+      const translationMetricsResponse = await handleTranslationMetricsRoute(request, env, url, { requireSession, json, now: () => Date.now() });
+      if (translationMetricsResponse) return translationMetricsResponse;
       if (url.pathname === "/api/webhooks/revenuecat" && request.method === "POST") {
         if (!env.DB) return json({ error: "database_not_configured" }, 503);
         if (!env.REVENUECAT_WEBHOOK_SECRET && !env.REVENUECAT_WEBHOOK_AUTHORIZATION) return json({ error: "revenuecat_webhook_not_configured" }, 503);
@@ -1983,69 +1986,6 @@ export default {
           env.DB.prepare("INSERT INTO translation_cache_generation (cache_scope, generation) VALUES (?, 2) ON CONFLICT(cache_scope) DO UPDATE SET generation=generation+1, updated_at=CURRENT_TIMESTAMP").bind(contentType + ":" + contentId + ":" + targetLang)
         ]);
         return json({ archived: true });
-      }
-      if (url.pathname === "/api/admin/translation-metrics" && request.method === "GET") {
-        const sessionResult = await requireSession(request, env, url.origin);
-        if (sessionResult.ok === false) return sessionResult.response;
-        const allowedEmails = (env.TRANSLATION_METRICS_ADMIN_EMAILS || "").split(",").map(value => value.trim().toLowerCase()).filter(Boolean);
-        const userEmail = (sessionResult.user.email || "").trim().toLowerCase();
-        if (!userEmail || !allowedEmails.includes(userEmail)) return json({ error: "forbidden" }, 403);
-        if (!env.DB) return json({ error: "database_not_configured" }, 503);
-        const requestedDays = Number.parseInt(url.searchParams.get("days") || "14", 10);
-        const days = Number.isFinite(requestedDays) ? Math.min(90, Math.max(1, requestedDays)) : 14;
-        const timezoneOffsetMinutes = Math.max(-840, Math.min(840, Number.parseInt(url.searchParams.get("tzOffsetMinutes") || "0", 10) || 0));
-        const since = new Date(Date.now() - timezoneOffsetMinutes * 60000 - (days - 1) * 86400000).toISOString().slice(0, 10);
-        const [client, server, providerFailureSummary, providerFailures, translationBreakdown] = await Promise.all([
-          env.DB.prepare(
-            `SELECT day, SUM(request_count) AS requests,
-                    SUM(first_visible_ms_sum) AS first_visible_ms_sum,
-                    SUM(first_visible_samples) AS first_visible_samples,
-                    MAX(max_first_visible_ms) AS max_first_visible_ms,
-                    SUM(total_ms_sum) AS total_ms_sum,
-                    SUM(total_ms_samples) AS total_ms_samples,
-                    MAX(max_total_ms) AS max_total_ms
-             FROM translation_client_performance_daily
-             WHERE day >= ? GROUP BY day ORDER BY day`
-          ).bind(since).all(),
-          env.DB.prepare(
-            `SELECT day, SUM(request_count) AS requests,
-                    SUM(first_chunk_ms_sum) AS first_chunk_ms_sum,
-                    SUM(first_chunk_samples) AS first_chunk_samples,
-                    MAX(max_first_chunk_ms) AS max_first_chunk_ms,
-                    SUM(provider_ms_sum) AS provider_ms_sum,
-                    SUM(chunks_sum) AS chunks_sum,
-                    SUM(failed_chunks_sum) AS failed_chunks_sum,
-                    SUM(CASE WHEN cache_status = 'hit' THEN request_count ELSE 0 END) AS cache_hit_requests
-             FROM translation_performance_daily
-             WHERE day >= ? GROUP BY day ORDER BY day`
-          ).bind(since).all(),
-          env.DB.prepare(
-            `SELECT category, COUNT(*) AS count
-             FROM translation_provider_failures
-             WHERE day >= ? GROUP BY category ORDER BY count DESC`
-          ).bind(since).all(),
-          env.DB.prepare(
-            `SELECT created_at, model, category, status_code, content_type, target_lang,
-                    chunk_index, chunk_count, source_chars, provider_ms
-             FROM translation_provider_failures
-             WHERE day >= ? ORDER BY id DESC LIMIT 50`
-          ).bind(since).all(),
-          env.DB.prepare(
-            `SELECT content_type, target_lang, model, result_status,
-                    SUM(request_count) AS requests,
-                    ROUND(SUM(provider_ms_sum) / MAX(1, SUM(request_count))) AS avg_provider_ms,
-                    ROUND(SUM(total_ms_sum) / MAX(1, SUM(request_count))) AS avg_total_ms,
-                    SUM(chunks_sum) AS chunks, SUM(failed_chunks_sum) AS failed_chunks
-             FROM translation_performance_daily
-             WHERE day >= ?
-             GROUP BY content_type, target_lang, model, result_status
-             ORDER BY requests DESC, content_type, target_lang`
-          ).bind(since).all()
-        ]);
-        return json({ days, since, client: client.results, server: server.results,
-          providerFailureSummary: providerFailureSummary.results,
-          providerFailures: providerFailures.results,
-          translationBreakdown: translationBreakdown.results });
       }
       if (url.pathname === "/api/translate/telemetry" && request.method === "POST") {
         const sessionResult = await requireSession(request, env, url.origin);

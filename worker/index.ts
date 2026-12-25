@@ -41,6 +41,7 @@ import { handleRoundsProfileRoute } from "./routes/rounds-profile";
 import { handleInstitutionSearchRoute } from "./routes/institution-search";
 import { handleTranslationCacheVersionRoute } from "./routes/translation-cache-version";
 import { handleAudioTranscriptionUsageRoute } from "./routes/audio-transcription-usage";
+import { handleStreakStatusRoute } from "./routes/streak-status";
 
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -2621,15 +2622,17 @@ ${chunk}`;
           json,
         });
         if (institutionSearchResponse) return institutionSearchResponse;
+            const streakStatusResponse = await handleStreakStatusRoute(request, env, url, {
+        requireSession: (routeRequest, origin) => requireSession(routeRequest, env, origin),
+        ensureProfile: user => ensureProfile(env, user),
+        recordVerifiedActivityAndSyncStreak: (userId, source) => recordVerifiedActivityAndSyncStreak(env, userId, source),
+        json,
+      });
+      if (streakStatusResponse) return streakStatusResponse;
       if (url.pathname.startsWith("/api/ranking") || url.pathname.startsWith("/api/challenges") || url.pathname.startsWith("/api/boss-exams") || url.pathname.startsWith("/api/study-sessions") || url.pathname.startsWith("/api/flashcards") || url.pathname.startsWith("/api/rematch") || url.pathname.startsWith("/api/flap-drills") || url.pathname.startsWith("/api/streaks") || url.pathname.startsWith("/api/member/") || url.pathname.startsWith("/api/institutions/") || url.pathname.startsWith("/api/community/") || url.pathname.startsWith("/api/messages/")) {
         const sessionResult = await requireSession(request, env, url.origin);
         if (sessionResult.ok === false) return sessionResult.response;
         const user=sessionResult.user; await ensureProfile(env,user);
-        if(url.pathname==="/api/streaks/status" && request.method==="GET"){
-          if(!env.DB)return json({error:"database_not_configured"},503);
-          const status=await recordVerifiedActivityAndSyncStreak(env,user.id,null);
-          return json({...status,nextMilestone:[3,7,14,30].find(days=>days>status.currentStreak)||null});
-        }
         if(url.pathname==="/api/rematch/answer" && request.method==="POST"){
           if(!env.DB)return json({error:"database_not_configured"},503);
           let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}

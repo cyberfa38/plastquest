@@ -42,6 +42,7 @@ import { handleInstitutionSearchRoute } from "./routes/institution-search";
 import { handleTranslationCacheVersionRoute } from "./routes/translation-cache-version";
 import { handleAudioTranscriptionUsageRoute } from "./routes/audio-transcription-usage";
 import { handleStreakStatusRoute } from "./routes/streak-status";
+import { handleOralExamSessionsRoute } from "./routes/oral-exam-sessions";
 
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -3723,13 +3724,8 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
           return json({error:"transcription_failed",message:"Free AI transcription is temporarily unavailable. Please try again."},502);
         }
       }
-      if (url.pathname === "/api/ai/oral-exam/sessions" && request.method === "GET") {
-        const sessionResult = await requireSession(request, env, url.origin);
-        if (sessionResult.ok === false) return sessionResult.response;
-        if (!env.DB) return json({ error: "database_not_configured" }, 503);
-        const rows = await env.DB.prepare("SELECT id,topic,exam_profile,status,turns_json,pending_answer,updated_at FROM ai_oral_exam_sessions WHERE user_id=? ORDER BY updated_at DESC LIMIT 20").bind(sessionResult.user.id).all<{id:string;topic:string;exam_profile:string;status:string;turns_json:string;pending_answer:string;updated_at:string}>();
-        return json({sessions:(rows.results||[]).map(row=>({id:row.id,topic:row.topic,examProfile:row.exam_profile,status:row.status,turnCount:(()=>{try{return JSON.parse(row.turns_json).length+(row.pending_answer?1:0)}catch{return row.pending_answer?1:0}})(),updatedAt:row.updated_at}))});
-      }
+      const oralExamSessionsResponse = await handleOralExamSessionsRoute(request, env, url, { requireSession: (routeRequest, origin) => requireSession(routeRequest, env, origin), json });
+      if (oralExamSessionsResponse) return oralExamSessionsResponse;
       if (url.pathname === "/api/ai/oral-exam/session" && request.method === "GET") {
         const sessionResult = await requireSession(request, env, url.origin);
         if (sessionResult.ok === false) return sessionResult.response;

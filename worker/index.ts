@@ -45,6 +45,7 @@ import { handleStreakStatusRoute } from "./routes/streak-status";
 import { handleOralExamSessionsRoute } from "./routes/oral-exam-sessions";
 import { handleRankingVisibilityRoute } from "./routes/ranking-visibility";
 import { handleProgressReadRoute } from "./routes/progress-read";
+import { handleProfileRoute } from "./routes/profile";
 import { handleAiSummaryRoute } from "./routes/ai-summary";
 import { handleAdminAiMetricsRoute } from "./routes/admin-ai-metrics";
 import { handleTranslationMetricsRoute } from "./routes/translation-metrics";
@@ -2388,34 +2389,12 @@ ${chunk}`;
         json,
       });
       if (aiSummaryResponse) return aiSummaryResponse;
-      if (url.pathname === "/api/me" || url.pathname === "/api/profile") {
-        if (request.method !== "GET" && request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
-        const sessionResult = await requireSession(request, env, url.origin);
-        if (sessionResult.ok === false) return sessionResult.response;
-        const user = sessionResult.user;
-        let updatedName: string | undefined;
-        if (url.pathname === "/api/profile" && request.method === "POST") {
-          if (!env.DB) return json({ error: "database_not_configured" }, 503);
-          let body: unknown; try { body = await request.json(); } catch { return json({ error: "invalid_json" }, 400); }
-          const displayName = (body as { displayName?: unknown })?.displayName;
-          const normalizedName = typeof displayName === "string" ? displayName.trim().replace(/ +/g, " ") : "";
-          if (normalizedName.length < 2 || normalizedName.length > 40)
-            return json({ error: "invalid_display_name", message: "Name must be 2–40 characters." }, 400);
-          await ensureProfile(env, user);
-          const results = await env.DB.batch([
-            env.DB.prepare("UPDATE member_profiles SET display_name=?,name_change_count=name_change_count+1,name_change_used=CASE WHEN name_change_count+1>=2 THEN 1 ELSE 0 END,updated_at=CURRENT_TIMESTAMP WHERE user_id=? AND name_change_count<2")
-              .bind(normalizedName, user.id),
-            env.DB.prepare("UPDATE user SET name=?,updatedAt=CURRENT_TIMESTAMP WHERE id=? AND EXISTS(SELECT 1 FROM member_profiles WHERE user_id=? AND name_change_count<=2 AND display_name=?)")
-              .bind(normalizedName, user.id, user.id, normalizedName),
-          ]);
-          if (!(results[0]?.meta?.changes || 0))
-            return json({ error: "name_change_limit_reached", message: "You have used both display-name changes." }, 409);
-          updatedName = normalizedName;
-        }
-        await ensureProfile(env, user);
-        const profile = await env.DB!.prepare("SELECT user_id, display_name, role, created_at, updated_at FROM member_profiles WHERE user_id = ?").bind(user.id).first();
-        return json({ user: { id: user.id, name: updatedName || user.name, email: user.email }, profile });
-      }
+      const profileResponse = await handleProfileRoute(request, env, url, {
+        requireSession: (routeRequest, origin) => requireSession(routeRequest, env, origin),
+        ensureProfile: user => ensureProfile(env, user),
+        json,
+      });
+      if (profileResponse) return profileResponse;
 
       if (url.pathname === "/api/progress/sync" && request.method === "POST") {
         const sessionResult = await requireSession(request, env, url.origin);

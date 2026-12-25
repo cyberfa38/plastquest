@@ -10,11 +10,11 @@ type ProgressReadEnv = {
 
 type ProgressReadSessionResult =
   | { ok: false; response: Response }
-  | { ok: true; user: { id: string; name?: string | null; [key: string]: unknown } };
+  | { ok: true; user: { id: string; name?: string | null; email?: string | null } };
 
 type ProgressReadDependencies = {
   requireSession(request: Request, origin: string): Promise<ProgressReadSessionResult>;
-  ensureProfile(user: { id: string; name?: string | null; [key: string]: unknown }): Promise<unknown>;
+  ensureProfile(user: { id: string; name?: string | null; email?: string | null }): Promise<unknown>;
   json(data: unknown, status?: number): Response;
 };
 

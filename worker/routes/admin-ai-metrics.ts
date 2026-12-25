@@ -13,7 +13,7 @@ type AdminAiMetricsSessionResult =
   | { ok: true; user: { email?: string | null } };
 
 type AdminAiMetricsDependencies = {
-  requireSession(request: Request, origin: string): Promise<AdminAiMetricsSessionResult>;
+  requireSession(request: Request, env: AdminAiMetricsEnv, origin: string): Promise<AdminAiMetricsSessionResult>;
   json(data: unknown, status?: number): Response;
   now(): number;
 };
@@ -27,7 +27,7 @@ export async function handleAdminAiMetricsRoute(
 ): Promise<Response | null> {
   if (url.pathname !== "/api/admin/ai-metrics" || request.method !== "GET") return null;
 
-  const sessionResult = await dependencies.requireSession(request, url.origin);
+  const sessionResult = await dependencies.requireSession(request, env, url.origin);
   if (sessionResult.ok === false) return sessionResult.response;
   const allowedEmails = (env.TRANSLATION_METRICS_ADMIN_EMAILS || "").split(",").map(value => value.trim().toLowerCase()).filter(Boolean);
   const userEmail = (sessionResult.user.email || "").trim().toLowerCase();

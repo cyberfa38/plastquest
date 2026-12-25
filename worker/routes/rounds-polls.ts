@@ -29,7 +29,7 @@ export async function handleRoundsPollsRoute(
   url: URL,
   dependencies: RoundsPollDependencies,
 ): Promise<Response | null> {
-  const pollVoteMatch = url.pathname.match(/^\\/api\\/rounds\\/polls\\/([^/]+)\\/vote$/);
+  const pollVoteMatch = url.pathname.match(/^\/api\/rounds\/polls\/([^/]+)\/vote$/);
   if (pollVoteMatch && request.method === "POST") {
     const sessionResult = await dependencies.requireSession(request, env, url.origin);
     if (sessionResult.ok === false) return sessionResult.response;
@@ -59,7 +59,7 @@ export async function handleRoundsPollsRoute(
     return dependencies.json({ voted: true });
   }
 
-  const pollMatch = url.pathname.match(/^\\/api\\/rounds\\/polls\\/([^/]+)$/);
+  const pollMatch = url.pathname.match(/^\/api\/rounds\/polls\/([^/]+)$/);
   if (pollMatch && request.method === "GET") {
     const sessionResult = await dependencies.requireSession(request, env, url.origin);
     if (sessionResult.ok === false) return sessionResult.response;

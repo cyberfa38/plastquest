@@ -44,6 +44,7 @@ import { handleAudioTranscriptionUsageRoute } from "./routes/audio-transcription
 import { handleStreakStatusRoute } from "./routes/streak-status";
 import { handleOralExamSessionsRoute } from "./routes/oral-exam-sessions";
 import { handleRankingVisibilityRoute } from "./routes/ranking-visibility";
+import { handleProgressReadRoute } from "./routes/progress-read";
 
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -2530,6 +2531,12 @@ ${chunk}`;
         json,
       });
       if (entitlementsResponse) return entitlementsResponse;
+      const progressReadResponse = await handleProgressReadRoute(request, env, url, {
+        requireSession: (routeRequest, origin) => requireSession(routeRequest, env, origin),
+        ensureProfile: user => ensureProfile(env, user),
+        json,
+      });
+      if (progressReadResponse) return progressReadResponse;
       if (url.pathname === "/api/me" || url.pathname === "/api/profile") {
         if (request.method !== "GET" && request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
         const sessionResult = await requireSession(request, env, url.origin);

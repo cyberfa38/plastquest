@@ -43,6 +43,7 @@ import { handleTranslationCacheVersionRoute } from "./routes/translation-cache-v
 import { handleAudioTranscriptionUsageRoute } from "./routes/audio-transcription-usage";
 import { handleStreakStatusRoute } from "./routes/streak-status";
 import { handleOralExamSessionsRoute } from "./routes/oral-exam-sessions";
+import { handleRankingVisibilityRoute } from "./routes/ranking-visibility";
 
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -2883,13 +2884,8 @@ ${chunk}`;
           await env.DB!.prepare("INSERT INTO institution_suggestions(id,suggested_by,institution_type,country_name,country_code,institution_name) VALUES(?,?,?,?,?,?)").bind(id,user.id,type,countryName||null,countryCode,name).run();
           return json({suggested:true,suggestionId:id},201);
         }
-        if(url.pathname==="/api/ranking/visibility" && request.method==="GET"){const p=await env.DB!.prepare("SELECT ranking_public FROM member_profiles WHERE user_id=?").bind(user.id).first<{ranking_public:number}>();return json({public:!!(p?.ranking_public??0)});}
-        if(url.pathname==="/api/ranking/visibility" && request.method==="POST"){
-          let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
-          if(typeof body.public!=="boolean")return json({error:"invalid_visibility"},400);
-          await env.DB!.prepare("UPDATE member_profiles SET ranking_public=?,updated_at=CURRENT_TIMESTAMP WHERE user_id=?").bind(body.public?1:0,user.id).run();
-          return json({visibility:body.public});
-        }
+        const rankingVisibilityResponse = await handleRankingVisibilityRoute(request, env, url, user.id, json);
+        if (rankingVisibilityResponse) return rankingVisibilityResponse;
         if(url.pathname==="/api/boss-exams/start" && request.method==="POST"){
           let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
           const worldId=String(body?.worldId||"");

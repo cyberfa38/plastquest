@@ -11,6 +11,7 @@ describe("ranking profile route", () => {
   it("does not claim unrelated paths", async () => {
     const deps = dependencies();
     expect(await handleRankingProfileRoute(new Request("https://app.test/api/meta"), {}, new URL("https://app.test/api/meta"), "user-1", deps)).toBeNull();
+    expect(await handleRankingProfileRoute(new Request("https://app.test/api/ranking/profile", { method: "POST" }), {}, new URL("https://app.test/api/ranking/profile"), "user-1", deps)).toBeNull();
     expect(deps.json).not.toHaveBeenCalled();
   });
 
@@ -77,7 +78,7 @@ describe("ranking profile route", () => {
       .mockResolvedValueOnce({ total: "7" })
       .mockResolvedValueOnce({ status: "pending", requested_by: "viewer" });
     const prepare = vi.fn(() => ({ bind: vi.fn(() => ({ first })) }));
-    const result = await handleRankingProfileRoute({ DB: { prepare } }, new URL("https://app.test/api/ranking/profile?userId=other"), "viewer", deps);
+    const result = await handleRankingProfileRoute(new Request("https://app.test/api/ranking/profile?userId=other"), { DB: { prepare } }, new URL("https://app.test/api/ranking/profile?userId=other"), "viewer", deps);
     expect(await result?.json()).toEqual({ profile: {
       displayName: "Other", avatar: { hair: "short" }, lifetimeXP: 12000, weeklyXP: 8000, monthlyXP: 9000,
       league: "Diamond", friendCount: 5, completedChallenges: 7, isYou: false, friendStatus: "pending", requestSent: true,

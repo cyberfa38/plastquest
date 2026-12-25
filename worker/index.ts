@@ -1990,6 +1990,8 @@ export default {
       }
       const translationTelemetryResponse = await handleTranslationTelemetryRoute(request, env, url, { requireSession, json, now: () => Date.now() });
       if (translationTelemetryResponse) return translationTelemetryResponse;
+      const translationCacheVersionResponse = await handleTranslationCacheVersionRoute(request, env, url, { json });
+      if (translationCacheVersionResponse) return translationCacheVersionResponse;
       if (translationCacheVersionResponse) return translationCacheVersionResponse;
       if (url.pathname === "/api/translate" && request.method === "POST") {
         if (!env.DB) return json({ error: "database_not_configured" }, 503);

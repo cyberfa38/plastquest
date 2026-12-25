@@ -12,6 +12,7 @@ import threading
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 WORKER = (ROOT / "worker" / "index.ts").read_text(encoding="utf-8")
+ADMIN_AI_METRICS = (ROOT / "worker" / "routes" / "admin-ai-metrics.ts").read_text(encoding="utf-8")
 ORAL_EXAM = (ROOT / "src" / "components" / "AIOralExam.tsx").read_text(encoding="utf-8")
 AUDIO_METRICS_MIGRATION = ROOT / "migrations" / "0031_audio_transcription_metrics.sql"
 MIGRATION = ROOT / "migrations" / "0010_ai_feature_usage.sql"
@@ -156,8 +157,8 @@ def test_worker_route_contracts():
     check('async function recordAudioTranscriptionMetric(' in WORKER and
           'INSERT INTO audio_transcription_metrics' in WORKER and
           'fallback_skipped_large_audio' in WORKER and
-          'audioSummary: audioSummary.results' in WORKER and
-          'audioRecent: audioRecent.results' in WORKER,
+          'audioSummary: audioSummary.results' in ADMIN_AI_METRICS and
+          'audioRecent: audioRecent.results' in ADMIN_AI_METRICS,
           "Whisper success, fallback and failure telemetry must be recorded and available to the admin endpoint")
     audio_migration = AUDIO_METRICS_MIGRATION.read_text(encoding="utf-8")
     check("CREATE TABLE IF NOT EXISTS audio_transcription_metrics" in audio_migration and

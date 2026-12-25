@@ -13,7 +13,7 @@ type RoundsPollEnv = {
 
 type RoundsPollSessionResult =
   | { ok: false; response: Response }
-  | { ok: true; user: { id: string; [key: string]: unknown } };
+  | { ok: true; user: { id: string } };
 
 type RoundsPollDependencies = {
   requireSession(request: Request, env: any, origin: string): Promise<RoundsPollSessionResult>;

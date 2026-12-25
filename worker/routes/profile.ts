@@ -3,14 +3,15 @@ type ProfileRouteSessionResult =
   | { ok: false; response: Response }
   | { ok: true; user: ProfileRouteUser };
 
-type ProfileRouteStatement = {\n  bind(...values: unknown[]): ProfileRouteStatement;\n  first<T = unknown>(): Promise<T | null>;\n};\n\ntype ProfileRouteEnv = {
+type ProfileRouteStatement = {
+  bind(...values: unknown[]): ProfileRouteStatement;
+  first<T = unknown>(): Promise<T | null>;
+};
+
+type ProfileRouteEnv = {
   DB?: {
-    prepare(query: string): {
-      bind(...values: unknown[]): {
-        first<T = unknown>(): Promise<T | null>;
-      };
-    };
-    batch(statements: unknown[]): Promise<Array<{ meta?: { changes?: number } }>>;
+    prepare(query: string): ProfileRouteStatement;
+    batch(statements: ProfileRouteStatement[]): Promise<Array<{ meta?: { changes?: number } }>>;
   };
 };
 

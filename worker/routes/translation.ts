@@ -35,7 +35,7 @@ type TranslationRouteDependencies = {
   requireSession(request: Request, origin: string): Promise<TranslationRouteSession>;
   getEntitlement(userId: string): Promise<{ plan: string }>;
   json(data: unknown, status?: number): Response;
-  aiLearnerModels: string[];
+  aiLearnerModels: readonly [string, ...string[]];
   aiProviderOptions: { maxAttempts: number; retryDelayMs: number; timeoutMs: number };
   callGemini(prompt: string, options: TranslationRouteGeminiOptions): Promise<{ text: string; status?: number; model: string; providerMs: number; attemptCount: number; fallbackUsed: boolean }>;
   buildGlossaryInstructions(chunk: string, targetLang: string): Promise<string>;

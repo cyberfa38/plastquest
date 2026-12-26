@@ -47,7 +47,7 @@ describe("account deletion route", () => {
     const statements = db.batch.mock.calls[0][0];
     expect(statements).toHaveLength(37);
     expect(db.prepare.mock.calls[0][0]).toContain("DELETE FROM friend_challenge_attempts");
-    expect(db.prepare.mock.calls.at(-1)?.[0]).toBe("DELETE FROM user WHERE id=?");
+    expect(db.prepare.mock.calls[db.prepare.mock.calls.length - 1]?.[0]).toBe("DELETE FROM user WHERE id=?");
     expect(db.statement.bind).toHaveBeenNthCalledWith(1, "member-1", "member-1", "member-1");
     expect(db.statement.bind).toHaveBeenNthCalledWith(35, "member@example.test", "member@example.test", "member@example.test", "member@example.test", "member@example.test");
     expect(await response?.json()).toEqual({ deleted: true });

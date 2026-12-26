@@ -1,6 +1,7 @@
 type AdminTranslationCacheStatement = {
   bind(...values: unknown[]): AdminTranslationCacheStatement;
   all<T = unknown>(): Promise<{ results: T[] }>;
+  first<T = unknown>(): Promise<T | null>;
 };
 type AdminTranslationCacheDatabase = {
   prepare(query: string): AdminTranslationCacheStatement;

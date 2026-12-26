@@ -48,6 +48,7 @@ import { handleOralExamSessionsRoute } from "./routes/oral-exam-sessions";
 import { handleRankingVisibilityRoute } from "./routes/ranking-visibility";
 import { handleRankingProfileRoute } from "./routes/ranking-profile";
 import { handleProgressReadRoute } from "./routes/progress-read";
+import { handleProgressSyncRoute } from "./routes/progress-sync";
 import { handleProfileRoute } from "./routes/profile";
 import { handleAiSummaryRoute } from "./routes/ai-summary";
 import { handleAdminAiMetricsRoute } from "./routes/admin-ai-metrics";
@@ -1928,49 +1929,14 @@ export default {
       });
       if (profileResponse) return profileResponse;
 
-      if (url.pathname === "/api/progress/sync" && request.method === "POST") {
-        const sessionResult = await requireSession(request, env, url.origin);
-        if (sessionResult.ok === false) return sessionResult.response;
-        const user = sessionResult.user; await ensureProfile(env, user);
-        const contentLength = Number(request.headers.get("content-length") || 0);
-        if (contentLength > MAX_PROGRESS_BYTES) return json({ error: "payload_too_large" }, 413);
-        let payload: unknown; try { payload = await request.json(); } catch { return json({ error: "invalid_json" }, 400); }
-        if (JSON.stringify(payload).length > MAX_PROGRESS_BYTES) return json({ error: "payload_too_large" }, 413);
-        if (!validProgress(payload)) return json({ error: "invalid_progress_payload" }, 400);
-        const p = payload as ProgressPayload;
-        const current = await env.DB!.prepare(
-          "SELECT s.id, s.payload_json FROM progress_sync_state st JOIN progress_sync_snapshots s ON s.id = st.latest_snapshot_id AND s.user_id = st.user_id WHERE st.user_id = ? LIMIT 1"
-        ).bind(user.id).first<{id:string;payload_json:string}>();
-        const usesCompareAndSwap = Object.prototype.hasOwnProperty.call(p, "baseSnapshotId");
-        if (usesCompareAndSwap && (p.baseSnapshotId ?? null) !== (current?.id ?? null))
-          return json({ error: "sync_conflict", latestSnapshotId: current?.id ?? null }, 409);
-        const serialized = JSON.stringify(p);
-        const exists = await env.DB!.prepare("SELECT id FROM progress_sync_snapshots WHERE user_id = ? AND id = ?").bind(user.id, p.snapshotId).first();
-        if (!exists) await env.DB!.prepare(
-          "INSERT INTO progress_sync_snapshots (id, user_id, schema_version, payload_json) VALUES (?, ?, ?, ?)"
-        ).bind(p.snapshotId, user.id, p.schemaVersion, serialized).run();
-        if (usesCompareAndSwap) {
-          const promoted = current
-            ? await env.DB!.prepare("UPDATE progress_sync_state SET latest_snapshot_id = ?, schema_version = ?, updated_at = CURRENT_TIMESTAMP WHERE user_id = ? AND latest_snapshot_id = ?")
-                .bind(p.snapshotId, p.schemaVersion, user.id, current.id).run()
-            : await env.DB!.prepare("INSERT INTO progress_sync_state (user_id, latest_snapshot_id, schema_version, updated_at) VALUES (?, ?, ?, CURRENT_TIMESTAMP) ON CONFLICT(user_id) DO NOTHING")
-                .bind(user.id, p.snapshotId, p.schemaVersion).run();
-          if ((promoted.meta?.changes ?? 0) < 1)
-            return json({ error: "sync_conflict" }, 409);
-        } else {
-          let shouldPromote = true;
-          if (current) {
-            try {
-              const currentPayload = JSON.parse(current.payload_json) as ProgressPayload;
-              shouldPromote = Date.parse(p.updatedAt) >= Date.parse(currentPayload.updatedAt);
-            } catch { shouldPromote = true; }
-          }
-          if (shouldPromote) await env.DB!.prepare(
-            "INSERT INTO progress_sync_state (user_id, latest_snapshot_id, schema_version, updated_at) VALUES (?, ?, ?, CURRENT_TIMESTAMP) ON CONFLICT(user_id) DO UPDATE SET latest_snapshot_id = excluded.latest_snapshot_id, schema_version = excluded.schema_version, updated_at = CURRENT_TIMESTAMP"
-          ).bind(user.id, p.snapshotId, p.schemaVersion).run();
-        }
-        return json({ synced: true, snapshotId: p.snapshotId, duplicate: !!exists, updatedAt: p.updatedAt });
-      }
+      const progressSyncResponse = await handleProgressSyncRoute(request, env, url, {
+        requireSession: (routeRequest, origin) => requireSession(routeRequest, env, origin),
+        ensureProfile: user => ensureProfile(env, user),
+        json,
+        maxProgressBytes: MAX_PROGRESS_BYTES,
+        validProgress,
+      });
+      if (progressSyncResponse) return progressSyncResponse;
       const progressHistoryResponse = await handleProgressHistoryRoute(request, env, url, {
         requireSession: (routeRequest, origin) => requireSession(routeRequest, env, origin),
         json,

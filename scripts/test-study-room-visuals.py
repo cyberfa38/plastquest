@@ -84,8 +84,8 @@ def test_sqlite_schema():
 def test_worker_route_contracts():
     source = WORKER.read_text(encoding="utf-8")
     start = source.find("// Study Room Visual Pipeline:")
-    end = source.find('if (url.pathname === "/api/admin/translation-cache"', start)
-    check(start >= 0 and end > start, "Visual route block must exist before legacy admin routes")
+    end = source.find("const translationCacheAdminResponse = await handleAdminTranslationCacheRoute", start)
+    check(start >= 0 and end > start, "Visual route block must exist before extracted admin routes")
     routes = source[start:end]
     check("requireSession(request, env, url.origin)" in routes and "entitlement.isAdmin" in routes,
           "Admin visual routes must require a session and the shared role/email admin decision")

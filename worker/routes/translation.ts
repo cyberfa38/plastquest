@@ -309,7 +309,7 @@ export async function handleTranslationRoute(
                    cache: { feature: "translation", normalizedInput: chunk, targetLang, promptVersion, ttlSeconds: 45 * 24 * 60 * 60 },
                   // Respect the configured primary model, then use independent fallbacks.
                   // A quota or capacity failure on one model must not prevent trying the next.
-                  models: [...AI_LEARNER_MODELS],
+                  models: [...dependencies.aiLearnerModels],
                   ...dependencies.aiProviderOptions,
                   maxAttempts: 1,
                   retryDelayMs: 0,

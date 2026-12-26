@@ -28,7 +28,8 @@ import { handleRoundsPollsRoute } from "./routes/rounds-polls";
 import { handleChallengesWorldsRoute } from "./routes/challenges-worlds";
 import { handleMemberProfessionalProfileRoute } from "./routes/member-professional-profile";
 import { handleAccountDisplayNameRoute } from "./routes/account-display-name";
-import { handleAccountAvatarRoute } from "./routes/account-avatar";\nimport { handleAccountDeletionRoute } from "./routes/account-deletion";
+import { handleAccountAvatarRoute } from "./routes/account-avatar";
+import { handleAccountDeletionRoute } from "./routes/account-deletion";
 import { handleRoundsMembersRoute } from "./routes/rounds-members";
 import { handleRoundsBookmarksReadRoute } from "./routes/rounds-bookmarks-read";
 import { handleRoundsBookmarksWriteRoute } from "./routes/rounds-bookmarks-write";
@@ -1584,7 +1585,12 @@ export default {
       });
       if (analyticsConsentResponse) return analyticsConsentResponse;
 
-      const accountDeletionResponse = await handleAccountDeletionRoute(request, env, url, {\n        requireSession: (routeRequest, origin) => requireSession(routeRequest, env, origin),\n        json,\n      });\n      if (accountDeletionResponse) return accountDeletionResponse;\n      const translationMetricsAccessResponse = await handleTranslationMetricsAccessRoute(request, env, url, {
+      const accountDeletionResponse = await handleAccountDeletionRoute(request, env, url, {
+        requireSession: (routeRequest, origin) => requireSession(routeRequest, env, origin),
+        json,
+      });
+      if (accountDeletionResponse) return accountDeletionResponse;
+      const translationMetricsAccessResponse = await handleTranslationMetricsAccessRoute(request, env, url, {
         requireSession: (routeRequest, origin) => requireSession(routeRequest, env, origin),
         json,
       });

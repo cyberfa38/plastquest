@@ -12,6 +12,7 @@ import threading
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 WORKER = (ROOT / "worker" / "index.ts").read_text(encoding="utf-8")
+TRANSLATION_ROUTE = (ROOT / "worker" / "routes" / "translation.ts").read_text(encoding="utf-8")
 ADMIN_AI_METRICS = (ROOT / "worker" / "routes" / "admin-ai-metrics.ts").read_text(encoding="utf-8")
 ORAL_EXAM = (ROOT / "src" / "components" / "AIOralExam.tsx").read_text(encoding="utf-8")
 AUDIO_METRICS_MIGRATION = ROOT / "migrations" / "0031_audio_transcription_metrics.sql"
@@ -125,7 +126,7 @@ def test_worker_route_contracts():
 
     check('const AI_LEARNER_MODELS = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"] as const;' in WORKER and 'const AI_PROVIDER_OPTIONS = { maxAttempts: 1, retryDelayMs: 400, timeoutMs: 20000 };' in WORKER and 'const configuredPrimary = env.GEMINI_MODEL?.trim() || "gemini-3.8-flash";' in WORKER,
           "All AI features must share the bounded provider retry and timeout policy")
-    check('models: [...AI_LEARNER_MODELS]' in WORKER and 'expectJson: true,' in WORKER and 'validateJson: (value: any) => typeof value?.translation === "string"' in WORKER,
+    check('models: [...dependencies.aiLearnerModels]' in TRANSLATION_ROUTE and 'expectJson: true,' in TRANSLATION_ROUTE and 'validateJson: (value: any) => typeof value?.translation === "string"' in TRANSLATION_ROUTE,
           "Translation must use the shared fallback order and validate JSON before accepting a model response")
     check('options.maxAttempts ?? AI_PROVIDER_OPTIONS.maxAttempts' in WORKER and
           'options.retryDelayMs ?? AI_PROVIDER_OPTIONS.retryDelayMs' in WORKER,

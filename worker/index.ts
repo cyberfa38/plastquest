@@ -1933,7 +1933,7 @@ export default {
         requireSession: (routeRequest, origin) => requireSession(routeRequest, env, origin),
         getEntitlement: userId => getEntitlement(env, userId),
         json,
-        aiLearnerModels: [...AI_LEARNER_MODELS],
+        aiLearnerModels: AI_LEARNER_MODELS,
         aiProviderOptions: AI_PROVIDER_OPTIONS,
         callGemini: (prompt, options) => callGemini(env, prompt, 3000, options),
         buildGlossaryInstructions: async (chunk, targetLang) =>

@@ -12,6 +12,7 @@ import threading
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 WORKER = (ROOT / "worker" / "index.ts").read_text(encoding="utf-8")
+ORAL_EXAM_PROMPT = (ROOT / "worker" / "oral-exam-prompt.ts").read_text(encoding="utf-8")
 TRANSLATION_ROUTE = (ROOT / "worker" / "routes" / "translation.ts").read_text(encoding="utf-8")
 ADMIN_AI_METRICS = (ROOT / "worker" / "routes" / "admin-ai-metrics.ts").read_text(encoding="utf-8")
 ORAL_EXAM = (ROOT / "src" / "components" / "AIOralExam.tsx").read_text(encoding="utf-8")
@@ -193,7 +194,7 @@ def test_worker_route_contracts():
     check('calculateFiveDomainAverage(rubricScores, ORAL_EXAM_RUBRIC_KEYS)' in WORKER and
           'responseSchema:isFinal?(staticReference?ORAL_EXAM_DYNAMIC_RESPONSE_SCHEMA:ORAL_EXAM_FULL_RESPONSE_SCHEMA)' in WORKER,
           "Oral Exam must use native schemas and deterministic server-side scoring")
-    check('case_static_reference' in WORKER and 'STATIC CASE REFERENCE IS PROVIDED BY THE SERVER' in WORKER,
+    check('case_static_reference' in WORKER and 'STATIC CASE REFERENCE IS PROVIDED BY THE SERVER' in ORAL_EXAM_PROMPT,
           "Oral Exam must support static case references with a dynamic-only evaluation")
     evaluator = section('if (url.pathname === "/api/ai/evaluate"', 'const audioTranscriptionUsageResponse = await handleAudioTranscriptionUsageRoute')
     ordered(evaluator,

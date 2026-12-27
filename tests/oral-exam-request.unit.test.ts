@@ -40,13 +40,13 @@ describe("oral exam request normalization", () => {
       stage: "continue",
       idempotency_key: "body-key",
       history: [
-        { question: "old", answer: "old answer" },
+        { question: "old", answer: "Candidate answer one" },
         { question: "Q".repeat(1300), answer: "A".repeat(3100) },
       ],
     }, "header-key");
     expect(request.idempotencyKey).toBe("body-key");
     expect(request.history).toHaveLength(2);
-    expect(request.history[0]).toEqual({ question: "old", answer: "old answer" });
+    expect(request.history[0]).toEqual({ question: "old", answer: "Candidate answer one" });
     expect(request.history[1].question).toHaveLength(1200);
     expect(request.history[1].answer).toHaveLength(3000);
     expect(request.historyError).toBe(false);

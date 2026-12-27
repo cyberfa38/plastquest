@@ -14,7 +14,7 @@ import { buildOralExamPrompt } from "./oral-exam-prompt";
 import { finalizeOralExamResult, prepareOralExamResult } from "./oral-exam-result";
 import { normalizeOralExamRequest } from "./oral-exam-request";
 import { ORAL_EXAM_RUBRIC_KEYS, ORAL_EXAM_DYNAMIC_RESPONSE_SCHEMA, ORAL_EXAM_FULL_RESPONSE_SCHEMA, isValidOralExamFinalReport, isValidOralExamDynamicReport } from "./oral-exam-validation";
-import { readGeminiProviderDiagnostics } from "./gemini-provider-diagnostics";
+import { readGeminiProviderDiagnostics, type GeminiProviderDiagnostics } from "./gemini-provider-diagnostics";
 import { handleFlapNotesRoute } from "./routes/flap-notes";
 import { handleAnalyticsConsentRoute } from "./routes/analytics-consent";
 import { handleTranslationMetricsAccessRoute } from "./routes/translation-metrics-access";

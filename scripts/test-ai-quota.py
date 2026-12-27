@@ -12,6 +12,7 @@ import threading
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 WORKER = (ROOT / "worker" / "index.ts").read_text(encoding="utf-8")
+GEMINI_ENGINE = (ROOT / "worker" / "gemini-provider-engine.ts").read_text(encoding="utf-8")
 ORAL_EXAM_PROMPT = (ROOT / "worker" / "oral-exam-prompt.ts").read_text(encoding="utf-8")
 TRANSLATION_ROUTE = (ROOT / "worker" / "routes" / "translation.ts").read_text(encoding="utf-8")
 ADMIN_AI_METRICS = (ROOT / "worker" / "routes" / "admin-ai-metrics.ts").read_text(encoding="utf-8")
@@ -125,14 +126,14 @@ def test_worker_route_contracts():
     check('await settleAiReservation(env,sessionResult.user.id,quota.reservationId,"released")' in tutor,
           "Tutor provider/parse failures must release the reservation")
 
-    check('const AI_LEARNER_MODELS = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"] as const;' in WORKER and 'const AI_PROVIDER_OPTIONS = { maxAttempts: 1, retryDelayMs: 400, timeoutMs: 20000 };' in WORKER and 'const configuredPrimary = env.GEMINI_MODEL?.trim() || "gemini-3.8-flash";' in WORKER,
+    check('const AI_LEARNER_MODELS = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"] as const;' in WORKER and 'const AI_PROVIDER_OPTIONS = { maxAttempts: 1, retryDelayMs: 400, timeoutMs: 20000 };' in GEMINI_ENGINE and 'const configuredPrimary = env.GEMINI_MODEL?.trim() || "gemini-3.8-flash";' in GEMINI_ENGINE,
           "All AI features must share the bounded provider retry and timeout policy")
     check('models: [...dependencies.aiLearnerModels]' in TRANSLATION_ROUTE and 'expectJson: true,' in TRANSLATION_ROUTE and 'validateJson: (value: any) => typeof value?.translation === "string"' in TRANSLATION_ROUTE,
           "Translation must use the shared fallback order and validate JSON before accepting a model response")
-    check('options.maxAttempts ?? AI_PROVIDER_OPTIONS.maxAttempts' in WORKER and
-          'options.retryDelayMs ?? AI_PROVIDER_OPTIONS.retryDelayMs' in WORKER,
+    check('options.maxAttempts ?? AI_PROVIDER_OPTIONS.maxAttempts' in GEMINI_ENGINE and
+          'options.retryDelayMs ?? AI_PROVIDER_OPTIONS.retryDelayMs' in GEMINI_ENGINE,
           "All Gemini callers must inherit the shared bounded retry policy")
-    check('options.models?.length\n    ? options.models\n    : [configuredPrimary, ...AI_FALLBACK_MODELS]' in WORKER and 'Do not silently prepend GEMINI_MODEL' in WORKER,
+    check('requestedModels?.length ? requestedModels : [configuredPrimary, ...AI_FALLBACK_MODELS]' in GEMINI_ENGINE and 'Do not silently prepend GEMINI_MODEL' in GEMINI_ENGINE,
           "Every Gemini feature must respect GEMINI_MODEL and then use the shared fallback chain")
     check("const MAX_RECORDING_DURATION_MS = 6 * 60 * 1000;" in ORAL_EXAM and "MAX_RECORDING_DURATION_MS);" in ORAL_EXAM and "under 6 minutes" in ORAL_EXAM and "under 6 minutes" in WORKER,
           "Whisper dictation must enforce and communicate the six-minute recording limit in both client and Worker")
@@ -189,7 +190,7 @@ def test_worker_route_contracts():
           'CREATE TABLE IF NOT EXISTS ai_model_cooldown' in (ROOT / "migrations" / "0032_ai_reliability_cache_cooldown_idempotency.sql").read_text(encoding="utf-8") and
           'CREATE TABLE IF NOT EXISTS ai_request_idempotency' in (ROOT / "migrations" / "0032_ai_reliability_cache_cooldown_idempotency.sql").read_text(encoding="utf-8"),
           "D1 cache, model cooldown and idempotency tables must be migrated")
-    check('finishReason === "STOP"' in WORKER and 'computeCooldownSeconds(response.headers.get("retry-after")' in WORKER,
+    check('finishReason === "STOP"' in GEMINI_ENGINE and 'computeCooldownSeconds(response.headers.get("retry-after")' in GEMINI_ENGINE,
           "Gemini repair must be STOP-only and 429 cooldown must honor Retry-After")
     check('calculateFiveDomainAverage(rubricScores, ORAL_EXAM_RUBRIC_KEYS)' in WORKER and
           'responseSchema:isFinal?(staticReference?ORAL_EXAM_DYNAMIC_RESPONSE_SCHEMA:ORAL_EXAM_FULL_RESPONSE_SCHEMA)' in WORKER,

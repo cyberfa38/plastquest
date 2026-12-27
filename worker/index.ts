@@ -64,6 +64,7 @@ import { handleStudySessionsRoute } from "./routes/study-sessions";
 import { handleFlashcardRematchRoutes } from "./routes/flashcard-rematch";
 import { handleFlapDrillRoutes } from "./routes/flap-drills";
 import { handleRankingMemberModerationRoute } from "./routes/ranking-member-moderation";
+import { handleRankingFriendRoutes } from "./routes/ranking-friends";
 
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -2029,16 +2030,8 @@ export default {
           json,
         });
         if (rankingProfileResponse) return rankingProfileResponse;
-        if(url.pathname==="/api/ranking/friends/remove" && request.method==="POST"){
-          let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
-          const target=String(body.userId||"");
-          if(!target||target===user.id)return json({error:"invalid_target"},400);
-          await env.DB!.batch([
-            env.DB!.prepare("DELETE FROM member_friends WHERE user_id=? AND friend_user_id=? AND status IN ('accepted','pending') AND (status='accepted' OR requested_by=?)").bind(user.id,target,user.id),
-            env.DB!.prepare("DELETE FROM member_friends WHERE user_id=? AND friend_user_id=? AND status='accepted'").bind(target,user.id)
-          ]);
-          return json({removed:true});
-        }
+        const rankingFriendResponse = await handleRankingFriendRoutes(request, env, url, user, json);
+        if (rankingFriendResponse) return rankingFriendResponse;
         if(url.pathname==="/api/messages/conversations" && request.method==="GET"){
           const rows=await env.DB!.prepare("SELECT c.id,c.updated_at AS updatedAt,CASE WHEN c.user_low=? THEN c.user_high ELSE c.user_low END AS otherUserId,p.display_name AS otherDisplayName,p.avatar_json AS otherAvatar,(SELECT body FROM direct_messages m WHERE m.conversation_id=c.id AND m.deleted_at IS NULL ORDER BY m.created_at DESC,m.id DESC LIMIT 1) AS lastMessage,(SELECT created_at FROM direct_messages m WHERE m.conversation_id=c.id AND m.deleted_at IS NULL ORDER BY m.created_at DESC,m.id DESC LIMIT 1) AS lastMessageAt,(SELECT COUNT(*) FROM direct_messages m WHERE m.conversation_id=c.id AND m.recipient_id=? AND m.read_at IS NULL AND m.deleted_at IS NULL) AS unreadCount FROM direct_conversations c JOIN member_profiles p ON p.user_id=CASE WHEN c.user_low=? THEN c.user_high ELSE c.user_low END WHERE (c.user_low=? OR c.user_high=?) AND NOT EXISTS(SELECT 1 FROM member_friends b WHERE b.status='blocked' AND ((b.user_id=? AND b.friend_user_id=p.user_id) OR (b.friend_user_id=? AND b.user_id=p.user_id))) ORDER BY COALESCE(lastMessageAt,c.updated_at) DESC LIMIT 50")
             .bind(user.id,user.id,user.id,user.id,user.id,user.id,user.id).all<any>();

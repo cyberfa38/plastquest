@@ -17,7 +17,7 @@ export async function handleRankingMemberSearchRoute(
 ): Promise<Response | null> {
   if (url.pathname !== "/api/ranking/members" || request.method !== "GET") return null;
 
-  const q = (url.searchParams.get("q") || "").trim().replace(/[%_\\\\]/g, "");
+  const q = (url.searchParams.get("q") || "").trim().replace(/[%_\\]/g, "");
   if (q.length < 2) return json({ members: [] });
 
   const found = await env.DB!.prepare("SELECT user_id,display_name FROM member_profiles WHERE ranking_public=1 AND user_id<>? AND display_name LIKE ? AND NOT EXISTS (SELECT 1 FROM member_friends b WHERE b.status='blocked' AND ((b.user_id=? AND b.friend_user_id=member_profiles.user_id) OR (b.friend_user_id=? AND b.user_id=member_profiles.user_id))) ORDER BY display_name ASC LIMIT 20").bind(user.id, "%" + q + "%", user.id, user.id).all<{ user_id: string; display_name: string }>();

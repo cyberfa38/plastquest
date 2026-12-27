@@ -11,6 +11,7 @@ import { periodBounds, type RankingPeriod } from "./ranking-period";
 import { createFreeFlapDrills } from "../src/engines/freeFlapDrillEngine";
 import { buildStaticClinicalAnchor, resolveStaticCaseReferenceId } from "./caseStaticReferences";
 import { buildOralExamPrompt } from "./oral-exam-prompt";
+import { finalizeOralExamResult, prepareOralExamResult } from "./oral-exam-result";
 import { handleFlapNotesRoute } from "./routes/flap-notes";
 import { handleAnalyticsConsentRoute } from "./routes/analytics-consent";
 import { handleTranslationMetricsAccessRoute } from "./routes/translation-metrics-access";
@@ -3141,35 +3142,9 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
         });
         const providerStartedAt=Date.now();let textOutput:string;try{const generated=await callGemini(env,prompt,stage==="start"?450:isFinal?3600:650,{...AI_PROVIDER_OPTIONS,models:[...AI_LEARNER_MODELS],timeoutMs:isFinal?18000:12000,schemaRetryAttempts:isFinal?1:0,feature:"ai_oral_exam",expectJson:true,responseSchema:isFinal?(staticReference?ORAL_EXAM_DYNAMIC_RESPONSE_SCHEMA:ORAL_EXAM_FULL_RESPONSE_SCHEMA):undefined,validateJson:(value:any)=>isFinal?(staticReference?isValidOralExamDynamicReport(value,history):isValidOralExamFinalReport(value,history)):!!value&&typeof value.nextQuestion==="string"&&!!value.nextQuestion.trim(),validationHint:isFinal&&!staticReference?(value:any)=>{const issues:string[]=[];const textFields=["summary","idealOralAnswer","caseSummary","likelyDiagnosisAndClassification"];for(const key of textFields)if(typeof value?.[key]!=="string"||!value[key].trim())issues.push(key+" must be a non-empty string");const domains=[...ORAL_EXAM_RUBRIC_KEYS];for(const key of domains)if(typeof value?.rubricScores?.[key]!=="number"||!Number.isFinite(value.rubricScores[key])||value.rubricScores[key]<0||value.rubricScores[key]>10)issues.push("rubricScores."+key+" must be a number from 0 to 10");const arrayFields=["strengths","criticalOmissions","weakPointTags","prioritizedAssessment","focusedHistoryAndExamination","biologicalOptimization","perioperativePlan","rehabilitationAndFollowUp"];for(const key of arrayFields)if(!Array.isArray(value?.[key]))issues.push(key+" must be an array");if(!Array.isArray(value?.investigations)||value.investigations.some((item:any)=>!item||!item.test||!item.purpose||!item.expectedFinding))issues.push("investigations must contain test, purpose and expectedFinding");if(!Array.isArray(value?.stepByStepManagement)||value.stepByStepManagement.some((item:any)=>!item||!item.step||!item.action||!item.rationale))issues.push("stepByStepManagement must contain step, action and rationale");if(!Array.isArray(value?.complicationsAndMonitoring)||value.complicationsAndMonitoring.some((item:any)=>!item||!item.complication||!item.monitoring||!item.action))issues.push("complicationsAndMonitoring must contain complication, monitoring and action");if(!Array.isArray(value?.questionReviews)||value.questionReviews.length!==5)issues.push("questionReviews must contain exactly five reviews");else value.questionReviews.forEach((item:any,index:number)=>{if(!item||!item.idealAnswer||!Array.isArray(item.missingPoints)||!Array.isArray(item.expectedPoints)||!item.whyItMatters)issues.push("questionReviews["+index+"] has missing required fields")});return issues.slice(0,12).join("; ");}:undefined});await settleGlobalAiUsage(env,globalQuota!,"committed");globalQuotaCommitted=true;textOutput=generated.text;console.log("oral_exam_timing",JSON.stringify({stage,final:isFinal,model:generated.model,providerMs:Date.now()-providerStartedAt,historyTurns:history.length,promptChars:prompt.length,outputChars:textOutput.length,referenceBacked:!!staticReference,referenceVersion:staticReference?staticReferenceVersion:null}));}catch(e){console.warn("oral_exam_provider_failure",JSON.stringify({stage,final:isFinal,providerMs:Date.now()-providerStartedAt,error:e instanceof Error?e.message:"unknown"}));if(oralLockToken&&oralSessionId&&env.DB)await env.DB.prepare("UPDATE ai_oral_exam_sessions SET in_flight_token=NULL,in_flight_expires_at=NULL,updated_at=CURRENT_TIMESTAMP WHERE id=? AND user_id=? AND in_flight_token=?").bind(oralSessionId,sessionResult.user.id,oralLockToken).run().catch(()=>{});if(quota.reservationId)await settleAiReservation(env,sessionResult.user.id,quota.reservationId,"released");const requestId=crypto.randomUUID();console.error("oral_exam_provider_failure_detail",JSON.stringify({requestId,stage,final:isFinal,error:e instanceof Error?e.message:"unknown"}));return json({error:"ai_temporarily_unavailable",message:e instanceof Error&&e.message==="gemini_models_cooling_down"?"AI capacity is temporarily paused because all available models are cooling down. Your saved session is safe; please try again shortly.":"The oral examination could not continue right now. Your saved session is safe; please try again shortly.",requestId},502)}
         let result:any;try{result=JSON.parse(textOutput)}catch{if(oralLockToken&&oralSessionId&&env.DB)await env.DB.prepare("UPDATE ai_oral_exam_sessions SET in_flight_token=NULL,in_flight_expires_at=NULL,updated_at=CURRENT_TIMESTAMP WHERE id=? AND user_id=? AND in_flight_token=?").bind(oralSessionId,sessionResult.user.id,oralLockToken).run().catch(()=>{});if(quota.reservationId)await settleAiReservation(env,sessionResult.user.id,quota.reservationId,"released");return json({error:"ai_response_not_json"},502)}
-        if(isFinal && staticReference) {
-          // Server-reviewed reference material is authoritative. Only the explicitly
-          // dynamic assessment fields may come from Gemini.
-          const dynamicFields = {
-            summary: result.summary,
-            strengths: result.strengths,
-            criticalOmissions: result.criticalOmissions,
-            weakPointTags: result.weakPointTags,
-            rubricScores: result.rubricScores,
-            questionReviews: result.questionReviews,
-          };
-          result = { ...dynamicFields, ...staticReference };
-        }
-        if(isFinal) result.weakPointTags = normalizeOralWeakPointTags(result.weakPointTags);
-        if (isFinal && Array.isArray(result.questionReviews)) {
-          result.questionReviews = result.questionReviews.map((review:any,index:number)=>({
-            ...review,
-            question: history[index].question,
-            candidateAnswer: history[index].answer,
-          }));
-        }
+        result = prepareOralExamResult(result, { isFinal, staticReference, history, normalizeWeakPointTags: normalizeOralWeakPointTags });
         if((stage==="start"&&typeof result.nextQuestion!=="string")||(!isFinal&&typeof result.nextQuestion!=="string")||(isFinal&&!isValidOralExamFinalReport(result,history))){if(oralLockToken&&oralSessionId&&env.DB)await env.DB.prepare("UPDATE ai_oral_exam_sessions SET in_flight_token=NULL,in_flight_expires_at=NULL,updated_at=CURRENT_TIMESTAMP WHERE id=? AND user_id=? AND in_flight_token=?").bind(oralSessionId,sessionResult.user.id,oralLockToken).run().catch(()=>{});if(quota.reservationId)await settleAiReservation(env,sessionResult.user.id,quota.reservationId,"released");return json({error:"ai_response_schema_invalid"},502)}
-        if(isFinal) {
-          result.finished = true;
-          // The server is the scoring authority: Gemini supplies the five clinical
-          // domain scores, and the overall score is always their arithmetic mean.
-          result.score = calculateOralExamScore(result.rubricScores);
-          result.maxScore = 10;
-        }
+        if(isFinal) result = finalizeOralExamResult(result, calculateOralExamScore);
         try {
           if (stage === "start") {
             const newSessionId = crypto.randomUUID();

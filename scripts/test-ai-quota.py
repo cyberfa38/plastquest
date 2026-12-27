@@ -190,7 +190,7 @@ def test_worker_route_contracts():
           'CREATE TABLE IF NOT EXISTS ai_model_cooldown' in (ROOT / "migrations" / "0032_ai_reliability_cache_cooldown_idempotency.sql").read_text(encoding="utf-8") and
           'CREATE TABLE IF NOT EXISTS ai_request_idempotency' in (ROOT / "migrations" / "0032_ai_reliability_cache_cooldown_idempotency.sql").read_text(encoding="utf-8"),
           "D1 cache, model cooldown and idempotency tables must be migrated")
-    check('finishReason === "STOP"' in WORKER and 'computeCooldownSeconds(response.headers.get("retry-after")' in WORKER,
+    check('finishReason === "STOP"' in GEMINI_ENGINE and 'computeCooldownSeconds(response.headers.get("retry-after")' in GEMINI_ENGINE,
           "Gemini repair must be STOP-only and 429 cooldown must honor Retry-After")
     check('calculateFiveDomainAverage(rubricScores, ORAL_EXAM_RUBRIC_KEYS)' in WORKER and
           'responseSchema:isFinal?(staticReference?ORAL_EXAM_DYNAMIC_RESPONSE_SCHEMA:ORAL_EXAM_FULL_RESPONSE_SCHEMA)' in WORKER,

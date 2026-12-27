@@ -3,7 +3,7 @@ import { readWebpDimensions } from "./webp-dimensions";
 export { readWebpDimensions };
 import { buildBossSession, getBossWorlds, getBossWorldQuestionCounts } from "../src/data/bossExamSources";
 import { buildStaticCaseBossSession, isStaticCaseBossWorld } from "./staticCaseBossSources";
-import { claimAiIdempotency, completeAiIdempotency, releaseAiIdempotency, calculateFiveDomainAverage } from "./ai-reliability";
+import { claimAiIdempotency, completeAiIdempotency, releaseAiIdempotency, calculateFiveDomainAverage, readAiCache, recordAiReliabilityMetric, sha256Key } from "./ai-reliability";
 import { FLASHCARD_IDS } from "./flashcard-catalog";
 import { freeFlaps } from "../src/data/freeFlapAtlas";
 import { searchInstitutionDirectory } from "./institution-directory";

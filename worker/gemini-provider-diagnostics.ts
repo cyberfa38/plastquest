@@ -1,4 +1,4 @@
-type GeminiProviderDiagnostics = {
+export type GeminiProviderDiagnostics = {
   status: string | null; reason: string | null; quotaMetric: string | null;
   quotaLimit: string | null; retryAfterSeconds: number | null;
 };

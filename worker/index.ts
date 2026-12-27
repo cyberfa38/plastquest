@@ -348,7 +348,7 @@ async function fetchRevenueCatEntitlementSnapshot(
 // Keep the stable primary model, with two independent fallbacks for quota,
 // capacity, and transient provider failures. Each model gets one bounded attempt.
 const AI_LEARNER_MODELS = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"] as const;
-const AI_PROVIDER_OPTIONS = { maxAttempts: 1, retryDelayMs: 400, timeoutMs: 20000 };
+// Shared provider defaults are exported by gemini-provider-engine.
 
 /**
  * Fair-score guardrails for the five-domain viva rubric.

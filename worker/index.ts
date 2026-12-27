@@ -65,6 +65,7 @@ import { handleFlashcardRematchRoutes } from "./routes/flashcard-rematch";
 import { handleFlapDrillRoutes } from "./routes/flap-drills";
 import { handleRankingMemberModerationRoute } from "./routes/ranking-member-moderation";
 import { handleRankingFriendRoutes } from "./routes/ranking-friends";
+import { handleRankingMemberSearchRoute } from "./routes/ranking-member-search";
 
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -2032,6 +2033,8 @@ export default {
         if (rankingProfileResponse) return rankingProfileResponse;
         const rankingFriendResponse = await handleRankingFriendRoutes(request, env, url, user, json);
         if (rankingFriendResponse) return rankingFriendResponse;
+        const rankingMemberSearchResponse = await handleRankingMemberSearchRoute(request, env, url, user, json);
+        if (rankingMemberSearchResponse) return rankingMemberSearchResponse;
         if(url.pathname==="/api/messages/conversations" && request.method==="GET"){
           const rows=await env.DB!.prepare("SELECT c.id,c.updated_at AS updatedAt,CASE WHEN c.user_low=? THEN c.user_high ELSE c.user_low END AS otherUserId,p.display_name AS otherDisplayName,p.avatar_json AS otherAvatar,(SELECT body FROM direct_messages m WHERE m.conversation_id=c.id AND m.deleted_at IS NULL ORDER BY m.created_at DESC,m.id DESC LIMIT 1) AS lastMessage,(SELECT created_at FROM direct_messages m WHERE m.conversation_id=c.id AND m.deleted_at IS NULL ORDER BY m.created_at DESC,m.id DESC LIMIT 1) AS lastMessageAt,(SELECT COUNT(*) FROM direct_messages m WHERE m.conversation_id=c.id AND m.recipient_id=? AND m.read_at IS NULL AND m.deleted_at IS NULL) AS unreadCount FROM direct_conversations c JOIN member_profiles p ON p.user_id=CASE WHEN c.user_low=? THEN c.user_high ELSE c.user_low END WHERE (c.user_low=? OR c.user_high=?) AND NOT EXISTS(SELECT 1 FROM member_friends b WHERE b.status='blocked' AND ((b.user_id=? AND b.friend_user_id=p.user_id) OR (b.friend_user_id=? AND b.user_id=p.user_id))) ORDER BY COALESCE(lastMessageAt,c.updated_at) DESC LIMIT 50")
             .bind(user.id,user.id,user.id,user.id,user.id,user.id,user.id).all<any>();
@@ -2089,15 +2092,6 @@ export default {
             .bind(user.id,user.id,user.id,user.id,query,query?"%"+query+"%":"",country,country?"%"+country+"%":"",url.searchParams.get("university")||"",url.searchParams.get("university")?"%"+url.searchParams.get("university")+"%":"",institution,institution?"%"+institution+"%":"",user.id,user.id,user.id).all<any>();
           const people=(rows.results||[]).map((row:any)=>({userId:row.user_id,displayName:row.display_name,avatar:readAvatarConfig(row.avatar_json),country:row.country_name,university:row.university_name,institution:row.institution_name,friendStatus:row.friend_status,isYou:row.user_id===user.id}));
           return json({people});
-        }
-        if(url.pathname==="/api/ranking/members" && request.method==="GET"){
-          const q=(url.searchParams.get("q")||"").trim().replace(/[%_\\]/g,"");
-          if(q.length<2)return json({members:[]});
-          const found=await env.DB!.prepare("SELECT user_id,display_name FROM member_profiles WHERE ranking_public=1 AND user_id<>? AND display_name LIKE ? AND NOT EXISTS (SELECT 1 FROM member_friends b WHERE b.status='blocked' AND ((b.user_id=? AND b.friend_user_id=member_profiles.user_id) OR (b.friend_user_id=? AND b.user_id=member_profiles.user_id))) ORDER BY display_name ASC LIMIT 20").bind(user.id,"%"+q+"%",user.id,user.id).all<{user_id:string;display_name:string}>();
-          const members=found.results||[];
-          const friendIds=await env.DB!.prepare("SELECT friend_user_id,status FROM member_friends WHERE user_id=?").bind(user.id).all<{friend_user_id:string;status:string}>();
-          const statuses=new Map((friendIds.results||[]).map(x=>[x.friend_user_id,x.status]));
-          return json({members:members.map(m=>({userId:m.user_id,displayName:m.display_name,friendStatus:statuses.get(m.user_id)||"none"}))});
         }
         if(url.pathname==="/api/ranking/friends/request" && request.method==="POST"){
           let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}

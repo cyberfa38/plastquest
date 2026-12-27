@@ -12,6 +12,7 @@ import { createFreeFlapDrills } from "../src/engines/freeFlapDrillEngine";
 import { buildStaticClinicalAnchor, resolveStaticCaseReferenceId } from "./caseStaticReferences";
 import { buildOralExamPrompt } from "./oral-exam-prompt";
 import { finalizeOralExamResult, prepareOralExamResult } from "./oral-exam-result";
+import { normalizeOralExamRequest } from "./oral-exam-request";
 import { handleFlapNotesRoute } from "./routes/flap-notes";
 import { handleAnalyticsConsentRoute } from "./routes/analytics-consent";
 import { handleTranslationMetricsAccessRoute } from "./routes/translation-metrics-access";
@@ -3043,17 +3044,12 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
         if (sessionResult.ok === false) return sessionResult.response;
         if (!env.GEMINI_API_KEY) return json({ error: "ai_not_configured", message: "Gemini examiner is not configured on the server yet." }, 503);
         let body: any; try { body = await request.json(); } catch { return json({ error: "invalid_json" }, 400); }
-        const topic = typeof body.topic === "string" ? body.topic.trim().slice(0, 160) : "Plastic surgery";
-        const examProfile = body.examProfile === "ABPS" ? "ABPS" : "EBOPRAS";
-        const boardStyle = examProfile === "ABPS"
-          ? "You are an American Board of Plastic Surgery (ABPS) oral examiner. Use a US board-style oral examination: emphasize patient safety, operative judgement, perioperative decision-making, informed consent, risk management, and clear defensible reasoning. Use terminology and practice framing appropriate to US plastic surgery training."
-          : "You are an EBOPRAS oral examiner. Use a European Board/UEMS-oriented oral examination style: emphasize structured clinical assessment, broad plastic surgery knowledge, reconstructive principles, evidence-based alternatives, and clear concise viva communication.";
-
-        const stage = body.stage === "start" ? "start" : body.stage === "recover" ? "recover" : "continue";
+        const oralRequest = normalizeOralExamRequest(body, request.headers.get("Idempotency-Key"));
+        const { topic, examProfile, boardStyle, stage } = oralRequest;
         let oralLockToken: string | null = null;
         let oralSessionVersion: number | null = null;
-        const oralSessionId = typeof body.sessionId === "string" ? body.sessionId : "";
-        const oralIdempotencyKey = typeof body.idempotency_key === "string" ? body.idempotency_key : request.headers.get("Idempotency-Key");
+        const oralSessionId = oralRequest.sessionId;
+        const oralIdempotencyKey = oralRequest.idempotencyKey;
         const oralIdempotency = env.DB ? await claimAiIdempotency(env.DB,sessionResult.user.id,"ai_oral_exam",oralIdempotencyKey,await sha256Key([stage,topic,examProfile,oralSessionId,JSON.stringify(body.history||[])])) : {kind:"disabled" as const};
         if (oralIdempotency.kind === "replay") return json(oralIdempotency.response);
         if (oralIdempotency.kind === "busy" || oralIdempotency.kind === "mismatch") return json({error:"request_in_progress",message:"This exam request is already being processed. Please wait a moment."},409);
@@ -3061,8 +3057,8 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
         let globalQuota:GlobalAiReservation|null=null;
         let globalQuotaCommitted=false;
         try {
-        const history: Array<{question:string;answer:string}> = Array.isArray(body.history) ? body.history.slice(-5).map((t:any)=>({question:String(t.question||"").slice(0,1200),answer:String(t.answer||"").slice(0,3000)})) : [];
-        if (stage === "continue" && (!history.length || history.some(t=>!t.question||t.answer.length<15))) return json({error:"valid_history_required"},400);
+        const history = oralRequest.history;
+        if (oralRequest.historyError) return json({error:"valid_history_required"},400);
         if (stage === "continue" || stage === "recover") {
           if (!oralSessionId || oralSessionId.length > 80) return json({error:"oral_exam_session_required"},400);
           if (!env.DB) return json({error:"database_not_configured"},503);

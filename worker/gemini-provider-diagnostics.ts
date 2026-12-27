@@ -2,7 +2,7 @@ type GeminiProviderDiagnostics = {
   status: string | null; reason: string | null; quotaMetric: string | null;
   quotaLimit: string | null; retryAfterSeconds: number | null;
 };
-function readGeminiProviderDiagnostics(payload: any): GeminiProviderDiagnostics {
+export function readGeminiProviderDiagnostics(payload: any): GeminiProviderDiagnostics {
   const error = payload?.error || {};
   const details = Array.isArray(error.details) ? error.details : [];
   const errorInfo = details.find((item: any) => String(item?.["@type"] || "").endsWith("google.rpc.ErrorInfo"));

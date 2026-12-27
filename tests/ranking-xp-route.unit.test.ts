@@ -13,7 +13,7 @@ const user = { id: "user-1" };
 const url = (path: string) => new URL("https://app.test" + path);
 const request = (body?: unknown, raw = false, method = "POST") => new Request(url("/api/ranking/xp"), {
   method, headers: body === undefined ? undefined : { "content-type": "application/json" },
-  body: body === undefined ? undefined : raw ? String(body) : JSON.stringify(body),
+  body: body === undefined || method === "GET" || method === "HEAD" ? undefined : raw ? String(body) : JSON.stringify(body),
 });
 const invoke = (req: Request, db?: any) => handleRankingXpRoute(req, { DB: db }, new URL(req.url), user, json, XP_CAPS, GLOBAL_CAP);
 const statement = (first: ReturnType<typeof vi.fn>, run: ReturnType<typeof vi.fn> = vi.fn()) => ({
@@ -64,7 +64,7 @@ describe("ranking XP route", () => {
     const response = await invoke(request({ source: "review", idempotencyKey: "oral-review:session-1:part:1", amount: 5 }), { prepare });
     expect(response?.status).toBe(400);
     expect(await response?.json()).toEqual({ error: "xp_amount_mismatch", expected: 10 });
-    expect(prepare).toHaveBeenCalledOnce();
+    expect(prepare).not.toHaveBeenCalled();
   });
 
   it("checks quest eligibility before allowing the reward", async () => {
@@ -87,7 +87,7 @@ describe("ranking XP route", () => {
     });
     const response = await invoke(request({ source: "oral", idempotencyKey: "oral-exam:session-1", amount: 50 }), { prepare });
     expect(await response?.json()).toEqual({ awarded: 50, duplicate: false, totalXp: 125 });
-    expect(calls.filter(sql => sql.startsWith("SELECT")).length).toBe(2);
+    expect(calls.filter(sql => sql.startsWith("SELECT")).length).toBe(3);
     const insert = calls.find(sql => sql.startsWith("INSERT OR IGNORE"));
     expect(insert).toContain("created_at>=date('now')");
     expect(insert).toContain("source=?");
@@ -103,8 +103,9 @@ describe("ranking XP route", () => {
 
   it("distinguishes the global daily cap from the source daily cap", async () => {
     const prepare = vi.fn((sql: string) => {
+      if (sql.startsWith("SELECT id FROM xp_transactions")) return statement(vi.fn().mockResolvedValueOnce(null).mockResolvedValueOnce(null));
+      if (sql.startsWith("SELECT result_json FROM ai_oral_exam_sessions")) return statement(vi.fn().mockResolvedValue({ result_json: JSON.stringify({ score: 5, maxScore: 10 }) }));
       if (sql.startsWith("INSERT OR IGNORE")) return statement(vi.fn(), vi.fn().mockResolvedValue({ meta: { changes: 0 } }));
-      if (sql.startsWith("SELECT id FROM xp_transactions")) return statement(vi.fn().mockResolvedValue(null));
       return statement(vi.fn().mockResolvedValue({ total: 500 }));
     });
     const response = await invoke(request({ source: "oral", idempotencyKey: "oral-exam:session-1", amount: 50 }), { prepare });

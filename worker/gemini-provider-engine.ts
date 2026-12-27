@@ -5,6 +5,10 @@ import { readGeminiProviderDiagnostics, type GeminiProviderDiagnostics } from ".
 const AI_FALLBACK_MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"] as const;
 export const AI_PROVIDER_OPTIONS = { maxAttempts: 1, retryDelayMs: 400, timeoutMs: 20000 };
 
+export function resolveGeminiModels(configuredPrimary: string, requestedModels?: readonly string[]): string[] {
+  return Array.from(new Set((requestedModels?.length ? requestedModels : [configuredPrimary, ...AI_FALLBACK_MODELS]).filter(Boolean)));
+}
+
 export type AiMetricFeature = "ai_tutor" | "ai_evaluator" | "ai_oral_exam";
 export async function recordAiProviderMetric(env: Env, metric: {
   feature: AiMetricFeature; model: string; outcome: "success" | "failure";
@@ -39,9 +43,7 @@ export async function callGemini(env: Env, prompt: string, maxOutputTokens = 160
   // An explicit model list is an authoritative feature-specific routing policy.
   // Do not silently prepend GEMINI_MODEL: doing so can route every request back
   // to a quota-exhausted model before the available fallbacks are tried.
-  const models = Array.from(new Set((options.models?.length
-    ? options.models
-    : [configuredPrimary, ...AI_FALLBACK_MODELS]).filter(Boolean)));
+  const models = resolveGeminiModels(configuredPrimary, options.models);
   let cacheKey: string | null = null;
   if (env.DB && options.cache && ["translation", "lesson_static"].includes(options.cache.feature)) {
     cacheKey = await sha256Key([options.cache.feature, options.cache.normalizedInput, options.cache.targetLang, options.cache.promptVersion]);

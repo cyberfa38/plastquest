@@ -13,6 +13,7 @@ import { buildStaticClinicalAnchor, resolveStaticCaseReferenceId } from "./caseS
 import { buildOralExamPrompt } from "./oral-exam-prompt";
 import { finalizeOralExamResult, prepareOralExamResult } from "./oral-exam-result";
 import { normalizeOralExamRequest } from "./oral-exam-request";
+import { ORAL_EXAM_RUBRIC_KEYS, ORAL_EXAM_DYNAMIC_RESPONSE_SCHEMA, ORAL_EXAM_FULL_RESPONSE_SCHEMA, isValidOralExamFinalReport, isValidOralExamDynamicReport } from "./oral-exam-validation";
 import { handleFlapNotesRoute } from "./routes/flap-notes";
 import { handleAnalyticsConsentRoute } from "./routes/analytics-consent";
 import { handleTranslationMetricsAccessRoute } from "./routes/translation-metrics-access";
@@ -379,22 +380,11 @@ async function recordAiProviderMetric(env: Env, metric: {
   }
 }
 
-const ORAL_EXAM_RUBRIC_KEYS = [
-  "safety_and_prioritisation",
-  "clinical_knowledge",
-  "investigations_and_diagnosis",
-  "management_and_reconstruction",
-  "communication_and_structure",
-] as const;
-
 /**
  * Fair-score guardrails for the five-domain viva rubric.
  *
- * Domain scores remain model-assessed (0–10), but a single high-risk safety
- * failure cannot be hidden by strong performance elsewhere. Minor omissions
- * do not trigger a global penalty; they should be reflected only in the
- * relevant domain. These caps are deliberately narrow and require the model
- * to identify a concrete, case-specific safety failure in criticalOmissions.
+ * Domain scores remain model-assessed (0–10); the aggregate is calculated
+ * deterministically by the server after the report passes validation.
  */
 function calculateOralExamScore(rubricScores: Record<string, number>): number {
   return calculateFiveDomainAverage(rubricScores, ORAL_EXAM_RUBRIC_KEYS);
@@ -451,85 +441,6 @@ function isValidEvaluationReport(value: any): boolean {
     text(value.improvedAnswer, 4000) &&
     text(value.nextDrill, 1200) &&
     stringArray(value.weakPointTags, 20, 96);
-}
-
-function isValidOralExamFinalReport(value: any, history: Array<{question:string;answer:string}>): boolean {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
-  const text = (item: unknown): item is string => typeof item === "string" && item.trim().length > 0;
-  const stringArray = (item: unknown): item is string[] =>
-    Array.isArray(item) && item.every(entry => typeof entry === "string");
-  // The aggregate score is server-derived from the five validated rubric values.
-  // Gemini's optional aggregate field must never block or override that calculation.
-  if (!text(value.summary) || !text(value.idealOralAnswer)) return false;
-  if (!Array.isArray(value.strengths) || !stringArray(value.strengths)) return false;
-  if (!Array.isArray(value.criticalOmissions) || !stringArray(value.criticalOmissions)) return false;
-  if (!Array.isArray(value.weakPointTags) || !stringArray(value.weakPointTags)) return false;
-  if (!value.rubricScores || typeof value.rubricScores !== "object" || Array.isArray(value.rubricScores)) return false;
-  if (!ORAL_EXAM_RUBRIC_KEYS.every(key =>
-    typeof value.rubricScores[key] === "number" &&
-    Number.isFinite(value.rubricScores[key]) &&
-    value.rubricScores[key] >= 0 &&
-    value.rubricScores[key] <= 10
-  )) return false;
-  if (!text(value.caseSummary) || !text(value.likelyDiagnosisAndClassification)) return false;
-  if (!stringArray(value.prioritizedAssessment) || !stringArray(value.focusedHistoryAndExamination)) return false;
-  if (!Array.isArray(value.investigations) || !value.investigations.every((item:any) =>
-    item && text(item.test) && text(item.purpose) && text(item.expectedFinding))) return false;
-  if (!Array.isArray(value.stepByStepManagement) || !value.stepByStepManagement.every((item:any) =>
-    item && text(item.step) && text(item.action) && text(item.rationale))) return false;
-  if (!stringArray(value.biologicalOptimization) || !stringArray(value.perioperativePlan) ||
-      !stringArray(value.rehabilitationAndFollowUp)) return false;
-  if (!Array.isArray(value.complicationsAndMonitoring) || !value.complicationsAndMonitoring.every((item:any) =>
-    item && text(item.complication) && text(item.monitoring) && text(item.action))) return false;
-  if (!Array.isArray(value.questionReviews) || value.questionReviews.length !== 5 || history.length !== 5) return false;
-  return value.questionReviews.every((item:any, index:number) =>
-    item &&
-    text(item.question) &&
-    text(item.candidateAnswer) &&
-    text(item.idealAnswer) &&
-    stringArray(item.missingPoints) &&
-    stringArray(item.expectedPoints) &&
-    text(item.whyItMatters)
-  );
-}
-
-
-function oralQuestionReviewSchema() {
-  return { type: "OBJECT", properties: {
-    idealAnswer: {type:"STRING"}, missingPoints:{type:"ARRAY",items:{type:"STRING"}},
-    expectedPoints:{type:"ARRAY",items:{type:"STRING"}}, whyItMatters:{type:"STRING"}
-  }, required:["idealAnswer","missingPoints","expectedPoints","whyItMatters"] };
-}
-const ORAL_EXAM_DYNAMIC_RESPONSE_SCHEMA = { type:"OBJECT", properties:{
-  summary:{type:"STRING"}, strengths:{type:"ARRAY",items:{type:"STRING"}},
-  criticalOmissions:{type:"ARRAY",items:{type:"STRING"}}, weakPointTags:{type:"ARRAY",items:{type:"STRING"}},
-  rubricScores:{type:"OBJECT",properties:{
-    safety_and_prioritisation:{type:"NUMBER"},clinical_knowledge:{type:"NUMBER"},
-    investigations_and_diagnosis:{type:"NUMBER"},management_and_reconstruction:{type:"NUMBER"},
-    communication_and_structure:{type:"NUMBER"}
-  },required:[...ORAL_EXAM_RUBRIC_KEYS]},
-  questionReviews:{type:"ARRAY",items:oralQuestionReviewSchema()}
-},required:["summary","strengths","criticalOmissions","weakPointTags","rubricScores","questionReviews"]};
-const ORAL_EXAM_FULL_RESPONSE_SCHEMA = { type:"OBJECT", properties:{
-  ...ORAL_EXAM_DYNAMIC_RESPONSE_SCHEMA.properties,
-  caseSummary:{type:"STRING"},prioritizedAssessment:{type:"ARRAY",items:{type:"STRING"}},
-  focusedHistoryAndExamination:{type:"ARRAY",items:{type:"STRING"}},
-  investigations:{type:"ARRAY",items:{type:"OBJECT",properties:{test:{type:"STRING"},purpose:{type:"STRING"},expectedFinding:{type:"STRING"}},required:["test","purpose","expectedFinding"]}},
-  likelyDiagnosisAndClassification:{type:"STRING"},
-  stepByStepManagement:{type:"ARRAY",items:{type:"OBJECT",properties:{step:{type:"STRING"},action:{type:"STRING"},rationale:{type:"STRING"}},required:["step","action","rationale"]}},
-  biologicalOptimization:{type:"ARRAY",items:{type:"STRING"}},perioperativePlan:{type:"ARRAY",items:{type:"STRING"}},
-  complicationsAndMonitoring:{type:"ARRAY",items:{type:"OBJECT",properties:{complication:{type:"STRING"},monitoring:{type:"STRING"},action:{type:"STRING"}},required:["complication","monitoring","action"]}},
-  rehabilitationAndFollowUp:{type:"ARRAY",items:{type:"STRING"}},idealOralAnswer:{type:"STRING"},
-  questionReviews:{type:"ARRAY",items:{type:"OBJECT",properties:{question:{type:"STRING"},candidateAnswer:{type:"STRING"},idealAnswer:{type:"STRING"},missingPoints:{type:"ARRAY",items:{type:"STRING"}},expectedPoints:{type:"ARRAY",items:{type:"STRING"}},whyItMatters:{type:"STRING"}},required:["question","candidateAnswer","idealAnswer","missingPoints","expectedPoints","whyItMatters"]}}
-},required:["summary","strengths","criticalOmissions","weakPointTags","rubricScores","questionReviews","caseSummary","prioritizedAssessment","focusedHistoryAndExamination","investigations","likelyDiagnosisAndClassification","stepByStepManagement","biologicalOptimization","perioperativePlan","complicationsAndMonitoring","rehabilitationAndFollowUp","idealOralAnswer"]};
-function isValidOralExamDynamicReport(value:any, history:Array<{question:string;answer:string}>):boolean {
-  const text=(item:unknown):item is string=>typeof item==="string"&&item.trim().length>0;
-  const strings=(item:unknown):item is string[]=>Array.isArray(item)&&item.every(entry=>typeof entry==="string");
-  if(!value||typeof value!=="object"||Array.isArray(value)||!text(value.summary))return false;
-  if(!strings(value.strengths)||!strings(value.criticalOmissions)||!strings(value.weakPointTags))return false;
-  if(!value.rubricScores||!ORAL_EXAM_RUBRIC_KEYS.every(key=>typeof value.rubricScores[key]==="number"&&Number.isFinite(value.rubricScores[key])&&value.rubricScores[key]>=0&&value.rubricScores[key]<=10))return false;
-  if(!Array.isArray(value.questionReviews)||value.questionReviews.length!==5||history.length!==5)return false;
-  return value.questionReviews.every((item:any)=>item&&text(item.idealAnswer)&&strings(item.missingPoints)&&strings(item.expectedPoints)&&text(item.whyItMatters));
 }
 
 const AI_CLINICAL_RELIABILITY_POLICY = `CLINICAL RELIABILITY: Give clinically defensible educational information. Prioritize patient safety and explain the reasoning behind important decisions. Do not invent citations, guidelines, source statements, prevalence figures, measurements, anatomical coordinates or classification details. Distinguish established principles from areas where practice varies; state uncertainty when evidence or context is insufficient. Accept clinically reasonable alternatives when appropriate and do not present one local protocol as universal.

@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { handleFlashcardRematchRoutes } from "../worker/routes/flashcard-rematch";
 
 describe("flashcard and rematch route dispatch", () => {
-  const json = vi.fn((data: unknown, status = 200) => Response.json({ ...data as object, status }));
+  const json = vi.fn((data: unknown, status = 200) => Response.json(data, { status }));
   const dependencies = {
     user: { id: "test-user" },
     json,

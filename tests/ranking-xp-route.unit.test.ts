@@ -114,7 +114,8 @@ describe("ranking XP route", () => {
 
   it("rejects invalid metadata before attempting the atomic insert", async () => {
     const prepare = vi.fn();
-    const response = await invoke(request({ source: "achievement", idempotencyKey: "achievement:oral-mastery", amount: 50, metadata: [] }), { prepare });
+    const first = vi.fn().mockResolvedValue({ result_json: JSON.stringify({ score: 5, maxScore: 10 }) });
+    const response = await invoke(request({ source: "review", idempotencyKey: "oral-review:session-1:part:1", amount: 10, metadata: [] }), { prepare: vi.fn(() => statement(first)) });
     expect(response?.status).toBe(400);
     expect(await response?.json()).toEqual({ error: "invalid_xp_metadata" });
     expect(prepare).not.toHaveBeenCalled();

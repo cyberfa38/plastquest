@@ -14,6 +14,7 @@ import { buildOralExamPrompt } from "./oral-exam-prompt";
 import { finalizeOralExamResult, prepareOralExamResult } from "./oral-exam-result";
 import { normalizeOralExamRequest } from "./oral-exam-request";
 import { ORAL_EXAM_RUBRIC_KEYS, ORAL_EXAM_DYNAMIC_RESPONSE_SCHEMA, ORAL_EXAM_FULL_RESPONSE_SCHEMA, isValidOralExamFinalReport, isValidOralExamDynamicReport } from "./oral-exam-validation";
+import { readGeminiProviderDiagnostics } from "./gemini-provider-diagnostics";
 import { handleFlapNotesRoute } from "./routes/flap-notes";
 import { handleAnalyticsConsentRoute } from "./routes/analytics-consent";
 import { handleTranslationMetricsAccessRoute } from "./routes/translation-metrics-access";
@@ -448,33 +449,6 @@ SOURCE INTEGRITY: Treat supplied source excerpts as the primary reference for cl
 SAFETY AND REASONING: For trauma, begin with ATLS/ABCDE and immediate threats. Make investigations purposeful and link them to the clinical question. Explain treatment choices, alternatives, limitations and important complications. Do not reward or recommend unsafe actions. This is education, not patient-specific medical advice.`;
 
 
-type GeminiProviderDiagnostics = {
-  status: string | null; reason: string | null; quotaMetric: string | null;
-  quotaLimit: string | null; retryAfterSeconds: number | null;
-};
-function readGeminiProviderDiagnostics(payload: any): GeminiProviderDiagnostics {
-  const error = payload?.error || {};
-  const details = Array.isArray(error.details) ? error.details : [];
-  const errorInfo = details.find((item: any) => String(item?.["@type"] || "").endsWith("google.rpc.ErrorInfo"));
-  const quotaFailure = details.find((item: any) => String(item?.["@type"] || "").endsWith("google.rpc.QuotaFailure"));
-  const retryInfo = details.find((item: any) => String(item?.["@type"] || "").endsWith("google.rpc.RetryInfo"));
-  const metadata = errorInfo?.metadata && typeof errorInfo.metadata === "object" ? errorInfo.metadata : {};
-  const violation = Array.isArray(quotaFailure?.violations) ? quotaFailure.violations[0] : null;
-  const retryText = String(retryInfo?.retryDelay || metadata.retry_delay || "");
-  const retryMatch = retryText.match(/^(\d+(?:\.\d+)?)s$/);
-  const safeToken = (value: unknown, max = 180): string | null => {
-    if (typeof value !== "string") return null;
-    const normalized = value.trim().replace(/[^a-zA-Z0-9_./:-]/g, "_").slice(0, max);
-    return normalized || null;
-  };
-  return {
-    status: safeToken(error.status, 80)?.toUpperCase() || null,
-    reason: safeToken(errorInfo?.reason || metadata.reason, 120),
-    quotaMetric: safeToken(metadata.quota_metric || violation?.quotaMetric || violation?.metric, 180),
-    quotaLimit: safeToken(metadata.quota_limit || violation?.quotaId || violation?.quotaLimit, 180),
-    retryAfterSeconds: retryMatch ? Math.min(3600, Number(retryMatch[1])) : null
-  };
-}
 
 async function callGemini(env: Env, prompt: string, maxOutputTokens = 1600, options: { models?: string[]; maxAttempts?: number; retryDelayMs?: number; timeoutMs?: number; expectJson?: boolean; validateJson?: (value: any) => boolean; schemaRetryAttempts?: number; validationHint?: (value: any) => string; feature?: AiMetricFeature; responseSchema?: Record<string, unknown>; cache?: { feature: string; normalizedInput: string; targetLang: string; promptVersion: string; ttlSeconds?: number } } = {}): Promise<{text:string;status?:number;model:string;providerMs:number;attemptCount:number;fallbackUsed:boolean}> {
   const configuredPrimary = env.GEMINI_MODEL?.trim() || "gemini-3.8-flash";

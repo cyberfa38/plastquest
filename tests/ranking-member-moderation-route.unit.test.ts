@@ -97,7 +97,7 @@ describe("ranking member moderation routes", () => {
       .mockReturnValueOnce({ bind: vi.fn().mockReturnValue({ first }) })
       .mockReturnValueOnce({ bind: vi.fn().mockReturnValue({ first }) })
       .mockReturnValueOnce({ bind: insertBind });
-    const response = await handleRankingMemberModerationRoute(makeRequest("/api/ranking/members/report", { userId: "member-2", reason: "harassment", details: "  " + "d".repeat(510) + "  " }), { DB: { prepare }, }, route("/api/ranking/members/report"), user, json);
+    const response = await handleRankingMemberModerationRoute(makeRequest("/api/ranking/members/report", { userId: "member-2", reason: "harassment", details: "  " + "d".repeat(510) + "  " }), { DB: { prepare, batch: vi.fn() } }, route("/api/ranking/members/report"), user, json);
     expect(response?.status).toBe(201);
     expect(insertBind).toHaveBeenCalledWith(expect.any(String), "viewer-1", "member-2", "harassment", "d".repeat(500));
     expect(await response?.json()).toMatchObject({ submitted: true, reportId: expect.any(String) });

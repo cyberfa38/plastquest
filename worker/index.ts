@@ -44,6 +44,7 @@ import { handleRoundsFeedReadRoute } from "./routes/rounds-feed-read";
 import { handleRoundsPostDetailRoute } from "./routes/rounds-post-detail";
 import { handleRoundsProfileRoute } from "./routes/rounds-profile";
 import { handleInstitutionSearchRoute } from "./routes/institution-search";
+import { handleInstitutionSuggestionRoute } from "./routes/institution-suggestion";
 import { handleTranslationCacheVersionRoute } from "./routes/translation-cache-version";
 import { handleAudioTranscriptionUsageRoute } from "./routes/audio-transcription-usage";
 import { handleStreakStatusRoute } from "./routes/streak-status";
@@ -1645,19 +1646,8 @@ export default {
         if (rankingMemberModerationResponse) return rankingMemberModerationResponse;
         const professionalProfileResponse = await handleMemberProfessionalProfileRoute(request, env, url, json, requireSession);
         if (professionalProfileResponse) return professionalProfileResponse;
-        if(url.pathname==="/api/institutions/suggest" && request.method==="POST"){
-          let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
-          const type=String(body.type||"");
-          const name=typeof body.name==="string"?body.name.trim().replace(/\s+/g," "):"";
-          const countryName=typeof body.countryName==="string"?body.countryName.trim().slice(0,100):"";
-          const countryCode=typeof body.countryCode==="string"&&/^[A-Z]{2}$/i.test(body.countryCode.trim())?body.countryCode.trim().toUpperCase():null;
-          if(!["university","hospital","clinic","research"].includes(type)||name.length<3||name.length>180)return json({error:"invalid_institution_suggestion"},400);
-          const duplicate=await env.DB!.prepare("SELECT id FROM institution_suggestions WHERE suggested_by=? AND institution_type=? AND lower(institution_name)=lower(?) AND status='pending' LIMIT 1").bind(user.id,type,name).first<{id:string}>();
-          if(duplicate)return json({suggested:true,duplicate:true});
-          const id=crypto.randomUUID();
-          await env.DB!.prepare("INSERT INTO institution_suggestions(id,suggested_by,institution_type,country_name,country_code,institution_name) VALUES(?,?,?,?,?,?)").bind(id,user.id,type,countryName||null,countryCode,name).run();
-          return json({suggested:true,suggestionId:id},201);
-        }
+        const institutionSuggestionResponse = await handleInstitutionSuggestionRoute(request, env, url, user, json);
+        if (institutionSuggestionResponse) return institutionSuggestionResponse;
         const rankingVisibilityResponse = await handleRankingVisibilityRoute(request, env, url, user.id, json);
         if (rankingVisibilityResponse) return rankingVisibilityResponse;
         if(url.pathname==="/api/boss-exams/start" && request.method==="POST"){

@@ -272,13 +272,11 @@ def test_worker_route_contracts():
     check("ai_capacity_temporarily_paused" in WORKER and
           "global_budget_exhausted" in WORKER,
           "Global capacity pauses must use the stable client error and aggregate admin metric")
-    for route, next_route in (
-        ('if (url.pathname === "/api/ai/tutor"', 'if (url.pathname === "/api/ai/evaluate"'),
-        ('if (url.pathname === "/api/ai/evaluate"', 'if (url.pathname === "/api/ai/oral-exam"'),
-    ):
-        route_source = section(route, next_route)
-        check("reserveGlobalAiUsage" in route_source and "settleGlobalAiUsage" in route_source,
-              f"Global capacity reservation lifecycle missing from {route}")
+    check("reserveGlobalAiUsage" in AI_TUTOR_ROUTE and "settleGlobalAiUsage" in AI_TUTOR_ROUTE,
+          "Global capacity reservation lifecycle missing from extracted AI Tutor route")
+    evaluator_route = section('if (url.pathname === "/api/ai/evaluate"', 'if (url.pathname === "/api/ai/oral-exam"')
+    check("reserveGlobalAiUsage" in evaluator_route and "settleGlobalAiUsage" in evaluator_route,
+          "Global capacity reservation lifecycle missing from AI Evaluator route")
     check("reserveGlobalAiUsage(env,\"ai_oral_exam\",globalLimit)" in oral and
           "settleGlobalAiUsage(env,globalQuota!,\"committed\")" in oral and
           "if(globalQuota&&!globalQuotaCommitted)await settleGlobalAiUsage" in oral,

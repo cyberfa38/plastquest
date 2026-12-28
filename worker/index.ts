@@ -27,6 +27,7 @@ import { handleProgressHistoryRoute } from "./routes/progress-history";
 import { handleRoundsCategoriesRoute } from "./routes/rounds-categories";
 import { handleRoundsAnnouncementsRoute } from "./routes/rounds-announcements";
 import { handleRoundsAnnouncementCommentsRoute } from "./routes/rounds-announcement-comments";
+import { handleRoundsAnnouncementAdminRoute } from "./routes/rounds-announcement-admin";
 import { handleRoundsNotificationsRoute } from "./routes/rounds-notifications";
 import { handleRoundsPollsRoute } from "./routes/rounds-polls";
 import { handleChallengesWorldsRoute } from "./routes/challenges-worlds";
@@ -1133,25 +1134,10 @@ export default {
         const sessionResult=await requireSession(request,env,url.origin);if(sessionResult.ok===false)return sessionResult.response;
         return (await handleRoundsAnnouncementsRoute(request,env,url,json))!;
       }
-      if(url.pathname==="/api/admin/rounds/announcements"&&request.method==="POST"){
-        const sessionResult=await requireSession(request,env,url.origin);if(sessionResult.ok===false)return sessionResult.response;
-        if(!roundsAnnouncementsAdmin(sessionResult.user))return json({error:"forbidden"},403);
-        let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}if(!isRoundsRecord(body))return json({error:"invalid_json"},400);
-        const title=typeof body.title==="string"?body.title.trim().slice(0,160):"",content=typeof body.body==="string"?body.body.trim().slice(0,4000):"";
-        const safeUrl=(value:unknown)=>{if(value==null||value==="")return null;if(typeof value!=="string"||value.length>2048)return undefined;try{const parsed=new URL(value);return parsed.protocol==="https:"?parsed.toString():undefined}catch{return undefined}};
-        const imageUrl=safeUrl(body.imageUrl),linkUrl=safeUrl(body.linkUrl);
-        if(title.length<5||content.length<10)return json({error:"invalid_announcement"},400);
-        if(imageUrl===undefined||linkUrl===undefined)return json({error:"https_url_required"},400);
-        const id=uuidV7();await env.DB!.prepare("INSERT INTO rounds_announcements(id,author_id,title,body,image_url,link_url) VALUES(?,?,?,?,?,?)").bind(id,sessionResult.user.id,title,content,imageUrl,linkUrl).run();
-        return json({created:true,id},201);
-      }
-      const roundsAnnouncementDelete=url.pathname.match(/^\/api\/admin\/rounds\/announcements\/([^/]+)$/);
-      if(roundsAnnouncementDelete&&request.method==="DELETE"){
-        const sessionResult=await requireSession(request,env,url.origin);if(sessionResult.ok===false)return sessionResult.response;
-        if(!roundsAnnouncementsAdmin(sessionResult.user))return json({error:"forbidden"},403);
-        const result=await env.DB!.prepare("UPDATE rounds_announcements SET deleted_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP WHERE id=? AND deleted_at IS NULL").bind(decodeURIComponent(roundsAnnouncementDelete[1])).run();
-        if(!result.meta?.changes)return json({error:"announcement_not_found"},404);return json({deleted:true});
-      }
+      const announcementAdminResponse = await handleRoundsAnnouncementAdminRoute(
+        request, env, url, json, requireSession, isRoundsRecord, roundsAnnouncementsAdmin, uuidV7
+      );
+      if (announcementAdminResponse) return announcementAdminResponse;
 
       if(url.pathname==="/api/admin/institutions/suggestions"&&(request.method==="GET"||request.method==="POST")){
         const sessionResult=await requireSession(request,env,url.origin);if(sessionResult.ok===false)return sessionResult.response;

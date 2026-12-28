@@ -67,6 +67,7 @@ import { handleRankingMemberModerationRoute } from "./routes/ranking-member-mode
 import { handleRankingFriendRoutes } from "./routes/ranking-friends";
 import { handleRankingMemberSearchRoute } from "./routes/ranking-member-search";
 import { handleRankingXpRoute } from "./routes/ranking-xp";
+import { handleRankingLeaderboardsRoute } from "./routes/ranking-leaderboards";
 
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -1854,43 +1855,12 @@ export default {
         }
         const rankingXpResponse = await handleRankingXpRoute(request, env, url, user, json, XP_CAPS, XP_GLOBAL_DAILY_CAP);
         if (rankingXpResponse) return rankingXpResponse;
-        if(url.pathname==="/api/ranking/global"||url.pathname==="/api/ranking/season"||url.pathname==="/api/ranking/friends"){
-          const period:RankingPeriod=url.pathname.endsWith("/global")?"lifetime":(url.searchParams.get("period")==="monthly"?"monthly":"weekly");
-          const bounds=periodBounds(period);
-          const userRows=await env.DB!.prepare("SELECT COALESCE(SUM(amount),0) AS total FROM xp_transactions WHERE user_id=? AND (?='lifetime' OR created_at>=? AND created_at<?)").bind(user.id,period,bounds.start,bounds.end).first<{total:number}>();
-          const totalXp=userRows?.total||0;
-          let rows;
-          let league:any=null;
-          const proStatusExpr=`CASE WHEN p.role='admin' OR lower(u.email) IN (SELECT lower(value) FROM json_each(?)) OR (e.plan='pro' AND e.status IN ('active','trialing','cancelled') AND ((e.current_period_end IS NULL AND e.status!='cancelled') OR julianday(e.current_period_end)>julianday('now'))) THEN 1 ELSE 0 END`;
-          const adminEmails=(env.TRANSLATION_METRICS_ADMIN_EMAILS||'').split(',').map(value=>value.trim().toLowerCase()).filter(Boolean);
-          const adminEmailsJson=JSON.stringify(adminEmails);
-          if(url.pathname==="/api/ranking/season"&&period==="weekly"){
-            const tiers=[{name:"Bronze",icon:"🥉",minXP:0,next:"Silver",nextXP:500},{name:"Silver",icon:"🥈",minXP:500,next:"Gold",nextXP:1500},{name:"Gold",icon:"🥇",minXP:1500,next:"Platinum",nextXP:3500},{name:"Platinum",icon:"💎",minXP:3500,next:"Diamond",nextXP:7500},{name:"Diamond",icon:"🏆",minXP:7500,next:"Master",nextXP:15000},{name:"Master",icon:"👑",minXP:15000,next:null,nextXP:null}];
-            const ownTier=[...tiers].reverse().find(t=>totalXp>=t.minXP)||tiers[0];
-            const tierHaving=ownTier.nextXP===null
-              ? " HAVING COALESCE(SUM(x.amount),0)>=? "
-              : " HAVING COALESCE(SUM(x.amount),0)>=? AND COALESCE(SUM(x.amount),0)<? ";
-            const tierBindings=ownTier.nextXP===null
-              ? [ownTier.minXP]
-              : [ownTier.minXP,ownTier.nextXP];
-            const result=await env.DB!.prepare(`SELECT p.user_id,p.display_name,p.avatar_json,COALESCE(SUM(x.amount),0) xp,${proStatusExpr} AS is_pro
-              FROM member_profiles p
-              LEFT JOIN user_entitlements e ON e.user_id=p.user_id
-              LEFT JOIN user u ON u.id=p.user_id
-              LEFT JOIN xp_transactions x ON x.user_id=p.user_id AND x.created_at>=? AND x.created_at<?
-              WHERE p.ranking_public=1
-                AND NOT EXISTS (SELECT 1 FROM member_friends b WHERE b.status='blocked' AND ((b.user_id=? AND b.friend_user_id=p.user_id) OR (b.friend_user_id=? AND b.user_id=p.user_id)))
-              GROUP BY p.user_id`+tierHaving+` ORDER BY xp DESC,p.display_name ASC LIMIT 100`).bind(adminEmailsJson,bounds.start,bounds.end,user.id,user.id,...tierBindings).all<any>();
-            league=ownTier;
-            rows=result;
-          }else if(url.pathname.endsWith("/friends")){
-            rows=await env.DB!.prepare(`SELECT p.user_id,p.display_name,p.avatar_json,COALESCE(SUM(x.amount),0) xp,${proStatusExpr} AS is_pro FROM member_profiles p LEFT JOIN user_entitlements e ON e.user_id=p.user_id LEFT JOIN user u ON u.id=p.user_id LEFT JOIN xp_transactions x ON x.user_id=p.user_id AND (?='lifetime' OR x.created_at>=? AND x.created_at<?) WHERE p.ranking_public=1 AND (p.user_id=? OR p.user_id IN (SELECT friend_user_id FROM member_friends WHERE user_id=? AND status='accepted')) AND (p.user_id=? OR NOT EXISTS (SELECT 1 FROM member_friends b WHERE b.status='blocked' AND ((b.user_id=? AND b.friend_user_id=p.user_id) OR (b.friend_user_id=? AND b.user_id=p.user_id)))) GROUP BY p.user_id ORDER BY xp DESC,p.display_name ASC LIMIT 100`).bind(adminEmailsJson,period,bounds.start,bounds.end,user.id,user.id,user.id,user.id,user.id).all<any>();
-          }else{
-            rows=await env.DB!.prepare(`SELECT p.user_id,p.display_name,p.avatar_json,COALESCE(SUM(x.amount),0) xp,${proStatusExpr} AS is_pro FROM member_profiles p LEFT JOIN user_entitlements e ON e.user_id=p.user_id LEFT JOIN user u ON u.id=p.user_id LEFT JOIN xp_transactions x ON x.user_id=p.user_id AND (?='lifetime' OR x.created_at>=? AND x.created_at<?) WHERE p.ranking_public=1 AND (p.user_id=? OR NOT EXISTS (SELECT 1 FROM member_friends b WHERE b.status='blocked' AND ((b.user_id=? AND b.friend_user_id=p.user_id) OR (b.friend_user_id=? AND b.user_id=p.user_id)))) GROUP BY p.user_id ORDER BY xp DESC,p.display_name ASC LIMIT 100`).bind(adminEmailsJson,period,bounds.start,bounds.end,user.id,user.id,user.id).all<any>();
-          }
-          const list=rows.results||[];const rank=list.findIndex((r:any)=>r.user_id===user.id)+1;
-          return json({period,league,season:{startsAt:period==="lifetime"?null:bounds.start,endsAt:period==="lifetime"?null:bounds.end},you:{userId:user.id,xp:totalXp,rank:rank||null},leaderboard:list.map((r:any,i:number)=>({rank:i+1,userId:r.user_id,displayName:r.display_name,avatar:readAvatarConfig(r.avatar_json),xp:r.xp,isYou:r.user_id===user.id,isPro:!!r.is_pro}))});
-        }
+        const rankingLeaderboardsResponse = await handleRankingLeaderboardsRoute(request, env, url, user, {
+          periodBounds,
+          readAvatarConfig,
+          json,
+        });
+        if (rankingLeaderboardsResponse) return rankingLeaderboardsResponse;
         const rankingProfileResponse = await handleRankingProfileRoute(request, env, url, user.id, {
           periodBounds,
           readAvatarConfig,

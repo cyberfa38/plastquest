@@ -13,9 +13,10 @@ describe("PLAST Rounds admin report routes", () => {
     const prepare = vi.fn();
     const requireSession = vi.fn();
     const env = { DB: { prepare } };
-    const url = path("/api/admin/rounds/reports");
-    expect(await handleAdminRoundsReportsRoute(new Request(path("/api/rounds/reports")), env, url, json, requireSession, isAdmin, isRecord)).toBeNull();
-    expect(await handleAdminRoundsReportsRoute(new Request(url, { method: "POST" }), env, url, json, requireSession, isAdmin, isRecord)).toBeNull();
+    const unrelatedUrl = path("/api/rounds/reports");
+    const adminCollectionUrl = path("/api/admin/rounds/reports");
+    expect(await handleAdminRoundsReportsRoute(new Request(unrelatedUrl), env, unrelatedUrl, json, requireSession, isAdmin, isRecord)).toBeNull();
+    expect(await handleAdminRoundsReportsRoute(new Request(adminCollectionUrl, { method: "POST" }), env, adminCollectionUrl, json, requireSession, isAdmin, isRecord)).toBeNull();
     expect(requireSession).not.toHaveBeenCalled();
     expect(prepare).not.toHaveBeenCalled();
   });

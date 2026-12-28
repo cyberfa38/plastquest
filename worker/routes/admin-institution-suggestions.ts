@@ -3,7 +3,6 @@ import type { Env } from "../index";
 
 type JsonResponse = (body: unknown, status?: number) => Response;
 type SessionResult = (request: Request, env: Env, origin: string) => Promise<any>;
-type IsRecord = (value: unknown) => value is Record<string, any>;
 type IsAdmin = (user: { email?: string | null }) => boolean;
 
 export async function handleAdminInstitutionSuggestionsRoute(

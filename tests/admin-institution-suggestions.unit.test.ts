@@ -6,15 +6,14 @@ const path = (value: string) => new URL("https://app.test" + value);
 const admin = { id: "admin-1", email: "admin@example.test" };
 const session = vi.fn(async () => ({ ok: true, user: admin }));
 const isAdmin = (user: { email?: string | null }) => user.email === "admin@example.test";
-const isRecord = (value: unknown): value is Record<string, any> => !!value && typeof value === "object" && !Array.isArray(value);
 
 describe("admin institution suggestion routes", () => {
   it("ignores unrelated paths and methods without session or D1 access", async () => {
     const prepare = vi.fn();
     const requireSession = vi.fn();
     const env = { DB: { prepare } };
-    expect(await handleAdminInstitutionSuggestionsRoute(new Request(path("/api/institutions/suggest")), env, path("/api/institutions/suggest"), json, requireSession, isRecord, isAdmin)).toBeNull();
-    expect(await handleAdminInstitutionSuggestionsRoute(new Request(path("/api/admin/institutions/suggestions"), { method: "DELETE" }), env, path("/api/admin/institutions/suggestions"), json, requireSession, isRecord, isAdmin)).toBeNull();
+    expect(await handleAdminInstitutionSuggestionsRoute(new Request(path("/api/institutions/suggest")), env, path("/api/institutions/suggest"), json, requireSession, isAdmin)).toBeNull();
+    expect(await handleAdminInstitutionSuggestionsRoute(new Request(path("/api/admin/institutions/suggestions"), { method: "DELETE" }), env, path("/api/admin/institutions/suggestions"), json, requireSession, isAdmin)).toBeNull();
     expect(requireSession).not.toHaveBeenCalled();
     expect(prepare).not.toHaveBeenCalled();
   });
@@ -24,7 +23,7 @@ describe("admin institution suggestion routes", () => {
     const requireSession = vi.fn(async () => ({ ok: false, response: denied }));
     const prepare = vi.fn();
     const url = path("/api/admin/institutions/suggestions");
-    const response = await handleAdminInstitutionSuggestionsRoute(new Request(url), { DB: { prepare } }, url, json, requireSession, isRecord, isAdmin);
+    const response = await handleAdminInstitutionSuggestionsRoute(new Request(url), { DB: { prepare } }, url, json, requireSession, isAdmin);
     expect(response).toBe(denied);
     expect(prepare).not.toHaveBeenCalled();
 

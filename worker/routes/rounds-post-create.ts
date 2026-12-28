@@ -34,10 +34,12 @@ export async function handleRoundsPostCreateRoute(
     return json({ error: "privacy_attestation_required", version: privacyAttestationVersion }, 400);
   }
 
-  const requestedPostType = ["case", "technique", "complication", "question", "discussion"].includes(body.postType) ? body.postType : "";
+  const requestedPostTypeValue = body.postType as string;
+  const requestedPostType = ["case", "technique", "complication", "question", "discussion"].includes(requestedPostTypeValue) ? requestedPostTypeValue : "";
   const postType = requestedPostType === "discussion" ? "question" : requestedPostType;
-  const discussionCategory = ["general", "exam", "career", "education", "conference", "clinical"].includes(body.discussionCategory)
-    ? body.discussionCategory
+  const discussionCategoryValue = body.discussionCategory as string;
+  const discussionCategory = ["general", "exam", "career", "education", "conference", "clinical"].includes(discussionCategoryValue)
+    ? discussionCategoryValue
     : (requestedPostType === "discussion" ? "general" : "clinical");
   const title = typeof body.title === "string" ? body.title.trim() : "";
   const summary = typeof body.clinicalSummary === "string" ? body.clinicalSummary.trim() : "";
@@ -47,8 +49,8 @@ export async function handleRoundsPostCreateRoute(
   const anatomicalRegion = typeof body.anatomicalRegion === "string" ? body.anatomicalRegion.trim() : (requestedPostType === "discussion" ? "General" : "");
   const pathology = typeof body.pathology === "string" ? body.pathology.trim() : "";
   const flapMethod = typeof body.flapMethod === "string" ? body.flapMethod.trim() : "";
-  const ageRange = body.ageRange == null || body.ageRange === "" ? null : body.ageRange;
-  const sex = body.sex == null || body.sex === "" ? null : body.sex;
+  const ageRange = (body.ageRange == null || body.ageRange === "" ? null : body.ageRange) as string | null;
+  const sex = (body.sex == null || body.sex === "" ? null : body.sex) as string | null;
   const specialtyCategoryId = typeof body.specialtyCategoryId === "string" && body.specialtyCategoryId.trim()
     ? body.specialtyCategoryId.trim()
     : null;

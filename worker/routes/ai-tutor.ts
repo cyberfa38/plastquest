@@ -1,16 +1,16 @@
 import { claimAiIdempotency, completeAiIdempotency, releaseAiIdempotency, recordAiReliabilityMetric, sha256Key } from "../ai-reliability";
 import { AI_PROVIDER_OPTIONS, callGemini } from "../gemini-provider-engine";
 
-type TutorEnv = { DB?: any; GEMINI_API_KEY?: string; [key: string]: any };
+type TutorEnv = { DB?: any; GEMINI_API_KEY?: string };
 type TutorDependencies = {
-  requireSession: (request: Request, env: TutorEnv, origin: string) => Promise<any>;
-  getEntitlement: (env: TutorEnv, userId: string) => Promise<{ plan: "free" | "pro" }>;
-  aiDailyLimit: (env: TutorEnv, plan: "free" | "pro", feature: "ai_tutor") => number;
-  reserveAiUsage: (env: TutorEnv, userId: string, feature: "ai_tutor", limit: number) => Promise<any>;
-  settleAiReservation: (env: TutorEnv, userId: string, reservationId: string, outcome: "committed" | "released") => Promise<void>;
-  reserveGlobalAiUsage: (env: TutorEnv, feature: "ai_tutor", limit: number) => Promise<any>;
-  settleGlobalAiUsage: (env: TutorEnv, reservation: any, outcome: "committed" | "released") => Promise<void>;
-  globalAiDailyBudget: (env: TutorEnv) => number;
+  requireSession: (request: Request, env: any, origin: string) => Promise<any>;
+  getEntitlement: (env: any, userId: string) => Promise<{ plan: "free" | "pro" }>;
+  aiDailyLimit: (env: any, plan: "free" | "pro", feature: "ai_tutor") => number;
+  reserveAiUsage: (env: any, userId: string, feature: "ai_tutor", limit: number) => Promise<any>;
+  settleAiReservation: (env: any, userId: string, reservationId: string, outcome: "committed" | "released") => Promise<void>;
+  reserveGlobalAiUsage: (env: any, feature: "ai_tutor", limit: number) => Promise<any>;
+  settleGlobalAiUsage: (env: any, reservation: any, outcome: "committed" | "released") => Promise<void>;
+  globalAiDailyBudget: (env: any) => number;
   aiCapacityPausedPayload: () => unknown;
   json: (data: unknown, status?: number) => Response;
 };

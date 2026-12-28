@@ -1239,7 +1239,8 @@ export default {
           createId: () => crypto.randomUUID(),
           now: () => Date.now(),
         });
-        if (challengeLifecycleResponse) return challengeLifecycleResponse;        const rankingXpResponse = await handleRankingXpRoute(request, env, url, user, json, XP_CAPS, XP_GLOBAL_DAILY_CAP);
+        if (challengeLifecycleResponse) return challengeLifecycleResponse;
+        const rankingXpResponse = await handleRankingXpRoute(request, env, url, user, json, XP_CAPS, XP_GLOBAL_DAILY_CAP);
         if (rankingXpResponse) return rankingXpResponse;
         const rankingLeaderboardsResponse = await handleRankingLeaderboardsRoute(request, env, url, user, {
           periodBounds,

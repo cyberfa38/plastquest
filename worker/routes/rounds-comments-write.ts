@@ -13,7 +13,7 @@ export async function handleRoundsCommentsWriteRoute(
   isRoundsRecord: (value: unknown) => value is Record<string, unknown>,
   ensureSocialProfile: (env: Env, user: any) => Promise<any>,
   getPatientIdentifierWarnings: (values: string[]) => string[],
-  getRoundsContentWarnings: (env: Env, values: string[]) => string[],
+  getRoundsContentWarnings: (values: string[]) => string[],
   privacyAttestationVersion: string,
   createId: () => string,
 ): Promise<Response | null> {
@@ -47,7 +47,7 @@ export async function handleRoundsCommentsWriteRoute(
     if (commentBody.length < 1 || commentBody.length > 2000) return json({ error: "invalid_comment" }, 400);
     const warnings = getPatientIdentifierWarnings([commentBody]);
     if (warnings.length) return json({ error: "possible_patient_identifiers", matches: warnings }, 422);
-    const contentWarnings = getRoundsContentWarnings(env, [commentBody]);
+    const contentWarnings = getRoundsContentWarnings([commentBody]);
     if (contentWarnings.length) return json({ error: "content_not_allowed", matches: contentWarnings }, 422);
     const recentComments = await env.DB!.prepare(
       "SELECT COUNT(*) AS count FROM post_comments WHERE author_id=? AND created_at>=datetime('now','-1 day')",

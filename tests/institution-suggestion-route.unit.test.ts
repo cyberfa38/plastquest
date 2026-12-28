@@ -86,8 +86,9 @@ describe("institution suggestion route", () => {
     expect(insertArgs[5]).toBe("Example Medical University");
     expect(run).toHaveBeenCalledOnce();
     expect(response?.status).toBe(201);
-    expect(await response?.json()).toMatchObject({ suggested: true });
-    expect(typeof (await response?.json().catch(() => null))?.suggestionId).not.toBe("undefined");
+    const payload = await response?.json();
+    expect(payload).toMatchObject({ suggested: true });
+    expect(typeof (payload as any).suggestionId).toBe("string");
   });
 
   it("normalizes an invalid country code to null and an empty country name to null", async () => {

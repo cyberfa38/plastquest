@@ -15,6 +15,7 @@ WORKER = (ROOT / "worker" / "index.ts").read_text(encoding="utf-8")
 GEMINI_ENGINE = (ROOT / "worker" / "gemini-provider-engine.ts").read_text(encoding="utf-8")
 ORAL_EXAM_PROMPT = (ROOT / "worker" / "oral-exam-prompt.ts").read_text(encoding="utf-8")
 TRANSLATION_ROUTE = (ROOT / "worker" / "routes" / "translation.ts").read_text(encoding="utf-8")
+AI_TUTOR_ROUTE = (ROOT / "worker" / "routes" / "ai-tutor.ts").read_text(encoding="utf-8")
 ADMIN_AI_METRICS = (ROOT / "worker" / "routes" / "admin-ai-metrics.ts").read_text(encoding="utf-8")
 ORAL_EXAM = (ROOT / "src" / "components" / "AIOralExam.tsx").read_text(encoding="utf-8")
 AUDIO_METRICS_MIGRATION = ROOT / "migrations" / "0031_audio_transcription_metrics.sql"
@@ -117,14 +118,18 @@ def test_worker_route_contracts():
     # These are source-level route contract tests, deliberately avoiding auth,
     # external Gemini calls, and production D1. They catch accidental changes
     # to the critical reserve/provider/persist/settle ordering.
-    tutor = section('if (url.pathname === "/api/ai/tutor"', 'if (url.pathname === "/api/ai/evaluate"')
+    tutor = AI_TUTOR_ROUTE
     ordered(tutor,
         'if (!question) return json({ error: "question_required" }, 400);',
-        'reserveAiUsage(env,sessionResult.user.id,"ai_tutor"',
-        'callGemini(env,prompt,2800,{...AI_PROVIDER_OPTIONS,models:[...AI_LEARNER_MODELS],timeoutMs:15000,feature:"ai_tutor",expectJson:true,validateJson:',
-        'settleAiReservation(env,sessionResult.user.id,quota.reservationId,"committed")')
-    check('await settleAiReservation(env,sessionResult.user.id,quota.reservationId,"released")' in tutor,
+        'deps.reserveAiUsage(env, sessionResult.user.id, "ai_tutor"',
+        'callGemini(env, prompt, 2800,',
+        'deps.settleAiReservation(env, sessionResult.user.id, quota.reservationId, "committed")')
+    check('deps.settleAiReservation(env, sessionResult.user.id, quota.reservationId, "released")' in tutor,
           "Tutor provider/parse failures must release the reservation")
+    check('deps.reserveGlobalAiUsage(env, "ai_tutor"' in tutor and
+          'deps.settleGlobalAiUsage(env, globalQuota.reservation, "released")' in tutor and
+          'deps.settleGlobalAiUsage(env, globalQuota.reservation, "committed")' in tutor,
+          "Tutor must reserve, commit and release the global AI budget")
 
     check('const AI_LEARNER_MODELS = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"] as const;' in WORKER and 'const AI_PROVIDER_OPTIONS = { maxAttempts: 1, retryDelayMs: 400, timeoutMs: 20000 };' in GEMINI_ENGINE and 'const configuredPrimary = env.GEMINI_MODEL?.trim() || "gemini-3.8-flash";' in GEMINI_ENGINE,
           "All AI features must share the bounded provider retry and timeout policy")

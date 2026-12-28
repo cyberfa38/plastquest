@@ -28,7 +28,7 @@ export async function handleStudyRoomVisualRoutes(
             const sessionResult = await requireSession(request, env, url.origin);
             if (sessionResult.ok === false) return { ok: false as const, response: sessionResult.response };
             // Reuse the canonical role + admin-email decision used by entitlement handling.
-            const entitlement = await getEntitlement(env, sessionResult.user.id);
+            const entitlement = await getEntitlement(sessionResult.user.id);
             if (!entitlement.isAdmin) return { ok: false as const, response: json({ error: "forbidden" }, 403) };
             return { ok: true as const, user: sessionResult.user };
           };

@@ -15,7 +15,7 @@ describe("institution suggestion route", () => {
     const prepare = vi.fn();
     const env = { DB: { prepare } };
     expect(await handleInstitutionSuggestionRoute(request("/api/institutions/other", {}), env, path("/api/institutions/other"), user, json)).toBeNull();
-    expect(await handleInstitutionSuggestionRoute(request("/api/institutions/suggest", {}, "GET"), env, path("/api/institutions/suggest"), user, json)).toBeNull();
+    expect(await handleInstitutionSuggestionRoute(request("/api/institutions/suggest", undefined, "GET"), env, path("/api/institutions/suggest"), user, json)).toBeNull();
     expect(prepare).not.toHaveBeenCalled();
   });
 

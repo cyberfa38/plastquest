@@ -281,9 +281,9 @@ def test_worker_route_contracts():
           "settleGlobalAiUsage(env,globalQuota!,\"committed\")" in oral and
           "if(globalQuota&&!globalQuotaCommitted)await settleGlobalAiUsage" in oral,
           "Oral Exam must reserve every turn, commit valid generations and release failed turns")
-    check("aiDailyLimit(env,entitlement.plan,\"ai_tutor\")" in tutor and
-          "aiDailyLimit(env,entitlement.plan,\"ai_evaluator\")" in evaluator and
-          "aiDailyLimit(env,entitlement.plan,\"ai_oral_exam\")" in oral,
+    check('deps.aiDailyLimit(env, entitlement.plan, "ai_tutor")' in tutor and
+          'aiDailyLimit(env,entitlement.plan,"ai_evaluator")' in evaluator and
+          'aiDailyLimit(env,entitlement.plan,"ai_oral_exam")' in oral,
           "All routes must use validated environment-aware personal quota limits")
 
 

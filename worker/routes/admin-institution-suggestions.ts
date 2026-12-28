@@ -12,7 +12,6 @@ export async function handleAdminInstitutionSuggestionsRoute(
   url: URL,
   json: JsonResponse,
   requireSession: SessionResult,
-  isRecord: IsRecord,
   isAdmin: IsAdmin,
 ): Promise<Response | null> {
   if (url.pathname !== "/api/admin/institutions/suggestions" || !["GET", "POST"].includes(request.method)) return null;

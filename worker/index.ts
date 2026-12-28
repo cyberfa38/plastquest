@@ -1939,17 +1939,6 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
           }
         }
       }
-      if (url.pathname === "/api/ai/summary" && request.method === "GET") {
-        const sessionResult = await requireSession(request, env, url.origin);
-        if (sessionResult.ok === false) return sessionResult.response;
-        if (!env.DB) return json({ error: "database_not_configured" }, 503);
-        const user = sessionResult.user;
-        const overall = await env.DB.prepare("SELECT COUNT(*) AS total, AVG(score) AS average, MAX(score) AS best FROM ai_evaluations WHERE user_id = ?").bind(user.id).first<{total:number;average:number|null;best:number|null}>();
-        const byTopic = await env.DB.prepare("SELECT topic, COUNT(*) AS attempts, AVG(score) AS average, MAX(score) AS best FROM ai_evaluations WHERE user_id = ? GROUP BY topic ORDER BY average ASC").bind(user.id).all();
-        const recent = await env.DB.prepare("SELECT id, topic, score, created_at, weak_point_tags_json FROM ai_evaluations WHERE user_id = ? ORDER BY created_at DESC LIMIT 20").bind(user.id).all();
-        const entitlement=await getEntitlement(env,user.id);const ev=await readAiUsage(env,user.id,"ai_evaluator"),oral=await readAiUsage(env,user.id,"ai_oral_exam");
-        return json({overall,byTopic:byTopic.results,recent:recent.results,usage:{used:ev.used,limit:aiDailyLimit(env,entitlement.plan,"ai_evaluator"),plan:entitlement.plan,period:"weekly"}});
-      }
       if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
       return json({ error: "not_found" }, 404);
     }

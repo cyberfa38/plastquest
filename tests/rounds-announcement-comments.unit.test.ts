@@ -13,9 +13,10 @@ describe("PLAST Rounds announcement comments route", () => {
   it("does not claim unrelated paths or methods", async () => {
     const prepare = vi.fn();
     const env = { DB: { prepare } };
-    const url = new URL("https://app.test/api/rounds/announcements/a1/comments");
-    expect(await handleRoundsAnnouncementCommentsRoute(new Request("https://app.test/api/rounds/announcements"), env, url, json, session, isRecord, noPatientWarnings, noContentWarnings, uuid)).toBeNull();
-    expect(await handleRoundsAnnouncementCommentsRoute(new Request(url, { method: "PUT" }), env, url, json, session, isRecord, noPatientWarnings, noContentWarnings, uuid)).toBeNull();
+    const unrelatedUrl = new URL("https://app.test/api/rounds/announcements");
+    const commentsUrl = new URL("https://app.test/api/rounds/announcements/a1/comments");
+    expect(await handleRoundsAnnouncementCommentsRoute(new Request(unrelatedUrl), env, unrelatedUrl, json, session, isRecord, noPatientWarnings, noContentWarnings, uuid)).toBeNull();
+    expect(await handleRoundsAnnouncementCommentsRoute(new Request(commentsUrl, { method: "PUT" }), env, commentsUrl, json, session, isRecord, noPatientWarnings, noContentWarnings, uuid)).toBeNull();
     expect(prepare).not.toHaveBeenCalled();
   });
 

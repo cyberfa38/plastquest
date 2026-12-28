@@ -1141,7 +1141,7 @@ export default {
       if (announcementAdminResponse) return announcementAdminResponse;
 
       const adminInstitutionSuggestionsResponse = await handleAdminInstitutionSuggestionsRoute(
-        request, env, url, json, requireSession, isRoundsRecord,
+        request, env, url, json, requireSession,
         (user) => !!user.email && (env.TRANSLATION_METRICS_ADMIN_EMAILS || "").split(",").map(value => value.trim().toLowerCase()).filter(Boolean).includes(user.email.toLowerCase()),
       );
       if (adminInstitutionSuggestionsResponse) return adminInstitutionSuggestionsResponse;

@@ -28,7 +28,7 @@ describe("admin institution suggestion routes", () => {
     expect(prepare).not.toHaveBeenCalled();
 
     const nonAdmin = vi.fn(async () => ({ ok: true, user: { id: "user-1", email: "user@example.test" } }));
-    const forbidden = await handleAdminInstitutionSuggestionsRoute(new Request(url), { DB: { prepare } }, url, json, nonAdmin, isRecord, isAdmin);
+    const forbidden = await handleAdminInstitutionSuggestionsRoute(new Request(url), { DB: { prepare } }, url, json, nonAdmin, isAdmin);
     expect(forbidden?.status).toBe(403);
     expect(await forbidden?.json()).toEqual({ error: "forbidden" });
     expect(prepare).not.toHaveBeenCalled();
@@ -39,22 +39,22 @@ describe("admin institution suggestion routes", () => {
     const bind = vi.fn().mockReturnValue({ all });
     const prepare = vi.fn().mockReturnValue({ bind });
     const url = path("/api/admin/institutions/suggestions");
-    const response = await handleAdminInstitutionSuggestionsRoute(new Request(url), { DB: { prepare } }, url, json, session, isRecord, isAdmin);
+    const response = await handleAdminInstitutionSuggestionsRoute(new Request(url), { DB: { prepare } }, url, json, session, isAdmin);
     expect(bind).toHaveBeenCalledWith("pending", "pending");
     expect(await response?.json()).toEqual({ suggestions: [{ id: "suggestion-1" }] });
 
     const allUrl = path("/api/admin/institutions/suggestions?status=all");
-    await handleAdminInstitutionSuggestionsRoute(new Request(allUrl), { DB: { prepare } }, allUrl, json, session, isRecord, isAdmin);
+    await handleAdminInstitutionSuggestionsRoute(new Request(allUrl), { DB: { prepare } }, allUrl, json, session, isAdmin);
     expect(bind).toHaveBeenLastCalledWith("all", "all");
   });
 
   it("rejects malformed JSON and invalid actions before looking up a suggestion", async () => {
     const prepare = vi.fn();
     const url = path("/api/admin/institutions/suggestions");
-    const malformed = await handleAdminInstitutionSuggestionsRoute(new Request(url, { method: "POST", body: "{" }), { DB: { prepare } }, url, json, session, isRecord, isAdmin);
+    const malformed = await handleAdminInstitutionSuggestionsRoute(new Request(url, { method: "POST", body: "{" }), { DB: { prepare } }, url, json, session, isAdmin);
     expect(malformed?.status).toBe(400);
     expect(await malformed?.json()).toEqual({ error: "invalid_json" });
-    const invalid = await handleAdminInstitutionSuggestionsRoute(new Request(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: "", action: "approve" }) }), { DB: { prepare } }, url, json, session, isRecord, isAdmin);
+    const invalid = await handleAdminInstitutionSuggestionsRoute(new Request(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: "", action: "approve" }) }), { DB: { prepare } }, url, json, session, isAdmin);
     expect(invalid?.status).toBe(400);
     expect(await invalid?.json()).toEqual({ error: "invalid_action" });
     expect(prepare).not.toHaveBeenCalled();
@@ -64,14 +64,14 @@ describe("admin institution suggestion routes", () => {
     const first = vi.fn().mockResolvedValue(null);
     const prepare = vi.fn().mockReturnValue({ bind: vi.fn().mockReturnValue({ first }) });
     const url = path("/api/admin/institutions/suggestions");
-    const missing = await handleAdminInstitutionSuggestionsRoute(new Request(url, { method: "POST", body: JSON.stringify({ id: "missing", action: "approve" }) }), { DB: { prepare } }, url, json, session, isRecord, isAdmin);
+    const missing = await handleAdminInstitutionSuggestionsRoute(new Request(url, { method: "POST", body: JSON.stringify({ id: "missing", action: "approve" }) }), { DB: { prepare } }, url, json, session, isAdmin);
     expect(missing?.status).toBe(404);
     expect(await missing?.json()).toEqual({ error: "suggestion_not_found" });
 
     const run = vi.fn().mockResolvedValue({});
     const bind = vi.fn().mockReturnValue({ run });
     const rejectPrepare = vi.fn().mockReturnValueOnce({ bind: vi.fn().mockReturnValue({ first: vi.fn().mockResolvedValue({ id: "s1" }) }) }).mockReturnValueOnce({ bind });
-    const rejected = await handleAdminInstitutionSuggestionsRoute(new Request(url, { method: "POST", body: JSON.stringify({ id: "s1", action: "reject" }) }), { DB: { prepare: rejectPrepare } }, url, json, session, isRecord, isAdmin);
+    const rejected = await handleAdminInstitutionSuggestionsRoute(new Request(url, { method: "POST", body: JSON.stringify({ id: "s1", action: "reject" }) }), { DB: { prepare: rejectPrepare } }, url, json, session, isAdmin);
     expect(rejectPrepare).toHaveBeenNthCalledWith(2, "UPDATE institution_suggestions SET status='rejected',reviewed_at=CURRENT_TIMESTAMP WHERE id=? AND status='pending'");
     expect(bind).toHaveBeenCalledWith("s1");
     expect(await rejected?.json()).toEqual({ reviewed: true, status: "rejected" });
@@ -89,7 +89,7 @@ describe("admin institution suggestion routes", () => {
       .mockReturnValueOnce({ bind: updateBind });
     const batch = vi.fn().mockResolvedValue([]);
     const url = path("/api/admin/institutions/suggestions");
-    const response = await handleAdminInstitutionSuggestionsRoute(new Request(url, { method: "POST", body: JSON.stringify({ id: "s1", action: "approve" }) }), { DB: { prepare, batch } }, url, json, session, isRecord, isAdmin);
+    const response = await handleAdminInstitutionSuggestionsRoute(new Request(url, { method: "POST", body: JSON.stringify({ id: "s1", action: "approve" }) }), { DB: { prepare, batch } }, url, json, session, isAdmin);
     expect(insertBind).toHaveBeenCalledWith("admin:s1", "hospital", "TR", "Türkiye", "  Example Hospital  ", "example hospital", "s1");
     expect(updateBind).toHaveBeenCalledWith("s1");
     expect(batch).toHaveBeenCalledOnce();

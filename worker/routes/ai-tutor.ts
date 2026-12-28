@@ -1,9 +1,10 @@
 import { claimAiIdempotency, completeAiIdempotency, releaseAiIdempotency, recordAiReliabilityMetric, sha256Key } from "../ai-reliability";
 import { AI_PROVIDER_OPTIONS, callGemini } from "../gemini-provider-engine";
+import type { Env } from "../index";
 
-type TutorEnv = { DB?: any; GEMINI_API_KEY?: string };
+type TutorEnv = Env;
 type TutorDependencies = {
-  requireSession: (request: Request, env: any, origin: string) => Promise<any>;
+  requireSession: (request: Request, env: Env, origin: string) => Promise<any>;
   getEntitlement: (env: any, userId: string) => Promise<{ plan: "free" | "pro" }>;
   aiDailyLimit: (env: any, plan: "free" | "pro", feature: "ai_tutor") => number;
   reserveAiUsage: (env: any, userId: string, feature: "ai_tutor", limit: number) => Promise<any>;

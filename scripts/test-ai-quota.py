@@ -216,7 +216,7 @@ def test_worker_route_contracts():
         check(fragment in evaluator, f"Evaluator failure refund/idempotency contract missing: {fragment}")
 
     oral = section('if (url.pathname === "/api/ai/oral-exam" && request.method === "POST")',
-                   'if (url.pathname === "/api/ai/summary"')
+                   'if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);')
     check('stage==="start"\n          ? await reserveAiUsage(env,sessionResult.user.id,"ai_oral_exam",oralExamLimit)' in oral,
           "Oral Exam must reserve quota only at start")
     check('reservationId:null as string|null' in oral,

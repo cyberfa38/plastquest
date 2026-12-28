@@ -53,4 +53,16 @@ describe("friend challenge lifecycle routes", () => {
     expect(await response?.json()).toEqual({ error: "unsupported_or_unavailable_boss_world" });
     expect(h.prepare).not.toHaveBeenCalled();
   });
+
+  it("requires an accepted friendship before creating a challenge", async () => {
+    const h = harness();
+    h.statement.first.mockResolvedValue(null);
+    const response = await h.run(req("/api/challenges", "POST", {
+      friendUserId: "friend-1", challengeType: "boss", title: "Boss battle", worldId: "world-1",
+    }));
+    expect(response?.status).toBe(403);
+    expect(await response?.json()).toEqual({ error: "friendship_required" });
+    expect(h.statement.bind).toHaveBeenCalledWith(user.id, "friend-1");
+    expect(h.statement.run).not.toHaveBeenCalled();
+  });
 });

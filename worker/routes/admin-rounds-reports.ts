@@ -15,7 +15,7 @@ export async function handleAdminRoundsReportsRoute(
   isAdmin: IsAdmin,
   isRecord: IsRecord,
 ): Promise<Response | null> {
-  const reportMatch = url.pathname.match(/^\\/api\\/admin\\/rounds\\/reports\\/([^/]+)$/);
+  const reportMatch = url.pathname.match(/^\/api\/admin\/rounds\/reports\/([^/]+)$/);
   if (!(url.pathname === "/api/admin/rounds/reports" && request.method === "GET") &&
       !(reportMatch && request.method === "POST")) return null;
 

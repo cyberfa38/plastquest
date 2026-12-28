@@ -20,7 +20,7 @@ export async function handleInstitutionSuggestionRoute(
   let body: any;
   try { body = await request.json(); } catch { return json({ error: "invalid_json" }, 400); }
   const type = String(body.type || "");
-  const name = typeof body.name === "string" ? body.name.trim().replace(/\\s+/g, " ") : "";
+  const name = typeof body.name === "string" ? body.name.trim().replace(/\s+/g, " ") : "";
   const countryName = typeof body.countryName === "string" ? body.countryName.trim().slice(0, 100) : "";
   const countryCode = typeof body.countryCode === "string" && /^[A-Z]{2}$/i.test(body.countryCode.trim())
     ? body.countryCode.trim().toUpperCase()

@@ -6,7 +6,7 @@ type ChallengeDeps = {
   getBossWorlds: () => Array<{ id: string }>;
   getBossWorldQuestionCounts: (level: "board-candidate") => Promise<Record<string, number>>;
   buildBossSession: (worldId: string, level: "board-candidate") => Promise<{ world: unknown; level: string; questions: Array<{ correct: number; feedback: string; options: string[]; [key: string]: any }> }>;
-  xpCaps: { case: { daily: number } };
+  xpCaps: Record<string, { amount: number; daily: number }>; 
   xpGlobalDailyCap: number;
   recordVerifiedActivityAndSyncStreak: (userId: string, source: "challenge") => Promise<any>;
   createId: () => string;

@@ -29,6 +29,7 @@ import { handleRoundsAnnouncementsRoute } from "./routes/rounds-announcements";
 import { handleRoundsNotificationsRoute } from "./routes/rounds-notifications";
 import { handleRoundsPollsRoute } from "./routes/rounds-polls";
 import { handleChallengesWorldsRoute } from "./routes/challenges-worlds";
+import { handleChallengesFriendsRoute } from "./routes/challenges-friends";
 import { handleMemberProfessionalProfileRoute } from "./routes/member-professional-profile";
 import { handleAccountDisplayNameRoute } from "./routes/account-display-name";
 import { handleAccountAvatarRoute } from "./routes/account-avatar";
@@ -1732,10 +1733,8 @@ export default {
           const streak=await recordVerifiedActivityAndSyncStreak(env,user.id,"boss");
           return json({score,maxScore,awardedXP,duplicate:false,streak});
         }
-        if(url.pathname==="/api/challenges/friends" && request.method==="GET"){
-          const rows=await env.DB!.prepare("SELECT p.user_id,p.display_name FROM member_friends f JOIN member_profiles p ON p.user_id=f.friend_user_id WHERE f.user_id=? AND f.status='accepted' ORDER BY p.display_name").bind(user.id).all<{user_id:string;display_name:string}>();
-          return json({friends:rows.results||[]});
-        }
+        const challengesFriendsResponse = await handleChallengesFriendsRoute(request, env, url, user, json);
+        if (challengesFriendsResponse) return challengesFriendsResponse;
         const challengesWorldsResponse = await handleChallengesWorldsRoute(request, url, json);
         if (challengesWorldsResponse) return challengesWorldsResponse;
         if(url.pathname==="/api/challenges" && request.method==="GET"){

@@ -33,7 +33,7 @@ export async function handleBossExamsRoute(
           if(isStaticCaseBossWorld(worldId)&&level!=="board-candidate")return json({error:"case_boss_requires_board_candidate_level"},400);
           const world=getBossWorlds().find(item=>item.id===worldId);
           if(!world&&!isStaticCaseBossWorld(worldId))return json({error:"boss_world_not_found"},404);
-          const session=isStaticCaseBossWorld(worldId)?buildStaticCaseBossSession(worldId,level as BossLevel):await buildBossSession(worldId,level as BossLevel);
+          const session: { world: unknown; level: BossLevel; caseBrief: string; questions: Array<{ correct: number; feedback: string; options: string[]; criticalSafety?: boolean; [key: string]: any }> } = isStaticCaseBossWorld(worldId)?buildStaticCaseBossSession(worldId,level as BossLevel):await buildBossSession(worldId,level as BossLevel);
           const safeSession={world:session.world,level:session.level,caseBrief:session.caseBrief,questions:session.questions.map(({correct,feedback,...question})=>({...question,correct:-1,feedback:""}))};
           const answerKey=JSON.stringify(session.questions.map(question=>({correct:question.correct,optionCount:question.options.length,feedback:question.feedback,criticalSafety:question.criticalSafety===true})));
           const attemptId=createId();

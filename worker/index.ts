@@ -28,6 +28,7 @@ import { handleRoundsCategoriesRoute } from "./routes/rounds-categories";
 import { handleRoundsAnnouncementsRoute } from "./routes/rounds-announcements";
 import { handleRoundsAnnouncementCommentsRoute } from "./routes/rounds-announcement-comments";
 import { handleRoundsAnnouncementAdminRoute } from "./routes/rounds-announcement-admin";
+import { handleAdminInstitutionSuggestionsRoute } from "./routes/admin-institution-suggestions";
 import { handleRoundsNotificationsRoute } from "./routes/rounds-notifications";
 import { handleRoundsPollsRoute } from "./routes/rounds-polls";
 import { handleChallengesWorldsRoute } from "./routes/challenges-worlds";
@@ -1139,33 +1140,11 @@ export default {
       );
       if (announcementAdminResponse) return announcementAdminResponse;
 
-      if(url.pathname==="/api/admin/institutions/suggestions"&&(request.method==="GET"||request.method==="POST")){
-        const sessionResult=await requireSession(request,env,url.origin);if(sessionResult.ok===false)return sessionResult.response;
-        const admins=(env.TRANSLATION_METRICS_ADMIN_EMAILS||"").split(",").map(x=>x.trim().toLowerCase()).filter(Boolean);
-        if(!sessionResult.user.email||!admins.includes(sessionResult.user.email.toLowerCase()))return json({error:"forbidden"},403);
-        if(request.method==="GET"){
-          const status=url.searchParams.get("status")==="all"?"all":"pending";
-          const rows=await env.DB!.prepare("SELECT s.id,s.suggested_by AS suggestedBy,s.institution_type AS type,s.country_name AS countryName,s.country_code AS countryCode,s.institution_name AS name,s.status,s.created_at AS createdAt,p.display_name AS suggestedByName FROM institution_suggestions s LEFT JOIN member_profiles p ON p.user_id=s.suggested_by WHERE (?='all' OR s.status=?) ORDER BY CASE WHEN s.status='pending' THEN 0 ELSE 1 END,s.created_at DESC LIMIT 200").bind(status,status).all<any>();
-          return json({suggestions:rows.results||[]});
-        }
-        let body:any;try{body=await request.json()}catch{return json({error:"invalid_json"},400)}
-        const id=typeof body.id==="string"?body.id:"";const action=body.action;
-        if(!id||!["approve","reject"].includes(action))return json({error:"invalid_action"},400);
-        const suggestion=await env.DB!.prepare("SELECT * FROM institution_suggestions WHERE id=? AND status='pending'").bind(id).first<any>();
-        if(!suggestion)return json({error:"suggestion_not_found"},404);
-        if(action==="reject"){
-          await env.DB!.prepare("UPDATE institution_suggestions SET status='rejected',reviewed_at=CURRENT_TIMESTAMP WHERE id=? AND status='pending'").bind(id).run();
-          return json({reviewed:true,status:"rejected"});
-        }
-        const normalized=String(suggestion.institution_name||"").trim().toLocaleLowerCase("en-US");
-        const institutionId="admin:"+id;
-        await env.DB!.batch([
-          env.DB!.prepare("INSERT INTO institutions(id,institution_type,country_code,country_name,official_name,normalized_name,source_name,source_url,source_record_id,verification_status,last_verified_at) VALUES(?,?,?,?,?,?,'admin-reviewed',NULL,?,'verified',CURRENT_TIMESTAMP) ON CONFLICT(source_name,source_record_id) DO NOTHING")
-            .bind(institutionId,suggestion.institution_type,suggestion.country_code||null,suggestion.country_name,suggestion.institution_name,normalized,id),
-          env.DB!.prepare("UPDATE institution_suggestions SET status='approved',reviewed_at=CURRENT_TIMESTAMP WHERE id=? AND status='pending'").bind(id)
-        ]);
-        return json({reviewed:true,status:"approved",institutionId});
-      }
+      const adminInstitutionSuggestionsResponse = await handleAdminInstitutionSuggestionsRoute(
+        request, env, url, json, requireSession,
+        (user) => !!user.email && (env.TRANSLATION_METRICS_ADMIN_EMAILS || "").split(",").map(value => value.trim().toLowerCase()).filter(Boolean).includes(user.email.toLowerCase()),
+      );
+      if (adminInstitutionSuggestionsResponse) return adminInstitutionSuggestionsResponse;
       const adminRoundsReportMatch=url.pathname.match(/^\/api\/admin\/rounds\/reports\/([^/]+)$/);
       if(url.pathname==="/api/admin/rounds/reports"&&request.method==="GET"){
         const sessionResult=await requireSession(request,env,url.origin);

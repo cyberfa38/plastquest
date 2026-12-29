@@ -1,11 +1,5 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { handleAiTutorRoute } from "../worker/routes/ai-tutor";
-import { callGemini } from "../worker/gemini-provider-engine";
-
-vi.mock("../worker/gemini-provider-engine", () => ({
-  AI_PROVIDER_OPTIONS: {},
-  callGemini: vi.fn(),
-}));
 
 describe("AI tutor route", () => {
   const makeDependencies = (overrides: Record<string, unknown> = {}) => ({
@@ -19,10 +13,10 @@ describe("AI tutor route", () => {
     globalAiDailyBudget: vi.fn().mockReturnValue(400),
     aiCapacityPausedPayload: vi.fn().mockReturnValue({ error: "ai_capacity_temporarily_paused" }),
     json: (body: unknown, status = 200) => Response.json(body, { status }),
+    callGemini: vi.fn().mockResolvedValue({ text: JSON.stringify({ answer: "stub answer" }), model: "gemini-test" }),
     ...overrides,
   });
 
-  beforeEach(() => vi.mocked(callGemini).mockReset());
 
   it("ignores unrelated paths and methods", async () => {
     const deps = makeDependencies();
@@ -65,7 +59,7 @@ describe("AI tutor route", () => {
     expect(result?.status).toBe(503);
     expect(deps.settleAiReservation).toHaveBeenCalledWith(expect.anything(), "user-1", "user-reservation", "released");
     expect(deps.aiCapacityPausedPayload).toHaveBeenCalledOnce();
-    expect(callGemini).not.toHaveBeenCalled();
+    expect(deps.callGemini).not.toHaveBeenCalled();
   });
 
   it("generates a response and commits both reservations", async () => {
@@ -80,8 +74,7 @@ describe("AI tutor route", () => {
       sourceBasis: "General knowledge",
       followUpQuestion: "",
     };
-    vi.mocked(callGemini).mockResolvedValue({ text: JSON.stringify(response), model: "gemini-test" } as any);
-    const deps = makeDependencies();
+    const deps = makeDependencies({ callGemini: vi.fn().mockResolvedValue({ text: JSON.stringify(response), model: "gemini-test" }) });
     const result = await handleAiTutorRoute(new Request(url, { method: "POST", body: JSON.stringify({ question: "Explain the ALT flap." }) }), { GEMINI_API_KEY: "test" }, url, deps);
     expect(result?.status).toBe(200);
     expect(await result?.json()).toEqual({ response, usage: { limit: 10000, plan: "pro" } });

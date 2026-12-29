@@ -17,6 +17,7 @@ ORAL_EXAM_PROMPT = (ROOT / "worker" / "oral-exam-prompt.ts").read_text(encoding=
 TRANSLATION_ROUTE = (ROOT / "worker" / "routes" / "translation.ts").read_text(encoding="utf-8")
 AI_TUTOR_ROUTE = (ROOT / "worker" / "routes" / "ai-tutor.ts").read_text(encoding="utf-8")
 AI_EVALUATOR_ROUTE = (ROOT / "worker" / "routes" / "ai-evaluate.ts").read_text(encoding="utf-8")
+AUDIO_SYNTHESIZE_ROUTE = (ROOT / "worker" / "routes" / "audio-synthesize.ts").read_text(encoding="utf-8")
 ADMIN_AI_METRICS = (ROOT / "worker" / "routes" / "admin-ai-metrics.ts").read_text(encoding="utf-8")
 ORAL_EXAM = (ROOT / "src" / "components" / "AIOralExam.tsx").read_text(encoding="utf-8")
 AUDIO_METRICS_MIGRATION = ROOT / "migrations" / "0031_audio_transcription_metrics.sql"
@@ -131,6 +132,21 @@ def test_worker_route_contracts():
           'deps.settleGlobalAiUsage(env, globalQuota.reservation, "released")' in tutor and
           'deps.settleGlobalAiUsage(env, globalQuota.reservation, "committed")' in tutor,
           "Tutor must reserve, commit and release the global AI budget")
+
+    tts = AUDIO_SYNTHESIZE_ROUTE
+    ordered(tts,
+        'if (!env.DB) return json({ error: "database_not_configured" }, 503);',
+        'if (!env.GOOGLE_TTS_API_KEY) return json({ error: "cloud_tts_not_configured", fallback: "native" }, 503);',
+        'const monthlyLimit = entitlement.plan === "pro" ? 100000 : 30000;',
+        'const platformReserved = (reserved[2]?.meta?.changes || 0) === 1;',
+        'const userReserved = (reserved[3]?.meta?.changes || 0) === 1;',
+        'const providerResponse = await deps.fetchProvider(',
+        'committed = true;',
+        'if (!committed)')
+    check('<=900000' in tts and 'Chirp3-HD-' in tts and 'fallback: "native"' in tts,
+          "Cloud TTS must preserve platform/user caps, voice selection and native fallback")
+    check('handleAudioSynthesizeRoute' in WORKER and 'handleAudioSynthesizeRoute(request, env, url' in WORKER,
+          "Cloud TTS must be routed through the extracted handler")
 
     check('const AI_LEARNER_MODELS = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"] as const;' in WORKER and 'const AI_PROVIDER_OPTIONS = { maxAttempts: 1, retryDelayMs: 400, timeoutMs: 20000 };' in GEMINI_ENGINE and 'const configuredPrimary = env.GEMINI_MODEL?.trim() || "gemini-3.8-flash";' in GEMINI_ENGINE,
           "All AI features must share the bounded provider retry and timeout policy")

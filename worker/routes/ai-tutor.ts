@@ -14,6 +14,7 @@ type TutorDependencies = {
   globalAiDailyBudget: (env: any) => number;
   aiCapacityPausedPayload: () => unknown;
   json: (data: unknown, status?: number) => Response;
+  callGemini: typeof callGemini;
 };
 
 const AI_LEARNER_MODELS = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"] as const;
@@ -78,7 +79,7 @@ Return ONLY valid JSON with exactly these keys: {"answer":"direct specialist-lev
   const requestId = crypto.randomUUID();
   let failureStage = "provider";
   try {
-    const generated = await callGemini(env, prompt, 2800, {
+    const generated = await deps.callGemini(env, prompt, 2800, {
       ...AI_PROVIDER_OPTIONS,
       models: [...AI_LEARNER_MODELS],
       timeoutMs: 15000,

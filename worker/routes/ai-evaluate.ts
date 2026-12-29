@@ -66,7 +66,7 @@ export async function handleAiEvaluateRoute(
   const globalQuotaResult = await deps.reserveGlobalAiUsage(env, "ai_evaluator", deps.globalAiDailyBudget(env));
   if (!globalQuotaResult.ok) {
     await deps.settleAiReservation(env, user.id, quota.reservationId, "released");
-    await releaseAiIdempotency(env.DB!, idempotencyClaim).catch(() => {});
+    await deps.releaseAiIdempotency(env.DB!, idempotencyClaim).catch(() => {});
     await deps.recordAiReliabilityMetric(env.DB!, { feature: "ai_evaluator", event: "global_budget_exhausted" });
     return json(deps.aiCapacityPausedPayload(), 503);
   }
@@ -107,7 +107,7 @@ export async function handleAiEvaluateRoute(
   } catch (error) {
     if (!globalQuotaCommitted) await deps.settleGlobalAiUsage(env, globalQuota, "released").catch(() => {});
     await deps.settleAiReservation(env, user.id, quota.reservationId, "released");
-    await releaseAiIdempotency(env.DB!, idempotencyClaim).catch(() => {});
+    await deps.releaseAiIdempotency(env.DB!, idempotencyClaim).catch(() => {});
     const requestId = crypto.randomUUID();
     console.error("ai_evaluator_provider_failure", JSON.stringify({ requestId, topic: topic || "General", error: error instanceof Error ? error.message : "unknown" }));
     return json({ error: "ai_temporarily_unavailable", message: error instanceof Error && error.message === "gemini_models_cooling_down" ? "AI capacity is temporarily paused because all available models are cooling down. Your answer is saved; please try again shortly." : "The evaluation could not be completed right now. Your answer is saved; please try again shortly.", requestId }, 502);
@@ -116,12 +116,12 @@ export async function handleAiEvaluateRoute(
   try { evaluation = JSON.parse(outputText); }
   catch {
     await deps.settleAiReservation(env, user.id, quota.reservationId, "released");
-    await releaseAiIdempotency(env.DB!, idempotencyClaim).catch(() => {});
+    await deps.releaseAiIdempotency(env.DB!, idempotencyClaim).catch(() => {});
     return json({ error: "ai_response_not_json" }, 502);
   }
   if (!deps.isValidEvaluationReport(evaluation)) {
     await deps.settleAiReservation(env, user.id, quota.reservationId, "released");
-    await releaseAiIdempotency(env.DB!, idempotencyClaim).catch(() => {});
+    await deps.releaseAiIdempotency(env.DB!, idempotencyClaim).catch(() => {});
     return json({ error: "ai_response_schema_invalid" }, 502);
   }
   evaluation.score = Math.round(evaluation.score * 10) / 10;
@@ -133,7 +133,7 @@ export async function handleAiEvaluateRoute(
       .bind(evaluationId, user.id, topic || "General", question, answer, evaluation.score, JSON.stringify(evaluation), JSON.stringify(evaluation.weakPointTags)).run();
   } catch (error) {
     await deps.settleAiReservation(env, user.id, quota.reservationId, "released");
-    await releaseAiIdempotency(env.DB!, idempotencyClaim).catch(() => {});
+    await deps.releaseAiIdempotency(env.DB!, idempotencyClaim).catch(() => {});
     console.error("ai_evaluation_save_failed", error instanceof Error ? error.message : "unknown");
     return json({ error: "ai_evaluation_save_failed", message: "Your evaluation could not be saved. Your weekly evaluation credit has not been consumed." }, 503);
   }

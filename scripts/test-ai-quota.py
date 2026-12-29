@@ -279,15 +279,14 @@ def test_worker_route_contracts():
           "Global capacity pauses must use the stable client error and aggregate admin metric")
     check("reserveGlobalAiUsage" in AI_TUTOR_ROUTE and "settleGlobalAiUsage" in AI_TUTOR_ROUTE,
           "Global capacity reservation lifecycle missing from extracted AI Tutor route")
-    evaluator_route = section('if (url.pathname === "/api/ai/evaluate"', 'if (url.pathname === "/api/ai/oral-exam"')
-    check("reserveGlobalAiUsage" in evaluator_route and "settleGlobalAiUsage" in evaluator_route,
-          "Global capacity reservation lifecycle missing from AI Evaluator route")
+    check("deps.reserveGlobalAiUsage" in AI_EVALUATOR_ROUTE and "deps.settleGlobalAiUsage" in AI_EVALUATOR_ROUTE,
+          "Global capacity reservation lifecycle missing from extracted AI Evaluator route")
     check("reserveGlobalAiUsage(env,\"ai_oral_exam\",globalLimit)" in oral and
           "settleGlobalAiUsage(env,globalQuota!,\"committed\")" in oral and
           "if(globalQuota&&!globalQuotaCommitted)await settleGlobalAiUsage" in oral,
           "Oral Exam must reserve every turn, commit valid generations and release failed turns")
     check('deps.aiDailyLimit(env, entitlement.plan, "ai_tutor")' in tutor and
-          'aiDailyLimit(env,entitlement.plan,"ai_evaluator")' in evaluator and
+          'deps.aiDailyLimit(env, entitlement.plan, "ai_evaluator")' in AI_EVALUATOR_ROUTE and
           'aiDailyLimit(env,entitlement.plan,"ai_oral_exam")' in oral,
           "All routes must use validated environment-aware personal quota limits")
 

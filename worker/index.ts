@@ -1321,7 +1321,8 @@ export default {
         now: () => new Date().toISOString(),
         json,
       });
-      if (a      const audioTranscribeResponse = await handleAudioTranscribeRoute(request, env, url, {
+      if (audioTranscriptionUsageResponse) return audioTranscriptionUsageResponse;
+      const audioTranscribeResponse = await handleAudioTranscribeRoute(request, env, url, {
         requireSession: (req, routeEnv, origin) => requireSession(req, routeEnv, origin),
         getEntitlement,
         audioWeekKey,

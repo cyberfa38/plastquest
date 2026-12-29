@@ -828,10 +828,8 @@ export default {
         getPatientIdentifierWarnings, getRoundsContentWarnings, uuidV7
       );
       if (announcementCommentsResponse) return announcementCommentsResponse;
-      if(url.pathname==="/api/rounds/announcements"&&request.method==="GET"){
-        const sessionResult=await requireSession(request,env,url.origin);if(sessionResult.ok===false)return sessionResult.response;
-        return (await handleRoundsAnnouncementsRoute(request,env,url,json))!;
-      }
+      const announcementsResponse = await handleRoundsAnnouncementsRoute(request, env, url, json, requireSession);
+      if (announcementsResponse) return announcementsResponse;
       const announcementAdminResponse = await handleRoundsAnnouncementAdminRoute(
         request, env, url, json, requireSession, isRoundsRecord, roundsAnnouncementsAdmin, uuidV7
       );

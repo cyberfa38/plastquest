@@ -32,6 +32,7 @@ import { handleRoundsPostCreateRoute } from "./routes/rounds-post-create";
 import { handleRoundsAnnouncementAdminRoute } from "./routes/rounds-announcement-admin";
 import { handleAdminInstitutionSuggestionsRoute } from "./routes/admin-institution-suggestions";
 import { handleAdminRoundsReportsRoute } from "./routes/admin-rounds-reports";
+import { handleRoundsAdminDeleteRoute } from "./routes/rounds-admin-delete";
 import { handleRoundsNotificationsRoute } from "./routes/rounds-notifications";
 import { handleRoundsPollsRoute } from "./routes/rounds-polls";
 import { handleChallengesWorldsRoute } from "./routes/challenges-worlds";
@@ -806,21 +807,8 @@ export default {
       );
       if (roundsReportsWriteResponse) return roundsReportsWriteResponse;
 
-      const adminRoundsPostDeleteMatch=url.pathname.match(/^\/api\/admin\/rounds\/posts\/([^/]+)$/);
-      const adminRoundsCommentDeleteMatch=url.pathname.match(/^\/api\/admin\/rounds\/comments\/([^/]+)$/);
-      if((adminRoundsPostDeleteMatch||adminRoundsCommentDeleteMatch)&&request.method==="DELETE"){
-        const sessionResult=await requireSession(request,env,url.origin);
-        if(sessionResult.ok===false)return sessionResult.response;
-        const admins=(env.TRANSLATION_METRICS_ADMIN_EMAILS||"").split(",").map(x=>x.trim().toLowerCase()).filter(Boolean);
-        if(!sessionResult.user.email||!admins.includes(sessionResult.user.email.toLowerCase()))return json({error:"forbidden"},403);
-        const contentId=decodeURIComponent((adminRoundsPostDeleteMatch||adminRoundsCommentDeleteMatch)![1]);
-        const isPost=!!adminRoundsPostDeleteMatch;
-        const result=isPost
-          ?await env.DB!.prepare("UPDATE social_posts SET moderation_status='removed',deleted_at=COALESCE(deleted_at,CURRENT_TIMESTAMP),updated_at=CURRENT_TIMESTAMP WHERE id=? AND deleted_at IS NULL").bind(contentId).run()
-          :await env.DB!.prepare("UPDATE post_comments SET moderation_status='removed',deleted_at=COALESCE(deleted_at,CURRENT_TIMESTAMP),updated_at=CURRENT_TIMESTAMP WHERE id=? AND deleted_at IS NULL").bind(contentId).run();
-        if(!result.meta?.changes)return json({error:isPost?"post_not_found":"comment_not_found"},404);
-        return json({deleted:true,kind:isPost?"post":"comment"});
-      }
+      const roundsAdminDeleteResponse = await handleRoundsAdminDeleteRoute(request, env, url, json, requireSession, (user) => !!user.email && (env.TRANSLATION_METRICS_ADMIN_EMAILS || "").split(",").map(value => value.trim().toLowerCase()).filter(Boolean).includes(user.email.toLowerCase()));
+      if (roundsAdminDeleteResponse) return roundsAdminDeleteResponse;
 
       const roundsAnnouncementsAdmin=(user:SessionUser)=>!!user.email&&(env.TRANSLATION_METRICS_ADMIN_EMAILS||"").split(",").map(x=>x.trim().toLowerCase()).filter(Boolean).includes(user.email.toLowerCase());
       const announcementCommentsResponse = await handleRoundsAnnouncementCommentsRoute(

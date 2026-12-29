@@ -111,7 +111,8 @@ describe("audio transcription route", () => {
     expect(await result?.json()).toMatchObject({ error: "transcription_empty" });
     const reservationSql = database.DB.prepare.mock.calls.find(([sql]: [string]) => sql.includes("INSERT INTO audio_transcription_reservations"))?.[0];
     expect(reservationSql).toContain("<?");
-    expect(database.DB.batch.mock.calls[0][0][2].bind.mock.calls[0]).toContain(10000);
+    const reservationPrepare = database.DB.prepare.mock.results.find((result: any, index: number) => database.DB.prepare.mock.calls[index][0].includes("INSERT INTO audio_transcription_reservations"))?.value;
+    expect(reservationPrepare.bind.mock.calls[0]).toContain(10000);
     expect(deps.settleReservation).toHaveBeenCalledWith(database, "user-1", "reservation-1", "2026-12-28", "released");
     expect(deps.recordMetric).toHaveBeenCalledWith(database, expect.objectContaining({ category: "empty_transcript", outcome: "failure" }));
   });

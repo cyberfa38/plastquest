@@ -158,7 +158,7 @@ def test_worker_route_contracts():
           "All Gemini callers must inherit the shared bounded retry policy")
     check('requestedModels?.length ? requestedModels : [configuredPrimary, ...AI_FALLBACK_MODELS]' in GEMINI_ENGINE and 'Do not silently prepend GEMINI_MODEL' in GEMINI_ENGINE,
           "Every Gemini feature must respect GEMINI_MODEL and then use the shared fallback chain")
-    check("const MAX_RECORDING_DURATION_MS = 6 * 60 * 1000;" in ORAL_EXAM and "MAX_RECORDING_DURATION_MS);" in ORAL_EXAM and "under 6 minutes" in ORAL_EXAM and "under 6 minutes" in WORKER,
+    check("const MAX_RECORDING_DURATION_MS = 6 * 60 * 1000;" in ORAL_EXAM and "MAX_RECORDING_DURATION_MS);" in ORAL_EXAM and "under 6 minutes" in ORAL_EXAM and "under 6 minutes" in AUDIO_TRANSCRIBE_ROUTE,
           "Whisper dictation must enforce and communicate the six-minute recording limit in both client and Worker")
     check('audioEntitlement.plan === "pro" ? 10000 : 5' in AUDIO_TRANSCRIBE_ROUTE and "transcriptionLimit,userId,today,now" in AUDIO_TRANSCRIBE_ROUTE,
           "Free weekly dictation allowance and hidden Pro fair-use safeguard must be enforced server-side")

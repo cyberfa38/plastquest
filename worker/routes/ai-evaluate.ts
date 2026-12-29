@@ -19,6 +19,11 @@ type EvaluationDependencies = {
   normalizeEvaluationWeakPointTags: (value: unknown) => string[];
   json: (data: unknown, status?: number) => Response;
   callGemini: typeof callGemini;
+  claimAiIdempotency: typeof claimAiIdempotency;
+  completeAiIdempotency: typeof completeAiIdempotency;
+  releaseAiIdempotency: typeof releaseAiIdempotency;
+  recordAiReliabilityMetric: typeof recordAiReliabilityMetric;
+  sha256Key: typeof sha256Key;
 };
 
 export async function handleAiEvaluateRoute(
@@ -47,7 +52,7 @@ export async function handleAiEvaluateRoute(
   const rawIdempotencyKey = request.headers.get("Idempotency-Key") || (typeof input.idempotency_key === "string" ? input.idempotency_key : "");
   const idempotencyKey = rawIdempotencyKey.trim() || null;
   if (idempotencyKey && (idempotencyKey.length < 8 || idempotencyKey.length > 128)) return json({ error: "invalid_idempotency_key" }, 400);
-  const idempotencyClaim = await claimAiIdempotency(env.DB!, user.id, "ai_evaluator", idempotencyKey, await sha256Key([topic, question, answer, rubric, referenceAnswer, sourceContext]));
+  const idempotencyClaim = await deps.claimAiIdempotency(env.DB!, user.id, "ai_evaluator", idempotencyKey, await deps.sha256Key([topic, question, answer, rubric, referenceAnswer, sourceContext]));
   if (idempotencyClaim.kind === "replay") return json(idempotencyClaim.response);
   if (idempotencyClaim.kind === "busy" || idempotencyClaim.kind === "mismatch") {
     return json({ error: "request_in_progress", message: "This evaluation is already being processed. Please wait a moment." }, 409);
@@ -55,14 +60,14 @@ export async function handleAiEvaluateRoute(
   const entitlement = await deps.getEntitlement(env, user.id);
   const quota = await deps.reserveAiUsage(env, user.id, "ai_evaluator", deps.aiDailyLimit(env, entitlement.plan, "ai_evaluator"));
   if (!quota.ok) {
-    await releaseAiIdempotency(env.DB!, idempotencyClaim).catch(() => {});
+    await deps.releaseAiIdempotency(env.DB!, idempotencyClaim).catch(() => {});
     return json({ error: "ai_quota_exceeded", feature: "ai_evaluator", limit: quota.limit, used: quota.used, remaining: Math.max(0, quota.limit - quota.used - quota.reserved), plan: entitlement.plan }, 429);
   }
   const globalQuotaResult = await deps.reserveGlobalAiUsage(env, "ai_evaluator", deps.globalAiDailyBudget(env));
   if (!globalQuotaResult.ok) {
     await deps.settleAiReservation(env, user.id, quota.reservationId, "released");
     await releaseAiIdempotency(env.DB!, idempotencyClaim).catch(() => {});
-    await recordAiReliabilityMetric(env.DB!, { feature: "ai_evaluator", event: "global_budget_exhausted" });
+    await deps.recordAiReliabilityMetric(env.DB!, { feature: "ai_evaluator", event: "global_budget_exhausted" });
     return json(deps.aiCapacityPausedPayload(), 503);
   }
   const globalQuota = globalQuotaResult.reservation;
@@ -135,6 +140,6 @@ export async function handleAiEvaluateRoute(
   await deps.settleAiReservation(env, user.id, quota.reservationId, "committed");
   const usageAfter = await deps.readAiUsage(env, user.id, "ai_evaluator", today);
   const responseBody = { evaluation, evaluationId, usage: { used: usageAfter.used, limit: quota.limit, remaining: Math.max(0, quota.limit - usageAfter.used), plan: entitlement.plan } };
-  await completeAiIdempotency(env.DB!, idempotencyClaim, responseBody);
+  await deps.completeAiIdempotency(env.DB!, idempotencyClaim, responseBody);
   return json(responseBody);
 }

@@ -16,6 +16,7 @@ GEMINI_ENGINE = (ROOT / "worker" / "gemini-provider-engine.ts").read_text(encodi
 ORAL_EXAM_PROMPT = (ROOT / "worker" / "oral-exam-prompt.ts").read_text(encoding="utf-8")
 TRANSLATION_ROUTE = (ROOT / "worker" / "routes" / "translation.ts").read_text(encoding="utf-8")
 AI_TUTOR_ROUTE = (ROOT / "worker" / "routes" / "ai-tutor.ts").read_text(encoding="utf-8")
+AI_EVALUATOR_ROUTE = (ROOT / "worker" / "routes" / "ai-evaluate.ts").read_text(encoding="utf-8")
 ADMIN_AI_METRICS = (ROOT / "worker" / "routes" / "admin-ai-metrics.ts").read_text(encoding="utf-8")
 ORAL_EXAM = (ROOT / "src" / "components" / "AIOralExam.tsx").read_text(encoding="utf-8")
 AUDIO_METRICS_MIGRATION = ROOT / "migrations" / "0031_audio_transcription_metrics.sql"
@@ -202,19 +203,23 @@ def test_worker_route_contracts():
           "Oral Exam must use native schemas and deterministic server-side scoring")
     check('case_static_reference' in WORKER and 'STATIC CASE REFERENCE IS PROVIDED BY THE SERVER' in ORAL_EXAM_PROMPT,
           "Oral Exam must support static case references with a dynamic-only evaluation")
-    evaluator = section('if (url.pathname === "/api/ai/evaluate"', 'const audioTranscriptionUsageResponse = await handleAudioTranscriptionUsageRoute')
+    evaluator = AI_EVALUATOR_ROUTE
     ordered(evaluator,
-        'claimAiIdempotency(env.DB!, user.id, "ai_evaluator"',
-        'reserveAiUsage(env, user.id, "ai_evaluator"',
+        'deps.claimAiIdempotency(env.DB!, user.id, "ai_evaluator"',
+        'deps.reserveAiUsage(env, user.id, "ai_evaluator"',
         'schemaRetryAttempts: 1',
-        'validateJson: isValidEvaluationReport',
+        'validateJson: deps.isValidEvaluationReport',
         'INSERT INTO ai_evaluations',
-        'settleAiReservation(env, user.id, quota.reservationId, "committed")')
-    check('function isValidEvaluationReport' in WORKER and 'normalizeEvaluationWeakPointTags' in WORKER,
+        'deps.settleAiReservation(env, user.id, quota.reservationId, "committed")')
+    check('deps.isValidEvaluationReport' in evaluator and 'deps.normalizeEvaluationWeakPointTags' in evaluator,
           "Evaluator must validate the complete report and normalize weak-point tags")
+    check('deps.releaseAiIdempotency' in evaluator and 'deps.completeAiIdempotency' in evaluator,
+          "Evaluator must preserve idempotency release and completion")
+    check('deps.reserveGlobalAiUsage' in evaluator and 'deps.settleGlobalAiUsage' in evaluator,
+          "Evaluator must preserve global AI budget reservation lifecycle")
     for fragment in (
-        'settleAiReservation(env, user.id, quota.reservationId, "released")',
-        'releaseAiIdempotency(env.DB!, idempotencyClaim)',
+        'deps.settleAiReservation(env, user.id, quota.reservationId, "released")',
+        'deps.releaseAiIdempotency(env.DB!, idempotencyClaim)',
         'return json({ error: "ai_evaluation_save_failed"',
         'Your weekly evaluation credit has not been consumed.',
     ):

@@ -1276,6 +1276,7 @@ export default {
         globalAiDailyBudget,
         aiCapacityPausedPayload,
         json,
+        callGemini,
       });
       if (aiTutorResponse) return aiTutorResponse;
       if (url.pathname === "/api/ai/evaluate" && request.method === "POST") {

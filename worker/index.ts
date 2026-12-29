@@ -1297,6 +1297,11 @@ export default {
         normalizeEvaluationWeakPointTags,
         json,
         callGemini,
+        claimAiIdempotency,
+        completeAiIdempotency,
+        releaseAiIdempotency,
+        recordAiReliabilityMetric,
+        sha256Key,
       });
       if (aiEvaluateResponse) return aiEvaluateResponse;
       if (url.pathname === "/api/audio/synthesize" && request.method === "POST") {

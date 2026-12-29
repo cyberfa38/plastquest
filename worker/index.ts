@@ -884,7 +884,6 @@ export default {
       if (translationTelemetryResponse) return translationTelemetryResponse;
       const translationCacheVersionResponse = await handleTranslationCacheVersionRoute(request, env, url, { json });
       if (translationCacheVersionResponse) return translationCacheVersionResponse;
-      if (translationCacheVersionResponse) return translationCacheVersionResponse;
       const translationResponse = await handleTranslationRoute(request, env, url, ctx, {
         requireSession: (routeRequest, origin) => requireSession(routeRequest, env, origin),
         getEntitlement: userId => getEntitlement(env, userId),

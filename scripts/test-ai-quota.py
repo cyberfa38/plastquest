@@ -160,7 +160,7 @@ def test_worker_route_contracts():
           "Every Gemini feature must respect GEMINI_MODEL and then use the shared fallback chain")
     check("const MAX_RECORDING_DURATION_MS = 6 * 60 * 1000;" in ORAL_EXAM and "MAX_RECORDING_DURATION_MS);" in ORAL_EXAM and "under 6 minutes" in ORAL_EXAM and "under 6 minutes" in AUDIO_TRANSCRIBE_ROUTE,
           "Whisper dictation must enforce and communicate the six-minute recording limit in both client and Worker")
-    check('audioEntitlement.plan === "pro" ? 10000 : 5' in AUDIO_TRANSCRIBE_ROUTE and "transcriptionLimit,userId,today,now" in AUDIO_TRANSCRIBE_ROUTE,
+    check('audioEntitlement.plan === "pro" ? 10000 : 5' in AUDIO_TRANSCRIBE_ROUTE and "now, transcriptionLimit, userId, today, now" in AUDIO_TRANSCRIBE_ROUTE,
           "Free weekly dictation allowance and hidden Pro fair-use safeguard must be enforced server-side")
     check("entitlements?.plan==='free'&&" in ORAL_EXAM,
           "Only Free users should see the Whisper quota meter")

@@ -18,6 +18,7 @@ TRANSLATION_ROUTE = (ROOT / "worker" / "routes" / "translation.ts").read_text(en
 AI_TUTOR_ROUTE = (ROOT / "worker" / "routes" / "ai-tutor.ts").read_text(encoding="utf-8")
 AI_EVALUATOR_ROUTE = (ROOT / "worker" / "routes" / "ai-evaluate.ts").read_text(encoding="utf-8")
 AUDIO_SYNTHESIZE_ROUTE = (ROOT / "worker" / "routes" / "audio-synthesize.ts").read_text(encoding="utf-8")
+AUDIO_TRANSCRIBE_ROUTE = (ROOT / "worker" / "routes" / "audio-transcribe.ts").read_text(encoding="utf-8")
 ADMIN_AI_METRICS = (ROOT / "worker" / "routes" / "admin-ai-metrics.ts").read_text(encoding="utf-8")
 ORAL_EXAM = (ROOT / "src" / "components" / "AIOralExam.tsx").read_text(encoding="utf-8")
 AUDIO_METRICS_MIGRATION = ROOT / "migrations" / "0031_audio_transcription_metrics.sql"
@@ -159,7 +160,7 @@ def test_worker_route_contracts():
           "Every Gemini feature must respect GEMINI_MODEL and then use the shared fallback chain")
     check("const MAX_RECORDING_DURATION_MS = 6 * 60 * 1000;" in ORAL_EXAM and "MAX_RECORDING_DURATION_MS);" in ORAL_EXAM and "under 6 minutes" in ORAL_EXAM and "under 6 minutes" in WORKER,
           "Whisper dictation must enforce and communicate the six-minute recording limit in both client and Worker")
-    check('audioEntitlement.plan === "pro" ? 10000 : 5' in WORKER and "transcriptionLimit,userId,today,now" in WORKER,
+    check('audioEntitlement.plan === "pro" ? 10000 : 5' in AUDIO_TRANSCRIBE_ROUTE and "transcriptionLimit,userId,today,now" in AUDIO_TRANSCRIBE_ROUTE,
           "Free weekly dictation allowance and hidden Pro fair-use safeguard must be enforced server-side")
     check("entitlements?.plan==='free'&&" in ORAL_EXAM,
           "Only Free users should see the Whisper quota meter")
@@ -177,11 +178,11 @@ def test_worker_route_contracts():
           "Voice dictation must have a primary and compatible Whisper fallback model")
     check('audio: Array.from(bytes)' in WORKER and
           'bytes.byteLength > TRANSCRIPTION_FALLBACK_MAX_BYTES' in WORKER and
-          'runTranscriptionWithFallback(env, bytes, audioBase64)' in WORKER,
+          'deps.runTranscription(env, bytes, audioBase64)' in AUDIO_TRANSCRIBE_ROUTE,
           "Whisper fallback must use the documented byte-array input and guard memory for large uploads")
     check('async function recordAudioTranscriptionMetric(' in WORKER and
           'INSERT INTO audio_transcription_metrics' in WORKER and
-          'fallback_skipped_large_audio' in WORKER and
+          'fallback_skipped_large_audio' in WORKER and 'fallback_skipped_large_audio' in AUDIO_TRANSCRIBE_ROUTE and
           'audioSummary: audioSummary.results' in ADMIN_AI_METRICS and
           'audioRecent: audioRecent.results' in ADMIN_AI_METRICS,
           "Whisper success, fallback and failure telemetry must be recorded and available to the admin endpoint")

@@ -1,6 +1,6 @@
 import {env,exports} from "cloudflare:workers";
 import {describe,expect,it} from "vitest";
-import {publishVisualAssets,revokeVisualAssets} from "../worker/index";
+import {publishVisualAssets,revokeVisualAssets} from "../worker/study-room-visual-lifecycle";
 const worker=exports.default,origin="https://example.com";let counter=0;
 async function signup(name:string,email:string){
  const response=await worker.fetch(new Request(origin+"/api/auth/sign-up/email",{method:"POST",headers:{"content-type":"application/json",origin},body:JSON.stringify({name,email,password:"Test-password-2026!"})}),env);

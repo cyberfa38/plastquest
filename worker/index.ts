@@ -1,5 +1,6 @@
 import { betterAuth } from "better-auth";
 import { readWebpDimensions } from "./webp-dimensions";
+import { loadMedicalGlossary, buildMedicalGlossaryPrompt } from "./medical-glossary";
 import { revokeVisualAssets, publishVisualAssets } from "./study-room-visual-lifecycle";
 export { readWebpDimensions };
 import { buildBossSession, getBossWorlds, getBossWorldQuestionCounts } from "../src/data/bossExamSources";
@@ -588,58 +589,7 @@ async function entitlementPayload(env:Env,userId:string){
  return{plan:ent.plan,status:ent.isAdmin?"active":ent.row?.status||"active",source:ent.isAdmin?"admin_override":ent.row?.source||"default",provider:ent.row?.provider||null,productId:ent.row?.product_id||null,currentPeriodStart:ent.row?.current_period_start||null,currentPeriodEnd:ent.row?.current_period_end||null,features,featurePeriods:{ai_oral_exam:"weekly",ai_evaluator:"weekly",ai_tutor:"daily"},billing:{provider:(env.REVENUECAT_WEBHOOK_SECRET || env.REVENUECAT_WEBHOOK_AUTHORIZATION) && env.REVENUECAT_ENTITLEMENT_ID ? "revenuecat" : "not_configured",purchasesEnabled:Boolean((env.REVENUECAT_WEBHOOK_SECRET || env.REVENUECAT_WEBHOOK_AUTHORIZATION) && env.REVENUECAT_ENTITLEMENT_ID),restorePurchasesEnabled:Boolean((env.REVENUECAT_WEBHOOK_SECRET || env.REVENUECAT_WEBHOOK_AUTHORIZATION) && env.REVENUECAT_ENTITLEMENT_ID)},resetsAt:"00:00 UTC"}
 }
 
-type MedicalGlossaryTranslation = { preferred: string; alternatives?: string[]; avoid?: string[] };
-type MedicalGlossaryEntry = { id: string; english: string; category?: string; translations: Record<string, MedicalGlossaryTranslation | undefined>; preserveOriginal?: boolean; reviewStatus?: string };
-type CompiledMedicalGlossaryEntry = { entry: MedicalGlossaryEntry; pattern: RegExp };
-let medicalGlossaryPromise: Promise<CompiledMedicalGlossaryEntry[]> | null = null;
 
-function escapeGlossaryPattern(value: string): string {
-  const slash = String.fromCharCode(92);
-  const special = ".*+?^${}()|[]" + slash;
-  let escaped = "";
-  for (const character of value) escaped += special.includes(character) ? slash + character : character;
-  return escaped.split(" ").join(slash + "s+");
-}
-
-async function loadMedicalGlossary(env: Env, origin: string): Promise<CompiledMedicalGlossaryEntry[]> {
-  if (!medicalGlossaryPromise) {
-    medicalGlossaryPromise = (async () => {
-      try {
-        const response = await env.ASSETS.fetch(new Request(new URL("/plastquest-medical-glossary-v5.json", origin)));
-        if (!response.ok || !response.headers.get("content-type")?.includes("application/json")) return [];
-        const payload = await response.json() as { entries?: MedicalGlossaryEntry[] };
-        if (!Array.isArray(payload.entries)) return [];
-        const seen = new Set<string>();
-        return payload.entries.flatMap((entry) => {
-          if (!entry || typeof entry.id !== "string" || typeof entry.english !== "string" || entry.reviewStatus !== "verified" || seen.has(entry.id)) return [];
-          seen.add(entry.id);
-          const escaped = escapeGlossaryPattern(entry.english.trim());
-          if (!escaped) return [];
-          return [{ entry, pattern: new RegExp("(^|[^A-Za-z0-9])" + escaped + "($|[^A-Za-z0-9])", "i") }];
-        });
-      } catch (error) {
-        console.warn("[PLASTQUEST] Medical glossary unavailable; translation will continue without glossary.", error);
-        return [];
-      }
-    })();
-  }
-  return medicalGlossaryPromise;
-}
-
-function buildMedicalGlossaryPrompt(glossary: CompiledMedicalGlossaryEntry[], chunk: string, targetLang: string): string {
-  const matches = glossary.filter(({ entry, pattern }) => Boolean(entry.translations?.[targetLang]?.preferred) && pattern.test(chunk))
-    .sort((a, b) => b.entry.english.length - a.entry.english.length).slice(0, 60);
-  if (!matches.length) return "";
-  const lines = matches.map(({ entry }) => {
-    const translation = entry.translations[targetLang]!;
-    const instruction = entry.preserveOriginal
-      ? "retain the recognised original term; use \"" + translation.preferred + "\" only as an explanatory equivalent when needed"
-      : "preferred equivalent: \"" + translation.preferred + "\"";
-    const avoid = (translation.avoid || []).filter(Boolean);
-    return "- " + entry.english + " [" + (entry.category || "plastic_surgery") + "]: " + instruction + (avoid.length ? "; avoid: " + avoid.map(value => "\"" + value + "\"").join(", ") : "");
-  });
-  return "SPECIALIST MEDICAL GLOSSARY — " + targetLang.toUpperCase() + " (use only when the exact clinical context matches; do not force a term into a different context):\n" + lines.join("\n") + "\n";
-}
 export default {
   async fetch(request: Request, env: Env, ctx?: TranslationExecutionContext): Promise<Response> {
     const requestUrl = new URL(request.url);

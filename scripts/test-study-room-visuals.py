@@ -7,6 +7,7 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 MIGRATION = ROOT / "migrations" / "0052_study_room_visuals.sql"
 WORKER = ROOT / "worker" / "index.ts"
+LIFECYCLE = ROOT / "worker" / "study-room-visual-lifecycle.ts"
 VISUAL_ROUTES = ROOT / "worker" / "routes" / "study-room-visuals.ts"
 
 def check(ok, message):
@@ -107,8 +108,8 @@ def test_worker_route_contracts():
           "Revocation must purge prior edge cache entries and learner responses must not be cached")
     check('url.searchParams.get("questionId")' in routes,
           "Learner route must support question-linked visuals")
-    check("await revokeVisualAssets(db,env.VISUALS" in routes and "export async function revokeVisualAssets" in source,
-          "Revocation must use D1-first guarded cleanup")
+    check("await revokeVisualAssets(db,env.VISUALS" in routes and "revokeVisualAssets" in source,
+          "Revocation route must delegate to the extracted D1-first helper")
     check("const dimensions=readWebpDimensions(bytes)" in routes and 'form.get("width")' not in routes,
           "Upload dimensions must be read from the actual WebP bitstream")
     check("readWebpDimensions(bytes)" in routes and "dimensions.width!==asset.width" in routes,
@@ -119,11 +120,17 @@ def test_worker_route_contracts():
           "Approved R2 objects must not receive immutable public cache metadata")
     check("already_approved" in routes and "approval_publish_failed" in routes,
           "Approval must reject repeats and compensate partial publication")
-    revoke = source.find("export async function revokeVisualAssets")
-    clear = source.find("SET status='revoked'", revoke)
-    delete = source.find("bucket.delete(asset.approved_r2_key)", revoke)
+    lifecycle = LIFECYCLE.read_text(encoding="utf-8")
+    revoke = lifecycle.find("export async function revokeVisualAssets")
+    clear = lifecycle.find("SET status='revoked'", revoke)
+    delete = lifecycle.find("bucket.delete(asset.approved_r2_key)", revoke)
     check(revoke >= 0 and clear >= 0 and delete > clear,
           "Revocation must deny reads in D1 before storage deletion")
+    publish = lifecycle.find("export async function publishVisualAssets")
+    publish_d1 = lifecycle.find("await publishD1()", publish)
+    rollback = lifecycle.find("await bucket.delete(key)", publish)
+    check(publish >= 0 and publish_d1 > publish and rollback > publish_d1,
+          "Publication must compensate R2 writes if D1 publication fails")
 
 if __name__ == "__main__":
     test_sqlite_schema()

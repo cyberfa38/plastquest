@@ -12,7 +12,18 @@ export const API_BASE_URL = (
 ).replace(/\/$/, '');
 
 function rewriteApiRequest(input: RequestInfo | URL): RequestInfo | URL {
-  const rewrite = (value: string) => value.startsWith('/api/') ? API_BASE_URL + value : value;
+  const rewrite = (value: string) => {
+    if (value.startsWith('/api/')) return API_BASE_URL + value;
+    try {
+      const parsed = new URL(value);
+      if (parsed.origin === window.location.origin && parsed.pathname.startsWith('/api/')) {
+        return API_BASE_URL + parsed.pathname + parsed.search + parsed.hash;
+      }
+    } catch {
+      // Leave non-URL RequestInfo values unchanged.
+    }
+    return value;
+  };
   if (typeof input === 'string') return rewrite(input);
   if (input instanceof URL) {
     const next = rewrite(input.toString());
@@ -32,9 +43,14 @@ export function installApiTransport(): void {
   installed = true;
   const nativeFetch = window.fetch.bind(window);
   window.fetch = (input: RequestInfo | URL, init?: RequestInit) => {
-    const originalUrl = typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
-    const isApiRequest = originalUrl.startsWith("/api/") || originalUrl.startsWith(API_BASE_URL + "/api/");
+    const rewrittenInput = rewriteApiRequest(input);
+    const rewrittenUrl = typeof rewrittenInput === "string"
+      ? rewrittenInput
+      : rewrittenInput instanceof URL
+        ? rewrittenInput.toString()
+        : rewrittenInput.url;
+    const isApiRequest = rewrittenUrl.startsWith(API_BASE_URL + "/api/");
     const requestInit = isApiRequest ? { ...init, credentials: init?.credentials ?? "include" } : init;
-    return nativeFetch(rewriteApiRequest(input), requestInit);
+    return nativeFetch(rewrittenInput, requestInit);
   };
 }

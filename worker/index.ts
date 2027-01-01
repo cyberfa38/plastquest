@@ -1,4 +1,5 @@
 import { betterAuth } from "better-auth";
+import { json } from "./http-response";
 import { readWebpDimensions } from "./webp-dimensions";
 import { normalizeOralWeakPointTags, normalizeEvaluationWeakPointTags, isValidEvaluationReport } from "./evaluation-report-utils";
 import { isRoundsRecord, normalizeRoundsHandle } from "./rounds-input-utils";
@@ -347,11 +348,6 @@ SAFETY AND REASONING: For trauma, begin with ATLS/ABCDE and immediate threats. M
 
 
 const MAX_PROGRESS_BYTES = 200_000;
-const json = (data: unknown, status = 200) =>
-  new Response(JSON.stringify(data), {
-    status,
-    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
-  });
 const PRODUCTION_ORIGIN = "https://plastquest.frknyldz38.workers.dev";
 function getAllowedOrigins(env: Env): string[] {
   const configured = (env.APP_ORIGINS || "").split(",").map(value => value.trim()).filter(Boolean);

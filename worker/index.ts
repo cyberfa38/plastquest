@@ -1,6 +1,7 @@
 import { betterAuth } from "better-auth";
 import { readWebpDimensions } from "./webp-dimensions";
 import { normalizeOralWeakPointTags, normalizeEvaluationWeakPointTags, isValidEvaluationReport } from "./evaluation-report-utils";
+import { isRoundsRecord, normalizeRoundsHandle } from "./rounds-input-utils";
 import { loadMedicalGlossary, buildMedicalGlossaryPrompt } from "./medical-glossary";
 import { revokeVisualAssets, publishVisualAssets } from "./study-room-visual-lifecycle";
 export { readWebpDimensions };
@@ -439,14 +440,6 @@ function getRoundsContentWarnings(env: Env, values: string[]): string[] {
   if((text.match(/https?:\/\/|www\./g)||[]).length>2)warnings.push("spam_links");
   if(/(.)\1{9,}/u.test(text))warnings.push("repeated_spam");
   return warnings;
-}
-function isRoundsRecord(value: unknown): value is Record<string,any> {
-  return !!value && typeof value==="object" && !Array.isArray(value);
-}
-function normalizeRoundsHandle(value: unknown): string | null {
-  if (typeof value !== "string") return null;
-  const handle = value.trim().replace(/^@/,"").toLowerCase();
-  return /^[a-z0-9_]{3,24}$/.test(handle) ? handle : null;
 }
 async function ensureSocialProfile(env: Env, user: {id:string;name?:string|null}) {
   await ensureProfile(env,user);

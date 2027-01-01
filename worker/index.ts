@@ -4,6 +4,7 @@ import { readWebpDimensions } from "./webp-dimensions";
 import { normalizeOralWeakPointTags, normalizeEvaluationWeakPointTags, isValidEvaluationReport } from "./evaluation-report-utils";
 import { isRoundsRecord, normalizeRoundsHandle } from "./rounds-input-utils";
 import { readAvatarConfig } from "./avatar-config-utils";
+import { uuidV7 } from "./uuid-v7";
 import { loadMedicalGlossary, buildMedicalGlossaryPrompt } from "./medical-glossary";
 import { revokeVisualAssets, publishVisualAssets } from "./study-room-visual-lifecycle";
 export { readWebpDimensions };
@@ -398,15 +399,7 @@ async function ensureProfile(env: Env, user: { id: string; name?: string | null 
 }
 
 const ROUNDS_PRIVACY_ATTESTATION_VERSION = "rounds-case-privacy-v1";
-function uuidV7(): string {
-  const bytes = crypto.getRandomValues(new Uint8Array(16));
-  let timestamp = BigInt(Date.now());
-  for (let i = 5; i >= 0; i--) { bytes[i] = Number(timestamp & 255n); timestamp >>= 8n; }
-  bytes[6] = (bytes[6] & 15) | 0x70;
-  bytes[8] = (bytes[8] & 63) | 0x80;
-  const hex = Array.from(bytes, value => value.toString(16).padStart(2,"0")).join("");
-  return hex.slice(0,8)+"-"+hex.slice(8,12)+"-"+hex.slice(12,16)+"-"+hex.slice(16,20)+"-"+hex.slice(20);
-}
+
 function findPotentialPatientIdentifiers(value: string): string[] {
   const checks: Array<[string,RegExp]> = [
     ["email", /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i],

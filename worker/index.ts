@@ -5,6 +5,7 @@ import { normalizeOralWeakPointTags, normalizeEvaluationWeakPointTags, isValidEv
 import { isRoundsRecord, normalizeRoundsHandle } from "./rounds-input-utils";
 import { readAvatarConfig } from "./avatar-config-utils";
 import { uuidV7 } from "./uuid-v7";
+import { isValidProgressPayload, type ProgressPayload } from "./progress-payload";
 import { loadMedicalGlossary, buildMedicalGlossaryPrompt } from "./medical-glossary";
 import { revokeVisualAssets, publishVisualAssets } from "./study-room-visual-lifecycle";
 export { readWebpDimensions };
@@ -144,13 +145,7 @@ interface D1Statement {
 interface D1Database { prepare(query: string): D1Statement; batch<T = unknown>(statements: D1Statement[]): Promise<Array<{ meta?: { changes?: number }; results?: T[] }>>; }
 
 
-type ProgressPayload = {
-  schemaVersion: number;
-  snapshotId: string;
-  updatedAt: string;
-  baseSnapshotId?: string | null;
-  progress: Record<string, unknown>;
-};
+
 type TranslationExecutionContext = { waitUntil(promise: Promise<unknown>): void };
 
 async function recordTranslationMetric(
@@ -373,15 +368,7 @@ function createAuth(env: Env) {
     trustedOrigins: getAllowedOrigins(env),
   });
 }
-function validProgress(value: unknown): value is ProgressPayload {
-  if (!value || typeof value !== "object") return false;
-  const p = value as Partial<ProgressPayload>;
-  return p.schemaVersion === 1 &&
-    typeof p.snapshotId === "string" && p.snapshotId.length >= 8 && p.snapshotId.length <= 128 &&
-    typeof p.updatedAt === "string" && !Number.isNaN(Date.parse(p.updatedAt)) &&
-    (!Object.prototype.hasOwnProperty.call(p, "baseSnapshotId") || p.baseSnapshotId === null || (typeof p.baseSnapshotId === "string" && p.baseSnapshotId.length >= 8 && p.baseSnapshotId.length <= 128)) &&
-    !!p.progress && typeof p.progress === "object" && !Array.isArray(p.progress);
-}
+
 type SessionUser = { id: string; name?: string | null; email?: string | null };
 type SessionResult = { ok: false; response: Response } | { ok: true; user: SessionUser };
 async function requireSession(request: Request, env: Env, origin: string): Promise<SessionResult> {
@@ -806,7 +793,7 @@ export default {
         ensureProfile: user => ensureProfile(env, user),
         json,
         maxProgressBytes: MAX_PROGRESS_BYTES,
-        validProgress,
+        validProgress: isValidProgressPayload,
       });
       if (progressSyncResponse) return progressSyncResponse;
       const progressHistoryResponse = await handleProgressHistoryRoute(request, env, url, {

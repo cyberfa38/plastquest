@@ -39,7 +39,8 @@
     "predev": "node scripts/generate-flashcard-metadata.mjs",
     "prebuild": "node scripts/generate-flashcard-metadata.mjs",
     "prebuild:app": "node scripts/generate-flashcard-metadata.mjs",
-    "pretest:curriculum": "node scripts/generate-flashcard-metadata.mjs"
+    "pretest:curriculum": "node scripts/generate-flashcard-metadata.mjs",
+    "test:ios-transport": "vitest run --config vitest.ios.config.ts"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

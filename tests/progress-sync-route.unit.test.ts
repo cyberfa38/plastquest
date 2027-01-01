@@ -1,20 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
 import { handleProgressSyncRoute, type ProgressSyncPayload } from "../worker/routes/progress-sync";
+import { isValidProgressPayload } from "../worker/progress-payload";
 
 const url = new URL("https://app.test/api/progress/sync");
 const payload = (extra: Partial<ProgressSyncPayload> = {}): ProgressSyncPayload => ({
   schemaVersion: 1, snapshotId: "snapshot-new", updatedAt: "2026-12-26T10:00:00.000Z",
   progress: { lessons: { completed: ["one"] } }, ...extra,
 });
-const validProgress = (value: unknown): value is ProgressSyncPayload => {
-  if (!value || typeof value !== "object") return false;
-  const p = value as Partial<ProgressSyncPayload>;
-  return p.schemaVersion === 1 && typeof p.snapshotId === "string" && p.snapshotId.length >= 8 &&
-    p.snapshotId.length <= 128 && typeof p.updatedAt === "string" && !Number.isNaN(Date.parse(p.updatedAt)) &&
-    (!Object.prototype.hasOwnProperty.call(p, "baseSnapshotId") || p.baseSnapshotId === null ||
-      (typeof p.baseSnapshotId === "string" && p.baseSnapshotId.length >= 8 && p.baseSnapshotId.length <= 128)) &&
-    !!p.progress && typeof p.progress === "object" && !Array.isArray(p.progress);
-};
+
 function setup(options: { current?: { id: string; payload_json: string } | null; exists?: unknown; changes?: number; max?: number } = {}) {
   const calls: Array<{ sql: string; values: unknown[] }> = [];
   const results: unknown[] = [options.current ?? null, options.exists ?? null];
@@ -46,7 +39,7 @@ function setup(options: { current?: { id: string; payload_json: string } | null;
     ensureProfile: vi.fn().mockResolvedValue(undefined),
     json: vi.fn((body: unknown, status = 200) => Response.json(body, { status })),
     maxProgressBytes: options.max ?? 200_000,
-    validProgress,
+    validProgress: isValidProgressPayload,
   };
   return { db, calls, dependencies, response, user };
 }

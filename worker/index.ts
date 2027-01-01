@@ -2,6 +2,7 @@ import { betterAuth } from "better-auth";
 import { readWebpDimensions } from "./webp-dimensions";
 import { normalizeOralWeakPointTags, normalizeEvaluationWeakPointTags, isValidEvaluationReport } from "./evaluation-report-utils";
 import { isRoundsRecord, normalizeRoundsHandle } from "./rounds-input-utils";
+import { readAvatarConfig } from "./avatar-config-utils";
 import { loadMedicalGlossary, buildMedicalGlossaryPrompt } from "./medical-glossary";
 import { revokeVisualAssets, publishVisualAssets } from "./study-room-visual-lifecycle";
 export { readWebpDimensions };
@@ -393,13 +394,7 @@ async function requireSession(request: Request, env: Env, origin: string): Promi
   if (!session?.user) return { ok: false, response: json({ error: "unauthorized" }, 401) };
   return { ok: true, user: { id: session.user.id, name: session.user.name ?? null, email: session.user.email ?? null } };
 }
-function readAvatarConfig(raw: string | null | undefined) {
-  try {
-    const value = JSON.parse(raw || "{}");
-    if (!value || typeof value !== "object" || !Object.keys(value).length) return null;
-    return value;
-  } catch { return null; }
-}
+
 async function ensureProfile(env: Env, user: { id: string; name?: string | null }) {
   await env.DB!.prepare(
     "INSERT INTO member_profiles (user_id, display_name) VALUES (?, ?) ON CONFLICT(user_id) DO NOTHING"
